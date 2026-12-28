@@ -2,6 +2,41 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Profile is too large": "Le profil est trop volumineux",
+  "Vocabulary list is too large": "La liste de vocabulaire est trop volumineuse",
+  "Unsupported learning profile version": "Version du profil d’apprentissage non prise en charge",
+  "Invalid vocabulary ID": "Identifiant de vocabulaire invalide",
+  "Invalid mnemonic": "Aide-mémoire invalide",
+  "Invalid review ID": "Identifiant de révision invalide",
+  "Invalid streak": "Série de réussites invalide",
+  "Moss reader payload differs from the verified edition":
+      "Les données du manuel de Moss diffèrent de l’édition vérifiée",
+  "Unexpected Moss reading row": "Ligne inattendue dans le manuel de Moss",
+  "Incomplete Moss reader": "Manuel de Moss incomplet",
+  "Sefaria and the individual contributors named in each edition.":
+      "Sefaria et les contributeurs mentionnés dans chaque édition.",
+  "Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.": "Catégorie A avec crédits et droits propres à chaque édition. Les sections originales sont conservées. Aucune vérification indépendante de l’intégralité ni des alignements.",
+  "Tier B only; excluded from store builds. Respect each individual edition licence.": "Catégorie B uniquement, exclue des versions distribuées en boutique. Respectez la licence de chaque édition.",
+  "Provisional AI working translation (partial)":
+      "Traduction de travail provisoire par IA (extrait)",
+  "Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities":
+      "Latin Text Archive, Académie des sciences et des lettres de Berlin-Brandebourg",
+  "Noncommercial only, Tier B. The source TEI and editor credits are preserved.": "Usage non commercial uniquement (niveau B). La source TEI et les mentions des éditeurs sont conservées.",
+  "Automatic lexical links are not manually verified. Ambiguous links remain in the source.": "Les liens lexicaux automatiques n’ont pas été vérifiés manuellement. Les liens ambigus restent dans la source.",
+  "PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.": "Les textes de lecture tirés de la Patrologia Latina omettent une partie de la ponctuation imprimée. Ce ne sont ni des éditions diplomatiques ni des éditions critiques intégrales.",
+  "LTA lemma links are source-declared automatic analyses, not manually verified readings.": "Le LTA indique que les liens vers les lemmes sont automatiques. Ils n’ont pas été vérifiés manuellement.",
+  "Vetera Novis; attribution is recorded for each witness":
+      "Vetera Novis · Attribution indiquée pour chaque témoin",
+  "Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.": "Les traductions provisoires facilitent la lecture et n’ont pas fait l’objet d’une expertise indépendante. Les références précises aux sections ne fournissent pas d’alignement mot à mot.",
+  "Respect the exact per-edition licence, including share-alike or noncommercial restrictions.": "Respectez la licence de chaque édition, notamment les clauses de partage dans les mêmes conditions ou d’usage non commercial.",
+  "Historical digital edition; transcription unreviewed":
+      "Édition numérique historique, transcription non vérifiée",
+  "Historical digital edition; transcription unreviewed (section view)":
+      "Édition numérique historique, transcription non vérifiée (vue par section)",
+  "Historical translation; transcription unreviewed":
+      "Traduction historique, transcription non vérifiée",
+  "Historical translation; transcription unreviewed (partial)":
+      "Traduction historique, transcription non vérifiée (extrait)",
   "Missing or inconsistent commentary edition label":
       "Mention d’édition du commentaire absente ou incohérente",
   "Reichenau incunabula: corrected training excerpts":
@@ -910,6 +945,32 @@ const frenchMessages = {
       'Le tableau ne dit pas quel témoin a quels mots',
   'No witness is called "{0}". There are: {1}': 'Aucun témoin ne s’appelle « {0} ». Il y a : {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Ce n’est pas une collation. Il faut pour chaque témoin une colonne avec son sigle au-dessus, ou une ligne avec son sigle devant',
+  'Latin Text Archive: annotated medieval editions':
+      'Latin Text Archive : éditions médiévales annotées',
+  'Scholastic, political and theological texts with LTA lexical analysis':
+      'Textes scolastiques, politiques et théologiques avec analyse lexicale du LTA',
+  'Vetera Novis · multilingual editions': 'Vetera Novis · éditions multilingues',
+  'Individually licensed multilingual editions and source section views (Tier A).':
+      'Éditions multilingues à licence individuelle et vues par section source (niveau A).',
+  'Public domain, CC0 or CC BY by edition': 'Domaine public, CC0 ou CC BY selon l’édition',
+  'Vetera Novis · multilingual editions (restricted open)':
+      'Vetera Novis · éditions multilingues (ouvertes avec restrictions)',
+  'Separately cleared optional witnesses, omitted from store builds (Tier B).':
+      'Témoins facultatifs vérifiés séparément, exclus des versions boutique (niveau B).',
+  'Per-edition open licences with additional restrictions':
+      'Licences ouvertes par édition avec restrictions supplémentaires',
+  'Unsupported VN witness kind': 'Type de témoin Vetera Novis non pris en charge',
+  'Unknown VN language witness label': 'Étiquette de langue de témoin Vetera Novis inconnue',
+  'Jewish classics: independently sourced e-texts':
+      'Classiques juifs : textes électroniques de sources indépendantes',
+  'Historical Hebrew, Midrash, Jewish thought, mysticism and translations':
+      'Hébreu historique, Midrash, pensée juive, mystique et traductions',
+  'Jewish classics: optional restricted e-texts':
+      'Classiques juifs : textes électroniques facultatifs avec restrictions',
+  'Hebrew e-texts with non-commercial or share-alike grants':
+      'Textes électroniques hébreux sous licence non commerciale ou partage à l’identique',
+  'Judaica witness language mismatch': 'Incohérence de langue du témoin judaïque',
+  'Unverified mixed Hebrew/Aramaic edition': 'Édition mixte hébreu-araméen non vérifiée',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

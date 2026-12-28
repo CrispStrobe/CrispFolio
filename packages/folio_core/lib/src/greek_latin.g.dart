@@ -2,13827 +2,18786 @@
 
 /// See WordPairs.
 const greekLatinWords = r'''
- et2100
-0 05101 qui3800
-1 15211 nemes0038
-111 et8200
-123 le8400
-185 18200
-1dem idem6400
-1ʹ x7403
-1θ xix6205 xui2100
-2 22707
-201 cap6500
-23 et2200
-24 et2700
-256 mund5500
-27 et2500
-30 et2200 qua2200
-32 et2000
-33 et2600 in3200
-35 et2000
-36 et2000
-44 in2300
-47 et2400
-48 et2500
-4a gestie0781
-51 et2600
-518 ann8100
-52 et4000
-56 in2300
-57 est2300
-62 et2700
-66 et3500
-67 et2600
-68 et2200
-73 quod2000
-74 et2200
-75 et2100
-78 et2300
-80 in2900
-81 et4300
-82 et2100
-83 et2900
-84 et2800
-86 et3500
-87 et2500
-94 et3500
-96 et2700
-97 et2300 in2100
-99 et3400
-a ellebo0036 elu0021 index0120 operi0030 tap0036
-aa caput4601
-aaaion 14700 caput4200
-ab ann2800 est2500
-abes a2800 con2200 uall2001
-absunt a3200
-adde de8500
-addunt fil8100
-adδi a8300
-aelx ment5300 null3600
-aema cant9001
-agnosc in8400
-ait et6100 in3000
-al cassia0044
-alexan in2300 lib3200
-alexia lib8900
-alier increa8400
-alma cant9402
-annal et8200
-anoa resp8607
-ante con3901 d3200
-aoa resp8506
-apud apud2900 ex3400
-ar erat2100
-atque atqu7600
-au le6000
-aut a9200
-autem aut8400
-averso fuit7600
-aʹ i5002
-aι in2100
-babet in8200
-baν u8800
-baνar a4400 u4700
-bl quod4700
-bʹ ii3101
-bαλσ bals8601
-bασιλε basil8400
-bελιαρ u5500
-bηθλεε bethle8003
-bιβ lib5000
-bυζαντ byzant8500
-cangii de8300
-car ac2000 et2600 qui2100
-cari de8500
-casu idem5600
-cd ann6800
-chart codic8300
-christ christ7200
-chroni chroni8503
-chryso chryso5100
-ci u8100
-cod et2400 qua3000
-coisli lect8600
-col et8800
-contra idem2800 seq2800
-cum cum2100 in2700 uid4100
-cοj p8500
-d diog0151 douss0042 ellebo0140 glossa0061 laert0155 tap0035
-de de2600
-deinde a4500 et4000
-des capit9000
-desini in6600
-desunt de6900
-deſini ann8400
-dicitu dic8200
-diodor ann6300
-divers diuers8200
-e u2002
-ed hoc2500
-editio edit8200
-ef non8500
-eic cycl3500 de5700
-el u7100
-en in8300
-enim et5300 loc4000
-eodem u5400
-ergo 13100 d2400
-ern ann8800
-esι de2500 ex3300
-etc de2200 in7300
-ete et8600
-etiam con3900 eti3100 loc2100
-eusebi euseb7201
-eustat lib3000 non4600
-excerp atqu2900
-exoaia cant2700 schol6907
-ez ibid8500
-eʹ cap8900
-eιc ex5600 in3800
-eιt a2700 idem3600 u2300
-eστ con8200
-f et2600
-finis in8300
-finitu p5000 s4100
-g in4000 qua4400
-georgi et7500
-gregor graec5600
-guill beuere3500 not6000
-guntur marcel8600
-h a4500 et2000 in2700
-habet hab3900 loc4000
-hc et5700
-hic in8200
-hie et8600
-his a2800 de3700
-hoc lib2100 p3300
-homili homil3602 pro2400
-hominu u8100
-hoσ in8400
-hʹ uii6000
-ia de9200
-iaʹ xi7005
-ib xii3505
-idemn u9400
-ie 15800 et2700
-if can4500 caput4000
-ii de5300 et2300
-iin cap6300 lib2800
-iius in8800
-impera impera7400
-inc in7800
-incipi incip3901
-inclus u7300
-infra et7700
-inquit in8300
-interp interp7900
-inοχ u8700
-ita a3800 et3000
-iufert quod8100
-iδʹ xiu8303
-iερουσ hierus8504
-iη syme8600
-iτ aequal8000
-joan a4800 uall2100
-joseph et5200 ioseph4100
-k caput4100 de5200
-ka caput2300 xxi7202
-kal ann3700 et4800
-kanan can7700
-kann can6803
-kanon can9401
-kanqn can8402
-ke cap2001 caput3302
-kec cap8601
-keg cap8500
-kes cap9300
-kesaa caput4506
-kesaaa 12800 caput3901
-kev cap8800
-l0c0 a4800 d4300
-lectio cod4900 coisl3504
-lege ut8300
-lib lin2000
-loc con2400 mox2100
-loc0 a9100
-locum loc8200
-margin al2000 notul6206
-me in8300
-media med8100
-mhn ment8900
-moα u8300
-ms conuen3600 in3500 uexp90082
-mundi de7500
-mεν d8900
-mετ de8400
-mετριο a3700
-mη in2100 ne5200
-ne la2300 le4900
-nec a5300 in3100
-neque nequ7300
-non in3400
-note 12700 guill2510
-novita u8200
-nus cap8600
-o all2700 et4900
-od et8000
-of ann8500
-om d2500
-omiaia homil4402
-omitit mox4400
-orat de8600
-ox con3500
-oυτ inqu3100
-p nius0089 tull0020
-pag 1290029 adnol0084 hep0073 sraud0039
-pasch 143100 22000
-pauli paul6400
-paulo a2000
-paulus paul8500
-polyhi et8100
-posi 32500 con2500 d3100
-primum prim8300
-pronun pronun8000
-pακ rhac8504
-pε cap5100
-que et8600
-qui et4100 in5100
-quibus quib6200
-quo in8600
-quod et2500 quod6200
-rec ad2000 uall2200
-resurr de8300
-rr ab3500
-s 12000 de2000 lib2300
-s7 14300 24500
-saa caput8900
-scalig reg4900
-scholi de5400
-scribi qua5900
-se a2600 de3300 qua2900
-sec u9000
-senari eustat8100
-senten et7900
-seribe ad8500
-seribi michae7700
-sermo fuit4800 serm4100
-seu 14100 cap2800
-seη idem6900
-sic p2100
-sie hab2100
-simili et7900
-simone sim8300
-socral socr8501
-solum a7100
-spirit spirit4400
-sqq libr3600 secund3600
-statim a7900
-suidas ad7200
-sunt et2500 in5700
-supra uall6900
-syne 182100 192700 202100
-sεη u8700
-sεψ u8600
-sι si3600
-t et7800
-te a7800
-th patr3600
-theoph in6800
-tov et9000
-tον ad8500
-tουτ in8300
-u et8900
-ubi in6300 urb2700
-urbem urb8800
-ut et8900
-v seq0189
-val p8400
-vall a2000
-valla uall8300
-varie et8300
-vel a3200 ut2800
-verba uerb6900
-verbis patr2000 uerb4600
-vero et5200 u3900
-verso contr2600 demons2500
-vi de3000 ui3600
-vid 18700
-vide cap3900 de4200
-vii et8900
-vox in8300
-vug 18600
-x in3600
-x27 conere0063 rectil0028 semiei0035
-xa est2700 qui4200
-xal de2200 et7200
-xat ann2900 in2500
-xριστ christ7400
-y a3700 u5200
-yr usqu8500
-z uii9502
-zxoaia schol7503
-zʹ uii6501
-ʹ ui3902
-α bd0031 decima0048 dyn0079 mixt0025 qs0033 qua4510
-α2m 62200 cant7202
-αlων in4000 saecul4801
-αprι u8300
-αʹ 13011
-ααι et9600
-ααμεχ fuit7200
-ααν et8900
-ααρ aar8277
-ααρει dar9200
-αατιν nec8700
-ααυτ et9000
-αβαπτι non8200
-αβαρ abar6868 auar2805
-αβασγ abasg9262
-αβασγι abasg4129 et3500
-αβασιλ reg9300
-αβατ inacce3919
-αββ abb5167 abbat3356
-αββακο habac2600 umbros3200
-αβγ lat6300
-αβδ abd8610
-αβδι abdi5786
-αβελ abel6462 cain2403
-αβεννη aben3600
-αβεσ abes8085
-αβεσαλ absal4359 absalo2759
-αβεσσα abesal2486 abessa3672 dauid2200
-αβι abi7102
-αβιαθα abiath9068
-αβιμελ abimel7882
-αβιολ coss8200
-αβιουδ aut6900
-αβλαβ et4500 incolu4404
-αβουλι ad2100
-αβρααμ abraam0081 abrab0295 abraba0295 abrah5273 abraha2367
-αβραμ in5700
-αβραμι abram8352
-αβυδ abyd9662
-αβυσσ abyss8063
-αγ quadra8000
-αγl et8700
-αγαβ agab9153
-αγαγ et2200
-αγαθ 1460026 agath0158 bon8358 bonz0079
-αγαθαρ bonit3201 princi4800
-αγαθοε ac2000 bon6900
-αγαθοκ arm8400
-αγαθον agatho6251
-αγαθοπ benefa3307 bon3200 et2500
-αγαθοτ bonit6545
-αγαθυν bon2600
-αγαθων agath7128
-αγαθωσ bonit5604 et3300
-αγαλ simula3108
-αγαλλ cod2000 in7000
-αγαλλι exsult6148
-αγαμ sunt2100 uxor4600
-αγαμεμ agamem6475
-αγαμι matrim4401 profit3601
-αγανακ indign6409
-αγαπ agap0149 agapen0088 carit0062 charit4577 dilect2039 dilig1336
-αγαπατ dilig6104 diligi2061
-αγαπηθ dilig9401
-αγαπησ dilig5407
-αγαπητ agapet0395 dilect4924
-αγαπι agap9118
-αγαπω dilig2502 dilige4402
-αγαπωμ dilig6104
-αγαπων dilig3504 dilige2902
-αγαρ agar4750 agaren3007
-αγαρην agaren6762
-αγγ in8700
-αγγαι agga7083
-αγγει uas8007
-αγγελ angel9390 angelo0086
-αγγελθ ac6400 exerci3000
-αγγελι angeli5575
-αγγελλ cum3500 nunti4103
-αγγελο angel5300 angeli3801
-αγγελω angel6300
-αγειρ exerci8800
-αγελ greg6204 grex0776
-αγελαι ali8300
-αγενεα sin8700
-αγενητ ingeni2205
-αγενν et5400
-αγεννη ingeni4440
-αγερωχ ab2000 cum3300 in3300
-αγεσθ in6100
-αγετ ex3700 impera2100 uxor3300
-αγεωργ cultur3631 o4500
-αγι ancl0050 anct0470 gancl0092 mamant0028 moc0028 nct0092 sancl0052 sanct8076 sanet0046 sauc0090 ss0036 zancl0092
-αγιαζ sancti5909
-αγιασ sacram2718 sancti3005
-αγιασα ips9000
-αγιασθ sancti6802
-αγιασμ sancti7010
-αγιαστ sancti5201
-αγιοθε hagiot8340
-αγιοπο hagiop5648
-αγιοτ et8700
-αγιοτη sancti7703
-αγιοχρ et7900
-αγισ et7400
-αγιωσ est5300
-αγιωσυ sancti8005
-αγιωτα bryse0030 sancti6014
-αγιωτε o2600 sancti6601
-αγκ anc8307
-αγκαλ uln5241
-αγκιστ ham8031
-αγκυρ anch1661 ancyr2974 ancyra2753 ancyrz0370 aneyra0647
-αγκων anc2009 cubit6505
-αγλαι et2500 quod3500 splend3400
-αγν cast3861 o2101
-αγνει castim1047 castit3833
-αγνευ cast4906 me2300
-αγνο agnoet0176 ign3507
-αγνοει ign9200
-αγνοι ignora6932 inscie0344
-αγνοου ign2902 ignora2506
-αγνωμο ingrat3125
-αγνωσι ignora8706
-αγνωστ ignot5329
-αγο omn7500
-αγομεν duc2700
-αγον et4700 steril4410
-αγοντ et2400
-αγορ agor0183 for6406
-αγοραζ et6200 uel3000
-αγοραι et2900 forent2865 hom3200
-αγοραν et7400
-αγορασ edant0524 eme0942 emer2422 empt2528
-αγοσ in8900
-αγου et3400 in2800
-αγουσ et8900
-αγρ agr6236 uill0428
-αγραμμ et8800
-αγραυλ ex8300
-αγραφ non3200 script5101
-αγραφω script5601 sin3500
-αγρευ et7600
-αγρι agrest1642
-αγριπκ agripp8403
-αγριππ agripp6276
-αγροικ agrest2420 rustic4140
-αγρυπν uigil3821 uigili2346
-αγρωστ gramen6560 ign2800
-αγυι et8900
-αγχεμα pugn8900
-αγχιαλ anchia9784
-αγχινο et9400
-αγχιστ affini3014
-αγχον suspen9303
-αγω certam9603
-αγωγ act3101 aquaed0086 instit2302
-αγωμ eam5500 hinc2500
-αγων agon0441 certam4035
-αγωνι ac4700 agon2312 impera2000
-αγωνιζ certan1233
-αγωνισ et2400 pugil0634
-αγωνοθ agonot9088
-αδbδ line8400
-αδα adam3000 non6000
-αδαμ ada0538 adam7169 adaman0133 adz0256
-αδαμαν adaman9063
-αδαν adan9377
-αδαουλ adauls4900 ess4000
-αδδ add7101
-αδε ac2100 can4600
-αδει licent1320
-αδεκτ non4200 recipi2402
-αδελ fr3136 in2000 mag2000
-αδελφ frat1863 fratr6278 sfratr0078 sor1147
-αδελφα adelph8330
-αδελφι adelph0126 fratru0557 nep1526
-αδελφο frater2925 fratr2802
-αδερ ader6402 reg2800
-αδεσπο sin8700
-αδετ cant9001
-αδεωσ impun1722 lib2100
-αδη infern5609
-αδηλ incert3432
-αδηλωσ incert8803
-αδημον et9100
-αδην inf2000 infern5114
-αδησ infern7708
-αδι aetern5200 et3500
-αδιαβη adiabe8549
-αδιαβλ et3000 pass2700 repreh2801
-αδιαδο et8300
-αδιαθε intest3823
-αδιαιρ indiui5219
-αδιαλε indesi2232 interm2911 sin2500
-αδιανο uer8600
-αδιασε et8100
-αδιασπ et5100 indiui3201
-αδιαστ aut2100 indist3357 sin2200
-αδιαφο indiff2667
-αδιδακ doctr8800
-αδικ iniust2832
-αδικη eius9300
-αδικηθ iniur6702 qui2300
-αδικησ iniur6602
-αδικι iniusl0395 iniust3322
-αδικου iniur3007
-αδικωσ iniust4412
-αδιοδε imperu3715 o3900
-αδιορθ incorr9402
-αδιορι indefi5014
-αδιστα indubi9200
-αδνουμ adnumi7041
-αδο inf3314 infern3323
-αδοκητ de2600 nec3700
-αδοκιμ est2400 reprob7122
-αδολ dol3200 et4400
-αδολεσ sum2100
-αδομεν can3200 cant2702 qua3300
-αδοντ et9200
-αδοξ et9400
-αδοξι et3800 ignom4008
-αδου can5400 et3500
-αδουρν adurn5882
-αδρ cum3900 et2700 quid2100
-αδριαν adrian7963 adriau0181 hadria0574
-αδρυν et8000
-αδυναμ et2700 non3000
-αδυνατ imposs2266 impote0224
-αδυτ adyt5164 in4300
-αδωνι adon4646 adoni4281
-αδωνιβ adonib8156
-αεγ dic6400
-αει emp0024 semp6357
-αειδ loc5200 non3800
-αειθαλ semp9600
-αεικιν semp3700
-αειμακ beatis3602 semp3200
-αειπαρ semp2601 uirg4802
-αειρ terr8900
-αειφαν appare3601 semp4300
-αεννα ali2200 perenn7220
-αεξ cap4900
-αεοντ leon8301
-αερ aer5549
-αερι aer4101 aeri1855 et2200
-αερμ aerm2563
-αετ aquil8737
-αετι aet4609
-αζαπιδ azapid8088
-αζαρι azar4462 azari4989
-αζατ ac4100 azat5142
-αζατιν azat8832
-αζυ azym7717
-αζυγ creat4300 expers4700
-αζυμ azym8053
-αζωτ azot7567
-αη non9300
-αηδ est8900
-αηδεστ et8200
-αηθ sunt8800
-αηρ aer6913
-αητ aut8200
-αηττητ et9300
-αθανασ athan0186 athana5366
-αθανατ immort6448
-αθε athe1458 imp2101 irreli0526
-αθεατ ac2100 non2900
-αθει et2700 impiet3903
-αθεμιτ illici1720 incest0529 nefar2116 nefari1422
-αθεραπ a8700
-αθεσμ illici2824
-αθετ qui2800 spern1164
-αθετησ qua2400 reprob2203 uer3400
-αθετου et2400
-αθεωρη inuisi6303
-αθην athen5669 athena0253 mineru0733
-αθηναζ athen8602
-αθηναι atheni4664
-αθηνοδ atheno9587
-αθιγγα athing9393
-αθλ certam3509 praem2011
-αθλησ certam9201
-αθλητ athl1782 athlet7861
-αθλητι athlet7411
-αθλι mis6204
-αθλιοτ et8400
-αθλιωσ atqu2400 mis7200
-αθλοφο martyr4101 triump2904
-αθρ athr1983 consid2700 uid4200
-αθροιζ et3200
-αθροωσ repent2304
-αθυμι anim4400
-αθυρ athyr9292
-αθω ath1924 innoce4617
-αθων ath8606
-αι balbut0063 fatu0026 gemell0046 iufus0082 optabi0042 punic0025 sunt2507 uegeta0022
-αιαντ aiac9045
-αιασ aiax8947
-αιατ quar6100
-αιατα consti8400
-αιγ capr6026 et2400
-αιγαι mar8101
-αιγιαλ litt4902
-αιγλ et9200
-αιγλωμ reg8500
-αιγοκε capric9572
-αιγυπτ aegyp0078 aegypt2478 agyp0271 agypl0271 agypli0281 agypt1477 agypti0481 ascpib0083 egyp0091 egypli0086 egypt0476 egypti0293 gypt0372 gypti0185 kgypt0090 mgyp0091 mgypt0282 xgypli0077 xgypt0390 xgypti0174 zgypli0187 zgypt0297 zgypti0193
-αιδ reuere2316
-αιδεσι reuere2304 uenera4303
-αιδι aetern2507 et2300 sempit2221
-αιδιοτ aetern6002 uerb2200
-αιδιωσ ab3100 aetern3402
-αιδοι cap2800 de2200 lib4100
-αιδωσ uob9000
-αιε semp3101
-αιθ est5300 et3200
-αιθερ aeth2536 ther1869
-αιθερι et4300 id2000 in2500
-αιθηρ aeth4115 aqu2100 est2000
-αιθιοπ aethio0071 athiop0096 ethiop1082 zthiop0968
-αιθιοψ aethio3724
-αιθρι seren9429
-αικ et8700
-αικι uerb8900
-αικυτι equit8201
-αιλιαν coss6401
-αιλουρ ac2800 alur3352
-αιμ sangu6937
-αιματ angu0329 cru0438 sangu7142 sanqu0148
-αιματε sangu8600
-αιματω de7900
-αιμιλι amilia3885
-αιμορρ muli2300 proflu2512 sangu4800
-αιμυλι et8200
-αιν lacten0030 laud5005
-αινει regn2400 silu3100
-αινειτ laudat5509
-αινεσ laud5204
-αινεσα laud7000
-αινεσω laud5100 qui3700
-αινετ et3000 laudab4203 laudan2100
-αινιγ aenigm3951
-αινιγμ et7700
-αιξ capell1452 capr6926
-αιο et2400 ide3200 in2600
-αιπ dix6300 ill2900
-αιρεθ ess9000
-αιρεσ beres0494 haeres3951
-αιρεσι et4800 haeres2200 haeret2602
-αιρετ electi3034
-αιρετι bereti0774 diuell0020 haeret5874 hereli0296 hereti0397 hretic0192 retic0192
-αιρησ in9300
-αιρουμ in3700 ut2200
-αισ quib5204
-αισθ sent5611
-αισθαν sent5803
-αισθησ sent7311
-αισθητ sensib2770 sensil0669
-αισοησ sent9000
-αισχισ et4100 turpis5548
-αισχρ turp6840
-αισχρο turp4917
-αισχρω turpit9613
-αισχυν dedec0930 erubes1146 pud1934
-αιτ pet2017 petend0234
-αιτειτ pet9401
-αιτη petit8607
-αιτηθ pet8901
-αιτησα in5600 reg2800
-αιτηση meo3200 peti4904
-αιτι caus6142 eau0090
-αιτια crim4203
-αιτιασ et3600
-αιτιατ causat1948 princi2001
-αιτιν qua8200
-αιτιολ caus5900
-αιτιωμ cum2400 qui6700
-αιτιωτ et4900 quis2300
-αιτουμ et2000 pet4002
-αιτουν pet4002 petent4410
-αιτωλ et7100
-αιφνιδ repent2509 subit3110
-αιχμαλ capliu0063 capti0381 captiu5662
-αιω et4900
-αιων 2cul0093 cul1050 ecul0250 rcul0089 saecul2849 scul0249 secul1055 srcul0092 stcul0082 sxcul0149 szcul0062 szxcul0094 xcul0057
-αιωνι aetern4736 etern0153 lern0350 sempit0821 tern1237 ztern0192
-αιωνιζ a4200 ab3700
-αιωνιω ab3600 aetern5502
-ακ de4000 ex5400
-ακα et8300
-ακαδημ academ9178
-ακαθαρ immund5084 impur2442 impuri1270
-ακαθεκ ad2200 et2500 impet4001
-ακαινο innoua6006
-ακαιρ et9600
-ακαιρω import5807 ne3200
-ακακ est4400 simpli3801
-ακακι acac5974
-ακανθ spin6857
-ακανον non6800
-ακαρν acarna8607
-ακαρνα acarna9765
-ακαρπ infruc3250 steril3010
-ακαρπι ac9000
-ακαστ et2800 in3200
-ακαται confun2902 non6200
-ακατακ condem5100
-ακαταλ incomp4325 indiss0553
-ακαταν omn8400
-ακαταπ et7500
-ακατασ et8400
-ακαταφ incomb8849
-ακατι ad3000 et2900
-ακειν in9300
-ακεραι simpli4102
-ακεφαλ acepha9381
-ακηδι aced6087
-ακηκο ac2100 se4000
-ακηκοα et5600 quod3400
-ακηκοω cum5100 impera4300
-ακηρατ et4500 incorr2203
-ακι contub4324
-ακιβδη et8600
-ακινακ acinac9191
-ακινδυ acindy2531
-ακινητ immobi5567
-ακκαρ accar7585
-ακλονη et9000
-ακμαζ ac2400 et6500
-ακο audit2412 auditu0183 aur3913
-ακοιμη insomn9111
-ακοινω commun2602 excomm3626 exsors0338
-ακολασ impudi0932 intemp2624
-ακολου acolut0069
-ακον ann3100 christ5800
-ακοντ inuit4718
-ακοντι iacula2422
-ακορεσ insati6669
-ακοσμι et8500
-ακου aud4435 audien1532
-ακουβι accubi6307 stern2816
-ακουετ audi8104
-ακουσ aud2621 audi1521
-ακουσα audi2003 audit4306
-ακουσθ audi2500 audit2001 et2100
-ακουσι inuolu2728
-ακουστ audit5702 intell2100
-ακουσω audi5904
-ακουτι aud3200 fac2900 tuam2900
-ακρ locust0222 summ2812
-ακραγ et6400
-ακραιφ et2700 sinc2707
-ακρασι incont2721 intemp5611
-ακρατ mer3806
-ακρατω in5900
-ακριβε accura2120
-ακριβο et7200
-ακριδ locust8255
-ακρισι acris8659
-ακριτω et8700
-ακρο aud2800 audit2902
-ακροασ audit3903
-ακροατ audit8509
-ακροβο et8300
-ακροβυ praepu5667 prepul0687 preput0889
-ακρογω angula4770
-ακροδρ pom9100
-ακρολο mont3000 uertic2600
-ακρονυ die4900 uesp2802
-ακροπο acropo0938 arc6310
-ακροστ acrost5742 cui3000
-ακροτα et2400 summ4902
-ακροτη in7800
-ακροωμ audien4306
-ακρωρε in2600 mont6300
-ακρωσ est4900 et4100
-ακρωτη mutila2526 promon2950
-ακτ rad3207
-ακτημο pauper6110
-ακτι actiac0885 radi6707
-ακτιν rad3033 radi4127
-ακτιστ increa5763
-ακυλ aquil6817
-ακυλιν aquil4600
-ακυρ irrit5915
-ακων inuit6212
-αλ al4407
-αλα ex5100
-αλαβασ alabas9190
-αλαζ arroga9300
-αλαζον arroga4829 superb2507
-αλακασ alacas7283
-αλαλαγ iubil1523 iubila1636
-αλαλαξ iubil2821 iubila3832
-αλαλητ et5500 ineffa3201
-αλαμαν alaman1294 aleman4860
-αλαμου alamun8869
-αλαν alan6050
-αλαριχ alaric9217
-αλασ sal8607
-αλαστο a5000 se3500
-αλατ sal9603
-αλατομ a3900 lapici4554
-αλβ alb4700
-αλβαν alban9052
-αλβανι alban7504
-αλβιν alb7504
-αλγ dol6504 hirm0132
-αλγειν in9200
-αλγηδο dol8403
-αλει piscat7106 pro2100
-αλειψα muli4700 ungent4413
-αλεκτο cant2500 gall4303 negab1653
-αλεκτρ gall9201
-αλεκτω cec2401 gall6402
-αλεξ alex3401 alexan4500
-αλεξαν alexan7885 alezan0248
-αλεξι alex5543
-αλευρ far8533
-αλη quid5700
-αληθ uer7005 uerax0260
-αληθει uerit8271
-αληθεσ uer2800 ueriss3324
-αληθευ dic2900 uer5400
-αληθιν uer8603
-αληθογ uer8400
-αληθωσ uer6404
-αληκτ sol8300
-αληπτ est9200
-αλι piscat7358
-αλικαρ halica8389
-αλισ et6900
-αλισθη sali5785
-αλισκ cap3000
-αλιτηρ mis3200 sceles5411
-αλιφ et5600
-αλκ cum7700
-αλκιβι alcibi8586
-αλκιμ alc6975
-αλκορα alcora8063
-αλκυον alcy3869 cap4000
-αλλ 86d0093 8d0052 adim0027 affabi0084 ali1944 aliud0338 arguen0032 attame0037 bed0039 bochar0021 bodlei0036 cuncta0023 czt0029 ed0256 enimu0033 eter0029 git0022 imputa0091 mellif0086 mordic0086 norman0025 quinet0043 quinim0034 s8ed0063 sapi0021 sed5081 segn0022 seil0071 ued0065 uerume0051 uerumt0022 ur0025
-αλλʹ est2100 sed5500
-αλλαγ mut4300
-αλλαγι allag3833 pac3500
-αλλαρι alaric5555
-αλλασσ et9000
-αλλαχ ali3100 alib3222
-αλλαχο ali6400 et2800
-αλλεπα ali9400
-αλληγο alleg3218 allego6585
-αλληλ int2010 inuic2178 mutu1056 se2002
-αλληλο allelu5862
-αλλογε alieni6406 extran3106
-αλλοδα peregr3103 reg3200
-αλλοθ ali3700 aliund4419
-αλλοιο et7100
-αλλοιω allera0281 altera1745
-αλλοκο sib8300
-αλλοσ in6200
-αλλοτ ali5901
-αλλοτρ alien6460
-αλλοφυ alieni4357 alloph0282 philis0452
-αλλωσ alioqu0522 alit2853
-αλμ et7200
-αλμδ num8200
-αλμυρ sals6762
-αλμυρο salsed8877
-αλο alo8390
-αλογ brut1449 irrati1765 rat2302
-αλογι rat4400
-αλογισ rat6000 uer2300
-αλογωσ rat9000
-αλοντ cum3100 eum3600 qui2600
-αλοσ in8400
-αλουργ purpur9214
-αλουσ ann4600 roman4300
-αλπ alp9544
-αλσ luc9400
-αλυ et4900 ill4100
-αλυπι alyp8390
-αλυσ caten9826
-αλυσιτ se2800 ut4500
-αλφ a5000 alph2043
-αλφαι et9300
-αλφονσ alphon9455
-αλων are2210 cap2300
-αλωνι alon8585
-αλωπεκ uulp9467
-αλωπηξ uulp6410
-αλωρ sar8200
-αμα simul3129 simult0032
-αμαζον amaz8071
-αμαθ et2400 imperi2103 indoct2539
-αμαθεσ diis4800
-αμαθι in2700 inscit3929
-αμαθωσ in8400
-αμαληκ amalec7281
-αμαν aman5236
-αμαντι amant9003
-αμαξ carr0650 curr6010
-αμαρτα delinq0838 pecc3225 peccan1564
-αμαρτη peccat5010
-αμαρτι pecc1035 peccat7856 pecest0091
-αμαρτυ test9501
-αμαρτω peccat8014
-αμασει amas3925 amase1771 amasen2981
-αμασι amas5612 amasi2580
-αμαστρ amastr9797
-αμαυρ obscur8500
-αμαυρω o4600 obscur4601
-αμαχ et5100 in2800
-αμβλυν et6400
-αμβλυτ hebetu2925
-αμβλυω et8100
-αμβλωθ abort0068 homici4000 qua5300
-αμβροσ ambros8677
-αμβων amb5206
-αμεθεκ impart1723 incomm2007 partic2301
-αμεθυσ amethy8585
-αμειβ et3100
-αμειλι non8200
-αμεινο et2800 meli6302
-αμειψα pro8900
-αμελ et2900 neglig2211
-αμελει incur2162 neglig6512
-αμελησ et3000 qua2900
-αμελου neglig7004 qui2500
-αμεμπτ et4400 irrepr4219
-αμενωφ amenop8529
-αμερ amer4532 part2700
-αμεραμ ameram7093 apud2000
-αμεριμ cur2800 sollic2603
-αμερισ indiui4908 partib0037
-αμερμο amermu9567
-αμερου amerum9261
-αμεσ immedi6213
-αμεσι amesi6982
-αμεσωσ immedi7333
-αμεταβ immuta2707
-αμεταδ et7900
-αμεταθ non9400
-αμετοχ non6600 sed2700
-αμετρ et3100 imment4107
-αμετρη imment8006
-αμετρι immode5020
-αμηγεπ in3900 qua5000
-αμην amen6048
-αμηρ amer8032 amir1085
-αμηρευ amer8600
-αμητ mess9508
-αμητορ sin8800
-αμητωρ matr4201 sin3900
-αμιαντ immacu3502 incont2310
-αμιγ ill8900
-αμιδ amid6285
-αμικτ et7300
-αμιλκ amilca7448
-αμιλλ et9300
-αμιλλω et8100
-αμιμητ aliud2900 et4200
-αμιναδ aminad8176
-αμμ amman0541 aren4626
-αμμανι ammani7864
-αμμενε 23600 ann4800
-αμμο ammun8380
-αμμω ammo8951
-αμμων amm9331
-αμμωνα ammona8685
-αμμωνι amm9131
-αμν agn7735
-αμνημο et9000
-αμνηστ ill9100
-αμο amoun5288 amun3983
-αμοιβ retrib2811
-αμοιβα ali4300 et3200
-αμοιρ et2000 expers3607 non2300
-αμολυν immacu2502 impoll4223 o2100
-αμορι amor8201
-αμορρα amorrh7659
-αμορφω et8800
-αμουρ amur6027
-αμουρα amurat4036
-αμπελ palmit0236 uine2530 uit4701
-αμπελο cult8500
-αμπελω uine7043
-αμπισχ p8200
-αμπλακ o3600 sed5500
-αμπωτι de3300
-αμραμ abrah3701 amr5653
-αμυγδα amygda0785
-αμυδρ et7200
-αμυδρο in6900
-αμυδρω et7200
-αμυητ est9200
-αμυθητ atqu4400 et3900
-αμυν propul0522 ulcisc1023
-αμυντ amynt5446
-αμυντη ut4700
-αμφ amb1427 ambab0071 ambob0230
-αμφι amph0425 uest2702
-αμφιασ et4800 uel2500
-αμφιβα ambig0027 de3200 dubit4121
-αμφιβλ hoc2700 ret6301
-αμφιβο ambigu1734
-αμφιδυ oppian6700
-αμφιεν uest9302
-αμφικυ circ6700 gibbos0041
-αμφιλο amphil8382
-αμφιπο amphip9392
-αμφιρρ et7200
-αμφισβ contro3508 de4400
-αμφιστ et8500
-αμφορ amph8636
-αμφοτε utr4724
-αμωμ immacu5713
-αμωμητ et3100 immacu5703
-αμωμωσ et6900
-αμωρι amor8801
-αμωσ amos7053
-αν dixeri0030 donec0121 fructu0036 possim0020 putand0088 quocun0021 senera0023 tandi0045 ubicun0022 uelim0021
-ανα marsup0028
-αναβ ascend4806
-αναβαθ anabat2083 grad6503
-αναβαι ascend7012
-αναβαπ rebapt4689
-αναβασ ascens2714
-αναβατ equ2600 sess4814
-αναβεβ ascend6203
-αναβηθ ascend9500
-αναβησ ascend6402
-αναβιβ in7200
-αναβιω uit2200
-αναβλε uis4001
-αναβλυ atqu3100
-αναβολ ath5100
-αναγ ad3300
-αναγαγ in7100
-αναγγε annunt6514
-αναγεγ in2800 qua3000 qui2100
-αναγεν regen1976 regene4330
-αναγιν leg4803
-αναγκ necess6538
-αναγκα cog1126 necess5129
-αναγν leg8500
-αναγνω lect3421 leg3306 legit0149
-αναγο necess8800
-αναγορ impera4101
-αναγωγ anagog4283 iuxt3500
-αναδεδ et3800 in4600
-αναδει et2400 ostens0720
-αναδεξ suscep2702 suscip2100
-αναδεχ suscip4203
-αναδησ in8500
-αναδιδ de3100
-αναδιπ aut8300
-αναδοχ pro3000 spons6463
-αναδρα et6200 red2601
-αναζαρ anazar9393
-αναζητ ac2600
-αναζωπ ac9100
-αναθ a7000
-αναθε anath0146 anathe5843
-αναθει consec4200 se3100
-αναθεμ anathe5931 deuoue0187
-αναθη donar4031 donari2346 et2100
-αναθρω et8500
-αναθυμ exhala5955
-αναιδ et2100 impude6512
-αναιδε et2100 impude6513
-αναιδω impude9211
-αναιμα incrue7966
-αναιρο et2300 interf2000
-αναισθ insens1557 sent3502 stupid0730
-αναισχ impude7116
-αναιτι caus2800
-ανακαθ ac5100 et3700
-ανακαι renou2337 renoua3333
-ανακαλ euoc0323
-ανακαμ est7600
-ανακει in4600 qui2500
-ανακεκ et9300
-ανακηρ praedi5202
-ανακλ et2300 refrac5216
-ανακλα refrac6037
-ανακλι et4500 in3700
-ανακομ in5200 ut3700
-ανακρα et7600
-ανακρι et2000
-ανακτ impera2600
-ανακτο palat2906
-ανακυκ prim3900 seips2500
-ανακυψ et9200
-ανακωχ et5300 in3100
-αναληφ assump4503 in2200
-αναληψ ascens2627 assump2504
-αναλισ et6400 non2700
-αναλλο et2100 immuta4413
-αναλογ analog0576 propor1849
-αναλυ in2000 resolu3100
-αναλυσ in3800 per4500
-αναλω et6000
-αναλωσ et4300 in3800
-αναμαρ peccat5302
-αναμεν exspec8105
-αναμεσ in2600 med3100
-αναμετ ut2500
-αναμιμ mem5002
-αναμν commem2204 in2300 mem2000
-αναμνη record4707
-αναμφι dub2308 et3000 sin2200
-αναν anan5029 fil3700
-ανανδρ anim3300 et5900
-ανανε est9200
-ανανευ et8900
-ανανεω u9000
-ανανι anan4554 anani3796
-αναντι dic2400 non6500
-αναξ caesar2103
-αναξαγ anaxag9292
-αναξαι me8900
-αναξι indign8526
-αναξιμ anaxim9090
-αναξιω indign9704
-αναπα requie8601
-αναπαλ contr3700
-αναπαυ recrea0320 requi2557 requie1432 resoci0149
-αναπει reg8800
-αναπεμ et5100
-αναπεπ ac2300 et2500 in3000
-αναπεσ et8900
-αναπετ et9100
-αναπηδ et7200
-αναπηρ et8400
-αναπλ anapl1153 et2600 in2300 qui2300
-αναπλα et2000 reform2533
-αναπν respir5318
-αναπνε et3600 respir5814
-αναπνο extrem2302 respir3419
-αναποδ ad7300
-αναπολ inexcu5861 sint2700
-αναπτ accend4618 et2400
-αναπτυ explic4204
-αναπυσ in8600
-αναργυ anargy4690 et2700
-αναριθ innum2809 innume3416
-αναρμο et5200 inconc2103
-αναρρ impera5800 ips3300
-αναρρη et3300 impera2100
-αναρρι in7700
-αναρρυ redemp4804
-αναρυσ c8300
-αναρχ princi3403
-αναρχω absqu2201 princi2900
-ανασκε et3000
-ανασκο cruc9000
-ανασσ dant2100 en2600 uers3100
-αναστ resurg0622 resurr4329 surgen0662
-αναστα anasla0092 anasta2077 resurr6235
-αναστε et5500
-αναστη et2600 resurg2422
-αναστρ conuer3004
-ανασχ ut9300
-ανασωσ et9000
-ανατασ et8600
-ανατεθ consec2000 dedica3315 deo2200
-ανατελ orir0733 oritur3438
-ανατετ exort2205
-ανατιθ et5600
-ανατολ anatol0486 asiati0127 orient4531 ortiu0090 ortu0083
-ανατρε et2900 euert2319 recurr0822 rescin0323
-ανατρο ad3000 et2300
-αναφαι app2103
-αναφαν et4800
-αναφερ ad3200
-αναφλε leg8600
-αναφοι in8400
-αναφορ relat3115 relati1129
-αναχθ ad3300
-αναχωρ anach0172 anacho0597 seced0551 secess0625
-αναψυξ et8400
-αναψυχ et9300
-ανγελ angel8200
-ανδο uir7800
-ανδρ marit0638 uir6648
-ανδραγ andrag0677
-ανδραπ mancip4734
-ανδρε andr0533 andre8767
-ανδρει fortit2610
-ανδρι fortit2407 statu2607
-ανδρια statua5259
-ανδρικ et4100 fortit2301 uir2600
-ανδροκ andron8100
-ανδρομ androm9681
-ανδρον andron6249
-ανδροφ homici8807
-ανδρω uir4900 uiril4204
-ανε sin3809
-ανεβ ascend7111
-ανεβαι ad9200
-ανεβαλ ut9400
-ανεβλε et3500 uis5600
-ανεβο clamau3304 et5200
-ανεγει et4500 excit2703
-ανεγερ uel2400 ut5400
-ανεγιν leg9400
-ανεγκλ crim3602 est4100
-ανεγν et2500 leg5700
-ανεγνω lect2600 leg2300 legist1393
-ανεγρα descri9201
-ανεδει atqu2200 ostend2600
-ανεδεξ ad5200 in3400
-ανεδησ cor8300
-ανεζωω o4600 uit4100
-ανεθ ac5800 tum3600
-ανεθαρ anim7400
-ανεθεμ anathe5705 deuou0039
-ανεθηκ et8800
-ανει ascend3902
-ανειδε form3201 sin3500
-ανειλη assump3604
-ανειμε et9500
-ανειπ ad2400 et4800
-ανειτ ips7700
-ανεκαθ in6600
-ανεκαλ ill4000 reuoca5305
-ανεκαμ est8600
-ανεκδι et9000
-ανεκηρ est5600 p3200
-ανεκλα et2400 gaud2300 ineffa4503
-ανεκλι eum7000
-ανεκλο rat8100
-ανεκομ et3400 in4800
-ανεκοπ et8000
-ανεκρα et8100
-ανεκτ non4900
-ανεκτο quam3500 tolera4403
-ανεκφο et6600
-ανεκφρ non8200
-ανελ interf2308
-ανελαβ assump5304 et2600
-ανελεη immise7031
-ανελευ et8900
-ανεληφ assump3803 est2100 et2400
-ανελθ ascend4205
-ανελλι ac9300
-ανεμ anem0180 uent7129
-ανεμπο impedi7000
-ανεμωδ uent9001
-ανενδο ac4500 et2700
-ανενερ et3000 ineffi2993
-ανενεχ ann3600 surs3702
-ανεννο et9200
-ανεξαλ in3800 mem3100
-ανεξερ et9200
-ανεξετ examin4406 sin5100
-ανεξικ et2300 patien6305
-ανεξιχ et8800
-ανεπαι insens7116
-ανεπαλ se8900
-ανεπαυ requie6100
-ανεπαφ non8100
-ανεπαχ min8600
-ανεπει ut9600
-ανεπιβ ac8100
-ανεπιγ car2100 inscri3002
-ανεπιλ inculp2124 irrepr2013
-ανεπισ non2800 qui6200
-ανεπιτ non6600
-ανεπλα et8800
-ανεπλη et8700
-ανεπτυ explic9101
-ανερ uir5500
-ανερμη ineffa3002 inexpl3519
-ανερρι et4200 eti2800
-ανερρω et9200
-ανερχ ascend6903
-ανεσ et2500
-ανεστ resurr2005 surrex2534
-ανεστα in8900
-ανεστι ac7800
-ανεστρ cum3300
-ανετ et3800 in4400
-ανετει est4500 exort2906
-ανετρε et4100 ill4700
-ανετωσ gall8600
-ανευθ peperi5900
-ανευθυ insont0936
-ανευλο qui5600
-ανευφη impera9200
-ανεφαν 12400 et4500
-ανεφερ et9100
-ανεχ et2600
-ανεψι amit0636 consob1936
-ανεωγμ apert7602
-ανεωχθ et8700
-ανηʹ sar8300
-ανηβ impub7841
-ανηγ ad2600 in5400
-ανηγαγ et3200 in2400
-ανηγγε annunt3704 nuntia2306
-ανηγορ impera4000
-ανηκ ad4500
-ανηλ crudel9203
-ανηλθ ascend5704 in3100
-ανηνυτ ill8800
-ανηπτ ign8100
-ανηρ uir5114
-ανηρεθ est4400
-ανηρημ sublat3702 ut4300
-ανησ et6700
-ανηχθ et9200
-ανηχθη aut8400
-ανθ efflor0127 flor2742 flos0865
-ανθελκ ad8700
-ανθεμι anthem9483
-ανθεξ et9300
-ανθεστ resist7302
-ανθιμ anth2992 anthim6693
-ανθιστ resist3312
-ανθοωπ hom9500
-ανθρακ carb6371 carbun0738 prun1158
-ανθραξ carbun8827
-ανθρωκ hom9300
-ανθρωπ anthro0083 bom0041 hom7887 human1576 humani0236 humant0092 humanz0073 lom0093
-ανθυπα procon8360
-ανθυπε respon8700
-ανι ascend2105
-ανιαδ coniug3800 cupid4500
-ανιαρ et9200
-ανιατ incura4655 insana5100
-ανιερ profan3510
-ανικητ anicet9494
-ανιπτ illot6753
-ανισ inaequ2821
-ανισοτ inaequ8612
-ανιστ et4400
-ανιστα resurg5514
-ανισχ ex9200
-ανισχυ ac3200 et5900
-ανιωντ dol8600
-ανν ann7004 hann0336
-αννιβ anniba6262
-αννων ann6500
-ανοδ ad2700 ascent2924 in3600
-ανοδι et7000
-ανοησι dement8303
-ανοητ insipi2218 stult2220
-ανοητω fid8900
-ανοθευ et7000
-ανοι dement3217 et2100
-ανοιγ aper5521 et3300
-ανοιγη aperi6313 et2500
-ανοικο et6700 in2400
-ανοιξ aper2816 apert2003
-ανοιχθ apert9101
-ανομ iniqu5514
-ανομη iniqui8500
-ανομι iniqui6238
-ανομμα ocul4300 sin4900
-ανομοι dissim5918
-ανομολ et9000
-ανομωσ leg6000
-ανονητ et9300
-ανορ uers2300 uir5001
-ανορθω qui8900
-ανορωπ hom8700
-ανοσι et8700
-ανοσιο et8700
-ανοσιω in8700
-ανουβ anub8769
-ανουλλ coss8400
-ανουσι substa2901
-ανοχ bell8400
-αντ 3840040 optati0035 pro3817
-ανταγα ips8300
-ανταγω aduers7000
-ανταλλ et2400 permut3314
-αντανα a8200
-αντανε auf9102
-ανταπε cum3100 pro2000 retrib4406
-ανταπο retrib6737
-ανταρ antar8645
-ανταρκ antarc5663 antare0883
-ανταρσ in3500 rebell5404
-ανταρτ rebell5905
-αντειπ contra3300
-αντειχ in8900
-αντελα adiuu4804 me3700
-αντελλ orient3100 oritur2701
-αντεπε et4500 ips4300
-αντερ corrup3500 et3500
-αντεστ aliquo4200 conuer4900
-αντευκ temper8600
-αντεφ et3200 p4800
-αντιβλ et8400
-αντιγο antig6085
-αντιγρ exempl3804 rescri1623
-αντιδι aduers3001
-αντιδο antido1393 retrib4511
-αντιδω antid6088
-αντιθ obiect3104 opposi4304
-αντικ opp4611
-αντικε aduers3403 oppos0253
-αντιλα et3000
-αντιλε contra5907
-αντιλη auxil2305
-αντιλο contra4403
-αντιλυ pret9301
-αντιμα ad4300 host2800
-αντιμε et6400
-αντιμι antimi3486 retrib2603
-αντινο antino8328
-αντιογ antioc8500
-αντιον antioc8901
-αντιοπ antiop8383
-αντιοχ antioc7875
-αντιπ antip6472
-αντιπα antipa1184
-αντιπε antipe0672
-αντιπι resist5101
-αντιπο antipo1448 et2400
-αντιπρ et6400 in2700
-αντιρρ antirr1737 contr2100
-αντιση pro6700
-αντιστ conuer2003 recipr0353
-αντισχ cum2400 et6700
-αντιτα resist2206
-αντιτε aduers4100 et5100
-αντιτο p8700
-αντιτυ antity1586 et2700 figur2101 ut2400
-αντιφ contra8600
-αντιφα contra7002
-αντιφω antiph6270
-αντιχρ antich7868
-αντοικ antoec4858
-αντολ ort8200
-αντολι ac8700
-αντρ antr7960
-αντωνι ant6207 anton1861 antoni0367
-ανυ et6100 in2200
-ανυδρ aqu2700 inaquo4473
-ανυμν celebr3301 laud2201
-ανυμνο laud3201
-ανυμφε innupt7027
-ανυπαρ interi4300 non3300
-ανυπερ qui8900
-ανυποδ discal4668 et3400
-ανυποι in2700 intole6209
-ανυποκ non6900
-ανυπομ et8200
-ανυπον de8100
-ανυποπ non2100 suspic6403
-ανυποσ non2500 ubsist0221
-ανυποτ inobed5405 non3800
-ανυρωπ ad8400
-ανυσ cum4000 et2800
-ανυσιμ effica4103 qua2000
-ανυψ in9100
-ανυψωθ eis8200
-ανυψωσ et5500
-ανω supern1531 surs1242
-ανωγε strat7708
-ανωθ coelit0136 desup0657 supern1022
-ανωλεθ immort6002 ut2900
-ανωμαλ anomal0786 et4600 inaequ3212
-ανωνer applic8800
-ανωνυμ nom5400
-ανωρθω et6800
-ανωτατ suprem3013
-ανωτερ supr2307
-ανωφελ inutil6809
-αξε de4800
-αξι condig0151 dign4558 dignit1322
-αξιεπα dign4500 laud4900
-αξιν est3800 et3100
-αξιο eos3200 omn2300
-αξιοθα et7200
-αξιοθε dign9100
-αξιολο qui2300 ut3600
-αξιομα et3100 in3000 se3300
-αξιοπι dign2902 fid4601
-αξιοπρ dign9000
-αξιοτη dignit6200
-αξιουμ dign9500
-αξιουν hab2000 ut2300
-αξιουσ dign4900 habe4500
-αξιοχρ dign2500 et3600
-αξιω dignit4824
-αξιωθ dign3502 et2000
-αξιωθε dign9600
-αξιωθη dign5701 habeb3307
-αξιωμα consti3100 dignit6500
-αξιωσ dign3306
-αξον quod6000
-αξων axis5700 circ3400
-αο atqu2500 ut2700
-αογ uerb8100
-αοιδ e7300
-αοιδιμ inclyt3225
-αοικ ac8600
-αοικητ inhabi8204
-αον et9000
-αοπλ inerm9537
-αορατ inaspe0659 inuisi5849
-αορατω inuisi9706
-αοριστ indefi2029 infini3806
-αοτ ips5600
-αουκ luc9200
-αουκι et8400
-απ a2102 ab3804 elonga0044
-απα omn6601
-απαγ apag0693
-απαγαγ et3500 in4200
-απαγορ prohib3005
-απαγωγ ad3900 deduct2906
-απαδ et5300 quod3900
-απαθ impass1946 impati0524
-απαθει affect2001 apath0886 impass1825 uacuit1063
-απαθωσ et4400 sin2800
-απαιδε ill8600
-απαιδι de8700
-απαιρ et9600
-απαιτ exig2325
-απαιτη et2800 rat5100
-απαιτο et3000 qui5400
-απαλ cap2500 in6100
-απαλει del3405
-απαλωτ d4300
-απαμει apame4185 apamez3176
-απαν omn2801
-απανθρ crudel2708 et5500
-απαντ omn6306
-απαντα ubiqu2513
-απαντη in4700 quod2800
-απαντω et8800
-απαξ semel7048
-απαξαπ dic2000 omn2300 ut2300
-απαραβ in4900 quod4100
-απαραδ non9500
-απαραι et3000 inexcu0734 inexor1844
-απαραλ et3400
-απαραπ c8700
-απαρεμ impedi5502 sin4000
-απαρεσ displi6537
-απαριθ enum2912 enumer3631
-απαρκτ aparct2446 septen3001 thrasc0026
-απαρν gall4301 me3600
-απαρνη abneg5227 semeti2900
-απαρρη nequ8700
-απαρτι absolu3904
-απαρχ primit5360
-απασ omn4002
-απασχο et8800
-απατ decept1322 fallac0722 fraud1724
-απατεω ess2700 impost6307
-απατηθ decept6310
-απατορ patr6200 sin3100
-απατωμ seduc9210
-απατωρ patr2900 sin4900
-απαυγα splend6204
-απαυστ incess2609 sin2200
-απαχθη captiu8100
-απε est9300
-απεβαι in8500
-απεβαλ et7900
-απεβι de3700 p2000 sed3300
-απεβλε ac6900
-απεγνω et9600
-απεδει demons2503 et2800
-απεδημ est4800 peregr4602
-απεδιδ impera9300
-απεδοκ est2000 reprob4811
-απεδρ in3100
-απεδυσ exu6605
-απεθ et3700 in4800
-απεθαν est2700 mortu3809 mortun0250
-απεθαρ in8400
-απεθνη et9100
-απει ad2500
-απειθ incred2205 inobed2209 non2300
-απειθε inobed3110
-απειθη incred2500 qui5600
-απειθο non5800 qui2600
-απεικα assimi4918 compar3303
-απεικο imag5800 sol2800
-απειλ min4906
-απειλη et6700 ne2200
-απειπ in2900 se6400
-απειπα aut2500 et6400
-απειρ infini3335
-απειρα infini4805
-απειρε et8100
-απειρη in3000 prohib2301
-απειρι imperi3204
-απειρξ man6900
-απειρο innupt1856
-απειρω infini6805
-απειχ et8300
-απεκαλ reuela6515
-απεκαρ tont6515
-απεκδε exspec6202
-απεκδυ et9200
-απεκει detond3123 rit2601
-απεκεφ capit5000 et3700
-απεκλε et9000
-απεκλι et8500
-απεκρι respon6612
-απεκρο in4300 non2200
-απεκρυ abscon5202 occult4301
-απεκτα occis6603 sunt2700
-απεκτε interf2206 occid3107
-απεκυ o3300 peperi4607
-απεκυλ lapid7801
-απελαβ recep7803
-απελαθ ess4500 ut4000
-απελασ qua3100
-απελαυ et2700
-απελεγ coargu2609 et6900
-απελευ libert4404
-απελθ abient0295
-απελθη ne7800
-απελιπ et8900
-απελλ apell9390
-απελογ respon9500
-απελπι desper9103
-απελυθ est9400
-απελυσ dimis5816
-απελχα apelch5174
-απεν in3200 reg4600
-απεναν et9000
-απενεγ in8700
-απεντε eo3000 ips2300
-απεπεμ dimis2900
-απεπλε cum5800 impera2200
-απεπνι ips8700
-απερ qua5503
-απεραν et4000 infini5103
-απεργα et2800
-απεριγ est2400 incirc4144
-απερικ apert8401
-απεριλ et4200 incomp5405
-απεριν et3100 incomp3903
-απερισ distra2307 et4200
-απεριτ et4900 incirc3921
-απερρι abiect2004 et2100
-απερχ ad2500
-απεσβε eius8400
-απεστ a2500
-απεστα miss4910
-απεστε mis4910
-απεστρ auers2009 auerti0590 et2500
-απεσφα cum9100
-απεσχ et5000 ut4600
-απεσωι ioseph8400
-απετεθ cap4100 in4700
-απετελ absolu7001
-απετμη et8800
-απεφην ess2000 et2700 pronun2205
-απεχ a2200 abst1743 abstin1320 dist0920
-απεχθε et8200
-απεχθω in3100 qui4700
-απεχωρ est3000 se2500
-απηγαγ abdux2619
-απηγορ prohib2805 uetit1131 uetu0321
-απηεσ et9000
-απηκρι in6600
-απηλαυ et2800 in3400 reg2100
-απηλθ abi3721
-απηλιω subsol7952
-απηλλο a3900 sunt5400
-απην ac2300 crudel3300 et2300
-απηντ occurr4903 sed3300
-απηνωσ crudel7206
-απηξι cum7100
-απηρ in4900 roman2200 sed2000
-απηριθ in4900
-απηρξα in8900
-απηρτι non8000
-απητ postul3602
-απητο et9000
-απηχθ reg9400
-απηωρη in9200
-απιαρι apiar8344
-απιδ et9100
-απιθ ad3400 ubi6000
-απιθαν et9200
-απισ ann8800
-απιστ incred1825 infide4351
-απιστη non4700 qui2100
-απιστι incred4628 infide2615
-απιστο cred2100 ill2000 in2700
-απλ simple2233 simpli3411
-απλαν inerra3261
-απλανω err8900
-απλατ circul4300 latitu5103
-απληκτ castr8001
-απληστ et9600
-απλησφ aplesp9055
-απλικε castr5301 pon4401
-απλικτ aplict1353 castr8001
-απλο simple3519 simpli2203
-απλοτ et9400
-απλοτη simpli8508
-απλουσ simpli9006
-απλωσ simpli4239
-απο 1gz0088 a3923 ab2217 dehinc0028 elong0034 equino0023 latic0020 norses0033 notar0023 ogyg0026 sedeci0023 sumend0021 tarsen0020 uallic0024
-αποβ descen3901
-αποβαθ exscen8012
-αποβαι et2500 in6500
-αποβαλ et5900
-αποβασ et7200
-αποβεβ de4000 ut4900
-αποβησ et8500
-αποβλε et2200 respic2907
-αποβλη est2600 reiici1721
-απογει a3600 terr5100
-απογιν desp9518
-απογν desper4310
-απογνω desper7520
-απογον et2100 nepot2106 post3400
-απογρα descri3905
-απογυμ p9000
-αποδ redd5403
-αποδεδ demons2503 est2500
-αποδει demons2617
-αποδεκ decim6202 est2400
-αποδεξ impera9200
-αποδεχ et2500
-αποδημ peregr4313
-αποδιε in8800
-αποδιι et8900
-αποδοθ et4700 in4300
-αποδοκ et2800 reprob6310
-αποδοτ reddit6008 sunt2600
-αποδου redd4204 ut3600
-αποδοχ approb2903 et3900
-αποδρ et4600 profug4005
-αποδρα et8900
-αποδυσ qui9600
-αποδωμ redd9100
-αποδωσ et2600 redd6005
-αποζ et8900
-αποθ dep2704
-αποθαν mori0932 moriam0278 moriar0373
-αποθει p8300
-αποθεμ et4900 ut4200
-αποθεσ comple8300
-αποθηκ horre5845 in2400
-αποθν u9100
-αποθνη mor2802
-αποι et2700 qualit4103 sin2300
-αποικι in9400
-αποιμα ann8600
-αποιχ defunc6602
-αποκ resp1022
-αποκαθ restit3107
-αποκαλ apocal0876 reteg0190 reuel1158 reuela3349
-αποκαρ tonsur3841 tont1342
-αποκατ restau0231 restit4616
-αποκαυ apocau9631
-αποκει detond0741 in2000 tond1643
-αποκεκ abscon2003 et2000
-αποκεν ad8700
-αποκηρ abdic2800 qui6000
-αποκιν et5700 in3000
-αποκλα et9000
-αποκλε et5500 in3800
-αποκλη est2600 exhaer3692
-αποκλι ad8000
-αποκρε carnis7443
-αποκρι apocri0295 praeiu0231 respon6924
-αποκρο et9500
-αποκρυ apocry0892
-αποκτα et6200 occid3301
-αποκτε occid3209
-αποκτι interi8900
-αποκυη peperi3703 qua3000
-αποκυλ lapid8600
-απολ perib1023
-απολαβ qui2500
-απολαμ desum1155 recip3002
-απολαυ fru2336 fruit0860
-απολει in2200
-απολελ absolu3706
-απολεξ delect4002 et3100
-απολεσ perd3123
-αποληγ ac7200
-αποληψ et9000
-απολιν apolin1986 apolli7420
-απολιπ et9600
-απολλ apoll9620
-απολλι apolli8571
-απολλο 23100 apollo3333 libr2900
-απολλυ pere1325 pereun0950
-απολλω apoll7459 apollo0860
-απολογ apolog0676 defens1323 excus0234
-απολου perib5527
-απολυ dimitt2708
-απολυθ et2800 in3400
-απολυσ dimitt2809
-απολυτ redemp3018
-απολωλ peri3009
-απομεν est3500 uii3100
-απομην for8200
-απομνη august4200
-απον a2400 et2100 ut3400
-απονεκ et8100
-απονεμ et8300
-απονεν a4300 in4300
-απονευ ad4600 et3900
-απονησ ieiun5901 solu3700
-απονητ lab5801 null3800
-απονοι dement2600
-αποντ absent4816
-απονωσ lab8601
-αποξεν et8700
-αποπει ad5000 et3900
-αποπεσ decid9205
-αποπηδ a9100
-αποπλη et8800
-αποπλο class4001 in2700
-αποπλυ sord9306
-αποπνι et5800 qui2900
-αποπρο ad3000 se6000
-αποπτω defect5601
-απορ et3100
-απορου in8800
-απορρα et9200
-απορρε et9300
-απορρη arcan2725
-απορρι et5900 in2600
-απορρυ aut4800
-απορρω ad8000
-απορωτ sic4400
-αποσ in8000
-αποσβε ill9000
-αποσει et9600
-αποσιω hom8100
-αποσκε et2500 impedi2403
-αποσκο et6400 specul2301
-αποσπα a2400 auuls2221
-αποσπο abster8509
-αποσπω hom8400
-αποστ a2400 ab2300
-αποστα apost0438 aposta0257 desect0038 perdue0149 rebell0724
-αποστε mitt2013
-αποστη a7800
-αποστι non7500
-αποστο apo0155 apos0096 apost0139 aposta0027 aposte0093 aposto9179 apostu0081
-αποστρ auers1625 auersa0829 auert1531 et2700
-αποσυμ substa8500
-αποσυν a4100 synago4902
-αποσχ a3000
-αποσχι a3200 ab3300
-αποταγ et8600
-αποταξ renunt5606
-αποτασ et2500 renunt5904
-αποτει ad4100 et3900
-αποτεκ qua9000
-αποτεμ et5300 in4100
-αποτετ e2300 est2400 in3000
-αποτεχ nat8900
-αποτιθ et3200 in6000
-αποτικ nat5000 qua3900
-αποτμη et8500
-αποτομ et4800
-αποτρε et6400 qua2900
-αποτρι et8500
-αποτρο et4400
-αποτυχ frustr9402
-απουλη et8600
-απουσι absent6410
-αποφ senten6903
-αποφαι et2300
-αποφαν enunti5806
-αποφασ negat2021 senten5004
-αποφατ negati5745
-αποφερ et3900 ill2600
-αποφην senten2700 ut2300
-αποφθε apopht2126 et2700 ill3100
-αποφοι est3000 et3300
-αποφυγ in9300
-αποχ a3300 abstin6411
-αποχαψ apocha9169
-αποχρ ill9400
-αποχωρ et5000
-αππι app8401
-απρ apr8423
-απραγμ et2200 negoti2903 non2400
-απρακτ feriat0086 infect2031 re2300
-απραξι in3600 thy4700
-απρεπ de2400 et6700
-απριλι april6831
-απριλλ april5923
-απριξ in9000
-απρονο dereli3303 pro3600
-απροσδ inexsp0063
-απροσι inacce7336
-απροσκ et3700 sin3200
-απροσο redit7001
-απροσφ incomp6101
-απροσω pers8000
-απροφα et7600
-απτ et2200 tang2942
-απταισ et8200
-απτωτ et8800
-απωθ et6500
-απωλ peri5716
-απωλει perdit3345
-απωλεσ amis3416 perdid4024
-απωλλυ et8600
-απων absent7104 praese2300
-απωσ repell3709 repuli2386 uers2200
-απωσατ repul9424
-αρα fatali0023 numqui0123
-αραβ arab7645
-αραβι arab7826
-αραβικ arabic7737
-αραβισ arabic5409
-αραδ arad8583
-αραιοτ laxi4439
-αραμ aram3912 septua2200
-αραμεν ips5000 mult4000
-αραν maledi6503
-αραντ castr2700 et2500 in3200
-αραρατ arar8583
-αρασ et2800
-αρασπ arasp4450 cyr4700
-αρατ arat5548 tollit0966
-αραχν arane6395
-αρβακ arbac8083
-αρβαντ dom7000
-αργ arg1866 otios2240
-αργει argiu4470
-αργεστ caur5263 cor2400
-αργι et6300
-αργονα argona9047
-αργυρ argent6933 argyr0757
-αργυρι argent5526
-αργυρο argent5705 argyro1956
-αρδ et3100 in3300
-αρδαβο ardabu9663
-αρδελι ardel8544
-αρε est4300 et4800
-αρεθ areth7583
-αρει ari5649
-αρειαν arian7544
-αρεικ ali3100 cum3000 in3200
-αρεοβι areobi8692
-αρεοπα areopa9256
-αρεσ place3518
-αρεσκ plac6116
-αρεσκε omn7900
-αρεστ i8900
-αρετ aret0147 areten0081 uirt8446 uirtu0069 uirtut0048
-αρετα salu8100
-αρεωσ mart8601
-αρηγ areg9269
-αρησ mars7656
-αρθ e3000 et6400
-αρθησ auf5707
-αρθητ toll7100
-αρθρ articu7131
-αρι in7200
-αριαδν ariadn9496
-αριανι ariani9176
-αριδαι ann9100
-αριδηλ et3000 manife3000
-αριζηλ ut8700
-αριηλ ariel9292
-αριθμ num7828
-αριθμε post8100
-αριθμη arithm3769 num2400
-αριθμο num7800
-αριμαθ arimat7885
-αριμιν arim5447 arimin1535
-αριστ anis0085 aris0377 arist2272 optim2021 optima0323 prand0451
-αριστα arista9189
-αριστε aristi0278 dextro0024 laeu0427 sinist4940
-αριστι aut5100
-αριστο aristo7761
-αριστω et3000 optim5400
-αρκ suffic2822
-αρκαδι arcad6584 arcadi1464
-αρκεσ ad3600 suffic4605
-αρκεσθ conten9600
-αρκεσι arcesi8686
-αρκουν ad3500 et2500
-αρκτ septen2016 urs4162
-αρκτικ arctic5882
-αρκτου arctur9178
-αρκτοφ arctop9074
-αρμ curr7211
-αρμαμε armame8952
-αρματ curr7216
-αρματη et8100
-αρματι harmat6263
-αρμενι armen4771 armeni3867 armenl0168
-αρμογ anim8200
-αρμοδι conuen2700
-αρμονι harm3764 harmon1491
-αρμοσ et6400 eti3000
-αρμοττ et4700 non3100
-αρν neg3012
-αρνηθ neg8501
-αρνησ neg2305 negat2517
-αρνησα negar0758 negau2117 qui3000
-αρνητ ac6000 infide3401
-αρνητι negand0022 partic8700
-αρνι agn7821
-αρνουμ neg4605 qui3600
-αρνουν neg9604
-αρξαμε exors0746
-αροηρ ann8700
-αρον toll7405
-αροτοι occas8300
-αροτρ aratr0085
-αροτρι qui6000 spe2300
-αρουρ est9200
-αρπαγ rap2515 rapt4135
-αρπαγε rapt7206
-αρπαγη in9100
-αρπαγμ arbitr2500 est2600 rap3503
-αρπαζ rap4020
-αρπαξ aut9000
-αρπασ rapi1546 rapu3133
-αρρ mar3400
-αρραβ arrhab5518
-αρραβω arrh3086 arrhab3175 pign2814
-αρρεμβ consta5200
-αρρεν mascul3329
-αρρενο mascul9205
-αρρευσ sin7300
-αρρητ ineffa4425
-αρρητω ineffa6805
-αρριαν arrian4875 et3800
-αρρωστ infirm2606 morb2605
-αρσ mascul4819
-αρσακ arsac5133 olympi4000
-αρσακι arsac6762 arsaci2866
-αρσαμ arsam8383
-αρσεν mascul8800
-αρσενι arsen6863
-αρσενο arseno5083
-αρτ pan6276
-αρταβα artaba9795
-αρταξε artaxe7281
-αρτε artem4508
-αρτεμ artem7509
-αρτεμι artem3855 artemi1283 dian4144
-αρτεμω artem7812
-αρτζηβ ac3900 arizeb2400 artzeb2086
-αρτζιβ artzib8376
-αρτηρι art4601 arteri2991
-αρτι par3600
-αρτιωσ mod3600 nunc3000 qui2100
-αρτοπω artopo8989
-αρφαξα arphax6262
-αρχ arch0025 archon0048 exord0153 incho0029 incip0358 incipi0129 ineunt0032 init1453 magist0523 praes0023 priaci0030 prince0324 princi3558
-αρχαγγ archan7987
-αρχαι antiqu3015
-αρχαιο antiqu4405
-αρχαιρ et8400
-αρχαρι incipi7207 qui2300
-αρχει palat5302
-αρχεκα peruer4201 serpen3502
-αρχελα archel8491
-αρχετυ archet7193
-αρχηγ babec0040
-αρχηγε bulgar3601 princi5400
-αρχηθ ab2300 init2402
-αρχιαρ pontif9200
-αρχιδι archid9582
-αρχιεπ archie7863
-αρχιερ antisl0087 antist0732 pontif3767 pontis0065
-αρχιευ archie8301
-αρχιζο archiz9078
-αρχιθυ archip1424 patria2500
-αρχικ et2600 princi4200 qui2300
-αρχιμα archim9578
-αρχιπο past5702 princi3600
-αρχιππ archip8327
-αρχισα archis8313
-αρχιστ et2100 milit2500 princi2700
-αρχισυ archis3956 princi2300 synago3506
-αρχιτε archit4550 princi2300
-αρχοει princi6000
-αρχοντ magist3702
-αρω arom0891 aromat7077
-αρωγ et3700 in5300
-αρωματ aromat9007
-ασ hezc0062 quas4107
-ασm cant6602
-ασα aut8500
-ασαλευ ea9300
-ασαν asan7456
-ασανε asan8502
-ασαρκ carn5500 in3900
-ασατ cant9002
-ασαφ asaph2969 ips2000 obscur4504
-ασαφει obscur9603
-ασαφωσ obscur9101
-ασβεστ asbest0583 inexst4067
-ασδρου asdrub7446
-ασεβ imp3905 impi3839 irreli0028
-ασεβει impiet7848
-ασεβεσ ips8900
-ασεβησ qui9200
-ασεβου et2200 imp6100
-ασεβωσ impi6400 qui3200
-ασελγ ac3400 et5100
-ασελγε impudi2919
-ασελλ asell6385
-ασεμν et9300
-ασηκρη a3400 secr4138
-ασημ obscur9600
-ασηπτ erat3300 ips2600
-ασηρ aser6383
-ασθεν debil0536 infirm5225
-ασθενε imbeci2844 infirm4332
-ασθενη debili2203 et2900 in2500
-ασθενο infirm6504
-ασι asi6259 asian0442
-ασιαν asian5423 et2700
-ασιατι asiati8931
-ασιγητ incess5102
-ασιν et9400
-ασκ exerci2903
-ασκαλω ascal6277 ascalo3071
-ασκανι ascan8683
-ασκεπ capit7001 nud2401
-ασκευ in5000
-ασκησ exerci6602
-ασκητ ascet3255 exerci2300
-ασκητη ascet2414 omn2200
-ασκητι asceti4591 monast2200
-ασκι ali8200
-ασκληπ asclep9679
-ασλζʹ ducent6001
-ασμ cant2002 cantic7709
-ασματ cantic7217
-ασματι cant6301
-ασμεν sed9200
-ασμενω et2800 libent2606
-ασομ cantab6534 inqu2200
-ασπ asp8301
-ασπαζ amplec2211 et2900 oscul2117
-ασπαρ asp2103 aspar6494
-ασπασ et7600
-ασπασα et2800 salut3501
-ασπασι et4100 in4200
-ασπασμ saluta3509
-ασπι et7600
-ασπιδ aspid3784 clype2339
-ασπιετ aspiet8183
-ασπιλ immacu6305 inteme2111
-ασπορω sem4702 sin5000
-ασπρακ asprac8553
-ασσ ass4901 in3700
-ασσουη ann8200
-ασσυρι assyr1878 assyri4676
-αστ tzurul0025
-ασταρτ astart7378
-αστατ et7900
-ασταχ et8300
-αστε urb9700
-αστει elegan4504 est4700
-αστεκτ intole6003
-αστερ astr0921 stell5546
-αστερι ast6508 stellu0086
-αστηρ stell5617
-αστρ astr3538 sid2418
-αστραγ et7200
-αστραι astrae4884
-αστραπ fulgur6468
-αστρολ astrol5277
-αστρον astron7883
-αστυαγ astyag8686
-αστυπο ciu8800
-ασυγκρ compar2002 incomp3708
-ασυγχυ inconf3365
-ασυλ asyl7219
-ασυλι asyl8013
-ασυλλη omn8200
-ασυμμε a5700
-ασυμφο non6400
-ασυνετ insipi2710
-ασυνθε compos2102
-ασφαλε securi1428
-ασφαλι et5100
-ασφαλτ et5700
-ασφαλω in2000 tut2107
-ασχετ absolu4501 ess2200
-ασχημα figur2200 form2301
-ασχημο deform2222 turpit4216
-ασχολ et3300 in5700
-ασχολι aschol0883 et2100 ill2900 in2500
-ασχολο uel8400
-ασω incorp5631
-ασωματ incorp4344
-ασωτ et2500 prodig4905
-ασωτι asot4264
-ατ cum9300
-ατακτ inordi4857
-ατακτω et9300
-αταξι confus2005 ord2500 pertur2405
-αταρ in2000 o3200
-αταραχ et9300
-ατασθα in3300 se5700
-ατεκμα et8600
-ατεκν eis2500 infecu1722 lib5400
-ατελ imperf7864
-ατελεσ imperf7910
-ατελευ et2300 fin3102
-ατελωσ imperf9304
-ατενιζ ocul6000
-ατενισ eum3400 in3300 intuen2405
-ατερ alt3600
-ατεραμ uid3000 ut3400
-ατημελ se9200
-ατην atin6344
-ατι quod4600
-ατιμ et2000 infam2629
-ατιμαζ dehone1229 ignom2203 ill2200
-ατιμι ignom4928
-ατιμοτ et7100 temper2100
-ατιμωρ impun9415
-ατιμωσ in3500 ips5300
-ατιν qua6700
-ατλ atlant5249
-ατλαντ atlant8844
-ατμ uap6633
-ατμαν atman6844
-ατμιδ uap8111
-ατο indiui6005
-ατομ atom1876 indiui4814
-ατον et8800
-ατοπ absurd6250 inconu0221
-ατοπη absurd9402
-ατοπι absurd3506 et2200
-ατρ atre8886
-ατραμυ atramy6284
-ατρεπτ immuta3618
-ατταλ attal6560
-αττικ attic7773
-αττικι attic8104
-ατυφ erat3800 fast5708
-αυγ splend2502
-αυγαζ in2400 ut5900
-αυγαρ augar3248 fid3600
-αυγουσ augusl0252 august6826
-αυδ nequ6000 non3400
-αυδουλ audul8361
-αυθ denu0728 rhog0020 rurs3425 subinf0022
-αυθαδ non5400 peruic2714
-αυθαδε et9200
-αυθαιρ spont5100 uolunt2600
-αυθεδρ firm3101 per3100 se2900
-αυθεντ auctor3511 authen0684 dom2200
-αυθημε die7700
-αυθυπα exsist3000 per3300
-αυθυπο per3200 se3000 subsis3201
-αυθωρ statim9000
-αυκ non7500
-αυλ atr1041 aul2222 immate0961
-αυλαι et6700
-αυλακ et5300
-αυλητ et4100 la3300
-αυλητι la3900 le5100
-αυλι est4300 mat2900
-αυλιζ in9600
-αυλισθ in8700
-αυλων aul6303
-αυν cum3900
-αυξ aug1723 augesc0393 augmen0523 cresc1021
-αυξαν cresc3316 cresci1642 et2900
-αυξεντ auxent9493
-αυξηθ de4500 et3700
-αυξησ augmen3721 increm4107
-αυξητ potest4000
-αυξητι et8200
-αυξουμ ad4300
-αυο cap8200
-αυπ et6900 rat2300
-αυρ aur8302
-αυρηλι aurel5778 aureli2969
-αυρι cras2955 crast2663
-αυριολ contr8200
-αυσ et4800 ill3800
-αυσον roman4201
-αυστηρ aust4212 auster4368
-αυτ 0000032 1760021 5300068 7950082 8100093 81am0036 8u0089 8u00052 930026 absist0082 absump0024 abt0048 accedi0072 accurs0081 acul0030 adact0025 adamat0035 addic0021 adduci0084 adh0033 adiace0030 adipis0020 adiudi0022 admonu0081 adorar0027 affat0034 afflix0024 alap0035 aleb0028 altul0086 alue0059 amem0021 ana0093 ano0025 anre0032 anxi0060 any0026 aperie0032 apic0025 apport0021 ardu0022 asseu0020 asside0023 ate0054 atenim0028 aua0033 auferr0022 aufug0020 augend0091 auid0034 auis0031 auro0046 aytoy0048 bay0027 bellan0036 benesa0078 bibend0045 bryse0023 bucang0068 caeter0094 caslig0022 cauent0091 cay0038 ccxxx0080 cedent0022 cett0027 cf0023 chrel0031 ci0020 cincin0023 cinnam0022 cinx0094 cogent0025 commul0021 condic0026 conniu0045 conque0044 consir0029 conspu0043 contu0093 contui0083 cos0037 cox0041 credib0020 cruci0031 css0073 cuncta0029 decep0090 deduce0023 dedux0034 defati0027 deferr0046 deliqu0026 delira0049 deoscu0033 despex0071 detinu0092 detrus0023 dicat0027 dimiti0076 dissit0086 dium0048 dixeru0084 dos0026 ducend0030 ductan0083 durit0089 ead0239 eam0328 eamd0037 easd0044 eci0050 edi0030 edux0024 effod0046 eg0026 ei0420 eid0039 eiqu0023 eis0453 eisd0041 eisqu0023 eius1260 eiusd0027 ela0082 elim0029 elis0036 emilt0022 ene0037 enm0039 enum0023 eo0320 eod0028 eor0330 eorumd0036 eos0431 eosd0051 equil0077 erepl0029 ern0092 etys0085 eud0029 eui0026 eum0746 eumd0034 eumdem0075 eumqu0020 eund0050 eur0022 eus0039 euuls0088 exd0033 exeunt0026 exorbi0082 expost0024 extent0025 filiol0031 finx0026 firmau0032 fundau0027 ga0031 galitz0037 ge0026 gil0087 gratif0037 grauam0077 grauat0031 grem0082 gut0054 habili0047 haeren0084 hh0071 hocqu0033 humat0027 ici0025 idem0124 idips0034 iguora0086 iid0022 iil0079 iips0072 iisd0043 ill1029 illatu0041 illom0082 ills0024 illus0022 ilum0032 immem0036 impact0025 implor0033 impone0029 impul0021 incuru0090 indura0089 inent0080 inerep0080 iniec0033 inis0028 iniu0089 insani0027 inscul0031 inseri0044 insil0080 insili0026 intran0028 introe0093 inuasu0092 ip0038 ipa0053 ipe0032 iper0079 ips3283 ipsem0059 ipsim0050 ipsiss0085 ipsumm0090 its0025 itur0042 iudaz0085 iurar0030 iurass0022 ixi0081 kec0078 lacrim0083 led0020 ligau0089 lisd0076 liutpr0053 los0024 luctan0060 ludoui0061 maga0078 maithe0029 maleuo0022 meg0023 mh0020 milli0021 minit0059 mirat0030 miscu0083 missur0049 monent0081 monit0021 moueb0091 muchum0039 naqu0043 nascit0039 nlagit0080 np0079 obduct0026 obiici0031 obr0033 obs0022 obsit0048 obstan0090 obtrun0030 obtur0091 obuent0034 ocre0031 opinat0021 opor0084 orau0031 org0045 oscula0024 parand0031 parcen0029 paritu0021 passur0027 patrar0070 pensil0079 pensur0066 peperc0022 percre0089 perdux0035 perem0021 perfid0023 perim0024 perple0049 ping0036 pinnac0084 placat0094 planis0021 plendi0065 ponend0022 porrec0040 pp0021 pracep0057 praeue0020 preb0024 prefat0086 presli0027 prez0032 priuan0027 proloc0021 promig0046 prosli0080 pulsau0052 putant0022 ques0029 quic0031 quosu0049 rag0022 ras0026 reditu0022 remeti0078 remis0037 reperc0075 replen0052 repud0091 rogant0026 rogau0021 rou0024 s8u0095 scapul0022 scoria0048 seme0059 semiru0079 senti0020 sequar0085 sermoc0063 signis0092 sillan0061 sinit0037 somnia0088 spad0025 spreu0042 su0035 suar0030 subdid0051 subdux0035 subleu0023 suecen0079 sues0084 sui0022 suoqu0093 surgit0089 suu0047 suum0125 suus0057 tabell0030 tacent0023 ters0084 tetig0036 torr0084 tra0031 trunc0021 trunca0034 turbid0036 u00046 uam0032 uascul0069 uastau0024 ubslan0088 ueg0025 uendid0020 uenir0075 uess0028 uileg0082 uirili0026 uisur0022 umbili0090 unci0088 uocass0094 uoleba0079 uor0026 uscit0080 user0085 ustul0024 uum0025 uz0036 uzas0089 wh0044 ws0023 wt0027 xen0020 xxxll0029 xxxui0034 you0088 zach0053 zacn0036 ze0028 zun0041
-αυταγα et7600
-αυταδε fratr3101
-αυτανα imp8700
-αυτανδ cum9600
-αυτανε in9100
-αυταρ o2400
-αυταρκ sat2202 suffic2206
-αυταρχ imp5701
-αυτεξο arbitr2206 emanci0050 lib3302
-αυτο et2100 ill3900 ips3100
-αυτοαγ bonit2100 ips2200
-αυτοαλ uerit9500
-αυτοδε et8300
-αυτοδυ ips5800 potent3400
-αυτοζω ips2300 uit4200
-αυτοθ et2300
-αυτοθε ips9100
-αυτοκε et6900
-αυτοκι a2700 mobil2015
-αυτοκρ impera3706
-αυτομα cas2204 in2100 spont3503
-αυτομε ips3800 partic4000
-αυτονο et2000 libert2700
-αυτοπα ad7400
-αυτοπτ ips5500 ocul2700
-αυτοσο ips6000
-αυτοσχ ex3700 temp3300
-αυτουπ bonit8200
-αυτουρ ips2600 uel2200
-αυτοφο homici5601
-αυτοφυ et9000
-αυτοχε ips2100 man5700
-αυτοχθ ex9200
-αυτοχρ et3600 non2100
-αυχ ceruix0042 et7100 in2100
-αυχεν ceruic5619 et3300
-αυχη dot4703 glorio4701
-αυχμ et3700 siccit5500
-αφ a2502 arphax0021 ex2001 heb0021 suidz0080
-αφαιρ et2800
-αφαιρε et2100
-αφανι et8700
-αφανιζ atqu3100 et3600
-αφανισ et2700
-αφαντα et8500
-αφατ ineffa6408
-αφε remiss4827
-αφεγγ tenebr9200
-αφεδρ qua7300
-αφεθ non5000
-αφεθει uir8300
-αφεθησ remitt4807
-αφειδ cum3000 in4900
-αφειλ abstul4219
-αφελ et2800
-αφελει nequ8900
-αφεντ et2300 relict2603
-αφεσ remiss2613
-αφεστη a2600 dist2403 et4300
-αφετ dimitt4602 sinit5051
-αφεωντ remitt5106 tib2300
-αφη tact7122
-αφηγησ et2600 in3200 prim2600
-αφηγου et7200
-αφηκ reliqu2002
-αφηλικ impub5019 min4200
-αφην sent7800
-αφηρεθ ac9200
-αφησ tact2420
-αφθαρσ incorr5224
-αφθαρτ aphtha0185 incorr4332
-αφθεγκ quod7300
-αφθογγ et7800
-αφθον et3400 ut3500
-αφθονι et7100
-αφθορ incorr5604
-αφι et2200
-αφιγμε ad3700 et2900
-αφιεισ et8300
-αφιερω consec5905
-αφιημ relinq9602
-αφικν ad2600
-αφικνο ad6500 et2500
-αφικοι et8800
-αφικτ ad4500 cum4500
-αφιξ aduent2404
-αφιστ et2700 ut2200
-αφιστα a2300
-αφλεκτ incomb4742 o4300
-αφν in4200 subit4405
-αφομοι assimi5600 simili2400
-αφορ respic2904
-αφορητ et2300 intole5123
-αφορι nec8100
-αφοριζ horar0022 segreg4539
-αφορισ egrega0173 excomm1722 segreg3225
-αφορμ occas4613
-αφρ afr1842 insipi2409
-αφραατ aphraa8383
-αφραστ ineffa4306
-αφρικ afric7350 africa1533
-αφρικα africa8237
-αφροδι aphrod0585 uen7101
-αφρον insipi6612
-αφροντ non5200 sollic3301
-αφροσυ et2200 insipi4211
-αφυκτ et3600 ineuit3438
-αφω te8000
-αφωμοι assimi8006
-αφωρισ segreg3512
-αφωσιω ac2100 sancti2200
-αφωτισ tenebr8500
-αχ et8500
-αχααβ achaab0993 achab5559
-αχαζ achaz9690
-αχαι acha7978
-αχαρ achar9388
-αχαρισ ingrat9829
-αχειρο man3300 non3900
-αχελω achelo9093
-αχθησ in8900
-αχθητ ab4200
-αχι ach5127 achi4140
-αχιλ achil8888
-αχιλλ achill9652
-αχιτοφ achito6575
-αχιωρ achi7230
-αχλ et3500 nebul5112
-αχρ ad3400 usqu4016
-αχραντ immacu2519 inteme0633 inuiol1849
-αχρει et4100 inutil4609
-αχρηστ inutil6221
-αχριδ achrid9583
-αχριδι achrid8309
-αχρον temp4900
-αχρονω sin2500 temp4000
-αχυρ pale9773
-αχωρ ach8533
-αχωρητ cap2100 incomp2203 potest2000
-αχωρισ insepa4156
-αψαμεν in9400
-αψαυστ intact4714 quod4600
-αψευδ et2700 qui5600
-αψηλαφ nec8500
-αψιδ apsid1253 arc4301 fornic4202
-αψιμαρ apsim3288 apsima6490
-αψινθι absint8739
-αψυχ inanim5865
-αψωμεθ ex8500
-αωδ aod7077
-αων et8700
-αωρι in2300 temp4400
-βʹ 24418 uolusi0033
-βαp de8400
-βααιλ in8900
-βααλ baal8862
-βααλει ips6300
-βααν baan8069
-βαασ baas4685 bals4501
-βαασπρ baaspr8380
-βαβ pap3803 quant2000
-βαβεκ babec8549
-βαβυλ babyl8911
-βαβυλω babyl5171 babylo2174
-βαγαδι bagad7186
-βαδιζ et2800
-βαδιου se8700
-βαδισ est3600 et4500
-βαθ profun4239
-βαθει alt2400 et3100
-βαθμ grad7142
-βαθρ a2600 fundam4006
-βαθυγν profun8300
-βαθυν in7100
-βαθυτα o7300
-βαθυτε et9200
-βαι bai1351 palm4109 ram2301
-βαιθηλ bethel9647
-βαιμου baimun2348 boemun0442
-βαιν in4000 per3700
-βακατ uacat8337
-βακτηρ bacul5013
-βακτρι bactri8088
-βακχ bacch8416
-βακχευ bacch8406
-βακχιδ bacchi7765
-βαλααμ bala5581 balaam3894
-βαλακ balac8872
-βαλανε balne7727
-βαλαντ et3600 saccul4391
-βαλβιν balb8608
-βαλδου baldu8047
-βαλεντ et2600 ualent6103
-βαλλ ball0157 in2500
-βαλσ als0266 bals6680 bars0385 nals0186
-βαλσαμ balsam8718
-βαλτασ baltas5288
-βαμβακ bambac8886
-βαναυσ et2900 hom5400
-βανδ band3056 cohort3405
-βανδιλ uandal7029
-βανδοφ bandop2479 praefe3700 signif3000
-βαοιλ impera9300
-βαπτ baptis6200
-βαπτι baptis7500
-βαπτιζ baptiz7534
-βαπτισ bapt0147 baptia0066 baptie0190 baptig0061 baptir0071 baptis6266 baptiz2335
-βαρ barim0188 grau2612 oner0524 pond1021
-βαραββ barabb9347
-βαραγγ barang9573
-βαραθρ barath9497
-βαρακ barac7191
-βαραμ aduers2300 uaram2888
-βαραχι barach8634
-βαρβαρ barb1655 barbar5368
-βαρδ bard8256
-βαρδαν bardan9671
-βαρδαρ bardar9194
-βαρδησ bardes3341 pag4700
-βαρει grau5706
-βαρθολ bartho9282
-βαρλαα barla2958 barlaa3042
-βαρν barn8380
-βαρναβ barnab8582
-βαρσαβ barsab8383
-βαρσαν barsan8585
-βαρτ bartan6431
-βαρυν cum7400
-βαρυτα grauis5713
-βαρυτε grau2501 graui4821
-βαρυτι coniug2600 sunt4200
-βασ bas2629 basan0568 et2200
-βασαβι bassau4990 cum2800
-βασαν tormen4836
-βασανι cruci0522 et2700
-βασιλ abnuen0032 alphon0022 auo0023 autuma0053 auum0023 bellig0040 boichn0050 byz0026 chalci0040 condux0083 cue0029 desciu0037 ds0033 extit0083 impera5770 inpera0071 melec0020 nog0034 octing0055 perat0062 perdue0021 perrup0030 recrud0082 redien0020 reg2341 rex1162 rez0075 secutu0021 seon0084 subess0030 syrmpa0055 teri0040 transd0026 tzim0068 uattha0082 uladis0031
-βασιλα basila8166
-βασιλε 13290022 basil1368 basile0050 basill0067 imp1927 maiest0230 polyhi0020 rega0053 regal0024 regn3368 regnan0029 regnas0041 regnat0048 treugu0032
-βασιλη de4000 idem2700
-βασιλι basili0555 impera2710 imperi0420 reg2010 regal0242 regi0224 regiz0026
-βασκαν inuid7710
-βασλ impera9500
-βασσ bass9439
-βασταζ port2503 portab0285 portan0922
-βαστασ port2500
-βατ rub5640
-βατατζ batatz9693
-βατοπε batope8085
-βατραχ muscul1133 ran6266
-βαυκαλ baucal9291
-βαφ ut8900
-βδ aequal8300
-βδελυγ abomin7128
-βδελυκ abomin2912 exsecr2508
-βδελυρ detest2407 exsecr5005
-βδελυσ et6300 qui3200
-βδελυτ abhorr2905 et3200 ut2800
-βδωρ aqu9100
-βε de4300
-βεβαι firm2720
-βεβαιο confir3400
-βεβαιω confir3410 et2200
-βεβαπτ se8300
-βεβασι ann9000
-βεβηκ et7300
-βεβηλ profan7119
-βεβηλω profan9303
-βεβιωκ non8400
-βεβιωμ retrib8002
-βεβλημ et6000
-βεβουλ consil2802
-βεελζε beelze9356
-βεελφε beelph9367
-βεθηλ bethel9323
-βει et8900
-βεκκ uecc3119
-βελ tel3328
-βελεγρ belegr8585
-βελεμν et8000
-βελιαρ belial7285
-βελισα belisa7550
-βελισσ belisa6514
-βελλεγ belleg8380
-βελλερ beller9083
-βελτι mel2413
-βελτιο et2000 meli5905
-βελτισ optim5105
-βενετ fact3500 uenet6005
-βενετι dandul0388 tixal0043 uenet3720 ueneti1254
-βενεφι benefi7300
-βενιαμ beniam8275
-βερενι bereni8380
-βερνικ bernic6289
-βερροι berrhe0552 berrho7766
-βεσελε besele8686
-βεστια et2500 uestia6039
-βη a2300 ce2900 de3500
-βηθανι bethan9678
-βηθλεε bethle8771
-βηθσαι bethsa9567
-βηλ bel4500
-βηματ bem0541 bemat0287 sanctu0820 tribun3015
-βηρ ber7811
-βηριν uer8100
-βηρσαβ bersab9383
-βηρυλλ beryll8376
-βηρυτ beryt8367
-βηρωσσ 54400 beros2128 euseb2700
-βησαλ lat7400
-βησσαρ 14900 bessar4210
-βια ui4105
-βιαι uiolen4318
-βιαιωσ ui3000 uiolen6710
-βιαν ui2502 uim4106
-βιανωρ bian8562
-βιασ ui4003
-βιασαμ attul2101 uim7400
-βιασθ coact6703 sunt2900
-βιασθε est8900
-βιαστ uim9301
-βιασωμ uim8000
-βιβ lib4200
-βιβλ libr5121
-βιβλαρ et8600
-βιβλι libr5523
-βιβλιδ libell9103
-βιβλιο biblio5818 caupon0720 libr2800
-βιγιλλ uigil8802
-βιγλ excub0020 excubi5124
-βιγλεν uigila5701
-βιζυ bizy3245 cum2700 se2200
-βιθυν bithyn8924
-βιθυνι bithyn9852
-βικαρι romul6300
-βικτωρ uict9501
-βιο uit6212
-βιον fini0123 uit6814
-βιοσ uit9203
-βιοτ uit8801
-βιοτοι de8100
-βιουντ et2100 qui7000
-βισαρι besar9084
-βισεξτ bisext4470
-βισσεξ bissex8429
-βιταλι uitali9090
-βιω uit6405
-βιων non8400
-βιωσ ann3500
-βιωσιμ quod8400
-βιωτικ uit2300
-βλαβ damn2712
-βλαβερ et2100 nocent1022
-βλαδ blad9040
-βλαδιμ bladim7238
-βλαπτ laed1531 led0929 noc1421
-βλαστ blast1188 et3800 germ4516
-βλαστα ex5400 germin3700
-βλαστη germen1327 germin2022
-βλασφη blasph6483 conuit0020 uomu0082
-βλατι pann3901 seric2510
-βλαχ blach6349 walach0029
-βλαχερ blache7358
-βλαχι blach2108 blachi0861 malach1826 walach2430
-βλεμ aspect2603 et3200
-βλεμμι blemmi5376
-βλεμμυ blemmy8678
-βλεπ aspic0323 uid3005
-βλεπω uide9201
-βλεφαρ omn2600 palpeb3780
-βλεψ et3600 non2200 respic2800
-βληθ ut5600
-βληθησ et8100
-βλλσ bals8901
-βμη 20485041
-βνζαντ 18200
-βοα clam7107
-βοαν clam6400 in2100
-βοασ clam9000
-βογ bog9170
-βογομι bogomi5672
-βοδην boden9366
-βοδιν bod9169
-βοεμ boem9077
-βοεσ bou9609
-βοη clam6102 et2500
-βοηδρο boedro7471
-βοηθ adiut1421 adiuu0822
-βοηθει auxil4627
-βοηθησ adiuu3206 qui3300
-βοησ clam7403
-βοησιλ boesil8352
-βοθρ foue5223 in2800
-βοθυν foue4916 in2400
-βοιωτι boeot5570
-βολ iact2706 in2000
-βολερ bol7585
-βολκαν bolcan4586 roman4100
-βολουσ uolusi5946
-βονιφα bonifa9560
-βοοσ bou9411
-βορ besti7403
-βορβορ et7000
-βορε aquil3603 bore5231
-βορει bore1328 boreal4128
-βορειο boreal4635
-βοριλ boril8666
-βορισ boris6050 borise3275
-βορρ aquil5310
-βορσιπ regn8200
-βοσκ past5102
-βοσκη pec3600
-βοσκηθ pasc8802
-βοσορ bos9005
-βοσπορ bosp6781 bosph2358
-βοστρ bostr5385 bostre4172
-βοστρυ cincin9356
-βοταν herb6924
-βοτανε botani6052
-βοτρ botr5534
-βοτρυ botr8433
-βουκιν bucc3857
-βουκολ bucole4249
-βουλ consil1021 libu0032 uolent0835 uult1029
-βουλγα bulg0866 bulgar5167
-βουλευ curi0025 curial0171 decur0145 delib0326
-βουλη uolunt5203
-βουληθ uolu2504
-βουλησ uolunt4902
-βουλητ et5300 omn3600
-βουληφ consil9000
-βουλλ nomen2900 sigill4602
-βουλλω sigill8501
-βουλομ uolum7321
-βουν coll5121
-βουρτζ burtz6187 et3000
-βουσ bos5126 bou2608
-βουτου butumi3893
-βουτυρ butyr9157
-βοω clam4102
-βοωμ ad2000 clam5001
-βοων et9700
-βοωντ claman4829
-βοωσ claman9405
-βοωτ boot8864
-βρ x8300
-βραβει brabe5183
-βραβευ et2700 qua2700
-βραδ non8700 tard0023
-βραδου coss8601
-βραδυτ cum4800 tardis1044
-βραν bran6569
-βρανιτ braniz6190
-βραχ minora0042
-βραχε ant2200 paul6201
-βραχει et2000 ill2000 in2000
-βραχι brach8719
-βραχιο brach6167 brachi1173
-βραχισ in7500
-βραχμα brachm8678
-βραχυτ in3800
-βρεβι breu4601 breuic2561 in2300
-βρενεζ brenez8648
-βρεντε brundu9241
-βρεντη brundu8500
-βρεξ et8300
-βρεταν britan8236
-βρεττα britan8732
-βρεφ infant6932
-βριγγ bring6286
-βριθ et9200
-βροντ tonitr7170
-βροντω ann5200
-βροτ hom4501
-βροτει mortal9000
-βρουτ brut6517
-βρουχ bruch9466
-βροχ et3100 laque3915 pluu2608
-βρυ ad2100 bryant1385 scatur2808
-βρυγμ et2800 strid5631
-βρυενι bryen6850 bryeni0980
-βρυενν bryenn8854
-βρυζ o8800
-βρω cib6325 esc1324
-βρωσ cib4908 tine0223
-βσμβʹ ad8000
-βτι quod8900
-βυζ byz1921 byzant7002
-βυζαντ byrant0163 byzan0072 byzanl0164 byzant6156
-βυθ in3200 profun4812
-βυρσ apud4200 coriar4643
-βυσσ byss6166
-βυσσιν byss6219
-βυσσοδ et8600
-βωμ aram1734
-βων bon6300
-γ abcd0029 qs0048
-γʹ 1110123 33020 iii0940
-γαβα gaba8277
-γαβαλ gabal8786
-γαβαων gabaon6574
-γαβηνι gab0026
-γαβρ gabr6978
-γαβριη gabrie8376
-γαγγ gang7583
-γαγγρ gangr3961 gangre5567
-γαδ cad2701 gad3933
-γαδαρη gadare6178
-γαδατ cyr2900 gadat4073
-γαδδ gadd8083
-γαζ gaz9734
-γαζαι gazz7391
-γαζοφυ gazoph9191
-γαι cai3260 gai0766
-γαιν gain9494
-γαλ lac4515
-γαλααδ galaad8074
-γαλακρ galacr5472
-γαλακτ lact8933
-γαλαξι circul3300 lacte4855
-γαλατ camill0020 galat4150 galatz0646 gall2006
-γαλατι galat4230 galati1280 galliz0564
-γαλβ galb6687
-γαλγαλ galgal9193
-γαλε gale8306
-γαλερι gal8306
-γαλην galen1490 sereni0627 tranqu4417
-γαληνι ad8000
-γαλιην galien8279
-γαλιλα galil0492 galila5675 galile1975 galilz0592
-γαλιτζ galitz2434
-γαλλ gall8714
-γαλλερ gal4711 gall4201
-γαλλι gall4105 galli4053
-γαλλιη gallie9260
-γαλουχ lact9205
-γαμ connub0030 matrim2747 nupt0541 nupti2768
-γαμαλι gamali6956 petr2500
-γαμβρ gen4304
-γαμετ uxor4907
-γαμηθε uel8500
-γαμηλι gamel3586
-γαμικ matrim4903 nuptia2018
-γαμικω matrim7101
-γανυμη ganyme8583
-γαο enim9400
-γαρ atenim0059 bay0020 enim6794 etenim0479 euim0081 fult0088 gaulm0053 iquid0066 nam1778 namqu0383 odorat0023 olet0024 ph0020 quipp0456 siquid0234 tax0058 uexs0086
-γαριδ garid7688
-γαστερ uentr5112
-γαστηρ uter8901
-γαστρ lactan0229 uentr2721 uter3914
-γαστρι gastr0959 gastri0991 gul3038 gulosi1067 ingluu1769
-γατ et8600
-γδ ad8800
-γε iuuant0040
-γεγαμη celebr2000 coniug4201 qui2000
-γεγεν fact2702
-γεγενν nat2204
-γεγηθ in8700
-γεγον fact2815
-γεγονα fact3800 sum3701
-γεγραμ script5406
-γεγραπ est3800 script5208
-γεγραφ scrips2405
-γεγυμν et9000
-γεγωνι alt3900 ips3300
-γεδ gede9390
-γεενν gehenn7575
-γεηρ terren9402
-γεθ geth9392
-γεθσημ gethse6833
-γειτ 48400
-γειτνι uic9702
-γειτο uic9300
-γειτον uic7707
-γελ rid6427 ridend2309
-γελασι gelas8082
-γελαστ ridend1141 risibi4965
-γελιελ cap2800 lib6200
-γελιμε gelim9263
-γελωσ et8600
-γελωτ et4100 ris5720
-γεμ plen5007
-γεμιν gem6702
-γεν fier0622 gen1733 genesi0055 obort0025 stirp0022
-γεναρχ de8900
-γενε genera5412
-γενεαλ geneal7268
-γενεθλ natal5518
-γενει in9000
-γενεια barb7900
-γενεσ fatali0357 genera2207 genes0664 genese0280
-γενεσθ i2900 tua4700
-γενετ a3600 natiui3604
-γενηθ et8800
-γενηθη fiat5304 uers2200
-γενησ fiet1229
-γενησθ est8900
-γενητ creat4001 fact3200
-γενικ genera6103
-γενικω gen3400 genera6201
-γενν creant0080 genera2112 gign0828 gignen0223
-γενναδ gennad2290
-γενναι genero1849 stren0140
-γεννατ gen2400 nasc3007
-γεννη et2900 genim1860
-γεννηθ nascit0225 nat3208
-γεννησ genera2809 natiui2123
-γεννητ genit2719
-γεννου genuen2521
-γεννων gen2800 gign4900
-γεννωσ in8900
-γενοιμ in8800
-γενοιν qui9400
-γενοιτ utin0422
-γενου genu8601
-γενουι genuen7908
-γενωμ effici4002 me4200
-γενωμε effici2600 in2000
-γενωντ ut2200
-γερ enex0143 sen2439 senen0250 senex3651
-γεραιρ hon2500 uenera2001
-γεραρ gerar7889
-γερασι geras5285
-γεργεσ gerges7388
-γερμαν german7734
-γεροντ geront9484
-γερουσ senat4808
-γετ et8500
-γευ et7000
-γευσ gust7532
-γευσαμ et4600 qui4900
-γευστ a7900
-γεφυρ pont7917
-γεωγρα geogra8585
-γεωδ terren4203 terres2302
-γεωμετ geomet8882
-γεωργ agrico4867
-γεωργι agricu1184 georg6455 georgi0260
-γη terr8016
-γηγεν et3100 terrig6079
-γηθ e2500 terr4000
-γηιν terren6321
-γηλοφ et3600 in4700
-γημ et3100 uxor4900
-γην terr7623
-γηρ et2100 senect4350
-γηραι seni6305
-γηραλε et7600
-γηρασκ ita3500 non5300
-γηροκο geroco9586
-γησ lerr0145 terr7432 terrz0049
-γι et8900
-γιγ gig1868 gigant7169
-γιγαντ gigant9212
-γιγνομ et6500
-γιεζ giez8189
-γιζερι genser5275 gizeri2966
-γιλιελ guliel5450
-γιν estot0044 fant0033 fier1222 finnt0051 fit1545 fiunt0653 flunt0173 mete0040
-γινεσθ fiat4305
-γινοιτ per9000
-γινομε effici4004 et5400
-γινωσκ cognos2722 scitot0148
-γιο fil6001
-γιον fil6900
-γιοσ fil7801
-γιω et2200 fil7400
-γλαβ glab8583
-γλαβρι glabr6282
-γλαυκ glauc8673
-γλισχρ uiscos8585
-γλυκ dulc5728
-γλυκασ dulced8613
-γλυκει et6500 uid2500
-γλυκερ glyc5317
-γλυκυτ dulced4032 dulcis1838
-γλυπτ et2300 sculpt7153
-γλωσσ apis0052 lingu7442
-γλωττ lingu4924
-γν et7600
-γναι et8000
-γνησιω et5700 qui2600
-γνοντ cognit2701 cum2300
-γνοφ calig4211
-γνω cognit3213 notit1124 scient2110
-γνωθ et9500
-γνωμ maliqn0082 senten2421
-γνωματ et8700
-γνωμον gnom3746 indic3301
-γνων cognos2905
-γνωρι et3200 omn4000
-γνωριζ et2000 innote0333
-γνωριμ et2300 not4204
-γνωριο et8100
-γνωσ cognit3119 scient2618
-γνωσθ et6500
-γνωσθη quod9000
-γνωστ not6102
-γνωστι cognos3301 gnosti2082
-γνωτ cognos5202
-γνωτωσ et8100
-γογγυζ murmur7315 qui2100
-γογγυλ gongul6442
-γογγυσ et2600 murmur7029
-γοδολι godol5792 interf2200
-γοητ impost2508 praest3100
-γοητει impost2403 incant3313
-γοθολι gothol9393
-γοθονι gothon9078
-γολγοθ golgot9292
-γολιαθ goliat7770
-γομ et3700 onus4505
-γομορρ gomorr9589
-γον flect0536 flecte0290 genufl0137 parent3822
-γονατ gen3601 genu3906
-γονευ parent9805
-γονιμ et8800
-γονορρ gonorr7683
-γοντοφ lib2000
-γονυκλ genufl9357
-γονυπε eum9000
-γοξηʹ dynast8000
-γορ enim6800 uers2600
-γοργ et4600
-γοργον gorg8190
-γοργοτ 18100
-γοργωσ in8500
-γορδια gordia9688
-γορτυν gortyn9081
-γοτθ goth4258 gotth4675
-γουν igitur2107
-γουνατ genu4001
-γρ gr3608
-γρhγ eubul2812 greg4700
-γρhγop greg8600
-γρα spirit2900 uers2900
-γραικ craec1223 graec5606
-γραμ litt4138 liu0524
-γραμμ line3615
-γραμμα gramma1965 scrib4513
-γρανατ granat9057
-γραπτ grapt0776 script5100
-γρατ grat8500
-γρατια gratia8468
-γραφ pictur0054 scrib1230 scribe0544 script4941 serip0036
-γραφει ad3600 et3000
-γραφικ script6202
-γραψ graps0170 scrib2406
-γρηγ eubul3300 greg5900
-γρηγορ greg7144 gregor0294
-γρυλλ gryll8385
-γρυπ ann2700 gryp5447
-γυι cap3500 lib5500
-γυμν nud7750
-γυμναζ exerc2805 exerce3108
-γυμνασ assues0320 exerci4602 gymnas0481
-γυμνικ uid6000
-γυμνοτ an9100
-γυμνωθ qui8700
-γυμνωσ in9200
-γυν muli5219 uxor2108
-γυναι muli4102 mulier3433
-γυναικ epidau0023 fem0523 gynzco0086 muli3853 mulieb0351 mulier0021 uxor3045
-γυναιξ muli5507
-γυπ uultur6652
-γυρ gyr8575
-γυρολι gyroli6983
-γυψ gyps8375
-γωβρυ gobry8088
-γωγ et3400 gog3835 magog0022
-γων quod9000
-γωνι angul7055
-δ bd0022 boisso0026 boiu0024 czar0058 elian0088 erupt0062 exorie0087 hosp0027 infent0023 inquil0029 inscen0090 nitent0094 nocent0034 phys0044 quatie0036 serent0091 sozom0022 tau0054
-δaι u8700
-δe de3900
-δʹ 1u0136 43718 iu2230
-δα aut2000
-δαβι dauid7500
-δαβιδ dauid7958 dauidi0031 michol0081
-δαγ dag4678 saul3000
-δαδ et7000
-δαδουχ in6300
-δαθ dathan9393
-δαιδαλ ex9100
-δαιμ daem9306
-δαιμο daem9206
-δαιμον daeem0193 daem5668 daemon0482 dazm0055 demoni0286 dzem0058 dzm0081 emon0094 geni0173
-δαιτυμ conuiu9206
-δακ dac7229
-δακι dac9224
-δακν et6600 mors2700
-δακρ in8500
-δακρυ lacrym7068
-δακτυλ annul1537 digit5973
-δαλ dalmat7108
-δαλαση dalass8312
-δαλασσ dalass8658
-δαλματ dalm0771 dalmat8379
-δαμαλ damal1784 damali0880 uacc2863 uitul3511
-δαμαρ in7000
-δαμασ damas6666 dom2900
-δαμασκ damasc8474
-δαματρ damatr8386
-δαμιαν damian8675
-δαν dan6937
-δανα dana4164
-δανει aut4300 et3800
-δανειζ fen2112 mutu2902
-δανεισ credit5708 fenera0093
-δανιηλ daniel9080
-δανουβ danub8239
-δαπαν sumpt3210
-δαπανω et4300 qua4700
-δαρ dar9301
-δαρδαν dardan8464
-δαρει dar6109 hystas0036
-δαρησ mult8800
-δαρισα pharis8603
-δασ conden2912 loc2600
-δασκυλ 08100
-δασμ tribut6403
-δαταξ consti8200
-δαυιδ dauid9015
-δαυιδι dauidi7509
-δαυιτι dauid6000 ut2600
-δαφν daphn7486 daphne1780
-δαψιλ ad2200 et3900
-δαψιλε et2100 libera2000
-δε 0000045 0b0085 1500036 1650034 1d0024 2010082 2ut0069 55340086 730024 aan0028 abeg0055 abr0021 abut0040 acrit0023 aestua0091 agitan0021 alexia0026 allatu0030 allect0025 allu0038 amem0038 amicis0027 amot0022 amul0044 angl0021 apes0028 appete0021 armand0058 arr0088 asseue0033 at0533 ate0025 attig0023 attoni0037 ault0060 ausug0090 aut4970 auten0065 ay0023 bitum0085 booz0038 canend0031 capita0023 carr0032 cartil0056 cc0056 ch0029 cinn0026 clari0026 coct0048 confre0038 contru0025 corpus0043 cz0081 deced0027 deleg0036 depugn0040 dictit0024 diffug0047 diuex0089 dolu0050 durau0020 edi0020 emilt0064 emitte0061 ert0022 erupt0022 ess80040 etymol0051 euocat0030 excub0062 exprom0028 exspir0039 fatig0030 formic0057 fructu0033 gad0032 goan0033 gothof0054 hali0067 hoec0087 hud0026 iec0024 ilic0089 ilud0030 inach0036 indaga0028 infent0023 infix0042 ingemu0021 innote0034 inscul0025 insigu0080 inung0022 iouian0053 irroga0024 iss0020 ith0024 iugul0020 iuueni0026 kist0083 lacera0041 lacun0048 lee0043 lilud0053 llud0070 lsracl0084 maleuo0031 meat0031 mers0049 molien0066 molt0087 myri0073 nauarr0040 nef0032 numit0061 obtig0020 obtrun0031 octuag0087 odiss0041 omg0046 ond0079 opperi0083 parant0045 parric0029 paucis0034 percun0041 pernoc0031 persug0031 phanic0082 phocae0028 pituit0086 pluui0020 poetz0090 polesl0040 porr0749 potien0034 praeda0022 praetu0090 prefu0021 prehen0022 pridi0027 prosac0035 prosug0024 ptu0058 pugill0082 pugnat0025 purgan0047 putab0053 querul0075 quirit0055 rant0023 raptim0021 recoll0022 reduct0026 regali0082 remiti0081 respub0091 resump0031 rogar0051 rus0023 sabaud0040 sanx0021 scalig0027 scapul0030 select0023 semiss0085 sepeli0023 speb0020 spectr0041 spret0028 stragu0036 submer0033 subrog0024 succ0020 suid0052 supput0023 t60048 theope0033 tinct0028 tr0041 trunca0020 uelit0023 uentid0085 uer3254 uerten0020 uides0045 uint0027 uiol0024 uocul0073 uolat0021 upplic0022 xul0079 zut0094
-δεαβολ deabol8688
-δεβωρ deb3400
-δεδ dat4103 est3500
-δεδεικ demons2702 est3700
-δεδεμ uinct8001
-δεδεμε ligat1834 uinct4213
-δεδηλω ut2400
-δεδι et9200
-δεδιηγ ut8600
-δεδικα est4300 iustif5204
-δεδιοτ et9200
-δεδιωσ in2100
-δεδογμ et3200
-δεδοικ ne3700
-δεδοκτ est7300
-δεδοξα glorif3805 glorio3010
-δεδοσθ dat9600
-δεδοτ dat4003 est4200
-δεδουλ qui6300 seru3000
-δεδυκ iam3400 occid4700
-δεδυν et9200
-δεδυνη et5100 non3300
-δεδωκ ded5011 dedist0834
-δεδωκο ded3800 qui4000
-δεδωρ est8100
-δεε met3903
-δεετ deum8600
-δεη orat2200 prec4402
-δεηθ et6700
-δεηθωμ deprec6503 et2100
-δει oport4338 oporte0651
-δειγ argume2002 et2000 in2900 indic2602
-δεικν innuen0222 ostend4805
-δεικνυ ostend4020
-δειλ et2100 timid3255
-δειλαι mis4801
-δειλι timidi1156
-δειλιω non7800
-δεινοτ et3400
-δεινωσ grauit2407
-δειξ ostend4513 ostens0221
-δειξατ ostend9500
-δειπν cen2327 coen2550
-δειρ et8500
-δεισ ne2400
-δεισθ opus2300 ut2000
-δεισιδ supers7706
-δειτ indig2711 opus2602
-δειχθ ut3000
-δειχθη d9000
-δεκ dec6021 tredec0222
-δεκαδ decad4186 denar2615
-δεκαδυ duodec6301 unus2900
-δεκαεπ ign3400 in3300
-δεκαετ ann2600 decenn6053
-δεκαλο decalo8675
-δεκαπλ deci4317 multip3900
-δεκαπο decapo8888
-δεκαρχ decan3955 decarc1083 decuri1255
-δεκαστ de5100
-δεκατ decim5917 decum0284
-δεκεμβ decemb7055
-δεκι dec7102
-δεκρετ decret7500
-δεκτ accept4203
-δεκτε est5900 et3000
-δεκτικ capax3744 et2300
-δελεαζ et7600
-δελεαν delean9090
-δελτωτ deltot8383
-δελφ delph7053 uicesi2500
-δελφιν delph8243
-δεμ corp7200
-δενδερ dend4579 dender4581
-δενδρ arb7346
-δεξασθ ut8900
-δεξι dex0092 dext2771 dextr3961 dextro0163
-δεξιοκ dexioc8383
-δεξιτε supr8300
-δεξιωσ ac2000 et3700
-δεξωντ ill8500
-δεοιτ se4700 ut3300
-δεομ te2700
-δεομεθ et4300 te2400
-δεομεν egent0024
-δεον oport2004
-δεοντω omn6900
-δεοσ met3704
-δεουσ et8900
-δεπορτ deport7204
-δερ pell4318
-δερκ derc6423
-δερκε in8300
-δερματ pellic5230
-δερμοκ dermoc8686
-δεσ uincul5907
-δεσμ ligand0143 uincul6142
-δεσμευ ad4200 est3800
-δεσμι uinct6222
-δεσμοφ carc9101
-δεσμωτ carc3016
-δεσποζ dom4200 domina2103
-δεσποι dom4301
-δεσποσ ac4600 impera4200
-δεσποτ despol0163 despot0958 dom6510 heril0095
-δευρ uen2101
-δευτ uenit7374
-δευτερ deut0025 deuter0293 secund5723 undena0082
-δεφενσ defens7201
-δεχεσθ admitt2201 recipi2902
-δεχθησ ad3400 admitt2501 recipi2901
-δεχομε et5900 recip3502
-δεω et8500
-δη cf0021 eia0078
-δηγ mors6303
-δηλ liqu0335
-δηλαδ scilic2208 uideli2215
-δηλητη et6900
-δηλο signif3502
-δηλονο scilic2207
-δηλουμ et4200 per4500
-δηλουν signif3201
-δηλω est9100
-δηλωθε et3100 in5900
-δηλωθη anim8700
-δηλωσ et3000
-δηλωτι declar2301 indica2001
-δημ cocal0037 plebs0226 popul4108
-δημαγω in4100 omn4000
-δημαρχ pleb2203 tribun4103
-δημευ bon2500 public4602
-δημευσ bon4500 public5202
-δημηγο conc3413
-δημητρ demetr7179
-δημι carnif6750 ill2900
-δημιου creand0132 creatr0273 opifex0451 opific0751
-δημοκρ democr9497
-δημοσθ demost6780 orat2300
-δημοσι fisc0638 fiscal0179 public5931
-δημοτ popula8500
-δημουρ creat8300
-δημοφι demoph9595
-δημωδ et9300
-δηναρι denar4444 denari5396
-δηπ et2200
-δηποτ et2700
-δηπουθ et3000
-δησ et6300 ill3000
-δι per4221
-δια bes0024 canend0032 decoll0079 denota0038 eaprop0040 foram0031 idcirc0237 ide0327 ideire0041 median0031 ob1042 oh0034 per4048 propt2260 propte0746 tl0086
-διαβαι ad2400 et2100
-διαβαλ calumn3612
-διαβασ loc9000
-διαβεβ et2800
-διαβη gress7333
-διαβησ et6800
-διαβιβ ad4600 et4700
-διαβοη et9400
-διαβολ diabol7566
-διαβου consil5900
-διαγ in2600
-διαγαγ in6900
-διαγγε et3600 in5300
-διαγεγ ad3300 ann3800
-διαγεν ann3300 et2900 temp2600
-διαγιν cognos7401
-διαγν cum3700 ips3900
-διαγνω cognit3203
-διαγορ et4600 qui2200
-διαγρα descri7605
-διαγωγ cenobi0039 uit3401
-διαγων cap2100 cum5800
-διαδεξ succes4003
-διαδη diadem8566
-διαδιδ et7100 qui2100
-διαδοσ ad4100 et4400
-διαδοχ diadoc0252 succes5326
-διαδρ et3400 qui5500
-διαδρα et2700 in5900
-διαζευ disiun3519
-διαζυγ diuort5332 est3200
-διαθ affect3703 et2100
-διαθεμ et6100 qua2800
-διαθεσ affect3606
-διαθηκ testam6855
-διαθησ et8700
-διαθρε et4900
-διαθρο in8200
-διαιρ diuid3421
-διαιρε diuis3615 diuisi0337
-διαιρη diuid5501
-διαιρο diuid3706
-διαιτ uict2103
-διαιτω de8300
-διαιων et4700 perpet4800
-διακαω et8200
-διακεκ distin2403 torrid1460
-διακελ in3300 iub6001
-διακεν a2800 et3300
-διακιν et8800
-διακομ ad9500
-διακον diac4989 diacon0885 minist3229
-διακοπ et9400
-διακοσ 2000229 ccx0145 ducent3923
-διακρα ill7700
-διακρι diiudi0630 discer1447 discre1029 disgre0085 distin1922 haesit0161 secern0250
-διακυβ et8800
-διακωλ in5600
-διαλαβ a2000 de7400
-διαλαλ atqu8000
-διαλαμ et2400
-διαλει interu6504
-διαλεκ dialec2181 lingu3904
-διαλεξ disput3215
-διαλεχ et2400
-διαληψ de4300
-διαλιθ et7800
-διαλλ coll7701
-διαλλα et3000 reconc4111
-διαλογ cogita3603 dialog2671
-διαλυ dissol3609 et2300
-διαλυθ et5300 impera2000
-διαλυσ et2500
-διαλυτ quod4000
-διαμαρ contes1136 protes0645
-διαμαχ est9100
-διαμει et9300
-διαμεν perman5212
-διαμερ diuid3903 diuis2201
-διαμετ diam0176 diamet5544
-διαμην in9300
-διαν et8500
-διαναπ omn2900 ut3100
-διανασ et8000
-διανει et9200
-διανεμ distri5207
-διανισ et9400
-διανο cogit2202
-διανοη cogita3102
-διανοι diance0087 ment3608
-διανομ de2800 et2700
-διανοο et9000
-διανυκ pernoc9400
-διανυσ ann9000
-διαπ semp4902
-διαπεμ se8900
-διαπεπ et9000
-διαπισ resurr8400
-διαπλα ac4800 et3800
-διαπλω in8600
-διαπνε dies3200 et5500
-διαπολ bell5000 cum4100
-διαπον in9500
-διαπορ peramb0852
-διαπρε legat2403
-διαπυρ et5100
-διαρκε ann5800 regn3400
-διαρπα et2800 in2900
-διαρρη et2300
-διαρχι princi8200
-διασαφ declar2000
-διασκε dissip2712 et4900
-διασκο disper4205
-διασπ hoc2300 matrim2802
-διασπα in2200
-διασπο disper9706
-διασπω et9000
-διαστ distan3200 et3000
-διαστα dimens1865 et3500 spati0031
-διαστε et2700 in3100
-διαστη interu3625
-διαστι distin9502
-διαστρ et2800 peruer5114
-διασυρ aut4200 et3100
-διασωζ in2200 qua2400
-διασωθ et2900 euas4003 lib2100
-διασωσ sal2602
-διατ quar3705
-διατα consti8400
-διαταγ consti4701 sunt2200
-διαταξ consti3606
-διατασ consti9100
-διαταχ consti6800 de2600
-διατεθ atqu2300 et4100
-διατει et4200
-διατελ et9000
-διατετ est2100
-διατηρ et4700 seru2000
-διατιθ testan0025
-διατρα et9200
-διατρε nutr2505 qui5300
-διαττ prosil3811 stell5100
-διατυπ ab2100 consti2100 in2300
-διαυγ et8900
-διαυγε et9000
-διαυλ et6100
-διαφαν et4100 perspi2701
-διαφερ diff0832
-διαφευ et9300
-διαφηκ qui8200
-διαφθα et3900
-διαφθε corrum2319
-διαφθο corrup6505
-διαφορ difere0093 differ1747 discri0522 diuers2847
-διαφυγ effug2610
-διαφυλ conser2402 et3300 seru2000
-διαφων dissen2412
-διαχει et7400
-διαχρη in8700
-διαχωρ a2200 dissep1085 est2200 quod3400
-διαψαλ diapsa8393
-διαψευ et7900
-διβαμβ dibamb5800
-διβελλ uexill8513
-διγ digest4820 ulpian0420
-διγαμ digam4453
-διγαμη a4800
-διγαμι digam7610
-διγεστ digest5529
-διδ dant0622 dantur0452 did0020 fr0039
-διδαγ doctr6500 et2800
-διδαξ doc3007 doceb0393
-διδασκ doc1844 doce0242 docemu0060 docend0372 docent0668 doct1963 doctr1837 doctri0038 doctur0090 magist1534
-διδαχ doctr9305
-διδαχθ eor8800
-διδο dant3805 in2300
-διδον dar3809
-διδοσθ dar3003 et2300
-διδοτ datur3813
-διδραχ didrac9150
-διδυμ didym2688 gem6449
-διδυμο didymo7141
-διδω dat2708
-διδωμ do6423
-διδωσ et2500 sunt4800
-διε et5700
-διεβ cum2300 in3500
-διεβαι in8800
-διεβαλ cum3800 et5400
-διεβεβ in9400
-διεβιβ in9100
-διεγει ad3300 excit5311
-διεγνω et6100 non3000
-διεδεξ succes4203
-διεδεχ succes9502
-διεζευ disiun8403
-διεθ dispos4102 et4600
-διειλ diuis6803
-διειλη est2700
-διειπ et5300 post3800
-διεκδι sib2600 uindic5602
-διεκει in9100
-διεκπε qui9000
-διεκρα in5000
-διεκρι discep8304
-διεκωλ cum3800 qui5200
-διελ et2400
-διελαβ dix3300
-διελαμ ad3600 et4700
-διελεγ ill2200
-διελελ in8100
-διελευ pertra3603 transi3300
-διεληλ loc9200
-διελογ cogita5000 ill3300
-διελυ et2600 impera4600
-διελυσ dissol9502
-διεμαρ testif8905
-διεμει in5300
-διεμην cum8900
-διενει et9200
-διενερ et2500
-διενεχ int3000 reg2100
-διενην a3900 diff2304
-διενοε ad4800 se4600
-διενοη et8700
-διεξελ et3600
-διεξερ et9100
-διεξοδ decurs2100
-διεπεμ et9100
-διεπερ in7200
-διεπορ in8900
-διεπρα et2500
-διεπρε enitu9128
-διερευ ess3100 et5700
-διερμη interp9602
-διερρη dirupi2058 et5900
-διερχ et2900
-διεσκε ad2000 dissip3208
-διεσκο disper9605
-διεσπα disper5808 sunt2600
-διεστ in9100
-διεστε et8900
-διεστη a2000 dist2805
-διεστρ peruer9511
-διεσωζ tant8100
-διεσωθ euas5003 non3700
-διεσωσ et9000
-διεταξ consti2500
-διετει ut6800
-διετελ et4900
-διετηρ et9100
-διετι bienn7322
-διετιθ ac3400 in3200
-διετρε et5500
-διευθυ de2100 est3900 in2300
-διεφθα corrup2606
-διεφθο et9400
-διεχ dist9202
-διεχει et9100
-διεχρη in7200
-διηγη narrat6213
-διηγημ dict8400
-διηγησ narrab0379 narrau1036
-διηγορ declar8300
-διηγου de9200
-διηκον minist9601
-διηκου ill8700
-διηλεγ de9100
-διηλθ per2700 pertra2507
-διηλλα reconc9102
-διημαρ ess2000 et2300 in4100
-διηνεγ in8000
-διηνεκ perpet4013
-διηνεχ et8700
-διηνοι et8900
-διηρ birem9673
-διηρημ diuis5605 et2600
-διηρην in5700
-διηρκε ann4200 durau4400
-διηρπα ad2200 cum2200 diripi2312 diripu2627
-διηρχ ad5000 et3700
-διθει quod7800
-διι cum3700 et2600 qua2700
-διιθυν ann6700 et2200
-διιππε et7600
-διιστω peccat7300
-διισχυ ess3500 et2300
-δικ instar1420
-δικαζ iudic3903 litig0554 litiga0535
-δικαι aeq0337 aequit0025 iuslif0025 iust6065
-δικαιο iurisd0151 iuslit0253 iustis0260 iustit6976
-δικαιω iuslif0251 iustif1645
-δικανι bacul4817
-δικασ iudic5101 iudica2201
-δικασθ iudic8800
-δικαστ iudic4511 iudici0728 stit0122
-δικορ dic9500
-δικτατ dictat7868
-δικτυ ret9414
-διλιππ philip9001
-διμην dier8100
-διμοιρ bess4922 trient4407
-διο ide1923 quamob0721
-διογεν diogen6960
-διοδ alp6900
-διοδευ et6100 eum2400
-διοδωρ diod9170
-διοικ admini3312
-διοικη admini3608 dicece1127
-διοικο et9200
-διοισ a5700 ad3300
-διοκλη diocle8584
-διολ et2800 omn3600
-διομηδ diomed9686
-διον sanct8100
-διονυσ bacch0634 dionys7563
-διοπερ quamob2003
-διοπτρ dioptr8989
-διορθ corrig9612
-διορθο corrig6105 et2400
-διορθω correc2034 corrig2722 emenda1626
-διοριζ decern3023
-διορισ qua2600 sunt2400
-διορυσ ubi8000
-διορυτ qui7800
-διοσ iou8535
-διοσκο diosc7780 diosco0285
-διοσπο diospo6390 reg2400
-διοτ quod2701
-διπηχ bicubi8969
-διπλ duplex2524 duplic4021
-διπλασ dupl3839
-διπλο duplex2009 duplic3809
-διπλοι diploi9180
-διπλωσ duplic9302
-διπτυχ descri2200 diptyc7269
-δισ bis6821
-δισεξα duc2100 sobr5520
-δισκ disc7403
-δισμυρ mill6100 scrupu2211
-διστασ quod7300
-διστομ part2400 utr3500
-διστρ distr8585
-δισυλλ de3200 trisyl3843
-δισχιλ bis2501 mill5503
-διττ duplex2817 duplic2607
-διττωσ duplic9302
-διφαλα diphal3150 duplic4400
-διφενσ defens5804
-διφθερ in6100
-διφρ curr2602 sell4616
-διφυ et7700
-διχ bifar0540 sin3103
-διχομη lun2101 ment6800
-διχονο et9100
-διχοστ dissen5606 eos3100
-διχοτο aequal3400 dimidi0021 gibbos0023 sec2500
-διψ sit4701 siti0754 sitim1185
-διψωντ et2000 sitien4937
-διψωσ sitien7821
-διωγμ persec6526
-διωδευ per5300 quam3900
-διωκ insequ0823 perseq2830
-διωκισ p8200
-διωκτ persec9705
-διωλυγ pag8500
-διωμολ et4700 impera4100
-διωξ perseq2704
-διωρθω correx9126
-διωρισ defini2005
-διωρυγ flum8001
-δμω de8200
-δν et2400
-δο aut2100 et5300
-δογ dogm1481 dogmat3667
-δογματ dogmat2809
-δοθ dat3106
-δοθεισ dat5203
-δοθησ dab9108
-δοι 12200 de3100 non3800
-δοκ orth0030 tign0088 trab0024 uid4613
-δοκειτ put4401
-δοκιμ probat6112
-δοκιμι ab5500
-δοκιμω ac2700 probat6405
-δοκο uid2100
-δοκοι impera2400
-δοκουν uid3602
-δολ dol6813
-δολερ pond7301
-δολι dolos6646
-δολιοτ dol9200
-δολοφο cedr5000
-δοματ don6400
-δομεστ domesl0080 domest7344
-δομετι domiti7884
-δομητο et7800
-δομινι domini8200
-δομν domn8014
-δομνιν domn5205 p2500
-δοναμ ali2600 et6100
-δονατ donat8704
-δονατι donati8456
-δοντ ded3502 qui4200
-δοξ clarit0234 glor6078 gloriz0059 opin0720
-δοξαζ glorif3329
-δοξασ clarif0025 et3400 glorif4209
-δοξασθ glorif5605
-δοξαστ intell8300
-δοξολο doxolo0689 glorif3110
-δοξομα non8200
-δοξω ne9500
-δοο et7300
-δορ hast5015 in2000
-δορατ hast5818
-δορκ dorc8585
-δορκαδ capre4441 hinnul2414
-δοροστ dorost7585
-δορυαλ captiu5602
-δορυλα doryla4294 doryle3091
-δορυφο satell3934
-δοσ da3542
-δοσιθε dosith8291
-δοτ dat7202
-δου et9500
-δουκ duc4708
-δουκαι des2700 le2300
-δουκικ in6200 lib2600
-δουλ ancill0534 ser1323 seru6241
-δουλαγ cum9000
-δουλει seruit6744
-δουλευ seru2405 serui1235 seruie1051
-δουλικ seruil8335
-δουν dar3013
-δουξ dux7005
-δοχ et7500
-δοχει recept6606
-δοχεια deposi5001 pecuni2800
-δρα dram0931 ill2200 in2200
-δραγ manipu9629
-δραγωτ dragot8072
-δρακ drac8179
-δρακον drac6502
-δρακου dracul9123
-δραμ dram0628 et5600
-δραματ ad6500
-δραν fac2701
-δραξαμ ali9100
-δρασ et2100 in2500
-δρασμ et9100
-δραστη et3000 ill2100
-δραστι effica4100
-δραχμ drachm9679
-δρεπ decerp8614
-δρεπαν drepan1289 falc5663
-δριμυτ acrim2059 et6700
-δριστρ dristr8886
-δρο et6700
-δρομ curs6632 cursu0185 drom0534
-δρομαι in8600
-δρομων celoc1649 trirem4405
-δροσ pru0022 ror4536 ros2612
-δρουγγ drung0755 drunga4766
-δρουσ drus6043 eius3400
-δρυμ salt2603 silu5027
-δρυμων reg8500
-δρωμεν ea2100 qua2700 qui2100
-δρωντ in9400
-δσ et2000 qui4600
-δσα et8800
-δσο et2900 qui5900
-δτι quod3700
-δυαδ binar2236 dualit2600
-δυαρχι dualit3329 princi5800
-δυασ dyas3147
-δυετ occid8600
-δυν occid2821 poss3307
-δυναιμ et8100
-δυναιτ poss3700
-δυναμ copi0521 facult0525 potent1845 priora0060 tatic0021 uirt2630
-δυναμε poss2410 possum0526
-δυναντ poss6704
-δυνασ pot8202
-δυνασθ potest7402
-δυναστ dynast0937 potent2806
-δυνατ possib0555 potest3721
-δυνατω potent6002
-δυνηθ poss3202
-δυνηθε poss5100
-δυνηθω poss5000 ut4300
-δυνησ pot5003
-δυνωντ in8800
-δυο bidu0050 bienn0126 dua0449 duab0647 duar0256 duas1470 due0039 duo2274 duob0946 duor0357 duos1267 duz0092
-δυοκαι duodec7704
-δυομεν occide9401
-δυρραχ dyrrac3476 dyrrha1971
-δυσαλω de9100
-δυσβατ diffic3902 et3300
-δυσγεν et3000 ignobi5911
-δυσειδ et4200
-δυσεντ dysent8893
-δυσερμ diffic3901 interp2200 serm2600
-δυσι occas6300
-δυσκατ diffic9604
-δυσκολ diffic6807
-δυσκρα temper6201
-δυσμ occas2806 occide2106
-δυσμεν et4100 host2601
-δυσπρα et9400
-δυσσεβ imp3203 impiet2014
-δυστυχ infort0722
-δυσφημ blasph4303 et5100
-δυσφορ et6000 impera2800
-δυσχερ diffic2417
-δυσχωρ ex2300 in6700
-δυσωδ pro8000
-δυσωδι fet3608 foet2039 graueo2187
-δυσωπ ut2000
-δυσωπη et9300
-δυσωπο te8200
-δυτ ips9300
-δυτικ occide5810
-δυω duo3202
-δω ded4901 det3302
-δωδεκ duodec7242
-δωδεκα dodeca0867 duodec5112 duoden0942
-δωη det7004
-δωμ dem7800
-δωματ tect6507
-δωρ don5036 mun2217
-δωρε don3411
-δωρη don7303
-δωρηθ uel6800
-δωρησ et8800
-δωροδο corrup4301 de2400 don2300
-δωροθε doroth9492
-δωροφο don5900 oblat3301
-δωσ dab5341
-ε7 coss5601
-εq u8000
-εt an4300 u2500
-εtc spirit8100
-εx iam2200 temp4400
-εʹ 53615 u2510
-εα sin2400
-εαα dic7300
-εαι et5300
-εαλ capt4006
-εαλλ qui5600
-εαλωκο et5700 in3200
-εαλωσ capt4900 sunt3100
-εαν ades0081 si6213
-εαρ uer6300
-εαριν uern7152
-εασ et5000 ut2500
-εασιλ impera9100
-εατ aut9200
-εαυτ 8c0027 adig0022 eips0096 nobisi0093 nosips0093 nosmet0065 peis0081 se2236 seips1186 semeti0381 ses0421 sib1329 sibiip0096 sibim0065 sibime0084 suapt0027 uendic0091 uosips0092 uosmet0090
-εαυταμ u8700
-εαχυγα genu6200
-εβαδισ non8200
-εβαλ mis2801
-εβαλλ et2700 impera2900 in2800
-εβαπτι baptiz6215
-εβασιλ argi0085 regnau1035
-εβαστα portas0930 portau2733
-εβδελυ abomin4707 et2500 sunt2200
-εβδο hebdom9202
-εβδομ septim4538
-εβδομα hebd0244 hebdom4155
-εβδομη septua5254
-εβεβαι confir5303 et2800
-εβεβηλ profan8802
-εβερ heb5251
-εβιασα attul3700 uim5701
-εβλαπτ ill9000
-εβλαστ germin6420
-εβλασφ et9500
-εβλεπ uid9700
-εβλεψ in2000 uid3300
-εβληθ est2600
-εβο clam2803 exclam2011
-εβοηθ adiuu3704 et4400
-εβουλ uol2405
-εβουλε consil2202
-εβουλο uolu5200
-εβρ hebr7314
-εβραι hebra1162 hebrae4065
-εβραιδ hebrai5218 lingu2100
-εβραικ hebrai6133
-εβραισ hebrai8207
-εβρεξ et9100
-εγʹ in7800
-εγγ prop3313
-εγγαδδ engadd8383
-εγγαστ engast6575 uentri2500
-εγγεγρ uerb8800
-εγγεν et8800
-εγγιζ approp3515
-εγγιν ac2600
-εγγισ ad4300 approp5305
-εγγισα acced7100
-εγγιστ proxim4207
-εγγον nepot4418 nept1227
-εγγραφ script4805
-εγγυ fideiu1845 sideiu1793
-εγγυητ fideiu3941 uel2800
-εγγυθ est8600
-εγγυτε propin9302
-εγγυτη caus8400
-εγεινα fil9200
-εγειρη per5700
-εγελασ ris7402
-εγεμισ et8900
-εγεν fact2913 fuist0021
-εγενηθ fact4802
-εγενν genu4617 genuis0422 robo0031
-εγεννη est2200 nat4405
-εγενομ fact2300 sum3000
-εγερ resurr3902
-εγερθ excit2102
-εγερθη et5200
-εγερσ resurr7201
-εγηγερ resurr3201
-εγημ dux7602 nups2008
-εγιγν cum4000 et2300 in2800
-εγιν et2700 in2100
-εγινωσ cognos2702
-εγκαθε p8100
-εγκαθι ad2100 in6100
-εγκαιν dedica2211 encen0591
-εγκαλ accus2209
-εγκαλε et8100
-εγκαλλ dec2800 orname3004
-εγκαλο et4300 ill4600
-εγκαρδ in9000
-εγκαρτ in3000
-εγκατ in8900
-εγκατα dereli3433
-εγκατε dereli4215
-εγκατο qui9000
-εγκειμ et4100
-εγκεκλ inclin2101 ips2200 magn3000
-εγκεκρ in2900 occult2800
-εγκελε iub4101
-εγκεφα cerebr6463
-εγκεχε ad4400 cui3500
-εγκλει clausu0388 includ2223
-εγκλη crim3123 crimen1629
-εγκλημ caus2300 crimin5437
-εγκλι inclin8203
-εγκοσμ mund3300 mundan4203 supram1130
-εγκρατ contin2705 encrat0389
-εγκριν in8400
-εγκρυμ insidi4102
-εγκυκλ circul5402 litt2600
-εγκυμο in3400 uter5001
-εγκωμι encom1487 encomi1096 laud3604
-εγνωκ cognou4703 et5000
-εγνωκα cognou5202 quon2200
-εγνωκε cognou5101 utiqu2500
-εγνωμ et2000 nou4200
-εγνωρι innotu0830
-εγνωσ cognou4310
-εγνωσμ et9400
-εγνωστ in9100
-εγνωτ nost8600
-εγογγυ murmur9409
-εγραφ scrips2005 script2501
-εγραψ scrips5817
-εγραψα scrips7803
-εγρηγο uigil3009 uigila3618
-εγχρον temp4700
-εγχωρ nihil8600
-εγχωρι reg2901
-εγχωρο et9100
-εγω ego7366
-εγωγ ego3902
-εδακν et7900
-εδαφ pauime2955 sol4301
-εδε oport2410 oportu0436
-εδεδι impera2300 ne2700
-εδεδοκ de5500 ut3700
-εδεδωκ in8500
-εδεηθ opus4200 pro2200
-εδεικν et7100
-εδειλι formid2602 non2400 qui2400
-εδειμα in7400
-εδειξ ostend3606
-εδειχθ est2400
-εδεμ edem4732
-εδεξαμ et9000
-εδεξαν et2500 recep2400
-εδεξασ accepi7305
-εδεξατ accep2003 suscep2004
-εδεξιω et8500
-εδεσ edess2415 fercul3444
-εδεσθ comed8801
-εδεσσ edess8057 edesse1029
-εδεσση edesse7157
-εδεχθ ab8900
-εδη exerci2200 reg7200
-εδηλ signif2202
-εδηλο impera8400
-εδημιο est3200 non4000
-εδησ et9300
-εδιδαξ docu7325
-εδιδασ doc4505 docu2607
-εδιδαχ edoct3213 sum2800
-εδιδο in2300 se5100
-εδιδοτ dab2301 dat2400
-εδικαι iustif4410
-εδιστα dubita7503
-εδιψ sitiu9494
-εδιωκ persec2803 perseq3405
-εδιωξ et3500 persec4302
-εδογμα docu2203 ess3600 et2900
-εδοθ dat4810 est3500
-εδοκ uid2403
-εδοκιμ probas7157
-εδοκο cum2300 uid6100
-εδοξ uis3308
-εδοξαζ cum2700 glorif4301
-εδοξασ glorif4809
-εδοξολ concel8318
-εδρ et4700 in4000
-εδραζ stabil8902
-εδραι stabil9504
-εδραμ cucurr4743
-εδρασ et9200
-εδυνατ pot5600 quam3800
-εδυνηθ potu9501
-εδυσφο et7900
-εδυσχε indign9200
-εδω princi8600
-εδωδιμ et8600
-εδωκ ded6620 dedist0528
-εδωμ edom7965
-εδωρησ in7500
-εεε non6200
-εει est3600 et2700
-εεκ ex8400
-εερ sacerd4300 templ4300
-εεωτιο p8800
-εζεκι ezec0281 ezech4878 ezechi2722 ezeci0590
-εζεκιη ezechi8704
-εζηλωσ est8500
-εζησ et2200 uix6103
-εζητ et3100
-εζητηθ sunt8900
-εζητησ et2400 eum3100 quaesi3206
-εζητο qua5900
-εζωγρ in7000
-εζωγρα imag5700
-εζων apud8700
-εζωωσ uiuifi8900
-εην et8700
-εθανατ peccat6700
-εθαρρ in9100
-εθαυμα admira3005 demira0285 mirat0947
-εθαψ in8900
-εθε cum2100 mor4300
-εθεασα uid5601
-εθελον ann8000
-εθελου et8200
-εθεμελ eam2200 fundas1992 fundau3961
-εθεντ in2100 posu4904
-εθεραπ ill2000 sanau1421
-εθεσπι et8000
-εθετ posu3410
-εθεωρ et4800 uideb4202
-εθεωρο aspici3513 et4400
-εθεωσ deific6403
-εθη et3000 mor3900
-εθηκ posu5210 posuis0023
-εθιζ assues2927
-εθιμ consue8801
-εθν ethnic0124 gent7364 tyrach0021
-εθνικ ethnic1840 gent2402 gentil3919
-εθο i3500 impera2500 posuis3532
-εθορυβ a2100 ac2700 sunt2700
-εθοσ mor2805
-εθριαμ triump6405
-εθυ faci2100 in2300 sacr3700
-εθυθ est6400
-εθυσ et3500 quod2100 sacrif2902
-εθων mor4500
-ει 810028 8i0049 aint0031 an0223 cessan0033 dummod0039 es0221 etiams0126 ets0239 i0621 induis0080 lub0089 ni0020 nis0635 nolint0028 quamu0223 quanqu0124 quods0049 remane0025 ric0050 sf0093 si4964 tamets0128 uatica0021
-ειc ex2800 in4500
-ειʹ 57600
-εια et2100
-ειασ permis3302
-ειγ si2901
-ειδ idib0084 idus0031 noss0024 peci0057 scir0522 speci2045 uid2711 uidiss0034 uidist0259
-ειδει non2500
-ειδησ scient5901 sin2300
-ειδικ caus7500
-ειδικω qua2100 speci2900 specia4315
-ειδιν uers8200
-ειδοπο form3800
-ειδοσ uid9300
-ειδωλ idol6052 imulac0157
-ειδωλε s8800
-ειδωλι et8900
-ειδωλο idol2116 idolol3284 idolot0779
-ειδωμ sci3301 uide5100
-ειε est2300 et6500
-ειησ et3100 te2000
-ειθ deind3903
-ειθισμ et9200
-ειθιστ ad3000
-ειιστ epist8402
-εικ uerisi1150
-εικαδ die2300
-εικαζ aut7200
-εικο uigint4440
-εικον imag6954
-εικονι imag2703
-εικονο iconom4072 imag2400
-εικοσα uigint9300
-εικοσι quatu2600 uigint5008
-εικοστ uices0826 uicesi2023 uigesi0522
-εικοτω immeri0537 merit3928
-ειλ cep2309
-ειληπτ aut8600
-ειλητ inuolu5902
-ειληφ accep3405
-ειληφο et2800 ut2800
-ειληφυ et8300
-ειληφω cum2700 et2100
-ειλικρ et2600 sinc4818
-ειλκ ad2700 atqu3600 eum2200
-ειλκυσ trax7417
-ειμ gum0223 sum6520 zum0430
-ειμαρμ fat5814
-ειν dictit0025 ess5939 ess80044 essend0093
-εινεκ caus3200
-ειο et9600
-ειπ adesd0080 dicit0028 dix4455 dixeri0026 dixist0052 ediss0039 loquar0041 proloc0034 proloq0039
-ειπαμ nos8000
-ειπατ dicit6329
-ειπατω est6100
-ειπερ si4103
-ειπητ dic9300
-ειποι dic9300
-ειποιμ dic9300
-ειπω dic6100 ne2300
-ειπωμ dic5200 dix2100
-ειρ dict4021 est2800
-ειργ a2300 arc2402 et2300
-ειργαζ et9200
-ειργασ et2700
-ειρηκ dix4504
-ειρηκα dix5801
-ειρηκε dix5400 ut3200
-ειρηκο dix3300 qui2200
-ειρηκω dix7600
-ειρημε dict3011
-ειρην iren0750 irenen0166 pac6160 pacat0021 pax1268 paz0094
-ειρηνα et3200 irenae2689 lrenae1192
-ειρηνε habet0331 pac4705
-ειρηνι pac2103 pacifi4243
-ειρηνο ips2200 pacifi5408
-ειρησ dic3900
-ειρησθ de9100
-ειρητ dict9400
-ειρκτ carc5813
-ειρμ hirm1833 ord7800
-εισ 080031 abeunt0021 ad2319 admill0020 admilt0020 antigq0080 aol0087 atlqu0028 auster0023 azi0079 campes0044 capern0020 coeunt0029 commul0033 conden0033 cotyz0082 coum0085 cucus0026 dalil0064 dedent0087 deduc0021 deprim0030 derb0047 deuen0023 diuid0024 elim0045 els0039 eous0049 etern0040 excus0026 expent0022 frust0039 gab0054 genesi0033 gsunt0079 hai0087 hexaem0053 hosp0021 iacien0023 ibant0036 ibunt0050 illinc0037 in5217 ingred0022 intran0021 intrau0032 intro0026 itur0021 kiouic0029 libada0040 loquel0028 maleuo0022 matert0090 mig0030 migr0057 milet0022 obstac0023 paalm0090 parisi0054 perduc0023 perdux0040 peruen0220 prolap0038 promou0033 prosil0021 proueh0039 pugnau0088 puteol0082 quzd0055 raguel0032 reiell0062 reside0020 resolu0045 resona0047 retror0025 simpl0020 sir0043 stit0068 sxcul0022 testab0077 thyat0044 tob0021 tqu0084 transf0020 transt0022 uelox0083 uint0029 unus0450 uscip0027 xcul0034
-εισαγ induc2522 introd2521
-εισαγα in3600 introd3907
-εισαγο p8400
-εισαγω et7000
-εισακ et2500 exaudi4204 man2600
-εισακο exaud2534 exaudi3119
-εισβαλ et2400 in6500
-εισβολ ad4900 in3700
-εισδεξ et9500
-εισδεχ et9100
-εισεβα in9200
-εισεδε in9200
-εισει et4300
-εισελε in2800 ingred3405
-εισελη ad8800
-εισελθ ingres2417 intran0133 intro0348
-εισενε in2400
-εισεπε et9400
-εισερχ ingred4212
-εισετ ad2500
-ειση ad3300 est3700
-εισηγ et2100
-εισηγα introd4405
-εισηγε ess4900
-εισηγη de3900 et5100
-εισηκ ips8100
-εισηκο exaudi7615
-εισηλθ ingres3009 intrau1742
-εισηνε in9200
-εισηρχ ac9000
-εισι ingred3911
-εισιτω uel8200
-εισκομ in8900
-εισοδ ingres3011 introi1523
-εισοδε ad9000
-εισοδι et4200 monast4500
-εισπηδ in9400
-εισπνο inspir4301
-εισποι adopt3605 adopta1627
-εισπορ et3000 ingred3001
-ειστηκ et3100 stab4211
-εισφερ ad5100 omn4100
-ειτ aflict0023 dein0021 deind3039 exin0030 sir0022 siu3138 teu0081 tumqu0127
-ειτο est2200 hoc2300
-ειχ hab2108 prilap0020
-ειωθ sol3402
-ειωθαμ consue2300 sol5300
-ειωθεσ de8200
-ειωθοτ ad6100 et2700
-εκ 6130079 ammani0029 carpat0033 degres0047 euol0085 ex6449 filial0081 iampri0023 mixt0025 prode0029 proece0080 progna0020 rept0040 resipu0045 septup0034 syrg0022 tessel0025 uccult0081
-εκαθαρ et3100 mundat5217
-εκαθεζ sed9400
-εκαθητ sed7500
-εκαθισ resed0461 sed5000
-εκαιν et8400
-εκακ impera8600
-εκακωθ afflic4001
-εκακωσ et7200 impera2000
-εκαλ ad4000 et5500
-εκαλει et2400 in2200 uoc4600
-εκαλεσ appell2604 uocau2835
-εκαλλι pulchr4300 sunt5200
-εκαλο et3200 uoc4500
-εκαλου et7800
-εκαλυψ et2600 operu4366
-εκαμμυ occlus8383
-εκαστ cuilib0028 cuiqu0437 cuiu0029 quaeli0042 qualib0038 quilib0240 quodli0051 quodu0033 quolib0031 singul2139 unamqu0090 unaqu0339 unicu0484 uniusc0479 unoqu0263 unumqu0481 unusqu0682
-εκαστα in3800 omn2100 ut3100
-εκαστο semp2501
-εκατ cent6229 hecat0163
-εκατερ utr4825 utrim0122
-εκατομ hecato5463 solsti2500
-εκατον centup1269 centur5755
-εκατοσ centes3845 cxlu0081
-εκαυθ est8600
-εκβ et2200
-εκβαλ eiic3714 et2100
-εκβαλλ eiic3636 eiici0921
-εκβασ et3200 euent6311
-εκβατα ecbata8543
-εκβεβλ uel9300
-εκβησ quod9000
-εκβιβα exsecu6611 quam2600
-εκβληθ eiici4518
-εκβο clam7101
-εκβολ et5000 in2900
-εκγελα eos8300
-εκγον nepot2606
-εκδεδω edid9303
-εκδεχ exspec5106
-εκδημ die2000 obi2502 qua3000
-εκδιδ in7300
-εκδιδα doc3602 et2900
-εκδικ uindic2712
-εκδικε uindic7001
-εκδικη uindic3806 ult3108
-εκδιωκ aut2300 et2200 expell4104
-εκδοσ commen2700 et4000
-εκδρομ et3100 excurs4524
-εκε ibi2620 illi0124 illic2337 illuc0323 istic0027
-εκειθ ind3421
-εκειν abram0027 cyd0037 dne0043 dri0043 errass0083 ill6344 raptim0026 reposu0023 rontz0021 sapric0023 sarden0028 sd0053 speb0040
-εκεινο est9100
-εκειρ et8300
-εκεισ ibi2113 istic0129 macel0032
-εκειτ erat3700 in4500
-εκεκρα clamau4924
-εκεκτη et2600
-εκελευ iuss3317
-εκενωσ exinan6523 in2000
-εκεραυ ann8700
-εκεχει lib9000
-εκεχρη et9000
-εκζητ exquir3211 qui3300
-εκζητη eius2400 exquir5509
-εκζητο exquir4204 qui3200
-εκηρυξ praedi5902
-εκηρυσ praedi9100
-εκηρυτ et3800 praedi5700
-εκθ ess2100 formul3313
-εκθαμβ ac5700
-εκθεια et8400
-εκθεμε et4300 non4400
-εκθεσ et4100 exposi5204
-εκθυμω in3500 ips5400
-εκι et4000 uers5000
-εκιν ess3000 in2000 quod3600
-εκινδυ in6700
-εκινηθ et9400
-εκκαθα et9600
-εκκαι accend9404
-εκκαιδ ann9300
-εκκαλ appell3901 prouoc3106
-εκκαλε appell5100
-εκκαυθ in9000
-εκκενω effus5304
-εκκηρυ abdica2404 est4000
-εκκλ eccles9000
-εκκληα eccles8600
-εκκληο eccles7900
-εκκλησ eccl0280 eccle0077 ecclea0085 eccled0082 eccleg0078 ecclei0083 eccles9184 eccleu0095 ecclez0080 eceles0153 eecles0157
-εκκλητ appell4601
-εκκλιν decl2829
-εκκοπ et9200
-εκκοπτ et9100
-εκκοψ ut6800
-εκκρι excret9125
-εκκριν excern5474 flat3000
-εκκρισ excret9230
-εκκρου ut8500
-εκκυπτ prospi8600
-εκλαβ accip9401
-εκλαθ oblit9204
-εκλαμβ accip3103
-εκλαμπ et4300 ex3100
-εκλαμψ 42200 qui2000
-εκλασ freg9327
-εκλεγ elect2002 elig3711
-εκλειπ defic4215 eclipt0587
-εκλειψ defect2406 eclips2561
-εκλεκτ elect8717
-εκλελο ex9400
-εκλεξα eleg3104 qui3900
-εκληδο est8700
-εκληθη est3500 uocat5902
-εκληπτ aut4000 de2400 uel2900
-εκληρο et3700 heredi2703
-εκληρω et2500 in4400
-εκλιν inclin9505
-εκλιπ et9300
-εκλογ elect7909
-εκλυ fil7700
-εκλυτρ lib8300
-εκμαγε effigi6505
-εκμιμ et9000
-εκμιμο et8500
-εκνεφι ecneph3792 procel2600
-εκνικ eo8100
-εκοιμη obdorm2916
-εκοινο et3700 lat4600
-εκοινω commun4400 et3400
-εκολαζ in7700
-εκολασ et5500 mult2600
-εκολλη adhaes5419 mea2700
-εκολοβ abbreu8583
-εκομιζ in3100
-εκομισ accep2300
-εκοντ spont2305
-εκοπια labora8408
-εκουσι spont2407 uolunt3506
-εκπαλ et2300 olim6801
-εκπεμψ et7600
-εκπεπο ad5600 quod3200
-εκπεπτ excid3507
-εκπερι et7800
-εκπεσ excid3509
-εκπεσσ a8300
-εκπεσω ne9300
-εκπηδ animal4200 de4400
-εκπιπτ excid3810
-εκπλαγ cum4000 stup3104
-εκπληξ et2000 stup4123
-εκπληρ et2900
-εκπλητ et7600
-εκποδ in3600
-εκποι alien4601 aliena3020
-εκποιε aliena5204
-εκποιη aliena5627
-εκπολε ill4600 in2500
-εκπορε proced5133
-εκπορθ expugn7203
-εκπορν fornic9201
-εκπτω a2500 laps3803
-εκπυρω coniug3000 incent2400 ut2500
-εκραζ clam5002
-εκραξ clamau7716
-εκρατ et2200
-εκρατα est5300
-εκρατη ut7600
-εκραυγ et8800
-εκριν iudica2106
-εκρο flux5504 sem3900
-εκρουσ ad6000
-εκρυψ abscon6306
-εκστ est2600 et4700
-εκστασ et2700 exstas3473
-εκστρα expedi3008
-εκτ sext2842
-εκταξ instru9201
-εκτασ uerb8700
-εκτεθ a4000 edit2001
-εκτεθε 13200 et6000
-εκτειν extend3121
-εκτελ et7000
-εκτελε et2700 perfic2502
-εκτεμ cap4200 qui5100
-εκτεμν qui9000
-εκτεν orat3200
-εκτενω impent2208
-εκτησ possed8612
-εκτησα possed3450
-εκτιθ de3800 in5200
-εκτιθε exp6801
-εκτισ condid2218
-εκτισθ condit2303
-εκτιστ creat3500 ips6100
-εκτομ qui2700 se6100
-εκτομι et3400 eunuch4909
-εκτοπω et8800
-εκτορ hect9480
-εκτοτ eo2100 temp2200
-εκτρεπ auersa9006
-εκτρεφ et7300
-εκτροπ quod5500
-εκτυπ exprim3103 per2200
-εκτυπο ac6400 cruc2700
-εκτυπω effigi4919 in4300
-εκτυφλ in3500 ocul5500
-εκυ o2200 peperi3710
-εκυκλω circum8101
-εκυριε dom9200
-εκφαιν in6400 per3100
-εκφαν conspi3200 qua4500
-εκφανσ manife9100
-εκφαντ per5800 uerb2700
-εκφερ et5600 ut2100
-εκφευγ eo4800 ex4400
-εκφευξ qui7500
-εκφοβ et6800 perter2606
-εκφορ de4300 et3900
-εκφυγ et3200 qui5900
-εκφωνη edit2001
-εκφωνω alt3100 uoc6200
-εκχε effund3413 et2500
-εκχεθε effus8401
-εκχυν pro9400
-εκχυσ effus5802
-εκχωρη non3700 permis2601
-εκωλυ in3000 prohib4600
-εκωλυθ prohib7002
-εκωλυσ prohib6903
-εκων spont3404
-ελα contr4700
-ελαβ accep4117 accepi0635
-ελαδ elad8969
-ελαδικ eladic8555
-ελαθ in4000
-ελαι ole7068 oliu1564
-ελαιων qui8700
-ελαλ locut4220
-ελαληθ de9300
-ελαλησ locut5006 sum4300
-ελαλο loqu5501 loqueb2267
-ελαμιτ elamit6790
-ελαμψ resple7720
-ελασι curs2801 incurs2000 quas2100
-ελασσ min4001
-ελασσο min7900
-ελατ aut5300
-ελαττ min5210
-ελαττο min6405
-ελαττω defect2502 ill3400
-ελαυν et2300
-ελαφ ceru6173
-ελαφηβ elaphe5292 ment3400
-ελαφρ leu5705
-ελαφρο leu3300 leui5325
-ελαχ et9500
-ελαχισ breuis0432 minim4509 paruis0084
-ελε migser0194 misere0540 miseri5843 misert0226
-ελεαζα eleaz3094 eleaza5494
-ελεγ aieb0646 ammo0042 dic3405 diceb0231
-ελεγkt confut5805
-ελεγκτ confut7105
-ελεγμ redarg7803
-ελεγξ argu4610 et2500
-ελεγχ argu1028 coargu0330 conuin0425 elench0349 redarg0742 refut0123
-ελεγχθ conuic3912 fuer2500
-ελεγχο conuin5904
-ελεειν misera4814
-ελεηθ miseri9401
-ελεηθη miseri9400
-ελεημ et2100 miseri6004
-ελεημο eleemo7080 miseri2304
-ελεησ eleis1244 mei2002 mis5004
-ελειν le8400
-ελειτο ann7800
-ελεν helen8786
-ελενοπ heleno6930
-ελενου heleno7142
-ελεουν miseri9200
-ελεπολ mach5907
-ελεπτυ commin6400
-ελεσθ et2200
-ελευ aduent4002
-ελευθε eleuth0282 lib3313 libert2949 manumi0273
-ελευσ ueni3312
-ελευσι eleus9275
-ελευσο et9600
-ελεφ eleph1193 elepha4880
-ελεφαν eburne5394 elepha3509
-ελεχθ dict2800
-ελη et5400 in2500
-εληιζ reg9400
-εληλακ et8900
-εληλυθ uen4602
-ελθ uen2815 uenien0622
-ελθετ acced8500
-ελι eli9601
-ελιακε eliaci6166
-ελιεζ eliez8545
-ελιεζε eliez6245
-ελιθοβ lapid9201
-ελικ helic7676
-ελιπ cum8500
-ελισαβ elisab7467
-ελισσ eliss3172 et4000
-ελισσα eli3201 elisae3294
-ελκ trah2223 ulc0859
-ελκυσ trah3207
-ελλ graec4009
-ελλαβ in8700
-ελλαδ graec5605 hellad0546 in2200
-ελλαδι hellad9044
-ελλαμπ et4400 qua2000
-ελλαμψ illumi2007 illust2103
-ελλανι concil4500
-ελλεβο et3100
-ελλειμ in7500
-ελλειπ quod3900
-ελλειψ defect5604
-ελλην crae0180 craec0429 graec4925 pagan0231
-ελληνι graec4210 hellen0156
-ελλησπ helles8471
-ελλιπ non8100
-ελλογ et8700
-ελλογι erudit2002 et4800 uir2500
-ελν si9200
-ελνεσ elnes6236
-ελο palud8605
-ελογιζ et7200
-ελογισ est3000
-ελομεν in9500
-ελοντ urb9300
-ελοσ palud7406
-ελπ spes7531
-ελπι spe4205 sperab0844
-ελπιδ spe3031 spem2951 spes0920
-ελπιδι elpid9292
-ελπιζ sper3834 speran1030
-ελπισ et2500 in2600 sper3505
-ελπισα in8800
-ελυ solu9002
-ελυμ elym9090
-ελυμαι non8100
-ελυπ contri4602 et2300
-ελυπηθ contri4403 est2700
-ελυσ solu9603
-ελυτρω redem6245
-ελων et6400 urb2900
-εμα mea5003 sunt2400
-εμαγκι emanci8516
-εμαθ didic5116 didici1578
-εμακαρ beat9600
-εμακρυ a3500 elonga3322
-εμαλακ ad7600
-εμανθα ess5500 et3200
-εμασ me8800
-εμαυτ me2903 meips0978
-εμαχ cum2100 pugn2801
-εμαχεσ et8700
-εμβ ingres3300 nauim2110
-εμβαδ figur8100
-εμβαθμ ordina8600
-εμβαθυ et6400
-εμβαλ in7400
-εμβαλλ in7600
-εμβιβα et8800
-εμβλεψ intuit3007 respic4502
-εμβληθ in4400 sunt4300
-εμβολ portic4114 rostr1425
-εμβολα ann8400
-εμβολι emboli1255 interc4605 ment2600 octaet0025
-εμβραδ et8500
-εμβρυ fet5112 uter2601
-εμβρυο qua8600
-εμε me7013
-εμεγαλ magnif5104 magnis0021
-εμειν mant2822
-εμελ et9200
-εμελετ medit4609
-εμελλ erat2803
-εμεμαθ in8900
-εμεν et7000 non2000
-εμερισ partit8606
-εμεσ emes5690
-εμετ ad3500 uomit5488
-εμετρ est5100 et3400
-εμη mea4804
-εμην meam4613
-εμηνυ impera5000 se3000
-εμηνυσ impera8500
-εμησ mea4004
-εμισ et2000 odi5602
-εμισησ habu3500 odi6002
-εμμα emma9190
-εμμανο emmanu8988
-εμμελε et3500 medita3402 tuis2000
-εμμεν in4500
-εμμεσ hab2700 mediat3502
-εμμεσω mediat6408 uer2100
-εμμην menstr8621
-εμνημο mem7601
-εμνησθ mem3605
-εμο me3818 mec0740 mih2117 mik0025
-εμοιγ mih5300 quid2100
-εμολυν qui5100 sunt3500
-εμον meum3307
-εμοσ meus4609
-εμπαθ affect4102
-εμπαθε affect9400
-εμπαθω et8400
-εμπαιγ ad8000
-εμπαιζ ad3000 et5100
-εμπαλ in6800
-εμπεδ et8600
-εμπεδο empedo5779 ut2700
-εμπεπλ et9200
-εμπεπτ in8900
-εμπερι et5300 inambu2048
-εμπεσ in4800 incid3708
-εμπιμπ et8700
-εμπιπλ omn9500
-εμπιπτ in3300 incid2500
-εμπλ et9600
-εμπλασ emplas7283
-εμπλεκ implic5406 negoti4100
-εμπλησ et8000
-εμπνευ inspir5709
-εμπνο spirit7300
-εμποδι imped2327 impedi5518
-εμποι et4700 quod2300
-εμπολι in9600
-εμπονω lab8300
-εμπορ mercat6927
-εμπορε in8000
-εμπορι mercat2721
-εμπρ uel8900
-εμπρακ et4100 in4700
-εμπρησ incend8212
-εμπροσ ant2604 anteri0947
-εμπτυσ et9200
-εμπυθι empyth8662
-εμφ emphas4371
-εμφαν et3300
-εμφανε appari3011 et2700
-εμφανι manife2102 memeti0184
-εμφαντ aut2600 emphat2186 uerb2900
-εμφερ in8000
-εμφιλο et2900 in5300
-εμφοβ dix7600
-εμφρον et2200 pruden7102
-εμφρου in2000
-εμφυλι bell3600 ciuil5016
-εμφυσ ex2700 in3700
-εμφυση in2100 per3000
-εμφυτ ill2400 natura2601
-εμφυτε emphyt6392
-εμφωλε in9400
-εμψυχ animat5556
-εμω meo5304
-εμων et2500 meor3018
-εν 1180046 1510059 1760058 3180034 4050035 acul0040 adol0052 agam0021 ancyra0030 aneyra0037 arim0041 arimin0056 atrame0047 ault0031 beelze0020 ccx0021 chalce0029 cibar0080 coacer0026 congse0083 consep0025 conu0094 deg0025 degent0035 demora0089 depasc0088 detond0022 dib0033 dirut0021 ephod0045 erog0026 feroci0021 ferrar0037 galatz0020 gangre0022 gaudeb0088 gdel0033 grauid0085 habeam0043 hippon0042 humat0060 ia0021 immuni0025 in8563 insili0029 iopp0025 laod0079 laodic0020 laxi0046 leuncl0045 liters0023 lren0064 lugdun0024 lxu0041 lxxu0093 lystr0034 manau0027 manet0035 menach0079 naps0065 neocae0032 neoczs0026 nicaen0033 nicen0025 nicz0089 nigrit0048 nion0033 nort0091 obambu0044 octona0086 olitud0031 pane0067 paruit0071 patau0075 peci0029 pent0030 perme0058 plorat0081 pooeni0072 praegn0038 praegr0087 prant0090 promil0058 pti0090 pulebr0071 pus0094 radica0041 recl0040 recond0022 remane0065 reposi0021 rict0031 rur0033 sardic0027 sensat0070 spec0027 stel0085 thol0028 tio0024 tir0023 tlempl0091 uiat0044 uisend0024 uitr0024 uln0020 unom0085 unum0334 uperi0087 urnt0020 ustul0029 zde0027
-ενaντι de8500
-ενα musiu0024 unum4621
-εναγ ad2100
-εναγκα africa2100 in3600 uln2507
-εναδ et2100 unit7300
-εναμιλ qui8400
-ενανθρ incarn3817
-εναντι aduers2109 contra3733
-εναποκ a9300
-εναργ et2500 euiden3411
-εναργε quod9400
-εναργω et4400 manife2000
-εναρετ uirt5802
-εναρθρ p8300
-εναρμο qua7500
-εναρξ de8200
-ενατ non8300
-ενατεν et9600
-εναυπη nau8100
-ενδε et3200
-ενδεδυ indut4711
-ενδει inop2712 penur1920
-ενδεικ ostend2802
-ενδειξ et2300 ostend2502
-ενδεκ undeci7322
-ενδεκα undeci5116
-ενδελε non4100
-ενδεχ contin2602
-ενδημο urb7000
-ενδιαθ uerb2200
-ενδιαι et3600 in5900
-ενδιατ in3500
-ενδιδο et7600
-ενδιδω et3500 in2700
-ενδικτ indict9302
-ενδικω merit9301
-ενδοθ int3801
-ενδομυ et8900
-ενδοξ glorio4328
-ενδοξο dignit2001
-ενδοξω est4300 glorio4803
-ενδοτε interi5700
-ενδυ indume2441 uest2407
-ενδυνα qui4300 ut5100
-ενδυσ indu6210
-ενδυσα et4800 indu4704
-ενε et9300
-ενεακα per8500
-ενεβλη in9100
-ενεγκ et3500
-ενεγκα affert3802 dom4800
-ενεγρα et9000
-ενεδει in7200
-ενεδοθ conces3402 est6200
-ενεδρ insidi6606
-ενεδρε insidi8403
-ενεδυν me8000
-ενεδυσ indu6010
-ενεδωκ ill5900 quod2500
-ενεθηκ et7900
-ενεθρο a6400
-ενεθυμ et7800
-ενειν aut2400 et5500
-ενεκει 48700
-ενεκεν es8500
-ενενηκ nonage2327 nonagi5126
-ενεπαι ei3900 illus3714
-ενεπεσ incid6702
-ενεπιμ incend9102
-ενεπιπ in8300
-ενεπλ et9100
-ενεπλη est3800 replet3605
-ενεπρ incend7905
-ενεργ oper2405
-ενεργε effica0423 energ0193 operal0048 operat5259 sunct0122
-ενεργη operat3703
-ενεστ et2900
-ενεστω praese4000
-ενετ uenet8402
-ενετει mandas0327 mandau2518
-ενετελ cum9200
-ενετυχ in9200
-ενευλο gent7900
-ενευρο subner8336
-ενεφαν aduers8500
-ενεφην et2600 eti2300
-ενεφυσ inspir4005 spirit3000
-ενεχ qui4400 ten4602
-ενεχει cum2200 et3200 in3500
-ενεχθε de5000
-ενεχυρ pign6719
-ενεωτε et4300 in3600
-ενζυμ fermen7220 sermen0931
-ενζωδ et8300
-ενηθλ o8600
-ενηνθρ est5100 et3700
-ενηργ oper3200
-ενηστε ieiuna9407
-ενηχ non9000
-ενθ ubi3413
-ενθαδ et2000 hie2800 in2100
-ενθε diu7101
-ενθενδ et3200 in5800
-ενθεσμ legiti9302
-ενθεωρ consid2200 in5400
-ενθουσ per8300
-ενθρον enthro2093 in5300
-ενθυμ est4200 quod5100
-ενθυμη cogit3003 cogita5003 enthym0475
-ενθυμι cogit8100
-ενθυμο non8600
-ενιαι et4100 unit3502
-ενιαιω et9000
-ενιαυσ ann5400
-ενιαυτ 3540085 ann6312
-ενιαχ et5100 in3800
-ενιδρυ et8800
-ενικ uic3503
-ενικωσ singul9601
-ενιοτ aliqua2402 interd2505
-ενιστ accusa8500
-ενισχυ corrob2417 et3300
-ενιψ lau9304
-ενν nou4702
-εννακο uix2800
-εννατ non6600
-εννεακ ann3500 decemn1648 ennead1274 nouemd1138
-εννενη nonagi3424
-εννο cogit2006
-εννοησ dic2200 et5800
-εννομ legiti6909
-εννομω leg8600
-ενο intell3401
-ενοειδ simpli2501 unifor2820
-ενοικ in3300 inhabi3913
-ενοικη in3000 inhabi4006
-ενοικι in8500
-ενοικο et2000 inhabi2306 qui2100
-ενομιζ put2603
-ενομισ existi2802
-ενομοθ et3100 leg6100
-ενον et3600
-ενοντ ut6900
-ενοπλ armat7807
-ενοποι et9100
-ενοπτρ specul6406
-ενορι dicces0248 dicece1228 dioece0733 reg2601
-ενοσ uni2215 uno2118
-ενοτητ uni2401 unit6506
-ενουμε est2300 et5500
-ενουντ uni3200
-ενουσ qua4900
-ενουτ anim2900 et5500
-ενοχ obnox4106
-ενοχλ atqu8900
-ενσαρκ carn3901 incarn2703
-ενσημα qui6900
-ενστ de6700 surd2200
-ενστασ instan8605
-εντ intr2821
-ενταυθ hie2322
-ενταφι in5500 sepulc4003
-εντεθρ de9000
-εντειλ se2100 ut4400
-εντειν et2500 intend5802
-εντελ et2300 perfec5000
-εντελε entele2573 perfec2400
-εντελλ et3600 in2300 qui2100
-εντερ et8600
-εντετα ut9300
-εντετυ in9400
-εντευθ exind0320 hin0624 hinc1324
-εντευξ ac3900 ad2900 non2200
-εντεχν ann8100
-εντιθ et9000
-εντιμ et2000 honora3704
-εντιμο ex3000 honora3903 proc2100
-εντιμω et2700 honori6500
-εντολ mandat4949
-εντοπι loc9200
-εντραπ confun2904 reuere4403
-εντρεπ aut3400 eos4100
-εντροπ confus5101 pud3200
-εντρυφ atqu3400 in4200
-εντυγχ et2200 in2100
-εντυχ in2400
-ενυαλι et8800
-ενυβρι et9000
-ενυδρ pisc4201
-ενυλ materi5107
-ενυπαρ in3400
-ενυπνι somn6208
-ενυπογ impera4000 subscr4901
-ενυποσ enhypo1065 subsis2205
-ενω uni5814
-ενωθ coniun2302 unit2705
-ενωθει et3300 unit5502
-ενωπι conspe2216 cor3709
-ενωσ enos0356 inuari0087 uni4010
-ενωτικ henoti4390 princi5100
-ενωτισ aur3900 percip3006
-ενωχ enoch7767
-εξ ex5322 senar0044 sex0447 ungar0059
-εξαγ et4300
-εξαγαγ ac2400 et2800
-εξαγγε annunt8402
-εξαγι hexag4853 mensur2600
-εξαγισ et8200
-εξαγορ confes4503
-εξαδ senar7510
-εξαδελ patrue3243
-εξαετι sexenn3400
-εξαημε hexaem1941 sex2301
-εξαιρ et4800
-εξαισι et4000
-εξαιτ et3800 ut2700
-εξαιτο ad8900
-εξαιφν repent2707 subit3007
-εξακισ ann2300 mill4101
-εξακοσ ad2500 in2100
-εξακου de4600 omn4700
-εξαλει dele2147 deleb1066 et2300
-εξαλλα in8500
-εξαμην semest7763
-εξαμιλ hexami6583
-εξαναλ quam8300
-εξανασ in2200 resurr3400
-εξανατ o2600
-εξανδρ et4600 in4200
-εξανετ in7700
-εξανθ et2600 flor5402
-εξαπ omn9100
-εξαπατ et2400 in2900 se3800
-εξαπεσ mis4302
-εξαπιν repent2105 subit2700
-εξαποσ emitt2310 et2500
-εξαπτ accend4106
-εξαρ et4600 pol3802
-εξαριθ contr2200 et5600
-εξαρπα ab3600 erip4208
-εξαρτυ et3800 impera3000
-εξαρχ exarch1761
-εξασθε dant6300
-εξατμι a7700
-εξαφθ succen7604
-εξαψ inflam7905
-εξε hab2702
-εξεβ est8200
-εξεβαλ eiec4423
-εξεβλη eiect3507 est2300
-εξεγει excit3500
-εξεγεν cod2200 ut7100
-εξεγερ exsurg5307 uers3000
-εξεδημ ad3100 in4300
-εξεδυσ exu7409
-εξεδωκ reddid2302
-εξεζητ exquis7118 qui2100
-εξεθ eti4700 exposu4806
-εξεθαμ ex8000
-εξεθεν edid5302 patr3400
-εξει ad2200
-εξεικο format3204
-εξειλη ad4900 et3100
-εξειν lic3903 lice2113
-εξειπ et2300
-εξειργ in6000 quod2900
-εξεκεν in7100
-εξεκλα effrac3560 sunt5000
-εξεκλι declin7508
-εξεκοπ et7100
-εξελ accel0037 erip2219 et2500
-εξελαθ cum8500
-εξελαυ cum3300 in2500
-εξελεγ elect2101 et3200 quod2500
-εξελεξ eleg8833
-εξελευ egredi3922 exib1535
-εξελθ egred0620 egress2123 exient0255 exir0735
-εξελιπ defec5916
-εξελου et8900
-εξεμετ in8700
-εξεναν ex8200
-εξεναρ qua8300
-εξενεγ et5400 ill3600
-εξενεχ edit2801 non4000
-εξεπαι ips8500
-εξεπει tentau8406
-εξεπεσ et2200 excid7005
-εξεπιπ et7700
-εξεπιτ de5400 et3700
-εξεπλη obstup8706
-εξεπορ et6600 fornic2301
-εξερευ scruta2722 uers4400
-εξερχ egred2624
-εξεστ lic4311
-εξεστρ in8800
-εξετ ad2200 et2500 examin2008
-εξετασ et2200 examin1420
-εξετει eos2000 extend6206
-εξετιλ eius7500
-εξετιν excuss9006
-εξετρε qui8800
-εξευρ et9300
-εξευρι et8900
-εξεφην et9000
-εξεφυγ effug9500
-εξεφων edit2401 est2400
-εξεχ et8400
-εξεχε effud5435 et2100
-εξεχυθ effus9405
-εξεχωρ est2100 et2700 permis3701
-εξεψυξ et8400
-εξεωσ habit5301
-εξη cum2100 in2400
-εξηγαγ edux5720
-εξηγει et7800
-εξηγηθ explic8801
-εξηκ exagin0694 sexagi4263
-εξηκον a8200
-εξηκοσ scrupu0925 sexage3636
-εξηκρι et8500
-εξηλασ et9200
-εξηλαυ ill9100
-εξηλθ exi1534 exiu1758 exiuis0175
-εξηλλα et7800
-εξημμε ea4600 ess3100
-εξην lic3902
-εξηραν est2400 et2800 exaru3455
-εξηρημ intell8600
-εξηρτ a5200 pend4103
-εξηρτη pend4300 quod5200
-εξησ etc0721
-εξησθε infirm8200
-εξησκ ali8900
-εξησκη non6100 omn2700
-εξητ in8200
-εξιλασ et8400
-εξιν et2400 habit5903
-εξιππα in9000
-εξισ habit5102
-εξιστα et3400 in2000
-εξιτηλ et8600
-εξκουβ excubi9410
-εξκουσ excusa7400
-εξοδ exit3311 exod1242 expent0427
-εξοδια expend8606
-εξοικο et8400
-εξολοθ exstir0022 exterm3022
-εξομ et2700 in2000 qua2000
-εξομνυ iur4000 per5100
-εξομοι et7500
-εξομολ confes3712 confit3720
-εξον cum4300
-εξοπλι arm4900 et4100
-εξορι exsil5917
-εξοριζ exsil2704 releg2319
-εξορισ in4500 relega3010
-εξορκι et3500 exorci5042
-εξου et2300 hab4900
-εξουδε contem3502 et2000 spreu0721
-εξουθε contem3302 et4900
-εξουσι claude0084 potesl0040 potest5720
-εξοχ in4100 qui4800
-εξπεδι expedi8801
-εξυβρι et9200
-εξυπηρ minist7601
-εξω exteri0422 extr3334
-εξωαρθ uestib6200
-εξωθ extern1124 extrin0759
-εξωθει est5700 si3300
-εξωκιο exoc8044
-εξωλοθ ill9000
-εξωμολ confes9000
-εξωμοσ iurame2701
-εξων et7900
-εξωνησ ab8800
-εξωπλι ad3000 ips5800
-εξωρισ exsil2604 relega3616
-εξωρμ in9600
-εξωσθ expuls4910 sunt4600
-εξωτατ nigr8000
-εξωτερ et4200 exteri4415
-εξωτικ extran8303
-εο est4200
-εοικ uid3603
-εον de2900 qui6300
-εοντ in8700
-εορτ fest4340 festiu0853 olemni0089 solemn0929
-εορταζ celebr4905 fest2505
-εορτασ celebr3200
-εου in8700
-εουσ lib6100
-επ in2100 rectil0029 sperab0025
-επoχ u9200
-επα et8800
-επαγ infert0526 subiun0421
-επαγαγ qui8300
-επαγγε promis4435 promit0621 reprom0171
-επαγρυ et7100
-επαγωγ et6900 in2400
-επαθ est3600 pass4705
-επαθλ praem8310
-επαιδε castig2900 et4700
-επαιν laud5320 laus0522
-επαινε laudab2837
-επαινο laud6400 laudab3307
-επαιρ efferr0845 extoll2718
-επαισχ erubes5415 pud3004
-επακολ et3000 sequ3602
-επακου exaud4332
-επακτ epact7530
-επαλαι inuete7500
-επαλλη ali5500 uerb2100
-επαλξ propug5110
-επαν sup2703
-επαναγ ad4100
-επαναζ in9200
-επανακ et7100
-επαναλ et4000 repet3105 resum2028
-επαναπ requie4314
-επανασ et3300
-επαναχ in7400
-επανεζ et5800 in3100
-επανει in3700 rede2006
-επανελ reuers2509
-επανερ ad4300 ut2500
-επανεσ et5200 in3900
-επανηλ redi3204 reuers2202
-επανηξ et7100
-επανι ad2700 in3400 ut3000
-επανισ aduers2000 contr2100 insurg3520
-επανιτ est9300
-επανοδ redit5319
-επανορ corrig3410
-επαξ adduc2301 induc4402
-επαξι et9400
-επαοιδ incant6317
-επαπορ et6200 qua2900
-επαρ et5400 eum3400
-επαραι in5700
-επαρασ de8200
-επαρατ et9200
-επαρηγ cum9000
-επαρθ et5900
-επαρκε qua8800
-επαρσ atqu9200
-επαρυσ et7700
-επαρχ eparch0246 praefe2404
-επαρχι prouin7643
-επασχ quod2400
-επαταξ percus6510
-επαυλ desert2601 eor3200 et2500
-επαυρι die3801 postri2705
-επαυσα et3200 non4200
-επαφρ epaphr8529
-επαφρο epaphr9264
-επαχυν et7900
-επε perith0021 quando0527 quon1826
-επεβ inuas8902
-επεβαλ et3500
-επεβλε et2400 respex5828
-επεβου insidi8703
-επεγει in9300
-επεγιν et4300 non3000
-επεγκα et5200
-επεγν agnou8416
-επεγνω agnou2112
-επεγρα in6400 libr2200
-επεδει ostend2600
-επεδημ qui2900
-επεδιδ uer8900
-επεδοθ et8800
-επεδρα incurs3001 reg5600
-επεζ genu2200 noach2500 uix2500
-επεθεν in8000
-επεθηκ et4300 imposu5015
-επεθυμ deside2408 et2100
-επει cum4100 et2300
-επειγ ad2300
-επειδ quando0721 quon2218
-επειλη et6400 in2400
-επειλυ se9000
-επεινα esuri3914 et5200
-επειπ atqu2700 ill3400
-επειπε quando2404
-επειρα et2400 tentau1026
-επειρω et2400 in4600
-επεισ persua3204 ut3000
-επεισα est7300
-επεισε est3000 et4500
-επεισθ et7200
-επεισπ in6300
-επεισφ in9400
-επειτ deind3514
-επειχ cum9100
-επεκαλ inuoca3405
-επεκει et2500 ultr2206
-επεκλη cognom9402
-επεκρα in5000 reg3900
-επελαθ oblit6323 sum2100
-επελασ reg2100 rex2800 urb2500
-επελατ est5600 min3500
-επελαυ exerci2600 in4200
-επελευ aduent2001
-επεμβα in4400
-επεμεν aut5400
-επεμπ ad2300 mis3002
-επεμψ mis4705
-επενδυ ependy3080 tunic6100
-επενεγ in9500
-επενεμ et8700
-επενεχ non8600
-επενθ cum8200
-επενο a4000 sib4800
-επεξερ et8800
-επεξηγ dict2400 hoc2400
-επεξηλ in8700
-επεπεσ sup6100
-επεπλη in6100
-επεποθ concup3901
-επεποι in4200 omn2600
-επεπομ ali2200 ut7200
-επεπον fuer8900
-επεπρα ill2900 in2700
-επεραι impera2500
-επερει et3500 ut4800
-επερωτ interr4204 stipul0749
-επεσ cecid4723
-επεσθ sequ4804
-επεσκε et9200
-επεσκη ut9200
-επεσκο ann4500 sed5000
-επεσπα attrax3434 et5800
-επεστ et2000 in2500
-επεστε ad5500
-επεστη et6000
-επεστρ conuer4102
-επεσχ ei2600 eius3300 et3000
-επετ sequ4804
-επεταξ et5800 impera3300
-επετει in7200
-επετελ et6300 temp2100
-επετιμ ill2200 increp5113
-επετρα est7300
-επετρε et2100
-επετυχ assecu3706 est3200
-επευδο in8500
-επευξα pontif7900
-επευχ exopt1320
-επεφαν apparu8804
-επεφερ et3900 in3900
-επεχωρ in8800
-επεψηφ cum3900 et3800
-επη cum2400
-επηβολ in8200
-επηγ et3600 in4600
-επηγγε promis4213
-επηγορ erat4800
-επηεσ in9000
-επηκ exaudi5304 te3900
-επηκο audien5303
-επηκολ et9100
-επηκου exaudi6305 me2200
-επηλαυ in8500
-επηλθ et4300
-επηλπι in4000
-επην et6600
-επηνεγ et8900
-επηνεσ et9000
-επηρ eleuau2754 in6300
-επηρεα et3800 qui3600
-επηρθ est6200
-επηρμε ac3000 et6000
-επηρτη quod8600
-επηρωτ interr5103
-επι arx0034 brundu0022 carama0020 claudi0020 cular0021 in2705 incre0087 lonic0058 loquac0021 mulsum0031 nouacu0037 oppos0025 salien0035 scend0028 sender0067 sio0090 sperau0031 sup1439 trienn0023 uienn0069 uladis0020 uolut0052 uorac0088 uper0032 usuuen0034
-επιβ consce2608 in2100
-επιβαι et2700
-επιβασ p8100
-επιβατ ac2300 epib1285 epibat2383 uect2807
-επιβεβ ascend2301 confir3901 sup2000
-επιβλε respic5907
-επιβλη uest4301
-επιβολ per2900 reg2600
-επιβου insid0023 insidi6140
-επιβοω et8900
-επιγαμ affini2906 cum4600
-επιγεγ inscri5310
-επιγει terren3611 terres3515
-επιγεν cum4100 uer2400
-επιγιν agnosc3209
-επιγν et2300 eum2100
-επιγνω agnit1338
-επιγον epig6568
-επιγρα epigra0147 inscri3222
-επιδ est3500 trad3900
-επιδαμ epidam6595 epidau2232
-επιδαυ epidau8139
-επιδεδ ad2700 et2400
-επιδει ostend2204
-επιδεχ recip2503
-επιδημ aduent2706
-επιδιδ in4900 uir2200
-επιδιε part8400
-επιδιω ad4500 in4600
-επιδο et5600 uel2400
-επιδοξ ac8900
-επιδοσ et9300
-επιδρα in2500 ips2000
-επιδρο incurs7109
-επιδωσ si2100
-επιεζ et8500
-επιεικ et2200
-επιζητ qua2200 quzr0225
-επιθ et2300
-επιθεμ et2500
-επιθεσ imposi5407 per2000
-επιθετ adiect5005
-επιθεω intell3700
-επιθησ ess9300
-επιθυμ concup2664 cupidi2137 desid1923 deside0823
-επικαθ et8800
-επικαι in9400
-επικαλ inuoc2551 inuoca2729
-επικαν bull8300
-επικατ maledi5706
-επικει et3000 imposi2106
-επικεκ occult9001
-επικηρ qui9300
-επικιν pericu7502
-επικλ cognom4305 inuoca2808
-επικλη inuoca3014
-επικου auxil2708 epicur0774
-επικρα et2000 in2500
-επικρι in2800 magn2700
-επικτη aut4700 est2900
-επιλαβ appreh3108 et2500 ill2100
-επιλαθ et3800 obliui4922
-επιλαμ in4900
-επιλαν obliui9717
-επιλεκ delect5103 uir2400
-επιλελ oblit4309
-επιλεξ eleg3306
-επιληπ epilep8541
-επιλησ obliui7209
-επιληψ epilep7241
-επιλογ elect8503
-επιλοι et2800 reliqu4100
-επιλου epilor7349
-επιμαν superm5026
-επιμαρ et8200
-επιμει in9400
-επιμελ cur3107
-επιμεν in2500 perseu2408
-επιμετ uid2400
-επιμηθ epimet7272
-επιμηκ in3800 oblong4642
-επιμιξ et9300
-επιμνη quod8900
-επιμον et8600
-επιμορ rat8300
-επινει port8600
-επινεμ indict4407
-επινευ et8900
-επινικ uict4401
-επινο et3100 excogi4413
-επινοη excogi4406
-επιορκ peiera1176 periur5362
-επιπ cap2700 et6100
-επιπεδ plan6501
-επιπει rat8300
-επιπεμ mis2400 miss2401
-επιπεσ in9100
-επιπηδ ann8300
-επιπλ et9500
-επιπλη increp3506 obiurg3210 repreh2502
-επιπν flat5901
-επιπνο per2900 spirit5700
-επιποθ desid7204
-επιπολ in2900
-επιπον et3400 labori6235
-επιπρο et3800 interp2200
-επιπτ in9200
-επιρρι ne3400 proiec2403 qui2900
-επισει et8900
-επισκ episco8800
-επισκε uisit0951 uisita1532
-επισκι obumbr7242
-επισκο epi0130 episc0151 episca0089 episce0084 episco9587 episcu0075 uisita0022
-επισκυ ill5900
-επισπα et2500 in4000 ut2300
-επιστʹ epist8103
-επιστα et2400
-επιστε credid4832
-επιστη scibil0167 scient3219
-επιστο epista0086 episto6354
-επιστρ conuer4722 sulam0087
-επισυμ accid4401 qua5200
-επισυν congre2602 et2200
-επισυρ et8900
-επισφα in8500
-επισφρ et6000 ips3000
-επισχ et4200 in2200
-επιτ gnit0043
-επιταγ mandat2902
-επιτασ exagge0466
-επιτατ imp2800
-επιταφ epitap7282
-επιτει et2300 intend3006
-επιτελ hyad0032
-επιτετ et2900
-επιτηδ aptitu0168 studi0320
-επιτηρ obseru7603
-επιτι increp5408 obiurg3106
-επιτιθ imp2400
-επιτιμ digam0020 increp0731 iniunc0085 peu0085 poen2818 puni0424
-επιτολ ort6404
-επιτομ compen4110 epitom2029
-επιτρα epitra0682 stol2206
-επιτρε permit2114
-επιτρι m2700 sect2001 sesqui2413
-επιτρο curate0047 tutel0754
-επιτυχ conseq2502 et3800
-επιφαι et7400
-επιφαν appari0625 epipha1567
-επιφερ infert1225
-επιφοι et2400 spirit2700
-επιφορ non2900 qui4400
-επιφυ qua9200
-επιφων denunt2201 edict2505
-επιχαρ me6100
-επιχε u8900
-επιχει epiche0084
-επιχορ submin5318
-επιχωρ et4300
-επιψηφ de3100 et5700
-επλ idem2300 in4700
-επλαν err8700
-επλανη errau6246
-επλασ et3700 plasma1823
-επλασα ac8800
-επλατυ dilata6791
-επλεον non7000
-επληγ in6000
-επληθυ et2100 multip5708
-επληρ in9300
-επληρο sunt2600
-επληρω est2300 et2000 impleu2823
-επλησθ est2000 replet3115 sunt2200
-επλουτ et3800 sunt2800
-επο et9100
-επογδο sesqui5017
-εποι fec4725 fecist0434
-εποιησ fec2905
-εποικ ad8300
-εποικο superz8686
-εποιμα past5301
-εποιο faci3202
-επολεμ bell4601
-επολιο obsed0840
-επομ dix7900
-επομβρ cap3300 gen3400 lib2600
-επονει contum3501 ignomi3808
-επονομ et4400 in4700
-εποντ sequ8100
-εποπτ ill9500
-εποπτε ex3500 qui5000
-επορευ et2200 ibat0732
-επορθ et9100
-επορνε est4800 meretr3003
-εποσ uerb3700 ut5800
-εποτισ et9500
-επουρα caeles0332 calest0183 cceles1626 cclest0538 ccoles0338 celest1623 colest0229
-επουσι accide2303 adiunc2806 essent3500
-εποφει de8700
-εποφλι apud8700
-εποχ et3000 qui2300
-εποψ uideb4303
-εποψι et4800
-επραγμ de2600 est6000
-επραξ et3800 fec4000
-επρασσ in8800
-επραχθ ea2900 est4300
-επρεπ dec5200
-επρεσβ ad3300 legat5601
-επτ ept0294 sept7562 septi0124 septup0043
-επταετ septen5608
-επταισ impeg8817
-επτακ septi7349
-επτακα decim3303 septim2500
-επτακο septin6188
-επυθομ ad4100 audiu4700
-επωδ et2800 incant6413
-επωλ uendid9315
-επωνομ cognom4202 nomen3200
-επωνυμ cognom2711
-επωφελ est3500 et3000 utilit2401
-ερ et6000 uers2900
-ερα et4700 se4400
-εραν in9000
-εραστ amat4521
-ερατοσ eratos8558
-εργ oper5038 opus2130
-εργαζ oper3304
-εργαλε instru9401
-εργασ oper2000
-εργασα et9500
-εργασι operat3207
-εργαστ offic6706
-εργατ operar8972
-εργατι oper8300
-εργοχε man5100 oper2800
-ερε dic5501
-ερεθιζ et9100
-ερεθισ titill7036
-ερειδ et7500
-ερειπι rud9200
-ερειτ dic5800 huic2601
-ερεσχε de4300 nug4806
-ερετ in8800
-ερευν et3500 scrut2635
-ερευνω et9100
-ερη desert6602 eius2600
-ερημ desert4150 erem0775 solitu1337
-ερημι solitu3719 uastit0727
-ερημιτ eremit5344
-ερημω excid8801
-ερημωθ et8900
-ερημωσ desola4634 uastit1622
-ερι de3000 et2000
-εριδ conten5203
-εριθει conten9201
-εριθτο de4100 et5000
-εριν conten6102 et2900
-ερισ conten5700 et3300
-εριστι conten8700
-εριφ et2800 haed5171
-ερκουλ hercul5010 imp3000
-ερμ herm2342 mercur6851
-ερμαι in7500
-ερμει et6400
-ερμηνε interp4332
-ερμινε commen8500
-ερμογε hermog7190
-ερμονι hermon8169
-ερμουπ hermop8564
-ερν in5900
-ερομεν impera8800
-ερου dic7500
-ερουμ dic6600
-ερπ et9200
-ερπετ et2100 reptil4455 serpen2102
-ερρ erric2248
-ερραντ et7300
-ερραπι quem8300
-ερρεθ dict4900 est2200
-ερρηθ dict9400
-ερριπτ ac2500 ad3900 in2700
-ερριψ in4700
-ερρυ et9300
-ερρυσα et2200 libera3002
-ερρυσθ libera9501
-ερρωμε ac9500
-ερρωτ non8600
-ερυ et5200 in3600
-ερυθη de8500
-ερυθρ erythr0485 rubr5559
-ερυθρι et9100
-ερυμν in3600 loc3600
-ερυσιβ ips8400
-ερχ uen4012 uentur0620
-ερχεσθ qui8600
-ερω dic4700 et2600
-ερωδ et2100 herod7203
-ερωδι erod8586
-ερων in9100
-ερωσ amor8905
-ερωτ amor3116 interr3217
-ερωτατ interr8900
-ερωτη interr9100
-ερωτηθ interr5405
-ερωτησ interr4711 queast0189 quest0326 rogab0443
-ερωτω interr8803
-ερωτωμ interr9602
-ερωτων interr8502
-εσ accing0020 allect0020 apport0033 laonic0044 machum0031 monopo0025 nazara0035 peremp0022 rhagus0073 salube0090
-εσαλευ commot3207 et3200 sunt2500
-εσαλπι cec3807 tub4702
-εσαρκω est2400 incarn6203
-εσαυθ ad4900 in4300
-εσβαλ in7600
-εσδρ esdr8875
-εσεβ eseb6589
-εσεβαλ in5700 reg3400
-εσεισθ terr8900
-εσειτ et3800 triang3500
-εσεσθ for2203
-εση eris6250 in2000
-εσημαν per2800 signif6700
-εσημει in9100
-εσθηρ esth6773
-εσθητ uest6911
-εσθι comed2520 comede0949 edat0181 manduc1726 uesc0721 uescen0233
-εσθλ idem2800 in6100
-εσι ad8900
-εσιωπ et4300 tac4706
-εσκανδ offent8907
-εσκεψα ad8900
-εσκηνω habita4903 in3600
-εσκιρτ exsult9503
-εσκορπ disper9504
-εσκοτι obtene2626 tenebr2502
-εσκυλε qui9100
-εσμ sum5610
-εσο et6000 in3000
-εσομ ero6241 et2400
-εσομεθ erim8251
-εσομεν futur4607
-εσοντ erunt6931
-εσοπτρ specul7808
-εσπειρ semina7217
-εσπεισ pac4400 ut4500
-εσπενδ ut8500
-εσπερ hesper0144 occide2013 uesp3741
-εσπερι hesp0147 occide2510 uesp2616 uesper2371
-εσπευσ cum9300
-εσπιλω macula8070
-εσπουδ et3200 ut2500
-εσρωμ esrom8686
-εσσ in6400
-εσσην essen6808
-εστ acrost0024 bd0027 connat0057 erit0658 est6452 estqu0035 euolut0084 exist0044 mh0037 negand0021 stet0024
-εσταθ et3900 stet3704
-εσταν et4500 star4810
-εστασ fortun8600
-εσταυρ crucif6226
-εστειλ ad2600 mis3201
-εστελλ ad4900
-εστεμμ a7400
-εστερ car2300 priuat3701
-εστερε firmat2518
-εστερη et9600
-εστεφθ corona5904 est3600
-εστεψ cor7500
-εστηκ stas0388
-εστηκα in9000
-εστηκο in9100
-εστηλω erect2303 statu3500
-εστηρι est4500 et4000
-εστι ac2200 dom3100
-εστιασ in4400 refect3612
-εστιατ ac9200
-εστοιχ ann2700 in4200
-εστραφ conuer9500
-εστρωμ strat8509
-εστωσ et2400 stant2106
-εστωτ stant4010
-εσυστε ill8800
-εσφαγ est2100 floria0032
-εσφαγμ occis5304
-εσφραγ obsign3623 signat3938
-εσχ habu2912
-εσχαρ a8200
-εσχατ extrem2622 nouiss1256 postr0031 ultim1732
-εσχατι et4200 siu3000
-εσχατω suppli3400 ultim2201
-εσχηκ et3600
-εσχηκο et3800 habu2600
-εσχημα et2000 simula2301
-εσχισθ et9400
-εσχολα et9500
-εσω interi2602
-εσωθ int2701 intrin0650
-εσωθημ per8200
-εσωματ concep2300 corpor4101
-εσωσ saluas0583 saluau2657 seruau3014
-εσωτατ intim6202
-εσωτερ int2800 interi4500
-ετ an3001
-ετα deind9600
-εταιρ a2400 amic3900
-εταιρε hetzri1751 sodali1923 soeder0824
-εταιρι hetzri4231
-ετακ liquef4046 sunt4400
-εταλαι in5900
-εταμιε quo8500
-εταξ et6500
-εταπει humili6306 sum2000
-εταρατ ill4700 tum4600
-εταραχ turbat3715
-εταφ est3600 sepult5009
-εταχθ sunt9600
-ετε ann6215 aun0125 mabi0032
-ετεθ posit3003
-ετεθνη et7400
-ετειχι mur8900
-ετεκ pep6024
-ετελ ann9000
-ετελει et2600
-ετελεσ et3800 perfec2500
-ετερ ali5625 aliud1128 alt1825 barcel0032 remoue0022
-ετερογ eti5000 hetero3812
-ετεροδ hetero2034 qui2400
-ετεροε sunt7300
-ετεροι ali7400
-ετεροκ propr3300 uolunt4300
-ετεροο dissim2402 substa6800
-ετεροτ diuers9601
-ετερου subsis7101
-ετεροφ eiusd5600
-ετερωθ aliund3510 et4200
-ετερωσ ali2100 alit3606
-ετεχθ est2700 nat5502
-ετη amenop0060 ann5924 auch0088 cassan0062 dana0029 diphy0070 egl0058 elom0087 fry0039 phorb0069 piiss0026 psusen0081 sait0055 sicyon0058 srael0020 syncel0122 xunt0081 xxxui0027
-ετηρ in9000
-ετησι annu3212 etes0758
-ετησιω quotan9406
-ετι adhuc2861 etiamn0022 liem0031
-ετιθ et2700
-ετιμ hon2700
-ετιμηθ cum3200 hon3400
-ετο ann5203
-ετοιμ parat3722
-ετοιμα prepar1121
-ετοιμο 18900
-ετοιμω et3200
-ετολ aud4600 aus3002
-ετολμ aus6409
-ετοσ ann5507 ccclx0031 milles0229
-ετραυμ uulner9405
-ετρεφ et3400 ill5000
-ετρεψα fug3902 in2700
-ετρυγ et8200
-ετυθ et9000
-ετυπ in8000
-ετυπτ eum3800 uerb4100
-ετυπωθ est4900 mod2900
-ετυφλω excaec9112
-ετων ann5506
-ευboυλ eubul5116 greg3000
-ευα eua8727
-ευαγ religi2606
-ευαγγ euange8400
-ευαγγε euang0194 euange8780
-ευαγρι euagr8182
-ευαλωτ facil9400
-ευαν adam7002
-ευανγε euange8300
-ευαρεσ euares0180
-ευαριθ ill8600
-ευβoυλ eubul8700
-ευβοι eubo1488 ex2500
-ευβουλ eubul6830
-ευγ eug3461
-ευγεν nobil3721
-ευγενε nobili4623
-ευγενι eugen8958
-ευγλωτ eloque8306
-ευγνωμ et2900 grat2501
-ευδαιμ felici2919
-ευδηλ est2400 manife2701
-ευδι sereni6822 signif2600
-ευδοκη quo9300
-ευδοκι benepl1447 eudoc1859 eudoci0377
-ευδοξ eudox9150
-ευδοξι eudox5035 eudoxi0593
-ευδρομ et8500
-ευειδ et8300
-ευεντε com8301
-ευεξι bon6600
-ευεργε benefa1053 benefi4143 euerge0164
-ευζωι euzo9552
-ευηγγε annunt2902 euange3801
-ευηθ est6100 in2400
-ευημερ eor2200 felici5705
-ευηργε benefi6603
-ευηρεσ deo9300
-ευθ prot0221 statim3842 tatim0032
-ευθε p8300
-ευθει rect5406 rectil0331
-ευθετ est2200 et4100
-ευθην abund4301 abunda3501
-ευθηνι et5800
-ευθυβο rect9200
-ευθυδρ rect9200
-ευθυμι euthym6761
-ευθυτ in8800
-ευθυτη rect2200 rectit3848
-ευιλατ quo4500
-ευκαιρ opport5614
-ευκατα contem4400 et5300
-ευκερα cap5500
-ευκλει et5500 glor4000
-ευκολ facil6302
-ευκολω facil8304
-ευκοπω facil6701 forame0027
-ευκοσμ et9400
-ευκρασ temper9402
-ευκρατ temper6904
-ευκται apud4500
-ευκτημ die3200 euctem6669
-ευκτηρ orat4502 orator1545
-ευκτικ mod2400 optant1788 optati2057
-ευλ pint1072 pius6324
-ευλαβ et2200 religi2407
-ευλαβε piet2408
-ευλαβω et5900 reuere3603
-ευλαλι eulal8885
-ευλαμπ eulamp8990
-ευλογ benedi3718
-ευλογε benedi7104
-ευλογη benedi7332
-ευλογι benedi7623 eulog0692 eulogi0183
-ευλογο benedi8503
-ευμαθι ac4700
-ευμαρω et7600
-ευματ nec8100
-ευμεθο a9200
-ευμεν beneuo3002 beniuo1136 eumen2077
-ευμενε beneuo2906
-ευμενω et8700
-ευμηχα et8400
-ευν et2300 in2100
-ευνοι beneuo2621
-ευνοικ ad8400
-ευνομι eunom5072 eunomi1483
-ευνομο leg8600
-ευνουσ cum8900
-ευνουχ eunuch6263
-ευξ ora3104 pro2800
-ευξαμε deprec8501
-ευξειν eux5949
-ευοδ euod8537
-ευοδι euod8237
-ευπαθ et7600
-ευπαρα ut9100
-ευπατρ patric5203
-ευπειθ et5100
-ευπερι et7900
-ευποιι et9400
-ευπορι cop2702
-ευπορο et9100
-ευπραγ enim3600 et5100
-ευπρεπ dec5105 euprep0285
-ευπροσ accept3102
-ευρ inuen3348 inueni1025 rep0921
-ευραμε cum3500 inuen4501
-ευρε inuent5000 rem3600
-ευρεθ inuent2923
-ευρεθε fuer2500 inuent3203
-ευρεθη qui3500
-ευρεσ inuent8404
-ευρετρ uel8700
-ευρη a8200
-ευρηκα inuen9400
-ευρηκο uel8000
-ευρηκω cum8000
-ευρησ inueni5317
-ευριπ eurip7473
-ευριπι euripi8957
-ευρισκ inuen2322
-ευρυθμ et8800
-ευρυσθ euryst8345
-ευρυχω et8100
-ευρωπ europ7863 europa0272 europe0268 europz0377
-ευρωπα europ5502
-ευρωστ et4700 fortit4501
-ευσεβ pia0529 pias0193 piis0536 pio0347 pior0643 pius0727
-ευσεβε piet5147 piiss0138 piissi0248
-ευσεβι euseb6145 eusebi0183
-ευσεβω pie6042
-ευσπλα miseri5205
-ευσταθ eustat7464
-ευστορ eustor8272
-ευστρα eustra8675
-ευσχημ honest3705
-ευτ et8800
-ευτακτ atqu2300 ordina5302
-ευταξι bon2100 ord5503
-ευτελ humil2711 llerac0183 uil4717
-ευτελε et4300 uilit2370
-ευτον curs7601
-ευτραπ est2400 et6400
-ευτρεπ in2400
-ευτροπ eutrop9680
-ευτυχ eutych6562
-ευτυχη de7200
-ευτυχι eutych7525
-ευτυχω et9000
-ευφημ acclam2400
-ευφημη est5200 in3500
-ευφημι acclam1923 eupbem0288 euphem1466
-ευφημο in3300 te4100
-ευφορ et7700
-ευφορβ euphor9089
-ευφορι nec8200
-ευφραι et3300 exhila0630 laetif0879
-ευφραν laetab1961
-ευφρατ euphr0875 euphra7382
-ευφρον ess3500 qua3200
-ευφροσ euphro0790 laetit4541
-ευφυ ad4100 p2800
-ευφυωσ et5800 qui3300
-ευχ oral0090 orand0120 orant0326 orar0222 orat2919 prec2936 precan0251 precat0736 uot0628
-ευχαιτ euchai8386
-ευχαρ salu4000
-ευχαρι euchar0363 grati4647
-ευχελα euchel2085 ole3701
-ευχερ facil9700
-ευχερω facil7704
-ευχιτ euchit9292
-ευχρησ et2200 util5003
-ευψυχι et3800 se4100
-ευψυχω u8100
-ευωδ et9400
-ευωδι fragra1652 odor3825
-ευωδια odor7206
-ευων ac8900
-ευωνυμ sinist4616
-ευωχι conuiu9707
-εφeσ eph9009
-εφαγ comed6613
-εφαιν uid2000
-εφαμ dix6200
-εφαμαρ peccat8600
-εφαμιλ sunt2400 ut3000
-εφαν apparu3811
-εφανερ manife4702
-εφαντα et6100 spirit2500
-εφαπαξ semel9202
-εφαπτ atting2308 tang2008
-εφαρμο congru6803
-εφασ se3700
-εφε et9200
-εφεδρε et2800 insidi6001
-εφεζ consid8500
-εφεισα peperc9738
-εφειτ permis2202 permit3604
-εφελκ ad2400 et3200
-εφεξ deince2007
-εφεπ et6600
-εφερμη declar2601 dict2000 uerb3000
-εφεσ ephes5959
-εφεσι ephes3906 ephesi4868
-εφεστρ ips3800
-εφεστω ad3800 et5000
-εφετ appeti2803 et4600
-εφευγ fug5600
-εφευρ non9100
-εφη euthym0020 theopa0021
-εφηβ erat9000
-εφηκ et8800
-εφημ dix6101 ut3400
-εφημερ temp3300 uic5301
-εφην dix3801 ut2300
-εφηπτ in8300
-εφησ dix2600
-εφθ et3000 in4500
-εφθακο ad8000
-εφθακω ad6800
-εφθαρ et8400
-εφθασ peruen2003
-εφθασα ad4100 peruen5100
-εφθεγγ ali7900
-εφθεγξ aut3500 quod2600
-εφθειρ adulte2603 et5500
-εφθημ dix5400 supr4000
-εφιεμε imp2400 in6600
-εφιζαν in7500
-εφικτ et3000
-εφιλ dilex2603 dilig4100 quam2600
-εφιππ equ4702 equest2708
-εφιστα et2200
-εφοβει tim9001
-εφοβηθ timu3535
-εφοβου eum3100 tim5301
-εφοδ irrupt0621
-εφοδι uiatic9654
-εφοιτ in9000
-εφονευ occid2702 occidi0438
-εφοπλι trirem8601
-εφορ et4600
-εφορει inspec5008 monast4200
-εφορεσ est3200 et5800
-εφορκι exorci4434 exorei2989
-εφοσ quaten5402 sunt2200
-εφραθ ephrat8358
-εφραιμ ephr0966 ephra0558 ephrai6885
-εφρον de2200 quam2100
-εφροντ et9100
-εφυ est9100
-εφυγ fug7204
-εφυλαξ custod4702
-εφυλατ a3000 in3900
-εφυλλο ut8200
-εφυτευ planta7829
-εφω omn8100
-εφων et3700 uocau3703
-εφωρμ impera8100
-εφωτισ illumi5504
-εχαιρ et2600 gaud5202
-εχαρ gauis6840 sunt2900
-εχαρισ donau2522
-εχε hab5735 habe1023
-εχειρο ordina4104
-εχειρω subeg5206
-εχειτ quam8100
-εχεσθ et4500 ut3400
-εχετ hab3401
-εχετωσ et5700 uel2800
-εχη habe3305
-εχησ exerci2600 habe6800
-εχητ ut3500
-εχθ odi9302
-εχθιστ fid3500 orat5600
-εχθρ host3723 inimic4471
-εχθραι odi8700
-εχθυ pisc9402
-εχιδν uip8142
-εχιν et3100 quod2400
-εχοιμ et8200
-εχομ hab5403
-εχον hab2302
-εχοντ hab2107 habent1626
-εχου hab4506
-εχουσ epigco0083 lactan0035
-εχρ oport2704
-εχρατ impera8600
-εχρημα et2400
-εχρησα est2000 usus2408
-εχρητ in2600
-εχρισ unx8132
-εχρισθ est9300
-εχρωντ et9200
-εχω habe4111
-εχωμ habe4000 in2400
-εχωμεθ n4900
-εχων hab2005 habent1821
-εχωρισ a9100
-εχωρο cum2100
-εψετ est3800 si3400
-εψευσα mentit5744
-εψωμισ et8300
-εω orient4712
-εωα orient4702
-εωαν orient9702
-εωασ orient8905
-εωθιν matut6211
-εωκ ad2700 ill2300
-εωμαι in8800
-εωνημε empt8608
-εωντ corp8500
-εωοσ antar0031 man5001 matut2714
-εωρ uid4102
-εωρακ uid7602
-εωρακα quod3600 uid3200
-εωρακω qui2100 uid6800
-εωραμε qua8700
-εωσ ad2900 donec1937 nsqu0093 quandi0438 tantis0021 usqu2921 usqueq0146
-εωσφορ lucif7045
-εωων orient9702
-ζ 72202
-ζ0nap zonar8901
-ζ9nap zonar9202
-ζonap zonar9002
-ζʹ 74924 uii2017
-ζαβ zab9056
-ζαβουλ zabul7765
-ζαγαν zagan9494
-ζακυνθ zacynt7285
-ζακχαι zaccha3269 zacche1452 zacchz1487
-ζαλ et7800
-ζαμβρ zambr8883
-ζαουτζ impera5000 zautz3967
-ζαρ zar9344
-ζαχαρι zachar9286
-ζε aut5500 est3200
-ζεβε zebe8686
-ζεβεδα zebed1963 zebeda4291
-ζειαν zian8354
-ζελφ zelph6983
-ζεον aqu7500
-ζεουσ feruen9511
-ζεσ est9300
-ζεστ feruid2506
-ζευγ iug6404
-ζευγμι zeugm8055
-ζευγνυ si3400 uer5400
-ζευξιπ dec2900 zeuxip6378
-ζευσ iupit9358
-ζεφυρ fau3311 zephyr3870
-ζεφυρι zephyr8913
-ζη uiu8305
-ζηλ aemula1945 zel3661
-ζηλοτυ zeloty9685
-ζηλωσ et6600 ill2800
-ζηλωσω et8600
-ζηλωτ aemula2713 zelat1091 zelot3489
-ζημι damn2815 iactur1031
-ζημιωθ anim8600
-ζην uit3003 uiu3411 zen0533
-ζηνοβι zenob7885
-ζηνων zen6950
-ζησ uiu4306
-ζητ liuers0023 qua3803 quaere0531 quzr0147 quzren0189
-ζητειτ qua7200 quaeri1669
-ζητη quaest6317
-ζητησ et2600 quaest2210
-ζητησα et8500
-ζητησω in7800
-ζητητε est5900 qua2300
-ζητουμ qua5700
-ζητουν et2100 qua2000 qui2200 zetun0244
-ζι et8500
-ζιζανι zizan6074 zizani3296
-ζοροβα zoroba7484
-ζοφ calig6215
-ζυγ iug6434
-ζυγω qua8700
-ζυμ fermen8438
-ζυμωτ fermen8302
-ζυχ zych6669
-ζω uiu8101
-ζωnap lonar0529 zonar7616
-ζωnαp zonar6410
-ζωα animal6412
-ζωαρχι ac3100 et6200
-ζωγραφ pict5427 pictur1927
-ζωδι asteri0038 sign6709
-ζωδιακ zodiac7359
-ζωη uit7407 zoe0335
-ζωην uit8514 zoem0155
-ζωησ uit7314 uitz0436
-ζωηφορ ad2800 qua3700
-ζωιλ zoil8686
-ζωμ uiu7502
-ζων balte0156 cingul0869 zon2463
-ζωνap zonar8209
-ζωναρ tonar0633 zonar8021
-ζωντ uiu4117 uiuent3542
-ζωο animal6110
-ζωογον et3800 uiuifi2805
-ζωοδοτ uit9100
-ζωον animal7429
-ζωοποι uiuifi5852 uiuili0047 uiuisi0554
-ζωορ zoor8575
-ζωοφθο animal5700 et3000
-ζωοφυτ planta7111
-ζωσ uiu3807 uiuent2613
-ζωσι zosim8528
-ζωσιμ zosim7260
-ζωστ zost8383
-ζωτικ uital7130 zotic0785
-ζωω animal5502
-ζωωδ animal5800
-ζωων animal4814
-ζωωσ qua2400 uiuifi5003
-η 0ror0079 1020088 2c0024 4250086 absorp0052 abus0022 accret0032 adeptu0083 adimen0074 adiutr0038 adorie0049 amplia0073 an0222 antegr0025 anus0020 apuil0084 asiz0087 asric0085 attest0090 aut2418 autemn0066 autu0054 bau0023 bg0057 bip0084 biscoc0082 carche0041 cauend0035 ceruix0035 coagme0048 coales0022 cohone0021 commul0023 congel0059 coniux0042 connec0021 coopt0030 corne0059 cuiusu0076 culic0027 cymb0087 dealba0028 decide0088 delend0065 delic0035 dexir0065 dicimu0051 diminu0027 disson0084 dualit0024 dulci0030 edeb0031 effodi0077 efform0021 eiacul0044 eint0030 eircum0051 erogat0088 esg0082 exsicc0030 exub0024 exuber0022 fabrot0037 facts0091 feeles0023 flamme0092 fleb0023 forcep0092 fri0076 gancli0030 gangr0020 germen0025 geslat0081 gh0040 gratio0022 iace0089 igitu0084 immula0086 incila0075 indefe0044 indub0083 inexha0030 inexpe0045 inflix0078 iniung0032 inuale0042 ipsam0048 irasce0025 iris0049 iue0024 ki0025 lal0046 lemper0044 leuiss0036 luce0060 lyn0049 magdal0024 messal0021 mixt0022 molar0076 monsst0027 multiu0084 nesci0023 nigred0038 nullib0092 obting0090 obuers0022 omilt0021 omnemn0084 oo0054 panz0085 pate0087 pee0031 perdur0040 polesl0036 priest0042 pronep0034 quamcu0043 quap0092 qus0029 rau0029 recoll0042 remiu0087 repara0023 rescin0033 result0083 riccar0027 roboam0023 rst0087 rump0022 ruth0034 salien0033 sauet0090 sch0064 scind0025 sermen0062 sorti0074 sperat0035 spons0022 sscram0081 stupra0085 subcon0084 subsig0082 suman0085 sunam0073 susann0023 synops0047 tio0033 tt0022 tumula0089 uae0021 uehicu0024 uei0090 uel3782 uelit0045 uenere0067 uolun0085 uox0021 uyel0086 xepal0055
-ηi dom7400
-ηxοσ ton8304
-ηʹ 85418
-ηα est2400 uers2900 ut3400
-ηβουλη impera9000
-ηγαγ dux2305
-ηγαλλι exsult9604
-ηγαπ dilex4543 dilexi0794
-ηγαπατ in8400
-ηγαπηκ dilex3800 qui5300
-ηγαπημ dilect9107
-ηγαπησ dilex7315
-ηγγελλ est2900 nunt2901 reg2500
-ηγγικ approp7807
-ηγγισ approp8605
-ηγε et6200 in3000
-ηγειρ excita3709
-ηγειτ duc2000
-ηγεμ dux2102 prince2605
-ηγεμο duc6200 princi3400
-ηγεμον iapygi0034
-ηγεν quod9100
-ηγερθ surrex4010
-ηγετ ad2500 est5200
-ηγημ ess4800 et2100 lat2000
-ηγησαμ et3800 qui2600
-ηγησατ 13300
-ηγησιπ hegesi9067
-ηγιασ et3700 sancti5902
-ηγιασθ sum9000
-ηγιασμ sancti4702
-ηγιαστ est3100 sancti5000
-ηγμεν aequal3800 sunt5200
-ηγνο ign3200 ignora2203
-ηγνοο eum2600 ign6500
-ηγο est2300 tergis0030
-ηγον ad2900 in2300
-ηγορασ empt3418 et5900
-ηγουμ ad2300
-ηγουμε monsst0033 presec0136
-ηγουντ et5600 quod3500
-ηγωνισ et9300
-ηδε nesciu0128
-ηδει suau4609
-ηδεσ non4200 nor4804
-ηδεσθ est9300
-ηδεωσ et2200 libent3512
-ηδη guliel0022 iam5830 iamqu0026 ode0032
-ηδι et3100 ips6000
-ηδικ iniur9602
-ηδικηκ ac5900 et2400
-ηδικησ iniur7801
-ηδικτ edict8002
-ηδιστ ac3500 iucund5005
-ηδολεσ medita5701
-ηδον uolupt6652
-ηδυ et9400
-ηδυν uel8400
-ηδυναμ et7700
-ηδυναν non3700 potu4502
-ηδυνατ pot4402 potu3305
-ηδυνηθ potu4907
-ηδυνθ fact8100
-ηδυπαθ uolupt6503
-ηδυσ beniuo2625 bland4703
-ηδυτατ et7800
-ηδυτερ et8900
-ηε et8500
-ηελι sol6400
-ηελιοι sol4700
-ηερ de9100
-ηερεθ de9000
-ηη et6000 non2100
-ηθε mor8302
-ηθελ nolu1123 uolu2211 uoluis0274
-ηθετ et9000
-ηθη mor5402
-ηθικ ethic1088 moral5839
-ηθο et2000 mor5100
-ηθοσ et2000 mor4403
-ηθροισ et9300
-ηθων mor8400
-ηι rom8800
-ηκα sunt4300 uen3400
-ηκε uen2703
-ηκεν uen2801
-ηκηκο et8400
-ηκιστ minim2606
-ηκμαζ uigu8600
-ηκολου secut2912
-ηκομ ac8300
-ηκον uen2401
-ηκονημ acut7208 potent2200
-ηκοντ et3000 qui2100
-ηκου audi2604 audir0225 et2100
-ηκουσ audist0428 audiu4335
-ηκουσα audist2629 audiu5206
-ηκουτι interp8400
-ηκριβω et9200
-ηκων aut2300 et2100
-ηλαλαζ cum5800
-ηλασ ad2300 cum3000 et2500
-ηλατ in7900
-ηλαττω minora2924 propt2400
-ηλγ dol9100
-ηλε eli2301 hel2318
-ηλεγξ redarg8803
-ηλεημε miseri7800
-ηλει ele2304 lac2100
-ηλειμμ et8300
-ηλειφ et7600
-ηλεκτρ electr8886
-ηλευθε et2400 libera6704
-ηλθ uen5416 uenist0261
-ηλι 0l0066 8010056 80l0049 gol0033 hel0142 heli0068 olis0068 sol7120
-ηλιακ sol3901 solar3553
-ηλιδ elid8316
-ηλικ quant9301
-ηλικι aet3129 statur0427
-ηλικιω per8500
-ηλιοδω heliod7846
-ηλιουπ heliop9070
-ηλισκ et8600
-ηλλοιω et5200 mut3700
-ηλο et8700
-ηλον lib8500
-ηλπιζ ad2800 ess3100 et2600
-ηλπισ in2100 sperau3833
-ηλπισα sperau9208
-ηλω in9000
-ηλων clau6207
-ηλωσθ porph5400
-ημαρ in7300
-ημαρτ peccar0737 peccau5728
-ημαρτα quod8800
-ημαρτη peccau2112 qui2600
-ημασ nos6743 nosqu0034
-ηματ et6300
-ημε nos7624 patimu0031
-ημεδαπ et3800 in3700
-ημειβ impera5900
-ημεν eram3924
-ημερ 3040085 bid0021 bidu0042 die3047 dieb1259 diem1147 dier0560 dies2673 diuqu0050 trid0057 tridu0070
-ημερησ diurn7818
-ημερι hem8612
-ημεριν et8800
-ημεροε fer5200
-ημερον diem2200 noct4000
-ημεροτ mansue9605
-ημετερ nostr7419 nostra0094
-ημην eram5131
-ημιαρε et8700
-ημικυκ semici6068 semiei1536
-ημιλλα silu5600
-ημιν nob6659 nobisc0324
-ημιολι sesqui5519
-ημιον mul7511
-ημιπηχ semicu5135
-ημισ dimid4759
-ημισφα hemisp7353
-ημιτο cadau5200
-ημιτον semit6506
-ημιωρι hor8900
-ημν nob7800
-ημυν et8900
-ημφιεσ et9200
-ημων nob1921 nobisc0127 nost0845 nostr5452 nostrz0078 nouogr0046
-ην erat3958 fuit0920 lamn0074 norman0044 obnix0090 quam1724 reuix0031 sicy0022 uidiss0052
-ηνα ut8800
-ηναντι et8600
-ηνδραπ diripu2513 in4800
-ηνειχ et5500 in3800
-ηνεν fili8300
-ηνεσ laud8300
-ηνεσχ et4700 sustin4605
-ηνεχθ in8900
-ηνεωγμ et8900
-ηνεωχθ sunt9300
-ηνθ floru5518
-ηνι haben4718 in3600
-ηνικ cum4001 quand2704
-ηνιξατ et2000 per3200 signif2500
-ηνιοχ aurig5961 henioc2167
-ηνοιγ est3400 et5400
-ηνοιξ aperu6726
-ηντινα omn7400
-ηντινο omn6900
-ηνυ ess2900 in4000
-ηνυστ ad8400
-ηνωθ sunt2200 unit4503
-ηνωμ unit8901
-ηνωμεν unit3808
-ηνωντ sunt9400
-ηνωσθ est2000
-ηνωτ iunct4302
-ηξαν lac8200
-ηξε ueni4612
-ηξιο ut2900
-ηξιωθη donat2802 sum5600
-ηξιωμε et2500 qui4100
-ηξιωσ dignat3212 et4800
-ηξιωτ et9000
-ηξου et3100 ueni6404
-ηξω ad2600 uen6000
-ηοη cum9100
-ηον ad5600
-ηπαρ iecur6647
-ηπατ sed2300
-ηπειγ in2700
-ηπειλ est2400 minat2438 se2600
-ηπειρ contin3404 epir0636
-ηπειρω copi2000 mar2800 terres4703
-ηπερ quam7001
-ηπι mit9204
-ηπιστ incred3300 non6200
-ηπτ et9300
-ηρ et8800
-ηρα iun4804 leuau3190
-ηρακλ hercul5425
-ηρακλε heracl7161
-ηρακλω heracl8902
-ηραν et5800 sustul2603
-ηρασ et7100
-ηργμεν et8700
-ηρε sensim1935
-ηρεθισ ad9000
-ηρειτ cum2300 ess2400
-ηρεμ quiesc3718
-ηρεμαι et7000
-ηρεμησ ess8700
-ηρεμι motu1522 qui3600 quiet3504
-ηρεσ placu6823
-ηρεσκ cum8800
-ηρετ ess3000
-ηρετισ eleg9606
-ηρημωθ et8700
-ηρημωμ et8300
-ηρθ sublat9504
-ηρι et8600
-ηριδαν eridan8184
-ηριθμ et8800
-ηριθμη numera9206
-ηρκεσ ad4800 sat4600
-ηρκεσθ conten4700 fuit4800
-ηρμηνε interp4704
-ηρμοσα fil7800
-ηρνειτ abnega2602 fil2800
-ηρνησα negau5321
-ηρξ domina2200
-ηρξαντ cep2303 coep3409
-ηρξατ coep2820 incep0730 ors0020
-ηροδοτ herodo9493
-ηροσ uer7400
-ηρουντ et5900 impera2900
-ηρπαγ rapt7505
-ηρτ ess2800 et3700
-ηρχ et2400
-ηρω hero6993
-ηρωδ herod8075 herodi0222
-ηρωδι herod2301 herodi6515
-ηρωδια herodi7356
-ηρωικ heroic4752
-ηρων her8402
-ηρωσ her7001
-ηρωτ interr3610
-ηρωτηθ an2200 interr5301
-ησ cui2209 qua2803
-ησα esa7459 esau0789
-ησαι esai0155 hesa0173 isa3258 isai3975
-ησαν erant3421
-ησεν cantau6654
-ησθεν infirm3802
-ησθι comed6306
-ησιοδ hesiod9594
-ησο et9000
-ησπαζ eum3700 se4400
-ησπασα et6700 ut2200
-ηστ fratr9100
-ησυχ et2400 quiet3605 tranqu2704
-ησυχαζ et4200 quiet3105
-ησυχασ quiet2403
-ησυχι hesych0242 quiet2515 quietu0367
-ησχαλλ et7500
-ησχυνθ confus8801
-ητε et2000
-ητειτ impera2600 ut2800
-ητησ ut5700
-ητησατ impera8500
-ητισ qua6303
-ητο siu2110
-ητοιμα parat2509 parau1022
-ητουντ in8800
-ηττ min2711 minusu0089
-ηττατ ad4200 in4300
-ηττηθ uict4805
-ηττηθη et7500
-ηττημε cum5000 et4000
-ηττον est3000 min6000
-ηττωντ roman3400 uict5200
-ηυδοκ in9100
-ηυδοκη compla3113 mih2000
-ηυλιζ in8800
-ηυλισα ad3200 et4800
-ηυξ et8900
-ηυξαν cresc9300
-ηυξατ est3100 et2900 unum2100
-ηυτ in9100
-ηυτομο ad9400
-ηυτρεπ in7900
-ηυφραν delect3401 ill4200
-ηφαιστ a8900
-ηφανισ ac3200 e2500
-ηφι ill9200
-ηχησ an8500
-ηχθ est2100
-ηχμαλω captiu7003
-ηχο et2900 quod2200
-ηχοσ son4400 ton2310
-ηχω in8600
-ηψατ et2900 tetig3540
-θeop gen3400 the6204
-θeωp the8402
-θʹ 1x0322 94927 ix1630
-θαβωρ thab8236
-θαβωρι thab8632
-θαδδαι et2300 qui4700 thadda2400
-θαλ thal8035
-θαλαμ thal1324 thalam6318
-θαλαμη cubicu8504
-θαλασσ mar7741 thalas0165 uitre0020
-θαλαττ mar5408
-θαλλ et5000
-θαλλι palm5202 ram4101
-θαλπ et8500
-θαλπιω thalpi8686
-θαμαρ thamar8478
-θαμβ stup3309
-θαμνα gen8400
-θαμυρ thamyr8358
-θανασι enim3600 in3500
-θανατ moriem0094 mors1362 mort7162
-θανατη et4200 mortif4909
-θανατο non8600
-θανατω mort2201
-θαπτ sepel4031
-θαρ qui4900
-θαργηλ tharge7760
-θαρισα pharis8803
-θαρρ confid2415 tharr0169
-θαρραλ et8000
-θαρρησ in9400
-θαρρου confid4505 in5200
-θαρσ thars1683
-θασ thas8575
-θασιλ impera7100
-θασιλι p8800
-θατερ alt5406 alteru0646
-θαττ cit2611
-θαυ miracu6054
-θαυμαζ admir1232 admira2011 mir2013
-θαυμασ admira3036 mirabi1652 mirand0355
-θαυματ miracu4109 thauma1769
-θαψ sepel4712
-θεop the9304
-θεqp the9002
-θεα specta4717
-θεαν ad2100 et3100
-θεανδρ diu4300 uiril2602
-θεανθρ hom5700 theant0986
-θεαρεσ deo7900
-θεαρχι diu4200
-θεασ uid2300
-θεασαι in8200
-θεασθ in8000
-θεατ et5900
-θεατρ specta3604 theatr6286
-θεατρι theatr8906
-θεατρο theatr8303
-θεδσ deus9400
-θεε deus5900
-θεηγορ diu3400
-θεηλατ diuini6000 immiss3612
-θει amit0056 auuncu0047 diu8071 diuia0050 diuing0066 diuinz0043 formal0020 patru0049 sinait0026 sulphu0066
-θεικ diu8602
-θειν in2000 pon2300
-θειοτα diu2400 diuini3706
-θειοτε diu2200 diuini3904
-θεισ et5000
-θειωδ et8000
-θειωσ diu8200
-θεκλ thecl9690
-θελ uolend0038 uolent1023
-θελγ et9400
-θελη uolunt7825
-θελησ uolunt5905
-θελητ uolit7934
-θελητι quaten2401 uolunt3200
-θελσ deus9100
-θεμ fas2312 them1634
-θεματ prouin2502 themat2366
-θεματι prouin8600
-θεμελι fundam8246
-θεμιστ themis9594
-θεμιτ lic2500 licit1926
-θεν et9200
-θεο bei0068 dei6264 deiqu0046 deo2134 deos0276 dii0171 diis0046 nei0096
-θεογεν dei3600 genitr3408
-θεογν theogn9028
-θεογνω cognit3303 dei3200
-θεογον diu5500
-θεοδοξ a3300 deo4900
-θεοδοσ theodo7448
-θεοδοτ theodo8008
-θεοδου et5500
-θεοδωρ theod6861
-θεοειδ diu4400
-θεοεικ et8900
-θεοθ deo2000 diuini3302
-θεοι in8800
-θεοκηρ dei5600 prec3800
-θεοκρι theocr7672
-θεοκτι theoct8570
-θεοκτο deicid3494
-θεοκυη dei5100 genitr3604
-θεολεκ diu5600 in3500
-θεολογ apa0038 theolo6283
-θεομακ beatis8503
-θεομαχ aduers2600 dei2200 deo2900
-θεομητ dei3300
-θεομιμ ac8700
-θεομισ deo5600 et3600
-θεον deam0090 deum7554
-θεονυμ dei4100 spont4203
-θεοπ dei8100
-θεοπαι dei8900
-θεοπασ theopa9348
-θεοπατ dei2100 theopa1121
-θεοπεμ theope8644
-θεοπισ theopi8966
-θεοπνε diuini2601 inspir3219
-θεοποι ac2000 deific3416
-θεοπρε diu2100
-θεοπρο a2500 deo2900
-θεοπτ dei5700
-θεοπτι et8000
-θεοριλ theoph5800
-θεορρη diu8900
-θεοσ deus8760
-θεοσεβ piet2308
-θεοσημ diu8200
-θεοσοφ diu5500 sapien4100
-θεοστε a2700 corona3710 deo3300
-θεοστυ deo7800
-θεοτ deit3112 diuini3006 theot1080
-θεοτεκ theote9088
-θεοτελ diu8700
-θεοτητ deit2958 diuini4239
-θεοτιμ theot4309 theoti4783
-θεοτοκ deip0539 deipar4357 genitr1333
-θεουμε deific9404
-θεουπο dei2200 theopo4282
-θεουργ deific2404 diu3400
-θεοφ theoph7803
-θεοφαν theoph7914
-θεοφιλ amanti0457 theoph4340
-θεοφοβ theoph8706
-θεοφορ deif0746 diu3001
-θεοφρα theoph9301
-θεοφρο et6400 theoph2300
-θεοφυλ theoph8205
-θεοχαρ deo2600 gratis0731 plenis0489
-θερ aest3128
-θεραπ famul2416
-θεραπα aut3900 et4900
-θεραπε anat0089 curand0021 curat0721 medel0250 remed0321 sanand0184 therap0079
-θεριζ met3801 metent1392
-θεριν aesti1663 aestiu3767 stiu0384 zstiu0348
-θερισ met7001 qui2200
-θερισμ mess8822
-θεριστ mess8306
-θερμ calid2457 feruid0030 therm0442
-θερμαι calef1192 calefa3857 calefi0857
-θερμοπ thermo9080
-θερμοτ cal3015 calidi1361
-θερμωσ anim2200 ardent3105 et3000
-θεσ adroga0173 sit2501 thes0246
-θεσβιτ eli3300 thesbi6396
-θεσθ et3600 non3600
-θεσμ leg3400
-θεσμοθ et8900
-θεσπεσ diu6201
-θεσπιζ sanc1634
-θεσπισ decret2502 sanct3400
-θεσπιω et8200
-θεσσαλ thess0187 thessa8154
-θετ adopti5348
-θετταλ thessa6814
-θετωσ adopti8210
-θευδ theud9494
-θευδερ in3200 theodo2801 theude3464
-θευν deum9000
-θεω deo7033 iuuant0023
-θεωp gen2600 the6904
-θεωθ deific9305
-θεωμεν et6400 in2700
-θεων deor4930
-θεωρει pusill2401 uid7000
-θεωρη theore8542
-θεωρηθ ort5200
-θεωρησ contem4500 et4500
-θεωρητ contem4505 theore0545
-θεωρι contem4218
-θεωρια theori7338
-θεωρου consid2203
-θεωρω ut8400
-θεωσ deific5614 diuini2000
-θεωσασ deific4602 qua4500
-θηβ theb6597 theban1421
-θηβαι thebae3754 thebe2041
-θηβαιδ thebai8486
-θηκ thec1840
-θηκαρι thec7937
-θηλ fem4210 semell0345
-θηλαζ lacten3366
-θηλε fem6300
-θηλει fem5708
-θηλυμα equ9300
-θηλυτε cap2200 idem4400
-θηρ fer3003 uenat1520
-θηρευ et2600 in4400
-θηρευσ ad2100 uenat4804
-θηρευτ uenat9608
-θηρι bellu0634 besli0085 best2260 besti1240 bestic0147 fer2506
-θηριακ theria8372
-θηριαλ a6000 besti3402
-θηριομ pugn4400 qui4900
-θηριωδ ac3300 et3100 ill2900
-θησ pon5007 these0759
-θησαυρ thesau8577
-θθ ad3900 et4900
-θθε et9400
-θι et9300
-θιασ et8500
-θιλιππ philip9402
-θλιβ afflig1623 alllig0492 et2000
-θλιβερ et5100
-θλιψ afflic2832 aflict0262 alllic0254 pressu0243 ribula0192 tribul2553
-θμουιτ ann8000
-θνησιμ fer3000 mortic6381
-θνησκ mor3000
-θνητ mortal7040
-θνητοτ mortal6003
-θοβελ thobel6960
-θολ thol7541
-θορυβ tumult4127
-θορυβη est9200
-θρακ thrac6450
-θρακησ thrace9654
-θρακι thrac7301
-θρακικ thrac4002 thraci5249
-θρακω in9000
-θραξ thrax7348
-θρασ audac3812 et2400
-θρασκι thrasc7466
-θρασυλ thrasy8553
-θρασυτ audac4807
-θρεμ in3800 pec5411
-θρεπτι nutrie1625
-θρεψ et9300
-θρην lament2733 thren0158
-θρηνου ips6900
-θρηνωδ in8300
-θρησκε relig4721
-θριαμβ triump6930
-θρομβ grumm5575
-θρον depul0051 inful0075 pepul0088 sed2401 thr3774
-θσ et2900 qui6100
-θτι caput2600 quod6000
-θυ non8000
-θυατει thyat2539 thyati4537
-θυγατε fil3802 filiab0429
-θυγατη fil9301
-θυγατρ fil4702
-θυε sacrif7605
-θυεσθ die9100
-θυετ sacrif9101
-θυηπολ sacerd8500
-θυμ ira1830 iram0924
-θυματ et9000
-θυμελι scenic5315 thymel2248
-θυμηδι et2300 iucund6703
-θυμι thurif0031
-θυμια incent3826 suffit0085 thurif0426 thymia2082
-θυμιασ et5500
-θυμιατ ara2022 thurib5245
-θυμικ irasci1838
-θυομεν immola9508
-θυρ ianu2851 ost1350
-θυραζ sent8100
-θυραθ profan2003
-θυρε scut7510
-θυριδ fenest5555 per4300
-θυρσ thyrs8683
-θυρωρ ostiar5138 uel2100
-θυσ iniung0237 sacrif2606
-θυσι acrifi0752 hosti0395 incrue0028 sacrif4547 uictim1149
-θυσιασ alt5807 altar1556 aras0124
-θυτ sacerd4301
-θυτηρι ara8409
-θω donec2500 scabel0528 tuos4900
-θωθ thoth8383
-θωμ thom9270
-θωμαιτ thomai7283
-θωπει non8600
-θωρακ loric4048 thorac3552
-θωρακι ad6100 thorac3011
-ι6ʹ ann9000
-ι7ʹ xui9503
-ιa coss6701
-ιaʹ xi7205
-ιbidem 52700 apud2100 fuit2300
-ιdem a2000 eod2100 inclus2500 u2800
-ιzʹ xui9301
-ιʹ 104122
-ια ut2900
-ιαʹ 115123
-ιαβ iab7818
-ιαγγ iang9291
-ιαγουπ et8900 iagup0066
-ιαδ iad8686
-ιαειρ iair7072
-ιαθ san2400 sanat4713
-ιαθησ et8700
-ιακωβ iacob9076
-ιακωβι iacob2201 iacobi7585
-ιακωδ et8200
-ιαμ et8100
-ιαματ et9400
-ιαμβ a4100
-ιαμβλι iambli8888
-ιαν ian8305
-ιανν iann8076
-ιανουα ianuar6451
-ιανυι ianuen8140
-ιαπυγι iapygi5557 princi2700
-ιαρεδ iared7549
-ιασ ias0125 sanat1221
-ιασατ et3800 sanau5628
-ιασιμ ali7900
-ιασον ias8842
-ιασπ iasp6271
-ιασπιδ iaspid7682
-ιασων ias8125
-ιατ san4501
-ιατζ e3000 i3100
-ιατρ medic8244
-ιατρει et7700
-ιατρικ medic6707
-ιαυλ paul8700
-ιαυτ ips9200
-ιαφεθ iapet4289 iaphet4288
-ιβ 129201
-ιβʹ 125430 duodec2112
-ιβα et9100
-ιβαγκ ibanc8648
-ιβαν iban8025
-ιβανε iban8219
-ιβατζ ibatz8146
-ιβηρ iber6730
-ιβηρι hispan2718 iber5030
-ιγ ann8400
-ιγ8 13900 25100
-ιγʹ 134330 x110224 xm0234
-ιγʹ7εη an9100
-ιγʹ8 28400
-ιγʹ87 13700 24500
-ιγʹϛ 27700
-ιγκλιτ angl8314
-ιγνατι ignat9157
-ιδ 143103 xiu2405
-ιδe u8600
-ιδʹ 144830 xiu2231
-ιδʹ8 13000 23800 xiu2501
-ιδε uid4407 uidend0221
-ιδεν uid7000
-ιδεσθ idem4600 in4300
-ιδετ uidet7129
-ιδετωσ uide6300
-ιδη uid6800
-ιδησ uid6900
-ιδητ uid7200
-ιδι peculi0222 propr3147 seors0140 seorsi0237
-ιδιαζ propr4301
-ιδιαιτ et2500 propri3900
-ιδιθου idith7483
-ιδικ specia4027
-ιδικτ edict9104
-ιδικωσ propri2100 qua3000 sunt3000
-ιδιομε idiome8380
-ιδιορυ natur4000
-ιδιοσυ per2200 se3000 subsis4302
-ιδιοτ propri6803
-ιδιοτη propri6510
-ιδιω idiom0847 idioma0780 propri5206
-ιδιωσ et2300 propri2302
-ιδιωτ idiot2884 plebe0420 priuat3205
-ιδιωτι priuat5407
-ιδο ecc6981
-ιδομ uid6600
-ιδοντ uid2901
-ιδουμα idumae3296
-ιδρ et9000
-ιδρυμε eius2900 in6400
-ιδρω sud9500
-ιδρωσ et3200 sud6005
-ιδρωτ sud7439
-ιδω uid4900 uide3502
-ιδωμ uide8005
-ιδων uid2102
-ιδϛ 13200 24000 xiu2302
-ιε 152302 et3500
-ιεʹ 154226 quinde0620 xu1520 xy0352
-ιεζαβε iezabe9195
-ιεζεκι ezechi9045
-ιεζραε iezrae8671
-ιεματι nequ8100
-ιεμεν iem5234
-ιεντ in8400
-ιεο sacerd8900
-ιερ acerdo0025 hieroc0029 sac0233 sacerd3148 sacr3740 sser0041
-ιερακ hierac8048
-ιεραξ hierax8074
-ιεραπο hierap9572
-ιεραρχ episco2201 hierar1978 pontif2304
-ιερατε sacerd4803
-ιερατι sacerd5207
-ιερε sacerd9700
-ιερει host3600 in2900
-ιερεμι hierem0489 ierem3993 ieremi4576
-ιερευ sacerd7804
-ιεριχ hieric2054 ierich7073
-ιεριχο hieric4940 ierich4414
-ιεροαγ et8400
-ιεροβο hierob0578 ierobo6989
-ιερογλ hierog8038
-ιεροθε hierot7371
-ιεροκλ hieroc6345
-ιερολο benedi5302
-ιερομα martyr4402 sacrom1637 sanct2100
-ιερομη dies4000 fest5100
-ιερομο hierom4437 int3100
-ιεροπρ ann8700
-ιεροσα hieros8500
-ιεροσο hieros6748 hieroz0047 ieroso0439
-ιεροσυ sacril6565
-ιεροτε sacr6000 sacrif2001
-ιερουρ sacr2303
-ιερουσ hieros2225 hierus0769 ieroso0225 ierusa5573
-ιερωθ est4800 sed3100
-ιερωμε sacr2501 sacrat1029
-ιερων hier9007
-ιερωνυ hieron6314
-ιερωσ sacr3100 script2200
-ιερωσυ sacerd5713
-ιερωτα sacrat2824 sancti2802
-ιεσσ iess8264
-ιετ ad2100 in2700
-ιετρ petr9100
-ιεφθα iepht5782 iephth2883
-ιεχονι iech5486 iechon3185
-ιζ 174504
-ιζʹ 175728
-ιζατ izat5489 parth2900
-ιη in9400
-ιηʹ 187131
-ιηο achab2304 ieh6856 ieu0045
-ιησ ies8460 iosu0151
-ιησο ies8316
-ιθ 199403
-ιθʹ 195926 xix1521
-ιθυν et2900 gubern2303
-ιθυτεν pag8300
-ιι 52600 et5100
-ιια ut8700
-ιιερ de9000
-ιιν ut8700
-ικα et9100
-ικανατ hicana6283
-ικανοπ et5400
-ικανωσ sat3006
-ικαρ icar8364
-ικεσι suppli4204
-ικετ et8000
-ικετει ad3200 et2500 impera3100
-ικετευ suppli2205 ut2000
-ικετηρ et2200 suppli7002
-ικονι icon7277 iconie1768
-ικτιν app3800 milu5166
-ιλαθ sol5000
-ιλαρ hil1124 hilar3328
-ιλαρι hilar8629
-ιλαριω hilar9114
-ιλαροτ hilari8229
-ιλαρωσ hilari6107
-ιλασμ propit6510
-ιλαστη propit7911
-ιλε et2300 propit5111
-ιλεωσ et2900 propit5707
-ιλι eli2100
-ιλιαδ iliad8533
-ιλλυρι illyr0589 illyri3689
-ιλυ et8300
-ιμαντ corrig6803
-ιματι pall0522 uest2813 uestim3753
-ιμβρ imbr9006
-ιμε uos8300
-ιμειρ cap4700 lib4200
-ιμερι him8467
-ιν ut6303
-ινα criuen0046 detur0025 euacu0027 liber0074 ne1420 tixal0048 ut7324
-ινατ es2200 quar5401
-ιναχ inach5847 temp2000
-ινδ ind6002
-ινδι ind9600
-ινδικ ind3500 indic3801
-ινδικτ indict4532
-ινευ spirit7000
-ιννοκε innoce8306
-ιο cap2000 et2300 in4400
-ιοανν ioann8800
-ιοβι iou7600
-ιοβιαν iouini6790 iulian2402
-ιοβολ et4300 uenen4204
-ιοθορ ioth9176
-ιοιδαι et8200
-ιον uenen8715
-ιονι lon3920
-ιοντ ad3300
-ιοππ iopp3656 ioppen4587
-ιοραηλ israel4601 uers3100
-ιορδαν iordan8075
-ιοσ sol7900
-ιου et2800 uenen3506
-ιουβεν iuuena8353
-ιουδ iud7955
-ιουδα ab3100 quint3200
-ιουδαι artapa0032 iud0824 iuda1660 iudae5675 iudaic0968 iude0058 iudz0180 iudze0179 iudzz0074
-ιουδηθ et8500 iudith0046
-ιουλι iul7458 iuli0662
-ιουλια iulian8664
-ιουνι iun6127
-ιουσ et8400
-ιουστ iust9500
-ιουστι iust2205 iustin4573
-ιππ equ6159 equit1020 hipp0029
-ιππαρχ hippar6778
-ιππασι cum3600 in3600
-ιππε equit8805
-ιππευ equit5203
-ιππηλα lib6900
-ιππικ circen1139 equest2424
-ιπποδρ curric0625 hippod2260
-ιπποκο equis4291 imp2900
-ιπποκρ hippoc8870
-ιππολυ hippol5464
-ιπποτ equ3000 equit4003
-ιππων hipp3743 hippon5250
-ιπτατ uol6401
-ιρ fuit4900 qui3300
-ιριδ irid7246
-ιρισ iris8647
-ιρουσα et8000
-ισʹ 167602
-ισα abcd0033 ouort0085
-ισαακ isaac8747
-ισαακι isaac6526
-ισαγγε et4600
-ισαι isa5402 isai3201
-ισαποσ et9200
-ισαριθ num5501
-ισασ aequal5401
-ισαυρ isaur8354
-ισαυρι isaur6533 isauri3161
-ισαχαρ issach4639
-ισδιγε isdige9089
-ιση 2qual0323 aequal2402
-ισημερ aequat0247 aequin5366 equino0250 quinoc1089
-ισην aequal2102 et4800
-ισησ in2300 non3600 ut2800
-ισθ quid3500 sci3602
-ισθμ isthm4464 lsthm1358
-ισιδωρ isid9168
-ισκαρι iscari8079
-ισμ nou2100 scim2621
-ισμαηλ ismael7074
-ισο aequal2305
-ισογων aequal5600
-ισοδυν atqu2300 idem2200
-ισον aequal2112
-ισοπλε aequal2500 lat3100 triang3604
-ισορρο aduers8700
-ισοσ aequal4705
-ισοσθε hom2400 iust3200
-ισοτ aequal5302 et4100
-ισοταχ aequal8301
-ισοτερ circul8500
-ισοτητ aequal9704
-ισοτιμ hon4300 par3100
-ισπαν hispan7506
-ισπανι hispan8421
-ισρα israel8300
-ισραηλ isr0190 isracl0659 israec0081 israel7488 lsrael0461 srael0175 tsrael0091
-ισσαχα issach7852
-ιστ et2000
-ισταμε stant2214
-ισταντ stant2003
-ιστε est3300 sciend5030
-ιστι uel6900 uent2600
-ιστορη qua4200
-ιστορι hist4244 histor1248 musiu0026
-ιστορο hist4401 histor4301
-ιστρ istr5154
-ισχ robur1123
-ισχαδ fic8602
-ισχυ et2000
-ισχυρ et2300 fort4107
-ισχυρι affirm2303 in2000
-ισχυρο et2000 forti2436
-ισχυρω cum3100 et5600
-ισχυσ potu2804
-ισχυσα et8600
-ισω ad3200 triang2300
-ισων ill2100 ips2200
-ισωσ forsan0532 forsit0431 fort2111 fortas3337
-ιταλ lial0431
-ιταλι hal0525 ital5643 italia0183 italic0225
-ιταλικ et2100 ital2001 italic3435
-ιταλιω ital8401
-ιτε in3900 salic3292
-ιτερ et8300
-ιτωʹ p8700
-ιφιγεν iphige9090
-ιχθ pisc9306
-ιχθυ pisc8349
-ιχν uestig8540
-ιω lo4903
-ιωαβ ioab6957
-ιωαθαμ ioath8581
-ιωακει ioach1359 ioachi4649 ioacim1979
-ιωανν ioann9679 tzimis0022
-ιωαννη ioann8400
-ιωαννι ioann3800 ioanni5766
-ιωασ ioas8760
-ιωαχ ioach6826
-ιωαχαζ ioacha7872
-ιωβ iob8663
-ιωβιαν iouian8322
-ιωδα iod4159 ioda2789
-ιωηλ et9200 ioel0062
-ιωμεν qui6100
-ιων ion6039
-ιωναθ ionath8172
-ιωνι in5200 ion3503
-ιωραμ ior6640 ioram1783
-ιωσ et6000 ios2422
-ιωσαφα iosaph8871
-ιωσεδε iosede9480
-ιωσηπ ioseph6914
-ιωσηππ iosepp8383
-ιωσηφ ioseph7656
-ιωσι ios3218 iosi4694
-ιϛʹ 166631
-κ11 ann8200
-κan can8300
-κaʹ xxi9102
-κaνωn can7900
-κb xxi8502
-κeφaλ cap7103
-κeφαλ cap9300
-κurus u8900
-κʹ 203831 xx1726
-κα et3500
-καnωn can9100
-καʹ 215426
-καα melchi2605 sacerd2100
-κααθ caath6551 procre2700
-καβαδ cabad6386
-καβαλ cabal8665
-καβαλλ caball0552 equit4813
-καβασι cabasi9565
-καββαδ cabbad9045
-καγ ego6010 et2100
-καγκελ 12400 cancel5790
-καδ cad6701
-καδδ cad6401
-καδδου caddus9065
-καδμ cadm9070
-καε est4000
-καθ cath0148 hyperb0021 luce0030 quaten0438 quotid0328
-καθαγι sancti6801
-καθαιρ deiic0220 deiici0024 demoli0041 dep2559 depone0255 deponi0376 deponu0045 depos0022 deposi1640 emunda0025 exauct0246 purg0433
-καθαπτ et5700 perstr3812
-καθαρ cathar0275 mund2206 pur5058
-καθαρε et9200
-καθαρθ per3100 purgat4606
-καθαρι mundat0428 purifi1027
-καθαρο mundit1142 purit6338
-καθαρσ et3700 purgat3315
-καθαρτ et2900 purgat4507
-καθαρω pur2211 puriss1324
-καθεδρ cathed3974 sed3500
-καθεζ in2300 sed3400 sedent2508
-καθειλ deposu2112 et4600
-καθειρ carc4409 in3600
-καθεκα quotid2803 singul3602
-καθελ et3900
-καθελκ et8300
-καθεξ deince2503 et3900
-καθεσθ sed2900 sedent3604
-καθετ abc2814 circul3500 triang2500
-καθευδ dorm3138 dormie2327 et2000
-καθηγ catheg1330 monast3301
-καθηγε et9300
-καθηγη et3400
-καθηγι et3000 sancti5800
-καθηγο prefec3505 przsec0534
-καθηκ ad2000
-καθημε sedent3140
-καθηντ sed9100
-καθηρ dep3801 qui3300
-καθηρε deposi3603 est3300
-καθηρη deposi3705
-καθηστ in6000 non2800
-καθιερ consec6707
-καθιζ aut8500
-καθικε et8600
-καθισ sed3600
-καθιστ consti2107
-καθοδ descen4303
-καθολ partia0022 uersal0084 uniuer5906 unixer0084
-καθολι cathol5266
-καθορ in3000 ips2400 ut2900
-καθορα conspi7101
-καθορω in3100 qui2900
-καθοσ et2400 quant3802
-καθοσι maiest4703
-καθοτ quod4300
-καθυβρ est8900
-καθυγρ humid8904
-καθυπα ab8700
-καθυπε et2600
-καθυπι impera9100
-καθυπο subiic3207
-καθυφε non8500
-καθωσ quemad2210 sicut2409
-και 0041 000052 080026 0ci0088 0u0078 1000070 1060086 1070078 10s0052 1100030 1120048 1150044 1160088 1200092 1240071 1270074 1280080 12820054 1290038 1310090 1320077 1340021 1380093 1410060 1440039 1450029 1460037 15290052 15360065 1610068 1680072 1720073 1730074 1a0088 1d0032 1s0034 1um0074 2080073 21050087 2180058 2330079 2350078 2960067 2c0069 2d0031 2qu0094 310021 3250073 330021 3450070 350021 390026 3c0093 3d0090 410025 420024 440021 460022 4790073 4800082 490023 4940075 5000037 510028 530026 560027 5610068 5700074 590028 5e0093 6000079 630022 640028 650023 660030 680021 690032 7000074 710023 720022 730032 750020 7550073 760024 770034 800026 80l0044 820022 840034 870064 880021 890046 8a0089 8b0081 8e0021 8s0078 8t0085 8uu0085 900037 920032 940054 960038 970025 980043 990042 9g0081 a40094 aa0039 aal0074 abalie0066 abbati0088 abd0044 abdic0024 abdica0025 abdit0062 abduc0021 abduce0066 abduct0054 abdux0027 abe0035 abeg0031 aber0032 aberr0042 aberra0035 abess0025 abest0021 abfu0032 abhinc0081 abhorr0044 abib0090 abiec0072 abiect0038 abig0035 abiic0033 abiici0060 abit0025 abl0087 ableg0056 ablega0022 ablu0063 ablut0094 abnu0096 abo0082 abol0050 aboleb0080 abolen0093 abolit0045 abom0032 abomin0027 abrenu0093 abrept0066 abrip0092 abrog0021 abroga0022 absced0020 absces0041 abscid0049 abscin0078 abster0058 abstra0062 abstru0091 abstul0023 absum0060 absume0084 absump0039 abund0033 abunda0021 ac0965 acc0068 accend0023 accent0029 accepl0091 accing0033 accol0032 accomm0029 accumb0037 accurr0035 ace0093 acer0096 acerb0022 acerbi0030 acerd0090 acerri0075 aceru0090 acin0071 acquie0026 acquir0024 acquis0054 acrame0079 acri0093 acrifi0022 acrit0048 actur0063 acu0096 acumen0085 acut0025 acutis0082 ada0029 adact0036 adaequ0088 adag0031 addent0035 addic0031 addict0032 addid0021 addisc0040 addit0021 addix0094 adduce0047 adduct0020 addux0024 adeg0024 adem0022 adempt0028 adept0030 adess0026 adest0027 adeunt0088 adfu0033 adfutu0076 adh0030 adha0035 adhaec0047 adhaer0061 adhaes0028 adhere0091 adhib0031 adhibe0038 adhibi0044 adhibu0082 adhzr0084 adhzre0086 adi0026 adiec0034 adient0036 adig0021 adiic0022 adiici0041 adipis0044 adir0048 adiunc0020 adiung0036 adiunx0059 adiut0022 adiutr0051 adiuu0021 adiuua0033 adm0026 admisc0095 admiss0027 admist0025 admiu0050 admone0073 admoni0032 admot0037 admou0028 admoue0041 adn0072 adnr0080 adoleu0041 adoran0022 adoria0083 adorie0039 adorn0049 adorna0073 adramy0040 ads0032 adscri0092 adsint0089 adst0092 adstan0092 adu0081 adueni0043 aduerb0080 aduere0078 adul0023 adun0095 adunat0066 aduoca0044 adus0078 adust0089 ae0039 aegr0032 aegrot0021 aelian0081 aemul0078 aen0081 aene0025 aequ0026 aequab0035 aequit0041 aerumn0038 aes0034 aestim0053 aestu0084 aeu0040 af0052 afec0082 afect0042 aff0028 affati0027 affec0026 affere0043 afferr0030 affert0025 affic0029 affici0041 affix0043 afflat0042 afflig0032 afflix0063 afflue0066 affu0024 aflic0088 aflici0065 aflirm0027 aflix0082 ag0030 agam0023 agant0031 agat0059 agatur0087 ageb0020 aged0080 agent0021 aget0086 agglut0064 aggreg0048 agi0053 agil0087 agim0024 agitan0050 agitur0031 agnou0023 agunt0043 aguntu0042 agy0075 ah0043 ai0038 aib0081 aient0029 aii0091 aint0024 aioqu0082 aithal0086 alac0086 alacr0032 ale0032 aleb0030 alend0094 aler0020 alicub0029 alicun0092 alim0060 alis0027 aliund0025 aliz0087 allame0045 allect0030 allen0077 alleui0070 allic0083 allici0034 allig0041 alliga0034 allirm0095 alllic0034 allocu0032 alloqu0020 allud0080 alpha0093 altal0062 altern0050 alti0024 altric0080 altrix0080 alu0026 alum0088 alumn0049 aluntu0086 alutar0089 am0035 amab0096 amabil0031 amant0040 amar0025 amarit0022 amat0022 ambag0092 ambien0023 ambig0039 ambiti0020 ambula0023 ame0093 ament0058 ami0070 amil0084 amioch0076 amis0025 ammoni0044 amorz0081 amot0041 amou0042 amplec0037 amplex0040 ampli0040 amplif0094 amplis0059 amplit0048 amputa0034 amussi0082 anc0058 anceps0039 ancipi0042 ancl0025 anclis0088 anclit0065 anctif0070 anctil0065 anctis0083 ane0038 anfrac0084 ang0053 angipo0048 angu0039 ani0052 animos0051 annal0040 annect0089 anniue0079 annu0022 annuen0079 annum0036 anor0081 anr0072 antefe0073 antegr0057 anteha0038 antep0095 anteue0072 antiq0028 anx0037 anxi0024 any0052 ao0094 ap0082 apasto0091 aper0031 aperi0061 aperti0032 aperu0030 api0090 apient0024 appar0021 appent0086 appet0060 appete0022 applic0033 appone0092 apport0029 appos0086 apposi0043 apposu0028 appreh0022 apprim0085 approb0054 appuls0030 apr0021 apt0032 apul0040 aquati0066 aquz0077 ar0027 arcend0042 arct0034 ard0021 ardent0042 ardu0050 aresac0080 aresc0090 arethu0086 arguen0050 aril0071 armar0087 armau0091 arment0058 armig0085 armill0089 arrid0068 arrip0038 arripi0094 arripu0060 arroga0023 artifi0024 aru0047 arx0053 as0038 asc0045 asciu0071 ascrib0031 ascrip0029 ascula0081 asp0030 asperg0087 asperi0078 aspern0046 aspers0045 aspex0061 aspic0033 aspici0033 aspir0077 assecl0050 assect0040 assecu0046 assens0091 assequ0039 assere0027 assert0053 asseu0040 asseue0025 assid0096 asside0069 assidu0026 assign0024 assimu0039 assist0031 assuef0086 assues0024 assum0028 assume0024 assurg0046 ast0025 astit0033 astrin0094 asyl0055 atem0092 atern0086 ati0053 atis0096 atlqu0056 ator0083 atqu0842 atr0024 atrame0041 atroc0024 atroci0020 attact0083 attent0033 attig0025 atting0029 attoll0049 attoni0051 attrah0024 attrax0031 attrib0032 attul0022 attuli0079 auamen0095 auar0024 auctur0074 audaci0096 audact0064 audax0096 audend0090 audent0094 audiui0032 auec0079 auell0042 auers0029 auersa0049 auert0021 auerte0092 aues0094 auet0061 aufere0082 auferr0028 aufert0022 aufug0035 aug0036 auge0095 augur0042 auicul0042 auid0059 auim0031 auis0021 auit0093 aulic0021 aum0049 aunt0033 aup0089 aurat0078 auriga0081 auro0031 auscul0073 auspic0041 autern0083 autuma0032 aux0049 auzili0079 ax0070 axi0087 axpili0081 ay0039 ba0063 bab0048 baccha0069 ban0039 bant0054 bapliz0055 bar0029 bardes0045 bat0035 bc0047 beb0084 bed0022 bee0023 bei0025 bel0031 bellan0040 bellat0036 bellu0020 bent0050 beo0072 ber0066 beredi0024 beresi0087 bestia0085 bet0056 bhaec0082 bhom0084 bi0026 bibl0056 biblio0021 bil0055 bill0083 bin0046 bit0059 bizy0047 bland0063 blandi0060 blat0066 bo0051 bob0089 boemun0022 boiuix0060 bolani0084 booz0045 bor0030 boru0082 bos0028 bot0077 botuix0059 bou0027 boum0057 breuit0021 bs0054 bucell0083 bucul0082 bum0034 bun0060 burgun0048 bus0034 by0032 ca0023 cab0058 cad0020 caduc0062 caduce0070 caecit0022 caeles0028 caerem0036 cag0087 calat0084 calc0036 calcat0089 calce0042 calech0061 calig0025 call0058 callid0035 calu0078 camqu0095 cand0097 canent0049 cangu0082 capac0065 capax0020 capi0031 capien0041 captur0072 care0057 carent0053 carm0031 carmen0041 carp0070 carsar0074 cart0053 caru0072 case0090 caslig0061 cass0033 casul0027 cat0041 catal0064 cau0033 cauend0042 cauern0037 cauill0077 caul0078 causan0082 caut0021 ccales0078 cci0052 cclebr0077 ccogil0080 cconse0073 cd0022 ce0039 cec0038 cecume0023 cedent0044 cedren0039 cee0078 cei0087 celebe0052 celit0085 celsit0030 celt0055 cen0023 cense0051 censen0064 censur0065 cer0024 ceri0027 certan0033 certat0088 certis0058 ces0022 cess0022 cessan0048 cessat0093 cessau0042 cessur0046 chaleo0076 char0028 chet0065 chil0050 cht0084 chumn0021 ci0046 cic0084 cicatr0091 cient0059 cier0091 cin0052 cinct0093 cing0038 cir0091 circui0020 cireum0052 cis0065 cl0071 cla0077 clande0089 clari0065 claris0043 classi0022 clat0088 claus0027 cle0074 cli0030 client0087 clos0088 clu0067 clype0033 co0023 coales0071 coapt0085 cobort0084 cochle0077 coe0095 coed0094 coeg0022 coenat0079 coep0021 coept0035 coerc0053 coerce0030 coes0087 coet0043 coeunt0049 cogent0065 cogila0093 cogn0027 coha0092 cohaer0035 cohib0035 cohibu0084 cohone0072 cohors0047 coi0092 coinqu0042 colend0094 colent0071 collab0088 collat0032 collau0037 colleg0030 colloq0020 colluc0095 collus0044 colluu0091 colu0047 colume0038 combur0022 comede0022 comess0089 comita0037 comm0035 commer0026 commil0044 commin0028 commit0023 common0022 commor0020 commot0040 commou0034 comp0021 compac0073 compat0041 compel0023 compen0022 comper0022 compes0045 compil0085 compl0048 compla0020 compli0048 compon0064 compor0060 compot0052 compri0070 compro0028 compul0032 conab0080 conant0037 conatu0071 conc0023 concer0095 concid0025 concin0052 concio0089 concip0036 concis0056 concit0025 concre0023 concul0038 concur0029 concus0036 concut0060 cond0026 condec0025 condis0089 condol0058 condon0061 conf0037 confab0087 confec0028 confic0031 confin0029 confis0077 confix0091 confl0025 confla0044 conflu0045 confor0024 confra0041 confre0029 confri0027 confun0026 cong0090 congau0089 congen0044 conger0057 conges0063 conglo0025 congr0052 conlin0094 connec0036 connex0042 conniu0034 connub0026 conqu0093 conque0041 conqui0041 cons0035 consal0090 conscr0025 consdi0082 consed0041 consee0092 conses0047 consic0079 consig0044 consim0046 consir0061 consit0079 consl0084 consla0058 consli0035 consoc0063 consor0022 consp0082 conspu0037 conste0025 constr0022 constu0072 consu0094 consur0073 consut0094 contag0028 contam0034 contex0037 contic0040 contre0047 contue0092 contun0078 contur0041 contus0079 conual0040 conueh0077 conuel0069 conuic0020 conuin0029 conuit0024 conuul0089 coop0031 cooper0030 coort0031 copios0048 cordat0031 cornic0031 corras0074 correp0036 corrip0036 corrob0033 corru0051 corrum0025 cortic0078 corusc0042 cot0095 cotel0022 cox0032 cp0093 cpole0078 cr0093 crapul0094 creab0026 crear0023 creber0072 credib0051 credul0087 crem0052 cremar0077 cremau0049 cresc0037 cresci0026 creu0029 cript0065 croec0081 crt0076 crud0089 crudel0022 cruent0048 cs0021 cter0025 cti0078 cu0046 cubil0021 cucurr0031 cuilib0026 cuip0020 cuiu0041 cuiusc0064 cuiusl0067 cuiusm0025 cuiusq0092 culi0080 culic0064 cultur0061 cumgu0083 cumqu0026 cumul0065 cumula0044 cun0035 cuncl0088 cuncta0038 cune0063 cunicu0021 cup0022 cupi0042 cupien0045 cupres0041 curand0046 curant0035 curau0026 curren0023 curric0032 curuat0080 cus0023 cust0028 cut0039 cx0042 cxd0086 cxl0093 cxli0087 cxt0071 cxu0062 cxxxi0075 czar0031 dact0072 dad0086 dam0044 damnan0086 damnau0096 damnos0092 dand0036 dant0031 dea0090 dealba0026 deastr0047 deaura0080 debell0036 debil0060 debu0035 decant0039 dece0064 deced0032 decent0057 decept0024 decerp0043 decert0053 deceru0086 decid0028 decip0034 decipi0062 decl0028 decora0052 decr0030 decu0032 decurr0031 decurs0091 dedec0023 dedic0093 dedid0059 dediti0087 deduc0027 deduct0036 dee0034 deer0048 dees0082 deess0032 deest0024 def0025 defati0036 deferr0047 defic0027 defici0026 defig0084 deflec0094 deflex0095 deflu0089 deflux0090 deform0047 defoss0085 defung0088 deg0021 degres0039 degust0053 dehone0021 dehort0052 deiec0044 deiect0037 deiic0034 deiici0063 deiqu0029 del0032 delab0047 delaps0049 delat0021 delect0023 deleu0033 delib0024 delibe0020 delica0048 delici0021 deline0095 deliqu0064 delir0096 delira0034 delite0094 delitu0088 delus0093 demand0073 demeir0078 dement0042 demere0066 demers0036 demis0089 demiss0031 demitt0096 dempt0094 demulc0067 den0025 densat0020 dentur0091 deoqu0082 deoscu0039 depell0024 depict0036 deping0095 depl0032 deplor0050 depopu0042 depos0070 deposu0030 deprae0041 deprau0038 depred0073 depres0056 deprim0055 deprom0032 depugn0021 depuls0027 deput0027 dequ0039 der0053 deris0076 desciu0041 desec0087 desere0063 deseri0051 deseru0030 desi0022 deside0024 desili0057 desp0031 despec0083 despic0041 destin0031 destit0033 desuda0090 desump0081 desurs0084 detect0088 detent0061 deterr0049 detest0049 detont0034 detort0081 detrac0027 detrec0026 detrit0077 detrus0044 detul0021 deturb0032 deu0037 deuast0063 deuen0021 deuic0063 deuict0061 deuinc0035 deuolu0028 deuora0048 deuot0086 deut0051 dexter0070 dh0055 di0031 dia0041 dib0031 dicces0039 dictit0038 did0065 died0068 diet0043 dif0068 diffus0065 dific0026 diflic0089 dig0053 dignat0048 dignis0020 dignos0050 digres0021 dil0036 dilac0092 dilace0088 dilaps0047 dilat0034 dillic0078 diluci0061 dilux0088 diment0085 dimica0023 diminu0020 din0029 dio0041 dion0022 diplom0053 dir0029 dirept0035 dirig0032 dirige0057 dirim0034 dirip0047 diripi0059 diripu0027 diriss0088 diru0049 dirut0065 dis0051 discen0039 discep0026 discer0027 discid0093 discis0092 discor0023 discre0022 discru0053 discub0030 discum0021 discur0073 discus0036 discut0091 disert0028 disiec0085 disiun0025 disp0041 dispic0094 displi0023 dispon0050 dispos0021 disqui0041 diss0026 dissec0037 dissid0021 dissip0030 distor0087 distra0021 distri0021 ditau0086 dition0076 diuerb0083 diuert0040 diuide0025 diuina0047 diuiu0084 dium0035 diuqu0027 diut0024 diutis0072 diutur0027 dixeri0020 dixiss0083 dne0038 do0031 doctis0045 doctri0056 docuis0090 docume0055 dolent0045 dolu0038 domina0023 donant0028 donar0032 donat0023 donau0032 donn0079 dor0021 dormie0025 dr0086 dro0088 dub0032 dubi0026 dubit0020 dubita0032 ducat0043 ducend0035 ducz0048 due0050 dug0071 dul0072 dulci0050 dummod0048 dumqu0063 dun0026 dur0023 durant0094 duratu0093 duri0093 dus0032 e40088 ealeul0080 eamqu0040 eant0038 eaqu0043 easqu0067 eat0034 eb0077 ebr0027 ec0060 ececle0083 ecep0061 eci0039 ecl0024 eclest0032 ecquid0022 ect0051 ecul0022 ecum0095 ecut0076 ede0082 edeb0058 eden0031 edend0072 edent0055 eder0061 edict0020 edid0023 edim0086 edits0072 edix0044 edoc0028 edoct0038 edocu0089 educ0030 educat0054 educau0091 educen0090 educt0046 edunt0092 eeccle0027 eeeles0044 eel0026 een0036 eequ0085 ef0063 eff0028 effec0033 effect0023 effemi0095 efferr0042 effici0035 effigi0030 effod0041 efform0049 effoss0033 effren0055 effud0030 effug0024 effugi0044 effund0029 effus0024 eflic0087 eflici0095 efligi0088 eg0052 ege0092 egeb0094 egen0035 egent0041 eger0033 egest0088 eget0052 egim0096 egiss0061 egit0027 egred0022 egreg0023 egregi0046 eh0090 ei0941 eib0063 eie0039 eiect0020 eiicie0046 eil0037 eim0090 ein0022 eint0058 eiqu0038 eircum0041 eire0081 eireum0038 eisd0025 eisqu0054 eit0026 eiulan0085 eiulat0068 eiusc0076 elab0061 elabor0066 elarg0082 elargi0095 elat0034 elegan0024 eleu0023 eleuat0047 eli0035 elic0085 elid0025 eligen0036 elise0092 ell0053 elog0052 eloque0023 els0045 elt0076 eluc0043 em0043 emend0035 emenda0022 ement0034 emerg0029 emet0083 emil0084 emin0024 emine0055 eminen0038 emiss0045 emit0063 emitt0024 emor0085 emund0080 emunda0039 enarra0025 enat0023 end0096 ene0046 ener0071 enit0055 enm0043 enn0031 entent0033 enu0074 enucle0085 enum0036 enumer0030 enutr0088 enutri0094 eoqu0035 eosqu0038 eph0023 epicop0047 epirit0084 episro0051 epul0042 equent0028 er0042 era0034 eram0020 eras0031 ere0057 erebr0078 erect0029 erept0038 erex0026 ergast0067 eri0066 erig0054 erim0024 erip0020 eripu0028 eris0022 ero0029 errant0038 ers0090 ert0045 eru0030 erud0053 erudi0039 erudit0024 eruent0079 erump0039 erumpe0025 erup0044 escule0089 ese0039 essen0070 estot0022 estqu0030 esu0094 esur0026 esurie0074 esus0089 et6694 eta0053 etam0079 eter0065 eti0744 etiamn0030 etian0097 etit0080 etl0060 eto0084 ety0082 eu0031 euacua0056 euad0030 euan0062 euanes0027 euanu0095 euect0048 euen0021 eueni0020 euers0024 euersu0086 euert0024 euerte0045 euesti0085 euex0092 eui0061 euiden0032 euigil0081 euit0043 eul0056 eulych0080 eumqu0030 eunt0038 euoc0044 euocat0024 euocau0039 eur0028 eus0028 euzo0021 exacu0092 exagit0073 examen0095 exange0090 exanim0059 exapec0056 exarat0049 exars0067 exaru0032 exasp0065 exaspe0092 excand0053 excant0076 exced0028 excede0056 excels0022 excerp0025 excila0095 excip0029 excipi0035 excis0031 excit0020 exclud0034 exclus0039 excogi0026 excol0053 excruc0048 excult0093 excurr0028 excurs0029 excus0029 excuss0035 exd0041 exeg0029 exerc0032 exerce0035 exercu0061 exerei0094 exeunt0022 exhaur0038 exhaus0095 exhib0033 exhibe0032 exhibi0041 exhibu0037 exhila0042 exhort0025 exib0041 exient0025 exigen0048 exigu0021 exil0094 exim0033 eximi0057 exind0023 exiss0079 exo0075 exoran0078 exorn0070 exorna0057 exorua0076 exos0057 exoscu0095 expand0093 expaue0087 exped0022 expell0025 expend0024 experg0096 expers0030 expert0030 expet0043 expete0048 expeti0095 expi0021 expian0086 expiat0064 expl0043 explan0024 explet0030 expone0030 exposl0039 exposu0028 expres0021 exprim0031 exprom0022 expul0023 expuls0039 exqu0025 exquir0020 exquis0038 exs0070 exsccr0084 exscen0020 exscin0036 exsecr0039 exsect0033 exsecu0042 exsequ0039 exsicc0031 exsili0080 exsisl0038 exsper0083 exspol0042 exst0021 exstim0086 exsula0090 exsup0091 exsupe0046 exsurg0029 exsusc0053 extemp0029 extend0022 extens0044 extent0049 exterm0030 extoll0029 extorq0092 extorr0091 extrah0031 extrud0040 extul0037 exunda0052 exur0093 exut0024 exzai0083 ey0025 fa0023 fabric0028 facess0088 facet0082 facieb0080 facili0039 faculi0086 facund0096 fag0073 fair0087 fall0027 fallac0044 fant0023 far0046 fas0028 fasc0070 fast0030 fastid0065 fastig0059 fatal0089 fateb0092 fatemu0092 fatig0050 fatiga0033 fatu0028 fatur0086 fau0028 fauent0072 fax0088 fe0052 fect0021 fecund0029 fed0090 fel0027 felic0024 felix0030 fell0092 femin0085 ferend0033 ferien0090 ferit0037 ferm0022 feroc0037 feroci0061 ferox0094 fert0025 fertil0068 feru0023 feruen0028 feruid0023 festin0023 fi0079 fiam0054 fias0092 fict0039 fideli0023 fident0069 fidiss0023 fieb0025 fient0096 fig0033 figura0039 fing0030 fingen0089 fini0022 finit0036 finiti0020 firm0026 firman0094 firmat0040 firmau0033 firmi0096 firmis0070 firmit0043 fis0040 fix0021 fla0031 flagel0020 flagit0030 flagr0040 flagra0026 flant0050 flau0034 fleb0070 flect0028 fler0031 fleu0032 fll0068 flore0082 florid0091 floru0023 flu0034 fluctu0046 fluent0024 flux0021 fo0024 foc0043 fod0073 foet0035 fog0064 foli0031 format0036 formid0023 formos0026 fors0091 forti0040 fortis0025 fortui0085 fou0069 fra0091 fract0052 frag0090 fragil0081 frang0037 fraudu0025 freg0046 freque0024 frig0022 fructi0027 fruent0095 frug0026 frugal0052 frugif0088 frust0029 frutic0071 fs0041 ft0056 fu0056 fuc0097 fud0031 fugat0091 fugiti0093 fui0035 fuim0091 fuist0047 fulg0021 fulgen0043 fuls0090 fulu0045 fun0024 funct0021 fund0040 fundat0031 fundit0039 funest0091 fung0035 furent0093 furi0084 furios0044 fus0035 fut0084 fy0064 g0025 g70082 ga0056 gai0022 gal0043 gale0039 gallan0076 gancli0029 gancti0094 gant0089 gat0053 gauden0039 gauis0022 ge0053 geb0075 gel0080 gement0085 gemit0028 gemm0043 genusl0081 gerent0041 germ0041 ges0084 gess0024 gestan0025 gestau0049 get0096 gg0034 gignen0031 gim0076 git0024 glaci0038 gladia0091 gleb0082 glob0049 glori0020 glorio0028 gloris0040 gloss0064 gn0091 gnar0079 gol0061 gon0082 gor0072 got0080 gou0063 gra0097 grand0021 grandi0061 grass0056 grassa0053 gratif0028 gratio0059 gratul0043 grauat0034 graui0032 grauis0027 grauit0023 grazc0090 gre0053 grec0061 gregal0065 gregar0091 grey0075 gros0078 grzec0091 gt0093 gu0054 gue0038 gui0039 gul0022 gum0023 gun0091 gur0074 gurgit0040 gustar0082 gustau0058 gy0027 h0021 ha0035 habac0071 habeb0029 habeba0066 habend0045 habil0044 habitu0031 hal0044 halluc0023 hand0054 haqu0026 harmen0064 hasc0021 hau0027 haus0064 haxc0087 haz0049 hazc0077 hebetu0027 hem0057 hen0089 henoch0090 henric0057 heres0040 hereul0087 heruet0083 het0089 hiat0066 hieris0036 hieron0033 hil0047 hirc0020 hisqu0029 hium0078 hl0082 hlis0070 hn0082 ho0052 hocc0064 hocqu0052 hod0085 honest0026 honora0031 honori0026 horde0050 horr0071 horre0032 horren0038 horrib0058 horrid0090 hortan0094 hr0076 hs0088 huc0026 hue0036 humana0025 humidi0021 hunec0086 hzr0087 i40074 iab0073 iac0024 iacent0034 iaci0063 iact0022 iactan0080 iactat0025 iactur0040 iacu0064 iagupa0082 iamdud0056 iamqu0034 ian0047 iaqu0088 iar0028 iat0062 iau0083 iauu0079 ib0086 iba0087 ibant0051 ibas0087 ibat0031 ibo0058 ibunt0035 ic0022 icit0082 ict0021 idon0094 idqu0030 ieb0035 iect0083 iei0082 ient0092 ier0042 iet0049 ieu0035 if0030 ig0041 ignar0049 ignau0026 ignisi0077 ignit0050 ignobi0056 ignomi0042 ignot0038 iia0096 iid0029 iilud0089 iiqu0095 iisqu0047 iit0090 il0035 ilam0083 ili0020 iliad0050 illac0093 illaes0095 illat0040 illatu0047 illece0067 illes0090 illibe0079 illinc0045 illitt0086 illius0084 ills0053 illuc0025 illude0091 illus0033 illux0046 ils0036 ilud0052 ilum0031 im0023 ima0059 imbell0041 imbr0027 imbu0075 imbut0069 iment0074 imil0077 imilit0088 imis0064 imit0022 imitan0041 imitat0023 imm0046 imman0037 immani0029 immens0095 imment0029 immerg0081 immeri0045 immers0028 imminu0035 immis0097 immisc0053 immise0034 immiss0035 immist0048 immit0090 immitt0031 immode0023 immodi0095 immol0026 immola0029 immora0021 immot0045 immun0061 immuni0036 immut0051 immuta0021 impari0089 impart0023 impati0056 impeg0028 impell0046 impend0021 impene0087 impent0047 imperc0080 impers0095 impert0026 imperu0060 impetu0084 impigr0049 impiis0092 imping0065 impl0024 implac0072 impleb0037 implen0052 impleu0033 implex0076 implic0033 implor0036 impone0039 import0033 impos0080 imposu0020 impote0035 imprec0051 imprim0045 imprud0028 impude0023 impul0033 impuls0024 impuni0037 imput0036 imul0054 imus0084 ina0094 inacce0022 inan0020 inaspe0031 inaugu0032 inbuma0076 inc0054 incapa0065 inced0036 incede0091 incep0027 incept0036 incert0026 incess0050 inchoa0032 incide0063 incirc0021 incit0040 incita0037 incl0029 inclam0052 inclem0089 includ0028 inclus0022 inclyt0023 incola0087 incole0042 incolu0021 incomm0027 incomp0032 inconc0056 incond0091 incons0042 inconu0031 increb0020 increm0023 incubu0075 inculp0031 incumb0029 incura0032 incurr0033 incus0057 incusa0085 incuss0069 incut0086 indag0068 indaga0045 indec0096 indece0090 indefe0041 indefi0022 indesi0049 indete0089 indici0030 indid0046 indige0027 indigu0095 indisc0070 indist0021 indit0051 indix0095 indoct0030 indol0029 indomi0092 indubi0068 induce0059 induci0048 induct0048 induen0057 indulg0031 indust0051 indut0029 indux0039 ine0028 inebri0029 ined0085 inedit0086 inenar0060 inenl0082 inept0078 inepti0094 iner0084 inerue0083 ineund0092 inexor0052 inexpl0073 inexpu0049 infam0052 infand0094 infect0029 infent0045 infere0049 inferr0034 infest0020 infim0075 infl0090 inflam0034 inflat0055 inflec0093 inflex0031 inflic0091 inflig0095 inform0027 infort0031 infund0031 ing0048 ingemi0042 ingemu0056 ingenu0036 ingest0074 ingrat0022 ingrau0090 ingru0028 ingrue0040 ingu0095 ingurg0082 inha0094 inhaer0060 inhian0090 inhibu0024 inhone0093 inhuma0044 ini0045 inib0026 iniec0038 iniic0066 iniici0044 ininte0092 iniq0075 inir0045 initi0027 iniucu0086 iniuri0023 iniuss0085 inn0075 innat0040 innoce0020 innotu0029 innou0021 innum0027 innume0029 ino0083 inop0020 inp0091 inqui0058 inquil0059 inquin0026 inquis0046 ins0041 insan0024 insana0090 insati0022 insect0061 insecu0036 insed0022 insent0092 insepa0023 inseri0043 insert0058 inseru0032 insest0048 insid0020 insili0022 insimu0058 insist0066 insit0052 inslil0039 inslit0097 insole0043 insoli0071 insont0048 insort0093 inspec0045 insper0093 inspic0039 inspir0030 inst0033 instab0085 instig0042 instil0087 instin0058 insuff0035 insula0040 insult0028 insum0095 insuma0091 insump0074 insup0032 insurg0034 insurr0028 insus0081 intact0026 integ0081 intel0086 intemp0025 intern0032 inters0062 intest0028 inthro0076 intim0021 intole0033 intrep0077 introm0047 intrus0083 intu0033 intuen0044 intul0025 inu0045 inuade0031 inuale0043 inuali0047 inualu0021 inuas0031 inud0090 inuect0062 inueh0055 inuere0082 inuers0043 inuest0040 inuict0057 inuide0030 inuidi0027 inuigi0090 inuis0050 inuita0033 inum0093 inunct0046 inunda0020 inur0079 inusit0025 inutil0031 inyrl0081 inzequ0082 inzqua0085 ioc0066 iol0088 iong0051 ioqu0069 ioquen0089 ior0023 iot0094 ip0031 ipa0026 ipsamm0088 ipss0092 iquid0023 ir0035 irasc0020 irasce0035 iret0028 irr0081 irreli0027 irrepa0085 irrepr0028 irreps0083 irrequ0072 irreue0074 irreuo0040 irrid0022 irride0074 irrig0042 irriga0044 irris0051 irrita0023 irroga0020 irru0031 irruen0049 irrump0026 isi0049 isl0045 ismacl0082 istaec0075 isthae0020 isthic0087 ite0047 item0041 ith0033 iti0032 itid0037 its0068 itt0090 itur0024 iube0067 iubent0028 iuc0031 iuct0097 iucund0021 iue0026 iuer0086 iugit0070 iugul0045 iugula0023 iui0093 iuid0078 iuit0066 iun0020 iunct0027 iung0038 iungen0023 iup0076 iurat0021 iurg0091 iuridi0073 iustru0071 iut0037 iutell0088 iuu0035 iuuand0081 iuuant0021 iuueni0065 iuuent0030 iy0038 iz0035 ka0082 kai0063 kat0021 ke0080 kecles0025 ker0068 ki0064 kiouic0036 kt0080 la0028 labefa0023 labora0036 labori0029 lac0024 lacera0039 lacert0088 lacess0030 lact0022 lactuc0088 lad0068 laet0028 lal0041 lam0040 lament0034 lan0042 lanc0021 land0086 langu0020 langue0090 langui0089 lant0096 laonic0022 lapida0058 lapill0094 laqu0028 laque0021 lar0055 larg0026 largi0075 largie0041 largit0042 las0066 lasciu0062 lassat0079 late0073 latebr0095 latent0040 latroc0049 latu0035 lauab0046 laudan0030 laudau0078 laut0082 lautit0083 lax0060 lcon0088 lebun0081 lec0044 lectis0046 led0038 lee0047 legend0024 legent0045 legi0081 lel0036 lem0031 lemp0088 lemper0034 len0059 lenebr0083 lenit0021 lenoc0075 lent0054 lentas0083 ler0043 lern0033 les0030 let0072 lethal0023 letiti0086 leuand0077 leuat0037 leui0047 leuiss0040 leuit0027 li0027 lia0036 lial0027 liam0042 liaqu0041 libent0024 libere0091 libid0020 libidi0056 libit0094 librar0038 libu0032 liby0021 lict0088 licu0040 lid0036 lie0061 liem0031 lig0066 ligat0023 lii0088 lili0054 lilyri0084 lim0041 limit0028 limpid0086 ling0031 linte0059 liquef0041 liquid0049 lit0022 lithua0046 lituan0034 llaqu0088 lle0094 lo0027 locat0093 locupl0057 loe0086 lol0056 lon0035 longi0040 longin0034 loquac0027 loquam0030 loquar0028 loquim0030 lor0046 loric0028 los0041 lot0032 lou0084 ltal0086 ltaqu0056 lu0023 lubent0047 lubric0040 lucent0095 lucubr0064 lucule0063 lud0034 ludent0055 ludibr0049 luer0086 lues0088 luge0086 lugent0037 lugubr0047 lumpor0081 lus0056 lustr0070 lustra0057 lusup0087 luum0084 luunt0075 luxur0023 luxuri0069 lxi0050 lxxix0068 lxxx0030 lxxxu0084 ly0072 lyc0030 ma0056 mac0025 macera0087 machin0024 mact0043 mactan0082 macul0031 mae0078 maen0076 maeoti0084 maer0053 maes0079 magizi0084 magnan0028 magnes0021 magnil0090 magnop0030 maithe0041 malate0050 malu0069 mam0051 manach0078 mancip0022 mandan0062 mandar0049 mandas0044 mandau0024 manipu0027 manise0064 manl0068 mansue0027 mansur0090 manubi0035 map0067 mareio0082 mas0040 mast0080 matim0039 matth0025 matur0024 maturi0079 maximo0092 mazim0090 mcen0039 mcer0087 mebeme0081 medita0023 medull0021 memini0092 memora0023 memori0022 men0025 mend0070 mendic0042 mendos0086 mentie0094 menz0083 meoen0085 mequ0096 merc0025 merg0089 mers0028 meru0058 messu0067 mestic0083 metrap0085 metuen0020 meu0031 mg0035 mi0024 mic0046 mie0092 mig0046 migr0021 mii0044 millen0058 minant0090 minat0020 minit0029 minita0090 minu0022 minut0043 mirand0030 mirifi0029 misc0058 miscen0090 mise0084 misera0022 miserr0061 misert0022 misist0070 missil0092 mit0038 miti0088 mitiss0057 mn0049 mo0050 modest0030 mods0087 modul0066 moer0036 moest0032 moesti0090 molit0037 moll0042 molli0065 mollit0028 monemb0031 monet0088 monit0047 monsst0023 monstr0020 montis0047 monu0041 mopsue0054 morell0072 mortun0040 mouend0036 moxqu0044 mqu0085 mss0029 mu0031 muchum0052 mud0038 mul0024 mulieb0022 mullt0075 multau0093 multif0042 multim0077 multip0020 mum0064 mundam0081 mundat0049 mundit0035 muni0077 munici0044 munifi0061 muniti0025 muniu0094 muntan0081 mus0028 must0088 musz0087 mutau0031 mutil0047 mutila0026 mutuat0086 my0029 na0052 nact0021 nah0044 nal0063 nan0092 nancis0055 naqu0043 nar0027 nareis0080 narran0066 nast0084 natali0027 natant0055 natiu0063 nauau0087 nauigi0034 naz0037 nc0092 necn0059 nefand0041 nefari0050 negant0022 negass0081 neglec0030 neglex0033 negu0063 nent0090 nequan0030 neque0023 nequib0093 nes0068 nesci0039 nescie0027 net0058 nex0023 ng0040 nia0095 niam0058 nib0081 nie0024 nihilo0025 nilil0072 nim0021 nimi0073 nimiru0093 nin0042 nit0030 niu0026 nium0039 nm0070 nn0028 nnn0092 no0036 noci0090 noluis0091 nomoph0029 nonnih0045 nonnis0065 nop0083 nor0029 norm0027 nosc0049 nosm0026 nosqu0048 noss0030 noston0052 notau0087 notr0091 nouilu0026 nouit0022 noxi0024 nr0020 nt0049 ntaqu0083 nu0048 nudat0057 nudit0053 nug0057 nugac0067 nugaci0086 nuit0075 nul0038 nullat0035 numera0029 numero0040 nun0029 nuptia0031 nus0045 nut0028 nutric0055 nutrit0054 obdorm0020 obduct0021 obe0026 obed0034 obedi0044 oberra0091 obeund0096 obic0087 obiec0080 obiic0041 obiici0041 obir0050 obiurg0026 obl0059 oblect0060 oblemp0051 obliga0020 oblit0020 obmute0049 obnox0024 obnoxi0021 obru0047 obruen0082 obrut0027 obs0043 obscen0038 obscur0021 obsecu0084 obsequ0024 obsist0041 obst0050 obstac0065 obstit0096 obstri0062 obstru0037 obstup0050 obteg0082 obtemp0026 obtend0060 obtest0093 obtig0031 obtine0036 obtinu0025 obtrec0032 obtul0025 obtura0083 obuen0076 obueni0080 obuent0037 obuers0024 obui0045 oc0028 occ0092 occipi0082 occisu0089 occubu0040 occumb0088 occurs0020 oceide0053 oceupa0063 oci0051 ocre0039 octode0093 od0026 oder0020 odoram0091 odorat0067 of0027 offens0020 offent0024 offici0020 og0024 oh0023 oi0025 ol0056 oli0022 olis0022 oll0070 ollici0032 olo0027 olus0028 olut0087 om0024 oma0065 omen0030 omilt0054 omin0046 omis0044 omitt0031 omitte0090 omm0053 omnige0095 omnimo0053 omnium0076 omniun0083 omp0079 omu0037 on0034 onem0091 oner0021 onerat0092 ones0083 onin0088 onn0028 ont0038 onust0047 oo0031 op0074 opac0084 ope0047 operab0088 operal0036 operi0060 opert0072 opes0025 opib0020 opim0086 opinan0054 opinat0021 opip0082 opitul0046 oportu0029 opp0021 opposu0069 oppres0030 opprim0045 opprob0022 opt0025 optau0091 opum0037 or0039 ora0023 orbat0069 orbit0073 orem0095 ori0025 orig0022 oriund0030 orn0041 orname0025 ornant0091 ornat0030 ornau0059 oro0061 oror0035 ors0040 ortit0095 orum0080 oscula0023 osi0083 osten0094 ostent0023 ot0054 oth0027 oti0035 otios0021 ou0022 oua0044 oue0075 ouic0085 oun0086 pa0039 pacat0051 pacisc0021 pall0025 pallid0028 palme0081 pant0036 parab0067 parar0088 parass0046 parc0022 parcen0039 parec0076 pari0026 parit0044 paritu0065 parlic0090 parr0087 parti0092 passim0023 pastor0042 patefa0047 patefe0096 patent0042 pati0034 patrat0054 patrol0076 patu0094 pau0045 pauci0023 paucis0051 paulis0048 paulul0024 paur0073 pay0062 pe0040 peccar0026 peccas0057 pector0085 pecud0057 peculi0023 peecat0089 peenit0026 peer0084 pell0025 pend0029 penden0047 penetr0035 pens0035 penum0080 peract0022 perage0068 perben0086 percel0042 percep0023 percip0025 percit0036 percul0031 percup0081 percur0050 percut0026 perden0093 perdom0085 perdur0048 pereg0031 perem0024 peremp0032 perenn0048 perf0050 perfer0044 perfid0032 perfod0072 perfor0087 perfru0037 perfun0060 perg0020 perhum0084 perim0026 perime0081 perit0029 periti0052 peritu0051 perlat0038 perlus0078 permag0088 perme0031 permiu0036 permot0067 permou0069 permut0025 pernic0022 perora0086 perp0038 perpau0091 perpel0038 perpen0057 perpes0029 perple0037 perpul0036 perqu0044 perqui0053 perrex0024 perscr0024 perser0096 perseu0023 persim0073 persis0045 persol0026 perspe0037 persta0092 persti0033 perstr0029 persug0060 persun0096 pertae0066 perter0027 pertin0026 pertra0029 pertul0040 peru0091 peruad0094 peruag0052 peruer0020 perues0091 peruig0036 peruti0089 pess0057 pessim0046 pessum0062 pest0047 pestil0039 petend0022 petent0023 peti0023 petit0023 petiu0023 petula0063 ph0029 phoeni0037 pi0035 pia0035 piacul0030 piam0041 pic0066 pict0024 pie0042 pig0046 pigr0087 pii0036 piis0029 piissi0048 pil0057 pin0066 ping0050 pingue0030 pinn0053 pio0020 pios0043 pirati0037 pium0055 pl0092 pla0087 placen0052 placid0023 placit0044 planct0067 plang0073 planit0022 planta0020 plasma0033 plaus0031 plausi0024 plaust0082 plebei0022 plect0021 plend0090 plerum0080 ploran0022 plu0055 plum0088 plut0073 pluui0021 po0052 poes0084 polent0091 polit0025 poll0048 pollu0035 pond0026 ponder0083 ponent0038 poposc0091 por0039 porrig0055 porten0039 pos0022 posc0027 poscen0091 positu0077 possin0026 posten0023 posthu0053 postmo0022 postpo0077 potabi0065 poten0084 potesl0040 poti0025 potien0020 potitu0065 pots0077 pou0052 pour0066 pp0060 pr0042 praben0081 pracep0021 prad0054 praeb0029 praebe0028 praebu0035 praeco0076 praees0029 praeeu0093 praefi0028 praemi0048 praenu0027 praeoc0022 praep0068 praepa0021 praero0031 praeto0081 prasec0020 prat0038 prater0093 preaby0022 preb0068 preben0092 prebu0091 precan0023 precel0068 precep0029 precid0065 precin0079 precip0030 precl0033 precla0053 pred0061 predat0031 predi0087 predic0027 predie0052 predio0082 predit0045 preedi0052 preest0076 pref0090 preli0096 prem0039 premag0064 premen0054 premi0092 premit0083 premon0036 preocc0027 prepar0031 prerup0087 pres0029 presci0065 prescr0059 presec0037 presen0029 preser0097 presfe0084 presid0021 presig0038 presl0094 presla0077 presli0030 press0058 prest0031 presta0053 presti0061 preter0033 pretul0084 preu0082 preuer0046 preuid0031 priaci0028 priest0036 prin0093 prisc0022 priu0020 priuan0054 priuau0092 probab0022 proban0048 probau0050 probit0068 probr0026 procel0030 procer0087 procid0040 procla0053 procli0094 procre0025 procub0088 procum0096 prod0021 proden0091 prodeu0040 prodi0048 prodid0025 prodie0062 prodig0023 produx0033 proem0082 prof0031 profit0025 profli0033 proflu0034 profu0025 proh0025 proiad0072 proiec0033 proiic0023 prol0029 prolab0093 prolap0056 prolix0044 proloq0048 prom0037 proman0090 promig0032 promin0055 promot0024 prompl0095 promul0031 pron0033 pronep0032 propag0053 propal0037 propel0066 propem0037 proper0028 propes0070 propit0024 propon0038 propul0024 proqu0096 prore0092 prorip0092 prorum0087 prorup0073 pros0038 prosan0026 prosci0057 proscr0069 prosec0022 proseq0028 proser0041 prosp0049 prospe0043 prospi0026 proste0039 prostr0034 prosug0032 prosun0036 proter0060 protra0028 protul0029 prouec0050 proueh0023 prouen0035 prouis0034 prouol0041 przese0039 przet0087 przter0071 ps0088 psal0023 pse0073 ptu0020 pty0065 pu0029 pud0021 pudend0092 pueril0071 puerit0092 puerul0026 pugnac0086 pugnan0024 pugnat0035 pul0096 pulic0088 puls0022 pung0052 punit0038 punt0072 pupill0026 pupug0086 purgan0040 purgau0086 puri0095 purifi0022 purili0088 purisi0045 putab0026 putau0024 putred0089 putres0086 py0058 q0036 qi0091 quacun0024 quadr0094 quaec0094 quaeed0093 quaeli0040 quaere0022 quaes0036 quaesi0026 quaeu0095 qualic0091 quamdi0045 quamli0040 quamp0089 quampr0023 quan0027 quantu0037 quaqu0067 quassa0060 quat0034 quatie0053 quatri0088 quau0046 quemcu0032 quemli0094 quent0081 quequ0085 quer0053 querel0095 ques0047 quesit0068 quest0046 quicqu0091 quiden0089 quidu0038 quiesc0029 quil0022 quinet0033 quiqu0051 quirit0029 quit0097 quiu0032 quiuoc0076 quiz0026 qul0089 quoc0087 quocun0021 quodcu0041 quodli0032 quogu0080 quolib0030 quom0038 quond0038 quonia0090 quoqn0082 quoqu0037 quoquo0043 quoscu0031 quou0031 quoyu0088 quzecu0024 ra0072 rabi0021 rac0044 radian0066 raguel0040 ral0068 rant0071 rapac0079 rapaci0087 rar0026 rarit0081 ras0027 rasur0088 rau0057 rea0092 reaps0028 reced0023 recede0040 recens0047 recent0020 recept0023 reci0079 recid0066 recit0029 recita0052 reclin0088 recogi0085 recogn0090 recond0033 record0021 recre0082 recrea0050 rectis0039 recup0038 recupe0036 recurr0044 recus0020 redact0042 redden0059 reddid0023 reddit0033 rede0033 redeg0039 redeun0033 redig0040 redime0082 redimi0070 redint0036 reditu0060 rediui0091 redol0086 reduc0033 reduce0090 reduct0036 redund0059 redux0071 ree0066 ref0020 refec0048 refell0026 refere0043 referr0025 refic0096 refoci0089 reform0037 refrag0077 refulg0094 refuta0042 regend0030 regent0040 regime0025 region0035 regred0091 regul0022 reiec0028 reiect0030 reiic0049 reiici0057 reips0041 reiqu0059 rel0045 relax0086 reliaq0086 relic0048 reluc0083 reluce0092 reluct0041 reman0062 remant0059 remed0035 remig0080 remitt0024 remot0040 remoti0043 remou0034 remoue0031 remqu0096 remun0075 remune0026 renaui0087 renou0041 renoua0030 rent0032 renu0053 repar0088 repara0037 repell0032 repend0051 repert0023 repete0050 repeti0042 repl0055 repleb0092 replen0029 replet0048 repleu0083 repone0089 report0041 reposc0055 reprae0021 repres0049 reprim0053 rept0028 republ0023 repugn0033 repula0067 repuls0031 repurg0043 reput0028 reputa0021 requ0051 requir0023 resarc0085 resec0051 resere0031 reserr0078 reseru0029 resid0020 resili0089 resona0032 respex0033 resqu0096 resrag0020 resum0029 resump0060 resusc0029 retard0044 retine0039 retrac0047 retrah0021 retroc0071 reuere0020 reueri0026 reuix0060 reum0037 reuoc0026 reuoca0026 reuolu0023 reuuls0044 ri0055 rib0048 rid0063 ridicu0074 rim0094 ris0040 riu0024 riumph0069 rix0031 ro0054 rob0029 robora0058 robur0023 robust0033 roc0041 rod0057 rogand0078 rogass0075 ror0027 ros0020 roy0069 rr0058 rs0088 rt0092 ru0028 rud0046 rudime0091 rueb0088 ruent0030 rugit0083 ruin0025 ruit0089 runt0059 rup0035 rupt0021 rur0044 rut0085 ry0048 s8ed0025 sa0047 sabric0090 sac0026 sacil0083 sacris0095 sactur0083 sactz0084 saer0074 saeu0095 saeuit0093 sagaci0059 salanz0081 saltat0068 saluab0031 saluan0028 saluau0036 salubr0047 saluem0087 samili0046 sanab0086 sanant0081 sanatu0086 sanau0023 sanc0037 sanci0086 sancit0032 sanciu0052 sancl0029 sancli0043 sanect0083 saneli0092 sanet0029 saneti0041 sangui0037 sani0095 sanqu0042 sant0093 sanx0056 sap0023 sar0021 sare0067 sarmen0087 sart0091 satag0081 sati0056 satisf0026 satur0079 saturi0035 sau0044 saucia0025 sauct0087 saucti0086 sauil0078 saust0056 sc0048 scalig0054 sced0021 sceler0047 sceles0042 scen0021 scent0090 scholi0045 scim0023 scinti0024 scit0022 sciu0090 scrut0026 scular0086 scur0084 scutar0042 scylit0020 secess0027 secl0074 sectat0021 secur0020 securi0027 secut0024 secutu0060 sedat0093 sede0029 sedend0072 seduct0020 sedul0055 seget0094 segn0054 segnit0094 sei0032 seil0021 seiung0028 sel0030 sely0084 semian0085 semiar0089 sempit0029 senect0030 senti0033 sentie0031 sentir0061 sep0027 sequac0090 sequim0088 serend0089 seri0027 serib0042 serip0030 seript0052 seroci0091 serr0029 serrat0074 sert0025 seruab0031 serual0073 seruan0038 seruar0082 seruau0039 serui0020 seruil0035 sest0066 set0030 seueri0024 seuiss0086 sexcen0026 sexdec0068 siat0084 sibil0095 siccit0052 sicqu0031 sicub0088 sient0043 sig0077 signau0079 sigu0032 sil0021 siliol0077 silu0029 simi0081 sinc0034 sior0075 siqu0045 sis0029 sisc0080 sist0021 sitqu0090 sixt0076 sl0092 so0020 sobrie0048 social0087 socord0026 sod0024 sodal0040 soed0094 soeder0033 solame0083 solat0028 sole0046 solers0085 solert0041 solid0039 solidi0094 solit0023 solita0042 soluen0034 somni0060 sonit0041 sont0029 sontan0085 sop0089 sopit0093 sord0025 sordid0054 sormid0096 sormos0089 sors0024 sort0021 sortit0021 sortun0041 sos0031 soss0049 sous0075 sozom0024 sozome0037 sparg0069 sparge0060 spatio0093 specim0051 sperat0052 sperne0080 spiran0044 spoli0054 spolia0039 spond0091 sponde0078 sponta0091 spopon0037 spret0061 spur0022 sput0046 sqq0079 sragra0077 srater0083 sreque0088 sruet0033 sscerd0085 sse0093 sser0039 st0037 sta0089 stabil0031 star0037 statue0043 statut0085 ste0087 stem0032 ster0092 stern0023 stet0025 stimul0031 stip0091 stipat0040 stolid0052 stor0082 str0049 strag0024 stragu0044 strenu0021 strepi0053 stru0061 strux0027 stude0055 studen0049 studi0041 studio0029 studu0022 stult0022 stup0033 stupen0052 stupid0027 suad0022 suaden0097 suapt0045 suaqu0095 suau0052 suaui0030 suauis0046 suauit0055 subact0025 subdid0039 subdol0083 subduc0039 subdux0054 sube0095 subeg0022 subess0045 subeun0070 subi0065 subiac0038 subib0083 subig0043 subige0025 subiug0025 subiun0024 subl0045 subleu0027 submer0056 submin0038 submis0054 submit0095 submot0085 suborn0055 subost0088 subqu0075 subrep0090 subrip0079 subsan0044 subsec0072 subseq0025 subser0030 subsla0090 substi0028 subt0021 subter0027 subtil0035 subtra0039 subuer0020 succen0041 succin0064 succum0042 sud0034 sueces0092 suet0070 suffec0032 sug0050 sugg0053 sul0034 sulc0034 sulima0027 summat0096 summit0023 summop0041 sumpl0084 sumps0032 sumptu0024 sun0022 sunct0041 suopt0083 supell0039 supera0029 superc0027 supere0020 superg0033 superm0036 superu0023 supp0035 supped0024 suppet0038 supple0028 suprem0025 sur0028 surcul0076 surd0026 surrip0091 sus0023 suspir0037 sust0023 susten0055 sustin0022 sustol0092 sustul0032 susurr0091 sutil0089 sy0059 syndic0070 syri0054 t10068 t40080 ta0051 tab0095 tabesc0029 tabil0090 tace0090 tacend0085 tacent0064 tacit0020 tacu0055 taed0092 tals0077 tamqu0022 tan0033 tandi0046 tangen0041 taqu0037 tar0050 tas0069 tat0020 tatu0072 tau0028 tect0029 teg0063 tegume0023 telig0089 tell0063 tellur0091 temera0092 temeri0042 temule0023 tend0024 tenden0060 tene0065 tentan0024 tentau0026 tentor0054 tenui0050 tenuit0048 tequ0047 tergiu0044 tern0023 terqu0024 terrib0020 terrif0085 territ0025 terru0087 tes0028 tess0085 testud0030 tet0070 tex0053 theban0042 theodu0041 thi0088 ths0084 thucyd0082 ti0031 tia0094 tiam0040 tibic0046 timid0027 timu0024 tinct0047 ting0085 tint0077 tio0027 tion0028 tir0024 tis0039 tituba0066 tlamen0095 tlanqu0091 tlemp0081 tn0034 to0026 tod0071 toi0069 tol0038 tolera0029 tollen0037 tonde0036 tor0032 torc0083 torp0048 torqu0042 torren0020 tort0070 tortuo0090 tortur0076 tos0063 totid0023 tp0083 tra0057 trab0034 tracta0035 traden0026 traduc0037 tradux0022 traged0075 tragoe0026 trahen0069 tramit0061 tranqu0024 transa0048 transc0065 transe0027 transt0029 transu0025 trat0042 trause0071 tre0027 tremen0025 trepid0032 tribu0022 tribue0097 tric0060 trin0029 triple0031 tripud0083 trist0034 trit0085 tritur0065 triu0082 triui0087 truc0046 trunc0032 ts0034 tubic0084 tud0036 tuend0038 tuer0041 tugur0066 tul0024 tuqu0092 tur0024 turbab0089 turbau0088 turbid0043 turbul0096 turcic0038 turpis0043 turpit0026 tus0045 tutiss0054 tw0086 twu0066 ty0036 uac0028 uacant0023 uacu0025 uag0056 uai0091 uale0035 ualedi0048 uales0032 ualesi0087 ualetu0053 ualid0032 ualidi0051 ualu0058 uariat0087 uarn0090 uast0028 uastan0041 uastat0071 uatica0048 ubdit0087 uberri0088 ubert0039 uberti0078 ubicun0029 ubiic0051 ubiici0076 ubit0064 ublat0093 uccess0033 ud0033 ueas0030 uec0031 uece0088 uecord0037 uectig0028 ued0024 ueh0027 uelita0091 uellic0077 ueloc0025 uenal0068 uencra0079 uendid0020 uendit0030 uenena0091 uener0084 uentil0066 uenust0037 ueraci0030 uerbs0027 uerecu0031 uerend0090 uergen0088 ueri0029 ueriss0021 uerm0033 uernac0083 uersab0086 uersam0086 uersan0046 uersat0064 uersut0042 uert0023 uertig0092 ues0025 uesan0095 uesc0028 uescen0030 uesl0086 uestit0037 uetera0024 uetu0036 uetul0086 uetust0051 ueu0037 uex0044 uexar0073 uexat0043 uexau0079 uezir0063 uiat0039 uibr0082 uibran0090 uicen0089 uiciss0027 uictor0023 uictri0083 uictur0056 uideam0095 uidear0095 uideb0024 uidend0047 uides0027 uidesn0020 uidet0021 uie0033 uienne0076 uig0066 uigent0091 uigila0021 uigili0021 uigu0089 uil0026 uili0082 uiliss0092 uinc0021 uindex0063 uinit0095 uiol0053 uiolas0084 uiolat0035 uiqu0094 uirent0041 uirgil0074 uirgiu0082 uiril0028 uirili0058 uirtua0088 uisit0030 uisur0033 uital0021 uitios0020 uitup0033 uitupe0046 uitz0021 uiuend0040 uiuid0089 uiuili0045 uiz0046 uli0042 ulqu0095 ulteri0027 ultur0029 ululat0042 umm0048 umus0092 un0031 unanim0029 unaqu0029 undecu0032 undequ0056 une0039 ung0020 ungul0042 unic0021 uniqu0090 unir0055 unitiu0085 unitur0093 uniu0023 unn0090 unoqu0020 untur0086 uocal0060 uocand0051 uocant0033 uocar0032 uocif0091 uocise0076 uocita0086 uolant0093 uolodi0081 uolt0080 uolubi0083 uolum0029 uolup0078 uolut0034 uom0094 uorag0035 uosqu0060 uoss0087 uot0021 uperat0070 uppedi0078 upplic0030 upr0041 upradi0071 uras0063 urban0034 urbani0082 urent0092 urg0031 urge0035 urit0076 ursac0086 us0025 usa0095 uscip0059 uscipi0058 usi0024 usit0069 usp0049 usqued0087 ust0054 ustinu0082 usu0027 usurp0050 usurpa0062 utantu0021 utar0064 utcun0021 uteb0035 utend0051 utent0030 utilis0094 utin0035 utqu0058 utrob0055 utut0042 uu0052 uua0042 uud0089 uulgar0028 uut0089 wh0034 wi0059 wit0084 wo0033 won0031 wp0066 ws0042 wt0065 wus0076 x10027 xci0061 xi0029 xil0068 xin0085 xix0024 xlix0054 xlu0026 xxa0082 xxuill0079 xxxi0057 xxxuim0079 y0034 yam0076 yap0085 ye0031 ylandr0051 yo0062 yon0031 ys0083 z0048 zand0084 zd0075 zgr0089 zh0079 zlern0084 zoen0090 zoxar0090 zthiop0023 zu0066 zus0093 zz0080 þ0030
-καιαφ caiaph1190 caiph7376
-καικι et8700
-καιν cain0759 cainan0186 nou6920
-καινιζ de6100
-καινισ exstru3001 innoua5914
-καινοπ nou5300 quod2200
-καινοτ innou0448 innoua0623 nou3103 nouit1538
-καινου nou9400
-καινοφ nou4800
-καιπερ quamu2803 tamen2100
-καιρ opport0625 temp7433
-καιρι in2100 letal0688 lethal2628 uuln2101
-καιριω et4200 in2000
-καισαρ antoni0024 caes1346 caesar4968 czesar0296 lepid0026
-καιτοι in2200 me2700 sed3800
-καιχοσ caicho8688
-κακ mal6843
-κακειθ ind3704 patar0055
-κακειν ill3104
-κακεισ in2600
-κακι malit2563 maliti0441 nequit1040 prauit0226 uiti0428 uitios0230
-κακιζ uitup6414
-κακικι cacic8576
-κακιστ pess0934 pessim5000
-κακο et8500
-κακοδα et2700 infeli6006
-κακοδο opin2402
-κακοηθ et8900
-κακοθε et5400
-κακολο imag2100 mal4500 simula2700
-κακοπα et3200
-κακοπι fid5700 mal3500
-κακοπο mal3300
-κακοπρ ac2500 et2100
-κακοτη in8500
-κακοτρ ill5400 in3400
-κακουν et9200
-κακουρ et2100 malefi2132
-κακουχ et9100
-κακυνσ et3500
-κακω non2800
-κακωσ mal3609
-καλ bon2120 canob0040 capell0038 formos0029 honest0421 pulchr0625 uoc2019 uocant0021
-καλαβρ calabr9492
-καλαμ arund2886 calam3877
-καλαμα calama7483
-καλαμω calam6706
-καλανδ caland0765 calend0837 kalend3120
-καλε in5200
-καλενδ kalend6703
-καλεσ uoc2602 uocab0924
-καλι cap3300 lib6000
-καλιππ calipp6770
-καλλ pulchr4231
-καλλι mel2303
-καλλιε hoc8100
-καλλικ callic8689
-καλλιμ callim9186
-καλλιν callin9595
-καλλιο callio2075 callip6158 calliu0975
-καλλιπ ac2400 callip3018
-καλλισ callis0823 pulche3248
-καλλον pulchr5804
-καλλωπ ac4200 dec3501
-καλοθε caloth5157
-καλοκα ut7800
-καλοκυ calocy8372
-καλουν et3400 uoc4202
-καλοχα caloch8580
-καλυμ uel3200 uelame4334
-καλυπτ et4100
-καλυψ uel7700
-καλχηδ calche4981 chalce4202
-καλωδι in9200
-καλωσ ben1924 rect2315
-καμ me2200 mih2202
-καμακ pal8300
-καμαρ cam2103 fornic3702
-καματ lab7705
-καματη camat9254
-καμβυσ cambys8757
-καμηλ camel9589
-καμηλι camela6939
-καμιλλ camill7363 gall2100
-καμιν cam2811 fornac3369
-καμν et2100 labora2706
-καμπ camp4006
-καμπαν campan9375
-καμπιδ campid8553
-καμπτ et4200 gen4600
-καμπτη et8200
-καμυτζ camytz6591
-καμψ omn9300
-καμψακ cad5701
-καν can3030 etiams0849
-κανδακ candac9284
-κανδηλ lampad4705
-κανδιδ candid8104
-κανθαρ cantha3383 cap2600 lib2600
-κανθρω nequ8300
-κανικλ canicl6564
-κανιν can8500
-κανν cann8380
-κανο can6102
-κανον can8442 canone0071 canont0057 regul0328
-κανονι can2202 canoni5172 laterc0324
-καντ et2400 omn6000
-καντακ cantac9036
-κανω 16700
-κανωβ canob9351
-καξ ad3100 et2100 line3800
-καπ et2000 in2800
-καπειτ deind9400
-καπερν capern4073 caphar4370
-καπηλε caup4653 caupon1849
-καπηλι caup8912
-καπητω coss5200
-καπιστ capist8380
-καπιτω capito7959
-καπν fum7369
-καπνωδ ex2500 uap5008
-καππαδ cappad9277
-καπυ capu9053
-καραβι carabi7559
-καραγ carag6153
-καραδο 13600 in5500
-καρακα caraca7989
-καραμ carama7239
-καραμα carama9526
-καραντ carant8988
-καρβε carbe8044
-καρβων carbon5169
-καρδ idem4500 u3800
-καρδαρ cardar8585
-καρδι cor2923 cord5367
-καρδια cord6502
-καρδιν cardin8052
-καρθαγ carth0434 cartha6529
-καρι car8302
-καριαν carian8688
-καριν car8601
-καρκιν canc1470 cancr4975
-καρμηλ carmel8971
-καρμι carmia9060
-καρουλ carol5636
-καρπ carp0121 fruct7364 fruet0093 frug0420
-καρπασ carpas1136
-καρποκ carpoc8490
-καρποφ fruct4507 fructi1563 sruet0352
-καρρ carr8300
-καρυ nuc8259
-καρφ festuc4446 trab3502
-καρχηδ amilca0022 carche0250 cartha5727
-κασ omn4200
-κασανδ casand8688
-κασιγν fratr3700
-κασπι casp7290
-κασσαν graec6200
-κασσι cass5839
-κασσια cassia8325
-κασσιδ cassid8989
-κασσιε cassie9360
-κασσιτ cassit7585
-κασταμ castam2687
-καστελ castel9403
-καστο urbs5800
-καστορ cast8306
-καστρ castr2705
-καστωρ cast8501
-κατ 3000080 adori0085 aduers1238 argz0051 bergl0029 contr1241 cund0054 decliu0035 decrem0027 deors0057 dodeca0027 eaten0024 ecund0044 effren0038 fercul0024 holoph0024 immist0037 indici0025 ingru0040 iuaet0069 iurisd0030 iuxt1062 morant0038 mukitu0083 obliq0047 paulat0046 porph0037 pug0025 quoad0223 regim0036 repete0025 sceund0086 secun0054 secund2554 seeund0094 seors0022 serund0092 sunet0038 supput0041 ternit0028 ubit0022 uindob0083 uirgul0031 xar0033
-καταβ descen7310
-καταβα descen3109
-καταβη descen9403
-καταβι aul3902
-καταβλ et6600 pret2201
-καταβο consti2800
-καταγα in5700
-καταγγ annunt4308 et2400
-καταγε et7600
-καταγι condem3803
-καταγν condem3704
-καταγο et9000
-καταγρ descri5903
-καταγω diuers2200 in3500
-καταδα consum8801
-καταδη et3200 in2600
-καταδι condem3521 damnat1520
-καταδο in6800
-καταδρ ac4000 in4000
-καταδυ et3300 immers1247
-καταθ ad3400 in3300
-καταθε ac2500
-καταθρ circul6400
-καταιγ procel5424 tempes2203
-καταιρ in8800
-καταισ confun3821 pudefa0592
-κατακα cataca1084 combur2125 et2400
-κατακε et2200
-κατακλ diluu3060 inund0184
-κατακο et4500
-κατακρ condem4735
-κατακυ catacy0985 domina3503 in2400
-καταλα detrac0130
-καταλε residu0120
-καταλη compre2907
-καταλι relict2215 relinq2519
-καταλλ reconc2734
-καταλο catalo4452
-καταμε et3300
-καταμη quid8600
-καταμο solita2311
-καταν catan5887 metrop2400
-κατανα cog2304 et2400
-κατανε de2000 impera2400 in4000
-καταντ e2000 qua2000
-κατανυ compun7464
-καταξ eos8800
-καταξα et7200
-καταξι dign4106
-καταπα concul3137 et2100 requi2018
-καταπε sciss0424 uelame0520
-καταπι et2200
-καταπο absorb0927 demerg0628 et2600
-καταπτ et5400
-καταρ maledi6217
-καταρα et8900
-καταργ destru2708
-καταρι et8600
-καταρρ catara0465 et3700 in2500
-καταρτ et2800 in2500
-καταρχ et2000
-καταρω maledi6502 qui2500
-κατασε et6300
-καταση p8400
-κατασκ astru0025 umbros0164
-κατασπ ac2400 et6400
-κατασφ et3300 impera2300 in3400
-κατατα in4400
-κατατε ac4700
-κατατι dep2702 in2900
-κατατο et4100 ut5000
-καταυγ illust2300
-καταφ affirm5600 negat2702
-καταφα affirm3309
-καταφε ad4800 confug3615
-καταφθ corrup4600 et3100
-καταφλ combur3611
-καταφρ cataph0268 contem5018
-καταφυ confug2506 refug3164
-καταχθ ac3000 omn3100 subter2217
-καταχρ abusiu0094 abut1550 improp1430 pro2200
-καταψε in4900 ut4000
-καταψη et3100
-κατεαγ ut8800
-κατεβ descen8005
-κατεβα descen3500 in3800
-κατεγι impera8600
-κατεγν condem4803 et2200 quod2200
-κατεδα et6900
-κατεδε et6000 non3000
-κατεδι condem3804 et2000
-κατεδρ roman9200
-κατεθ in9600
-κατειδ ind8200
-κατειλ et3100
-κατειπ ali8600
-κατειρ ac2300 et2700 quod2900
-κατειχ et2100
-κατεκα combus3520
-κατεκλ et2300 in5600
-κατεκο et7300
-κατεκρ condem3904
-κατελα catala0937 catela0321
-κατελε et9600
-κατελθ descen5407
-κατελι reliqu6703
-κατελυ cum2100 et3100
-κατεμα in9000
-κατεμε et8700
-κατεν est8500
-κατενε in2800 ut2200
-κατενο et4500 ill4200
-κατενυ sunt9200
-κατεπα et2100
-κατεπε et2700
-κατεπη in8500
-κατεπι absorb4013 non3300
-κατεπο in7100
-κατεπτ et7400
-κατεργ oper3000
-κατερρ ac4800 et2300
-κατερχ descen8603
-κατεσθ et6600
-κατεσκ et2600 in2000
-κατεσπ et9600
-κατεσφ in3500 partim2200 qui3100
-κατετε est2900 in6000
-κατετρ et5300 in3800
-κατευθ direx0732 dirig4516
-κατευν et8900
-κατεφρ in9400
-κατεφυ in6600 planta2407
-κατεχ detine0238 perm0073
-κατεχο cum8700
-κατεχω in9300
-κατεψη et5700 nec3700
-κατεψυ 12600 sunt5000
-κατηγα aul2002 eum3600 in3000
-κατηγγ annunt2702 et6300
-κατηγο accus1136 accusa3059 dexcen0086
-κατηκο impera2600 rat2800 roman2600
-κατηλθ descen5905
-κατηλλ reconc9606
-κατηνα et3800 non4200
-κατηνε ut8900
-κατηντ peruen2702
-κατηξι dign2200
-κατηπε ad3100 impera5500
-κατηρα maledi9604
-κατηργ est2800 sum2900
-κατηρε et8300
-κατηρι qui9000
-κατηρτ perfec7101
-κατηρχ et9300
-κατηστ conste2204 in3500 sunt2000
-κατησχ confus4302 ill2400
-κατηυγ et8000
-κατηφε est8600
-κατηχ catech7739
-κατηχη catech3307 instit2400
-κατηχθ loc2200 metrop2500
-κατηχο catech9331
-κατι descen5304
-κατιδ et4800 ill2200
-κατισχ aduers2300 praeua2720 preual1125
-κατοικ habit2710
-κατονε et8000
-κατονο appell2601
-κατοπτ in2200 specul6711
-κατοχ et5900 hom2900
-κατοχυ et8800
-κατωκ habita2602 in4900
-κατωκι in9300
-κατων cat8703
-κατωνο est2600
-κατωτα et3500 inferi4802
-κατωτε et7900
-καυ aest6215
-καυκασ caucas9377
-καυματ plag4001
-καυσ et7700
-καυστι adur2125 et3800 ign2301
-καυσων aest6306 atqu3200
-καυτ et5100
-καυτηρ caut6303
-καυχ glori5809 gloria2305
-καυχασ glori4403 in4800
-καυχη glor2300 gloria5920
-καυχησ glori2606 gloria6316
-καυχωμ glori5007 gloria4310
-καυχων glori9003
-καφ caph9062
-κβ 228301
-κβʹ 226925
-κγ eiusd8700
-κγʹ 233325 252310
-κγαρ enim6800 et2100
-κδ 245704
-κδʹ 246028
-κδν siu8200
-κε in3300
-κεʹ 255422
-κεγεν kegen8748
-κεδρ cedr8245
-κεδριν cedr9006
-κει et8000
-κειθ in9200
-κειμεν iacent0742 text0421
-κειμηλ donar2416 et2700 sacr3300
-κειν ill4900 in4500
-κειντ sit2400 sunt5100
-κειρ in2100 tond1822
-κειραμ cum8300
-κεισ cum8500
-κεισθ ess3100 sit2900
-κειτ est2700
-κεκαθα et9200
-κεκαθι in8000
-κεκακω bon3900 effic2700 meam2700
-κεκαλυ opert0021 uer5700
-κεκανο can3000 est3300
-κεκαρμ detont8315
-κεκαυμ ambust8554
-κεκελε et9000
-κεκερα mist5503
-κεκινη et2600
-κεκλ uoc4400 uocat4902
-κεκλει claus5925
-κεκληκ uocau7503
-κεκληρ ab2500 cler2502 in2500
-κεκλωσ est3500
-κεκμηκ de3100 et4500
-κεκοιμ mortu3101 pro2500
-κεκοιν et8700
-κεκολα castig8201
-κεκοπι et2800 fatiga4610
-κεκοσμ et3200 ornat4709
-κεκραγ exaudi8502
-κεκραξ clamab4570
-κεκρατ et8800
-κεκριτ est9300
-κεκροπ cecrop5675
-κεκροψ cecrop8615
-κεκρυμ abscon2507 occult3205
-κεκτ hab4001 possid2104
-κεκωλυ prohib6107
-κελεσε celest7200
-κελεστ celest3805 coeles3201
-κελευ iub4222
-κελευθ sunt7000
-κελευσ iube0329 iuss3910
-κελλ cell8013
-κελλαρ cellar8189
-κελλι cell5646 cellul1257
-κελσ cels8683
-κελτ celt0233 gall3016
-κελτιβ celtib8649
-κελτικ celtic1485 gall2800 in2700
-κεν inan1521 uacu1230
-κενδου cenduc6783
-κενοδο glor4101 uan2709
-κενοφω uoc5500
-κενταρ centur6104
-κενταυ centau8882
-κεντην centen8047
-κεντηρ center8383
-κεντρ acule0661 centr3747 stimul1236
-κεντυρ centur9106
-κενω euacua2419 exinan5813
-κενωσ est3500
-κερ corn4334
-κεραμ figul6541
-κερασ ac2500 calix2204 mist3301
-κερασβ et8100
-κερασφ corn8301
-κερατ corn3721 cornu4054
-κερατι et3300 uel3300
-κεραυν fulm5663 fulmen2471
-κερδ cerd0149 emolum0622 lucr6449
-κερδαι in4500 sunt3400
-κερδαλ et6500
-κερδαν lucrif3455 ut5700
-κερδησ lucrif5638
-κερδων cerd7141
-κερκυρ corcyr6056 cum2900
-κεσʹ est8500
-κεστ cest8531
-κεστρ mugil0064
-κευθ in6700
-κεφ cap4008
-κεφαλ capit2241 caput4349 cephal0036
-κεφαλα capit2615 capitu1142
-κεφαλη cephal8925
-κεφαλι capita2828
-κεφαλλ cephal8620
-κεφλλ caput7501
-κεχαρι grat4501 plen3204 plenz0247
-κεχειρ in2100 ordina4703
-κεχρεω deb7000
-κεχρημ et5500
-κεχρυσ et2400 inaura3967
-κεχρωσ col7900
-κεχωρι a2600 separa5111
-κεχωσμ et8800
-κζ 277305
-κζʹ 276526
-κη est2700 in2700
-κηʹ 285028 xxui0970 xxum0259
-κηδ cur2102
-κηδαρ cedar8783
-κηδεμο cur4102
-κηδεστ soc5305
-κημ nos9300
-κηνσ de8600
-κηπ hort7118
-κηπουρ hort7901
-κηρ cer5831 cere2127
-κηρι fau7214
-κηρινθ cerint9084
-κηρυγ praedi5912 predie0022
-κηρυκ praec5026
-κηρυξ praedi3603
-κηρυσσ praedi6703
-κηρυττ praedi5910
-κηρυχθ praedi7401
-κητ cet6506
-κηφ ceph5768 cephe3192
-κθ 12000 22400 293905
-κθʹ 296031 xxix1247
-κι et3400
-κιβυρρ cibyrr7667
-κιβωρι cib8600
-κιβωτ arc5714
-κιδαρ capit4500
-κιθαρ cithar7671
-κιθαρι cithar9007
-κιθαρω cithar4606 et3300
-κιι et7100
-κιλικ cilic8810
-κιλικι cilic8234 cilici1052
-κιν mot2316 motu0028 mou2936 moue0537
-κινδυν pericl0653 pericu5349
-κινη mot5903
-κινηθ a4300 in3000
-κινηθε de7800
-κινησ mot7025
-κινητ mobil6529
-κινν cinn6128
-κινναμ cinnam8632
-κινο mouent6213
-κινουμ et2000
-κινουν mou5204 mouent2413
-κινστε cister8649
-κιο column9500
-κιον column5325
-κιπ et8800
-κιρι dom9400
-κιρκ circ7200
-κιρν et6200
-κιρνων codex5000 epipha4000
-κιστ fid6600
-κιτριν citr4801
-κιττ ceru6500
-κιων column9102
-κκα et6000
-κκεφαλ caput9200
-κλαδ ram7735
-κλαι flent1553 plor1755 ploran1461
-κλαπ ill9200
-κλαπωτ text4202
-κλασ fragme3820
-κλαυδι claud7128 claudi1146
-κλαυθμ et2300 flet4339
-κλαυσ temp2900 tua4200
-κλε clau2917 et2400 glor2502
-κλεανθ cleant8383
-κλεγ dic8900
-κλει claud4307 et4300
-κλειδ clau8109
-κλειν et6100 in2400
-κλεισ claud5002 de3900
-κλεισο claust3000 impera2200
-κλεοπ cleop5132 qua3600
-κλεοπα cleopa7465
-κλεπτ fur6818
-κλεψ fur2001 non3000
-κλη palmit0947
-κληθ uocat3607
-κληθει aut2200 uoc6500
-κληθησ uocab7844
-κλημ clemen9123
-κληματ et8200
-κληρ cler3657 sors0356 sort1329
-κληρικ cleric9287 clerie0086
-κληροδ ac8300
-κληρον bered0093 beredi0269 haer0230 haered3272 hered0675 heredi1761 hzredi0162
-κληρου qui2000 reg2500 regn2400
-κληρω cler7501
-κληρωθ cler2702 in2200 qui2300
-κληρωσ consec2100 qui3700
-κλησ uocat3813
-κλησι et2100 eti3900
-κλητ uocat6903
-κλι clim2378 climat3877
-κλιβαν cliban6684
-κλιμακ climac0854 climax0643 scal5347
-κλιμαξ scal9508
-κλιν flect0324 incl1028 lect2207 lectul0744
-κλισ ad2100 duc2300
-κλιτζι clitzi8989
-κλλ ali6400 et3000
-κλοι in3000 ut2100
-κλον in6200 terr2700
-κλοπ cleoph0738 furt6645
-κλυδ tempes7402
-κλυδων tempes2807
-κλυσ mar2600
-κλυτ a8700
-κμεν et3900 se3400
-κμη non9500
-κμι et8900
-κν et4900 in4500
-κνα non8500
-κναφ cnaphe4775 full3456
-κνημ crur4124 crus2058 tibi0088
-κνθρωπ hom9200
-κντ in8200
-κο in2200 qui2000
-κογχ conch7890
-κοδρατ quadra7401
-κοθορν cothur8888
-κοι et5600
-κοιαισ et9200
-κοιλ cau2308 et2100
-κοιλαδ uall7604
-κοιλι uentr3527 uentri0338
-κοιλοτ cauit4390 mar2300
-κοιλω conual3311 uall3600
-κοιμ dorm4006 in3700
-κοιμηθ dormi3227 qui2500
-κοιμησ dormit8815
-κοιμητ dormit6306
-κοιμωμ dorm9307
-κοιμων mult8900
-κοιν commun6438
-κοινοβ cenobi1056 coenob4051
-κοινολ ad3100 de3400 ips2000
-κοινοπ commun5800 cum2400
-κοινοτ commun6601
-κοινων commun5231 consor0427 ociet0060 societ0527
-κοινωσ commun4402
-κοισ et6500
-κοιτ cubil4636 in2700
-κοιταζ ubi6900
-κοιτων cubicu7519
-κοκκ gran7462
-κοκκιν cocc2443 coccin4369
-κοκλ circul8100
-κολ poen2203 suppli3105
-κολαζ pun3437 punien0628
-κολακ adulat7920
-κολακε adul1246 adulat2938 blandi1423
-κολαξ adulat8512
-κολασ poen2407 suppli2910
-κολασθ puni5720
-κολασσ coloss6620
-κολαστ eos8100
-κολαφι colaph9485
-κολλ mult2800
-κολλατ collat8002
-κολλυβ collyb3184 nummul5025
-κολλυρ collyr8686
-κολλωμ adha2808 unus4300
-κολοβ curt7537
-κολοκυ cucurb6652
-κολον column7101
-κολοσσ coloss7856
-κολουρ colur7452
-κολοφ coloph8125
-κολοφω coloph9062
-κολπ sin7305
-κολυμβ lauacr2307 pisc4307
-κολχ colch7585
-κολχιδ colchi9579
-κολωνε col4200
-κομ com6120 nutri0592
-κομαν coman6673 comani0446
-κομεντ commen9101
-κομητ comet1464 comit2808
-κομιδ et6200
-κομισ et4800 fil3800
-κομισθ ut8000
-κομιτα comit8602
-κομμερ commer7202
-κομμοδ commod9201
-κομμον common7607
-κομνην comn0176 comnen5051
-κομοδ commod7104
-κομπ ad8300
-κομπαζ non7500
-κον et3400 pulu3912
-κονδυλ ac2100 calam2408
-κονιορ pulu9709
-κοντ cont4501 est2000 prop2500
-κονταρ contar1077 hast6709
-κοντοβ contob9051
-κοντοσ contos8770
-κοντου contub7608
-κονων con9401
-κονωνι cononi7644
-κοπ lab7610
-κοπι lab9101
-κοπιασ lab7600
-κοπιων et7100
-κοπρ copr2678 sterc4963
-κοπρων copron8762
-κοπτ et9400
-κορ puell3456 pupill0423 sati0130 satiet0768
-κορακ coru9549
-κοραξ coru9322
-κορασι puell9403
-κορι dom9500
-κορινθ corint8083
-κορνηλ cornel9071
-κορρ alcorr7850
-κορραδ conrad5741
-κορσ capit8700
-κορυβα in6300
-κορυφ in4400 uertic3933
-κορυφα coryph1892
-κορων cor3300 cornic2454
-κορωνι coroni6464
-κοσ cosm9528
-κοσμ cosm0145 mund6965 orn0123 orname0222
-κοσμηθ ut8300
-κοσμησ et8200
-κοσμιδ cosmid9380
-κοσμικ cular0273 mundan2644 secula0470 sxcula0191
-κοσμογ mund6800
-κοσμοκ mund4800 princi2700 rect2200
-κοσμοπ mund5800
-κοτ u6800
-κου et8900
-κουβικ cubicu9505
-κουβου cubicu6504 est2300
-κουκου cucull3133 cucus3868 marsup0024
-κουμαν cuman9090
-κουμου ianu7000
-κουρ tonsur5623
-κουρατ curat6110 curate0342
-κουρει i8500
-κουρευ et4600 sin4300
-κουρκο ac2100 curcu6562
-κουροπ curopa8266
-κουρσ curs8200
-κουρσο curs6401
-κουρσω curs6302 defens2201
-κουρτι curtic9566
-κουστω custod6000
-κουτλο cum9000 cutlum0077
-κουφ et2000 leu5512
-κουφοτ et4500 leu2804
-κοφιν coph9687
-κοψ et2100 ill6000
-κπρ et8900
-κρʹ 229302
-κραββα grabat4053 grabba2152
-κραδαι et8700
-κραδι et6900
-κραζ clam4703 claman2911
-κραθ ord2000
-κρακρ cracr7280
-κραλ cral6241
-κραλαι cralen0070 impera5300
-κρανι caluar5379 cran1790
-κρασ temper2109
-κρασπε de8500 fimbr0049
-κρασσ crass9105
-κραται et2400 potent2204
-κραταρ imp3501
-κρατει in9400
-κρατερ crat8720
-κρατηθ et9300
-κρατηρ crat9647
-κρατησ et3500
-κρατορ impera2100
-κρατου impera2202
-κρατυν confir4203 et2200
-κρατωρ impera2600
-κραυγ clam8508
-κραυγα clam4502
-κρε carn7605 suill0354
-κρεατ carn9501
-κρεισσ est3400 meli2002
-κρειττ meli1831 poti0425
-κρεμαμ de2500 suspen5007
-κρεμασ in3700 suspen5808
-κρεμου pend8602
-κρεσκω cresc8903
-κρεωφα carn6500
-κρη iudic9100
-κρημν in7000
-κρην scatur6206
-κρηνιτ crenit8385
-κρηπιδ crepid1364 fundam7207
-κρητ cret5376 creten2869
-κρι ariet1170 iudic5417
-κριθ hord1484
-κριθησ iudica9604
-κριθητ et5400
-κρικ annul8806
-κριν iudic4017 iudica1927 lil0431 lili0026
-κρινατ iudica9302
-κρισ iudic8016
-κρισπ crisp9047
-κρισπι crisp8732
-κριστ christ9500
-κριτ iudex2550 iudic5509
-κριτηρ iudic6000
-κριτικ ips4900
-κροισ craes1254 cres0786 croes2579
-κροκ croc8950
-κροκοδ crocod9568
-κρον saturn8250
-κρονι cron8390
-κροσ ad6200
-κροσευ uers8300
-κροτ et3200 plaus4242
-κροτηθ commis4900 pugn4300
-κροτησ plaudi5966
-κροτου omn8300
-κρου puls4211 pulsan2251
-κρουμ crum7655
-κρουσ ac2500 puls2904 pulsas1888
-κρυ in8800
-κρυπτ occult3118
-κρυπτα salu8200
-κρυπτω et2500 in6100
-κρυστα crysta3190 glaci3852
-κρυφ clam3503
-κρυφι abscon2504 occult4405
-κρυφιο et7400
-κρυφιω occult6302
-κρυψ est2200 occult5302
-κστ est3700
-κτασθ aut7900
-κτειν occid2102
-κτεν pect9001
-κτη posses3725
-κτην iument4737 pec2134
-κτηνωδ et8900
-κτησ posses2412
-κτησαμ ad2000 qui5700
-κτησιφ ctesip8688
-κτι creatu4810
-κτισ creatu4959
-κτισασ p8100
-κτισθ creat2100
-κτισθη creab4700 et3200
-κτιστ creat5716
-κτο et9000
-κτυπ uel8600
-κυαξαρ cyax1958 cyaxar2952 med2000
-κυβερν gubern6216
-κυβευ ale4807 lud3901
-κυβιστ 08700
-κυδν cydn8380
-κυδων cyd8937
-κυζικ cyzic6688 cyzice2556
-κυζικη cyzice6828
-κυη part5500
-κυησ o3100 part4400
-κυησασ genuis0730 peperi2314 qua2400
-κυιντ o5200
-κυκλ circui0536 circul3655 cycl0843 eireul0259
-κυκλαδ cyclad7879
-κυκλικ aut2900 circul5503
-κυκλοβ camp3400 tribun3400
-κυκλοθ circui8904
-κυκλου circum8800
-κυκλοφ mot7401
-κυκλω aci3100 ad5800
-κυκλωπ cyclop3648 de5300
-κυκλωσ circum6302
-κυκν cygn5721
-κυλι in8700
-κυλικ et6000
-κυλινδ cylind5688
-κυμ fluct5709
-κυμαιν et8400
-κυματ fluct5730
-κυμβαλ cymbal9595
-κυμιν cym7886
-κυν can7604
-κυναρι de8900
-κυνηγε uenat6916
-κυνηγι cyneg2449 uenat5806
-κυνικ cynic9578
-κυνομυ cynomy3965 musc5314
-κυντιλ quinti8649
-κυο de8100
-κυοφορ concep2003 uter2200
-κυπαρι cypari2585 cypres2588 et3200
-κυπρ cypr7461
-κυπρι cypr4511 cypri2394
-κυπρια cypria9097
-κυπριζ flor8502
-κυπρισ floru8403
-κυπροθ cypr8602
-κυρ abrada0067 arasp0039 cyax0033 cyr2456 domn0539 domnz0035 gyg0034 panseb0031 planud0075
-κυρην cyren6052
-κυρηνα cyrena2863 cyrene3650
-κυρηνι cyren8633
-κυρι affat0032 dom9259 domint0087 fils0037 kyri0070
-κυριακ cyriac0575 domini5444
-κυριευ dom3300 domina2206
-κυριλλ cyrill9569
-κυριοτ domina6210
-κυριων die2900 domini6803
-κυριωσ propri5818
-κυριωτ propri2300
-κυρνι cartha8101
-κυρωθ confir5100 et4400
-κυψελλ cypsel8872
-κυων can9002
-κφειδ uel8600
-κφη inqu9100
-κω et9200
-κωδι pell2203
-κωδικ codic9202
-κωδικε codici8956
-κωκαλ cocal8839
-κωλ et5800
-κωλυ inhibi0159 prohib3925
-κωλυεσ uel8900
-κωλυθ prohib9202
-κωλυθη non2100 prohib6002
-κωλυσ prohib5205
-κωμ pag2212 uic3507
-κωμικ comic8772
-κωμοπο et9100
-κων et9000
-κωνατα consta9701
-κωνει uenen9000
-κωνοει sit3900 turbin5046
-κωνστ consta9304
-κωνστα consta7170 cpol0335 cpolim0144 cpolit0152
-κωφ mut2201 surd5256
-κϛʹ 266435
-λeιπ ment4900 null4500
-λʹ 303232 tricen0224
-λα 313503 triges2302
-λαʹ 315130
-λαβ accipi0921 arrept0021 debetn0031 haurie0058 laban0186 sument0037
-λαβδ labd5980
-λαβητ eius8200
-λαβιδ forcip9595
-λαβυρι eum2400 labyri7193
-λαγ lag3022 lep2407
-λαγνει aut8200
-λαγον ex2400 uisc3002
-λαγω lep7946
-λαδισλ reg7900
-λαδσ popul8100
-λαζ in8400
-λαζαρ laz5361 lazar3492
-λαζικ lazic6283
-λαθ furtim0033
-λαθρ clam5507 clancu1237
-λαθραι cum2800 occult3800
-λαι et4600
-λαικ laic7576 laical0189 lale0191
-λαιμαρ et8400
-λακαπη lacape8541
-λακεδα laced0983 laceda4194 lacede1761 lacedz2782
-λακκ lac6009
-λακων lac7301
-λακωνι lac3101 laconi6272
-λαλ loqu5223
-λαληθ dict3500 et2500
-λαληθη celebr3100 int3000
-λαλησ et3900 loqu2802
-λαλι loquel4050
-λαλο et9200
-λαλουμ loquim7134
-λαλουν loqu2403 loquen3411 qui2000
-λαμβαν accip2831
-λαμεχ cain2300 lamech6381
-λαμπ et2800 lamp1353
-λαμπαδ lampad6559
-λαμπαρ lampar8685
-λαμπηδ splend9601
-λαμπρ lucid1543 splend2415
-λαμπρο lucidi0229 splend4617
-λαμπρυ ac3300 et2900
-λαμπρω et2200 splend2203
-λαμπτη fac8800
-λαμψ et3100 fulg2807
-λαμψακ lampsa7967
-λανθαν lat3402
-λαο popul8223
-λαοδικ laodi0285 laodic7958
-λαον popul7516
-λαοσ popul8112
-λαουιν lau6003
-λαπαρδ lapard8345
-λαραγχ sar8400
-λαρανδ larand8356
-λαρισσ lariss7368
-λαρνακ arc2001 urn3219
-λαρυγγ guttur9425
-λασκαρ lasc2163 lascar5041
-λατ lat6801
-λατιν lat8029
-λατινι lat8602 latini0865
-λατινο lat4201
-λατρει cult7513
-λατρευ col2102 et3800
-λαυρ laur7743
-λαυρεν lauren9160
-λαυσ laus8503
-λαυσια lausia8131
-λαφυρ ac2400 est2400
-λαχ lach0479
-λαχαν lachan1627 oler4652
-λαω popul8508
-λαων popul8202
-λβʹ 327228
-λγʹ 334220 353009
-λδʹ 347822
-λε dic4600
-λεʹ 354315
-λεαιν leaen0092
-λεβ leb8362
-λεβητ lebet8483
-λεβιτω leuit8302
-λεγ aient0061 aio0051 ais0035 aitqu0024 aperti0020 ass0121 assere0035 asseue0028 bonumn0083 dic4650 dicend0122 dicent1163 dicit0020 eratos0035 inquie0128 messui0080 nihiln0091
-λεγατ legat8501
-λεγετ dic6900
-λεγεων leg9500
-λεγο urb8200
-λεγοιν dic6200 sunt2100
-λεγοιτ dic5600
-λεγομε a6000
-λεγω dic7200 ne2400
-λεγωμ dic6700
-λεεγ dic8700
-λεηλασ cum3900 et4700
-λεηλατ et9000
-λειμ hab2600 limm3162
-λειμων prat9754
-λειτου liturg0850 minist3017
-λειψαν reliqu6705
-λεκανο diuina5103 pelu3954
-λεκτε et8900
-λεκτικ mod6700
-λελαλη locut5804 sum2600
-λελεγμ qua8900
-λελεκτ dic2100 dict5101 est2500
-λελευκ sol8100
-λεληθ et9500
-λεληθο clancu7710
-λελοιπ atqu2800 postqu2200 relict2800
-λελυμε et9100
-λελυπη contri8601
-λελωβη lepros8504
-λεμβ lemb8585
-λεν et9400
-λεντι pann6502
-λεντια lentia8580
-λεντου lentul5056
-λεξ uerb2202
-λεοντ leon7556
-λεοντα leonta9292
-λεοντι leont9575
-λεοντο leonto8376
-λεπιδ lepid8665
-λεπρ lepr3568 lepros5071
-λεπρωθ lepros6804
-λεπρωσ lepros7104
-λεπτ et2100 minut0728 tenu2412
-λεπτομ subtil4107
-λεπτοτ est2200 et2200 subtil3219 tenui1041 ubtili0083
-λεπτυν commin2205 et4000 extenu2394
-λεπυρ mal4500 punic4622
-λεσβ lesb7849
-λεσβι lesb5704
-λετ dic4400 et4000
-λευ leu7008
-λευιτ leuit7426
-λευιτι leuiti9087
-λευκ alb5061 candid1545
-λευκαδ leucad8350
-λευκαν ut7400
-λευκι ann8700
-λευκοσ leucos8443
-λευκοτ albed3736
-λεχ dic6100 in3000
-λεχθ dict4400
-λεχθει dic8700
-λεχθησ offic8600
-λεων leo6840
-λεωνιδ leonid8564
-λζʹ 378628
-λη et7100
-ληʹ 388027
-ληγ des3602 desine2539
-ληγατ aut2000 legat6001
-ληγατε leg6200
-ληθ obliu7759
-ληισαμ reg8900
-λημ et2300 ips3000 lemm1847
-λημν lemn8153
-λημνι lemn4706
-λην torcul8272
-ληναι roman4600
-ληξ et5600 qui2300
-ληπτε sumend2114 uerb2900
-ληρ et2800 ut2800
-ληστ latr7267
-ληστευ in9000
-ληστρι latr2404 latroc3530 pirati1455
-ληφθ in3500
-ληψ accipi3811 et2100
-λθʹ 397523 xxxix1630
-λια et6000 non3100
-λιατ quar8900
-λιβαδα libada8649
-λιβαν liban5967 thur0933 thus1351
-λιβανι liban8010
-λιβανω thur3022 thus3600
-λιβελλ libell8015
-λιβερ lib8900
-λιβερι lib6801
-λιβι et8500
-λιβυ granat0028 liby5253
-λιβυκ libyc8981
-λιβων lib8500
-λιγυ ligur8309
-λιγυπτ aegypt2703 et3800 in2500
-λιγυρ ligur9124
-λιγυρι ligur8919
-λιθ gemm0037 lap1670 lapid5374 sax0428
-λιθαζ lapid9400
-λιθιν in2500 lapide6244
-λικινι lic9001
-λιμ fam6628
-λιμεν port6611
-λιμν palud1930 stagn1563
-λιν lin4710
-λιο et5900 ide3000
-λιπ relict2903
-λιπαρ lipar8686
-λιπαρι lipari9349
-λιπενι lipen8385
-λιτ et3800 suppli2700
-λιτανε deprec2102 litan1052 litani1561 suppli3500
-λιτανι urb6200
-λιτρ libr5004
-λιχνευ in8600
-λιψ afric6705 uel2700
-λο rat8900
-λογ 1140086 adunit0085 afsuls0079 coacer0035 counit0086 eloque0150 erm0070 immane0083 log0043 orat0931 rat1634 serm2582 uerb3855 uerbs0056 uirtu0023 uniuoc0023
-λογαρι logari2485
-λογγ long9100
-λογγιβ longib0583 longob4356
-λογγιν long9401
-λογγοβ longob8005
-λογι eloqu1439 oracul2418
-λογιζ imput0229 reput1123
-λογικ logic0377 rat2403 ration3965
-λογικο ration9001
-λογισ est5500 et3200
-λογισα ess3300 et2400
-λογισθ reputa2610
-λογισμ ccogit0089 cogita4237 ratioc0536
-λογιστ rat3300 ration2003
-λογιωτ et8800
-λογοθε logoth5858
-λογομα conten7900
-λογοπρ et8400
-λογχ lance5052
-λοετρ et8300
-λοιδορ conuic2815 maledi2007
-λοιμ et3200 pest3324 pestil2534
-λοιμικ de2800 la4800
-λοιπ czt0036 deince0824 reliq0333 reliqu2630
-λοισθ in8500
-λοκρ locr9078
-λον et2800 qui2400 uers2600
-λοξ obliqu7118 sunt2200
-λοξωσ obl8305
-λοπαδι lopad8970
-λοσ paul5300 uers4200
-λου et3900 lauam0685
-λουγδο lugdun9544
-λουκ luc8915
-λουκι luc7103
-λουκια lucian9668
-λουκιφ lucif9007
-λουσ lau3105 ut2400
-λουτηρ labr3109 lothar4573
-λουτρ balne1427 lauacr5554 therm0322
-λοφ in6300 ips3200
-λοφι ceruic5203
-λοχ in3400 insidi5405
-λοχαγ duc3200 lochag3549
-λοχει part3700 puerp2625
-λοχευτ genitr8902
-λοχμ in8900
-λσʹ 369003
-λυγ qui7300
-λυγουσ august8802
-λυδ lyd5732
-λυδδ lydd8868
-λυδι lyd9749
-λυε dilu0429 ligand0932 solu3009
-λυεσθ solu9402
-λυετ solu7804
-λυθ et3800 solu2103 solut3507
-λυθεισ qui8600
-λυκ lup7766
-λυκαον lyca7495 lycaon1580
-λυκι lyc9655
-λυμ et5600 pest3800
-λυμαιν et4700 null2000
-λυμεων et9100
-λυομεν et9400
-λυοντ xxx8700
-λυπ aegrit0332 moer1045 tristi1754
-λυπηθ contri4701 in3400
-λυπηρ trist4012
-λυπουμ trist3003
-λυπουν d3600
-λυρ fidicu1175 lyr8167
-λυσ solut2431
-λυσατ dix6800
-λυσι lysi6087
-λυσιμα lysima7290
-λυσιτε profut0225
-λυσσ et2700 fur5502
-λυστρ lystr7252
-λυτ et2300 ips5200
-λυτρ pret2603 redemp2411 redim1222
-λυτρω redemp9606
-λυτρωθ lib3500
-λυτρωσ lib2001 redim2027
-λυτρωτ redemp7610
-λυττ et8800
-λυχν lucern6265 lychn0152
-λυχνι candel5260
-λων et8300
-λωποδυ et4600 latr4102
-λωρικι gale3507 loric2511
-λωτ lot6116
-λϛʹ 364925
-μ et2000
-μʹ 404026 quadra2607
-μα per3900
-μαʹ 416815
-μαβι mabi8959
-μαγ mag8605
-μαγγαν mangan6575
-μαγδαλ magdal9353
-μαγει ac2000 mag2800 magic4523
-μαγικ magic9529
-μαγιστ magist8112
-μαγν magn6900
-μαγναυ magnau9284
-μαγνεν magnen9696
-μαγνησ magn3200 magnes5958
-μαγνητ magn4700 magnet3168
-μαγωγ magog7969
-μαγων mag4200
-μαδιαμ mad1685 madian6447
-μαδιαν madian6735 mos2100
-μαδυτ madyt6453
-μαζ uber7608
-μαθ disc1232 discit0085 edisc0091 resciu0025
-μαθη discip4903
-μαθημα mathem5370
-μαθησ discip5300 ill2100
-μαθητ discip8543
-μαθητε discip5402
-μαθητρ discip7701
-μαθι math6433
-μαθουσ mathus3255
-μαθω disc7003 ut2200
-μαθωμ disc6305
-μαι mai3602 obstet0839
-μαιανδ et3700 urb2300
-μαιμακ cum2200 est2800 mzmact3467
-μαιν furios1234 insan2608
-μαιναδ aut8100
-μαιστω magist9200
-μαιωτι et8900
-μακαρ beat6602 o2400
-μακαρι beat5271 beatif0270 beatis0455 beatit0875 macar0960 macari0092
-μακεδ maced9605
-μακεδο maced6870 macedo1684
-μακελ macel4937
-μακελλ macell8973
-μακκαβ maccab2393 machab4274
-μακρ diutur0421 long2918 longin0225
-μακρηγ prolix9006
-μακρην macren8037
-μακριν macr4778 macrin1951
-μακροδ macrod5864
-μακροθ longan3290 patien2010
-μακροτ dier2400 longi4521 longit2704
-μακροχ longim0085
-μακρυν a6300 elong1759
-μαλακ moll6522
-μαλακι mollit3116
-μαλακω ali3500 in5100
-μαλαχι malach9365
-μαλειν male8871
-μαλελε malele7059
-μαλισθ in4300 mal3600
-μαλιστ maxim3224 potiss0638 sphran0023
-μαλιχ malich9092
-μαλλ imo0729 mag2650 pot2432 quinim0127
-μαλχ malch7157
-μαλχι malch8320
-μαμ mamant6054 s2200
-μαμβρ mambr8389
-μαμερτ mamert8087
-μαμμ aui5605 et3900
-μαμμων mamm8527
-μαμων mamm9321
-μαν man2901 manich2320
-μανασσ manass9469
-μανδατ mandat8501
-μανδρ a3600 mandr5389
-μανδρα mandra8892
-μανδυ episco2100 mandy3175 pall3600
-μανδυω mantel0085
-μανεθ deind2300 maneth3349
-μανθαν disc5020
-μανι fur3213 insan3024
-μανιακ maniac8766
-μανικι manic8086
-μανιχα manich8054
-μανιωδ insan8902
-μανν mann8468
-μανουη manuel7048
-μαντ uat4908
-μανταχ mantac8353
-μαντει oracul4904
-μανω mano8375
-μαξεντ maxent9697
-μαξιμ max4427 maxim4003
-μαξιμι maxim3602 maximi5077
-μαρ mar6300 marim2587
-μαραθω marath9067
-μαραιν et2200 ill4100
-μαργαρ margar7379
-μαργελ margel5763
-μαρδαι mardai8086
-μαρδοχ mardoc5463 rex2200
-μαρεωτ mareot8389
-μαρθ marth7571
-μαρι mar8018
-μαριαμ mar7403 mariam1659
-μαριαν marian8670
-μαριν mar9201
-μαρκ marc6853
-μαρκελ marcel7060
-μαρκεσ march8956
-μαρκι marc8404
-μαρκια marcia8487
-μαρκιω marc5608 marcio2256
-μαρμαρ marm3959 marmar0350 marmor1751
-μαρουθ maruth8850
-μαρσυ en2300 marsy1883
-μαρτ martyr3305 test3907
-μαρτι mart6333
-μαρτιν mart7312 martin1465
-μαρτυ martyr6102 test3600
-μαρτυρ contes0024 imon0092 lesl0093 martyr3869 protes0035 test2144 testan0049 testif0241 testim2772
-μαρωνε marone5257
-μασ ad3100 qui5700
-μασαγε massag9029
-μασαδ masad9056
-μασθ uber8804
-μασινι de2100 masini6174
-μασκαβ cum3700 mascab5285
-μασουτ masut9092
-μασσαγ massag9236
-μασσαλ massal9095
-μαστ mamm1123 uber6746
-μαστιγ flagel3742 flagr1027
-μαστιζ dum2100 et5900
-ματ frustr4331 inanit0362
-μαται uan4426
-ματαιο uanilo0372 uanit5765
-ματαιω in9200
-ματθ mathan1761 mattha6106
-ματθαι mattha4154 matthe0860
-ματθι matth3204 matthi4584
-ματο mato8536
-ματρικ matric6622
-ματταθ fait3500 fuit2500 mattat1783
-ματω mato9057
-μαυρ et2700 maur5950
-μαυρεν mauren8990
-μαυρια mauria8061
-μαυρικ mauric8672
-μαυριτ maurit9679
-μαυροκ mauroc8340
-μαυροπ maurop8372
-μαυρου maur8017
-μαφρ cum5500 in3100
-μαχ dimic0020 prael0721 praeli0230 prel0224 proel0128 proeli0086 pugn1830 pugnan0428
-μαχαιρ glad5427
-μαχεσα prael3901 uict4300
-μαχητ bellat6312 strenu2900
-μαχιμ in9000
-μαχιμω cum5100
-μαχλαδ meretr8602
-μαχουμ mabome0350 machum1144 mahome4932 mechum0386
-μβʹ 426121
-μβαιωσ testam8500
-μγʹ 436319 xli2400
-μδʹ 445918
-με me8340 negab0041 probas0026
-μεʹ 457415
-μεγ magn7233
-μεγαιο p8200
-μεγαλ magn7538
-μεγαλα et3000 iactan2314 superb3802
-μεγαλε magnal1364
-μεγαλο magnan0350 magnif1725 magnis0152 megalo0076
-μεγαλυ magnif5712
-μεγαρ megar3280 megare4485
-μεγεθ amplit0026 magnit5747
-μεγεθι megeth5088
-μεγιστ magnat0095 max0420 maxim4724
-μεδιμν medimn7890
-μεδιολ mediol9472
-μεηλ ali5900
-μεθ ebriet0766 nobisc0723 temule0142 uobisc0537
-μεθεκτ commun3100 partic3801
-μεθεξ partic7803
-μεθιστ ad2600 et2500 in2100
-μεθοδ method4727
-μεθοδε aduers2000 insidi3300
-μεθοδι method7237
-μεθυ ebr3852
-μεθυμν methym8336
-μεθυσ ebriet3805
-μεθων meth6072 methon3285
-μειδια in8800
-μειζ mai6225
-μειζον hexag0031 mai6919
-μειζοτ mai9400
-μειν in2000 man2900
-μεινασ perman5201
-μεινατ et9200
-μεινητ mans7700
-μειο uel9000
-μειουμ et7900
-μειρακ adoles4508
-μειωσ decrem4326
-μελ cantil0029 membr4460 modula0130 nig0266
-μελαγγ melang8686
-μελαγχ lib5800
-μελαιν nigr6811
-μελαμφ indume3701 nigr5701
-μελαν melan0475 nigr5222
-μελανε nigr4100 uest3901
-μελανι nigr7902
-μελαντ eti2800 nigri2991
-μελεαγ meleag8946
-μελενι meleni9158
-μελετ medit1524 medita2134
-μελετη et5700 medita3504
-μελετι melet7988 meleti1191
-μελετω et5400 se2100
-μεληδ concid3602 membra5936
-μεληκ melec5742
-μελισσ apes2959 meliss4872
-μελιτ melit0821 mell7344
-μελιτη melite8392
-μελιτι melit5345 meliti4166
-μελιττ cap4300 lib4700
-μελιτω melit7012
-μελλ abitur0092 dictur0120 futur3847
-μελλωμ ut8000
-μελπ can5900 o3000
-μελχ melch6072
-μελχισ melchi8658
-μελχολ melcho4545
-μελωδ melod5033
-μελωδη ad3800 melodi3642
-μελωδι et2600 melod3947
-μελωδο conc2403
-μεμαρτ et2400 test2300 testim4502
-μεμβρα membra8920
-μεμεθυ inebri9008
-μεμενη natur6900
-μεμηνυ et5900 qui2800
-μεμιαν pollut8305
-μεμιασ pollut9411
-μεμιγμ et3200 mist5106
-μεμιση odi5100
-μεμν mem5707 memn0128
-μεμνημ mem5503
-μεμνησ despon6307
-μεμνον memn8928
-μεμολυ pollut7512
-μεμονω et9300
-μεμυημ et2000 initia7004
-μεμφ et2800 memph0668 repreh3104
-μεμφι memphi6823
-μεμφιβ memphi6230
-μεμψ et2000 repreh4207
-μεν bess0027 bifar0027 bochar0021 cupres0028 eld0054 equid0022 mane0036 manent0062 nolul0042 parthi0032 partim0326 pepig0090 precl0027 prosap0022 quid5450 radica0026 rag0051 recede0029 unos0065
-μενανδ menand9387
-μενδησ mendes8364
-μενελα menela9292
-μενετ mane7514
-μενετω mane9104
-μεντοι uer3400
-μερ pars1138 part5637 turm0131
-μεραρχ merarc2885 turm4000
-μεριδ part5102
-μεριζ diuid2708
-μερικ partia0572 partic5605
-μερικω ex2200 part3200 partic3101
-μεριμν cur2602 sollic4620
-μερισ per8300
-μερισθ diuis6102 in2800
-μερισμ diuis3600
-μεριστ diuidu1891 partib1253
-μεροπ merop3479 non5200
-μερρ in6300
-μεσ med6662 medi0459 median0028
-μεσαζ mesazo3690
-μεσαιτ med8801
-μεσηλι fuit8600
-μεσημβ meridi6658 mesemb0781
-μεσην messan5900
-μεσιτ mediat5043
-μεσιτε interc3507
-μεσογα medite6927 reg2600
-μεσογε medite8424
-μεσονυ med4200 noct4602
-μεσοπο mesopo9886
-μεσοτ et2200 mediet2009 medioc3201
-μεσοτη med3500 mediet2016
-μεσοτο med9400
-μεσουν med9300
-μεσουρ culm5028 culmin0185 imum0187
-μεσσ med4600 uer4300
-μεσσαλ messal7845
-μεσσην ab3000 messen4048
-μεσσι mess7604
-μεστ et2300 plen5708
-μεσωσ med9200
-μετ concle0053 croc0030 cum3931 discub0029 fust0040 lugubr0025 margel0024 mec0024 musiu0036 post3662 postea0021 postqu0423 pugnab0040 tatic0020 tec0026 uio0027
-μεταβ a2100
-μεταβα in2300 mut2013
-μεταβε ex2900 mut5801
-μεταβη dic3900
-μεταβλ et2800 in6500
-μεταβο mutat3728
-μεταγ ad6200 et3100
-μεταγγ in4100 transf4300
-μεταγε metagi1482 post2000 poster3305
-μεταγν ill2600 in6200
-μεταγρ descri4200 transu2505
-μεταδ et3800 u2200
-μεταδι commun2402 impert2416
-μεταδο commun4002
-μεταδω commun9000
-μεταθ et2700 transl6405
-μεταθε transl3409 transp1720
-μετακα accers2609
-μετακι aut2700 et6400
-μετακλ ess2400 in5200
-μετακο de3700 in5400
-μεταλα partic2405
-μεταλη commun2401 partic3304
-μεταλλ metall4475
-μεταμε poenit5011
-μεταμο transf7010
-μεταμφ et4300 habit3000
-μετανα et4500 ut2300
-μετανο luend0048 paenit0289 panite0195 pcenit0383 peenit0053 penite0480 peuite0078 poenit5269 ponite0270 resipi0652
-μεταξ int3906
-μεταπε accers2210 arcess0822
-μεταπη in7300
-μεταπι et5800
-μεταπο in2400
-μεταρσ qua5300
-μετασκ et3100 in6100
-μετασχ partic2504
-μετατε aut7200
-μετατι transf3505
-μεταφε transf5600
-μεταφο metaph4556
-μεταφρ metaph8810
-μεταχω ad4100 in3100
-μετεβα ad2400 in6300
-μετεβλ mut7900
-μετεδω et6200 non2600
-μετει et9200
-μετειλ et9500
-μετειχ cum4300 et4500
-μετεκα ad2800
-μετελθ ad4600 ut3100
-μετελλ metell9290
-μετεμο est3500 transf5802
-μετενε in9300
-μετενο nequ2300 suis3800
-μετεοχ in8200
-μετερχ et2300 qui4900
-μετεσχ et2600 partic3502
-μετετε est2900 transl6607
-μετεχ partic5616 partie0152
-μετεχω et9100
-μετεωρ mete0124 sublim2311
-μετηλλ ann3000 et6100
-μετηνε et2500 in3200 qui2600
-μετι et3200 qui3500
-μετοικ in3700
-μετονο nom7900
-μετοπω autumn7923
-μετουσ partic6200
-μετοχ partic6409
-μετοχι et2600 metoch6852
-μετρ mensur3461 meti0189 metr0136
-μετρει mensur8201
-μετρησ et8200
-μετρι et2600 medioc2115
-μετριο medioc2109 modera2107 nouogr0032
-μετριω medioc2214
-μετρου mensur7702
-μετωκι est5600 transl3301
-μετων met9001
-μετωνο et5800 in2300
-μετωπ front6536
-μεχεμε meheme5139
-μεχμετ mechm2784 mechme5455
-μεχρ ad3602 usqu3933
-μζʹ 478118
-μη 13510040 7630077 abnuen0043 admiti0092 cxi0085 detur0027 extraq0033 haere0083 haesit0030 inuali0043 iurar0047 lachan0026 ne2360 neglex0023 neque0026 nequiu0027 neu0026 ni0022 nis0843 nol0141 nolent0032 nolint0064 nolit0185 noll0042 non4423 nul0044 numqui0049 nunqui0041 porrec0033 quaeri0021 ric0041 sont0033 stude0022 terrea0090 turbem0048 urge0050 utamur0075
-μηʹ 487426
-μηδ bubulc0073 cyaxar0026 neu0024 nihil1923
-μηδεμι null5104
-μηδεν nem2210 null2506
-μηδεπ nond9602
-μηδεπο nunqu6307
-μηδετε alt9000
-μηδι med9201
-μηδικ med3400 medic4101
-μηδολω non9500
-μηδοτι ad8900
-μηθ nec2600 nequ2600
-μηθυμν methym8649
-μηκ longit5050
-μηκετ ampl2813 non2700
-μηκιστ et8400
-μηκοθ emin7205
-μηλ mal3601 pom3438
-μηλε mal8300
-μηλωτ melot8270
-μην boiss0029 decemb0021 epilor0030 fry0048 haus0022 koua40081 ment3419 octobr0024
-μηνιαι menstr6336
-μηνοει cum2100 falcat5568
-μηνυθ in8700
-μηνυσ ad9200
-μηνυτρ uel8600
-μηπ nond4921
-μηποτ fort2302 ne4901 nequan0662
-μηπωσ ne5700
-μηρ fem5206 femur2959
-μησ ment6801
-μητ nec2608 nequ4711 proeer0084 uec0041
-μητερ matr6327
-μητηρ mat7018
-μητρ matr5635 matric0242 uulu0381
-μητραν deipar5001 uirg4200
-μητρικ matern6142
-μητροδ metrod8796
-μητροπ astrue0021 metrop7774
-μητροφ metrop9501
-μητρυι nouerc9092
-μηχαν et2000 mach4121
-μηχανη mach3610
-μηχανι mechan9090
-μθʹ 499721
-μι ut8700
-μια una4923
-μιαιν et4500 pollu4915
-μιαιφο cruent1332
-μιαν unam4855
-μιανθ pollut7204
-μιαρ et2400 impur2514
-μιασ uni2410
-μιγ in7900
-μιγνυμ cum7500
-μιδ u4700
-μιθριδ mithri9090
-μικαηλ michae8800
-μικρ exigu0430 modic0326 paru1251 parump0073 paulat0326 paulul0353 pusill0226 tantis0020
-μικροτ min8801
-μικροψ anim3500 pusill5427
-μικρωσ non3900 par5600
-μικτ mist2505
-μιλησι miles7848
-μιλητ milet8448
-μιλι miliar1154 millia3151
-μιλιαρ miliar8837
-μιλτια miltia9191
-μιμ imit2626 imitan0626 imitat2130 mim0971
-μιμη imit9002
-μιμησ et2500 imitat4207
-μιμησα imitam9060
-μιμησω imitem8252
-μιμητ imitat9709
-μιμνησ mem8500
-μιμουμ et4400 qui2600
-μιν idem2901
-μινδαν mindan8669
-μινσ ment9000
-μινωσ min8300
-μιξ coit1724
-μισ oder0523 odi4732 odist0086 odit0949
-μισαδε qui8800
-μισησ et3100 non4400
-μισθ merc1134 merced5950
-μισθαπ remune8806
-μισθοφ et2100 stipen3713
-μισθω atqu3000 merced6402
-μισθωσ conduc7105
-μισθωτ mercen7350
-μισοπο mal8900
-μισουμ odi8001
-μισουν oder3524 odi2003 qui2800
-μιτ et8000
-μιτρ mitr8988
-μιτυλη mityle9069
-μιχ mich8042
-μιχα michae8500
-μιχαηλ mich0040 michae7559
-μιχαι michae7102
-μιχαλλ const3900 porph2900
-μν cum8900
-μνα min8300
-μνασ min7900
-μνει mem2802 ment3000
-μνη monume5315 sepulc2906
-μνημ mem5322 memori0534
-μνημει monume5825
-μνημον mem3007
-μνημοσ commem3006 mem3201 mnemos0364
-μνησθ mem3602 record2105
-μνησθη mement3475 remini0627
-μνησικ iniuri3106 non2000
-μνηστ spont8702
-μνηστε despon2516 sponsa3075
-μνηστη spont7602
-μνου fil8600
-μο uers5300
-μοx a3100 d2700
-μογ et2200 uix6903
-μογγ mogg4689 mong4666
-μογλεν moglen8988
-μοδεστ modest8802
-μοδι mod5001 modi2675
-μοι mib0076 mih5956 mihk0091 mik0161 regnat0023
-μοιρ 1800037 3600052 part3704
-μοιχ adult5717 moech1052
-μοιχαλ adult6914
-μοιχατ adult2402
-μοιχει adult7825
-μοιχευ adult3610
-μολ uix3214
-μολιβδ plumb9552
-μολοχ moloch6955
-μολυν coinqu3437 qua3900
-μολυσμ ab2000 inquin3124 sord2007
-μομιτζ momitz9194
-μομιτι momiti7285
-μον duntax0461 mans0159 monast0432 ned0134 ola0033 oli0023 olo0064 olum0081 olus0062 s0l0081 sol4765 solumm0176 studia0083 tant1331 tantum0268 unic0121
-μοναδ monad1066 unit5307
-μοναδι monast3503
-μοναζ monach4407 monial2132
-μοναζο monial8403
-μοναρχ imp2400 monarc2683
-μονασ monach3601 monast2201
-μοναστ monasl0129 monast7530
-μοναχ monach8463 monial0220
-μοναχι monach3806 monast3503
-μονεμβ monemb9040
-μονηρ monast4202
-μονι et3400 qui4000
-μονιμ et9200
-μονιμο in7800
-μονογε unigen7369
-μονοει et3300 unifor3427
-μονοθε monoth9483
-μονοκα monoca7683
-μονοκε unicor5580
-μονοκρ sol6500
-μονολο cogita8900
-μονολυ monoly8888
-μονομα monoma7659
-μονονο non2800
-μονοπο monopo8465
-μονοτο eius2200 est2700
-μονοτρ monach5301
-μονοφυ monoph7796
-μονταν montan8663
-μονωδι de3000 le4700
-μονωσ et2300 sol3000 tant2200
-μορ mort3500
-μορατ mor4900
-μορι genita0069 negand0225 part4602
-μορρ morrh6060
-μορσιμ se7800
-μορφ form6318
-μορφω et9200
-μορφωσ p8300
-μοσυνο mosyno5491 uen3000
-μοσχ uitul8150
-μοσχοπ uitul8708
-μου 13290031 lt0055 mea2157 meam0940 mean0054 mear0031 meas0251 meg0030 mei0852 meis0445 menm0093 meo0748 meor0129 meos0243 meu0050 meum1358 meus0859 mew0076 mez0038 mi0129 potl0044 requis0025 sedeb0076 treugu0042 zac0028
-μουζαλ muzal5149 princi2300
-μουμεν martyr8400
-μουν in2500 qua4900
-μουνυχ munych5068
-μουρατ morat4918
-μουρισ murisc4900
-μουρτζ et9000
-μουσ et4000 mus5310
-μουσαι et3800 sunt4200
-μουσελ musel0039
-μουσικ coriar0331 music5554
-μουσου mulsum0760 musulm7957
-μουστα mustap8255
-μουχου cum4100 et2600
-μοχ d5200
-μοχθ lab5502
-μοχθηρ et3600 improb2705
-μοχλ uect7314
-μοψουε mopsue9600
-μπελογ belgra8353
-μπενετ benedi4400 galat2600
-μπυριγ id2100 impera4000 mpyrig2323
-μυελ ad8400
-μυηθ et2200 initia5004
-μυθ fabul7139
-μυθαρι fabul3403 sur2202
-μυθοπο fabul8802
-μυθωδ non7800
-μυι musc8858
-μυκην mycen4168
-μυκτηρ nar2509
-μυλ mol6504
-μυν qui7900
-μυρ chrism0321 myr0348 unguen5667
-μυρεψι unguen9002
-μυρι innum1442 innume0627 sexcen0734
-μυριαδ mill4607 myriad1961
-μυριακ ac8600 milli0038
-μυριαν in7700
-μυριαρ in7800
-μυρμηκ formic7400 myrmec2181
-μυρξι myrxi8380
-μυροβλ myrobl8083
-μυροφο unguen9302
-μυρσιν et8200
-μυσ mces0657 meoes0256 moes1446 mys1339 mysi0364
-μυσαρ abomin3400 et5600
-μυσαττ qui9000
-μυσι in2000 mys6737
-μυστ discip2800 et2900 myst2301
-μυσταγ et2700 mystag0872
-μυστηρ myst6171 myster2156 sacram0823
-μυστικ mystic6681
-μυτ ill8400
-μυχ et3600 lib3600
-μωαβ moab7258 moabic1385
-μωαβιτ moabit7485
-μωαμεδ moamed4354 mohame3113
-μωαμεθ mahom3844 mahome3428 maomet0266
-μωαμετ moamet0631 mohame7535
-μωθσ mos6001
-μωκησ moces8441
-μωκι moc5130 templ2200
-μωλωπ uibic9393
-μωμ et4300 repreh5003
-μωρ fatu1439 stult4821
-μωρατ morat5520
-μωρι stulti9535
-μωσ mos5839 mosen0649 moys2020
-μωσαικ mosaic7581
-μωσηλ mosel8585
-μωυσ mos2724 moys5364 moysen0486
-μϛʹ 467021
-ν antino0034
-ν6ʹ et8100
-νeων le8900
-νoμ leg3400 lex5700
-νoμοs lex7700
-νubem mar7700
-νʹ 504318 quinqu2205
-να critop0064 mone0190
-ναʹ 518420
-ναασσ naass8558
-ναβαλ nabal8391
-ναβαρ reg7200
-ναβατ nabat5383
-ναβονν assyri2600 ita2100
-ναβουθ naboth9356
-ναβουχ nabuch5672
-ναδαβ nadab8383
-ναζαρε nazare7848
-ναζαρη nazare8907
-ναζηρα nazara6943
-ναζιαν nazian9049
-ναζωρα nazare6824
-ναθ nathan9745
-ναθανα nathan9140
-ναι et2800 nae0191
-ναιν naim5600
-ναιουχ u8000
-ναισ nais9000
-ναμ leg6800
-ναματ de3600 latic5630
-ναο templ7915
-ναον soluit0268 templ5915
-ναοσ templ7007
-ναουμ nah2940 naum5188
-ναρ enim9400
-ναρδ nard8080
-ναρθηκ narthe8071
-ναρκισ narcis9480
-ναρσ nars5295 narset1586
-νασαρ nasar6285
-ναυ nau5808
-ναυαγι naufra9775
-ναυαρχ nauarc5196
-ναυατ nouat8356
-ναυατι nouati7266
-ναυκλη naucl9164
-ναυμαχ naual3915
-ναυν nau8903
-ναυπακ naupac8863
-ναυπηγ nau9100
-ναυπλι naupl9090
-ναυσ nau6509
-ναυστο nau8500
-ναυτ naut7442
-ναυτιδ p8400
-ναυτικ class3107 naual2115 nautic0782
-ναχωρ nach8175
-ναω in2100 templ6108
-ναων templ7800
-νβʹ 528419
-νγʹ 534822 553207
-νδʹ 548718
-νε nub8201
-νεʹ 558415
-νεα nou7503
-νεαζ et8700
-νεαν nou7002
-νεανι adoles4208 iuuen2508
-νεανιδ adoles8305
-νεανικ et4400 in3700
-νεανισ adoles5208 iuuen2607
-νεαπολ neapol9564
-νεαρ nouell6752
-νεασ nou6903
-νεβρ capre2408 hinnul6543
-νεβρωδ nebrod4773 nemrod4765
-νεεμ neeman7093
-νεεμι neem2569 neemi6291
-νεηλυ peregr6300
-νεηλυδ peregr5309
-νει adhuc2800 hoc2800 uel2600
-νειλ nil9227
-νειμ et7600
-νεκαδ ex8900
-νεκρ cadau0623 mortu5940
-νεκροτ ex8800
-νεκρω mortif8008
-νεκρωθ ad2500 mortu3400
-νεκρωσ mort2400 mortif3822
-νεκταρ nectar9288
-νεμεσ nemes8817
-νεμεσι nemes7213
-νεμεσσ nemes6602
-νεμετζ imp5400
-νεμιτζ nemitz8385
-νενεκρ mortu6400
-νενηστ ieiuna8903
-νενικη uic3602 uict3400
-νενοηκ intell4900
-νενοθε corrup5201 deprau3900
-νενομι est2800 leg2300 non2500
-νεο nou2202
-νεοκαι neoczs4051
-νεοκασ neocas8354
-νεομην neomen9137
-νεον nou3503
-νεοσμη spin8400
-νεοσσ pull9413
-νεοτητ iuuent5466
-νεοττ pull6011
-νεουργ de3200 exstru2500 quod2200
-νεοφυτ neophy5994 nouell2202
-νεοφωτ est2900 recent6102
-νεπωτ nepot9002
-νερ ner9716
-νερι ner8502
-νερου neru8809
-νερων ner9433
-νεστογ neston8686
-νεστορ nest7477 nestor1374
-νεστωρ nest8301
-νευ et2200 nut4226
-νευρ neru6839
-νεφ nebul0526 nub6625
-νεφελ nebul0322 nub7145
-νεφελι circ8200
-νεφθαλ nephth9089
-νεφρ ren8625
-νεχα in2900 necha3158
-νεω templ2903
-νεων templ2803
-νεωρι neor8880
-νεωσ templ8502
-νεωτ ad9200
-νεωτατ et7900
-νζʹ 578816
-νη quinqu8600
-νηʹ 588930
-νηα nau9000
-νηασ nau8602
-νηδ uter5601
-νηδυ tuo2300 uter6103
-νηεσ nau8503
-νηματ et7100
-νην nunc3900 ut2700
-νηοσ nau6302
-νηπι infant5225 paruul1545
-νηρ in2600 ner2600
-νησ insul6361
-νηστ ieiun7001 perag2200
-νηστει ieiun6952 ieiuni1158
-νηστευ ieiun4922 ieiuna2566
-νηστικ ieiun7501
-νηφ sobr2620
-νηψ uigila4606
-νηων nau6802
-νθʹ 598521
-νια et8200
-νιγρ nigr8802
-νιι et8900
-νικ uict4126 uictor0538 uinc1329
-νικα qua3900 urb5100
-νικαι apelch0022 nicae1463 nicaen1850 nicen0547 nicenz0167 niczen0249
-νικανδ dant3500 nicand2564
-νικανω nican8857
-νικησ et2100 qui2200 uict4702
-νικητ nicet5041 uict2903
-νικητη et3300 uict6100
-νικηφο niceph7752
-νικοδη nicod5093 nicode4588
-νικολα nicol0289 nicola6966
-νικολι nicoli6174
-νικομα nicoma7585
-νικομη nicome9290
-νικοπο nicopo9191
-νικωμ et8100
-νικωμε et8400
-νικων nic8302
-νικωντ uict3401 uincen2612
-νιν nin2413
-νινευ nineu6174
-νινευι nineu2608 nineui7047
-νινι pulchr2500 pup2086 pupp4720
-νιοβ niob6280
-νιπτ lau7908
-νιπτηρ in8500
-νισ nisan9165
-νισθερ nister7258
-νισιβ nisib4674 nisibi4281
-νιτρ nitr8636
-νιτρι nitr6840
-νιφων ann2100 christ2800 in2700
-νιψ lau7710
-νογ nog4422 roman2800
-νοε intell5607
-νοεισθ intell5601
-νοειτ intell5903
-νοεμ noem5590 ruth2900
-νοεμβρ nouemb6656
-νοερ intell3904 mental0336
-νοερωσ intell2500 ment2300
-νοηθ intell7900
-νοηθει intell8700
-νοησ intell5707
-νοητ intell3605 noet0182 spirit2301
-νοητε intell5301
-νοητωσ intell3100 spirit2800
-νοθ noth1875 spur1847 spuri0793
-νοθει ex8300
-νοι ment6301
-νοισ et5400 u2800
-νοκτ noct8400
-νομ exleg0047 ff0079 leg6857 letz0045 lex1865 pascu0054 umbrat0086
-νομαδ nomad5176 past4301
-νομεν in8000
-νομι et2300 iur3000
-νομικ leg2601 legal5550 legisp0660
-νομιμ legiti4718
-νομιμω legiti7811
-νομισ arcul0040 nomism0282 numism0662 numm1246
-νομιση existi3701 ne3500 quod2200
-νομισθ ess3200 ne2400
-νομισω existi2001 ne4200 put3301
-νομοδο leg3000 legisl5506
-νομοθε leg3103 legisl2577
-νομοκα nomoca9281
-νομομα doct2900 leg5200
-νομοφυ de2400 nomoph2355 ut3400
-νομφ spont9101
-νον et3900 in2500
-νονν idus2729
-νοο intell6000 ment3200
-νοοιτ est3900 per4400
-νοοσ ment6703
-νοου intell7801
-νοουμ intell5700
-νοουμε intell4702
-νοουντ intell7301
-νορμαν norman8517
-νορσεσ norses6440
-νοσ aegrit0229 aegrot0525 contag0021 morb4946
-νοση morb8011
-νοσηλε et8300
-νοσοκο nosoco4366 uel4700
-νοσουν qui8800
-νοσσι nid9428
-νοστ de7700
-νοστογ duc3100 erat3000 noston3230
-νοσωδ et8800
-νοτ aust2961 austr2666
-νοταρι notar5345 notari4262
-νοτι austra6933
-νοτιδ et6300 spirit2400
-νοτιωτ austra5226
-νου capax0020 ment4903
-νουθεσ admoni4313
-νουθετ admone2223 et2900 ut3100
-νουμ num6000
-νουμερ et3800 numeri5761
-νουμηδ numid7251
-νουμην et2200 in2100 kalend2104 nouilu0068
-νουμιδ numid3400 numidi2129
-νουμμι numm4101
-νουν inexco0039 ment5113
-νουνεχ et9300
-νουραδ nurad8350
-νουσ ment5709
-νοων intell5100 ment2900
-νσ quadra8500
-νταν dan8504
-ντζεν dict8000
-νυκκτω 18400
-νυκτ noct7159
-νυκτερ noctur4827
-νυκτωρ noct6605
-νυμφ nur0855 nymph0285 spont6418
-νυμφαγ pronub9057
-νυμφαι eius2100 nympha4193
-νυμφευ despon8305
-νυμφι spont7324
-νυμφων thalam9725
-νυν egi0069 etiamn0133 exscri0036 grit0082 nunc6377 nuxc0086 ulam0083
-νυξ nox4736
-νυσσ nyss0544 nyssen8754
-νυσσα de6100
-νυσταγ dormit8712
-νυχθημ noct5400 nychth0785 spat2200
-νω ment4402
-νωε noa0570 noach0642 noe6352
-νωθ cap8300
-νωθει et7900
-νωθροτ et6000
-νων et4100
-νωρεσ spirit8500
-νωσ qui9100
-νωτ dors1847 terg4122
-νωτιαι dors4902
-νωτοφυ tergis5342
-νωχ in8000
-νϛʹ 567618
-ξ in8900
-ξʹ 604933 lx2236
-ξαʹ 619730
-ξανθ bil2603 et4800
-ξανθικ xanthi8538
-ξανθιπ xanthi7843
-ξβʹ 629127
-ξγʹ 635223 652407
-ξδʹ 646217
-ξεʹ 658513
-ξεν extran0321 peregr1922
-ξενι ann2300 ruf2300
-ξενιζ in9300
-ξενικ in8200
-ξενιτε peregr9402
-ξενοδο hospit5907 xenodo1873
-ξενοπρ est8300
-ξενων dom2000 hospit4903 xen2526
-ξερξ xerx6957
-ξεσ et7600
-ξζʹ 679515
-ξηʹ 688718
-ξηρ arid2658 sicc3162
-ξηραιν cod8100
-ξηραν exsicc5200
-ξηρανθ et6700
-ξηρολο xerolo8376
-ξηροτη siccit9234
-ξηροφα et4900
-ξθ ex2300 loc2800 sexage4101
-ξθʹ 699622
-ξιφ cuspid0124 glad2325 gladi0832 strict0021
-ξιφιλι xiphil8937
-ξοαν simula5303 statu3000
-ξυγγρα in8800
-ξυλ lign6674
-ξυλιν ligne7346
-ξυμβ et8800
-ξυμβαι et3300 ips3500 non2600
-ξυμβασ cum8100
-ξυμβεβ in9100
-ξυμπ et3900 in2700
-ξυμπασ uniuer6000
-ξυμπεσ in9200
-ξυμφορ in9000
-ξυν cum3600
-ξυναιτ princi8000
-ξυνεβ in9400
-ξυνεβα ad2800 in4400
-ξυνεβε in8000
-ξυνεπε et8700
-ξυνηνε cum8900
-ξυννεν 48500
-ξυνοικ ill8600
-ξυρ et9400 nouacu0060
-ξυστ xyst7186
-ξϛʹ 654805
-ο 0l0030 1040044 1900081 1s0035 2160084 2450079 2500077 3760077 3920081 4320079 5120083 530023 5760079 7290090 8870079 950021 aan0030 aas0067 abb0020 abscid0043 accumb0024 afer0049 ain0088 ales0051 alexia0027 ambien0032 amer0023 angula0026 annal0045 antedi0081 areopa0030 ariste0055 artife0027 asac0087 asiati0025 aspex0031 atman0039 auarid0083 auas0074 auer0068 aureol0084 autil0089 azahel0041 ba0032 balb0024 bartan0027 bazil0057 beuedi0090 bipenn0081 bruch0022 canist0080 castre0066 casul0035 cateru0068 celeb0087 censeb0088 centup0023 cherro0088 claru0087 claust0028 climax0031 coax0050 coiu0086 colb0031 comb0027 compeu0076 confre0022 copron0022 cotel0042 crib0028 crux0030 curtic0028 cxxx0070 decip0020 decumb0028 demerg0029 derc0054 desect0023 desili0034 deturp0080 deus0033 diadoc0026 diffid0048 diffun0033 difica0022 doec0085 droypa0083 dy0056 eden0036 effoss0026 eiacul0043 eiuad0039 eiued0080 enex0030 eon0073 eric0092 euam0025 euerge0028 eul0029 exapyl0083 exc0038 excol0022 exordi0068 exsors0031 famos0082 fect0060 flam0033 flocc0077 fod0020 formau0021 frat0022 fungen0088 gdel0050 grandi0029 guille0035 gum0020 gustas0082 habacu0091 habet0061 hetaer0059 hg0072 hli0090 hpaxke0080 hro0084 idi0066 iill0021 ile0028 illiga0086 ilo0077 immora0034 impeg0021 impone0023 incest0030 inhaer0029 innuen0025 intonu0077 ioqu0022 iret0034 is0920 iudex0021 iupit0034 iusd0080 lacte0026 lag0043 lascar0025 lebbae0085 lel0042 leo0028 lex0030 lll0080 lonar0031 lsaac0058 lucan0041 lucid0028 lucidi0024 lucrat0075 lxu0044 marces0024 mars0038 marul0035 maruth0040 mathus0022 melle0074 metoch0041 meus0025 mg0047 micant0089 mii0044 missur0032 mocis0075 morden0080 moribu0085 mors0025 mph0076 mud0024 mulat0082 musel0032 myrtai0044 nd0028 nel0086 neocae0046 nie0021 nost0030 nouenn0058 nus0036 nyss0046 nyssen0023 oblatu0090 oceide0028 och0063 octoge0022 odit0021 omis0023 opifex0028 opinan0033 ortel0082 ostiar0027 oui0032 ouib0021 pacati0063 paphnu0020 pappi0050 pat0029 paterf0038 paulis0037 percun0034 perhor0084 permot0024 pi0030 piiss0027 polycl0030 porph0026 postr0064 prae0024 praes0024 praeui0030 prazen0071 prezen0022 primic0020 prince0025 procin0027 pronub0032 prusia0038 przece0086 psalmi0021 pulad0085 putr0029 quaep0087 qui2518 quinar0029 quisn0021 quotie0084 rac0038 rangab0090 raqu0085 rauenn0037 reaps0020 recubu0075 redien0042 resere0045 reus0037 rhodie0083 rict0026 roc0043 ron0063 rostac0083 sag0085 sandab0022 sd0031 sei0035 senen0034 senex0021 serib0041 seruid0077 sident0060 sidym0084 silran0082 sordes0077 sot0033 sparte0032 spr0077 stabul0025 statua0030 stralo0054 subrog0021 subsan0028 subsol0042 supram0026 suus0035 synad0047 synade0025 thadde0083 tho0081 thrax0020 top0023 tornic0029 toxar0038 tradux0026 trat0033 trulla0028 tunt0033 tuus0025 typh0021 tzaus0083 tzycan0048 uarig0087 uccess0055 ueb0077 uersut0024 uh0079 uices0025 uideba0028 uids0053 uiges0094 uill0021 undec0090 undetr0083 uocife0024 uorag0049 uou0028 uscep0091 utrou0078 utrumq0090 ws0020 xc0029 xiphil0027 xm0024 yon0049 zampla0021 zstiu0042
-οmnes omn8300
-οpθ0δ orth6115
-οx a2000
-οʹ 704423 septua2807
-οα et3900
-οαʹ 719623
-οαριτ et4900
-οαρπτ et8700
-οασ ad5300 ut3200
-οαυτ idem4500 impera3000
-οβ 28600
-οβʹ 727625
-οβολ obol9775
-ογʹ 755911
-ογδο octa1050 octau5739
-ογδοηκ cxix0081 octogi3258
-ογκ et3300 mol2607
-ογκηρ carn8200
-οδ idem4100 in3400
-οδʹ 749620
-οδα quod8400
-οδατ aqu9200
-οδε in2400 uer5400
-οδευ iter3200
-οδηγ duc2802 hodeg0491
-οδηγησ deduc3604
-οδηγητ hodege8350
-οδηγι et9000
-οδο uias1948 uiis0742
-οδοιπο iter2100 itin3510
-οδον uiam4639
-οδοντ dent7426
-οδοσ uia7514
-οδυν dol7814
-οδυνωμ et9000
-οδυρ et9300
-οδυρμ ac9100
-οδυσσ ulyss7695
-οδω in3100 uia6312
-οδων suar2200 uiar4748
-οεʹ 756012
-οει in9000
-οζʹ 775523 in2900
-οζι ozi9468
-οη et2800 in2000 non3000
-οηʹ 789117
-οθ eiusd2400 non2100
-οθʹ 799621
-οθεν und4329
-οθμ othman9244
-οθμαν othman8419
-οθον uel8400
-οθονι fuer2200 lintea5152 posit2100
-οθτ nequ9200
-οι ahi0091 antoe0084 argona0029 atrox0038 bant0023 chroba0040 cononi0039 contob0042 curi0044 dae0073 derid0040 diphal0039 dromit0055 drungi0084 eant0041 eme0031 errati0024 etsanc0080 expunx0086 eypaya0081 faut0023 hann0028 hebra0025 hei0022 hi0535 ii0526 iid0030 iliero0077 imbell0026 inh0088 insula0046 ipsim0025 iuda0034 iuilic0082 marcio0028 memn0024 notiss0087 obmurm0069 olent0027 pent0020 perice0032 pii0033 predat0035 propi0093 prxsen0083 przedi0090 pseuda0025 qui3518 quicom0081 requis0022 rubim0083 sanabi0081 satura0024 stoic0030 sunt2115 tueb0028 ualet0085 uenefi0021 uez0058 uio0020 uocar0054
-οιαδηπ uel8900
-οιαδητ uel8200
-οιακ gubern6604
-οιαν qual7003
-οιανδη quamcu2312 qui4700 uel2200
-οιαπερ tanqu2900 uelut2500
-οιασ qual4100
-οιασδη qui4700
-οιδ nesc1327 nou2211 sci1120 scis0070 seis0041
-οιδαμ scim3731
-οιδατ nesc3205 nouist0460 scit2309
-οιε et5700 te3500
-οιετ existi3702
-οιη et2900 ut5400
-οιηθ et7500
-οιησ et2200 opin3301
-οιητε intell4300 per3500
-οιι et8600
-οικ dom5709 domu0252 orator0021
-οικαδ dom7801
-οικει propr1626
-οικεια domest7302
-οικετ famul2318 seru3403
-οικη dirime0129 dom3300
-οικησ et2200 habita4504
-οικησι habita5901
-οικητη habita4903
-οικητο ciu2103 incol2305
-οικι dom6004
-οικιδι et8800
-οικισκ in9400
-οικιστ condit5900 rom3200
-οικογε sal8000
-οικοδε dom5000 paterf3856
-οικοδο adilic0088 aedifi3142 dific0354 difica0037 disic0092 edific0558 zdific0192
-οικοθ ips2700
-οικονο cecono0286 conom0273 dispen2671 econom0379 oecono0676
-οικοτ marcel9000
-οικουμ cecume0060 cumeni0257 ecumen0380 oecume0460 orb3435
-οικουν incol2007
-οικουρ et7500
-οικτ miseri4603
-οικτει mis3201 misere2728
-οικτιρ misera3411 miseri4006
-οικτρ p8600
-οιμ hei0129
-οιμωγ et8600
-οιν oene0058 uin8463
-οινοχο et2200 pincer6524
-οιο qual2704
-οιομ existi2000
-οιονδη uel4100 ull2400
-οιονπε con8200
-οιοντ existi7300
-οιοσ qual3306
-οιουδη uel5900
-οισ quib4022
-οισθ et5300 seis3829
-οιστ sagitt9403
-οιτ in2200 nequ6700
-οιτιν qui6301
-οιχ et2500
-οιωδηπ quocun4005 uel3500
-οιων ac2800 quib2800 quod2200
-οκ non9000
-οκλαξ in8200
-οκν dic2200 et3900
-οκοσ dom8800
-οκτ oct5643
-οκταβι octau3903 octaui3449
-οκταετ octaet4642 per2500
-οκτακι mill9500
-οκτακο ann2900 reg5200
-οκτωβρ octob0890 octobr6351
-οκτωκα decim2701
-οκωσ quomod3900 scrib3300
-ολα omn3000
-ολασ in2200 integr2402
-ολβ reliqu8700
-ολβι admod2500 in4900
-ολβιαν olbian9090
-ολβιωτ et8200
-ολεθρ interi2203
-ολεθρι et3400 pernic4408
-ολη tot5404
-ολην tot4905
-ολησ tot5305
-ολιγ modic0323 pauc2749
-ολιγοπ fid5800
-ολιγοχ temp6400
-ολιγοψ pusill6509
-ολιγωρ in2200 qui3400
-ολιγωτ pauci9109
-ολικ materi3602 total2438 uniuer2400
-ολικωσ et9100
-ολισθ laps9402
-ολισθα in8600
-ολισθη et5000 laps4002
-ολκ c2100 et2900 nau3400
-ολκαδ nau3401 onerar4037
-ολο tot2905
-ολοκαρ holoca9425
-ολοκαυ holoca6567
-ολοκλη integr5908
-ολολυγ et6700
-ολολυξ ululat8334
-ολον tot4910
-ολοσ tot5404
-ολοσφυ nec6900
-ολοσχε et3200
-ολοφερ holoph9168
-ολοχρυ aur3900 ex2700
-ολροτ et8300
-ολυmii coss6001
-ολυβρι olybr8989
-ολυμii coss5201 et4200
-ολυμπ olymp5228 olympi3008
-ολυμπi coss2000 olympi7507
-ολυμπι olympi3742
-ολω tot5702
-ολων omn2800 uniuer2504
-ολωσ omn2802
-ομαλ aequab2624 plan3601
-ομαλωσ et8400
-ομαρ omar9361
-ομαρε omar8220
-ομασ uos8700
-ομβρ imb1448 imbr3136
-ομεν et9500
-ομηγυρ a3100 qui4400
-ομηρ hom4401 obsid3007
-ομηρικ hom2400 homeri6943
-ομηριτ homeri7525
-ομιλ cum2600 et2000
-ομιλι homil1825 homili0351
-ομιν uob7200
-ομιχλ nebul9523
-ομμ ocul7903
-ομματ ocul7704
-ομνυ iur5105 per2700
-ομνυν iur7900
-ομο simul3917
-ομογεν eiusd2300 gen2600 homoge0852
-ομοδοξ eiusd3801 et2500 qui3000
-ομοδου conser7102
-ομοδυν eiusd4000 est2300
-ομοειδ sunt4800
-ομοζυγ coniug9205
-ομοθε est9000
-ομοθυμ et2400 uers2500 unanim4526
-ομοι simil5532
-ομοιοο et8100
-ομοιοτ simili6307
-ομοιου assimi2802 simil5400
-ομοιω simili6211
-ομοιωθ fact2100 simil5301
-ομοιωσ simili2729
-ομολογ confes2435 confit2458 fate0041 fatem0085 profes0521 profit0628
-ομομητ hel9100
-ομονοι concor6119
-ομοουσ consub4468 homous0191
-ομορ est2200 finiti4709
-ομοσ iurau1621
-ομοταγ eiusd4100 ord5400
-ομοτι et8300
-ομοτιμ hon3502 par2200
-ομοτρο mor7500
-ομουπο pers3600 simul3100
-ομουρ homur7152
-ομοφυ eiusd2903 homoge0428 natur3100
-ομοφυλ homoph0390 popula2010
-ομοφων 18200
-ομωμοκ qui9300
-ομων uestr7900
-ομωνυ aequiu8608
-ομωνυμ aequiu1150 homony1466 nom2200
-ομωσ atlame0066 attame0627 tamen3912
-ον quadan0082 quem3839
-οναγρ onagr8585
-οναρ per2300 somn4710
-ονειδ opprob5230 probr2814
-ονειδι exprob2032 improp0531 opprob1733
-ονειρ somn6607
-ονειρο et8300
-ονησιμ ones3410 onesim6072
-ονησιφ onesip8383
-ονι oni9352
-ονο asin0124 nom4540 nomen3546
-ονοκεν onocen8383
-ονομαζ nom2909
-ονον asin9715
-ονοσ asin7712
-ονουφρ onuphr7686
-ονπερ a5200 et3800
-οντ appeli0021 exstan0050
-οντιν quem8900
-οντωσ uer5102
-ονυχ ungu8541
-ονωρατ honora7802
-ονωρι hon8402
-ονωριχ honori8502
-οξε et9300
-οξει acut4915 et3900
-οξεωσ a2400 et3400
-οξο acet6700
-οξοσ acet7942
-οξυ acut5809 et2200
-οξυγρα scrib8600
-οξυδερ acut5800 capre3316
-οξυδορ cap8200
-οξυρρο nunc8700
-οξυτατ mot8300
-οξυτερ et9000
-οξυτητ 12400 et7000
-οξυφεγ uocabu5300
-οο non9600
-οομμεν commen2201 not2000
-οονετι lect3600
-οονθτι lect3800 uarl3600
-οοξ glor8300
-οπαδ et4900 uer4100
-οπαρχ et8200
-οπερ quod5508
-οπη in2600 ubi2800
-οπηκου non8000
-οπισ post3202 retror0635
-οπισθι poster8006
-οπλ arm6336
-οπλι armatu9004
-οπλιζ arm6103 in2600
-οπλισ arm3200 armatu3506 et2600
-οπλισθ arm8800
-οπλιτ milit2201
-οπλιτι exerci2900 quid2200 urb2000
-οπλοφο et8600
-οπο tine0024 ubi3910 ubicun0025
-οποι qual3414
-οποσ quascu0189
-οποστ et8500
-οποστα substa8900
-οποστρ in8600
-οποτ cum3000
-οποτερ utr8800
-οπουγ et8800
-οπουδη aut3200 et3500
-οπτ et9200
-οπτασι uis8603
-οπωρ fruct4402
-οπωροφ pom3700 sicut5500
-οπωσ antino0028 ut2404
-οπωσδη quomod5601
-οπωσο mod3100
-οπωσπο ill5200
-ορ ad3900 matut3101
-ορα expend0224 uid4006
-οραθ qua2400 sunt2200 uis4700
-οραν uid3502
-ορασ uid4103 uiden0964 uis2203
-ορασθ cern2001 uid6200
-ορατ uideti0251 uisibi2032
-οργ ira3043 iram2043 iras0050
-οργαν instru4113 organ2489
-οργανι organ2102 organi4289 per3000
-οργιζ irasc5137
-οργισθ ill4500 irasc4514
-οργυι uln4214
-ορδιν contub2403 ord6100
-ορε mont8018
-ορεγ appet2511
-ορειν in6100
-ορεκτ appeti3001 et5600
-ορεκτι ali6200
-ορεξ appeti4124 et2300
-ορεστ orest8978
-ορεστι oresti8795
-ορη mont8712
-ορθ rect6414
-ορθ0δ ual8200
-ορθι uid2200
-ορθοδο orthod5980
-ορθοτο rect7500
-ορθρ dilucu2233 matut2923
-ορθριζ et8000
-ορθρισ ad9000
-ορθωσ rect5909
-ορι fin4003
-οριζ horiz0479 horizo2358
-ορισ defini5304
-ορισθε ess5900 marcel3000
-ορισμ defini5608
-οριστ defini9201
-οριστε a8700
-ορκ iurame1555 iurand0094 iurass0130 iurat0224 iureiu1148 iurisi0347 iusiur0865
-ορκι e2200 fid2200
-ορμ impet2417
-ορμαθ et8800
-ορμη ciuit2600 impet7002
-ορμητη et4200 in4400
-ορμισδ hormis8852
-ορμισκ hab2600 monil6858
-ορμωμε profec2501
-ορν aui2006 et4800
-ορνε in8600
-ορνιθ cygn3333
-ορνιθι ornith7561
-ορο mont3912
-οροθετ in8500
-ορον decret2304 defini2405 term2306
-οροντ oront8194
-οροσ coagul0120 mont6422
-οροφ tect9715
-ορτυγο coturn8663
-ορυγ cunicu2524 foss5213
-ορφ orphe9372
-ορφαν orphan5254 pupill3226
-ορφανο orphan5537
-ορφιτ coss5601
-ορχ orchan9513
-ορχαν orchan7832
-ορχησ saltat5728
-ορχηστ in7700
-ορχιερ sacerd8100
-ορω uide2406
-ορωμ uid6801
-ορωσ cum2500 uid2700 uident2402
-οσ qui5111
-οσʹ est8400
-οσα parati0035 qua2705 quaecu1762 quecun0096 quzecu0272
-οσακ et3000 quoti6417
-οσαπερ et3300 qua5500
-οσασ ill9300
-οση et2100 quant3102
-οσημερ quotid5206
-οσην quant5602
-οσησ et4400 quant5000
-οσι sanct4302
-οσιοτη i8200
-οσιωτα et2000 sancti5201
-οσμ odor7431
-οσο quicun1128 quotqu1542
-οσον quant3122
-οσοσ est2000 et2600
-οσπερ et8800
-οσπρι legum6495 uel3200
-οσροην osroen8888
-οσσ a3600 in3800
-οστ oss1755
-οστε et6300
-οστιαρ ostiar8026
-οστισδ quicun7201
-οστο os9603
-οστρακ ostrac0892 teslac0590 test2600
-οστροβ ostrob8083
-οσφ lumb7919
-οσφεντ bulgar4700 osphen4521
-οσφρ a7600
-οσφρησ ali3500 sent4800
-οσφυ lumb6527
-οσω quant3603
-οσων cum3400 ut3200
-οτ cum4700
-οταν 1440029 cum3806 quand3425
-οτε cum2505 quand3230
-οτι addisc0037 adnota0028 curt0038 defati0022 ep0020 euom0089 exposl0043 fate0021 halluc0030 innuen0032 notand0046 quod4837 quon0837 sad0033 sciend0041 seim0056 ubd0087 uess0033 urnt0026
-οτιο et4800
-οτιπερ quod6100
-οτο et2400 quo2500
-οτω ali3400 in4000
-ου 7860048 altent0083 boisso0020 haudqu0020 ludent0024 ned0025 non6233 nonn0121 repula0022 rump0026 scopul0091 siti0022 thar0021 timeb0024
-ουaλ orth2019 substa3000 ual4200
-ουα uae0642 ue4824
-ουαλ ualent7921
-ουαλεν ualent8121
-ουαλερ ualeri6545
-ουαλλε 13000 ualeri5217
-ουανδη uandal7525
-ουαρ a4300
-ουβ hug8800
-ουγγρ hungar9108
-ουγγρι hungar9208
-ουδ autu0037 calec0025 nec1523 nem0732 nequ2428 nihil1946 nikhil0093 null0920 usp0034 wo0039
-ουδαμ nusqu2028
-ουδαμο et8500
-ουδεμι null5507
-ουδεν null3108
-ουδεπ nond6005
-ουδεπο nunqu5915
-ουδετε neutr6434
-ουδολω de8600
-ουε et4200 pro3900
-ουενετ uen2100 uenet5821
-ουεννε uenet5703
-ουεσπα uespas7754
-ουεσπε uespas8808
-ουηρ imp2800 uer5200
-ουθ nec2400 nequ5001
-ουιτελ uitell8334
-ουκ anceps0048 displi0028 haud0324 haudqu0021 nesc0140 nesciu0064 neutiq0026 nolu0034 non6531 nonn0125 now0024
-ουκετ ampl2215 non3600
-ουκο erg2203 igitur2502
-ουλπι s3700 ulpian3919
-ουλπια ulpian6227
-ουμαρ umar9174
-ουμενο et4300
-ουν erg2238 igitur4853 itaqu1234 soeder0034
-ουνεκ idem4300 qui2900
-ουνν hung1768 hungar3219 hunn2654
-ουννικ hungar8010
-ουολου ad8200
-ουπ nond4530
-ουπερ cui2200
-ουποτ lib2200 mund2700 non2200
-ουρ caud6057
-ουραγ caudan2742 id2600 ultima2133
-ουραν cael0365 ccel0580 ccl0060 ccoel0095 ccol0096 ceel0097 cel1656 cli0236 clo0367 clum0044 coel3474 ecel0277 ecl0055 eel0058 elo0261 elum0096 lo0121 uran0038
-ουρανι cceles1136 cclest0234 ccoles0249 celest1132 coeles2840 eclest0246
-ουρανο coel2903 e2300
-ουρβαν urban7514
-ουρβικ urbic9263
-ουρι uri8873
-ουρσελ ursel6861
-ουσ quos2331
-ουσι eazent0080 essent3367 euinc0090 exnu0083 formal0020 patrim0052 substa4063 ubstan0158
-ουσιοπ et8700
-ουσιωδ essent4610 substa2204
-ουτ accret0044 agab0041 bi0020 coagme0022 eias0087 fill0023 hi0436 hic0531 hie0427 ita1530 nequ1627 nolul0048 occlud0080 pequ0064 sic1741 sicqu0025 spermo0038 uequ0084 uilit0022 uind0023
-ουτινο et8200
-ουτο in4300 prim2300
-ουτω sic2901
-ουτωσ ic0024 ita2724 sic2830 sicqu0120
-ουχ non6208 nonn0428 obaudi0024
-οφε serpen6518
-οφειλ deb6341 debe0827 debetn0054
-οφειλε debit9603
-οφειλη debit6702
-οφελ utilit3104
-οφεωσ serpen8518
-οφθαλμ ocul8353
-οφθει de2400 ips3700 ut2400
-οφθησ a3400 appare2900 qua2100
-οφιν serpen9809
-οφιουχ anguis0963 ophiuc6256
-οφισ serpen8516
-οφιτ et7800
-οφλη debit9203
-οφοαλμ ocul8800
-οφρ qui2200
-οφρυ et8300
-οφφικι offic5405 offici3115
-οχη uehicu4871
-οχθ rip6527
-οχλ turb4927
-οχλησ et8700
-οχοζι ochoz4683 ochozi3573
-οχυρ munit5508
-οχυροτ in7800
-οχυρω munime1457 munit5110
-οχυρωτ et6100 loc2900
-οψαρι pisc8103
-οψεσθ uideb5507
-οψετ uid9201
-οψεωσ aspect2105 uis4202
-οψι cum2200 uesp4604
-οψικι opsic6475 opsici3083
-οψισ uis6801
-οψομεθ ex2900 faci2200 in2800
-οψοντ uid7401
-οψωνι stipen6506
-οωσ uers9100
-οϛʹ 65500
-πb et5600
-πeρ a8700
-πhʹ xui9202
-πʹ 804010 xii2003
-πα et4400
-παʹ 816406 in2100
-παγ et2200 laque2411
-παγαν pagan8410
-παγιαζ baiaz1535 baiazi5758
-παγιδ laque6233
-παγιδε illaqu9090
-παγκοσ mund2600 tot2400 uniuer4501
-παγκρα idem2000 pancra7687
-παθ afect0026 affect1528 aﬀect0085 pas0033 pass3254 perpes0121
-παθη pass5904 patimu0340
-παθητ passib3853 patibi1441
-παθητι passiu3252
-παιαζη paiaz2166 paiazi5860
-παιγνι lud2708 ludicr2862
-παιδ fil2003 paiaz0026 puer1939 sauz0089
-παιδαγ et2900 paedag2496 pedago1295
-παιδευ castig1021 erud0536 erudi0453 erudie0482
-παιδι paruul0520 puer5023 puerul0339
-παιδισ ancill6319
-παιδοπ lib6500
-παιδοτ in6700
-παιζ et6000
-παιο cum3100 pann6303
-παιον pann5441 pannon0333
-παιονι pann5503
-παισ fil3401 puer2309
-πακορ pac8400
-πακτ pact7501
-παλ denu0433 iampri0024 iter1744 lier0076 ller0094 lter0091 olim1139 prid0124 quond0021 rurs3863
-παλα palam7022 palamz0676
-παλαι antiq0338 antiqu1721 uet4744
-παλαιο palaeo1834 palzol1751
-παλαισ palaes3977 palest1964
-παλαιτ luc8500
-παλαιω est2200 et3600
-παλακ et4500
-παλαμ palam5431
-παλαμη palame6658
-παλαμι palami6730
-παλαμν ill5600
-παλατι palat7134 palati0351
-παλεμ et8000
-παλιγγ regene7626
-παλιλλ est3800 repeti4804
-παλινδ ad6700 cap2800
-παλινο et6000 in2500
-παλινω palino9180
-παλλαδ pallad8468
-παλλακ concub5240 pellic2115
-παλλι pall8204
-παμβ pamb9495
-παμβασ omn2300 reg4200
-παμμεγ maxim2400
-παμπ prors2901
-παμπλη a4600 dom2100
-παμπολ et4400 plurim3501
-παμφιλ pamphi6973
-παμφυλ pamphy8965
-παμφωτ in8200
-παν omn3304
-παναγα bon2000 omn2900 qua3800
-παναγε ac9000
-παναγι sancti4710
-παναγν caslis0576 castis1972 puriss1522
-παναθλ et8100
-παναλη ueriss8707
-παναμω mundis0268 puriss1022
-παναρι panar6464
-παναχρ immacu4105
-πανδαι conuiu9505
-πανδει in9200
-πανδημ ac3000 impera2200 in2800
-πανδοχ et2000 in6000
-πανεαδ panead9284
-πανερη in6700
-πανηγυ celebr2605 panegy0686
-πανθ omn6200
-πανθηρ panth9272
-πανι pan3300 pann4002
-πανιερ et9200
-παννον pann5203 pannon3725
-παννυχ et2700 pannyc1783 peruig4300
-πανολβ beatis7905
-πανοπλ armatu7215
-πανορμ panorm9141
-πανουρ ast2108 callid2422 et3800
-πανσεβ panseb3930
-πανσελ plen2001 plenil5761
-πανσεπ uenera9100
-πανσοφ sapien8202
-πανστρ cum3400
-παντ chritu0084 congra0056 cuilib0024 cunct0544 eutpye0069 omm0044 omn8350 omu0039 onn0038 quemu0092
-πανταλ pantal5235 pantel3730
-πανταπ omn2901
-πανταχ ubiqu3448 undecu0230
-παντελ omn3101 pantel0162
-παντευ panteu3088
-παντεχ pantec7756
-παντιβ in3700
-παντοδ omnipo2024
-παντοθ et3000 und4602
-παντοι gen2003 omn3100
-παντοκ omnipo5836
-παντοτ semp5910
-παντου omnipo9003
-παντωσ omn3803
-πανυμν dignis1740 laud3001 omn2100
-πανυπε panhyp2955 panype1085 puriss2203
-πανωλε et9100
-παξαμα paxama8585
-παπ pap5927
-παπι pap5202 papi4295
-παππ auo0731 auum0622 auus0543 pap2725
-παππι pap4501
-παρ a2720 ader0131 admiu0021 affu0035 anon0086 apud1548 artapa0024 dehinc0026 exsors0023 innatu0037 minora0028 paralo0029 praese1042 praet0532 prasen0095 preent0069 preese0063 pres0032 presen0045 prezen0051 priese0042 przt0083
-παραβ transg4513
-παραβα preuar0366 transg2735
-παραβε compar2300 et4300
-παραβο parabo7582
-παραγ produc4108
-παραγι ad2700 in2500 uen2300
-παραγρ except2201
-παραγω creat3001 produc5902
-παραδ et2700
-παραδε admilt0025 exempl1921 parad0083 paradi3176
-παραδη in3700 qua4600
-παραδι trad3811
-παραδο inaudi0123 inexsp0032 inusit0132 parado0086 tradit2333
-παραδυ rer3400 subadi1256
-παραδω trad5304
-παραθ 12200 commen2901
-παραθα et7100
-παραθε ad2200
-παραθη deposi5203
-παραθω et8600
-παραιν adhort1023 admoni0721 hortam0189
-παραιτ deuit0294 recus0520
-παρακ est6200
-παρακα obsecr0935
-παρακε adiac0430 adiace0432
-παρακι et3800 in3600
-παρακλ consol3028 paracl2772
-παρακο accubi1258 inobed2336
-παρακρ et9200
-παρακυ prospi3405
-παραλ et5100 in3100
-παραλα et2000
-παραλε parali3690
-παραλη et2100 in3600 qui2000
-παραλι mariti3828
-παραλλ parall3371
-παραλο paralo0757 rat2800
-παραλυ paraly7279
-παραμε perman2508
-παραμη est4500
-παραμο in4000
-παραμυ consol4927 solat1132
-παρανα cap3600 lib2700
-παρανο iniq0221
-παραπ omn2600
-παραπι exacer3120
-παραπλ et2100 simil2104
-παραπο et3600 in3100 qui2200
-παραπτ delict4108
-παραρθ de8100
-παραρρ eius3800 et5300
-παραση insign3804
-παρασι ne3100 sile2441
-παρασκ parasc0969
-παρασπ et2000 in2400 parasp1188
-παρασυ parasy0988
-παρατ et7700
-παρατα aci4227 parata0189
-παρατε in3400
-παρατη obseru7709
-παρατι commen3504 parati0943
-παρατρ et3400
-παρατυ et8500
-παραυξ circ2000 dier2100 increm4904
-παραυτ statim3302
-παραφα et3000 in3300
-παραφυ obseru2402
-παραχα ac8800
-παραχε in8700
-παραχθ condit2101 fuiss2200 produc4301
-παραχρ abus0322
-παραχω permit2313
-παρδαλ pard5964 pardal2694
-παρεβα ad3100
-παρεβλ est7100
-παρεγγ et3400
-παρεγε uen4801
-παρεδε non5100
-παρεδη i8400
-παρεδι trad3002 tradid2102
-παρεδο sunt2400 tradit5108
-παρεδρ illud2500 pen2101
-παρεδω tradid7020
-παρεθ commen8700
-παρεθε in7600
-παρει gen4601
-παρεικ in2200 simil2101
-παρειλ accep2600 et3200
-παρειν adess3617 et2500
-παρεισ et2400 in2000
-παρεκε iuss3800
-παρεκκ in8700
-παρεκλ consol8401
-παρεκτ eti2100
-παρελα accep2803 et2300
-παρελε et2200 transi4203
-παρελη futur3301 praete5800
-παρελκ abund5102 dict4300
-παρεμβ castr6607
-παρεμε usqu8600
-παρεμπ est7300
-παρεμυ consol8802
-παρενε aut2800
-παρενθ per7900
-παρενο et6600
-παρεξ et3300 uel2600
-παρεπ est8900
-παρεπε et2100 in6800
-παρεπι aduen2601 exacer4325 peregr2400
-παρεργ et4500
-παρερχ et6600
-παρεσ et9000
-παρεστ adest1121 astant0522 et2400
-παρετα aci4302 instru2500
-παρετη 04400 hor4500
-παρευθ statim3201
-παρεχ praeb1124 praebe0520
-παρεχε uer8300
-παρεχω et3700 permis3702
-παρηγ produc8200
-παρηγα produx5621
-παρηγο consol5605
-παρηκ et9100
-παρηλι parhel4355
-παρηλλ et4500 ut2600
-παρην hort2404 ut2200
-παρηνο ad9100
-παρηρε milit8300
-παρητε est9300
-παρητη et6200
-παρηχθ est2600 produc4202
-παρθ parth7473
-παρθεν parthe0183 uirg6667 uirgin1479
-παρι et2100
-παριδ despic2706 et2000
-παριππ et7400
-παριστ assist0320
-παριτ et8400
-παριτω per4000 spirit5000
-παρμεν parmen9165
-παροδε circul8301
-παροδι in8900
-παροικ parcec0494 pareci0393 paroch0660 paroec1087 paroee0393
-παροιμ prouer5952
-παροιν et5000 in2500
-παρομο quoqu3400 simili6001
-παρονα parona8956
-παροξυ et3100 exacer0022 ut2600
-παροπα paropa8675
-παρορ dissim2200 et5900
-παρουσ aduent5930 praese2305
-παρρησ fiduc1328 propal0126
-παρωκ peregr8701
-παρωνυ denomi6021
-παρωξυ est3400 irrita4617
-παρωργ irrita3213 prouoc2803
-παρωχη ad9100
-πασ cunct0321 oma0029 omn7226
-πασι bass8517
-πασσαλ 47000
-παστ thal9135
-πασταδ thalam6419
-πασχ pasch3863 pascha0654
-πασχαλ pascha7113
-πατ et6500
-παταβι in7900
-παταξ et2600 percut4818
-πατερ patr7727
-πατερν coss5400
-πατζιν patzin5163
-πατηρ pat8544
-πατμ patm7687
-πατρ patr8444
-πατραλ fil3300 parric6135
-πατρι patr5201 patri1361
-πατρια patria7671 patris0085
-πατριδ patr7503 patri0224 patriz0351
-πατρικ patern2629 patric3665 patrie0185
-πατριο patria7300
-πατροτ patern5405
-πατροφ patrop8955
-πατρω patern4314 patr2100
-πατρων patr8000
-παυ cess2709
-παυθησ et8600
-παυλ paul9561
-παυλια paulia8490
-παυλικ paulic9376
-παυλιν paul9202
-παυοιτ des3501 nis3200
-παυσ et4300
-παυσαι et8000
-παυσαν pausan5963
-παυσασ aut3000 cess3002 uel2600
-παυτ ill9400
-παφ cum3100 paph6000
-παφλαγ paphla9688
-παφνου paphnu8864
-παχ crass2427 crassi2216
-παχει crass9510
-παχν pru8666
-παχυν et8700
-παχυτε crassi4916
-παχυτη crassi6518
-παχωμι pachom9572
-πβʹ 829414
-πγʹ 852107 et2700 xii4805
-πδʹ 849517
-πε et3200 in3900
-πεʹ 855216
-πεδι camp5635 in2400
-πεδιαδ planit2725
-πεδιλ et5200
-πεδιν campes6600
-πεζ pedest1030 pedit3043
-πεζευ desil1640 equ3000 loc2000
-πεζικ pedest4432
-πεζοπο et9000
-πει de2900 et2800 in2400
-πειθ obtemp0520 persua1721
-πειθαρ non2900 par3100 ut2900
-πειθοι cum6900
-πειν esur2350 esuri1128 et2300 fam3203
-πεινασ esuri6328 non2200
-πεινων esurie5300 et2600
-πειρ experi2742
-πειραζ tent5512 tentan2047
-πειρασ tentat6074
-πειρατ et2700 pirat1570
-πειριν et7600
-πειρωμ et3200
-πειρων ips6800
-πεισ passur0624 persua2411
-πεισθ persua3005
-πεισθη cred6000 his2200
-πεισμο qui3700
-πελ anim2100 in3700 sunt2800
-πελαγ mar4203 pelag3663
-πελαγι pelag8312
-πελαγο pelag7611 pelago1983
-πελαργ quo7300
-πελασγ pelasg7888
-πελεκ de3200 in5300
-πελεκα peleca9183
-πελοπ pelop2961 pelopo5903
-πελοπο pelopo7656
-πελτ 08500
-πεμπ miil0091 milt0125 mitt2214
-πεμπτ quint6838
-πεμπτη 363501
-πεμφθ miss4705
-πεμφθε et9300
-πεν inops0432 paup5814
-πενητ paup7226
-πενθ luct3832 lug1126 penthe0154
-πενθερ soc4409 socr2842
-πενθιμ luct3001 temp3100
-πενθου et2600 lug2907 lugent3924
-πενι pauper6327
-πενιχρ ac9500
-πεντ quin7622 quinar0238
-πενταδ num2600 uer2900
-πενταε quinqu9505
-πεντακ quinge3660
-πενταπ pentap7787
-πενταρ quinta6170
-πεντατ pentat8053
-πεντεκ quinde3033 quint2205
-πεντηκ pentec2169 quinqu5141
-πεο de5300 et2300
-πεπ et3700 non4600
-πεπαρρ in9100
-πεπαυμ qua7900
-πεπαυτ cessau3319 est3600 et2100
-πεπεδη comped4024 et2300 uinct2402
-πεπεικ non3400 ut4600
-πεπειρ est3900 expert5303
-πεπεισ non2200 persua5003
-πεπεπ t8300
-πεπερα finit2523 termin1524
-πεπιστ credid2809 qui2800
-πεπλ pepl9393
-πεπλακ format8401
-πεπλαν et5600 seduct2508
-πεπλασ est2400 et2200 quod2100
-πεπληθ et8300
-πεπληρ et2000 plen2104
-πεποι et6900 quod2300
-πεποιη fec2809
-πεποιθ confid4216 in2600
-πεποιω qualit8901
-πεπομφ mis4401
-πεπονθ pass2505
-πεπορν fornic4402 qui3800
-πεπουζ pepuze8171
-πεπραγ act3503
-πεπρακ sunt9200
-πεπραχ fec2400 ill2500
-πεπρωμ fat8001
-πεπτωκ cecid3210
-πεπυκν aci5100 densat3921
-πεπυρω ign6900
-πεπυσμ et8800
-περ 1210037 circ0758 cleop0021 de7265 dece0026 dequ0023 disser0022 dotal0089 ds0057 epitom0023 fimbri0081 iuod0045 iurisp0082 lausia0033 moamet0032 nomenc0047 pig0026 promen0079 resugi0079 rhen0029 sublun0082 tilian0072 topogr0067 ueri0025 uocal0023
-περα ad3200 et4800
-περαι in2500
-περαιν et9100
-περαιτ et2100 ultr3002
-περαιω cum2600 traiec3007
-περαμα transm6101
-περασ traiec2504
-περατ fin3404
-περατο est7700
-περατω ips3800 ut5000
-περγ perg6103
-περγαμ pergam9274
-περδικ perdic4272
-περδιξ perdix7382
-περι supers2008
-περιαγ circum4700 in3900
-περιαδ in8200
-περιαθ in9100
-περιαι et3700 toll3603
-περιαπ aut4300 et3800
-περιαυ ac8800
-περιβα et3000
-περιβε amict3017 circum2700 et2700
-περιβλ ac2100 peribl0778
-περιγε in3100
-περιγι in2700 qui5900
-περιγρ circum4904
-περιδε in2500 ut6100
-περιδι de5500 spha2201
-περιδρ in9100
-περιεβ et5300
-περιεγ uict9100
-περιεζ ad2900 me2500
-περιεθ et9200
-περιει et4300 in2000
-περιεκ circum2200 et3200
-περιεμ impera5200
-περιεξ res7400
-περιεπ et4900
-περιερ curios3634
-περιεσ circum2102 et2000
-περιετ circum4501 et2400
-περιεχ cont2713
-περιζω accing1621 et2600
-περιηγ in4800
-περιηλ in6100 lib2800
-περιθε et2600 in2000 perith3344
-περιι circum3400
-περιιδ et8500
-περιισ in3800
-περικα et6900
-περικε circum2600 et4500
-περικλ et2900 in4400
-περικυ ad2500 et5800
-περιλα ac2900 compre3003 et3800
-περιλε et2300 in3100 qui2400
-περιλη compre3002
-περιλυ mea3800 trist5603
-περιμε exspec6506
-περινθ perint8385
-περινο ac8900
-περιξ circum2000 et2200 uic2102
-περιοδ period4580
-περιοι finiti3007 perice0060
-περιορ et2400
-περιου afflue0229
-περιοχ munit8502
-περιοψ et8600
-περιπα ambul3441 ambula2233 obambu0247 peripa0372
-περιπε in4200 incid2609
-περιπι in5300 incid3405
-περιπλ de4200 in4900
-περιπο domnz0122
-περιπτ ale2203 eius2700 ill2100
-περιρρ ac4700 et4200
-περισκ consid2601 et3300
-περισπ distra3619
-περισσ abunda2320 exub0353 exuber0435
-περιστ columb2571
-περισχ ac2100
-περισω et3900 seru2100
-περιτε circum5504
-περιτι et6400
-περιτμ circum6500 est2600
-περιτο circum7111
-περιτρ et3700
-περιττ excrem0353 superf2133
-περιτυ in6300
-περιυβ contum9502
-περιφε circum4504
-περιφο conuer2200 et2400 halluc1428
-περιφρ contem2503 periph0286
-περιχα cum2100 gaud2902
-περιχω finiti2204 reg5000
-περιων a2800 et5900
-περιωπ et7500
-περοζ peroz7886
-περπερ perp6805
-περσ pers5930 perse0396 persic0324
-περσαρ pers5400 persar3764
-περσι pers6700
-περσιδ persid5064
-περσικ pers3502 persic5142
-περτιν pertin9005
-πεσουν cad7603
-πετ et2200 in3500 per2800
-πετειν uolati2048 uolucr4630
-πετο petr9300
-πετρ caland0027 gamali0026 petr9284
-πετραλ petral8389
-πετρι petr8801
-πετριν in9000
-πετρωδ petros9191
-πετρων petr9001
-πευ spirit8600
-πευκ et8600
-πεφανε in9400
-πεφευγ fug9300
-πεφθακ ad5200
-πεφοιτ de8100
-πεφονε de8400
-πεφυκ gradie0081
-πεφυκο natur2200
-πεφυκυ ut7600
-πεφυτε in9400
-πεφωτι illumi5105
-πηʹ 889511
-πηγ font7967 peg0358
-πηγαζ et2400 scatur4923
-πηγαι et3200 font3001 fontan1974
-πηγαιω in6500
-πηγαν pegan9090
-πηγασ font3200 pegas5583
-πηδαλι gubern3602
-πηλ lut6146
-πηλουσ pelus4290 pelusi5361
-πηξ congel1420 et2600 in5000
-πηρ per8400
-πησ et6500 quod2200
-πηχ cubit5745
-πι et2000 in3500 ut2100
-πιαιν et9300
-πιασ appreh9003
-πιγκερ pincer9642
-πιε bib8713
-πιεζ ac3500 et5300
-πιερι pier7339
-πιετ bib2502 bibit4349
-πιθ pag8400
-πιθαν et2000 in2200 ips4400
-πιθηκ sim6502
-πικ et7400
-πικεν picen6232
-πικρ acerb2120 amar2727
-πικρι amarit5169 amarul1077
-πικροτ acerbi3716
-πικρωσ acerb4707 et4700
-πιλ in8900
-πιλατ pilat9075
-πιλατι pilati8383
-πιν bib5524 bibent1097
-πινακ et3400 tabul3904
-πινδ pind8362
-πινζαρ pinzar8383
-πιο nom8200
-πιον pingu9641
-πιοντ bib9102
-πιοτητ pingue7425 ubert2112
-πιπιν pip5823
-πιπρασ uend5516
-πιπτ cad3312
-πισιδ pisid7518
-πισιδι pisid7041
-πισσ et9000
-πισσαι pisan6800
-πιστ fid6269 fidel2172 pist0072
-πιστευ cred4762 creden1554 credid0929 credit0327
-πιστοτ et4300 fideli5420
-πιστωσ fid2200 fideli2422
-πισων pis6526
-πιτ et7400
-πιττακ ad3500 pittac2591
-πιω bib9705
-πιων pingu9112
-πιωρ pior9007
-πλα et8800
-πλαγι lat3202 obliq0342 obliqu1728
-πλαγιο latera6242
-πλαγιω et8900
-πλακ tabul8517
-πλακιδ placid9125
-πλακιλ placil6885
-πλαν err5838 impost0526 seduc0429 seduct0734
-πλανασ err9301
-πλανατ err9300
-πλανηθ est3600 ne4200 seduca0083
-πλανησ err5501
-πλανητ errati0968 planet3656
-πλανου de3300 p5900
-πλανωμ err2503 et3000 in2500
-πλανων err5300 qui3000
-πλαξ carne1837 in6900
-πλασ figmen1476 formau0420 plasm0189
-πλασαμ et5100 ill3800
-πλασθ deo8000
-πλαστ creat3402
-πλαστο creat4601 o3200
-πλατ latitu2849 plat2430
-πλαταν platan9091
-πλατει lat3300 plate4854
-πλαττ et2900 fing2121
-πλατυν dilat5823
-πλατυσ et8800
-πλατυτ fus3623 lati1469
-πλατων plat7431 platon1571
-πλε plus0821 plusqu0030
-πλει plur2419
-πλειαδ die2400 pleiad6737
-πλειο et2100 plur5203
-πλειον plur3117
-πλειστ plurim2330 quampl0240
-πλεκ et9000
-πλεονε auar1032 auarit3342
-πλευρ cost0684 lance0120 lat5907
-πλευσ et2100 in5500
-πληγ plag4356
-πληθ multit4059 plebs0128
-πληθυν cresci0026 multip3711 plural2163
-πληθων pleth9323
-πληθωρ pletho2881
-πληιαδ pleiad3424 uergil2584
-πληκτρ plectr9190
-πλημμυ exunda9342
-πλην except0724 extraq0042 uerumt0834
-πληξ percus4108
-πληρ plen3419 repl0421
-πληρο grat7800
-πληρου et3500 impl2505
-πληροφ certit1067
-πληρω plenit6255
-πληρωθ imple1424
-πληρωτ leg8500
-πλησθ spirit5500
-πλησθη et9000
-πλησι prox0328 proxim3428 prozim0168
-πλησιο in3200
-πλησμο uestr8200
-πληττ et2400
-πλινθ lat6600
-πλινθι in4200 laterc5117
-πλο nauiga5514
-πλοι nau4216 nauicu0229 nauig1535 nauigi0359 nauim0538
-πλοιαρ nauicu7312
-πλουσι diu2601 diuit3348 opulen0622
-πλουτ ditesc0296 diuit0822 diuiti3664 opes0828 opib0722
-πλουτα plutar8932
-πλουτο et8100
-πλυν in2200 lau5600
-πλωιμ class2901 naual4105
-πλωτιν plot9493
-πν 18700
-πνε et2200 flar0385 spir2119 spiran1020
-πνει spirit8900
-πνευ cn0026 flat0021 onm0075 pirit0270 spi0037 spicit0089 spir0124 spirit8464 tacu0025
-πνευμ et8800
-πνευμα pirita0245 piritu1072 pneuma0177 spirit7208
-πνευμο pulm6848
-πνευυ spirit8400
-πνεω spirit9200
-πνιγ aest5201
-πνικτ suffoc6027
-πνο spirit4300
-πο et6000
-πογδαν pogdan8885
-ποδ ped7452
-ποδαγρ podagr9293
-ποθ desid2124 poth0147 und2811 unden0476
-ποθειν deside4006
-ποθησα te8100
-ποθουμ et8300
-ποθουν et6600
-ποι agis0038 effic0321 fac3144 facien0524
-ποιειτ fac2301 facit2735
-ποιησω faci4003
-ποιητ poet1239
-ποιητε et2000 facien2902 quid4600
-ποιητι effici2106 final0035 poetic1053
-ποικιλ uari2616 uariet0829
-ποιμ paemen0242 past5820 pemen0537 poeeme0157 poemen1832
-ποιμαι pasc6429
-ποιμαν pasc3010
-ποιμεν paemen0136 past5735 pemen0125 poemen1242
-ποιμν greg6604 ouil2122
-ποιμνι greg7008 ouil1730
-ποιν poen5907
-ποιο quod2000
-ποιοτ qualit9107
-ποιοτη qualit5532
-ποιουμ et2400 fac2402
-ποιουν fac2605
-ποκ uell5201
-πολ allu0049 carmin0041 ciuit2077 eiuiia0085 oppida0132 orc0033 pol0153 sulima0027 tigran0036 urb4472 urbs0457 urls0085
-πολεμ bell5154 bellig0052 impugn0027 prel0223
-πολεμη et3600
-πολεμι bellat0024 bellic0628 bost0130 host4532 hostil0528
-πολι in3400 ut3000
-πολιορ obsess0941 obsid2938 obside0432 obsidi0191
-πολισ oppid2702
-πολιτ ciu6822
-πολιτε politi0021 rempub0329 republ0232
-πολιτι ciuil5242 politi1067
-πολιχν oppidu2238
-πολλ complu0128 iampri0022 mul0234 mull0074 mult6177 multz0093 permul0052 pler0323 plur0423 pollen0088 willel0032
-πολλακ persae0278 pluri0162 saep2472 saepen0585 sep0431
-πολλαπ et4200 multip4808
-πολλαχ et2200 loc2500 mult2300
-πολυαν et2700 freque2505 populo1645
-πολυαρ princi7800
-πολυβι polyb8585
-πολυβο polybo8686
-πολυγα polyga6482
-πολυδα ac8400
-πολυει et2500 multif2026 multip2304
-πολυελ miseri3901 mult4000
-πολυευ polyeu8774
-πολυθε deor3110 polyth1781
-πολυθρ ac9200
-πολυισ et4800 in4000
-πολυκα polyca9192
-πολυκλ per4000 polycl3947
-πολυκρ polycr8380
-πολυμα eccles2500 ex2100
-πολυμε part8900
-πολυπ polyp8957
-πολυπλ multip4308
-πολυπο in2200 polyp1634
-πολυπρ curios4221
-πολυπτ in8400
-πολυστ polyst7874
-πολυσχ multip9400
-πολυτε et2200 pretio2109 sumptu1654
-πολυτι pretio9808
-πολυτρ et2200 mod2900 uari2002
-πολυυμ dignis2211 laud3400 omn2000
-πολυφε ann7200
-πολυχρ apprec0691 polych1091
-πολυων in7100
-πολυωρ ips8800
-πομ pot9700
-πομπ in2100 pomp5313
-πομπηι pompe7054 pompei1576
-πομπητ pompe8509
-πομπιλ pompil8376
-πον lab5630
-πονηρ mal3714 malign0948 nequis0139 prau1540
-πονηρε malign5407
-πονηρι nequit2123 prauit0828
-πονηρο nequis8110
-πονουν de3800 in2600 qui2100
-ποντ pont6025
-ποντι pont8905
-ποντια pontia7783
-ποντικ pontic8573
-ποντωσ cod8200
-ποοσ ad5000 et3300
-ποπλι publ8512
-πορ et2700
-πορει iter2404
-πορευθ et3700
-πορθ et8800
-πορθμ fret4917
-ποριζ et4900 qui4600
-πορν meretr3963 scort1245
-πορνει fornic7143 scorta0944
-πορνευ fornic6018 sornic0591
-πορνικ fornic8802
-πορνοβ meretr8603
-πορρ a2300 long2205 procul2216
-πορρωθ procul2307
-πορτ port7404
-πορτου portug4600
-πορφυρ porphy2862 purpur2333
-ποσ quant3012 quot1128
-ποσακ quoti9508
-ποσειδ posid1988 poside3553
-ποσοτ non7400
-ποσοτη quanti5511
-ποσουμ in8900
-ποστ diem9000
-ποστου cum3600 et5300
-ποσωσ in8000
-ποτ aliqua1942 nonnun0121 patiar0022 unqu0727 usqueq0138
-ποταμ amn0650 flum2173 flumen0760 fluu2168 fluui0468 tigrim0032
-ποταπ qual7800
-ποτερ an4603 utr3301
-ποτεστ potest8500
-ποτηρι calic4062 calix0746 pocul2246
-ποτιζ et9300
-ποτμ in8000
-που alicub0444 ubi2411 ubin0475
-πουβλι public5800
-πουδ bud8047
-πουλλα 5722300 script2300
-πουλλι coss4200
-πουλχε pulch7745
-πουπλι p3200 publ5143
-πουσ pes6935
-πουτ et7000 eti2200
-πουτεσ est4800 hoc4700
-πρ et3500 fil4000
-πρα et2800 mansue2313 mit2927
-πραγ negol0049 negot0527 negoti0329 res1925
-πραγμα barcel0044 pragma0177 real0353 realit0448
-πραιδ praed6502 praeda2411
-πραιπο et2100 praepo6207
-πραισ coss6701
-πραιτω praet5902
-πρακτ agend4106
-πρακτε agend9400
-πρακτι act2203 actiu0940 practi2465
-πρακτο exact7806
-πραξ act3323 prax0168 praxim0089 sisten0080
-πραοτ mansue8305
-πραοτα ann3900 est4100
-πραοτη mansue6417
-πρασ uendit8320
-πρασι in6100
-πρασιν pras4159 uirid1926
-πρασσ qui3800
-πραττο in8500
-πρεδρ 18000
-πρεπ dec2607
-πρεπον non7200
-πρεσβ legat3318
-πρεσβε legat2821
-πρεσβυ preaby0166 presby5690 seni1240
-πρηστη inflam2200 prest4913
-πρι de7700
-πριαλο prialu8545
-πριαμ graec2500 pri2800 priam3688
-πριβατ ips8400
-πριβιλ priuil8102
-πριγκι princi5601
-πριλαπ oppid2500 prilap7048
-πριμ prim8600
-πριμικ primic8414
-πριμμι primic8544
-πριμοσ primos6981
-πριν antequ1228 priusq1744
-πριον et6600
-πρισ et9300
-πρισκ prisc9515
-πρισκι prisci8786
-προ ant5453 antequ0638 calend0025 preced0025 pridi0034 priusq0324
-προαγ produc2904
-προαγο praedi5101
-προαιρ antepo0085 electi0122 praela0139 uolunt2809
-προαιω aetern2303 ant2300
-προανε et9400
-προαπο ant3100 demons2101
-προαρπ in9000
-προαστ suburb7451
-προαφω insinu6101
-προαχθ ad5500 qui3200
-προβ domet0053 prob6704
-προβαι in2400 proced3102
-προβαλ produc2913
-προβατ ores0260 ouem0570 oues2861 oui1025 ouib0873 ouis0859
-προβεβ et3000 in2100
-προβεν prouin8600
-προβιβ ad5800 promou3909
-προβλε nob3500 prouid6001
-προβλη proble1096
-προβολ produc3807
-προγεν antiqu3802 pri2100
-προγιν praesc4006
-προγν cap6000
-προγνω praesc3921 progno0586
-προγον mai4102 priuig0693
-προδηλ manife3005
-προδια et8200
-προδιδ prod5904 prodit2703
-προδιε qua5800 te2400
-προδοσ prodit8421
-προδοτ prodit8620
-προδρο praecu5354 precur1138 prodro0420
-προεβ et9200
-προεβα et2500 praefe2001
-προεγρ chryso4600 iob4400
-προεδε a8100
-προεδρ proedr0138
-προεθ propos9400
-προει proced3002
-προειδ et3700 praeui5200
-προειλ et9000
-προειπ praedi2502 predix1533
-προεκο et8900
-προεκρ ac9100
-προελα preuen8310
-προελε pomp2306 proces2901
-προελη proces9201
-προενε prof8502
-προεξα et8500
-προεορ in4700 peruig3900
-προερχ ex3200 proced4202
-προεστ et2300
-προετρ fratr2400 ut3900
-προεφη prophe2402
-προεφθ preuen8511
-προεχ et7800
-προεχε ac9200
-προεχω eam2600 tamen3900 urb2500
-προεωρ praeui9214
-προζυμ fermen8301
-προη in8100
-προηγ praece2803
-προηγγ praenu8508
-προηγη et2700 praece4301
-προηγι praesa2451 presan4172
-προηγο et2500
-προηλθ et3200 ex2400
-προηχθ ab5500 et3000
-προθ propos7603
-προθεμ et3600 in5300
-προθεσ propos2806 prothe0549
-προθεω praein5058 preint1436
-προθυμ alacr0541 alacri1653
-προθυρ uestib9518
-προι prodeu0125
-προιδ beat3600 praeui4010
-προικ dot4626
-προικο ali2000 de2500
-προιστ et3800 qui2600
-προισχ et9400
-προκ est6200 in2600
-προκαθ in2300 praesi3604
-προκαλ ad3200 et2300 ut2100
-προκατ antici0228
-προκει propos2912
-προκεκ in5300
-προκεν proces5400
-προκεχ impera2300 qui5400
-προκηρ praedi7000
-προκλ procl5776
-προκλα procla6902
-προκομ et6900
-προκοπ procop1876
-προκου procur8301
-προκοψ ad5300
-προκρι praeiu1135 preiud0893
-προκυ procy8983
-προκυψ impera5000 sol4200
-προλαμ loc8200
-προλεα eos8100
-προλεγ praedi7702
-προλεχ dict2000 praedi2800
-προληψ et2200 praesu2504
-προμ et8600
-προμαχ promac0685 propug5709
-προμετ uel8800
-προμηθ et2300 promet1090 prouid3705
-προμηκ quanti8101
-προμην ips7700
-προμητ parent2901 prim4800
-προμνη ann8300
-προνα uestib8918
-προνο cur3101 prouid3704
-προνοη prouid6904
-προνοι prouid4843 prouis0122
-προνομ priuil4540
-προξεν concil2205 et3000
-προοδ proces3814 progre2305
-προοδο u8400
-προοιμ procem0547 prooem1365
-προορι in3500 praede5423
-προπαρ in8800
-προπατ parent2604 prim3100
-προπεμ et3700 praemi2600
-προπετ tem2503 temeri2422
-προποδ mont4400 ped3900
-προπον propon9349
-προπορ et3000 praece3101
-προρρη praedi2602
-προσ 1250023 abroxp0084 ad7561 adiume0039 aibil0079 alloqu0028 animos0039 apl0077 aquile0085 attrah0022 calcit0092 commig0027 cotani0040 dissua0067 dor0021 emigra0091 hesper0026 kegen0020 lamm0026 propen0021 raptim0022 raul0028 requ0037 respec0038 stomac0026 suborn0033 sulima0030 sym0032 syrg0035 tris0069 tuend0033 uerg0023 uisend0036 utimur0031
-προσαγ offere0324 offert0423
-προσακ prosac7539
-προσαξ et8600
-προσαρ est2100 et7100
-προσβλ in8700
-προσγε et2700 terr2300 uicini1039
-προσγι ex9500
-προσγρ descri2501 ill2600 rescri2603
-προσδε admill0230
-προσδι predef1090 predes0786
-προσδο exspec5222
-προσδρ ad8000
-προσεγ approp4008 et4800
-προσεδ et2900
-προσεθ addid2921 adiec2733 apposu1239
-προσεκ adorau1946
-προσελ ad2700
-προσεμ cum3400 in4000
-προσεξ attend2903 nunc2300
-προσεπ et2700
-προσερ acced2809 ad4100
-προσεσ et2600
-προσευ orab0230 orand0347 orant0425 orar0635 orat4719 precat0723
-προσεφ ad2900 et2400
-προσεχ attend1541 cauet0141
-προση et7800
-προσηγ appell2004
-προσηλ access3008 ad3000 prosel0872
-προσην et3000
-προσηυ orab3016 orau3417
-προσθε add2404 addend0825
-προσθη addit1122 addita1082 append0220
-προσθι anteri3500 uentri3409
-προσι ad2200
-προσιε ill4300 quid2700 se2100
-προσισ ad2000
-προσιτ ad4900 ade2600
-προσκ adiect2310 quod3100
-προσκα aduoc0429 apprae0185 tempor1638
-προσκε et2800
-προσκλ defl1243 defle0650 deflen1438
-προσκο et2800 offend2112
-προσκρ in2300 ips2200 offend3304
-προσκυ addic0134 ador2867 adorab0280 adoran0761 adorar0160 adorat1562
-προσλα et3500
-προσλη assump4808
-προσμα cum5800 ex3600
-προσμε ad2800 et2600 in3500
-προσμο mansio4945
-προσνε reg8800
-προσοδ redit4816
-προσοι ac5100 et3200
-προσομ cum3600 et2700
-προσορ in2700 nau2600
-προσου ad8600
-προσοχ attent3218 et3000 prosoc0484
-προσπα affect3502
-προσπε ad3100
-προσπι ac4800 et2400
-προσπλ et7100
-προσπο et2100 se2700
-προσρα u8300
-προσρη et6900 non2100
-προσρυ ad9600
-προσσχ cum2300 et2900 in2100
-προστ ad8200
-προστε et2400
-προστη in9400
-προστι adiic1030
-προστρ ad4600 ut2000
-προστυ et9200
-προσφα recent4506
-προσφε off1722 offere0624 offerr1327 offers0186 offert0722
-προσφθ et7100
-προσφο oblat5519
-προσφυ ad2900 confug2607 et2600
-προσφω ad2400 et2500 orat2600
-προσχ attend2706 intend3105
-προσχη et9300
-προσωκ ad6000 omn2400
-προσωμ ac5900 in2100
-προσων et9000
-προσωπ faci2828 pers3937 person0236
-προσωρ ad6500 in2400
-προσωτ cum9100
-προτ propos8502
-προτασ ambab0222 propos6408 protas0257
-προτεθ propos3603
-προτει et2500
-προτερ ante0830 anteha0029 pri4347 prist0325
-προτετ ali6200 uel2000
-προτιθ et2800
-προτιμ et2000 praela0548
-προτρε ad3000
-προτρι in8900
-προτρο et2100
-προτρυ uindem7815
-προτυπ qua5100
-προυβα ali2300 et4700 ex2100
-προυκα ut8300
-προυκε et9000
-προυπα ant2300 praeex1755 preexs0042
-προυπο et9100
-προυπτ ess9400
-προυσ prus6352
-προυτε et9000
-προυτι et5900 me2900
-προυτρ et8100
-προυχ qui2100
-προφ prophe5608
-προφαι et2400
-προφαν manife2303
-προφασ pretex0843
-προφερ profer5810
-προφητ proph0762 prophe7284 uat0530 uatic0225
-προφθα et3300 preuen2700
-προφοι et8800
-προφορ prolat3911 uerb4000
-προχ effund3304 proflu2000
-προχε spirit4400
-προχωρ ad6500 qui2000
-προωρι iam2100 praede5448
-πρυμν a2600 pupp4442
-πρυμνη class4901
-πρυταν et2700 prytan1784
-πρω man2402
-πρωι man4400
-πρωιν matut8203
-πρωρ pror9283
-πρωτ prim7965 prote0086
-πρωτασ a2800 secr3200
-πρωτει atqu4100 et4700
-πρωτεκ defens3904 prim4300
-πρωτεξ consob6809 fratr2400
-πρωτευ prim3200 primat4136
-πρωτισ in3100 prim5400
-πρωτοβ protou5763
-πρωτογ in2100 primig3231 protog2463
-πρωτοκ prim5500 protoc2154
-πρωτομ protom9584
-πρωτον proton6756
-πρωτοπ prim3300 protop3767
-πρωτοσ protos7056
-πρωτοτ primog5469 protol0183 protot0777
-πρωτοψ protop8608
-πρωτωσ prim5302
-πται in3600 non3700
-πτερ alam0334 penn1261
-πτερν calcan9589
-πτερνι suppla9343
-πτερυγ ala1631 alam0027 alar1546 alas3142
-πτερωσ uel8200
-πτερωτ alat5881
-πτην uolucr3414
-πτησ uel8600
-πτολεμ piolem1449 ptol0282 ptolem2968
-πτυ uentil8528
-πτυσ in4400
-πτω cas2208 ruin1827
-πτωσ cas4502 ruin3407
-πτωχ inops0235 mendic0940 paup6029
-πτωχει pauper6323
-πτωχευ paup3300 qui3900
-πυανεψ ann2000 ment2100 pyanep5272
-πυθαγο pythag9287
-πυθι pyth7346
-πυθμεν fund3000 in3200 ips2700
-πυθοιτ ut8500
-πυθων pyth6449 python2570
-πυκν dent3707 et2300
-πυκνοτ densit3762 et3300
-πυκνωσ conden2509 est3300 uel2400
-πυκτικ pugila8357
-πυλ port6034 pyl0091
-πυλαδ pylad6885
-πυλω port8900
-πυλων ost2308 port3601
-πυνθαν et3300 interr4002
-πυξι in8400
-πυρ exarde0091 ign7566 iqn0088 pisan0022 pyr0060
-πυραμι grad2700 pyrami4265
-πυραμο pyrami8324
-πυργ turr4759 turrim1251
-πυργοπ in8800
-πυργω et7700
-πυρετ febr9660
-πυριμο o4800
-πυριν igne6732
-πυρκαι ill6600
-πυρπολ et3100 in5700
-πυρρ pyrrh5979
-πυρρων pyrrh7405
-πυρσ et2300 ign3100
-πυρωδ igne5011
-πυρωσ eius3600 et2800
-πυστ ad8300
-πω ess2700 et4900
-πωγων barb6305
-πωγωνα pogona6365
-πωλ pull3630 uend2818
-πωλησ hab2000 uend6807
-πωλουν uend3003 uenden4629
-πων et4500
-πωποτ unqu4308
-πωρ et3200 ign6300
-πωσ pact0520 quodam0223 quomod5073
-πϛʹ et8900
-ρhʹ occis6000
-ρʹ cent4403
-ρα in3500 quid2200
-ρααβ raab5850 rhaab3585
-ραββ rabb7673
-ραβδ bacul1327 fust0052 parhel0036 uirg7110
-ραβσακ rabsac8551
-ραγδαι in8200
-ραδι facil6406
-ραδιου fraud9000
-ραδιωσ facil6912
-ραζαστ ac4000 razast5086
-ραθυμ ac2400 est2500 ut2400
-ραθυμι ignau2216 indole0321 pigrit0524 socord2344
-ραθυμο eos2800 segni6090
-ραθυμω et4800 socord4107
-ραικτο rect8500
-ραικτω rect7701
-ραιμου raimun9352
-ραινερ rhain7888
-ρακ nac0384 rhac6654
-ραμν rhamn9373
-ρανιδ loc7600
-ραον facil5500 quam2000
-ραουλ raul9449
-ραπισ et8700
-ρασ ad2600 et6100
-ρασιλ et8500
-ρασοφο ras9013
-ραστ facil2702 facill3464
-ραστων ad3000 et2300
-ρατ ment6500
-ραφ scrib9100
-ραφιδ acus3332 forame3115 quam2900
-ραχηλ rachel7973
-ραχι dors6904
-ραψακ rhapsa8372
-ρβʹ centes8500
-ρεβεκκ rebecc8072
-ρεγ reg7900
-ρεδ rhed5600
-ρεζ in8100
-ρει et5300 non3400
-ρειθρ fluent2315
-ρεμβ cogita7500
-ρεμβασ aut7900
-ρεναλδ renald5991
-ρεοντ et7200
-ρεου et8400
-ρεπ et6500
-ρευ et3300
-ρευσ aqu2100 de6700
-ρευστ flux6609
-ρηʹ 1089292
-ρηγ reg5502 soldan0028
-ρηγατ regn6100
-ρηγι rheg8956
-ρηθ dict3303 suprad0224
-ρηθει a2600 cum2300 in2900
-ρηθεισ dict4500
-ρηθησ a2400 de3800
-ρημ uerb7305
-ρηματ uerb8509
-ρην rhen9465
-ρηξ rex5703
-ρησ dict2100
-ρητ dict2805
-ρητε dicend6304
-ρητορ orat5600 rhet3549
-ρητορε rhetor7309
-ρητορι rhetor4672
-ρητωρ rhet7322
-ρητωσ expres3113 uerb2000
-ρι et7600
-ριʹ 1109341
-ριγʹ in8100
-ριζ radic5257 radix2061
-ρικταρ coniic2200 iacul2802 rhicta2269
-ριν et2100 nar6532
-ρινοκο nar5603
-ρινοτμ rhinot6783
-ριπ in8200
-ριπτ et3300 in2800 proiic2415
-ριτζαρ richar7792
-ριφ ill9100
-ριψ et2700 proiic2500
-ριψιμι ripsim8572
-ρκʹ ann9100
-ρκγʹ 1235039
-ρκηʹ et8500
-ρκθʹ et7400
-ρλʹ ann5000
-ρμδʹ cent3901 quadra2500 quatu2800
-ρνʹ cent4100 quinqu4001
-ροα mal6800
-ροασ gen4100
-ροβοαμ robo4400 roboam3670
-ρογ bai0021 rog2701 stipen2707
-ρογερ rog8601
-ρογερι c2200 rog7302
-ροδ rhod4257 ros2616
-ροδαν rhodan8962
-ροδι rhod5513 rhodi3993
-ροδοπ rhodop8185
-ροθι fluct9202
-ροι et9000
-ροιζου et8200
-ρομοφο ad5400
-ρομπερ robert4243
-ρομφαι frame0577 glad6316 rhomph0690
-ρον et9500
-ροντζε rog8601
-ροοικε 08500
-ροπ moment2313
-ροπαλ clau9204
-ροσ 19100
-ρουβ rub8603
-ρουβει ruben9031
-ρουβιμ ruben8438
-ρουθ ruth5361
-ρουσελ rusel8158
-ρουφ ruf7220
-ρουφιν ruf5325 rus1721
-ρπʹ 1807656
-ρυακ riu9218
-ρυγχ qua3900 rostr4725
-ρυετ est2900 qui5900
-ρυθμ in3600 rhythm3965
-ρυθμιζ et9200
-ρυθμικ rhythm8324
-ρυκ non8600
-ρυμ in2900 sed2300
-ρυνδακ rhynda8888
-ρυομεν ab3000 lib3100 qui2500
-ρυπ sord5332
-ρυπαρ sordid6438
-ρυπασ inquin8304
-ρυσ eripi0448 lib3502
-ρυσαμε libera3701 qui4700
-ρυσθ a2400 ut2100
-ρυστ libera6501 meus2600
-ρυτηρ in9400
-ρω et8800
-ρωγ rhog8837
-ρωμ damas0021 rom4960 roman2306
-ρωμαι roma0074 romae0072 roman7263 rome0165 romz0079
-ρωμαιδ imp2200 roman3901
-ρωμαικ roman5910
-ρωμαλε fort2300 robust3107
-ρωμαν roman6906
-ρωμανι dit2301 roman6700
-ρωμυλ romul5355
-ρων et8800
-ρωννυ 18200
-ρωσ ross2859 russ2120
-ρωσι russ0020 uind0026
-σ et2300
-σt uers6001
-σxολi schol8902
-σʹ 62901 ui2600
-σα et2100 tua3703
-σαβ sab7733
-σαβατι sabat8383
-σαβαωθ sabaot7880
-σαββ sabb8446
-σαββακ 27500
-σαββατ sabb0427 sabbat7181
-σαβε sabe8058
-σαβελλ sabell8066
-σαβιν sab8535
-σαβινι sabini8580
-σαγγαρ impera2100 sangar3792
-σαγγελ sangel9375
-σαγην sagen9569
-σαγηνε sagen6413
-σαγιττ iact2200 sagitt5907
-σαγμαρ est2600 id4100
-σαδδου sadduc7958
-σαδωκ sadoc7188
-σαι est2700 et5200 sai0883
-σαιν sain8080
-σαισ saisan1741 tuis4503
-σακελλ sacell7656
-σακκ sacc7391
-σακρ sacr5400 stipul0023
-σαλ sal4900
-σαλαθι salath8490
-σαλαμι salam7470
-σαλδαν soldan8916
-σαλευ agit2201
-σαλευθ commou5417
-σαλημ sal5501
-σαλμ salm8635
-σαλμαν salman8596
-σαλομ salom7908
-σαλομω salom9403
-σαλουτ in8700
-σαλοφα saloph8383
-σαλπιγ tub7456
-σαλπιζ canitu0084 tub8904
-σαλπισ tub9307
-σαλωμ salom5807 salome1991
-σαμαρ samari9120
-σαμαρε samar4380 samari3971
-σαμαρι samar3902 samari5003
-σαμαχι samach6685
-σαμι sam6303
-σαμνιτ roman2400 samnit5962
-σαμοθρ samoth9393
-σαμοσα samos0786 samosa7981
-σαμουη samuel6665
-σαμψ samps2366 sams4976
-σαμων sam6536 samonz1088
-σαν et6400
-σανδαβ sandab5649 santab3217
-σανδαλ sandal8561
-σανιδ ass9101
-σανταβ santab7850
-σαουλ saul6361
-σαπρ mal3500 putr2024
-σαπρικ sapric8851
-σαπφει sapphi6895
-σαπωρ sap8008
-σαρ polyhi0229
-σαρακη sarace7249 sarrac0944
-σαραπι serapi4448
-σαραφθ in4500
-σαρβαρ heracl2500 sarb1986 sarbar3962
-σαρδ sard5145 sarde0683 sarden1024
-σαρδαν sardan9475
-σαρδι sard8709
-σαρδικ sardic8755
-σαρδον sard7110
-σαρκ carn8273
-σαρκικ carnal7566
-σαρκιν carn5200 carne3256
-σαρκοφ carn9000
-σαρκω incarn8305
-σαρκωθ incarn5816
-σαρκωσ incarn7009
-σαρματ sarmat8658
-σαρξ car6731
-σαρρ sar4928 sarr3477 sarrh0686
-σαρρακ sarace7320
-σαρχαν sarcha9470
-σαρωνι saroni8345
-σασ et4600 ut2500
-σασιμ sasim7475
-σατ satan9109
-σαταν satan9164 satanz0357
-σατανι satani6079
-σατορν saturn6918
-σατραπ satrap8271
-σατυρ satyr7572
-σαυλ saul7905
-σαυρομ saurom8357
-σαυτ te2702
-σαφ et2300
-σαφηνε addita8204
-σαφηνι declar4203
-σβεννυ exstin6410
-σβεσ exstin8205
-σβεσθη et7900
-σε le0328 tc0088 te6852 tequ0047
-σεαυτ te3302 teips1653
-σεβ col2105
-σεβασμ uenera7010
-σεβαστ sebasl0291 sebast4466
-σεβηρ seu7404
-σεβηρι seueri6010
-σεδεκι sedec4880 sedech1991 sedeci2424
-σει et4500 qui2000
-σειρ plect3532
-σειρην siren7179
-σεισθη et8400
-σεισμ mot3810 terr3901 terrae0596 terrem0474
-σεκουν secund7000
-σεκρετ secret5014
-σελ et8000
-σελευκ seleuc8178
-σελην decres0186 lun7455 lunar0434 lung0250
-σεληνι lun2101 lunar4020 lunati1993
-σελιδ uers8300
-σελιδι uers8500
-σελλ sell9116
-σεμαρχ semarc7678
-σεμιδα et9000
-σεμιρα semira4778
-σεμν et2300 uenera2106
-σεμνει in8400
-σεμνογ coniug3700 honora3701
-σεμνοτ et6100
-σεμνυν et2800 glori2610
-σεμνω et8100
-σενατ senat7801
-σεναχη senach5385 sennac4358
-σενναχ sennac8514
-σεξτ sext6004
-σεξτιλ sextil8688
-σεπτ uenera6110
-σεπτεβ septem4203
-σεπτεμ septem6752
-σεραπι serap8282
-σεραφε seraph9310
-σεραφι seraph8470
-σερβ serb1247 seru3500 serui3807
-σερβι serb0538 seru3601 serui2809 seruiz0853
-σεργι serg9286
-σερουι 54700
-σερουχ seruch9137
-σερρ serr7134 serrh1768
-σεσαρκ incarn6909
-σεσημα est7200
-σεσωκ tua7000
-σεσωμα corpor8801
-σεσωστ sesost8986
-σευηρ seu7805
-σευηρι seueri8519
-σεωσ a2500 est3500
-ση tua4306
-σηειρ seir5944
-σηθ seth6565
-σηκ in7200
-σηκρητ secret8905
-σηλυβρ selybr5737
-σηλυμβ impera2400 selybr3009 selymb3868
-σηλωμ selom4088 sil5203
-σημ sem3903
-σημαι sign3301
-σημαιν signif4821
-σημαν et8900
-σημαντ signif3601
-σημασι signif6402
-σημει punct0640 sign6244 signt0089 sigu0257
-σημειω adnota0227 not3905 notand0537
-σημερ hodi5359 hodier0943
-σην tuam3210
-σηρ ser8300
-σηρικ rubric0929 seric4964
-σησ tine0144 tua3107
-σηων 12100 i2200 n3000
-σθα et2900 in2800 qui2900
-σθεν uir2700
-σθλαβι slau9367
-σθτ nequ8300
-σι et5200
-σια et8800
-σιαγον gen2700 mandib0058 maxill5646
-σιβυλλ sibyll9393
-σιγ sigm0659 silend0345 silent3719
-σιγησ ind8100
-σιγιλλ sigill8301
-σιγισμ sigism7889
-σιγν sign8100
-σιδ sid9203
-σιδηρ ferr4816 ferre2750
-σιδηρο ferre4707 in2100
-σιδονι sidoni6829
-σιδων sid9307
-σιδωνι sidoni6946
-σικαρι sicari7873
-σικελ sicul6416
-σικελι sicil5359
-σικερ sic8500
-σικεωτ null7200
-σικι sicim8247
-σικλ sicl5746
-σικυων sicy1068 sicyon1734
-σιλ sil6912
-σιλαν coss3000 et2400 silan3758
-σιλβαν syluan9292
-σιλβεσ silues6239 sylues2258
-σιλεντ silent9201
-σιλουα abbat2100 siluan7358
-σιλωαμ silo7295
-σιλωνι siloni8372
-σιμ sim8813
-σιμικι sudar4909
-σιμπλι simpli8500
-σιμων sim8115 simoni0334
-σιμωνι simoni8250
-σιν sin2801 sina0645
-σιναι mont4300 sina3117
-σιναιτ sinait9235
-σιναπ gran2000 sinap7381
-σινδον sind9680
-σινι cribr8145
-σινιαζ cribr7845
-σινωπ sinop7290 sinope1880
-σιον a2900 u6000
-σιρ sir8623
-σιραχ sirach8191
-σιρμι sirm8876
-σισαρ sisar7571
-σισινι sis7304 sisinn2227
-σισινν sisinn8968
-σισμαν sisman8353
-σισο siso8086
-σιτ frumen4658 tritic1973
-σιτευτ sagina7071
-σιτηρε et9400
-σιτησ et8600
-σιτι in9500
-σιτιστ et8500
-σιτιφε et3300 sitife5229
-σιτομε mensur5200 tritic3904
-σιφων siph7265
-σιων sion8371
-σιωπ silent4731 tac1123
-σιωπηρ tacit8905
-σιωπησ pulchr8300
-σιωπων cum8800
-σκαι gen8300
-σκαιωρ me5600
-σκαλ consce2200 scal5704
-σκαλι grad8601
-σκαμαν scaman9089
-σκανδα offend2021 scanda4588
-σκαπαν lig7511
-σκαραν scaran7153
-σκαφ alue0420 nau2402 scaph2982
-σκεδασ ali3900 et4700
-σκελ crur7443
-σκεμ et4400 in2300
-σκενδε scend9439
-σκεπ et3000 protec2426 proteg1020 tegume0953
-σκεπασ protec2105 proteg4922
-σκεπτ consul4301 et4300
-σκευ supell0524 uas6443
-σκευοφ sceuop2388 uas3000
-σκεψ in2100 ips2500
-σκεψαμ et5600
-σκην scen0348 tabern4956
-σκηνικ scenic7042
-σκηνοπ scenop4959 tabern3900
-σκηνω tabern6716
-σκηνωσ habita3701 in4000
-σκηπτο sceptr8303
-σκηπτρ imp2100 sceptr3957
-σκητ scet5355 scete1059 scetim2266
-σκητιω scetio8380
-σκηψ et8900
-σκι umbr8465
-σκιαγρ adumbr8217
-σκιαδι pile5638
-σκιαζ ill2800 umbr2900 ut2400
-σκιασ umbr7903
-σκιμπο in5400 lectul4014
-σκιπι scip8231
-σκιπιω scip9731
-σκιροφ scirop9584
-σκιρτ scirt2468
-σκιρτη et9200
-σκιωδ et9500
-σκληρ dur6328 scl1053
-σκληρο duriti2243
-σκληρυ indur4593
-σκνιπ serpen5401
-σκοm habent9000
-σκολι et5200
-σκοπ scop1462
-σκοπευ et7900
-σκοπι scopi3578 specul4403
-σκοπου cod8500
-σκοπωμ consid8501
-σκορπι scorp7394 scorpi0893
-σκοτ tenebr7161
-σκοτασ tenebr6500
-σκοτει obscur2103 tenebr5007
-σκοτι tenebr7605
-σκοτιζ obtene9400
-σκοτισ obscur3300 obtene2621
-σκουλκ excubi4005 specul3701
-σκουτα scut5324
-σκουτε scut8800 xyle0052
-σκυθ scyth4862 scythi0222 seyth0661 seythi0141
-σκυθι scyth8202
-σκυθικ scyth3908 scythi3160
-σκυθοπ scytho8378
-σκυθρω trist3213
-σκυλ spol5235 spoli2709
-σκυλευ et3000 spol3015 spolia3307
-σκυλλ scyll4980 uex4304
-σκυμν catul6064 leon2800
-σκυτ et9100
-σκυτευ music3102
-σκωληκ uerm9847
-σκωληξ et2900 non3800
-σκωμ scomma8558
-σμαραγ smarag8289
-σμγʹ 2433823
-σμεδρο smedro8585
-σμερδ smerd2276 smerdi2587
-σμικρ et3600 non3300
-σμικρο et6000
-σμυρν myrrh4274 smyrn3768 smyrne0453
-σμυρνα smyrna2284 smyrne1621 smyrnz2887
-σο et3600 tu3001
-σοβαρ in8700
-σοδο sodom9626
-σοδομ sodom8042 sodomi1021
-σοδομι sodom2609 sodomi6774
-σοι precab0057 tib4968
-σοισ et6800 omn2500
-σολ sol7600 solent1689
-σολδαν soldan9327
-σολοικ de3200 soloee2262
-σολομ salom6223 solom3032
-σολομω salom5932 solom2439
-σολυ solym5963
-σολων sol9400
-σομν somn8601
-σομορ som6853
-σον tuum2908
-σορ locul1848
-σοσ tuus6311
-σοσσι soss7622
-σου ceasan0083 kioui0023 luas0054 luis0040 luz0026 monil0021 precam0083 samili0029 tec0130 tlu0094 tnam0088 tne0095 tua1852 tuam0950 tuar0049 tuas0246 tuc0043 tug0086 tui0860 tuis0437 tunm0095 tunt0062 tuo0752 tuor0257 tuos0247 tuum1263 tuus0351 tux0078 tuz0093 twa0091 twam0093 twi0083 twum0046
-σουδαρ sudar5857
-σουκεν ad4100 succes5100
-σουλαι sulaim8689
-σουλαμ reuert8500
-σουλιμ ad8900
-σουλπι cum8800
-σουλτ sultan6127
-σουλτα sultan5224
-σουναμ sunami8953
-σουρσο sursub8686
-σουσ et2100
-σοφ apient0525 sapien5625
-σοφι apient0544 pient0069 sapien6549 soph0560 sophi0093 sophia0056
-σοφιαν sophia7735
-σοφιζ et9300
-σοφισ sophis8723
-σοφισμ ex4100 sophis5003
-σοφιστ sophis6750
-σοφοκλ sophoc9393
-σοφονι sophon5841
-σοφοπο et8200
-σοφων soph7203
-σοφωνι sophon6441
-σοφωσ sapien7202
-σοφωτα sapien5704
-σοφωτε sapien7002
-σπαδ spad2812 sunt2900
-σπαθ ent4002 spath1039
-σπαθαρ spatha9383
-σπαθι gladi2000 secur3000 spath2340
-σπαν inop9504
-σπανι rar9709
-σπανιω rar8107
-σπαρ qui6600
-σπαραγ et8400
-σπαργα fasci4259 inuolu2201
-σπαρτ spart8091
-σπαρτη sparte7558
-σπαρτι funicu3211 sparta3270
-σπασαμ in9400
-σπαταλ delici4304 est2700
-σπειρ sem4010 semina1629
-σπεισ pac6801
-σπενδ cum4800 et2100
-σπερ sem4229 semen3758
-σπερμα a4900
-σπερμο spermo6443
-σπευδ ad2000
-σπευσ ad8600
-σπηλαι spec0545 spelun6961
-σπιθαμ dodran2957 spitha2791
-σπιλ macul9615
-σπιλαδ petr3300
-σπλαγχ uisc6358
-σπογγ spong6787 spongi2472
-σποδ cin7326 et2100
-σπονδ foed2018 sced0422
-σπονδυ spondy8642
-σπορ sem2305 semen3216 sement0840
-σποραδ exerci2100 sparsi6180
-σπορτο sportu5928
-σπουδ festin0323 stud2920
-σπυριδ sport5178 sportu1336 spyrid2994
-στ uers9200
-στα et2100 stat2003
-σταβλ stabul9024
-σταγ cui5700
-σταγον et4100 in4100 still0035
-σταδι stad4158 stadi2166
-σταθ non3000 stant6202
-σταθερ ac4500 et3100
-σταθηρ in9100
-σταθμ pond3109
-σταθμι pond9304
-στακτ stact7280
-σταλ miss4302
-σταμν et2100 urn7215
-σταντ stant9302
-σταξ commen4300 phil4600
-στασ sedit2829
-στασια sedit3313 sediti2243
-στασιμ stagna0083
-στατηρ aure2100 stat7401
-σταυρ cruc7258 crux1063
-σταυρα staura9491
-σταυρι cruc9802
-σταυρο cruc4903 stauro0590
-σταυρω crucif4737 crucis0473
-σταφυλ uuam3068
-σταχ spic8528 stachy1285
-σταχυ spic9424
-στεαρ adip9439
-στεατ adip6025 quas3200
-στεγ et2700 in2000 tect3112
-στεγαν ips9100
-στειρ steril7820
-στειρε steril9000
-στειρω qua2100 steril7008
-στελεχ et9200
-στελιχ stilic8884
-στελλ mitt3104
-στεμ cor5800 stemm2554
-στεν angust4826 sten0363
-στεναγ gemit5647 suspir1326
-στεναξ et2100 ingemi4732
-στενιμ stenim8372
-στενοχ angust5413 in3000
-στεντο stent6983
-στενωπ et8800
-στενωσ angust9000
-στερ et2500 priuat2105
-στερε solid3613
-στερεω firmam4959
-στερηθ et6900 priuab2031
-στερησ priuat6005
-στερητ priuat7001
-στερν erat4300 et4400
-στερου priu4400
-στερρ et3400 firm3003
-στερρο ac5800 et3100
-στερρω et9200
-στεφ cor4202 stemma0336
-στεφαν cor4616 stepha3574
-στεφηφ reg2300
-στεφθ a3400 et2700 impera2900
-στηθ pect7824
-στηλ statu2309
-στηλιτ et3400 in5100
-στηλογ inscri4000 titul4302
-στην et3100 ut6300
-στηριγ fulcim6749
-στηριζ et9600
-στηριξ confir7603
-στηριχ ut7400
-στησ et2200
-στητ et9000
-στι in3700 quod5500
-στιγ stigma8190
-στιλβ le4200
-στιλβο tib8100
-στιλπν la8200
-στιξ est8400
-στιχ uers3503 uersic1225
-στιχαρ sticha2190 tunic4103
-στο 0s0346 ora0525 ore2856 oris0751 os2145 portic0335
-στοιχ sequ2201
-στοιχε elemen3862 esn0087 liters0137 litter0128 liuers0137 liuerz0090
-στολ class2735 pisan0021 stol1053
-στομαχ stomac9347
-στομι ost4105
-στοργ amor6603 et2200
-στουδι monast4100 stud5402
-στοχαζ in9300
-στοχασ in8800
-στρ et3800 in3600
-στραβ strab7517
-στραβο strabo9292
-στραγγ strang8988
-στρατ exerci4319
-στρατα in9200
-στρατε exerci2617 militi0092
-στρατη duc2214 strata0048 strate0272
-στρατι mil0536 milit3539 strata0025 strati0049
-στρατο castr3123 strato0267
-στρατω milit2700 strat4115
-στραφ conuer8002
-στρεβλ peruer9404
-στρεφ conuer2202 et2400
-στρεψ ips8000
-στροβη strobe8572
-στρογγ rotund9428
-στρουθ pass5201
-στρυμο strym8674
-στρωμα contex3605 libr3700 stroma2169
-στρωμν in9300
-στρωνν stern5518
-στυγν uel8700
-στυλ column8519
-στυλια eid2900 idem2500 stylia3548
-στυλιτ stylit8583
-στυππε styppi8881
-στυπτη alum4200 alumen4900
-στυφ et5200
-στωικ stoic8448
-στωμ stem9250
-συ creast0081 es2004 gh0029 tn0028 tu5965
-συγγαμ congen8510
-συγγεγ a8800
-συγγεν cogn0728 cognat4064 consan0323
-συγγιν ignosc3615 uen2000
-συγγνω ignosc0732 mereb0085 uen5406
-συγγον frat2100 fratr7201
-συγγρα script2105
-συγκ ex7600
-συγκαθ cum5600 et2100
-συγκακ cum6600
-συγκαλ conuoc4318 et2400
-συγκατ condes0795
-συγκει et2300
-συγκεκ cum2900 et3700 quam2600
-συγκελ syncel8251
-συγκεφ et8400
-συγκεχ et3200
-συγκιν ill5400 mou4001
-συγκλε conclu5506
-συγκλη cohaer0336 enat0224 senat3831
-συγκοι commun5401
-συγκρι compar3808
-συγκρο et4300
-συγκρυ non8100
-συγκυκ omn6500
-συγκυπ inclin6700
-συγχ et7900
-συγχαι et5600 quod2000
-συγχε et9400
-συγχεω atqu9000
-συγχυ confus8310
-συγχυσ confus6613
-συγχωρ ignosc0431
-συζευχ coniun8402
-συζητη ubi8800
-συζητο et4300 qui4800
-συζυγ coniug2105 uxor2202
-συζυγι combin0661 coniug4107
-συζωσ cum9000
-συκ capris0270 fic6165 gross0582 syc0285
-συκαμι sycam8575
-συκομο sycom6558
-συκοφ sycoph9418
-συκοφα calumn5727 sycoph1458
-συλ et8400
-συλβεσ et8800
-συλλ syll9288
-συλλαβ compre2305 syllab0982
-συλλαμ ad3200 et3300 in2200
-συλλεγ collig4605
-συλλει commin3212 consac0759
-συλλεξ in3600
-συλληβ et7700
-συλληπ compre2000 et5200
-συλληφ capt2401 et2300
-συλληψ concep6614
-συλλογ syllog2674
-συλλου cum4800 lau4705
-συμ sime3476 syme5657
-συμβασ cum3200
-συμβατ symbat8562
-συμβεβ accide4158
-συμβησ qua5500
-συμβιβ ac6400
-συμβιω matrim8901
-συμβολ symbol4475
-συμβου consil4511
-συμεων sime3009 syme6610
-συμμαθ et7900
-συμμαρ test2501 testim3100
-συμμαχ auxili0724 symmac0959
-συμμει in7600
-συμμιγ et9200
-συμμικ commis3900 permis2200
-συμμιξ cum4500
-συμμορ confor5614
-συμμυσ symmys8089
-συμπ omn3700 uniuer2202
-συμπαθ compas0973 compat0645
-συμπαρ cum2400
-συμπασ uniuer3401
-συμπεν uel8200
-συμπεπ in2300 sunt2900
-συμπερ conclu4126
-συμπεσ a2400 cum3500
-συμπεφ a2400 ac4000
-συμπιπ in6200 non2000
-συμπλα cum2200
-συμπλε cum3600
-συμπλη comple4005
-συμπλο et3100
-συμπνι suffoc7819
-συμποσ conuiu8215 sympos0879
-συμπρο ador4000 simul4100
-συμπτω cas6403 in2300
-συμφθα cum5000 ea2300
-συμφθε cum9500
-συμφορ calami4631
-συμφρο consen7301 sunt2000
-συμφυ natur2700
-συμφυλ contri9202
-συμφων cons0620 consen2113 conson0356 symph0084
-συμψευ simul8100
-συμψηφ et2400 qui2900 suffra3400
-συν beg0068 cum4713 raptim0023
-συνα cum3500 una2402
-συναγ collig2821
-συναγα congre2303 et3500
-συναγε et2400 in4500
-συναγη et8800
-συναγω synaga0188 synago4768
-συναδ cum3200 synad0631
-συναδε confra9115
-συναδη synade7953
-συναθρ congre2904
-συναιδ coaete3747 et5000
-συναιμ frat6600
-συναιν consen6107
-συναιρ cum2000
-συναισ ad3000 et2200 uers3400
-συναιτ caus4100 concau3334
-συνακο conseq6701
-συνακτ conuen6100 de2800
-συναλη simul3000 uer4500
-συναλι congre5800 exerci3600
-συναλλ contra5303
-συναλο pers5300
-συναμφ utr6300
-συνανα coort0228 cum3400
-συνανε conuer2400 cum2600 est2300
-συναντ in2500 occurr2104
-συναξ congre2403 synax0593 synaxi0391
-συναξα synaxa9034
-συναπα ess8900
-συναπη pauime8000
-συναπο coapos0790 cum4400 et4200
-συναπτ coniun4110 connec0427 copul0723
-συναρ cum9300
-συναρι annum1339 connum3140
-συναρμ ac5400 coniun3701
-συναρχ colleg7106
-συνασπ a8900
-συναυξ et8700
-συναφ coniun8901
-συναφε coniun5305
-συναφθ coniun3303
-συναχθ congre4404
-συναψ et5800 ut3400
-συνδε et7600
-συνδεσ coniun2502 et2100 uincul2204
-συνδια cum3700 et2100
-συνδικ iudic7900
-συνδοκ et8900
-συνδοξ conglo2739 cum2800 glorif2202
-συνδου conser7104
-συνδρα ad2200 concur4008 et2500
-συνδρο concur5112 et2000
-συνδυ bin7703
-συνεβ accid2105 contig2008
-συνεβο ut2200
-συνεγγ qua4900 sunt4300
-συνεγν consc4303 p3100
-συνεγρ conscr5011
-συνεδρ concil2908 synedr0289
-συνεζε fil8600
-συνεζη est8900
-συνεζυ uxor8900
-συνεθη compos9301
-συνειδ consc1226 consci5660
-συνειλ et2800 in3800
-συνειν cum4000
-συνειπ in8900
-συνεισ et2200
-συνειχ uer9100
-συνεκα et5600 in3200
-συνεκδ synecd8585
-συνεκλ conclu9403
-συνεκρ et7400
-συνεκτ conser3101 et5200
-συνελ in3000 pauc3400
-συνελα concep3105 in2700
-συνελε conuen3302
-συνελη concep9602
-συνελθ conuen3606
-συνελκ et8400
-συνενε et9200
-συνεξα est4500 uerb4200
-συνεορ celebr2200 cum3300 fest3502
-συνεπ et4200 in4500
-συνεπα et6300 ut3100
-συνεπε et3300 in3100 quid2300
-συνεπι coepis1964 et3800
-συνεπλ a3200 et5800
-συνεργ coop0646 cooper1847 et3000
-συνερρ et3600
-συνερχ conuen6202
-συνεσ intell2602 pruden3009
-συνεσθ cum7000
-συνεσι synes8481
-συνεσκ et7200 non2100
-συνεστ et2600
-συνετ pruden3505
-συνετα compos2502 et2500
-συνετε cum2700 quib2200
-συνετη et7700
-συνετι intell4100
-συνετρ contri4408 et2000
-συνετω pruden4204
-συνευδ cum3800 et4900
-συνευν coniug9101
-συνευξ cum2700
-συνευχ cum2600
-συνευω qui8300
-συνεφα una9200
-συνεφε qui4300 tum2100
-συνεχ contin2507
-συνεχε contin4201
-συνεψ in7600
-συνεωρ et8000
-συνηγ impera2400 ips3200
-συνηγα colleg2606 et4300
-συνηγε in8400
-συνηγμ congre7702
-συνηγο patroc2431
-συνηδ delect4802 ill4600
-συνηεσ conuen9200
-συνηθε consue5720
-συνηθρ et6300
-συνηθω et4700 sacerd3200
-συνηκ intell6302
-συνηκα roman8200
-συνηλθ conuen6402
-συνημμ coniun5902 et3400
-συνηνε subscr8101
-συνηπτ de9400
-συνηρπ et7400
-συνησ et3700 intell5600
-συνητ et9200
-συνηχθ congre3102 conuen2300 sunt2100
-συνθ compos5207
-συνθεμ et3900 ill2400 in2500
-συνθεσ compos5406
-συνθετ compos7419
-συνθη et3600 in3400
-συνθηκ pact2706
-συνθλα confri6900
-συνθρο thr2500
-συνι intell4403
-συνιδ ess2100
-συνιερ et8700
-συνιεσ intell9500
-συνιστ et2300
-συννησ aut7800
-συννομ odor8800
-συνοδ nod0021 s8ynod0086 syn0336 synod6978 synods0082 ynod0257
-συνοδι synod2102 synoda2867 synodi3176
-συνοιδ me2500 mih4000
-συνοικ cohabi1176
-συνολ ill2100 in5100
-συνομν uel8200
-συνομο est9100
-συνορ et5800
-συνορω ad9200
-συνουσ et3600
-συνοχ et6500 ex2500
-συντ de8700
-συνταγ oper3801 praese2100
-συντακ et3100 in4200
-συνταρ contur8012
-συντατ et4100
-συντεθ compos4905
-συντει ad9600
-συντελ consum3725
-συντεμ contra6000 temp3200
-συντετ contri2611
-συντηρ conser4607
-συντομ concis0528 et2500
-συντον ad3900 et5200
-συντρ tern6801
-συντρε et3900 in4100
-συντρι confri0539 contri2821 et2300
-συντρο et9200
-συντυχ cum2200 in2000 se2000
-συνυπα est2900 et3100
-συνωδ synod5600
-συνωθ ad4300 compel3304 ill2000
-συνωκι in9100
-συνωμο coniur7426
-συνωνυ uniuoc3847
-συρ syr6024
-συρακ syracu9653
-συρακο syracu9435
-συργ syrg6837
-συργια syrgia8252
-συρι syr6846 syri0034 syriac0139
-συριακ syriac7221
-συριζ exalt8200
-συρματ aur3200 ductil2740
-συροφο syroph8383
-συρραγ in9200
-συρρε in2200 lib2800
-συσ es8500
-συσκευ cum3100 et3300
-συσσει concus5708
-συστασ et2000
-συστατ commen3905 consti2301
-συστελ contra3400 et3900
-συστη et3400 system0989
-συστησ consti5201 et3600
-συστοι et2900 septen2502
-συστρα et2200
-συσφιγ et9300
-συσχ ali8700
-συσχεθ capt5401 et3800
-συσχον p8200
-συτ et3100 eum2200
-συφακ syphac8888
-συχεμ sich4952
-συχν crebr1120
-συχνακ ill9200
-συων porc8900
-σφαγια iugula3007 qui5400
-σφαδαζ in8900
-σφαιρ sph0884 spha5154
-σφαιρι rotund2110
-σφαιρο orbicu1442
-σφαλ err2102 et2300
-σφαλλ et4800 ill3300
-σφενδο fund3208 sphend1985
-σφιγγ ad2200 dent3301
-σφιγξ densat4900
-σφιν terr8600
-σφοδρ ueheme1920
-σφοδρο ueheme6309
-σφοδρω et2800 in3300
-σφραγ sigill4207
-σφραγι obsign0832 sigill2132 signac0755 signan0349
-σφραντ sphran9463
-σφυγμι a8700
-σφυρ et7100
-σφυρηλ solid6302
-σφωρακ sphora8085
-σχε habitu2110 relat2008 sches0254
-σχεδ fer3308 ferm0624 propem0730
-σχεδια de3000 et6200
-σχεσ relat2207
-σχετικ habitu2400 relati6013
-σχετλι quod9300
-σχη figur2231 habit2416 schem0085 schema0072 spheri0081
-σχιζ in2100
-σχισ dissid2000 schism6151
-σχισθ et8500
-σχισμα schism8826
-σχοι uel9100
-σχοιν fun9508
-σχοινι fun3313 funicu3450
-σχολ schol3424
-σχολαζ uac2812 uacant2551
-σχολαρ schola8620
-σχολασ schola4238 uac3204
-σχολι schol7914 scholi1035
-σχω habe8900
-σω tuo3804
-σωt sot8311
-σωζ saluan0356 sozome0143
-σωζοπο sozopo9291
-σωθ salu3513
-σωθει salu5800 sis3601
-σωθησ salu2504 saluab2162
-σωκρατ socrat8580
-σωλ sole9117
-σωλε sole8520
-σωλει sed8700
-σωμ corp8834
-σωματ corp9146
-σωματι corp2503 corpor6170
-σωματο corp3200
-σωματω corp2400 corpor2802 qua3000
-σων tuis2208
-σωον de8300
-σωρ a5200
-σωσ salu3121
-σωσανδ sosand8380
-σωσανν susann7158 u2300
-σωσθεν sosthe8266
-σωσσ reg8500
-σωτερ mih2800 saluat6600
-σωτηρ saluat5269 seruat2950 sot0129
-σωτηρι alut0372 salut6166 saluta1149 saluti0284 soteri0092
-σωφρ temper7202
-σωφρον sobr0220 sobri0272 sophr0473
-σωφροσ castit1432 pudici1055 sobrie0243 temper2613
-τ eic0021
-τo est8800
-τʹ et3900
-τα 2000038 2430041 4610076 68850082 abduce0025 aboleu0029 absum0021 aperti0032 calcar0088 cantil0032 clx0036 colume0039 concel0021 dianoe0083 didrac0023 eflica0071 eppuid0082 eradic0041 erog0029 eruc0043 eueni0022 euentu0029 exacti0022 explen0093 fuerim0093 gestam0024 gregat0086 gress0043 harmat0031 hed0090 histr0081 ibanc0026 ignit0027 imis0025 incus0030 infaus0062 intrin0025 ipsam0040 loquac0025 magnal0033 mauria0029 medull0034 mpyrig0039 net0029 nouemd0036 obr0029 obsole0084 octi0080 oras0037 oues0030 pand0027 paruul0020 pee0055 perlec0085 persen0030 phylac0037 planis0032 profsu0083 pub0029 qua2919 qualem0062 quanta0023 quez0093 quiz0025 res0829 retror0025 romoso0061 seques0080 soliua0085 ssunt0090 sunt2219 supell0020 tochar0025 tramit0027 twy0073 ueloc0022 uestim0020 uiz0022 undeui0088 uolati0035 utili0085 zetun0046 zian0037
-ταβενν tabenn8978
-ταβερν tabern5401
-ταβλ tal6400
-ταβρεζ tabrez8686
-ταγ ord3207
-ταγαθ bon7301
-ταγγρ tancre5086
-ταγματ cum4800 omn3500
-ταδελφ ad3600 fratr5700
-ται et4800
-ταινι stemma8438
-ταινιω et8700
-ταισ adiura0029 animab0130 lactan0030 magic0021 plate0023 praegn0052 tribub0023 uiis0044
-ταιτι quid8000
-τακ in9100
-τακειν et9300
-τακησ tabesc8932
-τακιτ tacit9308
-τακλιν ann8400
-τακτικ milita2404 rei2000
-ταλ talent5439
-ταλαιπ mis3303
-ταλαν mis8700
-ταλανι mis9300
-ταλαντ talent8524
-ταληθ uer3700 uerit2801
-ταλλ ali4001
-ταλμ ips6200
-ταμει eius2300 in3300
-ταμι ut8800
-ταμιει ac3400 in3200
-ταμιευ ex2200 in6200
-ταμπαρ eius7100
-ταν et3400 tane0980
-τανα tanaim7760
-ταναιδ tana3851 tanaim3232
-ταναντ contra7204
-τανδρ cum3200 ill3000
-ταντ omn8800
-τανταλ tantal9083
-ταξ ord5735 tergis0023
-ταξαμε in4400 prim4300
-ταξεωτ appari3606 curial1923
-ταξιαρ et8300
-ταπ et2500 loc5900
-ταπειν exalia0038 humil2165 humili4876 pseud0029
-ταπροβ taprob8585
-ταρ et7000 tarent0026
-ταρακο tarrac6715
-ταρακω tarrac8746
-ταραντ tarent8350
-ταρασι taras8886
-ταρασσ turb7102
-ταραττ et2800 turb4304
-ταραχ turbat1222
-ταραχθ et4500 turb3301
-ταραχω quod8700
-ταριθμ num8400
-ταρκυν tarqu4449 tarqui0072
-ταρσ tars7675 tarsen2067
-ταρταρ tart5094 tartar4677
-ταρχαν et2100 tarcha7251
-ταρωνι taroni8662
-τασ 1600089 abslra0081 addent0020 als0025 antici0034 bid0032 canicu0057 claust0050 coort0030 cresce0021 decrem0026 dehone0033 demerg0026 detrat0084 easd0024 exspol0047 hagi0084 has0221 iactat0057 kiouic0026 leuat0046 mannt0087 meas0026 neantz0044 operos0092 proru0090 quab0084 recepi0092 rubric0024 sarc0038 scruta0049 suas0726 sulc0044 tergiu0042 tuas0020 tucta0081 turcop0026 uias0034 ustula0085
-τασσ colloc2502 instru2301
-τασφαλ ess9100
-τατ et7300
-τατι tat6701
-τατιαν tatian9496
-τατικι tatic9139
-ταττ et2800 in2500
-ταυ et7000
-ταυρ taur8779
-ταυρομ taurom7555
-ταυροσ tauros8192
-ταυτ bac0244 ban0021 bee0033 eiuad0055 hac0737 hae0231 haec1654 han0038 hanc0842 has0139 hasc0054 hau0029 haz0045 hc0649 he0232 hee0344 hzc0039 isthae0037 nu0023 oi0029 taut0087
-ταυτην ad4200 ut3600
-ταυτοτ identi5733
-ταυτου et8300
-ταφ sepul0356 sepulc3954 sepult1841 tumul0531
-ταφρ foss5239
-ταφρευ et7300
-ταχ celeri0939 cit0923 fortas1122 ueloci0229
-ταχαρι tachar8632
-ταχει a8900
-ταχθ qui9100
-ταχι ad4500 cel4801
-ταχιστ celerr1531 quampr0723
-ταχυγα ann8200
-ταχυδρ a3800 curs5702
-ταχυν accel4354 ut4300
-τδ in8100
-τε affati0060 argyro0034 arment0029 balist0081 bergl0030 cinnam0036 contic0043 daciz0087 domit0070 era0022 et2505 exut0020 flacc0029 immuni0028 increb0036 iunx0035 latic0020 lucan0049 messal0021 myrz0080 nequiu0024 perem0022 perst0024 populo0031 regent0050 spopon0053 spum0085 steph0023 subige0058 subueh0093 thes0024 toros0033 tum2019 uastau0045 uirgul0020 ulir0040 urbecu0082 xxxil0050 xxxll0023
-τεθ est2500 et3300
-τεθαρρ et2000 ut3300
-τεθεαμ uis9200
-τεθεικ et2400 posu4909
-τεθεμε in9200
-τεθεωμ diu3400 ips4200
-τεθεωτ deific8601
-τεθλιμ et3200 uiam2202
-τεθναμ et4900
-τεθνεω mortu7402
-τεθνηκ mortu4305
-τεθνηξ ill2200 quod2300 ut2200
-τεθραυ in8500
-τεθυμε et4200 sacrif3500
-τειν et4700 tend2705
-τειταν u8600
-τειχ moen0845 mur3751
-τειχομ oppugn5004 urb2300
-τεκ parien0329
-τεκμαι coniic9304
-τεκν emanci0021 fil2402 fili2214 lib2508
-τεκνι filiol9258
-τεκνογ genera3000 lib6300
-τεκτην in7900
-τεκτον fabr9272
-τελ fin3440 publ0023
-τελε et2400 prors3102
-τελει perfec7445
-τελειο perfec6914
-τελεισ fiant5307
-τελειω perfec3810
-τελεσ et4600 in3300
-τελεσθ et2100
-τελεσι in8900
-τελεστ initia2903
-τελεσφ qui4500
-τελετα et8800
-τελευτ exempt0023 morien0221 obit0623
-τελεωτ perfec8304
-τελικ final7242
-τελουμ qua2600
-τελουν et3400 qui2500
-τελχιν telch8678
-τελων public7308
-τελωνι tel6002
-τεμεν delubr0826 templ3203
-τεμηρ temir6730
-τεμηρε temir6216
-τεμν sec2703 secant0595
-τεμπ temp4400
-τεμπλ templ7800
-τεμυρ temyr7981
-τεν et2800
-τενεδ tened8829
-τεντ tent6302
-τεξ pari7426
-τεξασ peperi2303 qua2300
-τερ et2600 prodig2109
-τεραστ et2300 miracu3202 prodig3406
-τερατ prodig6215
-τερατε et8900
-τερατο miracu4702
-τερβελ terbel9190
-τερεβι terebi9383
-τερεντ terent7890
-τερνοβ a4300 ternob3824
-τεροζ toros9154
-τερπ et8400
-τερπν iucund4907
-τερπνο ac5700 delect2501
-τερτερ tert2800
-τερτυλ tertul8095
-τερψ delect4502 et4700
-τεσ et2800
-τεσσαρ quadra2949 quarta0054 quatu4461 tessar0085 xt0042
-τετ tum9300
-τετακτ et9000
-τεταπε et4100 humili5403
-τεταρα cum5300 ess3900
-τεταρτ quart6545
-τετελε et2800
-τετηρη qui8700
-τετιμ impera7000
-τετοκ peperi3512
-τετοκυ qua5600
-τετολμ aus6504 in3000
-τετρ quater5715 trinit2900
-τετραγ quadra2907
-τετραδ fer2100 quart3003 quater1229 tetrad0882
-τετραε aut2400 quadri7010
-τετραη et7800
-τετρακ quadri3530 quat1234
-τετραμ quadri2208
-τετραπ quadru6455
-τετραρ tetrar7796
-τετραυ uulner9304
-τετραχ mod8800
-τετρωμ uulner9607
-τετταρ quatu4806
-τεττιγ in6100
-τετυπω est4700 hoc2200
-τετυρω mont8300
-τετυχη est3600 et5800
-τευθ est7700
-τευξ conseq3802 qui2600
-τευταμ ann8200
-τεφρικ tephri9573
-τεχθ nat5105
-τεχθησ qui8900
-τεχν ars0940 art5430
-τεχνιτ artife1635 artifi3725 fabr0424
-τεχτοθ et4000 not3000
-τζαμπλ zampla9252
-τζαουσ magn8100
-τζαχ tzach5768
-τζεχ tzech7283
-τζικου tzicur4788 uel3200
-τζιμισ r2600 tzimis6322
-τζινεη cine1649 cineit5446
-τζουρο tzurul9358
-τη adunat0026 ambige0039 brachy0052 carit0022 cuspid0032 die0221 efund0080 exstas0022 fim0029 gastr0031 harp0055 in2606 insurr0020 manu0091 matric0028 mm0048 motu0034 mouend0041 persis0026 persti0029 prax0022 proser0036 prothe0030 pugnab0045 pyr0033 querc0044 senatu0037 sucent0081 termin0022 tg0037 uallic0023 uisu0058
-τηκ liques8451
-τηλαυγ fulg2503 in6500
-τηλεβο bombar5349
-τηλικα tal2300 tant6801
-τηλικο tant4600
-τημερ diem2001 hodi3203
-την 1220039 4140087 4180069 4190080 81am0054 8c0027 aboleu0059 abscis0042 actur0032 adauge0088 adempl0087 adoleu0035 allatu0049 altrib0086 amput0021 amputa0057 amycl0045 anxiet0084 apic0038 appeli0027 atol0083 audiui0031 augu0081 augusl0036 aux0024 bethur0080 byz0022 carmen0030 castim0028 cd0029 ceri0044 cessur0043 coenac0084 cohib0040 congen0021 contag0021 cund0023 cunicu0027 cxx0095 decumb0038 deduce0067 deleg0021 denota0039 deposc0075 dest0024 detont0025 diem0022 diffun0041 dirim0031 distul0067 diuort0027 donant0053 dubiet0089 e00085 eamd0027 ediss0022 efug0086 elid0040 elog0033 ement0029 equita0026 eruit0040 euanid0077 euocau0043 exars0023 excis0029 excuti0036 exitia0089 explet0033 exprom0035 expurg0036 exscri0028 exsect0052 exsusc0035 exut0026 fate0020 firmau0020 fo0033 fulu0045 genitu0030 gnau0086 goa0022 gut0026 hanc1123 hau0022 iar0021 iimper0070 ik0045 illiba0026 imitem0038 immode0021 impact0036 implen0023 incass0091 indit0023 inexha0023 infecu0022 innat0029 inoffe0079 irris0025 iungen0052 iunx0050 iustil0088 labern0078 lacun0028 lanc0064 largie0025 lectic0022 liam0048 libidi0036 librar0023 lid0048 lxi0022 maguis0080 manise0026 manusc0031 masad0037 matura0058 meam0033 mean0034 migrat0028 migrau0038 mitiga0064 monad0025 naliui0071 nas0022 nid0026 nion0036 nocu0091 nuacup0084 nudit0033 oblinu0084 obsed0047 obstet0022 obtent0031 olitud0034 operem0091 operu0026 orderi0065 osor0045 ostens0030 oua0038 palzin0042 parant0028 parthi0030 pastor0024 paucit0023 peragr0027 peramb0033 perfun0028 perfus0091 permiu0036 pernoc0028 perpel0037 perqui0038 persth0057 phranz0024 piam0023 pium0026 poetic0025 polt0079 ponent0036 praeoc0022 prapos0079 prasec0021 precla0021 pregen0088 premon0047 presig0049 preuen0023 preuid0021 pridi0030 prom0028 prosap0029 purisi0043 putant0037 quamn0069 querc0031 qus0028 raab0030 recupe0021 redeg0027 redint0054 refec0040 regend0039 regime0061 reiec0034 relaxa0088 remeau0082 remoue0030 rent0024 repudi0025 repul0035 repuls0024 repurg0036 rescin0024 resect0020 resoci0041 restau0048 retrah0054 reueri0051 sciss0026 seribe0074 slit0084 so0029 speb0022 studu0020 suam1934 subig0033 subiug0027 summop0030 sunet0042 suppl0066 suu0028 tenell0075 tenuit0020 thy0021 tiam0052 transd0025 tridua0025 truc0044 tuam0025 turcic0027 twum0043 uam0047 uastar0094 ubert0035 ueri0030 uiam0029 uideti0029 uitau0084 uror0090 ye0030 yu0088 zoem0038 zu0021
-τηνδ hanc2100
-τηνικα tum2204
-τηρ seru2706
-τηρηθ et7600
-τηρησ seru3000 seruab2022
-τηριδα terida6982
-τηροι et4300
-τηρουν obseru2301 qui5100
-τησ 1450030 4150086 4900081 abdic0026 aberr0036 absced0039 adiect0022 adiune0055 adorna0020 afflu0085 agar0024 amou0043 ampli0025 anonym0021 apic0026 apu0047 arce0093 aru0022 aspers0029 auctri0042 auoc0093 butyr0036 call0024 capliu0030 cassie0030 catheg0027 cecles0074 cesare0085 cilici0029 climac0026 climax0022 colber0021 compag0047 contac0089 cremau0022 cucurb0026 cumeni0029 cxsari0081 decerp0031 deip0035 delab0038 dele0025 delibu0088 densat0030 desola0021 deuict0032 dexter0020 dian0033 diffid0042 din0025 dispar0086 diuing0020 diuinz0037 diurn0039 diuulg0056 domnz0038 dormit0033 ducat0042 duriti0024 eeccle0059 eecles0026 eeeles0043 effugi0049 eiect0024 emolum0025 entur0073 epicop0021 epir0025 eptima0088 eruit0048 euanes0033 euocat0029 exacti0032 exanim0030 excid0029 excruc0025 expell0020 extens0023 extrac0061 extrud0050 facili0031 ferit0029 feruid0020 fiam0036 fident0024 fragra0022 fulig0084 fundat0022 gethse0024 git0030 gloriz0023 gratiz0024 gu0035 guiber0080 gurgit0046 gyp0079 habeam0046 haur0094 hebd0034 hodege0038 honesl0089 humana0038 iee0083 illiba0022 immarc0041 impoll0030 increb0027 indole0050 innote0023 interl0052 inusit0035 iong0036 iuslit0029 iy0048 kecles0042 lerr0038 lest0083 lineam0034 liz0057 macrin0027 malim0028 maliti0030 manant0029 marita0087 matim0048 mcen0047 mez0049 migrat0028 monasl0036 montfa0051 morant0046 morit0074 namgu0063 naturz0030 nex0027 nuc0036 nudat0022 numid0020 numidi0040 obdorm0027 oberr0087 obir0024 oblemp0031 obtig0020 occep0088 octupl0055 omis0024 ona0076 one0022 oror0042 ors0026 paph0088 patrat0024 pent0032 perfru0020 pergen0021 pernoc0024 persen0060 peruig0051 pessum0028 picen0055 pisan0022 plenz0042 praefu0027 praesu0020 prafu0085 prasec0026 prei0090 priaci0021 priese0033 priu0023 priuab0061 promer0070 propel0021 prouex0089 przsec0037 puerp0020 py0026 reat0042 remini0031 repara0032 resect0034 rib0022 riccar0050 salsug0091 scepir0076 scete0034 scinti0055 scutar0042 seduli0091 sei0023 seim0025 sideli0087 signil0086 suid0020 sun0020 sunami0033 suz0049 syn0026 tangen0051 tar0025 ternit0038 terrz0041 top0036 torp0041 trulla0034 tuc0045 turbem0042 uau0041 uerac0030 uibil0088 uirent0045 uitz0020 ungent0023 uniu0038 utut0047 uus0066 uz0023 xepart0039 ylandr0024 ynod0023 zde0023 zun0046
-τησδ ad2100 urb2500
-τητ u8200
-τθ et7500
-τι aliqui1068 ecquid0034 habuis0081 quid4424 quidd0256 quidn0259 quidp0259 quidqu0421 quidu0027 quill0090 quodd0233 quodn0022 quors0054 uras0027
-τιr cap5300 quin4000
-τιβ tiben9077
-τιβερ tiberi3506
-τιβερι tib6105 tiberi1378
-τιγρ tigr4965 tigrim3134
-τιγραν tigran8956
-τιη patr8200
-τιηʹ dec2900 oct2500 trecen2200
-τιθ pon2919
-τιθεμ et7300
-τιθεμε et2800
-τιθημ eam3000 pon5202
-τιθην non8100
-τιθο titho8876
-τικτ nascit0028
-τιμ hon5952
-τιμαι in4500
-τιματ hon9400
-τιμη pret9205
-τιμηθ hon4500
-τιμηθε qua9100
-τιμηθη honora8601
-τιμησω hon9400
-τιμι pretio2831
-τιμιοτ reuere5502
-τιμοθε timoth8478
-τιμω et2600 hon6001
-τιμωμ hon9400
-τιμωμε et2200 hon4102
-τιμων tim5800
-τιμωντ hon4601 qui2200
-τιμωρ pun3112 qui2200
-τιμωρε qui8000
-τιμωρη puni2712
-τιμωρι poen2709 suppli3614 upplic0228
-τιμωρο pun4703 qui2000
-τιμωσ qua6200
-τιν alicu0267 aliqu1346 aliquo0229 arcend0032 assimu0029 calec0025 cuid0168 cuip0060 cuiusd0259 cuiusp0065 eist0081 nonnul0655 quad0343 quaed0437 quaen0125 quamd0362 quasd0154 quemd0365 quemn0078 quemp0169 quemqu0041 quibus0433 quop0056 quorum0151 quosd0362 quosn0096 quzd0036 uirgul0034
-τινασσ aut8100
-τιννυν poen8600
-τιο princi2600 quid6600
-τιπτ a4000 de4900
-τισ aliqu0926 ecqu0058 quaen0124 quibus0323 quil0024 quis4375 quisn0156 quisp0568 quisqu0226 quzed0022
-τιστ fid8700
-τιτ tit5729
-τιταν titan9057
-τιτλ tit2719 titul1721
-τληʹ ann8400
-τλν quod8400
-τμη segmen5458
-τν et3600 ut3200
-τνα ut7100
-τνδʹ dier3100 lunar5205
-τξʹ 3608530
-τξεʹ 3654035 ccclx1757
-το 0briet0078 0ii0080 1530076 1870072 2950023 2qual0025 7d0073 absced0024 acrile0084 acti0059 adoriu0081 adur0023 agmen0021 albed0042 altrit0077 ancipi0025 apa0037 ape0084 aperie0026 appete0022 aufert0023 auricu0033 auy0082 buccel0088 c00082 cabbad0041 calix0027 capito0030 caudar0081 causat0020 cb0080 cclxx0087 celsit0042 ceruss0088 cett0026 chirog0031 cient0028 cimel0088 cix0077 coagul0068 coct0029 cohors0026 comrar0080 concau0053 conost0068 conteg0091 corpus0043 creab0064 cucull0028 curist0080 dal0085 dd0038 decliu0051 denigr0081 depugn0020 desol0076 dice0082 dignos0028 dil0043 diluci0021 dispel0051 dispon0038 diuide0024 diuuls0094 docean0076 doquid0084 ebull0081 efflor0047 elabor0025 eleis0045 elimin0047 esum0047 euiusm0079 euolu0039 ez0022 faec0089 falsit0020 festuc0049 finx0033 fla0048 fo0023 formal0021 fraqme0082 frond0035 fs0030 gancli0023 gat0021 genitu0053 gestau0041 guom0081 gustau0027 hagioc0087 ham0021 hud0051 humera0046 iaci0021 iden0090 ieb0046 ig0022 ignifi0027 ih0042 illud1440 ima0033 immarc0048 ines0092 ineuit0038 inimit0073 innix0085 inor0091 insani0020 insuff0055 insuls0093 inualu0040 isi0034 isthu0023 isthuc0040 istud0023 iucidi0079 iut0020 iuum0083 iz0043 lae0072 laqu0039 lemm0027 lenit0023 ling0055 loquam0054 lumen0022 lux0021 m10085 mactat0086 marces0020 matt0047 meurs0026 molli0022 mollit0022 nanian0080 nazian0029 nigrit0033 nomen0024 numen0035 nuu0071 obduct0025 obsit0037 obtent0028 obtus0067 odios0081 odiss0031 onus0035 operie0072 os0022 pall0023 panorm0041 parcim0079 pars0021 pas0031 passi0085 pelluc0089 perrup0044 petau0046 pile0020 piscan0079 pocul0021 prad0028 pradef0085 praeex0037 prand0025 prazdi0082 precem0090 preuer0031 prez0057 primig0036 prodie0021 proflu0021 pu0023 pug0028 putr0022 qualis0083 quod3022 radici0076 rd0068 recumb0042 regim0050 reside0029 rhall0040 robs0079 rump0029 run0083 saturi0027 scaran0020 scind0044 sciss0022 seg0032 seiunc0024 semell0047 sigm0025 simpl0044 sincer0034 spi0037 sten0030 subaud0068 subint0034 subs0023 sueu0077 sufful0091 sumend0021 sument0037 tb0079 td0045 ted0083 tenn0084 tentor0028 tetend0058 tg0029 ther0023 tir0021 tour0082 tripli0038 uatur0084 ubsist0053 ueraci0023 uerg0028 uerten0023 uictur0029 uiolac0085 uiuill0086 ulis0083 uocand0039 urend0062 urrex0088 usit0023 utimur0023 why0061 won0043
-τοδ hoc3200
-τοη et4100 in2900
-τοιαυτ eiusce0132 eiusmo0829 huiusm1032 istius0129 tal2226
-τοιγαρ igitur2601
-τοιν igitur4417
-τοιονδ et3700 uel3300
-τοιουτ eiusmo0941 huiusm0935 istius0129 tal2941
-τοισ adag0040 adort0021 aguntu0022 anath0043 arcul0038 cens0025 certan0020 chrono0032 coqu0033 decur0022 diptyc0024 dont0033 emboli0024 erog0028 exer0091 fre0089 gnom0024 iis1531 inaugu0020 lis0324 meis0024 obedit0079 odient0088 osphen0062 pean0084 pens0020 permil0021 phaeno0022 resec0036 sabb0022 seiunc0027 sraud0050 suis0620 uniu0022 utantu0044 wols0068
-τοισδ atqu2700 his2900
-τοιτεσ est8800
-τοιχ mur2603 pariet4048
-τοιχωρ et8300
-τοιωδ hoc5200
-τοιωσδ ali6500
-τοκ part3504 senera0137 usur1756
-τοκετ part6300
-τοκιζ senera5332
-τοκρατ in8200
-τολ ac2600 aud6900
-τολμ aude0837
-τολματ aud9000
-τολμη fac9600
-τολμηρ et6500
-τολμησ aus4010
-τολμω et8800
-τολμων qui2600
-τολν test8500
-τολυμε ali8200
-τομ decis0223 tom3332 uolume0354
-τομπρο tompro8583
-τον 2600074 abdit0022 abrog0032 acciu0091 adapta0080 adopta0028 aeg0092 affec0026 aflirm0057 allega0037 amul0033 aplesp0033 appel0050 aram0021 archis0023 artuch0084 ascit0082 assect0048 assess0075 aurifi0089 autum0038 baiula0085 bal0021 balac0021 barabb0036 bardan0023 bum0036 bun0021 caath0021 carmin0048 ch0021 cip0087 circu0085 colb0034 compes0022 confin0060 congr0030 conl0089 contor0088 crear0046 cresce0038 crinih0080 cue0029 dee0044 defert0030 depreb0091 dest0051 detul0020 deuic0030 deum0026 domiu0078 dont0030 ecbata0049 eliud0057 enix0034 enos0024 epheb0086 eruc0035 etl0030 euam0033 eue0087 eueh0095 eumd0029 exacti0020 excut0096 experr0047 expost0026 extrah0027 exu0020 fefell0095 fers0032 fidiss0062 filiom0088 fill0024 foram0023 furtim0031 genuis0022 gg0046 gizeri0026 go0077 gog0042 grabba0041 guid0085 halyn0087 henric0031 hetaer0030 hirt0056 hortul0062 immora0020 improp0027 inclam0026 incont0024 indici0021 innox0069 inslil0032 intex0079 inutit0084 irrita0021 iss0022 isthm0022 iudais0092 lantul0074 lapard0041 lausia0029 lio0091 lium0077 lsthm0036 ludifi0084 macren0053 mak0078 manet0040 mansio0041 masini0020 mauroc0053 migrau0028 miscr0078 miu0024 mom0081 mosen0021 naboth0037 nd0038 nous0040 now0027 oci0028 octupl0034 oles0084 olet0054 onust0020 oscula0028 ozi0025 paral0071 parien0050 perneg0069 perpul0052 phranz0035 piec0075 portas0040 potitu0027 precid0025 preent0024 prefic0022 prehen0031 preint0032 preocc0058 procac0063 prodib0078 promil0028 pudesa0059 pudic0061 pulm0020 pung0031 quemcu0030 raga0038 rapi0021 rauenn0049 remill0082 reposc0037 repreb0064 resolu0021 respex0021 rium0095 robo0038 roct0083 rogab0026 rou0031 ruben0022 salm0050 salust0066 satage0024 seclan0080 senil0085 seruiz0032 siccat0087 signan0021 simoca0079 slabil0084 sont0021 sterc0029 str0025 stren0037 subrog0028 suppla0022 supput0022 suum0726 suuνν0084 syngra0043 thalas0025 thermu0055 toti0023 triarc0081 trunca0024 ualesh0040 uanila0080 uasr0079 uideba0037 uladis0029 ultima0053 ultur0054 undiqu0093 uran0053 xiph0059 zaccha0024 zar0032 zimisc0082 zos0040
-τοξ arc4710 arcub0572
-τοξαρ toxar8454
-τοξαρι arc8601
-τοξει sagitt9503
-τοξευ in2400 sagitt3806
-τοξοτ sagitt8429
-τοο et8300
-τοοσ et9300
-τοπ campes0031 loc7939 top0027
-τοπαρα null3800 omn4100
-τοπαρχ regul2201 toparc3890
-τοπικ local6549
-τοποτη legat5304 prouia0085 sitife0030 uicar1034
-τορκου coss7201
-τορνικ tornic9061
-τορτ decim8300
-τοσαυτ tant4111
-τοσουτ tant3721 tantop0242
-τοσσ tant5200
-τοτ eous0041 tum2015 tun0855 tunc3565
-τοτηνι tunc8300
-του 020048 1040031 1110020 1250041 1300089 13060086 14550081 1500029 1650043 1920080 1ot0071 2880067 6650075 7680049 abalie0026 aben0078 abyden0069 adbzre0086 addent0033 adeg0041 adnumi0038 adueh0044 adz0034 aegerr0089 aequat0042 agu0093 aleb0021 ales0032 alim0033 allag0028 allend0086 allis0046 ama0065 amiral0076 amod0090 amt0090 anar0079 anctif0024 anticc0059 antirr0033 apiar0047 arcadi0023 arez0082 asseci0074 assert0024 astant0021 auell0047 aurez0057 axis0072 bab0030 baiaz0031 balte0033 bapliz0032 bardz0066 becc0077 bem0027 bess0021 bestic0038 bit0026 borizo0084 br0089 bri0083 bs0022 buccin0043 bucole0023 but0047 cacume0091 caerem0047 cantan0072 catheg0034 celoc0022 celsis0064 ceph0026 cerula0083 chebr0026 chris0044 chrit0088 cleop0021 cleoph0033 clx0029 cm0092 coesse0047 compag0025 compor0027 conant0022 concel0021 concla0026 condie0065 corcyr0021 coreyr0083 coroll0022 cribra0082 cun0040 curren0025 cygn0038 czsare0081 decurr0052 dei0330 demiur0082 depend0025 deput0056 desil0049 dia0046 dial0086 digni0043 dilaps0037 diremp0049 discus0051 drer0084 dri0043 drom0028 dt0083 ducz0044 dun0058 ebrios0084 ecor0045 edis0082 educt0023 effert0091 egu0073 elar0062 elimin0036 eluc0049 emanat0090 emerge0053 enn0023 equent0059 eradic0041 erass0082 erucif0071 ete0051 euacu0043 exarat0021 excerp0021 exclus0025 exempt0036 exeunt0030 exoc0045 exoleu0054 exors0049 expi0056 exposc0091 expul0028 exterr0084 extrah0026 fait0049 feeles0030 figul0024 filint0091 fim0058 fimbr0041 fius0074 flend0056 foc0035 frang0023 gacerd0078 gan0025 geslan0081 gin0084 gli0037 gudel0047 hiant0087 hiat0026 hieris0042 hre0081 hu0045 iacu0026 iec0022 ilum0027 implea0077 incept0021 incogn0035 inflat0023 infus0089 inhibu0025 inl0090 innoxi0087 insani0029 insed0044 inside0025 insupe0089 inunct0031 iuod0039 labent0054 lacape0043 laru0057 lectur0077 lencad0073 letz0020 leuatu0085 lithua0043 litter0031 lius0090 ls0023 lucidi0020 luctan0025 luit0089 malim0031 mam0022 manant0030 mandar0026 marul0031 mauhae0087 md0059 mech0082 miles0039 milli0026 mio0088 moc0035 moces0052 monaut0069 mp0078 mucr0087 myrent0083 mytul0083 nab0034 necand0083 nequis0021 nicent0084 nosm0037 nouist0030 nous0027 nr0045 olog0079 one0033 opilic0090 opuscu0043 panseb0026 pascha0023 paucit0038 pelusi0033 phi0069 pis0030 plausi0061 plex0090 poth0041 potien0022 praef0049 praefa0040 precur0035 preedi0037 preese0030 preexs0035 primor0093 proeco0038 protoa0052 proton0024 prou0073 przese0032 pullat0082 quarts0085 ra0024 recumb0034 relic0032 remilt0029 renu0029 retard0041 reuiui0054 reum0022 reuolu0022 reuuls0038 rix0058 rod0025 ry0021 sacrom0055 samnel0082 sandab0022 satage0024 satanz0027 saust0031 scapul0031 scylit0032 secula0022 secun0030 sede0026 segr0086 seiung0039 sel0025 sement0028 sennac0021 serapi0027 serren0090 siam0081 silend0029 sina0021 siqu0039 soluit0022 spars0032 spleni0079 spon0081 spondy0031 stella0076 subinf0036 substi0024 subter0025 sueced0077 sugde0088 sul0027 summit0022 sun0023 sussit0090 tae0072 tex0029 thebae0031 theban0025 theodu0039 triel0063 tripar0025 tt0049 tutus0082 tyd0085 ualunt0083 uau0044 uellen0058 uerac0053 uestia0032 uicar0030 uidesn0056 uiet0086 umb0089 unc0092 uod0028 uou0030 urceol0086 uscipi0031 usos0079 uua0045 wn0091 x110023 xe0035 xer0087 xiphil0026 xlix0026 zereni0080 zoes0093 zych0024
-τουθ id2100 quod2100
-τουλδ impedi4002 tuld3959
-τουλλ 13900 23700
-τουλλι tarqu2608 tull6628
-τουλοι ess9000
-τουμ ac5200 ips4000
-τουμφα ei4400 pal4801
-τουναν contr2303 contra2906
-τουνο nom3102 nomen3102
-τουντε in2200 ips2100 se2500
-τουπι ann8500
-τουπικ cognom5302
-τουπισ qui8500
-τουραχ turach7557
-τουρκ turc5151 ture0472
-τουρκι roman5800
-τουρκο ips2600 se2100 turcop2534
-τουρμ turm3909
-τουρμα turmar4353
-τουσ 10s0036 abom0038 allici0050 allig0021 aras0022 bid0020 coerce0023 cos0024 crem0032 dazm0031 deuou0043 diligi0033 discum0046 eos2741 eosqu0025 epitom0023 erigen0085 euboe0086 exed0091 gongul0047 gram0024 gunt0091 haptiz0049 harpoc0080 hosc0024 insand0084 locab0085 locau0032 meos0037 nant0077 nummul0032 opuscu0022 perf0027 pios0028 plebe0025 plebei0022 procin0029 qui2410 quoscu0062 rabsac0039 saucia0061 suos0537 tornat0081 tuos0037 uales0021 ubiic0037 uenden0021 uun0073 xe0042
-τουτ adhaec0024 augur0020 defix0093 eaprop0022 eaten0025 exopt0023 har0030 his0738 hisc0135 hisqu0024 hoc3054 hor0322 hos0241 hui0325 huic0230 hun0024 hunc0434 id0725 idcirc0032 ide0228 ideire0026 induen0032 inhibi0030 inib0020 isthu0052 isthuc0053 istuc0030 istud0250 lilud0037 lubent0022 marsup0030 obort0022 pisan0024 probib0026 propte0134 prusia0032 pyrg0038 recup0020 so0025 traben0044 ulir0043 utend0021 willel0026
-τουταχ in7900
-τουτεσ est4302 hoc4112
-τουτισ est4500 hoc5000
-τουτον et3000 in2000 qui2100
-τουτου est8600
-τουτστ est4600 hoc5000
-τουτω et8700
-τουτων et9700
-τουυτ et9400
-τοχαρ tochar2528
-τοω et8600
-τραγ hirc7052
-τραγικ tragic6554 tragie2883
-τραγωδ et3000 ill2700 tragoe3666
-τραιαν traian9488
-τρακτα tract7001
-τραλλ 03400 trall4178
-τραν et5700 tranim2572
-τρανοτ in8600
-τρανου 08700
-τρανωσ clar2702 et2700
-τρανωτ et8700
-τραπ ad2100 conuer2200 in2000
-τραπεζ ment6909 nummul0139 trapez0873
-τραπω aci4600
-τραυ uuln8428
-τραυλ balb9345
-τραυμα uuln2000 uulner2916
-τραφ ess2500 et3800
-τραχ asp7217
-τραχει asp8509
-τραχηλ coll6017
-τραχυτ et9100
-τρε tres6855
-τρεdux ann8700
-τρεμ trem2514 tremen2909
-τρεπ in2200
-τρεπτ mutabi5639
-τρεφ alent0293 aler0638 alitur0389 et2600 nutr1449 nutric0120 nutrie0339
-τρεχ curr3313
-τρεχετ accurr2702 curr2701
-τρεψαμ fug5701 prael2200
-τρι tres1723 tri2248 trib2635
-τριαδ triad0575 trinit7255
-τριαδι triadi5687 trin3708
-τριακ trigin5742
-τριακα trices2600 xxx2100
-τριακο ccc0091 ccxxxi0049 trecen2755 tricen0327 trices1028 triges0223
-τριαρχ idem2600 patria5500
-τριβ semit2950
-τριβαλ tribal7153
-τριβολ muric1072 tribul6709
-τριβου in5900
-τριγαμ nupti2301 trigam5184
-τριγεν gen5400 sunt3400
-τριγων triang1922
-τριετ trienn9405
-τριετι trienn7142
-τριημε tert2500 tridua2872
-τριηρ trirem3840
-τριηρα triera8881
-τριθει trithe9078
-τρικηρ cere7109
-τρικλι tricl8671
-τρικογ tricon5390 uoc3900
-τριμερ facult6101
-τριμην ment3000 trimes5793
-τρινοβ trinob8688
-τριοδ et8700
-τριπ trip8360
-τριπλ triple2621 tripli4110
-τριπλα tripl4258
-τριπλο triple2722 tripli3905
-τριποδ tripod8686
-τριποθ et8500
-τριπολ tripol8192
-τρισ ter7116 terqu0440
-τρισαγ sanct2200 trisag4373
-τρισευ la4300
-τρισκα decim2602 tert2800
-τρισμα beat2600 beatis3611 ter3302
-τρισολ et8300
-τρισσ et6500 in2300
-τρισσω ter8501
-τρισυπ pers3000 subsis2101 trin2226
-τρισχι mill6704 tri3101
-τριτ tert7164 terti0258 trient0043
-τριται die4800 tert4800
-τριχ capill4039 crin1150 spati0031
-τριχωσ ann8500
-τριψυχ tripsy9090
-τριωδι triod8376
-τροι tro5938 troian2417
-τρομ trem8240
-τροπ brum0045 cleom0036 mod4120 solsti0154 trop0057
-τροπαι trop0236 tropae2883 tropha0494
-τροπαρ tropar5691 uersic2505
-τροπικ tropic7568
-τροπολ tropol7880
-τρουλ trull9304
-τρουλλ trull5842
-τροφ alimen1350 cib2928 esc0626 nutrim0479 nutrit0223 nutrix0192
-τροφιμ alumn8147
-τροχ rot7753
-τρυ de4600 et4100
-τρυγ in4300 turtur4200
-τρυγητ et8100
-τρυγον turtur8757
-τρυπη acus4015 forame4112
-τρυφ delic0328 delici4150 tryph0349
-τρυφερ et5100 impera4000
-τρυφων tryph8441
-τρω elb0048 tro2318 troian3923
-τρωαδ troad9694
-τρωγ et3200 qui3300
-τρωθ uulner9304
-τρωικ ad5000 temp3300
-τυαν libr2100 tyan2671 tyane2480
-τυθ est3200 nob2200
-τυμβ et5500
-τυμβωρ sepulc9403
-τυμπαν tympan9696
-τυνδαρ tyndar8585
-τυπ figur2323 typ2066
-τυπικ typic7864
-τυπικω typic9009
-τυπτ uerb2800 uerber1980
-τυπτεσ uerb8800
-τυπωθ ut9000
-τυρ tyr7343
-τυρανν tyrana0178 tyrang0087 tyrann7389 tyranu0187
-τυραχ tyrach9272
-τυρβ et3600 qua5000
-τυρευ uel8900
-τυρι tyr4506 tyri3993
-τυροφα tyroph7691
-τυρρην tyrrhe9441
-τυρσην in3700
-τυφ et3600 fast3518
-τυφλ caec3887 caecit0222 coec0494 cxc0560 exc0435
-τυφων typh6037
-τυχ fortun1538 uulgar0024
-τυχηρ aut7800
-τυχικ tychic9191
-τυψ uerb7300
-τω 1210041 12700050 2020048 8u00029 accumu0093 adact0027 adeund0087 adhaes0044 adiudi0068 adiume0021 admoue0025 adnum0093 allame0023 alling0036 alm0048 aun0034 auribu0091 beelph0022 boris0028 canit0086 capitu0033 causal0088 chamos0050 circen0035 codom0081 conant0027 condol0031 consep0060 coqu0029 coroll0061 cyneg0034 defle0041 diminu0030 domu0031 elnes0041 etric0082 eud0045 euolu0049 eut0088 exages0087 exmona0083 experr0028 fiduci0049 gro0061 halil0022 helmai0035 horolo0024 iasit0051 iem0038 indiss0031 iness0030 infund0023 inhono0057 instig0049 insurr0024 inting0070 iret0022 isaiz0088 iubila0024 litig0020 lxxx0027 mabome0041 manau0041 meo0022 mitig0047 muscul0022 narses0060 neo0090 nessel0086 niet0081 ociet0030 omen0038 paalli0086 pantec0027 premen0033 promon0045 quamdi0035 rerm0080 rict0023 rubes0081 sad0060 seutar0073 sicili0091 sident0024 ternar0035 ternob0034 thyati0033 trope0089 trull0021 tue0085 tuo0022 tup0078 ueg0023 uiuisi0028 uue0088 xxxix0025 zde0038
-τωβι tob4918 tobi4582
-τωβιτ tobit8990
-τωμ rom7901
-τωμαι roman8301
-των 1340054 2950028 3180035 4590078 5000042 730023 8c0033 absces0047 absint0024 adiabe0037 adient0039 adim0039 afr0029 aher0071 allis0025 amicis0029 andr0022 angipo0039 apel0081 arch0064 arefac0044 astrue0059 atroc0024 atroci0024 atrox0032 attrax0023 auicul0034 aulic0022 autum0055 bantur0051 bed0023 bes0037 bet0034 bost0034 bypodi0036 caecit0030 catell0085 caue0067 cauern0054 cauet0025 cazan0076 chor0020 cibari0065 cis0020 classi0033 coet0030 comped0026 confi0086 consac0028 consed0021 cuiusc0026 decu0023 defent0061 demoli0051 deprom0055 depul0028 depuls0056 deterr0026 diet0028 diffug0024 dirip0021 disten0084 diuell0068 donari0024 dormi0029 duar0031 ear0025 earumd0064 ecor0040 effoss0021 eligen0024 elis0030 eln0063 eloqui0054 emerge0035 emortu0083 enit0026 eor2028 eorumd0031 ep0065 erepl0051 erept0024 errat0093 eta0037 excis0021 excuti0051 exhaur0048 exl0090 exoleu0034 extrac0024 exturb0058 ez0026 fabrot0024 famula0091 feeles0022 filiab0029 flant0021 foli0059 fulcim0040 geat0088 geiz0046 geu0069 gloris0034 gradat0068 grass0035 gratis0027 heres0050 hes0085 iconom0021 iis1422 ilor0087 ils0047 immem0032 impp0079 impuni0020 incogn0040 ineluc0032 inexpe0033 infix0025 inglor0067 inis0022 insess0083 insimu0030 interl0032 inunda0021 irrig0030 irroga0039 irrup0087 iuiss0081 lamm0060 leui0020 licit0028 licu0021 litiga0029 liut0087 llemp0086 lubric0027 lyzic0086 mear0055 meor0041 messan0027 mic0027 millen0032 moest0047 mopsue0037 mord0087 murt0075 myster0025 natali0032 natiu0024 nefand0023 negar0031 nineui0025 nium0038 noxi0058 oblect0020 oras0023 ornau0020 oro0028 oth0042 pabula0089 parcen0023 paruip0085 patiem0082 pauci0031 pc0088 pecud0029 penden0022 percen0090 permil0023 peruas0091 piis0021 pior0040 pios0023 plebei0033 pluui0039 poxtic0080 praemi0031 praep0023 prefu0022 prerog0091 pres0028 presid0026 prosan0051 prospi0028 prosun0048 pub0058 pugil0022 pustul0061 quanta0045 quaren0085 quassa0030 quil0021 quoil0076 quoquo0041 reflex0090 refuta0044 reiqu0025 republ0023 rer0929 residu0024 resrag0063 reuiui0035 rhoss0083 rogar0036 ruer0020 rum0020 sacerr0087 sarc0041 sau0046 scenit0071 schol0020 sexdec0020 seythi0043 singil0046 somni0030 sonit0042 sortun0026 srumen0081 stian0090 studit0091 suar0028 suaui0051 subs0023 succur0059 sucul0040 suiqu0087 suor0443 superm0024 superp0084 tet0021 theude0028 titill0040 toti0031 tripar0026 troian0028 tuar0043 tueb0020 tuor0034 uastan0024 uectur0090 uess0022 uetera0023 ueu0039 uirtut0034 ulilit0067 ungles0037 ungul0041 unis0089 uolume0021 uor0040 uosqu0030 zab0031
-τωνδ in2500 non3500
-τωοντ et9100
-τωσ et9400
-υʹ et8600
-υαδ hyad3860 sucul5049
-υαιν p5100
-υακινθ hyacin6374
-υαλ uitr8842
-υαλιν uitre7161
-υβρ contum3421 iniur2110
-υβριζ contum3508 iniur2303
-υβριοπ sib9000
-υβριστ et2200 in2300
-υγει sanit7522
-υγι san6605
-υγιαιν et2800 san4302
-υγιει sanit9711
-υγιειν salubr6825 seu2500
-υγιν hyg4776
-υγιωσ et9400
-υγρ humid3357
-υγροτ et7800
-υγροτη hum4502 humidi2936
-υδα aqu8603
-υδατ aqu8444
-υδρ hydr8964
-υδρι hydr5617 hydri3992
-υδροπα hydrop8458
-υδροχο aquar9276
-υδρωπι hydrop8515
-υδωρ aqu8532
-υει suill9040
-υετ pluu6746
-υετι pluu8510
-υηʹ post4200
-υθωσ ann8100
-υιδσ fil9000
-υιε fil4200
-υιικ ex3100 fil6200
-υιο fil7019 fili1123 gli0024 spirac0086
-υιοθεσ adopt5936 fili2400
-υιοθετ adopt5211 qui2500
-υιον fil8116 fill0024
-υιοσ fil8617
-υιοτ filiat4520
-υιοτητ filiat9419
-υιω fil7305
-υιων fili6309
-υκεʹ ad8800
-υλʹ ann8900
-υλα ac6900
-υλη mat6011
-υλην mat6612
-υλησ mat5712
-υλικ materi4814
-υλων ac9100
-υμασ uos7742
-υμε uos8531
-υμεναι hymenz4980
-υμετερ uestr7716
-υμην uob7801
-υμιν uob7064
-υμν hymn3461
-υμνειτ laudat5504
-υμνησ laudab3506 qui2400
-υμνησω laud7000
-υμνογρ hymnog6368
-υμνολο hymn2003 laud3001
-υμνουμ laud4802
-υμνωδι hymn2203 hymnod1372 laud3100
-υμων patiar0029 ues0246 uestr5761 uobisc0033
-υν in9100
-υου et5000
-υπ ab2806 coss0246 emilia0066 silan0033 ympi0082
-υπαγ uad3525
-υπαγαγ in4800 qui2600
-υπαγορ dict9400
-υπαιθρ dio4335 sub5400
-υπαινι et9100
-υπακο obedie8331
-υπακου obed1928 obedi1139
-υπαλλα per8900
-υπαλλη gen2100 subalt4965
-υπανοι aper2802 in2100 ut2600
-υπαντ ad9000
-υπαντα occurr3601 tenent2104
-υπαντι in9100
-υπαπαν occurs5505
-υπαπισ de8200
-υπαρ est3700 pro4200
-υπαρκτ exsist5900
-υπαρξ exsist3310
-υπαρχ inest0220
-υπατ cens0027 consul5009
-υπατει consul4602
-υπατευ consul6202
-υπατι hypat9178
-υπεβαλ sacrif7901
-υπεβιβ loc3500 uigesi2503
-υπεγρα subscr6029
-υπεδ est9100
-υπεδει et4100 in4100
-υπεδεξ et3600 suscep5602
-υπεδεχ ips9100
-υπεθ et9000
-υπεικ ut2600
-υπειλη non9000
-υπεισε et8900
-υπεκει eti2600 obnox2802
-υπεκκα est2900 fom1085 succen4815
-υπεκρι qui3100 se4300
-υπελαβ suscep9100
-υπελει in8800
-υπεμει sustin4107
-υπεμφα ill3700 in2100
-υπεναν aduers4000 host2000
-υπεξελ excip8902
-υπεξου potest4101
-υπεπεσ et7100
-υπεποι se8800
-υπερ inexco0052 plusqu0038 pro4939 sportu0029 supr1329 upr0022
-υπεραγ acrost0027 sancti2202
-υπεραι extoll9306
-υπεραν et2800 supr2403
-υπεραπ ut9100
-υπεραρ e3000 princi2700 supr3800
-υπερασ protec4615 proteg2310
-υπερβ et2800 in2300 qui3300
-υπερβα hyperb0223
-υπερβε hyperb8507
-υπερβο hyperb0430
-υπερει est9000
-υπερεκ abunda2903 et2000 ex2200
-υπερεν glorio5903 superg3612
-υπερεξ infini7801
-υπερεπ abunda7602
-υπερετ se8600
-υπερευ pro9700
-υπερηφ superb7333 uperb0181
-υπερθ in8400
-υπερθα ut8500
-υπερθε superd1088
-υπεριδ omn9300
-υπερισ et9200
-υπερκ emin3007 ill2200 superi2400
-υπερκα et4600 pulchr3801
-υπερκε cornis1462 est2300
-υπερκο supern2707
-υπερλα et9300
-υπερμα et5000 qui4200
-υπερμε ad9000
-υπερογ et8600
-υπεροπ leg7700
-υπερορ exsil2918
-υπερου supers3314
-υπεροχ excell4108
-υπερπλ et9100
-υπερτα et8900
-υπερτε et2200 superi2003
-υπερτι hypert1357 paoths0082
-υπερυμ laud2600 omn2500 superi2400 superl1985
-υπερυψ supere5511
-υπερφα et7800
-υπερφε ac9300
-υπερφρ est5200 non3200
-υπερφυ eximi0320
-υπερφω et8000
-υπερχ sol8400
-υπερω cum2100 et3200 in3500
-υπερωρ et7600
-υπεσημ et9100
-υπεστ et3700
-υπεστε cum7800
-υπεστρ reuers2607
-υπεσχ pollic2100 promis2103
-υπεταγ subiec9401
-υπεταξ subiec4102
-υπετιθ ess9400
-υπευθυ et4600 obnox3907
-υπεφην in7100
-υπεχ in6000
-υπεχωρ atqu4700 uer4100
-υπηγαγ subeg3706
-υπηκ et8700
-υπηκο subdit1821
-υπηκου est3200 obaudi1229
-υπην sed9100
-υπηντ occurr7604
-υπηρ et3100 minist6502
-υπηρεσ minist5105
-υπηρετ minist5615
-υπηρξ et9500
-υπηρχ erat2401
-υπισχν pollic3711 se2100
-υπν somn6741
-υπνωσ et4600 obdorm2810
-υπνωττ et9200
-υπο a4016 argill0070 desum0034 illect0091 strab0031 sub1327
-υποβαλ et2400 subiic3006
-υποβεβ qui3300 ut3300
-υποβιβ in2500 qui3200
-υποβλε et8800
-υποβλη deposi2500 et6500
-υποβολ donat3404 nupti3101 propt2400
-υποβρυ in9000
-υπογει ali8500
-υπογρα subscr3629 subser0635
-υπογυι in9000
-υποδ et8700
-υποδεε oct2401 reliqu3800
-υποδει exempl4515
-υποδεξ suscep2100
-υποδεχ suscip2604
-υποδη calce1929 calcea4974
-υποδηλ et9000
-υποδια bypodi0555 hypodi2880 subdia3969 subdiu0951
-υποδοχ ad4300 suscip2201
-υποδυ uel9100
-υποζυγ iument7817
-υποθ caus2101
-υποθεμ et8200
-υποθερ qui8700
-υποθεσ argume2411 caus2201 hypoth0523
-υποθετ hypoth5609
-υποθηκ ac2400 hypoth2812
-υποκ subiic2506
-υποκαθ ad3100 et5700
-υποκατ et2800 sub2801 subt1744
-υποκει subiec4622 ubiect0342
-υποκεκ p8500
-υποκλι ab2600 ill2500
-υποκρι hypocr2392 simula2611
-υπολαβ et2900 respon2700 suspic2803
-υπολαμ est2700 existi3002
-υποληπ intell3200
-υποληψ existi2002 opin4304
-υπολογ nec9200
-υπολοι ex5400 in3200
-υπομει et4500
-υπομιμ adm2105 et3700 mem3800
-υπομν ad3000 et5900
-υπομνη hypomn0283
-υπομον patien7333
-υπονο ac3200 in3800
-υπονοι suspic5010
-υπονοτ et8200
-υποπεπ qui5800
-υποπιπ subste1743 substr1322 succum0931
-υποποδ scabel5957
-υποπτ iis9000
-υποπτε suspic3509
-υποπτω ad2400 substr5314
-υποσημ signif9400
-υποσκε suppla9400
-υποστ hyp0131 hypost3623
-υποστα hyp0158 hyposl0060 hypost4261 pers2710
-υποστε grat7800
-υποστη et3100 sust2203
-υποστρ reuers2109
-υποσυρ hoc3100 se6000
-υποσχ promis2904
-υποσχε pollic2105 promis4607
-υποταγ subiec4007
-υποτακ qui8600
-υποταξ subiec2501 subiic2502
-υποτασ subiic3805
-υποτατ subiic9301
-υποτελ subiec8500
-υποτετ et4300 subiec3402
-υποτιθ et3200 supp1127
-υποτοπ in7300
-υποτρε sol3000 terr5300
-υποτυπ et3900 in2100 libr2400
-υπουργ minist4304
-υποφαι et8900
-υποφερ non8500
-υποχει et3600 in3000 subiec2801
-υποχθο subter6700
-υποχρ debit8701
-υποχωρ et2100 retroc0521
-υποψαλ uersic8602
-υποψηφ elect7602
-υποψι suspic4712
-υποψιθ cui6000 init3300
-υπτι pag6200
-υπτιαζ in8200
-υπωλισ fil8500
-υπωπτε suspic2702
-υπωρει mont9000
-υρασ in2800 uid6600
-υρκαν hyrcan7665
-υρκανι hyrcan7010 iub2300
-υσ et8100
-υσσ in8200
-υσσωπ hyssop8469
-υστασπ hystas9157
-υστατ postre4305
-υστερ poste2122
-υστερα die2301 postri2615
-υστερη defect3803 inop2201
-υτι quod8200
-υτο et5700 uers3200
-υτοσ et7300
-υυχ anim7700
-υφ a2102 retrac0128
-υφαιν contex6004
-υφαντ est8800
-υφαντι omn2600 philos4400
-υφε ex3300 unit2500
-υφειμε inferi3402
-υφελ qui9200
-υφελκ et8500
-υφεσ et3300 intens2200
-υφεστα subsis9401
-υφεστη subsis3904
-υφεστω subsis4109
-υφι omn8600
-υφιστ et9300
-υφιστα et3200 quam2100 subsis2302
-υφορωμ et3800 in4900
-υψε et5000 in2800
-υψηλ excels2335 hypsel0172 sublim3121
-υψηλοτ alti1443 sublim2914
-υψηλοφ aut3500 superb6003
-υψιμεδ in5400
-υψιστ altiss6358
-υψο alt2600 et2300
-υψοθ et2600 in4000
-υψοσ altitu2230
-υψουμε exalt4604
-υψουτ ac2000 exalt4105
-υψω exalia0450 exalta3711
-υψωθ exalt6129
-υψωθησ exalta8015
-υψωθητ exalt6206
-υψωσ et2200 exalta3427
-υψωσωμ exalt5901
-υωμαι roman9100
-φiλ phil8404
-φαβε fabe8083
-φαβι fab9320
-φαβιαν fabian8383
-φαγ comed3229 comedi0676 edant0144 manduc2030
-φαγητ comed6003 quid3400
-φαγωμ comed2601 edam4054
-φαδ fad8888
-φαε lum5400
-φαειν an2900 appare2700 sub3600
-φαεσφο splend2300 tenent2506
-φαι dic3000 fusc0286
-φαιδρ ac2900
-φαιδρο splend3202
-φαιδρυ illust9300
-φαιν app1427 appare1025 hirund0033 phaeno0165 phenom0057 uisu0033
-φαινοι cum6300 uerb2500
-φακε phace9052
-φακεωλ phaceo7775
-φακτ fact8000
-φαλαγγ phalan2455
-φαλαγξ phalan7010
-φαλακρ sed3700
-φαλεκ phalec3464
-φαλκιδ falcid7873
-φαμ dic6301
-φαμεν et5300 impera3500
-φαμενω phamen8368
-φαμιλι famili7801
-φανει qua2000
-φανεισ apparu2301 qua2900
-φανερ manife3211
-φανερο et3500 manife5201
-φανερω manife2809
-φανησ appar4206
-φαντασ gauiac0192 imagin2159 phanta2278
-φανω part7900
-φαο la8000
-φαοσ et9000
-φαρ phar7946 pharan1057
-φαρα phara8273
-φαραγγ uall7205
-φαραγξ in2100 uall7002
-φαρετρ pharet9292
-φαρισα phar0727 pharis8355
-φαρμακ medica1555 pharma1698 remed0022 uenefi0961 uenen1628
-φαρσαλ pharsa8580
-φαρυγξ eius4600 guttur4613
-φασ aiunt1445 dic2203 spectr0036
-φασαηλ phasae8974
-φασιδ phasid8575
-φατ dic8700
-φατν praese6702 recl0739
-φατνω cupres3614 laquea5777
-φατρι et5000 fact3300
-φαυλ mal2703
-φαυλοτ et2900 qui3900
-φαυστ faust9211
-φαυστι faust8610
-φεβρου februa6763
-φεγγ lun2300 splend5900
-φεγγεσ u8200
-φειδ et2900 parc3922
-φειδωλ et7800
-φεισ parc7019
-φελων sacerd7000
-φενσ est8600
-φερ age0330 conuol0087 ferent0523 fers0061 fert0226 pher0134 portan0024 portas0022
-φεραι pher3804 pherz4787
-φερεζα pherez5052 tribu2500
-φερμ pherm5486 pherme3080
-φερραρ ferrar8851
-φερωνυ nom5700 uer2200
-φερωρ pher7210
-φευ heu2423 proh1335
-φευγ fug3716 fugien2038
-φευγετ qui7100
-φευξ fugi6616
-φηλικ felic9210
-φηλιξ felix9635
-φηλωσ u8600
-φημιζ se3000
-φησ ais0021 ait2041 aitqu0031 inqu4365
-φησι inqu9400
-φηστ fest6402
-φθαν et2200
-φθαρ corrum2202 corrup3400 et3200
-φθαρει corrup4601 qua3700
-φθαρησ u8900
-φθαρτ corrup6712
-φθασασ ad9000
-φθεγγ loqu4005
-φθεγξ loqu4300 ut5100
-φθειρ corrum3922
-φθιν die3300 ment4400
-φθινοπ autumn7145
-φθογγ phthon0453 son3609 uoc2400
-φθον inuid6751 inuide0737 inuidi0737
-φθονερ inuid8704
-φθονου eum9300
-φθορ corrup4733 stupr0332
-φθοροπ o8900
-φι ex8400
-φιαλ phial8972
-φιλ amas0030 amic4262 char0321 phil0126 scis0026 sod0025
-φιλαγα amatri1788 bon4300
-φιλαδε frater2017 philad3565
-φιλαλη uerit8300
-φιλαμα est7900
-φιλανθ benign1726 clemen1227 philan0138
-φιλαργ auarit6818
-φιλαρε philar8373
-φιλαρχ cupidi8901
-φιλη oscul8820
-φιληδο uolupt7705
-φιλημ philem8818
-φιλημο philem9558
-φιλησ in8600
-φιλησα oscul7902
-φιλητ philet8888
-φιλι amicit4453
-φιλικ amic9300
-φιλιππ philip9170
-φιλιστ philis8626
-φιλιωσ ad5900
-φιλοδο glor7000 inan2603
-φιλοδω ut6400
-φιλοθε i2000 philot4043 qui2300
-φιλοικ clemen3000 miseri6000
-φιλοκα philoc9023
-φιλοκρ philoc7615
-φιλολο philol8565
-φιλομα discen9521
-φιλομη philom6852
-φιλομι philom9336
-φιλονε conten6612
-φιλοξε hospit8115 philox0786
-φιλοπα philop4829
-φιλοπε ut8800
-φιλοπλ diuiti7501
-φιλοπο philop1645
-φιλοπτ et8000
-φιλοσο philos6674
-φιλοστ affect3000 philos6202
-φιλοτι ambiti0443
-φιλουμ amam2085 dilig7301
-φιλουν amant3704 dilig2200 et3200
-φιλοφρ et3400 impera2400
-φιλοχρ christ2400
-φιλτατ charis4914
-φιλτρ amor6805 philtr0486
-φιλων phil9307
-φιμωθη obmute8300
-φινε phine9596
-φιρμιλ firmil9493
-φισκ fisc7107
-φλαβια flauia8971
-φλακκ flacc9164
-φλαμιγ flamin6270
-φλαμιν flam8324
-φλαμου flammu4859 flamul3971
-φλαυιτ flauit5686
-φλβʹ ann8500
-φλεβ uen7500
-φλεγ et2900 ign2101 non2000
-φλεγμα et8200
-φλεγμο a5600
-φλεξ o8900
-φληναφ atqu3000 fabul2600
-φλογ flamm6336
-φλογερ salu8901
-φλογιζ inflam5903
-φλογωδ et8500
-φλοξ flamm4708
-φλυαρι et9000
-φλωρ flor8901
-φλωρεν floren8327
-φλωρια floria8653
-φλωριν flor8902
-φοβ met2024 tim4152 time0433
-φοβεισ ne4900 tim4001
-φοβερ terrib2853 timend0329 tremen1125
-φοβερι iras3839 terr4900
-φοβερω terr2000 terrib6809
-φοβηθη tim2201 timeb1846 timet1193
-φοβηθω time9308
-φοβουμ tim2403 timent3424
-φοινικ palm1824 phceni0685 phoeni1557 punice0664
-φοινιξ in2200 palm4110 ut2100
-φοιτ ad4400 et3000
-φοιτητ discip7401
-φον caed1834 homici2148 strag0220
-φονευ occid3603
-φονευθ interf4702
-φονευσ interf2103 occid3704
-φονευτ homici7506
-φονικ per8800
-φορ tribut1526
-φορβαδ equ8200
-φορε gestam3446
-φορει fercul2400 gestat2486 lectic3133
-φορεσ o2400 qui3500
-φορολο tribut5900
-φορουν qui5300 uest2100
-φορτηγ in8100
-φορτι oner2917 onus3220
-φορτικ molest5503
-φορων phoron2580
-φοσ natur9600
-φοσατ lib5400
-φοσσατ castr3301 fossat1894 sossat1092
-φουλβι fuluia5485
-φουσκ arm5000
-φοωσ in8000
-φρα fratr3000 styl5111
-φραγγ franc7736
-φραγγι et2300 franc3909 in2200
-φραγγο phrang8383
-φραγκ franc9508
-φραγκι franci4804
-φραγμ mac1823 maceri1293 sep4112
-φραζ ut8000
-φραντζ franci8808
-φρασ elocut1530 et3300 phras0575
-φρατρι aut2600 coniur2103 fact2300 sodali2022
-φρε in9100
-φρεαρ pute7631
-φρεατ put2400 pute6034
-φρεδερ freder8374
-φρεν et2200 ment5701
-φρεναπ p8200
-φρενηρ et7300
-φρερι fratr3700 freri1980 impera3200
-φρικαλ in8500
-φρικτ tremen2929
-φρικτο et8600
-φρικωδ et6200
-φριττ et6900
-φρον sap0730
-φρονησ pruden4907
-φρονιμ pruden7010
-φρονοι german8600
-φρονου qui2900 sent2003
-φροντ cur7800
-φροντι cur3712
-φρουδ stell8500
-φρουρ custod2608
-φρουρι castel2446
-φρυγ phryg9322
-φρυγι phryg8447 phrygi0992
-φυγ fug4324
-φυγαδ et5900 in3300
-φυγαδε et3900 fug5002
-φυγωμ fugi9410
-φυλ trib5827 tribub0566
-φυλακ custod3824
-φυλακι in7600
-φυλακτ aut2400 et3400 phylac2550
-φυλαξ cust0726 custod2306
-φυλαρχ phylar3085 trib6400
-φυλασσ custod3306
-φυλαχθ seru3101
-φυλλ fol5236 foli2200
-φυντ cum6300
-φυομεν ac8100
-φυουσ qua8900
-φυρα mass6851
-φυσ indol0123 innatu0037 natur8682 naturz0056
-φυσι non3500 qua4100
-φυσια anim8400
-φυσικ natura7051 physic0666
-φυσικω natura5614
-φυσιολ et2000 natur2200 physio2788
-φυτ arb2211 plant4039
-φυτευ plant5805 qui3600
-φυτικ uegela1087 uegeta3247
-φυτοσπ in8400
-φυτουρ omn8600
-φωκ phoc6355
-φωκαι phocae2961 phocz1992
-φων uoc5930 uox1359 uoz0189
-φωνητι uoc8500
-φωνουν et2500 qui4800
-φωρ fur9001
-φωραθ depreh9604
-φωραθε depreh4505 fuer3300
-φωρασ et8300
-φωσ luc2319 lumen3958 lux1850 luz0122
-φωσσατ exerci8900
-φωστηρ lum2304 lumina4365
-φωσφορ aut6500 man2100
-φωτ iuc0229 ium0195 luc3725 lum3550
-φωταγω illum2704
-φωταυγ uirg8700
-φωταψι lum8801
-φωτειν et2100 lucid3411 photin0090
-φωτι phot9643
-φωτιζ illum3542
-φωτισ illum3413 illumi2705
-φωτισθ illumi6706 qui2100
-φωτισμ illumi4214
-φωτιστ et2300 illumi6707
-φωτοδο dat2700 luc6700
-φωτοει omn5200 te3400
-φωτοφο lucif6006 o3100
-χ6ʹ ann8100
-χʹ uii6401
-χαβδ chabda8586
-χαγαν chagan9488
-χαζαρ chazar8956
-χαζαρι chazar9036
-χαηρ aue8903
-χαι est2300 et4100 ut2000
-χαιρ alm0030 aue0758 auet0027 gand0093 gaud2323 gaude0462 gauden0646 gaudet0379 saluet0177
-χαλαζ grand7241
-χαλδ chald7640
-χαλδαι chalda4171
-χαλδι chald6938
-χαλεβ chaleb4088
-χαλεπ chalep0246 grau2604
-χαλεπα et8700
-χαλεπη de3300 id4500
-χαλεπι chalep8641
-χαληλ chalel5783
-χαλιλ chatit2770 halil5467
-χαλιν fren5650
-χαλκ aene0850 aere1161 aes0455 chalc0862
-χαλκε erat8200
-χαλκηδ chalce8554
-χαλκιδ chalci7454
-χαλκολ chalco6718
-χαλκοπ chalco9339
-χαλκοτ id5600
-χαλκου cod8500
-χαλουφ chalup6385
-χαμ cham3748 hum3903
-χαμαιλ ali8200
-χαμζ hamz6373
-χαμουζ et8000
-χαμωσ cham5208
-χαν chan2464 in6500
-χανα chanaa8489
-χανανα chanan9769
-χανανι chanan5104
-χανδρη chandr9393
-χαοσ cha9376
-χαρ gaud1441 grat5239
-χαραγ charac3810
-χαραδρ charad2480 de2900 uerb2300
-χαρακ castr2703 uall3407
-χαρακτ charac2551 lineam0060
-χαρασσ et8100
-χαρατι charat9089
-χαρησ gaud9500
-χαρητ char7502
-χαριεν episco7700
-χαριεσ ac2300 et5700
-χαριζ et2200
-χαριου chario5272
-χαρισ charig0181 charis1831 don4617
-χαριστ act2600 grati3803
-χαριτ grat6626 gratiz0463
-χαριτι charit8600
-χαριτω grat5100
-χαρμον gaud5701 laetit3300
-χαρμοσ gaud7701
-χαρσια charsi9473
-χαρτ chart7142
-χαρτι chart9008
-χαρτου chartu9534
-χαρτοφ charto5678 chartu3131
-χαρυβδ charyb9180
-χασ hiat8700
-χασαν chasan8948
-χασανε chasan8612
-χασπ de8500
-χαυνοτ et8300
-χαυνω ad8500
-χαυνωσ ab5200
-χεβρ chebr9161
-χεηρ man9300
-χει in8400
-χειλ lab3004 labi2877 labr0857
-χειμ hiems5061 tempes3404
-χειμαζ iact2102 tempes3602
-χειμαι hiem3303 tempes3901
-χειμαρ torren8652
-χειμερ hibern7153
-χειμων hiem3756 hyem0291
-χειρ deteri0231 man7550 pei0332
-χειραγ ad2000 man2400 manudu1971
-χειριζ et2600 qui6500
-χειρογ chirog9763
-χειροθ imposi3308 man4600
-χειροκ man9300
-χειρομ et8400
-χειρον deteri2923 et2000 pei2817
-χειροπ man2100 manufa4059
-χειροτ ord2412 ordina4262 ordiua0090
-χειρωθ in8000
-χειρωσ et7400
-χελιδ hirund8759
-χελιδο chelid2983 et5100
-χελκι chelci5883
-χελων testud3362
-χερ illot0024 man7309
-χερι cher6364
-χερμελ cherme8854
-χερουβ cherub7569
-χερρον cherso7772
-χερσ terr4200
-χερσαι et2100 terres6708
-χερσων chers7374 cherso2313
-χετται chettz7249
-χηλ chel6665 chelz1271
-χηρ uidu8366
-χηρει uiduit9660
-χηρευ elect3000 uacant5707
-χηρευσ uidu8902
-χθαμαλ et4800 in3900
-χθεσ her4714
-χθον in2100 terr3700
-χθονι uirg2500
-χιι et9100
-χιλι mill7814
-χιλιαδ 1000000168 chilia0233 mill6619
-χιλιαρ chilia0844 tribun4910
-χιλιετ ann8300
-χιο chi6425
-χιον chi2913 niu5543
-χιτων tunic5551
-χιω chi9306
-χιων nix7452
-χλ triang2301
-χλαμυδ chlamy9487
-χλεατ chle8385
-χλευ et9300
-χλευαζ dic9000
-χλιαρ tepid5895
-χλιαρη chliar8058
-χλο herb6114
-χλωρ chl2086 uirid4925
-χνο pulu8402
-χοικ terren8005
-χοιρ porc8047
-χοιρει carn4300 porc5005
-χοιρωδ ad3200 et5300
-χολ bil2029 et2200 fel2337
-χονδρ est8900
-χοοσ de2800 pulu6604
-χορ chor7752
-χορδ chord9593
-χορει chor4306 chore4284
-χορευ et9200
-χορευσ omn8200
-χορηγ et3200 supped2519
-χορηγι et5700
-χοροσ copi2300 corosa3685
-χοροστ chor9303
-χορτ fen3950 gram0554
-χορτασ et3600 satura4822
-χοσρο chosro7175
-χου chus4953
-χουμν chumn0020 et3500 impera4300
-χουν pulu4715
-χουσ pulu9107
-χρ null8200
-χρε debit2017
-χρει usum0823
-χρειωδ necess4601
-χρελ chrel9345
-χρεμετ facult3600 hinnie4869
-χρεωστ deb4200 debit5504
-χρεωφε debit9302
-χρη pecun1651 pecuni1269
-χρηζ indig2407 opus2001
-χρην oport3401
-χρησαι et5100 non3300
-χρησαμ usus2209
-χρησθ uti2504
-χρησι sunt2700 util4703
-χρησιμ util2714
-χρησμ oracul7417
-χρηστ bon3604
-χρηστε est8800
-χρηστο benign2412 bonit2615
-χρητ uel9300
-χρι inung0834 ung2435 ungent0026
-χριομε et8200
-χρισ chrism1944 unct5132
-χρισθ unct6907
-χριστ chr0235 christ9679 crist0085
-χριστε christ8300
-χριστι christ8813 cristi0079
-χριστο christ8602
-χριστω christ9800
-χρο col5002
-χροι col7202
-χρον chrono0038 prefin0092 temp5830
-χρονι ad2300 et4600 temp2200
-χρονιζ in5300
-χρονικ temp2100 tempor3118
-χρονογ chrono8723
-χρυσ aur4216 aure3534 chrys0160
-χρυσαν chrysa8315
-χρυσαφ chrysa9559
-χρυσε aure5002 in2700
-χρυσει port5200
-χρυσεμ conspi2600 in3800 uid2700
-χρυσηλ chryse8548
-χρυσι aur6712
-χρυσιν aure5501 numm2405
-χρυσο aure8407
-χρυσοβ aure2601 bull3030
-χρυσοκ aure2400
-χρυσολ chryso8701
-χρυσοπ chryso9706
-χρυσορ aure2501 chryso3507 funden0875
-χρυσοσ chryso9033
-χρυσου aur3600 chryso3502
-χρυσοχ chryso8203
-χρω col6813
-χρωβατ chroba8638
-χρωμεθ et8000
-χρωμεν utent1537
-χρωντ utuntu5117
-χρωτ et8600
-χυμ hum3904
-χυσ in8900
-χωλ claud6921
-χωματ agg8825
-χων chon9274
-χωνει lapid3400 tormen5802
-χωνιατ choni2657 chonia5932
-χωρ absqu0624 archiu0065 ardel0021 argiu0024 euast0090 reg2819 region0060 retz0041 sandal0025
-χωρεπι chorep8590
-χωρηβ choreb8981
-χωρησ cum4300
-χωρησα in4900
-χωρητι capac9116
-χωρι loc3004
-χωριζ a2700 separ2728
-χωριζε infide7800
-χωρισ a5100 separ4607
-χωρισθ a2700 ab2200 separa2604
-χωρισμ ac3300 corp2000 et3600
-χωριστ separa5605
-χωρουν et2800 in2600
-ψ b3800 c2300
-ψaλm psalm6601
-ψακ imb5208 stilla4035
-ψακαζ 14800
-ψαλ psall5013
-ψαλm psalm7602
-ψαλατ psalli5426 uers3200
-ψαλλ psall2668 psalle1094 psalli0438
-ψαλμ psalm6965
-ψαλμικ psalm5602 psalmi3823
-ψαλμωδ psalmi2248 psalmo4979
-ψαλμωο psalm8300
-ψαλτ cant6510
-ψαλτηρ psalt8586
-ψαμμ aren5226
-ψαμμου ann8100
-ψαυστ omn7800
-ψεγ et8500
-ψεκαδ gutt7590
-ψελλ psell9427
-ψευδ fals2431 falsit0255 mendac3764
-ψευδαδ fals8201
-ψευδαπ pseuda8247
-ψευδολ et8000
-ψευδομ fals5806 mentim0779 testim2800
-ψευδοπ fals4103 pseudo5658
-ψευδοχ pseudo8006
-ψευδων fals8804
-ψευδωσ et9100
-ψευσ mendac5802 non3000
-ψευστ mendac4204 mendax3143
-ψηλαφη quod8600
-ψηλαφω qui5400 sacr3500
-ψηφ calcul0845 senten2407 suffra1235
-ψηφιδ et2600 ex6200 tessel0052
-ψηφιζ comput1026
-ψηφισ decret4504
-ψηφισθ elect7103
-ψιαθι matt8339
-ψιλ nud2818
-ψιχι et8300
-ψμιν uob8100
-ψξη 7688532
-ψογ a2400 uitupe4421
-ψοφ crepit0086 sent2300 son2502
-ψσματ cantic8501
-ψυγ anim8000
-ψυλλ et5700
-ψυξ resrig5755
-ψυχ anim9265 animab0257 animz0067 auim0065 frig0027 orc0024
-ψυχαγω consol3500 refrig3105
-ψυχικ anim4502
-ψυχοφθ a3700
-ψυχρ frigid7556
-ψυχροτ frig2405 frigid4913
-ψωμι pan9301
-ψωχ anim8700
-ω o2460 sod0029
-ωα et5300 ocul2600
-ωβασιλ p8800
-ωγ reg9200
-ωγυγ ogyg4951
-ωδα cantic9503
-ωδασ cantic9202
-ωδη cantic5107 ode1837
-ωδηγ dedux3912 eos5600
-ωδην cantic6107
-ωδησ cant3103 cantic4405
-ωδιν dol2203 partur2957
-ωδυν ad8900
-ωδων cantic6502
-ωετ in2000
-ωηθ et6500 qua2700
-ωκεαν ocean8263
-ωκεανο ocean8805
-ωκειωσ et8800
-ωκημεν reg4400
-ωκησ habita5302
-ωκοδομ aedifi2510
-ωκονομ a3900 ut2900
-ωλετ ad3700
-ωλιγωθ et8400
-ωμεν sim4303
-ωμιλ cum6000 et3200
-ωμνυ et8400
-ωμο hum7908
-ωμοιωθ est3200 fact2800 simil3501
-ωμοιωσ assimi7007 cui2500
-ωμολογ confes2507
-ωμον hum8402
-ωμοσ iurau5033
-ωμοτητ crudel7111 et2300
-ωμοφορ humera0047 omoph2877 pall6506
-ωμω hum4603 qua2900
-ωμων hum9806
-ων quib1923 quor1144
-ωνειδι exprob6315 uers2500
-ωνι et5300
-ωνομ erat4300
-ωνομαζ appell2801 nom3500
-ωνομασ nomina1723
-ωοντ et2000 in2400 se3000
-ωορυφ ooryph8888
-ωπερ a3200 in5400
-ωπλιζ et8400
-ωπλισμ et7400
-ωρ or8911
-ωρα hor6620 xm0124
-ωραθ apparu2401 fact2500
-ωραι formos0821 specio2641
-ωραιζ et8700
-ωραιωθ quam2000
-ωραν hor6309
-ωραρι horar1420 orar3706
-ωρασ hor6009 horz0045
-ωργιζ se8900
-ωργισθ es2600 irat4508
-ωρηβ et8700
-ωρι ori8805
-ωριαι hor2400 horar2635 term2201
-ωριγεν origen8768
-ωρισ statu2603
-ωρισαμ et5500 nec3800
-ωρισθ est3400
-ωρισμε 2440084 defini2206 determ0920
-ωριστ est3900
-ωριων ori8116
-ωρκισ adiura7131 uos2200
-ωρμημε ad2600
-ωρμηντ et4400 in3200
-ωρμητ ad2200 anim2800
-ωρολογ horolo7766
-ωρυξ et9000
-ωρων hor5803
-ωσ 8010038 allega0040 applau0088 boum0028 cen0021 ceu0264 coacer0023 defert0045 delini0023 dicat0020 dilut0065 domunc0077 dracul0023 effuls0038 expost0022 frer0088 fu0030 gemell0025 icut0036 illux0023 inqui0034 instar0222 introm0020 irreuo0028 messan0022 mt0033 pharen0044 pin0021 prout0021 pulsau0021 quas0829 quic0027 rubicu0056 sarden0021 semicu0024 serp0086 sicul0021 sicut0636 spars0027 still0022 strau0091 tamqu0022 tangu0096 tanqu1274 tanqua0095 tarcha0034 tell0027 uelut0841 ut3947 uti0326 utpot0349
-ωσαν quas2601
-ωσανν hosann7562
-ωσαυτω simili3013
-ωσε quas2202
-ωση ose7788
-ωσθ ut8700
-ωσι sint4103
-ωσιν sint4302
-ωσπερ perind0424 quemad2335 sicut1724
-ωστ ut4610
-ωτα aur8008
-ωτι aur2300 auricu4635
-ωτοσ aur9100
-ωτων aur6200 aut2400
-ωφειλ est9200
-ωφελ iuu1127 prodes1940 profu0739
-ωφελει utilit5326
-ωφεληθ utilit3903
-ωφελιμ est3400
-ωφθ apparu2513 uis2703
-ωχετ cum2100 et3100 in2200
-ωχοντ in4800 roman4300
-ωχρ et9100
-ϛ syn5901
-ϛ7 14500 24500
-ϛʹ 64323 u10333
+( (0 )0 )1 )4 )5 )6 )7 )8 *8 +4 )9 )b *r )ci )l *itud *lici *u )s )u (1 )0 *0 *1 *2 *3 *4 *5 *6 *7 *8 *9 *s )1 *0 *1 *2 *4 *5 *7 *8 )2 *0 *1 *2 *3 *5 *7 *8 *9 )3 *0 *1 *3 *4 *5 *6 *7 *8 )4 *0 *1 *2 *3 *4 *5 *6 *7 *8 *9 )5 *0 *1 *3 *4 *5 *7 *8 *9 )6 *1 *2 *5 *6 *8 )7 *0 *2 *4 *5 *7 *8 )8 *0 *2 *4 *5 *6 *7 *8 *a )9 *0 *2 *7 *9 )a *t )b )d )e )i )m )n )s )u )x )za (2 )0 *0 *5 *6 *8 )1 *1 *5 *6 )2 *2 *6 )3 *2 *5 *9 )4 *0 *4 *5 *6 )5 *0 *3 *5 )6 *3 *5 *6 )7 *0 *8 )8 *3 *7 *8 )9 *0 *5 )a )c *ul )d )g )m )nim )qu +al ,ni )s *t )t *qu )ut (3 )0 *0 )1 *2 *4 *5 *8 )2 *7 )3 *4 *5 )4 *4 *7 *8 )5 *0 *3 *5 *6 )6 *5 *7 )7 *1 *2 *3 *4 *5 *6 *9 )8 *0 *3 *4 *5 )9 *2 *5 *6 *8 )b )c )d )i (4 )0 *0 *1 *3 *4 *5 *6 *7 )1 *0 *1 *4 *5 *9 )2 *0 *5 *9 )3 *1 *3 *4 )4 *8 )5 *0 )6 *1 *4 *5 )7 *5 *6 )8 *2 *3 *7 )9 *9 )a *m )d )rib (5 )0 *1 *2 *5 *8 )1 *0 *9 )2 *4 *9 )3 *5 )4 )5 *5 )6 *5 *7 *8 *9 *d )7 *6 )8 *5 )9 )c )e )i (6 )0 *0 *9 *s )1 )2 *7 )3 *0 )4 *5 *9 )5 *0 )6 )7 )8 *1 *3 )9 )a )cul )d )mn )per )s )t )x (7 )0 *5 *9 )1 *6 )2 )3 )4 )5 *0 )6 )7 )8 )9 *9 )d )g )h )p (8 )0 *0 *1 *l +lic *s )1 *0 *1 *a )2 )3 )4 )5 )6 *d )7 )8 )9 *9 )a *cr )c )d )e )i )s )u *0 *2 *u (9 )0 )1 )2 )3 )4 *9 )5 )6 )7 )8 )9 *0 *2 (a )0 )1 )4 )6 *yo ,g )a *a *l *n +ct *r *s )b *act +lie +r +sg +t *b +at +reu *c +d *d +ena ,ri +i ,c -a ,d ,t +uc -e -t ,x *e +g +l +nn +r ,c ,r -a +sal ,s -a ,t +und -t *fu *gar *horr *i +ath +b +ec -i -t ,nt +g ,en +ic -i +mel +r +t ,ur +u ,d ,ng ,r -a +z *l +ab ,ct ,t -u +eg -a +u ,en ,t *n +eg -a +u ,en *ol ,e -b -n -u ,it +m ,in +rt -i *r +a ,b -a ,h -a ,k ,m ,s +enu ,pt +h +ip -i -u +od ,g -a +ump ,p -t *s +al -o +ced -s ,id -n -s ,on +ent +imi ,nt ,st +olu ,rb -p +qu +t ,er ,in ,ra -u ,ul +um -e -p ,rd *t *uc +nd -a +s ,iu +t *yd ,en +ss )c *ac ,ia +dem +rna *c +ar +ed -e -i ,l -e ,nd -t ,p -e -i -l -t ,rs ,ss +id -e ,nc -g ,p -i ,t ,u +lam +ol ,mm +res -t +ubi -u ,ga ,mb -u ,r -a -r ,s -a *e +d ,iz +pha +r ,b -i ,d -o ,ri ,u -a +s +t *h +a ,ab ,b ,e ,i ,mo ,r ,s ,z +elo ,ro +i ,ll ,me ,to +rid *i +ent +nac ,dy +t *k *l *olut *qu ,ie -r -s *r +ame +i ,fi ,le -i ,m ,s -i ,t +oam ,po ,sa -t *t +i ,u +ual -r ,os ,r *u +l ,e +m ,en +s ,il +t ,i -s )d *a +ct +equ +g +m ,an -r -t +n +per ,t -a +r +ug -e ,lp *b +u *d +ec ,nd -t +ic -e -t ,d -e -i ,sc ,t -a -i ,x +ubi ,c -e -i -t ,x -i *e +g +lph +m ,pt +ps ,t +r +s ,d ,s ,t +und -t *fu ,tu *h +a ,ec -r -s +bib ,uc +ere +ib -e -i -u +ort +uc ,ec +zre *i +abe ,c -e +b +ec -i -t ,nt +g +ic -i +m ,en ,pl +nin ,ue +p ,is +r +t +udi ,l ,me ,nc -g -x ,r -a ,t -r ,u -a *m +ill -t ,ni ,r -a -e ,s -c -s -t ,tt ,u ,xt +od ,ne -i -u ,t ,u -e *naui +ect +ot -a +um -e *ol ,es -u +n ,a ,i -b -d +pt -a -i +r ,ab -n -r -s -t -u ,ie ,n -a ,t *ranu ,st +ian *s +cen ,ri +int +pec +t ,an ,it ,ri -u *u +ect ,h ,n -i -t ,ra -b -e -s -t +l ,an -t ,t -e +mbr +n ,at ,c +oc -a ,lu +r ,n +st +yer *yt *z )e *d +ifi ,si ,tu *g +r ,it ,ot +yp -t *mul -a -e *ne +igm *q +u ,ab -l -n -t ,in -p -s -t -u *r +ar +e +i +m +ug ,mn *s +t ,i -m -u ,u -a *t +ern +h ,er ,io *u )f *ec ,t +r *f +abi ,t -i +ec -i -t ,re -r -t +ic -i ,g ,ng -i ,rm ,x +lat ,ic -g -x ,u -e +ric +u ,lg -s *i *l +ic -i -t ,rm *r +ic -a *ﬀect +fec )g *ab +g +m ,em +nt -u +p ,en -t +r ,en +s +t ,h -a -i -o ,ur *bar *e +b +d +l ,l +n ,d ,t +r +s ,il +t *g +a ,e +e +lut +rau ,ed -g -s *i +l ,it +m +n +s +t ,an -s -t ,ur *laid *m +en *n +it +oet ,sc ,u -i *o +n ,is ,ot *r +est +ico -u ,ge ,pp *unt -u +s *yp ,ii ,l -i ,t -i )h *a *i )i *a +c +x *eb +nt *gypt *m *n +t *o *r *s *t +hal +qu *unt )k *er )l *a +bas +cr -i +m ,an ,un +n +p +r ,ic +s +t *b +an +ed +ug *cibi ,no +ora -r *d *e +b +man +nd ,t +r +s +x ,an -u ,ia +zan *g +u *i +b +c ,u -b -n +en -a -i +gua +isu +m ,en +nt +oqu +pt +qu -a -i -o +s +t ,ur +ud ,nd +z *l +ame ,ps ,t -i -u +ect ,g -a -o ,la -d -u ,mp ,nd ,u +ic -i ,d ,g -a ,l ,ng ,rm ,s ,tu +lat ,ic -g +ocu ,ph ,qu +ud *m *o *p +h ,a -b ,e ,on *s *t +ame ,r +emp ,nt ,ra -c -i -n -s -u +i ,l ,ss ,tu +r ,ac -h -x ,ib -x *u +e +m ,n +nt -u +t ,ar *yp )m *a +b ,il +lec ,th +m +n ,d -a ,t -i +r ,i -t ,ul +s ,e -n ,i ,tr +t ,h ,or ,ri +u +z *b +ab ,c ,g +i ,en ,g -e -u ,t -i +ob +r ,os +ul -a ,st *ceni *e +m +n ,t +r ,ad -m ,ba ,mu ,um +s ,i +t ,hy ,ur *i +ant +c ,is -t ,t +d +g +l ,ca ,ia ,l +nad +r +s ,s +t ,t *m +an -i +ian +o ,ni *n *o +d +gab +l ,ie +n +r ,rh +s +t +u ,e *ph ,ia -b -l -p -t +l ,ec -x ,i -f -s -t +ula ,t -a *r *t *ul +r ,at +ss -i *yc +gda +t )n *a +bat +cha -o +gog +log +n ,i +r ,ch ,gy +sta +the -o ,ol +u +xag -r ,im +zar *c +h ,ia +i ,ll ,pi +l ,if +t ,if -s -t ,z +yr -a -o -z *d +ac +ien +r ,ag ,e ,og -m -n *e +t ,h *g +ari +el -i -o -s -u +ipo +l ,ic +u ,l -a ,sl -t *heli *i +cet +l +m ,ab -d -l -n -t ,os ,s ,z *n +al +ect ,x +iba ,cu ,ue +ot +u ,b ,en ,l ,m -e ,nt *o +m ,e +n ,ym +s *r *selm *t +ago ,ra +e ,ce ,di ,fe ,gr ,ha ,lu ,n ,p -o ,qu ,ri ,tu ,ue +h ,em ,im ,ro ,us +ich -i ,do ,g ,me -i ,no ,oc -p ,p -a -h ,q -u ,rr ,sl -t ,th -y +on -i +r +s *ub +s *x +i ,et *y +s +t )o *d *n *to )p *a +g +me -z +sto +th *e +lat ,ba ,l +m +r ,i -e -r ,t -i ,u -i +s +x *hrod +th *i +b +c +ent +m +n +s *lesp *o +c ,al -u ,ha ,om ,ri -y +gra +l ,in ,l -i -o ,og +pht ,le +s ,ch ,la -o ,t -a -e -o -u +the *p +ar -a -e -i -u +eli -l ,nd -t ,t -e -i +ing +lau ,ic +one ,rt ,si -u +reb -c -h ,im ,ob -p +ul -s *r +il *sid ,m -a *t +i ,ss ,tu *ud +l *y )q *u +aed ,r ,ti +edu +il -e -o +m +s )r *a +b ,ia -c -s ,s +ch +d +m +n ,e ,t +r +s ,p +t ,r *b +it -r +ust *c +ad -i ,n +esi -s +h ,an ,ei -l -t ,id -e -l -m -p -s -t -u ,on +t ,ic +ub *d +abu +e ,l ,nt +u *e +fac ,ec +g +n ,t +obi ,pa +sac ,c +t ,h -u *g +eni -t +iu +ona +u ,en ,it ,me ,t -i +yr -o *i +adn ,n -i ,ra +d ,it +el ,t +m ,at ,in +och ,l ,ma +s ,t -a -e -i -o +thm *k *lifi *m +ame ,r ,t -h -u ,u +en -i -t +ig ,ll *n *om ,at *pad +hax *qume *r +ept +h ,ab +ian ,d ,p -i -u ,s +og -a *s +ac -i ,m +en -i +ino *t +ab -a ,pa ,si ,xe +em -i ,ri +icl -u ,fe -i *u +nd -i *x )s *a +mon +n +ph *c +al -o ,n +end -s -t ,s ,t -i +hol +isc ,t -i ,u +lep +rib -p +ula *drub *ect +ll +r *fici +lic *i +an ,ti +d +n ,ar *l +ici *ot *p +ar +ecl -t ,rg -i -n -r -s ,x +hal +ic -i ,d ,r -a +ort *s +ecl -t -u ,ns -t ,qu ,re -t -u ,ss ,u -e +ici ,d -e -u ,gn ,mi -u ,sl -t +lic ,u +ol +uef -s -t ,lt ,m -e -p ,r -g +yr -i *t +ant ,ro -t +eri +ipu ,t +r ,ic -n ,ol -n ,u -c -e +yag *yl )t *a *e +lli +nim *h +an -a +e ,is ,n -a -i -o +ing ,op +l ,et +yr *i +end +ll +m +n +oni +rah ,ib +s *l +ame ,nt +qu *om +r *q +u *r +ame -y +i +oc -i ,x *t +al ,me +emp ,nd -t ,st +ic ,g ,l ,ne -g +oll ,ni +rac -h -x ,ib +ul *u *yu )u *a +men +r ,it *b +iic +sta *ct ,ar ,i ,or ,ri +up *d +ac -i -t ,x +e ,nd -t +i ,eb -n ,is ,r ,sn -t ,t -o -u ,u -e -i *e +ll -e +m +nd +r ,i ,ru ,s -a -e ,t -e -i +s +t *f +ere -r -t +ug *g +ar +e ,b ,nd -t ,sc +men +ur -a ,sl -t *i +b +c ,ul +d ,it +l +m +s +t *l +ae ,me +ic +t *m *n +an +t +unt *o +c +l +s *p *r +at +e ,l -i ,z +icu ,fi ,g -a +o *s +cul +iti +pex ,ic +t ,er ,r -a +ug ,r *t +emn ,n ,rn +hen +iqu +l +o +r +u ,m -n *uls +m +ncu +s +t *x +ent +il -i *zili )x *e *gypl *i +oma )y )z *ael +r ,i +t *gypt *ot ,i *ym *zyri )ﬀect +r ,t (b )a *al ,im +n +s *b +ita +yl -e -o *c +ch -a -i -y +tr -i +ul *d *e *i +an ,z -i +ula *l +a ,am ,c +b ,ut +dad ,u +en +ist +l +ne -a +s ,am +tas ,ha *n +d ,ur +t ,ur *plis -z +t ,ia -e -s -z *r +abb ,c -h ,m ,ng ,th +b ,ar -t ,er +d ,an -r ,es ,z +im +la -a +nab +s ,ab -n +tho +uch *s +an -i +il -a -e -i ,m +s *t +atz +hue +ope *u +ari +cal *y *zil )b )c )d )e *a +l ,it +t ,i -f -s -t ,s *b *cc *d *e +lph ,ze +r +s *g *i *l +ial -r ,sa +l ,an -r -t ,er ,ic -g ,u *m +at *n +ed -i ,fa -e -i ,pl ,sa -e -f -i ,ue -o +iam ,gn ,uo +t *r +ed -i ,ng -i ,s -i ,ti +nic +os +rho +sab +yll ,t *s +ele +sar +t ,i -c -z *t +han ,el ,le ,ph ,sa *uedi ,re )g )hom )i *b +end -t +ist ,t -u +l ,i -o *cubi *d +u *e +nn *far *g +am +il *l +ing +l *n +ar +om *p +enn *rem *s *t +hyn +um *u *zy )l *ach -e +d +nd -i +s ,ph ,t +ter *emmy *i )n )o *a *b *den +lei *eot +th *g +omi *isso +u *lani +lan *m +bar *n +ifa ,t +ora +t *oz *r +e ,al +is *s +p ,or +t ,r *t +ani +r *u +m )p )r *a +be +ch -i -m ,k +n ,ch ,iz +u *enez +u ,i -s -t *itan *o *uch +mal +ndu +t *yenn )s )t )u *b +ul -c *c +c ,el ,in +ell +ol -e *l +g ,ar +l *m +ani +ili *n +t *rgun +tz *s +t *t +yr *u *x )y *ma *rant *ss *th *z +an -t (c )088 )a *ath *b +ad ,ll ,si +bad *chin +um -e *d +au +ent +m +uc -e *e +c ,it +d +l ,es ,it +rem ,ul +s ,ar +t ,er *g *i +aph +cho +lla +n ,an +ph *l +abr ,m -i ,nd ,si ,t -h +c ,ab -n -t -u ,e -a ,he ,it ,ul +eb ,c -h ,f -a -i ,nd -t ,st +ic ,d -i ,g -a -i ,x ,z +l ,ic -d -g -m -n -o -p -s +ocy ,g +u ,ar ,is -t ,mn *m +at +bys +d +el -a +ill ,s +p ,ag -n ,es ,id +qu *n +al +c ,el ,r ,t +d ,ac ,el -n ,id +end -t +g +icl ,st ,t -i +oni ,p +t ,ab -c -n ,ic -l *p +ac -i ,x +ern ,ss +h ,ar +i ,ar ,en ,ll ,t -a -e -o -u +l ,iu +pad +r ,e ,ic +s +t ,an ,i -o -u ,u -r +u ,t *r +ab ,ca ,ma ,nt +b ,un +c ,er ,he +d ,in +e ,nt +ian ,c ,ss ,t +m ,an ,el -n +n ,al ,e -a ,if -s +ol +p ,at ,en ,oc +r +s +t ,h -a ,il +u *s +and ,ub +e +lig -s +p ,i +s ,ia -d -o +t ,al -m ,el ,ig -m -s -t ,r -a -e +ur *t +aca -h -l ,la -o ,n ,ph -l ,ra -r ,th +ech ,g -o ,la -l ,n ,ru +h ,ar ,ed ,is ,ol +s +ul *u +cas +d +e ,nd -t ,rn ,t +ill ,t +l +p ,on +s ,al -n -t ,id +t ,el ,i *xl *y )b )c *c +l ,xx +x ,x -x *el ,es +p *i *l +est +x ,x -i -x *oel -e +git ,ni +l ,es +nse *u *x +l ,u +x ,x -i )d *es *i )e *b *c +id -i +les +ono +rop +ume ,ti *d +ar +ent +imu +r ,en *e +l *l +au +ebe -r ,ri -r ,si -l -t ,ur -s +it +l ,ar ,ul +oc +s ,is -t +t ,ic *m *n +acu +chr +obi ,ta +se -b -n ,u -r +t ,ar -u ,en -s ,i ,r ,up -r *p +h ,al ,e +s +t *r +b +d ,ot +e ,br ,mo +i ,am ,mo ,nt +l +n ,en +t ,am -n -t -u ,i -s -t +u ,ic ,la ,ss *s +ar +s ,ab -n -r -t -u ,ur *t +t *u )f )g )h *a +gan +lan ,c -e -i -o ,d -a -e ,eb -p +m ,eu +naa -n ,dr +r ,ac ,i -c -s -t ,m ,r -a ,si ,t -a -o -u ,yb +san +zar *e +br +lan ,ci +nep +rme ,s -o ,ub *i +g +lia ,me +r ,og *l +amy *obar +n ,ia +r ,d ,e -b -p -z +sro *r +el ,ma +iat ,gt ,s -i -l -m -t -w ,t -u ,ut +oba ,ma ,ni -o +y ,s -a -i -o *um ,n +s )i *am *b +ar -i ,u +yrr *c +ad ,tr +ur -a ,t *d +ari *ent +r +t ,ur *i *lic -i ,x *mel *n +cin ,t +e ,it +g ,en ,ul +nab -m +tic +x +yr *o *p +p *r +c ,en ,it ,u -i -l -m +eam ,um *s +s +ter *t +h ,ar +iss +r *u +il -i ,t -a *x )l *a +d +m ,ab -n -r -s -u ,it +ncu ,de ,g +r ,es ,i -f -s -t ,om ,u +s ,s -i +t +u ,d -i ,s -t -u +zom *e +ant ,rc +d +m ,en +ome ,p -a -h +r ,ic +s ,t *i +ban +ent +m ,ac -t -x +s +x *o +r +s *u +m +s *x +x ,x -u *ype )m )n *aphe *id )o *acer ,t +d ,un +ete +gme ,ul +les ,u +pos ,t -a +rct ,gu *b +ere +ort *cal +c ,in +hle +t +yt *d +d +ex +ic -i +rat *e +c +d +g +l ,es ,it +n ,ac -u ,ob +p ,is ,t +rc -e -u +s ,se +t +xsi *g +ent +ila ,t -a +n ,al -t ,it ,ob -m -s -u *h +a ,bi ,er +ere +ib -e -u +one ,rs -t *i +nqu +s ,l -i +t +u *l +aph +b ,er +ch -i +efu ,nd -t ,st +l ,ab -c -p -r -t -u ,ec -g ,ib -d -g -n -q -s ,oc -q ,uc -s -t -u ,yr +ob ,ph ,ss +u ,mb -e -n *m +an -t ,t +bel -s ,ur -s +ed -e -i ,nt ,ss -t ,t +ic ,la ,t -a +m ,ac ,ea -l -m -n -r ,ig -l -n -s -t -u -x ,od -n -r -t -u ,ul -n -t +nen +p ,ac -g -r -s -t ,ed -l -n -r -s -t ,il -n ,l -a -e -i -u ,on -r -s -t -x ,re -i -o ,ul -n -t +rar +ter *n +ab ,mu ,nt ,t -i +c ,al -p -u ,ed -l -n -p -r -s ,h -y ,id -l -n -o -p -s -t -u ,la -u ,oc -q -r ,re ,ub -l -p -r -s -t +d ,ec -l -m -n -s ,ia -c -d -g -m -s -t ,ol -n ,uc -x +ein ,re ,ul +f ,ec -r -s ,ic -d -e -g -n -r -s -t -x ,l -a -i -u ,od -r -s ,ra -e -i ,ug -n -s -t +g ,au ,ec -l -n -r -s ,lo -u ,ol ,r -a -e -u ,ti ,ue -l -m -r +iec ,ic ,ug -n -r -x +l ,em ,ic -d -g -n -r +n ,at ,ec -x ,iu ,ot ,ub -m +om -i +qu -a -e -i +rad ,eg +s ,al -n ,c -e -i -r ,ec -d -e -n -p -q -r -s ,fi ,ia -c -d -g -l -m -s -t ,l -a -i ,ob -c -l -n -p -r ,pe -i -u ,ri ,s ,t -a -e -i -r -u ,u -b -c -e -g -l -m -n -r -s -t +t ,ab -c -g -m ,ec -g -m -n -r -s -x ,ic -g -n ,or -s ,r -a -e -i -o -u ,u -b -e -i -l -m -n -r -s +u ,al ,eh -l -n -r -s ,ic -n -t -u -x ,oc -l ,ul +yz *op ,er ,t +rdi ,t *p +h +i ,os +r ,on +ul -a *qu *r +ban +cyr +d ,at ,ub +eyr +ian -r -t ,nt +n ,e -l ,ic -s ,u +oll ,na -i +p ,or ,us +r ,ec -p -x ,ig -p ,ob -d -g -s ,u -e -m -p +t ,ic +u ,sc +yba ,ph *s +m ,id +s +t *t +ani +el ,rn +hur +t +urn +yl *u +m +sla +tra +uen -r *x *zu )p *l *ol ,im -t )r *ae ,c ,s +l +m +n +pul +s ,s -i ,t +t ,ic *e +ab ,nd -t ,r ,ss -t ,t -r -u ,u +ber ,r +c +d ,en ,ib -d -t ,ul +g +m ,at -u ,en +pid -t +s ,c -e -i +t ,en +u *i +b ,en +cor +m ,en ,in +n +pl ,s ,t +sp ,t +t *oc ,od +ec ,s +n *u +c ,i -a -f -s +d ,el +ent +m ,en +r +x *ysta )s *i )ter ,n +sip *i *um +s )u *b +at +icu ,l ,t *cull ,me ,rb -r ,s *e *i +cun +d +lib +m +n +p +qu +u ,sc -d -l -m -n -p -q -u *l +ar +i ,c +m ,en +p +t ,r -i ,u -r *m +an +d +eni +mer +pri +qu +ul -a *n +abu +cl ,t -a -i +d +e +icu +t *p +i ,d -i ,eb -n +res *r +ab ,nd -t ,r ,ss ,t -u ,u +cu +et +i ,al ,os ,st +n +opa +r ,en ,ic ,u +s ,im -t ,u +tic +u ,l +z *s +lod +pid +t ,od *t +lum )x *c *d *i *l +ix +u *t *u *x +u +x ,i ,u )y *ath +x ,ar *cl ,ad ,op +n *d *gn *lind *m +bal *neg +ic +omy *pari +r ,es ,i -a +sel *r +en -a -e -t -z +iac ,l -l *zic -e )z *ar *ed +l +sar +t *sar *t +ero *xl +sar (d )6 )a *b *c +iz *d *e +em +m ,on *g *l +ass +il +mat *m +al ,s -c ,tr +ian +n ,ab -n -r -s -t -u ,em ,ig ,os +ul *n +a ,pr +d ,ul +iel +t ,ur +ub *p +hn -e *r +dan *s *t +han +ian ,u +ur *uid -i +squ *zm )c )d )e *a +bol +lb -a +m ,bu +rge ,ti +s +ura *b +acc +b +e ,ll ,nt ,tn +il -i ,t +lat +u ,is *c +ach ,d ,lo ,n -t ,po +e ,ba ,d -e ,mb -n ,nn -t ,p -i -t ,ri -l -n -p -t ,ss +i ,d ,m -a ,p -i ,s +l ,ar ,in -u +oct ,ll ,ra +r ,em -s -t -u +u ,bu ,ma -b ,pl ,r -r -s ,ss *d +an +ec -o ,nt +ic -a ,d ,gn ,st ,t -i +uc -e -t ,x -i *e +r +s ,s ,t *f +ati +ec -t ,nd -s -t ,re -r -t ,ss +ic -i ,ni ,x +l ,e -c -n -x ,u -e -x +orm +rau +u ,g ,nc -g ,tu *g +en -d -t +lut +ust *hinc +one ,rt *i +ani +cid +ec -i -t +f ,ic ,or +ic -i +loq +n ,ce ,d +p ,ar ,ho +qu +s +t +uir *l +ab ,ps ,ss ,t +e ,an ,b ,ct ,et ,g ,nd -t ,t ,u +ib -a -e ,c -a -i -t ,g ,ne -i -q ,qu ,r -a ,te -u ,x +ph -i +ubr ,d ,s *m +and ,rc +ent ,re -g -s ,tr +igr ,lt ,nu ,r ,s -s ,tt ,u -r +ocr ,l -i ,ni -s -t ,ph ,ra -t ,st +pt +ulc ,t *n +ar -i +eg -a +igr +om -i ,t -a +si -s -t +t ,ur +u ,d -a ,nt *o +qu +r ,s +s ,cu *p +asc -t +ell ,nd ,rd -i +ict ,ng -x +l ,or +one -i ,pu ,rt ,s -c -i -u +rae -u ,eb -c -d -h -s ,im ,om +ugn ,l -s ,rg ,t *qu *r +ben +eli ,pe +id -e ,s ,u -a +og *s +ati +cen ,is -u ,ri +ec -t ,nd -s ,re -i -t -u +i ,d -e ,g -n ,li ,ne -i ,pi ,sl -t ,tu +lit +ol -a +p ,ec -r -x ,ic ,ol -n -t ,u +rau +t ,in -t ,ru +um -p ,p ,rs *t +ect ,g -e ,nt ,ri -m -r ,sl -t +ine -u +ond -t ,rq +rac -h -x ,ec ,im ,ud -s +ul ,r -b -p *u +asl -t +cal +ect ,n -i +i ,c -t ,nc -x ,t -a +m +n +olu ,ra ,t ,u -e +s +t ,er *x +i ,m ,r +t ,er ,r -a -o )h )i *a +b ,ol +c ,on +dem ,oc +e ,t +g ,ra +lec ,og +m ,et +n +psa +s *b +ete *c +at +e ,b -a ,ce ,nd -t +imu ,t +t ,at -u ,er ,it ,ur *d +ic -i +rac +uct +ym -o *e +b +m +n ,t +qu +r +s +t ,s *fere +f ,er ,ic -d ,lu ,ug -n -s +ic -a +ler *g +am +ere ,st +it +lad +n ,ab -t ,i -s -t ,os +red -s +u *i +s +udi *l +ab ,c ,ni ,ps ,t -a ,ud +ect ,x -i +ig -e -i +u ,ci -u ,u ,x *m +an +ens -t +ic -a ,d -i ,lt ,nu ,s -s ,ti -t ,u +ou *n +ume *o +cle +d +ece +gen +med +n ,ys +pha ,tr +sc -o -u ,po *ploi -m +tyc *r +ect ,mp ,pt ,x +ig -e -i ,m -e ,p -i -u ,ss +u ,mp ,p -i -t ,t *s +abu +c ,al ,ed -n -p -r -s ,id -n -p -s -t ,or ,r -e -i -u ,ub -m -r -s -t +eip ,rt +ic -a ,ec ,un +lin +p ,ar ,en -r -s ,ic ,li ,on -s ,ut +qui +rum -p +s ,ec -m -n -r ,id -m -p -t ,lu ,ol -n +t ,an ,en ,il -n ,or ,ra -i ,ul -r +zen *t +au +esc +hyr +i *u +ell ,nd ,rb -s -t ,x +ia ,c ,d -e -i -u ,li ,na -g -i -t -z ,o ,p ,s -i ,t -i +m +ort +qu +rn +t ,is ,ur +ulg -s *x +eri -u +iss -t +z *z +tar )n *t )o *6m *c +e ,b ,mu ,nd -t ,t +il -i +t ,is ,r -i ,ur +u ,is ,me *deca +ran *ec +g *gm ,al -t *l +e ,nd -t +os +u *m +est ,t +ici ,g ,na -e -g -i -u ,o ,t -i ,u +n ,z +u ,nc *n +ant ,r -i ,t -i ,u +ec +n +t *r +c +m ,i -e -t -u +ost ,th +s +yla -e *s +ith *t *us *xolo )p )r *ac ,hm ,on ,ul +m ,at *epan *i *om *ung -a +s )s )t )u *a +b +lit +r +s *b +i ,et ,la ,t -a *c +ang ,t +em ,n -d -t +t ,ur +z *d *e *lc ,ed ,i -s *m +mod +qu +tax *n +aan +t ,ax *o +b +dec -n +qu +r +s *pl ,ex ,ic *r +ant ,ss ,t ,u +i ,ss ,t -i *s *x *z )y *as *nast *rrac ,ha *sent +tr )z *em *m *zm (e )1 )4 )880 +6 )a *80 *d *e +d *g *l *m +d +qu *n *prop *qu *r +n +umd *s +d +qu *t +en *u *z )b *or *r +i ,et ,os *ulli +rne )c *bata *c +l ,ea -d -g -i -s -u +ur *ecle +l ,es +p *h *i *l +est +ips +og *neph *onom ,tr +r *qu ,an ,id ,od ,z *ret *stas *t *ul +m ,en +nd +rit +t )d *acit +m +nt +t *d *e +b +c +m +n ,d ,t +r +s ,s -e +t *i +c ,t +d ,ic +fic +lic +s ,c ,s -e +t ,ur +x *oc ,em -n ,t ,u +m *r *uc ,al -n -t -u ,en ,t +l ,i +nt +x ,is )e *ccle +les *e *isc *l *n *qu *rsc )f *f +at +ec -i -t ,mi ,ra -e -r -t -u +ic -a -e -i -t ,gi ,ng +lag ,u -x +od -i ,rm ,ss +ren +ud -i ,g -i ,lg -s ,nd ,s ,t *lic -a -i ,gi ,ng +ux *und )g *a *e +b +m +n ,t +r ,in +sla ,t +t *i +m +ss ,t +t *o *red -e -i ,g -i ,ss ,zz +ot *u *yp ,t -i )h *e )i *a +cul +s *b *c *d *e +c ,t *ic ,i -e *l *m *n +t *ps *qu *rcum +eul -m *s +d +qu *t *u +ad +l ,an -t +r ,at +s ,c -e ,d -e ,mo )k )la +b ,or +d +m ,it +ps +r ,g -i +t *c +an *e +al ,t ,z -a +ct -i -r +em -o +g ,an +is +men +nch +ph -a +rn +sba ,t +u ,am -n -t -u ,s ,th *g *i +ach -i +c ,ie +d +ez +g ,en +m ,in +pha +s ,ab -e ,e ,sa +uz +zab *l +eb *o +c ,ut +ng -a +qu -e -i *pid *s *t +iam *u +ar +c ,en -s ,ub +end +m +s +x *ym )m *am +n ,an -t +rcu +th *bry *e +n ,d -a ,t +r ,g -e ,s +s +tip *ic ,an +gr -a +ll ,t -e +n ,e -n +s ,s -a +t ,t -e *m +a ,nu *n *oll -i ,um +n +r ,tu +t ,z *p +edo +has -t ,yt +las +t *u +l ,at +nd -a ,t )n *a +rr -a +sc +t *c +aen +en +om -i +rat +ycl +zni *d +ele +ym *e +b +ct +n +r ,g -i -u ,u +x *g +ast *hypo *i +gm -a +m ,u +n +t ,en ,u +x *m *n +uch *och +rm +s *r *sibi ,l ,st *t +ele ,nt +hro ,ym +i ,en ,t +s *u +cle +m ,er +nti +tr -i )o *d *m *n +tra *qu *r +umd ,n *s +d +qu *us )pact +min +phr +rat ,ch *e *h +eb ,s -i +od +r ,a -e -i -t ,em *i +bat +cha -e ,te ,ur +dam -u +g ,r -a +lep ,og -r +mac ,en -t +nic ,om +pha +r +s ,c -a -o -u ,t -e -o -u +t ,ap ,ha ,om +zto *l *t +i ,m *ul ,cr *yo )q *o *q *u +ent ,st +id ,no ,s ,t -a +ule )r *a +dic +m +n ,t +s ,m ,t +t *b *e +at -u +b +ct +d +m ,it +nt +pl ,t +s +x ,is *g *i +c ,ht ,or +g ,en +m +nac +p ,i ,u +s +t *m *n *o +d +g ,an -t *pent *r +abu ,nt ,t -i ,u +one *s +ult *t *u +bes ,u +c ,t -a +d ,el ,i -a -e -m -t +e +g +it +m ,n ,p -e +nt +p ,t +t *ythr )s *a +i +r +u *c +ule *dr *e +b +nt +t *iqu *p *s +8 +en -d -t +oss +ugi ,lg *t +h +n +ot +qu *u +m +r ,i -e -u +s )t *a *c *dix *enim +r *hic ,op +nic *i +amn -s ,n ,r +n +t *l *o *r *s *ym ,ol )u *a +cu -a +d ,en +g ,r +m +n ,es ,g -e ,id ,u +por +res +s ,t *bul *chai -r ,it *d +oc -i ,x -i *e +ct +h +ll +n ,i ,t -u +rge ,i ,s -u ,t -e +sti +x *g +en -i *i +den +gil +m +nc +r +t *lal ,mp +og -i +ys *m +d +en +n +olp +qu *n +d +om -i +t +uch *oc ,at -u +d +l ,an -u +m ,u *pbem +hem ,r -a -o +l +ol +rax +syc *r +ip -i +op -z +yst *s +eb -i +tat ,oc -d -r ,ra *t +hym +rop +ych *ulg -a ,s *x *yang *zo )w )x *a +cer ,t -i -u ,u +equ +ges ,g -e ,il -n -t +lla ,t -a +m ,en ,in +nim ,tl +pyl +rat ,ch ,de ,es ,s ,u +sp -e +uct ,d -i *c +aec ,nd ,rn ,ua +ed -e ,ll -s ,nt ,p -i -l -t ,rn -p ,ss +id -e -i ,la ,p -i ,s ,t -a +lam ,ud -s +ogi ,l -e -u ,mm ,ri +rem -s -t -u ,uc +ub -a -i ,lt ,rr -s ,s -a -s ,t -i *d *e +d ,r +g +m ,pl -t +rc -e -i -u ,ra +t +und -t *hala ,ur -s +ib -e -i -u ,la +orr -t *i +b +cti +ent +g ,en ,n ,u -i +l +m ,i +n ,an ,d +r ,em +sli ,s ,t -e -i +t ,ia -o ,ur +u ,is *leg ,nd *o +d +leu +pt +r ,an -t ,bi ,ci ,d -i ,i -e ,n -a ,s ,t +s ,cu *p +and -t ,u -e +ect ,d -i ,l -l ,nd -t ,rg -i -r -s -t ,t -e -i +i ,an -t +l ,an ,e -n -t -u ,ic ,od -r +oli ,ne ,sc -i -t -u +res ,im ,ob -m +ugn ,l -s ,ng -x ,rg *qu ,ir -s *s +cen ,in ,ri -u +ecr -t -u ,in ,qu +icc ,l -i ,sl -t ,t +lin -t +olu ,rs -t +pec -r ,ir ,ol +sis +t ,an -s ,im -n -r -t ,ru +ul -a -i -l -t ,p -e ,rg -r ,sc *t +emp ,n -d -s -t -u ,ri -m -n -r +ime ,t +oll ,rq -r +r ,ac -h -n -o -x ,em ,in -t ,us +ul ,rb *u +b ,er +ent +lt -a +nda +r +ss ,t +t *x +ent *z )y )z *a *eb +ch -i ,i *z (f )a *b +ell +r ,ef ,ic -l ,ot +ul -o *c +ess ,t -i +i ,eb -n ,l -i -l ,n -o ,t +t ,io -t ,s ,ur +uli -t ,nd *d *ec *it *l +c +l ,ac -x ,en +s ,it +x *m +il -i +os +ul -a *n +d +t *r *s +c ,i -c +s +t ,id -g *t +ali +e ,am ,b -i ,m -u ,nd +ig -a ,sc +u ,r *u +c +ent +ill +st -i +t )e *br ,ic ,ua *c +iss -t +t +und *d *e *fell *l +c ,k -m +ic -i ,x +l *m +ell +in -e +ur *n +era ,st *r +ac ,x +b +cul +end -t ,tr +i ,d ,en ,t +m ,en +oc -i ,x +r ,e +s +t ,il ,ur +u ,en ,id *ss +t ,in -u ,uc *t )h )i *am +nt +s +t *c +t ,il +uln *d +eiu ,l -i ,nt +iss +uc -i *eb +nt +r +s +t *g +men +ul ,r -a *h *l +i ,ab -t ,nt ,ol -m ,um +l +m +s *m +br -i *n +al +d +g ,en +i ,en ,t -i ,u +t +x *o *r +m ,am -n -r -t -u ,i -l -s -t *s +c ,al +tul *t *u +nt *x +ur )l *a +bel +cc -e +gel ,it ,r -a +m ,m -e -u ,ul +nt +t +u ,ia *e +b ,il ,r +ct -e +nd ,t +r +s +t +u +x *i *oc +r ,e -n ,ia -d ,u +s *u +ct -u +ent +m ,en +nt +u ,i -a +x )o *c *d *e +d ,it +n +t *l +i *m +ent *n +t ,an *r +am -e +cep ,ip +ent +ins +m ,al -n -r -s -t -u ,ic -d ,os ,ul +nac -x ,ic +s ,an ,it +t ,as ,i -s -t ,ui -n *ss ,at *u +e ,nt )r *a +ct +g ,il ,me ,ra +me +nc -i ,g +t ,er ,r -i -u +ud -a -u *e +der +g +h +m ,it ,u +n +que +t *i +g ,id *o +m +nd ,t *u +amu ,r +ct -i -u +emu ,nd -t ,t +g ,al ,if +imu ,t +men +st -r +tic *y )s )t )u *c *d *er ,im -n *g +ant ,t ,u +i ,en ,st ,t -i *i +m +ss ,t +t *k +eti *l +c ,im ,r +g ,e -n ,id ,ur +l +m ,en +s +t +u *m +iga *n +c ,t +d ,am -n -s -t -u ,en ,it +ebr +g ,en ,im +icu *r +ab ,nd ,t +ent +i ,bu ,os +s +t ,im -u *s +c +t *tur (g )0 )7 )a *ba ,l ,on +r ,ie *crif *d +are ,t +d *g *i +an -i +n *l +aad ,cr -t ,t -i -z +b +e ,n +gal +ien ,l -a -e -z +l ,an ,i -c -e -n *mali *n +c ,i ,l -i ,ti +d +g ,r -e +t +yme *r +izi +m +rul *s +tr -i *t *ud ,e -b -n -t ,i +is *z +oph +z )c )de +l )e *at *b +al +hen *cund *d +e *e *henn *l +as +im *m +ell ,nt +it +m *n +eal ,ra -i -o ,s -e -i ,th +i ,m -e ,t -a -r -u +nad ,em +ser +t ,il +u ,en ,fl ,is *ogra +met +rg -i *para +id *r +ar ,s -i +end -t +ges +m ,an ,en ,in +oco ,nt +u ,it *s +l +s +t ,ab -m -n -u ,ie ,ur *t +h ,se *u )g )h )i *a *bbos *c *ez *g +ant +n ,en ,if *l *m *n +t *on *s *t *us *zeri )l *6r *aci +d ,i -a +nd +uc *eb *i *ob ,os +r ,i -a -c -e -f -l -o -s -z +ss -a *yc )n *ar +t +u *it *om ,ic +sli ,ti )o *a +n +r *bl ,er +ry *dol -i *g *l +got +iat +th *m +orr *n *r +d ,ia +g +piz +tyn *th ,ic ,of -l -n +th *u )r *a +b ,at ,ba +c ,il ,ul +d ,i -a -e +ec +m ,en ,m -a +n ,d -i ,t +pt +s ,s -a +t ,i -a -f -o -s -t -z ,ui -l +u ,ab -m -r -t -u ,ed -o ,i -d -l -s -t +zc *e +c ,an ,iz +g ,al -r ,or +ss +ts +x +y +zc *it ,ud *os ,s +t *u *zec )s *anct *unt )t )u *bern *d *e *i +d +et +ll +tur *l +iel +os -i *m *n *od +mod +qu *r +git *st ,an -s -u *t +t ,ur )y *c *g *mnas ,ic *naec +zco *p +t ,i *r (h )a *b +ac -u +e ,am ,b ,n -d -t ,t ,ut +il -a -i ,t -a -u +u ,is *c +c +qu +ten *dria *e +c ,c ,e +d +r ,e -d -n -s -t +sit *gioc -p *l +ica ,l ,t +luc +yn *m +z *n +c +d +n *qu *r +l +m ,at ,on +poc *s +c +t *t +th *u +d ,qu +r ,i -e +s ,t *xc *z +c +mor )bab *ic *om *u )c )e *a *b +d ,om +et -a -u +r ,a -e -i -z ,e *c +at -e -o +t +ub *d *e *gesi +ume *i *l +can +en -o +i ,c ,od -p +lad -n ,eb -n -s ,u +pid *m +icy ,sp *n +och ,ti +ric *p +ar ,t *r +acl +b +cul +ed -i ,li ,nt ,s -e ,ti +il +m ,i ,og -l -n -p ,yl +o ,d -i -o ,ic +uet *s +a ,i +iod ,ta +p ,er +ter +ych *t +ero +zr -i *u +s *xaem ,pl *zc )f )g )h )i *at *bern *c +ana *e +c +m ,s +r ,ac -p -r -x ,em ,ic ,ob -c -g -m -n -p -s -t -z ,us *l +ar -i +l *m *n +c +nie -t ,ul *pp ,oc -d -l *r +c +m +sut +und *s +c +pan +qu +t ,or ,r *t )l *am *e *i *ud )n *pera )o *at *c +c +qu *d +eg -e +i ,er *ec +s *g *l +oca ,ph +ste *m +eri +i ,a ,ci ,l -i ,ne -i -u ,u +oge ,ny ,ou ,ph ,us +unc ,r *n +dr +est +ora -i *p *r +c +d ,e -a +eb +iz -o +mis +olo +r ,e -n -s ,ib -d +t ,am -n -t *s +ann +c +p ,il -t +qu +t ,i -l *t *u )p )r *e +s +tic )s )t )u *c *d *e +t *g *i +c +usc -m *m +an -a -i -t ,t +ect ,ra +id -i ,l -i -l *n +c ,c +ec +g ,ar +n *r )y *acin *dr ,i ,op *em *g *ma +ena -z +n ,od -l *p +at +erb -t +oat ,cr ,di ,sl -t ,th *rcan *ssop +tas *zn )zec *xc (i )a *a *b *c +e ,nt +i ,en +ob -i -s +rym +t ,an -t ,it ,ur +u ,l -a *d *el *i +r *m +b ,li ,r +di ,ud +pri +qu *n +g +it +n +u ,ar ,en *pet +h ,et *qu *r +ael +ed *s +p ,id *t +ell *u +d *z )b *a +n ,t +s +t *er ,iz *i +d +m +qu +s +t *o *unt +s )c *i +t *l *on ,ie ,om *t *ut )d *at ,ia *circ *e +ire +m +n ,ti +r *ic +om -a ,t +ps +th -u *ol ,ic ,ol -t +men +n ,e *qu *um ,a -e ,e -z +s )e *a +n ,t *b +usa *c +h ,on +in +t +ur *e *g +ypt *h *i +un -a -i *m *n +t *ph ,t -h *r +ael +em -i +ich +obo ,so +usa *s +s *t +hr *u *x *zabe +rae )f *l +ud )g *e *i +tu -r *n +a ,r ,t ,u -i +e +ifi ,t +obi ,m -i ,ra ,sc ,t ,u *u +ora )h )i *a *b *d *e *g *i *l +l ,ud +ud *mper *n *ps *qu *r *s +d +qu *t *ub +r )k )l *e *i +ad +c +ero +s *l +ac -r ,d ,es ,ps ,qu ,t -u +ece ,gi ,n ,s +i ,ba -e ,c -i ,nc ,te -t +om ,ru ,t +s +uc -e ,d -e ,m -i ,n ,s -t ,x +yr -i *or *s *tl *ud +m )m *a +g ,in +m *b +eci ,ll ,rb +ib +r +u ,t *elli *i +l ,it +s +t ,ab -m -n -t ,em *m +acu ,n -e -i ,rc ,te -u +edi ,m ,ns -t ,rg -i -s +ill -t ,ne -u ,s -c -e -s -t ,t -i -t ,u +obi ,de -i ,l -a ,ra -i -t ,t +ula ,n -d -i ,t -a *o +n *p +act ,li -p ,r -a -i -t ,ss ,ti +ecc ,d -i ,g ,l -l ,nd -s -t ,ra -c -f -i -m -n -s -t -u ,t -i -r -u +i ,et ,gr ,is ,ng +l ,ac ,e -a -b -m -n -s -t -u -x ,ic ,or +oen ,ll ,ne ,rt ,s -i -s -t -u ,te +rae ,ec -s ,im ,ob -p -u ,ud +ub ,de -i ,gn ,l -s ,n -i ,r -i ,t -r *ul ,ac +m +s )n *a +cce ,h +equ +lte +m ,bu +n ,im -t +quo +r +spe +ud -i ,gu ,r -a *babi *c +ale ,nt ,pa ,rn -u ,ss ,ut +ed -e ,nd -s -t ,p -t ,rt ,ss -t +ho -a +id -e ,la ,p -i ,rc -e ,s ,t -a +l ,am -r ,em ,in ,ud -s ,yt +ogi -n ,l -a -e -u ,mm -p ,nc -d -f -g -s -t -u ,rp -r +ras ,ea -b -d -m -p ,ue +ubu ,lc -p -t ,mb ,r -a -i -p -r -s -u ,s -a -s ,t -i *d +ag -a +ec -e ,fe -i ,le ,mn -o ,se -i ,te ,x +ic -a -i -t ,d -i ,ff ,g -e -i -n -u ,sc -s -t ,t ,ui -u ,x +oci -t ,l -e ,mi +u ,am -r ,b -i ,c -e -i -t ,en ,is -t ,lg -t ,me ,r -a ,st ,t ,x -i *e +bri +d ,it +ffa -i +ire +luc +nar +pt -i +r ,ep ,m ,ra ,s ,t ,ud +s ,c -a ,s ,t +t +uit ,nd -t +xcu ,ha ,or ,pe -l -u ,si -p -t ,tr *f +all ,m ,nd -t ,tu ,us +ect -u ,li ,ns -t ,re -i -n -r -s -t ,st +ic -i ,d -e ,g ,m ,ni ,rm ,ui ,x +l ,am -t ,ec -x ,ic -g -x ,u -e +orm -t +r ,ac ,en ,uc -g +ul ,nd ,s *g +emi -u ,n -e -i -t -u ,re -u ,st +ign ,pi ,t +l ,uu +qu +r ,at -u ,ed -s ,u -e +u ,l ,rg *ha ,bi ,er +i ,an ,b -e -u +on -e -o ,rr +uma *i +b +ec -t +ic -i +m ,ic -t +nte +q ,u -i +r +s ,tr +t ,i -a ,ur +u ,cu ,nc -g ,r -i ,ss -t *l +ell ,mp ,rr +irm +ust *m +und *n +asc ,t -u +it ,x +oce -u ,mi ,te -u ,u -a ,x +t +u ,en ,m -e ,pt ,tr *o +bed ,se +ffe +leu ,it +p ,in ,s +r ,di *p +era +rim *qu ,i -e -l -n -r -s -t *s +an -a -i ,ti +c ,ie -t ,ri -u ,ul +eca -t -u ,d ,ns -t ,pa -u ,qu ,re -i -t -u ,ss -t +id -e -i ,gn ,li ,mu ,nt -u ,pi ,ru ,st ,t +lit +ole -i -u ,mn ,nt ,rm -t +pec -r -x ,ic -r +rug +t ,ab -n -r -u ,ig -l -n -t ,ru +uau ,bs ,et ,ff ,l -a -i -s -t ,m -a -p ,p -e ,rg -r ,s -u *t +act ,mi ,ng +eg -e -r ,ll ,me -p ,nd -s -t ,rc -d -e -f -i -l -m -n -p -q -r -s -t -u ,st ,x -t +hro +im ,nc -g -x +ole +r ,ab -n -s -t -u ,ep ,in ,o -d -e -i -m ,us +u ,e -a -b -m -n ,it ,l ,me *u +ad -e ,le -i -u ,ri ,s -u +d +ect ,h ,le ,n -e -i -t ,re -s -t ,sl -t ,te ,x +ic -t ,d -e -i ,gi ,ol ,s -i ,t -a +m ,br +nct ,d -a ,g +oc -a ,lu +r ,m +s ,it ,t +til *zqua )o *a +b +c ,h -a -i ,im +kim +n ,n -e -i +s +th -a *b *c +ast +und *d +a +z *el *iad *l *n +ada ,th +g *pp ,en *qu *r +am +dan +nan *s +aph +ede ,ph +i +u *t +h *u +ian ,ni )p *a *b *c *e +l +s *h +ige *o *r *s +am -m +em +im ,sm ,us +o0 -s ,m +umm ,n ,r *u )qn *uid )r *a +cun +d +m +n +qu +s ,c -a -e -i +t *e +n ,a -e ,en ,t +s +t *i +d +s *on ,ic *r +adi ,ti +eco ,li ,pa -r -s ,qu ,t -i ,uo +id -e ,g -a ,s ,t -a +og -a +u ,en ,mp ,p -t *s )s *a +ac +cha +i +ur -i *cari +hyr *dige *e *i +d +n +s *l *mael *n *ocas ,r -a *qu *r +a6l ,cl ,ec -l ,he *s +ach +im *t +aec +hae ,ec ,ic -n ,m ,u -c ,zc +ic ,nc ,us +r +uc ,d )t *a +l ,ic +n +qu *e +m +r ,an -t *h *i +d +n *l *s *t *um +r )u *a +et +m +tit *b +ar +e ,mu ,nt ,t +il -a *c +r +t +und *d +a ,e ,ic -s -z ,z +e ,x ,z +ic -a -e -i ,th +w +z ,e ,x ,z *e *g +al +it +ul -a *i +t *l +i ,an ,tt *m +en -t *n +c ,t -u +g ,en +i +t +x *od *pit *qu *r +ame ,nd -t ,r ,ss -t ,t ,u +eiu +g +isd -i +t *s +d +iur +l ,if -l -t +s ,u +t ,if -l -n -s -t ,ru *t +t *u +ant +en -a -c -i -t +m *xt *z +t )x )y )z *at (k )a *i *l +end *r *t )d )e *cles *el *gen *tit )gypt )i *m *t )n )o )t )x )y *ri (l )a *b +an +d +efa ,nt ,sa +i +ora -i +r +ul +yri *c +ape +eda -e -z ,ra -t ,ss +h ,an ,ry +oni +rym +t ,an ,en +ub ,n *d *e +d ,en +rt ,ym +s +t ,ab -m -n ,if -s -t +u *g +an +en +mat *ic *l +im *m +ach +b +ech ,ls ,nt +m +p ,ad ,et ,sa *n +c ,e +d ,at +g ,u -e -i +i ,fi +t *odic +nic *p +ard +id -a -e ,ll +s *qu ,e -a *r +ch +g ,i -a -e -t +iss +u ,z *s +c ,ar ,iu *t +e ,br ,nt ,ra -i -n +i ,bu ,c ,m ,ni ,t -u +r ,an ,oc +u ,r *u +ab ,cr ,m ,nd -t ,t +d ,ab -n -t -u +r ,ea -n +s ,ia +t ,it *x +ast *z +ar +ic )c *on ,om )e *a +en *b +et *c +t ,ic -s ,ul -r *d *e +t *g +al ,t +end -t +isl -p -t ,t -i +s +um -l *ich +ps *l +it *m +b +m +n +per -s *n +ebr ,nt +i ,en ,t +t ,ul +u *o +n ,id ,om ,t -a -o *p +id +r ,os *qu *r +acl ,el +n ,it +r +usa *s +b +l ,am +t ,if *t +al ,nd -t +hal ,if +if -i ,ti +z *u +ab ,me ,nd ,t -u ,u +cad ,ip ,os +i ,at ,ss ,t -i -z +ncl *x +t )g )i *a +l +m +qu *b +ada ,m -e ,n ,t ,u +b +ell ,nt ,r -a -e -i -r -t +id -i ,t +r ,ar -t +u +y ,c *c +e ,nt +it +t +u *d *e +c +m +n +r *g +ame ,nd -t ,r ,t ,u +n ,e +ur *i *l +i +ud *m +en +it +m +pid *n +e ,am +g ,u +iu +qu +t ,e -a *o *par -i +p +s ,ie *qu ,ef -s ,id *s +d +rae *t +an -i +era +ig -a +r +t ,er +urg *u +d +m +s +t *x *z )l *a +ec +qu *c *e +bra +mp +r *i +b +c *l *o +c +m *ud *zc )n )o *b *c +ab ,l ,t ,u +hag +r ,en +ul ,pl ,st ,t -u *e *g +ari +ic +oth +u *l *m *n +g ,ae -n ,i -m -n -s -t ,ob ,s +ic *pad *qu ,ac -m -r ,eb -l -n -r ,im ,ut *r +ic *s *t +h )ren ,ae ,z )s *aac +ur *chyr *racl ,el )t *aqu *er *u )u *am +s *b +ent +it +ric *c +an +e ,nt ,rn +ian ,d -i ,f +r ,ab -t ,if +t ,an -t ,u -o +ubr ,le -l *d +ent +ibr ,cr ,fi +oui *e +nd ,t +r +s *g +dun +e ,nd -t +ubr *i +s +t *m +b +en +ina -o *n +ar ,ti +g +t +ul *or +s *p +ana *r *s +c +tr -a +up *t +e *um +nt *x +at +ur -i *z )x *i +x *u +i *x +i +u +x ,u )y *c +a +hn -i +i +urg *d +d *r +ann *s +i ,ma +tr )zc *t (m )1 )a *c +ar -i +cab ,ha +ed -o ,ll ,ra -i +h ,ab ,in ,m ,um +i +r +t ,at -u +ul -a -o *d +ian +yt *e +ch -a +let +n +oti *g +a +d ,al +ic ,st +lab +n ,al -n -t -u ,en -s -t ,if -l -s -t ,op +o ,g +s +u ,is *hom -e *i +esl -t +the -z *l +ach ,gm +ch +e ,di ,fa -i ,le ,ri ,uo +ich ,gn ,k ,m ,nt ,t -i +l ,e +the +u *m +ant +br +ert +ill +m *n +aim ,nt ,ss ,u +c ,ip +d ,ab -n -r -s -t -u ,r -a ,uc +e ,b ,nt ,t +gan +iac ,c -h ,f -e ,pu ,s -e +n ,t +o +s ,u -e -r +t ,in +u ,al ,bi ,du ,el ,fa ,mi ,sc +y *ptyp *r +ath +c ,el -s ,h ,ia -o +d ,a -i ,oc +ent ,ot +g ,ar ,el ,in +i ,am -n ,m ,t -i +m ,ar ,or +s ,up ,y +t ,h ,ia -n ,y -r +ul ,th *s +ad +cul +ini +s ,ag -l +t +ut *t +ch +eri -n -t +h ,an ,em ,us +im +o +r ,an ,ic -m +t ,at ,h -a -e -i -z +ur -a -i ,t -i *u +h ,ae +i +r ,ia -c -t +s ,ol +ult *x +ent +ill ,m -i -o *y *z +ent +im )c *ar *ech +n +r +s ,ti *r )d )e *a +m +n +qu +r +s +t *bod *c +h ,ab -n ,m -e *d +e ,l ,nd +i ,an -t ,c -a -i -z ,et ,la ,mn ,oc -l ,t -a -e +ull *g +aby ,lo ,r +eth *heme *i +n +ps +s *l +amp ,n -t +ch -i -o +eag ,c ,ni ,t -i +i ,or ,ss ,t -e -i +l +od -i ,t -e *m +br -a +ent ,ti +in -i +n +ora -i +ph -e -i *n +and +d ,ac -x ,es ,ic ,os +ela +m +n +od +sar ,tr ,ur +t ,al ,en ,h ,i -a -e -r -t ,l ,s +z *o +en ,st +r +s *qu *r +ac +c ,at ,ed -n ,ur +e ,am -t ,b ,tr +g +idi ,t -i +rh +s +u *s +azo +emb +opo +s ,al -n ,en ,i *t +all ,nc -o ,ph -o ,t +ell ,nd -t +h ,od -n ,ym +i ,mu +och +r ,ic ,od -p +u ,en *u +m +n +rs +s )f )g *yp ,t -i )h )i *a *b *c +ant +h ,ae ,e *d *e *f *g +era -e -i +r ,an -t -u +ser *h +b +k *i *k *l +es -i ,t +iar ,t -a -i +l ,en -s ,i -a +t ,ia *m *n +ant ,r ,t +eru +im ,st ,t -a +o ,ra -i ,ta +u ,en ,is ,t -i *r +ab -i ,cu ,m -u ,nd -t ,r ,t +emu +ifi ,si *s +ach ,el +c ,e -b -l -n ,u +ell ,r -6 -a -e -i -r -t +ist +s ,il -t ,ur +t ,ur *t +hr -i +i ,g -a ,ss +r +t ,en +yle *u *x +t )l )m )n *as *emos )o *ab ,it +med -t *bil -i *c +es *d +era ,sl -t +i ,c +s +ul -a *e +ch -a +n +r +s ,t -i *g *hame *l +ar +ent ,sl -t +i ,en ,t +l ,es ,i -t +och +t *m +ent +itz +ord *n +ac -h ,d ,rc ,sl -t ,ut +e ,mb ,nt ,t +g +ial ,l ,me ,t +od ,ga ,ma ,ph ,th +sst ,tr +t ,ac -n ,fa +u ,me *ps ,ue *r +al ,t +b +d ,en ,ic +el -l +i ,am -r ,em -n ,g ,mu ,tu +os +s +t ,al -r ,ic -f -s ,u -n ,w *s +aic +en +och +yno *t +u *u +e ,b ,mu ,nd -t *x +qu *y +s ,en )p *us *yrig )qu )r )s *s )t )u *c +hum +r *d *i *l +al ,t +ct +i ,eb -r ,ip ,z +l ,it ,t +t ,ab -n -u ,if -l -m -p -t ,ot ,z *m *n +d ,ab -m -n -t ,ia -s -t +era +i ,en ,fi ,me ,si ,t -i ,u *r +at +ic ,sc +mur +t *s +c ,ul +ic +t ,ap ,el +ulm *t +ab -i ,nd ,r ,t -o ,u +dt +il -a +u *zal )y *cen *r +ent +iad +mec +rh -a +t *s +i +lag +t ,ag ,er ,ic *thol )zandr (n )a *aman +s ,s *b +al +l +oth +uch ,th ,za *ch +t *d +ab *e *h *im +s *l *m +g ,u +qu *n +c ,is +t *p +s *qu *r +cis +d +eis +r ,ab -n -t -u +s ,et +the *s +c ,en ,it *t +al -i ,nt ,ti +han +ion ,u -i +lur +ur -a -m -s -z *u +al ,rc ,t +cl ,ra +fra +icu ,g -a -i ,m +m +pac +se +t ,ic +z *x *y *z +ar -a -e +ian )c *t )d *o )e *apol +rch +t ,oc *brod +ul *c +and ,r ,t ,u +d +ess +ha +n +t ,ar *d *eman ,i *f +and ,r -i *g +ab ,nt ,r ,st ,t -i -u ,u +lec -x ,ig +oli ,t -i *i *l *m +bro +es +oro +p +qu +rod *nd +t *o +cae ,zs +men +pat ,hy ,to *p +hth +ot +t ,un *q +u ,an -q ,e ,ib -d -l -s -t -u *r +u *s +c ,i -e -u +s +t ,or *t *u +m +s +t ,iq ,r *w *x *y +u )g )h )i *a +m *b +ilo *c +ae -n ,n -d ,t +e ,n -t ,ph ,t +obu ,d -e ,l -a ,ma -e ,po ,st +zen ,n *d *e +s +t *g +m ,at +r ,ed ,i *h +bil +il -o *khil *l +il *m +b +i ,r -u *n +eu -i +iu -e -i *on *qu *s +an +ib -i *t +ent +id +r *u +d +e +m *x )k )m )n *d *n )o *a +ch +m *b +il -i ,sc -i -m *c +ent +i ,u +t ,r ,u -r +u ,me *d *e +m *g *l +ent +int ,t +l +u ,is ,m *m +ad +en -c +ic ,na ,sm +oca ,ph *n +age -i +d +gen +n ,ih -s ,ul -m -n *o *r +ic +m ,an +t *s +c ,en +ips +m ,et +oco +qu +s +t ,ir ,on ,r -a -z *t +and ,r -i ,u +h +iss ,t -i +m +r +ul *u +acu ,l ,nd ,t -i +ell ,mb ,rc -i +ilu ,ss -t ,t +s +t *w *x +i *z )p )r )squ )t *aqu )u *b +il *c *d +at ,u +i ,t *g +ame ,t *i *l +l ,at ,ib *m +en ,ra -i -o +id ,sm +m ,ul +n +qu -a -i *n +c ,up +d +ec +qu -i +t ,i -a *p +err +s +t ,i -a -z *r *s +p +qu +tr *t +ant +r ,i -c -e -m -t -u -x +u )y *ctic *mph -a *ss ,en )z (o )a *s +im *t )b *a +mbu *dorm +uc -t ,r -a -e *e +d ,i -e -t -u +lis +rr -a +s +und -t *firm +u *geru *i +b +c +ec -t ,nt +ic -i +r +t +u ,rg *l +at -r -u +ect ,g ,mp +ig -a ,ne ,q -u ,t -t ,u -i +ocu ,ng ,qu +uct *murm ,te -u *nox -i *ol +rt *r +u ,t +w *s +cce ,en ,oe ,ur +ecr -u ,d ,qu ,ru ,ss +id -e -i ,gn ,st ,t +ole ,ni +t ,ac ,et ,in -t ,ri -u ,up *t +eg -e ,mp ,nd -e -t ,st +ig ,ne -u +rec ,un +ul -i ,nd ,r -a ,s *u +all +ela ,n -i ,rs +i +mbr +olu *x *y )c *c +as +ep +id -e -i -u ,s -u +lud -s +ubu ,li -l -t ,mb ,p -a ,rr -s *ean +ide *h +oz -i *i *od *re *t +a ,te ,u -i +ing +ob -r ,de ,ge -i ,na +uag *ul ,at )d *as *e +r ,in *i +bil +ent +os +r +ss ,t +t +u *oll +r ,at ,if *rys )e *cono +ume )f *f +end -s -t ,re -r -s -t +ic -i +ul ,nd ,s )g *doad *g *y +g )h *n )i )l *a +m +t *bian *d *e +mni +nt +r +t *fac -t *g *i +m +s +tud +u ,et *l +ici *o +g +r *u +m +s +t *ybr +mp -i )m *a +n +r *e +n *g *ia +lt +n +s ,s +tt -e *m *n +e2 ,mg ,n +i ,b ,ge ,mo ,po ,te ,um -n *oph *p *u )n *a +gr *d *e +ges +m +r ,ar -t ,os +s ,im -p *i +n *m +n *n *ocen +pod *t *us ,t )o *r )p *ac *e +m +r ,ab -l -m -n -r -t ,em ,i -e -m -t ,os ,t ,u +s *hn *ib +fex ,ic +lic +m +n ,ab -m -n -t +p ,ar +s ,ic +tul *labi *or ,ie ,t -e -u *p +et -i +id -a -u +l ,et -u +one ,rt ,s -i -u +res ,im ,ob +ugn *sic *t +ab -i ,nd -t ,r -i ,ss ,ti ,u +im -a *ulen +m +s ,cu )r *a +b +cul +l +m +nd ,t +r +s ,s +t ,io ,or +u *b +at ,u +icu ,t *c +han ,es *d +ina +t *e +b +m +nt +s ,t -i +t *g +an -i +i *i +bas +ent +g ,en ,in +r +s +t ,ur +und *n +ame ,nd -t ,t -i ,u *o +nt +r *ph ,an ,e *r *s *t +h ,od +it +u +ygo *um )s *cit -a +ul -a *e *i +r ,id *lend -t *or *phen *roen *s *t +en -d -s -t +i ,ar +re )t *h +man *i +os )u *a +l *e +m +s *i +b +cul +l +n +s *n +t *p *r *tend *um )w )x *on )y )zi +el )þ (p )6pul )a *al ,l -i ,m *bul -a *c +at -i +hom ,ym +ifi ,sc -i +t ,ol ,s *edag +n ,it *g +an *i +az -i +r *l +aeo -s ,m -e -i -z ,t -i +e ,st +ino +l ,ad ,en ,id +m ,e ,it +pat ,eb ,it +t +ud +zes ,in ,ol ,st *mb +phi -y *n +ath +cra +d +ead ,gy +g +hyp +ite +n ,on +opl ,rm +seb +t ,al ,ec -l ,h ,ol *p +au +h ,la ,nu +i ,ll +p +ul +yl ,r *r +ab -i -o ,cl ,d -i -o ,l -i -l -o -y ,nd -t -y ,ph ,r ,s -c -i -p -s -t -y ,t -a -i ,u +c ,ec -m -n ,im -t +d ,al +e ,c -i ,mi ,nd -t +i ,cl ,d ,en -t ,si ,t -u +men +nas ,ol +och ,ec -m ,ps +r ,ic +s +t ,h -e ,i -a -b -c -e -m -t ,ur ,y +u ,ip -t ,mp ,ul +ys -a *s +c ,en ,h -a ,u +s ,er ,i -b -m -u ,ur +t ,il ,op -r *t +ap ,r -e +e ,fa -e ,nt ,rf -n ,st +i ,am -r ,bi -u ,em -n ,mu +m +r ,an -s -t -u ,em -n ,i -a -c -e -f -m -s -z ,oc -l -p ,u -e +u ,r +zin *u +c ,i -s -t +id ,me +l ,at ,ia -c -s ,ul +p ,er +san *x *y *z )cen ,it )e *al ,m *c +c ,ab -m -n -r -s -t -u ,it +e ,at ,st +i ,os +t ,or ,us +ud ,l -i ,n -i *d +ago +est ,te +ic ,t *e +cat +n ,it *g +an ,s *i +era +r *l +ag -i ,sg +e ,ca +l ,ic ,uc +op -o +t +u ,im ,s -i *m +en *n +d ,e -n ,ul +elo ,tr +ici ,t -e +n ,at +s ,il -t +t ,ad -p -t ,ec ,he +uar ,l -t ,r +z *p +erc -i +ig +l +uze *r +act ,g -e -r ,mb ,nt ,t +cel -n -p ,ip -t ,on ,re ,ul -n -p -r -s -t +d ,en ,i -c -d -s -t -x ,om ,uc -e -r -x +e ,g -r ,ip ,m -p ,nn ,rr ,un -s ,xi +f ,ac ,ec -r ,ic -d ,od -r ,ru ,se ,un -s +g ,am ,en ,ua +hib ,or ,um +i ,b -l ,cl -o -u ,en ,is ,m ,nd ,od ,pa -h -s ,st ,t -h -i -u ,ur +k ,ib +lat ,ec -g ,ic ,uc -s +m ,ag -n ,e -a ,ii -l -s -t -u ,ot -u ,ul -t +n ,eg ,ic ,oc +opl -t ,rn ,s ,z +p ,au ,en -s -t ,le ,ol +qu -i +rex ,id ,um -p +s ,ae -r ,cr ,e -c -n -q -r -u ,ic -d -m -s ,od -l -n -s ,pe -i ,ru ,t -a -i -r ,ua -g -n +t ,er ,im -n ,ra ,ul -r +u ,ad -g -s ,en -r -s ,ic -d -g ,nc -g ,ol ,ti ,ul +z *s +l +s ,im ,ul -m +t ,if -l *t +a ,u +end -t +i ,t ,u +r ,ob -s +ula *u +ite )f )g )h *ace -o +edr ,th +l ,an -r ,ec ,l +nic ,ta +r ,a -n ,en -t ,is -z ,ma ,na +s ,ae *ceni *eeni +nic +r ,ec -z ,z +t *i +al +l ,ad -g -n ,em -t ,ip -s ,ol -m -p -s -t -x ,tr +ne *legm *oc ,ae ,z +eni +nic +t *ras +eni +yg -i *u *ylac -r +sic -o )i *a +cul +lm +m +s *c +t ,ur *d *e +lal +nt -i +qu +r +t *g +n +r ,it *i +s ,s -i *l +at +e *n +cer +d ,ar +g ,en ,u -e +n ,ac +t *o +lem +r +s *p *r +ant ,t -i +it -a -u *s +c ,at ,ic +id -i +t *t +tac +uit *um +s *x )l *a +c ,ab -n -t -u ,e -b -n ,id -l -t ,k ,u +g +n ,ct ,et ,g -e -i ,is -t ,t -a ,x +sm -a +t ,an ,e ,on +ud -e -i ,s -i -t *eb ,e -i ,s +ct -r +iad +n ,d -i ,i -l -s -t ,z +r ,om +th +x *i +cit +n ,th +z *or ,an -t -u +t *u +m ,b +r ,al ,i -m +s ,qu +t ,ar +u ,i )n *eum -a )o *cul -e *d +agr *elz +m ,at ,en +n ,it +s +t ,ic ,s ,z *gona *l +em ,nt ,sl -t +i ,t -i +l ,e -n ,ic ,u -c -i -t -x +t ,es +yan ,b ,ca -h -l -r ,eu ,ga ,hi ,p -h ,th ,xe *m +ar +p ,e -i *n +d ,er +eb ,nd -t +it -e +t ,an ,ic -f -s *oen -i +r *p +lit +osc +ul -a -o -s *r +c +phy +r ,ec -x ,ig +t ,an -s -u ,en ,ic *s +c ,en +it -u +lul +s ,ed -s ,ib -d -m -n ,um +t ,e -a -n -r ,ha -u ,mo ,po ,qu ,r -e -i ,ul +u ,is *t +ab -i ,mi ,nd ,u +en -t ,sl -t +h +i ,en ,ss ,t -u +t +u ,is *u +r )p )r *a +cep ,ip ,ti +d ,ic +e ,b -e -i -u ,c -e -i -l -o -u ,d -a -e -i ,ed -i -l -m -s -u -x ,f -a -e -i -u ,gn -r ,ha ,in -u ,l -a -i -u ,m -i -o ,no -u ,oc -e -p ,p -a -o -u ,ro -u ,s -a -c -e -i -r -t -u ,t -e -o -u ,u -a -e -i +fec +gma +m +nd -e +pos +s ,ec -n ,in ,ta +t ,er +u ,it +x ,di ,im +zc -e ,te *e +aby +b ,en ,it ,u -i +c ,ab -m -n -r -t ,ed -l -m -p -s ,id -n -p ,l -a ,og ,ur +d ,at ,ef -s ,i -c -e -t -x -z +ece ,di ,li ,nt ,se -t ,t ,ua ,xs +f ,at ,ec -r ,ic -g -n ,u +gen ,na +hab ,en +i +l ,er -x ,i ,ud +m ,at ,en ,i -l -s ,on ,un +nos -t ,un +occ +p ,ar ,os ,r ,ul -t +rog ,up +s ,an ,by ,ci -r ,ec -n -p -r ,id -g ,l -a -i ,ra ,s -u ,t -a -i -o -r ,u -l -m +t ,er -x ,i -o ,or ,ul +u ,al -r ,en -r ,id +z ,te *i +aci ,m +d ,i +ece ,di ,se ,t -e +gci +lap +m ,ag -r -t ,ic -g -t ,og -r +n ,c -e -i ,ei +sc -i ,t -i +u ,ab -n -s -t -u ,ig -l ,sq *o +au +b ,ab -n -s -t -u ,ib -t ,le ,r -o +c ,ac ,ed -l -m -p -r -s ,id -n ,l -a -i ,on -p ,ra -e ,ub -l -m -r +d ,e -n -s -u ,i -c -d -e -g -t ,ro ,uc -x +ece -o ,l -i ,m ,re +f ,an ,ec -r -s ,ic -t ,li -u ,u -g -n -s -t +g ,en ,ig ,n -a ,re +h ,ib +iec ,ic ,nd +l ,ab -p -t ,ix -z ,oc -g -q +m ,an ,er -t ,ig -l -n -s -t ,on -t -u ,pl -t ,ul +n ,ep ,om ,ub -n +oem +p ,ag -l ,be ,ed -l -m -n -r -s ,h -b -e -t ,i -n -t ,lt ,on -r -s ,r -i ,t -e ,ug -l +qu +r ,e ,ip -t ,og ,s ,um -p +s ,an -p ,ci -r ,ec -l -m -q -r ,fe ,il ,li ,oc -p ,p -e -i ,t -e -i -r ,ug -n -s +t ,ag -s ,e -c -g -n -r -s -u ,he ,oc -g -l -m -n -p -r -s -t -u ,ra -u ,ul +uec -h -n -r -x ,id -n -s ,oc -l ,t +x ,im *u +den +n +s ,ia *y +tan *zcel +ece -i -l ,di ,s -e -t ,t -e ,xs +sta +xse )s *al ,l -e -i ,m -i -o ,t -e *e +ll +uda -o *itta *um *ychi )t *i *olem ,om *u +m *y )u *b +l ,ic *d +e ,fa ,nd ,sa +ic -i +u *ell -a +r ,il -t ,p ,ul *g +il -a -l +n ,an -t -u *l +ch -e -r +ehr +l ,ul +m +pit +s ,an -t -u +u *n +ct +g +i ,c -e ,en ,t ,u -n +t *pill +p +ug *r +g ,am -n -t -u +i ,fi ,li ,si -s ,t +pur +r *s +ill +tul *t +ab ,nd -t ,r ,ss ,t ,u +e ,ol +id +r ,ed -f -s ,id ,u +s )y *dn *gmal *l +ad *r +ami +iph +rh -o *th ,ag ,i ,on )zdago (q )a )e )gu +z )i )o )ri )u *6n *a +c ,un +d ,am ,r -a -i -u +ec -u ,d ,ed ,li ,n ,p ,r -e -i ,s -i -t -u ,u +l ,ec -m ,ia -b -c -s -t +m ,cu ,d -i ,li ,n ,ob ,p -l -r ,qu ,u +n ,d -i -o ,qu ,t -a -i -o -u +p ,ro +qu -a +r ,en ,t -a -s ,um +s ,cu ,d ,l ,n ,sa ,t +t ,en -r ,ie ,ri ,u -o +u +y *e +ast +cum -n +m ,ad ,cu ,d ,li ,n ,p ,qu ,u +nd ,t +qu +r ,c ,eb -l -n ,im ,ul +s ,it -u ,r -t ,t +u ,t +z *i +b ,us +c ,qu ,un +d ,d ,em -n ,gu ,li ,n ,p ,qu ,u +ecu ,d ,n ,sc ,t -u ,u +l ,ib ,l +n ,ar ,de ,et ,ge -u ,im ,oc ,qu ,t -a -i +pp -e +qu +r ,it +s ,n ,p ,qu ,u +t +u ,oc +z *l *m *o +ad +c ,ir ,un +d ,am ,c -u ,d ,li ,n ,p ,s ,u +ed +gu +l ,ib +m ,ed ,o -d +n ,d ,ia +p +qu -o +r ,s ,um +s ,cu ,d ,n ,u +t ,an ,i -d -e ,n ,qu +u +yu *s *um *z +ec -u ,d ,n ,re ,s -t +r +sr ,t +z (r )6 )a *ab +ss *b +b +i ,c ,d +sac *c +em -u +hel *d +i ,an ,c -a -i ,d ,x *el *g +uel ,s *hab *imun *l *m *n +g ,ab +t *p +ac -i ,x +hae +i ,d ,em -n +l +sac +t ,im +u ,is *r +it *s *t +ioc -n -u ,un +r *u +enn +l +r *y +th )c *ul )d )e *a +l ,it +m +ps +t *b +apt +ecc ,ll *c +alc +ed -e -i ,ns -t ,p -i -l -t ,ss +hab +i ,d ,la ,m ,p -i -r ,t -a +l ,am ,in +ogi -n ,l -l ,nc -d ,rd +re -a +t ,il -s -t ,ri +ubu ,mb ,p -e ,rr -s ,s -a *d +act ,m ,rg +d ,en ,id -t +e ,g ,m -i -p ,un +i ,b ,en ,g -e ,m -e -i ,t -u ,ui +ol +uc -e -t ,nd ,x *e +dif *f +ec -t ,ll ,re -r -t +ic -i +oci ,rm +rac -g ,en ,ic -g +ug -i ,lg -s ,t -a *g +a ,l -i +en -d -e -t +g +i ,m -e ,on ,z +n ,ab -n -r -s -t -u +o +red -s +ul -a ,rr ,sc *hd *i +ec -t +ic -i +p ,s ,ub +qu +s ,k +t ,er *l +at -i ,x -a +eg -a ,u -a +ict ,g -i -u ,nq ,q -u +uce -t *m +an -t +eau ,d -i ,mo +ig -r ,ll -t ,ni ,s -s ,ti -t +ot -i ,u -e +pub +qu +un -e *n +ald ,sc ,t +ite +ou -a +t +u ,nt *o +r +s *p +ar -a +ell ,nd -t ,ri -t ,t -e -i +l ,e -b -n -t -u +one ,rt ,s -c -i -u +rae ,eb -h -s ,im ,ob -m +t ,il +ubl ,d -i ,gn ,l -a -i -s ,rg ,t -a *qn +u ,i -e -r -s *r +un *s +alu +cin -u ,ri +ec -t ,d ,re -t -u +id -e -u ,l -i ,pi -u ,st +lit +oci ,lu ,na ,rm +p ,ec -x ,ic -r ,le ,on ,u -b -e +qu +rag ,ig +t ,au ,in -t +ult ,m -p ,rg -r ,sc ,ta +y *t +ard +eg ,nt +iac ,c -e -u ,ne -u +r ,ac -h ,ib ,oc -r +ud ,l ,nd ,r *u +el -a -l ,re -i -s -t +iui ,x +m +oc -a ,lu +s *x *z )f )g )h *aass +c +dam +m ,n +psa *e +g +n +sph +t ,or *icta +noc -t *od ,an ,i ,op +g +mph *ythm )i *b +ula ,na *c +car +har +ord *d +e ,b ,nd -t +icu *es *g +ab ,nt ,u +id *m *nt *o *p +sim *s +ibi +n +t +u *t *u +m +s +ul *x )k )lum )m *on )o *b +ert +o ,am ,ra +ur ,st *c *d *e *g +ab ,nt ,r ,ss ,t ,u *ill *l *m +a ,e ,n +e ,l -i +oso +pha +ul +z *n +tz *p *r *s +s +tr *t +und *u *xan *y )p *e )r )s )t )u *b +en +icu ,g +r ,ic *ct *d +i ,me ,t *eb +nt +r *f *g +i ,en ,t *in +t *ll *m +ina +n +p +qu *n +t *p +t *r +a +s *s +el +s +tic *th +il )w )y (s )2cul )6l )8ed *piri *u *xcul *ynod )a *b +aot +b ,at +ec ,ll +ir +ric *c +c ,ul +ell ,rd -r +il ,no +r ,am -r -t ,if -l -s ,og -m -s +t +ula *d +duc +oc *ecul +ecu ,p +p ,en ,is +r ,is +u ,i -e -t *fil *g +aci +en +ill -t ,na ,t -t ,u +m ,ar *il +n *l +am -a -i ,n ,th +b +i ,c ,en ,u +l +m ,an +om -e +s ,ed ,ug +t ,an -t +u ,ab -m -n -s -t -u ,br ,em -s -t ,st ,t -a -i *m +ar -i +ili +nit +onz ,s -a ,th +ps +s +uel *n +ab ,nd -t ,t -u ,u +c ,ho ,i -e -i -t ,l -i ,t -i -u -z +dab -l +e ,ct ,t -i +gar ,u -i +i ,la ,r ,t +n +qu +t ,ab +x *p +hir +i ,eb -n ,t +ph -i +ric *r +ac -e ,p +bar +c ,ha +d ,an ,en ,ic +e ,ph -t +i +mat ,en +ped +r ,ac +tag *sim *t +ag -e ,n -a -i -z +ebi ,ll +i ,ab -t -u ,et ,sf +rap +ur -a -i -n +yr *u +c ,i -a ,ti +et +il -i +l +rom +st *x +e )c *abel ,i +l ,ig +man ,ma ,n +nda +ph ,ul +rab -m -n +t ,en ,ur *ed ,it +l ,er -s +n ,d ,er ,ic ,op +pir ,tr +t ,e ,id -m +u ,nd ,op *h +ed -u ,m -a +ism +ol -a -i ,tt *i +bil +d +eb ,n -d -t +l ,ic +m +nd -e ,ti +p ,s +r ,t +s ,ci ,s -u +t ,ot ,ur +u *l +au *omma +p ,i ,ul +ria ,la ,p -i ,t -a *r +ib -e ,mg ,ni ,pi -l -s -t +ut -a *ul ,ar ,p -s -t +rr -i +t ,ar *yl ,l +ph +th -i -o )d )e *a *b +am ,sl -t *c +and -t +ed -e ,rn ,ss +r ,et +t ,an -t ,em +ul -a ,n -d ,r -i ,t -u *d +at ,u +e ,b ,c -h -i ,nd -i -t +il ,t -i +uc -a -t ,l -i ,x *e +n +ret +und *g +et +m ,en +n ,i -t +reg +u ,er ,ie *h *i +l +m +ps +r +s +t +unc -g *l +ect ,uc +ici ,g +l +om +ybr ,mb *m +el -l ,n -t ,st ,ti +ici ,mo ,na -i ,ra ,ss ,t +ot +p ,it *n +ach ,r ,t -u +ect ,n ,sc ,x +i ,l +nac +s ,at ,ib -l -m -t ,u -a +t ,an ,en ,i -e -t *on +rs -i *p +ar -a -e +el -i ,nu +h +ien ,me +lim +osi +ph +t ,em -n ,i -m -n ,ua -p +ul -c -e -t *q +q +u ,ac -m -r ,el -n -s ,im ,ut *r +ap -h -i +dic +en -d -i -t +g +i ,at ,b ,c ,p -i -l -t +m ,en ,oc +oc -i ,t +p ,en +r ,an ,en +s +t +u ,ab -l -n -r -s -t -u ,ch ,en ,i -d -e -l -t -u -z ,nd ,t ,ul *s +ost +qui +s +t *t +h *u +eri +iss +l *x +age -i +cen +dec +i +t ,il *yth )f *ac ,t *orm *ratr *utur )g )i *a +m *b +iip ,l ,m -e +yll *c +ari +c ,it +h ,im +il -i ,m +l +qu +ub ,l ,t +yon *d +eiu ,l ,nt +oni *e +nt *g +ill +m +n ,ac -n -t -u ,if -l -s ,t +u ,id *l +e ,nd -t +iqu +o ,ni +u ,an ,es *m +e +i ,l -a -i -l +oni +pl -e -i +ul -a -t *n +a ,it ,p +c ,er +d +ent +gil ,ul +ist ,t +oni ,p -e +t +uos *on +r *ph *qu ,id *r +ach +en +let +m *s +ar +c +inn +man +o +t ,en *t +i ,cu ,en ,m ,u +n +qu *u +m +t )l *abil +d +lu +nt -i +t +u *e *i +t *um )m *arag *erd -i *yrn -e -z )n *i )o *0l *b +ol +r ,i -e *c +i ,al ,et +ord +r ,at *d +al -i +i +om -i *ecul +d ,is +n *l +ame ,nd ,r ,t +dan +e ,mn ,rs -t +i ,d -i ,t -a -u +lic +oec -e ,m +sti +u ,en ,it ,mm ,t -u *m +n ,i -a ,ol +or *n +ant +it +t ,an *p +atr +h ,ar ,i -a -s ,oc -n ,r -o +ien ,t +ora *r +d ,id +ec +mid ,os +nac ,ic +ori +s +t ,i -t ,un *spit +s ,at +the *t +eri *zom -e ,po )p *ad +rg -e ,s -i ,t -a +t ,h -a ,io ,ul *e +b +c ,i -a -f -m -o ,la ,t -a -r ,ub -l +eta +lun +m +nc +r ,ab -n -s -t -u ,ma -o ,n -e +s *h +a ,er +end +ing +ran *i +c ,ul +n ,os +r ,ac -n -t ,i -d -t ,u +ss +tha *len -d *ol ,i -a +nd ,g -i ,s -a ,t -a +pon +rt *ret ,u -i *um +r ,ci ,i +t *yrid )q *q *ual -i ,m )racl +el +g ,ra +ter *cul *eque *iges *uet +str )s *cerd *e +cul -n +r *pien *unt )t *a +b ,il ,ul +chy ,t +d ,i +gir ,n +l +m +nd ,n -e ,t -i +r +s +t ,im ,u -a -e -i -r -t +ura -o *e +ll -a +m ,m -a +n ,im +pha +r ,c ,il ,n ,qu +sic +t *i +an +ch -a +gma +lic ,l -i +m ,ul +p ,an -t ,en ,ul +rp -s +t *o +ic +l ,id +mac *r +ab -o ,g -u ,ng ,t -a -e -i -o ,u +en -u ,pi +ict ,d ,ng +om -a ,ph +u ,ct ,en -t ,th ,x +ym *ud ,e -n ,i -a -o -t ,u +l ,t -i +m +p ,ef -n ,id ,r *yl ,ia -t +ppi )u *a +d ,e -b -n +m +n +pt +qu +r +s +u ,eo ,i -l -s -t *b +act ,lb -t ,ud +d ,ia -d -t -u ,ol ,uc -x +e ,g ,ss -t ,un +i ,ac ,b ,ec -n ,g ,ic ,nd -f -n -t ,t -u ,ug -n +l ,at ,er -u ,im +mer ,in -s -t ,ot -u +nec ,ix ,ot ,um +obs ,rn ,st +qu +rep ,id -p ,og +s ,an ,cr ,ec -q -r ,id -l -s ,la ,ol ,ta -e -i -r ,ul +t ,eg -r ,il ,ra +uec -h -n -r ,l ,rb *c +at +c ,ed -n -s ,id -n ,um -r +ein *d +ar *ecen -s +r +t ,ud +u *ffec -r ,ic -t -x ,oc -d ,ra ,un -r +lic *g +ent +g ,er -s +ill *i +d +ips +ll +qu +s +t *l +am +c ,i +gur +ima +phu +tan *m +an +end -t +it +m ,at ,it ,op +pi ,lu ,s ,t -u +s *n +am -i +ct +dit +ebr ,st +g ,en +m +t *o +pt +qu +r +s *p +ell ,ra -b -c -e -f -g -h -i -l -m -n -p -s -u -z +p ,ed -l -t ,l -a -e -i ,or -s +r ,ac -d -e -m -n -q -s ,d ,em *r +cul +d +g ,en ,it +rec -p -x +s *s +ann +cep ,ip -t +eit +lin +pec -n -x ,ic -r +qu +sit +t ,en ,in ,ol ,ul +urr *t +il -i +ur *u +m +s *z )weul )xcul )y *bari *c +am +h +om ,ph *en *l +bur +l ,ab ,og +u ,an ,es *m +bat ,ol +e +mac ,et ,ys +pat ,h -o ,os *n +ad -e ,ga -o ,x -e -i +cel ,le +ecd ,dr ,s +gra +od -a -i ,ny ,ps +tax ,hr *on *phac *r +acu +g ,ia +i ,ac -n +oph )zecul *xcul +p (t )0 )4 )5 )6 )7 )a *b +efa ,ll ,nn ,rn ,sc +ili ,th +ul -a *c +e ,b ,nd -t +har +it -u +t ,u +u *ed *gm ,al -t *l +ar +ent +it +s *m +di +en ,ts +qu -a *n +c +d ,i +e +g ,en ,ib ,u +it +qu -a +t ,al ,il -n -s ,op ,um -r ,z +yox *p +et *qu *r +as +cha +d ,i -t +ent +git +oni +qu -i +rac +s ,en +t ,ar *s *t +ian ,m +u *u +r ,ic ,om -s +t *x *y )b )c )d )e *a +m *c +t *d *e *g +m +ume *i +ps *l +am +ch +ema ,sp +ig +l ,er ,ur *m +en ,ra -i ,ti +ir +p ,er -s ,l ,or +ule +yr *n +ac -i +d ,en +e ,br ,d ,ll ,nd -t ,ri ,t +n +t ,ab -n -t -u ,or +u ,i -s -t *p +hri +id *qu *r +bel +c +e ,b -i -r ,nt +g ,is -u +ida +m ,in +n ,ar ,it ,z +qu +r ,ae ,e -a -m -n -s ,ib -g -t ,u ,z +s +t ,i ,ul *s +lac ,if +s ,ar ,el +t ,ab -c -m -n -r ,if -m -s ,ud *t +end ,rr +ig +r ,ad -g -p -r *u +cr *x +t ,if ,ur )f )g *ypt )h *a +b +dda -e -z +ema +l ,am -s ,et ,pi +mar ,yr +r ,r ,s +s +uma *e +age ,n -d ,tr +b ,ae -i -n +c ,l -z ,u +gla +m ,an -t ,is +ocl -r -t ,d -o -u ,g -n ,l -e -o ,pa -e -h -o ,re -i ,t -e -i -o +r ,ap -s ,is ,m -o ,si +s ,au ,bi ,e ,s -a ,t +tid +ud -e *i +rlb *o +bel +l +m ,ai +rac -x *r +ac -e -i ,sc ,x +en *s *ucyd +l +r ,ib -f +s *y +m ,el ,ia +rs )i *a +l +m +n +r +s *b +er -i +i ,c +urt *c *e +n *gn +r ,an ,id -m *i *l +lem *m +ae +e ,b ,nd -t ,t +id -i +oth +u *n +ct -u +e +g +nie +t ,in *o +n *p *r +p *s *t +an +ho +ill +uba ,l +y *u +m +s )l *amen +nqu ,t *emp +rr *ib *u +nc )m )n *am *e *os )o *b +i ,t +r *char *d *e *g *i *l +era ,ta +id -i +l ,en ,it *m +o *n +ant ,r +d ,en +itr +s ,il ,ur +t *o *p +arc ,z +ote *r +cul +men +nat ,ic +oba +p ,en -s +qu -e +r ,en +t ,uo +u *s *t +al -i +i ,d +ond +qu *u +r +s +t ,o *xar *y )p )qu )r *a +b ,en +cho ,t -a +d ,em -n ,id -t ,uc -x +g ,ed -l ,ic ,oe +h ,en +ian ,ec ,ic +ll +mit +nqu ,sa -c -d -e -f -g -i -l -m -p -s -t -u ,t +pez +usm +x +z *e +cen +dec +m ,ef -n ,u -l +pid +s +uir *i +ad -i ,ng ,r +b ,al ,u -b -e -i -l -n -t +cen -s ,l -i ,on +d ,u -a +el ,nn -t ,ra +far +g ,am ,ec -s ,in +m ,es +n ,it +od +par ,et ,hy ,l -e -i ,od -l ,to ,ud +rem +s ,ag ,li ,me ,t -i +t ,he ,ic ,ur +ui -t ,mp *o +ad +i ,an ,l +p ,a -e -r ,e ,h -a -i ,ic ,ol ,z *uc ,id ,ul +d +ll +m +nc -a +s *yph -a -e )s *ogur *rael )t )u *6r *a +l +m +qu +r +s *b *c *d +ios *e +b +nd ,tu +r +tur *g +ur *i +s *l +d +ist +l +t ,it *m +ent ,sa +id +qu +ul -t *n +c +d +ic -u +m +t *o +r +s *p *qu *r +ach +b ,ab -n -r -t -u ,em ,id ,ul +c ,ic ,op +e +m ,ar +p ,i -l -s -t +r ,ia -m +tur +z *s *t +el +iss *um +s *x *z )w *a +m +s *i +s *l *o +r +s *um *y )x )y *an ,e -n *chic *mpan *ndar *p +h +ic *r +ach ,na -g -n -u +i +oph +rhe )z *im ,is *urul (u )0 )1 )4 )6 )a *c +ant +c +ill +u ,it *d +ent *e *g +abu *i *l +d +e ,di ,nt ,ri ,sh -i ,t -u +ici ,d -i +l ,au +u *m *n +dal +ilo ,t +t *p +ul -a *r +am +i ,an -t ,eg -t ,z +l *s +cul +rit +t ,an -r -t -u ,it *t +ic -a -i +ur )b *al *d +id ,t *er ,i ,ri ,t -i *i +c ,un +ec -t +ic +n +qu +t +u ,ng -x *lat +im -i *scri +ist +lan +tan )c *cess *t )d *e +m *or )e *as +tr *b *cc +ord +t ,ig *d *g +ela ,ta *h +eme +icu *l +am -e ,t +im ,nt ,t -a +l ,en ,ic +oc -i ,x +u ,st ,t *n +al ,nt ,t +cra +d ,en ,ic -d -t +efi ,n -a ,r -a -e -i ,si ,t -i +i ,en ,r ,ss -t ,t +t ,il -t ,r -i ,ur +umd ,nd ,st *qu *r +ac -i ,x ,z +b ,at ,er ,os ,s ,um +d +e ,b ,cu ,nd +g ,en +i ,si -s ,t +m ,ic +n ,ac +osi +s ,ab -m -n -r -t ,em ,ic ,u -l -t +t ,eb -n ,ic -g +ume -t *s +an +c ,en ,im +ic ,r +l ,im +p ,as ,er +s +t ,i -a -b -g -m -t ,r -o *t +era +it +ran +u ,l ,st *um *x +ar ,t ,u +ill +s )ffici )g *nt )h )i *a +dic +m +r +s +t ,ic *b +ic +r ,an *c +ar -i +en ,s -i +ini ,ss +t ,im ,or ,ri ,ur *d +e ,am -r ,b -a -i ,li ,mu ,n -d -t ,r ,s -n ,t -i ,ut +isl -s -t +u ,it *e +m +nn +t *g +ent ,s -i +iat ,l -a -i ,nt +u *i +lit +s *l +i ,pe ,ss ,t +l *m +qu *n +c ,en ,i -m ,l ,t ,ul +d ,em -x ,ic ,ob +e +it +ole +t +x *o +l ,ar -s -t -u ,en *p +ol ,t *qu *r +ent ,sc +g ,il -n -u ,ul +id -a -i ,l -i ,nt ,ti ,ui +t ,dt ,u -a -t *s +c +end +ibi ,t -a +n +s +ur *t +al -i ,nd +ell +i ,at ,os +r ,e +s +t +ul ,p -e +z ,z *u +eb ,nd -t +id ,fi ,li -l ,si -s *x +d +qu *z )k )lc +isc *i +lit +r *l +ate *n *o *pian *qu *t +eri +im +r ,am ,ic +ur *ul ,an -t *yss )m *ar *b +ili +r ,ac -t ,os *m *n *or *pl +s +t *qu *us )n *a +m ,qu +nim +qu *c +i +t *d +ec -i -u ,li ,n ,qu ,ui +iqu *e *g +ent +imu +u ,en ,l *i +c ,or ,u +ent +fic ,or +gea -n +l +one +r +s +t ,iu ,ur +u ,er ,oc ,sc -m *n *o +qu *qu *t *um ,n ,qu +s ,qu *x )o *b +isc -m *c +ab -u ,l -i ,mu ,nd -t ,r ,ss -t ,t ,u +emu +if -e ,se ,t -a +ul *d *l +ab ,nt ,t -i ,u +eb ,nd -t +it +t +u ,at ,bi ,cr ,en ,is ,m -e ,nt ,pi -t ,si ,t -a *m +it *n *r +ac -i ,g ,nd ,x *s +ips +met +qu +s *t *u +et +ist *x *y *z )p *elle +r ,es ,i ,sl *pedi +lic *r *up )r *an +s +t *b +an -i +ic +s *ce *eb +nd ,t +r +t *g +e ,nt *i +n +t *n +t *or *rex *s +ac +el +ic )s *a *cep -t +ip -i *i +b +t *os *p +end +ic -a *qu ,ed -q *s *t +haz +ine -u +ul *u +m +r ,p -a +s +uen )t *am ,ur +ntu +r +tur *c +un *eb +m +nd ,t +r +tur *i +l ,i -s -t +mur +n +qu +tur *or *pot *qu ,id *r +im +ob +uml *untu +t )u *a +m +s *d *is +uer *l +can +g ,ar -t +l +n ,er +p +t ,ur +u *m *n +t *s *t )xnt *or )y *el +rb *ob +c )z *as *nt *or (w )ad *l +ach *s *t *y )en *r *s )h *e )i *e *l *s *t )l )n )o *lf *n *r )p )s )t *ern )u )we (x )1 *1 )2 )a *i *l *nthi *r *t )c *i *u +l )en +odo ,ph *r +olo +x )gypt -i )i *i *n *u *x )l *i +x *u )m )o )p )s )t *hiop )u *i +ll *n *s )x *11 *c *i +x *m *u +i ,l +m +y *x +11 +i ,x +m +u ,i )y *l +and (y )am *p *ri )e *s *uuno )i *o )l )m *n )n *od )o *n *r *u )p )r *ann -i )s )u *m *od )y )z (z )a *b +ul *ccha -e -z +erd +h ,ar *gan +ypt *l *mbr +pla *nc ,l ,t *r *utz )de *ific )e *be ,d -a *difi *gypt *l +at ,u +ot -y +ph *marc *n +igm +ob *phyr *r *t +ern +h ,io *uxip )grota *yp ,l -i ,t -i )i *misc *n *ph ,a *zan -i )lat )n )odiac *e +m +n +s *il *n +ar *roas ,ba *s +im )rumn -o )thiop )u *e *g *m *n *t )xrumn )ych )z (þ )ei (α )ι )ς )υ (δ )ε )ι (ει )ν (η (ο )δ )ι )ς )υ (τ )ην *ς )ο *υ )ων (ﬆ
+( eK4((4.(?>8(y*+D(
+(1 (=7)PX),
+)0 (>.)C=.(xxG,(
+*5 yIpo(
+*9 yIpB(
+)1 (J-(,1-(a,,(
+)2 (R0((u.(+3.()o-(M}/(9>/(?>-(x~k-(
+)3 ([.)){.()m-((6/(+71(;p-(J,.(?>2(
+)4 (d2)Bn.(Ds-(-8<(?>4(
+)5 (o.(+c-(S90(.>/(/\3(?>,(
+)6 (=5((c1(d^T(yFW2(
+)7 (~/(BT-(8m/(9>4(?>3(
+)8 ).,(+M,(a,3(?>/(
+)9 )70(-41(_<=(?>9(
+)ʹ z.9Z(
+(2 )H2)
+)0 )I0)**/(Gh0(Rg.(,d0(*=0(L+2(`f-(
+*7 eWh(
+)1 )N.).<-(]t9(?>5(3x-(9./(Ax-(
+)2 (=8()=2(.89(]t=(v01(
+)3 eWF(:[3(,b2(0I4(xxa3(
+)4 )Y8(*y5(+7B(]t8(
+*4 yIpH(
+)5 )^9(*t9(b]3(y@c5(
+)6 eW2()Y7(=d<(
+)7 )f/)cp9()Y.(s].(
+)8 eW9(?>G(
+)9 ,S2(a,M(?>4(^q1(
+(3 *(3)cW8(?>/(
+)0 eWk(
+)1 *+2)=e1(Mn?(\=4(
+)2 y~pP(
+)3 eWG()YL(
+)4 y4:2(O41(
+)5 eWZ(
+)6 ,S2(+72(]t5(cA2(
+)7 eWB(yAA@(
+)8 eWH(?>=(
+)9 /b9(;p9(
+(4 *W1)c(0(?>-(
+)0 *X7))z9(;=2(
+)1 eWT(v04(
+)2 e`G(yB4>(
+)3 eWM(=)5(
+)4 *n4(bhF(?>7(
+)5 z(l:(,B5(
+)6 xzXN(a/F(
+)7 R<4(RYJ(
+)8 /b3(]h9((44(?>2(
+)9 y|Y9(
+(5 +,2)
+)0 eWb(
+)1 +21)O22(;71((45(:[2(
+)2 ,S;(`w=((48(9(7(
+)3 ,SJ(
+)4 eWf(
+)5 eWW(?>:(
+)6 y~pg(
+)7 CS2(yXW1(3i4(
+)8 .C2(^(3()<>(?>@(
+)9 ,SS(
+(6 +K6))0,(Om,(9>.(?>.(?--(
+)0 /b:(L^5(
+)1 ,SA(y=xA(
+)2 eWK(yAA>(
+)3 eWJ(yAAK(
+)4 ,SF(
+)6 x|mR(
+)7 (=?(eB>(
+)8 eK@((=?(
+)9 eK?((4G(
+(7 +h0(an.(
+)0 +i0*(iL(a,9(v09(
+)1 yMl2(Y,9(
+)2 eK=(
+)3 /b9(L^9(9>9(
+)4 TA=(9>I((15(
+)6 y~pi(
+)7 eWf(
+)8 eWL(?>?(
+)9 eW](
+(8 +K-((Y3)aZ-(?>/(
+)0 y~pJ(
+)1 eWL(
+)2 yBLO(BvF(
+)3 eKo(
+)4 eWo(
+)5 y~pT(
+)6 x|mg(
+)7 .C8(_<G(
+)8 eK:(?J<(
+)9 ??K(
+)c xx3B(PeB(
+(9 ,E/(a:2(cA.(Zh-(
+)0 y[FT(
+)1 eWF(
+)2 /bL(
+)6 eWj(
+)7 y~pI(
+)8 ,SV(`wA(
+)9 y~po(
+(a yBp(-
+)a EGF(
+)best SO1(Vc4(
+)d /b2(L^?(9>2(?>5(L+5(
+)l 43?(
+)utem ??_(
+)ʹ xx3](OK2(
+)ι x|mr(
+(b ?h4*^.(Z:w,(
+)asili D~4(lt<(GN7(
+)ʹ xz:g((?;)
+)ασιλε y`8F(
+)ηθλεε Aji*
+)ιβ Yf(,X5J(mZ0)
+(c CS,(BO,(ju,(
+)ap D~3(lt.(GN,(
+)ed G83(iV5(sH2(
+)f yIpZ(
+)od TA3(Kq3(Pe0(Zh2(0h3(
+(d 4r-((+-)P-+:T=.((c-(7x.(
+)e TA,(Kq,(,b,(5A-(?m-(Q6-(
+*est yIpO(
+*s E3O(yM;S(
++ini x|m\(
+)icit Y6v(
+(e ?h,(ydp2(
+)ic eYB(
+)nim eWI(
+)p CS/(\j)BC\2)KS)C
+)st o89(5]9(Y+9(
+*ι x|mu(
+)t ,S/(a,-(LD,(
+)x TAQ(9>>(
+*oaia ygRV*
+)ι eW?(y-Sb(
+*c x|mv(
+)νι y|Yf(
+(f ,S2()o2()G3(u34(y0K4(
+)ol @Z(1H95(GQ:(
+(g y[Fs(
+(h TA<(PT](
+)is yIpv(
+)oc eWy(
+*m (=-(7c,(+H/)1e0(YK,(;Q2(GN,/
++ili vk[)
+)ʹ D~v(
+(i (=3)+S,)tJ,(`^(/
+)b D~=(7BF(]Z>(
+*id (=1(Di/([t4(+y.(5..(qe/(
+,em o8F(1c>(
+)d TA`(92A(
+*em xy3_(
+)i (J8(e5?(?>2(Be2(
+*b D~2(7B1(LZ2(9(<((`2)Fm2(
+*i x|m@(3x7(:B7(
+)n x|m4(5.,(
+*cipi x}AQ)
+*eipi x|mv(
+*terp y+3p(
+)oanεν xx3u(
+)ta y|YK(
+)x y/^x)
+(k eWt(
+)ann Ddr)
++on Ddz(
++qn Ddn)
+)e (=5(DiI)(HF)
+*c D~Z(
+*imen yv^_*
+*s D~_(
++aa D~2((Ha*6y/(yRW1(
+-a (=A(E2G(
+(l eWp(
+)eo yBl<(
+)ib D~9(ltE(
++er y2su(
+*n 4X0(8N;(7B1(LZ3(9(3(K|1(
+)oco y2su(
+(m (=1(y5u>)4a2(;?(uNU2(
+)alim yIpv(
+)odo x|mZ(
+*n y<rD(4}H(
+*x yt+N(
+)ατθαι y~px(
+)ετ ySk?(
+)η y?|\(fs9(
+(n K1<(x}gH(
+)on x|mv(
+*te y1f`(sHC(
+)us D~u(
+(ob eWX(
+)m S]6(1E(25b3([?3)L{4(
+*iaia 6;9)hXN(
++ttu /bq(
+(p *x)N3j(33n)Q+m(8TL(k-Y)NVe)K8J(U6I(y7-(2/u(Z
+)ag ?h.(?{-(cY(25q7*c:0(
+)ost x|mP(
+)ro ,S2(yEE?(]{5(
+(qui x|mF(
+(r R<3(^R9(
+)egn yIpu(
+)uhnke CS7(
+(s TA?(PTA(x~k=(
+)c yIpL(
+)εη y|YH(
+(t eWD(y6SI(
+)hy TAF(9>L(
+)issim yIpL(
+)o x|mt(
+(u eWr(
+)bi yIpu(
+(v y|Y.)
+)i ().(D}/(h8.(+W0((0-(tk.((x@)
+*d ]z0(]w6(6*1(4?0(
+*i TA8(PT8(y+LY)
++i x|mA(y+LF(
+)ʹ *(|(
+(x (=2()3.((_-((W/((T-((d5)[K.(yN-/)
+)27 yMl/(9Q(F1)0((C.(
+)al eWR(
+)i TA<(yY6E*
+*i y[F:(R2B)
++i z.PD)
+)v z.^w)
+*i z._y)
++i z._W)
+)x z.cz)
+*i z.fw)
++i z.fu)
+)ριστ I0y(
+(zxoaia ygRa)
+(ʹ (>0(*m2((x,(PD.(9>9(yAA0((b.(
+(α (`(=)q(p*)0*(?(?()(G:|*8:C(,*p(>130+-p(F;7(X=o(,(E(-2J(2BnK07K(09?(B
+)i eWC(y@}9((CA(
+)ʹ (=B0)0(-):-*6o(3fk0)y(o(04s*-
+)α /b/(]t.(
+*α y}wt(
+*β eWv(
++ιδ T;t*
+*γι yf(f(
+*ζαρ eW6(K+G,()F-
+*ι eWZ(?>,(kZ9(
+*λησ G~A(
+*ν S~J,9X6(y-SF(
++ιηλ T,y*
+*ρ ,_yo
++ει T3z(
+*σιδ x|mf(
+*υιδ T;n(y-[1(
++τ eWd(?>:(
+)β ,S8(;=9(rl-)
+*απτι yBL@(
++ρ ,d<b9AK.yQr/(
++σαν eWP(y7uA(
+,γ ,ezY
+-ι ,ec?
++τ eW5(?>.((*?6-i;5
+*β ,gTZ()BS
++ακο sp7?()X9
+*δ ,lv3
++ενα ,my[
++ηρι ,nyj
++ι ,lM9(+T{
+*εβαι =]:(>c9(UAN(
+,ηλ eWm(
++ιρ eWv(
++λ ,zmO>|1)
+,τη eWt(
++ννη ,{Kj(UBR
++ρκι ,}x|
++σαλ -)5S(uW>()9(
+,σ -*U+
+-α -+9`(sFD()BUyZ2.(
+*ι -2j)
++αθα -3{m
+,στ JrF)y]jK)
++β -4w+
++μελ -=tb
++ουδ eWv(
++τ >pg0
++ωτ z*)r(
+*λ ,S1(d^4(()1(:>:(;z@((*.(
++αβ xz\B=*xB+(L/(i`0(
+-ι -Hbz
+*οηθη 0q6)6`F(jK0(hz;(
++υκ .:H9yEHF(
+,λη y,-0+Pv6(V*G(
+-ι =]0(9;8(/i/(Nu,(IG-(-|1(JN2+-=?1
+*ρ eWP(
++ααμ -a(y()*o()*a()af();^()(E
+,μ -`M3(,9(()1)
+-ι -e8((*bj
++οδι eWq(
++ωτ yBL^(
+*υδ .@|l
++σσ .Bsa
+)γ ,S1(yx.=(*?=(
+*α eWb(?>7(
++β 2|Jf7[Z(
++γ /b5((K2,()*,()*I*u*|RC-(0>1(?>0(y/A.(
+,ωμ /bL(u36(
++δ BX}(
++θ 32(S7Nx`(*),y-j),6w(.
+,αγ 33diyRN@(
+,οε AF.():L(y-)A(
+-ι BXH(n>9(
+-ν 35wD
+-π 35+<67?,(32()11(Jr1(tz/(
+-σ BXn(
+-τ AO-+)3mS
+-υ AA7((-4():I(
+,υν BX_(
+,ων 32t:
+-σ BZc+J|2(
++λ x{-2)oiE1+N3+
+,λ i|c-EL1(
+-α i|j*
+-ι eW.(,MfM.V,)>v)-(--+
+,μα eWr(
++μ eW.(C5<(Ya2()A.(79.(@x0(
+,εμ 3(sp
+,ι eWF(QzV(
++ν 1,/+\S0([,40c90+
+,ακ x~:i6
++π 3+(T()({*k),(1*-(L(:(D(2(.036q2m*}Fk9O8H(+4L2Q-(
+,ατ Z*R,(*;RQ:,(x~v,(
+,ηθ Y~K((+Y(
+-σ Y~/(()3/(*Q/(*,5yJ-2(
+-τ 3-*v*f(.7l+c*}079P`D
+,ι 3+xH
+,ω 5m,(L<9+()G+y*\1(3_/(
+-μ Y~D*(+P+
+-ν 5m/+L<C-():*y*\9(
++ρ 3.hZ()5-
+,ην 3/`_y[B,+
++σ BXy(
++τ eWv(
+*βαρ 37,W
+*γ Qv/(ph:)aVQ*)b2(
++αι 3D3(()7Q()InZ94()Y-(
+,λ eWf(
+,ρε 7ctn
++ει y}6g/().L
+,λ 7d{v())2()(j()(z()(wy3v*4
+-θ R<L(pMS)
+-ι 7d3)()`hy3y52
+-λ 7d2(y3{V(EO3)
+-ο 7d_(()E+
+-ω 7dj(
+*ε /b7((K1-U;3+0>1(?>2(
++ιρ N85(V]?(jl3(
++λ ;N,2_d`1(..?y-r(0
+,αι R<2(;C:(5]FK1`4(
+,ι 3;vh
++ν eK<((4=(B2A)
+,εα psL2xy|N(
+,ητ ju2(:l00)~D7Aj0(
+,ν 7u2(Ua?(<X3-(_2(Fd0(
+-η p~2-6a*Z()Y\(p+Sy-T(a
+-ω TAG(9>T(
++ρωχ eWO(y4zN)
++σθ /b,(U^B((0,@GLG(
++τ /b2(U^E(02-(=51(*=3(
++ωργ R;(-;Dn(
+*ηνορ 3=cB
+,ωρ 3=yB
++ρ y\_L(OOI(
++σιλ 3Bxw
+*ι ,^({2f(9(+({(+(m(*+f0k(.).(5+R(S+6(8N.(2*B(`()(b()(SEs(B+i(0)S(:5o(.6D(Z4>*0(*(,(/(8))(4(*(E(,(E(*tm(*(2()(|(-(\(3(?(`(Y,m(/)c(,)Y(?3`(-3t(y(*(g
++αζ 7N(>yM9/(1G,5(*c1
+,ξ yf)t(
+,σ 7N+8yUH/0)8,0(*P-()/8
+-α yf)s(
+-θ yf)f+
+-μ eW.(y(O+/(*k4
+-τ eW9(y(QE)()90
++ν eWn(
++οπο t=XZ
+-ρ TY2(-84(y4>a(
+,τ eWI(y(QV(
+-η yf)s*
+,χρ t<cm
++σ y:/F(
++ω eWt(
+,σ yf(j(
+-υ yf)m,
+,τα 5v(1W`-(y(Qb16o(-
+-ε yf)d(
+*καλ eW-(yCxfL
++ιστ tDtZ
++υρ 7E8A()?Z(4Cm()5Y(*,l
+-ω 7TuK
++ων 7E;+BRf(
+*λαι x|mv(
+-δ 3Xwj
+*ν E|FTx},.(>`1+(2*,
++ει .C.(?f.J(*RD^i-(\~(,
++ισ cFw(
+-θ xzXx(
+-μ i95*pWU+
+-ω yZhb)
++ο 3](knIS1(493(*+0+D(0BI,+()(-
+,ει xy~o(
+,η xz3m)\)4(
+-σ xz3}(
+,ι xz3rF.x+6
+,ου xy~J*(*+-(2E.
+,τη x|mr(
++ωμ xzX:(->g-
+-ο 7u5(lc4++<+?()LD
+,ρι eWs(
+,σι xz3d-.x,+
+-τ eW,(<]SA+D4D
+,τ xz5|-
+*ξ O/{(
+*ο /b;(7\1(N@3(?>1(
++μεν /b3(,2+2QT:(0>8(v05(
++ν .C.(_</(A[:QWx0)?LE/
+,τ /b.(JY/(33.(08;(?>2(H2(,>g.(
++ρ muk16w2(T7+,
+,αζ ay@7+]8(v02(IW1+
+-ι IpF(L2>i0k3(
+-σ an*P(//u(-9B(;28(=59+40(y@^-*
+,ευ Y6:(4I;(y@};(
++σ yPv{3
++υ /b1(L^,(1(@(189(>D5(
+,σ /bS(]tN(
+*ρ 3@-*(MgR9_*FyG,*/Cx*3
++αμμ eW=(;b(.)YLS
+,πτ yQ=;**N:(
+,φ yBLC(M_T)
+-ω Iz/(yF1S(+lB(:/.(
++ευ D~{(
++ι 3f7LYp9(.F8*7O.5(>*2hQ+7.\.F/r)E
+,ελ yFfw+
+,κο 3gr)
+,οτ eWY(=oH1
+,ππ 3jmd
+,ωσ Q[8(;{?(=oF,
+-τ eW_(.F7(
++οικ 3f?5Yp.(u7-(0hLL
++υπν eW0(i;(8XJA9()74()?U
++ωστ rc`T*`6(
+*υι eWN(yB0R(
++μνα (=u(
++πτ 3rp)
+*χ .C,((/1()@,(/c35yI,8()23(
++ελ 7dx(
++ιαλ 7G|j
+,ν eWy(
+-ο eWF(y/N\3
+,στ 2c@7y-n-(/_-(@O6*
++ον y0yX-TD2(=p8*5y2(
+*ω 0.0)?xP+@95(D]/(
++γ /Q.(2\*LHn/(Nl=+[v1(JP5((;,(
++μ ,x2(Y6g(
++ν 0/(-+[-S<D\G:8(,
+,ι 3b,2,(51(6-((~1FTg2(y/U0(
+-ζ 3b*.<C/((*.?/D0)-S57-F(4x{}-(-S2(
+-σ 3c)\1g0/2[:+(*+M4n208g6(?>-(
+,οθ 3dUu<BL)
+)δα /c8*(,R)u.4(
++κρυ y0<X(c\L(
++λφ eW8(0wc(
++μ /c,H(,mg()+L*8(T
+,αν /hwS
+-σ y@,M(
+,ια /g`(
++ν /kmb
++ουλ /rtp
++παν ykpN(.KK*
++ρ /o(v66y*
+*β ,g{)
+*δ ,gL*+6O)
++ηφα x|mP(
+*ε DdL*(<0*Zm,(-/-(
++ι R<,(;C.(-L-)9h*257.((7.*(42?Hu-(<Q.,()33
++κασ xzX2(+0`+0-8(
+,τ eK:(\)H(D`E)
++λ ,zZ3>|/(RW=(
+,ο nM9((*_(
+-ι KSF(
+,ρ nM8*(*`*x~*-(
+-ι KSD(
+,σ nO{(
+,φ nM6d(*fn*r(-Vk(\Iy(s(}(0)S1^
+-ι 06*gFi+,Ec.()r54()0((*+gKO-(-f2:(*/.3l+5
+-ο nN>>()B*()-a
++ρ 0;f+yWn8(
++σπο \OL(UL5(8TA(VX1(
+,σα -vR,
++τ Dd`((<:(
++ωσ ..-(_Q-(?4.:-d/=/S6(/i5*Ux4,+B0(=],(
+*η :)-(jl0(*=7+(6U2
++λ x}9QQFd4+(l.(
+,ωσ x|m?((K_+
++μον 7u9((w3->b.(4x5(16I(
++ν y(+;+(6V3HN(3
++σ y(9g/
++φαγ PoY15SA(
+*ι 2LT(
++αβη 0UtS
+-λ eW8(@;:,@o-(Ck3(./3(
+,θε Tp5)UHT/
+,ιρ [o-)1g1(@hQ?()(4*t-/
+,κρ eWx(@f(9
+,λε eW2(@U;A,,;0L,.(Dc;(
+-υ x~=w(
+,νο yi^Z(
+,σπ y?ZE(jVW(
+-τ OJ,(2i+93K6(@f+?(*-*()+6*t-()*/*h`/(=]1(
+,φθ eWs(
+-ο eW,(@^Mh(./C]K/(
++κ y)7+D()4:(58:()+-(*DL.{*3(,(-9d(-
+,ει y)Ej)Zc9(
+,η eW/(?>4(+K4((4;(()8+sq,(
+-θ 2[9(ui^+[B-(
+-σ fQ2(AsM+().)[A<(
+,ι y)9L;(4.,(+F?
+,ου 2[-((,,(ueE2()-+/*+,T?2(
+,ωσ y)82+(5-((+]3
+-τ eW4(BaD((7@(..1+
++λφ nOn(
++μελ -={.
++ορθ P>9)RB2(+0D(Ck9(
+-ι x~(a2=M7(
++στα ]@C(709(:,J2
+*ο :),(m*F8(6L@HN+B
++κητ x|[:4,:E9>>-(/k1(544(
+,ιμ yaP`?
++λ .C7(V.C(^50(X>.((09*
+,εσ eW2(*a9(P54+1~/(Vj9(
++μεν Dd@((<:)7H2(y/-6(
++νατ lR9(7~5+DzD(9`7(
+,τ Dd4((4D;(03(H^-(
++ξ eW9()Y0(:~8+-bKL
+,ι U87+8G0()Y1(2o-(08J.
++υ DdZ((<C(
+,ρν 1tZo
+*ρ eWQ(an2+<A3(
++ααμ -dl1()4,
+,μ -`^-(,<(
+,ν eW/(=YM+,<C)
+-ε =]9(eSM(
+-ο 1Ot?
+,στ 1PXe
++ιαν 1Qpjj](c
++υν eWr(
+*υναμ x{19()KL8Dw9(
+-τ lR6-7~<d(+*<Dw5(9?2*(I2)?+(-@~,(
++σσ .Bu/
+,ωπ eWm(
++τ 1wSdyCZ;+
+*ων 1<+H()^S(++LOu2(
+,ι 1<KF(*Cr
+-β 1?sV
+-δ 1@dV
+)ε ??3(N@-(?>.(
+*γ 4-1(M1S)/9.(
+*ι <l)-MX(?KU(2HB-0B;h^/Q)-
++δ eW4(EJ4)>R9(
++θαλ eW;(y+p](
++κιν y.p.(5X49);9)9X5(B;;(
++μνη eWr(
++παι yO5?(YXD(
+-ρ yO50(B;E(?EL*
++σ Dd:((x>-
++φαν 9^>(yWi`(
+*ν x|mK(O~<(7V:(
++να ms2(_Ig9
+*ξ >[K+=e2(yD32(
+*οντ y28|*
+*ρ /C22*yeZ
++ι 2=]*(+8p*@/(
++μ 2ADrk5T,
++ωδ eWU(
+*σποτ \Ow(
+*τ :2v;
++ι /Q/(*yX.
+*υιτι g1u(
++τ eWq(
+*ων y27r)
+)ζ x|mW(
+*αηλ ?\ng
++ρι ?]D{()Oy
++τιν ?_vt
+*ημι x|cO5Dh@(B;4(
+*ο ?cz*
++μ ?cl-TG8(
+*υ ?cp5
++μ ?ckL
+*ω EH<(yc`L(
++τ ,S2(;6ZS
+,ι ?aM5()Mt
+)η eWD([tV(
+*δ eW,(B?2*(S9J)I1L:)4(
++ι Qv.(;`4(V5^*
++ωσ eWv(
+*θ eWy(
+*λ eWq(
++ωσ Ty^(
+*μ VWu(
+*ρ 2=j3
+*τ y~KQ(
++τητ =]2(m=i;
+)θ )7-)9(-(+0S9P,,(
+*αναρ =Aw)
+-σ =@)V()YifMA:
+-τ x{foX
++υμα 0zh(
+*ε =?+2(+1gAn,(6N.(>A8)(H4+06*5fQ/(
++ατ G{0(E[1(?K/1-~;(>R9(@y1(
++ι =C2W(B0(f\R*0511
++λ z+}`(
+,ητ yBL<(hYO(
++μισ y)8Y)
+-τ xzi69*Q.?3S,(6U?2()22
++οτη (=2([U-(1l2(.9-(.R.(1~F)kh.(
++ραπ eWD([tV(
++σι yU)`)
+,μ cF0(*91(=3(0(/C9-N7(
++τ <Q+-:q.(><1(p/*,.)7(+j-/)...4g2B
+,ηθ eWq(
+-σ -q7,_Y1(x{-?*E-4(
+,ου eWI(Yf1(DIC(
++ωρη OCA(y6(](
+,σ x|9e(_N9(
+*ην =DWh());()0.x}78_
+,αζ =Dw+
+-ι =D,.())5()a`
+,ογ =Gw5
+-δ =Gzh
+*ιγγα =Hw]
++κτ y*vj.
+*λ =K,.2[F0(+)?EU.(=q+5XD7/
++ησ Gw-K(/?,9N6(1p7(Up2(
+,τ =J/f()gVyDr0>
+-ι =Km-2[5(
++ι y(463;d`-
+,οτ y;p|(
+,ωσ y;pu)
+-τ y;p7((41((*4(()38H_2(
++οθε G~b(uB<K
+,φο D~-(+(D)yZq-*,vI)
+*ομι 2)5*-tJ(y,d@+
+*ρ 7w.)>v2)u4-)bq?((5+7
++ααμ -dv(
+,υσ eW_(A}B9
++ο W]*5y1[B92\1(-054
+,ιζ *W/(-3-(FUC()P4(?P2(=d-(
+-σ Jr/*)22+*;<*?G2(?>7(
+,ωσ Mj-)().(9H-(Ea,(I>,(B5<.2\1(
+*τ eWt(
+*υμ .C7(1ZY(y)+2+
+,ησ 7uR(H:?)
+,ι 2),--t9(LS,)[W0B(*)F()*U+^77(+*@f440
+,ου eWt(
++ρ =LPc
+,οσ eWv(
+*ω =?//k@_:
++μι yziy(
++ωσ y)WF)
+)ι ,i(0/p(Y(c(;2q(=+U(6)T(-/x(-+O(0*Z(9.O(-)z(/)f(2(u(N*W(6,Q(I(R5(-x(:))(,(^(-+f(I*X(-*I(-/q(-*)(2)c(-.I(1,F(//c(;(E(/.r(2+:(v2,(.(g(-,S(/,;(3(n2*>=(=(m@.,2(:*X(1)_(-+8(.*8(8)C(=)+*-)I(E(s(/
+*α eW0(;X,)()9*Sc0(2t.(()3*
++θηκ yvKm*
++ν eWt(
+,τ 3ymX
++σ 3z{_
++τ y+5D(Xs`(
+*β /bH(]tN(
++αν y2wxF
+-ι y2w{+
++ερι 7~2(xyta(hz1(
++υ 2w20Z_-(L[W?
+*γ E;hP
++αι eW9(Q=`(
++ει E;g1
++ιαλ /b0(y,8`*+y0(
+,σθ 3((1
++λ o?7+Dh2(aQ`*
+,η eWf(
++οκε E={W
++υπτ 2+)n()?t)j*m()(t()+s()*}()6r()+t(2(w3b({Ha([(),t()*s;M(n()+l()){-n(g+;/(2*({34(n()(_()(oce(h(C(/6N+t()(i(y({(8)[(;({()(`()(x()*m())h
++ωπτ x|my(
+*δ eW.(sV5/0S>8D2/?
++αν y2ww+
+,σκ \1{(
++εσθ eWH(x{}A((,C+
+-ι ybY<,CeQ,
++ι 2LK1[3-(y+q;94c1/
+,οτ 2Lf*ykb(9
+,ωσ ,aG(-jK*[3,(y+p,(
++οι eW2(?>:(\CSF
+,υμ dt9((bf(
+-ν ybU{(
++ω eWj(
+,σ x|m7(\@`*
+*ε TA0(PT-(B>,(/(1(JDL)
++ν yiHP)
+*ησ yv2x(
+*θ y0s\*
++ερ 2=0((8=DrH.(xyYBV
+-ι 2M<5[29(=)1(*=7(
++ηρ 2Ms9
++ιοπ 2O0g2y2[P69((//|yG~-_)3*x(G0T
+-ψ 2OF4
++ρι ZD@3y7t=9.G@(
+*ι I02(146(BG/(Uo2(
+*κ yk+O(
++αι y/Jv(
+-ο y/Oz(
++ι eWQ(y58L(
+,ζ ???(N@\(
+,νι y35h(
+-ν y35q(
+,σμ yy4h)
++ον x{-z(
+*λ yBLt(
++ι xx37(,b<(y.a9(
++ουρ eWH(
+*μ 5j):**+:Ag+?Kc(-ozmH
++αθ 5yW<
+,τ 7l+C>q)2*u+F(0*5y<VmN()(0(.(P
+-ε yf3v(
+-ο eWu(
++ιλι 6P[R
++ορρ y={7(Av926@S(
++υλι eWt(
++ωδι .tg(
+*ν eW0(Ig(4)5M-(002
++ει 7_K+/_8(UDA(
+-τ fQ:(I}T3
+,σ y1LY-(),,(*1,(-.-
+-α fQ7(IzU((+=*
+,τ y1Ml.
++ιγ 21L`Xh+{()-`*d,(EU-+=J*z()+{+M,)ik*q
+-μ 21?2bP1,WD9*0v2(Ee.(-..(
+,σσ x|mB()B8(lJP(
+,ττ 1l*-tC-)*X49()+F(d-5i46*-G9<
++ουν eWz(
+*ο eW2((11(;P@)ac2((90()[-(
++κλη ZEY+
++νυσ ZK`+344(
++τ y\_o(
+*π [|C(1ZA(?>2(]X/(
++ερ y[Ff(
++ολι s3t(
+*ρ >Y)/Jn+1,72(6a38gN2(D>=7()(.
++ατι t:{)
++εθ eCf(
+,σ AW+iZaOW)9*Z*(({p,02
+-ι eWV(6aD+
+,τ a*0(().<(F(.,62(+](0q95(
+-ι AY,`Z``d)6(|(,+l)~(|
+-ω =]x(
++ησ aHe*@^?(
++ισ t9y)
++ουμ /b2(YL,)Cf2(4).(8].(B;=(6N4(
+*σ x|m@(^rS+
++θ yi\+G(*a3(+*,
+,αν yMw,(CfT+(+/,().+
+,ησ yiV(8()(C(/l2
+-τ Ca*.GH*i()){y.S)W(*>j()3g(*)X());()(R()=.(,+0
++οησ yi^x(
++ποτ \O`(
++τ eWn(
++χ U85+y*/1(Lg8-
+,ι /b5(yt@S*()=:
+-ν Vq(-
+-ο /bZ(]tI(
+-σ y{z1)(+cT
+,ον N),(()0(/66*7d1)t9L+
+,ρ yDr)H()-=_/`S
+-ο eW/(NY0(7j05KA(:;mC2()+;(+6/
+-ω eW2(v08(GG]/
+,υν N),2()02/6/=+E(24G3H=</9,{*/W:+.*n>I()*S(*(;?f(?27+1*d+8
+*τ ,S-([;(wo<BB(+*M()+8()+/().8+](2(B77
++εισ yOze(
+-τ yOzC)(.N++w0(
++η x|7-*RqS1+w9(
+,θ ySx{(
+,σ yOz9,(.?8+w7,)O,(
+-α /bL(]tO(
+-η y:;B(=lU+
+-ω M86(y*jQ(
++ι >+/90UaL()(P(*(22i).(p*7
+,α QEO*(p5)<C/(yB\.(
+-θ y\_n(
+-σ eK0(8z.(.O:(^q:(,m6(
+-τ .m0*?j8)(+7`@|<+vL.(
+,ν y[Fn(?+1(
+,ολ FX[(()(>G^/)xx>0(
+,ωμ xzX6(G-.(B*6((.2((]>(
+-ν y\ep(
+-τ >+J(
++ουμ yOzJ++}9(X6/(
+-ν yOz>+(,P93G,(
++ωλ eW\(
+*φν W](.5yt(
+,ιδ wB-(hvO0/.-(0^?.
+*χ _4x(
++μ tS]+
+,αλ E9*[(0+Z(*cf
+*ψ eWR(
+*ω yd|W(+U3(1v0(
++ν )r({0Y.6(,*G+j*/*b(\A:.V4`)S@+)1.*2(1v(>*b(x-L(G-?(,Ib(z-n0*()(V(-({(JCW()(e+1*Y(/(,(D1\(v).)P(P)~(h*)(_(0(w,J(X(c(^()(|*,*5(*(U*r(Q4L(d
+,ι 2LZKVm(2P4+[[*(,,)2C4c4G8a(H
+-ω 2LI([35(?>J(
+)κ TA;(92.((4.()YM(ZC-(
+*α eWt(
++δημ .Fwp
++θαρ x{jYt(z@X()/c+i(vQR*.
+,εκ /b?(]t[(
++ιρ x|NA6-XY2
+-ω x|NA.-XZ-<},(
++κ y)Wf4j=1(
+,ι .DSa()+Lxz::3
++λλ .83)(3-(OH@.7s1(@M2+x|}3)(,1)
++ματ eWs(
+,π xzXy(
++νθ yQ9+?E3ne
+-ο ynDc*
+-ω ynEz{
+,ον Dv(,x|UY(
++πηλ lHn(
++ρ y<oS+`cM(
+,δι eWg(
+,ια x|mr(
+,ν .Gt2
+-α .Gx_
+,π eW-(1:3)8mFg()-_*(+ai@,(+_8-
+-ι yoPk-
++τ x|mr(
+,ακ MW5(@(E(@R;G
+-λ L}2+XYM?(e+9
+-μ eWp(
+-ν eWs(
+-π eWg(>[9)
+-σ eK.((4?(?>6((i3+()-+(,1+
+,ερ yBLm(
+,ι y?fm/
+,ον y@e?()]a(
+*ε ???(Oq?(;_;(
++ιν eW2(=)i(
++νοδ qxq(
+,ωτ hVv(
++ραι y*{=+hpH+
+,δ eWE([tM(
++σι .{aT
++φαλ .r\n>@1(y,e.(
+*ηδι .pBf()/nQ*1(xx=82P//.
++κο >12((03((2F+yQ{-(
+-α >CT+yG(I(
+-ο >@@(O?A(=)?(
+-ω R<Y(QoH(
++λιδ .CO(yze5(
++ρατ eW3(>7;+)y7+,E*-(1,(
+,υκ =]D(<^@(
+*ι OTM2g*/)Y3/*@)2(
++βδη eWB(y.E\*
++δ /Zv,KC(9
++νακ /9qv
+,δο yNZQ(E>=(
+-υ /:9\yGHL,E>2(8n,(
+,ησ x{_N+@|8(
+-τ eW,(>0MU(03F?a*.
+*καρ .Itt
+*λ eWq(
++ιν .C@(_<E(/HB(
+-ω /bg(
++ονη eW2(>8;+).3((jL.
+*μ 0Q2))y-*[46(?>0(y+B82
++αζ .C2(Wk-(/P1(/~4/7?-(y+B6.()5?
+,ι eWr(
+-ο eWc(
+,σ y\_y(
+*ο >@F8(*(9(fP7
++ιμη .C.(t=2(.v91?|2()91(A*2(8c/1
+,νω Lb?)C:<?)t(C;l.+Dq,(
++λ :2g*SM9(
+,ασ eW.(?02L(}+9,I<9.22>)z2/*h*5
+,ου />(_G9(-(?-.(*9;>n,(b3,+Gu*1)R98(,(i()+/(*(M()(4(3,?.~(0
++μπα kAv)
++ν /Xl3
+,ιτ y@KO)*|J(
+,τ e`,(Dx-1(IS9>A..cc:(
+-ι N@-(R.@2()7>,N0(
++ρεσ RR0(TR=,*,\D
++σ xxL7(?o9(
+,μ R<>(;CV(
+-η y]Cv(
+-ι eWv(
+-ω eWo(
++υ >1VL(0/2(*8O(*(K()(k(*13(*(/(r(3
+,βι .eG6
+,ετ >9m-
+,ητ >9y(
+,μβ .h(.
+,σ >1KA(0;B(*.7(--/(*)A()-2;x,(Rh(-
+-α >1-((02+(/W2
+-η >9W)JW6(`U/()u+?
+-θ >9B)(/?(Q:1*=C/(
+-ι /^)vxzz+-(I8,(288>G.(T7+1<J2)
+-ο >9o(
+-τ >;2((-E*O35(DY0(
+-ω >12((0c/
+,τι >1S(T_;((42)
+,ωμ >9p(
+*ρ /b.(b^92)*(2H))8<8(27i(P2T(67JI3(*+L4o(,
++αγα 3iqL
+,δα x{g5+).8((jE+
+,ιφ .C-(_<<(DL2(hx@,:`4(
+,σι x}]?:,I[0
+,τ _m*--i3(>|-.-R1+7B?/()+sHG/(
+-η yBLC(
++ιβ .kA3A:,(:-2+3T3()\11*I+/cn/(
+-ε .kF@S?=23T-()\/3*I(/
+-ο .k[*^k7(
+-ω .k>7S?7.3T.()\.1
+,δ .k5(<<).JW8(MlQS
+-ε .kM*KP-(/nK)
+-ω .kR(S?F(3T1(
+,σι /Jrs
+,τ y.ed(
+-ω R<5([QL(e3C(
++ο /b;(6XJ+(y/(NJ9(
+,α /Msk
+-σ >9/((*7*(-F+(t./5~.*cZ-(
+-τ >@w5
+,βο x|m9(4l<(J>H+
+-υ Ip,(y3(_[)G-[()/f
+,γω 7m3.()Fcxx+/((*4(iA4(
+,δρ :I6(9y/(JN7(SS297v=2GA-(
+,πο /N/T2~k.
+,στ /Pbz
+,τα eW-(-k.+cJ-(JOP*(f4+
+-η ,S0(emD(y<e0*
+-ο eWB(x}oY/
+,ωμ >;C+(-T+
++ωρε y=3S(isH-
+,σ eKQ((4B(
+,τη y>bG4
+*τ y3r7(R?D/
++ημ yAV:(:98(0wI(
+-ο eW/(C=3(JsR.
+,σι yL`v(
++ι /Q1(yVat.
+,ν y^2DI()MD6i0(
+,στ x}bg`
++ολο .`7*(p0(VQ1((T.(Ac.(
+*υβερ ykpx(
++λ :2bE
+,ηι :3zg
+,ι :3m(
+-ν :2g(
++μαν /b6(yKt9(N>W*
++ρ ,S1(`o1(G9`/
+*ωλυτ Iz1(gx6(0b,(.u0(({/(<_<*;p4(
++ν y+zd2xy|5(
+)λ (=,(eB;(?>1(jl>(
+*α eW3([t4(N6S(
++βασ 45vt
+,ι mCf+
+-α mDp.
++ζ ;bq+
+,ον ;bLBd^-513-,p.=0
++λ y>Xo)\F,1
+,αγ J-/(Zh,(0g69()FBx|6.2()(1
+-ζ y.U{2
+-ξ )H2(y-5=7()K;
+,ητ eW;(A2D(l79(
++μαν 493x(;fe
+,ου 4:wi
+,π yDu{(
++ν 4;\bC`,(y5j-(
+,ι 4;[-
++ρ 4ob(
+,ιχ 4>qK
++σ ye?i-
+,το ,S:(a,<(?>;(
+-ω vf[(
++τ M`E(y?^]+
+*β 4Aw)
++αν 4B|Z
+-ι 4Bm-
++ιν 4Az+
+*γ \IT-()/F()*\(),2
++ειν .t1*UT?(16-(PG1(-m7(f,0*
++η \Il(
+,δ \I{(
+-ο QW4+2ql+
+,σ \Ir(
++ουμ \If(
+-ν \IJ((+M0y(;2(
++υπτ 2,8([SJ(
++ωμ \Jg2
+*δι 2Lg(
+*ε eWi(?>2(
++γ Y6z(
++θει y~j{(
++ιμ z+/L)
+,πτ 4gNn
+,τ yLqG(
+,φ /bO(]tD(yFW3(
+,ψ eWy(
+-α y[FL(
++κτ eWt(
+-ο Dx@(*7/)Q0N,O/./
+-ρ p8t,
+-ω p8{+
++ν yiHu(
++ξ 4Rq)
+,αι 4Rv(
+-ν 4Rvt()(t(**Vy>t(B
+,ι 4QnN
+-κ y=>A(PKG(
+-φ x|mj(
++σ eWp(
++υρ k;nPn-2+
+*η eW;([t/(N6@(=z?(
++δ eKC(yA2Z(
+,ει y~j{(
+,ιν y~U{(
++θ k/)-P[(iirj,()(C(**I(9(2().+
+,ει y`M(,*0+10t(-;3,)(*(9(;ug
+-ν y~U}(
+-σ eK,(yA2F((:4I(*9;
+-υ Y64(yMGY(()+5(*(/(:-(
+,ιν y<*(2Q0(-AKu+()(8(*(4
+,ωσ y^l(.+h29D(b+(*(B(:(1
++κτ xzX;(*=<(]X:(
++ν 6;^(
++πτ L}5(@M1(@4A+(;3+bb1(
++σ eW9(y;kK(
+,ει y~jy(
+,τ yg\U(
++τ eWB(uW9(
+*ι yQRgR?0,(
++γ eW@(e{T(/@2(
++ευ yQR(-
+-τ yQR{+
++καρ t?ef
++σθη yeFgE
+,κ D~L*(@6(H@6(?>,(
++τηρ eWE(/a0)xy+7+()9,
+,ρ y6v2(=z3(
+*κ eW1(=)0(gxB*(-7*Dl.(
++αρ ?R@(
++ιβι 4E{r
+,μ n6X(
+-ω eW9(0aI+tFD*
+,νο 4Fxk
++ορα 4Gx^
+*λ (K(5*v({(H(\(R(Z(0(h+O(5,N(-(M5L(5(Q(2*I()(-(*(3()(U(2(.(H(y*q(A-*+@(;(/(B(L(=(S(v(H*7(O)E(5)P*;+:(N(/(M)1(4)?(A(9(2(G(0/a(4)D(>(V(=(*(@,1(.-q(0(,(.)>+i+_(A(N(?)p(,(I(/(U(0+K(70i(?(D(1*B(--c(1)j)83|(3(U(Q6u(2(q(6(V(1(L(0)5(/-p(.)A(17R(1+<)6(+(=(+(>+2(/(Y).+s(w(J(y(N(M+:[t(1(E(C(c()(u(0(D3J*8(j([+D(8(3(7(l(4,G(h)8(`()(=
++ʹ yhZi(
++αγ Lc=)@s:(?>;(
+-η eW4(>>P*Ak<:
+,ξ eW2(X)S(mV7(
+-α eWo(
+-ι x|m2(@p6D[G3(
+,ρι 4>rA
+,σσ Y5(;4J<(?>9(y)23()@2(
+,χ 4X4(()LFx~`1)
+-ο 4XG((@M.o|.(
++ελ y*uA(({=(
+,πα 4Xz(
++ηγο 4y?c(*Kiu7/(fS-(
+,λ 4X,)(l.*(2(0tN:3({9s:q2dQ[8)
+-ο 4~R9u4-(;X5(C3/(
++θ 4os(
++λ yJBN)
++ογε 4`h4d:.(
+,δα 4`2)yAXH*9pF(
+,θ 4X=((@I8yNu7(
+,ι 4X2((l-((-)-My.*HP.,Ak8*
+-ο 4X9(X~=(vk4(3_1(
+-ω 5J4P?A-+*},(T3-0().,Aj2*(-80
+,κο .8A(.N9(XxJ()Y-(
+,λ eWt(
+,σ 4X{(
+,τ 4X\)y/t-(/4.(
+-ρ ,S3((6.((*)?(M(./Uaa()*>]^(2
+,φυ 4`VZ(X/r]-+,eE+B
++ρ 4ob(Xg=(
++σ 4Xt(
++ωσ 4X9*(62=(/?L(+)-y/\/)
+*μ y7l9(UdLS()6(
++ατ eWt(
++υρ eW8(x~wTP
+-ο yePaZ
+*ν yhZy(
++ειτ y1Oe)
+*ο 5=2Y8*<(H@?(v0-(F609
++γ 7x,)(),.1D)-(N*,)F;^*R+.K]..C:3]Y;=*
+,ευ y\_x(
+,ι 2[,(xyi2-Y;N(
+-σ x}\<-.h9,Y;G(
+,ωσ FX2(y6K/(1\S(5@9(
+-τ eW2(Fm5+Y;_(
++θει y~j[(
++ι ??J(@9W(
+,φ eWq(
++ν eWi(
+,τ =].(/aI+(,0(H<-(e3-(8|9(
++σ 4X4(Xr=(?J4(gQC(
++υργ yZmz<
+,σ E?p(L65)
++χ eWR(
++ωντ Bj9(y.P@(YZMG
+*π 5>xP
+*σ eW<(NPL)3O:(
++ωδ y@RNm.YF(
+*τ eWq(
+*υ FBQ.G=6(.F0(?z.(
++κτο Lkd+
++ν tCuW
++π y<dY(-gD(
+,ι 5bqf
+,οτ y;QZ(
+,ωσ y<dz(
++σ FBn?0l.(
+,ιτ y,3L(y({9(
++τ [H2(271(@e=:+9KV
+*φ ,SF(0kHM
++αβη 5Av9
+,ι eW_(/,@(
++ει 5B`x
++ονσ 5CyQ
+*ω :j4/2<0((@5*JM.*)h/+yB*.(
++βητ eWV(=lA)
++ν :j<52<1(HX;(?>2(gQ1(
++πεκ z-_lZ
+,ηξ eWo(yG0(0
++σ E/2,(81*(,/):5-(6/4(*50*)h2,
+,ιμ eWt(
+)μ yh?C(+VW(
+*α R<6*;C/(?:)?Rc(04=)/73J>(*(1>)0,
++ζον 5}`l
++θ 5y*MW]3(>W;,*=5?dl2(41-)
+,ι xz3?+){9+,|@Bb0+B
+,ωσ /b1(]t2(>W`+
++ληκ 5gmpAe,(
+,θε 5hu{
++ν 5jkF
+,τι 5m{)
++ξ Ei+F4}Q,x~D@lSr-.
++ρει y=ov(
+,τ -(-0yGk3+(,*4()+5().)()83F8,(
+-α VK-DuHH?(+;U(+8*7m,(
+-η VG,1uL56(+*-(+]2()+-
+-ι VG).uL0F(+),(+nY(+(y(*({(:(s9d(.
+-υ yvH|(
+-ω y*P)2JIw3HO)9
++σει 5sL1()9g()9`
+,ι 5sF,(+T8
+,τρ 5w{m
++υρω yD)N(
++χ eW9(ANCC*r1?)*?9
+*βακο (=/(5k0t6}/(J24(4hSC
++λαδ ()h(
+,υω eWN(
++ρ 63pT
+,οσ 64zk
++ων 5~`+ycw2-
+*εγεθ eW`(
++θεκ x{w52)^2*M2=)
+,υσ 6Fup
++ιβ eWD(xzM2@(;20
+,λι eWE(>gO9
+,ν y9S92(4:2CB1+.l2(
+-ο y9_V+BO,*(r5(
+,ψ x|m^(O~9(
+,ωτ eW3(=}L+?1?+
++λ G}1*EY1(Yq72)=-)
+,ει x}m9HA[^/
+-τ y]Cv(
+,ησ y@G?+()R2Dz5(
+,λη y=;N(V]C(
+,ου ??2(y)2l+
+,ωμ y@I{(
+-σ jh0(T`e+
++μπτ x}j56.^:AW1-?,z/*2K4(
++ν eWq(
++ρ 6=:Dp+F,LB>(
+,αμ 6?rv
+,ιμ RV;(oq-(M62+()-(+A4()<8+
+-σ [o-(1g0(>H,1*HJ2*u-+
+,μο 6Azr
+,ου 6Bk^
+,ωσ x~@g)
++σ x{K[3<i3(
+,ι 6DXv
+-τ x{KL+<iG(
+,ωσ x{KU?\d0*:h1(;(.(
++ταβ eW:(+Z,(:cM-Ao-(AH,(
+-δ yBLZ(
+-θ lw2(6g;+(6K+E^-(
+-κ eW9(>0Z,
+-μ yRdb(2^4(
+-ν OzJ(=\9(v0<(
+-π eWQ(>>E(
+-σ x{my(
+,εω y+*B)
+,οχ eK.((40(+Z>+()9(XA3(
+,ρ x{NA.(:44()8(
+-η x{Ni0
+-ι x{`HA()64.E.)y**,(
+-ω y<MW(H:I(
+*ηγεπ eWs(
++ν 6;XShX0.7x(6
++ρ 6=iF(@2v
+,αδ 6>Er
++σ eWk(
++τ y:Xi3D[-(<50(
+,ορ ykpx(
+,ωρ ps*.F[L);k0(G]M(
++χαν lR5+7~.1,E)3@]/(4i*9,U-((I0(X*2(
+*ι eW[(9L/(-P87
++αντ 6I6vl7A((kR+
++γ ,a8(8{4(Oy/(+Z-(:}3ZF@0(?A3(
+,ωσ eWf(
++δ 6Nbk
++κτ eW](tn<(
++λκ 6QoY
+,λ G~K(/E?(>;;(
+-ω eW^(
++ναδ 6Ttp
++σ 6Vp)
+,θ y:Ea+YSC(
+*μ 6Z9?()*D,;L@y/84(
++ανι 6[0U()C{(+P[
++ο 6ZV+
++ω 6^mW
+,ν 6Z{2
+-ι 6ZtC(-22
+*ν 3[iL+-+2
++αδ 3[h(y>(<+
++ημο xzX:((sS(Cn2.
+,σι y)E1(()N,5X4(851(
+-τ y)F1(CBa/aP4(
+*ογαβ 6cYTy\,3(
+,ητ Iz2)Ht1(D4F(8O8)*|9(
++ιβ y:E8-BH4,4?(.()68(:-.)>82
+-α eWF(?>;(
+,δ y:EA*BH7(4@4+)P?*
+,ρ eW7(+ZE.()9+
+-ο y\_p(
++λυν eW4(=l9()0I=F\4(
++ν eWF(yCrY*
++ρι 6gh(
+,ρα 6hpi
+,φ Uc<-@A8(9UB-kF4(
+-ι Ucn1Qn6)
+-ω eW8(/)8()L9(9UF+
++υλι 7((O
+,ρ 7)pNQF0(
+-α 7)63()QK]Y1(UD0)
+-ι 7)w-
+*πελ Bi(2T)(,*:(2AG(H?,*KEy(X-:(S:}CE(VR)+P(/
+-ο R7<(yVDX?
+-ω Vi)9yQ[1*(5eN
++λακ y)92(K`>(BI3(
+*ραμ 6}^b
+*υγδα 7.{o
++δρ eW0(FA,(@-]+
+-ο yDu|(
++ητ y)?L/A5?(B;0(=i/(
++θητ eWx(
++κ 7-nv
++ν UP+,y+<+47Z.(@90,(y<H(2/+
+,τη /bi(
+-ι yBLf(
++τ 7/wR
+*φ .E(5/a6>()(E(2+J;b)2yb]B2
++ι 6m2=oh8+y(aE)(-9*
+,αρ 6nwf
+-σ eWx(
+,βα 6-6@F<8(0}I5
+-ι 6ozZ
+-λ ybAY)(,8h
+-ο 6/9L(h)>@a--,o.(0y7.(,-+()0,
+,δα ]?{*
+,εν eWv(
+,λα eWf(
+-ο 6p`gNJ.)
+,ον 6mx6
+,πο 6qkg
+,σβ OD.((5>2,oA(0}1+0,,(DZ-(
+,τρ 6ruP
++οδ x|mx(
+,ρ 6my;
+,τε 5~8E()(H(2*>yv@[@()(:
+*ω x{Dg(
++μ x{DU?*N.0.^.0
+,ητ eW,(=l1+*N<3,9-)*M20\,1)
++ν 6fOgVpD(
++ρι 6gu(
++σ 6io]
+)ν ,~(0()(.(/(0*v(F*t(2)s)2)F(,-\(1+\(e0E(/()(O()(7(W(31o(-2)(G(*(?(h(=(i(?)6(.-S(-)7-+-T).(*(,(V(3(>(Z*U(0()(:(*(0(p+0(*(/(4,2+8(/*:(2+Z+-+E(3.D(-,F(.)[(S(](0)`(/(5(5(0(-)j(.(6(0)}(6(+(-+C(1*d(.+[)0(?(1(i).(x(C(s(6(0)2,d(v1{(6)5({(@-3(.(-(K).()(H)5(.*\(8*|(0(+(h(O(P()(:(+(?(,(6()(/(?(F(*(A(3(3(,(R(F)9(.(`(G(.(/(-(*),(E).(*(:()(2(+(2(.(,()(J(*(?(+(E()(<(.(,(A(/(*(D(c(-*M(-(A(/):(3/h(/(g(.(>2/)o(s/s(00h(S()(<):(f+3(2([(/(T)-)N*9
+*α Nm(x5+(.)k(2/z9(?>2(-02*Jv5(Cx),()*.={(@
++β <-[/:[1/V5/(
+,αθ 72-p5r/(U`\,f9-(
+-ι /b3(4Jk2
+-λ YX;,()F*3}<(px(J
+-π @G4(>e2)y/jTz
+-σ <-1(()C4()C8^V.(
+-τ <.M,P1/)y.[=/
+,εβ <-g+y,J1(
+,ηθ <-p(
+-σ <-a+().+QQ-(?>-(
+,ιβ /bO(VL1(/P6(rq2.
+-ω yb=@((H?NFK6(
+,λε Cf)-ER*-,F5(_N1)D-3+Ft?)
+-υ _t.()z3:()-8+f4(y)`F2
+,ο J/A)CPS(
+-λ Y{}4
+-ω yD)v(
+,ωμ /b2(4J`(yjE.+
++γ /bL((K/+5k(-KG).,F-(?>-([[*2.C-.,\(?6v)=
+,αγ /b2(W[2*.AD(?>3(
+,γε 85b8UJ0(
+,εγ Wi/*5a-(1j-(k8.(4eA)*>)10/.(
+-ν yMl.(:A5V(*`F
+,ιν y1f/*(0S+(,0DU<+-
+,κ Jr*,BX2(YfgI
+-α 0](3B=+2(Y1F)H(.rE]F
+,ν eW2(?>F(4)N(
+-ω y1fQ8(0<*(+,2(-(SDu(8()(P8A+1(.)?
+,ομ /bf(
+-ρ 9b1(C?0)8]-(>T:(WK-(4`2,,Y-(
+,ρα Wi8,M,-(j70)(/0(
+,ωγ /b.(/RGbwN0(b+2(
++δ <-Q(hhL(
+,αι <-m(
+,εδ eK9((4O(:t/(*46(
+-ι Ty0()r-(6j9(?>0(K^4(()+3
+-ξ y\_;(>I;(()A*
+-χ eWG(?>0(u<N(
+,ησ OzW(=\E(
+,ιδ TA2(5u.*+H2()Y2(tV2(
+,οθ eWk(
+-σ YfI0
+-χ ynX?>,PZ)
+,ρα /b`(JY.(;C0(xxn(2
+-ο /bz(
+,υ eW[([t?(
++ζ yb](/
+,αρ 7D{y
+,ητ ^/0(/P8(?>7(QK(-:R7*1G/(
++θ BX;(J~3(?>:(]X2(4x1(
+,αλ eWm(
+,ε 7=^My\~4(
+-μ 7=YED^-(
+-ω OC`(
+,η 7=2*Gs.(*.(/+R3((*?Q()6jfn.(HB.(
+-σ eKs(
+,ρω /bL(4J8(
+,υμ h?YTy<j2-
+,ωθ 7>yT
++ιδ xzX-(*.n4
+-ε x|^t2
+-ω x|^}.
+,μα .C.(wLTZgK/(
+,ρ -Y)6_}/(DV0-()-*6.,(4J.+1.(9R@92()+2
+-ε eW.(DV3,BU-.1**6JE-+/z-+
+-ο ,a,(y=j-(B;2(<C0*/z7(
+,σθ EU,)c^2ZgRD+.^--(+/L
+-χ x|^tJ.4+^
+,τι FX>)a~0,(/*4(q.(iH1(
++καθ ^/E(/P?(x{-(;
+-ι eW,(C-*2)).-^N?R()FF
+-λ eW4(v0.(+y),)|/1()0+(192IN-(
+-μ ^(2(y)J3)+:S(
+,ει .h+3);.+M@-,+z-6)n/;y)a<(*c29
+-κ J-0((*.)CP5(*>/*xyi<+
+-φ x|mL(,o>+Xh.(.o-.
+-χ y\_t(
+,ηρ GC/(F<2(Jt-(K+L**|,/
+,ιν .C5(_<1(?><(`j1(
+,λ y_v38*j^+
+-α y_v]F
+-η eW3(pQ-(3`Q.
+-ι Z}592YZ(xx[(?;D.(
+,οι Lb{(
+-μ /bL(]t0(xy52*B9-)
+-π eWa(yFW<(
+,ρ ??p(
+-α =].(4O7(*S2(*j/(*x5(Zz.(G],(Og2)
+-ι Yu>6)3+/O42(+X5(
+-ο eW`(
+,τ x|,1(b}C)
+-η eW>(FA4(ZK9,(0B6
+-ι yb8V)
+-ο x|m:(LOD-=l7(=T/(
+-ω eWs(
+,υκ OaE(U4D(dt(/
+-π eW=(tnL(
+-ψ /b](
+,ωχ eWq(
++λ eWm(
+,αβ <y-,(*3+P[=(?>2(u;.(
+-μ eWH(?>;(jQ-(
+,γη \I?(1*,(@z5Fj@2(.^2*(+01
+,εγ eWN(xx)E(
+-ξ L){(
+,ηφ <{`+
+-ψ <.<:(uB,gq.(
+,ισ .5(1I*F+Au-+:{5-(l3(,~0:
+,κ eW5(<S0)).D)()95,;9(
+,λο 5J,0X52(>>D3.q0D:}-(
+,ογ 76+u5r(4vS)-B_4))Q7b-z3)
+,υ [H:*IMB(d7F7
+-σ [HD*273(?>1(d7E3
+,ω x|+B/u9\+
+-θ ^(9(/We(
+-σ .5/,I*E*>H.(>Q1+(l5(
+-τ ,a5(`uU(AN(1@.0(*H1(
++μαθ ,S3(Ts2()L:(2k1()Y:(
+-ρ ,S,(w>-+,m-+KBL)F~2(
+,ει ikr+
+-λ DdA((<6(*JA(
+-μ LXA(@~?(?>;(
+-ν ]Q-(4Bm1j6,(
+-ρ .CC(ycK[*
+-σ eW>(DFU)6?2(
+-τ eWv(
+,ιγ 0}?3I>L(;C7(
+-μ LR.*XC1(;|F*MO-*+N6-()-*
+-ξ eWs(
+,ν LR:,XC9(;|A*MO2+)Z+F)s0)
+-η LR/)l@=)MOL/
+,ορ /b<(yX;b1
+-χ yG,h(
+,φι OQ.,5i5+(-1+0?8(@t9Jy+*/(
++ν 77T7(o2(\\<(
+,δρ 7u,(Ua2(<S>0y._1(
+,ε eWs(
+-ο x|mw(
+-υ /b?(V@2(/\4(FA1(
+-ω /b0(xyz?,^OO-
+,ηψ /b2(]t1(SW2(OpK0J7/(
+,ι 77La()Gu
+,τ /b9(0i0+*EE5
+-ι ONH(*P2(oU1(Bv/(
++ξ ybdQ+
+,αγ 7A{v
+-ρ 7Byz
+,ι x~:xC
+-μ 7C`{V(5(
+-ω x~:n,]M.(
++παλ OM?(>2,(yAA6((n9(
+-υ eW2(`l(2=V-2()25*G*7()*2(Y(@(-(>(*(F)lCX()5@
+,ει /b,((z+/yFyB+Hp/-;f?(
+-μ /b4(ZT2-+H=(xy<-()2.+
+-π eWR(i(0(501(
+-σ FJ*,G5/(YT1(D[2(*cA4Lk2(
+-τ 90J(gP2)Y~9(
+,ηδ eW](
+-ρ JD/)C;?(Ph5?/IL5
+,ιμ eWk(
+,λ x|m\(
+-α Mp-<9z*,-k?(.~,/rG67
+-ε yBLm(
+-η 0b/-D;.(@a1(+b,+;,0*`-/(Nk2(
+,ν yb,x9
+-ε y[F.(.ej?
+-ο jA2*sl,1*}F74HF(
+,οβ 6YN*y3rP(
+-δ /b9(O2:(6jB(@S1h
+-λ x~x[cl/9(
+,τ .OK4()/+_/;(?\.*
+-ο eCs(
+-υ i@`+
++ργυ 7;UmyGBI(
+,θρ ;tN+
+,ιθ eW7(C39+()P3pe1(
+,μο ,S1(a,?(;U5(+h2((j6+
+,πα -lA(y3H=(
+,ρ eWC(>T@(/l:(
+-η .C2(_<1(>T8(WK/(*|2,
+-ι x|m[(]X@(
+-υ y_VZ)
+,τ eWC(?>S(
+-η x|mL(uAS*
+,χ EH-((5-.K\.+(),)lqI+<s3(
+-ι 7:w_
+-ω ,a2()L3),F2(yLXD(<s:(
+,ωπ x|mr(
++σει eWz(
+,ησ <-X(QRH(
+,κε eWw(
+-ι eWt(
+-ο QUr(
+,οβ y\_q(
+,πα eWC((]\9
+,σ TA1(OW4((;6(
+,τ eW,(,P*8(*(3t`(G*Y-:()OA()*:8a,9()-X(,+8(.+2
+-α 7<3lyS)lJ0t(-/p(V
+-ε =]2(Oy?(9(-(iwJ2
+-η O9+3>F:(,P/9:m-(dN89(*+48a25(+*<(0..
+-ρ OaB+=u1(?>2(-})3^p2+D<.(
+,χ R<2(;C3(?>2(^q9(>W;+
+-ε eWo(
+-ο eWy(
+,ωζ eW9(FA3(Wn;(0z8(
++τ eWn(
+,ασ eWs(
+-τ /bt(
+,εθ W11(6N;(?>B(Fe2)
+-ι /b1(]t7(+H(0)6/+:g-(-:.+F40(
+-λ eW;(-9-(]193(*-*(,3<(+-/
+-τ eKS()e8(X\0(.F1(
+,ιθ .U,(*~,/4J/+O`;(?>,(b,-*BI1*
+,λ eWJ(FA@(RC7(
+,ολ ,a-(+)-(/\+my9\ZM(@2.
+,ρα _AN+x}*L(
+-ε /b1(]t6((f?8xx0/5*K)87g44
+-ο /b6(W^62.>7((d:/xxl(2Cq(?
++υδ y,pu(
++φ eK0((48(>D/Y.-.S=35(<)2(H?0(
+,αι 9[3*Sg2((</()Y2(=d1(9g,(2v.(/(.(
+-ν 903*(T-*(*0+Sd-((<6(c^4*
+,ερ /bB(]t.(xy<22(,+0()/3()0/
+,θε x|mv(
+,οι /be(yW}6)
+-ρ /b3(y<p,*C@.((.-)(cC5()-8
+,υ g1C(s=Z(
+,ων y[FF(
++χαι =Av(
+-ρ 73yz
+,θ /bB(=D1(5=2(;C4(
+-η /by(
+-ω /bx(
+,κ y@2z(
+-α y@2f(
+,νω y1fb(
+,ωρ ,S/(2`-pKa--(,,,y,+26()+<(0/11J,O(+/>
++ψ .Oj-
+,υξ y_<5((fd4
+-χ eWD(xyKY5
+*βρωπ vf|(
+*γελ 7dy(
+*δαν yQ_F(1f<(
++ο z)bs(
++ρ 7Y(D(*(-g32+@D+Mp_kW(3(/
+,αγ 7Z*qU|-(-C4,+G2(+:5(a|3)CX/+8x-(
+-π EC.)p}LE[:-((5-,()1*
+,ε 7Y+E(*oV
+-ι 7u-(Ua.(0^4+(,I9y)g+,8h,((3-2(-,(
+,ι n:=-y)+F/
+-α yo=C(()]Q
+-ζ Mz2(H;2(+,-(v-.(@K6((4@?
+-κ .C-(_<=(0b2(y:P/((3C-
+,ογ 7\bc
+-κ vjc)
+-μ 7]Ksg{U(
+-ν 7^h[
+-φ vjq7
+,ω x|m?(y+t_(
+-θ eWu(
+-π vfr(
+*ε ..98x{z(0hoO/
++β <-o3
+,αι <-g(QR;(
+-λ [RZG2-2(?>6(
+,ι yb=0((IdR
+-β eWw(
+,λε y^y>*Hr2()3M(
+,ο J-8(CR@(*>S.
++γει eWN(*<H(y5j/(
+-ρ eWA(,HB(
+,ιν y1n|(
+,κλ Iz0(/J9*;}-(@O7-bb3(2K9(
+,ν y1ns(
+-ω gb)/I,7*(08((//i
+,ρα Nb2*S4,(m<C*()0(
++δ <-K)hY8*(7-(/+,(H{,(
+,ει eKI((4F(?>-(
+-ξ OM/(UH.(u;_*
+,ησ Oz{(
+,ρα /bZ(u3C(
++ζ eW{(
++θ ,SL(Mh3(;C0(xz(07
+,αλ eWg(
+-ρ 7u_(yO,E(
+,ελ y,-2)Pv7(V*M(
+-μ 7=P.IT.A4m6(
+,ηκ W1=(6NC(
++ι <-f*hh0(
+,δε EH1(H7/(0ME)9U6,kF0(*02(
+,κα y\_t(
+,λ y+.7+=*(2-O;,Ua84/q*-
+-η .Q,(6RJ+y^-/(
+,μ y`sc(
+-ε .C5(_02((4X(
+,π eC=((<A(>T6(d,9)
+,τ eWt(
++καθ eWm()G2(
+-ι eK9((42(xzUZ/
+-λ g19(ZC/(H=^,
+,δι eW:(A6O2Bf6(
+,ει Z}v.
+-φ yrIh(
+,ηρ eWs(
+,ιν eWG(?>S(
+,λα eW5(2{?(66O+
+-ε UX9(POB,
+-ι fQS(waP5
+,ομ x|m@(aj6)
+,ρα gm_+yBgB(
+,τ .C?(_<H(.K(.UQ9(
+-η eWq(
+-ο d`9(v.B(E3L+
+-ω x|mt(
+,φο eWD(?>@(D^7(
+-ρ x~ak(GJ7(
+-ω x~ax(
++λ xzX-(/U6/=*)2-O4-Ua,/-d2,
+,αβ .Q1(6RM,P[/(y5Q2(
+-μ xzXt(
+,ε y;~n(
+-η eW;(>)VCo@4(
+-υ xzg`M
+,ηλ <-T(hhE(
+-φ <--((vM+POI(
+,θ /b-(4JM,:[-++[.(;C0(?>2(
+,ιτ y\_p(
+,λι UO:*7{0((46(@P5/DH5(+c,(
+,πι R<L(;CK(
+,ωμ yxuy(
++μ y~KtC
+,ει ik}(
+-ν ik|(
+,ιμ x|mJ(;|X(
+,ν LR3)V.9(*=0(;|E(Pv6*
+,οι y~Kl(
+-φ PGy(
++νδε eK2((42(\pV(Oe.(
+-ο .C@(_<N(@t51
+,εγ /b/(ZA,(+[1(=).(Jf2)AT-(0S.(Co2(
+-ρ H8.+ZH.(,29JAs/(.+3((.0(I~-(
+-ω e`E(C|N+
+,νο eWL(`TO(
+,τ x|mt(
++ξ ku?(UVJ(1g22_z0(
+,αλ x|mr();(P
+,ερ `hL(HE@()h(-*v.(kc2(
+-τ gB?,(*2+>w02(h/*ksC(
+,ικ JO2*y)hK-Ta:,
+-χ `hB(,n8(E?J1
++ο ynLv(
++παλ yh?u(
+-υ /b/(yU;3(,lN,
+-χ eW/(5I5(GX9();E)2`4-
+,ει /b5(yGtL(\WH(
+-μ /b`(y|L<(
+-σ y_Bz4
+,ηρ eWt(
+,ιγ :)/(3G0(FW.(E5<+ik=(4b4*
+-δ E*7.HI2(?a1ZDG6(({5(Az/(
+-λ ,S.(`w,((43(@;7-.^?3Ab/(
+-ν y@,w(
+-π eWD(@;;*bbC(
+-σ eWy(
+-τ /b0(y:iE(,_,(3_.(6i1(2K3(
+,λα eWi(
+-η yaDv+
++ρ TA-(yTIg(
+,μη x~a:)(CR,D,8(
+,ρι eKM(
+-ω 7uG(UaO(
+,χ <-L*yhT/(
+,ωτ y+5g(
++σ eW8(vD1+,(8-(m,+@4,*
+,κα eW](
+,πα eWr(
+-ε ykp@(;CZ(
+,τ dQ+2).5(x{e=,()*.8f:@(.--
+-α QUZ(S@?(
+-η bs;(*c@(
+-ι ykp{(
+-ρ Oa5(=i4(xy56*++>(-c1(
+,χ eWt(
++τ eW[(?>?(
+,αζ yIpu(
+,ει eKT(+T(._<E+
+,ιθ eWt(
+,λ x|m`(
+,ρε eWI((fC+y3;7+
++υ ynL|(
+,θο R6V);=C(
+-υ EH1(4mE*;=<((46(
+,φη x|,u(
++φ eKp(
+,αν 9`M(Sv0(?><(
+,ερ eKA((4S(
+,ικ <b6*0\.(/f-(9*/(FQ/)BZ1(*H/(@y3(4x.(28.(
+,ων eWt(
++χ eW2([t1(1Z-(8`,(=1)B)L56(*0.
+,ομ eWN(y5]Q(
+,ωρ Zq1+2e,(?>2(a8<11M23
++ψι 6X.H@G5?9p,(3r7()s5(Q8,,3m.,()-:I3+^
++ωγμ 90}*
+,ξ 92v1
+,χθ 90Z(TC3(y4}9(
+*η <-{(
++β x|]{L
++γ )H0(.BI(u3L(
+,αγ TA/(3/:0.73(?>5(
+,γε 85J+S0-(*6/((41(]26+
+,ει +|,(-~,(C`/*DC2+xy\0(9*.(
+,με eWX(y3NF(
+,ορ 9b9(G]-(437((4,(>T?(d,1*
++θ 7agB
++κ /bA(]t4(i+6+(+,(3h1(
+,εσ eW4(@?/1+834)B8,3]/(
+,ο OX8(=~X(
++λ Q[U+;{H(
+,ε y;~](
+,θ <-U+hh0(
+,ισ eWo(
++μερ eWw(
++νεγ eWL(^jD+E83(
+-χ x|,[(
+,υτ z-/y(
++πτ .P>*_/B(
++ρ y8++2p_f6
+,εθ eK=(Db8*BU3(Tm/(
+,ηκ eWC([tN(
+-μ CS,(6h-(;/2(DjB)mtC+
+-ν yrIy(
+,οτ yBLs(
+,πα eWn(
++σ Z?7)3@/([t=(FQ3)/I2(
++φθ .Pd.ykx?(
++χθ ]HG(07B(
++ψ .Oc,y;|1(0P2(
+*θ 8S(xU,.(/|FW(**/(,2chY6*.7.(
++ειτ i|s(
+,μι 8Pyk
+,ξ 5E?(X:a(
+,στ 1eH(yRy7(-BB+
++ηρ mXg(
++ιμ 8OEd(*]j
+-ι 8PO(
+,στ 1e6(s04(d4L0
++οπα yWNr-
+,τ RVY(
+,ωπ )H-(uFq(
++ρ vfw(
+,ακ EM_`()-]y<13g
+-ξ EMu0
+-π vf{(
+,ωκ vf{(
+-π 8R(t1F(|(e(Z,5(/-m(0+h(4HP(F,*(j)p(4(9ku(*({()(|()(.(+(b()(o()({()(o(h6n(**N()(|3k(=+C(t,B(n(P(i-z(0)Z(O)S)7-I(1-s(-TE(/
+-σ vfx(
+-τ vf}(
++υβρ OXv(
+,πα yWNbO
+*ι <-9+QR9(?>-(h:/(
++αρ eW-(FA0(7sV*f,;*
+,σ ,Sx(
+,τ x{K54*K>^+8G^;?3(
++δρω ..u(
++ερ yBL1(=GL/5/0.
++καν /bf(
+,ητ 7sS|ly?(
+,μ yk6v+
++λ y;~w(
++πτ Ke9)W2a`
++σ 254(\{.(=hP=
+,οτ x|ql4
+,τ dX9.(~E(*<2*xyP0+
+-α eW4(,P.-q_-(-\J78c2-
+-ο eWC(
+,χ eW2(+<.,(02M;y1(K.E*L)2(
+-υ eWB(AmT(
++χνε 7u7(Ua[(
+*ν 7~g+3z(2XO)C6q)<
++ιβ 8+w^
++ουβ 80e`
++ων tI]?
+*ο 6<.(WC=(+Z-(?.1*8v9(
++δ <-.(()1-()GAhf6(ar1+
++ητ 6<+,WC3(CN-+(I:5mK,6(O:3
+-α eWr(
+-ο y*GH(mr<)
+-ω y*G=(mrT+
++θευ eWA(y.E^*
++ι 6<<<HF9:6|-(CN.+(I2-ms12
+,γ 9,V:(*27(*0(TO3(
+-η 9-[1TR=(
+-ν R<s(
+,κε eKv(
+-ο 1{2)[[S(D.8,
+,ξ 9,?7()3:()08())S()4*(*/-TM2(
+,σ x{p3(INJ)AT3(
+,χθ eW\(y>/>(
++μ 876gXV*a?Q*.()F80^.(b*.(
+,η eWA(Ba[(
+-σ y1nY(
+,ι y)9pL
+,μα yE}`(
+,οι 88+`K4`FIU+,
+-λ eWa(qAA)
+-υ y)8e(
+,ωσ )H0(y0NI(Rs1*/*-(04B(
++νητ y,3j5xxq,(
++π yrXH(9VP(
++ρ eW,(970(y/d-((M6()qW(
+,ακ EMv)
+,θ y\_t(
+-ω .C5(ZM2(+oH+(~9(
+,υτ 4Xt(
+,ωπ vfl)(r2)
++σι eW1(>AD)(H@,C+/0
+-ο x|:m*
+-ω cF.(@R/((HY+C,1.N~1*
++υβ 8kw_
+,θε 1.O(
+,σι EH.(G~2(+j1)y)d,(.U:(
++χ x~O21LhD(TaE**L/(
+*σρ z)b{(
+*τ eK.(94-)<b3,JyS8B[(3
++αγω 1er(.Y/r
+,δι y)Ey(
+,κο ,SU(
+,λλ LcR1y2PE(
+,με y[F](
+,να >VF*()5(yi7:)
+-ε ,S7(:+X+y)N9(
+-ι 1e<(Va6(-88(v05(-B6)
+,ξι bs<(s@Z(
+,πε xzX,([[5(,Z-(.G2((HH-
+-ο y_N.))W-0(:(/(u-((HTL
+,ρα 8@tv
+-σ y^qh+
+-τ y^qc+
+,υθ usB((*a(
++ειπ ONS*y59-(,w-)(V0(
+-σ `h.(,b1((42(?>.(-]5(0nB(
+-χ eWr(
+,κτ eWv(
+,λα 0s-)\c/(RN=(b+P)
+-ε 1e;(Ehh(
+-ο y6{X(3PJ(
+,ξα /75(^HZ(
+,πε xzX?(1@C(
+-ι yaki+
+,ρ ONU(p)N(
+-ω y+5q(
+,στ OM9((<-(=S,((J0(x{`J(
+,χ 0G+/.U2+.h,(Oy<(v05(-B1+
++ι OzA(
+,ασ 4ow(
+,βι wBW(
+-λ y@,z(
+-ο yDv9+(E/0842(EG2(9GD(
+,γο 8Wwp
+-ρ h5L+3b0(fa,(.B3;
+,δι 1e?)Os.))t4+21.(aP..
+-ο 8V+wy)n/*BH.*4@:8)P?1
+,ζη 2-x+
+,θ yDJ[.+iA+
+-ε 1e8)/()b>h2)/b2(6N.(;~)1Is22+i64
+,κ 1e>(Eh3(wY?.:A,(
+-α 1e8([q7(?>,(6L1(Ug2+.E-(
+-ε 1eS+Eh3*wd*`()273x/(
+-ρ 905*TO.(c^.)/_2*
+,λα eWB(gH0*M25*
+-ε 1e-(EhY/y:1.,
+-η ?R2+N-2(TI-(`07+
+-ο 1e-(E^.((2_+(+1,
+-υ yVUB((^2(0JL+
+,μα /bD(o_6(i=:*
+-ε x|mR(<@>(
+-ι 8X2b()0y>2.(jaI(JB/(
+,νο 8ZGXxx<G(
+,ον 8[o)
+-π 8\lm
+-χ 8[tm
+,π 8]ja
+-α 1eD+.x2{Tx,(9j.)
+-ε 1e7(Ed.(UKL(b<4(
+-ι y@e.(Cy2(,w4)(JF*
+-ν OMy(
+-ο R<.(;CE(9j-(-S7(^q.(
+-ρ 1eN([q/(?>-(^q0(-B2*
+,ρρ 1e.(.|0D>j-(()9)y8Y4?()(/*--(
+,σθ 8dz*
+-τ 1e-(E{3*=u4(^Q(2B-+K*Q,,(J94
+-χ ySc?(6>Y*
+,τα 1e8([q.(aP0+AyB/
+-ε 1eZ(HV5(PD7(
+-υ 8f.nL|2*(00//k0(/).(s5+.(E-y(v/)3..*
+,φ ONc(
+-α 8_.)>ne)
+-ε 1eL(HV@(y3/:(
+-θ ONx(
+-ρ 8_B)yOHT1
+-ω 5M7(+:^,4A7(
+,χρ 8Tpl
+,ψυ yW4<(
++λ tYI6(*8;*s1(y.a7(
++ρ 8i\Jy]CB*
++ωνι 8>[+(Q8b()*f
+*υ eW?(Z~,(4oE*5(,()|1(
++δρ :-=()-/,2K0*H*.(?I;e6A.(`,+g
++μν GCL*F<2(JtB(
+-η GC>(i1=(()1)(*0(
+-ο GC@(X\/(8T:((*5+ki.(
+,φε >FF(jFS<
++παι x}jw*
+-ρ Nr.)Bq9)Vq/((u>(
+,ερ eWU(v0F(
+,οδ ZlG]2j:(\fD(
+-ι y+A|(
+-κ x|m-(D^I(QJF*
+-π ys1}+
+-σ Nr-)Zq*`?g5(QL.(-P:,
+-τ `G.(HH>+@dG(VI1(
++σ eW5([t;(@y6(
+,ι 8qrx
+-μ _`M(
++τ 8rv(
++ψ x|m\(
+,ωθ eWj(
+-σ x|mm(
+*ω W4..yCC-*(1/0(+:F(7.+(;5\(5)M
++γ y/Hw(
++δυν \I|(
++θ ,S-(?@({/Q(K4|/g()*Z-g,(/\,(y5,<C
++κισ eWt(
++λεθ eW4(>7A(.HB(
++μαλ eW3(?BN?-50)
++ν xzXo(
+,υμ 8:22y21Z(
++ρθω P=<(=BT(
++τατ yr5:*(N-)(@J;
+,ερ yrO<+(1;2(:9-8X)-(*):
++φελ eW/(E[h0
+-ρ yp}?(*(b+
+)ξ g1d(
+*ε ]A;(.-5(*9M(
+*ι 22(-CS(R44R](,(8()4CLK*-;/+3(0(-(.+/D.+25.)-
++αγα 0z_+Pn;(
+,κο >@F(CQB(
++επα YiE(VbM(():*
+,ρα 5f`+
++ν yS`1(<uW/():+)v.+
++ο /b8(,u1(E}/(/;C(3m0(`T.(
+,θε Yi](3m>(
+,κτ eWr(
+,λη eW{(
+-ο /b,(]h0((4:(;l0)a*0(
+,μα OsC(Ty2(D^@(
+,πι >.-+CcC*(+,@:[S)
+,υμ vf0(y5Hr(
+-ν eW9(mI2(7b-(HS?(
+,χρ /b2(de9(4{<)
++ω ?Y(SB=mD
+,θ Nh-(3)?*(*1+3k5(6N0(EU+/J42(
+-ε Yi|(
+-η YiP(B39+EV/V0).(
+-ω eWu(
+,μα x|m^(
+,σ M](.44F,(-,(3h1(p\1(Tz2(
+,τε y,pw(
+*ομ (=I(?NZ+
++ντ y\_t(
+*ω eWy(
+)ο =]/(Om5((4-(6@/(0}2(_U2(Nk1(
+*γ y~Zn)
++ι eWs(
+*ι eWG(=)D(
++δ Dx:)(a;*
+,ιμ GB./()8**s,(CH2(?w5;y+;.(
++κητ Wp0(5f.(6N9(1m04*5?+_1/(>00(
+*κν x|;k<
+*ν eK<((4^(
+*ξ qxz(
++ασ q}w(
+*πλ x~j}Y
+*ρασι Cgz-
+,τ x|z+V-~Zc
+-ω y+yu,
++γητ y-*{(
++ιστ eW.(@P9D)D9-*l,)@?0(Zb0(
+*σ S_k)
+*τ R<4(;C<((y/(EG:(VU-(
+*υ yBLq(
++κ y5(q(
+,ι y5(e(
+-α y5-w(
++σασ y1Hy?
+)π ,S=)(6J,22(/5X(.0)(-6P),(1(90F,(+s.(A4*,8<(5+u(.V:(4.X(,*3(-
+*α yG,j)
++γ ,S1((6-((;8@(),Q)(3.)l/(1?.|LG0*
+,αγ ,S;((65((;9-(+/-u`-(*=2(
+,γε 8592S-+-*E2(]1-1().2EN02
+,ορ X*-25U2(DT1(<x.(@+=-OA/(
+,ωγ ,vF/*k9(Ma0+8;6(xy7.0
++δ ,SN(VN=*(D3(e@2(
++θ eW/(=-*8(0)Z)-+,(76S()1QNy0*(A)2
+,αν x{f{(
+,ει 2[3).J)tjz28().5(91+Nh,(Uy.**v/Q
+,ωσ ..0(,U-(qE0.()(-FN.(0S6(G|?(
++ιδε eW:(>W=-*5+5(0.2(R/|*=01b-/.
+-ι y2sC(=jE?7M4(?L5*
+,ρ /b.(JY3(0Y;*2i-()Y-(=d3(Z*6(
+,τ ,S3((60(ck:=()+<(e*1(9(=iA).(B0.5C,1(4*C(C-.
+-η ,a6(ck:+i>-(3t8(
+-ο ,S:(a,/(*u>,()03XX1(G>+-
++λ eW5(V9:1`qJ+
+,ει /b.(NOE+7M=(97-(
+,θ R<J(
+,λα ,S=((67)Rt(1ZE>0(3;9())Y
+-ο ,SI((8G2`s8(
+,οτ yueeH
+,ωτ x|mn(
++μει 8zSq()Az
+,φι eWo(
++ν eW-(`TL)=i,*DU4)0~1)
+,αι y?|8((A9(DIH(
+,ευ ,SI(yS(G(
+,θρ Q[9+Qk12,d\S
+,ισ ,ae(
+,τ RH+.r((1(F).()(8)Dk.
+-α eW-(Mb.(:q<(^QG.
+-η /b5(L^1(N?0(*=>(Gy(.?[4(
+-ω eW9(?>-(GxL(>x7(
++ξ yi:t]
+,απ Y63(4I1(`T4(J6/)=H0(+l0()g9(
+,ι U>{5
++ρ CS-(6h5(0Y.)+5/(/\0(q=7(
+,αβ xzX9(*~]+
+-δ eW8([tg(
+-ι eW4(AF@C(-7X
+-λ eW0(E0+G?h,(+c/(La.(
+-μ eWv(
+-π x{mP)
+-σ x{u{Z
+-τ eWU(
+,εγ /bF(
+-μ y\_`(
+-σ yBLy(
+,ιθ ^(.(-8C2()D;*F4(
+,κτ yiv;)
+,ν -S6(?M1(xzF64
+-η -RB6y3S4(/A2(Q(9(
+,τ 6bPB
+-ι .+I+_T:(gl9(
+,χ VB)]Nz*.+(0*Ua^d
++σ yG,U*J6+-816+0~3+
+,τρ eWu(
++τ Tj3<(3-B(),?7r3-(m-(-T1F+?(B(79F6(+5k>(1(**0>8(,
+,ατ TvT-j.O(
+,εω eW?(>zL0k@3*
+,ηθ TjS/(3/+y;t1+
+-λ eWF(-TR2
+-σ Tj>(8l^(
+,ορ yL;O(G]R(
+,ωμ TjF,(38-()3,lf2(Be-(
+-ν TuH,y/iH(
+-ρ ps(/ZGJ(G]S(
++υγα ynQ`1
+,στ .C1(_<6(?b7.(r:7P04(
++χθ ,vM,wvF(
+*ε eKB((4;(v0B(
++β g1?(y2P;(4{@(
+,αλ 6VM.()0(W(4(y@}2(
+,ι z*){(
++γεν xzXZ(
+,ν X,{*
+-ω TA7(+jV0HH1(M_.(
++δ y~9]1
+,ει VlB+6j7(bt9(
+-ξ yBLu(
+,ημ eKD(gmD*1[C(
+,ιδ ,S3(a,6([t2(
+,οκ yaPd28x.(
+-τ R<u(
+,ρ >ZG7N|\(
+,υσ jG],W->(
+,ωκ y_P],*g<(
++θ WJT3652(?>0(
+,αν eK@(W1P2()*V.p+.)A(7
++ι -?=2(^1()l4(JY2(y-[.(
+,δ /bu(
+,θ OX0)=~/(>6+S)~5,++21()+?@c8(B;-(
+-ε OX6)V4@+++@2
+-η eW2(@5C*Cg1(B;G(
+-ο Q.2(T^>*CgE(B;3(
+,κ .8C*_32([;8((u/(D4.(4R1(
+-α <n9-7yH+yF|2(
+-ο _d2+),/(,n3(=U9((K6,oF3(
+,λ LN,2(13<]Y+,8HZ3(*(z()*9(,*X
+-η .C/((68(_.4(?>1(-=.(
+-ο eWg([t0(
+,μ ,xu(
+,π xzXw(
+-α yhZg(
+,ρ eW/(=v58(`--*t*U(HJH
+-α y(D<*Fg/(Vg/(2v8(
+-γ ,S=(5y4(S24(..-(kJ7(
+-ε x{Nw)
+-η ,S1(SX5(5S/(YM2(@+8)OC20,k3(
+-ι x|/J,+=F,
+-ο .C1(_<2(=v-*+u5+)H/I
+-ω y(Do*
+,χ ,aA(:]1(D34(yPdH(
++καλ 9b/(yPt]7
+-ρ yy,(/
+,δε ik}+
+-υ eK?(,K(?(XR,
+,ει XH>6cX=(NM8(
+-φ 6|(-66?)7r6L)Y-(4f.(3i,(UA/24},2
+,ηρ /bQ(]tA(
+,λε EO4),v3+62-/().17F52<}9(
+-ι /bN(M@D*PQ9)
+,ομ ,v3)()@+wu@(t[3(
+,ρι `G.(y)fg4
+-ο ,S1((64(y\vC.(+=.
+-υ -}J+_Y7(_39(
+,τα yE[\)
+-ε y+--(()9,=**4-OM1
+-ο x|m.(-@D)BQE)]S0+
+,υ yD)?(1gF-
+-λ eWV(
++λαβ .Q4(yXPG+()6=
+-θ z-/t(
+-κ eWp(
+-σ .C8(`m3()z;+;i2(a5-+
+-τ 9(Y[
+-υ -9-9`:1((4C(+T40-b-*
+,εγ J~2+Yn5(/+.()5-(Q8-(-Q,(*m9+
+-υ -43H`):((J.(?>/(5=0*WY9+
+,ηλ eW{(
+,θ ,x+2(5(8(,/1(.(Y(..@*L-(?k(,2m,(*N(7()(G),+-,2)-3e-(=),(1](,6)(.D].+
+-η y?|l(
+,ιπ eW0(xz4_(
+,λ 9*Jtxxq2(
+,ογ eW3(y*g[(
+-υ -P{(
+,πι X*(.(*L+fx7(
+,υ Z<z(
+-θ Z=K*36?(?J8(
+-σ Z<[3120(+3,(KU.(
++μφα [D1)G<2(_mE()|8(
++ν OMC((U?(lt.(
+,αν OM:(()F(S2,(_m-()A2(3e-(
+,εγ eWg(
+-ι eWH(?>5(y)g@(
+-χ 0.>(*O2(y(_/(Tt5(
+,ην eWp(
+,τε yBLL(B;O(
++ξεν ,Sz(
+-σ eWu(
++πεμ Z<W,V\.)V9.(0=4(
+,ηδ /b4(]t8(x{GL9
+,λα ,ay(
+-ε R<I(RYK(
+,τ y~px(
++ρ ^(3)x|F`+
+,αν eW:(?>7(*VB+*l3(
+,γα __7+(+/*-t9(-9-(se7*
+,ιγ Ip3)[RPS()+{)G+o
+-ε eWH(y.=A(
+-κ 90F(TOL(
+-λ L}7(XYd+
+-ν eWF(@(C+*^/G)n6(
+-ο eWs(
+-σ [P2.2/-(@-@1Co-(QL-(1\0(4)-(
+-τ O,0(Es,(6g-*)cM<=;,(
+-χ x}CS*
+,ρι -52.(*C-yRq;-
+,χ ,x.1(5(-(9/3*K7(S3,*^u(5
++σιω ytFT,
+,τ ,S?((6-((J,,PJ-,*g-+*c.,2e2(xxN2/
+-α /b/(y463*(:X7
+-ε y;pX2(9,RC.*>
+-η ,aA(yZDH)
+-ρ >N52()38(*61(*,oNw-((42(
+,φα ,Sx(
+,χ ,SL()]X+
+-ι yBLL(MrQ(
++τεθ x|mz(
+-κ yMfi(
+-λ eK?((4B()Y>(
+-μ 4Xy(
+,μη -|0.?6;(<B-(1p1(3y.(b/-/H23(0g./
+,υφ x|mt(
++υθυ /bS(RwP+
+,κτ eWE(1X2)x{h:(
+,λο ACJ(,99+
+,χ WNu*
++φην Ty/(8I3((</(=)-(\o7./02,
++χ ,S:((68((J,3)+8I(*38UA,3y;d(0=(-(
+,θα eWG(v0L(
+-ε x|m,(+FD)DxQ+
+-ω `hG(xzvY(
+,ωμ .1b(
+-ρ /bF(
+*η -29+*X-(JY,(;C/((y.(
++γ ,a6((>7+u`<(
+,αγ ,wI9MD,(;C9(?>2(
+,γε 854+UJ0(]1-+():2EN2,
+,ξα eWj(
+,ορ y+,6+T{<+OC1F
++εσ eWv(
++κρι eCV(
++λασ ,a>(dlf1
+-υ Nc/)>g-((47(174+(A-(y+I1(
+,ει V@{/
+,θ -2H=+J*-yFe)00Z-)
+,λα ,S9((68(w0+/626+(3<1
+-ο ,SE((8>:/{<2yei3(
+,πι eWs(
++ν Q[E-;{V(BT0+
+,ει Q[H);{?(BT;*
+,τ R<<(;C1(?>7(GxK+
+-η y[Fx(
+,ωσ Q[{*
++ξι R<t(
++ρ R<<(0]K)y5h:(
+,ιθ 4X.(V`I6w5@(+Y2(
+,τι .+;*I4.(x~5Z*
+,χ x|mr(
++τ ,S2(cy:+:32(1@-(=[.(9T<*
+,ο ySxx(
++χ .8T)9/?(
+,εσ .8x(
+,η jA3(vd?:E>=)
+,θ ,vS.wv2(b<1(
+-η eWM(EIC+B79(
+*ι -.+7(8-2*L4(]t5(?>6(
++δ /bZ(4t1)=d1(XA2)
++θ y|e2((hW(
+,αν .88)7M,(Om3(@A>*Cg6(
++σκο x|mZ(
+,τ -p(/K</+.^({<d0)9D:;)[(d()IZB3.(
+-ε Q-Q(pGL(
+-η Q-1((+2)C@5(9D2*CgA(B;/(
+-ι Y[+<L1W>)\<7N.+=
+-ο Q-7(()/(<Q-(.p.(9D6+Cg;(
++τ eWg(
+*λ eW-(y.<DL()R2
++αν di:((*.,(k-(A<8a(@+CBH-(Dp,(7l,(
+-ε eWm(
+-ω x|m6(aO;(4[K(
+,στ lE4*x~OS((07(
++ηθυ y>3t(
+,κε F-w(
+-τ F-L)
+,στ RR4(;-4(AM?8*,=J
+-φ 9?vZ
++ικε F-X)y54L(
+-τ F-h)
++ο eK.(y.HK9()A+>^.(
+,τ eK8(y.Ib)
+-η yklw/
+,υσ yklp/
++ωσ .++.h8(,66(.E+,(4()1B6,(+:FK)H)/0@/86g)d()(.
+*ν ykpB(*[R(
++ο ??A(yW5G(
+*ο (A(9)j(J*OK:(697,{(5-x(0+`(;+m(0*\(,,g(2-F(/)K(--w(/(h(d*5(/(H(--9(,*X,.+^(=-W<1)5(-)=(.(i(1,E(82F(@,I(/-/(-/\(>/y(/(3(1(J(1/I(.)a(q:t(/+5(,3d(t+Y(.(*(u*l(.+9(.0O(,(s(64T(-)c(1
++β ,a8()a2(QKQ(7J3(
+,αι Wfx(
+-λ 6V/.()02W(C(yFW,(
+,εβ -5:+yV94()|9(
+,ησ dCS()VN)
+,λε /b?(]t-(x{SK-
+-η eK4((45(xyq20(*97)30(
+,ολ -7:+1H:0Tk/(x|.5.)/.*
++γαλ -I](
+,εγ /b9(P/L(M,4(
+-ι yv2N(
+-ν eK6(3O9(iS<(
+-υ Uow<
+,ιν TA7(+hM9(*7+
+,ν /b.(L^5(+h4((*K/y.j.(
+-ω TA.(+h77(*\?
+,ον g1.(0//(Bc-(5m7-;2D((,,),U+9
+,ρα G`4)81Q./A,(yM,2(
++δ eW3(xxv`+
+,ε y(8{(
+-δ Vl=+6^:(
+-ι ;(10ClI>q_1+()(35l,1>i(.
+-κ .U<(14(;E:J+8W-((41(
+-ξ ??0(5h0)@WU(>T2(4H.(
+-σ k?jV
+-χ 9s22Sc=(Jt-(Mi1(-Q4(>J/(
+,ημ Zq.+rGK71[2((+-)
+,ια ,Se(
+-δ eW2(hu*.8)?-()(1
+-ι eWt(
+-ω -9K,`FL(
+,ο i@x(
+-θ y/[2(WrT((+9+B55(
+-κ 6;0(yNL2(,p[.
+-σ x|m:(d@<(
+-τ y_Q].:w>(
+-υ eW-(xxvT+*i/(I+(.
+-χ 9s;(Sc?(Jt2(Sv3(=.2(
+,ρ o+{(
+-α ,Su(
+,υ jGX.<).(y-fA(
+-ρ x|ml(
+-σ eWD(,oB2)V-(
+,ωσ y_NX,(+3.Jb-*
++ζ eWx(
++θ ,a/(RUJ06HA(
+,αν y=;8+(13L()+b()+a()+N()+1(++4(+3*(.6-2T(x
+-υ y;cL(
+,ει yrIv(
+-μ WC5B(.F-667(tn.(
+-σ eKy(
+-τ eKu(
+,ηκ 9Z2meW_Ti?/(
+-σ x|mx(
+,νη eW.(Vc@+(114(+(:()2;(*,O()+2
++ι y(R/)7q.(6g5(<aG+832(
+,ητ juI(
+,κι KkE(:</(Fm5(^q.(E?0)
+,σ yIpv(
+,χ Ug{)
++κ y8-(,LT(<,o54(F=)(@/4(@*s
+,αθ /b-(]t;(+_+/;^4(dJ?-
+-λ 9B+l(H1+St.(eT*0>?(z(;7Y()JWG}/)
+-ρ ik1()2-(y60(.(-CQ()7:
+-τ eW/(?>3(aJ-,*}(1(*K6
+-υ 9CtK3_.(
+,ει XH+R571(?>.(]X0(+r2/*8?;?\,?
+-κ -}?+_Y?(?>6(
+-ν /bt(
+-ρ eWy(
+-φ EG<(7^<2K55(
+-χ 4Xr(
+,ηρ eK0(*Q/(sj2(Iu3(
+,ιν eWF(
+,λα x|ms(
+-ε ,S-((6,(Eb6,C;E(*?;5
+-η =]-(Es/(1y0(0o.(6Z8(nV.()?:*
+-ι /bd(u34(
+-υ ymRt*
+,ομ ,S.((I.**m@(1b.LT:4(Mb-(
+-π /b4(y:i3(
+-ψ 4XL(X~A(
+,ρ eWB(x{PB.
+-ι 9F)vVC(Bk~(85MrC.D(/
+-ο ,S.(Rf726E8(r53/0R>./0-(
+-υ -}=13I+lT80(Jb,G<P;-
+,τα eWZ(_(F(
+-ε y+.;2BQJ8(-(A1)(.6*-(
+-ι y+.K(
+,υη yG,Q(.dF+
+-λ y0s8(Ynl2
++λ eW4(g=0((=30(527(G2;(9+9
+,αβ .C-(_<<(?>.(a?4(M*/(
+-μ .\5(^z5(xxTF+
+-υ eW.(17>Y()*`()(^(,)|()*m()+Z(-*l(),a^U+X)0)p
+,ει ,S0((60()E,+_X3(xz22*
+-κ V:1)2oL*7p0(w>20
+-λ ,a,()I>+T:2,3B2(v0-(
+-ξ TA@()xX)
+-σ 6V-0(+,8OU,(/P-(gRJ@(,12JF,(
+,ηψ eWA(v6U(
+,ιμ (==(y\Jc(
+-ν 9J2t(*\L
+-π ]z1(1h,)wyA*(,@*
+-σ ,SX(a,G(
+,λ 9Ky?
+-ι 9K.)()tA
+-ο 9MxX
+-υ eW2(g=3((=64(54?(02^6H3(
+-ω 9KoT(*,J
+,ογ 9N-bD*-7()7M()*V:W+Z()5Oq_+1/K2+.9-(
+-ι eW9(g_[+
+-υ eW9(g~b?
+,υ .+3+T<=-3@.(LD1(
+-ε \OB(
+-θ Z=E++e>(Fr@(
+-σ .+2*T9/*()-+(*?.W\,(
+-τ .+4+_T2(LO-(TWK5
+,ωλ yN.-.(*30(ML;62.(
+-ν eWs(
++μαχ eWt(
+,εμ eKF((4F(
+,ιμ x{=l*
+,νη LSE)lG2(
++ν TA9(Zb@(:P/(QL;(
+,εμ [Q.(2.5(p\-(K/A,(*22
+-ν /bQ(4(6)Qt3(
+-υ /bO(]tK(
+,ηρ eWz(
+-σ xy]w(
+-τ y/{L(8O1(*|9(PP<(
+,ιψ -N\1(*?3
+,οι 6</0-NB9Bw-.RK,*pT/+3C,9)>,5
+-σ ,Sa(
+,τ -~c:_a.(n>2(
+,ωσ Iz9*e)T(ct?(
++ξηρ i`b-
++παυ H8;+y;6=(
+,εμ =]1(Oy:(xyr0,)41+.h,(
+-π ,SK(xxB9(_U7(
+-ρ eWA(gn5(5(;(
+-σ Trd.Oz8(
+,ηδ ,S8(a,1(x{F>Z()CQ
+,λα x|mg(
+-η .C-(*G0+0m+xT/8(>f0*s*+,
+-ο y?hy)
+-υ x|mq(
+,νι eWt(
+,ομ 5E6(ToWv
+,ρο ,SA(
+,τ eWp(
+-υ eWv(
+-ω ,S0(y,L?([E<+
++ρ YZ-++`-+(,-,0@4(6c(90Z0(+~,,@_-(
+,η y[[v(
+-θ 7pC)
+,ι YZ/++`,*(-310?.(C=40Kw.2)Q+94M-+
+,ου ]@>*0?2([t<(@y2(
+,ρα eWy(
+-ε Ua?(9OT(
+-η :PJHS/0(A2;5hk,4
+-ι eWA(?>0(Z<:0
+-ο Ub=?9N;(.\:*
+-υ ??`(
++σ eW7(+Z5(L^2(M9E.
+,βε it}(
+,ει ,S2(a,E(xz_5+Jw/(
+-μ eWX(FAF(
+,ημ ykRz(
+,ιω ybG\9
+,κε 9]5*SyE(>M;*J//(
+-ι yEO{-
+-ο /b2(]tF(y0S9(
+,μη .0l6ygJ4*
+,οβ ,SH()o:(42:(
+,πα ,SG(9s(4),D:y6I2(6r2(
+,τ ,SB)(65()?*53]*5Cx,,*U+1*p.-y,/+,
+-α ,S-(5((f(*-P()+TCw+,()39-})H_]3.:1)v8e+7*c+S
+-ε /b,(N*(Z*N(q5L-(UA0+(:0-(6=9()+6(*(5Bn/>-\/(9s(/()(-
+-η ,SD((66()?+1Tt2+2i1(xxE-+(*+g
+-ι eWN(
+-ο 9@(S(9(X(,)<()(9()(r()ym()(x
+-ρ >L)U(*:N()0F(*9I980+=u2(x{x(-
+-υ 9X[(
+-ω ,Sw(
+,υν ,S3(egA(y1QW+
+,χ ,S:((69()M;-_P/(yFW2(
+-ι ,SF((6>()B323V-gyj,-(
+,ωζ ??F(YpN(
++τ yBLu(
+,αγ -i>?_m3(xzXW+
+-ξ y>9.(FN4(,PO/Cc/(
+-σ -i(?_m.(m82(5HS+
+-τ ,S<((6=(y/t<*O8;(
+,ει /b5(-W,)MH2+G}6(04,/Dq-(<1-(5f1(
+-κ yMfz(
+-λ _X3-(/2+-w1(gn/+
+-μ ,SJ(2P82mq9(x}C(0
+-τ eWv(
+-υ y[Fq(
+,ιθ W7L16HB(?>5(
+-ν eWl(
+-σ T:,(Bm0(_M9,+>/(4j7(*i2(
+,μη 6{K.67=(y]}52
+,ολ >1a(ON7(
+-μ eW>(?>3(m)2(()B7
+,ρε ,S1((63(9l-*(+3+O.5(
+-ι .0L,_OQ(
+-ο /b4(]tW(v0/(
+,υγ ??2(W`A(RT6(B;?(
+-π iJ?)
+-χ eW>(1H^+
++υλι :*w(
+,σι -~q2yGm,(
++φ y_N-(2:^+
+,αι Ty-(8I2((<2(bt.)6{41/..*
+-ν c:2+*E?(xxv2(2:2(
+-σ U+-(j@67QEZ+
+-τ y@@8.(,^HCI0(
+,ερ ,S2((I,**m?(]t-(=)-(RZ-*5;/(
+,ην eC3((<3(bt,(6{5+/.-(
+,θε 9O8UP4G(
+,οι ,SB((69(V40*y,/4+()+.(0.*
+,ρα yEE_2
+,υγ eWD(FA/(VU2()A3(
++χ ,SI()]V3
+,αψ 9Dw`
+,ρ /b@(y^z@*34@+
+-η z-/v(
+-ω ,S.()g2))O-(]t4(y).?)348(
+,ωρ /b6(JY?(y>+J(
+*πι 9[t)
+,ων 9[u)
+*ρ 9w{9
++αγμ .C.(7B0(>c0(9>.(b}8+;F1((O/(6U1(
+,κτ eW3(A3(T(O9F-J3-<*/(0((/=9;(
+,ξι H8?+\]?(*(8-M~7(
+,τ v{L(
++επ .8.(IP.(=v8(@ML?CO.(aV-(
++ιλι 9xr7
+-λ 9xt:
+,ξ y=A{O
++οαι :KF(y0)W(
+,ιτ x|mt(
+,κρ yT`v3
+,νο yYM|(
+,σδ ik,(:o26)[-(().*(o3DBL2(({4(9[,(
+-ε y@IR(B|P(
+-ι x|oaL
+-κ 1F3*\9L([t1(ib7(
+-π x|oz*
+-ω ..-((O9(y<r2(3uQ)Z8.(
+,φα yCHy(
+*τ =p282+(,Ec4(v0.(?{?I(*)Z)w*-
++αισ G}E(`kBj
++ωτ eWr(
+*υλωτ _mx(
+*ωθ eWC(xz_]/
++κισ ,SZ(x}d2(
++λ eW,(g}l:
+,ει h_2-AO;.K)CQ(y44
+-σ 6V;5y?S-*(,YI
+,ισ eWF(
+,λυ yKb[(
++ν -~f-yNw?(
++σ eW2(xz_C/(K?`E>/(
+,αμ x|mG(Do7(,N<(
+-τ yaXu;
+,με eWL(
++τατ ,S=((65(y/tD/O88(
++χ -2x)
+)ρ 706+(v.)*8-9SH,([y.+(y4*(4+,(/+,
+*α 70-.UK7.(w1((*(70g(,,K(./M4,HM0.(4)4(/*3he+-
++β :9jF(*(3
+,ι :9tD(*,6
+-α ::nl
+-κ :;lC
+-σ :<fv
++δ :?xr
++ι eWc(
++κ eWe(
++μ :@b3
+,εν eWw(
++ν i[4(LH[+
+,τ /bZ(
++ρ xzXZ(
+,ατ :Dp=
+,οτ eWA(/QA*
++σ R</(;C2(>~/29MC+Hp-(I20.
+,π :FvY
++τ -R(/4t+8S81(y;F2)(*9c/zK)
++χ :>Zx
+,ν :BSlyc*F*
++ψ :9z+
+*γ :w-c(+(.59-+EK1(b},-()AZ
++αλε /b1(k>4((0.)Hc3(
++ει :zlT
+-τ k}L+
++ι H8277c-(Ny+4IgH9/[+2?o,,
++ολο yIVT(HoN(
+,να :{xT
+,ρι :y_(R]A(
+,υν yIVz+
++υρ :yjF(1+k+}.(
+-ε :ye(
+-ι :y`Jy:.94
+-ο :yS+(2-s:q+,eD,(
+-ω yjSu(
+*δ eW2(1~=3<z47AZ3(.P2(3?/(
++αβο :ezg
++ει y-R}?
+,λι :guX
+,υ y-Q{3
+*ε :).(jl,(:EP19e-(\@,(
++θ :ul{()(K
+,ου :v(?
++ι :q(;(;\\(*21
+,αν ;/iV()(P
+,κ eWv(
+,ομ ;/M*(4K`
++οβι :pu{
+,πα :qzD
++σ `G,(p@?+(-=9(/,*H],(
+,κ yQ_J3(-/2(*-2(+,,
+-ε /bF(]h2(kC6+
+,τ rn6(-D,(XT5((2>/H_6(9e0(
++τ :t(Xym|(d()yS(*(;(*(N
++ωσ y83{+
+*η eWt(
++γ :mxw
++σ y80gQ
+*θ ]z8(/\j(
++αρσ x}`w(
+-τ x}`d)Ck9(
++ησ >VD+O)>(vk0(CZ9(
+,τ eW9(@b2(xycR(1\3(
++ρ ;tn>
+*ι /b0(2T0*SH=()Y0(=d6(
++αδν ;.kv
+,νι ;0q7
+,ρα ;1zw
++γεν yHu|*
++δηλ J72(CHG(P}G(
++ηλ ;4{f
++θμ ;B):Ou(-ES(.AgtA(*+6M~)-4a(4
+-η ;B9Zy01C((*@4
+-ο yCK\(f{,((/-(
++μαθ ;7gd
+,ην ;6;:(*=CZv4(
+,ιν ;6QA(*<6<P2(
++ομ yCKs(
++πρε eWq(
++στ ;<)?()-`-|(.T~(.Y*.4(2LB()*64h-W28)/
+-α ;>gp
+-ε /b/(3\)G()+Tt8+McRLJ
+-η x|mQ(
+-ι ;=9*(+aA
+-ο ;Aje
+-ω ;=F,YFA(Zi?(
++τ z)rz(
++ωχ ;9sw
+*κ /b0(Ga1+>/,(y):9/34GA(0*_9r)/
++αδ :Nz,
+-ι :Nge()2u
++εσ /b<(\}1(y)|:*34H,
+-θ ODo*S<3(
+-ι :Qjy
+,τ yqie(:E9(
++ουν .;0*)O1(]t2(:t-(m9?(34?(
++τ eW1(y,G71<y-(,sTW
+,ικ :bKfyW<E)
+*μ Rgg1:o1(
++αθα ;Ixi
+,με ;FuJ
+,τ Rgh7
+-ι tN[m
++ενι ;LVm()Dl
++οδι .b1+3B3(+`,(8[6*)O<(=v0(;l.*
+,ζ .b-+3B-+:s+.)H3+)O>+=v.(
+,νι Lg2@(R28(0/(@=0(6u?m(*-r9Z+{
+,σ O`U(=v5(?>9(
+-ε x|mv(
+,ττ N9=+)OQ*
+*ν -R+2()(2.050/u)aR.7(Ag+1?~=6(-/4DD-(
++εισ y@>{(
++ησ -R/7()./[;)9FX*,?~7-()+<(,68(**m(),/
+-α -S(4`,8(Yh(-(.92DAP(
+-ι y\_y(
+,τ .CY(
+-ι yK`I(
++ι 3[k1
++ουμ y@>I-(*5(DG>(
+-ν _4.(3i2(TH\,
+*ξ \T,)1+9(>A1((;1()=2.^F/(
++αμε ,S/(a,2(+G-H<F(0(-76*z3(
++ωμε x}BV+
+*ο eW\(
++ν rY+9y.Dd++;/(
++τηρ eW`(
+,ρ :Ha`ypc2(
+-ι :95+(22{()0?(+6Ly1?.(A)3(
++υ yxuh(
+,ρ 3e>(0:DHQ_1(y8Z7(
+*παγ ZX+.2~,(mu)01xG9().J(/(,(+?C
+-ε y^Qq+
+-η x|mS(`_PS
+-μ :KC(Rw2(xx+L/
+,δ ;T^Y
+,ζ -l+9_j/(v0-()fH7(--8(+1N
+,ξ ??](y(l4(
+,σ eW5(wn7+(-5@(.-+(*4=M[/(
+*ρ eW.(.>-+()+;J}9((PE/
++αβ :94*)H=8()>7y=T@,
+-ω ;YD\()FYy=TD4
+,γ eWU(?>E(
+,φ x}\l*
++εμβ O,U(
+,ν km-+J~A)(PD8pM/(
+-ι y8=h(
+-ο x|ms(
+,π x|mO(
+,υσ eW;(y.Ae(
++ηκτ eWF(
+,τ :P21S/-(A2L?(,+3(?,2
+-ω :P1(l9R+<k:(J32(H*,(
++ιαν ;[te
++ωστ 2).4()/3uC:.+?)1-5*-(*)84R@/g^,/
+*σ km.*KM+2(*S=
++ακ ;dnE
+-ι ;d``():k
+,μ ;fww
++εν y8=f+
+-ι ;gSm(),Gx{T3-
+-ο y@ee(
++ινο ;iwX
+*τ y<M,)/=*6.rem<K+.
++αβ ;kVWyW/J(
+-α ;l}q
+,ξε ;opZ
+,πα ;mZS
+,σε ;nYy
++εμ ;pe3E@(7
+-ι ;pFZ()4fE?LJ
+-ω ;pr2
++ηρι ;jD*(0DZ
++ι x{t62FV1(/Q?(+O:(L--(
+,γε y(/1(?IK(GPM(
+,κλ ;stK
+,οτ y*{u(
+,φα y^xy(
+,ωσ 8>/(Kf/(DO0(C)D)/=.,0v.(
++οξε ;oZ8
+,πο yJUb(
+*υ eWE(7*W3
++σ /bv(
+*φαξα ;Uso
+*χ :S(L(5(H*[(.){(7ED),4D)D;(08)F(.(.(9(,*T())B)](6)E7Z()(3)q(<3S+7:A)8(-(/3Z(6(-)5(B(9(,)1(4(5(k(2(L(3(1(4(H([(1(y(2(@()(E(*+G()Kd(D(5*H(Z>{(-(+)6(/(/3:(0)L(A*9(.
++αγγ :Tys
+,ι 8`,<()E8r6(,S7-2(*/2P@B1
+-ο 8aL/xyM,(Kw-+PB5*(...
+,ρι x}Bq)
++εγο eCA((<E(
+,ι :_(vj6<(LOb*
+,κα >+C(wsT(H-.(
+,λα :V}n
+,το :Wu+
+-υ :U*](*DjU]H+:w,(Lq*05~+6(/,(
+-ω :W4,Iw@(107(>A3(T`.*
++ηγ >+:,G>8*(T.)/i0(pL0+()3)
+-ι yV|`(
+,θ ,S2((6A(4(-(o[@)Ug2(
++ιαρ eW4(llg*
+,δε EOw(
+-ι :Xtg
+,επ :Ye^
+-ρ .w(01l+9)t*5QB2,nPLd())g)])2**-(5l6/5K/)7Z(.
+-υ f\K*oH=(
+,κ .C/(_<.(>T.(Yn0-(2N(
+-ω eW=(pMR(
+,λη y1@v(
+-ο :Znb
+,μα :[Nb=F62y/*2(()0(
+-η :[v-
+,οι yQ:k9
+,πο yKzZ+3)3(()?(
+-π :\oX
+,σι eWv(
+-τ eW2(*a=(;r5(>B4(C]2(()7(
+-υ :]MkyDG=(Dg?+
+,τε :^oHyGN.(
+-ρ :^t.
++οει yV|{(
+,ντ :`66Rv0(P,9(7l,+8\7(
+*ω ;R2p()dgy6-(4
++γ 0q6*6`G)()4*N,.(
++ματ ;Sp+
++ν ,_`)
+)σ eW.(tn2((hL-(Y-)
+*m Dxw)
+*α ;|c_
++λευ eW>(>0<+)xM5
++μων ;}lt
++ν ;~l\/=,(
++ρ (=w(
+,κ E^Z(KS7*
++τ Dxt+
++υτω eWx(
++φ <(FYy0uQ,
+,ει yDu{,
+,ωσ yDu|)
+*βεστ D+0.Mq1(82/(-*S[
+*δρου <<xZ
+*εβ x{pQ1(HJF06(.
+,ει x|:qU05(1
+-σ eC/(>UH((KPU
+,η x|:|)
+-σ x|9P(Bk2(Db8(
+,ου R<-(Q\9((HW*()5(
+,ωσ eC1((<.(>aZ*_N-(
++δ x{pQ((H:(Yz9(
++ιστ eW>(@)c/
++λ ,zV)
+,γ eW2(?0=/3QH.F|8,
+-ε eW1(?039-G-*.2>;)z9-*h-6
++μν eWu(
++σ x{pX((HD)
+,ει x|:z(
+*η yI@{(
++κρη ,SH(ycxHD
++μ eW/(<X=2+Q,DFDG+N\-(
++πτ dC7(@MRj
++ρ <?Z[@*4(
+*θ 7q?_Ue2(:t2(u(0(
++εν TS+FN]:9,<\?+i(y
+-α y(Ey(
+-ε TT+9Aq(24jFS,<VH
+-η x|m2(*Wj*
+-ο 2*0+uCm,
+-ω eWG(AmX(
+*ι <B^]()+ChR0(
++αν <CtL
+,τι <DwL
++β \O9(GI=((H=((\8(
+,ει x|:u)
++γητ y}Nu(
++δ <Ewv
++ν eWs(
++τ ICL(XBX*
+,ι xy]>(-*XL
+*κ <0)J()).()*5QM.(*_0.()+,()9+<\,([g(12m).H/2)
++αλ <*m<
+-ω <*[g()It
+,νι <,wv
++επ E3_(
++ησ <0+Y(*+2T/U+wN-)HI2(
+,τ <),?(0CYT.,)(*/(Sc9*
+-η <14.y(oW)
+-ι <2HOT/5(Sg8)l04(
++ληπ <8Ul(+=h
++ουν eW=(v0L(
+*μ Dx4*(,c2
++ατ Dx1((,k6
+-ι Dxv(
++εν eW2(LMQ*
+-ω RQ-*;.-((y,(KSR0*(.1
+*ομ Dyg>
++φ y*GK+cz:(-V3((S-(
+*π <Ky*
++αζ 6t92(),+H@)26I3(bf/3DK8*
+-ο eWL(y(2N(
+,ρ <KA*()aw
+,σ eW@(y(2T(
+-α 6u8-H@(06I.(bg(-DJ@)()2(
+-ι /b>(]tL(
+-μ yI>5.DK@)()J,
+-τ y2|m(
++ερ y\D`(>-=(
+,τ x{N[)
++ιδ <XSt6;9NyEJ43>..(
+,λ x{Da..a1+
++λαγ \O2(G1L=,S<+:z1(
++ονδ eWp(
+,ρ yBL/(NlL(*_I(
+-ω yi9S)*_Q(
+*ρααμ -d{(
+*σ ,S?(81F)Pz:(
++ουρ <|{m
++υρι <~>o()[n*d*\
+*τ \z(/0PP((4/(yEw.)
++αρτ =,jg
+-ω =+oq
+,τ .C,(_<:(D+ZK
+-ο eWO(y4XO(
+,υρ QXY(
+,χ ynB|-
+-υ ynBt2
++ε I~<(Zn2(y.a[(
+,γ eWt(
+,ι BX<(Jr>(yF-G4
+-ο a0P*
+-ω a0\*
+,ρ =03=yV;36,+YQ
+-ι =)l-(,/qJ/2(
+-ο x|m=(qY9b
++ηρ J</(yI/2+,+`2
+-ι 7u?(qdb.
++ιβ x|ol)
+,κ x|mr(
++οργ ykpq(
++ρ =0GSyV;99,+>5
+,αγ ;t4*y`V](
+-π PK/>=4.(1g/-(,Siob(7:.+g
+,ολ =3ao
+-ν =0-)(+..()pv
++υαγ =8ry
+,γε lqw*
+*υγγν y\_4(IQm(
+,κρ Lh5*XnK5
+,χυ N*</WXH]m>.(
++λ =96MmfF3>T7(@y8(
+,ι =9hA
++μβα eWI([tJ(
+,πα ,SE(a,P(
+,φα y;V1(1Gg*
+-ο y,3M*>A8(@y9(
+-υ eWt(
+-ω [^2(1xS(
++ν y*Gu(
+,εσ x|\R*
+-τ eW3(?-11,j;0(]/(m=6,
+,ηθ eW<(=)4(.tE2
+,θε Lz?+@\0(+Z2(<M=+
+,τε yBLy(
++στα eWY(tnF(
+*φαλ G}.(EM/((4/(/H.+xz^/-()+,;VC<
+-ε F],7())o)N(1ER1(y*~,.()@U;V35()+;
+-ι Lb/()72(?eB(?>.(@J1()l-(l2.(
+-τ <UEg
+-ω .C1(Ab1(EY1(y*~2+;W:.
++ραγ yBLv(
+*χαλλ x~:P(@j9(*O9(
++ετ eW?(@(2)4D8(8T5(+c4(
+-ω eW?(`T?(LlE(
++ημ Ozu(
+-α ..,(?B-(Ki1)+NJ+)L0(
+-ο U8-+(S+-7s.(3b,(4j5C*,+4xzy-((,?9
++ολ R<9(RYe(
+-ι .C2(5o,t5_,(u`2(()4)-AO,
+*ω Dy(33=2(UP]C
++μ DdE((<U*
+,ατ P72(UPZU
++τ l[1(H:60Iq`+
+,ι <J4SQ5?(?>@(
+,ωσ eWh(
+)τ TA6(PT9(D^;(B;9(
+*α eWB(y++7(1n:(
++κτ .C.(_0,((47(@(3(+AFLMo,(
+-ω N*1(,:9(V\I3
++λαι eKL((4D(yB=3(
++ξι N*6+?U5(CA02Fq5(.}9+
++ρ =:1(cx2(Iu/(@d0(3t<(=z.(
+,αξ yym{)
+-χ eWF(>[<*RU@(T7/(
+,π z(VH((*@)
++σθα x|m3(@>4(
++φ C`;(eVjt
+*δι 2LZ(yk`4(
+*ε y\_9((N2+O)2((@93
++γκτ eWt(
++ιχι y>Jj(
++κμα eWw(
+,ν eWI(y1xB+
+-ι yoP|+
+-ο yoPs)
++λ x|.n\
+,ει x{kYA(BL*
+-σ x|.l2^@.(
+-υ eW2(/:9*:Z,*i-,+
+,ωσ x|.{+
++ν yE}y(
+,ιζ x|mF(-:9(B}K(
+-σ fQ:(>D=(-g6+BP>(
++ρ ...(/?G(Yk,(d22(G]0(
+,αμ eWN(
++χνω eC2((<2(k><)8g1)
+*η eWk(
++μελ y@G{+
++ν =QbN
++σ y~UH(
+*ι eW9(vkH(4--(
++θασ eWo(
++μ eW;(9I.(+7,.(*13,z24(e-D(>(2(),G
+,αζ 2_.(Dc2((=.*-_.,(a+>7e-(<Y-,-v.S[_4(
+-σ OC6((=2(-_/*()*v8F6(<Y0(-x(6
+,ι OX.*-_1/8G.(<YKF().7,z-1W;*2
+,οτ vz2(CVA(H=F((~3(
+,ωρ eK.(?@C(()HLC)0(
+-σ y,py(
++ν eW,(tn_(?+5(
++σ y[Fw(
+*λ =VEP(*NL
++αντ =XuI
+*μ tA.>y0hbL
++ιδ eW5(y?Rf1
+*ο ,S?(a,C(@h7+
++λμη yBLw(
+-ι eWo(
++μ =Z6mheU3
++ν eWB(?>C(D^9(
+,ι x{1{(
+,ου x|mk(
+,ωτ eWp(
++π .8cS_;,(=F(,*t(4
+,ι .8g2
+,ωσ .8{(
+-τ .8u,
+*ρ yL;t(
++αμυ =`ws
+,π /bC(yac],
++εκ eK3(yA2S(
+-ι y~U`(
+,πτ x{h*1(-O?)p+A?~2,
+,ψι x{m]*
++υτ eWr(
+*τ 4X3(X~3(tn1((32(
++αλ =fdn
++ηλ 50-S(I,H0ELJ(~.Xqx-(
++ικ 5+-/0ikn(|,x
+-ι =lj,
+,λ =nv.
+*υπωτ lXQ()LQ(
++φ ,S5(039(+?-([KJ,oM0(
++χ y(4K*\Y9(
+,η J,z)
+,ι 1eN(yU1J(
+)υ eW6(FA,(_Z3+CC+-
+*γ o?2-Dh-(Q32+8FK+
++αρ -0Cy9SB)()C]
++ουσ >e)S()ZIp((,_E(-
+*δ y6)?22d>(io?(
+*θ W-.9V93/Y/(0(=(2,n(.(*N2
++αδ eW8([t\(
+-ε eWR(y4zE(
+,ιρ :K0(S4-(LD3(cf;(:|/()NA(
++εδρ yMlE(BR@(
+,ντ >.V9)=*yE42(v]-(
++ημε ??4(B6[(1p9(
++υπα c-3(._<(c0C(BR:(
+-ο yMlJ(BR@(1*A(
++ωρ yo<t(
+*κ y5^5*(D4/4Q^(
++ουρ y6(y7
+*λ =^2J(+,L)85D/c)=+K(,C^1(=q-P)L0(:V-*9D*3VF+W
++αι >rQ`
+,κ eW2(y4RcT
++ητι TAu(
++ι .CF(
+,ζ /bE(]tP(
+,σθ L^T+X7G(
++ωσ x{Iu+
+*ν >x4z;CM(;C6(y@}.(
+*ξ 6w*9/c;A(*,?(++k()(?()+9:X1:<D9(@639
++αν >]+,(,(8:Y@5(*5I<B?(?>-(
++εντ ?Q{[
++ηθ eW`(yFW?(
+,σ +K-(+A(A7}:3Nt/(@6K1
+,τι eW[(vk7(HX(3
+*ο ]YV(y.qE(
+*π eK3((4F(y=:L+
++ν yB1q(
+*ρ ?)Z*NV2(y@s.(
++ηλι ?,Lg()Lj
++ι PpFj(+=U0Y2(2r+,
+*σ eWK(=)2(*=-(Gj2*O],(
++ατ X7-(FH:(u\\A
++εβ eWm(
++ι y6-?D()_S
+,μα y6/zO
+,τι ?6mR
++ον ?4T(
++τηρ ?9LG()LoNE0(
+,ρ eW8(OX`S
+*τ (*(2(-(l()(F(6(,(+(:()(H(*(T(-(?(:(,(*(Q(2(:(*(2(,(p(/(5(,(,()(J(-(.(/(/(8(5(3(,(-(/(,(-(+(.(,(,(-(.(0(0(+(-(?(.(*(0(-(/(-(/(.(q(6(,(-(/()(H(?(-(,(/(,(1(*(-(.(0(+(2(,(.(2(r(*(-(+(,(+(.(*(/()(-(6(-(>(1(3(Z(*(2(,(/(6(t(.(b(+(0()(8()(1(*(2(+(.()(.(.(3(+(v()(W()(u(*(,(*(2(*(/(+(-(+(,(P(0(6(,(8(-(>(5(4(2(2(3(-(u(2(6(:(,(-(9(:(-(3(-()(,(@(L(K(t(*(q(B(2(5(9(I(-(+(.()(3(7(](*(9()(9(+(0(5(-(+(3(1(/(,(;(+(1(*(5(*(.(9(/()(.(1(1(G(/(6(.(=(-(_(,(.(3(*(1(1(M(Y(O(5(:(>(.(=(/)*(;(.(2(/(-()(K()(3()(/(A(?(:(-(2(;()(,)8(,(-(M(*(2(4(2(7(t(>(-(V(:(g(.(4(:(5(2(,(.(e(u()(/()(2()(,(-(.)W(O(1(/(a(6(K(/(4(3(*(2(*(/(,(-(8(,(N(p(J(2(-(0(+(/()(E(K(,(9(0(;(4(3(.()(-(*(3(+(/(6(F(*(-(4(8(-(w(/(2(0(9)D(K(?(P(I(/(6(3(D(.(:(,(F(S(?(p(@(9)1(<(H(5)y(C(U(M(C(=(j(.(.(3(4(1()(6(X(9(Q(B(+(?(G(0()(O(2(,(-(M(5(I(3(/(`(G(,(5(6(0(;(-(0(-(3(/(3(,(.(-(*(1(6(5(8(t(.(-(G(/()(/(:(,(4(.(+(.(W(.(_(-()(.(,(-(7(t(F(2(7(_(>(.(+(J(8(-(*(.(C(O()(.(-(0(0(-(i(H(-(:(O(D(9(F(](L(4(W(L(/(+(-(3(0(5(l()(2(=(C(:(/(Z(.(1(9(4(.(,(,(-(,(;(-(0(=(=(.(9(0(1(/(:(/(,(2(.(/(7(4(7(@(.(-(D(/()(w(D(2(\(1(E(0(/(X(.(.(+(.(<(/(;(s(0(s(I(p(0(G(-(-(-(.()(4(*(.(3(/(I(7(6(-(7(2(k(6(0(5(*(;(*(s()(0()(y(H(,(,(/(L(-(.(1(-(2()(9(+(1(O(p(?(t(h(.(8(<(q(Q(.(S(8)3(*)N(*(B(*(Y()*L()(Q()(0(+(-()(>(*(?()(A()(O()(/(E(f(0(B(C(-(1(.(5(3(*(4(+(/(2(0(/(7(/(,()(<(?(.(,(6(;(,()(\(.(8(2(t(0+?(*(6(,(F(*(.(2(B(,+c()(W()(@(13d(+(F(-(:(S(L(^(1(1(8(/(1(C(S(.(-(7(5(;(/(,([(7(k(.(=(,(2()+?()(C(,(2()+F()(N(*+G()(L()(6).(t(2(.()(2(,(8()(0(9(C()(:(|(/(6(9(U.W()(P(,(;()(G()(L(?(=(.(W(-(w(C(,()(:(.(0(7(0()(-(0(0(0(t(,(-(+(-(-(4(=(D(,(/()(J(L(2(*(3(0(u(,(E(`(:(/(/(n(7(7(9(-(-(5(2([(I(+(J(*(F()(6(@(4(6(/()(1(E(7(:(.(*(-(4(m(,(-(S(1(K(q(K(J(g(>(S(,(U(2(3(0(8(;(K([(S(p(k(g(@({(>(8(*(4(*(<()(9(H(,(.(>(J(>(,(r(3(v(A(,(,(:(,(p(/(/(*(1(>(.(n(0(2(-(a(m).(s(/(v(f(,(w(7(b(9(,(0(,(3(;)?(0(>(S(/(O(h(*(m(+(1(*(=(,(E()(:(-(e()(8(+(O(,(t(*(/(*(3(-2E(0(A(5(y()(q(*(<(,(:(,(.(/(s(*(`(P(s(,(.(=(0(E(s(.(1(6(y(-(0(+(/(.(2(6(9(3(L(*(3(7(@(*(9(8(/(9(-(*(Y(>(2(0(?(2(J(+(/(3(>(2(2(-(v(D(B(<(N(.(:(F(5(,(1(s(6()(:(+(0(1(:(6(>(0(0(_(.(2(2(6(.(I(2(0(0(;(,(7(,(7(9(2(/()(.(2(9()(A()(-()(0(I(>(8(-(C(b(4(T()(L(*(x()(^()(x(,(x(*Ft()(L()(?()(g()(]()([()(]()(p()(c()(^()(g()(y()(z(8(.(.(S(*(E()(-(6(o(4(0(C(5(/(,(K(3(+(;(C(9(9(E()(6(7(f(2(2(1(;(8(7(6(2(1(2()(m(+(M(1(-(D(L(U(m()(2(.(2(K(B(v(T(C(6(F(7(Q(,(B(r(7(H(,(@(F(A(>(q(J(9(x(2)K(0(?(a(,(4(?(0(C(-(J(V(8(-(.(@(=(M(N(G(w(.(D(.(L(2(+(;(;(2(R(x(4(/(7(Q(-(/(-(1(6(1(?(;(+(m(1(9(0(-(3(,(7(-(5(6(3(-(V(/(F(0(P(,(+(-(\(>(1(.(2(3)O(0(/(5(1(?(g(n(0(=(v(0(D(L(T(.(@(/(3(m(4(0(/(o()(/(0(E(,(/(,(0(0(u(1(n(4(-(A({(*(9(.(,(1(3(/(/(3(4(2(C(1(/(:(4(8(t(,(S(D(1(*(2(K(5(Y(2(9(L(.(.(3(R()(/(/(\(<(2(-(9(6(1(3(?(,(.(7(O(V(4(N(L(.(9()(.(/(2(g(n(I(1(<(2(.(q(6(6(B(P(:(.(3(.(9(-(7(,(C(J(-(x(*(1(,(t(/(K(^(k()(s(7(6(9(v(;(L(4(/(4(-(Q(0(-(1(9(.(,(.(2(2(7(9(+(6(Q(1)W(;(3(2(o(-(M(,(A(-(.(t(b(-(E(J(,(,(h(-(A(A()(.(5(Z(C(E(2(5(F(2(2(3(.(.(0(/(-(D()(B(-(0(?(1(3(8(6(-(6(5(h(7(p(S(U(/(2(u(7(/(2({(6(8(O(:(,(1(H(.(H(G(2(-(:(,(H(/(C(N(/(?)5(r(V(>(7(r(0(2(?(-(.(_(1(;(.(,(5(0(/(,(,(,(K(.()(-(+(.(+(.(2(-(/(0(4(6(+(6(7(.(A(.(1(3(I(2(.(.(,(2(6(5(1(-()(8(-(s(.(2(*(/(6(0(8(t(*(,(Y(5(.(6(+(5(B(@(A(2(\(;()(E()(V()(/()(:(?(3(*(2(8(B(+(4(8(.(.(R(-(G()(X(/(g(+(-(~(/(C(2(B(g(x(=(C(2(C(2(.(9(C(s(5)1(.(.(3(-(E(M(s(,(3(C(*(Y(;(7(+(;(:(o(1(6(4(2(@(/(9(G(0*8(N(2(O(2(6(q(A(3(8(w(0(.(0(.(H(/(\(>(I(-(*(0(I(9(1(1()(;(n(5(.(,(0(o(<(6(;(h(+(?(<(2(+(D()):(-)9(,(D()(:(P(-(L(.(+(.(.(R(1(,(1(=(?(?()(/(,);(*(3(3(4(4(4(1({(*(@(*(S()(9()(<(N(7(2(7(*(,(>(?())@()(P(j(i(+(2*=(F(9(-(7(,)U(,(.(,(=(C(:(.(`(y(3(5()(7(0(4()(/(+(4(\(,()(:(z(>(*(N(6(m(/(,(_(t(3(B(G(F(,(8(,(5(A(E(;(4(.(1(H(r(<(:(+(-(2(L(:(0(@(L(T(;(9(9(A(N()(-(.(/(7(-(f(9(0(9(2(;(H(9(_(-(1(1(/(2(9(B(;(-(=(8(4(3()(;(+(,(,(.(I(:(D(-(>(1(/(4(*(-(/(m(>(s(,(3(6(/(2(t(?(>(-(t(*(5(,(4()(7(,(/(5(<(-(7(+(<(:(8(,(@(9(2(;(u(/(k(,(>(4(\(o(<(>(@(*(y(*(J
++αγα y,pV(
+,δε nOF(*r>+x{77)
+,να x|,k(
+-δ R<|(
+-ε yh?u(
+,ρ =:0(.^-(
+-ε yk.m(
+-κ /b-(g7+?vk9+34@/
+-χ x{pR((;3(W.2*5[2(
++εξο :KA-wPF*(70*I*-(
++η eWs(
++ικ Mk,*D@(76H-(D@-+CK,1>4@1-n*3
++ο eW1(=)<(1@;(H{6(BR2(
+,αγ BZ7(i>7(H{=(BR3(
+-λ y,pT(xyyL(
+-π yMlu(
+,γε p~L([mL(
+,δι y,pm(
+-υ yMlD(
+,ει yh?D(
+,ζω ]z9(Mu3(H{?([<@(
+,θ eW,(;C1*)u1++9,(/6+6
+-ε y,pP(H{M(
+,ι eWK(FAH(
+-σ eWU(
+,κα ]z2(Oj5(09.(>u?(2r0(7_;(
+-ι ,S5(y7u92);0((*-(862(BR9(
+-ρ x{p/)(;T+
+,λε /b>(yvwU(
+-ο y,pP(xyi>(
+,μα Ep5+PJ2;y(GB+)l5(98-(
+-ε yMls(
+-ο /b>(FE,)yB?,(.C5()l-(1S5*(.35
+,νο eW;(?>2(/+4(H{3(
+,ομ y,pF(fvB(
+-υ y,pg(
+,πα yMlJ(1uB)9G8(
+-ρ :KF(wPZ(
+-τ y,p?(A62\>`/(Ah5(1L8(
+,σο ]z1(MuM(H{4(@U?(
+-χ eWF()Y?(y6J@(
+,τ `]Y(
+-ε yMl?((WN(Az;(
+-σ `]Q(*h@(
+,υ `hK(,nU(
+-κ eWs(
+-π y,pt(
+-ρ >+9(O@.((<0(FAH(H{/(X3.(
+,φυ ,S:(a,:(LD8(
+-ω eWH(
+,χε y,pC(2Ja(
+-θ g12(?/c+
+-ρ eK3((4A(k>8(Tg?(
++ρ `G=(KQ9(y(>8(
+,ωσ y_]{+
+-τ .C2(y,c2(TWa-.,.(
++ωσ R<7(9/F(HUC(
+*χ eK;((4P(=)7(
++εν H/YB+n>+
++η TY1(EGC(7I1)/21(?Y<,
++μ eWd(y1:?S
+,ηρ eWr(
++ν y5,`+,ND(
++ουν y\_{(
+)φ ,SE*(6,)bO<)u55*
+*αγνι eWu(
++ιρ -J/0*m*/6G,2(*2:N};(vk.(CZ.(
+-ε -J66*m-96F2-@D*I)X+,541(
+-ο >V?*O)3(tn@(
++ν eW4((H*/(,+9D}/,@{4+(l3+
+,ι X76)*|B(2KH(
+-ζ -V0(8/-(Oy<((H49>u.(
+-σ -V(0(--?PV.-(-+2(**6(.+2)i+25V=(DW.)
+,τ eWq(
+-α x{.u(
+,ωσ eWC(?>9(.4A(
++τ x{N/++;S6(,.2
+*ε Z=-1kj+/A]1,(>IA3,)7:9.(
++γγ yu`x(
++δρω /bL(y)]Q(
++θ ,S?(xxB7(_m:(5O3(
+,ησ OM.(2q2*.09(y(VJ2
++ιδ x|ms(
+-ω Q[=*=U4(=d?(n+3(
+,θ eKj(=55(
+,λ .4\>*+/8
+-α \Ou(
+,ν Z?<+3@2(xz29*(<.*K94(
+,σ eWu(
++κτε ,aF(`iR(
++λ .4/.8J92(*05()-2N}@(
+,ει yklq(
+-σ yklt(
++μεν /b1(y?E?(A]6(9k0(9e2(
++ντ Z=0-3B6(US-)2|0.A]A-(,,(
++ξ ,S`(yR`?(
++σ Z?81y.=*.(GD82|/(
+,τη ,SC((68(Vh7,25-([t.(B;.(
+-ω /bv(
++τ eW.((y1(</3(pKLL
++ωντ yLq9(<,P+?.;(
+*η ytDR8
++γ TA2(9>2(XoK*
+,ησ TAe(9>7(
+,ου ]Au(
++κ Z<89/v08+L,(hI2.9j9*(7+/
+,αμ y`c{(
+-τ eWw(
++λικ x|](7
++ν ytDl1
++ρεθ eKh(vw4(
++σ Z?9,3@0(xz2/((<-+25.((m2(0S22
++τ `]8(k<0(8i;(+??0(+6)
+*θ eKL(?JH(
++αλμ yE}m(
+,ρσ x{f8-)yZB
+-τ PG/+SG-+)yXD
++εγκ x~aT)
++ιτ 2L4(:T/(^mJ))y8)
++ογγ eWl(
+,ν eWN(?>4(y/A/(
+-ι .<9+,W,0.K+m>bI-=e1(x{62(
+-ω .CI(Kx/(y12B(
+,ρ x}`c+
+-ι x}`F),CP)
+*ι Z?32/w,1()*?+G0(hJ--9g2-(7)4(-,22z6*
++γμε /b:(^n0(pC0(,r6(IQ=(
++εισ y@,y(
+,μ Z?h)
+-ε y@,t(
+,ρ eKn(
+-ο Nc{(
+-ω Ncc+.X2-
+,τ Z?z(
++ημ y`ae*Ip/(
++κ /b4(JY1(oc),4m1+0/,)ND<*
+,ν /bA(JY/(y-[.(,o1(IQ@(
+-ε y~1S(
+-ο /b8(u35(^q7(IQ:(
+,οι /bw(
+,τ R<@(RY:(
++λαρ =~;(y,MB(QL7((76(
+,ον ykpv(
+-σ yP_c(
++ξ /b<()~I+yN3.(Nc-*
++στ ,SE((6O(y(76(
+-α ,S<((64(SC.1*p0(2i-(xxE(,
+*λεκτ TAu(
+*ν x|m2(cKR,7dF,
+*οβι yx5u(
+,ωσ x|m:(xzGR(
++μοι <n?+Ky/(3i,(x~;4((*;(
++ρ /b<(G`,(><2(x{SL+
+,ητ y+AtU
+,ι cF5(*9S(y,9;(
+-ζ gt04y)-C=
+-ξ gtQ*
+-σ eW,(*E6<y)-D:(o1+
+,μ 8>-(6B1(x}|X>Si+-
+,ων /b{(
++σιω eWz(
+*ρ 2v-MvP@2Tl-(?U0()X;.
++αστ x~aL0(,1/(?0-
++ικ 2wjQ()28
+-α 2xvU
++οδι 96.zy)9(.kiV)(70L
+,ν x|\./,jB3mrE2
+,συ y*GJ2ms;3
+*υκτ x|m2(*0cDhI2(
++λακ xzX3(*XX^wD9(
++πνω yD1{.
+*ων eK.(X5J+.8.O\>+<1V9(
++ρισ UY-)7q2(y+VB5(o0+
+)χ x|mr(
+*α `Gx(
++αβ /(8Y()][yY)1(
+,δ /(v6
++β /)v*
++ζ /./O()sG
++θ BXa(
++ι .~og(+,^().x
++λιν _mnC
++μωθ /,Qsx{/I(
++ν eW^(yEZ9-
++π HWX)9O5(
++ρ /-PwxxiA*
+,ισ 7u3(oxfB
++σ .}/2(1jH^P/(
+*γελ 7dy(
+*ε eWZ(6@C(
++ιρο y7;@((T892dL(
+-ω x~}G/+tM-
++λω /0mn
++ρ /1tg
+*θ 0..((+,+J3.(34,(07-(?>-(>v.(>U-+
++ησ eWx(
+*ι .}+9(4+Ty^uS(
++λλ /3wd
++μελ /4{c
++τοφ /5nlGc4(
++ωρ /2gM
+,συ yf)v(
+*λ DAY.8(2(PT2(B=(.
++υ DA}+
+*ο \h;(yO6R(
+*ρ /bF(U.0-yO6K0
++αντ eW-(=l>6.[*I(.4G(y,;Vi,)
++ει eW3(E[j0
+-ο eWt(
++ηστ y,3m<
++ιδ /6yi
+,ππ 3jj,
++ον ykp1(1bU(
+-ω ..5(yej?(1bO(
++ωμα Kku(
+*υρ yJ?xi
+*χελ 7du(
+*ων G~y)
++ρ .}rC
+,ητ D~;(/~7)*>-(>C-([t0(9`2(0Z5(
+,ισ ,S6(xyl.+*uGSgZ0+()-)
+)ψα eW6(J961krE*
++μεν eK-((4Y(?>3(;8-(
++σ .PE)AKB*
+,θ eW2(=)/(Fs9(Bv2(?@E.
+*ε y9kJ(.@J(
++υδ y9z2+(40(0E.(d13((+.(
+*η y?|{(
++λαφ yBL9(Yw:)
++τ yvUj+
+*ιδ 9y2^(S>)[d@(y,`2(
++μαρ 9zBZ()ay
++νθι .)([
+*οφητ yoz|2
+*υχ 7u2(WO*2=Ybp
+)ω x|mw(
+*δ 8txi
+*ν eWq(
+*ρ eW-(=rXe.\=+
++ι ik6(@;N)
+*σ (=?(SK^)
+*τ y4iv+
+(β +*(=(*1*)A-*(M(=:}90
+)ʹ )E(-(+L6B4(2Gu(.=d(h)3,+(?*.y2i(.
+)α +23)(+2((-1)yF^3((?2(
+*αλ ?joXyg.,(
+,ει ?kiI
++ν ?lxW
++σ ?mzz
+*β yJi]2966(
++υλ ?pv/
+-ω ?p[b()(p()Bg
+*δ yJid)
++ι eWx(
+,ζ /b.(.R/,()-+WI:(?>-((D55*f-(
+,ξ eWn(
+,ου eWF(?>S(
+,σ eWk(g=2(
++υλω ?pr*
+*θ ,s).0Q-((6/2oB0(-O(2T`TL)8+@
++ει 5E8(X:7(,i,(l\L-
++μ r]fJ
+,ιδ r]|+
++οτα yWuz(
+-ε y~Um(
+,υη @lb[
++ρ ,S8(eL-(-XI,(.5-vX+9
++υτα yWum(
+-ε 5P8-Wz2((4/(qFP+
+*ι ?}1Xy2HC/;z6)
++αν ?~mW
++θηλ AiuU
++ν eW1(?>B(Jt-()d-S5^/(
+*κτηρ ?zgEM\-(yC60(
+,ρ ?xlp
+-ι ?ypj
++χ ?tv1
+,ευ ?tw+
+,ιδ ?vx[
+,υλ ?wpv
+*λ eW5(?>7(>@)/(3;+
++ααμ @,gm():{
+,κ @.sl
+,ν qrPt
+-ε @6rC
+-τ Q^CXJ91(?R/,XM:L
++δαδ @1y^
+,ου @2mVcy4(
++εντ eW1(y?@j+
+,ρι y|px0
++λ @5*dMJ7(3,(4/j(0,O9(>K0+96(87@,(
++σ 5D*52sXl(L(K
+,αμ @9g9
++τασ @:it()0g
+*ν x|mD(^q9((.7(
++ατ y=Nw(
+,υσ ;j;(QlA(97=(
++δ @=C_3NC+]^/(j*0(
+,ηλ y|}i0
+,ιλ y|}m9
+*οιλ x|,{(
+*πτ @Fb(
+,ι @FS(
+-ζ @C)0(+1+()lE
+-ξ @Gt)
+-σ @C)h()(Z()(q()fc()9C
+*ρ @H*1(8(vEm(1/9/(5IF3(4/1S=.9(7+23h5=
++α yP@u-
+,ββ @I{N
+,γγ @Mtd
+,θρ @Niny=/-(U\19
+,κ @Jt{
+,μ @LDmyda9v
+,χι @KhQ
++β @Oe)
+,αρ @O:U()fq
+-τ @QUG
++δ @SgZ
+,αν @T{f
+-ρ @Ucz
+,ησ @V_L
++ει R<.(Hdc,Bd0(
++θολ @_wn
++ισα yPD{.
++λαα @YMg()F`
++μου 9x>+NrJ(
++ναβ @[vb
+-δ @[{,
+-σ @[x+
++ουχ @`gRycx7(
++σαβ @]kg
+-ν @^Pi
++υκα O}U(JzP)
+,ν eWa(vk?(
+,τ eWu(
+-α s,l2
+-ε rxA*(0\5
+-η s-\+K~6(
+*σ @a;J()-g(.-KLn/(?>.(b<-(
++αβι LLw(
+,ν QW84yI8,).LSM
+-ι @c+x8r(0()2+<(4(*K+/y992,(/(6(,0;
++ιλ -U(B21(./0)1(6(3(/(>(P(?(*(2(c(1(Z)/(*(/()(/,;(9*)(G)s(=6x(/-:(24;(81,(..s(0*}Oa,n(i-:(-0a(.0x(,*@(.,Q(0*I(.(L(>(A(0+K(`-N(7,5(/0ZEM(,(3*^5a()([(l(;(F(?+d(?//(>)f(.+:(::J(/)+(-
+-α @eWayGR9(
+-ε >q(3(w(-(z0_(*(<())700(2[)37(;-,/_(228)5;I*80U(95?21()(m()(;(/(4(,(@()Sh()(]()*K(*(P()(X()(0()(e)H(S
+-η y`*S)
+-ι >f+.*),S7}(2DE(07)?/(++200(-ZrG1(*+N()({(.+H
+,μ yOa{?
++και y+sX,()=3
+-ν y+sf6()-10)3+
++λ x|,|(
+,ει y`*t(
++σ @i{N
++ταγ y?|g(
+-ζ @**LYJ2*(+,3a0:+()(5
+-σ eW5(3t0(:L3(NfG(
+*τ yd*`O
++ατζ @k{n
++οπε @mpv
++ραχ (=,(eB,(wjcY
++τολ y4\c(
+*υκαλ @pwx
++λ yLY{(
++στ kVv*
+*φ KkL(u`/(@I,*(X2(D{(}3l2(
+*ψ y+??;P>55
+)δατ :-z(
+*ελογ -]{(
+,υγ -]j>c}-*
+-κ -]H/8(0(Oy2(,,9+y0m-(
+-ρ -]=.(e0(7B.(Bg2/5:1(,,?.
+-σ -]C(_yB(\:-(Au<(
+-τ eWz(
+,ωγ -]x(
+*ωρ :-w(
+)ε @v9)cv1(jl/(
+*βαι Mq9.?e-(/HA9y*221
+-ο .C2(_<6(.p2((`2+7l/(O~.(Ui0(
+-ω MqL1?e2(/H.((124
+,πτ @GP+9W-(Rv/(tB:(
+,ρη d?u(6e(4
+,σι x|,1(b}8((64((.B+*N,(
++ηκ eWt(
+-ο eWs(
+-ω yv+M(
+,λ eW,(?62,Z.`A
+-ω yRw0*,sG+),;AAZ/(
++ιωκ y\_J(LI8((CH+
+-μ z*)y(
++λασ g1N(
+,ηκ x{VC+
+-μ eWB(?>R(
++οημ GCz(
+,υλ Np<)(E1)-u/+yUq2()9,(
++ρωκ TAZ(
+*δαι lww(
+*ελζε A.t[
+,φε A-}`
+*ηρ A/OY
+*θηλ Ai{3
+*ι x|m2(K02(;i6(
+*κκ y}liH
+*λ A3(._;3?Be)9Q4)z()<F())y82MI
++εμν eWs(
++ιαρ A4XF()Ib
+,σα A6qV
+-σ A6k2
++λερ A;xv
++τι eK.(S0?4(4D6CB/*.l0(
+-ο BX.(v/d,
+-σ BX2(y-lT-`E8(
+-ω /b6(5z-(Iz-(Xz0((4I*
+*νεδι ACt(
+,τ ju5(x~x/(;TE;
+-ι y~15((:L4()3V
++θ ,SN(
++ιαμ ANme
+*οσ Xk{(
+*ργι z)eD(+IJ(
++ενι AVtP
++ιγγ AUo>
++νικ AZTt
++ροι A\ni
++σαβ A]w8
+*σελε Aa{v
++τητ z(>k+
+,ια z(:MG
+*τρ yP+{(
+,αν z(D(S
+*υγ TAv(
+)η bRC(
+*θανι Ahxq
++λεε Ajrk
++σαι Al|`
++φαγ Aks[
+*λ A34Fy0E(7Y2(G+E3(
+*μ eW9(y(R.+<>K+
++ατ 8>2(1)+C())vy=s/(5c*/):+.<>S9
++ειω yBlr(
+*ρ AR?+L-Z(
++ιν y~UG(
++σαβ A]|k
++υλλ A^wr
+,τ A_up
++ωσσ A[qM
+*σ 4-J(M11(1e/(*c,(?>-(,//(fe-(
++αλ y12q(
++σαρ Abu0
+)ια yMl0(YfI+(o2((B4/(B-(
++ζ /b.(Ci8.B3/(yA{1((o;+
++ι y}u7**g\:
+,οτ z)]}+
+,ωσ xzX0(y.-q/
++ν yMl,(Yf<)(oS+
++σ eW.(yA{C*(o8((B;.
+,αμ y\_F(Kc\(
+,τ yK~:(\D@((BL+
+*β O+@)*s2(VF1(1^L(
++λ y2s5*(;`9?v(24G(/S^+/
+,ι Ax)-(*).ox2*(0,8(3X:VN(>IO)H
+-δ y2{c*
+-ο AzZ2p4A(
+*γιλ B,tL
++λ L--(9,.12tG3y@74((*.)
+*δλι y3/|(
+*ζυ B;ny
+*ην ycVF)
+*θυν B8{9
+-ι B8xT
+*καρι x|m6(y*rY=
++εντ z)Gw(
++τωρ z(gi)
+*λιππ yPZt.
++οστ yP_v(
++ων ]z2(T40(EMW/Oy1(
+*ο wT-)y0h+-(k`2(7+8(,*/
++ι z*)P(
++ν ln(6(,(<y<6j3(;*.
++σ eK,(yC]s+
++τ z*)f(
+,ευ z*)J((9O(
+,οι 2C,(7k/(yZ[-(4FG(
++υ yBLm(
+,ντ y\_J(LZD((+9*
+*σλ eWg(
+,ι y3/y(
+*τ z*)j(
++αλι z*+hf
+*ω t+/(0j/(y,;c,
++ν yl*K*<~X(
++σ eW,(1^.(y9rD((C9*
++τικ tG,(+5.(Eg+-HZ,(-e-((P7++V*H@U9(
++φελ z*)_(
+)λαβ SsD8,[38M/+,1q*-9m+R({0.
+,ερ eK/(+>+-XL(8),L.()0;3v1)4D,(
++δ B?.P9\e*
++κει eWu(
++πτ Ss.(,[-(50-(Il59)O0>8A6:(1)/
++σι BBtD
+,τ BD)vK;.(3i?4(*9?()21
+-α eWB(3iP.
+-η eW1()Y.(28=2(*26()55i*/(
+,φ BCz)
+-η BCem5J)5f>.-
++χ B=gRyja>Q
+,ερ B>tV
++ψ y0DE-9hS0(G0(
+*εμ <NG+Q19(^]/((p?(
+,μυ BFur
++π <V+?()*51z(3)Q,/()(2aY(-(y+4()(>(,*6^U.43{+,9mA,()-,(1(,().3(,*4
+,ετ z(mu(
+,ω z(m|(
++φαρ yE}?(,L\h
++ψ eWR(D}0(BP2(an5(
+*ηθ N?0(@:.(-v,(8MZ(+B,+
+,ει y<+x(
+)οα J-j2Eh.,
++ν J-{*
++σ BjR2/B2(CR;(y?2+/
+*β yx5y(
+*γ BPtS
++ομι BQtc
+*δην BLtZ
+*εσ Bjp.Jl/(
+*η J-g*CR:(
++θ 0q8>()*A().:6^/+()09*{(VK0/(.W-(BL*-@-14(H+4Qd*C
+,ει 0q./6`ZDy0-+-()01(F(IQH+1
+,η ?R;(x|k2(KT9(
+-θ z-/u(
+-σ 0sR0\c<(RN7(
+,ου yGX{*
++σ J-X+()/:CQ4(yD}/(
+,ωμ R<c(
+*θ x|m8(Z0e(
++ρ n@]J6U4(y.D+-
++υν eWE(0h[.
+*ι Us8(7W7(/8;(
++ωτ BNt6
+-ι BN\fyc(5(
+*λ ??0(a)?,,U5(wV.)1T0(
++ιδ xxFo,
+*νιφα BY|i
+*οζ B]xI
++σ Bjf.b+4(B>/(
+*ρ IC3(CvL+(E1(cH2..30(
++βορ K>E>BA,(?>3(7x?1uC(3().C
++ε :2G(0U[;
+,ι /b3(7Y+/+K.0()CMy0y2(/9/(?39+
+-ο /b:(:}<1ru:(=,6(
++ισ Ba^h
++ρ ,a.(+)/(2O[20U/FyO?-,
+*σ ,aB(
++κ eW-(e?c.(40)
+,η yKr5-(wL/(:=1
+-θ yKnv*
++ορ Bbn+
++πορ BcZv()?T
++τρ BfYt
+-υ IZoS
+*τ y~pv(
++αν uDlB
+-ε BT(w(<h_
++ρ Bi]Gyf?-(
+,υ Bis?yCE(P
+*υβων y(tw(
++κιν C4Q:
+,ολ ;NMA/c4e(.,f()2QJF9(
++λ Np2B+^*:(-)?*q(5(|(1/7(/T_(<-U(E1[*2()):()(;(*(67H).?m)4()(6.d(.5l,+(,(0()(7(+-<*w-.(.(P)l/?(00M(++2(0,/)b5H
+,γα C;1Z()`b
+,εο yo=u(
+-υ NpC0(E2-+T(W*O)E)7,L(*-8y;2+,
+,η Np.(y\5X+
+-θ R<.(o,,+Pj0(:t1((00+,r/+(+=-
+-σ eW-(yENd+
+-τ y]C:(MbJ(
+,λ C==/y.[?(
+,οι yk+0(:t=)(06,,u2*
+-μ yB].(h=0((1^8
+,ωμ yk+:(:tB(,}5((.<*
++ν Bj4313_BAa.(
+,ευ BkF+x}-^*
++ργο CCv(
+,τζ CDrn
++σ BbWD(0<-Jl3(
++τυρ CHzX
+*ω J-p*
++μ J-w)
+,εν y[FA(
++ν BK2H(H9Q/A/((*91CP7(
+,τ J-6*(*_@
++σ J/n-y`N4(
+)ραβει Bo+Y(0A\5+-(xyK-*2GD.()-+
+-υ /b2(]tK(K?.(QW=(
++γχι BuvZ
++δ /bA(ym8^:
+,ι x|ml(
+,υγ y3XY(v|E(
+-τ ??6(eV;(w-P/
++ν Bttd
+,ιτ Bvmw
++σ eKu(
+,μ eWp(
++χ By:;(++6JZ,(*x+.R3(@(v+-.().2)2/(.0)()+,(+(4()*2P.)5(n.(
+,ε yLY^(
+-ι ByX-J]-(*x3+
+,ι Bpm>7.-(
+-ο ;E,(/SmW()._
+,μα Brqt
+,υτ B{;L()2+JN-((48(y@H1(
+*ενεζ Bxl`
+,θυ eWL(v0M(
+,τε C*yT
++ξ eW0(krN1H-C(
++ταν B}z>
+,τα B}zI
++φ y(/eAZ12*
++χ eWF(krC4H-C(
+*ιθ eWz(
+*οντ yy(dk
++τ vf=(Eh?/
+,ε wY;(Du@(
+-ι y=O{)
+,οι vf?(Eh:(
++υμα C){`
+,τ C+{-
+,χ C(aZpD?)
++χ eW-(>q-(3X]6I[5-
+*υ _t,(-bI(y)^18(*A2
++γμ W+5)5],(y3D[E
++ενν C,tS
++χ eWl(
+*ω IC[;2l(B3>)\-s9?(?*B
++θησ LCb(
++σ ICO.+-+HA1*6(.-(mL6(LG(5
++τ .CF(C(\(
+)τι y]Cy(
+)υζ CP5G(*_*
++αντ CM)](+)2()(e()e\3Y,)
+*θ .B-+=5+bX3,W1;6(9~.(H1P3
+*μ ysXl)
+*ρσ :)E(>*LD
+*σ y?Zz(
++σ CNp^
+,ιν CNw7
+)φ eWN(
+)ωλ qt|`
+*μ 5E2((*11,p0A(04F(-2R(v+MRC.(
++ολο eWz(
+*ν BX2(yg|?((hJ(
+*σ y5Sv(
+*τηρ yeZX(,~H(
++ι yPjW+V.E(
+(γ (L(-)[-**j(FAw(:(H(,]j,(
+)ʹ (L(/(x(.(bC5),6,@P(1^k,<
+)α .C7(\XV(*c3(
+*βα opu]
+,λ oqm`
+,ων op60(*jL
++ρ osw]
+,ιη otu^
+*γγ pFwy
+,ρ pGNr()SZ
+*δ C_7(T?gC
++αρη owpu
+,τ oxle
++δ oypp
++ειρ eWw(
+*ζ eW4(3+mM
++αι p\o^
++οφυ p[tg
+*ι Cs6WT0,My.6A)
++αν o|f>
+-ι o}FOV.>(
++ν o~y|
+*κωσ eWk(
+*λ eW2(IXV9(553
++ααδ p)zU
+,κρ p*xv
+-τ p+*V?-,*(5iP
+,τ p(6-(,UR(*+S(24-(**-
+-ι p,R9()8`(32+nq,(
++β p/gm
++γαλ p2|`
++ερι p(S*
++ην p1-mxy0,8(*.@7Z`?
+-ο eWK(g=>(DN(8
++ιην p3qx
+,λα p4.o()ZW()8R().{
++λ p8q6
+,ερ p(Z*(8F)
+,ι p8O.(*QO
+-η p<sU
+*μ NA/4(9+Zi(=\2i(x(Q-O()Fp()*<()(y
++αλι p>{c
++βρ prU*F8-)]N/+
++ετ NA5,(+(0y^MV,
++ηθ yC;[(
+,λι ??K(N@F(
+,σα y[Fz(
++ιζ ]AT(ajM(
+,κ NA7))^-*gZ@+3<-(()D9
+-ω R<C(e>J)3<=(
+,σκ y@eR(*UR(
+*ν eWO(2g?/
++νυμ eWu(
++υμη pJ`{
+*ο bsm(
+*ρ (p(9*h(4(o(-,e(0+H(.+D(-)w(-+Z(z*S(-)6(I)U(-(_(1*m(1-z(0(3(0(a(q-H(f4x(I)Q(4*F(,(5(8(+b{()(?()(m*e+o(l(r/y(2+S(S9g(/(R(U+F(A+E(218(<*A8r()(x()(e()+q)t(-(q(1()(,+Y(?)G(:(d(.,a(A+`(4,F(.(Y(9(@(9/h(2(E+`)f(0)E(.+P(/(0([()(3/s(w(V*T*x(,*i(2*U(D(t(Z+N(1(y(2()(.25(-)D(3(|(7
++γαλ yxQwL
++ιζ pLVp
++μ pMIZ
++τ bsL([A:(F6/(
+*σ bsS(*W0(Xi3(
++τερ y~Ni4-l3*
+,ηρ y~Kg+-o5(
+,ρ 5Z*-xyc)4LF(BQqE=-lJ7
+-ι pP)V()+y*~@P(*+j()+\)b*U1F,()?2Rx}b7+*Z-(
+*τ CsL+IcM(
+*υρ eWJ(y4zQ(
+,ι eWl(
+-α eWu(
++τ eWp(
+)δ S]N(
+)ε -,(04z(4+f(-*A(F)c(0.C+-(B(-C}(.J>(T1Y(7*e(0,K(4Ca(9(.(,(n.*+L(-)((0,H).7(+-0U(-**(,
+*βαλ pcnt
+*γα yrI_(
+,μη NA@*7T2(D\/(a=0(=i.(:H1(
++εν eC9((0/(-RD+,@5*
+-η juB+,2.(*L,+hy4(?+.(
+-ν eK/(3[>5(132MH9-
++ηθ eWF(?>L(
+,ρα Nf8(_n2(atT+
++ον .X*-Hp*187*.-r6(([*6(7).+h+8(~F9,2-+(822
+-α juH),?(/y*zL*
+-ο eW-(-F=+oP-()A.(=i2(
+-υ `h.(,n5(=)1(*=3(]X:(JY.(
+-ω R<-(;7-((43(-FA*9w-(
++ραμ eK4()|(2y(cX.+=,(/0-(
+-π eKJ(y*`X2*>(;
+-φ yg|-)(.C1()1(
++υμν X6/(8+N(sN3(
+*δ pg|`
+*ενν pd(v(-xr
+*ηρ yv7k)
+*θ qTlS
++σημ qUzw
+*ι eWZ([t>(
++τ eW2(r{(,N4\(
+,νι z(_r(
+,ο z(_x)
+-ν yYT.(N3g0(.(5
+*λ eW2(x|XL:(++1(62+
++ασ y-O1(]`G/(*3^(*12
+-ι pkyu
+-τ /b1(2B2(yQ659(7Oj
++ιμε plx{
++οι yc5r5(41(
++ω yc0z,
+,με eWt(
+,ντ y\_T(.P(0(,BFBk/(
+,σ yc58.(4_2
+,τ W`*25v-(x|[+=(*//(4`E
+*μ eW/(k\\35[+,(22,
++ιστ TAp(
+*ν _X*3-j,*(V(6(5(/(8(-+g)/(~67(=(4)5(9()(2()([()+=(7/?()(x(n(-(3(9)Z,-)r9K(*+6(+(1(*(L(R)-EY(-/=(,(=*.-D(=):(G*u(0(+(-(,(0(8*3(,(L6l(.<7(-+X(42H(E
++αμε juw(
+,ρχ >+;(ZoX(e29(
++ε pta53x.(Z4+.
+,αλ pr2(()VV(),(m,0(3E-(
+,ην yd|N(
+,θλ pt2((.-k3r,(AcF9()4(
+,ι E3U(
+-α @Ol*
+,σ kE)L-W?1(+0V())V()*?MT(0(,(<(..11D+.(?7/
+-θ lCO,x~x:(
+-ι >+8):z,(Gv-(M\,+0B-*(),(Ax0(
+,τ ,S>((6-(y:n/((0=,1[/(*;-((s-(
++ηθ eW\(?>>(
+-η lA3+(*[/
+,σ d`0*(v2(.y+?(+2=+?7+5*/(
+-θ _b:*-h-(1\1(x|<B(?r6(
+,τ P}9+(*-)Au=).1/+lo-(*x-(
++ικ eK,(3Q\*()-gy9L-(
+-ω pr9((*Z*
++ν pr3*(*?3(;-.(X2@()*=Lo*1(/19
+,αδ K1/(=32(8nF[y7_;(
+-ι 7u1(PF+/5y1*(+(2()31*d?\x~*(L()/;8h,)(4)2
+-τ eW0(3C<((m7-Ll=-
+,η eW-(.e13,g-\(),g().+(+-b(*)a(=+.(*+1eh.2<[*2;~(2
+-θ g10(1u@4MN--(+B0@T(/
+-σ ptK2(2/,(1.,(Y(-Lv49
+-τ pt1+(2L9(b(.Xe.+
+,ου J@,(No1(()LGy:F.(
+,ω q`y(
+-μ g1/(1i-((42*(a2.Ll4-(+.(Er2(
+-ν pr9((*E((24((a5+Ll3(
+-σ x|mL(]XL(
++οι eWc(
+-μ y,p;(=l<(Q-M(
+-ν `]2(,y:(.i9+6?9(a/.(OO,(
+-τ -u7@R])9;o-0*d0*y=C+6
+,μ juS(y/:?(
+-ε eWl(
+,υι q1z.
++ωμ (=4()Q1(*^2(K]5(7g>(_B2(
+-ε _a+U()6+_B,(*`0(Q-?+@L/(
+,ντ eW1(.i:0*h0(x{}.(@/:(
+*ρ bl)Wpx-/<dDH(.*S(*?S()+,
++αιρ .C3(_<;(9I@(y/F2(
+,ν sAcw
+,ρ q;c{
+,σι q<Ia()Zi
++γεσ q@rt
++μαν qBo?
++οντ qFyx
+,υσ )H,(d7.(y+uZ.().1(-1(
+*τ Y64(4I8(3{53hr5(
+*υ Uo(/7g1(6,^:().z
++σ Uo(2EkhE
+,αμ .C.(_<5(6/D@h)0(=i,(
+,τ s[N)
+*φυρ ySA|5
+*χον eKM(=5>(
++ραπ eKL(y*`L(
+*ωγρα q4vr
++δ yv7Y+()=+
+,εσ .C>(yose)
++μετ q5us
++ργ 3g[[()*.@+5*Ak-(
+-η yi9t(
+-ι 3e-*(+?l07(->C(@FzKU())j
+-ο 3g<(@,A(yRF2(
+)η yuJ(B(*(2(eu5
+*γεν g1-(7]1(Eh.(`g3((+Ma
+*εν yv7z(
+*ησ yv2z(
+*θ yv2{(
+*ιν yv7h7()3-
+*λοφ y{[]*
+*μ ]A5((T5(G(,(Ev/4i-?(
+*ν oR(/y-y(6(es;
+*παιδ q9wK
++ον 3gt1
+*ρ yiJ2,(-ZZ(**H
++αι y/-1(bNS+
++οκο qEd\
++ωσ yiJ6((-`4
+*σ y2H(Mk,(:(emD(-+1()(-(-(d
+)ιγ q^;y()ea
++αντ q_{0
++ν eW-(.z-(([-*(*.+m>0(
+,οι g1r(
+,ωσ KWh)
+*εζ q]uJ
+*ζερι q-FW(fAz
+*λιελ sQUU
+*ν .X*-Hf(58H+7-n)S(K*9(D).()(/*0(,*^-+)K)3(*+3(5);()(2()/5(K(c(84R(*.X(:(-(3(/(<(]+~(-C?(.1U)11R(-(+(5:K,)*F(,;B(,4+(-0A(.
++ατ eKB((4B(v0?(
++εσθ eK.((45(.i6+(*G*
++ομε _bG+-t-([O.(X1<(
++ωμε ykb{(
+,ντ eWv(
+,σκ 3^.1?xF?B(-(\/)5(/*.(;0+Lr+-()(?
+*ο l[o)
++ν l[v)
++σ l[u)
+*ρ eWw(
+*ω l[v(
+)λαυκ qsVo
++φυρ x|mZ(
+*ευκ y>T(F
+*ιχ eWm(
+*οκ ]Mq*
+*υκ ]MkA
+,αι ]Mw)
+-σ ]N`4
+,ει ]Mn1
+-ρ ]MF*(U2(<28G
+,υτ .C,(W3F;(*5G0/>(S6(-^p/2
++πτ eW,(y*[eR+c-(
++φ eW9(y*[Z/
+*ωσσ @0(.rPxP(*(K
+-ο y4B{0
++ττ y3XsB
+)με z,5t(
+)νησι .C,(?=(-G~/(3X2-(:8A6I*,1<--a|22()*.:_2(
+-ω 7u.(Ua2(3j.+?],*a|@0:`,(
+*ο KT4*(,5+.c/(yRn(2(K-(
++ι z-/y(
++ντ KT2((,7*.c9(od2(Af/(
++υσ KTS(B+G(
++φ DA\9I>-(y81-(
+*ω KTI9(+,+vD2<Lh?3
++θ KWL(B(T(
++μ 7u:+>z,-<>(2V(6+WY?8AE1.
+,ατ eWt(
+,ικ 7u/(W;.(3+DXvT2(AEB)
+,οδ Npw(
+-λ yi`r(
+-ν r3mb
++ν KW?-v632M(3,DI.(
++ρι `]2(xyhL(
+-ζ 3^3/?x7,6@+23g7(C+*8A,+2(6.*
+-μ KT.(B+.(-\0+V`I,(.+{
+-ξ y\_p(
+-σ KW.*B(0(-9/(;G3+Cd8+
++σ Fw(t,\F?(+20vD+1LhF?
+,θ 3^-(?u=((+9(B(/(tn-(
+-η ,S2(G,S(B(/(vk1(
+,ιμ y,p=(]/E*
+,ομ y[Ft(
+,τ KT/((+0)B(/(\=J+Lo/(
+-ι KT-((+-)N]+t()?os4/()B1).o-(
+-ω jlG(
++τ KWC(B(@(y*=69
+,ωσ cFB(y71C(
+)ογγυζ y>Nm9.@4B
+-σ y>NpC.@,:
+*δολι r>cs()?u
+*ησ eC;(P;?(FKO(
++τ eW7(>z2/9,1(FK7))O.2(.31
+,ει ;j2(Ql.(?T208V25FG>))O(2(.1.
+-υ ??v(
+*θολι rQ{g
+,νι rRvi
+*λγοθ rBpZ
++ιαθ rCuX
+*μ yGQ_(
++ορ rEmW
+-ρ rFwV
+*ν eW.(/q*;()(A+P2)(5)2YGM;62(/
++αικ y={])nm@(
+,τ mQ.7+I>((=L/
++ε yKG{(
+,υ yKGu,
++ιμ kaL6-F82
+-ο kaf(
++ορρ me>)xzS=((2>q
++υκλ eWJ(3ZU(
+,πε fQy(
+*ρ bsd([A3(gc/(
++γ eWk(
+,ι rK^7
+,ον rKj\
+-τ (=o(
+,ωσ /b\(
++δι rIem
+-α rJ|y
++πια rL`_
++τυν rMwx
+*σ l[r(
+*τθ ]z.(<SWS(-D]
+*υ l[t(
++δαι y.\;(()c(
++μεν eWp(
++ν \z(0/X2+=R9,(O(42m2.,_(,Z_+6
++τ vWx(
+)περ yW4z(
+)ρ eC.(5:3+=\,(S[.(
+*α eWT()YG(
++δηλ r]C(sM@+
++ιδι eWu(
+,κ Pj42IvZ*
++μ cw,+Ns2C(/SQ()(A(*,;(,({\22+40(0
+,μ y3U`>
+-α eW0(569j@6(2DP),?2)_(VT247+>
++οπρ 7tz<
++πτ rj+Z>,,(^=P(
++ρ yh,|(
++τ rnw(
+,ια CS-(WE]r1(.(y(~0(
++φ QB(F()(z-.(2(u(,>o(/;P(/1C,2A`(s+P(0())S(@)J()(_8U(.+*,*+73G(),N(-),()ZH*?(S(*(R1n(2
+,ει /b2(WQ0(x{:7(4eF(
+,ικ ydm1(+>\)6K-)+7,(
+,οι yQ=]+
++ψ /b-(]t,(MC-)\29,(.7/()-(
+*ηγορ s3jI(+){y4~+/()-5
+*υπ 1oOO
+)σραηλ \Ou(
+)υγ sdUf
+*ι y2su(
+*κι sc[Q
+*μν yC>u`
+,αζ eW.(*_F-()>.()0(y(.-(
+-σ /b,(5<*2S@,(()0-()Z,3T2o
+,ητ Kl(.AjI(\fN(Vq2(
+,ικ sfyq
+,οτ 70E(*(1(y2:LA
+-υ yBLm(
+,ω eW9(\jh8
+-θ .C3(_<8(\gJ(;o.(CB3(
+-σ .C/(2l0(E~/(6P.(FA-(>M9((,6/
+*ν y={^9nm<2(1(v
++αι y={R+(*?Snk-(
+-κ NA+2ET,=/z(uI;QV()+g()(@md(4)/CT
+-ξ km-(>0.(;.Z,nm0*
+,τκ y={W(
+*π z-ah[
+*ρ sly8
+)ψιστ 5R}+
+)ωβρυ r=pv
+*γ r@qO
+*μαι ycgz(
+*ν y={U(nm=(
++αικ y={N(nmR(
++ι 7mn`
+*σ y,Ey(
+(δ )E(,+4(F()(V+S(F*P(y*m(62+;*)^(A)J(0)^(9)n(-(Z(2(L(9(F(.(M(-*C(-)X(-+6(-,r(9(D(.*I(-*K(-*X(--G(D.S(-(a(..0(-)k(I+M(8+5(-)D(/+m(44w(/*?(0(G(?.L(1(p(.+[(.(8(y7-(;,a(2(Q(,)4(,*}(/)\(-(O(2*c(00B(-27(./C(4+Y(L*v(2*b8+(8(-.J(7
+)ʹ )E)4):R5y+r56]^(.<y(-
+)α ??D(N@0(y@}1(
+*βειρ S`v(
++ι T;m(
+,δ T;uG()(<
+,τι T<z1
++λδ T;{(
+*γ Shzx
+*δ eWT(
++ιδ T;{+
++ουχ jhL(89@()s2(
+*θ T7||
+*ι eW1([y-(-S.(<h>(Io3(
++δ U7Lj
+,αλ TA?(92>(
++μ Sfr.*p/(
+,ο Sfm.
+-ν Se(i()ac()-j(V({*A-,(<*v/3(x()*j()(t()(|,F(r6c(iqS({
++τ Of`(
+,υμ Ofz+
+*κ Sa\?h]>-
++ι SaZ?()7(
+,νθ eWu(:?(.
++ν \I,(16.(VgH`()2h(5-(
++ρ y0<z(
+,ο y0<t*
+,υ mL(-2r(|6|qi(3({
+-σ eW-(Idp+
+,ω y0<y(
++τολ Yg|,
+,υλ 824TIY1E(,Vg
+*λ eW6(y;eGb
++ασσ Sj9^c*h(
++ιδ Sk\\
++ματ Sltb
+*μ /g:(L.C+m^5(
++αζ eWu(
+,λ Sn*oZh:Mu24_,ST3
+,σ SoVf0_E(
+-κ Spyf
+,τρ Sqvv
++ιαν Srqo
+*ν S~o6(B3(
++α T(UmFa;(
+,τ y=M5(()n(
++δου T+wS
++ει z-*(,
+-ζ kr80Qe3)(35(E{2(8<+X?6(-
+-σ Q13,<N-(.C2-().^Qo5*PZ+,(*+h
++ιη T,{)
+-λ T,wg
++ουβ T/oI
+*ξ qx{(
+*παν .5(2FC+-*f3*>H-(+V,::z/+(*05Lt)-PD?2
+-η O7W*>H6(;U3(xx8+,
+-ω O7M*>HD(?>-(
++εδ yLX?+HDR(
+*ρ T3M)rw2(0<:-
++α yP@v6
++δαν T4z_
++ει T3j0K{(@
++ησ k]B(y9MTC
++ισα yPDw1()(z
++μ y~Zy(
+*σ /b-(,M?*AP/-1Q(06U6(?>,(6L.(32.(
++ιδ T;}+
++κυλ ()n(
++μ yzAY,+V7+*\>(
+,ωτ EOx(
++ποτ \Ou(
+*τιαν T8RINHP(
+*υι T;j(
+,δ T;v9()).
+-ι T<h2
+,τι T<i7
++λδ T;y(
++στ kV`+
++τ T;t)yR7.)
+,δ T;{+
+,ερ 5EB(y[8`(
+*φν T1O`()2^\G62[+/(
+,ου ()[(
+*ψιλ .C/(IY<-=bI(JN;+
+-ε .<1(I`1+=b2(JR6*)|3)rN+D
+-ω eWt(
+)ε (T(O(V(F(6(A(9(:()(t(B(L(A(a(=(s(E([(:(n(W(/(9(Z()(-(/(/(1(I(8(.(-(s(7(/(=(/(M(1(5(;(V(-(H(/(1(.(?(:(M(3(+(0)0(L(\(.(t(?(9(2)J(D(4(t(>(0(x(m()(5(M)-(6(-(4(2(.(8(L(.(t(N(X(2(<(T)I(7(7(0(e(Q(Q(.(5(.)k(.(*(2(B(,(;(-(Y(G(@(0(-(5(4+E(=(v(K(6(0(4(N(:(1(9(0(8(5(C(,(.(-(C(-(](ISg()(o()(g()({(+(Z(2(m(B(-(U(.(S(-(@(3(I(F(C(.(/(-(J(w(l(3(0(/(j(2(`(=(](-(*(/)@(w)=(/(\(0)+(o(;(?()(V(6(-(4(-(5(1)g(9(?(0(G(9(`(.(p(,(s(b(C(.(F(9(1(F(2(C(f(9(R(0(-(2(Y(-(E(.(+(0(_(6)=(C(g(K(j(K(;(1(P(.(V(1(a(:(/(.(+(B(L(.()(7(.(1()(2(1(-(A(-(B(,(=(/(.(-(9(?(o(-(_(5(Q(3(X(2(P(.)g(-(M(-)1(.(4(7)5(1(f(5(w(-(6(0(1(S)7(-);(-)9),(+(/(s(5(/(G)=(H(0(V(7(,(c(I(4(,(T(.(F(4(4(R(R(:(1(-(=(t(<(A(Y(6)m(.(F(V)a(2(L(2(*(-(2(2(a(J(O(-(Q(2(g(<()(/(>(t(^(/(1(?(+(K(4(/(-(/(1(v(2(J(z(2(0(G(=(w(c(1(<(<(d(t({(2)Z(.(m(.(a(.(J(4(d(-(=(?+X(/(5(-(|(-(5(7(S(0(6(/(A(-(9(4(-(4(<(/()(3(*(-(4(:(l(3(6(s(:(;(X(<(D(>()(,(](-(I(7(.(4(e(0(d(,(-(7([(;(3(2(/(,(8(0(.(8(5(/(8(;(q(:(@(,(s(,(2(-(:(,(_(B(+(9(w(D(8(B(+(@(O(:(?(.(9(4(9(j(g(7(@(5)=(.(7(@(C(-(y(4(N(?(-(L(`(4(=(V(:(5(;(q(V(-)J(5(3(8(l(5)[(1(6(-(J(L)E(](K(/()(,(*(-(G(r(d(,(j(v()(0(S(7(O(2(:(-(4(/(E(t(3(.(0(-(C(.(3(3(G(/(u(2).(/(l(r(q(<(R(5(L(2(;(9*9(/(-(0(<(<(j(1(`(=(,(4)5(z(6(O(|(/(M(2(9(7(/(.(B(=()(3(X(8(-+\(*(a(I(/(-(/(6(.(*(/(5(.(c(1(*(,(2(r(/(?(Y(>(/(;(>(H(-(0(J(,(,(G)+(-(<(.(+(3(,(p(<(0)P(-(L(2(A(8(:(1(G(-(G(-(1(C)H),(*(8(:(1(*(.(,(3(2(U(A(@(6).(`(j()(2(Q(8(=(,(6(/(A(,(7(,(1(3(>(4(:(-(O(-()(-(6(0(4(q(9(2(8(,)<(,)4(?()(F(=(5(,(3*D(K(E(.(J(7)^(9(p(-(R(-)y(/)N(9(S(0(5(0(1(2(t(s(:(_(M(9(2(2(y(2(R(/(4(@(L(/(G(w):(.)-(B(?)0(B(?)d(8(-(8)F(-(L(1(@(5(A(w({(0(B(2(y(2(-(6()(-()(t(M(=(8(b)+(N(0(@)*(/(1(F(4(,(KD\(N(,(I(9(I(-(-(?(6(0(,(r(;(?)3(,)A(1(1(?(*(/(-(:)7(v(:(.(A(7(0(2(1(1(,(6(>(S(4(5(A(3(:(t(D(2(;(t(,(3(-(](*(s(w(j(/(N
+*α eWy(
++βολ TCtv
+*ββωρ TNu_
++ορρ TLZ(
++ωρ TLr(
+*δ 5/+-@6/(.xG+9=2(y<;-)
++αηκ yBxn(
+,πα O7[)yK:B(
++ειγ eKQ((4E(
+-κ Vl9(6^J(c+7,5k,)
+-χ yILn(
+,κα Tt\@
+,μ yr0J(6CM*
+-ε 5/02x}?6Lu-L9
+,σ e5{(
++ηλω Ty3*y>X0(
+,μι vfk(
++ι eW0(TC8+-23(P].(7Z9((*0*
+,δα YG<(*w/(*zM-
+,θ y?|v(
+,κα y/K\0jd6((A,(
+,οτ eCE((<Z(
+,ττ eW7(=)5(T+4*NV?(
+,ωγ yKs0((3>(+DI*5D0(
+-σ R<1(lhE(Db3(J3@(
++ογμ U+<*0|0(/C0((<5(tn9(MY/(
+,ικ n-+-Km28()-2-14(7_*9PX7,(*-/(**2()-0.O,@
+,κι yW:`(C7@(
+-τ eKc(
+,ξ J:M*OkT(
+-α eK5(4U.((-K-(*8/
+,σθ T6T*95F(
+,τ T6T+9=J(
+,υλ /d(0]f-((4-(v00(5s1((22+(,?(()03
++ρακ eW6(..\(2y-(
++υν yT5}(
+-η eWD(m]^(
+,σσ x{p8((HG)():(
++ωκ U6b5(108yLF,+
+-α U6{(
+-ο U6G+Zs-*S]N(
+-ω U6c(8I:(
+,ρ eKF((4L(g=0(
+*ε eW.(T.P+-G0(PB-(7u4(
++τ Xdw(
+*η WN/+oW/+(K.((5/(4q6*=b,(/d-(
++θ eW.(aq8(4~1((--(VaE(
+,ησ eWa(
+-τ eWr(
+,ωμ WN4)pAE24h=9
++σ WN21612(^G-,+R/((54*4q6+EG-)
+*θ O/2)>P0(?>.(y+]E+()2(
+*ι -,(.OH,.(+*28{2(aYIG()-G(K/0(0(.@s(FJs(1
++γ ;(9*RK2(@dA*^;0(621(
++ε yIL|(
++κν Vl,*6V1(CF(0GjY0Fr.(
+-ο eW/(=)-(Msi(
+-υ L])/270/6V.(Vn+44BS9
+-ω yIL|(
+,τε Vlv(
+-ι Vl\(6^F(
++λ eW?(y:dS^
+,αι y(48-;dc*
+,ι 7u,(^762KX6+eW;+(07c
+-α ??H(N@Q(
+-ν yuSX(
+-ω y`*v(
++μαι eWI(y:]B(
++ν =b(?.C*,)l(2)s(2:v*32m.)5]29,<(4+K.(-P(-5u5,9.-,
+,οτ Y<-(47.((4:(5Q/+
+,ωσ eW1(5U=.1h.(
++ξ Vl1-6V.(Vn+14BY4()(6ba-(
+,ατ yILg(ah4(
+,ει yIL`(
+,ω z-/q(
+-μ eW?(btb(
++πν /b.(?s::+g?L,P0+y-H(1
++ρ eW_(
++σ y:s2/-1@(^>+-)y-((-0,.X9(
+,θ `)(1-B/(6T1(2G7+I:?*ce5(
+,ιδ yr]g3
++τ `2/:;e9(2G<2I:@+
++χθ Vl6(6V0(Vn-*4B?(bbA(
+-η .C{(
+*κ TYi9(5):(3(0*-*>y-E(5(g(1E/(>
++αδ T[Pi*C87kT,(
+-υ ][`(
+,ετ 7~E(Dg[E
+,λο T\{t
+,ν T]yC
+,οκ eWx(
+,πε 7~x(
+-λ Tq?0(?Xq
+-ο T_xy
+,ρχ T]JF
+,τ TY0((Bg?
+-ε y\<[L80.(
+,χο Hx(13`K(()I{
++εβα Tavu
+,μβ GC/(5IdSdJ0(
++ι TYq)
++λ yw*q-
++τ .T+3()g,*S,)
+,ικ E(:J(*AO
+*λ yB;1(C02(MO5()uG(
++εαζ eW5(AAD{
+-ν V8vg
+-ρ e:z-
+-σ e:>*(E@(=);((1(0,8(\
++η z+}{(
++ματ Slu-
++τ x|mV(
++φ VReY()9H
+,ιν VRuG
+*μ P7H(=J/(.D-(y:z/(
+*ν eW=([t8(B;K(
++δρ :IvX
+*ξ .\2+(),*^y2(xxT,,;}3.9-.(
++αμε .Q5+(,1,Kf/(;C,(*.+.t*4(>I2-
+,σθ .]`(
++ι ,S2(TC({()(x(*)Y()He(*D](*(Sy;,*.
+,μ XpC\
+,οτ eWo(
+,τε Xrc)
+,ωσ .C3(_<c(y/N.)
++ωμε yB]p(
+,ντ x|m`(
+*ο eC.((<6(?>-(<o5*5k1(Wk1(
++ιτ yh?F(
++μ `)*-cu3+,5154D-(6;8+9\1(6v.(
+,εθ `+4]-T,(6@3(2G1)CN,(-k:(C:2(
+-ν `)*:(+-8()0D(-).-M,(6@,(2G23()29I91+(1(,C3+7HQ,(
++ν .?(-K|<(th8+(*+0d2(1
+,τ eW/(YZ-(.=,+**0):|0(
+-ω .C8(vR9(y/AS(
++σ Xk/(4k0(T.I+-G/(`8;*(,-5
++υσ eWE(tnS(
+*ρ 382,Gh2>:^2(fhK?
++β W[ZS
++κε x|mv(
++ματ yMAiIVG-)
++ρ yM@c,X_7(
+*σ B63+yf>Z5
++μ Zf(uWZ+2(*(Su1hR
+,ευ y3D([
+,ι z)K\8()2*
+,ου y\_^(
+-φ /Q.(=}S+5O81()=(
+,ωτ EOZC_F.(y+]20()/+
++ποζ \OS((-9(1+.(>A/(
+-ι >f.*EhU)
+-τ T=(3+q([(**h,Fl1(-*/(+-?@j+8(3(v
++ωκ U6z(
+*τ ??3(N@3(aM@(
++ξ yILw(
+*υκαλ XY{i
++ρ 0<*:())d*z,+N?.)40-(9w.,y.a9)-m/)
++τ y~Jh`
+,ερ 5E4,KO(-()*m-}(2t,+9<eZ75i)-
+*χ .\51(),+*K-0\V.(*9-9()+1su0(*L2:()+1*[(-9I428j(;()(1
++εσθ x|mO(
++θ ,S3(,U8(sl.(u;9(
++ομε eWc(xxT?(
+*ω W1J(y-p4(O5H(
+)η 38)9(*(F,M(25B(,><(?/V(U*{,*:y(.>K(/1`+-0U(39_(-)W-*(.(,0O,11~(/-b(3.\(-,Y(0+c*0(+(-
+*γ y=Ms+
+*θ eW,(uW-(3W2*(`-(?\.*
+*ι wBU(0qG(
++ανε Utsp
++φοβ V-ye
+*λ O++1-v.4*,)8(x),5T,((z(-?i+0*X).2,+K+o(v()18:`+0*A(7+*,55q.)6735
++αδ y@S0*)32+N(=-@=;1
++ητη y2Q/13)2(hig3
++ι V2g(
++ο Ty-(y>4.((LL*
+,νο eK.(Z0.+)33.N(8/@=96
+,πο y]Cs(
+,υμ TA.((`2(1.-(x|F;()w,(6<5(
+-ν Ty2(I]/(Qt.(;<-(6qG)
++ω /b6(M?9(<F2(Y3-(P/B(
+,θ TA0(,~-(E.-(.O-(<-1*B\2(?+0(;F-(
+-ε Y@<(4?D(?>A(
+,σ Ty5*8]-(@X,(JD2(J.2(@\.(
+,τι Ty7(Q62(lJA)
+*μ yR--2(+*8)D\/
++αγω yHV8(2ui(
+,ρχ VY/U<D.(f72(P;F+
+,τ y~Z|(
++ευ CS:(aBG(
+-σ BXL(y?TO(
++ηγο M4S4(79Cxz;7(
+,τη Goy*
+-ρ Go/.6nin
++ι EbUalVFZn.,(
+,ου :^)5)?(29j24+>+1(**N()(9(,<:())g-h(X;{*2+C(EMh)/3,/U()4T()(S(2(g7Y*-
++οκρ Vhidy@R0(
+,σθ Vqtg
+-ι 2>)4Qd(290+H()([l)cD.I*-
+,τ eWA(?>8(U_;*<q6(
+-ε yZ-t(
+-ι eWG(?>R(
+,υρ yGlq(
+,φι Vnut
++ωδ eWp(
+*ναρι VvFK()Tx
+*ξ y\_t(
+*π eK/((4/(FA.(=[-(iw2*
++οτ FX-(3}D*W^.)+*,(Uq0)@W/)
+,υθ eK8((40(FA.(y(SA)
+*ρ .C9(U?7(
++ι AcY*
+,γε Gx0(,T+,x|K,(Mp22
+*σ 4-4(M1.(4I<(Li07(-+0(),6u,,((3)<
++ητ e0e(M>9+()(-
++τ l9z(
+*τ =]-(<^-(;C.(<N.(`H-(2R-(
+)θ TAw(
+*εν z*xy(
+)ι 21(,<O+.3,(3J[(5Ej(:13+.1fS<2M(N(I(9(.48+~),PU(S
+*α +x(01[(t(k(540(B,5(2(++.+1(M)L(0,+(-+M)1+r(2(](W()(D/3(J(F(:-~(9/L(-*V(.(|(01g*G(),D()(H(O(0/)(/+0(0(|(-+T(0.i(J)D(7,F(5(g(-({(E,q1M*K(2).(/(D(-,9(/)gNT)0(9(C(2(R(7*9(0,B(,)t(.(3(.()(.(L(l(.9[()-P+2(1(9(4(+)2)@(0)l(7.v(-2d(:-6(2(*(/)g(K3_(9)u(4(-(.(u(a
++β /b0(u3-(0E(-s^00()(-(24+(*-((-1+
+,αι /b@(]t2(?>3(x|6?-
+-λ .m.,=gD44o0+<:-(v0.(
+-σ /b6(JY3(;CB(m(6(
+-τ yMl@(-oS+
+,εβ 2d=,1w.)Pf-((<,(v0.(
+,η s7gEF09(
+-σ yyt^(
+,ιβ /bL(u3P(
+-ο z*)h(
+,λε /bT(
+-η :)R(D5Q+
+,οη GCR(F<7(=)<(
+-λ DU.84q(-/[(x()uayUD(0
+-υ KP8(+H[)
++γ Uj94(+047i-(?>>(y*+.(*I-(
+,αγ x|mw(
+,γε =]6(K36(,nS(
+,εγ eWc(
+-λ eWw(
+-ν 7~6(PvC(y<]L(
+,ιν KWH(6@D0o)3(:n0(
+,λυ eWr(
+,ν R<L(*-6(9>B(
+-ω KT=*6C013g3(H6,(
+,ορ TA,(,i-v+L0(109(mp2(
+,ρα Wic.)B*m
+,ωγ Oa0(U4.(,s-([v2(JPC)(;.,
+-μ 2~M+
+-ν R<L(*[?+8g9(
++δει Ty2()r?)q_D(
+-ξ gi7,su;(<yG,)O/(
+-χ x|m1(si95(*2+
+,η X~may.`-(
+-κ yvKz(
+,ιδ 4X7(NxG*2.<(
+,ολ X{{+
+-ν x|ml(
+-σ [Qf)
+-χ Y()uy@W+.(*XF41+N
+,ρα R<>(5\9+-f?(?>/(
++ζ z*)w(
+,ευ ,SA(V[H2y6b6(
+,υγ [tz:
++θ 2[K+-B4(KC/,1B.(
+,ε eWe(
+-μ eW?(y8s7(
+-ρ 7u9(UaL(
+-σ 2[P/-B6(KC01
+,ηκ mj-5Cb(xCD(<AO)47:gY
+-σ [1D/0:A(*<0(
+,ρε c<(0*Cu(
++ιρ [N0+(=E9(4>11g/(?>.(
+-ε [c.+()+.(*)8(1Q5()(4EB-(xx>-(
+-ο [N/((=?-()59(31(1g-(?>/([d,(
+,τ Y**Z4U6(xx)3(I7>+)A2((;/(
+-α \,(j
+-ω eWx(
+,ων 2L?(Z~2((45(h]J(
++κ 2[?)Yw7((o8(?R,(
+,αθ eWg(
+-ι .C:(yZi=)
+,ει 2[?,-B-(T].(w40(=i.(
+-κ .C.(Ck,)8r2+(T?+PJ-(
+-λ x|m.(0aO*Tv,(Ph4(
+-ν nw3(5u5((0F+th.)
+-χ eWt(
+-ω 2[T(
+,ηρ yTOs(
+,ιν yNZK(AdN(
+,ομ /bQ(JY9(y2K2(
+-ν X|Fm()+tP>(-9CQF]P(.
+-π ]z-(/\;(DS5*(2<)
+-σ [9.+*6?9080(b3.)(F0+
+,ρα Ni;((R8(>C=(xyR3(
+-ι Yu0B(y).();L(13<(T4221.(6c)>9R,)ad*9
+-ο eW@([t5(>@3+0RA+
+,υβ .C_(_<9(
+,ωλ yX(a)-Q@(
++λαβ TAF(9>=(?>4(/+/(
+-λ =]4(lR7G+]4(x}IA(
+-μ TA/(9>7(?>-(d?+2
+,εγ 5:28>s,/.63(*-0(.x,0(,0>(,-4+o(2TR7,(.-,
+-ι eW2(D``+
+-κ Y-IqYSD+^m-(
+-λ .C;(O3/)*g1)5=4(\)0(Bv4(
+-ξ L.4-.61(0}?12E-(?>,(lX1(
+-υ eWM(y3+=D
+-χ 5:,*E*:(*-<(.x.+(02-2=0(
+,ηφ Y@4(W75)
+-ψ TAV(rV9(
+,ιθ eWF(3B(,
+-π y+1P*<s?(
+,λ yytN(
+-α eW7(v00(*XO2
+,ογ KO/(()N+5]4T)i.2
+-ι eWu(
+,υ [HZ2274(
+-θ [Hf+272(
+-σ [HT-278(1P.(y=/-(
++μαρ ,S-((S.3JG0H>9@(^d+6;{+hE8/((.02
+-χ 1e8(E^4(>;3(Z6-(A[D(
+,ει .C1(_<2(?>1(Q.D+];3(
+-μ LR4)F>-(N*S)(D2(lS-(
+-ν eW1(?>-(9M1(?`N5(S/+
+-ρ 1e,(Q}L+(49)1g1(?>.(mK(A
+-τ Y0`gn,0(
+,ην y2sw(
+,ιλ R<y(
+,νη LR7(l@A((D?(
+,ον Ni5(>m1(?>2(PO-((^9*(A2(H..(
+-ρ /b>(]tU(
+,πε yiHU(
++ναπ eWz(
+-σ /b5(]tD(*<9(y35/+(,0*
+,ει [QR(2.B(?>0(
+-μ [QZ22.,(
+-ν /b9(]tO(
+,ισ /b0(]t=(*<G+*<0(
+,ο .C0(E4H*WL.()y1(
+-η KO/(()E*B/,(-L-(?)6(
+-ι /l(N015*)7(,()(-:J..\7(-*E.*72O4WW/,(*.-C*(/
+-μ TA.(/8]/2.3(JR.(
+-ο TA=(9>S(
+,υκ yO+{D
+-σ 7~9(UX@(?>E(
++ξ eWv(
+,αι YMH(
++π y.r*,HB=+B;Z,
+,ει ??q(
+-μ /bu(
+-π ,a2(+).(7\2(=*.(9>;(
+-ρ /b-(]t2(?>1(Nc(,U@6/();7
+-σ gd`(Yg7(
+-τ eWs(
+-φ eWr(
+,ιπ gdx(
+-σ Q-G(pGM(B;-(
+,λ n*|+
+-α _k,/-k9(0M2((*+E(*)4();/m]-(
+-ε eWv(
+,νε <K7)Q4:(hy9(
+,ον eWG(FAN(
+-ρ 0-*:U:1+()1+0?:(6c)00Z8(P,-J
+,ρα eW9(-94([p,(;l/(
+-ε N~.)>X9(*+1*=;.(,T0*/V1+
+-υ J7E(CHA(yD}C(
+,τυ X.9(3@5(*9Z(
+,υν x|mp(
+-ρ .P5+0?.(Vo>(.]3+5q2(*n1(
++ρ x|mv(
+,θρ TI=O
+,κ .C,(Hh/(>S9(ge0+(^1((AB)
+-ε /bF(0D9(yP93(
+-ω eWq(
+,ορ YYW(
+,πα ZX78(/7A()9C.01(,n2(?>,(`X.*
+,ρ eWv(
+-ε eW_(
+-η 907+I\-W(F37(9/H2C;(c^1*
+-ι eWt(
++σαφ Ty=)8].(+c2-(-;*
+,ει eWX(
+-σ yrI7(4Od(
+,ημ yBC3(Q7d)
+,κε Nn2(/T,,,p/((9@42::(
+-ο [4Q-(9=-0)0(yA;,(
+,μη .0x+
+,ολ X{{(
+,π (=;(eB[(
+-α Zp9+(CF+2K9(
+-ε [4Q+(49(0.=(
+-ο [4l,2K/(
+-ω yBLi(
+,τ [C9+(0:/24?(?>3(
+-α Z4.E)5.+(*:/(011248(
+-ε ,S-(VzI+214(
+-η Z4)/):*-(-,0*C)3LQH>j`;7
+-ο [Nf+
+-ρ [O(A202(i7_4
+,υρ TA/(9>:(=)5(*=8(vr.(1t2(
+,χι eW>(?>X(
+,ωζ Ni;+>m2(y,{?)
+-θ eW9((O8*>n1(lk?(
+-σ .C,(HN5(>m3(\.-(Jw.(,}?(
++τ RVE*y1RB+
+,α O.x(
+-γ O.:(-;/(2i9/.T.()Y-(Ie,(>t3(
+-ξ O.?+>Q,(b4.(
+-ρ OZP+y(.T(
+-σ O.y(
+-τ TA6((T1*Ii-(6w0(Mx9(192(
+-χ O.F(-;:(
+,εθ .C/(,@?(3*4(Oy8((y,(
+-ι 2d2(D_H*=~2((<0(
+-λ eW<(?>=(D^-(4z5*
+-μ [c@*1s9(YT2(D[9(
+-τ O.9(>E/((42(?>5(1Z-(S}.(?+.(
+,ηρ NiA,>m9(?>.(le9)
+,ιθ 2_/(Ia-(9>7(?>.(a),(?Y.((,+9
+,ου FX6(x|U>(
+,ρα Ty@(<)0((@4+(-9(s+/(
+-ε 7u-(Ua;(YT0(*H-()M.++:-(=[2(
+-ι L^-714,-(++2O(:(?M-(R?*-?F1*(-+-
+-ο 4dN(XrL(
+,τ /b>(]t=(rJ2->L1(
+,υπ ,S2(Mh3(;75((4E(
++υγ eWN(yFWF(
+-α y50t+
+-ε .CL(_<:([t9(
+,λ eWe(
++φαι ad5/-L4(=dD(5G3(
+-ν eWH(fj6M*75(56,(9q-(
+,ερ ,S0((6.(Tv0@()64)H+-2]-(
+-υ _p9+()B8-e2([t/(
+,θα PF3+()9()t.(;C:(
+-ε PFB9()/(=86(gR.+
+-ο PGV-=8-(DW3)
+,ορ YW(g()*/()<T)F(0(*),()0G(7(5(D+0(8?KN?.)xz7+2(*1:(,)1+j(<
+,ρα yitY(8.?+
+,υγ _pP5()22-e,(v0-(
+-λ Ni<+,6?*:_/(y,{6(
+,ων ,S,(Om.(/(E3(03hNT0(
+-τ =A^(
++χ eWL(?>J(
+,ει y+.O(h(F(
+,ρυ ?+2(=HJdyRr7(
+,ωρ ,S/(VE1)2f>(DF/()z-(XR3(
++ψαλ Y2tb
+,ευ eW?(S[=.0A8(
+*βητη Y5TE
+*γ Yf(.
++αμ B+2Z5K.(2=.+();Ui*7(Ln.(
+-η yhUL(
+-ι YdZ2
++εστ Yfz8
++λωσ B.vT
++υπτ eWw(
+*δ S_*-(M1>()*O(04-(,+--4(0491(v06(
++αγ \<L*(->8(/.(17-(
+,κτ ,S.(W]-((,2.(-3*(*2(
+,ξ \1H0()/3(),`(492*w(,.H-(
+,σκ \19U()+L(*)`()*b().e(,3^(*<M()(Y()(p()(,(*(2*u)C(*(iS](I*l7SEk+,)2)7,4(-5t(,
+,χ \<t+
+-θ YG0()L1()N.(*y.((+,,(+;/.E-(
++ο T-]+9R4(
+,ν T*.1(1P1mA,(ib-(
+,σθ T3I*9L2(?>2(]X/(
+,τ T62((,M4P[-(
++ραχ YIagy9s99
++υμ YKNI?J91
+-ε pnY?
+-ο YLtTyR+-(
++ω T6H19I/(y<c.+
+,μ \/lDyES-(
+,σ T5[TyI+.(
+*ε /bb(
++β x|mA(tc.(/KS*
+,αι x|mx(
+-λ :)2(2TH+Hu-(vw0(2{-(
+,εβ 2dH*C58(yBMC(
+,ιβ yyty(
++γει /b5(`1P2()8.yDB,(
+,ηγ eK8((42(*<B(QC1(n.8*
+,νω eWn(
++δει yILz(
+-ξ Qv1(+p0)9u7+k6,(EmH+)O3(
+-χ eK@((4?(y4*F)
+,ιδ Q}=(y/TC(
+,ρα yHZ`(
++ζευ [/t+
+,ωσ y3\7+Iwd4
++θ R<w(
+,εμ y]Cm(
+,ρε eWp(
++ιλ [or+()/-
+-ε R<?(*-3(Oj/(k;9(
+-η TA0(.x.)(0/*212((43(?>,(]X-(
+,π eWx(
+,ργ ,SN(V2(.OZ9(+46(
++κδι z)Pa)
+,ει 2[D(Yc=((,.()(.((<2(=).(
+-λ y/H{(
+,ηρ R<R(yYrL(
+,λη ym]Q(,kP(
+,ρι Zo4*I}8(D^2(
+,υψ TAG(y,eZ,
+,ωλ yX(}*
++λ [c5((4<+1g8(?>/(Ml/(`T/(
+,αβ 8><(KfZ(
+-μ eWz(
+-σ z-/o(
+,εγ :|,(8*,1,e+.*W0(1*,-2A1(=).(9,/)Rp//(I*.
+-υ eW2(i/E+R>E*
+-χ TAF(/)?,XK4,
+,ηλ R<q(
+,θ /](2]y2(g=2((,+/)m-(R>2+(/0+
+,ιπ yBLz(
+,ογ KPJ(W02(lf6(
+,υ eWw(
+-θ eWS(y4qL(
++μαρ eKO(y8|B((.:+
+,ει eW9(?>2(9r6+?;J(
+-μ y9jv(
+-ρ 5R/(NEg*
+-τ y;JL+
+,ην /bv(
++ναν 1e{(
+,εγ ,S=()o:(_<I(
+-ι [QZ+(F@(
+-ρ eWD(a*:(
+-χ 1e9(Q]E*
+,ην ,S;(U-:,()?(f|3(
+,θυ .CY(E5I(
+,οε KOL(YF=(^w:(
+-η eWs(
++ξαγ eW[(xyRF(
+,ει TA2(.|/+2A1(?>,(5A,(4=.)8).(W=,(
+-λ R<2(*-,(9>9(=),(RN0+)F1(4)-()A-(
+-ρ bT/)++2(?>;(QW4(5B/(
+,η eWT(`TF(
+-λ TA2(9>2(=)0(*=C(y/A3(
+,ι TA-(/)/+2=0(?>-(^q-(
+,οδ eW9(+0I*/1.(5-.(x|/1(
++π 0xC+\^9(>A.((|,(^q/(
+,εμ /b>(]t@(UAC(
+-ρ x|mt(
+-τ eWt(
+,λα eWE(0SX,
+,ρα eW6(..7(2y.(I6-(B`:()|3(
+-ε /b.([>1?*^8(?>2(4+9(Sh2(
++ρεθ /bz(
+-υ y)y0)MGC25F7(OO/(
+,μη y+3j*hG-(
+,π /bt(
+,ρα [=I226T(
+-η eWp(yA`,(
+,χ Yp):3f-(=**<R;1(T-/+(22+
+,ωτ y+5f(
++σαφ Tyv(
+,κε .C2(Tp2((9D-2:3(?>1(
+-ο [4T,(9=+y?,6(
+,πα [4W.(D,*2/.(y4q9(
+-ε q.m(
+,τε [NL(21<(=)2(Xn2(
+-η ,S;(Vo/*(/7.()-.24/(DF,(eI-(
+-ρ [O0:s?i2
+-ω [/5+(D=(IJ8(6L0(O48(
+,ωθ e~:*>n=(lk>(/o4(
+-σ NiI(>mX(
++τ y]Ce(
+,αξ TA4(J>2(.>;(Ju8(cK:(
+,ει Mq5(?Q`(
+-λ eW;(?>.(QG0((:4+(6*/Ar,(
+-μ [oo(
+,ι B({5
+,ρε eWm(
+-ι eK3((4/(;C-(+zB(Y~,(Ma/()J2(
+,υπ x|mu(
++υθυ /bt(
+,λα x|mn(
++φερ [C?(IR9(vd;(7\3(
+,θα PGU//-+,63.(g}.+Ks.(
+-ε PG=(:~,(*95(DV-)K(/+
+-ο vft(
+,υγ _pd/x{n-(Iu0(
++χει x|m@(m@F(
+,ωρ eWv(
++ψευ eKA(\)X(
+*ζαβο ZjmK
+*ηγ bT.2()-0+*2(?>.(AV41(*-=()33
+,αγ eWP(y<1I,
+,ει eWS(=)>(Co3(
+,η TA-(j+,((+^<
+-σ bT.6(),0+*-(Xl-,()+`(*24()2M
+,ορ ??9(yD/K(
+-υ ).-((B/(a4G0++I(
++κ /b:(bK,(bL0+(B/()u39\<,(
+,ον `G4(Z8f*
++λεγ eW\(xxuE*
+,θ eW5(g=/()q9,R>?+
+,λα y_8z)
++μαρ ,SV((S1+()?-
+,ερ yyC{(
++νεκ <l25:]5+^P(5HBS:B;/*
+,οι 90C)(*A+R90(y7.3(
+,υσ .C{(
++πορ ]?{)
++ρ B5?cAbR(
+,εθ eKz(
+,ημ [N5*(IH,1g1(?>,(
+-ν x|mO(
+,θρ eWu(
+,κε eWa(
+,μη Ty4(U9;(x{eR(
+,πα ZX9.(080()?B./1(,n-(
+*θυρα [Xv\
+*ι 4X0(Ec2(RY/(.tZ-
++θυν 0xy(
++κν .C>(_<T(
++ππε x|mh(
++στ [N>((=5(1s3(?>2(
+-α eWX(tn?(
+-ω yB]s(
+,χυ 2d;+1w2*(3.2923)?Q4(y*{7(
+*κ ih(,?s4=17*,)Y({<h)h*_*D(L(S-Y>?(b([6*(.G0+-),+-
++αζ y.eP+()0+(Z-*,V+M
+,ι 22*L(1)9w=(6,b+1(6+4(,(3(-im()*2(,+-VF(07S(4
+-ο 2;)2]S(@Eg(|(o(Q(0(|()*h(+-+()*/(+(W()mme*(O
+-σ y/Ju(
+-ω eW,(H[41(:(G(-<.()@P3,20
+,νι ?zP/Hm2(y.[/)
+,σ y.et(
+-τ y.c39(*X0(+.;sW67
++ελλ eWq(
++ορ Y6z(
++τατ YAgs
+,υ Dg+.yEYr7
+-ω ybHq4
+*λ 6J{(
++ημ yPXi1
+-ο yPX{3
++ιππ yPZz2
++ων yPTb+
+*μοιρ yzL<2
+*ν ZB@,3=Q(
++ε yPc(8
+*ο e`-(;O,0():6()(1ab0:(9/>(+01)@+9
++γεν ZH}`
++δ yyth*
+,ευ eWc(
+,ωρ ZFvb
++ικ 0xD1\^-(5p5-ka.(
+-η 0xL-PB/A)4(@387(5p.)
+-ο [33(2Lm(
+,σ ,aF(TvR+3j2(
++κλη ZEhd
++λ y<M-(2^B(9g1(8\0(7z4(
+,λυ eWr(
+,ωλ yNUs+
++μηδ ZI{b
++ν yG|f(
+,οσ ZK{*
+,υσ ?t3QBV``
++περ xy11)ac5+(9:-(+1))@-+
+,τρ ZMvv
++ρατ yE},(1Sf+
+,θ P>c59a3/
+-ο P>W.9a7-
+-ω /b-(HX;L(+;:9a.7():Ax~=).
+,ιζ Tm82(^2.*u+.5)0(y1y6*<q-(
+-σ TA1()@9**h1/+47(1|-(tz.(?+-(
+,υγ x|ms(
+-σ o\s(
+-τ eW\([t9(
++σ y,bjE
+,κο ZN\k()+v()+{
+,πο ZQty
++τ c=/)tM.*+|F)(c9((:1*
++φαν ZLvb
+*πηχ A{vX
++λ ]`,5()<?()RA
+,ασ ]`NQ(*;+
+,ο ]`-/()C3()I//t-(
+-ι Hs<.9^`v
+-τ ]be(
+,ωσ ]bz)
++ροσ ]bS)52P(
++τυχ ZT[cyAe9)
+*σ B6a3k01(b{,+
++εξα ]A3(y7G^2
++κ Zk]*ln?(
++μυρ y;I{(
++ποτ \On(y(84(
++σ ]a?(()J*
++ταζ eW5(?>c(
+-κ ]@S)
+,ομ 7JXHV5=(4@.)
+,ρα XuQ=
++χιλ B6=(CK9(\oT+
+*ττ 5E9(PD?5()E1
+*υπνι eWK(*<T(
+*φενσ UQ[)
++ρ RgB)y>MQ9
++υ ]bY(`wJ(
+*χ ..<1;z+N/y.-yIuD+
++ηλ [cL(yNLE0
+-ο z+0y/
++ονο TA.(.^>2(IM-(*6*
+,στ [A`,0-:(
+,το [?;1(L3((45(1g2(
++ωσ y]Ch(
+*ψ eW.(mQ(9@;Q)()/R(+2d
++υχ 7uU(MlL(
+-ι 7uJ(MI5(()<(
++ω yl?{-
+,μ eWF(y.dX(
+,ντ eW1(v0.(7\9((+PE
+,σ eW0(y.g_<
+*ω yIps(
++γμ yOC`B(*2+
++κ y*1(/(/,<M352(*MF5B,(3o(:
+,ισ ,Si(
+,τ yOC^.(*8*
+,ω o2`2
++λ yNUx)
++μολ eWD(FAY(
++ν ZD3-(.R9>P/(
+,υμ B2(z
++ξ eW2(CZ+2(.-,M39+(*L.
+,ω z,5b(
++ρθω P=WG,,1(m32(
+,ισ UY9+-H2+2]1(tn.(;v.(
+,υγ eWn(
+)λη yyCT(
+*οκαυ vcx(
+)μω yjSw(
+)ν ??1(N@>(uk0()(-(5g.(
+*αρ ym9f(
+*ο dC-(](J((*T)
+*τ eWt(
+)ο ??1(:|-(;CE(?>2(
+*β yx5{(
+*γ U(*C(+,2/93.(27m()(L()Re*b(-
++ματ Tm--/C1)(=,,())T()B/yE:-(
+*θ T33+(+F-9=-(1\-(
++ει yk+T(
+-σ M=0+.xN+y/82(7g2(6X-(
++ησ S`V.(I--(4.(9I1(Ff-*
+*ι M85((-2(=^,(*O0((<:(v60(
++νικ yPh{(
+*κ yQ_+/NM(_)P)B.?T2()23(*(7
++ε )H=(
+,ιτ yZr`)PB2(
++ησι yfB{(
++ιμ i02+m.3*(,Z9
+-α eW0()j+-(*+-)u,.l{>/(*+9(*32()(2
+-ι iB4(cR2(1MX(
+-ω yW:o--M3(
++ο :K,*fa-(9))2Fc+.3Y7(JQ6(+9-)
+,ι y?|4(Bu0(Ly@(()@(
+,υν y[F:()A2(K5J*
++ω z(m|(
+*λ \Ig3(,+.:-1-
++ερ \M_5
++ι \MgM
+,οτ \I{(
++οφο yMlS(
+*μ 1z2+RT<((:2(H4-(
++ατ .S,)V6])`V9(_y-(
++εστ \PlGY5-(
+,τι \Q,U(1-G()agy;|-(
++ινι \Wl(
++ν \]|8
+,ιν \]\0
+*ν x|m1(D^2(9?E(
++αμ eW-(mS7*(*.(T>.((G.((8@)
+-ε yBL1(9?L((I5(0Z6(
+,σ yS{r(
+-θ yT-j(
+-τ eWN(
+,τ ySc7((@,((1Q)
+-ι \ft[
++τ T-/+(11()(F*y/QE(
+*ξ J<)COdgk(+(`(.(VCp(x()*28{-9_}*,(*(?()(,
++αζ J:)0CE.(4I/)(-F?(+*S>K,)S;,(
+-ω eWt(
+,ξ q}S(
+,σ J:8BCE2(4NQ2
+-α fQB(3Tb)
+-θ eW-(4I5((-U-2o/(
+-τ yGoe(
+-ω q}]+y5A2(
++ει eWG(?>?(y)26(
++ητ Y6](
++ολο GC1)=`+z0[.(4I1((-B0>N9+
+,μα qx{(
++ω y?|@(go<(()F(
+,μ z(n(;
+*ο ]:5+(G;+().*(-6+/w.(
+*ρ eW0(6{K;0B.(2w1/DZ>/
++ατ tSm9
++ιαλ ECv(
++κ E<L(6i4(0n<v
+,αδ E<SS@E0(@b6:
++οστ \rsx
++υαλ ,v-*<@6(,09)(,L*Qd.(
+,κτ ECb(
+,λα \uJz()9w
+,φο LL0*A3/(y)6ON0z+{()26
+*σ S_LS(V/*0S.*0u2(
++ιθε \x|z
++σεβ x{px(
+*τ T6d+,.,(
++ε M8w(
++ηρ T6P([s@+
+*υ [|.(*LS(/64(Aa/(x~_/(
++κ ]A\+(1+A
+,αι TA5(
++λ 7I+:UR*2.B*/.9(JDy)1Zr3@(GeM(5(1
+,αγ /b1(]t0(y-2`(
+,ει e++Z.4(/.9*Yxx@(-()jX
+-υ Wq(,5e.(Cd+1h?H.(27F(*3P(*.,
+,ιδ 7I{*
+-κ M`.(yDr/((5]=
+,οπ yjS7((5e5
++ν T*+3(1J9)+,(8I,(yFW5(
+,α ]Vgk
++ξ ]ml,
++σ T-.,(15*)(<+8I/(v06(
+*χ gh,(v<4+
++ει y^|t.
+-α WIV)
+)ρα /Q0(UY,[()+Z0S8(-79-
++γ y7VuX
++κ \~nnx|A.]
+,ον \~Y+(*Fb
+-υ ]*(?
++μ .l2-(u?(K-4+()22:n1(?>,(
+,ου Rg{(
+,ωμ Rgr(
++ν 3@/*Rg,(4hI)(.-)6>0(
++ξαμ x|my(
++πετ ]Q.(9Y:((0RM
++σ jh7((,,((p/(
+,μ o+|(
+,τη /b-(5z1(J+B+-vF(y2I,1
+-ι .C0()81-X5H+-v5(
++χμ ](}s
+*επ TnU3Az7(
+,αν ]-+v0R,(-RcW(//\
+*θοδο yI6z)
++ρ y8]u)
+*ι /bq(
++μ eWt(
+,υτ /E=:(,/(U(9(16I(
+*ομ RkoU(+(z2@)=
+,αι /bJ(]tQ(
+,ικ /bC(K1K(
+,ων GO7a=_89yE\A-
++σ ycrWQ()A9
++υγγ ]0-X()OZC{-(
+,σ ]2zN
+*υ x|m2(^b]D
++μ y@O,(M+9+.5TJ
++σ y\P{2
+*ω jhO((,2(pr7((c2(
++μεν 3@-(Rg2(/W-(3t0(hyC(.I/(
++ν jhM(
+,τ eWC(v0M(
++πακ yIpK(
+)σ y-^0(W)e(
+*α y[Fw(
+*ο eWn(
+)τα eWm(
+*ι y]CL((:1(IC6(
+)υ eWE(;U6(
+*αδ B1;SC/:H(R.)G31(
++ρχι yV|c(
++σ ]8O;(`(xyLM>(
+*γουσ >fv(
+*μ o\f(
+*ν yScM0(.+.(:4+(1,)X*.(
++αιμ yBL>(9?a(
+-ν ySc|(
+-τ yScS)(I2(
+,μ Os*?C/(x()-Bfr(:(7(7(j(2(B7M()(9()138s(uBZ+-(o.@(G/.(3(2(-EA(*(F(*(5(b(G
+-ε y@h(0:z@2(.+4()-@(9-+(11+0:*.(H2(H4+-(**4(*+6
+-ο Mz>(y.0B(
+-ω MqG(*N@+xxi1(
+,ντ yBL-(9?f+(.0+
+,σ ySc/((@c*
+-θ yT-o*
+-τ \T,+)E+o/e,(>A-)W:R0(*1)*w/)
+,τ lR0+f980(++Z(,)/(9.+(/02(*G9
+-ω yT+n+
++ηθ yScH+(Q:,Wy2(
+-ε yScL((@4(0C,(6k-(
+-η ySc|(
+-ω yScZ)XK5(
+,σ ySc7)(@d-
+-ο yB]-(9Fm)?/-(
++ωμ eKL(mXU(
+,ντ yScJ(
+*ξ qx|(
+*ο 5E-)(b(23}(v(*(?(0)9C-(.(),W(),P(**S()5_(G=d()/S(,+]()4b(+)-(2(1(*(G/S(>3S(.
++και ][{+
++μεν yEXd)
+*ρ ]::(0EW(
++αν eWw(
++ραχ ]r`b()Aw
+*σ ]73<(J/,()7;(-+,/w2(Sq(-3703(**T
++αγω eWr(
+,λω TAr(
+,να eWw(
+-τ eWh(
+,ρε y<d](
+,χθ eWC(5I](
++βατ YZM(3|;(Mb>(
+,ου eW{(
++γεν eW/(<Xb2D{/(
++δια x~uz-
++ειδ Ucl27s0(
+,ντ ]tw{
+,ρμ YZF)7e6(1O2(7K5(
+,φι YZr(
++ημε 1ez(
++θεω OCH(2?Z)
++ι eW3(x~Bd*.~/(
+,ασ 5Et(
++κατ YZ}+
+,λη 1eJ(
+,ολ YZj5
+,ρα eWI(
++μ ,a2(+)-(y=rE-(+>0
+,εν wB9*0q=*5t+A7,-(
+-τ x|mu(
++νομ y)9d(
++οισ =]3(]C4(7HU+
+,ργ y-+x)
+,σμ l=R(XyO(
++πορ eWt(
+,ρα `G4(-8:(?>?(cy;(
+-ο YZg(
++σεβ x{pC+(H91()B405)7
+-δ x{pu(
+,ιβ x{pS(
++την yk4E(;d\(
+,ρ ]utO
+-ο eW.(PW/(@_[+H`2(
+,υχ 1e,(:@2)R>.(8w<2(G09;E3(
++φημ BCQ0K<-(=),(;K2(
+,ορ eWL(DiH*
++χερ 2(12OZ923|,(.F2):D.+=R2,
+,ρη y,3P)XT8((u8(
+,ωρ 7pD)x{I`(
++ωδ eW`(`-<:
+-ι eW.(.eD0)X4W-:2(R77+
+,νυ y\et(
+,π WN,*9E04[3-)4h.(0N1(@a,(9G<(
+-η eWz(
+*τ y,pm(
++ικ yEXm.(*(2
+*ω I0-(</-)(+-((G8(().)(-1)
+)φθαλμ yE}}(
+)ω T30()+B)+.@,ySr.(
+*δεκ ][jS()*@
+-α 7~0(LC+x)A]4
+*η X<S,5C<(yFW3(
++κ \DXl()LY
+*κ 4X6((?8(HF?(
+*μ VWH*-w4(F1,(*=-(y/A-(
++ατ \O=(HF9(wNN0
+-ι \`pE
+*ν eW^(yD}>(
++αμ /b\(
+*ρ \aZD(,*-,:(2\@B=
++ε \aQ3(,-2>1:*JI2+
++η T6-(,-(2,NV*`V9(25/(
+,θ yrIZ(
+,σ R<E(;CS(
+-α eK<(J^B*S]=(
++ι \k(0
++οδο \a7(`Vm(
+,θε \sx_
+,λη y>8{(
+,υμ eWk(
+,φο \aR(fqA))k9(
+*σ S`XW(Y.5({-*8I0(
++εκ ][w(
+*τειν yPjx)
++ι yPjV,V.?(
+(ε +,,,,s(,7p+0B](.*{(-+2);(*(9(:(0(D(5,Z.((**2*E(.9j(6>K(-(g(,(s(5=s(,,](,Ov(.(h(/+t(-
+)i 4o1(Xg4(D[/(gwS(
+)ʹ +,F2yY~+-GV8-
+)α eW1([t,(QL9*
+*ι eK0((4=(?>/(ta-(4I.(
++σ yq}u(
++υτ yIpu(
+*λ E?S,H4D(
++ωκο E?R(H@Q(
+,σ E?X+Gu8(y5<9(
+*ν ,?)7+|(?+c(-HM(115(:9U0*130,:<(./A(9*i(3,F,-C\(:()(/(A(05K`2
++περ yk+Z(
+*ρ 2E(.tZ(.x~]i(
++ιν y}w/((]1((@gL
+,σα yPD|*
+*σ eW0(?>-(Q4-(9c-(3;:(@>.(
++ατ yk{d2
+*τ ??8(eVI(D^2(Zk1(
++ε eKv(
++ρ y9<|(
+*υτ +I(7(j(/(2(9+m(/3](@:}(6.](9)N(0)3(0(z(C+x(/)@+,*](v)O(|+=(;+A(,02(00:*.2}2*5{(_(:(//,(z()(}(\(q(*(nLE(,(d(}(Z:E(.*8(d4u(=+t(N(1)*+F(F2F()({(*(x()(t-=,3(-+8(+(9(*)3)O+5(*(f(+)/(L*.(,)1(p(2()+5*+(5(6(7/5(1(E(.)<(t,D(p(a(|()(v)T(/)o(/
+)β .C?(_<Z(
+*ʹ +QX-
+*α eW5((?g/
++λ N?-(VV2(>+B)E;-+
+,λ eWT(?>F(
++ν eu|4
++πτι @B+@(-Y86H(2>c-(?J/(tB/(
++ρηθ yrjx(
+,υν 3IR=Z*@(y4}7(
++σαν yy4S)
+,ιλ x{p.((;,(c42)(+*H(+?L
+,κη y+sy(
+,τα (=/(*B0(c(6((y2(l0(B()E?
+*βομα tkz(
+-η yizz*
+*δελυ -]P.c}5()B5(y/S1(
++ο tkz*
+,μ tk..t11+(,]O
+-α tj)V()XZt3+0(*1/
+-η y+3.(2i,/\.d`
+*εβαι MqZ+8]-(.{-((4.(y=~/(
+,ηλ eWH(r@M2
++λτι y9_l(
++ρ tirI
+*ι z*Dn)
+*λαστ eWF()Y.(2;S7
+-φ BC_+bRC(
+,ψ yBL?(N6J(
++επ eW2(yB=g(
+,ψ R<@(;C;(]Q9(
++ηθ eWV(?>C(
+*ο J-Q,(-72Ec3.yBg-(
++ηθ y8}I(
+-η eWT(y7`M(
+,σ J2l*
++υλ y~(/*,jC.(3:+
+-ε KP-(+H?*(E1*+.,(*-,(*((.(*/,7<,(?>0(
+-η yB@4*h]_*
+-ο RO/)tp+F]gI+,p6O
+*ρ toh+
++αι tp1e()Ze()+8())q>7(a
+-δ tq4(()]1=e7(
+-κ tq1*()VG;s-(lw.(
+-σ tro,
++εξ eW?(krY4
++οντ eWR(
+)γ `8S(-GK(
+*ʹ eWO(y@}G(
+*αθ BXg(
++π eKr(
+*γ eK0(q~J5(7--(z.+
++αστ bn3cwH22(+4`K=M^
++εγρ vW2(pT^(
+,ν eW9(?>P(y/A6(
++ι .J7(3RX+y0W2(
+,ζ .J0*)@.(2:N7yFU/((7.(
+,ν 7u-(W;3(@V-*Zf-()A,(
+,σ /b:(2:d-
+-α 9tu+
+-τ /b/(y+9,(N`^+
++ον eW,(/,,(S,0/(*K7().;;1.(
++ραφ x|m3(j>X*
++υ (=1(l45Kij-()0-(;00f+<=E
+,ητ lI(HU+F(cSQ(
+,θ yXJM((7=)(z8(
+,τε eK8((4.(qrE((7?+
+-η yXYr+
+*εγον dC,()<0(-F2(,@0((*/(
+,ρα /b;(y`Ib(
++ινα g1M(-RA(
+,ρ dX+-(~0(*<92()-,sr-(-\+.8c17(399
+-η yMlF(
++λασ ycAl+
++ν eK;(([(.+w*.(~K4,A(2()0-y+9,(
+,ατ eKH(-RN(SZ,(
+,εσ eWy(
+,ηθ eK9(-RR*,?*-y*z0(
+,ν eW-(3X[9(+,=
+-η eK;(3[2,(11-MHI.
+,ομ eW,(-FD(,>24y*{N*
+,στ eKw(
++ρ YN1(32,*+;,(()9+;/6(fI4)2v(5-v-*
+,θ eW0(*<1)ss0(-]9(8b/*()/,
+-η eWM(x{dI+
+,σ yb=g)
++υσα s^`=bU:(
+*ηγερ ,S-(`w,(*H2**>*0w;?*8g2.(.,*
++μ ]mj)dv:/
+*ι eW?(y(P^(
++γν eWF(?>S(
++ν dC.()<7(-F3()Z2560,(*=-(
+,ωσ 3^-(?x6)()-)Aj3(\].(L]1)
+*κ eKB(?J/(,\6+Zx8(
++αθ x|mu(
+-η y*@{(
+-ι L-A(XhY(
+,ιν GC3(5x@95E/(()+f*|.(?>1(c>,+
+,λ .m72().+JV-+*{.(Q[+5())5^M/(,2/+
+-ε .m?+^i-(@E/-CW0(Bv3(,22(
+-ι eWA(?>[(
+-λ .C1(N>1(8}2(4J?(()3*V+5+=i-(
+-ο .m9+():*JV0(y3B/((c.(
+-υ dt=*t9]+
+,ρδ O}{(
+-π nkz3
+-τ eWq(
+,τ x|mS(-KA,x}g(-
+-α W\JD(0.*(2*:(+),5e.(?>/(bs,*(*,(
+-ε W\Q9y1/5(
+,υχ x|mz(
++ειμ x|m1(,\2+X{/(
+,κα eKv(
+-λ eWQ(
+-ο x|mq(
+-ρ x|m](3G3+V,2*
+,λε /b-(]tD(?>2(L+0(b>=(
+,ντ x|m6(,79/(M9*(SA(
+,φα Gtg_
+,χε LX?((t4(?}5((49(v03(
++λει x|m8((_(4()K/
+,η .n-,JVE?()9K(),3(n00
+-μ FXH(2nP,
++ολπ ykpx(
+,π yF@S)
+-τ y+5w(
+,σμ y>9H((+F+\Z,2
++ρατ .102IAH0;;){*y-(y7|63
+,ιν 4X?(X~B(p^6(
+-τ ,St(
+,υμ L-8(]:7*(*S)
+-φ yJUv(
++υ eCx(
+,κλ b^yg
+,μο l=?(8X>(y/MH(
++ωμι GC,(C@3r()-uMoL/(+-,(-+.Ju)0
+*ν 3_,0?xG=vH9+
++ωκ KXI,A~1(y*g0(.}-(
+-α 3_/*?xR+vH3(B\,(
+-ε KW4(()K)y`k9(
+-ο KX6)Bx2(u6V(OO,(
+-ω R<I(;CS(
+,μ KX@(A~7(DM-(?{F(
+,ρι KT,((,,(A~4(../(<},9A94*
+,σ KXN2A~,(\7,((:0(
+-θ eK`(gI.(
+-μ KTP(v@B(BV9(
+-τ y]CZ(
+,τ 7~I(;YZ(
+*ο `8x(
++γγυ y>N}2
+*ραυ yh+u(
+,φ /b.(u3-(j72*(.9,()>(
+,ψ QJ*Ky>`Z;
+-α yh+b*
++ε j(k*
++ηγο z)5H5()H8
+*υμνω eK4()./(0f.(S/62()2{;n.(?M6,
+*χαρα eK3(?J?(,A?8y+(5(
++ειρ 3J--A7+,(X..@M2(y<+-*
++ρον x|m1(we3((,J+
++ωρ lRD(fZO(/r4(
+-ι ,a.(uv/(*y5*(e:+5*0(So7(
+-ο y[w|(
+*ω `8ni+v(z(-*56+(7x~x/*
++γ `8K)+{2+
++μ :K6(Ml8(f_5(AB.+J|B(
++ν yBLp(
+)δʹ +U{,
+*ακρυ e5/(0C5()V(,@=g+
++πτι @G\*M,9(
++σιλ x{p1(cMX+
++φ eW.(:)3+-=-(Nj<\HDD(1=,(
+*δομ eWv(
+*ε TW*2(U)@7>3*)(,(aaC4(*0S(J.+
++δ dCQ(yD0P)
+,ι eW8(YM^(
+,οι n-1)Km8+-22(`8I)
+-κ z-/N(
+,ωκ U6^(O_B(
++ηθ WN/*?i.(,p;)SHF(Qf-(
++θ eKG(yC(Z*
++ικν eC.((<9(btF)
+,λι x|m5(xzG<((2E+
+,μα 1{G(_{T(
+,ξ Vl/*6V-(c1V-
+-α yBL?(/(b(
+,σ o67(y11h.
+,τ `*,E;m.(2G1+I:4)C:.*HS4(
+,χθ Vl8(6V,((0T(
++κων ^vtJ
++μ ^wIM()Ac@>-(-^-(xxD,(
++ξ Wd>(M1>(
+,αμ .QF(_.-(*..(y2R6(
+-ν .Q>)yV6,(*B6(;O2((_3(
+-σ .Sf+a36C
+-τ .Q=+^y/((42(*.01vD-+</4+
+,ιο eWs(
++ργε AFy(
++σ ICC*=b28(G0>.:4(.J/:
+,θ LCd(A<=(
+,με eKN(yC(K(
+,σ ^}lU()1H
+-η ^~qX
++τ /b9(D``(
++χ .Q8(_.F(
+,θ eWw(
+*η xxLg(f]<(
++λ Ty1(8I.(y.7A)
+,ο eCy(
+,ωθ ykR\(
+-σ Ty9+Q7.,JC-(J.5*;0,(
++μευ yZ-y(
+,ηγ M4S*y2(G(
+,ιο M\>++LC-6U-)
++σ eW/((y.(Ks+u(*H>u76Z
+*ι eWy(
++δ S`:+)U7(8I5(=)/(*=,(
+,αξ \?gF*{,H
+-σ \1O+(6:,1@1(
+-χ YG?+-rF3y:u9(
+,ο x|mt(
+-τ S`O((UD(
++καζ y/Av(
+-ι G^(-El?(I(X1
++στα ]@{*
++ψ yl=90(,[J
+,ησ U?9*d|<(Y-F2
++ωκ xzX.(Sj9((*Z,
+,ξ yOC[(K.D(
+,χθ yOC{(
+*λεπ z(lv(
+*ν q.z(
+*ο J-|(
++γμα U,1*8?@((<L(
++θ T6T09=H(
++κ eC.(yBQK*)35*
+,ιμ eC0(==-(*=/(YK?b(*(6
+,ο y;<.(lX_((-3`
++μησ eWq(
++ντ LCL(:_D(
++ξ eK9(kH./V)0()3H,
+,αζ R<.(GiL)/5/(Md6(
+-σ J:49Of0((-R0
++σ U6O(x|U?(=v7(
++υλ ??0(yF,2(MON()D2(
+-ε eW7(=).(o-?-(-?M
+-ω yjav(
+*ρ eW0(-=0((p3(x{|F(
++αι lw>+/yA+xy89+
+-ω L:?(Hf`+
+,μ /b@(J9OORy-(
+,σ eK;((4<(tn2(
+-θ 8KR(yFg?(
+*υ eWl(
++ναν yS{|(
+-τ eW0(?>2(V6F((9A(/Y-(
+,ηθ x|m@(VGa(
++σχε 2(D+y8L5(a,I*
+,ωπ z-/x(
+*ωδ ICQ(xx19(
+,ι eWu(
+-μ e;HH(D2(tn6()|2(
++κ U6kC(1/A
+,ατ U?S.8>/?Pu1(+p1(
++μ _<ud
++ρησ M=2(7RJ30M.(JtB+
+)ε eW2()Y.(:X(4+4,(
+*α (=C(d)R+
++ιʹ d>k*
+*ε (=9(T,5(926(
+*ι +,.(,^,(]h2((46()Y-(ag-(D7.(
++στ eWl(
+*κ g1t(
+*λ d>g+
++ιʹ d>Z*
+*ν eW4(=)2(*=5(,_-*h]6(
++οφα z.Ix0
+*ο Usa(
++σ yBLu(
++υσι yT-{(
+*ρ eWY(
++ξ z.LcO
+*σ /bH(u3S(
+*τ eWj(
+)ζ *92)(-/((|1)(0.)(*.(
+*εκι jYVP()F5()*x
+-η jZ|,
++χι jYT/()O+
+*η z*:}(
++λωκ yr0`(
+-σ 2.:+[E2(=q8(v4C(<:3z
++μιω SsC(,[=*;6>(l,5(
++σ eW2([x(=fsY+
+,αμ z*Da(
++τ eW5(=).(_m7((<727S,(
+,ει y,pZ(
+,ησ eW/((y?(t1P-
+,ο eW-((y5(stU(KR-(
+-υ eWi(
+*ων z*:{(
++οπο z*?_*
+)η ??9(N@?(?>?(LB/(
+*ν dC8(>=2(ts-(*s0(
+*σ y,p7(xyd2(
+)θ yVp,(
+*ʹ eWN(
+*ανατ eW3(DV?(:HB((,9(
++ρρη ?4Z(
++σ enz+
++υμα 0y+,()<,\\.(U40+(+,)(.1K(**.
++ψ `h2(-h2(>D.(k~X>
+*ε O4;(>K2(VcL)
++ασ z))y(
+-α N}0)yXnV)
++λ RT*,y231(I@0)(-*-(+.,,j0,(00.(+.+
+,ησ .C.(Kx3(o8-(P^3(:t4(,}B(
+,οκ z+}u(
+-ν z*Wy(
+-υ e51(y1M<(<KY(
+,ωμ yk+L(:tX(
++μ eWN(mJS(
+,ελ ^/0(/P2(1z9`(*MU
++ντ x|m0(-E-(Pn_+1d2(
++ολο yL;m(
++ραπ RV5((0:6:x6(=).(j@/((.26
++σπι /b3(=*7(Hr:(2<2(
++τ x|m3(V4U3
++ωρ OC:(yXQ\(
+-ο <WI,+92(Mn0(?>2(y*+3(
+*η eW=(D26(:YT(
++κ O.-(>Q-(7n(-][P2(),1
++ρευ y~4y*
+*ιζ /b4(5<RAP`4(
+*ν e_)73*({(Lqf()*2MI,.
++αρχ q.`(bS7(
++ικ e_?;3N9)()E0X*+.
+-ω q/Z(y83B(
+*ο O4<(>K8(mKLI
++ρυβ OZ4(qq/(5<@)S{5)(;:+
++σ O44.>?2(Vo;+(D81WE2)>{),
+*ρεψ yBLt(
+-α eWE(]GR(
++ην eW[(=)?(
++ιαμ x|m6(x}+[-
++ωπ vfv(
+*υ eW6(x~>1((,F(
++μι 19]1
++σ eWH(/-.(7.2(()K-
+*ων ,S7(a,:(VcQ(hd-(
+)ι +J(n(a(F(;)[+m(7+r(:+8*:(c(-Io(--f(5(d(.-6+?(U*?(0*L:H/C:**5)n(0.o(--C(8(a+F)b*.2Y(A*((.3s(0())9(-)>(-(.)O(\*m(B2j(z(/Ya(m+5(<(F()).(.(-/B(-(^(?(N)D1l(.-u(0*b(Z(`(T
+*ʹ +,z(
+*α eW5(?>5(D^-(QL2(;(,(
++σ Z<,+12-(?:,(SH?,9j2(35-((S0(
+*βωλ xy>z(
+*γ yk+G()+3*
+*δ <T(3YP-5*u/.0X(7H;(-(/+?2:(PB^*,(-(4(2-@.;7O()(09rD2(1*=(-(7(-(R()0m
++ε eKd(
+,ι KW.(W),(1@1(=t-)(;2(Ll5)DI3(
+,χθ Uc`0yN?5(
++ησ yg\{(
+,τ z-/z(
++ικ m}8939/t\w5(;g2()32(
+-ω ymxI(()Q6
++ο y\_y(
+,πο m|I(9U5+mN2(
+,σ z(l|(
+,τ R<.(Gr*9Mm+7)c+.(H.*Af9(2v0,(.5.
++υι R<d(
++ωλ xy>e[+T(]n,89
+-ε xy>`(+W@(
+-ι eW/(;fX*()={
+-ο R74*O/;2(*Io()+kqU-+
+,σ R<0(;/-(4k*</y*2Es+1)j(z(.*,(;1*Af2(2|5.(1-/
+*ε /b2(]h.((4:()Y,(=d9(
++ν eC1(1f2,l]2(7H7*.I7(
+*η d`.+(b:+(0.(1\7,m4(-708+
++μ Yi9(gbC(@yH(
++ν ykbz(
++σ eC5((<-(y.\7(1,2(6v2(
+*θ =].(@L=+yVA:>
++ισμ O4F(>K;(y/E@(
+-τ eKB((43(yFW<(
+*ι ,S0(a,:(?>2(]X0(5<4(
+*κ 22(/=.*.1v)I<D6(1T+820(/*-64*+(?Ll0,4B*5F>,41C2a-F,(
++αδ YM8(UA,-2H4(m]?0(N/2
+,ζ N@L*y7+M(
+,ι x|u9*1T0(uZT+
+-ο eWL(y?M=(
+,σ eWt(
++εν x{-x(
++ο x{-/)y,])I(UYT
+,ν /b.(qE(8*-jZ(6(-
+-ι _e*21d0++60)6TA*U8+386.,
+-ο eW-(;REd*+:(5Z,g(Z+z
+,σα 7~Z(yp9@*
+-ι y\;<((f1(K>S.
+-τ z(c0K()I?(N0>
+,τ ,S-(J;/((y-(,x,(8}.(tn.(KJ0+-F-(
+-ω 9~(-iQ+H2b>9(C(.3)PM()(L
+*λ Gi<0AE1.,P5(P\-7
++ηπτ eKh(
+,τ y,-w)
+,φ .QN,_.-(
+-α eW^(
+-ο .QF)=*,(6h,(y2KB(
+-ω .C\(yCU5(
++ικρ eW2(t20)9;Q9()4<
++κ /b1(Y.,(,n-((y.(fC0(SyL,
+,υσ /bN(]tC(?>1(
++ομ y8}x(
+*μ >v*AIA1+;D*>x}[`==,,Q
++αρμ kDg:
+-τ kDL(y)(8(
+*ν Y.(,,x(X)K(,)4(-*?(B*O(1(.aJ(+(T*i(4(T(,()(1())/(w(-(5(-()).(o(B(q(-(*(-;X(4:P(-HQ).(,(291+.(<-./f(-
++εκ FX>(T>2(dr6(,a,(M5(1)^/(
+*ξ G86(({?+EK2(?>/(]X.(MD,(
+*ο ,S4(`w3((42((*5((w0(aL/(
++ν /bH(]tC(
+*π 2W(1)U+,)`(2,Q(<*T(,([(FCb(R(/(a(5;2(+(/(+*9()+1(*(5(.(/(|(2(O(0);SY()(3(*(T())K()(i()(b+/(2(S(,AP(-/p(-2N)0(B(?(.(90Q(23t(-7.(Z(*(?);(2*:(C*C(S,9*0,}(.32(29|(/
++ατ Y61((1RK*i1.
+-ω Y6p(
++εμ y[YW().B(
+,ν eWt(
+,ρ xx3.*qwR+)+7/
+,τν Y6Y(yRxB(
++ητ Y6{(
++οι Y6Z(4I.(y4q6(
+-μ Y6A(*n1(()84y(g-(-H,(
+,τ y[sL(77T(
++ω Y6V(*n9(c(0(
+,μ Y6](*n3(
+*ρ Y6-)(2P943>(
++γ ,S9(5y9(?n0(;C-(?>,(B>-(?{6(
+,αζ ^(3(.C2()<9(a*H(.;-(
+-σ _V/-.)7(..<+98-(Iq2+?p,+
++εν yIyv(
++ηην yIyr(
+,κ [|`+(,+0
+-α [|])(,-+yP./(
+-ε [|`(yP2B(
+-ο R<1(/)/(*gH)y(b;(
+-ω R<9(/)1(*gI)
+,με Y@L9*d-*+X(.YE(-Be(2.m2(?+2((K(:
+,ν y-7+S(+(m/Y({=6gi()(3*g7i(*)c
+-α eW4(Fa9Z-u-()e,y=52(BZ.(
+-ε ;h(8>S-(I[-((1+3U)V,(-0-
+-ι yIy8*(-YOWn,)
+-ο y,p-(E6b5
+-τ eWx(
+,σ Y6`((7/(y@j2(
+-θ D~.(7B1(,~E(Bm.(vy6(
+,τ Y@b(438(
++κτ EOb05P/(Qu2(
++μ eW-(8k0RIf21/`2(:f,(6tQ0
++ον yIy[(
++ωνε y-APiHSN(
+*σ (((2(W(6(b(Z(1(F(8(A(H(.(a(<(:(`(x(D(h(/(5(R(H(2()(,()(2(9(2(*(/(3(.()(<(F(r(`(6)+(2(H<9(K(2()(1(*(.()(0(S(/(2(-(S(F)9(2)8(2(_(-)((/(~(0*5(2(L(=(*(C(K(3(Z(2(1(2()(0(7(?(;(s)k(8(2(2+`(F(W(.)=(0(4(-*x(1(6(B(;(:(+(1*F(1(*(.(/(.)<(2)U(r(V(,(3(2)*(/(Z(:(4(8(*(3(e(.(N(:(8(,(2(-(5(2()(:(H(2(/(6(o(2(2)/(z(y(P(/()(.(_(w(J(5(-(2(x(/(n(t(4(D(L(C(M(0(O(9(*(6()(8(@(0(*(4(T(?(*(-(N(0(/(?(U(L(5(?(B(.()(C(+(,(*(2(N(0(C(_()(9(2(B(3(<(e(.(;(-(?(.)l(6(4(0+Y(=(L(-)q(@(2(8(Y(l*m(7)*(7()(B(O(5*R(.(F(0(O(F(H(5)/(.(J(0*9(2(I(3)A(w(\(2+7(R+N(0(F(.)*(/(a(9(0(-(X(6(F(/(5(0(?(1(L(F(x(.(Q(0()(,(k(>()\8(P(;()(;(T(9(4(2(U(-(k(/(_(?()(:(=(.()(9()(6)1(?(Z(.(*(I(S(9(+(?()(z()(D(+(B()(2()(N()(@(0(-(T(3)9(N(*(@)a(<(U(?*y(-*)(i)R(L*k(,*T(3(-(?)*(,(.(s*A(/(,(t)4(,(*(-(4(,(,(-)6(L)}(@(*(0(v(p(N(.(4(0(^(-(V(;+e(/)\(3)g(/(F(F(J(.(1(0(T(-(+(?(7(/(6(.(C(F(N(1(L(/(/):(e(v+](7(?(.)=(.(X(4(D(Y)+(-(>(.(1(.(+(,(-(,(4(0()(3(,(L(:(9(3(2(}(D(/(.)S(P+,(B(N(,(.(s(T(4(I(0()(4(/(-(.(2(*(L()(<()(E(0(2()(?()(0(*(2(5(0(J(c()(7(@(2()(4(7(t(+(L(p(,(<(0(*(>(/(@(*(=(*(7(+(3()(0(H(0(-(=(3(2()(2(,(0(@(,)[(-(P(1(T(8(P(2(A(/(\(5(z(<(D(.(D(2(/(2(F(_)9(,(7(0(7(9(2(;(-(@(3(-)E(-(/(3(P(0+7(8(p(/(}(t(s,3(*(E(?(t(a(?*A(0()(2(N(3)}(?)\(1(;(7(*(-()(2()(5(+(5(*(0(v(9)2(u(D(8(M(p):(5(4(<(,).(?(>([(2(0(/*C(1(6(/(t(1()(-(++\(N(2(5(-(*(0(.(;(~(9(9(.)*(@)J(6(R(m
++α yO5N(B;@(
+,γ eW1(?>0()_C9()+8+|:8F-(.
+-α x|m=()_:++}I/
+-ω eW8(DsL+Y<-(
+,κ J.+1EL]+
+-η \Ou(
+-ο >9-(Q@AC()@9PS.(
+,ξ eW2(?>@(-]O*
+,π yG,9(,V,(.;,(.}7)HW1(
+,υθ W-N)V9T(
+,χθ /b3(xzhS(
++βαλ wD0)-QZ(xxD3(
+,ολ x|mZ(
++δ x|mo(
+,εδ eW<(?>9(^qB(
+-ξ cF1(*9S(=)/(wQ:(
+-χ .C7(_<Q(?>2(^q0(
++εβα x|mv(
+,ι eW8(BAL)*Q7(y)5/(
+,κο y+Kx)
+,λα x|mf(
+-ε eW.(?>8(++D-*Q2*(394
+-η eK3(BN[*
+-θ x|m3(++=9()?9*P52()(>()(;(++3(++J(+*,
+-ο eWv(
+,νε eW5(@u5)+}.(?:.(@h,(*;/(
+-η z-/s(
+,πη eW<(?>\(
+-ο y(py(
+-ρ ,a:(cQC.
+,ρχ y(pF3()-)*P5,(*(:(.(,7A(9
+,τ 0Q8)]71(()-+8{,)e{.(NE2(
++η =],(Om3(?J2(++<*():(ox.(
+,γ /b2(5z2(Oe/((<D(vk0(
+-α eW-(?>2()m>4+oF/(M-9
+-ε eC`(
+-η .C/(7g5(OTH(D21(Xd0()A/(
+,εσ y(qb(
+,κ gR{*
+-ο >C.(M+-(,4e5
+,λθ eK4(?J0(+,G5*S(E(*3J(.05
+,νε =w6+O_2(?>?(-i>,=~-(
+,ρχ y(py(
+,χθ x|mt(
++ι x|m0(++N/()9+
++κεκ <6-2Q=0((42(?>;()m2*+o>)
+,ομ eW7(?>9()_=(
++οδ /b,().69w0,(()G1*[79
+,ικ bs,(AyE(-]=(
+-σ eWJ(ASN(
+,κ \hv(
+,με 3^.([R>(;O.(1@4(beD(
++πηδ x|my(
+,οι 1AE+(H0(2T58
+-ρ eW7(?>2(++W*
+,ρα ,S-((62(bR4+)A9,i>7*6d+/
++τ x|mp(
+,ηκ eW9(?>,(q;Z8
++φερ 2U.*C=-(?l3(@u/)CD,(@\-(
+,ορ Kz@+yVFP+
+*τ Dm(19+(>(7)F(*MY:S(P(*(,E@(;6t*0>0,2(.(/6u(>1F(E(=?G7:,+(,(5
++ο eK7(944(*U.(pi/()U?)
+*φ R<2(G[X(2}2(
+*χ dC/+7TC/(-(2(47<()(>=;(0Iw+,
+*ωθ O49-m/.)1K(@N>Q*,q)X
+,αμ O4<(2*-(y;f\(
+,ο xzJ5(a=J(8=C(
+-τ O45*y5S;(8=9((52-
+,ωσ eWr(
++ν yl*|*
+)κ ,S--4H(4)^(,/2(01D(00*(9)F2/+:(-(e(8(c(>)s(0(](1*\/9)C(/(2(6(S(,(G(-+~(/(=(/(5(.(*(7(=(,(;(5**aP*8(I(:(5(=(,(m(J.Z(2+T(/+r(6()(2()(5),(4(A(2-0(?*h(0,x(//c(1(U(9*v(3*r(-)x(,(+).(K(.-W(.+X(5(8)-(^(/(P(-.:(2/6(/(I(1)M(-+A(4*p(:*L(6/>(2(l(3-h(1+F(.+D(L+X(.(+(.,I(6
+*α R<-(;7.((4@(=93(*-9(
++θαρ bP-+*z.((4B(We71DP1*().((*2(
+,εζ yhZz(
+-σ Nd(-
+-υ \nn1()4)
+,ημ yh^b@
+-ν yhZz(
+-ρ yhZB(
+-τ x|m2(jlb(
+,ισ Nd/(>r5(Nf(-[DZ(
++ι eWG(
+,ν eW.(=)`(
++κωθ 2gZ(
+-σ eW`(PG5(/50(
++λ /b=(]t0(yD}G((42+
+,ει 9b7(G]0(3+0(yF:F(
+-σ 9b9+ypr,((0(?(*(S(*SQ
+,λι yZHx(
+,ο 9b9(St2(yD}M(
+-υ y\_n(
+,υπ eWk(
+-ψ eWH(a8XT
++μ y0+x(
+,μυ JFC*yP0G(
+,ψ y8}\(
++ν eWw(
++ρδι OzJ(V:9Ny.Q9)
+,πο eWw(
++στ Qv-+(+(>(,+O()(,(+(>Us(cZ](F(7(E(0(3(<(0(k(<(5)O(;.+(=(S(,(4(,(=(<(0(*+=5d(0(U(:()?S=x(m(**J(?,m(8+o(,*b(-,r(*0v
+-α x|mT(I>H(
+-ο eW2(?>1(I>1(=[,(4h?(/Q-)
++τ G`hB(++6(,)2U7)k
+,ερ 5E/)(2*6y>3,(``,,(7bA())W(*(w
+,ομ txVo
+-ν G`-((+.5(*(r(*7`()WZ
+-σ GddNXN-(`c,(
++υθ eK\(
+,σ eWp(
+*β f8E0*OD+
++αιν /bt(
+,κχ x|mt(
+,λ `O,-().+()92()/2--5(=),(
+-λ `QCH()+5()+?-,-(*?+.)=/0;i.(b\+,
+-ω eWy(
+,σ f8W3*O?(xx.2(
+,τα ^Hw_
++εβη /b9(]t3(+0<(<61(Qw1(
+-λ `PL/,z.((4:(tn-(-+-*
++ησ _49(x{:F()|E(
++ιαζ /bz(
+,βα i]s+
++ληθ ]z4()I/2)48/(*22?*,(
++ο J-z(
+,λ /b>(L^3(9>2(br4(
+*γαμι aWFK
++ελα cF{(
++ον <X(-P~/()Y-(XV//(*>3;21(
+*δ y\_n(
++αλ `Q`(yC;B(
+-λ `Q|+
++εδι yiwx+
+-ω _,;+Ei1(-E4(\E7*0n-(*t-(
+,χ .\.(^z-(,<L,_-,(
++ηλο eWt(
+,μ ,S/(y?r2)1r>)
+-ι /b<(S7?*2e9(*49*
++ιδ x|mA(^q@(
+-α \1@)(-/(+)42.HD(
+-ο yBL?(B;Z(
+,κ UQ.,yR~D2(y33(25-
+-η z)P@-(y2-(2I/
+-ο Cw9+y@g0(5@/)>XC)
+,ωκ eWs(
+-ξ ,aD(`uV(
++ο yhU](
+,σ _4^*>x,(Qp/(
+,υν yyZ{(
+,χ .U2(bp2)@^2((69(fS2(
++ρομ eWB(*Q^8
++υσ jGb+
+-ω WN5)yT`<(
+*ε xxrBE(+)2)o*^(+FY(1-F28(I(.(=-4(-xx)(u
++εν xzX`(
++ι xxrB()u?(
+,θ Yq(,6e*1:)1((:,`+7L:/1(v(.(]
+,ν =b(7=V(L)Q(4)g(0+T(1/s(u)6(A2B(21Y(/+3(](I(6()(A(7(-()(;()(2(-kL(@(9(+-6(2(`+4(9.I(,.](7+,(,;,(-0O(B(a(-+[(/>E(2(R(9+*(35-(0-h(h
+-ν xzXz(
+-ο eWt(
+-ω xzX{(
+,ο x}yw(
+,σ c=.(=]:/(+*,)o(0(+2.(1+228(8(.)3.2.)
+,τ dC8()</(:_D-*I/(*=4(
++κρα /b3(BJ0)(-Y>
+,τη dC<((83(),1(6@@(
++λευ y.O2.(xU<0(*,D~,*
++νωσ .]0(_;,-*eO9y(h>(
++ρασ eWw(
+,δ e5C(N}S9
+-α y53YA[O5(
++τ xzhT(
+,θ xzXI(
+,ν xzR,)(.]((C-(
++χει x~O\2NEF(
+,ρη R<1(;C9([t1(i`>((2>2
+*ζητ iT;2?M1*@R,(@y-(.B.2(+9+
+-η TA,(4O0(,n4(+|9-q,31.3@+
+-ο y\_r(
+*ηρυξ eW.(mw`*)84+
+-σ yTOy(
+-τ eW.(mwl)
+-χ eK`(n,A(
+*θ TA,(<a:((K?++*/()f2-2,,(
++εμε eWy(
+,σ ^n.(2WW++*-()f1+E3.(
+-μ eWb(
+,ω Uzq)
++ησ hz{(
++λιβ eWv(
+*ι /b/(ru/(*=N(<A-(li0(
++ιν xzXx(
++ν R<.(;C,(W/U,,m0(Bv.(
+,δυ R<1(x{DK1(*G(
+,ει y=^r(
+,ηθ eWW(YTA(
++ρν y;u(x
++σσ M;{)
+*καθα (=.(eB<(+zS:
+,ι `hE(,nZ(
+-δ TsR)y>-J(
+,λ /bS(2(1(yGmC+
+-ε /bQ(2(2(yGmI*
+-ο /bP(]tK(
+-υ 9,2)G:9<y2@B-():(IW3(
+,υθ eW9()rQ(
++ειμ eWD(+n@(;O4(t[4(
+,κλ Tzx)
+,νο hVg*
+-ω _uO*-a@(yDW3)
+,χυ Y_(-3k\((4?(
++ηρυ ,SR(`wJ(
++λ ^Ox(
+,εσ ^Ov(
+,ηα ^Ow(
+-ε ^Ow(
+-ο ^Ok(
+-σ An(.3E(19>*C()(t()(t()(t()(w()yn()({(,(M(v(U()(U<*(-;E(Vez(1
+-τ 9bT(Ll5(xz)2)
+,ιν ,S.(PMJE(*988\-(
+,οσ ^OW(
++ομι x|mM(
+,π eWr(
+-η eWk(
+-τ ds,((c6(,)K@y)R,(
+,ψ iXC3Ws2(N61(CT?(
++ρι gxg=
+-ν ga_G-`<(
+-σ gx{L
+-τ eWL(y+YF3
+*λαβ .\6(()2(_+0(DD8(Z\.(
+,θ eW9(^/]+
+,ι eWF(/xM-
+,μβ .\9)()5(Mc0(9>1(?>,(-72(T70(
+-π .C.(YW6;)q53+r9(y0y8(
+-ψ eW0()Y:(06C+5V<(
+,σ nWc;
+,υσ eW0(/xgMy,~,(
++εγ a*8((FJ/,70(
+,ιπ UWC5()J27~3(
+-σ JF|(
+-ψ TA,()67-(1C51*/a
+,κτ a*u?
+,λε eWo(
+-ο TY.((tV.3[6)./.(
+-υ eWu(
+,ξ a/<+(AK-xyz2(Gn2(/|-(
+-α a/I+,P?(v0>(
+,ψ o_|@
++ηθ 9b/(Sh6(yE=D1
+-η eKE(y4d3(8XP+
+,πτ ??4(N4h(
+,ρο x|m_(
+-ω eW1(?>3(O~3(Gn9),T8(
+,φθ eWq(
++ιν x}L`1r(/(
+,π eWf(yFW3(
+-ε UXw)
++ογ V:/(0I*?*Na6.`*2
++υ [HF*1l.(
+,σ yG,k(
+*μαγε _dr(
+,θ z-/v(
+,ν o\x(
+,σσ y1E9)
++ειλ eW`(
+,τρ y@,v(
++ιμ x{=e)
++υκτ yq:]-
+*νεμη /bO(]tQ(
+,νε eWP(y4qL(
+-ι -PX,
+,υρ eWt(
+,φι ^\@w
++ηψ y\_Z(
+*οιμη \n3.(+GY0e2(]Y99
+,νω LbK)*B,)+?3(RY-(Mr5(
++λαζ eKI(\)3(Bv8(5g2(
+-κ 1iv(
+-σ 2Y2+Z}/(l4/(/v6-*-0(>0:(
+,λη 0Ht?
+,οβ ,ig2
++μιζ 2U9(Gf6(RY7(
+-σ .Q=(_.4(?>9(O~,(952)
++ντ eW,(EK.+1**.5?,,TF>,7E-(+_1*)C2*
++πια (=-(y/f0((/e1
++ρεσ eKr(
++σμ yI+{;
+-η eWj(
++υσ >Cx(
+-ι ynZ>.().K)k,(:^I,
++ψ x|mM(
+,ασ eWt(
+*παιδ \1F(1N?(yFW;(
++ειρ yuiRD.GC(
+,μπ /b2(JY.(7z80Y*;+
+-φ b4J+xx:S(
+-ψ /b6(]t;(?>.(>K@(T.1(
+,πλ eWa(
+-ο A7B(LHX(
+-τ eW-(*5O-H;1)iQ.(
+,σ ,S7(a,,(*5J2=11(32/+
+-ω ,S9(c9S*W@>(
+,τα eWt(
+,φυ g1x(
++ηδ eWm(
++ιπτ ,S4(c9N.=12(^q-(
++λαγ 0z1(\H.((</(=),(I[F/S11+
+,ηξ 0z9)\\1(^\0+S1K9
+-ρ .C9()G0()(2+\t1(+b3+9F,(
+-τ 0z4(\\;(^\@/
++οδ ]zC(/\2(FA-(4DH(5v.(
+,ι 4^I(()@+
+-η 4_{,
+,λε xzXu(
+,μπ g*4BZJ3(B;0(E(D+
+,ρε `9*-(*+..u,(o:ZF(-7:
+-θ iMv*
+-ι eWu(
+-ν n2^*y=|9(
++ρεπ eWM(CjF(
++τω ,S=(y,LG*O6/*-=;(
+-σ eKB(qb9(
++υρω MvH+?`9(
++ω yR[k,
+*ραζ J-e*782(4B1(
+,ξ J2T-CMH(
+,τ eW6(^g--6r,.FG,++E/-1p,)
+-α Mq:((1?+?P8((4,(/M-,y-R1(
+-η E?2)/fE),x-(EA2(
+-ο yuZ[(2kG(
+-υ eWv(
++εμα ]z/(Fr0(L+-(Q>L.
++ιζ d<z1
+-ο X72(*|3(10I7
+-ω d<tG
+,θ eKy(
+,ν eC2((<,(H64(()F/hV-(
+-ο y.f|)
++ο meU)xzSL(
+,υσ yZQ(<
++υψ -}`-y?d9(>`0(
+*σκου g}D+`r?(
++πασ f5F2,36Er=3(
++τ eW?(*4D+=24(<A/(
+,ασ ^f+a0|?,*77Y:z0(<A9(
+,ησ eWZ(y5h:(
+,ρα 1e4(7Q0(6d.(@E-((pE/y1~.(
+*τ j++-(/+/(*+.(/73w3(L0ZCW
++αθ yXKu*
+,ξ y*by(
+,ρα ??2(8CD*=|O(
+,σ y7;G(
++εθ ,SN(a,0(g=1(6r8(
+-ε (=-(]q-(3?F++*1(jz1*++/(
+,ιν /b.(]t-(,VX=L5-)
+,λ GC9(9r-((?.(426(>T,(QB<(DP-(
+-ε /b<(]t?(g?/)(WC(
+,μν eWu(
+,ν OJ2(BcA+?{2*ET9(
+-ω =]>(MD9.`/;(
+,τα j0Z2bd7(
+-ι eK9((49(=)9(W36(
++ησ ySd(/
+-α /B31^1-((4<(m5@K
++ιθ TA8(9>.(+KH+;r-(6L,(
+-ε eW:(?>O(]X4(
+,ν xzXa(y1V8(
+-α eWy(
+,σ M\73+H)`(,D@@v--y=_(1
+-θ M`5*+EH+yIK8(
+-μ P}{(
+-τ M`1(+ED(<M/(FME(
++οθ j;2(T=0(D>0(
+,μι f\M+y/5>@
+,π .8M*)R,(Xd-(-88(0;,)
+-ω .8C)_GD((12(ww1(
+,ρ tyu`
+,τ ,a3(^[9(+s5(y6J<(
++ρεπ eWF(?>5(_U5(Nk9(
+-φ eWl(
+-χ /bW(
+,ιβ eWZ(J+>(
+-ψ cF{(
+,οπ eKL(vwB(
+,ω -_ga
++υπ iJO*cJ9(
+-ω _d<3-r/(+q;(+76(6T1(
+,φλ yE}r(
+*υ yD)>(1gI0
++θ yh;z*
++κλω Ipj)n5/(pV0(
++οφο qLB(y:nS(
++ριε \T{(
++ψ eKu(
+*φαιν .C2(b|2(;U0(9g:(>?/(5Y/(
+,ν y7U{(
+-σ y7Uz(
+-τ Ty2(6I.(-_,((@5+@w5(4J2(>?.(Xm,(
++ερ eW@(?>1(Yt.((37+9r-)
+,υγ _pN*a[9(Bv<(
+-ξ _q_0x{m?(
++οβ eW3(,]:?dN0+NV?(
+,ρ eWt(
++ρασ WiG)
++υ g1S(
+,γ /b-(5z5(J;S.-f<(
+,λ 4^g(
++ων J-/(A52(*E-(*>5+yBgA(
+-η ,a/(O_2(2r6(.7/((<C(
+-ω 4r5)(R:(yu8R(
+*χ _tt.2s0(
++ε TA.(3[P8YF-(`<-(
+,ωμ _tu(
++υν _tZ*v?G(
+*ωλυ yX({+
+-θ eK1(>Y4)[+W*B02(
+-σ K`+1XD2(EO.(=[X,OE/8
++ν y2|3-c]?,)l,(98-))C3+(3,(
+)λ eK?((4T(
+*α x|mo(
++β .QU9(*1IA>+.Em0(xxK(/;@+4
++δ .Q])(*9+ZG.k
++θ eW/(?-/,(9.(3U9=
++ι yFZik(46Z
+,ων y\_^(
++λ eK?(MyM?(?1*(1.9
+,ηθ I~2(7AS(@g3*y(I:(
+-σ y4EJ.(H20eJF(
+,ο y4\T((,@Z
++μβα .Q9((3/(()<*^y2(?>0(
+,ιτ `tWX,b7(
+,ψ `h.(,n2(=K61f2?71<-(+82(
++νθα eC0((<8(?>6(3DA(
++σ .Q4((*.()77(]t?(?>.(
+,ι Rk<(
+,σ ,S2(a,4(TyT(
++τ `h6((97)x~s52
+,ομ eWv(
+,ρε (=:(ySfD(/jC(
+,τ x{U+0+b/.;AZ5(5+88u(<7:2(
+-ο y(81+;Ab.9+-(
+-ω UO1+(w,)+s+4IB42y-S7(
++υν R<-(;C6()f,3)m-,pJ,-
++φ H.j`
+,ρ y2Zb-
+-ι y2g{(
+-ο y2Z>((2F0
++χ eWL(y0.T.
+,ισ y;Q3)(-Z.8~)8
+*δ y~1l(
+*ε de(-UP(E(-(m(]1+(2({(*,0()+D()cQ(*(36L(,
++αζα a(?s()Tt
+,ιρ y;pf(
+,λ `}wc
+,τ `~wL
++γ 3{+JM:M-(++G()(S*j3+
+,εν Y6s(
+,μ x|mA(
+,ξ :|L7=B.,=@,(?>,(a_3.
+,χ :|2F()+g()(u()--7~+E+,*>)a+E(Z),8s)DD[*,Ej*,B{2L(I*7(9)9()(?)L5:(q(S
+-θ :|1+<f@,()3/=r,(
+-ο :|](
++ειν y;p4)(4^>
++ηθ Nh;(V--(>8/(()X)
+-η NhH(l>W(
+,μ eW/(UOg+
+-ο a-)g()drYx8,
+,σ a1+FMo(01V?**IU,(5/5
+-ω y;}g*
+,τ y;~m(
++ιμ aJg/
+,π y@et(
+,το VuN(cST)
++ν Y6.(Ctgq
+,οπ u,`E
+-υ u,kI
++ξ [|N(yP2?(
++ουμ yBL>(B;](
+-ν y;~>(.M2(B;?(
++πολ y6@i,
+,τυ eWr(
++σβα a7Dp_o<(
+,θ /b1(JY-(74(,,7.(y@P-(./6(
++υθε a?*mBR(/+y*<28L8(322(,@T,e)`
+,σ 1a.([u2(y@Y1((<L0(34,
+-ε y2sx(
+-ι a>rb
+-ο eWB((yA(P3(/nhF(
++φ D~.(D5/z()`i
+,αν ^FbU*n92
++χ Y6X(*n7(y4B0(
+,θ Y@F(434(1l/(h8.)
++ωμ y;}y*
+*η yJM\2
++ιζ y`*x(
+,σα eWk(
++λακ /bF(]tF(`T2(
+,υθ /b-()|-*s6,(y)CX+
++φθ E?2(7*7(922(y4p>+
+*θ /b2))}(0?|(/0^1(.G(,v2+.VKI7(<.5()0A(*(9
++ετ 1`@+yrP?(*<N*
++ω /b2(]tN(yFW8(
+*ι D~-(DBO)(9,iy3J4(7d.(
++ακε aB5p()]Z
++εζε aGcW
++θασ yrIl(
+,οβ 4XS(x{CP(
++κ u.ZP
+,ων u.gL
++ξ y>YY4
++σαβ aNhZ(-3S
+-δ aNv-
+,σ ?)?(
+-α aA9)(41L(*?Z()4k()+Yx}X0(
++ταν eWl(
++φ aLcM
+,αζ aLz6
+*κ /b6(6:+2Ob.(i/,,Qv+4(9;?().E/a4V
++αν `{Sz<.Dr
++τικ 4Xu(
++υσ /b6(^n,(0V.(y2fC/(@13()*S
+*λ :)1(>i(.<l-(3W1/)ZJ3(N)1
++αδ raV,(N(2(*+X)~+G/d/(5j.(
+-ι u1sV
+,μπ xzy])
+-φ xzyz(
+-ψ eW.(=G7+(+K,rW0(
+,νι u2fc
++εβο aUEv;]Kt
+,ιπ UK0+(,1*(02,O>,(_U<(
+-ψ UOX2:<.)e11(
+,λο z-/s(
++ην Pi(Z()*;(A(y<[+53O9?)S(3(/VB(N*<(:(HUn)?
+-ι e_+,3O72)ZG2*R)^8S(-CQ*5
+,σπ u5r`
++θ 4on(
++ογ yBLx(
+-ι [+/*1|=*(W<(mq-(TA=(
+*ν eW6(y-Sh(
+*ο E/3)HP>(y@YH(
++γιζ KOD(E76(<7A(;83(
+-σ KP1)Az:((43(?8+1cu;3
++ι TAt(
+,δο OcV+=s5(PL5(
+,ντ eW6(=)0(y+L>+,x6(
+,τ y]36)5w3(:tB((0/(,u7)
++μεν a/4,(B-(,60(v0L(
++ντ eWu(
++υσ eW`(
+*π yOq+1FHkO
++ι x|m/(p0P/(8.((*5-()0J
+,δ 8~(=y;h*.+2(.F,FI(8Kb(40<
+-ι a^hy;X3s
+,ζ x|m2(pBNF(*3P
+,ξ yn0b*
+,σ x|m:(p@0((*F-(*8(
+-α x|mA(pB<)(,J(
+*υ al/9+V2(y/nS*
++θ eK8(y/jS+-;=(
++μ alnO
+,αι yBLg(
+,ην ^/B(/PJ(`T4(
++π 2Y6+DvE*4x4(162(=)2(
+,ει x|mn(
+,ηθ OPM+=z@(
+-σ OP{(
+,ου eWo(
++σ [H2(276(Lo(.aj\.
++τρω TA/(]e@(TUO=()3L
+*ων E?E(H@A(?><(
++σ eWW(
+)μα y8}-(()P,aJ9(
++θ YGY6()4_0S)C
++καρ @zY)(*(2JI-(p1?(
+,ρυ ,SX(y/|C(
++λακ eWu(
++νθα YGM*3{C((<4(
+,τε y}@I)
++ρτυ eK0(Ql/)>B/+Ou5*(.--();*
++σ eW2(RO8((-G+);/(0F0((4.(
+,τι eK2((46(/`\,
++τι z(8t(
++υτ y,p1(45@*(S6j(E*^)M3*^s-)
++χ R<H(3=1(x{oQ)
+*β <-2(:[C+Y91(>t,/(,2.b9.(
++αθυ x|mW(
+,λ N@2,??/(?>P(+A.1(+-2y+|-(
+-λ N@8.??1(>...)8H(+C12
+-ω `hy(
++ιβα x|m{(
++λεπ yb+S(
+-ψ eW2(D~4-^TD*Ei2(
+,ηθ N?4(VVP(+B40()/+
++ολ eW1(?>4(UnR48A1I
++ριθ eWF(5I>((4@(
+-μ eWk(
+,ον yBL7(UpD)6@?(
+,υ at9{2Hf-
+*ε y8}m2
++γαλ y6]0((0M-M).(
++θ y8}O(
+,υσ Ar9(dkg/
++ι y8}C()w6(
+,ν x|m,(9rL;?;1+]^(1
+-α y7`y)
++λ RVs(n(2(
+,ετ KO-(B0/(RmT2()3+a+-(
+,λ d?5+(,F+)(4(2P1*L_(/
++μνη y9j}(
+,ψα ??7(y+52(G)J)/56(
++ν eW-(=)-(*=;(9M:((M9,
++ρ YMX(KHE(
+,ιζ eWm(
+-μ ym-{(
+-σ [oT*1[4(e@55^P-(
++σ a~at
+,ιτ y9;y*
++τ /b5(y{JgX
+,ρ eKw(
+*η y8~Y+)v8*
++ν y8~.(()V2)u7+
+,υ eWA(y*gI(
++σ y8}-(()G,()0*(O0*(k-)
++χαν eWu(
+*ι y8}R(
++αιν yRwy+
+,ν eWB(?>W(
+-θ eKx(
++μησ x{={+
++σ Z)-+3V2(6Q5(Q,=+(.?T
+,ησ t)E(Q,V+`k,(
+,θω Md`Ik`>(
+,ο yF+`,(*A(
+*μ eCF(
++α b:zm
+,νο b;wo
++ελ eWq(
+-ε y9F2)_92),`6(
+-ω eWj(
+,ν x|mN(Q.6((S2(
+,σ y9;W)
+-ω y9;g+
++ην y:-(:
++ισθ y:Ei(
++ον x{FSS
++ωρ b9y?
+*νημο LR1+G33(M5;*(0/,(<9(
+,σθ k]/(+V+-I^A+(D2(M390
+-ι y9jy(
+*ο 0V(-y0OQ9(1-K(H+-(++/(h*.(,),(|;4(,):
++ι ,S9(y4R9(()?()09(
+,γ y8}-(*>K(
+,χε 1j2*Ce,(8^F(/D2(V52<]q2(
++λυν yrIe(
++ν y8~1)()2*)uO0
+,αρ x{pu(
++σ eK/(R[0()0-((n/((+U/
++χθη y0+M(
+*π ytR9(2W:(
++αθ 2[9)y(Q4J9d2*/2-(+l/*YO00
+-ε 2[_(Gv8(
+-ω y\_v(
+,ιγ xzxK3)M0(7xF.
+-ζ xzsW(()JG
+-κ W`Z0
+-ξ eWx(
+,λ =]-(9o7)()3)6T2(y.P/(BM/((n.(
+,ρο x|mn(
++εδ MqG)G.:)y9]1(
+-ο bFxs
+-ω eWv(
+,ιρ eW-(+X4,d\@8
+,πι eWt(
+-λ eW6(k\J)77C+
+-ρ eWB(?^[*
+-τ x|m{(
+,ρι Ip-(+-,((02)*>.(>C9(?>3((/8W
+,σ x|mL((PN4()+5
+-ω x|m5((Pa(
++ιμπ eWw(
+,πλ eWC(>fL+Im/(
+-ρ eWs(
+-τ x|mM((PF,()03
+,στ Q1O+Zg@(;49(
++λ eWR(:[.(Mx.(30C*
+,ασ bJtw
+,ε eWF(k\M(2S2(
+-κ x|I^.C+E(
+,ησ eWL(1P0(5B37c~(:-O+F(.03
+,οκ eWQ(
++ν ??S(
+,ευ =]:(OyI(D((-Z0<(
+,ο yG,<(b6M(
++οδ eW,(>MZ-`T3)
+-ι x{{:;()X9H1+6@K-)
+,ι 7u.(Ua=(B0/+J=.(
+-ο g1E(s=O(
+,λι x|m{(
+,ρ eW.(SlZD.09+
+-ε eW2(?>2(B^S+
+-ι bE.8+:.(Sk1+()<>.0C1
++ρ x|mX(y)2B(
+,ακ /Q5(uD4(VP6+
+,επ N~<(>XE(y0t?(
+,ησ eW-(?\m6()+B
+,οσ 8>?,(6+L?V8+d/(:3=(<>M0*
++τυ O({;
+-σ eW8(?>5(pwU?
++υρ xy~L(*nH(
+-ι xz-W*
+*φ bG?Iy13N(
++αιν Ty1+8]/(@X/+JD2)J.0)
+,ν 902(=v2(>X5(=J,(;[E*
+-ε 9_:-8W/(CH-(?>.(9gF(>?-(
+-η yrOZ(
+-ι 9^1(Sx1(?>/(9g9)9v1(bb/(
+-τ bGPC()4pyD:;(
+-ω 906(x}MU(
+,σ bG9?^{-(G02*2/L(
++ερ Ip,(2P-(?\,(8wD(mw5(
+-ε ykgm)
++ιλο eW2(=k5+)R`(
++οβ eWZ(
++ρ eWo(
+,αξ eWD(^[X,
+-τ yE3Y0+AL*
+-χ yEFY0
+,ον yYVp*
++υλι A7@(0mR;`<92
+,σ y(J1+*D(4
+-η mB/+<=<+(79:K.1(5y,(
+,τ N0+-ZK:H(vE6=8-(()2(
+-ε bIYm
++ωλε x|m{(
+*ψυχ 7u0((-SZl{),
+*ω y:;i+(b1(
++ν eW2(RO0((S>,(k;6
++ρ bAq9
+,αν ju:((g/(3v/(/[/Pp2>+*72(
+)ν )/(V(<(Z(k([(^(F(+(?(j(1(h(2(4(,(;(i(3(r(4(w()(2)2(1*F(1(T(1(H(3([(.(6(-(p(1(,(L(9(.)X(.(L(.(4(K)+(2()(5(z(7(J(2(>(4(J(F(a(,(J(/)g(0(>(H(*(A(/(>)](s(X(/+`(4(K(-(A(-(S(7(](Z(.(/(+(.(1(0(:(4)c(H(S(,(B(C(,(2(/(0),(0(k(/(+(-(](?)N(/(?(0(;(1(p(2(G(4(^(1(Y(2(i(/(P(-(s(2(6(0(i(0(x(9(2(t(.(1()(.)3(F*0(-).(0(Z(-(8(B(+(B(O(<(:(:()([(G(Z(<(>(:(C()(.(3(.(E(E(1(,(S(i(*(5(<(r(Y(F(A(/()(2(c(3(^(4(W(3*9(1(x(,(U(-)I(w(=(4)7(9()(y)O(l(B(0(*(9*;(9(0(,)=(t(p(6([(t(X(8+b(q(s(/(=(H(3(9(K(-(q(,()(/(/(U)>(1)8(9(B(C)-(k(v(3(-(2()(4(-(t)n(0(<(,(|(e(Y(l(V(?)E(S(6(,(5(4(2(0)m(.(^(s(Rv](`(9(P(0**(0(1(2(Z(.(c(,(9(q(L+8(7(-)0(.(H(-)t(/()(L(2(4(o(-(C(v(B(/(Q(2(.(?(E(7(V(0(+(:)e(0(D(.(F(5(P(,(f(.(2(-(o(4(,(8(9(B(,(6([(.(g(4(0(?(W(2).(-(,(0(h(H*F(/(W(3(}(?(Z(2(a(?(;(W(=(2(?(0(E(/(j(-(B(6()(6()(F(-(K(5(S()(L);(q*s(H(;(F(>(1)+(G)a(/(t(;(K(>(F(-(+(-(9(:)?(A({(0(T(p+Z(9)1(-(K(D(a(y(O(9(?(/([(9(F(0(+(p(.(-(,(O(L(5)@(4(n(/(.(.(M(6)?(2)F(J*M(j)Y(Q(o(.(.(2)H(.(Z(-(.(-()(.(6(.()(2(@(-)v(0(3(/(>(>*V(;(s(0)@(0(G(/(5(0(Y(X(T(A)O(/(S(7(:(i)S(-(.(v(6(-(.(n(`(D(H(t(k(9(J(1(R(:(Z(=(n(/(0(;(0(W(J(s(w(.(Y(.(S(v*)(/(k(/*C(,()(5(P(,(+(m(*(.(i(0)<(,(1(/(h(5(e(7(1(/(Q(0(L)-()(=()(?()(8()(@()(1)F(/(6(F)C(B(1(0(-(-(S(0(,*F(_(2(?(o(G(-(Y(-({(1(5(M(i(2(m(t(P(W
+*α z+KX>)c-(
++βρυ .C3(M}2(E`I+()4*.E-(
++γ /b:(]t6(@u3+(),(
+,χ eCP(]G(,hL9(
+,ων 8m(-79?(EX=(y/U;)
++δ eW2(yDfj*
++ερι 2=e(
++θλ yW4x(
++λ y\_t(
+,λα eW/(>=4-()1(Aj9((-5(8I23
++νθρ <{.+Uy5)3p5((s*Q(),*-RF:*}*-
+,τ 8>2(>g2((|T)4T.(10.(
+-ι 1e9/E@+-(O-+()OL(T-+w9*2:6(./=*0?O(=
++π yaev(
+,ερ x|my(
+,οθ z-/x(
+-κ eW2(?>m(
+-λ x|mN(O~L(
+-μ x|m[(Q.9(
+-τ x|mk(
++ργ J70*D792P76*?{2*
+-ε eC.((<2((nG.P75(821(=c.(
+-ω 909+9/2*D72-P74):`-)-C/)
+,ετ yTO3(*f/)QdU*
+,θρ ;tj/
+,ιθ x|m4(-0F(@UN(
+,μο MBF/(v5)?FJ(
++σ z+>{)
++τ v~-(JMg(
+,εν eW2(?>=()4/(G,H(
++υαγ k]E(S0X1^90(
+,λ y9ju(
+-ι x|m_(+3:)
+,τ eWv(
+*δ y*uH,(9/+(+-4(82/Di)0
++ε `,1.()2/-R3(@_5+()5,
+,δε yrI`(
+-υ x~H6((:[2]-/(
+-ω z-/j(
+,εσ eWo(
+,ι `13;-N-(@`3-(O+>*5<1Kw45
+-κ Vl2*6j1(@X4+JDF*
+-ξ Vl3)6j0(?>.(K^B)()+1ba1(
+,κ z*zk?
+-α Ij1(y`8e@
+,λε <l@*I]2(,?0x@:/(2|6)HD6(
+,χ OJ3)E09*f90((I;)X*1(
++ημ eK9(gm7(.eE(
+-ο \Op(
++ιαβ XL?+ao=(IKO(
+-θ 7u2(j}/(.V.*(g<,x{P6(
+-ι eW;(6O9(0nQ(
+-σ yOfa)
+-τ x|m\(?M1(i]2(
+,δ [Zd(
+-ω x|mp(
+,κτ x~3\+:{9(
+-ω y/3>((??(3-?(q_2(
++οθ y*uF)(90((+-,(8.((//F
+,ια 6-0.O61)(,<+()>,0+-(Z44(Sl.(
+,μυ x|me(
+,ξ eW3(4PO>0y.*
+-α q}^(
+-ο J;/*7[-(3h1(4PN,
+-ω eK2(4\M+
+,σ x~Hf)
+-θ y+9b+
+,τε x|m9(-07((9Z*
+,υν z-/y(
++ρ z)by(
++υ eW.(@p2,(6<FD9*.cP9+(-70
+,μι bbnv
+,να MzC+H;,(mQ@(
+,σ vW.(/pl4
+-α eW9(@p9+(32^(/9-]-/(
+-η x~IhS]D;(
+-ω x~Hz(
+,τ eWq(
+*ε eK4((4;(?>/(y/A8(
++βαλ N?:+VVS(+A31
+,λη x|mB(+B:+()2)
++γκ ku-((.2,(3;+UE1(1n.(W=/+
+-α 2^9)0V-),Z8NDg1(nkD(
+,ρα x|my(
++δει Vl0(6j5(?>5(K^D(
+-χ yBLc(
+,οθ M=H)@6S(
+,ρ y*?0,(*i,
+-ε y*Ar+KS-(
+,υν MqB(y=c>,
+-σ eK/(@|^2(:6+
++θηκ eWA(@\M2-d6(
++ιλ eWm(
+-η eWx(
+,ν eCc((<8(
++κ FX=/3}4,)j.(FU.*:E(0=y/*<[6++G-+)[(,
+,αι z(Vv(
+-λ .m8*()3(si=(aj:(,24)
+,ει eCG((<P(
+-λ y[Fs(
+-ν e5Z(D.I2
+,οπ x{|w(
++λιπ yAV{(
++μει x|mP(Q.G(
++νηκ (=/(7i-(y2N?J()SB
+,ο KO6(()T)s[,()R,(dI2(
++παγ x|m<(*Yb;
+-ι `G@(.23(<OS2
+,εσ x|mS((PQ*
+,ισ eWr(
+,λ eW;(>oF.c|?7
+-η cC-()q/((>5((42(>n6*c|C,
+,οδ xzX4()Lm+
+-ι xzXt(
+,ρ eW8(?\a+
++ργ /V(L+v(-P?(.+{.5-v/(*_+,^JD,()(L(+,2
+-ε /Q93(+(GX4-C(@({*o)m()(\3<(7X](L(,LX
+-η yGY,((,-*(*?+
+-ο bj)K*l1(?>.(Ik9)(,52=*.(
+,θ x|mt(
++στ eW/()Y/(?j2,3A:)HV-((I.(X*-(
+-η eW;(D,9+RCC(H\1(
+-ω ok,(9o2(>26(<9J*H\,(
++τ y~CR*
+,ει LE(,A:2(Pn+E(*?=D~:*Wg,(
+-λ xzX`(
+,ρα yBLo(
+-ε xzXt(
+,υχ x|ma(4)=(
++υλο ACf)
++φαν 9`Q(Sv;(y4q9(
+,ην eW=(bt=(,H/(Y,3(
+,ρα yE3(-(;z1
+,υσ .]1(v8.(,i?,(7=?ke,(
++χ eC3((<7(v05(@zF)
+,ει LX?*@r.((43(=)2(1@-(tl9(
+,θ 2]Q*Zy@(
+-ε TAu(
+,υρ yQ/xG
++ωτε eWr(
+*ζυμ l+h-
+*η y,pr(
++γ x~[@)N98(^B@(
++κ x|my(
++λλα y>XZ(^zD(
++μ (=R(y_lN(
++ν dC.(Mq8)Hn:((91)
+,εγ /bG(]tQ(
+,θρ <{-(PO4(-R@(3pE(.G2)
++ργ yGY9((.?*
+-η xzXA(L/T(
++στε eW.(<.6(()\6
++χ 2fD*y[AF(
+*θ v9,,.\,(_P/)H8Q5
++αδ us7)(*3)(a-(<b0(
+,πε x|mm(
++ε [Zc)(8-(
+,ιν z-/y(
+,με .C@(vRM(
+,νδ /b3(JY-(K|>(,G-(+I3(y+//(
+,ωρ G{.(.r8((8/(UnP(-73(
++ομη KOF(()](
+,υσ yMlW(
++ρον L-;(?+3y(k3(@y2(-N/(eF9(
+,ωπ vfi(
++υμ KOF(()F(yZO6(
+-η KO5*()N+?`,l*N-(
+-ι KO?(()I(
+*ι 4J(-o;*3)8/()d(J)0(1Ay-.g\2/(>87
++αι eW2(y.J6(>81)(49*(51((2,(
+-ω yky<(>DM)
+,υσ 3[1(,PNe(+B,
+-τ 7~m2yMe+9Df(-
+,χ 4\X(
++δρυ eWG(?>M(tB/(
++κ X^+>y;C,(.W1+56E+(0/((^-(
+,ηθ yBLr(
+,ωσ yCKB(PV[)>8.(
++οτ 4i:)uBF,?R4-
++στ g1t(
+-α ??-(=*.(9>0((y3(ob.(-S8(
+,χη .CO(_<I(
+-υ Mq3)(12+*E:4=?:(p.+/R-.(
++ψ y1Eg.Cd:(
+,αμ y1E{*
+*ν yBN*5(Rb*
++ακο 7~V(
+,τ v~/*JMc(
++δησ KO{(
++εακ S52,)X1F(6H*lX?(
+-μ y:/R(0qQ(
+,νη 7~0(y2Od?(R2(
+,σι y7GZ(
++ο KO?0()2*+F-([65)^a+,
+,ηθ eW\(
+-σ KON4(),)+F0*yEM-(
+,ι KO,+()90^T0*72/)0e1+(/+,()(QNi2+(*2+
+,μ y1nE((1N/
+-ω eW.(K?F((1G+
+,ου 4o,(>`P)B/3(9(-(6c-(
+,ωμ eWt(
+*ο eW,(DMJ)Jo1(Wa,(
++ειδ =],(x}o0(WG/(>JPE(8.((,0(
++ησα y*|\(
++ικ s}2(()0(0n@(+3F3
+-η eW.(?>2(+3_-
+-ι x|mO(+3C*
+-ο s}1(()5*0n2((d5+*N>/[f/(
++μιζ eC9(+C4*q<@+5L0(
+-σ eC>(+C;*q<1((,+4(+045E,(
+,οθ O.2(ah\(xz@.(
++ν R<Q(RY/(/+?(
+,τ eW:(\p6(?}S(
++πλ ;H^.iM9(
+,οι NB1(y[s;u(01((5;(
+,τρ yn+]*
++ρ .C4(vR5(,h5(Z1:(
+,ι Y;2>)40F.I,(we2).[<(>9--
+,ων x|mm(
++σ z*p,*(@?8(>=;(,9,(+-+
++τ eK2(yDrg*
+,ητ R<,(yWt1((5\1
++υ eWr(
+,με R<0(;C-(yDY/((5G*(5/(
+,ντ NB2(y[nQ)
+,σ eW,(=)0(.q2-X{<(=)0(
+-θ z+<y(
+-ι eG<(y3y/)(+B(
+,τ R<4(;70(?J4(y-RFI
++χ d`2(_18,?u4(+g.(*@.7(,=B
+,λ =]1(<^0(;C.(V5N+-g0(
+-ο 2[6(Z{j(
+*σαρκ E^H)_79((@3(VI.(
++ημα x|Xm+
++κην x|mY(
+-ψ eWl(
++πατ eWr(
++τ O,Q)-=0(9>0(
+,ασ =]3(9N;(>S0(D,7-ec0(Co.(
+,ησ yC,;)]1?(
++ω P8I(
+,μα P8U)y53<(
+*τ 1w(,ru5(-0/)(9.*(;A6
++αλ \<1(Z.0((-Q*E(>(
+,υθ A~(6Zd(n)8A=(*BB(a1)(w*3(*(6+*)/2V(A(.(1-4(-(}3-+k(/1M(1bG(9
+-ο usQ((*H(
+,φι xzX4(*=0(l84((*G,B/,(
++εθε y?Zk(
+-ρ TAY(
+,ιλ R<.(*y,(8I.(Hp0(/y6*(-0(tg?(
+-ν eW?(DPa+
+,λ y7B6*?*R(Ka6(+:0(
+-ε /Q7([\8mj>C(
+-λ eW/(PjB+E.J*
+-ο y7C_Ktk>(
+-ω yNDz(
+,ρ y+9g2xxE5(
+,τα \O2(vwS(
+,υθ B0*4NO*65`.;()DH/h94
+-ξ eW2(K76(J:.(0f2(>01(
+,χν x|my(
++ιθ y\eq(
+-ε x|ms(
+,μ eWA(9I/((+>+^]8+
+-ο g1?(7rU*_E7(
+-ω v|j/
++ολ y7B-9(-SWDt(;(3>8(w(x(:+6(;(Y+x(9
+,πι y4:\(
+,σθ y+9q-
++ραπ N)<+>s3*(b3(sV1(0S;+
+-φ y\_s(
+,επ 2`.(Xe-(BZ.7[5I+(,+7
+-φ c<(-
+-χ eWQ(v0F(
+-ψ yZ.|*
+,ομ yz-xH
+-π N*>*?U3(sVE*0S2(
+,υφ V:0((4=,793()Y-(=d2(Fh2+fQ/(
++υγχ eW-(?>-(-E0).[2)(00((,-6Rl4(
+,πω x|Xx*
+,χ O`,(*[5(;C.(?>6((P1(3X0(
+-ι y+3w(
+*υβρι OXS+=~9(
++δρ 4X0(-WNFyiN/(*I1(+10(
++λ y8D8((*Y,
++παρ id0(;18(*-2.()1,(3-h*v1(
+,νι eW0(Cw3:(c,(j.Q0()04().g
+,ογ yq;W)
+-σ bo+q.t.(6F1*Ti-(KT?.(+-(
+*ω 1n+:DS0+y[nT5(2)`(+4.
++θ 1n*,DS5)+y,(yX(,9(*N-
+,ει yk.8(?8e*
++κηκ x|mv(
++ν eWw(
++πι N}?;(|L0Tr4(
++σ 1n+=DS0*<e+ZyG1P2(3(7(*2-
++τι x|~dS
+-ζ >12((wJ(y6vI+
+-κ eWH(7e9v
+-σ ?)J(y6vF+
++χ b}pk4:,(.,(L
+)ξ ,a/,.*(1+N(2<W(.([(4+I(17D+,)A(.(5(3*5(.*W(4)Y(.)QZ;*h(23i(6+y(2.g(2,a(4(*(-,K(B*V(8()(3<0(/7)(@9O(B(\(=(q*S)0(2
+*αγ /b,(W[@4.A5(:[,(,b.(
+,αγ TA1(2|?5(.+/(,20.7/(q33*
+,γε 85?*S-K/A[.(
+,ορ MkE*(03(=F/*h_-(7m.(*~/(
++δ yiLl1
+,ελ NwG=6I1(n5;;H:.+
++ημε YS=*D?6TPn4(KAC(
++ιμα yf3z(
+,ρ >W,-N-.((?0*(cJ(v06(
+-ε eW5(*+-+(x;8()+8cR,-/I4+
+-η d]z,
+,σι eW`(B3:(
+,τ ,a0(KA-(=\9(np-(=e5(A)<(
+-η eWs(
+,φν W]2>y1[P27dA1
++κισ 7~0(y+J?((*65WO@*(-68
+,ολ eWv(
+-σ /b/(yc;k4
+-υ yG,M(*lF(
++λει V2F2(-:I(*/;7F2(
+,λ /b[(
+-α .C?(vR>(
++μαρ x|m{(
+,ην yi>ff
++ναγ y@2i(
+-λ eW[(
+-σ eWP(x{d/)()8(8m.(
+-τ yWbt)
+,δρ EC6(_R@(a]2)3>J)
+,εσ yb=?(8gQ+6,2(
+,θ mTQ(
+-η TAO(PTH(
+,τ yIp6(
+,υ eWo(
++ξ TA5(2|Y-.A3(
++πατ Tj9+(46(8`0(0z1+m55(
+,εσ Z<0+/v2/+L2(UAN+_O,(
+,ιν W]265y-(xzaF,7dE-
+,λ ukLF/*6(
+-ο LS`(
+,ορ =:](
+-σ Z?1*/w<2+HB(Ua4*
+,τ .O`,xxy9+
++ρ >VG+O)N(y;F0(
+,ει eWu(
+,θ TAe(
+-η eWt(
+,ιθ c9(,^;D((~N(
+,κ /b8(]h-(m@1(:y8(34E(
+,ν eWx(
+,πα ,a9(_zL1()(-(>-)*=6(
+,τυ y*bV(*6D(
+,χ ,S.((62(X_.(203n@s3)Ug8(
++στρ x|mU(
++τμι yMlt(
++υτ OJ/(?fL(Dg2(jK6(
++φαν V2A(7Mc(
+,θ yqXv*
++ψ y(Ix*
+*ε eW2(6@?*(-07(1/*(*13VH(,
++β eW9((^S+>_2(
+,αλ ]z-(*TKG-03(+v-092-(
+,λη 70-(QHH.,z7()e0(y2~/(
+,ο gm{+
++γει eW2(*<F*)C0/(x1+y<p-(
+-ν eWL([tD(
+-ρ eW/(,PZ2y0w1(
+,ηγ yb=u(
++δημ /b1(Qj2(1p5(Up0()3D<lR.(
+,ιδ eWn(
+-κ eKt(
+,οθ eWt(
+-τ 3gt)
+,ρ h2_Q
+,ωκ _,0+2D.+2O-(6C2(\E3*B50((D,+
++ζητ TA1(=<`9r2/(
++θ TA-(9G.(+g6-;M/(08-(x~?.(
+,εμ x|mh(
+-ν eWH(x~M?(
+,ρε ^5K(-/W,
++ι /b-(H9-(*H5(3f2(*><,0N6(
+,κο eK5(+}/)()9*,_-)5+:(
+,λ d^M0(xK(\./(
+-ε a*[*y0/2.?Y1(
+-η eW6(+p4(@jP(fU3(
+-κ g1u(
+,ν y35L)():-7>5(ib0(
+,π eW=(=)8(*=/(I>2(e+3(
+,ργ eWF(a06(
++καλ eWU(x|(H(
+-υ eWG(?>G(
+,εν M*4*(r41VxN(
+,ι eWt(
+,λα nDD+y,-T(
+-ε go],
+-ι Tzi7
+,ρο eWp(
++λ d\<9(?4.(c8(LD2(
+,αβ /bJ(yT|Q(
+-θ yrIw(
+-μ _sk6
+-σ ???(:|;(y2K=(
+-υ R<B(;CV(
+,εγ a*6(,U<(=)2(a/7((c/(
+-ι UNy)
+-ξ V<+12rmD
+-υ TA0(3yMB-D8(*r6R
+,ηλ ,S?([jF*.r/()@8*
+,θ `9.7(*,1(+<=-A.(*X*-(6*9(3-4()(-(*(U(4.M(+(B
+-ω `;L*-D8(?>6(
+,ιπ UNo;
+,κ ,SO((6<()P9+
+,ου eWt(
++μαθ YGv(
+,πλ h5u(
+,υκ yq:Z+
++ναν 1eT(]K?(
+,εγ eW3(=)1(\=?(9r>(
+-χ OMH(`dL(
+,ην yi`U(
+,ισ w@{*
+,οδ yk+v(
++παι \?o)
+,ει yulZ+
+-μ -M+0*=5(JY1(RY3(>+G(
+-σ ,S9(B]-*5i/,8d-(*5L/(*/]
+-τ h{(2
+,ιπ yBLn(
+-σ eWv(
+-τ TAS(R@L,
+,λα yE4|+
+-η 0y2)\]L(^\?+
+,νε im{7
+,ορ `;?+,y1((J8(0ZC*
+,ρι y_Tw+
++ρευ `h-(,739(_-(,+,Hdf/*@k6+():1
+,ημ WpB((8;)5VL(
+,ρι d<v.
+,χ `937/v,/EL(.
++στ y35V0()-19}-/
+-η ,S?(y5[](
+-ρ OMI(
++τ eW0()l4.4X9-0x6(]X,((=0)
+,αζ eW1()j36(*-0)h-2(O+.?M/-
+-σ [;+32D.()j27(*09)h+1?t,+()-4
+,ει cF-(.gr0
+,ηκ yt7{2
+,ιν h,{+
+,ρα OaE(yJgT(
++υμα yG,v(
+-ε MAL(
+,ρ ^/,(/P5(*A4+BuF*
+-η eWx(
+-ι x|mM(-xM(
+,τε eWb(yBg@@
++φ g1g(
+,αν eWR(
+,ην ,Sd(
+,υγ _pf+x{n8(
+-σ g1t(
+,ων eK?((4B(?>:(
++χ eWG()YC(
+,ε _n[Ix{T2(
+,υθ _uU0lV2(L|>(
+,ωρ eWw(
++ψυξ eWu(
++ωσ 2[/(iJh*xz=-(
+*η `>1*-A/((y,(,R0(G98(()2+
++γ bU12+*2(+K.+(E0+(,+1(*0,@l/)
+,αγ _HS=()0N+|/(*93(
+,ει eWA(*=K(y3>=(
+,ησ bU60.j1*(.3,@l2)
+-τ \O-(HFM(-EI(Fe.(
+,ορ y6{1(PX`7
+-υ eWw(
++εσ hIz*
++κ 7~.(W>-`MZ*-],17()NT
+,ον 7~;(M;4(y5bN-
+-σ g9(Jy+baA
++λασ eWR(+vN/
+,ει V@f2
+,θ `>98-5-((40(*q7G(:)R())/(/7^())x
+,λα [^{(
++μαρ eW<(fCI(7l;(
+,με ,aI(
++ν dC.(MqY*(-22Hz-(
+,δρ EC>(_R@(lsL(
+,εγ eW6(roK,8A/(9o:(
+,ι _mV1-iM(
++πατ yh?{(
+,ορ eWq(
++ρ ,a7(`u>([t7(Xl5*
+,αν :k0()435QS/((4@()u?Y
+,ευ dxIMy+42*2D3(492(
+,ημ ,a2(8{/(LT-)+M?(*]-(()1=]u1(
+,τη eW<(?>^(
++σ V)127V0((*24mF(,/N1(-E.+1G52(-17/5(.
+,κη eWw(
++τ ??L(N@N(
+,ασ ,S-(92.(HJ1(1D7,s*6(?+8(
++χ yp:r)
+*ι /b.(JY1(3f-(*>/,(-2+-A8(*f/:(6(?<I.(
++λασ eW8(+_.3gS/<-Q?()N9+
+,εω Xd{(
++ν s}[,(*,*
++ππα d1t(
++σ eK0(6Za*
+,τ ,St(
+-α ,S>(a,G(*)6*Ys.(
+,χυ yBL>(bI?)
++τηλ /bA(]tU(
++χνι y+na,
+*καιδ TsK(y>-L(
++ουβ g}v4
+*ν yIpv(
+*οδ `>2.0IG3(15=
++ικι ,St(
+,σ eWV(q;B*
++λοθ V9(0,z>-2K8(,[9:bv/*(T-,
++μ stF.M2.((^-(A1C(
+,νυ y/3I(FaY(
+,οι <nI.=M0(yAQC(
+-λ MkE3(0N<
+-σ -Ex>
++ν R<N(_xL(
++πλι g13(4f:(0}5(
++ρι ,a-(e(^9()+.uw/+
+-ζ TA/(=H6*(Q5+:b8(OR0(;A(2()0+
+-σ ia?-(?20:t=(6L-(TH2.
+,κι ho{I
++στρ =]<(Oy3(+T6)y=Q4(
++τ g1J(u5S(
++υ eW@(6@Z(0}.(
+,δε OC;*0g.2(*+05R7(Z~9(U0(1()+8
+,θε (>,(O-A*0j/*5Q6(Z~2(C10(9X(2
+,σι >.+2t1(7G_(D()({(6(<(?(;(n*R()`9F-(1
++χ g11(=d2(Ye2((g3(+32(
+,ωτ b2t)
+*πεδι i*X)
+*υβρι =]:(9zV(U=7(
++πηρ ,S1(a,?(U(T(
+,νι y|eI(/IQ(
++ρημ y^Wy/
++φαι OGg+
+*ω ,S,(cC(-*C+6(*-4(/JP(+(.+_92
++θ j+-2(/+2(*<H(//.(+*1(,4l+[0+(.({
++κει x|m`(
++λοθ [4K)2K7(,[?(
++μολ Mk](?_E(
++πλι eWa(
++ρισ eK,(,>?,;46(>+-(LiA6F(.(
+,μ x|mg(
++σ eWd(
+,θ iOD-;F5(t[M(
++τερ eW-(,Zn7
+)ο eK-((4/(?>2(x}L4(
+*α yG,P(
+*ι eK7(?J6(^q>(=F5(
++κ eK.(h~(6DC9,</L+,B/(
+,οτ ??4(yTNm(
+,υι yke{(
+,ωσ yke{(
++σ x|mT(t8I(
+*ν eW,(3VF)xx|:(
++τ Kg0(;L3(Ji/(x{z0(
+*ρτ GC2*:2,((*,((--(:Q*6(;PN(*1XYH(xNH1F
+,αζ GCJ,LuA-
+-σ GCM)LuA*
+*σ /b;(]tI(
+*υ TA;()ZH(7W9(
++σ y~Uq(
+)π /b-).O(0,>(27|(.+P(-(-(14c(-3),(?>@)/j(,=S(5D:(?6q(,()(3()(,,E628s(.
+*iσtο cwv(
+*α ?h2(+j1(J,A(
++γ /u.-(9(/(W+0\x0(@u01(i(/(-+7(:)8Zw,(=?+5(=(K(.2:4Z(?(-(Y
+,αγ R<2(;CI(=)2(Fs-(VT2+
+-λ TAI(=cR(
+,γε W0),xzn4?,w*2(*+2(D(2(/SM()/I1<+h.m.(.>(;
+,ρυ eWm(
+,ωγ .C4(_<,(;U1(-K4,[u0()|.(;]-)
++δ eW2(?TM(
++θ .X-)^r>(ePR/
+,λ yTec2()2-
++ι >1L(yFVD(5f.(
+,δ y\_S((c?(
+-ε F)6+>0.((66*1@B(
+,ν K{)/6*(V0](-Mpc?(*,2(),.(-0B
+-ε eK,(K)@,()>C()-/()1.
+-ο y1LX+()3+S:4(
+,ρ 1e,(44,4Ij+4()*/)[*/,F.(,`>?x}/,(
+-ω y?|l(
+,σ yN(l*
+-χ dtK2t99+()0?
+,τ y9}q+
+-η y9}v*
+-ι y]Cy(
+-ο y9}x*
++κ z-/m(
+,ολ Nh7(y4]2()A-(5K9(/:2.
+-υ >13)(0/(Q@@8()7-PS/(
+,τ 1a>(2T72O<I;
++λαι R<0(;73(DR2((yOA6O.(
+,ει /bz(
+,ηθ Y69(yMGj(
+,λη 4XB(Bq5()`3+<T5(1.8*
+,ξ yXcm.Ak1(
++μιν cKxm
+,υν ?S1*N,/(.W2(ZQ;+Qw/<(501
++ν R<,(-~(25D2(y*H(7()(92V?*(C;+
+,αβ eWi(
+-γ /bE(y8O2(GZA6
+-κ TAF(PTU(
+-λ D~-(y@D.(+x>-(*=7({4<
+-ξ y_dd*
+-π eW-(?>J(ctK1
+-σ 1e0([q6(?>2(-,13\(/2+j,(
+,ει /b-(s7.(c`4++2R*
+-λ /b9(yWg21(00<(.,+++81()6.
+-π yrO{(
+-ρ /bd(y:i;(
+-σ R<<(;C=(DCM=
+,η R<2(;7=(xy5>)++;(
+-γ eW8(xy9_;
+-κ R<2(;C-(xy)7+++8*()6*
+-λ /b2(yWuH/++?+
+-ξ /bB(JY0(y5M97*zA(
+-ρ x|m9(^q`(
+,θ rn8(1~d(
+,ι R<2(RY5(a\2(+99(()?*
+-σ 1e<(Eg2(UH/(-,M:
+-τ eK_(y+7?(
+,οδ y_`_D(`+3*B/*
+-ρ /b1(HX0,(+A09b5.+^-(tn-(
++ξ 0.2)]Q.(@uF+(]2)rL5(
+,ι M]1/44a)
+-ω eWs(
++οιδ x},i8
++πορ 0-3FL<5(0~E+d41(B;7(
++ρ /b.(Y?4(,]7(,`2+:]/(x{0.(
+,αι x|mm(
+-τ XE.+9>M.:z.-50-?,E=*
+,ηξ yGXu)
+,θ `yR,,]0(?>3(jQ4(
+-η a:LK,EA(m(8(
+,κε yBLA(@yM(
+,σ 7u/(Q,H+(B=(Vn8/
+,υσ eW?(B,B6*@Bm
+,χ cN)1p3>.(R+5(k62U_.(
+-ε yYNu(
+-ι 2p(=X])^PT(0LSgH
++σχ eW3(eD=)(3-((3A.
++ταξ eW2(gPm6
++υ H4{(
+,λ cCE(*<E(p\5(
+,ξ x|mo(
+,ρι 5E/(L0F(xyF8((48/>8-(
+,σ eK[(
+-α H9C92+4(;C2(?>5(D^2(
++φ y@e?(Yc9()zI+
+,ι .CK(_<J(
+,ρ cLz@
+-ο cLna
++χ eWp(
+,θ rx7(HkL+2`59^Z.(
+-ε UQs(
+-η eWm(
+,υν eKJ((46(-F2(:k(S
+,χε yX<u(
+*ε 4f+6*B(-*B(0@x4+kx/+9@(/+H(.(/,10)->(i0*(u97
++β <-B(QRS(y4w2(8H(A
+,αλ eW.((y6(</4(-V=/643(
+,λε TA3(9>D(x{RS3
+,ου `G.(Hys+
++γει x|m`(
+-ρ OMx(
+,ιν 3^S(?xF(
+,ν 3_`2Yw1(\I2(
+-ω 3^.(()92()+{?s.((,9+A~1(v0/(
+,ρα TA-(9>,(<r,(*K/(,?J+1*5(
++δ eWT(?>?(
+,ει Ty,)8].(*m58`/=*Fr,(
+,ημ /b>()|I*s65(Do0(
+,οθ T6I(yF;J(
+,ρα .lK*yY=E(
+,ωκ eWD(?>W(
++εσ y~ZQ((>O(
++ζ 70E(<m?(yNh?(
+,ητ eWF([t/(@y=()|1(
++θηκ eW1(>{\9)`,+
+,ομ MP|(
+,υμ MP7+-(32-K2(():-5b-(yB=0(
++ι R<-(;7/((47([t,(B;-(
+,γ /b?(Ga0*>;0(.a3+()-2k8.(S8+/
+,δ R<2+y)Y)?(//90)-D(i<,(u=?7a(x
+-η R<3(y1a3+(i9((u7)
+,θ xzX.(S~9+@g-(Co2(
+,λη y[Fg(
+,ν eWr(
+-α U?-+8<?4(*?P(*?(
+,π [|6(1ZC(=)1(y1V2(
+-ε R<4(;7-(uR6,(i3((u7)6X,(
+,ρα M.2*(,1+@M,(+[.(y1>,(+G1+(,9L
+,σ yOWG-Hy/);]A(
+-α 1a0([u.(@u<++}7+
+-ε eWb(YT0(
+-η eKW((41(g=2(
+-θ Q06(<O4(;U1(Qa/(+p:)
+-ι y]Cq(
+-π x|57((`m(
+,τ V*X3x|j.+(.*,Oc-(
+,χ ??C(N@7(?>?(
++καλ eWD(?>/(.>S/
+,ει eK,((4.(`T1(SK.((C2*6j*2(*8-
+,λη KVE*AtU(
+,ρα e`;(?5U(
+,τε /bE(VE1(4.D+y0C1(
++λαβ 9qU+SeA(y+d1(
+-θ yD^e=UQ4((A2(
+-μ xzzg2
+-σ z,Ot(
+-υ x|mv(
+,ευ 1a2([u0(@C/*skG,
+,θ eW8(?>4(/k(2m-2.
+,πι x|mw(
++μβα =:-(PE7(D<S0
+,ει eW<(?>_(
+-λ RV|(
+-ν ??t(
+,π /b<(y46A)(:/((69*
+,φθ x|,1(>~t*
+,ψ /b-(y46Z,(H-)
+-α eWZ(?>?(
++νδυ x~HN(s8E(103*
+,εγ eW@(?>^(
+-μ eWs(
+-υ 8/d.UP;(
+-χ C},(IY6(=0B/,m1/Zx,(
+,ην R<0(;79((4/(=05*/w1)
+,θ R<<(;C9(NpM+
+,ο gpZ/<|1(/+0(f=0(
++ξελ /b9(]t1(v0>(Lj8+
+-ρ eWD([t6(Bv8(
+,ηγ Y@O(KUH(
+-λ eKw(
++πεσ G1T+ySFF(
+,ηδ eW9(?>B(,}7)
+,λη dCB()<0(k\9(Yz3(
+,οθ Wt{*
+-ι eWB(PGI(
+-μ y;pj(
+-ν eWs(
+,ρα xzXE(
++ραι x|,:(x|eM+
+-σ 5f`3v27(
+,ει eWF(B}(F[2S(
+,ισ cC?(*<J(?>9(
+,ρι yX)J*B/C(
+,υθ dtb)
+,χ eW9(?>5(-l0+o,5+3q.*
+-ο y|YF(
+,ωτ y+5^-^x,(5](,
++σ G1Z;1;+/=;/(pq+,
+,ημ vWE(
+,θ eW2(y*g.()kY+
+,κε Nn3(>h<(v02(LEL7
+-ι eWx(
+-ο xyaw(
+,πα 5W1z0F?L7K1(@>=(y-V<(
+,τ 1Y+<(..(3O02=53(;C<(=)9(
+-α /b4(0D-(E7-(]]1)\?:)()/(54.(
+-ε /b?(y,8/(\22((.@+
+-η MqS(yL]R(
+-ο xzXD(IZ?,DC0*252(;=0(
+-ρ /b2(G~K+=u,(x|,/*
+,χ y(~(:g@{(
++τ Nh1)>b1(y,_W+
+,αν ]7z(
+-ξ x|,5(2D=)L~H)()-(
+-σ yrO?(8HSW
+-τ eW2(=)3(2v?((xC(
+,ει x|m9(_UD(NkD(
+-λ GCF*F<9(?>2(PJ.,
+,ι x}f|+
+-θ eWb(?>4(
+-μ cF,(?:-(+6h2
+,ρα eK8((48(?>@(b<6(
+-ε LX/(@~/(Hp2)GXC.]62(
+-ο eWp(
+,υχ 0:0*4M/+(+/):)5(>g5((4-(^g-)@,.(
++υξα eC6((<;(nuO*
+,φη x|m](
+-ρ x|mt(
+,χ 9p.=Nl,(05+.^P-((C,(4q;)
++φαν 9`k-
+,ερ eWS(y4wA((.1)
+,υκ eWs(
++χ eW<(6@,(?J/(8z2+XM.(
+,ει 3J-((*2.Ae5-@A-(=50(vp-(
+,ρι eWS(
++ψηφ eWL(
+*η /b/(JY4(;C3()Y-()0,(y@f,(
++γ eWL(=)2(*=A(
+,αγ /|.3(\/8(=+4\h.(A,+1(s)@+0-5m0+h(=)0(,?F4N(w(:)|
+,γε yRv41-EY6()+-8*2(
++κ gRZ+PS>(
+,ο yG,W(9VC)
+-λ eKp(
+-υ gRi,PS8(
++λθ 3L,*Fo-(92-(*99(?>2(-r3-n}1(3R7(
+,πι yr]?(
+,υδ TAj(
++ν ku6(
+,εγ /|.)J?2(;/1((0-(=5,(/~9+e+,(0F0(
+-ι y1Lx(
+-σ K{(-.@.(^87((,N?u--(
++ξ eWM(/YT/
++ρ a=9I,B0(,m=3GC26hX2(7D,(
+,εα 2_-(9u2(I*4(Bm.*;G-(Gz:(
+-ι Ss/*9c?(Bm3()N/+9x-(jf.,
+,θ `y1*(BD3,7E(y4}.(
+,με +K-(]V7+(B?4,C9(*,-*
+,τη x|)q,
+,ωσ y,p^(
+-τ fQ6(CcQ+
++σχυ yBLx(
+*ι *U(9,+(-)260)z(3(^(,(M(I,H(/(U(t,U(-*z(d)R(:)U(/+4(0([(t,V(:+W(2(-(2(5(3(,(-(\(/(h(,*M(6(-(3(x(7)T/++a(t*J(/)Z(>()(F(R(F)D(0(^(/+2(/*h(<*L(0)J(-)h(0*}(.)~(/+<(1(:(/(R(y)_(3*y(0(H(.)b(/(f(,*sF-).(2([(/(x(0(S(/(0(9(Z(=(i(-)C(9(1(.)b(.(:(,*q(:)F(2)f(4)2(M(+(S,9(,1I(-(i(.(o(-(D+.,-(C)Z(S.@(-(v(-)U(2)U(,,G(.(;(,.s(/(4(-(g(9)o(.(Z(,+c(0(-(1(x(-()(D(*(>)3(0(@(1-K(2(*(1(*(?()(D)E(<).+3(c(/);7R(C*/+G(.)M(1*L(-(O(6*M(0(j(7(A(1-8(;(+(v(;(>(g(2(+(;);(8
++β /b-(4J7):[:0+[.(;C7(?>0(
+,αι eK=((49(BA<(A[2(
+-λ /b2(]t3(?>4(+C,0()(2
+-ρ z,5v(
+-σ `hy(
+-τ c\:`yB:Z-
+,εβ <-9(9l7(?n.(C_(,()-(*W,(m^1(43-(
+,ι g1P(
+,λα eWV(hRG(
+-ε eW3(Dx,)^ZZ.
+-η eWX(
+,ολ Nn.(>h3(DM/(Jo1(Cq4(@h/(
+-υ NC)0Z{-D(*iZmh+2
+-ω eWt(
++γαμ 2c?(Cn;(+i7(y@q9(
+-ν eWA(]~Q)
+,εγ y*-S2vN-)
+-ι eW/(y8_S5()B:
+-ν R<L(;C@(
+,ιν 3^E0?x7+B(0(\I.(
+,ν 3^4(()2.?x2(A~4((y-(</2(a/1(
+-ω /b.(+y9S(*52?u7-(+2+B(/(\D+,
+,ον ccIu
+,ρα 1T+42d/6OT)xEGF?vN21
++δ R<,(;/.((<5(?>2()I-(bs0(
+,αμ cax{
+-υ cbzg
+,ε x~7I*]P3((c;(
+-δ /b4()|2)[w:(?>0(^q2(
+-ι Vl.+9U.2()-9()(2()*0`/?.(*0?LU*9
+-κ Tsa)8c=(
+-ξ eWZ(
+-χ 1)=+yV+9+;}3)
+,ηλ eWp(
+-μ /b-()|-+(*K2
+,ια yNs?(
+-δ eW/(y<+2)
+-ο P;?*(+S)
+-ω /b<(yGbV(
+,ο x|m:((wf/
+-ξ r(S*2mE(
+-σ eWA(?>?(3<=(
+-υ eW6(Cig*
+,ρα eW=(?>L(P9:+
+-ο eW8(@C_.
+,ωμ Wsv(
+-σ xzX9(Gr;(4\?*
++εζ eWp(
+,ικ 2;+3[D2(K[,/-S84,o//(*65Bl+5
++ζητ eW/(+m)/(7,1?M22YL?(.E;9
++θ eW<(>A3((\/9(+.+(+1/
+,αλ c{zu
+-ν X5?*dA`(
+-ρ yBLu(
+,ε x|P`)
+-ι eW2(>A](Ct/(
+-μ ,S6(a,B()Y4(=d5(
+-σ x|PZ-9j0(>Y;(
+-τ x|RW*
+-ω NnB(U~:(]XC(
+,ησ eWB(>AS(u^2(
+,ομ MPB/-*?,-I9+().(
+,ρυ x|mt(
+-ω eWO(?>K(
+,υμ 9f(2()*.;h@Z,~+2()(-()*3()?K-I:;().9Z7+.
+-σ Y6:(<`;(y<B;(
+,ωμ MPD,-*>+-I:*
++κ eKa(\)8(
+,αθ eWu(
+-ι /b4(u3<(JDT+
+-λ eW2(ESAU()CAX[/(@a),
+-μ mIi,
+-τ i[1+LH]0
+,ει eW:(=|25({8.)D2.+n/0y*).0
+-κ 9b1(Sh?((4-(ET7*>A-(+E2(
+-ρ eWu(
+,ηρ Cc97Is<(067+<I-(:H-(/B/(
+,ιν eK/(h7m+
+,λ KVF-At.((41(?>-(.>C-
+-η KV7+B)6(ETF2
+-ι /ba(\`9(
+-υ :-0(SR2(EQQ9xz/5(
+,οι Lb\(@t8(
+-υ 0q,+6`A2(),/L52j)v.(>r*2J610(H+2QF,0
+,ρα \O.((-/*1+1(>A-((|1(W;-,
+-ε eWp(
+-ι y.eL(Wr3((72(
+-ο eWs(
+-υ TA3(pI`(
+,τη /B<.*G:(2T7@OQ4k
++λαβ 9qJ/SY.((4=(yFW.(
+-θ eW4(^/>4(+M<
+-μ 2n+Y/+8+Se2(=C4=(0//)r-(c_,(
+-ν yDah9Ug/(
+,εγ /u-)(w2/\i.(y3I-+
+-ι UXW-7~5(vk/(
+-κ a*U),U9(yC36(
+-λ yD^S0(*3+()1*
+-ξ a/?*(A9(,72(?>5(
+,ηθ yDau)
+-π cfSK
+-σ yD^2)(*?+()Y0
+-ψ cfGP
+,ιπ eWt(
+,ογ a*Y)*eBS
+-ι R<3(y6Od(
+-υ chmS
+,υ TA=(y/BF(9VD(
+-σ YZ9(y;[Y)-;8(
++μαν yrZT,
+-ρ Xd2(4rj(
+-χ ciwq
+,ει x|mB(Q.9)(S9*
+-λ RVJ.(**2/R61?7.)vY*1
+-μ TAA(y54T(
+-ν cj)oA+G(Q.5+(S</
+-ρ eWw(
+-σ yR4j(
+-τ eWP(v0F(
+,ηθ cksv
+-κ x|mF(FuKS
+,ιγ yVp](
+-ξ ,a0(Gr</(,D)-c9(
+,νη eW6(S;J(I[D(
+,ον eWB(hoZ*
++ν Arw+
+,ει y?`\-;vF(
+-μ W835Hz,(.(F/:{/(
+-ν gpr+
+-υ .C?(1k]0y9i.(
+,ικ E].*F7/{y?,B2,vJ*
+,ο KO/(B02(*AM3B4-(
+-η gp`-Bx0(Oy3(
+-ι KP4+)+0+CE.-ug,(6M*,
+-μ cmuv
+-ο .C3(_<.(*AK(k:.(
++ξεν w@|(
+,ητ y]Cv(
++ορκ y/4,(F+1+()2i)XWf
+,υμ MPg)
+-σ yJUH)Nn:(
++π eW-(.F5(4=-(Mx>(3L9(Y^3(
+,αρ eWs(
+,εδ yQmv(
+-ι y^Xx(
+-μ b72)Xa6((:4(p,2(
+-σ x|mx(
+,ηδ eW2(?>F(,U6<(P7,Ys,(
+,λ eWw(
+-ε [w4*1_6(9(.(>~<(3u1(
+-η x}fP2EjA5D{/)
+,νο [Z8(M|f,
+,οθ MP4*2KL+()4+
+-λ [Z1(1|/(?><(]X1(?78-
+-ν eW,(IL9((0MP4`4*3)+<
+,ρο 8>C(UAH(v03(
++ρρα xzXZ(
+-ε eWy(
+-η o6F(7vO*
+-ι x|m\(^q-(
+-ο x|m_(
+-ω Mqb(?e:(
++σ 234-(*1+[J/()Y4(u5.(
+,ει eWQ(DRE(
+,ημ eW-(=J0+.H71@S*/
+,κ csV(
+-ε Nn2*>h.(C{+-)M.5x}))9(*6a()8E+2,(
+-η R<6(630(*~/((U,()c2(yFW:(
+-ι yEOeH
+-ο O*(;<Y)<(>(b()(x()zr()(nE^(0k;(2;=(3()):
+,πα /b2(-H+00q797L2*U?,(FN-(5_.+CO-(A).(
+-ε eWA(=)X(
+-ω /b:(]tH(uW0((X9(
+,τ /b,(5G+-=:0(9a,,)a1(
+-α eW2(\I2+3`(-6.1(2v,+(9(0(,+-
+-ε /b,(IJ0+(+LE()+0:n,+y,-1,()-1
+-η E*(,Ft(g)`0(h5-2@r)j(-O9
+-ο +d(0JF(,=ta\()(m(-(gUK(/2i)3(:)?B[(5)V(,
+-ρ /b4(G~Z=(~(Ey9?).(d037L(x
+,υμ .XB(^r,(tz?(?@0(3A/(
+-ν N8F+?G9(2`-)
+-ρ eWv(
+-σ fQL(CBU)
+,φα eW6(h+h(
+-ρ eWA(^PO3?/2(6?-(
+,χ ??0(L\,()cS(]Q/(EN3+
+-ο csy(
++τ R<.(;C/(DQ=B()4(]q1(
+,αγ x{p0(2W7*/~;+E(C+
+-ξ R<O(y2KQ(
+-ρ 0qm)
+-σ 6w*.VS0((43()c+<<].(,S*k)d-:()3+
+-τ x{p=)(;0(1K7*Mx9+
+-φ cz4R@r2(JhF(Qm9(
+-χ eWc(
+,εθ x|S[+/E@(
+-ι >[;.N{F(DP;-
+-λ GC3,F<2(?>0(P)13(W505(,(@G(3
+-ρ V:{(
+-τ LX.(@r3((49(DR/+Kv-*
+-υ <b9*:.F)>n7(
+,ηδ /b1()*)?1@.5(+*f:P*8A/0(6M(Y-G2<-=(2+0,+=P,*0(*-O~.+(+,A
+-ρ 7w1)y5+g,
+,ι ]z,(D]-(+6\-Ej3+Xf-(
+-θ eW8(>AB*(|-(-l-,)}+,
+-μ G_*S:-(7L*>HEj0@6:9//r*..v.+
+,οα x|mZ(
+-λ Dz@(y,9c(
+-μ By4(1sL1?75Z
+,ρα R<4(yEU4*3l6(*I0(
+-ε LY,0y*G-,():9]52(
+-ι (=2(yjT65
+-ο 0x-)Ic,*x{D.*0\42LX1,(),;
+,υγ <bD(eg5(G*4(B;3(
+-χ 0f+13{1.:.=,(a-(11*25,1(
+,ωθ y\_](
++φαι 9[L+S{C(
+-ν 1a2-/|+,()/CR78[)h.(=J.+v[/4
+-υ eWv(
+,ερ /u,*]a3(Ad2=(:)-p7+-(C02
+,ημ yk+t(
+,θε eWq(
+,οι .J.((5,()3,()~<*N--(y>e0(
+-ρ +K0()0.(t_-(+b.(*=0(x|V=(
+,υ eWB()Y;(=dF(
+-λ y^/F<();(JFD-
+,ων .`P,XJ/*FF>/OK0(
+-σ YO2(/D2(B/?3]a0(
++χαι y*kR+YsE(
+-ρ c]2y)yT(y4~1-
+,ε y(Z]/
+-ι 3J16(*+0/[.+:.3-(,.2>T)y)x/(v0.(
+,θο vfH(
+,νω y\_Y(
+,ορ eW.(y3PL2)aH+
+,ωρ I{-)>l/(,n2(?>:((d9*5g3(
++ψηφ Tm=(8ib(
+*λ 7u,(9:,(C;1()0;((4-(?>1(
++αν x|mU(
+-η ,S2((T6+_i2((-NH
+,σ eW5(/E04)4-\(*DB0c-(Z;-<
+-α eWs(
+-θ eK8(-R/(+4X-y,.0(
+,τυ Y{?+()PJ3N-(
++ε e5u(
+,ον .<F+C\1(4V/(L9-(BZ/(gC/(
++ηθο eWz(
+-υ y>3^.\>=(
+,μμ VLF-uN:(2A0(,:<(
+,ξ o8`(
+,ρ x|>L((W2(y/A?(
+-ο Lu6)WH:((05+u+7(
+-ω Lu0*@U3((42(>n1.()A;c{-+()/9
+,σθ eK6(>z8-c|D19.5(
++ουτ [U7*(-3((?2(0Q-()01(-R4(7b.(
+*νευσ eWy(
+*ο ,SD((6=(:]2(eV1(
++γδο yCK:(OFQ5
++θ .C7(QX<(y,k5((c3(
++ι M\*/+L*2)](-4w+6(`(--H,(-=,+(pYG(*,F__(5)x(.9@+2(+(,(h(2
+,ει eC.((<7(?>0(
+,ησ eW.(..Q.(*2996,(
+,κο eW.(1x2-<H-(m^:((*9((43((*/k
+,ο eW:(-=K*(p5(
+-υ .C/()G,(JY1(;C=(?>6(YF,(
+,σ y(+z(
++λεμ A7F*P>.*/l.((91*3=(-JX4+
+,ιο Ip/(G\/(ZS4?(,<-+<2+c>0(
++μβρ eW?(=]^,
+,εν Nh0*>n1(tn,()A-(3x,,)R6+(-5/
+,νυ yMlY(
++νει eW;(<Z:1\6?G
+,ομ ,S,(574(9s;+B);([k5(A+.(
++πτ xzXZ(
+-ε R<.(;C2(?>.(,h8,Xo-(1O-(
+-ι y*St(
++ρευ -26.1,60WI9(;@+?+}4(Y~.(
+,θ eWg(
+,κι ho(<
+,νε eK:(0fa+
++σ Y67(T)2(xxK9(+l.()gD(
+,το 9Xy(
++τισ .|(-:u-(;C7((10.8@9(mL>((-/G
++υρα Cj.4(R(u*V19(,+A(2*:(M*;()5:+s>9(`*;Ab5(y4{+.
+,σι .Y;+*;;+\Z?(
++φει TAt(
++χ <`:2yL.9(
++ψ y8}U(
+,ι <NF(m-E*
+*π d1}*
+*ραγμ eWt(
+,θ y~:{,
+-η yLkF(YNM*
+,ξ cC-(*<1(..?(-m9-hz6(
+-α ju?(av?(
+,ττ 392/ZF2(-=1((p2(
+,χθ ^(2(/K>((47(?>2(
++επ *W/(M16(,xR*(S/4
+,σβ /bB(y*6H)2(2(
++ισθ yhNH(1zT(
+*τ d()fy-tha(*,5())9(,(6
++αετ yiv|,
+,ισ eW>(>N:5Os9(
+,κ d)+ty-vfN
+-α 7~0(DtP+y=-G(
+-ι y;IS(VSN(
+-ο 7~C(UX5(y,JLT
+,πλ yiw9,(,VU
++ερν ,SI(yn:O(
++ηξ z(wU(
++ο xzXw(
+,ημ /b>(]t?(v0C(
++ωχε `,6+-G3(-RD(`i<)
+*υθ .Q/(7q2(eh/(.12(xzA3(.`6(
+,ομ ,S0()}7(7q;(O(3(Mv0(
++νθα eC9((</((y.(</0(Gr/(2Y,95I-(.g0()[,(
++ρπο x}4z)
+,ωσ xy~X(G^F(
+*ωαζ yIbw(
++δ Dx.((a9*_Q^8
+,υν eWt(
++κοδ yHIz(
++λ y~9(0
+,ο y~6y*
++μιδ y^Z;(;|[P
++ν EZd+
+,ομ 9b=(9s4*3N,(6N-((4,([m6(hD0(
+,υμ 9b2)9s=33N*.jF2((*5)
++φελ eK2((43(yFfS+(+5(
+)ρ eW<(?>>(ta,(
+*α 5m.((36*WR2((4J(=),(
++γ LCy(
++ζ R<u(
++ν 6gQ(y3u2(
+,ισ y1`;(
++σ yB]i(
+,μ dApw
+-ι 5fg2Wp4(
+,τ 5f,0(/0+(3UB(n/)UZ)y
++τει 5fl+
+*β Xk2(+c7(HF5(wJ2((y5(-21(
+*γ jr(-(+-+[cZN()(5(n:C@,)9
++αζ __/--w1(-91*[pE-(+*W()1<(+(=<~.(*n,*
+-ο y\_t(
+-ω yG`{9
+,λε eWb(
+,σ __-((+.*-t2(-92((,/([l.(?t3*L`-(
+-α eW5(..8([*1(=(G(
+-ι /b/(]t.(a*<*(.;-(i0)
+-τ x|m2(HYi.
+,τ eW-(a/Zd()-(
++οχε y7;S(8FD((o5(
++ωδ YZX*
+*δ \Ol(
+*ε Y6_*(7.6
++β dHwx
++θιζ /bS(x|q>+S=0d
+-σ yrIZ(
++ιδ lw=(ngZ(
+,πι yd={*
+,σ eWA(?>L(
+,τ Y6e(4I0(9}3(
++σχε eWO(\k=*
++τ y`m{(
++υγ dw|U
+,θ yd*](
+,ν eW8(hi105F,(3MF?()04*_)x
+-α yh,8((*g2
+-η yh-e+
+-ω yBLI(/LH(
+,ξ yd:l^
+*η Wp?*5f?(CE/(pT/(
++μ WpV](E,24=-g@J2(Hw(?NF5G7_+2
+,ι (8)yW`4,(8+.Ll2(Hw+>NFMB88)/(*,B
+-κ ym+h/
+-τ dL`R
+,οτ Wpi)
+,ω X)E/5V/(*5/(=15(o>3)8:(2
+-θ X)B.5VK(y?a1(.u/(
+-σ X)U95V/(*5,(y=Y24
++ρει .C.(_<7(/H?)7u.(q<9)
++σ y+5y(
+*θ yIpL(
+*ι TA8(9>3(J4SL
++δ ODb*cO5(
++ζ OD{(
++θει ODc)x}P>(
+,τ yBl8(Ax9(
+-ο eWQ(
++κυδ r(`(
++ν ODW)>;:(
++σ OD[*>;A(
+,τι OD`(
++φ eW2(6\P_(o6(
+,ι ,S{(
++χθο dVvt
+*κ eWC(y,EK(
++ουλ eWA(7mR..S7(
+*μ uN9>4d,(7<YZ
++ει uNY?<`>(
++ην y+3m*
+-ε i;*/(-..@rXF
++ογε uPqk
+,λα uQti
+,υπ uSyY
++υλ uTvv
++ωνι uRmW
+*ν eW3(3V=(-Q1(2E4(
+*ο yu8u(
++ιτ y]3Y(
++μεν ,Sh(
++ν eWi(
++υ Y6p)Gk(0
+,μ Y6d)y+W-(-H/(
+*π x|mF(cK>)(B3,8{.(
++ετ eW5(xz{RY0y5+
+*ρ x|mE(
++αιμ cX{+
+,ντ <S(1Q,X(
+,πι eWw(
++εθ Y@X)43<(V5(.
+,τ y|mz*
++ηθ Y@P(43<(8z0(y0R8(
+,ξ e1Y.
++ιζω eW8(vk2((rL`
+,μμ eWA(qQ_-
+,πτ eW9(?>g(
+,φ eK9(?J?(Z;H+
+,ψ Uv-(7`,((y-(>DA(Z;J2
++υσ y2~e(
+-α TA,(8EB9(=-)(c1(LOE*
+-θ ,a2(y.Ej)
++ωμε /b-(]tL(?}1*
+,σ cu4(y@uk*
+-θ /b,(\=/()_1(y?<B*(01b
+*τ x|mq(
+*υ F(P*wGS*
++γ dxy3
++θη yd*o-
+,ρ e4+LQ`4(TAa`
+-α e4I??aO(
+-ι dt_6t96*C2,(
++μν x|m](
++σιβ yd-z<
+*χ /b/(]t-(v0,(IQO4(<-0()1>(2/?
++εσθ yl<2(:1Z(
+*ω Y6a)?I(,
++δ uVz*
+,ι dd_z
++μεν ,a2(141)(.;3(-C+yOJ1(
++ν ,S0(1M=*(n9(yMwE(
+,τ 5mF+(34((n6(yMwB(
++σ 6gm-
++τ 6gG7sMB7Jl(/6_*_()(i)E)`1p*0
+,ατ 70z(
+,η y+5I(XNC*.R4(
+-θ eC/(DqV+^x.()Z14
+-σ 70,(s-Y2XN-+(d(?(C*-/)+L
+,ικ 5x?+(*6((lN(Vo-(
+,ω fQ.(Ccu*
+-μ eW.(D]T*^x/()U1(
+-ν y+5s*Jl1*
+)σ /b3(->(0+2(/)r(,*M(8)S(0-c(1*:(/+A(.7h(-4H(1**5)9g(,+J(6(Z7(3+(L-S(A)a(3(g(-(H(9(.(;1k(1-5(13r(/8V(,+l(-*~(-(](/+?(.2b(,+<(4
+*αλευ L_D.(r1,o26(\lA(
++π IJJ2.|Z(
++ρκω E^1(Gl>(?b[*
++υθ x|mV(
++φην y~p{(
+*βαλ x|mt(
++εσ itt,6>.(
+-θ eKx(
+-τ itZ)
+*δομα tk{*
++ρ e<yp
+*ε eKR((4-(?>5(J70(<b.(
++β e>\w-BFu
+,αλ x|mw(
++ι eKm(
+,σ MR{-
+-θ L_G+@kS(
++σθ d`3*(b.(0Z>,)u?,
++τ d`{(
+*η d_g^
++μαν R<-(yA>`)
+,ει ykP(/
+*θ 4i4*Xv0(DK>0?R24da-*
++η z(8y)
+,ρ eLww
+,τ z(8n2(.,(
++ι LC>7()1O:V):(+(/(,(0()*8()+2(K(=.8.(Ps8:M<.(JM-9()(9
+,ετ yBLm(
+,ητ y7KT(ND:2
++λ BX4(
+*ι .C5(_<>(?>6(D^9(
++γ y@,5((a2([`^C
+,ησ eWP(
++ν x|mo(
++ωπ xzX;(xxcA-(2>22R/(
+*κανδ yF@D*(*2-HmL,3A-(
++εδα [E{(
+,μμ x|mt(
+,πτ =]{(
+,ψα eWo(
++ηνω s~\,0n2(
++ιρτ eW;(,MZ*
++ληρ Oz-(790(GLF=>?.(.E29
++οπ ym~w(
+,ρπ [4r+
+,τι yDu>*(D<;U73(+??*
++υλε eKQ(y11R,
+*μ 3Z(0y2/(7,{/)Q--+.M`3(6(H4\(8*{*D(\2(
++υρν y>l(b
+*ο eKG((44(y.\>+
++ι ^{9)x|cE(
+,τ z-/S(
++μ dcc\(s0(
+,εθ dZ`U39-(Qq,(WR/(
+-ν f9-11Zf1
++ντ e0`F(O2(2<-(
++πτρ yn+n2
++φισ yfBx(
+*π eWI(
++αργ y,-Y(FYD(
+-μ x|mh(
++ειρ eW-(y+jg4
+-σ R<3(AI<(FD=M?(A(
+,ρ /b/(m}(PNw52a[`W(*(0
+-ι u`)H()*wNvK2a[-*(*>L
+,υδ eWW(y2YK(
++ιλω y6KgT
++λαγ z(wt(
++ουδ eW1(y2Y9+(/1A;v0(
+*σ d`2((T?(x|W9(
++ην eEm,
+*τ 7j(91W(=)k(/BL(2(h(?(K(D-u(?(4/_(:(7(=(7(-*/(>bS(*(R(*(F)V(/)^(8)/(2(5(.)v(2(l(/(4(,-+(m(X(2,=(5/G(r/E(0,~)1(Q(@){(t1((-+z(:()(/7k(/)P(5+3(/2J(P*e(,,t(,+I.9+,(_(<(E(m(3),(,/x(.
++αθ eKQ(y21R)
+,ν yo9e8
+,ξ [Mg3
+,σι 4X4(uEA(epT+
+,υρ 2e-1Fo2*(+^F;r-(
++ειλ /b1(y46S)
+,λλ /bD(u33(>+=(
+,μμ ,SD(KaQ+
+,να y(^|F
+-ο eWi(
+,ρ BX-(J~7(pWB*();4CA2(
+-ε Mq/(?e2(/L?;()3=y-L1(
+-η X61+oM/56SB-CB1(
+,φα Oz6((:`7
+-θ P5Q*=>@(
+,ψ Oz:((:D*=J5(>T3(
++ηκ eK-((42(?>.(qI.+(+-^();+(A2/
+-α x|mF(qMT(
+-ο eW@(v0V(
+-ω y\_y(
+,ρι eK;((4<(?>-(-0,(?V-((91(
+,σ eW{(
+-α y`*t(
++ι Of7-4h8((+,+1-,(y++,(
+,αθ x|mI(
+-σ Ofj+<D(,@j0(
+,ν eKz(
+-σ eK{(
++ρατ 7*(,25-(,u6+()+21G0(@k,(
+-φ OaZ)=S6((>1(
+,εφ 7uB(ynz`(
+,ωμ yorw/
++ω eWm(
+,σ eW:(?>2(n:?*+7=1
+,τ eW/(?>,(^q0(:WO6
+*υκοφ DUj(
++λ eWv(
++ρ eWw(
++στε y\_v(
+*φαγ eK9(Db0)+n.0>f9,
+-μ eKA(_8N)
+,ζ x{bO*9dS+
+,λμ dk7)(kC(v0F(
+,ξ x{c5)Hs[)`}9(
++ραγ yE(E8NPFB()(@
+*χ eW-(6@1)(9J5()(<0k-(
++αρ :hG)>5Ze
+,τ jALO=*(/Bh6Z8q(>()-4U_2H
+-ι jAG**P8(8,,(o>.)<R2)
+-ω x|mt(
++εδι /bL(]tH(
++ηκ eW1(6QW+
+-α .W8(mQD(7o7(H{/(LC6(
+-ο t)?(0l/(^qL(
+-ω eW:(6QL(K+=(
+,μα ??D(N4L(y.K7(
++ισ yBLn(
+-θ eK=(y*FL72F/(
++ολα eWB(?>S(
+*ω vf,(./-(-07)(9?+(+.,(8/*
++ζ eKS(
++θ eK-((40(-F-(?(9)(L,((/-Cb40+-,/)
+,ημ ju?(xy_@(4ZL(
++κ U6|(
++ματ yD)T(
++σ cF-(*92(..5(xxa.)(>0*(,(n(*6T,~6/
++τατ y+/9((6X+
+,ερ eW-(DF:((9M(
++φρο axD*0|9(To6()f9(
+)τ R<.(;CD(?>8(m=-(
+*α 7~7(F+F(7U4(yFW2(
++ζ yh-E+()>-
++ιρ 6J@+y,*,+Z?.(()-+(/5L
+-ε uf+S()4Wt//()}4<
+-ι eW9(880=CdZ-ZH(2
++κ y3eF9fcR(
++λαι juD(OzI(
++μιε x|m@(d,^,
++ξ ??0(N@S(?>-(V4:(
++πει C@)3\Kd1p[-(0p2(
++ρ 4Xe(p=9(
+,αξ eWt(y>A(B
+-τ eWc(
+-χ OZ9/=p1(y4d0((A1(1NH9
++σθη yT+{(
++φ eK>(1l.(xyoU3
+*ε 7~c2.x)1x{S(1WT(:
++θ O.,(0C,)6*,(?J/(UrB+Fh/(
+,νη eK8(>`:(
++ιχι y>Jw(
++κ M;.(Kw+1[[]?(*+,
+,νο _BL?5BU(
+-ω q0_(
++λει O72*-a-+,\/(1p2(1\*4L<-(<=3(Zd.(
+-σ O77(+-.(;C2(?>1(08-(H:-((49(
+-υ Tp,/8Z1(/K)0MK),*B4*.q/1db-(
+,ο y]C[(
++μ [ou(
++ρ 4XZ?(?3E(+)2(R7@(1(?()(-4G(/Ao*/dI(/
+,ογ [^L)=<I(,r,/
+-δ ,a0(V|3(*p-(=j9*)S7S
+-ε [^A(=<6(x|.=(,P8(
+-ι 4XC(O.F)@9-(ih-(
+-ο 5E5(NAF*-5,(,[1(8F+1xz^?(
+-τ [^j+
+-υ [^F(y=e<(
+-φ 5E2(NAJ*B/+/HtC(
+,ωθ 4X7(()C2(??9x~I/(
+-ν [^Z(
+-σ 4X=((=F7y/_5)J3-(
++τακ eWt(
++υξ k]H(
++χθ eK;(Y-U+
+*η 7~e<2)(8:f(01)(7Cy(?Gn(F@|(-,n(7(**/1c(481(4(H(/2o(,
++ρ g19(\q>(M_G+
++σι 8/Y1yM]2+D\1)
+*ι 0F(1(,(|(/Hh.J/9Vm*B7V(/+</,1K+40N(079),:U-1TZ+3
++θ /b0(]tL(?>8(UN5Z
+,εν eWp(
++κτ eWU(g7J(
++μ eW?(9I?((+C-
+,ηθ R<4(;7/(9UC((+@(Bu/)
+,ωρ L}/(B|2,/;0(y)_.()y?(.L/(
++σ yRcU(YKJ(
+*μηθ eKS(
+*ο 7~a+7((v_4)/^Y(.
++γχα dCS(
++ι y[Fs(
+,μ /b5(yCSZC542.
+-α /b/(]t.(dE6)(A2,1`97)F36
+-ο /bG(yCS0((*2Z52;+
+-ω /b0(]t4(=)-(O]?+54>,
++λ >1a(ON?(
+,μ >11()+V8N?.(y4}/(
++σ 7~Y-y+L(8JA+6
+*ραπ /b9(G~?)mv.(Qf4(22.(
+,υμ eK=(yG;N-
++εμ eWJ(FAI(
+,φ )H1(3+[Fn58(HA(2
+,χ /bE(K-J*R./(
+,ψ OaU(U4@(
+-α cF0(3`30(,@)5j?(Z,2(
++οπω y\_r(
++υγ eWq(
+-η y>kr+
++ωθ z-^u+
+,σ z-^z*
+*υγχα d?2((,>))<0(1`1(5]/(
++θ eKI(>@X.
++μολ elVUvV>(
++πτ `G9(.2A(fV>(Gb(=
++ραν x|mv(
++φθ Ch4(
+,λω x|mw(
++χ <_+/Pw/(0c+26Z0(ol)//r0-
+,θ e54((>K(
+*ων 7~f/y/Q0(
+)υ 9r(/(4(2/B78(+*/L;/((j(:wz1+(*(4
+*α en{9
++γ ey2(xye7+-H?(@?0)
+,γ ey{(
+-α ey|)
+-ε 85+1Uk(v()vn-\(-W1*7()(.
+,ορ estS
+,ρι etbGL:.(
+,χε ey{(
++ι eWt(
++λωτ jor*
++ν euq<
+,γε eyy(
+,δρ n:a)
+,θ eW;(/|5((,R=
+-ε mXv-
++ρεσ .U.):q,2=i6(6N,((N)w4p/(]p1,(-+1(*/=(-,,
+,ιθ yCKL(10Z(
+,μο eWx(
++φορ eWw(
++χχε eyy(
+*βοι R<J(
+,υλ eWN((QPK
+*γ Y6/(54ZTO-,)5a/(8H.(
++εν eW/(3G3-6l.2ADL?().+
+-ε pr-((,.,6l-1AE^L
+-ι ^/-(0<pt().P
+-ω eWr(
++λωτ a\V21HC;
++νωμ 7u9(1W,++I+.V(=*cG/*(/+1
+*δ dC0(sl3*>4T)
++αιμ @z2)L\.(.:22()A8
++ενδ :I`(
++ηλ eKC(Q22):`0*-C/*
++ι /b-(ybX?(7ZP+
+,αλ eWt(
+,κι 2;2*x{R2((iS(
++οκ AG013U112</(6N2(?>0(Sq,((45.
+-η Lt@/@b1(?>.(6L,(/*6(J*,(Np,(
+-ι AG1L)9.(J~,((V-g()){JE-*Mm,-Sk0*
+-ο RQ8(yO1?(1><1
+,ξι cs-(*<[l(),{3o2(
++ρομ RkR(
+*ελπι yIpg(
++ξι BXL(5^2(KpF,
++ργε AA,+(+2Q(*YX(*(X()(W(*(ZLn(S
+,χε AFU(
++τηρ 7~L(\4=+
+*ζωι g/UkyAyB(
+*ηγγε 85?*UJ0((J<)vI4(
++θ eC5((0B(943(
+,ει eK<((4N(
++μερ kj@4l;2.()47-o/(*x,(.m/(
++νι yD:c)
++ργε 2[3(6jb+L92(
+,εσ W12(xybb-
+*θ Mk,/)^,+SF+,5S(a4P,2()(8CJ,F*g(-+M/-7~PX)a(/,5*V
++αλ eWx(
+,ρσ eWs(
++ει ZV,4y,fa-())BH>-)
+,τ /b/(]h7((4;(aZ?(
++ην .<{(
+-ι .<F+_C?(?>.(cw8(
+-ο .<R(
++ομι 433(*|-(Wv\DIg.(Zm-(
+,ν yRc9(3tf(
++υδρ y_={(
+,μ 7uU(UU2((4?(
+-ι 7u2(Ua.()OFE76--9B6+qF2*
+,ν yRc3*3tN)(v/+
+-α Z\lV
+,τ y_@{-
+-η 2;3.PC823)6(?>2(aRC>
++ωμι f~y+
+*ι yf(`(
+*κ eW2([ta(
++αιρ yH2\=UI/((*.*
+,ρπ Oq-(=e-(.22+(Q=7*^:((/.)y6[2-
+,τα OCH*0j/*5Q3(-@7(
++ινη y<JG(
++λ .C2(kdQ*aI1(
+,ει qxj)O0/*
+,ηρ kj]+
++ολ eK,(-L^,().-Fi,(Lr--
+-ι jo@)()S?
+-ω jog0()--
+,πω /](8c:i(ov9(
+,σμ .C-(N>3(8}9(9K4*Pg0((F4(
++ρασ BX<(yZ{b+
+-τ AA:(y\;c*
+,ιν .C>(7B9(EpP)
++τηρ ^O.(FF0(JhJ)(*0X
+,ικ y~ZN(
+*λ y3HZ+Ez+I(@2+
++αβ eW9(jU,((V//7,8,H+.(
+-ε eW-(jUD/7Y/+()20)y86
+-ο ??Q(yK>F(
+-ω R<=(;C`(
+,λι fL{U
+,μπ fMzz
++ηπτ /bw(
++ογ 22*,79W95K/+y0P+//I1)
+-ε ACd+
+-η ACrBKq-(
+-ι ACu?M3-g()){
+-ο ACu+
+-ω y/38*3D9+/|-(D41((d2(
+,χη ACu(
++υσι fPxw
+*μ eWr(
++αρε jpg*
++εγε eWn(
+,ν .C-(;27*(*=(L0/(({1pq/4+
+-ε AMB,(*4(1(,(C01(5?.(
+-ω AOY(L0C(
+,τα .C4()G4(c5I(
++ηχα Us/(7c;(y(j;(.cC,
++ολπ fUwv
+,ρφ m|?)(1?7kB?)L3/+
+*ν .C-(;22+8n.(;7.((49(?>4(
++αρι roj(
++ο AM`(L28(
+,ι AMTDK.4(
+,μι fYjj()2r
+,υσ eWa(
+-χ F.-<Dv)w+_]gy/5*3
+*ξ eW,(at0,(//(4t3))k-(T/4=
++αμε R<0(u>/+4u1((-?,
+,σθ eW@(yFWC(
++ειν g-fQk<2)
+*ο /b=(ygYb(
++δ eW9()1/CqEX,
+,ι f`w@
+,ωσ \On(
++λισ eKt(
++σμι nH?-VnW*RH6)
+*π x|mp(
++αθε eWz(
+,ρα .U>)_*-(-@L*x~V,(Ah4(
+,τρ pr5(ZH4((1L+
++ειθ /b.(TV+T`8(L.pP/(g7+;H-(
+,ρι Ip{(
+,τ eK7(-LU)
+-ω eW`(
++λ fkqc
++νο AAS(
+-ι BXL(y+^W)
++οι ADn(
+-ι AA/((+-*(*W+):3(y-)2(
+,λε flbq
+,ρ [q0*1e3(-@-((4.(0s,(?S2161-(-z41
+-η ??r(
+-ι .<2*I];+=e2(a9-+(^.-AF1(
+-ο eWL([tK(
+-ω eW5(=)9(LnY.
++ραγ kjL-l;:,()7-
+-ξ fm9w,|K*l<;*
+,επ TYO-(6-18o.(0V+,
+,οσ .UE+_*6(-@1(43-)v*1.
+*ρ Ln(.2a*-S>GT(*3?().8-U(05m*0(6(2Ix1?(.+8()(7
++ατ eWs(
++ε y+i|(
+,θ eK5(1\-(;h/,()C@]Q-=
+-ε eW1(?>-(-x9((*?(YZ3(5g.(
+-η Ln-*2a.(ME.(-zF,]Q6,
+-ω ??/(Wj8(;fF(>t.(
+,ι eWu(
+,σ eK0(EFk,
+-ι x|my(
+,τ .C0(x|Nq,
++η LS9(A,3(E:Z+
+,κ eK/(ECb(y)H.(
+-α y+fq(
+-ο eWh(
+-ω R<U(RY?(
+,σ Ln/2@h,(E9W<]Q54
++ι \Ox(
+,ν y?LL+
+,π fp{q
+-ι fqZd4N.(IV-(fj.(
+,σκ Le+.2j,.ME.(-xD>(*24:n(-J\39(.,3
++οι eWj(
+,σ y+fq(
++υσθ ftwm
+,τε y19`8
+,χω eW4(JZ?((5(,d\IL
++ω yBLu(
+,π frkd()+h
+,στ eK8((4?(0b>)
+*σ eWC(?>.(5.4(dH1(
++εβ eW1(jF-H(++E())\(-+0(./+(-,I()-G(9*D(*,G()+H(;,E()-C7,+-
+-ε yP{*5(.(E(+bW(/(N()*B7Q16
+-ι fv`O().N
+-ο .C8(_<6(jO=+(GE/
+-ω yP~gL7`0*
+,σε yQ-{(
++ημ y*BM(i8?()Q5*
++θεν /b,(e=.))>0((,1)t?.)(.2,AG-)+k2(
++ιβ x|mu(
+-ε yQ-s)
++πλα AO-(1(.(pW]+
++ταθ O,1(?t``
+-λ i*|(
+,ορ f{tq
+-χ eKP()V7a
+,ρα f|lk
++υνο eWv(
++χημ TY:(JIS.1.(.
+*τ R<1(;7,(9C,(520(
++ακτ =]0(Oy1(b3=(()I+
+,ξι BX2(@D4(lmO+()-(>Y/(
++εκν eW<(qT`+
+,λ -70+`H2(:3-+x}4,+2NT:(,,0
+-ε -7.+`H.(1B+?y9K2+()1N(*0M()?I
+,χν ;j5((4I+Q`2(y/N3*
++ολμ /bD(0;F(Ua2(
+,ν eWF(?>J(
+-ι O,S(>SG(
+-ω eWt(
++ραπ ??/(N4/(-H/]wU-(,sFS0.4(;>(L
+,επ /b=(]t.(d^4(1`2+)F0,
+,οπ g({k
++υχ g)SX,j+0*P-+
+-ε eW@(.;U(
+-η y8}N(`[R(
+-ι g)O=,i9+l;/*
+*φημ .`2,@b3(F<.(-~0(Du9(]X(9
+-η GCU(
+-ι .`1531)35Y.(GK)b()0kIdC+(+,+
+-ο .CD((EK,uK6(
++ραι V:/,7E7(*n,B05-+>u79(,,l<1+.
+-ν eW9(?>-(2[61()4V()+M*-,1tH,(
+-σ fiO,
+-τ fh2V()pm
+,ον fhR?
+-σ eW-();*w1h5,-a(.8a)](`TR)W(Z(Y(|
++υ R<`(;C6(
+,εσ eWm(
+,ι y?Zs(
+,ωσ /b5(]tf(
+*χ hj(7^P+2(<(d(**B()+;()*>(+?64qDJ(++H()(Q()/GUO(C(E.K()(3
++αιτ f*mq
+,ρ eWn(
+-ι /Q7(+X(z(_+4ZI*c4lPV
++ειρ jow(
+,λα yFZO(
+,ρ jo}*
+-ε joi(
+-ω jo|+
++ιτ f,ex
++ομε eW8(ax924yBEVd1(
++ρησ L\2(y_ab*
+,οι BX6(1;b)
++ωλ yHV?(4qX(
+,με yHg>+4hO2
+*ψυχ 7uD(2b;(
+-ι 7uG(Vx9v/K3(y)g6(
+-ω 7uk(
+*ωδ AA-()?-(So35Vn9,()-1()+{P^,E)b1)()-T(,-)
+,ι BX7(So6MVnL@P`*:)b-((-31
+-α eK9(_k\+
++ν eWu(
+,υ /bw(
+-μ ,S>(ygOQ7
++χι Ofq.
+)φ Mr(-.N-(PT>(]X-)(V(,>Z0,7x(/
+*eσ cPw*
+*αγ Ar0(2PO3(*,4A:.(Ps7/
++ιν 9\?+@_0(;C-(=)1(y-<<(
++μ [|s(DO2(
+,ιλ eW@(=)G(p59(
++ν 9`K1:h(3A*2(?J,(y,2;*
+,ερ 9`4*Sj0(Q2S+
++παξ yi:x*
+,τ =pC-OfE(?>-(D^-(
++ρμο .bB.GV5*)O8(
++σ [|E(1F1(y*{4(
+,κ 3{12M:=((6)-*`5(1F,(y*{.(
+*ε 9g3+@j7)-IJ*
++δρε y*A}(
++ισ yMgT,U|@(
+-α yMgvO
+,τ eK3(\)=(4T<)()C*
++λκ /b<(6:;2Ob4(yFW0(
+-υ yO^z)
++ξ V)9-7V,(tn1(6d3*(-2,
++π eWV(y,SG(
++ρ eW5(.F?*8w2(x}b-*
+,μη /b6(xzPK(x{O6((>;(
++σ Ws0*3^VX
+,ι cR@1()Xo
+,τη eWL(D*R.
++τ 9g0)F5J*5b<(+]2.
++υγ o+j*
+,ρ >+3(dU=(09>(S/2(2C3(
+-ε y+im(<{6(
+*η 3{),(16,(W(1([(.*w(9KtB,Lw;+il(.
++β 1:N)Z?Jz
++δ eWw(
++κ yNx{(
++μ [|^)yP2A(
+,ερ x|m0(we9(24H(
++ν Y9-6*kU+yP2<((6-)
++ρμο .by)
++σ 4,+-M2-(*n=)(,051B.(CY-(]J(,
+,υχ y\_r(
+*θ 8>2(Kf6(DO;(]@,(UJH(
++αλμ x|mi(
+,ν R<t(
+,ρ PGL(x}69)Ks6(
+-μ PGy(
+,σ /b6(u34(QwG+
+-α /b>(yH+Q(
++εγγ y4\t(
+-ξ eK@(My<*(H:0
+,ιρ PF=)=9C(
++ημ [|P(y>mI(
++ον y+s|(
+*ι 9e62F62(9@--X@-(4U4+
++εμε 9e1-@n.+-G9*-]-(3b,(rS;(
+,ντ 9eD+F69(9@/*y;M1(
++κ yIpu(
+,τ <b.(VY,*)>.(Eb-(HV,((I0(+/1(,k8()G/*
++λ 5e63(2.(L80*(*6(4O,(am1.
+,οσ eK5(j<W*
++ππ d1`*(*3,
++στ eWI(?>=(
+-α .J.()@.(JY-(632(-85(?>1(y/A1(
+*ν y)tY(
+*ο y)t{(
++β cF9(y:uS`
+,ει yx5f(
+,ηθ eW<(TC-*eLSB
+,ου xzX4(x|\W)
++δ 1a/)[u-(>]4+(J--)C@7.i,9
+,ι /b5(]t2(yB+]p
++ινι eWt(
+,τ /b9(]tJ(y@Y8(
++νευ y+.9*(),(BP?*(,/*
++πλι y*bd(xx):)
++ρ eW7(C{20(+1.(y0+^Z3*
+,ει y*SM*
+-σ qL0((,?Gir-(G5-)
+,ων yG,u(
++υδ cT|[
+*ραθ cYtO
+,ιμ cU-m(),i(*gj
++ον y,pz(
+-ο x|m>(M|?)Ew7)
+-τ RVh(IR6(
+,υρ Rw{(
++υαξ n[|W
+*υ eKP((42(Xx9(
++γ o+].
++λαξ RwI+:_9(y-+:/
+-τ ,S3(a,?(?>Q(
++σ e5y(
++τευ yQu/(()mC
+*ων J2=+CMI(yE2?(
++τισ xzv}+
+)χ TA0(92-((41()Y4(=d0(L+0(b>0(
+*α eW<(6@W(go3(
++ιρ eW7(2{]+
++λασ y\CS(
+,επ eWM(vkL(
++ρ eW/(3*PDy)V.((A5(28,(
+,ακ eWs(
+,ισ U6/(/Y7?0c7((4/(=).(5Q9/
+*δρ y)4z(
+*ε ?n(?OY(/4O_L(+0;(,(.2{(-EB(/K2-*
++ιν xzXy(
+,ρα /b{(
+-ο eW2(b4R,
+-ω ypfn.
++ν eK7(-RE(,B6(
++σθ eWL(?>-(y/A?(
++τ eW/(6@H)(+4*y6_-)
+,ωσ sra(
++φρο yYVb(
+*η so8((+H,y8<,(
++σ so.((+F)^p.(?G8()1.(1,.(
++τ srQ(v88(;m.(->8(
+*θ uB?(Oje)
++ο eWn(
++ρ Be(7\\??0q_i9v(.
+,αι 1e9(vNH(+d-(A<2(
++υ eW5(jyk*
+*ιδν p|,(e|4(Pdh\
++ν ^V@o.-:g({C(
+*κλησ ^Ot(
+*λευα 4X=(wvM+W>?(
+*ο so7((+2*^p/(
++ι Y6.(4I.(6@F(0}1(y/A6(
+,μ eW5(=)<(X3F(
++μ ?n(6\)Y+M7-((^-(1[(-/Y+,
+,εν eW@(?>1(1m0(x|S-(
++ν eK-(6L<*(03+hK8(1q(4
+,τ R<,(I[>/(+.0(-8Dgg3*
++ρ y)4{)
+,ηγ eW\(=)?(
+,τα cFB(y+K3u(-W2
++υ eW-(6@U-(+,*(+(1gi-(=i0(
+,σ so9+(+.+(-:5_d(D.i<)0r(/
+*ρ TW+/7k3))(-(aaF-(*3=
++αψ yh+z(
++εωσ TLX(
++ηζ soA(SY`(
+,μα 9b3(GS-(4=4((4=(1`0(
+,σ e5{(
+-α eK;(yFF+<(-29(>E1
+,τ /b,(JY-(;71((41(?>1(y/I?1
++ι z++{+
+,σ yXb4(Qm]Q
+-θ eKL(yDTX,
+-τ I0Q(
++ωντ R<D(;CZ(
+*τ soR(
+*ω `8-);bQ4FI-)/m(y8;(?Fr,((**,.;(y
++λαν JE](yP,E(
++μ srR*M4,(9d.(XK-(
+,εθ xzXu(
++ν R</(I[>-(+.-(-<?gg2(
++ρ /b7(JY1(;C0(?>2(YZ-((L,(
+,ισ ,S>((69(`u1(1`/(xyY@(
+,ο R<6(;CE(?>E(
+)ψαλλ yYki.
+*ετ eK/(``-(J~W)
++υσ e5W(T*L1
+-α eK/(SkVM`:A(
+*ηλαφ OOO1>00(hx1(
++φισ U+9*()<,3C2(-82(y+u-)
+*ιστ eWt(
+*υχωμ 7u>((-K-5c0(
+)ω ?)-(el.(K.J0
+*α yHs|*
++ν yHsp*
++σ yHsx+
+*θ y7;k(
++ιν y8]n5
+*κ yh?7(+N9(</>()32(+7,(
+*λ eW7(?F;(y(/S(
+*μαι ycg{(
+*ν .C.(Kx0(RY,(/+,(B;-(<b-(>f,(4K0(
+*ο yHsn(
++ν yHsz(
+*ρ G{-*y_pW*
++ακ z(lh*(<-,
+-α eW-((y,(uq9(JQF((<4+
+-ο y\_@(K5X(
+-ω y\_9(K5[)
+,με z)wx(
+,τ N}0(>M5((4?(yB=@(
+*σ /b>(D](38P:P(~(.dO(e@Z*R(3+H)J*04`(.2n(378EA()(U()*K
++φορ q0-(C(gO
+*τ eWn(
+*ων yHs}*
+(ζ )H9)(_/(
+)ʹ +hO2yf4,+>E94-}(:
+)αβ z/?wS
++ουλ z/@kS
+*γαν z/Gsx
+*κχαι yV|0(WDFu()8a();{
+*λ eW-(pl;0F9M/
+*μβρ z/Jve
+*ουτζ x|,N(y2LL]
+*ρ z/O|D
+*χαρι z/E*0()w`
+)ε ??t(
+*βε z/Txm
+,δα l[2(yAy6b()Ym
+*λφ z/^tX
+*ον :-u(
+,τ l6k(
++υσ eWg(.^(.
+*σ l5Z1x{M7(
+*υγ Bk=3k-[*
+,λ y.p|(
++ηρ yjnz(
++ξιπ z/iz\
++σ y,b7+*NSX
+*φυρ z/cyg
+-ι z/cs8
+)η z*:o-
+*θ z*:](-UAs
+*λ 2-+8()5FXG(yy5c.*>PRa
++ο eK6(=qO(y+@4(
+,τυ z/]st
++ωσ /b/(*J83dz0(4==*v4/(
+-ω 2/8z[PA(=jR1
+,τ 2.;26t,(L\2(=i/+y3@-*()({(*9q
+*μαρχ z/_`V
++ι SsJ8,[79Gt5JD^*H
+,ωθ XOJ,502(WT0(6.?(
+*ν z*)F*(9O3(*,.-L,C
++οβι z/bu{
++ων z/``O
+*σ eW-(yCbZ1(20,
++ομε z*:|(
++ωμ z*:{(
+*τ iT(2<N(4*~+3()(0)s*1KJ(745N+(9.G(++6()+/(s*?(a(N(e*-(0(\+l+0
++ειτ y[Fa((:4>
++η TA/(y/BW3)(-2
+,θ TAu(
+,σ eW2(CK,2YK<((<+,()8/
+-α eWB(u)_9
+-ω y[Fw(
+,τε 70/(VCO(u4F,
++οι y]3G(
+,υμ y[Ff(8u.(
+-ν eW.(tnE((9A9)07(
++ωμ y[Ft(
+)ιβυν k*(-9kf(
+*ζανι z/u^k()Bl
+*φαι :)S(
+)ογ y.pt+
+*μ l+n-
+*ροβα yy7-(5soX
+*φ DAU5`T,(wrB*
++ερ yu`y(
++ωδ eWA(y81\(
+)υγ y.pdMhJ/*
++ομα TA{(
+*μ l+oS
+*χ z08a\
+)ω z*:v*
+*nap yrI4(<_^3
++αp yrI8(<_b1
+*α 7xZ1()61
++ρκ /b7(y8O?(hvK(
+,χι eW0(pM8(.F0(KeJ(
++σ z*){(
+*γρ D~L(yd;W(
+,αφ yP{^A()(3(@.(
+,ι E?F(ycz\(
+*δι ykM_)CT5A
+,ακ yKZ2(cG_T
+*ε eKo(
+*η z*)t0-y)B
++ν yeH(.C`v5-z(O
++ρ z**t*
++σ yC.(-SA(39u,1(kr6(7+?-j(2
++φορ (=5(/M2(yy\P*
+*ιλ z/~xv
+*μ eW4(Vr(.(?(?kXb*
+*ν I`,WCv2(yCbB.(+;2-j6Z
++ap z0)r0
++αρ y]Y2(QOi<
++τ z*:N9(+MQ
+*ο 7x`0()70
++γον eW9(yCQ.((>R-
++δοτ >+9(yj}_(
++ν 7xl>
+,τ z*=l(
++ποι eW1(yCQ0((>dZ()(H(*+Z
++υτ z*)_(
++φυτ yQvR*
+*ροασ z0*xP
+*σ .[(/yz^J-(+H5
++ι z0-w/
+,μ z0,@F()cH
+*τικ j{1(y>.ZL
+*υφι 7xw(
+*ω 7xi*DH/(JM/(
++δ 7x_(
++ν 7xY4()<;
++σ z*?{(
+(η (,(3()(9(C(=(+(>(G(<(;(](3(>(W(w(7(j)8(m)I(1))(/(b(0(7(.(P(C)T(9(7(-(C(q(<(6(=(0(>(a(=(,(c(0(+(,)*(0(_(t(^(.(+(V(,(/(1(-(Z(.(*(L(+(,)>(s(J+I(A(.(Z(?(|(9(.(6(6(Z(1(F(Q(,(C(L(^(1(1(/(,(/(t(@(P(.(=(r(8(:(A(V(R(;(N(5(7(-(N(8(@(-()(1(C(3(A?8(1(`)N(@):(.(J(-(J(2)(([(H(4(^(-(K(2(,(8(4(7(4(-)5(3(4(@(,(x);(/(4(0*B(G(M(0)O(W(A(2(Q(r(/(-()(/(s(L(-(:(8(Y(*(@)P(9(N(-(@(7(r(0(G(9(+(-(4(-(1(A(-(1(*(5(4(-(j(5)6(:(3(A)@(-(1(3(](i()(-(-(F(E(u(A(C(f(2(6(A(+(-(E(G(.(-(M(r(7(.(,(:(](-(3(-([(9(v(F)m(3(f(-(+(2(.(.(J(x(1(-(1(8(B(9(-(F(4(d(.(/(g(/(.(B(/(Q(<(,(L(3(7(,(>(2(](9(-(;(9(6(3(2(4(4(E(=(N(R(7(8(8(.)4(4(M(-(/(g(7(@(7(2(E42(3(d(@(<(1(.(6(1(C(3(@(A(h(2(+(.(n(Y(u(.(s(0(E(X(-(5()(C(;(?(1(P(G(G(6(,(<(u(P(w(K(-(R(2(@(2(8(4(-(-(>(,(G({(8(J(9(,()(>(8(S(d(.(+(w)J(n(c(0(+(2(:(9(*(N)*(.(^(1(/(?(4(2(*(/(9(9()(6(5(.(S(4(/(0(4(x)J(/)N(N(1(0(;(-(4(-(](>(1(2(:(@(u(t(H(r(}(,(q(,(I(5(8(.(*(=(W(/(X(m(E(-(r(s(7(3(4(<(7(/)o(0(/(k(=(0)f(r(b(J(9(5(A(0(,(2(1(L(>(6(Q(0(6(-(7(o(R(0(;(,(p(`(b(7(1(0)*(Z)H(s(6(4(E(3(*(E(,(l(/(9(-(0(K(E)W(h(^(0(7(L(1(8(S(2(,(4()(4(*(2)((0(8(9(b(3(V(A)c(-(M(-(P(-(B(.(;(y)G(-(;(-(S(2(k(3(K(p(/(1(Q(q(@(2)3(5(G(O(T(=(P(5(8(2(,(m(F(9(-(0(2(-(f(2(?(1(.(.(B(,(;(1(.(1(5(h(W(.*i(.()(2(h(>(.(N(*(=):(/(@(?(M(.(G(9(H(5(1(,(6(5),(4(N(9(i(m()(-(p(1(1(0)+(,()(.)A(i(<(2(/(-)}(:(e(m(R(-(.(t(X(2(f(s(5(2(*(H(f(2(@(4(L(<(:(?(5(>(1(a(\(/(U(-(+(,(-(F(3(.(k(3(<--(*(1(4(2()(?(2(t(+(-(*(y(*/<()(?(3(-(.(P(=(-(/(.(;(,(6(Q(X(7(,(2(/(-(/(-(7(.(:(.(/(,(?(/(0(@(-(9(-(I(.(8(5(F(<(6(.(0(D(5(m(/)H(,(D(:(G(-()(2)=(u()(p(](0(9(2(4(F(2(1(-(0(0(/(n(3)0(/(:(.(A(0(-(s(2([(^(.)@(,(](8(-(=(r(-(H*5)M+0(-(,(++5(>(@(8(9(M(L(A(-(J(<(F(:(7(,)/(0(H(6(w(A(:(/)6(Z(7(y(g(-(R(t(q(-(c(2(J(0)@(A(6(2)-(<(N(3(*(t(*(@(d(r(F(s)/(0(\(?(5(,(>(=(X(/(e(,)3(1(,=g(:(-(y(-(P(2(z(O(>(-)/(6(S(1(4(s(@(0(:(U(:(B(5(?(=(9(5(>(4(1(6(2(V(/(B(n(B(4(?(.(g(g(u(0(G({(,(.
+)i D~w(
+)ʹ )F(.*^P2yAs+/bI10
+)α eK9(yFcT(
+*θ y~1p(
+*τρ eWr(
+)βουλ y,p-(cN-(BSF*(3:(
+-η ,S2(y=l7+h]W+
+)γαγ /b2((O56M;,20P9./i1(=)-(*=2(
++λλι eK2(,Yc+
++νακ x|m.()L`+
++π 5|+ML+OL()1f()5+3U2(
+,ατ Z*m(
+,ηθ Y~z(
+-κ eWK(v0U(
+-μ Y~m/y@K.(
+-σ Z(h6
+*γελλ eWI(]0E)
++ικ 9tk-GH.(PD3+
+,σ 9tt,
+*ε .C;(M}5(9>V(
++ιρ gl@0y3>D1
+,σθ ]A2(0*0((<2(+/9*q<0(
+,τ ]m,(/U5((<5(+/4(<7.(Vm+/.?3(
++μ ]m8*v.>5)H+0(g2*
+,ο ]AN(xxcJ(
+-ν Sa(01_7-FW1*5Z(1JT.0)M*5(_9+K=(-
++ν y@ev(
++ρθ eK-(*H0(xyQ9(8gP/
++τ ]AD(02;()e.(=d5(
+*η h^D(Xm0(@N?(
++μ :KE(F,6*4s<(1d9(
++σ eW>(+/<(Xm2(@N5(
+,αμ :K.(KJ6(/U.((0,((45(?>3(^q1(
+-τ :K;(Rw?((0,(+;/(tg2.1x-(
+,ιπ t}yD
++τε eKt(
+*ι eC=(y(eU(
++αζ eKA(y(]^(
+,κ 8K=(yt?>*
+,σ eW/(y(Qg*
+-θ eKL(y(]R(4//(
+-μ ye~,,()-(()Z+(0*-4@,(
+-τ yMl8(@<Q(
+*μεν /bP(yT|=(
+*νο xy~H*(4H,
+,ει xy~x(
+,ηκ xy~F((4N*
+,ο fQ0(;Uh(
+*ο ??/(N45(94/)*U2)4j(/`n.++8/-)U5-7\(-)~.)
++ν /b9(V38(/i9(?>0(
+,τ /bv(
++ρασ ??.(K4C9+(/((42(o}@(
++υμ :K@+Rw2(+C9)q</(
+-ε ]A5,(T-+/U,((<0(+/,*4H,[N<(18\+-)(*,(Q(0
+,ντ eC2((<=()Y-(ri7()l-((./(
+*ωνι dCw(
+-ζ yW4w(
+-σ G~9(:81+x{|5(Tz<(
+)δ eWD(CE7(
+*ε eC0((</(H+,-:A+2()+0())6)b+,(H4*L]4-
++ι ]ME+P5E(PY0(
+,μ Xk>(4IG(ZgC(
+,σ eC:((<,(\ID(BJ0(2;7(
+,τ y:uK(/o1(M(<)
++σ eC/(ZX.+)d3+(HA(L]6)
+,θ eW5(u73(.s]6
++τ 4X:(84=(jdD)
++ωσ 7u-(Ua2(H+0(,JS5*(08
+*η sQ(?,@(6(beG(,(5(+*DLV(1
+*ι y.ZE+R--(+/?(<k2+(*2_
++κ 2Y2*IB-(?i0(<gN+/+2.
+,ηθ e5A(C8a(
+-κ fQ,(-4/(<g=+/(*=(+..T?>(
+-μ 2[9(uiL+/+21CS-(8k.(
+-σ y)8a)
++στ ]P(80/.(H+K.,J2*eY;?
+*ο eWB(:tA(
++λεσ eWM(y4XS(
++μεν 7u8(FDZ)
++ν xza*-7J+-w{l]
+,ατ yT5|(
+,τ 4Xq(
+*ρασμ eW\(
+*υ ]M5+/}3((4,(H+@,iw:0
++ν eWo(
+,αμ yScD((@T(
+-ν yS{[((9D*
+-τ yS{R*(9B+
+,ηθ yBL.(9hm/
+,θ y[fx(
++οσμ eWx(
++παθ ,S-(y~T^*
++σ eWJ(?>D(]x0(
++τερ eWt(
+)ε ??-(Gt,(yFk.(
+*ι /bu(
+*λι yltw(
+,οι ylt\(
+*ν dC9(@R5(
+*ρ 2=6(4k1(=@:(y1*.(
++ι 2=w(
+)η eK@(;)D(y.L9(
+)θ `Mv(
+*ε .C-(_<7(Vcb*
++λ yB@3:()+:cf-+,j2-(3E4(-+F
+,ησ yBA=?Zv.(5eL)
++τ eWV(FA4(Qm.+
+*η /b1(y5Xj*
+*ικ \<,(1I.TV]8(()RO
+*ο 7u/(Ua2(Vce*
++σ eW/(B0.*<[Z+
+*ροιζ eWt(
+-σ R<?(RYD(]X3(
+*ων y=;z*
+)κα y~1u(
+*ε /b2(yvNM+
++αν yEh{0
++ν /b9(6+.*<V,(y3/-(Hm=(
++τ yWWL+NrT)
+*ιστ y;Q,((-E+U,-(
+*μαζ x|mN(
+,σ mYW(
+*ολου eK/((4-((y2(y*/?4)R5*(0,B0>/(
++ν /b;(6+/*yF::))K-(Hm8(
+,ημ /_l4yLK2(
+,τ /bC(5z-(Oy2(v0-(IQ6(
++υ >9C+()+d(+)4(.3+O<0(
+,σ >1.*(060(.0D(,OH(**@
+-α >?C?(,H/(*0?
+-θ >@[*O38(*/5*
+*ριβω x|mZ(O~>(
+*ω y~1s(
++ν /bD(yvNG(
+)λα yI@H+
++σ /bW(yU`<(N[4(
++ττω fQC(=,;.>{>((2(AI,.(
++υν =]3(-u0(3y2((N.(=W.((4/(yEw-(
+*γ \IK(160(=):(Fs9(
++ησ \Nw2
++ο \Ix(
+*δ y~1{(
+*ε aA6)+s,((>2(7]:=F(??
++γξ eW8((y0(</;(DS-(GI7+*(2(
+,χ /bX(y?I:(
++ηθ Nh=(l>N(^17(
+,με NcE)lCS)
+,ντ y;~R(^JQ(
++ι `|U*
+,φ eWm(
++κτρ a,hs
++υθε ,S2((60(y.:-((3`-
+*θ /b1(yvNc8(8({(/(B()+S
+*ι (+(F(4(e+p(i]A6;/Z(U45*G(,)a(+(;?N)98})6(8(R*;(2=:(0())26ia4(<(2
++ακ yltN((+Ga
++θι kP/(y,BC/(OD)
++κ y[^1((AU+8D;(
+,ι 2KNOydu+G-2,((]2:9d)`
+-ω eWo(
++οδω u/vy
+,υπ u0|T
++σγη yRzx+
+,κ eWu(
+*κωμε yR4E(W=^,
+*λαγμ /bF(yB6K(
+,ξ eWt(
++οιω -=(.Je,(=P5((49(>>2(Aj?(\g.(
+,τρ ,S@((6/(/|;(()5/Xk2(
+*ο JCb2y[m4(
++ν yltT(
+*πιζ /b5(]`9(w(2(8m72
+,κα z,5Q(
+-ο x|mz(
+,σ x|m9(jQ,(-p/*(-XM
+*ω E?U)H4K(
++ν JC^1Jn2?y:23(
+)μα eW4(\.c(
++θ asrC
++ν eWL(\:R(
++ρ YM0((*D)(-?(
+,τ VL+-1g*0kc+9()0B(*WH
+-α y@,B(E?Y(
+-η VL+.uK+?(),7()?*()957l4(
++σ XS(2RP(->+20(^dO(+(2(*(.(*(H(-1/()(?)((-
++τ YM6((/?(
+,ερ yBi}(
++υρω y@,t(
+*ε (I(8xzx(-FCj?WR/*
++ι yB]w(
+,β eWt(
++λ RV0(lq>(()>(DD-(3t.(CT-(
+,ημ y@G{,
+,λ d?6((,A()(6(2P0(
++ν d=G<).4(?R,(Do1(
++ρ )E(,CC(3,j(S8*EV()3^()3W(+(g(),h()>i(\(y)l(L()(>0k(8;b(o1f).4Z)0,R(1.().7W(<4.*@D`(F()(n
+,ι u8v-
+-ν eWS(
+,ον YOC(gaR(
+-τ AO5))3.)/t6+l7L.
+,ωσ y7^v*
+-τ y7^K*,U9;jI1(
++τερ yBir9
+,σ yB]y(
+*ην d=SG).2((<-(1\,(
+*ι x|mr(
++κυκ u9Bv
++ν Ab(/Zi(13s(W@ff_(++?([3/(4.,F/(.
++ολι yjiP:
+,ν y=wp5
++σ Z8S\()+M]{,(:L,)().(Ej*e
+,ει Z8S0pJF(
+-υ Z9(B
+,φα u:^z
++τον yiFc)
+*ν yA~u(
+*οιρη eWv(
+*τν yA~\(
+*υν UP:)q03)HfE(
+,αμ x|mH(tBZ(
+*φιεσ eW2(=),(*=7()lE,y(]1(
+*ων Ce(1x}A99(+(B(0(y(S20(10Q()(x(*XT(5(@Q/(/+n(8
+)ν d?+2(,O`.d(7)P(.)1(.)N+,(6,5(*/:c2(.0L6;.w(,D2(/)?(G,C(-
+*α z-/r(
++γκα Jr:2(G4?(:4-)\.3yM/,(
++ντι ONq(
+*δραπ x|me(
+*εγκ =w3/O_,([t.(a,J2
++ιχ xzX?(*=.(D^3(Xj5(
++σ eW9(Jt9((,V2
+,χ eW1(=)1(Fs8(Mr-(2w>+
++υ ynL|(
++ωκτ 90w(
+,ξ 92{+
+,χθ 90{(
+*θ TA1(A@U9k}.*
+*ι ,S,(j11+-AhA
++ατ eWp(
++κ R<N)y1_D,
++ξατ Y=1(OK5-iq4(-G?/
++οχ ?1UhM(,(7?,)
++ττ ypqu)
+*οιγ eWu(
+,ξ 92q6
+-α y\Cv(
+,χθ 90T(TC?(
++μ y\_Z(
+*περ y[f}(
+*τιβο yDvG(g8Z(
+,ν eW.(u7Y(Oh-(
+*υ R<?(nB=(>A>)8j0(
++σ eW=(Z~=(4mK(
+*ωθ eC-((0?(yDrS*
++μεν 1n-3DS6*y[{Q0
++ντ yrIH(7tF)(52(
++σ y]C9(5j<(?;T9
+,θ NB3(?)?(y@\.(,FJ*
++τ NB7(?16(yDrG*(*.5
+)ξε eW-(y@mZ8(3;3
+*ι ySx-(7b2+(.-,,]2(*n/(A)7(
++ο eC2(m]2(?53(A)B(
+,υτ eWw(
++ωθ YiA((*7,3W-((0;(
+,με Nc,(3.<(*{-*0q5(v0D(=i/(
+,ντ yrIy(
+,σ Yi1((*B23I.((J1(yFW/(
+-α ,Si(
+,τ eWg(
+*οντ TAt(
++υ eW<(y@mf,
+*ω 8>4()H4)yJ=2(J=P(
+)ο x|mt(
+*σ x|mV(
+*υσ ,aD(:G](
+)παρ u@>x,?VL
++τ Th>F()-W()/*HV+g,9-2(+2Z(*+1
+,ηθ Ti+?()O+BM0(xxZ6+1E6(
+-μ TjY,>D/(pX;(
+*ειγ /b2(JY/(PD.(*=8(Z\4((01-7l-(
+,θ o(L(6dW(
+,λ LW3-@s?(U.3((+?PTj2(
+-η y;QF((+;-Gq=(
+,ρ OJQ*<M2Ry:B>(
+-ω yv8S)
++ρ yS{,(/J-((Hd)
+*ι )H9(d72(k8:*ZG>(
++στ Q0>(T\;*CgK(
+-α eCD(\]<(Af0(
+-ο Q-y(
++ωσ eWp(
+*ρακτ x|ms(
+*τ ,a/(MZ0(;CO(
+)ρ .C6(T//+Bw0(
+*α y.~G/+aCG
++κλ uC?0(*VFSj-(
+-ε uC\`(*0;
+-ω uCx)
++ν y,b5(*DD.l:5*0?9(
++σ y.~|,
+*γμεν eW9(?e5++(4(
+*ε eW/(f+7+(R(vDUFF2g-/
++θ ,SC(`wY(
+,ιζ /bl(
+-σ /by(
++ιτ eW?(y-VK(
++μ eW.(?>-(_-U3
+,ι y=]0:G*E((<E+Fb,(
+,ο y\rw)
++ν eWt(
++σ yQkg1ZC-(
+,κ eWm(
++τ R<-(;/0(Dq?)^x2()U/)(./+
+,ισ a/n,Xq6(
++υν yh-z*
+*ηκοτ eWn(
++μεν cF/(xxAA(
+,ωμ WpO(5f?(
+*θ -J/([F1(,bC(y3WI+
+*ι y~Ub(
++γεν y3/3(=nd1
++θμ eWZ(xxHA*
+-η yCMV.V{F(
++ν y~mp1
+*κ dC6()(3(y)BA*32+.(*<+(0(3
++εσ /b@(gUV(
+-θ ODF*Gs?(,p2(q\9)
+*μεν eWR(?>J(
++ηνε eK7(DgP-o>.(
++οττ N9^(
+*ν y@FU+
++ημε eWt(
+,σα -S5.Lh,(;C/(=)-(DmS?
+*ξ 7~;(UX9(>TQ(
++αμ xzXs(
+,ντ Gi<++XF/B=F(
+,τ Fl-A(|60+X;;B=5(+G*7<@.CJ{)1
+*οδοτ uXbf<C2(
++σ y~U|(
+*παγ y^Q}-
+,σ yBL1(D/eG
+*ρωστ y(E:(/^<((/;)5;?(
+*τ eCK(y3_R(
+*υθρι yBLn(
+*χ eWG(>A1((;,(W=(/Qo2((<5*
+*ω uUen/@/(y(`,(
++δ uVqp()*7
+,ι uWo8
+-α uV5)()nZ
++ικ uY`c
++ν uBN)LOT(
++σ uBT)
++τ fQ0(CcL.Jl+0=a.*(.-/,/+/
+,ηθ eC5((0;(DiZ(
+)σ >F(-;X908y(-)O(71_(-lNB+(H9+)W.*6u*.
+*α `(+{-6be(+*y-F-r
++ι e7(q8M)D())h7*GT(+Lg
++ν d?W<2h2+
++τ y-_|(
+*ε G0z,
++β x|9Z(`D7(
+,ηκ x|9{(
+-σ x|9j(
+*θ V:1+6./2)3/((43(3*(2>o,*a=6(0Q-(
++εν 2*,)ZA7()01(AyS+
+-η y(E](\}F(
++ι LCX+:Z63WU2(
+*ιοδ u^ts
+*κ eWt(
++ημε h9K(sNJ(
+,τ eWq(
+*ο xyn})
+*παζ eWS(=):(
+,σα 6uS+VaL(
+*σ y;Q\(U1E(
++ον y;Qx(
+*τ d?f(
+*υχ R</(y2_C+6g2((*(0687)
+,αζ eW-(vCD3():,(*+-L3/(
+-σ eW4(84*/f7<-()2*(*69L3.(
+,ι eW-(84+If8F=())x6f3/6:2/
+*φαλι `h4(,b3((4F(Wo;*
+*χολη x|mu(
+,ν dtw(
++υν dtS+(b6(vf9(
+-θ N*>(?31(sx9(@C:(
+)τ eWd(
+*ε dC9()(4((<-(1_(/_k/*(-,+D<7(
++κνω y2s`(
+*ησ ,a/(yKA/((-@2+x;+
+,ατ eW9(iP(,\/\(
+*ιμασ eKw(
++σ eK4(tzf*
+*ο ??0(N41(94.(*U-)4j(.c~2/)UA19[2*
++ιμα yK4+g(*?3(+2E1]22)F03
++ν dCR(yDG>(
++ρ Ozb(
+*τ J,-8pMA1..16B71(L_*,
++ασθ z)I`r
+,τ z)F|(
++ηθ ,S-(T4+2yAq7,5>M,
+-η eWv(
+,με x|m4(y*yY(,G8(
++ον XA0)52;(AlF(
++ωμε eW9(yB8A*(^1(
+,ντ z(gg(
+*ω yl<^(
+)υδοκ LtB-y,vF+AB/(4u.(
+-η LtJ.mGC(J*3(
+*λογ ACu(
+-η AC{(
+*ξ ?PV6N/J(
++αν Q;{+
+,τ Xd-(4f-(b6>(4s8(Ul0(()2/
++ηθ eWd(
+*ρ eW8(E7`(
++εθ eKz(
+*τ x|m[(
++ρεπ /bH(u3:(]X8(
+*φραν V:<(7E?(1\2(@=7(j(6(
+*χ eW=(auA(4zA((-2(
++αρι rou*
+)φαιστ z-Xqd
++νισ V?4174<((4C(y3K2*
+*ι eW>(=)=(*=C(
+)χ Dx6(y\*R6
+*ην ym>{)
++σ eWN(
+*θ /b2((N/+U?=.0+9(
+*μαλω EC_+@R5(G(2(
+*ο eWz(
++ν ym>t-
++σ yxzX.
++υ ym>w(
+,σ y{BZ*
+*ρειω juF(@=J*n>;(
+*ω eW:(tnO(
+)ψατ =m(4Oi@(y8}QF
+)ω /bQ(yA9R(
+*μαι ycgw(
+*σ eW1(v|a(
+(θ +*(9,u),[b([)|,(
+)eop prL(y.-U)
+)ʹ )F+7*--)(yG7y+A2@
+)α eWH(?>;(D^.(PJ.(
+*βωρ y=30(a[pU
+-ι yvfj9
+*δδαι eWQ(?>K(xx{(W
+*ι eWZ(?>?(
++μ TA9(yJQ5[(DLY
+,αν aLi1
+*κ yltk(
+*λ TA1(bS<(f~LC(+0`
++αμ yvk28()g;
+-ε yvlm*
+-η Qm`*
+,σσ y7luN(?(/fi)`
+,ττ y7lr2
++ει eWk(
++ι eWS(
++λ eWZ(/~2+oj3*
++π 2E5*[:Q(0h9+
+,ιω yvotp
+*μαρ yvpyn
++β 0z<(\\6(y2eN.;q/(
++ν :LLy
++υρ yvq{Z
+-ι yvqu<
+*ν y=;-((;9)(.9*
++ατ E4(9wA5b()jc/))01J(0
+-η eW?(K~(w2{\.
+-ο y=D2*(2U(
+-ω eW:((y1(C\2(:H=(012)
+*ο UsV()=:(c],(
++ν Xd}(
++σ Xkx(
++τητ [j{(
+*πτ eW1(y,<J@()7(
+,ιζ eWP(
+*ρ yvr@>
++α yP@{+
++ισα yPD}+
++ρ 7u.(=w?8F^+6(*1/*8,0y0<)H())R
+,αλ eWt(
+,ει Mm{(
+,ησ eK9(?JP(
+,ου MmL+,N.(;C9(1/2+
+,ωμ Mmz(
++σ 7u4(.<0+7c5+?i-(.v2(y2N7g
+,αλ TAI(xxSR(
+,ει Mmq+
+*σ 4o?(yj.PJ
++ι yvupC
+,λ x|,9)b}B)*b2)
+-ε @d,)Lr-(xyR-((6a*
+-ι ,S1(n6/(V75(>9;(
++πεσ [Zg(
+*τερ 5E^,(2/E
++τ GD-+*ZE2y9o0((<*5;A,(
+*υ 0z21y2kaY(+(0Cu+0
++μαζ 0y6J()?2()(Ey2g;7(,([()*l(*(U(),Z
+-σ 0y+6()GL()(F_X(/R77E()(\()9V(,+S(+(4(*(<()(\
+-τ y;e-+()S23r,(WE,n
++σ Xk{(
+*ψ yikK3()?(*,.(
+*ω W1|(
+)β eWn(
+*ρ OX])=~/(Bm8(
+)δατ :-{(
+*ωρ :-{(
+)ε \O-(0{.((4A(?>1(jl/(
+*op yvwu)
+*α <N-+Q1-(y0PL79l4()3-(
++γεν yvx{a
++θ ,aF(jF/(y8l0(()4(,A8(
++ιτη yIpW(
++ν /b2(4k2(:W.(-H*4yAa?,0y*u1}/((*+8
+,δρ R</(+t(V)(/(,Q4(C4?(y(<5z1r0))P/(
+,θρ eW4(97U(./3(
++ρεσ W1w(
+,χι Us.(-fG((82)xz:1(
++σ <N/+Q12(y0P2+9l;()3,(+7,(
+,αμ <T*/:Q0+()0++=<(yUX@)(3.*
+-σ y2^77UK9(GyH)
++τ yn(h.
+,ρ yn(:+0{hl
+-ι yv{{+
+-ο yv{w*
+*βηλ yWkw(
+*γλαφ yw-n_
+*δσ Xk{(
+*ε Xk](a53)10-(hH*-
+*ηγορ [ZG((84(yCQ2(
++λατ ,S8(R]:(,a?(Gn?7
+*ι 6X(Z0t([AS(.*apf(/(U(/(-()(Y(*(b()(W()(Z()(uW.(-,S(H3,)F1)(Y@H+2(1(..{(<.;(g
++αζ eWy(
++κ [Zj*
+,ωσ Xk1(*n?((87)`P.(SB2(CY-(
++ν Xd0(-J1(/P5(la9*(,3F2.,(
++οτ [jX(,}?(y0`1)
+-α [Z7((8P+y1.,.
+-ε [ZF((8Q+
+-η [jw)
++σ Xk>(4k@(m.-*(D1*0e-(
++ωσ [Z`((8?(
+*κλ y]>-(Akga()+u
++ου yw,aw
+*λ RO+2(-(1aQ(A5=+2()(3(+(0(+(Fc]-*(0.3*w1-(.(8)l29(/(E()1:()(5(*,.(-(-()(1(*--)b79
++γ Vs{(
++η r4(Dy1t(F.|t@
+,σ eW.(yEF.((0R+
+-ω y}wz(
+,τ y[f,(O5-8(0.*(*5()b5(
+-ι j{:(hS0(VJ?M(4;(
+-ω z+}l(
++κτι eWs(
++ν Xdy(
++σ Xky(
++ωμ yk+D(:tZ(
+*μ eK:(-p?9Fx.(5-2=^s,E())8
++ατ y1n/(O_9*E_3>(*?Z
+-ι yYNU(
++ειλ oPx(
+,λι oPmX(+*1
+,ν R<0(;C2(?>:(YF,(;y,(
++ιστ yw1ug
+,τ eK8(-pC.Fx1(5-4/Ce,(
+*ν eW`([t.(B;4(
++ετ y~Cv)
++τ eW4(?>S(V48(
+*ο A2([<i^`(:(R(,(-(~:F(*(,(**`)W+,)7*d())M(*(79q(,F:(05R(S(3(?->(O,L(/08(2By(-*a(00|(D6?(i
++γεν ?h/(>3?((81(B|;+n//)
+,ν yw9{>
+-ι yw9{?
+-ω KTJ,2GG(-f2(fA,+\E*6
+,ον XdE(@6C(y.E<k
++δ yw5p)
+,οξ W1S(
+-ρ yw5q(
+-σ yw6jL
+-τ yw6n8
+-υ yw7mM
+-χ Us8(*pC(y,^6(=e9(
+,ωρ yw5ib()52
++ειδ U{?W-^A(
++θ ,S9(R]<(,aH*
++ι :)-(Cr:(
++κηρ x|mt(
+,λε yw2vN
+,ρι [ZR(yCXNn
+,τι ,S.(R]-(yH+gx
+-ο UuJ{.Y3(192(
+,υη yD)w(
++ληπ W1B(,QC(yC`5v
+,ογ [Z-(yC_(K(*`t
+-χ yw<v(
++μακ yD)t(
+-χ 1e/(L65()=9()[0(F]2)a~-(
+,ην [ZA(HQ2(0)5)>F2(
+-τ UsH((86,B|6.FC-((35)
+,ιμ Us;(*p7(*u-(Gb2)(+0*()?+
+-σ Us2()=P(So@2
++ν W10-)[mVig(-TZ(07I(T
+,υμ UsI(m52(RYL)
++παι Usx(
+-ρ ,SC(W/3((8=(yEs?(
+-σ yw=ye
+-τ T;7()`F(-f/(nl2((_7(
+,εμ yw>Mf
+,νε W1-(,Q4((8?)MlCFeT1)
+,οι Uz43):5+,M-(1|.(\s,(;h-(
+-μ yw@{J
+,ρα [Zz(
+-ε O`1*,x.**W9()[,()-0))p<)
+-ο ,SA(R]?(6NB(
+,τ Us{(
+-ι KT-(+n8(.XE(-fF(
++σ 2p(4IY(R,B,,(/v\xzK(-<e(8
+,δο ,S=(Hi0(.x=(*zB(,Q-(
+,εβ R72,+d/(xz9=.(/(6()*1(N*,7+2.()//
+,ημ [ZF(_4<)Cx.(;m:)
+,οφ ,S.(R]2(,QJ(+_-)y/0?(
+,τε ,SB(KaC+.{B(qg.(
+-υ W1^(9o23\56K
++τ V++/(-A2-bH-1`,(y9w)d
+,εκ ywDz{
+-ρ [ZL(
+,ητ V0C^-bVLCp/)y0w(=
+,ιμ W1P(yH:9?(*Bt
+,οκ Us8((7-L()HZB|6Fy.E(X
++υμε UzM(y.dC(
+,πο 8[>(E@?(yIL(I47:(
+,ργ Us/((/4,-_@(j~2((.6)
++φ yw?{)
+,αν 1a,(/}20D<2(-f1(yCdR2
+,ιλ 5f)-(0+F:c+1(*(o(*+-5E.()=3(()*-xy+)47R13>_BP
+,οβ yw?u+
+-ρ Uy2p(5.Y)*-(,Q=(FO(-j}-(
+,ρ [Zy(
+-α yw?{*
+-ο [ZM(1|L(
+,υλ Rw3(,92(yH6],
++χαρ HV2*6Z:(,Q4(?<5((-+-P55(68+,
+*ρ 2EB;5-(/,t,-I@8(8H(0C`41bz/()w)9
++απ k6I9OI0)V\.((G:*
+-α 7Ig8[l/)
+-ε Kk-,(/(0.D/0(+(6(D8+(*+?()(6(+2F:z,(-_(?M(+I(-+1*x(10l+0Cp+5-.,*(*(X(**2(*(,(A*-98)\
+,φι ywHg8
++ειδ U{`6-^;(
++ιζ y:]O+(0+^()0sIx6(
+,ν 2F2((*I`ybh795u-+
+,σ +|-(PD1(eD`+J*/(
+-μ y:XqA
+-τ y:X[-;:6@Q_4t
++μ :h/01:88(A)\(+?_()(.I?1(.](2()07()+Fy3<)L
+,αι Cz.*(=-q()IS()-n`p,Saw-(
+-ν D9h2
+-σ Czi+
+,οπ ywLyg
+-τ :h1.1:<3(E/ZI?2(.]06()13x}P(H;?-)
+,ωσ :hE+Rn4(.^2+i}-(931(=^4)
++σιτ ywMye
+*σ 1A-.(*):\<1(m17-())H@Z:(3:)?
++βιτ aA@(y>7`m
++θ eWF(?>-(UK4(1N.(OO2(
++κελ [ZR(
++μ O.,(>Q1(K?L)(|-(XZ-(*a,(
+,οθ y1nl(
++πεσ @z2)B_`+
+,ιζ Dd2)81-+y92061E-)6+6-
+-σ U+/*2(.,hK>+3x0(9`/(?B,+
++σαλ ywSsa
++τι ywTgt
+*τ 1C1FR?Y(
++ιδ ywUzz
++ταλ D~,(yZTm4
+*υδ ywVn|
+,ερ yk.2(4QiZ
++ν Xd{(
++σ Xkr)
+*ω Uz(2)6gE()(A)Z4-(R(6UE(MJ=(,
++p yvwt)
++θ Uzz+
++μεν OU+4*f2(;C4(v08(9H;(9l2(
++ν W3LQ(*2,*f/-()79yE++,
+,υμ Us3(-f<(eh>((*7(
++ρ <T)-:B4-(T1+><0(?>0(p9,+9m6)
+,ει eW/(RN-(Ir.(L{J((,6)
+,η Nn,((T=*A|-(y(F/(,L2+1>1Z
+-θ ,S?(JCD(>\B(
+-σ OC=(*x2(;C2(yB=;(
+-τ OCR+y,z(,Al.*1>+C
+,ι 4y(-At,+(TO:yFg/40t+/(J(8
+-α ywBvC
+,ου Nn7+(T.(><2(?>3(]X3(:`/*9x.*
+,ω z-/u(
++σ UzO8(5-(*c-(*~2(q*0(
+)η \h2(0n8(?>6(UKH(
+*β yv|mq(+01
++αι yv}/Z(*bU
+-δ yv~g^
+*γ eW](
+*κ E>/<_W.(6T56]c.(5+?f
++αρι yw)u/
+*λ eW,(.>H3()*L(*->KL,.X}*Y<6+-
++αζ y(//)06/+(*LIi\.(
++ε kml*(+(2
+,ι km^1J~-(
++υδρ yrIm(
+,κ kmJ((*@a
+,μα d1U()N9(
+,τε y={9(jf5(
+*μωνι .yy?
+*ρ A>/3(M+-(),-R9?+gV.-Qg2?
++α eW4(mtl,
+,σι ywIvg
+,τ x|mt(
++ευ D~=(jz.+)y-(s=9((+7,
+-σ y~1z(
+-τ y~4z2
++ι A>1J(M5`()8T()(XR8L2
+,αλ ,SZ(@kK(
+,ομ AdL*T@F(
+-π A>x*
+,ωδ .C1(:z1(LA1(.F;((36LP:-(Tx/((>(;
++ωμε qxv(
+*σ eW<(?>,(UKS1(P*[Kl)2(++x
++αυρ y_9/+@>tt
+*τει k78.Xj7(MgM)
+)θ )b,((3,)ci3(?>/(
+*ε eWs(
+)ι 4XD(y5sV(
+*ασ eWJ(x~>A(
+*λιππ yPZn*
+*ν eWq(
+*ο UsP()=8(6N,(yCQ2(
++ν Xdi(
++σ Xki(
+*ω W1y(
+)λεπ z(lX(
++ψ x|mp(
+*η y8Dv(
++ν y8Dx(
++σ y8DZ(
+*ιβ 2g2,()27*N*{XH1(v00(E_;2
+,ερ eW:(
++δ yz?P(
++ψ 2C/2(LAD(5(Z*A)M6o,+y:N*U4](w?=IW
+)μν wwq(
+)νησιμ cC;(Y6W\
+,κ eW5(?>/(?MA((53((.-((.-(
++τ y=OmR
+,οι y=OG(iI@(
+-τ x{f/(@hf+
+)οβελ yw[zX
+*γατε eWw(
+*ι I0Z(
++ματ z(8Z(
++σ y,pr(
+*λ eK?((48(y:->L
++ερ y{r{(
+*μ 7u/(Ua2(2-A*<M?*(+2)
++ια x}6x)
+*ρ mu<(2b=(Oq?+
++ι kuS(
++οβ y{\x)
++υβ yO`5-HB(-3aQK(76,
+-ε OZ;)oJC(CI4(
+-η OZ4*oJM(cnK*
+-ο .CB(_<Q(
+-ω y?|z(
+,δ y{kx(
+*σ \O?(10D(x~B?(
++ι /F-+^9,(9j3(lWT+Bv1+
+,ασ 5Ed((*5+
+*υ UsF(7cH(la=(
++λ NpF(>f/(y:;-y4u=(
++ν Ku{)
++σ /bq(
+*ωσ Iv](
+)ρα y]T,(ID.(({m(
++κ ywbi](*+L
+,ησ ywc{[
+,ι ywbm*
+-κ ywbL*(*N>
++ξ ywfkV
++σ >2J6(+1AOJ6(y7w.2()-(
+,κι ywekx
+,υν eWc([t9(
+-τ >2S0()6(OL0(.U+/
++υ eWo(
+,σ /bS(]tF(
+*εμ eW.(3C,(*@0(UQ1(+6B2(:74
++πτι j{@(Ww:4b(02
++χ eWv(
++ψ yCp3+():4/|.(8p4(
+,αμ y[Fy(
+*ην U[(4)e+16>/(/w,2B6CN,W22(;17(*+7()*N()(-DJ+:(**/Mv)t
+,ησ y0]D*,l<1vd2(
+,ου 4XH(p=E(
++σκε Kk-).K1+y6ON:9~,+
+*ιαμβ yy_/()9b?
++ξ E2Z/C^.(,n?(
+*ο ,aY(
++ν FF(-yJ<?),B2)2lOm
+*υλλο ??@(a)`(
+,ου eWt(
++πτ VFy(
+*ωπ vfz)
+)σ y\_\(
+*ο Usm(
++σ Xkd(4k;(
+)τι y]CW(
+*ο Usi(7c9(
++ν R<7(.Pl(
++σ Xkw(
+)υ yBLk(dL8(
+*γατε 0p(-cjS*()<,()-P8;(2Bq(.SN(/
+-η l[q)
+-ρ l[`)
+*ε /F.+RV/)Im4.h3,((,L+
++λλ yWDY,LO?(
++σθ eWB(v0A(
++τ ydq](
+*μ 7u2)_f??6],*-o<?()/<(*28(.(4()(2(*+-xzZ),
++ατ wC2,lVF*BvM.
++ελι ygAL38XL_
++ηδι 7u3(Ua.(2{1(=/3*)t9+xzX:)
+,ρ eWB(5?G(:k@)
+-ε y.ZQ)U4G(
++ι eW>(?^E,xy_1C
+,α x}6O?s\,{.**0(.?l
+-σ 19E9s|M+
+-τ eW.(?^/*xy^bO
+,κ RQ.)@R-(A.,(()7+(008()8:x{70(
+,ων eWr(
++ωδ y-+`-
+,θ o\[(>kE(
+*ομεν x{b7+()=+9c3+N@0(0:0(
++ντ eW:(x~Bc*
++σ y>KN(
+*ρ mu:,2b?VOq9S(-(U202+
++αθ ,S2(e`?*l_:)Kj@(
++ε Jk;9Bk9(y*^S6
++ιδ ktaY`w8(3;/(
++σ ywswa
++ωρ yIPZ8
+*σ Yt0*Im2.()-+h6E+
++ι /F-R(*(c(+(Sov0+(),X.L(747(3YzSSBv2I
+,αζ eWg(
+-σ 5E].(*8R,p*7(0(2(-)/yRR)6
+*χατε l[v(
+-ρ R<u(
+*ω ydqx(
+)φρ z-/w(
+)ω \h1([i9(Af>(;o*7)Y3(;46)
+*κ eW5(y++W(
+*λ yw\yE
+*μ yS9-)LLlg
++αιτ yw^np
+*πει BAs4
+*ρακ y4g(T@:7*Re^o
+,ξ yw`xt
+*σ eWn(
++ι ydqf(
+(ι +h-*an3(?>.(
+)dem xy3L(
+)i (>A((4K(
+)ʹ (>F4z-z6/
+)α (J/*(B,*dr0(yFW9(
+*ʹ (JI3*>+,y|8,(+2+.+?*-(=27(-+0
+*β xx6i4
+*γγ xxUxm
+*ειρ eWr(
+*ζηρ xxivv
+*θ eW7(v05(1=M1
++ημ `h2(y-4I-4;D(
+,σ eW9(y(A9(()K?
+*ι (=7((55(,1.(a,.(LD.(xzF7+
+*κοβ xx<u(
++ωβ xx<{[
+-ι xx<9(()gm
+,δ eW,(:dx1
+,σ eW.(:ds+
+*μ eWM(v09(
++ατ 4X0(F,C+H;-(r-7,(C7+
++β xxMad
+,λι xxNtd
+,ρ xxOtf
+*ν eKS(
++ν xxWmt
++ουα S].(-o.(G4UG
++υι xxZq4
+*ρ eW3(x~:B((,L(
++αη \O3(PQi)
+-λ y-xm)
++εδ xxao`
++ομα y88V(
++χ y0|vu
+*σ R\2/:z4(;3)D?T,8Ta3*()+V(+09(C64
++αμε y\_i(
+,ντ yevw+
+,τ cF<(*9=(y(GQ=
++ον xxb{A
++π xxcVs
+,ιδ xxdmZ
++ωμ cFF(y*RL(
+,ν xxbw4
+*τ D~-(5W3(;)3(R]0(TcG(
++ι eWy(
++ρ y9<xW
+,ει R\6*e_Z,
+-υ eW>(Rd=(T\5((,/*
+,ικ ;j3(x|Qf0(*-b
+*υλ yLY{(
++τ y,px(
+*φεθ xx[0T()IX()La
+)β (R-((11)(1/((38*(11)
+*ʹ (RG7*<+,Zt2/yO^)-()*4(=1/
+*α eWw(
++ν xxlpL
+*ε eWt(
+*ηρ vH2,*PSF-1/(
+,ι vH=2*PU?()+u
+*ι eWt(
+)γ eW\(
+*ʹ ([D5(<3+)z+,yw@*4,m-(._-+(0)5
+*νατι xz*mX
+)δ (d9*T75*y/76(QO3,
+*ʹ (dL5*2-+y|*,(.a9:
+*ε G{+-bT+0/d,)=3(?_TS/(2*6
++ν z(ln(
++σ z(~,u(*N)
+,θ x|mM(y,2Q(
++τ eW1(cq,3]ZgB
+,ν z(lW(
+,ωσ z(ml(
+*η yk+.(<ia)()6*
++σ yk+.(<iZ)()1)
++τ eW5(yB=P((,A*
+*ι [d(-m.(-+<*818(u(w+5)XHV()/69-)<()):.`0.(-,-(,(.)U,.(L,/(+)-(q(.(),-1B(-.R(1
++αζ yL~9-20.()X?)()1(,b.(4N,)
+-ο yL~_+Dj>(
+,ιτ yX`k(
++θου xy<Yl()6w
++κ eW1(e1/()F2+3`C(()4(=A02
+,τ _+v*
+,ωσ yL~0+(m-(1B/))Y6)7^,()N0+()30
+-τ y6Vw(
++οπο k]-(l*F(:NL(=J4(
+-ρ yX_u(
+,συ xx+9(Ti2(2r>(7_1(1*:(
+,τ yX`q+
+-η yX`r2
+-ρ yX`u(
+,χε Hq2-mIZ(:]9(
++ω xy8+d()+f^N,(()e1
+,σ yL~2+20/))X/(()N*9--*
+,τ eW-(97-(*S=p*t1+*=-5Ri(4-)>/
+-ε yW/X(QyG(
+-ι eW8(pWZ+==-(
+*ο ^Ijq,1-7
++ιμ z(m{(
++μ z(lk(
+,εν xyBvc
++ν z(lo(
+,τ R<3(yUXE)(3:.)(/(
++υμα eW1(;n-a()/{()Ks()2e()-{
+,σ eW5((y1(yACL((3>(
+*ρυ .CL(_<P(
+,με .C3(Ei2(AR5(?>?(6L0(
+,σ .C>(_<B(?>8(
++ω y/{g(At:(
+,σ yq_p-
+,τ y/{5)iciW40*z
+*ω y5*(.rjM)()G+
++μ z(l2(()a0
++ν G|+/2?6(O7(013+7x|>?*(382
+)ε (d-)(34*(>/*x{g-(
+*ʹ (oF2y\4+3Pb65(?(7
+*β xyPlT
++ουσ eWK(
+*ζαβε xyt}v
++εκι :)-(SV,(-*-*()hL
+,χι jZ}-
++ραε xyu{Z
+*ι (o:(dg7()Y1(=d=(<A1(
+*ν /b@(]t2(?>,(/H/*x~x.(
++τ eWb(
+*ο ydiu(
+*ρ .v(U())A(K+8(4(Sch(42i(;(+(-(-(;(+(,m`*A(,EQ(,HP(+(-(.)A(4({(|-)0{(P.Z020`(.
++α ydiw(
+,κ uzhR
+,ξ u}qh
+,πο TA2(Ibog
+,ρχ cs/):1Ah\G6,9Q-(
+,τε oX.-oS22,eV+(.,4/)-(
+-ι ^O,(y.BX,(,0(
++ε ydin*
+,ι eW-(9j6(lO3(B~L1
+,μι u~*m+g/((*Lh()Ik
+,υ ydiq+
++η y+3:(a^A(
++ιχ v(2^+jad
+-ο v(LF+jU/
++οβα v)sL
+-ο xykoe
+,γλ v+r@
+-ρ Wi:(y5,[(+>6(
+,θε v0i]
+,κλ v*{Q
+,λο AC7)3w,(y052((--)7HH(
+,μα y88L(Te0M()9-
+-ο v,OL
+,πρ eW>(x~:6((,@():3(
+,σο v+)E(,]O+e9R4i(1
+-υ ??/(yMV-((-bL
+,τε eW1(Bg4(GK3(D3?(
+,υρ GC-)s<-)Q:2*(,7*(,9-(*)3
+-σ uy(,(5<F(*(S(),g+b+7()]k
+,φα 8d4*Ju-(BS1a4-9(abH(
++ωμε Nc.)Y[/+GK-(D/9)(,:((+/0
+,ν uyy1
+-υ v-k0
+,σ ydm=((10+)/-+(*9(
+-υ .w-8y]qg2
+,τα ydj+^(.H=)8F)
+-ε ydpO(
+*σσ TA-(MVc]
+*τ /b<(]t>(?>A(
++ρ yP+w(
+*φθα xydBw()O]
++ον xyc(P
+*χονι o8-(2CWg()?r
++ωνι PQC)
+)ζ (R.((13)(</((7@*<B-(lq/(
+*ʹ (~K5)w-,y{y.(.n90
+*ατ y/agu
+)η D~4(7t6(8W0((4D(?>-(
+*ʹ ).W4z-Y0,
+*ο xy[mS
+*σ xyM([()(_(Ht[(,(Z1l*T
++ο xynt71p)1
+)θ (>2)(b4+(5/)(10*
+*ʹ )7J5z-D6?
+*ει y_=h(
+*ι yNNO)EmM(
+*υν ZZ>+2|0(5p:*1M2(b<9(
+)ι +,3(bG2((4C(Mb0(792(
+*α z-/y(
+*ερ TAu(
+)κα eWT(
++ν /b6(q`*@()17YG-):y3/3424
+,ατ utR^
+,οτ yA~Z(
+,ωσ .;3,7B+1P*1(y).F,34.*
+-τ eWz(
+*ελ ykew(
++σι WN2*x|y?)EGV+
++τ yrf;/()]*9G-(
+,ει WN1)jF,(:[D)EGA)
+-υ WN.,lP-+8Q0)6;-*73+0()B,9G:(
+,ηρ yUH:)EG]+
+*μαδ wXp*
+*ονι _4.(AsXV()1qy2N-(
+)λα yXZE(
++θ yXZI)
++ρ v3><()L:()@3
+,ι v4s7
+-ω v4s,
+,οτ v5t;
+,ωσ v5Y-
++σθη eKA(r7W+
+,μ yW49()N`0
+,τη yEO0(;3o3
+*ε .C2(RI,(4r-(r+\0
++ωσ yQ_/(.z`/
+*ι ,S/(\m6(,>.(<{.(8Z:Ank(6(+(,
++ακ yuSF(-IZ0
++γγ z(((D
+*λ xzX>(
++υρι ,a.(`u,(=L.x()Rud-2(
+*υ y5fx*
+)μαντ P>L+1S1(.~-(R}7-`K4(
++τι x~V+/Jk+/\o(L()(y(-F:(-LY
+-σ eW5(y4w.(4h>((-4*()31
+*βρ x{5r)
+*ειρ Ws;(Ly7(
++ρ Wsr(
+,ι v7yT
+)ν z-/n+
+*α -m(2({(>T*(,,u(B4^(7(*(/*M(05Y(G5d(:*6(?.u(.)C(3(S(-*4/7/,(,;u(0C=(F1c(/(q(1+Mr?(A(0()(>
++ρ x|ym`
++τ RV>(:^1(usL(PH/-
++χ x|pdWwb5(
+*δ CT)EbMA+-m(Iy)p(-(E(2
++αλ eWZ(
++ι x}yz(
+,κ x}yF((6O)
+-τ YM.(LeU?:{/(e8,(
+*ευ yf(9(0Lg(
+*ι x|mF(y/AX(
+*νοκε y)W{*
+*οκεν y)WU)
+)ξευτ >0zE
+)ο (>2(e5.((42(?>2(^q3(Iu,(-Y,(
+*ανν y,?y(
+*βι y,bv(
+,αν y,cUR()7]
++ολ eW0(v00(I\;,()SV
+*θορ xyqRJ1oPN
+*ι /b9(]t2(?>2(=D(3,y0(E?2(=4.(
+*καστ y,Gpv
+*ν eW6(x}U.2//-(;0[7
++ι y4OK2Nv2(KR7(
++τ /b3(]tB(),1,>:/(
+*ππ y,SWk()Jr
+*ραηλ y-xZ(xxwD(
++δαν y,XmjuK1(
+*σ eW5(<??(*~2(D{.(IC52
+*υ .C,(_<N(<,+1y,`;-
++βεν y/Vo[
++δ y.[vZ
+,αι y.[/9()5^()^h()0g()(b()(t()(b()*i(*(b(.(|()(j())r()(y()(p
+-τ eWt(
+,ηθ y.i{(
+,ιθ y.i{G
++θαι y~pw(
++λι y.wcS()+y
+-α y.yhZ
+-τ y.zZv
++νι y.~`230;(
++σ R<7(;Ce(
+,τ y/Jt(
+-ι y/JB*(+Jc
+)π I04(hk:(sa6(
+*π d1jc(*(/(,2?()(8:-(C
++αζ d1b(
+,ρι d1e)
+-χ d7N)QLJ(
++ε d7|,
+,ι d1c(
+,υ (=2(cs1((.Z,
++ηλα x|mv(
++ικ G~-()k1(()1EBG;?(,2,:0(7=}/(
++οδρ Ij6)()0(0}+29G-((*.5:43_=}0+
+,κε v>z9
+-ο d6zr
+-ρ v>tW
+,λυ v@sZ
+,μα d3w(
+,τ d1D((.`+
++ων v=SD
+*τ z+jy(
++ατ z+jg(
+)ρε l[8(?=;(GJ?(
+*ιδ y-?`H
++ν y-?x9
++σ y-@oQ
+*ο eWj(
++σολ v/|)
++υσα v/?)+fa)
+*ωδ uVw)
+)σ (=.(e60((4A(
+*ʹ (x]*
+*α 252/y8K060D.(Da0+
++ακ y-`r]
+-ι y-^.((*e1
++γγε 25?(y@gB(OT6(
++ι y-_Y(
++ριθ yCKz(
++σ 25A(y@gV(
++υρ y-cgQD52(
+-ι y-cc>()?n
++χαρ y-aQj(B?N
+*διγε y-gww
+*η 25B+[>-(/F,(Ek/*?G9(8i2(
++μερ 27+u()N_Y|+Sws3hIl(/
++ν 258+H/-(;C6(;[,(PiA(
++σ 237([L=(?>0(M/J(
+*θ yW4-(8J4)(=9-,H,)
++μ y.,jl
+*ι yCK?(hcM(
++δ y-jy,
+,ωρ y-jzS
++ν y-jA+()KQ
+*καρι y-epm
+*μ y@r,(*.9(@M-(4A@;)I(=
++αηλ y-ntq
+*ο 230+(*6+[J.(<?0(P.;)
++δυν xy3:(Pi2(160((l2*O{1(+v4(
++κασ y-prr
+,ρα y-qFP()\{
++μετ 25R(y/x;(
+,οι 25s(
++ν 2573(,)M[:-(;g.*Pi8+
++παλ yJt{(
+,λε 25F(x}|O(q-2,
++ρρο yJtl(
++σ 25X-[>0((4,(
+,θε 259(y@gF(
+,τα 25P([JO(
++τ 25d*y<v4(
+,ητ 25d/yQX/)
+,ιμ 25C+Oa-(E2B(R{9(
++υργ 25Y(
++ψυχ z*sY-
+*παν vHu.
+-ι vH{9
+*ρα y-xz)
+,η y-xt*
+-λ xyg(_35(](*-\()(s()mg,K(P())_*U)a(),]ay)_4J(q
+,λ y-x{(
+*σαχα y-{gN
+*τ eW9(?>,(Dx,)M-0.,N,.*~,/
++αμε eW4(?>:(qI<0
+,ντ Nr-*yHD1+
+,τ x|m-(nL,,*n--(:2+
++ε eK5(y*8C?
++ι y}wm((S2(
++ορ o6,(/=+-BG-)-Y2.@A*,
+-η ,a-(qh0)().),51(R<1(B?-(?h2(
+-ι vJX\()7`
+-ο vJ:(()>*czN(
++ρ /b0(x}PbSx{L,(
++ω x|mn(
+*χ eW0(0b42dp,*7S6BDl2-(G4*(81)
++αδ EWTJ
++ι /be(
++ν .C=(yk1\-
+,οτ yqL{+
+-φ eWt(
++ο ,S:(a,9(0b?(dr8(
++υ A:(-LE4(0b20dQ.)(I-)7L-1(.)-A</.+v.)(8-)
+,ρ eW0(/H,+)>K0(**,>V)m/3)eVe-5AG4A
+-ι 2d>+C51(?Q5(y*{?(*n/(
+-ο eK0((43(/N+3)80((*DMy6g1?
+-ω R<.(;C.(0b8(y6Z2))16)
+,σ yBL,(9?,((QS2Pm2F
+-α MzF*5M@(276(
+,τ n:z(
+*ω .C1(+o.*(*1*Y1/(*A,(D-,(H@3(+i,)5(-(
++θησ \Oq(
++ν eK9(?J.(M/Y(
++σ n4-@(),<()=0()OF
+)τα x|mg(
++λ y.8L:*y3()f-=
+,ι t>,@0W0(0JXS()*;,_,G
+-κ pr9(<E6)()EI
+-ω y.8r)
++μ x|^I*ROM,
+*ε eWO(?>E(gY(i
++ρ 4Xw(
+*ι 0QJ(].C(
+)φ (J7((0M)(16(+;/*
+*ιγεν y,m{o
+)χαρι y1LP(
+*ε sox(
+*θ yQQu/
++ο yQQ}+
++υ yQQsF
+*ν y*I0)x|rnP
++ι z(<x)
+*ωρ yf5uI
+)ψιστ 5R{(
+)ω ,a5(`u5(?>7(6J7+
+*αβ y,7qW
++δ y,7z.
++θαμ y,CLo()9`EQ2(
++κει y,8+X()(L(*F[():`()+i
++νν \z(/ND{m()(txx?(@
+-ι y,?6((*mX
++σ l[5(>fcZ^J-(
+,αφ y,[U<
++χ y,:Y?
+,αζ y,9D1()_L
+*β y,EtO
+*δ y,Ew.
++α y,ISX():w
+*ηλ y,LjQT2-(
+*θ y,Eq(
+*μ /bU(yFk@)
++εν RY1(:}<(R]2(KR9(1<;H
+*ν y,OnY0(*-
++αδα y,P{x
+,θ y,Qwm
++ι y,OD*0(Q3
++τ 4Xs(
+*ραμ y,VbK();x
+*σ eW6(Em6*(=22(+J+
++αφα y,[yT
++εδε l[J(?)S\
++ηπ y,]\1
+-π y,]k*
+,ρ `G.(K>f+
+,φ y,]{Y
++ι y,ZSF(,@y
+*τ ??O(`sB(
+)ϛʹ (xP4ygh)0>7,(.n:0
+(κ `L+2(*+4(V*0,Z0((*0/y,O(0<o/)
+)eq D~g(
+*φaλ D~h)y?z3(
+)ʹ )IJ6y~n/--S99
+)α eWI(?>,(
+*nωn Ddt(
+*ʹ )NK4z-@?0
+*α eW`(
++θ CVd[
+*βαδ CXis
+,λλ CY1gHY1/(,Q12r.(
+,σι CZ|`
++βαδ C[uP
+*γ `8`1-G:(`l(1>=,(
++αθ BXz(
+,ν HBv+
++κελ DgZ?
+*δ C_X*
++μ Cb|c
++ωσ ykA{(
+*ε eK7((4E(FA2(
+*ζ eWl(
+*θ FD(S-U(u2q(5(*(2*7(,0o(/-V(746(2,[(4(.(-:*(-7d+,()(?-/(S-z0*)a(32,(,*d+M)W+D2n,,)8(2()(.)d(.(D(-(9(?()*8-G(,49(2
++αγι yf)i(
+,ιρ -q)1P3*1(m(?(L2A(4)<())e(-1=(1(.(d/22@(:()(0+/0((d+/)<)T)f*CpS0C(*(:(,*0)v-(
+,πα eW.(`T5(9g4)8N6+Bt.(
+-ε H=*-y;q.+(=926|901;+5(4.+1O2.-~/)
+-τ cF;(?:<(S}I7
+,ρ FD(;())lD3(0.h(0G7(f4p?.(/(0DIT`(,*0(+)-(,+2
+-ε ,S-((6>(`a2((<-(t2F+
+-θ eW-(+a0,pQ<+(+C+(+2+
+-ι bP+8+/7(+z+-Gn(03w9)()+h(++9DM/1(*)/()00(+18(**?
+-μ ??D(yCN]*
+-ο y>@2MDT_M
+-σ bP+1.f(,(*2C(A,-Sj*,DP;3(+02
+-τ eW0(+`2E()0+pS87()?+
+-ω .C-(_<2(t2C0(.0k(,5@
++ε eWn(
+,δ yhZx(
+-ρ FFMgyJ<A(*82=
+,ζ <j*,h+3(d-(,.g?((270
+,ιλ WJ4/(l9+5H@(
+-μ kDo(
+-ρ EO?+0o.(VVI((`8/
+-σ x|mu(
+,κα eW,(w7D*6;V)
+,λ X7?,5H=(
+-κ /bL(u32(y/A<(
+,ξ V)=*7VF(b32(
+,σθ eW1(?>9(jlC((2=+
+-τ O.0*>E8((43(?>-(
+,τ y3U?(C]Z+
+,υδ \mCG()13()?C0g,(y/a,*
++ηγ ]A9(0>2(pM2(-b9(
+-ε ]AF(0>3(mo3()2-)
+-η >+,(G>2(02.((4/(P,9(Ek0(*],(
+-ι eWr(
+-ο ]A7(0>0(n@/)(<,+(k<*
+,κ /b/(G}8)/+.:6s/(?>,(HY2+<~.(
+,λω JC_*yUq=(
+,με x|m2(,R(1ZG-()/2-2s6((2JN
+,ντ yhZt(
+,ρ W7`)
+-ε WIE+6*7(1\5((61(
+-η WIF+66/(1P/(<p-(l2-)
+,στ x|mz(
+,ψα cFN(k8S+
++ι Ve6-6qM(?>=(
+,γμ /bu(
+,δρ x|mz(
+,εμ y\;t(
+-ρ .C,(HHc,
+,ζ yhZu(
+,κ /b7(P,?(5p9(?>7(
+-ν xzXw(
+,σ FG*t^N-(jlJ((22-*.+.
+-τ O.;,>Q3(?>.(a`-*
++οδ TA,(+M^+y/y1*
+,λ FH+-RT,)NO(5.g2(c>K+
+-ι FHUbRT1+y9M9*
+,μι y\_x(
+-ο y\_u(
+,πε eKc(
+-λ ;Ej*R:2(
+-ο ypp_(
+,ρ eW-(?>G(/+0(=[5(3H-(
+-α G{3)/+J*9i0(D-3(]X1(
+-ι ??@(I0:(
+-ω N~@(y4GD()A<(
+,σ eK7(?J,(^2N)(?9*
+-ι y6ss*
+,τ c=3(wy1))4?(5},(
++υβρ OXL*=~1(?>2(^q2(
+,γρ w`w*
+,πα eWm(
+-ε ,S2()o2(7B1(Oy/((1/(y*^4(
+-ι yRvG(=H:(
+-ο .C/(_<1(?>0(^q2(<9<+
++ωπλ eWp(
+,σ xy,(/_N+2*q9/6|F2@m8)
+*ι (((O()(/()(G()(4(+(9(*(S(+(U()(O(*(N(-(-()(g(*(4()(6(+(2()(t()(A()(`()(s()(^()(6(*(6()(=()(M()(B(*(>()(p()(>()(8()(q(*(m()(A(*(t()(s(*(7()(Z(*(D(+(t()(m()(w()(4()(I()(m()(](*(V(*(a(,(6(*(a(+(D(+(Q()(6()(H()(h(,(5()(a(*(B()(<()(U(*(8(+(H()(6()(`()(7()(r()(^()(9(,(p(*(m()(C()(<()(4()(l(+(?()(.()(0()(t()(,()(8(+(?()(d()(;()(m(+(7(*(m()(C()(]()(m()(n()(9()(u()(h()(F(*(6(+(q()(<(,(:()(Z(*(9(*(q()(N()(?(,(`(*(6()(J()(b(*(z(-(y()(v()(.()(0()(:(*(=(*(m(+(<()(e()(H()(^(*(;()(s(+(?()(r(,(9()(`(*(C()(u(+(_()(Z(*(g()(?()(m()(S(*(v()(@(*(r()(o(*([()(C()(?(*(.()(9(*(t()(p(+(6(*(A()(t()(p()(F(+(?(+(k()(?(*(S(*(>(*(@()(q()(B()(`()(^(*(A()(q(*(C()(l()(m(*(?()(q(-(.()(@()(j()(Z(+(?()(j(*(D(*(g()(>()(Z()(>()(<(*(;()(a()(c()(m()(Q(*(:(*(A(*(A(*(@(*(.()(?()(l()(m()(n()(E()(9()(m()(@(*(G()(g(*(?(*(B()(>()(A()(g()(t()(<(*(>(,(H()(R(*(0()(>(+(>()(h()(E()(R()(A()(?()(a()(?()(B()(E()(@()(h(,(h()(/()(>(-(t()(:()(5()(X(*(E()(F()(<()(F()(>(*(@()(D()(;()(B(+(M(*(=(*(s(*(/(*(t()(2()(>()(<()(C()(9()(C(*(F()(A()(>()(D()(?(,(t()(t(*(;(+(?(*(k()(=(7(=(-(3(*(7()(5()(N()(@()(5()(@()(M(+(Q(*(1()(7(*(9(*(7()(t()(9()(A(*(C()(0(*(6()(A(*(B()(<()(F()(N()(G()(@(*(9()(4()(S()(q()(N(*(C()(<(*(x(+(2()(r()(7(*(>()(j()(4(+(3()(K(*(5()(>(+(;()(;()(Z()(;(+(/(1(2()(L()(g()(P()(C()(F(*(0()(0()(M(*(x(,(N()(L()(L()(8()(B()(-()(-()(x(*(F()(5(*(4()(2()(7()(8()(3()(G()(]()(4()(E()(t()(L(*(:(*(?()(3(+(/(,/b(-(T(*(2()(3()(M(+(:()(B(,(X()(0()(2()(2(,(9(*(.(*(L()(4()(4()(4()(s(-(3()(`()(s()(-()(;(+(J(,(d()(2()(6(*(2()(s()(F(+(2(:(-(-(m(,(G()(=()(:()(;(*(c()(/(-(N()(G(+(A(0(T()(Q(+(w()(L(+(>(*(U(*(1()(J()(u()(n(/(?(.(r(*(5()(F()(-()(>()(Q(*(F()(2(+(.()(6(*(m()(L()(6()(4()(B(*(?()(9()(^()(2()(C(*(:()(0(*(<()(3()(2(*(>()(7()(H(*(C()(B()(>()(C()(V()(C()(D()(g(*(^()(>()(E()(G()(V()(1(*(w()(v()(D(,(l()(5(*(:(*(6()(7()(A()(8()([()(6(,(B()(O()(4()(:(*(2()(F()(:()(P(+(2(*(9()(B()(<(*(X()(/()(-(+(7()(N()(?()(?()(2()(B()(m()(2()(?()(2()(O()(Z()(?()(\()(o(*(6()(:(*(q()(4()(-(5(2()(5(*(-(*(L()(^()(4(,(;()(t()(-()(Y()(K()(5()(9(*(A(*(C()(8(*(4()(>(+(r()(s(*(2(,(-()(=()(<()(`(+(9()(9()(l()(L(*(m()(r(+(Y(,(l()(V()(;()(3()(2(+(D()(4(*(2(*(-()(;()(2()(2()(=(,(w()(4(,(0(+(_()(8()(>()(2(*(N(*(s()(n(.(2()(9()(p()(=(*(<(*(-()(_()(@(*(,()(C()(?()(7()(;()(L()(K(+(/()(:()(K()(0()(H()(Y()(d()(J(*(9(*(H(+(@()(\()(:()(S()(9(*(/()(8(*(B(+(H(*(P(/(g()(S(-(v(+(=(-(6()(B()(9()(i(*(B()(5(+(n()(C()(0()(;()(\()(;()(_()(X(*(>(*(-()(>()(y(*(5()(;(*(9()(2(*(/(*(6()(;(/(;(-(B()(?(0(>()(](*(?()(i(+(,(,(;(.(v()(>(*(H(*(7()(C(*(7(1(-()(/(2(G()(X(*(q(*(F(/(s()(t(*(2(2(4(0(-()(?(,(1(*(5(+(;(*(?()(H(1(l()(I()(g(*(P()(<(*(A(,(m()(>(*(1(*(.()(9(-(x(,(I(-(x(,(Q()(6(*(0(*(.()(,(+(`(+(q()(L(*(t()(2(.(@()(2()(;()(8(+(`(*(9()(g()(=()(<()(2(,(.(+(6(*(0(*(n(,(-(+(?()(s(*(8()(9()(<()(6()(3()(,(+(/()(2(+(F()(,(*(8(7(2(*(=(*(m(/(:()(6(*(A(.(0()(.()(1(+(g(-(/()(B()(K(1(B()(C()(@()(9()(G()(:()(?()(/()(>(.(t()(q(5(M(4(2(-(K()(0()(T(*(>()(D(/(3(*(e(/(B()(g(*(Q(0(5(*(6(+(s()(0(*(?(*(a(+(0(*(/(*(](-(Q()(:(+(8()(n()(;(*(](,(/()(L(,(<()(`()(t(-(1()(9(*(C(*(5(*(4()(,()(/(,(F(:(?(+(?(/(W(+(F()(;()(N()(9(+(9(+(r()(L(4(7()(A()(7(*(2(*(5()(H()(1(,(K(*(L()(.(-(0(1(l(0(7(2(2()(9()(8()(2()(-()(.()(k(*(5()(r()(?()(6(+(A()(B()(v()(R()(;()(=(*(0()(4()(P()(H()(/()(1()(7()(2(-(=()(?()(7(+(q(*(j(,(6(.(s()(4()(:(8(1(*(w(.(-(9(0(+(B(*(k(*(M()(Q()(6()(F(+(,()(a(+(v()(J(-(m(,(0(-(v(3(0(;(5(*(.()(G(+(;(*(a(/(n()(:(-(F()(<()(C()(j(*(4(:(.(*(3()(:(+(t()(A(-(O(3(F()(G()(1()(F(*(4()(:(.(m(.(4(*(r(+(?(+(4()(6()(?()(=()(q()(>()(6(*(9()(9(*(a(*(y()(2()(U()(x()(=()(3()(4()(7()(-()(8()(6()(v()(1()(G()(J()(B()(A()(7()(9()(.()(_(*(9(*(o(*(m()(:()(H(*(9()(2()(-(*(P(+(4()(6(,(N()(5(*(L()(0(1(t()(Q(5(@(,(_(0(L(,(u(*(L()(`(),S()(.(,(C()(E()(w()(1(*(,(+(@()(5(*(=(*(m()(9()(E()(Z(*(3()(B()(3()(?(*(m()(=()(.(/(.(*(q()(4()(x(+(3()(h()(g()(<()(1()(v()(a(,(u()(7(,(r(,(.(*(C(,(s(+(7()(9()(v()(/()(9(*(2()(v()(9()(I()(G()(8()(9()(7(*(9(*(F(*(G(*(9(,(2()(H(+(V()(c(*(7()(5()(?()(,(+(E(*(7()(5(*(D()(g(+(b(,(c(0(X()(G()(1()(1(+(<(-(z(6(6(,(2()(F(+(8(*(9(+(](*(<()(n(.(7(-(r(*(-()(=(-(F()(U(,(0(*(_(.(`(/(x(,(=()(2(.(/()(q(-(9(+(7()(:(*(8(.(;(A(7(1(6(-(m(,(t()(9(*(7()(I(*(l(1(7()(9(,(g(+(0(-(F()(n()(:(*(/(*(4(+(/(.(-()(?(*(>()(0()(T()(/(*(-()(v()(?()(X(.(O(0([(/(-(0(q(*(=()(3()(0()(/(,(/(*(6(*(>(*(7(.(:(+(7(.(5()(R(1(L()(?(,(e(+(;()(?(*(/(0(A(3(?(,(9(-(d(+(;()(4(6(-()(r()(G()(7()(0()(t(.(9(*(@()(j()(k(-(j(,(_(,(6(+(=()(w(+(G(+(1(+(8(-(D(+(1(*(A(*(S(-(t(+(6(*(4(*(E()(`(+(.()(2(,(z(*(/(+(U()(t(0(0(.(t(*(D()(w()(.()(F()(d()(3(/(U(2(5()(o()(T(+(J(*(A(5(,()(-(3(0(*(f(/(D(+(8()(0()(Z()(;(0(2(+(Q(*(D(*(5(*(2(*(:(+(B(*(F(+(9(/(6(,(5()(x(,(m()(0(+(-(2(S(*(>()(Q(-(2(0(-()(r(*(I(2(Q()(4(+(:()(M(,(=(+(`()(-(,(1(0(2(9(-()(Z(0(5(-(>(+(L(/(t(*(q()(H(*(v(+(M()(?(*(u(*(V()(Z(+(0()(C()(?(0(Q(,(2()(r(*(B()(L(*(A(*(r(+(n()(A(*(F()(0(*(w(-(7(*(O()(u(*(/()(b(,(>()(2()(-()(/(*(B()(3()(V(*(v(/(.()(F(+(=(-(<(*(Z()(A()(2()(5(1(;(-(^()(;(.(s()(b(,(Q()(1()(5()(.(*(=()(8()(-()(/()(\()(/(*(,(-(9(*(H()(y(*(G()(g()(6()(g(*(A()(>()(8(:(4(3(`(.(?(>(5(+(m(*(/(,(m(*(y(2(/(*(j(0(;()(h(*(V(*(v(*(S(+(:(-(m(-(3(,(<(*(d(+(R(.(E(*(;()(z(*(z(+(,()(y()(:(*(/(*(J()(9(+(1(+(<()(>(*(-()(o(*(v()(I()(V()(1(*(0()(,()(-(+(/()(U()(9()(S(*(6()(u()(0(*(F()(/(*(.(+(2(*(0()(4()(9()(9()(9(+(;(,(I(0(](*(8(*(t(.(t(+(S()(^(*(i()(P()(=()(Q()(U()(6(*(=(+(?()(A()(9(*(w()(-()(S(*(?(+(?(*(2()(3()(g()(s()(u(0(/()(-()(/(+(L(*(k()(:(*(-(.(9(*(=()(J()(F()(q()(u(*(>()(9()(2()(?()(M()(0(*(:(,(u()(.()(-(*(L()(t(*(@(*(C()(7()(8()(S()(A()(1(-(;()(4()([()(2()(.()(0()(4(,(@()(@(*(/(+(2(*(8()(=()(5()(F(*(P()(5(*(q()(S()(7()(4()(5()(>(*(g(,(4()(F(*(X(*(2(*(q(+(F()(2()(@()(.()(;()(5(*(D(,(T()(6()(9()(B()(t()(4(*(2()(2()(=()(;()(N()(:()(9()(8(*(g()(5()(9()(9()(;()(>()(P(*(4(*(<()(U()(7()(/(*(;()(8()(8()(<()(6()(?()(4()(t()({()(9()(.()(7()(S()(2()(M()(V()(2()(L(*(2()(?()(@()(=()(-()(D(*(?()(5(+(\()(5(*(;(,(3()(G()(6()(2()(Z()(3(+(H()(2()(Q()(9()(A()(?()(F(*(/()(5(*(b()(3()(9()(/()(;(*(9()(C()(G()(@()(g(+(6(,(3(*(W(*(/()(0()(<()(8(*(L()(X(*(:()(H()(5(*(B()(/()(h()(7()(H()(1()(2(*(P()(A()(A()(7()(A()(C()(7()(w()(U()(8()(5()(.()(5()(7()(1()(8(,(4()(R()(a()(H()(7(*(4()(N()(2()(1(,(g()([()(9()(6(*(1()(1()(4()(d()(R()(u(*(N()(h()(Q()(g()(9()(?()(?()(t(*(/()(0(+(Q(*(;()(U(+(A(*(2()(,()(0(*(4()(4()(<()(v()(1(*(0()(5()(:()(N(+(/()(V(*(G()(8()(`()(p()(:()(O(*(S(*(2()(m()(5()(1()(7()([()(E(*(3(*(S()(1()(=(*(Y(*(<(+(1()(0()(x()(G()(w()(N()(2()(x(*(3()(D()(t()(N()(-()(1()(=()(-()(=(*(0()(/()(l(,(M()(3()(1(+(2(+(8()(/()(t()(9()(v()(4()(3()(p()(F()(-()(,()(V()(5()(;()(-()(3(*(=()(S()(h(*(-()(5()(7()(t()(Q()(6(+(H(+(7()(9()(G(-(J()(h(5(0(.(.()(E()(9()(.()(9()(?()(u(+(O()(k()(8()(.(,(C(+(2(-(>(0(>(*(q()(D(+(p(*(3()(_(.(9(-(5(*(:()(1(,(2()(F(*(A(*(i(+(2(*(,(*(6(/(p(*(9()(>()(_(-(;()(?()(@(+(`()(m()(5(-(-()(6()(p(*(a(1(.(*(N()(6(*(8(*(5()(<(+(0(+(1()(g()(:(,(;()(B()(;()(,()(v(/(1(*(=(,(5()(9(+(2()(0()(B(*(=()(9(+(B()(=(+(j()(>()(2()(0()(-()(.(*(j(*(F(+(A(+(g()(E()(O()(k()(P(*(y(*(D(+(@()(Z()(4()(6()(Q()(8(*(w()(;(,(3()(E()(\()(?()(2(*(?(*(t(,(=(+(0()(/()(7()(s(*(=()(v(.(O(-(@(*(E()(7()(z()(=()(S()(b()(6()(h()(C()(2(*(8()(o()(^(J(w(-(@(+(p(+(4(*(/()(0(-(9(,(:(,(Q(.(/(*(T()(B()(u()(2()(4(*(f()(o(*(?(+(<(+(<()(3()(0(,(-(+(,(+(g()(4(0(4(*(t(+(;(+(M(-(6()(9(+(L()(9(+(/()(g(.(D(*(E(*(I(-(O()(8(*(4()(t()(m()(5()(<()(>(+(=(+(<()(;(*(8(*(4(,(N()(7()(8()(9()(/()(9()(;()(o(-(F()(:(,(2(*(w()(S()(9()(4()(6(*(H()(t()(4()(E()(F()(4()(;()(O()(F()(m()(B()(/()(<()(D()(4()(-()(4()(-(*(H()(I()(<()(M()(B()(9()(-()(O()(3(*(<()(f()(B()(1()(_()(:()(5(*(/()(o()(0(*(o()(5()(i(*(4(*(A()(.()(_(-(F(*(D(*(-(*(E()(L(*(8(.(G()(8(+(9()(e()(F(*(6()(.(*(H()(:()(g()(4(+(>()(A()(5(*(2()(.()(R()(1(*(K()(;()(R(*(9()(F()(U()(F()(<(,(.()(h()(v()(3()(:(*(9()(j()(;()(@(*(]()(r(*(w(*(E()(?()(j(,(9(1(`(*(E(.(1()(-(,(t(*(3()(Z(+(U()(<(*(U(*(-(*(Z()(3()(B(*(>()(D()(w(*(I()(=(*(@()(C(+(I()(,()(s()(S()(-()(7()(^()(:()(/()(4()(h()(4()(H()(6()(@()(W(*(=()(p()(k()(I()(G(*(.(*(A(*(C(*(B(*(5()(v(+(i()(3()(t()(g()(t(*(<()(\(*(C()(>(*(6(*(0()(=()(y(+(m()(8(+(w()(/()(.()(M()(/()(E()(4(,(v(*(K()(=()(;()(2()(L()(<()(-(*(3()(y()(2(*(?(*(8()(?(*(V()(6(,(0()(6()(4()(t()(9()(.(*(7()(.()(-()(6(*(?()(w()(F(+(9(*(l()(F()(>()(I(*(4(+(J()(>()(?()(B(*(p(*(9(/(a(-(E()(/(4(.()(J(*(.(*(`()(L(+(.()(m(2(w()(:()(7(*(B(*(5(2(5(+(G(+(2(*(3(*(](*(A()(?()(3()(4(*(6(*(l(+(b(+(:()(9()(E(*(;(*(4(,(1()(2()(w()(y()(Y()(y()(2()(-(.(-(*(C()(C(-(\(*(b()(D()(9(+(E(*(-()(4(*(.(*(b()(:(9(W(*(H()(7(*(;()(X()(6()(J(*(/(*(?()(7()(9()(w()(@()(/()(b(*(V()(D()(O(+(?()(1()(4()(H()(7()(4()(c()(L(,(B()(r()(6()(2()(z()(r()(/()(n()(>()(>()(Q()(:(+(V()(;(*(K(+(6(*(_()(;(*(7()(/()(C()(/()(6()(6()(Q()(F()(9()(2()(4()(3()(<()(H()(o()(8(*(4()(4()(F(*(2()(<()(@()(4(*(x()(p()(<()(g()(1(*(v(*(>()(U()(t()(,()(A()(r()(9()(q()(2()(2(,(5(,(:(+(2()(0(+(w(*(U()(<()(2(*(9()(B()(K(/(2(*(9()(^()(:(+(0()(;(*(,()(.(*(<(*(-()(B(,(2()(Q()(7(1(/(*(C()(2()(D(,(6(*(6()(k()(q(4(5()(3()(6()(;(*(<(*(j()(3()(E(*(3()(/()(4(*(=(.(9(*(8(,(t(0(r(-(B(*(0()(0(-(6()(?(+(4()(6()(.(*(?(+(5()(<()(;(+(0()(k()(0()(;()(_()(/(+(l(*(C(*(x(-(2()(x(,(/()(/()(;(*(v(*(6()(z()(@()(E()(8()(?()(0()(@(5(t()(w(-(.(+(w()(=(*(.()(P(*(0()(W()(2()(7(*(/()(9()(m()(2()(6()(v(*(t()(t()(0()(5(+(g(*(L(3(s()(,()(1()(d(*(7(*(F(.(5()(/(*(0(-(X()(4()(e()(2(*(s()(z(+(F(*(1(*(<()(5(*(/()(3()(C()(O()(E(-(K()(@()(0()(C()(f()(2(*(e(+(t()(-()(=()(P()(:(+(7()(9(*(4()(6()(q()(t()(M()(?()(T()(>(+(<()(0(*(2()(,(*(/(+(A()(C(*(g()(N()(4()(9(*(8()(]()(`()(M()(L()(8()(o()(2()(1(*(9(*(3()(Z(*(?()(c()([()(@()(9()(W()(.()(0(*(2()(9(*(=()(9()(D(*(y(*(j()(w()(u(+(9(*(,()(5(*(1()(9()(H(+(2()(5()(A()(Y()(Z()(?()(?(*(4(*(4()(;()(;()(.(/(X(*,O(*(I(*(C(*(4(*(6()(;()(-()(9()(?()(e(*(E()(g(*(N()(P(*(?()(-()(2()(V()(L(+(x()(z()(`(*(t(*(t()(-()(.(+(A()(o(*(F(*(b(*(1()(g()(2()(X()(<()(u(*(-(2(0()(@(0(t()(9(*(x()(@(,(b()(L(+(F()(k()(n(*(3()(?()(C()(?(1(d(*(/(*(L(*(`(*(2(+(V()(o(*({()(b()(2(-(2(*(t(*(R(*(1()(6(/(?()(2()(@()(>()(?()(S()(G(+(y(+(I(*(J(*(?()(u()(5()(6()(9(*(?()(8()(F(,(u()(A()(:()(.(+(1(*(t()(<(.(.()(d(+(A()(>(*(7()(s()(4()(5()(v()(>(1(d(+(.(*(l()(]()(A(.(>(+(:(,(/(*(3(*(:()(9(*(](+(l(*(l(,(1(*(;(,(g(*(t(*(H()(B()(9()(3()(y()(B(*(.(,(M(*(2()(s(*(5()(N()(y(,(G(+(8(3(5(<(2(2(2(0(C()(D(-(Q(*(Q()(.()(.(,(P(*(F()(:(*(6(+(5(-(D(*(G(*(D()(y(+(q(*(B(*(F()(s(*(T(+(q()(A()(U()(8(*(3()(0()(1()(2(+(K()(2(*(6(-(A()(4()(A(*(2(*(F(+(:(*(_(,(7()(h()(7(,(;(+(0(+(U()(B()(4()(J()(T(+(.(.(@(*(?(+(x()(w(+(?()(D(+(t(*(Z(,(.()(J()({()(3()(<()(0()(-()(:(*gz()([(*(t()(1()(W()(J(+-[()(7(*(d()(t()(Z()(h()({()(?()(q()(1(+(>(,(>()(f(,(p()(?(+(q()(J(+(>(3(=()(J()(F()(A()(3()(9(,(u()(7()(t()(9()(L()(H()(9(,(H()(3()(L(*(8()(r()(I(/(1(,(L(*(9(+(1(*(K(*(<(-(z()(W(2(9(.(9(0(7(2(r(,(3()(C(*(N()(S(,(q(*(V()(<()(.()(1()(9()(L()(3()(F()(h(.(\(*(?()(W(+(2()(.()(?()(Z()(W()(q()(;()(L()(4()(1(*(7(+(5(+(2()(1(+(|()(9()(:()(D()(6()(<()(<()(3()(=()(:(+(9(*(M(,(w()(L(*(m()(,()(>()(@()(9(+(C()(O()(3()(?()(1()(J(*(9()(R(+(D()(F(*(_(+(o()(.(*(L()(R()(9()(4()(B()(9()(=()(D()(3()(1()(3(+(2()(.(*(1()(o()(M()(<()(P(+(7()(5()(r()(5(-(.()(W()(?(/(6(+(B()(u()(:(-(u(*(F()(O(*(>()(V()(y()(7()(?()(W()(k()(9(*(3()(9(*(9()(9(*(M(*({()(?()(C()(@()(G()(e(+(,()(9()(0()(F(*(0(*(.(*(9()(v()(B()(0()(1()(4()(9()(?()(9()(/()(>()(7()(;()(E()(v(*(5()(B()(4()(F()(O(*(9(+(=()(B()(<()(q()(:()(E()(-()(T()(1()(-()(q()(V(*(A(*(v(*(k()(7()(0(*(:(,(2()(W()(7()(2()(A(*(v()(D()(1()(6(*(5(*(1()(8()(G()(g()(1(*(E()(d(*(9(*(P()(<(*(7(*(O(,(7()(^(.(M()(9()(;(*(0(*(2()(?(*(g()(G()(L()(o()(m(*(H()(6()(5(+(/(,(6()(9()(2()(p()(,(*(=(+(-()(:(*(U(,(v()(2(*(0()(:()(2()(b()(1(,(d()(4(+(R(+(:(*(-()(F()(9(+(/(,(3()(5(-(M()(F()(7()(2(*(2(+(4()(C()(9()(2(+(8()(.()(w(*(F()(c()(=()(G(*(-(*(F()(1()(K()(u()(:(+(F(-(@(*(9()(8()(q(/(9()(3()(4(*(0(+(8(-(.(-(F()(3(*(2(*(L()(3()(.(*(P()(Z()(F()(.()(-(*(9()(H()(/()(0()(A()(3(+(?(+(6(*(F(*(4()(3()(,(*(?(*(8(,(A()(1(,(9()(@(+(:()(K(,(1()(c(+(.(,(;(*(/(0(q()(?()(m()(9()(w()(2()(2(*(j()(<(+(9(*(b(*(5()(9()(=(*(Q()(?()(1(+(@()(-()(S(*(C(*(K()(A(,(-()(;()(?()(M(.(S()(7()(7(+(9()(e(*(3(+(,()(;(*(:()(9()(E()(7(*(-()(m()(?(*(L()(-(*(>()(-()(>()(5(+(<(,(=()(O(*(>(*(0(-(,(*(=()(r(7(3()(.(*(<()(0()(-(,(u(-(3()(A()(1(*(-()(2(*(_(*(o()(.()(<()(P()(e()(F(*(,(*(.(*(B(.(4(*(U()(V(*(N(.(7()(6()(R()(;()(-()(q()(m(*(1()(/(-(@(+(;(*(?()(1()(y()(2(*(-()(w(*(e(*(3()(d()(g()(a()(B(*(3()(5(+(w(*(1()(2(+(>()(E()(>(*(F(+(:(,(d()(3()(A()(A(/(2(,(2(*(<()(A(*(z(*(>(*(]()(7()(G()(F(*(I(*(-(,(9()(v()(y()(P()(c()(2(*(l()(M(*(2(*(;()(h()(p()(`(.(M()(:(,(o()(7()(?(+(<(0(6(5(l(*(9(+(C()(z()(z(-(Q(*(t(+(C(,(J(*(/(*(3(*(K()(8()(1(,(m(*(O(*(C(.(m(*(^(+(=(*(_()(4()(/(-(/(9(-(*(s(.(r(*(8(,(<()(J(*(7()(/()(0()(5(+(S(*(`(*(?()(.(+(9()(2()(S(*(S(+(;(*(?()(D()(c()(Y()(o(-(2(+(r()(P()(b()(t()(L()(H(+(F(,(/()(D(,(5()(6(+(2()(5(+(-()(v()(8(+(2(,(/()(r(*(O(-(K(2(Q(.(T()(N(/(T(-(W()(0()(e(,(9(+(.(*(h()(g(*(F(-(9()(;(,(i()(K(-(B()(V(,(^()(/()(H(+(S(*(o()(l()(4(+(8()(9(*(`()(8()(R(/(L()(.()(d(+(R()(t(,(=()(F()(m(*(g()(;()(1(*(G()(=()(?(,(-(,(G(*(2(*(c()(`(*(/(+(2(*(-(*(N(2(9()(5()(@(*(:(,(?()(C()(F(*(?(*(N()(6(*(,()(.()(9()(.(,(v()(-(*(/(-(E(.(/(+(8(+(L(/(D(*(8()(6(.(.()(:()(1(*(E()(<(+(8()(F()(:()(O()(?(*(?()(9(/(0()(t(,(Q(*(o()(6(-(n(.(s()(k()(/(;(F(+(`()(I(.(2(*(5(.(7()(t(7(A(*(>(+(N(-(T(-(t(+(7()(J(,(.(-(-(6(0(.(/()(7(,(/()(-(-(4(+(t()(-(*(]()(8(*(1(*(g(,(v()(P(+(b()(x()(h(*(F(+(2()(I(/(e()(5()(m(0(,(+(9(1(z(,(3()(9()(4(-(2(/(J(*(;()(L()(E()(Z()(3(*(`(*(.(+(-(*(0()(p(*(-()(/(+(m(-(L()(t()(C()(7(*(C(*(O(+(0(*(2(*(1(,(p(+(-(+(t()(-(+(r(,(t()(I(C(1()(6(*(;()(I()(I()(7(*(4()(j()(4(-(C()(L()(m(*(-(*(0()(:()(P()(p(/(:()(9()(0()(H()(U(*(2(2(m(-(z()(G()(G()(<(*(8()(k(*(2()(t()(/(,(4()(F()(:(*(V()(.(*(6()(6()(s()(s(-(2()(7(/(/(0(-(0(@()(4()(L(/(2()(C(-(<(/(6(.(-()(t(+(R(+(=(2(C(*(9(,(B()(=(*(H()(o()([(,(o()(B(*(:()(L()(3()(0()(.()(C()(2()(C(+(;(,(B(*(4()(n()(=()(m()(m()(<()(<()(1()(J()(6()(s(*(.()(T()(O(*(1()(Z()(5()(f(*(o()(>()(1()(6()(`()(9(*(v(*(H()(t(*(>()(5(*(:(*(B()(6(,(S()(S(*(/()(0()(L()(v(,(;()(8(+(/()(/()(1()(O()(F()(4()(>(,(=(*(.(*(B()(`(*(-()(X()(3(*(H(+(<()(F()(J()(v()(:()(9()(Q()(P()(-()(x(*(2()(/()(0()(I()(1()(P(*(O(*(3()(-(*(S()(F()(:()(7()(9()(G(*(y()(7()(6()(J()(B()(9()(9(*(^(*(F(*(2()(4()(:()(8()(=()(9(+(?()([()(B(*(2()(:()(2()(/(+(m()(u(,(q()(3()(,(+(9()(1()(6()(t()(G()(:()(q()(F(*(u(*(6()(?(*(`()(:()(^()(-()(S()(;()([(,(=()(H()(5()(X()(8(*(>(*(<(*(6()(4()(<()(F()(:(*(9()(B()(D()(a()(2(*(:()(9()(;(*(7()(2()(?(+(?()(5(*(2()(1()(9()(R()(:()(8()(9()(.()(/()(.(*(G()(>(,(0()(5(+(e(*(=()(3(*(-(-(@()(?(,(Q()(E()(9(+(L()(9()(>()(@()([()(8(*(9()(-()(@()(1()(O(,(/()(D()(`(*(/(+(t()(F()(G()(8()(:()({(*(9()(D()(5()(<(*(E()(.(*(5()(<()(F()(9()(B(+(T()(K()(=()(F(*(.()(3(*(F()(,()(8()(.()(2()(h(*(9()(?()(A()(<(,(H()(/()(?()(8()(G()(W()(M()(A(*(H()(A()(?()(e()(w()(2()(P(+(s()(C()(u()(I()(,()(4()(D(*(?(+(0()(8(*(-()(B()(3()(4()(P()(F()(3()(8()({()(`()(;()(;()(0()(M()(7(+(K(*(2()(L()(7()(;()(<(+(C(*(4(+(D()(9()(:()(y()(?()(?(+(-(+(g()(G()(P()(?()(a(*(?(*(l()(?(,(B()(2()(/()(g()(/()(x(+(M()(?(*(<()(>(*(/(*(\()(4()(^()(L()(k(,(;(*(9()(q()(>()(J()(/(*(C()(u()(3()(J()(I()(:(,(G()(0(*(m()(E()(9()(K()(A()(<()(L()(9()(0(,(=()(7()(6()(X()(v()(-(+(A()(2()(G()(7()(]()(<(+(2()(>()(s()(i()(M()(m(*(g(,(H()(-()(;(+(V()(<()(?(*(z()(F()(/()(D(*(R()(L(*(6(*(H(*(o()(1()(E()(E()(:()(6()(A()(B()(>(*(m(*(2()(.(*(U()(K(+(8()(6(*(t()(O(,(7()(s(*(;()(x()(n()(i(*(w()(l(*(0(*(B(*([()(/()(3(*(w()(<()(>()(<()(7(+(.(*(,()(-()(1()(o()(5(.(2()(@()(7(*(7(+(8(-(6()(4()(8(*(B()(2(*(O()(.(*(x()(0(*(A()(F()(v()(L()(;(*(5()(e()(7(*(0(*(G()(O()(8()(t()(j()(<()(>(*(9()(P()(H(+(2()(x()(J()(2()(Z()(G()(<()(3()(7(+(k()(8()(L()(`()(A()(1(*(@()(I()(3()(-()(4(*(x()(B()(1()(7()(T(*(T(,(m()(4()(B()(E(*(@()(G()(K()(9()(2(+(-()(Y()(R(*(0()(V()(:(*(1()(1()(6(*(A()(5()(-()(4(*(.(*(<()(=(*(m(*(T()(L()(2()(1(,(9(,(7(+(8(,(^(+(0(+(5(*(;()(3()(4()(>()(A()(4()(9()(=()(K()(S()(?()(A()(3()(I()(b()(9()(B()(D(*(J()(F(,(.()(/(+(>(*(9()(0()(3(*(H(*(,()(?()(y()(4()(J(*(4()(?(+(A(*(;()(2()(.()(.()(<()(\(+(Q(*(4(*(?(1(2(0(F(-(s()(2(*(<(,(`(+(J()(5(2(=(-(9()(9(+(2(.(t(*(.(7(<(*(0()(m(*(h()(t(.(2()(7(*(t()(5(-(3(-(t()(q(,(n()(8()(u()(s(*(C(*(;()(J()(E()(8()(U()(2()(1()(8()(9()(L()(C()(J()(S()(9(+(/(1(o(-(?(.(;(*(t(-(G(,(F()(1(2(/(,(6(.(B()(K()(.()(g()(w(*(X()(G()(.(*(S()(v()(p(*(2()(F(.(;()(9()(5(,(8(*(z()(8(4(/(*(/()(F(-(0()(/(*(t()(9()(R()(9()(V()(N(-(:(*(-()(5(*(H(*(B()(v(+(2(,(.(+(4()(c(+(6(/(7(+(s(0(Z(*(-(*(s()(`()(g()(6(*(2(+(7(,(b(*(5()(F(+(A(+(;(+(D(+(.(-(z(,(n()(o()(m(+(:()(@(,(?()(x()({(*(=()(9()(-()(`(*(5(-(\()(h()(O(.(9()(D(+(X()(T(*(0(,(2()(7()(.(*(L(*(q()(,(*(/(-(i()(k()(;(-(5()(1(-(5()(H(,(:()(.()(6()(:()(Y()(v()(F(.(?()(2()(=()(2()(8()(.(*(A(*(8()(U(*(S()(9(*(-(*(b(+(?()(-()(<()(S()(:(*(u()([(.([(,(<()(7()(K()(3(.(t(*(5()(9()(1()(E(,(,(*(F(*(L(-(F()(P(*(-(-(;(+(c(+(?()(N()(g(,(6()(9(-(3(+(E(+(^(*(H(,(2()(2()(Z()(6(*(?(*(8()(_()(C()(m(0(A()(6(+(A()(I(-(-(*(D(.([(+(t()(7()(G(-(2(+(l(+(9(,(2(*(C()(2(.(V()(B()(<(+(9(+(5(+(=()(<(*(1()(6(*(,()(E()(j(+(0(*(d(*(S()(m()(E()(3(+(?()(0()(P(*(@()(2()(O(*(_(*(?()(F(-(-(+(2(*(X()(2()(>(*(D()(:()(9(*(U()(9(+(9(-(9(3(@()(3()(:(*(2(,(F(.(5(*(=(+(p(*(r(+(v()(t()(a(*(u(,(L(.(t()(v()(>(-(]()(F(,(.()(I()(0()(.(0(K(*(3(,(L(*(1()(:(*(2()(p(-(B()(2(+(0(*(.(*(D()(3()(M()(<(,(o()(5()(@(.(](+(B(,(L(*(R(,(H(+(:()(:(+(B(+(2(-(g()(I(*(>()(3()(Z()(9()(g(+(h(*(D()(x()(.()(A()(A()(L()(?()(S()(2(3(2(/(r()(?(*(_()(Z()(u()(1()(5(*(m(+(5()(L(*(=()(>(*(C()(p()(<()(X(*(?()(X()(S()(4(-(2(,(p()(@(-(m()(4(*(I()(6(0(U(*(2(*(9(-(?()(=()(>()(6(2(u()(t(2(-()(E(-(3(*(l(*(C(,(y(.(,(2(;(*(r()(^(*(.(*(=()(l(+(4(+(1()(4(0(T(+(C()(=()(1(+(I()(N(*(3(+(,(+(-()(1(+(F(,(-()(@()(S(,(-(*(4()(N()(2(+(P()(B(-(.(/(A(2(6(/(G(9(S(*(/(-(j(+(:()(1(+(:(,(v(.(I(*(2(-(@(*(w(,(o(9(-(*(a()(c(*(t(.(@(-(l(6(s(1(t(*(-(*(>()(5(*(B(0(n(=(.(/(-(,(@(*(9()(3(,(?(,(,(*(8()(9(.(R(,(g(,(I(+(s()(n()(W(*(p(,(X()(9(*(-()(5(,(m(*(m(+(Y(.(B()(0(?(B(/(3()(3(/(4(*(0(*(?()(2()(s(+(n()(G(,(Z(*(A(*(o()(3()(>()(F()(9(,(;(*(9(*(2(.(2()(>(*(<(,(/(*(6(*(x(.(5()(q()(@(,(6()(m(*(3(*(0(*(,(,(:()(1(*(3(*(=(-(Z()(x(*(m()(U()(E()(g(+(6(+(L()(2(+(d(*(1()(8()(6()(@(+(W()(8()(@(,(6(*(<(*(2(*(A()(0(+(:()(,(,(.(-(8()(u()(6(*(.(*(;(.(1(+(C(+(?(+(V()(4()(G(*(A()(?()(r()(I()(P(*(H()(p()(7(+(:(7(2()(C(/(9(,(I()(:()(-(*(3()(-()(0()(2(-(2()(`(-(6()(O(+(y(,(w(*(,(+(2()(f(0(2()(2(*(9()(>()(=()(1()(O()(9(,(O(*(D(*(.(*(9()(J(,(?(*(9()(t()(_()(K(*(,(*(t()(3()(2(*(;(,(^()(<(*(C()(9(+(U()(O()(/(*(7()(w(*(>(+(2(*(a()(g()(4()(F(*(7()(<(.(2(*(I()(-()(/()(,(+(`(*(5()(1()(1(+(,(*(9(*(N()(>(+(7(*(1(.(E(2(/()(@(,(?(0(6(,(g(+(?(/(9(,(a()(?(+(n()(.()(2()(<(.(/()(5()(7()(-(*(0()(2()(r()(=(*(o()(F(*(q(,(7(/(F(+(,()(1(-(O()(.(,(X(-(0()(K()(l()(C()(j(/(9(+(i()(3()(/()(/(+(^()(:(-(.()(P()(A()(P()(-(*(2(.(-()(?()(2()(0(*(1()(-()(A(.(/()(s(*(i()(`()(D(2(1(.(3()(l(-(3()(3()(4()(F(*(/()(-(-(g(*(u()(v()(J()(-(+(K()(e(*(5(*(6()(4(*(@()(p()(7(>(5()(F()(^(0(s(+(2(,(5(*(M()(.()(t()(@(-(1(*(q(-(E()(F()(x(*(1(+(m()(4()(m()(@()(>()(S()(4()(B(-(6()(/(,(4()(Z()(w(,(Y()(4(+(A(9(2(2(5()(U(+(,()(@()(7(*(F()(i(+(>(.(T()(/(-(2(4(:(-(n(2(-(+(,()(5()(`(*(<()(?(*(8()(w()(g(-(C(+(1()(:()(r(+(](*(1(,(3(*(N(,(>()(i(,(8(*(2(-(-()(5()(2()(7()(r()(1(+(2(*(.()(A()(i()(1(*(6(+(4()(-(+(P()(v()(3(*(6(0(6(-(Z()(I()(2()(u()(Q(,(`()(2()(9()(-(*(3(*(I()(Q(*(L()(C()(g()(t(*(1()(I(*(Z()(0()(u()(;()(?()(i(+(4()(F()(2(+(A(*(o(*(@()(s(*(2()(/(+(-(+(g()(w(,(<()(O(,(F()(S()(i()(:()(S()(?()(a()(6()(-()(6(*(9()(.(-(1()(:()(p()(i()(s()(6(-(S()(?()(<()(;()(6(*(:()(7()(4()(5()(9()(F()(C()(?()(9()(5()(6(*(;()(>()(5()(i()(7()(r(*(?()(s()(1()(C()(5(,(:()(Y(,(/()(D(*(2(+(3()(/(*(m()(.(*(;()(3()(7()(0(*(\(,(G(*(R(8(9(+(1()(L()(-()(W()(1()(O(0(6(+(6(+(B()(/()(1()(?()(?()(2()(/(*(.()(2()(8(*(F()(o()(C(+(j(*(7()(h(*(>()(0(,(l(+(S()(0()(?(+(f()(;(*(/(,(7()(?()(2(+(m()(-(*(P(,(7()(?(+(G()(F(*(D(*(S()(X()(4()(A()(:()(G(+(t()(t(+(D()(3(+(p(+(w()(F()(3(,(G(*(B()(9()(2()(.()(.()(N(,(B()(6(*(-(*(F()(.()(0()(n()(2(*(2()(k()(9()(4(*(A()(H(*(5(+(5()(J(*(>(*(\()(R()(4()(/(*(=(,(^(,(F(*(o(+(4()(N()(p(.(7(.(n()(w(*(3()(/(*(0()(x()(?()(S()(1()(1(*(>(*(:()(t()(t(*(u(+(w()(.(*(4()(7(*(>()(5()(0()(1(+(@(*(2(+(_(,(@(*(Q(*(6(.(,(+([(3(>(+(4(+(9(+(-(*(=()(4(*(w()(=(*(A()(0(.(e()(;()(/(+(z(+(9(*(w()(x()(,()(9()(8()(R(,(g()(3(-(t(+(:(,(O(+(8()(2()(B(+(8(1(X()(o(.(1(*(4(.(G()(3(,(L()(t(*(@(,(1(1(.()(2(-(2(7(G()(2(.(M(?(Y(6(m(+(-()(i()(o(.(4(-(9()(J(3(,(+(1()(2(.(9(*(l(.(5()(l(*(1(*(9()(J()(2(+(o(-(B()(C(-(D(.(5(+(.()(J()(Q(*(0(+(B()(4()(5(+(2(,(.()(C(*(-(1(J()(9()(8()(O(,(5(,(e()(W(-(Y()(u()(F()(S(3(5(-(J(+(M(*(/()(L(*(t(/(1(-(h(*(-(*(>(+(1(-(2()(.(-(Z(,(0(+(9(*(3(-(4(,(>(*(/(-(,(1(8()(.()(0(.(?(,(8()(D()(r()(6()(m(*(@(*(3(+(m(,(0(1(4()(D()(3(+(5(,(9()(8()(C()(B(,(Q()(^()(:()(6()(?()(-(*(N(*(r()(E()(3()(7()(3()(Z()(m(*(2()(5()(2(+(7(*(N()(I()(5()(J()(2(*(?(*(<()(o(*(I()(u()(G(+(R()(2()(B()(t()(u()(1()(k()(G()([()(<(*(K(*(-()(w(*(/()(/(*(.(+(c(*(7()(-(.(9(*(P()(=(*(Q(*(;(*(4(*(m()(k(*(s()(2()(F()(N(*(.()(1(+(Y()(Z()(6()(D()(b(*(2(*(w()(v()(i()(u(*(=()(t()(8()(7()(2()(N()(e()(L()(:()(1(*(k(-(9(*(0(*(0()(l()(9(,(S()(u()(3()(/()(r()(7()(.(*(W()(q()(H()(9(*(T()(r()(2()(<()(3()(A()(:()(>()(3()(@()(9()(\()(.()(-()(4()(N()(>()(9()(=(+(w()(W()([(*(-()(o()(9()(;(*(Z()(<()(X()(:()(.(*(0()(2()(9()(2()(2()(P(,(I()(s(*(T()(n()(>(-(Y(-(u(7([(-(2()(f(0(,()(/(5(6(*(-(-(b(-(<()(7()(J(*(:(*(5()(1(+(<(*(S()(P()(t(+(2()(.(*(3()(:()(4(*(5()(4(+(?(.(3()(8(,(H(+(<(*(D(/(7()(0()(.(,(?()(5(+(9()(0()(W()(v(*(4(+(2()(V()(-(*(:()(E(*(4(*(6(*(3()(8(*(<()(z(+(0()(2()(.()(q(*(8(-(?()(t(*(;()(](*(2()(4()(=(*(9(+(5()(I()(3(+(G(.(9()(I()(m(,(2()(B()(1()(t(*(A(*(5()(,(*(?(*(.()(>()(C()(.()(/()(<()(U(+(C()(6()(t(-(J(,(Q()(1()(.()(s(+(:(*(^()(:(*(t()(?(*(X(*(E(*(<()(t(*(:()(q()(]()(H(8(;(+(0()(7(,(@(2(r()(S()(d(+(2()(:(*(6(,(N(*(;(-(I(*(A()(?()(v()(2(,(3()(/(*(2()(A()(7()(2(+(,()(@()(/()(2(*(-()(w(*(6()(4(*(0()(.(0(u(*(<(+(6(*(0()(3()(Q(,(K()(R(*(C()(8()(A()(m(+(f()(5()(4()(5()(q()(E()(2(*(4()(3()(C(*(4()(3(*(-()(`()(q()(y(*(6()(T()(v()(4()(3()(/()(<(,(x(-(1(*(-()(=(*(5()(7()(7()(t()(Z()(9()(5()(/(*(4()(j(+(7(*(2()(s()(2()(:(*(5()(u(+(2()(-(*(5(,(t(+(](,(2()(Y()(-(+(v(,(m()(2()(j()(R()(L(*(X(,(E()(4(*(/(*(V()(2()(:()(D()(>()(C()(C()(F()(N(+(S()(N(*(F()(u()(9()(L()(K()(4(+(P(,(]()(A()(r(+(N(/(C(*(t(+(7()(g(*(?(*(F(+(w(+(Q()(?()(w(*(9(*(K()(7()(2(,(H()(x()(9(+(S()(K()(>()(/(*(Y()(:(*(f()(M()(B(*(W(*(H()(?()(L(+(m()(s()(G()(3()(B()(;()(r()(-(*(t(+(/()(7()(Z()(G()(J()(C(*(3(*(4(+(L(*(>()(q(-(2()(1(/(o(,(-(*(-()(v()(4(*(Z(*(3(/(0()(7()(E(*(2()(7()(>()(3(*(7()(-()(-(+(9(*(o()(c()(0()(8()(w(*(D()(3(+(F()(3()(w()(1()(:()(>()(9()(F()(A(*(3()(;(*(<()(v()(5()(.(*(3()(8(.(t()(9()(4()(0()(5()(5()(4()(6()(E()(L(*(9(*(J(+(5(,(2(+(8()(7()(2()(4()(z()(1()(9()(<()(j(,(6()(I()(/(*(p(*(9(*(0(*(-()(5()(y()(6()(9()(J(,(4(*(/()(=()(4()(>()(q()(Q()(1()(3()(6(/(4()(1(*(J(/(8()(B()(m(*(Z()(V(,(g(*(G()(1(*(F()(l()(?(*(k()(A()(9()(T()(9()(:(+(@()(4()(=(*(Q(*(@(*(C()(r()(0(,(.()(3()(3()(O(6(L(*(;()(R()(/()(9(*(V(+(O()(5()(B()(.()(2(+(/(.(o()(@()(c()(V()(F(*(6()([()(y()(c(*(n(+(6(6(l(*(A(-(^(*(?(+(-()(.(+(H(0(6()(e(*(0()(@()(9(+(.()(=()(2(*({(*(7(*(p(*(D(+(?()(:()(y(*(.(+(V()(-(+(3()(0(+(o()(1(*(v(*(4(*(C()(1()(w(*(1()(o()(I()(1(*(,()(m()(2()(/()(F(*(=()(/()(4(,(>(+(](*(;(*(]()(z(:(9(+(w(*(`(*(k()(4(+(9()(7()(,(*(F(/({()(<(+(p()(7()(9(*(:()(.(*(N(+(t(*(,(0(?(*(,(*(9()(.(*(/()(3(,(2(,(<()(1(*(.()(]()(?(.(E(+(/()(n(*(O(*(C(*(1()(t(,(E(*(1(+(8(-(@(,(7(*(u()(g()(E()(.(*(9(,(O()(b(,(7(*(Y(,(-(*(L()(-(*(-(0(-(,(>()(4(*(8()(A()(-(*(4(*(/()(P(+(7(/(m()(X(0(9()(<()(r()(:()(e()(K(*(,()(0()(.()(7(-(/()(6(,(-()(m()(\(*(;()(0(-(.(++W()(t(+(0(*(G(,(.(*(1(,(0()(9()(y()(9()(5()(:(*(2()(3(,(p(,(H()(2(*(C(+(S(*(7(*(Y(.(.(*(f(*(:(-(D(-(F()(4()(5(+(>()(2(*(Z(+(4()(r(*(.(+(4()(m()(3(*(;(*(D(*(.(+(T(+(:(-(8(*(4()(-()(e()(A(+(4(,(/()(9()(G()(v()(;()(E(*(L()(>()(4(*(r()(<()(:(+(7()(w(*(2()(9(*(3()(;(*(a(*(Q(+(w(*(8()(.()(Y()(L(+(-()(7(*(7()(8()(>()(;()(?()(n()(/()(2()(5()(F(+(0()(D()(9()(E()(1()(E(*(9()(2()(;()(1()(y()(B()(G(*(.(*(F(*(F()(Z()(t()(5()(0(*(E()(6()(Z()(`()(6()(S(+(:()(:()(7()(A(+(5(+(7(*(8()(8()(P()(L()(z(*(2(-(?()(:(.(3(*(6(,(W(.(6()(2()(S()({(+(-(*(3()(9()(F()(S()(3(*(H()(x()(7()(W(*(:()(0(*(A()(A()(0(*(r()(m()(-(*(5()(q()(-()(-(*(i()(`(*(O()(C(*(,()(0(*(6()(u()(w()(>()(<()(2()(.(*(/()(I()(T()(L()(Q(*(a()(<()(/()(4(*(A()(Z(*(6()(3()(4()(O()(2(+(I()(2()(v()(9()(?()(3()(4()(2()(2()(2()(D()(@()(N(*(<(*(<()(7(*(C(*(=()(1()(2()(6()(M()(/()(J()(5()(/(+(-()(.(*(4()(8()(@()(Q(*(>()(?()(=()(=(*(1(*(5()(3()(L(-(G(*(2()(6()(F()(s(*(s()(.()(2()(P(*(?()(=()(3()(I()(1()(7(*(8()(7()(=(*(2()(3(*(5()(@(*(G(*(k()({()(s()(`()(2()(6()(H()(4(*(<()(`(+(5(+(5(+(6(-(D()(/()(0()(7(+(b(*(n()(7(*(t()(0(+(w()(6()(?()(.(*(=()(3()(4()(9()(9()(2(,(K()(4(0(R(8(H()(P(+(H(,(C()(@(+(9()(4()(l()(M(,(m(.(9(+(g()(`()(8()(<()(R(+(^(-(Y()(?(,(]()(1()(F()(t()(2(*(.(*(3(+(3(:(8()(9(*(K(-(K(+(:()(/()(S()(>()(/(-(m(*(R()(E()(6(*(m()(9()(9()(/(,(Z()(5()(q()(j()(:(*(x()(.()(u(*(J()(7()(L()(7()(u(-(7(,(9()(2(*(p(.(]()(-(/(o()(8(.(u()(n(,(1(*(0()(S(+(2()(>(/(m(-(v()(@()(m()(c()(h(.(t(/(7(*(0(.(t()(M(1(.(+(.()(z()(2(*(2()(v(,(1()(\()(t(-(-(*(/(+(u(1(0(*(@()(K()(.()(n()(;()(:(*(/(*(s()(9()(@()(E(*(-(-(q()(?()(@()(W(+(C()(A(+(-(+(M(*(2()(2()(s(.(2(*(0(-(4(.(](,(9()(S(,(6(*(/()(Q()(:(-(t()(0()(@(-(T(*(x()(9()(2()(-(*(\()(?(*(@()(s(*(-()(T(+(8()(2()(r()(T(,(<(2(S()(p()(1()(7()(m()(0()(;()(:()(,(1(l(-(j(0(8(.(m(+(k()(.(*(7(0(=()(2(*(2(1(8(*(S(,(0(+(-(*(S()(x()(u(+(1()(3()(/(-(u(*(3(0(>(*(p()(l(,(0(-(6()(7(*(2()(5()(;()(9()(4(-(5()(0()(8()(d(*(N(*(F(-(o()(8()(-()(r()(/(*(-(*(6()(L()(G()(H(.(.(+(N(*(8()(-(+(:(*(9(*(2(-(G()(,()(;()(4(*(_(7(.(-(z(*(2()(5(/(<(+(>(3(k(*(:()(>(,(-()(5()(0()(5(*(5()(9(+(`(*(s()(m(/(;(.(3(*(7()(2()(?()(U()(<(*(-()(K()(@()(J()(2(-(2(*(@(+(.(*(_(*(@()(8(*(3(+(:()(k()(b(*(^(+(p(*(v()(@(*(-()(@()(<()(R()(z(*(5(*(m()(2()(>()(8()(2(.(o()(3(+(?()(\()(?(*(/()(5()(t()(7()(.(*(.(*(d(.(J()(M(,(Y(.(G(.(2()(;(/(J()(w()(5(+(3(.(3()(A()(2(-(1(.(1(*(A(/(2()(4(*(7(*(B(+(.()(g(+(1(*(7()(0(.(9()(7(*(7(0(/(-(E(/(2(.(3(-(0()(1()(/()(E()({(+(C()(t()(s(*(w(+(n(*(g()(w(*(@()(k(/(;(*(F()(k(*(1()(/()(9()(5()(5()(3()(r()(/()(;(,(@()(1(-(E(1(O()(/()(<()(<(*(=()(S()(9()(E(*(/(-(.()(A(+(2(,(;(*(g(*(5()(:()(Z(+(;(4(x(+(/()(F(*(m()(i(,(1()(3()(q()(9()(w(*(_(2(?()(g()(I(,(4(,(v(-(8()(s()(9()(3()(y()(1()(2()(>(*(-()(n(,(-(0(0()(p(0(8()(1()(V(+(9()(,()(@()(0(-(s(+(-(*(?()(@()(2(.(,(+(J(+(S()(7()(y(*(4(+(a()(F()(t(*(x(*(f()(<()(m(*(T(,(2()(g()(x(+(L()(T()(b()(;()(I()(9()(C(1(O(*(F(*(4()(P()(6(*(/(*(2(*(K(+(p(0(](,(^(*(-(,(9()(0(.(7(*(u()(/()(@(*(0(+(4(*(J(,(S(*(@()(L(*(9()(S(0(9()(?()(I()(5(*(I(,(T()(9(,(M(+(8()(9()(=(*(:(*(?()([()(0()(0()(J()(A(*(@()(7()(9(-(4(*(9()(9(*(E(+(0()(](+(C(*(>()(m()(<()(C(*(E(,(5(+(1(*(F()(H()({()(:()(=()(L()(N()(\()(F()(J()(:()(/()(Y()(]()(6()(3(+(0()(2()(y()(L(*(?()(8(*(C()(0()(8()(>()(P()(E()(R()(C(*(v(,(>()(r()(v(*(K(+(7()(D(*(T()(7()(a()(1()(g()(0()(7(,(@(*(x()(.(*(@()(3()(5()(v()(=()(N()(9(-(A()(;()(I(*(C(*(>()(1()(t()(6(*(S()(p()(P()(R(+(A()(7(,(:()(W()(1(,(N(*(@()(9()(<()(t(*(8()(9(*([(*(z()(=(*(3()(n(-(3(+(5(*(/()(<(*(S()(m()(m()(<()(6(+(G(+(@()(w(*(m(*(j(*(-(*(U()(:(,(F()(=()(/()(2()(7()(-()(C(*(0(,(J()(4()(6(+(;(*(F()(C()(-()(8(+(H()(-(*(,(,(5(+(0()(?()(N()(-()(7()(7(+(o()(4()(-()(=(*(2()(2()(0(+(:()(8(*(.()(I(+(;()(L()(8()(@()(:()(7(*(w()(s()(v()(-(*(?(,(W(0(O(C(4(2(6(1(V(,(B(+(<(*(?(*(/()(`()(P()(S(-(C()(w(*(.(*(2(*(O(*(](*(8(*(8(+(I(0(f()(3(+(1(+(A(*(/(+(5()(:(+(j(-(-(+(4(*(p()(q(,(S()(M(+(2(5(T()(>(*(,()(P()(Z(2(7(+(o(*(4(+(;(*(?(0(v()(F(*(3()(4(*(W()(>(,(/()(2(+(-(*(2()(G()(T()(;()(L()(K(+(r()(w()(9(,(1(*(3(*(9(*(?()(F()(2()(B(,(M()(:(+(b(/(L(*(-()(G()(.(+(o()(G(/(3()(/(*(6(+(N(+(6()(Q(+(m(+(,()(G(-(-(,(i()(=()(u()(2()(G(-(r(*(G()(1(*(E()(7()(F(*(3()(Q(:(1(0(2(7(<(?(F(,(7(.(w(8(C()(n(*(8()(4(*(,()(.(-(C()(8()(m()(>(+(q(,(6()(F(*(F(1(?()(p(,(-()(,(+(:()(0(*(2()(L()(B(/(9()(F(*(f(*(F(-(`(+(<(,(C(*(x(*(q(,(R()(:(,(;(,(c(*(6(*(P()(J()(D()(9(*(t()(l()(0()(:(*(6(,(a()(1(4(=(*(,(,(=(+(H()(m(+(/()(2()(Z()(E(-(@(+(2(.(>()(U()(Z()(D()(I()(4()(m(*(>()(H()(.()(q()(@()(1()(.()(<()(@()(o(-(4()(;(+(1(*(<()(5()(Q()(C(*(?()(.(*(5()(2()(4(*(B()(2()(<()(2(*(n()(E(*(;(+(3(*(7()(x(*(V(2(3(*(9()(^(+(/(=(0(4(2(.(7(*(:(+(7(*(o()(/(9(w()(@()(p()(m(*(Z()(E()(/(-(F(+(7(.(v(-(<()(`(*(F()(P(*(V()(O(*(L(+(9(+(7(+(;()(5(*(x()(J(*(2(4(?()(@(*(0()(6(+(9(+(J()(N(*(<(+(2(*(.(+(>()(5(+(-(+(?()(3(/(J(.(L()(;(-(P()(<(?(-()(.()(5()(m()(E()(1()(A()(B(*(L()(:()(0()(0(*(.()(P()(a(*(5()(4()(>()(H()(5(-(0()(B()(?()(K()(1()(p()(;()(0()(0(,(3(,(:(*(2(*({()(_()(0()(M()(.(,(D(*(u()(>()(J()(.()(2()(-()(1()(.(*(7()(M(+(y()(3()(z()(x()(D(,(9()(q()(-()(<(+(G()(_(+(I(*(8(*(l(+(=(*(Q()(@()(n(+(5()(5(*(c(*(J()(:()(-(*(=(+(9()(1(-(U()(/()(2()(I()(K(+(v()(2()(3(*(m()(p(+(9()(F()(2()(t()(5(+(/()(7()(2(*(5()(M()(2()(2(*(t(+(5()(.()(?(*(/(*(.()(A()(c(+(/(+(>(+(.()(5(-(B(/(>()(S()(9(*(G(*(?(*(0(*(5(*(l()(0()(L()(8()(L()(]()(M()(w(+(l()(@()(:(*(b(*(L()(1(*(2(*(<()(Q()(k(+(E(.(.()(x(+(/(*(@(,(Y(-(8(*(J()(t()(O()(o(*(K(*(=(*(H()(0(*(s(,(,(-(O()(1(.(2()(=(*(0()(.()(E()(@(+(5()(4()(;()(8(*(/(+(=()(-()(p()(1(*(0(0(5(*(m()(m()(B(+(-()(n()(7()(9()(:(*(;()(3(+(=()(L()(a()(P(*(>(*(H(*(3()(6()(;(.(,()(G()(4(+(3(*(?(*(`()(7()(p(*(4()(Z()(5(+(1()(@(*(k()(q(*(r(,(-(*(\()(9()(<()(m(,(v()(6(-(0(,(4()(t()(G(*(1(*(E(+(?()(.()(0(+(K(*(>()(6()(0(*(/(*(7()(.(*(.()(H()(p()(3(*(6(*(t(*(q(*(-()(H()(S()(P()(.()(_(,(R()(5()(9()(1()(1(.(?(*(?(0(^()(7(*(r(,(?()(B()(/(*(2()(6()(<()(S()(r(-(?(+(A(*(S()(`()(9(+(9(*(1(*(5(+(t(*(/(-(=(+(w(*(7(-(c(,(6(/(3(-(1(*(?()(6(+(4(,(-()(-(*(g()(P()(K()(^()(y()(A()(=(*(t()(9()(=(+(5(-(.(*(w()(3()(x(*(1(+(s(*(u()(^()(9()(2(*(9()(9(*(?()(.()(n()(u(,(F(*(2()(.(,(i(*(=(*(8(*(5()(s()(R(*(D()(w()(_(*(\(+(1()(H(+(m(*(9()(E()(E()(n()(A(*(D()(-(*({(*(.()(L(*(8()(9(+(;()(?()(;(+(9()(9(*(-(*(Q()(m()(1(+(L(+(9(+(x()(C()(;()(-(*(8()(>()(/()(5(+(1()(Q()(5()(O(*(1()(H(*(0()(2(+(-()(0()(9()(L(*(9()(2()(-()(1()(o(*(R(+(4(+(5()(E()(F(,(v()(g(*(F(*(0()(7()(9()(p(*(2()(/(-(m()(L()(.()(=(/(4()(-()(E()(3(*(B(*(z(+(K()(i()(n(*(r()(1()(f()(?()(F(*(D()(t()(j(,(X(+(8()(G(*(>()(l()(2()(;()(1()(l()(@()(t()(L(*(1()(>(+(B(,(7(.(9()(8(*(9()(<()(/()(2()(f()(;()(3(,(=()(9()(8()(2()(C()(f(*(<(+(4()(3(*(5()(E(*(q()(q()(3()(p()(6()(;(*(<(-(8()(o()(5()(t()(X()(u(*(x(/(D()(:(*(6(*(t(+(2(*(s()(B()(?(*(D(+(/(-(V(,(t(,(t(-(L()(B(;(B(2(E(0(m(,(z(1(j(*(@()(?(+(3()(L(-(7(+(6()(v(*(3()(S(*(`(*(:()(2(*(W()(d()(E
++αφ Ct3j(-]^
++γ eWR(v}9(
++ν Cw5`())ox~(g:
+,ισ y)]b-
+,οπ .C4(y<]S(BJ.()=9(
+-τ y)\+E()/JACB+(5>V
+-υ yBxj(ds9(
+-φ yBxA((5C,,i0(be@(
++περ y352(Pd8+(-/*@[2(()1+
++ρ bE(2b8+0*\,?:e(6,n(1=tnI(*)/
+,ι x|m-(*`-(2+7b(+8G=]2+dS8)
+-ω eWR(?>@(
++σ eWw(
+,αρ Cn4R()Zo7c(c(+*l(*(p(,({7m(0)m(zx}`(.
++τ =]5*P-,,(0,/LJ1-Pc+O()38(-.7(-)/@V/*()-57{(=
+,οι =]5(P-/)LR.(Pc//().((-3*@[0(
++χοσ Cuvv
+*κ fq(-:,(0+c*,(|(/8HqSFB)-:*),Ar)0
++αρι @zy(
++εδ yI5n(
+,ιθ =]5(e5+0+7H+M/(L
+-ν eW5(=)Q+(C1+2`(1W-2*
+-σ =]/(Oy0(9y,))I.()u.((130
+,τν xzXK(
++ηγο y6{b*
++ι x|Y.29E-*(8A^()*L1e2K<L*BSn:+(-+8(**@
+,ζ x|Y9(9E6(o^5(*`C/
+,στ y6v-(@}K9?G,(
++ο ??t(
+,δα eW9(A\Q,;d9(
+-ο \<0(1C,(PG0(8x?)/v2*-R:*
+,ερ y6}U+
+,ηθ eW:(?*7(9QJ+@c1(
+,ι y6vL(
+,λο TA/(-[4)\*.((-\*
+,μη x|mt(
+,νο _46(oZ6)-R2(2p6(0x2(
+,πα 2g5+23(FPd>(?>,(261(.z4(
+-ο ??4(N4/((42(PGP((/(/
+-ρ .C4(_<6(v02(
+,σχ y6vk(
+,τε eWt(
+-η x|Y1(9E2((82(qy/(
+,υν eWV(PGB(
+-ρ DH*-I75(?*0*9L3K(-0-(,-*n1)E)j+2
+-χ 2g?(Zo<(PG2(>u.(
+,φρ y6vF(85?(
++υν WLm+
+-σ cu@))aA(
++ω eWI(?>3(>9/(
+,δ ??s(
+,σ 2g+-()(1y,6Z/6I(,1p*4XB(0
+*λ 1p(2/q040uC:Ec)8()(..H(4/P(=0t+?-((F/0(-?W)1-G(.3O*4)5(:()(8,n(D(*0?De(-3O>9(/)=()(1
++αβρ C{zt
+,θ D*yR
+,μ ;x9e0*3-(*?o67,SyEW<`
+-ι C|]+
+-ω C|u+
+,νδ ,S0(?S,x)(,(6^0([00+()==
+,σι D(qc
++βισ DShU
++δαι HI|2
++ε eWQ(
+,ισ z+Ut(
+-τ y8}t(
+,σ 9b-)St2(yD}?*()0;(.,/(**?(+1/
+-α cFC(yGB](
+-ε eWm(
+,υ eW4(Gwb)
+-σ x|,9(2DR(
++ι yAJq5
+,νδ /bu(
++κηδ HEq+
++λ I3(k3N2+4V+24t.*kK\I;\)-8V+=
+,ι DM-3H}2(S06((4,)CB/(-N4(
+-γ DIS_
+-ε BXM(y,6Q,
+-κ DGcx
+-μ DJmj
+-ν DKYxU\5)y5i2*
+-ο DLAt()SQ
+-π DMU5
+-σ DN.aI1-(am9-:*HT
+,ον yZH_*;X7(
+-π yZHy(
+,ωπ 1L)0K5-(8}/(+E29_073()1.(+9,
++ογη DPQzwL?(
+,κα yW=q3
+-υ DOvr
+,υμ 9b/*GS.(T+(=U51(O7<*
+-ν /b4(2(-(St1(EL(-Xc/(MuA)(/:9
++υβ y{M|L
+,μ yGc,=^<4((*UD
+,πτ eWA(a*3(Ue520`0(
+,ψ eWb(
++χηδ D20p,;V/<21(
++ωμ y}yv)
+,σ AA;AF{(0s4,1)5(0)_--+:/.,_(8(=E7,1*-
+*μ UV)@8)2(IL,(1*<)*>:)JE/(NU,(
++αρ /b5(<sD+Q[<*
+,τ y/{s,
+-η DWjo
++βυσ DXblP+9(
++ελα D[tF
++ηλ DZtp
++ιλλ D\so
+,ν DV9:QYN`().Z
+,σι D]7pyc7:(
++μυσ cCz(
++ν 2(/+(*32[U0(-u*;CV7*(/6.
++π C((.)^F,H@GZ
+,αγ D_aM
+-ν D`|\
+,ηδ yIpu(
+,ιδ DbvT
+,τ .C/(g.S3Qb,(
+,υλ eWs(
++ψ mIH4+QB(U9;(
+*ν .*(.>b-9(7(EDm(t,)4Z(0,?H-(3)l(F*X070?(3HF(3(/-?(-)1(-)K(r(2(V(2*|(,-8+?-X2+)A/206,)()*:,h(2,;(7.f(7
++α HO{2
+,να HPz2
++δακ Dkxr
+,ηλ DlP-jsF*
+,ιδ DnU0fO.(Ru2(P`1(
++θαδ us6((*6((a8(<b8(QG;(
+-ρ yg3lf
++ικλ DrV`RC2(dK6(
++ο Dd`+yC]2*,S,(
+,δο qxZ(2|I(
+,ν An(-*uiD(:)-yCK6F
+-ι Dd?)(:ai
++τ yG,n(
+,ακ DzxQ
+-υ e`4(8;6*(*6*(a1(<b2(QG9(
+,ευ =]0(Oy/(8a5+/h3*^_-(
++ωπ Dwsx
+*ξ eWt(
+*π TA/(9>3((12(?5B(
++ειτ .C=(Kx0(+mH(yMT:(
+,ρν D~0((,]c(+@D
++ηλ FVZ?G)/(v04(
+-ε FVQE()(Y^>0(<V,).00)
+-ι FV`+()(6
++ιτω E6mM
++ν oJxm
+,ιζ eWv(
+,ωδ y}*P*
++παδ E:rp
++υ EFoS
+*ρ EG2(()/)H7;(?>-(E`(2Qt+7
++αβ EI]c
+,δο ik{(
+,κα EJwx
+,μ EKmQ
+-α EKx>
+,ντ ELuv
++δι OzF@(+Wd<z(/A_(1MI*2
+-α O}d(
+-ν ESgN
+-ο KT=(,Q](
++ην E3C(dj<(
++θαγ Dd5()0+K()`:yUr0(
++ι EH[)qLB(
+,αν EVuy
+,ν EH{(
++κελ y7ou)
+,ια y7rv+
+-ν DfAo(*UZ`-1(
++μαν E[zz
+,ηλ E\zm
++νεα Eaty
++ουλ EdxE
++π Ee)871)2Azrd(.(_()+;t?(z2l)b
+,αθ Eftm
+,ιμ niR(
+,ογ ka{-
+-κ Eh[x
+-υ D~>(x|M/(3SH*
+-φ ka+-(<,(*sF-()4S()).y(1)/6W(-
+,ω yDSY)
+-σ E/0+Qb9)^66*
++σι OzD((+Y(
++τ eW<(x|y4)(-=)
+,ερ Ek)r1@2*>S1(0b1+\}2,+7.+QR75
++υ yC=lZ
++φ l<OSy5AG(*70(
++χηδ EQ*V(DmL
+*σ bs.(*cO(?>-(I>6(_l,(
++ανδ Eqvr
++βατ yd`w(
++ι Epi)
+,γν nOZ(
+,λε @dt(
++πι Ev^`()Fv
++σι Ep5((0eW
+-α EyrN
+-δ Ezqq
+-τ yo5S]()?Q
++τ E|`)
+,αλ E}vw
+-μ E~fw
+,ελ F(j+
+,ορ E|x+
+,ρ 8=)-(k(j+I(=1],+(-6,y)}-+>:(C69)/?)2(
+-η F/qK
+,ωρ E|w)
+*τ )J(2-7(0(z(Z(W(.)?(>(A(9(.({(+0F+[(<)s(6*;(B,E(8/C(2(^(.(n(1,R(2(`(;)E(3(~(8)W1O*w(-(.(`(R(<*3(7(3(2*((_/0(;(W(U(|(;(`(=(P(2*L(,,{(.(o(/*}(>)Y(,)*(6(K(,)f(w2G(/(1(-(3(/(A(5(6(.)0(2)L(.(z(5(-(-(.(2(4(1(-(<*4(0(:(/(6(1(Y(-(1(.(0(?)m(/()(,(f(x(3(n(s({(C0`(*(v*:(2*L(,,C(/(B(-(|(:(d(,(v(0)p*-(E(,*+(2)Q(-)U(7(J(/)>(-(u(/(Q(=+A(.(x(,*3(/(b(Q):.+)m(--`(=(`(O(L(-+:(5)k(R(x(,)0(:(M(2(E(,(V*-(=(2*X(/(b(/(F(I)1(,+y(w)2(n()@`(D(T(h(9(.*.(-(3()(,(}(z(G(2(k(2(1(N()(,*-(/({({)S(@(6(0(7(/(k(,)N(-(5(F)v(3(Q(,(S(/)v(,/F(,)Y(1(+(u(1(2*K(7(S(/(B(1(l(t(I(A
++αβ TA2(+Mh2y,x,(
+-α Uv).(.-<()+?)hF24~(/(q2(:c(<,Z1([>(-
+-ε TA/(+Mf+
+-η Wfy,
+-ι /b<(77/)>P0)*/1).Y5(/\0(
+-λ Ux3+7^;(;U.(+h1(_U/(
+-ο J--(-)?)>Q.(Wa/)
+-ρ eWZ(?>7(
+,γ /b1(M_2(/~0(0>.()Y,(1i2(W1+-Nh+,
+-α y,pJ(y(>T(
+-γ 85T1UJ2(mw/(
+-ε W^-C()-o5w4(Fw1>().?Ij)v;y?H
+-ι Ij.(+lG+.D6(
+-λ ]NY*
+-ν MWD-.D2+(*(5(+0+9^-(xzu-(
+-ο eWS([tI(
+-ρ WiL*5m6(?>>(
+-ω [^A*(s1,1-3(6O1)?;-(
+,δ Wfg(y-\:(
+-ε 1),+\V4(A`-+\O.(>J.+
+-η WE+0);+.4~2(P}<*3?,(Pe.(
+-ι MWE9.D-+(-589^-(hm/.
+-ο x|mF(lsL*
+-ρ .C0(_<7(?>B()-A,
+-υ V](/6y@(=y(B)D3(JH/+()123s,(0\-(
+,θ ;E0(>v?(;C>(?>5(
+-ε .C3(?x+k8_-/(U2*66F(
+-η /ba(Gj?(
+-λ eWu(
+-ρ Nn2((T1(?m/(=d5(y*~5((,-(
+-υ .C,(_<2(5?5(0s5+1w/(/l-+N{0(/V,(.</(
+,ιγ eW3(plF8F9A,.>.(
+-ρ y}ws(
+-σ 2_-)CIB;/7--+E+Shv-(?a2,(**c(**H
+-τ eWy(
+,κα F2*`.7@AA>9(1;,26+,(
+-ε MW2(.I-*)7(=8O?(?>2(^q1(
+-ι x|YS(
+-λ F4)y;{Kd3O.(?>1((_+5()+--Y(<()-;
+-ο .C/(_<M(?>-(l=.(
+-ρ MWQE.D-,(-39(*(Ky0d-(
+-τ eWv(
+-υ \O2((-M+1+/(J+,(bY,(
+,λα /b-(27(,;442->.(-<+,(z*B()*8530()b(u=[,(GR*P(L*.`L,)
+-ε F6(,9N.23[(,*G0(xz.22(,54(*4+)7)2
+-η H8)-,mD22f.+5r1(
+-ι W\-05z-(xy|(.(1=8(,?9(*0*
+-λ N92/)O3*=v-(xx`BN
+-ο F69cGI:(?>-(E]0(E@9))9)2
+-υ Vj)7)L22*T(2(d20(>,*1x2((d+/>Y-(oD.,
+,μα 0(+0CW.(7<3*,E,0.N8()Y.(
+-ε [Q-(2.?(?>F(B[.(*+-(
+-η /b:(]t?(@X?(]]/(
+-ι LX9)*g1+>?=(CE7((,-)
+-ο R<,(;C2(y++-()37+()2+)d.()Q2(
+,ν F7mq
+-α KL3+()+1+iA,>H2(?>/(
+-ε /b/(0L3+(*(6<x4,26./6G>(Vz,)
+-ο 7w-+=2*-)l:.>h-(DM6*
+-τ /b?(V@2(fk8+=_,(,c.(
+-υ M*s\
+,ξ cFR(AOM(
+-α eWs(
+-ι YiF+(*0/3k-(6D*M(2-(EK(-(2).J41(
+,πα MO?E(@(b?o5(x{288(),,
+-ε M@+.@?8(?>1(i{*9>69)()*<(),2
+-ι .,-81q-(=J-//Z(,({/i*g1/(9+.4o9(?>.(SR*,
+-λ F9)j0s*1>R:(Mk*,8p100h,9(/(1)_.7Ha(,-t.(
+-ν y}wt(
+-ο .,0?NL+1*41C(),56y8(?>0(s9.7
+-ρ eW?(;U-(2k0(y(>1(
+-τ TA2(9>b(y8Z5(
+-ω eWt(
+,ρ i[3/:z(19Ma:
+-α F:+9KI7+:z(.9MY,
+-γ -V/;()(M())a(**4(?*.RE=25<-((4.((@,B()/>
+-δ eWx(
+-ι y}wx(
+-ξ eWS(pM:(
+-ρ F:/\()*qGDD(?>4(
+-τ /b1(]t5(?>2(PV5((*8*
+-χ ,a.(`u2(>A/((;,(,9=)Ug4(
+-ω i[3)LHT+Mc2(
+,σβ it}-
+-ε MS50),+e?(?(=)-(*=9(y/A,(
+-η Wf0((81)N9.(lJZ)
+-κ 1[)h0*+4+W+E()(w()(=8]*-)B,3=5(3)C2((q(;*x+5(]),(k+7:2,(>y(-AM(,(D(u(f)1@r*;9c)L
+-μ x{U{+
+-ο ymIQ*
+-π .C1(_<Z(?>6(
+-τ Gx)B,v(2(7*<)w(2(7400L(-6-2((d*1(**/>W-(Cu(2Gk*95k46)S(-(j+9
+-υ /bO(]tG(
+-φ Mq.(?eR(?><(@J,(
+-χ L},)3B*.5?2(=).(J5,+6(0-6[,+(0+,
+,τα O.9(UgZ(
+-ε .C6(_<G(?>;(
+-η eWv(
+-ι W7M+M^<(
+-ο 1e-(4K9(7</7@:;(?>2(^q-(0Y.+
+-ρ .C.(Ov1(7ED(?>7()-0+
+,υγ eW>(=F(,(,P(9.-(7).(
+,φ 2df(y5^<*
+-α 2d=,A^/*4;505)1(P}.(0n(9
+-ε /bN(FEJ:
+-θ PF:+()?(=8;(
+-ι eWV(bgA/
+-λ LA(/A>Z(tn9(
+-ο Wf@(5p@(?>2(y)07(
+-ρ <Q,<1f)`13X90g+9(+8?y>2+9
+-υ /b2(FE:1?W/(xyLFV
+-ω WPd*6/6(
+,χ eW`(
+-α ??q(
+-ε eWS(?>A(
+-θ eW;(AaJ+q:4:,l.+
+-ρ .=4:()3|?t*v;+-(4I3(?+1:
+-ω y?|9(,q_2
+,ψε eW9(SWD(0E1(d17(
+-η MWK+.D5(4S.(-8-(yFW,(
+-υ x|mv(
++εαγ z-/t(
+-ξ yBLw(
+,β Wfm-5p/(
+-α Uv8()o6(5p2(?>9(y/A-(
+-ι ^/F(/PX(
+-ο R<d(
+,γγ X0y+
+-ε cF?(^.B(
+-ι eWv(
+-ν MW?+.I2+().49],(?*,(_.7(,m-(
+,δ eWs(
+-ε eWH(y5Q7(7t0()9-(
+-η LCS(4LQ+
+-ι MW@+.I2+9R6(hw3+
+-ρ x}ru*
+-υ eW](a^<)
+,θ eWq(
+-ε TA5(+1N,MK6(
+,ι ,S0(+75(P,Z(
+-δ xy@w(
+-λ L}6*@Y0(tn0()A-(
+-ρ eK.((48(?>1(Iq7(=c4(
+-χ K`(.4[6+(3+<3{/()<7(?>.(wl9(
+,κα LB?5,s(B<I9(?>4(tB,(
+-ε eW@(?>T(
+-λ eWK(?>S(
+-ο R<0(;C\(?>.(
+-ρ MWF,.I1+()2>9]-(?>8(
+-τ yEWz(
+-υ \Tv(
+,λα F5-O(3,O.e.*->,(;C2(?>-(Qw.*VK-(
+-ε eWx(
+-η 9q-(;42(2h@)(44(5d1(y4X-((A,(
+-θ WfY.M/,(
+-ι Wq,0y0k-)(.e+
+-υ ,S-(Mh-(-z4+5<2((4D((f0*
+,μα R<:(RY[(
+-ε TA=(PTY(
+-η :)4(D55)OzC)
+-ι eWv(
+-π x}4B)(*9)
+,ν 1e3(E@,((O:(6U5(y*/3(
+-α eWV(
+-ε 8/0,UP<(?>?(y/A.(
+-ο 7w4(>vE(>h;(=)/(*=2(
+-υ eKz(
+-ω N}z(
+,ξα 1e9(Eg=(ZLC2
+-ε eWx(
+-ο \OC(102(`T/(5)G(
+,πα 1e.(Ci2/)},(>2?(x{32-
+-ε eW2(?>7(y.l32(*26
+-η x|m](
+-ι .,H1RcJ/ce5(
+-λ /bd(ys)/)
+-ο .->L]>0(*01((4-(?>5(s931
+-τ eK=((4X(
+,ργ __-(fyF)=i3(
+-ρ -7/)`H\(?>2(
+-χ WfN+
+,σ Wf{(
+-ε eWs(
+-θ O70(1GH25)@(
+-κ O/-,>D,((4=(-4+-:21(MK*.
+-π eK=((4\(
+-τ O.8,>Q7((f+,>W1(rx(,(j*-
+-φ eWR(^P7+.b1(
+-χ XG+D58;(^g.((N6+
+,τε WI8)?n7(5]M(t[.(
+-ι eWm(
+-ρ .CN(_<M(
+,υθ ZY.C()S9()032{,(xxe0(
+-μ .C>(_<C(y*g5(286(
+-ν eWy(
+-ο eW9(-=2(BQ0(RgS/
+-ρ Y{F*3[L(?>7(
+-σ eWt(
+-φ cF:(*9O(*nB/
+-χ 1e<(Eg<(U1I0
+,φα LCF*4L?22[3(*<0(
+-θ PG}*
+-ι eK/((4?((y3(amG6
+-λ .CE(vR9(
+-ρ OCV*0i32()2*y>Y/6
+-υ /b9(FET.y+v5,
+,χ K^(/4]02(,+;(.+V591(?>,(^q/(-a/2(0+4;930(-(1(-+7
+-ω eWv(
+,ψε eCV(
+-η MW{(
+-υ na\*
++η x|mT(/+F(
+,γ WfK(7JR(
+-α >q,)>SC0()/(892((y0(>D.(
+-γ 85J*Fz0*)(2*jY/)PZ.(:F-(
+-λ N~w(
+-ο .m6L()He?O(v()){3.+-()*/()+9*y-(Q[(9UZ/+4a(C(D+-Hu(7
+-ω TP{.
+,κο eWi(
+,λθ Wf`,5p.(
+-λ y_8i0:w4(
+,με eWx(
+,να Ll-)*J:((k-(*A1(;C9(
+-ε eK9((49(=).(*=9(/+.(
+-τ /b7(u38(Qw?(VK,((g,(
+,ξι Yi:((*A33I,((>2(6Z4(
+,ρα Zm8([6b+
+-γ -Z06R\8+5<<(gI-(GI.(,y0(
+-ι y\_t(
+-τ eW7(Ig)6F-S)
+,σπ y]cu(
+-χ 2[-(CN<+?I9((4-(sV5(@*-((A-(
+,φ .CK(ytMX,
+-ε Ux,)7^4(V+<,f7I-
+,χ F=`AcL9(()3(
+-η F=?4@|,)JO=(()2(
+-θ UD8*8;5(Mb9(._3(
+-ο F=tA
++ι /b1(P,Z+
+,δ x|m5(5G2(DD5(XC<(
+,σχ 1e:(D=,*842(/P,(nQ93)\/?
++οικ s}F4()=<0n3((d,-*N16
+-μ eWw(
+-χ /b:(N-H*O.9(
+,κν jh3(085(L,?(
+,λι eW<(?>_(
+,νε iKz*
+-ο 9b=(y0`A)(-/)h51(
+,π ,S1(a,.(la-((Z2(6_-,;[5/
+-τ eW,(?>8(p=Y2
+,ρθ jr+/(+1(.V-+U5.*.l+-.+.22^(7(=6/I],*
+-υ .C^(t=?(
+-χ eWx(
+-ω eWo(
+,χ ,SD(a,6(Vv0(G9=(
++ρ yL;|(
++ωθ ,a/(`u/(>?-((~-(*=.((52+()1+(C/+K.,(
+,κ s}4(()E+0nD(+3/)
+-η s~X)0n@(
+-ι O.@(>E2(?JH(
+-ο x|mW(
+,λι c=F(AX3(t[9(
+,ν F1x*
+-ο 9b9(Sh8((42([k0((-9)):2(
+,ρθ qK2.(),([w-(.--*0>-(*]3)
+,τα x|m4(*J?)(3L8
+-ε eW/(AS4((5W,
+,φε W4o+
+*υ 2ED09]/)0G5.A=>(?>0(y/5(,
++θησ eWF(<OU(
++κασ FLbp
++λ yLYz(
++σ .O-)4=3+3s,(F~K(<O-(y1{23
+,τι 1s21[W2(<[9((Y2(y.G6(*_(0
+,ων 2ES00G9+*x,(ymy/2
++τ eW?(?>/(/+N(y(>/(
+,ηρ F]b,
++χ qy[0()<-2r-(
+,ασ qyS,()=+2r.(rY-(
+-τ qyj*2s8(
+,η eo),41?)(*I8
+-σ qx.(()6,()P8
+,ωμ qyI.()H1(*+5
+-ν qyl*jD8(
+*φ E-vv
++αλ D~/((4A*(<O*
+-α D~2((4N((<?(
+,ρν E.]LR06(
+*χ eWU(
++αρι z/Fy.
+)β SGS+uz>)
+*ʹ )RQ4z-:(X(*6,
+*ασιλ x|,v(
+)γ SGd)
+*ʹ )U<2(19,y}:,(.u7,(*(v
+*αρ bsk(*c9(
+*εʹ SGR)uzF)
+)δ (=4()DI+eW.(yF]2)
+*ʹ )YO4z-58-
+)ε SG,+:82(
+*ʹ )^L2z-390
+*β G/vv
+*γεν y/mxY
++χρ eWd(
+-ε GXym
+*δρ G<tY
+,ιν G<y-
+*ε D~R(
+*ι eWg(?>,(
++μ xx8Iy,]U(
+,εθ yS`M(FOK(
+-ν U0(;8O-(:_-1(*6e,\4(Ur42@[2)2J*.
+,ηλ IX({;3.2xxu9(6<0(:a9*-f2(
++ν xzX8(2M,(
+,τ x|mu(
++ρ Oz.(=\9(Pc-(ij6?()8J
+,αμ R<u(
+,ι y*Yw*
++σ R</(:L<(<:,(F9-(*H,(Bv/(6x2(
+,θ eC:(:s5,,^0(_U/(6x6(
++τ eK:(6L/(,G0/,^0(Ur2,@[.(
+*καθα ,a-(dp.,Sj/0DL0((,A.)y/(
+-ι yhZz(
+,κω eWg(
+,λλ TAO(tWP(
+-υ 901(ke9(IxC:
+,νο eK`(
+,ρμ yy,z9
+,υμ 67gN
+-χ qzR(
++ελε eW1(1P9(5,3(2DS(
+,νω hVl1y(h5(
+,ρα x|mP(
+-δ eWn(
++ηρυ .C7(_<;(mwV(
++ινη ,a/(<U/)LH@(vk,(2{.(
++λ 9b4(Sh<(yE=E+
+,ει JF[=++1*S7.)
+,ηκ 9b9(qA(.x~`,)(-V.
+-μ /b2(x{@.*Xd-(=P-((A0(84-((+,5(0K/
+-ν /b,(gE0(y+IL(8?K*
+-ρ eWT(?>G(
+-σ z+VW+
+,ωσ K,(,BS;(y;g?+
++μηκ y8}s(
++οιμ Ug4+/0;2_d0(.\15@V5(
+-ν LbL(@t3(e1@)
+,λα F)w)
+,μι eWf(
+,πι kN?2C\O*
+,σμ .C3(_<4(bQZ/
++ραγ J-H*(+.[(*9-
+-ι yt`x(
+-μ y</z*
+-ξ /b,(BJE)()BFCQ3(
+-τ eW?(?>,(GQ-+U:.(+1/(252(
+,ικ xxL\(
+-μ eWF(H6L(
+-τ eK4(HCQ*;e-(
+,οπ G5qZ
+-ψ G5x5
+,υμ ,s,3)2</vo,(3G--<UD.AV-,
+-π -}S+_MS(
++τ eK,(6L?(^wA.
+,ημ so0(^w:10w9(
++υρω eKs(
++ωλυ yX(b-OC.3
+*λαδη ya}q=
++εστ GHE*+s;)
+,υ y.OSE(*+G(*-:(t0,M(.+Wf.(
+-θ z(T4((,?)(c6)
+-ο y.RnVdX4(
+-σ GJ(wf-/+(**6(*.4()*@(sG2
++λ GLp8y>I0(
+,αρ GMr[
+,ι GLOL(*;Y-y+-WM-(
++σ GP[YyN^*3
+,ι GP\)
++τ GS9JPdd-
+,ικ GTkp
+*ν eW.((@(0>},((0=?x~i.0(,3A(A42
++οδο qxL(2|=7y(/:1
+,λο xzXu(
+,τα GZvv
+,φω y}(2)-Ue(
++τ yo^t+
+,αρ GhQ*
+-υ Gbzt
+,ην Gc`Ere.(
+,ου eWX(
+,ρ /Z3Z@4=byOwDL
+,υρ Ghm+
++ω /b.(O)2-9rQ1<I/3
+,θ Q`?(<7d2
+,σ eo-(()22*eP7<I0;
+*ρ P.[P
++αι /bC(yzhS(
+,λ EGq(
+-α E3`(l{B(
+,μ lWkT
+-ι y0SFH
+,νν xzX:(xyzK(
+,σ vW3(DWE+
+,τ P.J6(-QZ
+-ι P.U-()2FyCU(Y
+-ο P/w>
+,υν oE`O()9V
++βερ Gpvv
++δ Gq)IBM,<KA+r.XWY(+*3(:,B
+,αι x}y.(67`0
+-λ eWw(
+-ν Nh,(eHG-().Q()(3()374J/(jX/(
+,ησ d?/(),5(NpF:^d.(@>.(
+,ων GqmC
++κ FMe8
+,υρ O|y_
++ξ z.Lw0
++ουσ Hkz(
++ωσ P.z)
+*τ R<{(
+*φ D~J,yaq/(
++α EGz(
+,λ DT(2(R0/(3(.()?K(<WT*L(?y[E(0
+-α D~.+(4D9(,/E(87-yTm.*()+=
+-η Gkt@
+-ι (=2(Dv(3()2Z(*2*(82(lg0(
+-λ Gkw?
+-ο D~R(`MO)
++λλ EGm(
+*χαρι >F11FI+,>/I((,+7^A>*
++ειρ .C-(Q[0(132(,I/(b@C*
+,ρσ 3fS+yaEJ(
++ην eWC(BK\;
+-ο eWx(
++ρ eK2((4-(yFU8-(/+8(19,(077
+,ημ eK0((45(v0.(O7(-(>/*(542(0(>(4-/
+-ν eWE(yFv]0
+-σ TA?(9>;(tnE(
+,ισ eC.((00(y.p.(=cc2
+,υσ x}(ZO
++ωρη /bS(tI5(_[<(
+-ι ,S?((66(ye0E2
+)ζ SGM)uz;)
+*ʹ )fU4z-+8-
+*β SGg)
+*ε SGe)uz;(
+)η )i2*x{,0(B7B(*O4((~.(
+*ʹ )iS2z,y.((.0+()(F
+*δ 2c.2GrK)Fc7)(-.,
++αρ G9tm
++ει x|mo(
+,μ eWZ(yFW>(
+-ο RVI*(.,+9v-(4f-(g;8-;_1+7*)/
+,στ y`*0(4ag,
+*λιδ ,a,(y+B3(.NY7_04+
+*μ DVc+x}/A(
+*νσ G``*yZ`;*
+*π w7n9
+*ρ GoRG(,4?jr+/
++ι Go-((,.-K^T>M).(
+,νθ Gytm
++ογ yTO|(
+,σσ yTO{(
+,υλ H0(R
+,χυ Goz(
++υγ ey-*mL-2(1b4)9)=(-(4*]*-)E)2
+,κ eW-(mnZ?(1/((x5(
+,ξ eW2(mn83(1I+)81+
+-α 85?(yERe)
+,σσ eW,(mwg+)81+
+,ττ WK)/64/(mwb0)8.,*c*-
+,χθ eK0(n,h)
+*σ xyn{(
+*τ @3*w/53((zZ.c<+-
+*φ Gjhw(*9u
+)θʹ )mS5yzk,(169H
+)ι `L-3(*-4(V*1,Z2((*80y,O)4<o4)
+*α eWu(
++σ x|,u(
+*β yJBH)
++δηλ 1k`3[k@(
++υρρ IGdc
++ωρι ICv(
+,τ :M`?(E69
+-ι eWn(
+*δαρ IOOj
++ωτ :Mq)
+*ε eW`(
+*θαρ Iw+i()w\
+-ι Ixw.
+-ω Ixw.
+*ι eW|(
+*λικ IUy3
+-ι IUkB()2p
+,ξ IWyW
+*μ y/qfV
+*ν IS(v+4(,()+/nh(-);B9()(C()FK()-L(+(@()*8
++δον yNZt+
+,υν Zz-1r]0_(*j[
++η 7u-(y-fj.
+,θ L_5,-\-(jH:*(*1(nP2(
+-ε y=\w(
+,σ y=\m<
+,τ y<IZ6)=2(
+-ι .C9(y7G;9j`?(
++ναβ Ia9N)O2(>*1(-}1(Zc2(bS1)
+-μ Ibyt
++ο y=cX/G_6(
+,υμ eW4(FA-(8k2*(*:,()+-(*2FEd0(
+-ν y=^I+(-=6Eb,(
++στε Iup7
++υρ IeJm(;P+
+*ο L:[*
++ν L:U;
+*π [|{(
+*ρι \Oq(100(
++κ Ijs(
+*σ Ist+
++σ Itvu
++τ lHg(
++ωτ :My(
+*τ `L8)(*1)-3I)yA?A(
+)κα eW\(?>1(y*+0(
+*ε SGR*uz8(
++ιν xzXZ(
++φαλ EGx(
+*ι eWx(
+)λα y~UL(
++δ y^AsI
++ζομ JIu]
++ι U[*,7{/(/t9`()21()(Z(),-())-ct0E().W
++π eKx(
++σ U6-(8I9(0oG7[62)
++υδι JDj6()32
+,θμ eW4(/wODAl2),x/)E:0F
+,σ eWF(/n(?(1-*Fx2*D|622B5(
+-α mOA)cwR5
+-ω mEY=
+*ε JC<3(5)G214)EG?)
++ανθ JK{{
+,ρχ JL{t
++ι JDe-(*6*gU1(
+,δ JCw,
+,θρ JC4)(,hMy-V(w
+,ν eWB(?wV4
+,σ 9-0+9AK,1z.(9>2(
+-ο JGB/
++μ oem-
++ομη JPqS
+,π JQrM
+-α JR|h
++πτ o\d:(1-1
+-ε o\z(
++ψ eW-(2-9*(+5=Ql@(/L.(
+*η 9b2)y0`.((*2)0+9R`@=.
++δον ??5(36FY9C:,
++θ eW/(yD}:(()/-(2F.
+,ει z+Ud(
+,ησ z+VoF(--?
++μ JOt:
+,ατ cCD(*<F(
++ρ JT>a()+-Qa.2)8.3w;.V()>D
+,ικ JUto
+,οδ [QL(y:2A(
+-ν AS(|()+cZ`(4(*Ak)3-0(,.m()=c]H22
+,ωθ y\_T(
+-σ Nc=(>g?(?J9(
++σ 9b6*y0`0)hET6
++τ z+U2((3`,
+,ωρ OfF*<D/)
+*ι J[/q(*:tBy5(e+/(<O;(
++βαν JYr{
++μακ J\/X(**NyDLlS
+-ξ yg+|2
++ν eW-(.M(I)L).()(J7K.((Z2C(,053BH0(+-JUG+M
++σ mQI(
+,ι x|mH(vHK(
++τ TY5([XV(
+*λ 4Xa(y=i4)
+*οι FB5*-[5)(,.xav/(rJ1+/94(
++ν eWY(vk2(FT0)
++π oejQ
+*υ >1?(ym};(
++δ yuU{(
+,ων m\</hg60F9@/
++τ r(1(3OF1
+,αι yHj(,
+*ωμεν nL(/03{(
++π JSl(
+)μεν eWz(
+*η yBL](
+*ι eWw(
+)ν eW2(?>P(^q>(
+*α yBLv(
++φ Jn<`LUP(
+*ευ ynL{(
+*ημ eK?(y5Q.*-/?(
+*θρωπ vfy(
+*ιδ JouJ
++σσ Sf-(lcl<
+*ωδαλ eWr(
+)ο eWc(Wa5(
+*α x|mn(
+*γχ M>_N
+,υλ M?ht
+*δρατ K6xw
+*θορν PWtv
+*ι eWb(?>-(y*+/(
++αισ eWM(
++λ FK8+,p0()z9B@H.(?>4(y(35+
+,αδ O]95yUCf4
+,ι 5Z*-ypp3+(+RD()*8-k90
+,οτ FK?*(12x.bF:W^/(
+,ω M7O1*NK,
++μ \m6+(+W5_]1(.b.(
+,ηθ \m2+()O?0h,(]Y/2
+-σ \p^3f@5(
+-τ \ph)
+,ωμ \oh2yJ|/(
+-ν \mW,`>M(
++ν Ej(2-z(>(|mRy5J-2.I)5).(170(3;}(0
+,οβ CS/(,.+_+gLeYT-(D90(g*/(
+-λ LbD(-YS(;C2(
+-π 4X/(@2N(-Y6(@T5(
+-τ Lbr)
+,ων LbN?*>(2(,-A+?2(rY(9-r32I++9()*1(*.J
+-σ Lbf*
++ραν y`*D((6:(
++στ I0{(
++τ MN..,HGR;h-(?>8(3x5((++.oH(-
+,αζ QkO0
+,ων QmV6
+*κκ K,,2Obt`
+,ιν K,QZ()G`y7h,(
+,οβ K,g-
++λ IoA*Cg_(
+*λ yRc=+/v+.@5Q/
++αζ F).1y40+C(Z.+/oBS(+/=(+/J*./(>0/+
+-ο yBLn(
+,κ 1iv=yAG(3
+-ε 1g1`()-j()BO2w6/-_2DK>,(
+,ξ yZSz(
+,σ QW+-xz6(.-}9//o+,(+(,(+(.()+9@5O88`*9
+-θ yRc1(/o/+(+:4(,-+*-0(>01(
+-σ /bF(DSY2
+-τ /b-(]t2(=)-(a/,(>0E(.L2((3..
+,φι KlxI
++ε y|hv+
++λ 0m0)ET9(ni<(R;8(
+,ηθ 0E:+]:g(
+,ου L1wd
+,υρ L3us
+,ωμ 0D(0()=2++/?Bk-(y6S8(Mk-((+<(
++οβι L4yR
+-ο ??Y(
+,ι r\{p
+,κυ Qru]
+,σσ L6sF
+,φ L5y<
+-ω L5|f
++π x|m2(n+o-
++υμβ ms-(BS7-H2^2
++χ Kovz
+,ιδ Kp{u
++ωνε KkK(
+*μ L;ZA
++αν L<um
+,τ y@et(
++εντ LFSc(5J(
++ητ L;2+(65f(+N1yJ^)-
++ι y_-x(
+,δ 1,:+\G,((4.(y?=1*
+,ζ 2],(ZyA(v01(
+,σ /b,(]t8(xy<9*0S/(*n1(A)2(
+-α eWx(
+-θ /b8(-;P+ow5(
+,τα LLg)
++μερ LTr*
+,οδ L\R)
+-ν L]z*
++νην LdmX
++οδ L\j*
++π eWE(-iS+
+,αζ .C5(5G/(Q`-(:|>+n~7(
++ψ eWw(
++ωντ y\_[(L+2(
+*ν Dd.(,t21C}2(szK9
++δ D>G)
++ι x|mW(y*+F(
+,ορ eW,(szm1O\-(
++σιλ Npc(
+-σ NrA)Uz9(
+,ου O6I)yIJ?(:v9(
++τ O<`)
+,ακ O>^.
+-ρ tSg-
+,οσ OLz]
+-υ OTh+
++υζ Ok_w
++ων M.v)
+*π eW.(ILh14h/)
++ετ eW.(N]2(DaZF
++ι UM30YVi(
+,ασ eS(.IPJ((/B(8b/(
+,ων eW6(ILD((/:+?A+?=C2(
++ρ Ou-yDp9By*hVD.Q+u
+,ι lf3@8/3(.W.(k2B:(+<Z
+,ων OvxZ
++τ eWS(kA06
+*ρ <((,;z2*CG(3l])>)>BM()(x(O.>40*?(,3c(-*@Au.*
++ακ Oz3((ObP
+,ξ PJn5yBi3(
+,σι yZ6y,
++β O{xp
++δι O}s(
++ενν yff{7
+,σ y>,r(
++ι P*(g4Mq*
+,νθ Oz.((1*m()`s;r-(
+-ο P-y*
++νηλ P0{n
++οβα z0+(-
++ρ 4HB\Gx@(
+,αδ NZ{M
++τ PHTE
+,ιν PH^0
++υβ PLlI
+-α PLzX
+,φ /b.(;{+{)h,(4m,7A6(29R2(y*9IL
+-α 9X.(>t9v=22(pL2(()9(C81(
+-ο eWn(
++ων OzN((6(d
+-ι P6mm
+*σ POPA<{E(
++μ PO(H@M(9()(0TCg`(+)62h);()*E(+,?
+,ει eWs(
+,ησ eWf(
+,ι eW@(9K;(Q+2+(+>*
+-δ PPyn
+-κ R1*{k03)(+MSNh5++V(G
+-ο Yn3(E4H*DU?(
+-ω Tg=(sB=gc-6(
+,ογ P}9(l;S(2z-(6E/(
+-ι y>9F(
+-κ 1e9(mn.(EdC)@k4(0@9(
+-π M`/(+EA(l;[(
+-υ eW2(v0g(
++ρο H}z+
+*τ eWD(FU6(
++ανι PTvv
++τ PXwb
++υλ PZFv
+*υ y}Nx(
++βικ Qmf0R>1(
+,ου Qm;4
++κου *\/(O<8N(,Q=
++μαν R=vv
++ρ yy)2x(*?>+V4(,41(
+,ατ R\Z+
+,ευ eWt(
+,κο R_nJ
+,οπ Rff_
+,σω Rkj)
+,τι Roo_
++σ eWu(
+,τω Rwv)
++τλο Ryav
++φ eW-(-@,(Fja6(5-+
+,ιζ eWm(
+,οτ eK.(L75((2>L(+:2
+*φιν Orzf
+*χλι K.dF
+*ψ xzX9(V@`=
+*ων Dds(
+)πι .C8(_<W(
+)ρʹ )Rj(
+*α LX/(@~2()Y,(Iz+.2+6-aM=+
++ββα rXMN()2Ky(F.(-}9(
++δι 7u0(@-:((+L)x{{-(
++ζ ,g,*EER+(*C1
++θ y]C=(@9B(
++ιπα PokI
+,ττ xzXH(>/W(
++κτ DxL1y6S.(JR2(
++λ PlpY
++μασ ys/x)
++ν p0|9
+,ι DR`Z4D3y
++ξ R<F(;CN(
++σ y2,+/2+/-()+>aLO0
+,πε lgZZ();Fy:T0(
+,σ PqW+
++τ K^(-->(1<b0(>A;15?(O,k*-6A+/6u,,(*-*(-)-7L*0:,+-(2(-2a+1
+,αι P@+.=?;(0^8*(,.*dp9*Ps-,+w(0
+,ε x|mF(0ID(
+-ι x|mt(
+-ρ PtF3EA9(y6h2*
+,ηθ E?1)/fC*J:-(
+-ρ PtfYy)f;(
+-σ 9q,(Se?(?>2(y*y/(
+-τ PtI+y4f@(
+,ισ eW3(0a-/Y4=+3e/((F-((X.(
+,ορ x|,k(
+-υ \T,+1+/(>T=*Yx,(-b1(
+,υν MqQ+?eC(
+,ωρ x|,m(
++υγ J-s1
+-α /b7(BJS)
+*ε E^r+
++ατ E^{(
++ισσ eK2(S04+(47+CB/).l9(
+,ττ n8(-JC27(4:@()(mBN+=(r20)N(9(.*6-@,(>q--
++μαμ x|m2(O_7-(*>@M_:.
+-σ <G(2EZ,22?,3XS,(]J\2
++ωφα E^e(Gx5(
+*η y.e|(
++μν @N(-dG9(VY/(()A+)5<2:G(1
++ν msc*nO.(1t0*
++π Q8v9
+,ιδ Q87XF@`,
++σκ Q<s-
+-ε Q<x1
++τ Q>Tj()Cj
+,ικ Q?(,
+*ι ;-+/(0.eRJ-(H6a=(+,B
++θ eW5(9Q4c()5a6c9(()2(
+,ει CSx(
+,ησ y.fp+
+-τ y.eL(
+,ιν w+gcRR6(
+,ω y.ei(
++κ 82J,UMI(
++ν Yu(0EP(;6GX8()<I()(T,d,C())D
+,ατ y.e2(()`,
+,ετ yBLl(
+,ου y.f{(
++σ y.et9(+*/
+,κ Q<w.
+,π QLzL
+-ι QLy:
+,τ I0r(
+-ι I0{(
++τ y.cCP(*^0
+,ηρ y.e\*sZ8+
+,ικ eWc(
+,ων QNu7
+*οισ Pk3s(-5*(I.w(@Gh
++κ QOeiyGz7w
+,οδ QPwt
++μμυ Gia(
++ν QS+@y9D/(,)\U
+,ι QSGZe_C)
++σ /ba(
+,σω lhqA
++τ 9i3BSm;(kRV_
+,αφ y9R9(d)Z(
+,ησ y7;9(BkF?(*Eb
++υ eWD(sv>0()>Y
+,μ Q]tn
+,ν msv(
+,σ yZN{+
+*υ n`|1
++β -}h(
+,δ J-x(
+,ησ ,Sx(
++ερ eWr(
++μ n`t3PK.(
++πτ -}:6AB-*]U2(GtH:
++στα QaF{H5OM
++φ J-L*xz]F*
+,αι -}M(_YD(
+,ι ,s,/)21(4R3+y3:S-
+-ο :PF)hK7(In<(
+-ω y7U2(65_)
++ψ -}C(_Y-(_3H(>|5(
+*ωτ yVpu(
+)σι eWw(
+*ραηλ y-xy(
+*τ d`3((jQ(
+)τ `L9)-5=(yA?H(
+*α eWt(
++σθ eWE(?>Q(
+*ε SGZ)uzI)
++ιν 4X-(X~.(LD-(:cC*(,0*?,-((y-(
++ν yLyF)
+*η eW/(m6OB
++ν eW0(HNROEl9B(:+3
+,ωδ A>B,)l9*JT2(+[/(Dr7*
++σ /A-2EO.(@n2(m6?4(*3,
+,αμ eW6(XU-)<`2*(*4*0wC(
+-σ z(?o(
+,ησ y@eH(;*[(
+,ιφ Qfyy
+,ωμ z-/`(
++τορ e`O(yEnN(
+,ωρ ySey)
+*ι P}5+(*X2
++ζ MT.-+JJ7(*+1()-D(,-)
++σ M\)-(,,-+>+6(/:9(*Q[()*/;E(t()(W5t(7
+,θ *W,(K16(+EP*@y-*
+-ε /b3(ICS(665(
+-η eW`(y>YE(
+,τ M`.*+Eb2Td(-
+*λ eYg(
+*ο eW\(g=?(
+*υπ yozg2
+*ωμεν ySgF(0wT(
+)υ eWi(
+*αθ S2xx
++μ j_(/
++ν Kkk(
++ξαρ S3<c()JQe);(
+*β QkV:S*;(
++ερν sHh?KC+?
+,υ 4JL+y(rF(
+*δ TY:(EG:(-(-(
++ερν x|ms(
+*ε eK`(
+*ζικ SP`w()9S^J,(xx[.(
+-η SQuC
+*η eK.(.q@+Rn/(3V?(
++σ yD)5(/YU(
+,ασ by,/69+-[]735]=(Gs-(
+*κλ Ij.*(,7I();S()2+1D*F5N*XD:2(Jl2+
+,αδ S6og
+,ικ Ios.
+,οθ InI+Z~K(O~0(
+-τ Iou)
+-υ Ipm(
+-φ IoJ(rlJ(
+,ω Ip](
+-π S7y\
+-σ Ipg)Cf0(
+-ψ S7u8
++ν S89r(*Pc
+*λι =]x(
+,κ eWl(
+,νδ S;nx
++λ eWy(
+*μ m\n2
++αιν eWt(
+,τ m\bGy<D2(
++βαλ S={s
++ιν R<F()(ZU
+*ν Ddx2
++αρι DdR()\LM
++ηγε R<2(ySwo2
+-ι S>pY
++ιδι FAd9
+,κ S?yj
++ομυ S@Gcj9O2
++τια 32I(yQzZC
+*οι \Ow(
++φορ M;2*L99(3I1(y/MG+
+*παρι RUYm(k9k(*3^
++ρ SBqZ
+,ι SB\7(*Fy
+-α SEyf
+-ζ mTp)
+*ρ SGYU109((6,E()(?
++ε \Oz(
+,ι \Tf(
++ην SH[Z(*=A
+-α SIDb()BW(*/_^O5(
+-ι SHwE
++ι 1=(,8d(:B5(1(Hz](,(|(.({(+(_Bi(:3i(B+p(R;q(-Hs(:*M(.D((?
+,ακ SM/o.(/(+2YF
+-λ SO{)
+,ευ \ON((-B.1+/(
+,λλ SN)w()m_
+,ν SGx)
+,ο \O|(
+-κ \ON((09)MV9(
+-λ \O5(x{9J(
+-τ \Tf61+.(
+-υ \O{(
+,ων YM>(+2W)
+-σ yX`e8Mt,(
+-τ eW.(O~9(*?1(F70()b2(()7(
++τ yrIB(
++ωθ y[FV(
+,σ eWv(
+*σ Ddm(Hr-(
++ι \Oy(
++τ z(0_c
+*τ eWK(FA9(E(1(
+*ψ yWTv-
++ελλ SFvS
+*ων Dd{+
+)φη y)tt(
+)ω eWv(
+*αδ JsFU
+*δικ K4y)
+-ε K5v\
++ων yxGgl
+*η z*)z(
+*ι eWy(
+*καλ K+t\
++υτ K0hw
+*λ Kk4(Y*>(-K6(
++ο yX(t)
++υ K^(/XE.=()46H0+<()*O:yI>-Q00Io-*
+,θ yX(s*
+-η yX(f)
+,σ yE1+2:vV--Q2*
+*μ F(-2.G-Vx|h51]WI0(b+9
++αι ycgy(
++ικ LJ`oeQ>(
++οπο yH+u)
++ωδ .C?(7B9(yd*C+
+-ι eWW(
+*ν M.8(@QZ(?>2(
++ατα O,|)
++ει IMWXD2C(
++οει M.N(
++στ O,t+
+-α Nu*F(6k^)a*F())L())R:b(2
++ωπ R3|M
+*π x|m7(bxj(
++ηλα y`mw2
+*ρ \Ov(
++ι \Ow)
+,ωσ yX`r(
+*σ eW>(W(8)(*,((65(GV.(
+*τηρ yeZ{(
+*υσ y=Wy(
+*φ eW2(X)9*\FY_
+)ϛʹ )bO5(,,(y}2-(.x6.
+(λ `L*,(**.(V*-,\.,
+)eιπ y:/U(1AM(
+)i (>5((4?)(0-((T0))a/)(>-)H:,(yZ7,(
+)x (~Q(
+)ʹ *)F5),.,ywN2.3C1-
+)α (>-((43)(0.((:2*)F.+
+*ʹ *+I3)/1(z+\,((0<.
+*β .Q36()(D(+2;(/28()2<3<(/)f(;)J(7Y\(-.,(4/[(-2m*_70*0>s(@D9(?()(F(0(1()*3
++δ y/}ug
++ιδ T;j*Af6N
++ρ y}u{(
++υρι y0/rw
++ω xzXz(
+,μ .]f(ydM5(
+*γ Y62(4I=(Iy/8)l+.TB2(3m;(
++αν y0Rja
++νει y3,Z*PB7(
++ον .C?(`mM(;J9)
++χαν ym[\)
++ω eW4(Kf`F
+*δ .Q3)(,/((/4)()5)^y2(IM-2
+*ζ y1ZV+
++αρ y1ZU]()Fd
++ικ y1\cz
+*θ J-1*Ma)D4u+-3UF+xz|0(
++ρ J-U,(/1LxzV2*
+,αι ??2(2u<NCJ/(_3N*
+*ι /b/(]ta(?>,(
++κ y0Ukk
++λαπ y{k|(
++μ yk+j(
+,αρ sP=+4CV5
++φ y}wv(
+*κ eWV(
++απη y01s\
++εδα y02Kz()9f():{
++κ Iu2PLG+.(+,(6U2(2BY=
++τιζ D3(]x}AL(
++ων y00i)
+-ι y0;rh
+*λ y,U(8/o+,(?a?(+*-(*(1()/0
++ειτ y4\J((0M3
++ηθ Y@?(432((41(Mm.(^)-(0+.(
+-η Y6@(
+,σ eW4(Mm-((?=*(*+4()E=
+-α /bX(y,y?(
++ι Y@-(ZIMK]d:(
++ο y4\=((.5((*7(OzH(
+,υμ y4dW@Na4(
+-ν y4\>+(.O4(*).Oz5(
+*μ y0[(1
++αχ y0Yx]
++βαν .\FA()326D+0P].(y4X.+
++δαν .\r)
++εχ Cw1(kcp`
++π eW1(1g2-@H.O()./,G.(aQ>+
+,αδ jh5(Dv,A()X[,K.+
+,ετ y0axM
+,ηδ o?B+x~:b)
+,ρ J74/CH/(1i(.3`409A(1Dz(P*;--B0F6
+-ο J90J(*(/()-3CC-(=J0+V<(CDCV7
+-υ .C7(_<K(=JG*
+-ω eWA(P6/)Ec-(B0B*
+,τη jh_(ICE(
++ψ o?6+x|]0()\@(
+,ακ y0bqm
+-τ y5*Z9(h/(]I9(
+*νθαν J--)f-A+(),?(*25<U2+
++ιηλ T,d+
+*ξευτ yhV.)
+*ο yR-+1)Gs=
++δικ y0or]
++ι ySLo(
++ν yR-+/)Gq7Gs-(
++πλα ySLy(
++σ yR0(2)Dw5
++υιν y1Ex)
+*παρδ y0rvi
+*ρ eW{(
++ισσ y1+mo
++νακ :M@*2p/2CR2(D-3(y.r=4
+-ξ o6.(y<R+,
++υγγ cC1(08?606E=Dp2((h/(
+-ξ sa(2
+*σ T;/(9DH(lt2(Fc.(
++ιδ T;})
++καρ y1/8t()ZZ
+*τ rU0*=\Z(
++ιν y12u3
+-ι y12t)(30b
+-ο y12S(
++ρ eKO(y-0?(
+,ει R7\9(++<^]-+
+-υ 1E+.BN9+.K/*;H2(y,{3)(224
+*υιδ T;{(
++ρ y1QLJ3O:)l0/(
+,εν y1Sga
++σ y1Tw)
+,ια y1UmK
+*φυρ y4:.(+R1HDg5*B.:2()90
+-α yTLk)
+*χ eW-(I`+v6t,+EZ2(8}36,k.(
++αν y09,i>Lj^
+*ω yR-+,)Gr/
++ν ySLu+
+)β ([4)(11((3>)(10(
+*ʹ *0Q2cO3(y<k-(3S2,
+)γ 7~t(
+*ʹ *2D1(/;+y|_/(.}.*(*/2
+)δ (dO((3?(z.)9+
+*ʹ *5_1z,c;7
+)ε ([.)(11((32)(>/))30*V|0(4I.(
+*ʹ *9F.)*5+z+[:+
+*αιν y1bf{
+*β y1c^c=-9.
++ητ l6,(DV_t=,;<
+*γ (i(20S(,)B(7(5(6)@(`(-(?(*(F()+5(*(;()(4)*(T(0(,(2(4*O(.)v)/*y)>(/(P(,(E*a(7*F(.,\(9)p(/,E(.(p(33M(.(MTS(,(?(*)<()6g(*(>()+.(,(=()(4(3(^()(L-`(8(3(6+W(9(M(.08(t(/(R(b(7./(.)/(2()(-2N(@+5)K,](-.0+:(.)9-P(-,}(6(;(0(y(,+D(/(q(.2.(2-f(;*6(2)K(/(+(0(Z(--`(.).(2*~(,-b(-)i(/)r(</U(u7b+-)U(/
++ατ Y6L(WbF)
++εσθ Y6W(4R2(
+,τ Y6m(
+-ω Y6r(gp,(
+,ων y1n|(
++οι Y6|(
+-μ Y6|(
+-ν Y6|(
+-τ Y6o)
+,με Y>LU4A6()Y3(
++ω Y6b(en:(
+,μ 380+(*(-M{d(yOo*.
+*ε Y@y(
+*ηλασ ySMu)
+-τ eWo(
+*θ bsj(
+*ι eW?(L+,*(=-+(*+<)2*DEq0(*Q(G(5301d).
++κνυ yIL|(
++μ y3R2XU9L(
+,ων w7-(](mZ
++οτη x|mr(
++π UJ*2()-1(4+.(6(2)~,+y-^0(+G-2().()Q,96g)-)_,-9Z2(
+,οτ Wp{(
++του y3t-W/bM8*`.+.>(/HG.)
++ψ ??b(
+,αν y`cc.
+*κανο [hN)p]KL
++τε Y<H+47:(x{b2(
+*λ eK>(NF[)
++αλη y4EV/ej;(
+,τρ L7A,<86(B92(o-@*
++εγμ Y@H(y*.>((H.(>b.(
+,ιψ x|mv(
+,κτ Y62((2O)43<(
+,ξ Y6X(45;(w(6(
+,πτ y~pv(
+,υκ TE(/y/)o(
+,χθ Y@\(KU6(
++ηθ eWK(?>N(
+-ο J-N((/1/25/([sF.
++ογι eK?(=52(1@1(Wn4(,}=(
+,ιπ 4XJ(
++υμε R<,(yByf,
+,π OPw(
+-η OP2(_w2-=y2/>EH(
+,τ eKZ(y/jG(
+-ρ y2~F(TWV+:r/(
+*μβ y2)vR
+*ν Y6?((/0(4B4(cA-(
++τι y3\^<
+,ου PQe(
+*ξ 5A(9K~<,y-o(-GR?+()(S+y0)(*+/
++ειδ z+hX(
++ωμ Y6`(
+*οντ y27,+()ta
+-α y2<w`
+-ι y2;v^
+-ο y2=v/
++υ y28{(
+*πιδ y2?oB
++ρ y2@Fg()Sd3{,(
+,ωθ y2@]+()E*
+-σ y2At*
++τ eW4(*z+321*NH.2T]j54,J?5
+,ομ eWI(e13(MkJ,
+-τ eK,((48(U3,9]iE3,K.?()3(
+,υν LWR,+y.(=.:(,Y5>
+,ωσ .k;(^kE(y3tI+
++υρ PIG9eU<(K`4,
+*σβ y2KlY
+,ι y2Ke1
++ποι \Oa(eBB(
+-τ \O{(
++χ Qvw(
+*τ R<9(.y<(4IM(
+*υ y2Zm2
++ιαθ y2euQ
+,τ y2Z8*(5`A(**w
+-ι y2hl`
++κ 4AUZ(*)58O(2(,8F
+,αδ y2avv
+-ν 4A/(H,RD
+,ι y5(^(
+-π y2bv`
+,ολ y5<wE
+-σ y2ccT
+-τ 4A2*(*=P8S?--H1(CH1(g=,(
+,ω 4D\e
++τ y~Jq*
+,τ eWq(
+-ι y2hy(
+*χ Y6C((/0(W})-
++θ Y@N*y*..()|,(
+,ει Y6U((2?(
+,ησ Y6`(y*82(
+*ω ySLy(
++ν y27lX()2+
+,ιδ y29zq
++σ x|,Z(LlB(
++φορ x|mC(\?^(
+)ζ (R-((1.)(<-((17((.@*(/4()p0*
+*ʹ *AZ3z,U.((-<5
+)η eK0((4:(?>6(Cz0(Bv1(
+*ʹ *Ih2y|O.(/+/(()(A
+*γ WdL(5r2(=)-(_m4(
++ατ y1pm)
+*δ y1kx,
+*θ yD^.,(*jY()(,
+*ι yhsxC
++ζ .C<(Kx2(;C3(@C2(
+*μ <{9)P[=(KP,((*-[=O-*Rj-(
++ν y2+jW
+*ν D/,2(^*2y:N-(I~d`
+*ξ /b.(]t4(y0,8-,Y2)6s,(
+*πτ jo<(
+,ε eK_(y4f(,4P9(
+*ρ VM<Eku[9
++η VN\4
++ουν yCCy*
++ωδ eWk(
+*σ eWR(<??(*~6(
++τ y1@klLB*1
+,ει y1B_ASE1(
+-υ eW=(Jh5((*P(
+,ρι y1@N((*J9
+*τ y12g(
+*φθ <{9)0C4(H41(vw2(I:-(
+,ει <{i)yFJ6(
+*ψ .U-*(0K4>Q+-*`(.Eo8(y4X-(
++ομε eWi(
+)θ (>0((Y-((15)(52((11()g-)(/-)bY2(
+*ʹ )7.()?_3y|J,(/)(C
+)ι eWy(
+*α RV1(;)1(;Y>)HC.(>>7(+F-(
++ν 1,32\S/(P:)/2q-05\*/U\98
++τ y\)y(
+*β eWc(
++αδα y2twh
+-ι O<S(
+,ν y2wQ?ls6D(+@`
+-ι y2wj+
+-ω xzX2(x|;G:(+F(
++ελλ y2{o7
+,ρ y2sy(
+-ι y2sj(
++ι y3uy)
++υ 2w72y(;\F
+,κ y34vO
+*γ TAI(,tU(
++υπτ 3rF*YdK(
+,ρ DdI(yPYI)
+*θ pq+U?(3h(*fl(*(.()(S/6(/Vx+E
++αζ BX.(mCh*;:/(
++ιδι y0v(.
+,ν y0ufQ
++οβο y0sa(()<7
+*κινι y35t(
+-ν y35r(
++μησ eWt(
+*μ k2tPgM-+
++εν ySWi2
++ιτ y2s[(
++ν eW-(?>.(2B?.BE9FLc<g
++οκτ k2j(
++ωξ k2z(
+,ττ k2v(
+*ν oK/(C1G1()1,Vk4*
++ο y3Uz+
+*ο xy1h(
+*π y`]9*(,0((*1(
++αρ eWR(M04v
+-ι y3`z`
+-ω yh?{(
+*τ yUH=**(/*CG6)
++α yUHf(
+,ζ y~Ur(
+,νε x|m2(5~0a()5ifyL(
++ρ y3/M*(j/]
+*χν x|mB(y/AB(
+*ων y27t)
+)λ =:6(u_,4\hT(
+*α eW0(y++j(
+*θ 4ou(
+*λ 4o8(y[jW(
++θ 4ow(
+*ο 4ox(
++σ 4Xt(
+)ο eWS(xx)A(
+*β xyRV+
+*γ ,X(s()(r.J(-([(--3(1,*(2-[(-(|(2()(F*D(,-;(.6@(,(6)2)l(-(9)<()(,(/(-(j(3(7*3+<(.*4(N*g(y(E)g(?(1(/(.*5(3(U(0+T(.(i(y.B(.)6(3(,(F0?(/6J)1)A(Z.N(01;(9,T0L()({-,(52T(/.P5K(+(x-K(-.G?p(e(1++(.8SJX(,(L()(z,E(5)o({)E(?
++αδ eWN(y+YB0
+,ρι y4IFg
++γ y4Pv(
+,ιβ y4XZM
+-ν y4Po)
++ι [Z.(.)9R(*1Zep?;G]/)
+,ζ 1T).Az0-B0/(+/-*<1*?cu08(),3
+-ο eWJ(vkJ(
+-ω eWl(
+,κ E((-/{(2fN*oH-.():+70v@+(*Jf
+-ο y^Zj)
+-ω 7u.(BF1(y4DO((*:(
+,ξ :K?(V;B(
+,ου eCz(
+,σ KO@(A{/(+;0(sd0(
+-α R<9(;/C((<-(+//(x~`-(Co.(
+-θ eW0([t2(<g0(2R?0
+-μ 7u-)7)(V,X-.()JEm^.*LQ:-()0T
+-τ j{2(_^/(:}A(()1*()>*
++ογρ 9L,)f0.(5Q.(b.^(
+,θε y4KRZMa.(,S2(
+,ι yLy2(Y`>(
+,μα ODD(yW>X(
++χ Ru+3:a/(6{(,;:_R
+*ι eWv(
++δορ OX.*(3JA(*+M6^)6W_9.
++μ eW0(iHSG(*AS
+,ικ TAv(
++π Cp26,J+21Q(9,D2I(V,3It1/ZL)9(*(,4o+L():B)Q)<8G(.*,*-
++σθ x|mu(
+*κ y5^_+
++ρ y2s:()LZx()(w
+*ν eK,((4<(y,n-(<<0(
+*π \IF(16=(y=:@*
++αδι y4[r`
+*σ eWC(f*=(H\.(
+*υ @61+MI?(JmC,)V1(
++γδο y5IrL
++κ y5(t4
+,ι y/y2))t-(+9\)
+-α y5-wY
+-φ y50q,
++σ 4X-(X~8(Jm>,()4<xzh.(
+,αμ y4i{*
++τηρ y0-G2)B?*
+,ρ @64Cp9YZ
+*φ KuM*Xw9(x}mC,
+*χ x|m,(,S5+\?.(3m3(<<4(
++αγ y4?NQ+?H(
++ει yD)9(/YL((22)6V6(
++ισμ KP](
++μ eWt(
++ν y5,{*
+)ριπ eWt(
++στ x|mt(
+)σ ,Sc(
+*ʹ *>S*z,]E+
+)υγουσ >fs)
++ρ 7uZ(
+*δ y6)}=
++δ y6*vw
++ι y6)vF
+*ε Z-+93R-(Lk/ManT1()2,
++σθ eWe(
++τ ym2q+
+*θ [H0(27-(y/Z8+(,>(>x2(
++ησ 706(L@N(278(
+*κ y5^wg(D(0
++αον y5{kq
++ι y5zqI(,3u
++ουρ y6(|M
+*μ Ss2)CD,(^qP-(u4.
++αιν PF0+=99(IO39)l+/D>-*)t+14h-(
++εων yO*z(
++ην eWv(
+*ομεν .C3(_<R(XH.(Eg5(
+*π OP-.4x?3[W+H(*(Z+_2I(+(B(/.-f,+,():V
++ηθ OPF*,p/(gA6*
+-η y\_K(
+,ρ y<dD.f,?7
+,σ OPF(Xt6([BL(
++ο y]C{(
+,υμ ??4(E2?(y(y2(EN6(
+-ν =]B(OyQ(
++ρ yzhK(
+*ρ y6+{f
+*σ 00(4S@.-271(O^(.^{95()(1(+DE
++ατ [|5(1Z5(y/\]3
++ι y6.]=
+,μα y6/tG
+,τε L\,+)/02?s-(+Q*--j)2h4*>TF6.(**6()/+
++σ eW7(2-<(mMT9
++τρ y60l6
+*τ y,pf(
++ρ y2s.(Ka=+.2.(*v?1(/25
+,ου ,Sv(
+,ω y_Vw-
+-θ ,aD(y.:F(954(
+-σ ,S-(y.H3((32)TW;-(/A?
+-τ y_V}-
++τ OM4(H79(9I-(\,T7
+,ων eWp(
+*χν .O-)4A-(xyCc[(x)Z
+,ι Dl]Zo?2,
+-κ y5}`L
+*ων eW3(v0S(8R?(
+)φ (J<((0F)(16(*3/)
+)ωβ Ss7((M5(yR<2(
+*ι y[f[(
+*ν eWz(
+*ποδυ .CA(_<N(
+*ρ eW8(N7L.
++ικι p0E+C_=-
+*τ y4if6()/WlX-(
+)ϛʹ *>S2(+,)z,Z<5
+(μ y632+*r2(
+)ʹ *XA4yXs@/R027
+)α eW4(O]+-*pF)<n0(
+*ʹ *`U.z+tH2
+*α yJBR)
+*βι 7~S(y(c(d
+*γ y6Vq-(,*2
++αλ eW3(P.l(
++γαν ;j7(xyo62(uEg
++δ y6XRg
+,αλ y6Ys]
++ει ;j?(xyk>((,E:?:.(
+-ρ Oy^E
++ικ y6V4((,n<
+,στ y6[S0Qu(2
++λαβ eWF(P-GU
++ν y6]v(DY(,
+,αυ y6a{D
+,εν y6b|t
+,ησ y6clq
+-τ y6]Q((/Lr
++ωγ y6ktk
+,ν y6Vp(
+*δ eWZ(
++ητ Zt{(
++ι y6Nx,
+,αμ y6M:s()_J
+-ν y6Nw=
+,ην .C6(y03m9
++υτ y6Ovv
+*ελεθ y6S[y
+*ζ eK0(y?}Z0
+*θ 0((G@+(0+N(.)E)-4X.<)L8G(+*>(.83(**V,:*K(1*1Jj,*K2(K;c)C-z+0
++ατ Zto(
++η ZtO+)G8*(-,.[2*=
+,μα y8Kwe
+,σ @0(13O-(7<B*(1A(2N-((<-(
+,τ ZttO
+-ε ZtF*)<,((.5H1H-(
+-ρ Ztk(
++οιμ Zk\(yQCC(
+,υσ q08(FDXT
++ω ZkY+2W-(yFk<(
+,μ Zkd,yQC0(
+*ι eWU(?>,(9,2(6=0o
++ανδ y>vK`DOE(
++ν eW/(2-2*(,7S(+/D9B?1(*/5
++στω y6[Y(
++ωτι eWM(cuT.
+*κ y-}-(0=\-:y1(
++αρ @x+A(*a*
+-ι @x(M(*fi()(b()(`()+L().lRj(3())/()(3IK+`()(z
+-τ @}y*
++εδ y6;n9:y0(
+-ο y6;e`()7k
+,λλ y6=yd
++καβ y698u()/v(/`U
++ρ ,|(-V|,;WVJ=(+(4(*+@1V-)=g,)+g07(\+9
+,αι x|mS(
+,ιν y6Fj`
+,οβ y4QE:
+-θ )y(t0<)EWy*.+O.(K[-4*E-*(*@q(+*0?bD7
+-τ YS2)KB.(6b9((+?>(,3-
+-χ y4TyT
+,υν ,SG((6,(\w8ety2(
+*λ 1,1/0-)1(u)8N>(,-B1(-B(-C\(/3*(DJ=-(*Y)9EU-,
++αγ y6xgz
+,ι yvKF(0u[(
+,κ eW-(V9g>+|/(
+-ι eW:(Am3(0L963~0+(+662@,(
+-ο eWY(
+-ω eW2(V;aKij/(
+,ξ b=(:+Bt(
+,ρι @zv(
+,χι y6w{g
++ειν y6zwR
+,λε y6~TV
++ισθ y{Vq(
+-τ 6K(5n5)2,C(A6yQF(*(FCA.Y(?,0(V/.)M(C
+,χ y7*wx
++λ x{n2I9g?Z(Z(2(+(9CE).)R?H(5(./]2+)A(=3Z,)
+,αδ yJCm+
++χ y6yyg
+*μ y76`[UF;(
++βρ y77yZ
++ερτ y78tW
++μ >gk,No7(
+,ων y759+(-f?
++ων y75R5(-SE
+*ν eW7(Pc9)(@+1M:7(
++αιμ y7<xb
+,σσ y7>wq
++δατ y7Gs)
+,ρ Qn8-dZ:{:??(Pi1(
+-α y7Jng
+,υ yJBT(
++θαν 0((6RkS7(+,4,B+4Js,(
++ι VZ+,A*C69IJE(*+2\**-I*+4
+,ακ y7QSVii(-
+,κ eWN(CNH(Yh0(
+-ι y7Rq>
+,χα y7S{h
+,ωδ x|mq(
++ν y7Y{d
+,αυ xzX=(
++ουη x|,,(:bkR
++σου eWt(
++τ [h.+V3,(rKW2
+,ει [h?>ke=+\q3+(*2+
+-υ O63(4Z7,1n;(av:(<92(
+,ικ ;j2(G}`4
+-ν y7abz
++ω y7[tu
+*ξεντ y8kvx(/(v
++ιμ y8jG>(+N*
+-ι cJ(1TK?)()Yl
+*ρ eW3(Q=S)(=/I;X1(
++αθω y7m{h
+,ιν eW8(/_(y5I,(<@LL0;0(CB/(
++γαρ y7{dlr5-(
+,ελ y7|Xc
++δαι y7vqv
+,ον y7ti\
+-χ y7wr{
++εωτ y7yhi
++θ y84xh
++ι y7lt7(:)b
+,αμ y7lm+(;1a
+-ν y8)te
+,ν y7lk)b5-(
++κ y7nmW(2)v
+,ελ y7onY
+-σ y7qka
+,ι y7nt+
+-α y7rhg(B*H
+-ω y7na0(-:i
++μαρ eW1(QU@O()+y()2c^J8)
++ουθ y8:yb
+-λ y89xN
++συ y82dw
++τ y88Q0f8I1
+,ι YM.(]eZ9){2(s_-(
+-ν y83[2(+<S
+-ρ y88W(
+,ο y88x(
+-ρ y88]+f8.((/;)
+,υ y88d+f8?(
+-ρ =k(H9Z(6TQ(z5\(K(+(x-g(u()G`>B+3Oq(Y(,:P(,(W()(w()+R()Cg(8(m
+,ωρ y88T+f89*(/0(
+-σ o8-(9d,(6CX*f89(
++ων y7l`(
+*σ eWI(?>8(Do4(
++αδ y8<pu
++θ y}I{-
++ιλ ybd{(
+-ε eWv(
+,νι y8>^e
++ουτ y8Ctb
++σαγ y8@z[
+-λ y8Ae{
++τ y79.H()06;]*GZY^E
+,ιγ eW/(/`OL(*0;cZ-+Tm5(
+-ζ eW2(/`Q2(*41y9J-,
+-ξ m8L1(*3/y9H3(
+*τ R<8);C/(1HAN6((4(8+IUc0*Ia-.
++αι x|u63rD,+4jZF(++-
+-ο y||/+(**`()Wd
+-ω FXE(yM@E(94B(
+,νο yRd^)
+,στ xzXr(
++ερ yL;y(
++ηρ l[i(
++θ y8J=S(33(()E*
+,αι ey-(Oz*f()*l(=)s)J-*()P_()+[(**c(0*[
+-ν PQ\)
+,ι y8UQ)(+Js
++ρ eW-(ecj(
+,ικ y8Qs1
+,ων y8Ok)
++ταθ k(G(LTIw
++ω y8Nt\
+*υλ yLYz)
++ρ y8ca[
+,ια y8dpb
+-κ y8eea()+8
+-τ y8f{N
+,ου y8cu2
++σωλ y8h^g
+*χ A7.+4h*11\(9*a(/())5jT(<6},;(*)D)?*6(+(\)h)=()(\*YEO()-G/=+2
++αιρ R8(ZG_gJ()0=
++ητ eWD(skZ6
++ιμ bs9(*cZ(
+-ω /b<(]t@(si;(
++λαδ y:Lw(
++μ y6Cwv
++ουμ y6D/L(S.,()[D
+*ψιδι nwQ)y6-R(
+)βʹ *fZ0yXe.(R1;.
+)γʹ *jE/(.5*z+d9-
+)δʹ *nb/z+f<-
+*η yF*y/
+)ε \@(G:h(3H|rN(Q)-(p(F-~(5>y(4
+*ʹ *n.((*T/bf.(yH(?2
+*α eWp(
+*βωδ y9.zE
+*γ _\(/;3(14z+2*u(;3-oE(5(zWS(-(*(;
++αβυ y9JuT
+,λ :i(-_}(24z,35zmF
+-α `h-(,n1(4P-).A92=D2((04(cl7(
+-ε 6y+/V]2(P/2](/5+(+5+(39/
+-η y6ev(
+-ο 7u.(Ua/(P.5*(*.[(.?B()(Z(*,+*b(g,x*;(*(cl;(]
+-υ j8.*KU`1
+-ω `h0(,n3(?>,(8w2+(+3*(37,mx,)
+,ρ y9LXt
++εθ 6y+9x~nkR
+-ι y9Miz
++ιστ 6x)7d3*-BY-)(+)\*2+:(+Z?7X)26z*.Bs.+
+*δ eWF(Z6I(
++ιμν y9Bqz
+,ολ y9Dul
+*θ Po(0)L9*4/3j/<2(Hd(.:m2@9i2+0v)33b+-5;*Q4z.G
++αρμ /b7(]tL(
++εκτ Lb:(x}}T)*40(
+,λκ /b{(
+,ξ Lb/(x}}b,
+,ρμ y+3\(
++ιστ /b9(u37(x|-;+(,-(
++ο ^AT2/29(
+,δ .C/(y4MP?Ko?(
+-ε 4X1(X~A(CiK)
+-ι y3/-(/amMQk-(
+,ρι MhL+?b0(?J<(
+,σ ^Da3
++υ ^AIR()5Z()-+HC22uy19
+,σ +K1(;s,(G-F(aI4(\r10
+-θ x~^l2
+-κ x~^f5[g0(
++ων y:gGv(*[y
+,σ y@ei(
+*ι eW/(PB-(*43(*S<)(511
++δια y]Cq(
++ζ eK/(PNh@Lt-(
+,ο y6qv(,_.(
+-ν 6v(2d2*-BU/*(Ce>Lt0(
+-τ y6qx(
++λιχ AO9((p=-tF6(,R2)\I8*
++ν x|m-(9M9((910(<0-?;/(];2(
+,ασ eWC(
+-τ y7O|J
+,ητ y7\{+
+,ω y[Fp(
++ξ eK/(PNf)Lt-()\/(
+,ον y6q{)
++ο eK>(U.Z(
+,νε .CJ(_<S(
++ρακ 1:Q1\E-(I),(R_7(()34
++σ z,5{(
++ω ??P(y)N?(
+,σ >b:+>FP>
+*λ BK(0*Z(=(\)-(+*@4x-*e|02(:(9()(<(-[a/b*a(+*9()(6
++αιν =^6+XO-(RK_7
+,μπ y9Tvt
+,ν =_=`xzu1[/{T;
+-θ y9VQ^9<?^
+-ο yARj9
+-τ yASDy
++εαγ y9ZzU
+,δη KPT(
+-ω RVt(
+,εσ y9kG(
+,νι y9\sr
+,τ y9E<F()>G^j-)
+-η eW8(RnI+K|7(F43(
+-ι y9]ra().8
+-ω eW\(tnD(
++ηδ M@>(kTf2
+,κ y9[qk
++ι y9SZ(
+,σσ 9+/D(1>U(--{(-6]TA,(S22z
+,τ ]O-([;/A(+mS
+-η y9cpl
+-ι y9]1-()8Z(,?N(*9a
+-τ /b9(1QgA
+-ω y9bw.
+,χρ eWn(
++λ RI(>.{)6,,(d0o(2,h(/+-(?)lQR3h(-@v(4*,(74((6(R(2G/(z;O*4
+,ησ yG,q(
+,οι yA~3(Q,n(
+,ωμ z-/u(
++ν y9ku(
++π Dd>((46-(06)*J4(
++χ o83(IGbf
+,ισ y9Xsd
+,ολ y9Y[E
+,ωλ y9Yv9
++ψατ GCh(
++ωδ >+2(.a-((u3*s42?*n-0>9/+/13.(*.,
+-η D|B(
+-ι Dx:)0A3(kTAE()/_*m=9
+-ο Dd4((46,0C.)@)8(
+*μαθη YGW8-e(:
+,λα eK:(Ay:(XDJ(
+,ρτ eK0(h/2+Ou9*(/E*
+,στ m8L)
++βρα y9ly.
++εθυ x~^y+
+,λε eWX([t1(B;8(
+-η RVJ(
+,νη y7`G2?;:+9t-0
+,ρι [oK+1[:(?J1(Ml-(
+,στ y>TF6;__(
+,τρ y\_d(
++ηλ RVZ(
+,ν eWu(
+-ο eWs(
+-υ 4X4(QO4(Rn4(ac=(
++ιαν eKx(
+-σ yRzm/
+,γμ eWE(UWX-
+,σ yF-x(
+-η eW5(6Q6(Q*0*(*P+
+-θ McT(kaN(
++ν jh.(N*U/(-*-(*)@(=1(
+,ημ y9je+MO5+
+-ν y9j|(
+-σ X09/5O,(S;6((+1/(*,.()/HIU-(+s2*
+,ον y9q{Z
++ολυ eW4(>;-)-6G.Q*A1
+,νω eWL(v0>(
+,ρφ /b7(F@8*?\-(0M0((-?+y,.2(
+,σχ z*5y)
++υημ eW;(Bge,
+,στ eWq(
++φ TA0(d[+h())u()+:KL5(,2=+Gh..
+,ιβ y9vvF
++ψ R6-**3,(y09.>,zI..q,(
+,αμ x|mt(
+,ιμ eWq(
+*ν *\(/()(<()(8()(F)V(,(C(6)+(0-=(9)j(E(,,-(9(,(1(.(.(3(L+1)@(9)*(,4:(L*t(E)?(,,A(3+1(F/H(1-R(-*`(?,)(-)?(>-w(<.;(8)@(2)t(G(a(22A(8*T(7(P(:(g(0){(6.N(1+l+.(9(M()(Q())h(9(?3o(.*8(,,C(.)g*@(q(.*G(4()(6(V(.(Y(0*W(-)i(-*Z)/)^(3(I(C*x(-(3(,(pYR(*(a()(j+~(=(s(-)[(-(?(L*J)/)4(3,W(3(Y(0-V(.)0(/)m*.(y(.-F(2(\(2+6-/(|(M,?(2)F(4(/(2
++αλ y6]x(
+,νδ y9x|j
++δησ y9|vk
++ειτ yjZ;)
+,λα y:(tg
+,τ y7Lf/
++ο R<m(
++τ 7*(.0=/(<J(.9u.(R\(2KY-(?l4+2+-(
+,οι ??.(N41(v<9(193(*i.(1n/(
++ωμ eWF(PtQ*
+,σ x|mq(
+*ρ Xq(.*~(-7.(D_b4O()\I1W(2<[(,()(/)d(18U(8
++αρ y:Al)
++ι eWm(
+,δ yKZY+/|2)
+,ζ [Q,*(:?1(41*1g/(?>4(Ml3((/*O
+,κ y@D(-3>2((,,Z(*S+())?H@/(
+-ω g11(NM,(=,@((,+4(*;((*/(
+,μν (9(K8](3Ag@*s;+=2z(,CHJ>
+,σ x|mm(
+-θ [og)H}7(
+-μ [Q/)(FO+1g.(e428
+-τ [f9Z(1:(()88nn,Q
++οπ pr-(-s?(Eh5)-B/(Ia-(
+-ε vf8(Eh8)
++ρ y:Qws
+*σ x|m1(-02+(;)2(-(15~^c(,+^()(A)<(-(1(2
++αζ y:UZv
+,ιτ y95{(
+,τ y95G(
++ημβ y:NiX(0,q
+,ν y:Zef
++ιτ y++-*68]Wq;.(
+-ε eW,(DF,((5:,(5.*5|1((--7()?9Xu+?
++ογα y9Gz<
+-ε y9Gt?
+,λα eWL(D`=)J\=(
+,νυ y95O(0{P*
+,πο y:W}\
+,τ eW7(R]P((302(+5)
+-η eC,(RqL((37J(+6*
+-ο y+6-*3(45*~H(:;/)(,E/
+,υν y95{(
++σ y95s(
+,αλ y:YyM
+,ην y:[tg
+,ι y:X[+(,Hw
++τ yR4h15e-(
+,ορ y@w{*
++ωσ y95t(
+*τ .k(/*b(,*h(/+r(L*;(g+U(,(A(s*5(//,(-)+(-,5(--nN?/n(1.r(13V(.(*(,(J(0*y(2/g(57x(5)B(?/I(?)p(0+Z(-(4(A83(F,s(9(6F_()+=()(7()(9()(,()(6(*(1(*+=4:(0,G(0*e(4)`(8)F(2-V(0)Z(2(E(-){(7)e(@0:([/m(,
++αβ /b\(u3=(
+-α /b/(E)+.*}/*=u.(>=+3))8(@j;3cA+.(-+,(-..
+-ε /b-(]h-(1j1(5_9(@j@(
+-η Y6l(
+-λ eW.(?>K(@jC*
+-ο Oa-)mv7/(-OL
+,γ /bC(]t9(y<0A+
+-ε eK0(mLZ+
+-ι y\_w(
+-ν /b2(yK*M*7;8,
+-ρ h5C(
+,δ Lb?(WPA*;r/(:b5(`N/(
+-ι Lb8*@t6(>[92_T/(
+-ο Lb?)6n,)2./(>H*.(;3,NU-(_8(0
+-ω x|3k)
+,θ eW:(?>>(x|0L+
+-ε y>X2(cEE.(*29
+-η eWq(
+,κα .VO/)45(y`\0(B>-(
+-ε x|mg(
+-ι eK1((4B(y<G6(
+-λ .VH*v?L(<A2(
+-ο /bO(]tO(
+,λα eW/(e1B.NO/(4|*-
+-η Lb9)x}}B**>1,
+-λ y:^kl
+,μα eW[(yFW?(
+-ε ]H0)nF+0(n)--7V3
+-ο ^01(Fe6(x|-V/
+-φ z(8{(
+,να .C.(ZM,(,nF(,I0((A(2:[9(
+-ο bw(LVg(B()(67N*m(V(p*1-l(L+m(J+i*Z(h*\Ye([*o(/(|-d(,0s,E
+,ξ eW/(DFP,(92+6.-(Y4(2
+,πε .VA23{/4?i-(RY2(kr/(
+-λ /b9(u3>(x|-H*
+-ο eW4(?>C(<t+\g80((,9,
+,ρρ eWm(y.d2(
+-σ eW0(y3Ni+
+,σκ Oa4(=u8(-9.(:-M(
+-τ .^)1),/(G~1*=u2(?>3(=K+<fa1,(*-*().-
+-χ eW/(?>-(MrG,8~-(E;3+
+,τα ySk3(()2(<m3(,72(
+-ε /b?(]h,((40(y<FI(
+-ι /b/(u3:(x|-F,(+-+(*+0
+-ρ /bV(]t@(
+,φε /b;(G~.(U4,(x|-R+
+-ο ,a/(SW,*aPQT;3/(LO/(/a0*
+-ρ x|m9(<sB,TPK(
+,χε 0x.(\^?(?>.(x{j;-()2.
+-ω /bL(u3A(x|/4(
++εβ /bQ(yr:N(
+-α /b.(G~8(U4?(@j5((/7:
+-λ eKF(?J1(@jJ(
+,γν 70w(
+,δω eWJ(>[G*kO/(
+,θη yyy}0
+,ι /bW(]tF(
+-λ eW=(e1K(8~3((c.(
+-χ R<L(;CI(
+,κα /bJ(_N3(yCX<(
+-ο x|mX(
+,λα Lb-(@h/((4-(e1;(NO4((34+(6-(
+-θ /bW(ySc,()A9(LI.(
+-λ PQF(i;^M
+,με yBL8(8@g(
+-ο eKB(y<OT*
+-ψ 7u`(
+,νε /bF(yr8W(
+-ο `74*qU[*
+-σ P7Z(T^6(
+,πε .V/+OS,(7U2(m<4(()2(
+-ο x|m{(
+,ρχ .C-(EP-(*w/(>s0(v0;(
+,σκ x|mw(
+-τ /b2(G~3(=u2(?>?(x|420
+-χ eW1(e1X+8~.(
+,τε eKB(y<RX.
+,χ yK``7
+-ω /bu(
+,ωρ `y-,,]-(?>5(s8@0*1,,
++η eWv(
+,γα /b{(
+,λθ eW0(?>m(
+-λ yDFF)
+,νε /b/(Xd.(-,9(y<RB*
++ι Kk-(Ak6(*_1+sPM(
++οικ eW1(?>C(,2+49A-.fe9+
+,νο yBCm(BD3(
+,πω ?Jg@N5:(
+,υσ Lb5(x}}_+
+,χ N|.-x{c^01`-(
+-ι y:mya
++ρ y:.Kj(e(S(+)I)^8*(/*?
+,ει y[Ft(
+,ι eW6(Rk>5+390(*0,(*0,
+-α 3@0(ey,(.Q,(Cj2*(*T.Sn0(
+-ο y2=(0/.:/+38+(*>.
+-ω tW-(CkD7+34--}0(0P1(
+,οι (=Z(
+-υ y,p:(5=M*I@7(
++ωκι eKS(y<RL(
+,νο 9b2(Sh-(X5;(+j;((*6(
+,π nelJ60-(
+*υ y8}0(()8(()2((O3((o,((^-((+,(
+*χ /b/(y.zP(uA9(
++αλ eW2(P.j(
+-ο eW[(P6G(
++εμε y6p9,*]PL
++ιρ x}=G(
+,στ y8m{(
++μετ 434(y-(=^()FN
++ρ /bH(U.+/(~(.>F+3+I*.cB(,(3(-=Q(.:XMF(*(0
+)ζʹ *vg0z+`(.
+)η +c(-)X(/(A(I(H(?,[(-(U(,),(o*P(n*m(J0l(J+N(0(v(<(+(9(,(06L(-(V(/(3(,(,(g()(,(W(u)Z(W(/(-(;(.(L(2*M(<(C(5);(2+.(1)-(q)g(/*P(/()(?)q(7**(1)?(.*N(0)-(@(@(--p(-)2(/*o(9,7(2(F(F.M(<(_(,)7(>)](=(M(?.=(2+k(B(a(,)+(-()(,(3(1(W*5)n(1()(,(B(@*;(,(1@](/+/(:(-(P(F()(0()(6(*(G(2(3(.(D(2(.(*(?(a/O(R*S()(D()(`())s()(L()(7(4N9(d(4(8(u(2*1(4(K()(.(.(J0T(=()(.*+(.){(41{(.)U(2)t(1)v(2()(-)`(E(-(2,K(-+?(t(5(.+)(4(E(.(X(F+w(,+W(5)T(:(K(D)E(1(d(8(1(,+2(-(O(o)9(C)E(.(A(<(c(7(Q(=()(6(d(B*Y(.(U(d
+*ʹ *yt2
+*γ y;QI(XGJ(
+*δ E0(v1W(,+i(-(j(<,u(.[\(-3F2/(/40(K+1(>7/(=)L([9:)q.0()(/>e(,*^,((0*,
++αμ eW-(\p4((L>1AV-(L3/(*`-(
+-ω eW.(Uu2(,B2+*`2(
++ει y96]>
+,μι yCHc+f.2*
+,ν y@O@1)/.))qF.f.,+
+,π yBOm.B8.(
+-ο y@,-(+Q;6(0G.f8/0([3+
+,τε 5E6(y3b`0kJ6(
++ι y95{(
+,κ y95Q((/I(
++ολω y<M=(+^3(*H5(({>(f.2(
+*ε x|ms(
+*θ y@,E((a@((p.(
++υμν y:jvH
+*κ y1?.*+90)(-+-(*KYKX/2
++ετ 6sA6iX2*FX/(*O@(g3.-
++οθ b0_+
+*λ y6vM(D=CE@5,(
++ωτ y9hUt()4o7w(z+^9(
+*ν 9x(<+d.+;.(2,)(?19(S5f(>4|(?(q(0,g(6/l(,(n(20L(2)l)8(2(g(->1/b(M)>(A*w(B3h(63A+,(+(24x(=2\0-3:(-(N(.-5(I
++ι TA@(mP?(
+,αι y:/S(p@?(
+,γγ Gt:*pwZ.
++οδω y:+vt
++υ eW,(@X6+lJ5)
+,σ eW5(=)B()S3(C(5(
+*π y@1/3*F^4
++οτ n6>,PnL)(i+P*d-(
++ωσ n6?*Pn[(
+*ρ `h,()2*D1zL0(,;Y
++υκι ydAUSEn6+
+*σ c=,(AX,(<AZ(
+*τ Xi(4fB@.(aS0(=(2]:(F0G(u
++ατω y:cNIR2A(
++ερ y8D2+(3kF
++ηρ y8Do<
++ιγ y@7a+ehB(
++ρ y8G(/(0^F(**Ysi21(O/`
+,αλ eWu(
+,ικ y8G[D(07(
+,ογ 4Xv(
+-δ y:ptj
+-θ y8Gw(
+-π Ce(0v1).(+mm
+-φ y:qy*
+,υι yC)c`
+,ω ]z2(/:/(R:k9
+*χαν ;j2(Ql.(OhRA(*24
+-η 11.(y-7V8(*?5
+-ι y92x^
+-ο eWf(
+-ω /b5(]th(
+)θ eWU(
+*ʹ *}v2
+)ι TA2(9>K()Y0(=d.(;84(
+*α z*pS?(A+2(=,.(,0*(+/+
++ιν eW9(FA=(N/O2
+,φο Ch8,5s(3;z-(9;<0+m1(j[08
++ν y3v(1uy1+()U[(@+2(A5-
+,θ eWl(
+-η yRw\+
+-ω z-/p(
++ρ eW2(,,7.;25/iV52()67
++σ eW.(yDA=,()-+(?=0(>0+
+*γ R<A(;C3()Y6(=d3(
++αδ y<tQ(P0E(
++νυσ R<`(__B(
+*δ y;0zS
+*ε I0S(
+*θρ y<2Gj
+,ιδ y7;.(,w\d
+*καηλ y;.u(
++ρ -/(C=r*-MS*1(+,J+Y(-EX*,.h(-+7+F.((30J42(b(X(76a(+(|()(0(n/,()+B(+(M()+X(m).3,)2*H*C6i(232)K(*(<
+,ολ eWm(
+-π R<k(
+-τ eK,(U.T*(-6((4+5
+-ψ -70)2fI(yJzL<
+,ωσ yBL;(0Pc(
++τ 1(1.y3/G+^z1(
+*λ y;A2+(,+>0.1(
++ησι y;BeW()>x
+,τ y;Dyc
++ι y;E*6(,8)(+--();S8N2(
+,αρ y;EV904F+
++τια y;Ozj
+*μ x{=FB(+/B()@K()(-?6+`
++εισ x{=z(
++η eK<((48(=U:(oi>(
+,σ _4,(D1R/(,=.
+-α x{=g+(*6D
+-ω eW0(=jgA
+,τ x{Au2
+-ι x{-N(
++ν y7;I(
+,ησ y9jl(
++ουμ eW-(=hR8`G>(
++ωμε x{Bc0FC?(
+*ν ^/,(/P.((y:(</,(
++σ y<+F(
+,ου xy36(y,l9(
++ω y;Z{D
+,σ y;Qz(
+,τα y;]je
+*ξ Ki3A(n1((u13@1.(UH*:(743
+*ο x|mq(
+*ρ eWm(
+*σ so1(Q;-<(*SL(-,e()(/()3e+:(0
++αδε nO`(
+,ηλ eW?(UC^r
+,νθ vfL(1E;-E)?(
+,χ y;qyt
++γ eWG(
++ειτ yF-d(
++ησ eW2(6@7(Q=S+
++θ y:C8S(*]Z]E)2
+,απ eW-(Sm?(N`B.)P=*
+,ι eW6(Snh7
+,οφ Mc2(ka3(()90)(7(\D?2
+,ω y:Ec*
+-σ Mc|,
+-τ Mc,)kboU
++οκα eWB(v0C(
+,πο x|YB(9E?(76H)
+,υμ yF-j*
+-ν yF+B>(*7+(*/Q>X@(
+,χρ eWr(
+*τ R<G(;C8(cA0(1z2(
++ρ y<8{k
++υλη y<;tg
+*χαηλ y;.u[
+,ι eW5(TU3?()]/
+*ων x|mm(
+)λ y7ne(
+*α SG=(uzZ+
+*ε y8jy)
++π z(l{(
+*λ SG?(uzZ*
++λ SGD(uz_*
+)ν eWF(?>5(D^C(
+*α y;Qt(
++ν y;Q`(
++σ y;QW((p>\
+*ει Qv,(fsK)(D=(
++υ ynLy(
+*η y=8Q:Tm;/
++μ LR-/l@Z>(1+C(;2)M3.1
+,ει y=8_?Tm2+
+,ον LR/-l@F/(+*.(*(4(+,/(<2)M3--)_(6
+-σ LR1*<>,(X*G*(177*O*o(t1*
++σ x|mf(
+,θ eW-(S;?*(-/8(?2(M3:-
+-η y9j5)(+@R(*+3MJ:.)_+;
+-ω x|mw(
+,ικ .U-(xyo0)()>55X.(*sA)MO0)4]*2
+,τ ynY/,()g)
+-ε X0@6y>Q?`
+-η ynZn(
+-ρ ynYb+
+)ο y?|2(*O?(
+*α y<tu(
+*γ .C.(l]-(<+2(xyHK+
++γ y<~wV
++ιλα TAr(
+*δεστ y<Ps)
++ι y<MT((,9b
+*ε y,pw(
+*θ jfC(
+*ι 0=(:(^(/,q(2y+@0,(1*3)z(a(:d`()(e()({()(b())^()(/1])/,5(5:U+E*C(Q*H(61t(4;q(0
++ρ yKY.+()I+
++σ Y6z(
++χ 1je9y2l2K
+,αλ 1ja1y2l*,Fn,(
+-τ 1j9(T+F(
+,ει 1jrD
+-υ 1jD1()11Bm-)n}.>()/S-s7(B;-(
+,ικ 1kw*
+,οζ 1jE)DW7()^@)
++ωσ ykgS(
+*κ y\eM(
+*λ 2(10i/*.y)Q:*4kW>())`
++ιβδ yRLkZ
++οχ y<lv\
++π Dxj)
++υβδ x|mL(
+,ν Ke04+Z30Y\>(Q+921g1(
+-θ eWg(
+,σ ,S4((6:(x|?P,
+-μ ,a-(J^-(>?,(CID>4Q0+_09/
+*μ y1nu(
++ιτζ y<pv{
+*ν ,)(;=a(0(N(.//(/<D(m(,+g000*5h(2=5(,..)S(5(/,c/2(M(-(.*A+>(>.F([()(`(4(K(*(9(.(`(,(f()(mMl(?(@Rg(@)l,r(<)N(-)<4C(.*c2@(.+1)7
++αδ B1*4xyl1umHa/
+-ι eW0(VE,((,<+W):)=/,()=.(
+,ζ y<t^0(32B
+,ν y<tz(
+,ξ y<tx(
+,ρχ x{p5(@.>oB..(S4/(
+,σ y<tQ((,F)
+-τ y<t1+(+)?()jB
+,χ y<trb(,,*(/)6
+-ι s}-(GvD+(,R+
++εμβ y<{_w
++ηρ y<xL*X2;(;}:(
++ι xzX9(pIP(
+,μ x|m.(q<h-
+-ο eWu(
+-ω x|mq(
++ογα y=->vod:(
+-ε l[0(y=V+-(.(v()og
+,ει eW3(Uu0(WG/(>JPK(6(v
+,θε y=0gW
+,κε z+23(()dj
+-ρ x{pM(p,J(
+,μα G~E)Qr(UJ<>`VsF(
+-ε yKZ{(
+,νο .C,(y<18(>,7@+^2)@[:*
+,τρ y=;E(luB(
+,φυ y=/jn
+,χε l[H(y=]Y(
++ταν y=5tO
++ωδι y=,Of
+,σ eW2(9(/(ek5(7Y?(/m9(
+,τα y,pK(g1Q(
+*ρ *W-([K,(^S=(Go-(Lp1*
++ι q(,@Gk5+9nL*(.1)
++φ m|nF
+,ου /bF(
+,ω eW5(0Ma(
+-θ \h;(9<](\g,.
+-σ lXS(
+*σ eK5((4g(
++οχ y=Zvn
++υνο y=[ty
++χ z*5nX
+,αρ eW2(yC]m,
+,οπ z*5t+
+*τ so0(K<2((a/(>N,(
+*υ M5(uBD(/()(,*d(JF7(;/_-.()9[()1Q()(](*(G()+V(E(n(.0[(+,O(M(1(1(m(:.W(+)G()+W(=(F(H({()4`()(|(*/_(/*H1h(?1s(p-Z(2.s(z05(E,I(G
++ζαλ y>d{m
++λ xzXF(y20Y(
++ν yltB(
++ρατ y==T5
+,ισ y>Mjt
++σ eW1(RO1(,h0)(hQ5
+,ικ y>Smf
+,ου y>WiX
+,τα y>UsV
++χου y=s[{f)G(
+*χθ y/{\,
+,ηρ eW2(?*B-9E1(FB1+
++λ ySW,(R?qA
+*ψ y=9yW
++ουε y=:fM
+*ω eWj(
+)πενετ ACt(
+*υριγ y=k]w
+)ρι eWy(
+)σ y8}y(
+*ʹ *rg*
+*περ y\Dv(
+)τα R<y(
+)υασ y>Rv,
+*ε JDP)
++λ eW5(RpgZ
++σ y>RU2
+*ηθ y\_[()xF(
++σ ,S3(x{kM+)J2(
+*θ jfVT()*3y;r,(
++αρι jfZ):Z9(
++ευ eWq(
++ικ jga<
++οι eKB(yA7F(
+,λο CS/(O;Y0S7,w
+,πλ eWq(
+-ο eWr(
+*ι y>Qt`e-/(
+*κηνα y>fvW
++τηρ eW9(XhC2(420Ym==
+*λ <G*Ey(As-
++ων y<`y(
+*ξ y=r\d
+*ουμε y)?z(
+*ρ I/*8az)-:e*6())`kFfe
++εψ g1S(y8e(.
+-ι z+/p)
++ι Tq)9:j(W?g.5)FAi()2R9e8<(+(1+E(0T40`
+,αδ y;IN2+H7k
+-κ Tq.(8p/(TiVYHW-+6y1-
+,οπ x|mo(
+-φ y?_h(
+,σ eWt(
++μηκ +K/(j``[Of+lez-(
+-ξ n,y1
++οφο ;S9,XP9(Q(6(l3D*
++σιν eWM(X>PQ
+*σ eW1(RJ/j)Z,+*/4Y)v*-(D9G()+XI:-(
++αρ -]7+_yB(,,E,;2.(
+,ττ eWy(
++ι x|m2(>m/1*;eD
++τ Zt6(b|5)(*-)T@-(
+,αγ \:/*(*-)L+10)J-(<7(z().*()/t()/+My1)
+,ηρ :P+/y,=(1(4bg(*8ZMz.H+^(,
+,ικ .3)84E-,y,LfqQX,0
+*τ `hH(Ao@(
+*χ D~4(HX4(?>D(
+*ων y>R^7
+)ωαβ y<EgS()2.
+,ιτ y<E63()fc
++δ y<E|3
++μεδ y<GQY(@L1
+-θ y6oHP()M@-W,i
+-τ y<_WF
+*βσ y=W?)(8f*
+*θσ y=W8*(8Z+().+
+*κι x|mt(>](B
+*λωπ IJ0;?F.(,n,(MF=,Ev-(Uo9u-)-)
+,ψ y@ey(
+*μ eW0(IL3(.N@1S+>+
++ηθ z*6W*
+,τ z*7w*
+*ν 70/(VO9()Y/(Z`A(dU6(
++τ eWo(
+*ρ kD,*(47Zy,iT93B*_
++ανθ y(0(K
+,τ y=;:(()7(()Y5
++ι yp;e@3B([
++ολο eWe(y*]28
+*σ y<^)_(xQR()+:()/Z(6?=()-I
++αικ y=XsD
++σ y=Ww(
+*υσ y=W;;()*1()*1(6]X()-E
+)ϛʹ *ro.
+(ν +-*,Da(.Ep6(?>2(Ec(-OY/(
+)i eW[(
+)ʹ +-D0Q</(9>,(?>0(_<9+
+)α eW.(X((/mW9(
+*ʹ +2U1y/dA(
+*ασ y>zxZ
+,σ y>{qk
+*βαλ y>}{q
+,τ y>|UB
++λ y>~w[
++ουζ y?+{{
+-θ y?(sS
+-ν y?)u(
+-χ y?)ne
+*δαβ -BM(y9lVk
+*ζαρ y?vS*
+-α y?uW4
+-ε y?s27(+iM
+-η y?vv,
+-ι y?ta\
++ηρα y?uS9
++ιαν y?wo=
++ωρα xyn.(E/7I()e;
+*θ y?UtW
++ανα y?U}F
+*ι G}-*EM.((*(4(26((15)GV-(8x(x
++κ x|mg(
++ν y?2(v
++σ y?3(v
+*κρ y=T{)
+*μ m^G/>:4(,}4(YX1-(+/<
++ατ :-6([YL4(=,(BG<P
+*ν y?9(8
+*ο k8(,y2Fu6
++ν k8*1y){(70Jl7
++σ yuVt/
++υμ y?1U((bBb
+*π eWF(V[D(
+*ρ bsR(*c-(5?0(
++δ y?Bsh
++θηκ y?K\V
++κισ y?Azs
++σ y?IU|()8t
+*σ eWO(?>>(wh2(
++τ y]Cn(
+*τ eKM((4M(
+*υ l[:(?,.-;(\2(9(S
++αγ Ij9(tzk.
+-ι y?eyX
+,ρχ J@=*tI`q
+,τ y?b;w+B`L
+-ι 7~,(**.(y0|\\
++κλη y?cee(+6,
+,ρα y?drS
++μαχ LX-(r0M9=)5(-_=(
++ν y?_x+
++πακ y?lri
+,ηγ jcA(S{Q*
++σ J@/)tGr/
++τ y?ntZ
+,ικ J@H0-[-(Yn-(<}<6(6--()2b
+-λ y?h\,(.6,().6
+*χωρ y?,xd
+*ω x|m6(whg/
++ν yuVm(
+)β *9F)
+*ʹ +22((+m2
+)γʹ +8@-(+=+O)0(y[<2(
+)δ *5:)(,;(*B;(
+*ʹ +:g2()2)
+)ε *9-))*,)bD.(
+*ʹ +;j.(*9*
+*α yBxm*
++ν 1:-(y9fc*?=4+
+,ι 1:S/x}C@,
+-δ 1:T+x}E99R^=+
+-ε eWo(I)(,
+-κ .C-(1Z.(Ua/(0^2((,1(*d0*=a?9
+-σ 1:U4\E.(H}F2
++πολ y?}{_
++ρ yB~XMCy9+
+,χ y?~vK
++σ yBxc*[R/*
+*βρ H.0(V6`[
+,ωδ y@*Uw(N(Y(-Nl
+*εμ y>yH`)>Uy
+,ι ;o(/y,If{
+*ηλυδ 1_7(yDY_*
+*ι x|m<(^qB(I@7(
++λ yAYy=
++ρ x|mt(
+*κ y=N>((.2(.-/(
++ρ C`+F;8(>3Q(;-+(?*d(/RL2+(.`Q]V*,
+,οτ y=N9(()M*(+1*(*1(
+,ω bB/7Z48((,V1\v.(
+-θ ??0(x}7>((.N(
+-σ y=M,(()4((,\8
++ταρ y@50-()ux
++υ y+39(:IG(
+*μ eWA(e?2-8p1(E[5+
++εσ y@QvC
+-ι y@QyO
++ηθη eWu(
+*ν eWm(
++εκρ eW>(?>,(?`5((.L(
+,υκ /b?(u3\(
++ικ eKz(
+-η z(_J+(0I+
++ο y*|[(
+,ηκ y*|c)
+-μ eW=(DMS(
+,μι eC,((<2(+/1(Ek,(*L2(3L.(
+-ο ,S.(JZ/(ahF(\649
+,ση y/{@((/C(5;I(
+*ο 1:1,\E.(HU2/(P=4;K9*
++και eW8(?>9(BkLS()(S
++μην y@[gE
++ν 1:,*\E-(HU.,(P5.;KN*
++πτο y@^vu
++σ 1:1+x|r3.(P?2;K<)
+,σ yZJq2
++τ 1:1)a].(Cij3
+,ητ ,S,(,f6-)9-(x|5-5()PT
+,τ D~0(J2-(Jj.(OVh0
++υργ eWv(
++φαν ydTv(
+,υτ y@]Es*ID06v?(
+,ωτ xzv\)GkH(
+*πωτ y@at*
+*ρ y@oi4
++ου y@p{,
++ων y@o|?
+*σσ y@vw`
++τορ y@waf()1l
+,ωρ y@wu*
+*τ y]Ct(
+*υ eW1(G|)9=BFQ(2+`OT-)*~,(
++ρ y@pmS
+,οκ y@pZ)
+,ωδ y,pG(<(S*
++σ /be(]t2(
+*φ y@+-3)Y)v)^k;
++ελ y@++8+8rW
++θαλ y@`iom_3(
++ρ y`~nL
+*χα y@3{l
+*ω x|m-(1?/+;s1((*,YZ[J+
++κορ 8dB)yT-?(
++ν x|m,(1g2-82/*+A0(Z]I+
++ρι y?`g,
++σ y?_:*]vd*
++τατ y;Q:(+~N(+[8)
+,ερ 1:.,/Z).u@=A(P-,(++3;H5*D(0-*n,(
+)ζ *2.)(+0((,:)(-3((+8+(02((y-)
+*ʹ +Cv2
+)η eW5(g=U(7=/(
+*ʹ +E{3
+*α y?_M(
++σ y?_}*
+*δ z-;m)
++υ z-;n*
+*εσ y?_x*
+*κτ eW@(X|NS
+*ματ l[_(y0h?)
+*ν x|mY(EkE(
+*ο yuV_(
++ν yuV{(
++σ y?_q+
+*πι y(/M@08(0CS<H6M2+41(w
+,αζ y(/b*iWB(
+,οπ y(/v(
+-τ xzX/(,Vl+
+,ωδ eWG(AWL(
+*σ x|m,(,yid
++ι y*g9)
+,δ y*gu(
+,ωτ y*hvK
++τ xy]v(
+,ει xy]l`(*3_
+-υ xy]U:()?]
+,ικ xy]w(
+*τ p~a(
+*υ y?_D(n.(g
+*φ (5(we6.(y/E?@(),>;S;0()6/
++αλι eW8(y/1L.;U<*
++οντ eWt(
++ωμ yA~5(Q,1((_?(<RO+
+*ψ .C0(1Z-(Ua1(y/38>0q3)2a?.
+*ω 4o<(VN8(y:@=(
++ν y?_t*
+)θ *).*(=.*(3/*(-/+(2.(
+*ʹ +G^2b,2(
+)ι eWP(?>K(
+*ι eWW(
+*κ X_(1gT(-H:+-FITF(*-S(\7B()(4
++α .CS(
+,ι yA4,3()9^()<Q(--N(6)T
+,νδ yA8Tm
+-ο yA7`=
+-ω yA7pL
++ησ R<0(y2K4(K0C*(^:+
+-ω z-/s(
+,τ yA>ISfQH+
+-η yTe3(N35*,vd(
+,φο yA=nLfR.(
++οβο K1V(u6:V
+,δη yA@R{()Qs
+,λα yAB+z()tf
+,μα yADpm
+-η yAEtm
+,πο >+3(y+CZhfI6(
+,στ yAGvm
++ω yZA4(N-`(
+,μ z)Fs(
+-ε ylt2(:rn(
+,ντ y\_B(K0C((^D(
+,σ z)F`(()C.
+*ν eW3([1]5
++ευ y,O,(=:8k(*JY()2TWl0(
+-ι yAa-0()6U(+g\
++ι yZ_TE
+*ο l[e(
++σ l[u(
+*πτ y1Ed2(,0FC`1(
+,ηρ yMG{H
+*σ yAhI(()?S
++ιβ yAjP`()Mo
+*τρ yAojN
+,ι yAoeF
+*φαδ /b9(y,1,(
+*ψ y1EZ4()2<
++αμε y4it)
+*ω eKq(
+)ο *)6)
+*αρ y*|p(
++σ y:/|(
+*γ yB:gz
+*ε KO0+^U^.
++ισθ y*|m*
+,τ y*|`+Y:-)
++μ yB9i:
+,βρ y:/3(0xnF
++ρ y*|T,72/)()*R?F*4D}2(
+,ωσ eW-(=)0(/LJ(72-(+4.(Y92(81.(
++σ y*|/(72h(\E/(
+*η KO-+()5,^T4*72,(0e.*Do(42*9+(*1*
++θ M;,)\i^)72,(A},(
+,ει y*|g)Pf4(
+,ησ G\70Ef9(Da](
++μ y*|{(
++σ y*|\.
+,ω y*|{(
+-μ y*|}(
++τ xxf(61>L/72.)?G)9()(,@1(2()(,,r=)
+,ε eK9(=P.(/1O*(8/(
+,ικ y*|T(
+,ωσ y*|L)kOJ(
+*θ 1k77[k/(=3,0G73_Sp9Y(*-|
+*ι eW3(SWM)
++σ c>6(yAC=(
+*κτ yB1s*_:,(
+*μ xyY(F7=h`()):(1(u(`(`(:9`A/)]]H(_
++αδ yBD_r
++ι eW;(H[0(*c<((1:+YN.(
+,ζ :K/.Rw4)+?(<(,;5^=(-:~;4(+(9
+-ε y@OT(BKP(
+-ο vfa(
+-ω y?|>(*`3(@=L(
+,κ y1n?)()VK(-.`8R)v
+,μ eW,(K?4(().+(0U7
+-ω H*0)hu]2
+,ξ :K>(RwC(+CH(
+,ου y~UZ(
+,σ :K-+Rw0(+C5,SG(V*~1(*L)P)0-R()1Q?H6,(+*2()*=:1*.
+-η h^:(VFA(BuF)
+-θ eC0((<.(+/=*VF2(Bu6(
+-μ yCRG*Mw8(
+-τ eKK(+;G(r0/(
+-ω h^=)VFE(BuG)
++οδο eWn(
+,θε y1nI,(-FrNO(,
+,κα yBJvQ
+,μα \:8(T\_((.22
+,φυ y1nS(8\9h*W9(
++φ ynZr*
+,ι ynZu)
+*ν eW?(]*A)Ai/(
++ν xyK+2H.J).).(
++τ x|mp(
+*ξ eW?(\Zb(
+*ο y*|9(72A(K</(
++ιντ y*|_(JoD(
+,τ G\-=Ef.(DaS*Q0.(
++ν 7u4(h=.(@{L(
++σ 7u.(y*9a*
++υ Y6.(Pn\(Yh.(
+,μ y*|o)
+-ε y*|Y+72,(I?2(
+,ντ y*|n)
+*σ 2)+5()+5x|y-)(m*9()(>4S`N
++η 2)./x}h.54Tk3
+,σ ??q(
++οκο yBcLrb98)
+,υν 2*:5sl)1155((/2+(g*44S9*GI6(
++σι yAJU506(.8q?+
++τογ yBhup
++φισ y\_q(
+*τ /b-(7V/D(*Fb()*.xz:,+0F/(d,-(
++αρι yBn`Y()>b
++ι ?<QGxz:1*949(/9,(
+,δ g10(8Oc*
+,ωτ ?<_/
+*υ 7u.(54(4HU-(DM0)72`+
++θεσ 1.M5G62+0N*04t5(VC-(
+-τ 0u2.(73?().,CW--@y1(VC-+o<-(
++μ yCKx(
+,ερ yCK@((+HM
+,ηδ yCPrO
+-ν ??.(y)DEC*O9S(I6+
+,ιδ yCPV(
++ν 7u5*r/-*72Z4WW/+
+,εχ eW5(r~e(
++σ 7u.(y*9b/
+*ω 7u7(Uj/(DDG(72;(
++μ y*|k(
++ν y*|P(72I(
+)τα yxNP)
+*ι eKq(
+)υ y;<Z(
+*κτ yB1r`(+(24v(3
+,ερ yB12((+]Ie*32
+,ικ yCzzu
+,ωρ y+,7(?-i,
+*μ eWq(
++φ yCi,L(:+tR^i;09(1
+,αγ yXGtR
+-ι x}y@(E+Uh
+,ευ X0i.y>R8(
+,ι ynZv?
+-κ yCgT(RrN(
+,ων ynZ?(0:e;
+*ν ea)C6L(.*W)/()(3)m-,C),+*l({,F(8()fo(+(o4H(.,y*,
+*ξ yB14*))[A(*)w
+*σσ yC}1F()hS
+,α eWM(
++ταγ \pg2[a8(
+-ζ \pt.
+-ξ \p|/
+*χθημ YM>(()/(gbM(Sg0)
+)φ *)2((*9((->+(*1)(+2((,2(({-)
+)ω 7u3(r/-(72[*
+*α yB8{*
+*βελι yB)v)
+*ε yA{)2()0`(;_Y()+R
+*θρ 4X2(y\FO3
+,οτ eWV(
+*ιτερ yBie(
+*κτ yB1|(
+*λεμ >[1)y8Y[(I?6(
+*μ eKt(
++φι ynZy(
+*ν eW9(]*T)A.-(
+*ρ y`*Z(
++ικ yBYkv
+*σ yB8S+BO3(=i3(
+*τ ,S1(XID^yA2L@
++ιαι \ta+
++οφυ yv(SS
+)ϛʹ +=|/
+(ξ )H:)(_0((W/(c(2(
+)i )I4((-;*(,0((8/((,F*(+/(
+)ʹ +,?)(H95y2K07
+)α )N5)(,6((/;)(-/(yd./)G7/(
+*ʹ +Pv6
+*ι yk+V(
+*νθ B-6+S>L<.T1(
+*ρα yP@{+
++ισα yPD{)
+)β )Y6((-9);b0(
+*ʹ +QT0b.7(
+)γʹ +S(0(->*,2C(
+)δʹ +Xt+
+)ε )^2+
+*ʹ +Xg/yY/8(
+*ε xx3?(3eA(
+*ν 4^/+Xx0(,f,95(,d(*15-d(2,P*;)c*9>o3*3@=BJ.)0
++ι w@Z,Ew@(o7/?
+,ζ eWD(9h?+-U2(E38(
+,κ y;F>(:rS)
+,σ w@|*
+-θ eWD(U4C(
+-μ eWt(
+,τε yN9t)
++οδο w@g-y603l
++ων \O=(BpW)
+*ο eWj(
+*ρ 38{)
++ξ z.Lz:
+)ζ )N/((,5)(+.)(,/((-6)):1((..)
+)η z*:r)
+*ʹ +\|0
+*λ 2.9+y|Sc,
+*μι Ss{)
+*ν z*:t)
+*ρ ;2L[RM2(y-^?Z()*12z-(
++αιν eWL(,1J;y)U2(
+,ν eWy(
+-θ eWR()s9W
++ολο z.KvE
+,τη yk7{7
+,φα ;2P*ykzA(
+*σ eWN(yCbQ(
+*τ y[Fl(
++ειτ y[Fy(
+)θ )I/*(=0)(,0+(,,((+/*(,/*
+*ʹ )I/)(A0((,,((+2)(,6*(;/()^;2
+)ι )b>((,S)
+*λιππ (=9(yPEg*
+*φ Ru)087801*,*-hM<()3Cx}3+8
+)ο )72((::)
+*αν yknU++N8(
+*λ y3Hq+u`-(
+*μ l+g*
+*ροφα ;2Y)
+)ρα d>g)
++ν ykn\(
+)υγ y.p{)
++γεν R<](
+,ρα y3/F(>iD(F;9(
+*λ :I+-Qo(MN7sg()(1
++αρι y3Hv(
++ιν y3IsW
+*μ l+w*
++βαι x|mz(
++μαχ eWs(
++π yG,o(
+,ασ x|mJ(y-TS(
+*ν Lb4(-Y<(y1R,(
++εβ x|mw(
+-α ,St(
++θηκ O`f(
++ι y*|t(
++ωρι B*`B
+*ρ eW-(:[-(InV^Y1-(3i-(
+)φ )N5((,D*(+1((,5((-1(
+)ωη z*)p(
++ν z*)v(
++σ z*)u(
+*ν z,>w(
++τ z*:N((+Q*
+*οποι z*?w*
+*ων 7x{(
+)ϛʹ +Z`/()D+
+(ο ()(-()(.()(/(4(5(/(.(4(-(+(F(-(-(1(,(1(1(,(g(/(/(1(-(.(/(/(/(*(o(/(-()(a(/(1(-(K(-(,(-(.(+(]()(0(+(-(,(.(,(S()(.(,(0(,(-()(8(*(,(,(.(:(.()(-(-(V(*(0(*(0(+(/(,(2(-(.(+(.(.(P(*(1(6+,()(0(:(-(.(-(.(0(+(.(+(m()(-(.+-(6(1(1(-()(m(/+0(5(,(*(,()(,(5(.(,(1(8(,(,(_(/(-(*(.(+(1(8(/(-(.()(n()(-(*(,()(.(9(k(/(;(;(,(*(,(.(;(/(,(*(,(A(-(T(3(*(1(1(/(/(1(\(2(3(<(+(N(^([()(<(+(F(6(-(W(3(+(8(U(.(R(:(E(/(^(2(>(u(+(.(A(7(@(0(:(H(8(1(,(-(8(,(*(2(9(9()(,(1)5(D(7(/(u(=(N(C(4(>(@(W(.(2(1(D(6([(1(a(.(1(2(,(.(7(9(9(S(4(5(<(1(D(-([(.(+(.(9(a()(,(3(-(+(-(N(2(*(T(F(.(,(-(*(/()(.(c(9(`(I(+(-(.(-(9(3(m(/(<).(I(9(J(/(O(v(5(-(,(n(6(7(J(z(>(/()(9(+(-(W(8(0(;()(5(I(0(.(5(/(/(,(-(.(6(*(E(.(w(0(2(-(s()(t(*(-(N(9(>(;(.(x(7(9(*(;(c(2(6(-(<(2(2(e(2(.(A(6(+(2(B(/)V(E(I(2(?(R(\(,(L(/()(-(.(t(3(/(6(.(@(1(8(.(9(0(8(-(V(g(/(.(E(.(+(4(?(I(.(/(O(.(-(.(0(,(,(,(A(6(~(1(6(N(Y(r(^(3(g(.(Q(C(+(7)C(9)1(:(6(6(E(/(A(.(0(5()(9(=(;(*(0(.(X(6*.(h(C(.(w(9(>(5(A(6(4(9(Z(:(-(N(.(1(/(.(3(U(0(0(,(E(,(0(0(?(G(5(1(D(N(0(5(t(3(H(=(l(/(b)F()(6(7(-()(0(S(A(T(,(5(8(>(2(+(2)>(.(Y(0(,(0(P(-(+(:(1(1(;(2(f(6(M(/(+(?(k(/(L(z(,(w(I(.(+(n(0(,(3(/(-(0(S(T(2(m(*(E(8(F(M(7()(2(*(4(3(=(5(t(-(@(=(F(+(G(.(,(G(,(.(m(B(1(M(r(V(-(8(r(9(1(+(7(0*/(:(v(C(3(9(n(1(g(**2(>43)6(,(.(9(G(,(+(P(E(w(5(,(1(/(-(1(3(7(/(-(n(/(K(0(+(,(:(0(L(-(W(?(.(1(7(/(0(,()(/()(4(v(-(+(-(,(-(+(\(3(4(B(=(,(-(5(,(@(/(,(-(,(Z(=(6(*(<(3(2(:(:(U(l(A(2(J(<(/(0(R(.(/(r(2(/(4(7(+(A(?(z()(-(=(-(/(2(S(@(f(-(B(/(M(-(.(?(:(,(*(G(1(?(M(,(-(](G(-(5(=(3(6(N(I(c(S(B(.(9(-(,(7(=(0()(-(4(u(<(/(8+7(**7(+(9(G(9(8(f(U(h(J(=(n(-(-(-(6(V(<(4(4(,(H*2(D(x(?(0(+(7(2(^(E(/(0(.(9(J(6(M(+(w(?(/(5(?(;(-(_(G(+(?(m(:(O(<(^(,(=(M(J(/(4(2(:(2(2(<()(/(6(F(3(,(6(,(;(-(^(n(5(<(7(S(1(,(=(0(;(-(O(0(H(8(F(A(7(T(7(>(Z(=(-(6()(2(.(1(8(0(F(6(A(-(,(3(M.H(*(,(*(6(5(c(,(/(B(.(.(-(O(?(G(-(*(,(,(D(/(0(5(-(M(1(7(-(W(G(H(4(5(/(1(;(L(3(/(0(L(-(7(;(3(K(+(2(1(9(E(E(O(-()(4(7(5(U(X(8(O(<(,(+(6(+(1(K(9(2(-(+(5(0(-(+(6()(1(1(@(8(3(/(H(9(7(6(2(0(3(;(,(<(-(2([(F(>()(5(u(/(0(2(A(?(1(H(8(8(4(0()(/(3(3(1(6(m(,(K(-(7(0(,(-(4(9(J(@(0(@(3(>(5(0(;(2()(:(V(-(=(2(7(m(B(.(B(_(3(@(@(.(8(>(0(9(:(,(*(G(k(-(S(/)((^(^(8(8(-(9(4(8(O(,(/()(,(5(/(+(5(G(3(1(0(O(G(/(0(A(D(3(1(>(v(.(0(W(6(-(<(<(<(G(.(x(,(9(N()(;(6(2(3(F(=(.(4(2(:(0(.(-(H(u(+(.(3(p(,(<(l(<(s(.(a(E(+(l(*(6(2(2(5(/(<(<(*(2(0(L(*(9(/(2(-(w(A(7(-(5(+(2(B(4(N(B(A(=(M(,(,(B(0(D(F(-(-(/(/(5(Q(0(p(0(-(5(,(:(U(,(<(/(R(-(D(2(4(4(8(2(*(L(7(/(E(S(5(-(-(-(K(j(<(3(E(A(,(5(+(r(5(,(3(.(,(-(I(t(;(3)F(2(K(2(2(1(6(,(B(A()(D(6(2()(6(:(m(L(,(.(3(/(0()(9(,(1(,(0(.(i(.(s(7(A(-(0(2(3(@(O(9(5(-(0(*(C(2(m(U(.(*(0(V(>(;(8(N(S(?(?(=(.(-(.(4(;(4(A(3(,(-(A(*(-(3(.(8(C(6(1(0(/(3(/(A(9(E(-(0(H(-(h(r(/(6*1(,(.(9(w(.(?()?;(C(0(9(3(*(1()(C(6(0()(2(1(q(Q(<(2(x(+(F(:(?(,(u(-(E(x(1()(.(<(,(/(8(_(/(=(D(L(1(/(,(K(6(8(<(8(0(-(t(>(/(B(?(2(,()(;(8(;()(>()(F(B(0(,(L(+(q(,(3(,(4(+(Z(7(=(8(1(0(-(K(0(`(8(*(2()(3(T(7(.(Z(2(0(5(.()(2(1(-(W(@(4(8(@(.(/(r(N(6(/(.(N(-(0(-(?(-(A(,(h(J(G(;(,(F(*(>([(9(+(6(,(-(/(f(.(0(?(-(B(1(R(m(+(0(0(?)S(@(A(,(-(/(1(-(k(0(p(,(*(6(;(>(f(7()(B(9(A(/(?(V(F(<(,(0(t(-(P(0(,(-(v(U(r(>(.(h(w(Q(.(,(6(<(9(/(-(*(>(2(4(6(2(A(-(Z(.(y(,(0(5(.(,(J(-(/(.()(U(F({()(Q(5(=(*(/(=(.()(0()(9(*(/(I(R(+(,(1(9(7(,(5(Z(0(;(5(-(+(,(<(f(Z(-(,(?(4(,(2(T(+(J)?(N(.(,()(4(X(5(2(-(;(;(I(1(-(B(}(c(Z(3(H(5(B(-(*(;(9(;()(u(^(.(5(1(>(:(0(K(N(y(0(,(5(-)@(-(B(z(T(2(*(-(Z(2()(9(I(9(C(2(5(p(6(,(b(J(5(/(7(L(+(3(/(2(*(5(*(,(8(8(-(8()(-(@(1(;(-(B(,(1(-(1(1(j(/(.(9(.(5()(L(,(p
+)i )I/((-6)*5,*a{2(`T.(
+)ʹ +K2)(E,(()23(;2((H7*y+A/+bD.+
+)α )Y,)c}.(D[,(x{e-(
+*ʹ +l{1
+*βδ eWu(
+*ριτ EG7(H8?(
++οτ EG2(H8<(?>2(
+*σ yD+M[()T]
+*υτ xy3](
+)β +X3*a~>(v05(
+*ʹ +nd2xx~4(
+*ελισ yD=xg
+*θ d>L*cvS)
+*ολ yDkxj
+*τ y@ew(
+)γ x|m;(x~k>(
+*ʹ +qk-yf19(
+*αρ eWo(
+*δο YM1(kL1S(*`P
+,αδ B/2(ng6(<5(@(Q?g
+,ηκ yEy7M()V[
+*ε y\_j(
+*ι yep{(
+*κ eW5(-i(,JO-(-w?3>Y,+PD9(
+*ρ w`z(
+*υγ yFP_Y
+)δ (=0(xx7-((f0()M1(Fs0(B;4(Iz-(
+*ʹ +p|1
+*α y]Ct(
++λεν y|ov(
++τ :-|+
+*ε 5E.(X.<((4/(8D2(fO-(I:3(-Y,(
++υ 65-*WJ2(?Z/-*f.(-M1(GV.(Yg-*(*.*
+,σ yBLo(
+*η D|f)
++γ /b-(M_82/~A+(T1+/i-(9,*x
+,ησ UBJ*8=2(?>9(;80(
+-τ v\gp
+,ι /bS(U^@(
+,ο y\_s(
+-υ /bz(
+*ιτ z(YZ:
+*ο y.D-2xy8:6(*.,(*<V(S1?(80L)3)F
++ιπο y.>=*(.B4xy=6Z
++λλα yF6mZ
++ν y.>.+(.,1xy821(*[S(V(y
+,τ W+tIy@y-4
++ποι yMl7(Yik(
++σ eK1(yB1h9
++υ W+{/
+*ρυσ yF:kX
+*υν QW,+2qt9
+,ατ \IL(d]4(=5A(
+,ηρ .CA((Y;*yTq;(MB1(
+,ωμ .C.(V.@((+>5132(?>-(
++ρ U[-3)e116>:(J.9/,j/+(,(0
+,μ .C-(ZJ26,q<(3A8,1g-(5-7,,W0(
++σ z(Tv(
+,σ z*^jd
+*ω x|m8(y*fe4(*,(
++ν y)=-(o2-((1=(7/SU(d(.
++ρ :-w(
+)ε ??-(
+*ʹ +qZ.+p2(
+*θ d>J+cvW+
+*ι eC0((<4(FA1(Wn;((c2(
+*ο eWh(
+*τ eWM(k}S,
+)ζ +X:)
+*ʹ +t|2
+*ε yjlQ*
+*ι yImgJ></(
++ηλ yInvu
+)η eK0(?J2(D^=(B;>(
+*ʹ +u{2
+*σ x|ms(
+)θ (?).+C*-(-*,`^31cv72
+*ʹ +\.*(B@3`G1*)A,(b]0)
+*ε eWd(
++ν y[l+-(9+-(+,+MwS?
+*ι ,aE(yhj?(
+*μ yITvO
+*νει 4^S(
+*ον y3\`BrCD(
+,ι eW9(1P3(C]RT
+*σ y]^z(
+*τ y@e{(
+*ων yISzZ
+)ι (p(9(y(Y,Z(@*q(m(?(0*+(q(B(9(3(y(9(-(:(.(2(-(=(t()(G(8(2(j(,*U(,*U(,(C(K(3(0(=(q)j(7)r(:)E(G(8(8)2(-(@(9(K(3(}(=({(D(X(3(2(.(/(0(W(t+d(7(M(2)\(5()(/)r(,(X(Q*o(-(p(-(+(,(M(.(i(-)@(-(8(9(7(.*S(6(s(3(9(2*=(4(8(2(2(/(f(.(X(.*s(-).(M)U(7(H(G)<(j)^(H(7+4(V(F(B(2(W(,(b(/)1(F(<(q(^(2(8(/)+(t)<(E(:(>(=(h(K(;(h(0(b(-(G(8)f(1*](,(5(?(?(w)0(K(`(3),(8(7(1(p,K)z(.([(0(7(3(K(5)@-L(+(;(A(u(I(D)k(1(8(p(^(.(q(.(N(.()(2*F(8(F(@(@(=(\(9*2(-(1(.),(E+@(2(y(6(/(1(C(2(F(:)p(.(.(3,)(/)u(2()(,(U(-(a(-(4(w(X(.(m(2(N(,(1(6(e(E(Y(1(q(2(9(,(s(,+>(/)/(3(;(.).(/(g(4(B(4)((2(U(-(=(-)>(,)2(,*-(3)K(-(E(.(-(7(m(4(e(1(+(y(;(4(6(.(K(w(2(9*H(3(D(2(5(G(1(D)\(-)?(:(T(7(p(:()(-(T(-(9(t*+K7(>(5(:(0(S(,(+),(3(/(c(F*,(1(\(.(n(<)3(2)F(6(0(/(T(.(m(E(q(.(<(.)((2(B(p(2(,(=(4)+(/(O(-+F(B(/(A(R(<)6(,(P(](?(@(u(.)j95)d(c*4(7*o(l*)(/(6(0(=(.(N(/(*(H)/(1(j(.(*(5(P(/(7(4(P(.(G(/(Y(?)M(t(b(-(V(/(6(-)1(-(l(3)u(w(r(x
+*α R+*0y1C.((@41(P,)@Y/+1O1+-~/(
++κ bs.(8Tk,
++ν eW/(u/[+(07(
+,ο y[FA(N0?(
++περ yN^/(N*7(1O:(-~3(
++σ y[F-((@L)(00((93((m-(
+,δη y}ww(
+,ο yG,^(
+*γ y\_^(
+*δ If(]v44@)e*/(HE9L]4:(9)I(,+7(+(7)=(Q()(I
++αμ y@r2**.7)LfFF)I+?
+,τ 70.(y1j@-)s1*(F*zLf:1
++η y{Vn(
+*ε h^1(+|2(m?A*BE,(
++ρ ydiw(
++σθ :K.(Rw4(+C=+^9-(;+=+
++τ :K.(V;8)^9,(;+F*5L/(
+*η 7u>(Q,8)?G:,,\7(n~3(
++θ y^XL(1fL(
+,ει eWx(
++σ ;b1(M?-*/d6(7b,.NV6(53,+
+,ομ bsH(*WS(tP(0
++τ yZrN(
+,ε eKF(tQG0
+*ι eWD(6@;(0}?(
+*κ 1z+>3f(4,0(/Bec/(+(0(5+Q2o(/+c)50r.0()+01S(-*N).G_(=
++αδ \Ok(y+1-(+,,(
++ει <4(2HD+86c*2lM)-(.:?().46S(/1;2/(-0/(,(-)U./(L+,(+*1()*-(q,-9W(,
+-α \O7(10H(
+-ο NB2*+y.(;C,(-\4/JJ,(1[/)@U.(
+-ω NB1*+y2(;C/(-\4-S}-(@V-(
+,τ \P-+6eDDx}}1,(GI-
+-ι eK9(?J<(lrK+
++η 1z5+Pc(4)p=((+(.1-0(6O2(0n9(
+,σ eW:(6OF(0n@(
+,τη \RC21-.(6OA+
+-ο I{2+R+;+1SJ.
++ι 1z.<RTm+(+(,(5(06S*0
+,σκ \`SVH5J(
++ογε y~nna
+,δε \O1(n_CW(92|(.0l
+-ο 1{O^()(z0a(2<P,,2Y+h(),Q)J*y()(|+{(-(--X()(S.P,(,H-1y.3+3>O(S(-({
+,θ ,S1(W{2(2a:(C@)-du5(
+,νο 0x-2>;+g/H*g()([4[(3(*Gl(-(|()*2+L(`<j*,,:(1-S.2H6,i;;(/
+,υμ G6(]31(m4S)[fR)f*EQQUW>)+9.(0~2*
+-ν s}7*()4+1S;0*N,*[f<(
+-ρ RV9(1xY(
++τ y;|8+(*O+)]-((*,(
+,ει y;p?*(40(()98
+,ιρ eW/(T\)y(pF5(*L-
+-σ y;|](
+,ρ eW7(UA=((4P+
+*λ \OJ(10E(
+*μ :K7658(/I+.,*L)01|*T(;(<(U*AQ/9787(1*s2/.?*MJ|2(
++ωγ eWZ(3AI.
+*ν z)Etc
++ομα ,SS(3SN(
+,πο z)Er*
+,χο yQ:Z@)I8*
+*ο P[(6<{2(/,?)()9+n*5+
++θεσ 1A{+
+-τ 1AV(
++ιτ eC^(
++μ ,S7([d0(Wm1(*>/(4[8(;+:(
+,εθ :KM(RwF(
+-ν :K.*Rw1(+C5+q<1((+(6)i.()x.(1f3(
++ν H=),1m(2>2+/2H(2`9(-/w,2(P1-)=*1Hk97-~/)
+,δη y<M;(iR;(+VK(
+,ει eW<(vlD(Hk;(
+,τ h^9)<7/(]-?*)r-(OI2(
++σ eW/(/,7)Y8)a4w,(/z@.
++υδη ??F(yf`[(
+*περ cF9(xxA_((-0(
+*σ xzJ/+_{-*)BO<(}./
++θ 70/(jv.(Es.()s<*M)05)D+844.(.*,(
++οφα sPv+
++περ cF2(wH7((y`(
++τ yuDe(
+,ρη eW`(
+*τ eW](8A2(It5(
++ιν y\_c)=i5(
+*χ -24*`A/((4K(DF-(D6,(_l,(
++ησ R<2(RYB(Ph>+
+*ω eW@(/,S(n30(
++δηπ y}wf(
++ν eW/(/-U*n*.(
+,ιζ >cN0NsN(
+-σ >cK7():{Nr4(
+,οσ >cm4
+)κ TA;(9>7([tP(
+*εαν yEh{5
+*λασ x|mu(
+*ν RI/3;6?(A>+0B^.(6d1;
++ηρ /b4(]t1(jVFW(*;J
+-ο /bT(ya=P=
+,τε eKu(
+*οσ \Ow(
+*τ yEpeY(3+D
++αβι yEsa+()(V
+,ετ 7~y(
+,ημ YMS(kNQ*
+,κι y;Ii(
+-ο x|m4(H0ja
+,τε yEreO
++ωβρ y:/6(3o-v()^Q
+,κα 7~/(C620)f>)p(?+bD2)
+*ωσ y]TK(
+)λα eW2(`TD(Z?3(0~/(
++βια mDv+
++σ YT3(4+.(?>,(I>:(Z?I(
+*β x|m9(IzG*_0;(
++ι @zA(Rn2((*2,
+,αν yFXzX
+*ε eWg(
++θρ eW/(+09-<6-(-A=+Kz<2
+-ι .C,(_<2(+25EeHZ1
++σσ yN*[)
+*η eW1(F1(2tb[+
++ν yG,-(Z?^,0~2)
++σ yyCY,0~/(
+*ι yltx(
++γ By,2MV+9S*,>6J-+(q+/(lJ\(.1+()*/(+(2())4P.(1
+,ακ y^Uf+
+,ισ yIpv(
+,οβ Byt(
+-π lHV(O2@+
+-σ x|m5(M|4)(j>A_Y?(
+-χ B|J*yf,G(
+-ψ 7u?(yJzX4?X.(
+,ωρ 7u1(?M9(><9(YqH,
+-τ yLTt,
++κ y8FG*ep8(+5;Z
+,ωσ g12(Br1(vG8((*1S
++σθ y0wW+74/(L9/)
+-η y0wx+
++χ yLSc(
++ψ 2g[*r.3(
+*κ =sV=-_M(
++αδ y?_U)/cJS
+*λ y>,x(
+*ο eW,(`T4(Z?L+0~/)
++θρε eW4(,[]2
++καρ vc}3
+-υ vci_m6-(
+,λη eW-(DJ+>(*J4vG=)0~/(
++λοξ z*[t:
+,υγ eW?(yD._G
+-ζ yREt+
+-ξ y{A?(.B(D(*G6
++μπι yFsv*
++ν yG,,(Yl,/(R^10~.)
++ρρι oVv)
++σ y4i20lY`+
+,χε `G8(-8G(`T;(
++τελ eW.(DL9(D09(/@G(
+,ητ eWA(y;kP(
+,ρο eW.(`TG(.P1(3?7(
++φερ vdms
+,υρ =]2(Ac3/()(-6=?(J.<,,j.)
++χρυ ?)>((*2(P.7(y-v3*
+*υβρι yFq{u
++μπ yFrpG
+-ι yFr2J()XS
++νθ s?(S
+*ω x|m/(x{UV*0~1(
++ν yG,=)Ba/*H[(/()P3
++σ G\(,x~OD)9g0/
+)μα yB]9(hWG((y5(
++ιμο nO{(
+,χμ ylfY)
++λ 249:[K>(Mb1(E[H(
+,ωσ eW`(
++ρ yFw`J
++σ z+R0)(bd/
+*βρ eW.(=X2C(-M<VH5-()/3
+*ε z,5l+
++ν /bC(]tL(
++ρ YM?(()/((.6(
++τερ eW.(yAgs)
+*ηγυρ eWn(
++ρ vf])()*3M=8/
+,ικ vf<(()cK
+-τ vgI9A>9(
+*ι z+R{(
++λ Oa.(*ZF(;C8(?>.(y*+/(
+,ησ y\_m(
+,ι L.87(N*.*_0++0.(LW22()+?rY.(
+,ου eWu(
++ν z+Rg1(b0)
++χλ DA>+I><(YSP9
+*μ yE}h+
++ατ yE}p+
+*ν wwQ+6;2(*A7(S;/(
++ο y/3z(
+,ν y/3{(
++υ y/3Q-(+1NF^<(
+,ν y/3d)Fa:(
+*ο R<.(;C2(?:(9Md+-HGT9>+-*
++γεν KS-(*\.7:cC*8/C(-~+U[[,+
+,νω .C3(G1;*,o;(;CD(
++δοξ R<.(6W8(@G.(Md0(<o,(5)3(.f,(
+-υ N\5+(5`+=i/(
+,υν `kI(,_?(
++ειδ `kF(8/-(x|.G(,P1(
++ζογ NAz)
+,υγ NAq,
++θε V0D(
+,ρο c>F(AW<(o/<(
+,υμ eW2(y.>7(;+2(++S4
+,ωμ z*sx+
++ι Nq(1TH*JoS`D
+,ι y[F9(
+,ομ yKZA(H4JK
+-ο ykeV(-^L(
+-π eWz(
+-τ ykg`1()*9
+-υ <nb*y8}>(
+,ω /b1(yd-e7
+-θ <n:/Oq.(.=/(av-(ExL*0W(/
+-σ 23+.Df(2>e/(=c(A20*062-)7),2+8+.E1GD
+-τ eKv(
+-ω ykgv(
++λογ Mk?L(0AZ(v(/(f(-=q-(.)-=(*+Z()(b()(L(+(W;s(,WW+:(*,?
+-ν Mkm(
+-χ MkL)(0;(
++ν yBLE(
+,οη x|mm(
+-ι MLe?)B/(
++ουσ KI)W+hTm9a3,>0(^(*+`xyN/)
++πισ `k?(3\`(
++ρ Mh/))\/-ETK4r8-(G]9(
+,ου eWn(
++σ eW,(H[>+(/+7()77FY<(6r,(3_-(
+,το `kF(fvB(Qf<(
++ταγ 258)V^@(,k1(b3D(
+,ιμ 257+Oa.(.|-(>5@*R{>)
+,ρο xzX/(AbR(VR=(
++υμ eWt(
+,πο yO>R(
+,ρ vwhY
++φρο Nf4*+U2(;C/(y,1/(@;+,
+,υ NM,?:FC+]nF(
+-λ I{,*-T3+9C.(8/0(.*)x[X24Nq,*
+,ων y3XJ(v|Z(
++χρο eWq(
++ψυχ 7u7(=V>*)B2(>p-(yDDB2
+*σιωσ ykgz(
+*τν z+Re(
+*φακ .t?(y>??(gFB2
+,λ z*bnd
+,ξ .tL(y}\W-
+*ωμοκ y/8(9(+{+
++ν z(+*9(.)A(6T4+;5+()).(a,)
+,υ 2<M/
+-μ 2<2UAB2,)4-(>[/(;\2iJP=)
++σ 4s(L0c(_(84F(=*L(v(Zy*c.7ZzR32W-2
+)ν c-*2-X(/).(/Q=(:3P(1<E.+(\QK(z1,(-,*
+*αγρ yG={{
++ιμ nhA7
++ρ x|m0(,a+.KE2(GLS2;f-(
+,ι <>{I
+*ει yGID/
+,δ Oc-*-T-(r(LA7/F9
+-ι Oc,+=s-(+sAS;7-KJ]9F7/27
+,ρ y*O./jiP/()79;e.(
+-α eW-(y/aK*()E3:Z-(
+*η /b4(y|[1((+P+
++γησ yG@{Z
++σ bs2(*c2(tn>(PzD(
+,ιμ yGF@4()Wg
+-φ yGHEqduF)(+8(
++τ y=O{(
+*ι yGI\F
++κ <GOJTa9(
+*ο <F)>y-|OP(*LYh:*6
++κεν yGNg{
++μαζ 9b;0EA(<jGH2(-,1):+0fz4+
+-ξ eWB(v0T(
+-σ 9b4*St.([k8*(-;6
+-τ yBC|(
++ν <Fp6
++ποδ x|mZ(IaFI
++σ <Fs5
+*περ bs.(8{.(gSE(()?((y0(
+*τ 89(.B+2*5<(.+\*5(/(L*72,(+(1+>(0()(B).(3(),5(5(W)s(,9*(,Y{(/,{0*-.+/(o*21R.1.I0+4R(,
++ιν *W2(y@=1(AVW(
++ωσ eK.(xxI(-)`),*036D(W*(*(2
+*υξ z+0_.
++χ eW.(yDVjW
+,ιζ z+0q+
+*ω <F|(
++ν <Fj.
++ρατ v{v(
+,ι :N(/dRe),w,(
+)ξε /_F.]wF(
++ι .C-()DI2[c0(*01((4:(
++ωσ Iv;(C`>(;U-(L~1(_(?/
+*ι yImi?
+*ο .|n4lc4*
++σ .|cJ^Z1(mQ/)
+*υγρα yg|2(()L(>.L/
++δερ E3N(
++ρυγ TA^(
++τατ eW;(v0E(
+,ερ eWS(?>?(
+,ητ /[<(]{`(
++χολ y-+a+
+)ο yBLF(
+*α eWB(yAAF(
+*ε yk4;(2,7(
+*θ yI5P*
+*ι Kg-(+e/(1?-(.O/(Rz.(0+(7:b-(
+*κ yBL|(
+*λ eWt(
+*μμεν LS:(
+*ν yBLx(
++ετι (=E(ygi>(
+*ξ qxt(
+*ο yBL0(Bv0(5p0(
+*τ y,pK(xz(L(
+*υ eWI(?>L(
+)π ,aB(`i,((40(y3)/(
+*α FQI7
++ζ y~U9(
++κο yD:{(
++ρ yW4<(.7P(
+,ξ eCC(,IT(
+,χ R<3(;72((49(,57)y*W4(
++σσ y,p`(
+*εμει ys7{(
++ρ Y9(/Gs3+c>^/(+(2
+,βα eWW(
+-ο eK8((4D(?>?(
+,ηφ yrR_)
+*η =]-(g8;(_P7(H8D((Q-(
++ν mw_4
+,ικ R<G(y1_7()J2(@=/(
++ρετ /b;(y3tf(
+,χ Gw*-(//(O9=(
++σ mwy:
+*ι eWI(
++ρ eKB(vw_(
++σ eW-(RN3(BmG*6_2?(-/F;V+.
+,θ ,S7(3x(.yCG3((,,)6[11;[95
+-ι ySk?(0sI(
+-ο x|mb(
+*λ ;EhX(-+5yTk+256+.4k)?
++ι ;Jx+
+,ζ 1e8(1_V,(+3(
+,σ ;EL((-B+yTZ3(
+-θ ;Et(
+-μ ;Ep(
+,τ ;E1((+;2(*2._V2(GM=*
+-ι eWq(
++ομα A<i)
+*ν ym9x,
+*ο ,S0)R>(U6m,(U<(3IR.)(*(2(*(5C)(1-3K3(**D(,(,
++δει h5i(
+-χ eWi(
+,η D1z+
++θ z*x|(
++ι R+-5y1[N38].(
++κατ eWi(
+,ει ypmi(
+,ρι yMl`(
++λαβ eWs(
+,ει yW4t(
++μον yL8x)
++πιπ y\_^(
++σ eW-(tn1((Y6)(8)E
+,τ .C/(qgC)V;9(7B.(
+-α eW-(:S>+FW0(7c?)J.-(
+-ρ R<>(RYG(
+,χε yX<{(
++τ R<E(;C,(uD=*(*-(
+,αγ ypmo(
+,ερ 701(x~n/(214+kJH(
++υγ R<Q(y1a?(
+,δη eWt(y?x(-
+,πε y4:3(Q.G2H7==
+*τ <\I(6R<8BP8(
++αν 9^D(Gu7(/1G(
+,σι 9_,+yo@r+
++ικ /71(y>n@(ax?+),2)
+*ωπ <N1(y1W2(fbC(
++ρ ,S1(j>i)
+,οφ RwH(y(<F20z.(
++σ ss(9@6(2=(-01f(-1U1)(>9.K5(0(q(8*[D+(A(-
+,δη y\_I((tX(
+,ο y<MJ(Ht1+(?2(
+)ρα 7w+/,^),lx(,))(,x|D]0(5)I(}/+
++θ o(3(l_6(L@M(
++ν <V(,3M.+bT..x|DI*(2(.
++σ z(lS,(15U(-*[(|5+
+,θ G{1*/+4*>D,(yBQ@(,B3(
++τ <M(n3V0-E[0(?K(/y*q7)(7.6())^(};F
+,ικ j{?(y<zF+
+,ωσ z(mv(
+*γ gU(/:s(Q**(q/])2()JX(),9(*@V(+(R(-+0().>
++αν y*bZ;;p*-2CAr
+-ι y*bS)F5@t
++ι yHm`D(+Di
+,ζ y-*,*(/LJ(+/:()60WR.(
+,λ y-+t0
+,ξ y-1s*
+,σθ y-*0((/<3().U(+D2
++υι z*PY0
+*διν OT<*xx6[(
+*ε x|m0(?Et;
++γ 9e52(),0Sp.(l~:7112(
++ιβα yHrgN
+,ν x|m<(?Gc=
++κτ 9g3);h4(2L8)9@9.y1f:)
+-ι 4X9(-7I+
++ξ 9f-2()L?@j1*y),.0
++στ yHjvc
+-ι yHkv{
+*η y=3t4
+*θ dI*,ck;W>0]5
++αλμ yE}|(
++ι eW2(?>;(aOM(HW1(
++οδ t5?(T)f)
+-ο lH4([m[i>/4*
+,πο x}2?*Nw4(:;Y(
+,τα ,S9(yZke9
+-η y_=L)(+96
+-ο y_=p(
++ρ ?)/(C.?M\48()J66
+,ι 4Xt(
+-ζ TA?(_f?(-x0(m<C+
+-ν y8]y+
++ωσ y_((6(=c2(*)1
+*ι liH*y1AB0
++γεν o6-(Xgm/
++ζ Tm-.(^98(51+7}.(9U)u(),\w7/*
++σ TA2()@E*7}/(:31(
+,θ ,S-(JZ2(-|2*(V9*y-l.(?+5(
+-ε y~Zs(
+,μ U+,((V_.
+,τ UY{)
+-ι UYg)
+*κ 0p(4n7)A74Df()*H(+*4(**J(*3[(++a(,2e]S+0
++ι yMl{(
+,ζ 0o`J()?.
++ωμο y/<H+(/6*
+*μ /b.(2-,1So,(>]L=(U+0?y-*
++αθ ??j(
++η x|5b*
+,σ eW8(?>@(y)gA(
+,τη x|mZ(
++ισδ w/se
+-κ y=)LJd:?+
++ωμε eW5()Y9(`r5((82(;S,(
+*ν >I+8(3=C(;3,No3(
++ε >oXB=Q.(PT0(5.0(
++ι yH|^)
+,θ >T98(;=.yD^.(OZ2+
+-ι >jM@y51=(()0P
+*ο UY--?8.(Eg+71aL2`w72
++ν U+.+(V>.yHQ?.
+,τ yI-jS
++σ UY,.fYh=
++φ yS\-(I_`7
+*τυγο PYtiw_(w
+*υγ ??;(V}c2
++ξ eWm(
++σσ mhF2mv4(
+*φ ]z.(j44k(*Yr
++αν yI0L`9VLN
+-ι yH^(;(Qc-
+-ο yI0l5
++ν DAU)
+*χ yH`L4UgC(
++αν yH`wO
++ησ yeR?((*Z;
+-τ yHaCvDr`?
++ουμ eWo(
+*ω eW0(yB=9)()G.
++μ G{2*y_pg)
+,εν <N..3U1.x}*/)=H5(LN3))62;
++ν G|,52?2(;C-(Ly*21a-+ja6)(),*(295
+,τ G|,62?.(;C,(D}+1Y2.(K59)(3;5
++σ R<9(;C0(yBHN*
++τ G{D(y_qI(
+)σ eK,(GP(-.z(0Opc.(+(,(**/
+*α eW-(d`(586@+(*(4(/*W()9`(O,,(I(v()(^(U(f(s*2(.*0(.({()*d<X1)
++κ y]e^5(*?D
++περ eWE(tnF((2?(
++σ eWL(w4K+H</(
++τ :-y(
++χωσ .\1(RY1(b?C(I>=)L=5(
+*ε eWS(?>?(
+*η eW,(p\,(,:/((YN+8D2(
++μερ yMl.(7yi+
++ν y[wm+
++σ R<3(y1cg*
+*ι yQZ(.<K(-(*Z+Bb.(
++ομα y88`(
+,τ yf)k(=;8(
+-η yf)_*=;1(
+-ο yf)u(
++ρ yIBS[()?<
+,ιδ yICtH
++ωσ eW.(v09(1HU(
+,τα cs.(y(`.()TY*Ba1(
+*μ yF7dBRH0,
+*ο eW-(v0:)(+*4(*3?(~+0(.8M<_.(
++ν =e*/yF),*(6*2(+O>(,(/(;*-
++σ y[wd(K\4(
+*περ eW;(v04((c.(5}K(
++ρι ??3(Oq3(IpX|s}3(
+*ροην yIHwx
+*σ yE}.(=y-(
+*τ (2(oeM/(bqB_;>=((-+.(O*-(*-.
++ε y9R.(7vi0
+,ρ eW4(m<@(()F(
++ιαρ yIP@>
+,σο ylDo(
++ο yI;c+<0-(
++ρ yIQx>
+,ακ lF8dy1|+y(-?*(*7r
+,ε yIQmC
+*φ .[/)y.vd<ST,*8\.;
++εντ yIGYw
++ρ yF8I7(PN(
+,ησ yF8E6(PMN
++υ `h0(SiiB
+*ω ]Q-(-k/(RA3)MIG+)F4(?L-(
++ν y>,2(Eb0((96()k6(
++περ y6VJ(MIZ(
++ρ :-z(
+)τ R<F(y1_7)
+*α R<0(;7/((4?(uD7((k-(
++ν 2j(6GQU0:Q(.v6@C)q(0N\(-
+*ε 4i*.ERF,Wo)4?R)>AEBA
++ρ 4Xw(
+*ι -@(4*`(/(,(-)9(0*S(9(C(.(-(.(r(u)l(/)>(-+z(1(q(2)Z(2(-(u5;(.()(-)q(2){(01[(2(?(/(3(,)O(1)9),()(-)=(,(1(u/~21)r(s+=(5)8(F)i(F(X*.)3(5(0(y(-*2*x(7)O(6(S(41r(-*l(2(=(2+G(2(u(-)9(-)m(/*C(0(>(<(:(2+a(0.6(9)a(2)3*-*B(C.^)1(i(.(;(P+*(;)D(-(i(0.+(/)5(.-}1.(cLE(:0L(*(g-Z(C,L);(+([(*(?(,(@(.(2(*(/(,(2()(K(*(2):(9*i(?)E(,1F(,),(--s(Y)3(M(-(-(`(9(f(0(k(1(y(7(*(5(}(2*}(L
++ο /b0(-51(Xg.(`T0(=j37(V*3(/+36w-(
++περ eC3(w(R(
+,οτ x|mY(
++σ y[Fw(
++τ y\_w(
+*ο FX0(3}0(;)2(]V-(A82(
++σ eWJ(8DF(
++υο yIpP(
+*τ ??](
+*ω Qv?(;T2(;a-(2k-(Wn,(
+)υ 5;(@)u(/,U(.4V(C1i+72q(4(k(-(o(0(R(,,*(,-V(-)n(X(v(G+{(4(J(i(:(q+H(v)Y*<()(5,](q.:(23X(1*Y(v*R(:(4(z(:(3(o(2)K)1(|(B(-(.)0(6*K,2(3(9(+(;(S,1(*)5()(5);(D(?(1(/(V(2eF(-):(.(L(Y(3(O(4+>(/.A(<)r(55H)0(G(5([+5,i(,2=(83l(0(6(C2@(.(](8+*(<
+*α y\_2(Gy,((6-O))UF
++λ y|of6.u)>
+,εν rp(.y1~a9
+-ρ y|kK*(-IT
+,λε y|pL0
++νδα y|}w.
+-η y|}{4
++ρ y}-{)
++σ ?)n(
++τ ?)t(
+*γγρ wjh/
+-ι wjj2
+*δ 51(6=4(1)Y(,(b(10H(.*0(qKL(v5*(-2((1-\-.(/5>(K-L(>?D(o(q();Z()(5()(o()(9()({(Z(1);/>()(/)c(-:T(.(B(0,y*2(H(-?V(94i*1(G(,([(/
++αι y.\6(()n)
+,μ yCH0((*+^(JIS
+-ι yAVJ()qC(@F5(
+-ο 4p-+Z@1(TD/(+^0(*H2(({B(@F2(
+-ω tX*-E}2+(v0(,B:2(?*2*I2)()*2
++εμι yCHh/f.1+
+,ν y@O91)//*)qM2()(-A)*<M,.,
+,π 0Q.(oz,(Fd-.*F[2
+-ο yCU=C(0L4f8,1([1,
+,τε g1,(7u0(-n,(C:^?
++ολω eKB(\|\(
+,πο g1w(
+*ε y@,5((a:((p;((u2(BA.(
++νετ y~18((:P.
+,νε y~Cp*
++σπα z(5q_
+-ε z(5t-
+*θ y@,>((aJ((p.(
++ετε yA(q+
+*ιτελ z*-zF
+*κ 4z(6,Y(;,j(.5A(,1e(A*w(,+)(4)?(2(o(p/^(0()(?,{(1)r(F(,(./9(Q)N(6(7*?()(D/D(0-u(0*l(2,F(:11(-(W*7,U-3(6(,(U);()(/(.(B(,)O()(M()(B()(g(1(<(|(9(C(.()(G()(S(3iE(-)9(_(;(?*-(5(2(0(522(4)8(1,W(t(e)1()(G(+(2*h(3+;(\-j(6(:(.({(-2q(2?6(2
++ετ 6s;:iX7+I(L(g3-0
++ο dS?,(w-(6~*1-[C,3=2,*e(.)y*4RN+/?U(4
+*λ IJM@.l0()=(8
++πια z*RtW
+*μ y-*F(
++αρ z*`vb
++ενο eW1(Uu.(,B6()d>(B;-(Iu2(
+*ν 15(6G[(.;K(-(GBO7v(9-[PV(O(F.P(-,E2F*e(8(J(.)W(9-3(.)P(6>V(/,<(8+q)2+i).)T(0LE(,
++εκ y\_7((uS(
++ν wi/R()49()\[
+,ικ wjx0
++ο GC0(xz*b(
+,μ yBEr(
+*ξ y@ey(
+*ο eWp(
+*π y@1-A*F`M
++ερ Qv>);T.(vrA(
++οτ y@,0(+Y]*@1.(
+*ρ FM?JG2-(*G+-<v-(?E2(nS.U
++αν CS+,(>2h())4(8(-*e(y(2-l()(.(+(`(.(t(,(g(5(/(9(g()7b(0(-+*(C(6+S(/({(*+d()(R(+)`(UBm())1()(6(V,1/;(-(V(g(.(S2w)l(-)n(v(U*/*`(;(^QN(<(X(8Vd(u
+-ι Cj.C+)2K(,*J(2*K(L(z()*H()4I+7*_(d>H(`*J:_(0(-(P.},(Kt(4(*(Fxx})R
+-ο Ja,+(Y4(1.9(1a8(/\3(?>0(
+-ω G@x(
+,τ x|ms(
++βαν z,P{0
+,ικ K4:(y`FCZ
++ε y=3`(
++ι yhU?(=u9(-:RS
++σακ eW/(xyR2(Dm7(.uWS
+,ελ z,fhI
+,ικ z,gv(
+*σ ?)+/;;/*;/,*+B(0<j(4GY(-=L0**@?J()(B6\.+6>(1
++θαζ z,{vu
++ι >*(xOC(9(*Fb-4(vT/-*4l(;H,(S()(y*k(>*2(L(*M`4C(e()*f
+,ασ 5Ex(
+,οπ eWL(y3lJ(
+,ω jus(
+-δ eGN/y3|D,
+-θ yG,5(R@V(
+-σ ,a3(`uF(y3lH(
++τιν y]^](Go;(
+*τ +d(2*Z(.)t*8)*(18c(9(5(7DE(-(q(.)<(m;L(.**+L(+.E(*,A)o(,()),)=(D)>(-(A(/23*2(3(s(,(2(8,8(97F,`(=0A(G,z/6(`(v()8?(F(v+i(7*e(-<<(-*4(@5@9P(2(9(2(S,?(8,n(](**7(?(2+[(,+<(E
++ιν Qvl(
+-ο R*5+*?5(923(
++ο uuF(70@(xzd/(
++σ y@ew(
++ω y.79(d|>(;N-(
+,σ 04,6po)?4;FA,`(11],,VfFF(2)<(2)?10+1+Y(6+X(.
+*χ ,5(0g;(/V,d0(--K)5(.(.(.P0(/@H(?
+)φ +P-(()1,(/,((z/(Z`2(]c,(
+*βαλμ yE}y(
+*ε eW,(y*H(.*Un9
++ιλ TLVF(+/<(*(]()(`(+4;
+-ε TL0((1m-
+-η TUm+-i/(
+-ο eWj(
++λ b?+2L<,,:+-()q-(<925)=*.*W/(7d/(A>C.
++ωσ yjMz6
+*θ 9^-+(*3,Sv/(?>/(^q/(K5-()39*
++ααμ yE}y(
+,ιμ eW4(_Nm(
+,λ eW?(_N`(
+-μ yE}u[
++ει eW?(FAC(f:=(
++ησ 9\:+(*0(Sx2(?>F(y+1.+
+,τ 9^W(<YB(
+*ιν yjMw4
++σ yjMo6
+*λ TLS(y>^M(
++η 4^1(Gvs-
++ισκ eWk(
+*ν yGizn
+*οαλμ yE}z(
+*ρ yrSMA9[5(
++υ eW=(y4{\1
+*φικι yFGG+()F78k0(
+)χετ ycJzH
+*η RgL,yS7Ff
+*θ x|m-(eQkF
+*λ y>40+=@-(PG[E
++ηρ y<dp(
+,σ yO`y(
+*οζι yEkIe()Fc
+*υρ lw5(POW2
+,οτ eWh(
+,ω y>E3?(*^2
+-τ eWZ(MbC(
+)ψα yDqy-
++ρι yQQm*
+*ε N},+>Y-(_N9+L6/+2L.+3@45)/.)
++σθ eW4(yBAk.
++τ z(lg));,(
++ωσ <N:.:W/(v(.(byD*+h.(
+*ηλ g[I*y1JC()Q0(
+*ι R<2(@a2(x~>3(<d1((CQ,
++γεν (=u(
+,ον ySk{(
++κευ O./(ts-)Rg/*
+,ι yH:_N
++μ eW9(R.C(YmLm
++ν <N1,:W2+>Y-(-=4*Z92)by4*+h.)
++σ <N?+VF1(y>3O)
+*ομ z(pu,
+,εθ z(pm.
++ντ eW2(yB=m)
++ποι eWM(
+,ωλ muw(
++σ 5ED((6J(vE:(
+*ωνι yobp7
++σ eW`(
+)ω yBLt(
+*σ y~pt(
+)ϛʹ +sv,
+(π eW.(y<_(,
+)ʹ +}F/v<-(Jh1-
+)α eW<(?>-(
+*ʹ ,,`+xxiA(
+*α SG2(uzK+\;/(
+*βλ yLY{(
++υλω ?pS+(*<+ydf2(
+*γ :q.>Re9(11,*+6->>3F3
++αν yJ1Y/
++ι .C0(_</(/HE+(91+y)x9*
+,αζ @(7F()Z^
+,δ y0x.7()aDu9+8
+-ε xz^{b
++κακ yu8`(
+-λ (=9(Q~3(;C4(mq@(
+,οσ y>99(0r.()V3(Xh3(0~E(
+,ρα yJWug
++χαλ s,Q)gB:(
+,ρυ ?+x(
+*δ eWw(
+*ζ z-/U(
+*θ 2)(2(R(C(07B(F(D4k(R,@)-5Y(.(z*21v*,Ub*22:,76W(K(.AW(.(5(--+(3)1(*(?+(*;(T,?T;(1-:+<(*)0
++αιν eWj(
++εεσ =:4(
++η 2[/)(4,+yA4K,
+,τ yDi0*/5D\(>9S
+-ι 2[1(y@~,((A-((+.+(*9S(<62(+0(/r.(
++ωμ ^*2(8}2(O|@(**I(
+*ι eWB(/-2*E?2*C5+/470+
++αζη OM2(xye<\()XS
++γνι eW5(Ne;,(+(`(I/.r3,(
++δ l[=+()41(u(.DI5/??(?8+)-(*@J(,(/
+,αγ /b/(]t-(D24+GK9n*}/h68({
+-ρ yZ8b+(,43
+,ει F)24<sI+)G.)0k12
+-υ Et(I(4/<2>,C3q.,()*/(*)2(*+.0k-U(*+Z()(z()+]()(s(),4(W-(D2/,y*M-(
+,ι l[.((-(4:N0256(,>U-96K+,(*R?(,,Q
+-κ eW0(sanB
+-σ 7Ib@yJl/+8E,(
+,οκ l[S(=RN(
+-π y2sM(L]H2
+-τ =]:(Oy;(/-;(
++ζ eW5(En./0v?4()6Z
++ο yJ^v*
+,ν tW,(+;(,QsV>_h.(
+-ι yJ^x+
++ρασ eWt(
++σ HO(-L4H)l\@/8C,(
+,θ R<T(
+*κορ yIyv(
++τ yJ*>(X?:)
+,ωλ yJ+vv
+*λ 8a).;M(62}+V.F(F?l(-+@(=()(F()(I4j+.()5]-*([(l({(q(x(>(09V/O8,(?(?(3(*(-.U)?*3(2)Z(,)J(.)j(Z(*UnBu*.(M(3
++α yJ6-((+i:(+-e
+,ι 8`(?()49x{T(UIp+8GL/*0uXR(.(2
+-ο 8a5*y9U6P(A5Z\q*1(-85
+-σ G~.+EX,(?>3(7H)5()*_=)Cj(03[(6(|(++g
+-τ 8aU(yne5(
+-ω 8a0(Tu:(E6-y(28?:i(6Tg,(<.4,
+,μ y7;G):}9?(5-+
+-η yJ:{m
+-ι yJ9D*(*X4
+-ν .C2(T:9(H+2(*=A(
+,τι yJ=fI()+V
++εμ A7i(
++ιγγ y`0i?
+,μφ eWv(
+,νδ /b`(yWc@.
+-ο /bL(u3R(
+-ω yJAzo
++λ ??4(x}lI(4>9)
+,αδ SG-(u{vL
+-κ MNY<x~r=3
+,ην yJDvp
+,ι yJBz)
++μ yJKc9
++ν eWB(x}sZ(
+*μβ yJR{m
+,ασ \O2(i\5(@}E(){(2871(85.(
++μακ @}d/
+,εγ /b4(x}T5(0N?(*59*
+,ια eWK(y)eV+
++π =]-(y1N=(.P0(3??)
+,λη .Cz(
+,ολ eW?(`T-(3LK)
+-ν yOt?*?GF*
++φιλ y3//(?Lpc
+,υλ yJTxj
+*ν 1,+.dE(3XbO+36(,2[.3()(2(W(7(.(;*8(:Af1-+Q*.-U,+
++αγα yG,8()79((2O(
+-ε yf)e(
+-ι eW-(x~G+-)1:(()Q0(0*50C,)
+-ν Eu*d(55my<h963=.(Bd.(
+,θη yJVtv
+-λ eWp(
+,ισ eWt(
+,λη y~Uz((<(,
+-κ eWF(`\R*
+,μω x{D6.Az*G-i8(>j01
+,ρε yG,F(anS(
+-ι .C2(yAw8)(2B(
+,χρ x{DO+.aA.A+6(
++δαι Of{+
+,ει eKD(5`L)
+,ημ /b.(]t3(`T5(4H9(.`B(
+,οχ [^[)y;L32
++εαδ yJYqu
+,νδ o62(*qZ+y(j3(
+,πι yG,[(
+,ρη x|mt(
+,υσ 7~w(
+-φ AC/(-~9-F=E(Jw9*
++ηγυ GC=,0E3)DX1+(*,0VH*Z.~,tJI12
+,μα yyCS(
+-ε YMM(yGuS(
+,τ yL_w(
++θ .C.(_<7(`TS(
+,ηρ yJghj
++ι yJ^R+
+,ερ ydm6((18*)2I(
++νον yJ^\,()FN
+,υχ eW6([Y@(5a>>QX6(
++οικ R<|(
+,λβ yD)P(
+,μο yke\(
+,πλ ;E:((-\;y3a.(+\.W
+,ρμ yJayi
+,υρ =)=2/G7?I7,(y?`(L)j3?
++σεβ yJb>S[\D(
+-λ y5V;(DaZj
+-π y8m7(mQm*
+,θε yG4Y*4vF(
+,οφ 9;.+yU/i+
+,τρ Os3(*H:(=|=(]r5(Z?2(0~/(
++τ Cv(96+(=(-(G(+(3(-(H(A+S(*(NP_(-?}(--0(E-l(4()(;()(U(0(2(,(P()tU(/(0(/(S(4(9(,(F()(K()(z()(P/O(2-?(,,_(,*c(1()(2(5(,(_(3(6(L(K(/(a(9(7(1(+(U(/(-()(G(.(0:6(1-5(Y(Z(o+\*.0M(L(Y+9*A(,)[(5
+,αλ yJdcb
+-ν yG,?(@}3(ESL(
+-π yG,H(.P-+3?9+
+-χ yG,0(,V,*(E*2+l(-UpRg,K5.(+)P()(^(*(C
+,ελ oV)0VU@)(/+6+[(y*m07,A,+.}93
+-π y*SB+DXR(
+-σ yG,T(
+-υ ;Jq.
+-χ yJe]S
+,ι yG,{(
+-μ eWr(
+,οδ eW/(3C:*U9>((.,G(*52]z-+
+-θ g1-(^z3(,V2(^FS,(,)<(*+2
+-ι pr?*U9F((.(<()+,]{/*
+-κ \O,(10-(`\fT())d
+-λ yJhyg
+-τ yiHd0
+-υ yG,Z((0>)af2(
+,ων yG,{(
+-σ ];*.()(1hoK+2i-1.}28SX,2
++υγ d>J*amJ(
+,μν GC1(:R22V^>(:\6(++@(
+,πε yJ\9aOX<((]4((1:)
++ωλε eW-(+04).v2-:X2((+4,Kw2*
+*ο ,SI(a,R(
+*π y8j,+9~NC0Z5*
++ι y;I.(7HE+(-Fj
++π >g0-(<2F(P1?(*1Ty3C@7(/)d0S-)+p(6
++υλ yJrqn
+,ρ yJsz`
+*ρ )v(l*\@9(69:)E(4(R)-(*(.)g)L(+(3(,(=)8(8(.(/)=(H*V(2,d7Z+)(.(l(0)e(M)<(1*T(.4m(6-m(.+S(/(+(/3w({2~(7*K(,)z(/3w(Q:/(=(O(-+;(]3i(=(F(o*.(2*V(-+}(.(A(,()(-(c0S(-,J(8(X(5(0(N(V()(I(5([(L([(E(2(4(L)K(4)S(M(.(^)a(u=n(-9~(2,,(5
++αβ yU)0-LrU7.d+-
+-α 9U*2;;/,[?(/T).6)]+FK=AF.d+2(++9
+-ε eW2(FA-(=[.(_OF*
+-λ .C2(FM.(3f/(J1-(4k6-9:7(C71(
+-ο yJwpr
+-υ x|mz(
+,γ 0.7+]Q-(q3C-
+-α eW8(q39*();2,{/(
+-γ W0-16O-(mo<+()6,)1+,V].(
+-ε /b0()|21(),2H[2(5((0yFt8*(@)/
+-ι .J3*)@7()|2+H\-(;C7(y@Y4(
+-κ eWo(
+-ρ eW5([t0(:Q.).P9(
+-ω P}0(?74((P,*n-S*)`(.
+,δ eW2((y-(>D-(x{l5*(*02():,
+-α yJzl(
+-ε 0v(N(2+1()(=_3>>7**-Rj({()Gk0:(g3v(,BY+/(),0
+-η Ty9(*|,(N9/(JD2(J.?(
+-ι eW-(y<+R5(*.7()-(()-+
+-ο 0z22\\-(?M)>*+)?)m*C(_(7(/(3)\(97\.6()+-(+(0(-(/75)xMC+I1C/1(,<E
+-ρ y?|0(<~0(()=))Y3,,o0(
+-υ yaeJ(
+-ω yyZP-(,2*
+,ζη /b.(*J4/()<+rg-(DM2(?=:+
+,θ /b,(1x/(:w/((=-(:K-(/|-(=d-(]X2(
+-α eWS(QTL.
+-ε 9m/-:e1((=6*-S/(;C0(?>,(
+-η /b5(1x/(:w-(2u6+66-(yA+,(
+,ιν 0P1>(M.8(7+@()4LB]+2Dd.96n01()(:(*(bD`,.(0(L(0+8[E*/()):(*(5;c1(
+-τ ,p)>()+9R\,-)(+9(<+R4t.(*R(2YJ-(D{2P()/@))(,)4+1
+,κ 0V;F5b0(we,(3UB(
+-α 0P+44B(76x)-+>/50O+18~+76n+/())N()(>Di(A/{2E(E(5+>)-(Y*<:U+/0*29(**9()(3(*(.HN6(
+-ε 9m+,Si2(9_,+6@4+Mx/*RX)9-63(
+-ι /b8(Y.2(D-9(jQ;(
+-λ 0P+-)I+3E0NC>]-(*p-4aX:gJ(,7
+-ο .e,C2])/@R,.;i/(C8CK()*F
+-ρ eWQ(=)K(
+-υ kt4/8xH(O~<(
+,λ y8,`+
+-α .Q,)(3-*6E26()+2()/+P[4(?>0(
+-ε y2s/((;.(?v?U(+//1{5()Y.+
+-η eW`(v0/(
+-ι y7l-((?SB8H,)(,1,
+-λ YY0)*-1)1x3(DF-(H1,U
+-ο ,S-()d0+_G-(dP+_1{0(1\;(
+-υ [H3(n`db
+,με :)-(SV/(?>4(9M-(?`?/(S.(
+-ο Ny9(>]3(hD2((S=*
+-υ NyZEbb*D1X*92J(^NF*h()(v(*8Q,,)0
+,να ,S6(xxB4(]X;(
+-ο eW,(/a*-5Q(G(/)9-M*:()5;()420]2)6M(/()(3<k*,)])48\./()*.()*-:^+,.g(/
+,ξ yWbg(
+,π yAV.()q0(+cA(9g8*
+-α 4X6(X~C(CP8+
+-ε /b9(]t3(?>/(x|184,)-(()*?()*,
+-ι g3D5(C1I()8>E./+W2-(6a.(
+-λ Nq*2>e3(y.6>-(*.*
+-ο ,S.(a,T(y,S/(7s/)
+-τ VGR5YX1+Cy3(
+,ρρ ,S3(a,?(?>G(
+,σα eW`(
+-η y*BX+
+-ι y?|0(32,p(*L^HP2N(*7*
+-κ /b.(1z.?N*,+-w.(dE,)(;.g(+(c1c,2)F(.Uy9(
+-π .C4(_<A(0;7*7+5(MD1v
+-τ /:(0*E)13B*2(8(-=Y)?:{1(*j+,()+1)/(,w)*/2n+0())`?s,(
+-υ Lh;(*w.(=j.((4/()Y-(c,,x
+-χ eW1(JO)/KC..()-2)+*;Vh/(
+,τ j/N1
+-α /7PGbw)9?[6*HT(g
+-ε /b9(]t=(?>8(
+-η yDzw2
+-ι 9[6+:w>+A,5(?>2(MJ)55:/(
+-ρ .C-(_<3(i7/+->3))Y/,
+-υ eWC(v0Z(
+,υτ eW2(?>.(?v.(YWL+
+,φε eWC(cA7(
+-θ .C6(J,R)=82(
+-ο eWN(CN9(81?(
+-ρ .C5(_<<(=),(.n8*He,M[~/,
+-υ EG-()0(34P1(:_.(^KA*;P//:0,(
+,χα WLL(y-;U(
+-ε /bF(n8J0.z8(
+-θ M`4(IU0(gT[*
+-ρ .=-;GV0*)^-(>5/(=9.)]G-,>4B,
+-ω G891.(5-@G.(hJ2.]5/(
+,ψυ Nyd*yE~<+
++βαρ @P{(
+,εν z)e[((*F(
++δ yK@f-
+,αλ yK@SY()?p
++εβ eC/((07((43(y<DN+
+-α ,h-,)n2()3?(=d1(2A,(yVP5(*w,(
+-λ Ss5(9W2([39(C15(Iu8(
+-ω yy]u(
+,γγ w71*\97)WfI(
+-ε .W1()32()|8,[w1(y@Y?)
+,δε .C,(_<,(bt>(;;.(>I5(9.-(
+-η CS.(6h2(*e?()r/(Gj1(y.].(
+-ι eW?(y<+I*(+:*
+-ο eK-(y4}9(/</(()R0
+-ρ xzs2(QX.)/XG(0F.(
+-ω yy]g@
+,ζη 2.<)yOJW*
+,θ LSA(y6r5(F?=(,|0(
+-ε ,a2(Gq7(A,5(?>4(y)l.(
+,ι eW2(3C_)y5},(
+-δ eWd(
+-κ <n8.7yW+)*,)yEz/(
+-λ .QE*_.0(v00((c-(F;,(
+-μ 1RK2\-0(xzD6*
+-ν 0>P<]A.(DU-)
+-σ .C.(_<:(?>7()_2*qO1C
+-χ R<-(*y-(8I9(mj0+(+.((\.(
+,κα Ny.+>].((y,(8e.+P>+-C61+(.16HM9(
+-β Yq{0
+-ε w72(79H(a:0(CTF(
+-κ =]w(
+-λ .QD(HP`(
+-ο /bz(
+-τ FX1(?O.(/W-(*14*=52(]X-(
+,λα .Q>+(*12_,/(vk0()^-+
+-ε eWK(nM9(LwI+
+-η ok-(Q`.(:XS(0B,(
+-θ 95(I37)1()(?I:1(nM7+)Y.1)))-JB01(+,+
+-κ eK3(xyD2*:vL+
+,μβ F-i:()-6
+-ε eWz(
+-π =]@(8<9(?Y2(
+-υ Ny\*<L3(*-6(
+-φ =]E(OyD(
+,νε /b2(]h0((41(?>9(KF.(6V1(,|.(=i,(
+-η eWt(
+-θ y}w](
+-ο y<d_(:{1(5-5(
+,ξ 2U/([*G(mj0*
+-ε =]8(73E(-SG(
+-η y+3Z(R.I)
+,π eW=()Y/(s=:(6d=(
+-ε /bG(]t2(?>9(
+-ι 1_<)[w1()[>4EJ.*Hc>+
+,ργ 9c(.Ss-(?>,(D^7(*+D.1|5(
+-μ y+3{(
+-ρ x|me(
+-χ eK1((4[(062*
+,σ eWZ(dQC+
+-κ /b1(Ws/..)/(dE,((A2.`x:(
+-τ 0?2?);+.(-*@()*D3A+7(7+.()+9(-+FPP6(*m+.
+-χ U61(8I9(=),(*=,(VW9<)*)y
+,τα /7Z+(S2(`V5(
+-ε /bz(
+-η yDz{(
+,υθ .C/()G0(F17)Tl-(B40(YWE)
+-ρ eWs(
+,χ eW1(*j,/()*,j~4@().A)))DEE*-
+-ω eW9([t0(4T:(Aa2(*P-(
+,ωρ yG,@(M@Z(
++η eWw(
+,γ yWbz(
+-α 023+ER-)y2/M8)c2*
+-γ eW,(Hp3(8\3(<J>(Wg9(
+-ο NyI*>]0(tn-(9Z9-9w/(
+,κ eWm(
+-ο yBLy(
+,λθ eW/(i/,*-F5()Y/+KF?,
+-λ ,S0((6.(Tw4))H0)(dC)1x-(
+,ν w7D+p0,(01-*;fH(
+-ε 1/>9mP2(E_4(nwC(
+-ο y)8t(
+,σ Y6t(
+,τη eW?(xxqU1
+,χθ M`.(?j,(q?P+Bf/(
++θ yK[mg
+,εν yK\(T]1d^(*9n
+,υα yK[m+
++ι eW?((1,(?5,(M/1(209(
+,γρ Ipw(
+,δ OC2(0jC+fv.(*O-(0}/a
+,ημ yT|t(
+,στ <q+6(7+-()(0(3),?l.+8]4(bt-)0O(07W+02n*-
+,το Ip{(
++μεν yKPvp
++ναβ eWu(
+-σ yKQsh
++οδ 0h8/t-2(x|,-*(+<+
+-ι eWO(?>;(
+,εν z)eg(
+,ιθ y8}E(
+-κ .a(6*}.+[w-(6N-)0o/((d-*()-W+L+LIC*z(0(m())z(7)V()+q*d4.
+-μ yK<+\(1+m(8+d3^,(*?Zb
+-ν OX8*,t2:927(?>-(D^-(f00W
+-σ yMxA,Vh70
+,λι x|mu(
+,μο eWF(y.8J(
+,ξο y-T{+
+-υ MF1,Al25Dy,((O92().1Sz0++7/(
+,ρ X.J+5E0(?J?(
+-α eWq(
+-γ /b7(x|H8,(R01@*1(;x9+
+-μ /b{(
+-ω eWt(
+,σ z-/j(
+,τρ /bC(Xd;(
+,υσ 1a`FyK=;-
+,ψι yKVJg
++ρησ lL*9(*BWEM2+(79:)_.)Ki)7
++υσα yKkDp()Fv
+,φι x|mt(
++φασ y@,u(
++ωκ o8G(5]7(PK>(
+,νυ V|b4
+,ξυ eWZ()[A0EJ(2
+,ργ /b0(^n/(E[5((PE2Sz9*
+,χη yT|`)
+*σ R((0(*(.(-(1(A+7]I(,+c(3:O(,()(A(6j>(G(9(*(9<.(3(2(9(-(4(0(5(R(:(2(5(=(S(0(2(;(9(>)2(+(0(Q(A(0(-CX.5+S(4-R(2()-7
++ιλ x|,F(e`Z(
++σαλ xzX\(
++τ ]z>(y@p(6()V1
+,αδ yvll7
+,ηρ yXZx)
+,ιλ yK{vw
+,οφ yK|vi
++χ 2_*,yA9@c()+T(0(/(-<,(3-:()(;(-/2()*Y
+,αλ yKqp/
+,ωμ y6vv(
+-ρ yKpz)
+*τ D+2:(*1;()*@1I0.@0C(y*H(2
++αξ eW2(gP?-()Q9
+,πι yL(q_
+,ρ yK~V((*?R()6v
++δ l[?(l\S(
++ειτ eWt(
+,ρ yKG*1(_32(1),(3m??I(.
+-ι yL;g(
++ζιν yJO/(**ST
++ηρ yK~tP(<,)
+,σ MO{*
++ιρ yL;m(
++μ yL:v{
++ο yL;|(
+,ια yLC{(
+,ρ yK~x(
++ρ yL0(.(3uR(.(j(2(/
+,αλ yKXtK
+,ι k30.()/*>U.(IYC)(/5K?,,(
+-α yLCwn
+-δ yL;s*(/*.(/+g
+-κ yL0HJ(38)(1Dg())n
+,οθ ,SU(yGgO(
+-κ yLJX*
+-τ l^,04T0(Q|_+
+-φ yLLl[
+,ω yL0U9(39((//=
+-ν yL;_(
+*υ H4<17X8+(@(-5Z2(/:-(
++λ H8(0y,B(/(/r`
+,ια yL[go
+-κ yL\qc
+-ν yLYt)
+,ο yLYy(
++ομε H4L)7XF(
++σ H441()+L7W9-(@+/5Z0(-9-(*)1)y?E-(
+,αμ eWf([t2(
+-ν yLatP
+-σ H49)7mDky,e4(I@9(
+,ομ WdR(
+,ωμ Wdx(
++τ eWY(9(A(
+*φ yJk\`
++λαγ yIp0(({qs
++νου yJmsk
+*χ Pq@?()84.7(16U7(
++ει Pqy1
++ν yYUs]
++υν vfZ(
+,τε Pq2,()X;y;?.;
+-η Prg8h<-(
++ωμι yI|{n
+)βʹ ,0j1z(~7(
+)γ y\_S(
+*ʹ ,3{-
+)δʹ ,2r0
+)ε eWN(?>/(^q,(Iu-(-Y-(
+*ʹ ,3m1
+*δ /b-(E1P=@k8([t.(RP.(
++ι 3e/*8x^X`72(T/0?
+,αδ /b6(<{K+y5>J5
+,λ D0T1IO9(t>8(
+,ν DaeL
+*ζ d71)gr7)(*4G(+JU
++ευ d1A(+(;(L1B(
++ικ /71(Hd2(x|8M=(+:.
+*ι eK6((4.(?>E(]X.(
++θ /@(.y<w*3(+(2(d(2(*+0(>.>-d,*,b;=Hp+9()(A(**F;c2(
+,αρ eWC(?>2(FJB/?V-(
+,ετ eW4(i(E(503(CD=(
+,ην eW=(=)J(*=5(
+,οι y,p=(cNJ(*k;(
+,ωμ dSH(),B(
++ν eR9J()09()/2(+3(-ZB,
+,ασ eSZ>v47(
+,ωμ eWS(
+-ν eR(5(*aV(+.(v00(
++ρ i0N](+//dO0,
+,αζ yuhV7(*5R()2*
+-θ R<6(*-2(<q<(Be:(
+-σ M/,uyPa27(+`k
+-τ M.?+Jp)1Pu/(7^3`()+dLD.*(+1*
+,ωμ M.E+(**v@O9(v09(
++σ yKy.?(812+ME6Hp+.()(;()(x;d7(
+,θ Q--(<R.(-9,(6D-()S-(S~=,
+-ε R<5(@T/(6D6(bZ/(OO9(
+-η Q-;(<R8(dE2(,b<(3n/(
+,μο y\_n(
+,ομ yL7{(
+,τε eKV(
+,ωμ x|mq(
+*κουλ yL}vI
+*λ eK0(q~,()2>+
++αγ y7lL+=NLd
+-ι yM;k/()2w
+-ο yM;t+
+,ζ .J8()@9(2:?)yJj2(K(5(
+,ργ x|mS(
+,σγ yM=zk
++εκ yhV{+
+-α yM?o[
++λ yM@m)
++οπ yMC_b()@*
+-ο yMDv_
++τ yMEhq
+*μπ /b3(y46-)(:/+(6I6()+2(**7
+,τ ku-(p5fR
++φθ o(-(L+U,(61(
+-ε eWr(
++ψ y;p?.(:2,(63.()+24N(.;~7(
+*ν y)n+9Jpf8
++εστ yL_4(()n+
++ητ `,+-k[rD
++θ y55PI(;5>(,,6@<)N,6(-
+,ερ 1e,(y:,(,PyJ/(-ID+c0(
+,ησ eW2(NrF3O=L(
+,ιμ y55;)(@L?h.9(
+,ου +,0(y2DD0(,<6O;8(
++ι `1/;Hc20JsgW
+,αμ eWg(
+,χρ `,/*Di-(+~1(JrS(8(3(
++τ y\ym8()*M(,({
+,αδ yCK:(299v7FV9
+-ε y]*y+
+-κ y;I=+IX2((,Hd(,6+
+-π .C-(W_/(nbSu7D6(
+-ρ y],^a
+-τ yM^F`7KI(
+,εκ 7~,(Dt9)y00?D(/=+P[0*
+,ηκ yM_=d7JZS
+*ο D~3(7Bo(
+*π eCJ(i<J)
++αιδ YG1(3`C-(W-(v09(
+,ρρ eWx(
+-ω TMN:PH1(t[7(
+,τ eKv(
+-η eK8((4a(
+,υσ H4I*7XR(
+-τ H41((-H57a(.5d4(/:.(
++εδη LkG7y[_S+
+,ικ yOWQ(\W@(
+-ρ _42(1~E+ca3(L\.(+G6*
+-σ G}3(1/-(Jm0(FI-(<CI,JX/(
+,ρα eK4(/F0((/M:y1;44
++ηγ eWZ(?>7(
+-μ eKW(
+-ο lwz(
+,ρω eWz(
++ιεσ eW\(
+,στ MM*-+_3+()/.(*@7(),1y3V4(
++λ yMjRZYMG(
+,αν -(/._i9+(*55(+.:(h0(v00(43-/
+-σ eC6((<Q(971(
+,ημ VG8+(-2.NI/(O,9(()1(7l.(
+-ρ Lu.+@U0((43(>n13()-0Tl9.7712()(2
+,ου 0:0)FQ.(4q9*y>ZF((A.(
++οθη Wtp)
+,ι eC4(-Z>)(g0(
+-δ Mm{(
+-η RZ(84{(-.).(-F/)(gH2(**/aX(-
+-θ MmI;(-+EF[2/*8+-679(
+-κ IpB(Cf3(y?Z?(()<+
+-ω x{7G+_VZ(
+,λε eWK(aaS)
+-ι y\_O(
+,μφ /b1(y46c)Hn,(
+,ν yMfw)
+-η eW9(?>6(2=;(T\<(
+-θ .X-*^r1(ePI/+@.3(S+.
+,ρθ eWA(y4q6(2oF+
+-ν n2R+(u.(l_7(3C/+
+,τι e`u(
+,υζ yMkp(
++ραγ /Q7*cL1(.V8+hy6(
+-κ ,S-(`w5(-R<(y/S1(3o?7
+-μ yr03(42?+(?2(()?=
+-χ eC-((<0(-F5((g9(pe/(
+,ωμ kDj)
+-τ kDy(
++τωκ G1H21;+/=;0(JH4+Sg0(
++υκν /7H(FIG(
+,ρα Dmz9
+-ω Dm-6JV2*:bA((0LA
++ωρω yD5a9
+*ρ (t(2)x(p+V(0()(3):(4*y(-*y(?,@(//;(3(V(,0E-\(*(:(d(8(r(-/l(?)8e[+@);+`(-(,)9(,)7(z(/(u(3(r(Y(](J(F(,-h(9*=(L)g(-(4(.(K(,)q(F(W(2)9*0+P(-*.(0*E(1+e(B/S(..A(K,6(-)G(D(z(5(@(.*~(B,y(K8I(,(1(8(>(.(@(@(o(0,}(/+[(133(/(a(0,W(-(O(1-/(.)g(5(J(.-y(.()(3+U(-(J(-/Y(4,((-()(4(<(4(.(/
++αι OJ5(UKF(y.a4(
+-τ yW}8)QVI.(+=+
+-ω R<A(;C-(?>3(x{{F-
+,σ V*/(y:=/(2:2(/@G,
+,τ jA.)*PM+y1A:0(/2(
+-ι yytD(,N5*
+-ο yv+Z(
+-ω y[FT(
++γ yNNZ)(*H.
+,αμ yNOzm
++δικ yN-`g
+-ξ yN1Pt
++ι 0Q.)].1(?>1(to?/6\/(
+,αγ Ip]*Cf-(vk-(
+-δ eWu(
+-θ IpL(,}L(
+-ι >V8(;e,(;71((42(vk0(CZ7(-,(-
+-λ eWw(
+-π yBLp(
+-σ y5Sv(
+-υ eWw(
+,βα Ip2(Cf@(?>.()Z2.ei(-
+-ε 6M20;K8(Cf0(A+7,]-2(
+-λ Ip3(Cf>(=J0*R]*uGP.(
+-ο 60,1(E298t+1().*F<8(@~+/=+*-)k)3SW-+
+,γε Ip1)Cf1(y4w3((*/+(/-(5m/+
+-ι eW9(y4wC(5v>+
+-ρ IpZ/(*+->i+0
+,δα eWx(
+-ε eWv(
+-ο 6M9*W2h(
+-ρ y\_m(
+,εβ Ip9(-|-+=iT(
+-γ Ip7(Cf4(1`-(y+AD+563(
+-ζ .Z5(^|>(Nz,,H*;?
+-θ IpK(CfG((y-(
+-ι Ip.(+-.((0.(*>0(>C<(?>1(
+-κ Ip@)+-5*@a7(^I(1>M0(
+-λ >V0,3B2(CfF(
+-μ ikv(
+-π 66/+WIC(?>8((P2+
+-ρ Ip/)0rOU:s-(CJ2+M?*,@s-+
+-σ IpC+Cf9(?>,(G3+:UX,(
+-τ Ip^*CZ/(
+-φ eW<(tnY(
+-χ 6,(?>q1-(0-*)L(5(qA3(61*y3{,(
+,ζω .[:?C(.9(+,-(:2(Cf:(Nz,.Fu-(P9,(
+,η Ipz(
+-λ x|mx(
+-ρ TH=zyDZH))NC(
+-χ ?)z(
+,θ eWp(
+-α yrIB(
+-ε eWZ(h69^SU4(
+-η yW4u(
+,ι .C,(CUN)Cf7(]X091d-(
+-δ X.N*fv>(l24(
+-σ bs1(*c4(?>U(D^,(
+,κ eK9((4=([t1(Bv7(
+-α =],(45-(ClA(so4-().((C+T
+-ε Ip?*76(/4X9(2X/E6R0,]-.(
+-λ Ip?(Cf=(Mb-(BF@.
+-ο 6{/(:t.(iI3(BG9Z
+-ρ O<b(
+-υ In7*(*L(Z|:(t[.(
+,λα .C/(CU0(+-?+(0:+@Y6(
+-ε x|m/(^q?(+}4((,3)(*?(
+-η 6u.)>(:)(0A**>0(yNF-(
+-υ y8~3(K*<(FgQ+
+,μα eCu(
+-ε 60,(OI-(4Ba-
+,νο Ip8(CfT(DM7(
+,ξ IpC(BN0()@.(/B1+y:m5)
+,οδ 60.+;f70-r0(x}}7s
+-ι Ip1(0K.(B]>.y:mA)
+-π N~M(>XR(
+-ρ Ip3(6=9,5Q,(?>.(B[3*
+-υ .<52<D,(5A2-=e0(-L1+\L+0+~)6
+-χ 606+;v,(*v2(@a/(Wo>+
+-ψ TAt(
+,πα 65LI()<=F9+N98/(]X(>2X+k
+-ε x|mQ((PE4
+-ι x|mT((PH,
+-λ Lu<(@aZ(
+-ο /A-1()/4^=5(?>1(
+-τ 6t9+.h-(7@?(@a?(
+-υ eWh(
+,ρρ .C.(64105I@(CfJ(
+,σκ +,,(+?-(CUE(,}7)>h;(
+-π RV2(0u+4(,992/0(_6.*RK1(
+-σ .;23();90_-*(+(-@{(2BU*P()*;y04+,
+-τ Ep,,,(3+*GFlAG1(?>.(Pu(g
+-χ IpE(Cf\(
+-ω R<<(;C=(xz42(1u5(
+,τε Ipc,>k,.
+-ι IpB(CfO(
+-μ Ipr)
+-ο Ipk5(*+.>g(1(*-;s<)2)G(:
+-ρ Ip/(-p1(=u/(?>>(
+-τ eK,((4,(*G+\;}(1e()08`AO(1=A
+-υ x|m]((PE(
+,υβ OXb)=~>(
+,φα J9*.(++0CC2(=J80rW2+
+-ε Ipc-Cf-(x}H+3
+-ο =]2(4;=(-p?(=u8(W--(
+-ρ Ip3(-R@*0j.(5Q5(h2+q
+-υ eWo(
+,χα pSP*2-2(1@1(
+-ρ Ipc(
+-υ eWY(
+-ω Ij/((.4(K)0+r8F(
+,ψη yNbeu
+,ων eW_(?>=(
+-π yIpZ(
+-ρ UYD(O<M(
++ο yO>y(
+,ζ yO0fw
++περ yO1Z+A6>(
++σ H}(,y.@i?(*(E(**t(.+=())2
+,αρ yO>?((*TK
+,ι yO>b(
+-δ yO>4)(3hW
+-κ yO>?)(2ZT()01
+-σ yOHj)
++τιν yO]t*
++υ 7~t(
+*σ C_96(*.<*N)S))33FN0(?>6(320/NQ+2(d(1
++ουν C_r,Iw0(
+*τ eW@(yE=NX
++αλ y0Xa>
+,σθ eWo(
+,υρ x|mr(
++ειν eW>(yE?CG(2DB
++ο yP+{(
++ρ yP+wp<D*P*^*?
+,ι yP+{(
+-ν R8(>
+,οβ yP,QfQ0Q)
+,ωδ yP-rm
+-ν yP+x)
+*υ y+5f(k?7(
++σ eW2(D]Z(^x7(
+*φανε 9`4(Sj?(1j.(GGH(
++ευγ eW7(1Se(
++ην 9\-)(,@+x|t2)\f/(
+-ο 9`?)EP2(8(1(u:1(I?5(
+-ω g1S(
++ιλο TA\(
+,μω yDg{S
++λυα yCCL)(*EC
++ορτ eW?(`lQ?=C0(
++ραγ eWu(
+,ικ eWr(
+,ον RV5()j/(9>8(y*g/()G?(
++υκ Lh0+<{(,+f2(Y72)UB4)?:.(
+-ο /b3(]h-((44(Y+<(Ck/()|0(
+-ω yBLm(
+,λα eWW(?>B(
+,ρα N}h(
+-μ bsH(
+,σι y(Jn3
+,τε x|m2(T0[.HS2(
++ωτι xzv\,`h:(
+*ψ MJZQ
+)ζʹ ,6{1
+)η y<M2(/4-(011+
+*ʹ ,7|/
+*γ mswi^@)jB,+,
++αζ _t/))z+7+g3(0D7)xxD;3
+,ι msL(():bx~M(^
+,ν yM5xe
+,σ yM6s`
++νυμ 4Xu(
+*δ eWA(x~pN1
++αλι J+55(@4)Q-W+
+*λ y5ffZ?S)I(,*t
++ικ y[wl(
+-ο y@,=(CuO+
+,ν y5ghg
++ουσ yMHN\()SE
+*νελο yMQvv
++ικ y[sz(
+*ξ N/2B?P0(?>=(I>0(V4-(
++αμε F-u(
+*ρ Q^*:;x/(Z6/(5/T(>z*C
++ω Cgz-
+,θ eWm(
+,σ Cg(2Ioy(
+*σ g17(^z6(>P@(@]6(
+*χ Qk+7(,PX^O,)
+)θʹ ,8{1
+)ι .C/(8{-(N@9(:[,(,b2(_U0(
+*α eWu(
++ιν x|=[.y/qE(
++σ 9q`*Se:(
+*γκερ yQ:{<
+*ε Ar\2()2EKc,(mL-(
++ζ ,S0(a,A(oPK/V/2(
++ρι yQ,jw
++σ eWl(
++τ Ar9((,K]K`8(
+*η ArZ*yAsF(
++τ ??-(*[T+Fu7(
+*θ \Ix(
++αν Q/.(<<,(\10(536(/_L3
+-ο FX-(y8^G.,71(+:/(G|/(
+-ω Y6;(x})Z-
++ηκ ??0(yTKM((*@S
+*κ y,b5(*N2)IqX/As2(
++ρ .tDH()+..yBK(+*FWd.(
+,αν y\_w(
+,ι .u7/.{Zf().GWd/(
+-δ 5o=((*9*gR4(
+,οτ .t4+()P7.z2yWf-(
+,ωσ .tK/.zC.Wg1(
+*λατ yQ7tn
+*ν ArV=(),A()3aKb1(
++ακ W?/(+T5)J*C(vLI.
+,ξ x|mG(
++δαρ yQ;CS()`{
++ετ Ars*
++ητ ArZ(]sI(e)(2
++ν yQAwA
++υτ yYVW)
+*ον yQ?mR
+,τ Arn+(-.S
++σ eWn(
++τητ yQ@e@T4<2
+*πιν yQHtJ
++ρασ yVU4(O`O2(,/+
++τ C_D2(*04Iu2(?>/(Y[+,(3)0
+*ρ TAB(9>>(?>9(
+*σ R<?(;CJ(`T:(
++ιδ yQTs2
+-ι yQTf?();d
++σ eW?(jK\5
++τ Q/(9CAgg(*7l()(1,<(w_v(?T8(y
+,ει eWl(
+-υ MM(.+_S`()5Z(*1@()+GC?/+o?.(
+,οπ g1A(-?F(
+-τ eWD(.s[@
+,ω MqT(?e9(
+-θ eWx(
+-σ Mq3*Dz-()[<((+4<
++υν n^`)
+*τ yQ9k:
++τακ /b?(yIu;y
+*ω Arp+a)5(
++μ Arg(Kd:(
++ν x|mS(SQL0
++ρ yQFw*
+)λ yxz/+
+*α SG2(uzM1
++γι /b.(y)O?);R+7();@]E6@
+-ο P2@/`,SG
+-ω yDRs9
++κ yt:l8
+,ιδ yQgq3
+-λ yQhkv
++ν Tj+,7~dP?h+<TE(.>x*?(*,B;}(/
+,ασ diU*Z{2((72()I8(
+,ηθ ,S/(`>F((m;(?>.(B71(
+-σ di^(y,)9*
+-τ dk8-(*-Sl(.((*F]EV-(
+,ωμ di9+(*MH(++-(h2(?>1(
+-ν Tv0+7rZ*(m.(FA/(
++ξ E`-,j=.+kDe.
++σ Q(-*6k)-4Y,4(95b(F+:)5,/()+5bu){()*:2e-(
+,αμ eWs(
+,θ ,S-(iVR-0d/(
+,ι BByD
+,σ llX+
+,τ M`8)+E8(<Y-(.m80(:+,
+-ι y0dy?
+-ο TA;(y0FH(
++τ y120((59LHcPF
+,αν yQ{z{
+,ει y12?*HrTYCv):
+,τ eW4(/=<6)82(lI-(
+,υν Y{W8()(8Jp5(
+-σ Y{0*()6(VBV,
+-τ ohG7@I?((/2N
+,ων yQzaF(+2h
+*ε 6s34M,(-Y^6/(C/+0u*6()+6:h3B1=8)
++γ ??^(yf`B(
++ι 6v(0>)(-7(*/Yy2+CJ-/(9?9(,/21=1(
+,αδ yR3xq
+,ο y>,.(<8.((9Z,
+-ν 6v+=>)(,hy?1/:-)<IF?
+-τ eWo(
+,στ Lw*17)(JW](-,?1+->/)5V,)+K(/+>/1(<DA1F*D1:),()(?
++κ =]3(:E,(=\;()Y,(Dg0(;DDC
++ν x|ms(
++ον yRMF(
+-α .;7-()2+_C4(,p+>:M,(ay11:i,(
+-ε =}3I()AR<S,*;-.(6G+.aC(M05(2(*(6
++π (=/(+6.(b4/(yB=G((7<,
++υρ PR4c_;(-(Ld2
+,σ x|m4(AyD+()F*
+*ηγ xy+,?.K+-()*<2*(2CV-/+l[dZp02
++δ y>4{(
+,ον y>3y(
++θ Oq,3m8(^(2X`-C(26]*0(+)9)D,*BB(-6-+.
+,ο y>4p(
+-ν eW2(W[Y,-@/(7+25
+,υ R<.(jwe)e_4(
+-ν Q=*9<B2(W[S4-@0(7+2U
+,ων eWR(
++κτ yBLK(3[X*
+-ι yBL>(BvK(
+-ρ yR2|v
++μμε VG;9(,.?()+1uG1,(++,(+9*BI,+
+-υ eW?(,uZw
++ν =g+0.1.,Ko,<Y0-*;;12;^-(3w2,2+,((S(1()3H
++ξ cF.(0W2(S/4(5w.((3?+6_6(
++ρ 0b*.D9+2@c2(>f47(*+6(,(;ToL?73,<()(O
+,εσ /b8(yJVgE
+,ο eW4(,0.*:^@+Q0/(5(2(
+-υ Ls-+(*-(@aA(>f7(_I2((c-(+{(.
+-φ G}2*(-06(*,UER.(.p0(b72+*\-)
+,ω Lu-*;r,(pQ^Z(++a
+-θ Ls+,(*-*@a1(>f8/(*/2()*G().<(,(-cz*2Jm1(
+-σ 0b.2D9+-(*,*,G(-<B8(>f41(*,4(**2(*(1(*-.(),/y/g,(
+-τ eWh(
++σ eWJ(>o9(@lE(
+,θ y~ZN(
+-η eW5(p\5(25TA
+,ι yXJ40(7,1(y+D()UR
+-α /b6(2:7.yFU2((72+O.-(
+-ο lqO-y:mE(
+-φ yR4{(
+,μο eW.(xzk/)-OD6(-EI
+,σ eWs(
++ττ eW9(.F7((0(.`}-+(,/*()5.
++χ yQlv(
+*ινθ y0s,((>h*I9,w
+*λ SG=(uzO+
++λ SG?(uzY+
+*ο R</(RY-(AzZ4
++ι y?_O:(/,N()9B(*+Z()-F
+,αρ y?fO.
++κ eWC(ZR@(4j2(
+,αμ IZw7
++ν eW@(y++7(
++τ y?_[(
++υσι 2X(?ED*-3eF*(?GMWQ+3<,+:
+,τ [W*o(B5A()SgWP(1;M0J(*,H(\*5()*;
+-α yRTkC
+-η eW9(FA2(=l2(iQ9(
+-ι [UF(2*C(v04(
+-ο [Z/((?b1().(
+-ω yQzu(
+*υν eW?(JmR/g*.(
+*ωιμ J@7):p/,aWK-Hf3(
++σσ y3Xq(
++τ eWg(
+,ιν yRIqS
+)ν (=1(yn19)(.>(8L9(
+*αυ ynLz(
+,μα ynL{(
+*ε eW9(jq+B()(jD{87(*4A(,8(
++ι ynLa(
++ο yQM-)D~v(
++υ A*(F(v(/+y(/OO(6R4(t8~*h)3(T()(31w(m1V,)*r(2,u(L(X(B(-)E(,(n(*u`()(x7})2
+,μ g1/(rC9:<(S(
+-α yQN*O().f)2(kCrr1
+-ο y,p2(U[aR<(2(
+,ρ ynLv(
+,σ eW\(y0q=+
+-τ eCv(
++ω ynL{(
+,μα ynLy(
+*ιγ 2E;)ygOa/
++κτ eW6(y4=Z3
+*ο eW7(/j45y)-0F(*(;(+C(
+*συ ynLx(
+,μα ynLy(
+*τυ ynL|(
+,μα ynL{(
+)ο ,S/(a,9(y?*-(
+*α I~9(CX5(7lQ/ej-(
++ν uDt,
++σ eW;(7lc+
+*δ yM*tY
++αγρ yR^ym
++εσ yM*k(
++ηγ /b?(M_9)/~N(
+-ο eWr(
+,ρ yR]LmInGc/<9(
+*θ 4](o*20/I4;?()+18u(6jC(wUrG9(-/s
++ε B/0(60.(5B.(y5b1(
+,ιν 5f..J6L15b.(H+-)Ab,>(.+>;K-(
++ητ .C8(QYX*
++ουμ Ws=(()A(5b9(uk3(
+-ν y2s4(Qkk(
+*ι 31(0(5(-(**2(:(L())/(@(-5X(.48(,(@(-+5(-)1(-4](1(,(u(z+9(+)10H(/)\(.)1EU(,.7(*,E(3)8(c,2f1(-(+(M0j*9(2+6(/(-(.(U(/(4(@({(=(6(n(9(:)B(Q(=)[+4()(43U(Q:.(2/O(,
++α eW0(-9Q((.8(
+,ιτ yk+w(
++ειτ eW,(-9@)(,2((0@D
+,τ jhr(
++η Q(;.Au7)(,/.[_1)(o1)2?(B()(V
+,ησ jl{(
+,θ P}5((*-(<K.(-RX(
+-η eKM(vwJ(
+,σ eW1(-9>.(,8/(0*0(-+3(c2,
+-α R<2(;C9(-E49(h1(980(
+-ε k]x(
+-η jlA((pZ(
+-ο :):(TPL(P3E+
+-ω /b/(c.,((,X,
+,τ >+.+7]3-+E5-<Y0(-F1)[u+/()+,2y2P(+)9
+-ε eC1((0-(-KG(oW.()G?(
+-ι _X5+(23+50(:dz)F(*2k0^.(
++κιλ eW.(y?U>=(*E;(,2I
++λ x|ml(
++μ yKzs>)P)I-?+E
+,αι yKnR?()2Q(30*8d,(
+-ν cF/(*9/(e?D2(4.)(+:R
+,εν yKzrN(++?)M(<-?+J
+,ν s3_/UU:=
+-ι s3c4(..@UO.6
++ν yRc^+H,3(
++ο 3S-)T4-(314((.7(oW1()|:(
+,ι yBLs(
+,τ y[eq1
+-η y[epN
+,υμ eW:(-9?*(.,(9~.(
+-ν eW.(-9?+(.92pp8(
++σ eWw(
++ω CS2(OAT(
+,μ jld)y(>-(
+-ε RV:(c/D(44L(
+*κ Wf,(xyn-+@k0(:f\*
+*λ 3i(3>:*2(+Am-u(.4+(/+.(/>2(62Z)03m+21[201~)>()(@))(81f(?(V(-.+(-/](.)5(47K(09{Gf()(8(++^
++αμ A7O(
+-ι 1e3(T02(.I3);3B(
++εμ A7_b()(H(,*4()(WcK)>JX*02[(I)t*8(*(?)?*?)k(7*Z+1
+-η 1e1(7QD)9-.(t|1(H.-(
+-ι A:*C(*-E)Q)G\\ZG(*,G0o.-:;),
+-ο 1e-(7Q<+X+.(.0-(-F08JX2.<N.(
+-ω yRltN
++ι Dd=*(9DtyLY,+
+,ορ iM,,ZV2W()JU().W())R+:00c>-(
+-υ z,OZ(
+,σ .C1(yAgL+(*6.
+,τ I{qD
+-ε Oa3.Z(31P8)C()):3e/))[(M()(>(A+D(T*I(Y*R([(ZFx<+(;,8
+-ι I|OJy0u5]/:-)QK+/
+,χν :M-(3_.)y)}>+(*GQcJ-(
++λ 6x(/=~)G*|(1;-(,=W(2()(1+X(,+_*:3m+7*504(4(-.,(Y)2*O(0(`()(^(*(b()bo+W(/2w),*R(Y+>*A(9+9(++B(K(/(*(50x(?/t(52+(->r*?()(.(X(_
+,α y>,z(
+-κ Q+)0:L)w36-6NW(},H(82:*2*W*t*|+0(;([4.*6-O(|(W-*(SBm(),t()(<,e,G(.({,05=(K(9-h(|-D(A
+-π eW-(Mx1(*I0(/:7((/D+<B5)
+-χ x|m2(6L=)1q;)N{0+
+,οι eWC(WT^(
+-σ y;VL(,N8(3]0(93/(I:6(
+-τ y>,y(
++οτε eWk(
++υαθ G~L(u-E(
+-ν eW?(1.D+01=([@.x
+-ρ y>,M(@xS(
+,βι yS(tk
+,γα y>,3(-b<(6g5,(_K{
+-ο kag-
+,δε x|me(
+,ει eW/(WT,((,;5(+?+fy4((*2(
+-λ eW1(UOP)*-H(
+-ρ y[Ft(
+-τ x|mr(
+-υ yS-m]
+,θε W3B3(*-(ev2((05(<A.((d+q
+-ρ GBI.()H([=2(
+,ισ yS/dc
+,κα R<-(Np.(>3-(Bpdi
+-λ yS+XY
+-ρ yS,zu
+-τ y>,S(=cC(
+,λο y>1(ihQj(
+,μα TA4(:o6(y)Q7(<R8(
+-ε y>,L((,;1(+7(0X-(
+-ο eWZ(
+,ξε yS3wi
+,ομ y>,Q(/yS(
+,π yS0X?
+-α eWx(
+-ε yNdy(
+-λ eW7(?>1(@ET-
+-ο yS0<VQ|A(
+-ρ RcKBV>8,Mm+D
+,στ x|mb(
+-χ x|mv(
+,τε .C-(_<7(J~,=-73+Gs;1Cc3g
+-ι yVYo/
+-ρ eW-(Uu?()^4((,29(*,[()2+f{4+
+,υμ Ym;-V^F(
+,φη yS1yv
+,χρ 7~.(Kz5-1]-(My+B1Z0(<}5x
+*μ Ar-(Kd,((z2(lQ`(
++ατ eW5(YT4(;w`(
++π 9]0)yAXb<
+,ευ yS6{,
+,ηι yS7f]()7l
+-τ yS7t2
++φολ eWq(
+*ν \I-,RZkM
++ηθε x|mx(
+,ρ x|Y2=9ES9(4/Q1i)V6y*-(5(;()*5(,(1-@1K:+)2()(.
+-ε x|Y1(9QY13;.(
+-ι x|Y709U:6()*31e?B<L,;
+-ο Np.(>f5(=).(*)>(9E2(1u(06y-(
+-ω eWt(
++ογε z+9{(
+,υμ TA^(
+-ν y/{?((/B(T\>(
++τ eW/()U*0Og2(CTVA
+,ι ySAh1E?9(
+-κ ySCsl
+,οπ eKJ(
+*ο 8>b((5A(
++σ /bP(*+2([q5(
+,ωπ eWm(
+*πλι yZ,y=
+-κ yZ-d(
+*ρ eW3(<O2(>.9_
++γ y|(_+(*B-
++ει /b2(u3,(0P>+(.30QP-(
+,υ /b,(.R24()-/WI8(),+5>:/((D+002+7VK,(H.79
+-η 66u(
+-θ -8)/*R-(TT)31H<(),2:>:-(0N*.QX-)Lx1-
+-σ 652+()1+WID(;E+Y(+,((*/T+s,(x~w.+
++θ eWt(
+,ησ eWt(
+,μ n^f0y334)
++ι \O|(
+,ζ eWR(v0N(
+,σμ ??4(:|;(y1GO(
++ν n231KBW]UU/@()-:-](<
+,ει n2^PFU(fKK(B6v,7()1L0F,F
+-υ n2S4mU.(3B3:()-2-]+<
+,ικ R<.(Cu2)KBc.
++ρ ,S>((62(y/n;,K+@81K,/
+,ωθ ]z/(,516QH7*(-08J}?1
+-τ ,S3((62(y/n9((.;:O85(
++τ /b-(yKt[*
++φυρ ySRFZ/CLL
+*σ yM*426d-)(9I8(*+?)i5U(-(z
++ακ y]eq9
+,χω y<ML(I>F(
++ειδ l[/(S0bo
++οτ y[yr,
+-η y6h-(4b/(@V\9>;/(
++τ y]c])
+,ου ySqwx
++ωσ y<M?(j0;(
+*τ 4i9XQw(jKJ+824(u/=-+.0(7())9(~)4(0+5+.+3=824)b*K?*,25=*M([.E)W)E
++αμ 6`+PEN(3:b(-.uAi().c(*Bm()1lKs(1Pg*/
+-ι x|m?(V96t/g7(
+,π R+-*y1[T*(A0()F-(6}0(
++ερ 70R+yuBG+
++ηρι D>J`(.3P()*Iy6>8O
++ι eWt(
+,ζ .C/(C(0(D<3(=)-(XKJ(0c2(
+,μ xy-3(+h?(V8Ve
+,ολ yZ{wP
+,σ z-/y(
++μ y,p7(8]L(n`6(
++νιω eWt(
+*υ 4Y),(+/Y=8(10:(/B+(-*2(-(+(-2i(T4P(/-p,*KA(,-j0*(F(1)T(<FEF8(.-m.F(L
++ηρ y6vx(
++λγα C<m)
+,χε yZFr?
++πλι yIpC(8;`T
++σ yOqaF
++τ eWy(
+,εσ eKS(94P(
+)ρ /b5(]tS(`T6(
+*α eW5(KV+.-X@5,REIj1*.
++γ y@K,I()+EFC.2(+(7(,39)X/9(.(0()(0(@2=(<(1(j69(*;?
+,μα eW1(?>.(B^/2/5.(5S)c*P+-/<)Z()(D
++θ R<4(<=1(y?hD((@<F
++ιδ yTLa)
+,πο yTo99)F+2
+,τω eW,(?>/(L+.(33L*)Y8*
++κτ 3>N/_X1(oW8(.G2(
+-ε 3>H+Z--(b.,(<D@(7V/(
+-ι /Q>+(*/H+j-+yI(7d
+-ο g4p,
++ξ /QNB+l*,_\(-*F(,YH2+5a)^(*(]
+,ει y[F[(
++οτ y7^v+
+-α eK4(Uk`P2t2(
+-η eW,(K[62-Sc7
++πιδ 7uM(yDT:/
++σ /b<(]t;(y@bE1
+,βο yV>y(
+-υ yV>|*
+,ιν ju.(i<PV(++zS]-3
+,σ 3a,-(2-,^|8([p.(=.8((c1(
++τ eWF([t6(cm?*
+,τ 3>+-()+,()-/(8(2(C*0()(9-V(,YM7+o]/(
+-ω 2~=-_i1((,I(Ui2(
++υτη y7^{(
++χ eWJ(
+,θ /Q2(cL8(,2/(*L5*hy1(
++ωσ 7u8(\(-(E=(--S:*2m,(7C<13V/(
+*εβει P}\(
++π N6(3(+-/)O;0,x<2(/*J(/+8y.c(0
+,ον O`K(=vT(
+,ωδ O`R)eu0(*?6(
++σ x|md(
+,β y1n4((*P;2:-)
+-ε oZ(R:P24.mJFMA)2
+-ο yV>i+;=4(
+-υ 8a./(3(:yEQOo;4.4(0+.()6X
+,δε y1p])
+-υ eW:(ofE);=A(
+,συ yV>S(
+*ην /b7(yPal4
++στη oE4.8,1(V,8+MFB(
+*ι TAC(9>G(y,v-2
++αμ y.;0(PQA((*OpUV.(
+-ε bKw/
++γκι yV{9)()](
++λαπ yVog]
++μ yVpv(
+,ικ yVtg@
+,μι yVttF
++ν 8>.*(+,-(2;EyFA5-(N;S,[2(
++ο yjNw,
+,ν eW`(
++σ /b_(]tA(
+,βυ yV>`(
+,κ yV~x/
+-ι yW(tm
+,τ I0i(DO9(
+*ο 8>[Z(++1()(2(,(?(-.IDM(-LZ(25C(48J(,<E(-)((9)A(-()(<(J+=BH(-
++αγ /b-(]t3(mo7*+C;+
+-γ eWv(
+-ο yTOK)(B/.(u1*
+-ω yWb;((\B-
+,ιρ 7u.(*U.+N^.0()(F(F)3PR.)In(T+{3.=|(-<JE2
+-ω 2L3(-qF)yTf9)+U-)
+,να 8>0(UA4(mw2)(B-1)H.0(Z.(
+-ε eW?(FA1(O^:((B2+)H2+
+,πα eW[(
+-ε 4X9(X~`(
+-η yV2i+
+-ο 8>9(FV3(6j0(1P/(fdC(0T,)
+,σπ yW49()WS+(Q8*
+-τ yqSkS
++β 7~-(UD.(prY*
+,αι eW1(?>/(YUD*(b@+
+-λ eW5(]t+2(l+M8`)4)p1-(3,((\-*=~(1
+-τ 3[+-y=6(M(p(f().e()HY()3S()1[()(z(+2`+B(2
+,εβ eC5((<3(?>.(-E,(V=1(+?3(
+,ιβ /bN(]t9(qh?,
+,λε eWu(
+-η eW-(]r,+:s2w(L3*(\+2(G6)*|3+:m*/
+,ολ eW2(q3H,(\,/(L.+=e,4
++γεγ yTu0).P3(4d.(2F6((`1(9;,(
+-ν 8a=(yF+D(,a2(
+,ιν eW2(n98:(5?+
+,νω ok4)c|,E(5@<(b+\(X,d
+,ον ,S,(y2FQ+<U-(3i*_(p58
+,ρα ,S0(a,/(CU>)vNB*
++δ eWR(q1H(
+,ατ yI\`(
+,εδ yWVZ(
+-ι y,p1(D[@(9y2()A7(
+,ηλ 90-)TC3(Q2B-:`-*-C0+
+,ια lX2(*_0(fTJ(,a7(
+-δ yWV[.(/1+(+9+
+-ε x|md(
+-η yVdR(
+-κ yW\ql
+,οθ yW`{(
+-σ yW`r:
+-τ yW`zB
+-υ y6vD(3UT(
+,ρο yTKZU)62L*0-T
+,ωσ yWVZ((29)
++εβ yWH{(
+-α 7~9(B=B(6T9(rp9(
+,γγ yXEt9
+-ν eW-(mr57(SF00M0(
+-ρ yh,S(2EL(
+,δο yW`y(
+-ρ 8d2-S70))c1(nB*/(112;_.(
+-ω yW]{.
+,θ yX^|)
+-ε eK4(n,4(Pr=*
+,ι /b2(yO`E+(;0*(O;+
+-δ eW?(nSE8W,0(
+-λ .C/(2:./U*M(o[/8-;-()A-(
+-π 8A,*Kc=)DO,([+9*);2?())^E/,)
+-ρ 8>,(I*4**d1)wR6+);*1E0,*(*);
+-σ eK:((4:(p5H(
+,κα /bK(yQmS)
+-ο eW7(q=;((+G+
+-ρ .Cz(
+-τ yVdI(,aW(
+,λ eWy(
+-α eWJ(moS(
+-ε yWH3+
+-η TA<(:o;(=dI(
+-θ eW0()Y3(o:3*(--+(;./(J7,
+,μη y,pU(H{H(
+,νε ??S(y@oL*
+-ο cCw(
+,ξε R<M(Y\P(
+-η yVd;(,a?(
+,πη yX<{(
+-ι y*|A(Qb2?*-F(/s2(
+,ρχ ao*0+g.()Y1(o:A*(;.((O6*)L,*
+,στ yTT+/(-.+(*,5(<-+)(,+.o6(
+,τε yX^{(
+-ι eWz(
+-ρ /b9(]h7(yFcU(
+,υτ eWv(
+,φ [|L(DO;(y3b?(
+-ε yYGx)
+-η Ct(9Ib;(mw.(,/E*Lk/.
+-θ y8}O(
+,χ 8>0(UAM(v0A(
+-ε ,SG(Mh3(-b6(
+-ω R<u(
+,ωρ yVaz1
++ηγ 8B2+U=4(mo;)Wg-(
+-α y[Fr(
+-γ yV2f+
+-η y@e3(;aZ(0@7(
+-ι g14(lk9V)HDe
+-ο eW,(mp2+(//();,/)60((*+-,S/(
+,δ eCf(
+,κ /bV(
+-α eWb(
+,λθ g11(o??-(;<4(J/(
+,μα yLrV(7lD(
+,νε eWv(
+,ρη eC2(vDM((c9(
+,το yV5S+-9?(
+,χθ eKP(yA2N(
++θ 7u.(yHh_+7v-(
+,ει yrIu(
+-μ yBLp(
+-σ eW,(n@-,+n?-([*FDA0(
+-ω D~9(1o9(y-p4D
+,ομ 4611()>1+fA(yHL:+?n.(
+,υμ 46.I()>V+f9)lE)H5i+,ME49?n-*
+-ρ x|m-(5a5,sk\8
+,ωμ 462+()I+F-.(;C9(
++ι eW.(?>1(Pb(20r7.(<).(+(7(K=2(8)-
+,κ \yS@=t3(D<.(
+-ο yWe^(
+,ξ \wx2
+,στ UP-*8/5(er,+0221(G,+/k8(
++κ eK;(q~6((<B+
+,αθ R</(;C>(?>4(W2B+)M(/-),(
+-λ /bF(]t1(EK.(UUC0LQ/+
+-τ 8U*9U*6(_6,+7,+0()+K)G+/()+Z(Y0(
+,ει /b,(yM<,)+gH9
+-κ eW?(v0T(
+-ν yWHa)
+,ηρ eW2(mwC(.v2(O7.(
+,ιν yNZM(0YX(
+,λ yWKhl
+,ομ g1:(=dG(L+9(
+-ν yWN{/
+-π yWO0U(E=-(+:2(68.(A*.
+-σ y>9e(
+-ψ /b6(yET,(2]2((+B+(66)
+,ρι 8I23yD?.L/~4(OO.(
+,υπ eWc(
+-ψ x|,H(opS(
++λαβ 8N+<lG-(VY5+(b(4(L(0(,)J):7*Cs,*
+-μ eWY(
+,εγ ok,(ccY+)8-*())/
+-λ Y@K(yA1?(
+-χ Y@1(_Z5+B\D(F(-((C1(
+,ην yYAji
+-φ yk+q(
+-ψ 8U9Jy582)*2W)
+,ογ yX3xv
++μαχ UQ3*8.3(pA/()rR1
+,ηθ RV5(y-a-r)=O,
+-ν `G,(lM.(.b7((P.():9(
+-τ yKGQ)3QS(
+,νη Qvw(
++νο RV<(Fc1(g;K,
+-η eW0(ruZ,
+-ι RV3*y.vdS(*(6
+-μ WO+9+1/02~3(mt3+()+4(L+0*@;M?H+/
+-ο yYMx)
++ξεν >+.*0U.(.hF2@>6(dV)D
++οδ aq+;tV@1(]D-
+-ο /b0(yC:9(\aT),X5(
+,ιμ ,a1(d75B;|.(+O4+Uc+;(,0)(H+T(K+Z(`/p
+,ρ ok2(d?\3+|<+
+-α x|mp(
+-ι x|m1(V`L;
+-ω eWm(
++παπ yW5h8
+-ρ 8>9(lW0(W)D+.W3(7m.(
+-τ y6q-(<U>+(s-(2]?()172)F(3
+,εμ UB:*8=E(a~-(483++c,(
+-π y[Fg(
+-τ eW0(iV22,A-(I.7((+:9
+,ηλ eWl(
+,ιν yXJU((7H(
+,οδ y=3O(7vL(
+-λ yIpa(
+-μ UBS(
+-ν yX\z;
+-ρ 8>;(UA1(mo=(
+,υλ z(;t2
++ρρ yHN,(4)F))88+O`5+(*,*
+-η yTOD*(1)-)/2.O`.,
+-ι f58*w*mS
++σ (W(1)D(?(L(D)?(4*;(,(o(^)/(9()jZ(q(6(?(2(p(.(1+4(q(7(4(,*H(.(4(8(*(C):(/(C(-*R(1(j(,(,+0(s(/)L(Z(;(,(*(.()(5(G(1(/(.(4(1(K(/(G(,+?(2*~(G(u(2--(,(+(K()(2(l(,(V(.(`(.()(J(/(-(F(,()(4(8(,(+(1(,(:({(.(*(.(-(2(@(0(:(.(>(:(\(L(@*.(<)--a(.(Q(F([(1,:(2()(.(*(0(:(2(0(2(B(-(/(.(*(5/[(4))(-(C(;(@+.)`(,(U(K(U(9-|(L(^(/-_(,(X(9)t(9+/(\(M(0*X(3(0(-(+(.)F(6()(/(J(?)L(/(=(0()(.(V(I()(9(*(y(<(/(?(.)F(-(.(,(X(9(/(2(+(4*p(2(a(,*m(,(c(.(4(1--(-(b(A*Y(t(=(/(+(=(<(2(^(t*^(2.X(-(p(-)z(-*((A)*(2(,(<(0(-)H(3);(7*n(,*i(-(N(.);(,()(.*P(5(`(-(1(-(5(,(5(9()(3)4(6(b(-*=(.+~(3()(9)6(6(=(/(/(G(*)7(+(.)E(2+m(.)>(:*\(:(k(2(v(2)@(-)m(,)p(.(4(.(y(-*4(0(m(1()(2+[(T(M(-(A(-(2(.)E(1)E(-*((E()(>/9(0(=(r)2(u
+,αγ .L(2)>0((K-0()(/)*(40Y3-(0(,Sl0(]{+/)k-2(,+7()+4(*+6
+-δ eWu(
+-ι y9}y9
+-ν .C-()G.(]t?(?>.(
+-ξ 0.D)*O1([*5(_gA)
+-π =v,*O`:(gR.*5d-(FT1)
+-ρ .C8((G@*)(:(]t-(y<c.(
+-σ eWx(
+-τ eWH(c-[*
+-φ x|m`(
+-χ .C-()G?((K5(]Q7(=),(y1V.(
+,β /bP(
+-α /b-(+g.+Fq.(;C3(
+-λ vf8(529(Wn9(
+-ο <x+LP^-(>]=,(J,+)C0++x.(*p+0lB+/
+,γε .W7(_(9(y8Z2(1[,0
+-ι .JH(+=1(]QS(
+-ρ xzXW(
+,δ 5/u(
+-ε 1),+,.+0XP9(,<2+y1>2+
+-ι 5:2(>s2*.65(;L.(?5/(Wn*b
+-ο ikeC9h)-q[./
+-ρ .lN2(uS(
+,εβ /b0(JY6(Qx2((`<(JK2)
+-γ .J8()@H(2:?-
+-δ <j,5(*.-Pj8(,<8,x}S.(
+-θ /|F?(*)k(Z?=())y1<.<
+-ι .J0+)@-(2(/)+A,*P[1(AC+.
+-κ 1D0+(+(C()(F(*<V4H(-Ol<(
+-λ .J82()4:()(L(352)3C((y({yP@(.
+-μ /b<(]t2(?><(
+-ν eW/(]{1.(n32(|0,(,,.()02
+-ξ TA3(9>@((1?(8v3(
+-ο ykel)
+-π /b/((;/)JF-(;C8(
+-ρ .JC1()1.)?K(
+-σ 0?.,5R0+Om7(AD-,+*,(?V-(
+-τ eW1(Hp=10(+/D~4+Wg/(
+-υ yHM*?(+(-()+I()-D()-R(+I7(+(.(6(3(*(@(+(S4[63(+*:(*.<
+-φ 5:.)XE;(_g<,
+-χ 0M(.)A+6+B(Q*t/(-sCS()*2(_(m(j*2/E)E6j(/8B.(=s)4
+,ηγ 02(,(~(.0YM3EB)7jF3*(*1**|(-
+-δ eWr(
+-ε .WF()3L(]t2(
+-κ 0|(/Cs(0)H,/(M(,)*91,x.,uC.+5d*,
+-λ .W@2)37()|-+).2AZq0(rE0l
+-μ yV2B*(<G7=4A(
+-ν eW>(^j<5()+H4L,/
+-υ eW=(au82(4F:
+-χ /bC((N?*]B<(
+,θ /u.+(++8(f.5/^0)(+,*U>0(p5-(
+-ε /uA+(*(2(.*@]Y7(vk,(
+-η .W6/)F.+(32A()2p(Y-;(,+/6++4;`),;<-(@6,/
+,ι .J90()57)?=()F0.yS^-(
+-ε 1)E+\V2([t;(
+-θ .Jz(
+-σ R</(Y\1(<e0(,i4(>}0(3)3(
+-τ /bY(7\3(
+-ω .J{(
+,κ /u5((e/,\o@((41(
+-α .V+.)40(*6+?()*20`)/19+9Is4(ho+,N4,((,=R
+-ε /{(-)K(-\89(?>-(HR6.>G0(
+-λ /b6(Mx(.(+(97x=([t/(
+-ο 1D,+\;5(>e+2(X-(HR52().;
+-ρ Xd9(l[Q0()1/
+-υ /y(1)JLj()+a()1l()(@(*7b()*5\5,(rR(-M=+-
+-ω 1DU((-9(ytu9(
+,λα 5:-+/g.,(),2()2+P[>(
+-η <{X/b_.(xzM-(
+-ι yh?v(
+,μα <m.*(G,+(i9+JP4(,{.(y9-6((/9(
+-ε eW5(,<S*;*2(
+-ι x|ms(
+,νε /b2(Xd.(-8-(=)0(1@0(uJC*(*/+
+,οδ .W2(yRr;0.>B0
+-ι 2U1)[*<(/B/(Vc,=)i@+
+-μ L.2*.6H(;C3(y.6/(
+-ρ x|my(
+-χ (=,(=UJ8D@/(3T<(rL*`
+,πα 2[K*AS-/AP-(
+-ε /b5(FE,*?W<(?>.(Y[21
+-ι .C.()G2(H@-(=\8(fR/(2G90(305
+-λ eWt(
+-ο yh?:(+V9(()8,
+-τ /b9(/:2)Vb5(?>2(^q4(
+,ρ yOM:)>=E)
+-η 9bA(@Y;(;C<(y(22(
+-υ /bb(tI9(
+,σχ 1f2).74(-s?)g,7(,/1(*{1(
+,τ eKL(\)>(
+-α 0r(.V8*6Dm,*1^.0(,*2(t43()(V/x+.(-11=+*9/|41)2(/+b(,
+-ε 0Y,-(.-217*1Sh2(Hp3+L~/*
+-η UP2(5r2(*</(v0>((c9(
+-ι /u>2(++;(e29(7/10m,+S{1(
+-ρ .l?/(uS(yT|.(
+-υ eWj(
+,υλ y8FR)epG(
+-π eK@(y39K<
+,φα yBx6(D(Z2
+-ε N(+,?W/(]}(A)i9:(,.9()2=())Y().<
+-θ .C0(_<?(y(2?(=\2(
+-ι 5f2+WpE(?>0(I>/(e+8(
+-ο N9,*)O0)=v2(]{M;
+-υ /b0(FE5,(9-))O/(=v:(FA-(
+-ω /b6(-U5/H+,8Sq-(1*.(=O2(
+,χ /b0(*,.+.9-(-q<+l>7,_+-)
+-η eWw(
+-ω /b;(6/,)?L.((20+y:~?(
+,ωζ yrIy(
+-κ /bw(
+-ν 9b{(
+-π N}*-CnJGE?)d()(ZF9FN(8)?1V({Sc26
+-ρ /bl(B]6)
+-τ yW}{(
+-χ eK>(
++τ /b-(yO*7()A7((`E),d.(
+,αξ /bR(pPI(
+-σ yX^c+(S*g
+,εθ eW.(<r,(]<N+*g.(
+-ι .C-(_<-(?>-(Uh/-,s2((A-+(R/8
+-λ yND?(5*F(
+-ρ 8>,+(+0@(-(<h4(-[G(/)rXV(+(.()(9(00,(8+C
+-τ (=,(4C0(X~7(?>/(VY2((_02/`2(
+,ι eWs(
+-θ 8I+/U6:(n>-8+\B+
+-μ 8I0CU66(n(-<(*2,(<(4
+,ρα /bx(
+-ε /b?((m35C;+-Dd-06n2.(+)@\9+-Wc5(
+-ο (=-(/M?((m6,<V,(KI9.yCf.(
+,υπ eW2(?>=(Vl?0)@9?
++υβα eWs(
+,δω yW]|1
+,κε eWY(y-S=(
+,λε eWy(
+,πα 8>7(UA-(,54((:.)ju(K(w9(
+-η 8>?(UAM(
+-ο yqDu(
+-τ x|mZ(LHD(
+,ργ TA7(r@J(6{F(
+,σ yYX`W6f1(
+-ι yYYnZ
+,τε eWv(
+-ρ eKF(yFcR(
+,φε 8>7(YN:(k057(w:(
+,χ /b,(7\,(N@H(*+2(lG7(/e.(
+-ω g1x(
++φ FX-)IR*,\R2.:~.-(*\.
+,αι 9[8(S{C(tn@()A2(
+-ν 90=+TO.(P}=*:`3*
+-σ FX8*IR-2\8+J(B927O3*)Z-R
+,ερ yDL-,;F:2(+I2
+,ηε yXVu(
+-τ yPQ(Z0+/`(*oq6U(-=q(@(I*7()*?(*)<
+,θα 4X,(X~B(nRB2)]@=
+,οι eWs(
+-ρ yHe,(7IG4(A2(9}1(<<.(+z.(
+-τ yXVx(
+,ρο z*)h(
++χ _tG+vN/)(-,)(R1((+>(
+,ε _tD+()2*-a3()Y/(o:.(-D-(
+-ι /b-(]h,((4-(-@.(9}/(GZ,,:w*-(*52
+,υσ eWm(
++ωρ yV)OyGRD(
+-ι UY,(7}:(mvLL
+-ω N}4(Uo9(<M8(G:F(
+*υμν ,Si(
++σ /bd(*+5([q,(
++ταν 0x0)\^7(5p1)H-0(()2*2].(:W,s-a-(*P-(
+*ω 8A-+Im*93P/(PcB*4O1;;*1*(++1PL).
++ι Z/-,\4Q()JC1F;,(
+,μ eWe(
+,ν y8]t+
++ρ yXff`
++σ y\_p(
++τ Nw(-X((/){(5-r(-N}04(4nf(*(8()(-*?(v
+,αγ yY1ut
+-σ ,SO(
+,ει yKZ5(3>X((+89
+-κ UQH*y)GI(
+-ξ Nw`.
+-υ yVp>((+=<(10(*<+S
+,ισ yVp`(
+,οβ yYDpg
+-γ eW0(1A2*g(:((-48(*<**D2d
+-κ .e-1J@/(y-rO(*J3c
+-λ yVv9((.D(;IF(
+-μ y88:(F`<(*MOl
+-ν yY?VaKB6(
+-π vf:(_2P(*O?b
+-σ yYB`g
+-τ yVq(y(.gp*E)f(..`
+-υ .C?(_<@(pA?(
+,ωσ yVpe)(*0.
+)σα eWn(
++ι y/zH(
+)τα yh,{(
++ι x|m.(D^.(2G4((+3+(+.(7m8(
+,σ VG4.78,(JH1+Cy4)
+*ερ 44/?(,*B(/39(U72y@i9F
+,ν D-eEy(u.(VE.(
+-ι yreq?
+,ο eWn(
+,υγ 44+5(12L(*9F(3-2(J1-</(/Dc/(f~5CI=(94T,(
+-ξ 4lj1p).(
+,ωσ y}wu(
+-τ 4@RDY?9(
+*ην eW/(yE?82(2G7
++σ D~:(7B>(]Z?(
+*ισσ y{_nU
+*ο ??w(
++ι eWr(
++λεμ yQE;c0_Ng()+Z
+*υ y~Lg<
++σ yneuA
+*ω C`-.*89/Gf.(JH=2[E<@
++σ Ep?*Gf:(x}eG0
++χ `,.3Hh-+(*(987/?:aa?
+,ει `1--Hc5+8920:bS4
+-υ `,3+(-,+He(0Jp@*()0(7~>(
+,ικ yL_y(
+,οτ yL`M(
+)υγμ yZA{(
+,αλ y[/_v
+*δν y[.vw
+*θ >1.((7-);{2(*-,(Uc,((8/(xzA,(
++αγο y[8cp
++ι 9K/(y7+.(:h]V(*.x
++μεν oOL+5FD(
++ων y[7o8
+*καζ MXe0
++ιν Q+E)
++ν Q+8..(;+6T7(1.=+
+,οτ Q+2*-~=L6U5(1.@*
+,ωσ MXS+
++τ yZ>m3
+,ευ R<9(y0*92(+L)
+,ικ yZ?ZL
+*λ a:(P?F+/Y~hF/X)r
++α ySWu(
+,δ y[1ez
++ογ ACv(
++ων /b4(pT/((I0)Oq6+258(Sc90
+,ρ xxVZPOy>(
+*ματ eWr(
+*νθαν >1.(>8/(UsD+Jl12
+*ξ CJ_U
++ι ^F(/y=mF2
+*ο eWj(
+*ρ LA*0C1(F+,(4*n*6(R(7)6(.31ma(.)6(2(y*|+2.r(y+_(-RS(FGb(2
++αμι y[3{e
++γ y|(Z\(*<Y
+,ι y|(W)
++ετ kZnd
+-τ kZe2CI>(
++ι \Ot(10,(
+,κα LB?,UdV(
+,ν xz-^?(*10
+,φλ y[4wz
++ο eWP(
+,υμ `8@(yKRS9
++πολ xy~B(+5J+?w1(
++ρ y[5Zd0v/Z(481
+,ων y[5_5()?r
++σ eK1(-E@(7>=(*n/(
++ω xy-x(
+,δ xz-S1(*2+
+,σ eW](?\C)
+*σ y+5w(
+*τ eWy(
+)ω x|m4(/+3(;;0((K.()|,((+=(
+*γων @Oo0M0.(
+-α @Q>9y:AZ[
+*ε yBLt(
+*λ <F.)G>(<x}mNHKk57()+0
++ησ so9(R<-(_2R/
+-α eWK(y@bS+
++ουν yuV2(0_;,()UF
+*ν eW@(?>-(^q0(
+*ποτ y@O2(+61*f8+-([S4
+*ρ xy~t*
+*σ ^Q(5=.({UR-J(*(x9n(5(x)2(R.*(.*>(8YmJI(1(,(.()(/
+)ϛʹ ,4|.
+(ρ .C,(y6p*/
+)ʹ (?6@)10((*(1F>>*
+)α yxN.*/F8(
+*αβ eWF(wNR`(@(K
++σσ y]~GU,jVN
+*ββ `G2(x|aiR
++δ ?z-<Wo(4y8zt3
++ενν y^_{U
+*γδαι x|ms(
++ησ e.y-
++ουη y^<zh
+*δαμα ybkgv
++ι YZ,)3p.(-Lg0bS)x
+,ωσ joi5(**.TY,*
+*θομ xz+u*
+-ι g16(:y<+EFC)TF?(
+-ο y\_w(
+-ω y?|v(
++υμ eW9(<S;/EF6*PU28+p2.
+-ι Ws.)J787,j+8@[4,PW2F+n8E4P+9
+-ο eW,((B.(YW?*PV?G+o2+
+-ω y@I{)
++ωμ eWw(
+-ι g1L(X@U(
+*ι ynLI(
++δεσ /bw(
++θ y^cmK
++κτω y_=j(
++μου y^?wm
++ν eWn(
+*κ yJ^M2@4@`
++ι yJ^k(
+*λ x|mo(
++ατ yYmv,
++λ yYk@*(,=+
++μ x|m.(N{+/5-V+
+,ωδ eW4(s@i1
++τηρ g1I(qhC*
+*μ y^A`*,S>v
++ν ybm{l
+*ν eK2((4X(?>2(qm,,
++τ eWF(Ot?=
+,ι <Ow-
+-σ <Ss:
+*οδ z)ey(
++ν jol+ov-(
++υλ y^`ya
+,σι y^=gK
+*πιζ 4<P87T6(0,?4
+,σ 4<NH?X97AH,((J1(=).(=<(-
++τ eK<(y2^D+
+*σ eWK(6y3)i.9.
++δ z)e{)
++ιλ x|,u(
++τ eW,(-@=*(*FG
+,ων /b<(]tY(-A2+
+*τ eWG(?>N(
+*φ ok;(jZ<(4^6(
++αηλ y^Jka
++ιδ /]LDfB?(ln?(
+*χ \tC+y9O]*
++ηλ y^1k\
++ι \tu*
+*ψακ y^-@h(KLm,F5u
+)ε ,S2(Om0(9>2(?>/(^w2(
+*α ybo(2,)t)
++ν yfpm*
+*βεκκ y^pyV
+*ε eWH(=)F(
++θρ m^Q)
+*η yk+u(
+*ι eWJ(`T9(
++θρ :-2(SR-(0/F2()1+76/(y-36(
++ν y]Ct(
+*κιμε y_+x_
+*μβ /bA(]tO(
+*ναλδ ya((_
+*οντ .C9(_<b(
++υσ 4X0(X~L(06?*
+*π /b|(
+*σφ ybrkv
+*υ :--(SR4(0/62().+(.9070.(y-3,(
++σ `h2(4rA2(28+70-(
+,ατ eWw(
+,τ meY-
+*ψ /bu(
+)ηʹ (Gh7
+*γ 4L).a}+/p_Z)4w(8
++ι ybpw^
++ουλ y`Bi)
+*θ Y@K+43.(vw.(
++ει TA-(,tA((2F(G42(
+-σ Y@Z(G4/(U5(5
++ησ TA8(,tD((75+y@j2(
+*μ Y@-)y2U(-Bln-
++ατ y~Zu2
+*ν ybq{l
+*ξ e.:5(Q0(xyR/(*bB)
+*σ Y@J*y8H,(<y2(
+*τ Y@A+.=(.Sd,(]N-)<y8)(E)0
++ε Y<]+y,/0(
++ιν p)(-pf{(
++ορ yHVZ*BEBZ()+/
+-ε ybtT/
+-ι ;j.(EQ/(nB2(BE,.()Qd
++ωρ *W1(yE~R(BEB6
+,σ [+>.6F9,2g-(M?/(d:>(
+*χαβ y^~x^
+)θ (>1()30(yGk5)
+*ʹ eWh(
+)ι R</(*-/(9>3(FA3(f:A(
+*ʹ 7~t(
+*α TA3(9>A(y:v>)
+*ζ y^5\](,>Y
++ʹ yxNX(
+*κταρ xxF>)iW9c
+*ν eW6(XhR=(4;<
++οκο y?@F+K^Ej
+,τμ ybwlg
+*ξ y^5[,(,@,
+*ο 4X0(OvL(HF6(y,;9(
++ν \OM(yLYU(
++σ z*)x(
+*π y<oO+`c7(
++ιδι m5xY
++τ eW5(?>K(Z<C0
+*ρ yxNZ)
+*σ eY[(
++τ x|my(
+*τ TA2(yL5X*5@6(
++ʹ yxNY(
++ζαρ yc.vp
+*φ x|mq(
+*ψ -73+`H1(?>-(Z;2,()4.
++ιμ yc@zU
+)κʹ G`S(y`WR)
+*γʹ (V`DyBP0*
+)μδ G`C(y;kD(
+)ν y\_l(
+)ο eKA(?J=(y/A?(
+*α x|m3(91A(K`A2
++σ PI+1eUK(K`L5
+*βοαμ y`83(+C\]()<Y
+*γ ?}(;vw(M+P1(P=A)4/:/
++ερι yc[X(
+*δ ybx>Q(zW:
++αν ybyYb
++ι ybxZ4(*Ig
++οπ yb{sb
+*ε eWZ(
+*η eWk(
++σ yIpx(
+*θ yBLP(
++ι m\g*
+*ι eWu(
++σκ yxGP9
+*μελι l[4(bX7.;]>?()5(
++οφο yckfy
++περ ycRYE
++φαι kq(/)L(-)3.o+Na;p6,t(n(yCp(2
+*ν ,S-(a,J(?>9(^w0(
+*οσ z*xN(
+*π /b/(7o2+N-.(?t,,>K:9Ca12
++αλ JC{*
+*σ eK[((4:(
+*υ TA>(9>O(
++β yd+l3
+,ει yd+y8
+,ημ yd+^1
+,ιμ yd+n6
++θ B]12yIr_O
++ν yG,T(<oH(
++σελ ydMxU
+,ι 4A5)yX5F0
+,τι y,p7(_^A,
++φ yd8d.
+,ιν yd8m5
+*ωδ mea(
++ν y6vV(K`M8
+)τα yxNa)
+*ο eWO(
+)υακ ycGl5
+*ετ y2sp(
+*ησ m[{,
+*θμ eW?(x|OBc
+,ιζ .C/()G3(E+A+@qC(yFW0(
+-σ yBLn(
+*κ yBL{(
+*μ x|5h,y*>,(
+*ομεν (=0(dH8.w*[(
+*π -N1*y0{0-_0dJ
++αρ x{j/(_t.(8saI
+,σ z-/Z(
++τικ ymRt)
+*σ d\.2()-;(>.-(c,(06-.D6E+(3-(
++αμε ds.)M3L)Q`L(
+,σθ d];+)sX(
++θ ,S9((69(_z-*M?C(Xg,(HS4(
+,ω y2sV(
++τ y2~X)/yK(
+*τ y7lF(0xW(
++ηρ d1v(
++ιδ ??=(y(l5(L5Y@
+*χ 7ua(y*9/(
+)ω ycg{(
+*γ yb|vK
+*μ So(9uy),@g+.(-*-(6US(+8-(.)BGa-(
++αι G=(-yDP(f()(q()qc()(`(.(p
+-δ /bm(
+-κ ycgd/
+-σ ??Z(
+,λε ycW`+
+,ν x|,.(fcf,
+-ι [U9)y0:g(
++ελι l[Q(
++υλ ycmzO
+*ν eWy(
+*ξαν ycyvv
+*σ eW-(?}-)eG0P(Y3<)i<+>d.+
+(σ eK,((44(?>.(^q-(J9/*->/(
+)ʹ +K<(Y{2*GN4(y*e3(
+)α eW2(y4q/(*n6).,G+
+*β yd]tB
++αωθ \O0(3i1(x{MgX
++β yd_jH()7)
+,ατ yd_+F()sh
++ειρ ydch`
+,κ ydavz
+,λλ ydbum
++ιν yd]t@
++ωρ yf>y)
+-ι yf>a)
+*γγαρ yf2gx
++ην yQQ0(;bpd
+-ε /b;([c3(y)mS6
++ι yZm0(2D>H
+,ττ xx@:(kxX,
++κτ yf(o(
++μαρ xy-3(k6*S()<{
++χων yexgx
+*δαωθ yd^f,
++βατ yd`{)
++δου ydzqZ
++ωκ yd{h^
+*θρ _4.(.?-((4M(=Y8(
+*ι eW?(=)-(Fs/(
++ν e`D(x~]?v
++σ eW:(y=d.((;X*
+*κελλ yTY.(87eT
+,ρδ ydi_(
++κ IU0,D*,(A+.(e4cs
++ρ Yf(.y3/`(
+*λ L_<,@w5(0.(2va=*
++αθι yeDzS
+,μ ye@Z8
+-α yeASk
+-ι ye@`a(*8e
++δαν ylyu0
++ευ L`2,(q.-()22@,/(0.29lh,(ID-A/L/(
+-θ L_,)()N5o~,+()3F
++ημ ybd5(*Zj*
++μ yeKiB
+,αν yeL}d
++ομ yeMn+
+-ω yeMe)
+,υτ x|mt(
++πιγ C4+A/*/Aim(/`B.(6,g\
+-ζ eW9(y=je+
+-σ DdG((80?y^MR.
++ωμ yeMe+()=]
+,ν SlG(y9RE(
+*μ eW6(y(5b0
++αι eWm(
+,ρ yefr5
+-ε yeeSj()Pe
+-ι yef_*
++ι yedi-
++νιτ yehp^
++οθρ yelv{
+,σα @d-(2O-(@k-(y)r+u()hd
+,υη yeoj`
++ψ yemC^()`f
++ων yedh9(-4j
+,σα yekr.
+*ν eK-((4E(?>/(t[>(
++δαβ yf,SQ
+-λ yf-va
++ιδ <\9(y_]`,
++τ F13(y>Vo(
+,αβ yf<vR
+*ουλ ye=+?)epZ
+*π eWL(
++ρ y6vM(=D-(6j->
+,ι yZ~y5
+-κ yfFth
++φει eW.(y(l6n()L^42.(
++ωρ yf>s+
+*ρ EH0((>G(Gx.(y(o;/
++ακ yfHt6
+-η yfIgY(9/E
+,πι yfJ1Z+jIA(*9B
+,φθ yfSN`()FX
++βαρ yfK]f
++δ yfN]N(*2w()/+
+,αν yfO{n
+,ι yfNc1
+-κ yfQrX+f0D
+,ον yfN`0
++κ EH+,(>tk()*2()(0@U(\
+,εσ E^Q(
+,ι E^Q(2Z6@=F3(
+-κ E^2)()k[()*6
+-ν E^5(()H,()=H
+,ω E^1(_Of+
+-δ E^A(()^*
+-θ E^2(M?.(:8S2y)T,(
+-σ E^,(_Og/y)T,(
++ματ yfVw\
++ξ EHjN(>-)(4(9G`0(
++πηδ yfXrx
++ρ yfGVJ(:BY
+,ακ yfIZ0(9?;
++σ EHg(H+9(
++χαν yfM{m
++ωσ yuSr(
+*σ eWF(?>.(x}N1((-4(
++βατ yd`|*
++ιμ yf\sg
+*τ Oz-(D0),2})0n\6((+Z.
++αν yf`x\(+)]
+-α yfao_
+-ι yf`3)(*q{
++ορν eW@(y)A[0
++ραπ yflwn
++υρ yfqrn
+*υλ yfzs,
++ρο yf{v;
+-μ yf{{M
++τ y,p/(-4)wk;?*(35D(6*=(L(-*.3*
+,ωσ eWZ(
+*φ 90/+9/3,C</(Q27+?{7.
++εστ 904,(),A9.9/(*,67t,?\O5+BF(2
++ηνε Ty8(8]3(?>-(D^/(5-@)
+-ι TyH+8],(+c2-(-3*
++ωσ 9086()(29.548s*0Wd(3)S(2*B3-?{00*D-+(.(:
+*χαρι z/F|+
+*ωσ ds9)y-_W(
+)βεννυ itv1
++σ itt0
+,θ it|(
+-η eW{(
+,ωμ ity(
+)ε )@(O^y(b5m(z3L*:7<+I?>(7T?(R(*gW(e)L*...
+*αυτ y,p2(pG;*(37L(6+M*R;+
+*β Kk>.(/*/()+3.C6-ySy.((5(?().+
++ασ =]0(<Y:(;H6(\s2(E;4)E`2(
+-μ y~?_1
+-τ >f8+Lc(1y,x*w()Vi
++ηρ eW1(y-?b+
+-ι yjom2
++ομε Kk?(CE<(
+*δεκι yh_Sd()/y()@M;w0(
+*θ yu8<(.,7((:.(()0(
+*ι MS.3@,4(y7`,(.,-(
++ρ FBT5Q2,*ad,/HD1(5~.(
+,αχ yl0w3
+,ην yl1m^+|/(
++σ eWd(
+,θη L`F+@v](
+,μ MR,/o2K.`UH((),s(+(a
+*κουν yhUf(
++ρετ yhL01()S0=R7(
+*λ eW8(Gx(?.W5(\00++l/(
++ευκ yi2t`
++ην y5VmV(+*S_C.(
+-α y5Vr(
+-ι y5WBE()Zg
++λ yi5z2
+,ι x|,F(l1:-
+*μ yi9q(
++ε yi9{(
+,λ yi:Y)
++ιδα ykee)
+,ρα yiD{f
++ν eW5(5I0*,*40y/D5.
+,ει x|m9(?3c(
+,ολ .Cy(
+-ν eWr(
+-π s-F)y9*H(
+-τ eW=(5U6/+u9-y/D-(
+,υν TA-(9>5(4J:,-)-(-r-(jQ-(
+,ωσ .CD(_<W(
+*ν eWN(..-(6z3(*=2(D^1(
++ατ yiMv(
+,χε yiU(/
+-η yiKZg(2JC
++ναχ yiU|S
+*ξτ yjxq+
+,ιλ yjyOv
+*ο Us1(yMH5((*1((90)(a9(
++σ XkR(
+*πτ >f,)yOA.(@?S2
+,εμ y:/3(Wn_H
++φωρ yistc
+*ραπι yj5oL
+,φε yj6{0
+-ι yj6xV
++β yjSG((2J*
+,ι yjSF((2?*(.1U
++γι yj=up
++ην yj9w-
++ουχ yj[lM
++ρ yjN_8
+*σ yu8h(
++αγη E?F(g6E.
+,λε eWb(
+,ρκ E^-(_O^0y)T2(
+,φη y~pz(
++ηπο eWv(
++ιγη yBLM(YyM/
+,ωπ eWQ(
++ωκ cF-(0?@(xxa2(-CD+8a.(
+-ο y\_X(
+,μα P8T(=;L(
+,ρε yGDL+-OV(
+,σμ yeZ?(,~;)/V=((A0(
+-τ eK5(xz@5(,v2(,~>((72z/`4(
+*τ yMlt(
+*υ yu87(.,;((*8((83(
++ηρ yjnk+()/+
+-ι yjou2
+*ωσ ,S2(`w8((4U(
+)η y{<S,(*-)(N-*
+*γωρ yhr{6
+*ειρ yi+jU
+*θ pr,(xxzhN
+*κ x|m?(whK(
+*λυβρ yi7uT
+,μβ yi7U5()G^
++ωμ yi6`g
+*μ xx\(E()(Do[[*
++αι ykMM(<(I>
+-ν V}*2(x+-Ak(=0K(9pL]<(*(9
+,ν R<<(yA>g(
+-τ x~0.(lE1((-T*
+,σι ykM,((-h+
+,τ yi}I(
++ει y;f,+Cx+.*t*C8u(?(+m\(0(z()(l;v(3
+-ω 16*2y9^E,()1C*50*T4)`*h(1
+,ρ YO,*E6fj()2P(6(1
++ηι ykMu(
++ικι yi@uG
+*ν y4y)9h>,(.,2*(*P1(r2+
+*π eWj(tQ(E
++εδο yZ~^F3671C<7+
+*ρ yj4^(
++ικ yjAh[<v8(
+*σ *\)4yuf+Q*xL/(*-+
+*τ eWA(y71=(23?*
+*ψ eWk(tP(S
+*ων *WJ(
+)θα eWF([t.(ib5(
+*ε eK4(?JF(
++ν ycQ-)(-4+E49((81(
+,αρ y|vZ)
+*ησ x|md(
+*λαβι ylNx>
+)ι eW8(y7`<)
+*α eW1(?>.(O~C(2t1(
++γον pr7(Fy\^
++σ x|mu(
++υτ yu8v(
+*β Kk>(yGBF(
++υλλ yk3yb
+*γ ykJ)1(**c(403(*)T()L?0`/:(++`(,(?(+)/
++ησ eWP(y-SM(
++ν ykMp(
++ωντ ylDS(
+*δ ykCy+
++ηρ l/[<()?_
+-ε l0c*
+-ι l/s)
+-ο l0c08e7(
++ονι ykGg7
++ων ykCz.
+-ι ykCF*(,\`
+*ελ yeI{U
+*ι yHuK(
+*καιο y/Oz(
+,ρι yk5mw
++ελ yk@s4
+-ι yk:_`(.45
+,ρ yk4m(
++ι yk9YF(+JV
+,μ yk883()K8(+?J
++λ yk=u\
++υων ykBdm
+*λ ykXc1
++βαν yk`L?/r<i
+,εσ ykadB/r9C
++εντ xx3.(;/-(_IB,
++ουα eW<(y.1bF
++ωαμ yk]mS
+,νι yk^we
+*μ ykbt3
++ικι yi@`B
++πλι yklz(
++ων ykbs2
+-ι ykivg
+*ν eW9(?>9(n+7)()+Q
++αι ykqs1
+-τ ykryI
+,π yksol
++δον y,-?(gqep
++ωνι yk|pP
+,π yk}b?()@o
+*ο eYx(
++ν eKV(y?6E(
+*ρ eYK(y.UH5
++αχ ^JG+y5e@H
++μι yl3kS
+*σ eK5((4F((*0(?<1(
++αρ yl5`{
++ινι yl4j)(+:/
+-ν yl7p`
++μαν yl8pu
++ο yl9mq
+*τ LP*-A/.(1FT`y3v:`
++ευτ ye7fM
++ηρε 7~^(
++ι ICn+bU-(
+,στ 5Q(Yy82j(
++οδο eWl(
+,με y:.Z(hfI+
+*φων yl,u`
+*χεμ yk8l2
+*ων yl*zb
++π ykX/3(+UD0`2>(,(<(*+/()*J
+,ησ xy-1(Zv.(>_?*0a3((.-8
+,ωμ ybG(89zX(
+-ν eWv(
+)κα I0T(
++ι eWw(
+,οτ eW5(?*7(9U1(1f1(6x5)D<-(
++λ yg+],
++μ G~?)N>.*wp4m*n.(-9</
+,αν yg-zz
+,ν yg/uE
++νδ yg0x)
+-α yF@>;(),7()+3Hm[p
++παν y3An-
++ραμ ??2(-Z.*yJB;U>k/(
+-ν yg5hU
++φ 5[*2y2,@+(04,(+13OF=g-d+?
+*εδαν [Ei*
+-σ [4=((9_+
++λ Q_qS
++μ .C1(HU\)+K2(
++νδε yg?v?
++π 4=)2YB4(?>,([F67().2D2..()+l()1N4K+`
+,αζ eWp(
+-ρ eWn(
+-σ eWH(r\3-()>7+S/(
+,τ ??F(N@B(
+-ε 70@(?f`(
++υ ygI(_3/+92eqT
+,ασ ;v;(8q7(
+,οφ Rv7+()/(:_/(y)s4{+K7(:G@(
+,ωρ eWr(
++ψ /b/(G6<(-P.(**(/UU2(XR,(
+,αμ NnA(y7x?(
+,ωμ xzXu(
+*ην yg>.T4wg^)Z-.
+,ικ ygAlN
+,οπ l9/(xz1Ag4sC*)_4`
+,ω s~.)y(7i4
+-σ s~I(0nR(
++πιω yIpS(
+,τ oEz8
+-ο x|,J(j@F*
+-ρ x{p8(jSZd
++τ x|m.(iWOU()/](*<m(r.)
++ψ y]C@(2{<(22J(
+*ι z*cyn(**@
++αγρ 1lf5
+,δι yQ8QC
+,ζ z-/w(
+,σ z*cb(
++μπο x|mF(3{Q.
++πι ygc{;
+-ω ygcw>
++ρτ i|Z+.V2(v;+g
+-η eK/((4P(JY4(\I9)
+-ω i|k+
++ωδ eWw(yD6(;
+*λαβ ygpJ9
+-η ygpi7
++ηρ <K/,I@cH/s.(y*@+T
+-ο <P+,3^/,/v9(5e6,(/4R()4H/k5(
+-υ x~W<g():;D[9O(*+e
+*νιπ R3m2
+*ο x|mw(
++θ yh;z*
++λι eW2(^--?()69311+-R2)>o*[5?2N
+,οπ ]zL(
++π Nn42[;+.L1+71S1.7<:j.8+.
+,ει Nnc(yWf?(
+-λ x|m0(j/`M
+-υ yn+g*
+,ησ Nne*@B.(
+-τ eKy(
+,ι ygs4y.7[+
+,ου OC3(>02(\)=(@y@(LN2(
++ρπι [4:,(9/+y4ZM]().e-q+2
++τ DA+1lm(ekYpa
+,ει DC-<I<.(^F<+XjW-
+,ι yu`c,
+-ζ eW>(^FE((DF2
+-σ cC2(*<6(^FN*(D;3
+,ομ DAU(y(\O(
++υλκ g}U+
+,τα xy-.(n1P2()(y
+*ριβω yg|U(
+*υβαλ :K1(S42(y1wL3<_1(
++θ yh;eZ()+;*f.Z
+,ι yh;x,
+-α yh<v0
+-κ yh;O-()SY
+,οπ yh={h
+,ρω OP-)>/8(y=9K7()1,
++λ [c0(1s.(y*`*v.BUI()61
+,ευ eW2(AS,(\\.(9r.0():(()?1
+,λ yh9ax?8@*
++μν FJ`]jm<(
++τοτ P+D(y)O2*IhBO
++φ yh:v?
+*ωλ y]Ug(
+,ηκ y~kpN()+V
+-ξ cC.(yCPm9
++μ Oc9(1_=S4<4(y*BBa
++πτ z-/p(
+)μαραγ ylT||
++τ D|F(HN@(
+*ερδ ylUKS()H_
+*ικρ hP1+aL2((q<+
+-ο eW?(:,-((02(Br=(Go0(Lz.*
+-υ y;Q?((5<*
+*ο y>9y(
++ρν y>ky+
+*υρν y>kU_Uk=b(),T
+-α ylX;>()9f
+)ν eWP(
+)ο e52((J2(y=bZ+
+*βαρ eWm(
+*δο ylnz?
+,μ ylntR()/9
+-η yloe0
+-ι ylnF-()]X
+*ι xyL(,7<)2(-(2*I(wIB(uGn84(++>*h\k(b(z
++σ yw{1(+Sa.
+*λ yltx(
++δαν ylyzB
++οικ ym.Im()6`
+,μ yeMlA/b3F
+-ω yeMhF/b2M
++ων ylt|(
+*μ ysXw)
++μαχ ysYo*
++ν ym9r)
++ορ ym8@G(-Oc
+*ν eW-(y7`.).,1*(*0*(rI/
+*ρ E>.9HA/(.M(H8p2(6T@>XS,(>m4,
+*σ eK1(y=p/((t-(()W/
+*τ eWr(
+*υ (@(p(9(9(n(7OC(:+,(,3w(:(@(w(D(4(*(=0q(33L(/-((/+J(G+w(2-R(r*O);(-(<+:(v(*(Q()(d(H(9(3(?()(L(5(u()(x(3(\(.(FEM(K(h(z3X(4,-(/9]28(+)?*a(,(j({(,(u()(b()({(f(I)o9X(*1S(*)L()*S(*(L(1({(*/a()+L(;(v())g()/Z()*N()*T(F)>(,3`()+Z()(|()(Y(*(|()(S()({()(e()(`(*(C()(b()(^()(j,:(D,=(9(A(3
++αν ypMf>
+-ι ypMr?
++βλι yqRlV
++δαρ yq`gc
++κεν /bI(yiuA*
++λαμ yb\u(
+,ιμ yr-vf
+,τ yr/lB
+-α yr/rD
++ν eWy(
+,αμ yrAy(
++σ eW?(y5O-*0=0((--*(M9,
+,αν ys(x<
+*φ 9;+9y?m(E=Ak?0b(F
++ι 9;-SyU/qT/+*P(*({()(D(.(v
+,αν ymHbA
+,ζ ??-(N@>(?>.(hTF(
+,σ FS96yNu`=
+-μ ymIx*
+-τ yHV,(BE+/2U_`
++ο yfBu(
+,κλ ymJ{z
+,νι ymE?,(.c\
++ωνι ymKj<
+,σ yfBm*
+,τα I8(-;+*5y2/\+BH,(
+-ε yfBs*
+)παδ ymiy>
++θ c-S)6j<(x{*28
+,αρ eW,(y0CT[
+,ι CS.(VD1(W)/(L)1N9z1(
++ν y)lF+>E0(5ZT2
+,ι g1-(7?43e?0()uQ2
+-α y^U{*
+-ω y^Uu.
++ρ y\_7((c2(3~L,
+,ατ ,S1(VET+2f9(
+,γα RF({@v+?()?S9W/(.?:)FY5.:).(
+,τ ymniv
+-ι K-(6>V.(3(2(*p0*(7K0x}<2n
++σαμ c-G(y4v\5
++ταλ VFO+NO5(]X.(KR/(
+*ειρ yBz(;Ad1(4YO3(,(1(-7E(q/*(.(9
+,σ yIyr(
+-α R<z(
++νδ R<S(y2K0(OO8(
++ρ av*cy/BPN(+Ha4:(Q
+,μα y^X6(2iL-,s/`
+-ο yn7pS
++υδ /b<(Ga.(>;7(.a9,y+w0(
+,σ eW<(.aL*()6,
+*ηλαι 8i+@l,1(p2+H(5ec
+*ιθαμ \C1^1<.(cnR.L11y;a-(
++λ .C/(8{/(v3N.2C/(KS/91A/(
+,αδ y7l=(@>9(?qC2
++νθη ygboi
+*λαγχ y;~-)lyj\
+,χχ z)xy)
++ην y3?QLc9QO
+*ογγ ynVil()9c
+-ι ynVg7
++δ IYnFC}1(
+,ι IYp+
+,οε eWv(
++νδ R<.(CV958d+83N-Q(),b(*/Z?)4*E?+0-`*K
+-υ y~|``
++ρ yf]2)*[;,(+B2()4T
+,αδ 4X3(ya=ew
+,ιμ yMl?(@pJ(*d?*
++υδ RV-)/T0.:7+8ZG,)PWM?(+(,(*+,36*;
+-α eW,(+\)-*L(3(a(-xyL(91R51()+X()*<()*2(*.836(.0j.(
+*υριδ ynK9V(:Jb(1Dv
+)ραηλ y-xo(
+)σ eW_(
+*εννυ itv(
+*ι x|mn(
+*υ eWt(
+)τ yYn0(K:,*)oW*
+*α eK,((49(y+772.T;+
++βλ yo+g;
++γ z-/V(
+,ον :-,(SR,(61H?g~/(:{FF
++δι ylI+b*dSm()=m
++ζ `h^(]+B,
++θ x|m<(qIH*(*/)(C6(
+,ερ .CL(yhfR(
+,ηρ eWe(
+-σ ??V(
+,μ eWF(lb?/D)2(
+-ι eW6(lbQ,D)<(
++κτ y>kC-XAIz
++λ ,S2((6-(+)5(y4HY*
++μν z,`sC
++ντ yo7K*
+-ι O,g)+82(
++σ eW1(?>,(jx?D.P/,(,7,
+,ια [C5.NZ-(ep<5()5J:t-)
+-μ yo*d*
+-ω eW@(cA2(=)3(1uL3
++τηρ yo;q*
++υρ QUi[(++1(02g;H({
+-α yoC|t
+-ι QUo)
+-ο QUO*(+5*DL0(6p-(>_-(Zv+Z
+-ω QU2*(+YF()+fy3.,(
++φαν Ozg(
+,ιδ yKsx(
+,υλ cC0(.P2(yBeAR()BE
++χ ynB_9(i-\6s-(
+,υ ynBm77e3(
+*ε eK1(Go>(UY1)(<.(P.8(
++αρ 093J(T^F\q,(
+,τ 0e|7
++γ O<,(aR0(fq.(,cI7
+,αν eWQ(?>E(
++ιλ /bE(y*6-(2(9((:5(T<,(Co,(
+-α eWo(
+,ρ y[F.(<2d=
+-ω yoPr/
++λεχ y2s5(p<VD
+,ιχ yoZ]Y
+,λ /b<(y4H.((6C+]<+-
++μ +|,((V,(KOH(yGN1Z
++ν 7pO>*p,?Ru2(-{(,<2+1nm*P
+,αγ ppfUy*A2@
+-ζ eW2(9(/(1.^?
+-ξ eW4(3>2+6oQ=rT89
+,ιμ yoLvv
+,οχ 70,((h`<l|0(
+,ωπ 7i`cm,@(
+-σ 7pj)
++ρ eW2(pS(-(,M/=x10
+,αν Oz|(
+,γ /@(./O,((52+3c,(?Q0(3U8(
+,ε eK/(/T9(y(0N6
+-ω eW-(/I`Y
+,ηθ .C:(Qr8)L_J(
+-σ yW/a/
+-τ yW/b)
+,ν yLyy/
+-ο yLyo*
+,ξ eKq(
+,ρ .C3(_<6(/HC+y(0:/
+-ο .C=()M(-]n:(/N<8mh5(
+-ω eWx(
++φ >f,(9<X)(:2+Sv-(
+,αν H*(0/x\9(:.Cy7R*?7m:h
+,θ eWP(>TQ(
++ψ y\_t(
+*η eW`(y-S8(
++θ yLy_=:H,/7e2C+j-(
+,ον yL{(4
+,υν yL{z=
++κ y\_5(:[h(
++λ Ih+i*Q85yK+8--n)1
+,ιτ eW6(?>:(*?5,+^.()50(Wn1(
+,ογ L:.(\rN)vNH*
++μον eWj(y1[(3
++ν eW0(m4-(CUI6<u2(
++ρι x|mp(
+-γ eWT(?>2(
+-ζ MqF(?eK(
+-ξ Mqd+?e-(
+-σ lwL(
+-χ /b?(F7O(y^=9(
++σ eW9(?>1(nL-/*n37(<6,
+,ιχ yoSyw
++τ yo;g(<s9(
+*ι eC4((<6(?>4(_P0((-4(*f2(
++γ yBlD(Tl`e
+,μ y+37(WIe6
++λβ eWc(
+-ω z(](;
++ν D~4(y_ZS(
++ξ y+3L(
++φ /b0(+v2(():1Y|S(
+,αν Oz^(
++χ D~-(D4)5y6L)`5*5+*?F,(/,E()(C
+,αρ yoX7y40?*
+,ηδ /bY(
+*ο (;+SyH9,F(AC`(4+5(//Z(BAZ2I*ED3(t()(/(+(-
++ιχ Nf/(>p>(;[0(n4.()k4(
+-ε 5A(BSpeeQh/*
+-ο y\_w(
++λ 6M+.;r9G())/C>-(y2::X7N7/(.+.
+,αρ J@w)
++ματ eWo(
+-χ yokme
+,ι /bL(yAgL*
++ν /b=(]h?((4C(
+,αχ ppb*
++ργ 2[2(,4P*9o-(C{9(),/(
++σ eWv(
++υδι y<xF([8N)(,2(
++χαζ L*,v*=S,?@,(xx)2(
+-σ N?l1@q1(
+*ρ y.3Z+
++αβο yontm
+,τ Os0.@ER6R5-*
+-α OsB(5MB(
+-ε Os-.@E?3(p,.QD92()+1
+-η ]A?3(T122K/+;r2*>B.,()*1A_(1Bt(f()+f4-(0
+-ι 3Y(,()(-DA+/@E83R0/K(-TS(),;)<(14-(.O=(W
+-ο F-D>()*/J3E/y/e+m
+-ω y;F=(\TP/
+,φ Oab*yW7-(
++εβλ eW6(3C/(]s5*QM9+2z-(
+,φ Oa3(=u2(?>/(y*+=)(+.-(0/+
+-ο Oa{(
++ογγ ycwt;
+,υθ >j2Ly51V*GM/(,l.i
+,φ Oa<(y4-5(<B:F
++υμο yp0tm
++ω eWd(
+,μα OG1)bg=(dxWg
+-ν eW-(K74(17.(PB4@4bQ;
+,σ y1fu(
+*υγερ yF0=0
+,ητ Yi9(3mS(_U=(
+,ν eWw(
+-α eWu(
++λ L:oA
+,ια `M?(@e=(v8ES
+-τ ypDw]
++ππε ypE\n
++φ .CL(
+*ωικ EG2(yRIgN
++μ yoH{T
+)υ e58+H=+1.V)<ki)P*W_g(V(N(L(J(5(.
+*αγρ 9wl2
+*βαρι ysFxn
+*γγαμ N0w,
+,εγ Nb?+>tE(LW1(QX-(3K5(
+-ν 2c+;(6(P@_-A())l()Pf*\)7(V+F+].(;C,(r*,.
+,ιν N8/(,,<(;C/(<\;3aS0(
+,νω xz4.E,H+-:v(Lke^/
+,ον nOr(
+,ρα Nb.6Oh*.;c2+\|A+*?)61R){
++κ Le5(*E9)>T8()Y9(
+,αθ R<H(;C2(y++,(+;1(>+2(
+-κ 2hF(GSO(
+-λ .C.()G2(H.N:[:,)
+-μ cC{(
+-τ 5(){(H(^/@(Q()-4)/+u7p-u)5,++U4(,P+5()(66q0(@|+2hj,(
+-υ LAv*
+,ει Lz@+*02(>T2()Y9(
+-κ MI2()y.(><M()Y,(
+-λ yshe\
+-χ M=6+(l9,?I,((41(?>,(Q31(
+,ιν /b0(JY1(jJ;(Eg2(8O9(>+6(
+,λε MIX0@6/(
+-η K\+F()*b>y)9+(-(y+uIL()*<2C)d
+,οι LbL(@t-(e13(^82(
+-λ N4vG
+-μ L)P(AVF(
+-ψ M@J+LXI(
+,ρα eK4((40(FA?(VU7(
+-ι LhQ5)*,+,Q9(
+-ο /b1(5z-(OyJ(
+,υρ eWu(
++χ N)f-
+,αι N-BV(2<L?HL(
+,ε N)b0
+-ω Wfw(
+,οσ N*{(
+,ρα yIpB(F;K(
+-η R<D(yAY?(
+-ο eWx(
+,υ N*{0
+-θ x|mv(
+-σ N*e4y)^-(
+,ωρ M827(-+-(?+2(6+FTQ+>,H+/OL-/()3<Dv-)(/)>:91*-}-(
+*ζ Of.)*U>(RY/(^q/(LI>(
++ευγ Owu)
+-χ NB](HeF(
++ησ z*px(
+,τη y}Nz(
+-ο [:\(
++ογ R<w(
+-ι NA{(
++υγ NA@,:O/(VB1*tf>)
+-ι NAQ0()2(
++ωντ vf1(dx8(LI,((97((+9)
+,σ R<x(
+*ην ysLeV
+*κ :l)rYW\^(+-g.w+?y(0*y
++αμι ysHvt
++ομο ysJgg
+,φ DUQ(yVuR=
+-α DU_EyVu4_
+*λλ ysOyp
+,αβ L}>+(=2+WZ,(ub@m
+-λ R<S(;CF(
+-μ L}B*(F7+,w2(;C9(
+,εγ K|3+(,a2
+-ι K}.+(YG0-d.(hC-(
+-ξ L)\+AV:(
+,ηβ (=9(eBQ(tn3(
+-π 0qf+
+-φ E?6(/fZ+@Y/(
+-ψ M;b5(13.
+,ογ ;(,(8J,/(Z-+(,/(+_2)=v.(xx*/-<w;v
+-υ R<y(
+,υπ eW?(v0](
+*μ ykcBb/tUO
++β .X9,?@,+1X2,().)y3{5(
+,αι .X7/Hq8-(>,*>U./t8/(
+-λ /b.(F01+(M.),,9(
+-σ )H-(M;0l+`?(y5{2(I`-(
+-τ ysVsU
+,εβ .X6,()?XHo2-x}K-(5Y0(
+,ησ .X-(Hq1(>n?:1Z0(jZ;(
+,ι z-i{(
+-β /b-(E^4(,z2(;CA(D32(
+-ω OcG(yYEX(
+,ολ Mw+0yEU7-02Vq
+-σ eWr(
+-υ Np^9(E73yI:+0
++εων ykcC//tX.
++μαρ y,p1(q^Z(
+-χ ?R43(),75+(2Ws(0oA+.(),4(*+2,X*/)L(,(uFZ
+,ερ eWt(
+-τ R<1(;C2(Rk-,+34/7:/)4|+-B|)z
+,ιγ LXL(@~S(
+-κ LXT(P?5(Y1;(
+-ξ N8=(,,O(RY3(
+,ορ MzY7yK}.(
+,υσ ys[uz
++π yG,G(Z?/(0~?+
+,αθ 2[/(Ay(2(+80(9/b()-C(v+<>q,(),1(UM-,(*2+_])w
+-ρ 0;--J):(;C/(y.>3*>+1(
+-σ Lj9A(v*.ySa1(0~D)
+-τ MOj,@08(
+,εν NxY/
+-π (=,(L`1(-F/(3k/(/K1((47(?>0(
+-ρ Ip2)+-.((S@6,r-(;C,(y.>,(
+-σ R<G(RYY(
+-φ eWS(Y+I(
+,ηξ .CV(FKH(
+,ιπ .XN(WO1(/W2(tn2(
+,λα R<I(;7-((45(Q@-(
+-ε Mw/+(V./(C.(+RL(;C/(
+-η Ls83(*F,@a0(
+-ο Lu6*)*2-(@5((24(+y.(;C/(n2.*-_0(
+,νι yqlq3
+-ο ML=()ZN(>X9(
+,οδ eWv(
+-λ I{K(C[S(
+-ν z,OM(
+-ρ R<V(Mv4(
+-σ Ofp5yKx+u
+-τ Of{(
+,ρα Ol1(*O.(;C1(FA0(Wn,(3_-(Co>(
+-ε L}T):69(
+-ο 1D6)Dn(1,1D(yAY?(>+2(
+,τυ eWq(
+-ω EpM+^|8(]X2(JY-(
++ρορ eWm(
++σου Npu(
++φερ L\-,)//6?s,(+Q/GsB/(Nz83(+6/
+,ημ <ae*+/9(
+-σ y]Yr(
+,θα R<{(
+-ε R<{(
+,ορ 2C,.9bgT..+/]O)5
+,ρο eC?((<`(
+,υ KS0(*\./(E0::F2(,k6(=)-(D*>(
+-ι /b8(F_R(?=2(
+-λ OP{(
+-ρ ??v(
+-τ LtO+
+-ω .Cw(
+,ων M:+<(:5:)8.:(2?4(<+Q(e/**[.(;C.(y6.)u()(u
++ψαλ yYkZ*
+,ηφ eWL(?>2(t)G+
+,υχ z*sj,
+*ν A1(J0T(5*n)-()(.-nY0)f(@9\-(-|(;>P-+62(/,6(.,l(-?T+/;6(0=4/,
++α R<P(yAY.(>+;)
+,γ Jq(2)7B7*78-?G.(?>/(
+-α K}-,(+6,*7?,?G8(
+-ε L)>)*7N(?G/(Mb.(_[.(
+-η N8`)
+-ο UPq)
+-ω K|-,*;8-uh(.Vj)x()We
+,δ ML.))89/(29((y/(=v5(y62+Q
+-η ysb{Y
+,θλ G~F(EX8(y/4@)
+-ρ K|1+*;B+)P/(=v9(?>3(
+,ιδ 2L-(@QCZ*7/b+Q*x)e-(;C6(
+-ν <a5+:-T+y6r-(
+-ρ 0t.+\bL(xx)5(D}1(
+-σ Na3(+Z,(;C9(y,/I(
+-τ FXF(.^H-
+-χ M6fc
+,κο Nha(
+,λγ MaFC6g?(e+,(B;6(
+-η ykmC(:gQ(
+-λ ONY*h,.*9W1(
+-ο eWK(
+,μ /bE(yy8[(
+-φ 5~,(y]n9(>]0()~X)
+,να Ju(/)b,(+1-(*ZE(;C1(xxk).4R2*>+.(
+-ε Oa>)*ZB(;7A(
+-τ eW2((`,*>]2(GZ2-(F;-()45
+,ξ K|2,*;=+)P5)yL-1p()*h()+{
+,πα R<=(y-[6(;}M(
+-ε R<F(9)-(y0X:(>+2(
+-ο R<L(;C0(y.>9(>+6(
+-τ NBH/(4,?)Q0<()+-*C4(;C-(HS+0
+,ρ R<X(
+-ι 831E>H9L+h5(Wa0(@U6(
+-μ =]0(8d2(+y-(;C7(?>8(]X/(
+-π /b2(7\.(9(5+=,2((<D(
+-χ K}z+
+,σκ h9R(
+-π eWt(
+,υλ `]D(KM2)
+-ξ R<I(;C:(yDA=(
+,φ NBS(?=3(
+-ε NBR.(5,2)P,.()--*C2(
+-θ NBF*)]-+()3-*C2(Dk,(l_0(
+,χ eWx(
+-θ N8_,?G,(?>-(
+,ψ NBT*+y=(
++δακ R<t(
+,εδ X`2/4j,((4-(y.>2(.B,(6C0*()/()L,(
+-θ L)y(
+-σ L)2**A6*?=4(Lj+e5g+2gJF-
+,ημ eWo(
+-σ P7t(
+,ια MZ)[,aE(;C1(y.>/(>+2(
+-ε R<b(yW\?(
+-ο R<{(
+,οξ N3?L,1=(;C7(4Q,9xxl6(
+-τ R<u(
+-υ N\9/(5c-
+,ρα /b-(Enb1WD,(
+-ο MQg4,j,(
+,υ B0i)
+-α g1y(
++εβ .X;+Hp@/>l.+yEx2(
+-α .X3(Hp2(()2(*q1(RY-(y/A-(
+-ο >+-(8m6((E6*>5-(9s,)xx9/+;f;(
+,γε R<k(;75(
+-ν N_n(
+-ρ I8(2-R;15X(-Us-(U\-(/G2*(),(
+,δ 4XO(yq|E(
+-ρ <k+98UB/)Q2=(,-)+M.(;C.(?>.(7P)1fU)x
+,ζε NBX++y.(
+-η y\_x(
+-υ NBW(
+,θε .CI(_<?(
+-η Lz{(
+-λ M}t8
+,ιδ N_3E(*ij
+-λ K|5+))0((=.((|3(?G2(?>/(
+-ν R<K(;/2(Da-(x{s2(
+-π x|,B((iC(L+;(
+-σ R<:(;C1(y.>2(>+/(
+-χ \O1(10X(y8+>(
+,κα Nd:2),:-=n9(..=(
+-δ L;@)y)}O(MY5v
+-λ MIh-,r2(
+-ρ N83(,,<(;CW(
+-τ .C2(HN6)(`3(>52(tn2(?+,(
+-φ R<O(yAYG(
+,λ Y6@(4I-(e{4(Df0(BtC(
+-α M;?,@D<(?>2(
+-ε N87()PC)=v6(
+-η L}5((=0**M?(y4~2(IQ-(
+-θ N80*)PC+*[/(
+-κ ykm;(5xL)
+,μα A7\(
+-π R<b(
+,νδ R<h(
+-ε NBw(
+,ξα eKx(
+-ε eWW(?>0(n(?(
+,ορ GC;(2x?(A|H(Tp0(
+,π LL?(A3D(y,SC(
+-α Li.1(e.),l4(;7.((4/(?>A(
+-ε ,S-(JS,(-B.(9>S(PG-(ui,(
+-ι KC.Y.x1(;C9(DM/(hp3(>+/(
+-λ eWj(
+-ο eWu(
+,ργ /b-()713()*?()+.()+76]-+4L)J+u,U()4T=i2(a*-(
+-ρ MxU4?^5((y3(
+-χ O`Y**[.(RY-(
+,σ eW0(DMI+VYC14k,)
+-θ IC?(0xZ(
+-ι yslw[
+-κ eW7(1^.(TgD*(l0(fL2(
+-τ Nr./(8/.(+0++6-(;7/((49(?>,(
+-χ L}f(
+,τ eW2(DM9(VYL.4k1)
+-α Lz2*)l/((r1+=|4(mo.(Eh1(
+-ε Lz4**<6)><,((48(
+-η Ni_(>m;(
+-ι S_6*VEX(8?7(
+-μ yrIM((.V(
+-ρ MQ,*(T1<)RS2>/6(
+-υ R<{(
+-ω eW/(DM4(VYL+(?(.4T5(
+,υδ <a6):-S(D02(
+-ν ,S?(+7@(]t<(
+-ξ L}4(->E(yAY9(>+6(
+-φ x|mq(
+-χ L}.(->@(u?.)(+-(4q5(>M/(>+/(
+,φα R<:(;CC(=)4(y/@9(
+-ε i*9(;kL(
+-ω yBLa(
+,χ <l.069(=,>7.(6>.>55(
+-ε OJA)>54(1.3(y=Q-(
+-ρ eWr(
+-υ eKy(
+-ω <l498P,,(M(0)g0+)_(T()*-EZ76?=)/H.33>1)7
+,ωρ z(la(
++ηγ N8=()P7(U5@(
+-α K}?2*:B*?GC(
+-ε Nd(0(T>(U\7(n(=(
+-μ N8h+7I/(
+-ο 1q/2[e/(ec:((7BB
+,δ TA=(F^P2
+,θ O4?2>K-(-\30Q/.(Wn28>n+<
+-ε O4g?m/.(
+-ρ /b.(FUL(?GK(
+-ω O45(-5-(gyQ)Ax0(=u0(>n+,
+,κ eC0(Daj*
+,λθ O`S(*[-(;C5((y-(
+,μμ NB_+)^-+=^-(
+,ντ yEfy+
+,πτ NBM(+y?(;C:(
+,ρμ eK?((4C()Y=(
+-τ eWs(
+,σ y*|l(
+-θ R<W(Hc5+y979(
+,τ eW:(DM^(?O-(
+,φθ NBT(?1?(
+,χθ 1e/(DR?*)P;(=v/(y4q8(8*0(
+,ψ (=2(N-V)?=7(
++θ LzW.)k.(>p4(
+,απ z*pu(
+,ε MQM)
+-μ eK2((4;(=)?()S5(
+-σ Lzn.
+-τ Lzm;
+-ω NnD(+MA(yAY>(
+,η D~-(/{3(/;3(9I0()Y.(y,DH(
+-κ Lz.*(e-)*(.(*[2(CV/0:R,(HlA.E7+6
+-σ ,S4(86B)PaA(
+,λα M~U4yLP1(
+-ι x|mu(
+,ρα eWN(
+-ο Nj8,K6.(y){/\+lG(
++ι y*|b+Yb.(
+,δ 7w.(;_,(+?-(+M2(;C/(DM:(
+,ερ R<t(
+-σ y*||(
+,ημ y*|U(c`2(
+,στ LS2.)J+;(|/.(8,+(+2+>Q2(
++νευ NfK(>pO(
+,ομ eWw(
++οβ eWz(
+,δ An(.3R13su(4JL(p13(--y*F(6^h()(.()(2:=*^
+-ε y.>q(
+-ι U+,(yFk5*();i()?s
+-ο ysnu(
+,ιδ *W0(L0L2k\1(04.(Vg3(
+-κ K[1s*e0-);0B*g8(Ii.)CT,,t?,*
+-σ eWC(2<2(5*0(Z266
+,λ x|m.(Ch-()q0(+c;(9g@)
+-ω .CL(y@h>(
+,μι eWj(yCQ5(
+-ο MsF*(O,,?(0((<;(-l1)
+,νο yBCX(
+,πλ eWr(
+,ρ 7w3(U_A(?>.(-7?(
+-ω eWE(FA3(Vu:(
+,υλ IJz0
+-σ Ki.5)d/2(i8*({4*+0,(;C3(
+,χ )H2(KU.(*T3(>5L(`T-(e+1(
+,ψ TAE(yGY?9
++ταγ y3/2(<R9((o-(()(34T.(;5/(
+-ξ Lz/(*40+>D,((4.(?>-(v.)`0z+8
+-ρ OZf.;k8(
+-σ xzX_(
+-τ 4X1(@J,()G6(+y8(;C<(LW/(
+-φ yMlI(\,V(
+,εθ LzF-@\/()Y.(
+-ι /bU(]t-(tn<(
+-κ Ljp+
+-λ /b3(GTN;EZ.)y8T(.
+-μ ,i(3JdJ(>19(yA+?(
+-τ ,i+DE4(0-ZD5>/5(
+,ηρ NiM.>m0(^K,(MX1(
+,ιθ <a5-8,5+(=0()k,(>p,(
+,ομ By4,(+691p26(W*5@:3(e{,(Mb*.9x1(
+-ν OD;((.0(>5A(DR7+
+,ρε MQS2,j9(PD,(
+-ι M~.L)=?/(1,>(3A9>/4(
+-ο OT0(>+S(tn0(?+0(
+,υγ x|mS(
+-χ Ep-*.=3+*2=+)P.(*[.(rR,(
++υπα KK0K.p6(?P6(y*18(,n+19<1(
+-ο 0tJ(\bJ(
+,φα yMlp(
+-ε R<>(yAY@(-SB)
+-ι KK12.p@(yAY?(-S9)8W/(
++ω eWF(DM[(
+,δ O`8(=vF(8nI(
+,θ /bB(E2H+@j9(
+,κ yCeK*
+-ι eWJ(?>S(
+,μο Mk6((WT?
+,νυ TA-(y0}/(>Z9u6QF^
+*ξογ NAv(
+*ρ yjL);1SZB-n.+()(/
++ακ ysxiV
+-ο ysxyO
++γ ysyg[
+,ια yszy`
++ι yk0*00omN(,(F())K
+,ακ ys|g?
+-ν ys}wi
+,γγ m-oQ
+-μ x|ml(mB(3
++οφο ys~zi
++ραγ LXO(y01T)
+,ε Mx|0
++φετ eWm(
+*σ e56((JD(?>4(D{0(
++ι eWm(
++κευ 1e3(D9-)(L.((c?)<D.(
+,ι z*f{:
+-α 1l9(pkG(Fs9(*i(3
+,οτ eWU(
++σει MR:,()?+@,D(
+,ημ ykM{(
+,ωμ MLT(@3N(
++τ /b0(G8/+(;9*>Q4(
+,ασ MM-+)`<*>Q2(?>-(
+-τ .C.(F8>**K-*(7?)
+-υ QXY((cK(
+,ελ ONS*>1H(
+,η KJ3.*m/()P0(=v>(?>.(
+-σ O.V)>Q.(`T4(
+,οι `k2(,_0(b?;(I[7*
+-λ ONZ(y5t:(
+,ρα LVF8-e=(;C:(
+-ε OaU(
+-ο y{kY(
++φιγ O/\(>P?(
++χεθ L}W)+>L*
+*τ eW8((y5(>D.(/+<(xz(2(
+*φακ ysvv[
++ι yfBv(
+*χεμ yk8SS09Fx
++κατ eWr(
++ν Q+44<T/(1.1+Dr,)1[8(
+,οτ eWs(
+*ων eWu(
+)φαγ /b-(<.88In0(HD*7()+;/R+/()+U1c/(-W27
+,ια x|mB(g,A(
++ζ x{b?+()7*9c?-7<0)9X0(
++ιρ qv6FUc/(M`.j()K]
+-ι x|m2(Jl0(0[2*:i@2
+-ο lX?()L3(Y`9EM_4Y
++λ VG2(6J?*(m2(?>0(O,.(
+,ερ eWH(-T1(bVR*
+,λ y\_{(
++ξ eW?(>38+Ht=(9\2(
++σ cF.(HR/(cN?((j.(
++ττ eWO(OoQ-
+*ε cC6((+8(HRM(
++νδο 82./UM1(1wK/x}n1l
++τερ yk.2(-A1()^/(6R.+
+*ι y,p0(9d(,Qi,(*n2)
++γγ yn?5v
+*οδρ /L(1)_47\S-(P:)32q+/5\),K((22\;?)19=
+-ο /C-(yvZd5
+-ω /L-2^3,(?>-(x~~1))1K-
++σρ y|lv(
+*ραγ eK2((4/(y-sL0(*.(():5
+-ι QU,(<*,(^P2@NK9?(*6+()2Q()+M()+0()*6
+,ντ yn@{k
+*υγμ yZNx(
+-ι y[Fu(
++ρ y72kc
+*ων cC1(*<,(FA2(kV0()^,(
+)χε 2[2(Z{1(6@/((6-((*6.K2,(HK52
++δ kuJ-(4-@Z*-(.H/-2}/*(.14
+,αρ x|mt(
+,ια F=2(GB;()Y2(y6J=(
++σ 2[5)iJ1((*8/kU;3
++τικ 2[.(iL;+Xl1(:i@</~.(
+,λι x|m9(_UE(6x7(
+*η lX??)L60.)@5@O(4Z*)u())t.P1.
++ματ eW5(/)5+()--)K2(6p.(p3,(
++σ eWm(
+*ιζ ,a/(W*.)*k,(y1*-+(7?7
++σ [C4+NZ.(d[U]
+,μ x|mC(i|\D
+-α ygQt7
+*οιημ y[fS(
+,ν oLm1>[8t
+-ι `h,(6cB:(7SY
++λ yIU>?E|;<=5-+
+,αζ eW=(a*0(].?1()7I
+-ι eWi(
+-ρ yIp/(EbN8
+-σ ygSL:=4D+
+,ι ygR`/(*:L
++ντ `hx(
+*ω 4h=(g2K(
++μ fQB(ZUG(
+)ω eW/(?>-(Dc,(`j2((PL,
+*ζ x}U*1^22(0u7<()(-(*+P(11+,q8-(+*0
++οπο ymg{{
+*θ Nh.(Ei0(xx+D6(44*,q-)
++ει yeUc(
++ησ d`8(y(t>-()5P(*+0,{-;
+,τ yeUK(.fB(
++ω yG,n(
+*κρατ ylh35()cZ
+*λε ylz>,
+*μ C`(/4VzFyS7(2
++ατ C`(04V{P()*0y*9(4)/(1
+-ι P7=+()el
+-ο P7S(()E(y>U4+
+-ω P7Z(y374(
+*ν TA-(9>0(y=d-)(,.2(7:/(>31
+*ξ eWG(x~}S(
+*πατρ ymDbv
+*ρευσ N,X2
+*σ jh6((,.(xyR41(>@;()*4,|2+
++ανν ys(qD
+,τ fQH(,CC(xyR@(
++θεν ymbua
++τικ y[F7(2C9(()@)
+*τ yeax(
++ερ yD)=(IYZ*
++ηρ yeZW`,z(P(,FZ+.(L(,(E
+-ι 5`+`()(|yW]/?(Jce()2_())g0)(z
++ορι yea[(
+*φαρ ymFyf
++ρ E|4(GN2((4.(Ux0(Eb29CI=+
+,ο y@ea(
+-ν E|,4(,,2GV1(KT(92J+-(*,/E.,+(\+R())-/k(-2h+9()(E())2(i+^())m0/02
+-σ F*)?(*5I1F3*>5,(s\1^:V+:0qB=
+(τ +h-+\c)7(*)6(V(2,Z1((*+1?<,(l;(4
+)i xx3@(y(*J(
+)ʹ +K;((Y3(PD-(9>4(<h.)y,X1(
+)α (Q(?+7(W)c(;(@(9(H(,(:(7(k(y)P(8(X(1(*(0(W(/)s(1(u(/(Z(w(3(1(7(r(;(/)`(Q(x(-()(1*6(2(=(-(3(0(t(0(1(2*<(.()(-(p(4(g(4(0(g(I(E(.(;)B(/(](,(+(t(S(t(J(x(,(7(6(t(@(4(N(2(C(,(@(,(=(6(@(.*?(G)E(/(X(4(_(6()(r)M(2(2(Q(J(1(;(8(3(K()(,(C(-(O(-(t(.*6(?(>(=(I(:)T(9(h(/(A(B(7(Q(8(?**(.(:(-(@(=(q(/(/(>(.(1)4(-(`(-(1(6(?(q(t(r(0(-))(1()(0()(-(*(2(P(-(4(5(X(,(2(4(<(4(9(/)L(-(;3<(*)2)C(5(|(4(7(1(`(2(A(<(8(<(x(.(F(7(D(7(*(1).*/(U(7(3(9(a(1(](0(*(<({(9(5(-(\(/)6(2(8(9(J(.)0(/(*(3(1(4)J(,(,(-(O(>(G(0(9(?(C(0(n(/(A(H*I(1(;(-(3(2(*(:(Q(u(c(>(X(J(+(G(;(0(W(t({(/(.(2(_(3(~(>*;(3(P(-(p(/)5(E(H(p)J(J(:(-(l(6(4(<(|(,(1(,(C(2(D(9(3(9)4(9(N(8+*(1(P(,(}(-)/(-)6(3(E(2(T(?(I(6(@(8(<(/(@(2(G(=(+(B(=(,*.(B(e(;(w(5()(7(8(2)D(/([(.(4(9)y(-)C(2()(-(/(])<(.(~(-()(-()(2(4(6(*(9(v(.(4(2(A(,(?(L)b(2)?(8)/(2(*(/(:(4()(9(/(2(=(0(d(,)6(-(,(2(2(3(h(8(*(-(.(L(A(L([(7(;(G({(0)*(-(0(0()(.(4(/(=(.(e(4(5(.(i(F(<(?(1(-(m(<(T(/(A*9(7(9)/(<(,(,(t(1(3(-()(-(3(@(;(.)D(,(.(,(X(.(:(-(D(3)?(p)5(2(6(.(R(/(3(-)8(3*:(J(,*6(*C;(-(4(+(3(*(,(9(t(*(x(j(/(l(3(*(9(W(4(*(:(3(:(6(S(Y(o(5).(4(?(~(K(=(7(1(>(K(1(?(4(3(/(M(1(1(,(3-F(5(.(V(1(-(>(k(z(2(.(p(;(4(3)/(g(2(.(i(/(-(u))(2(U(?(;(2(.(0(S(<(=(A(*(2(C(,(q(.(3(9(4(3(m(.(f(,(5(.(,+0(6(\)\(/(<(2(S(4(S(4([(<(U(/(1(,(7)-(2(0)7(/(=(6(S<=(/(4*s(/(r(/()(/+H(,([(,(V(0(.(0(X(/(1(-(J(2(7(5(b(.(W(3(t(?(3(-(V(F(X(<(9(4(?(1(}(0(=(7(*(/(Z(-(R(t(J*9(L(9(2(2)=(-(O(2)Q(1(n(5
+*α ,as(
+*βαωθ yd^s+
+-ν ory9
++βατ yd`s+
++ενν yt5zp
+,ρν yt6_(
++ιθ yt9ww
++ριη otw5
+*γ 3Y+2@202e30(>sO/Se(t()(v())W
++αθ BXl)yW\,(
+*δ 1=(=Ox0(>h(2,:>+(]-(
++ελφ nO{(
+*ε x|m>(JtR(
+*ι eK-((4F(?>2(
++αν o|w?
++σ /Q(,(P(1(u(2()(2+{(/+2(A-;(3(W(>.D(-(g(6)k(8+d(9+G(;*/(8*](1+i(,+R(6(8(/+X(00H2(<0(0*i(0(L=*1i(-(f(@-9(,)r(0()(?-:(/.G(Q*4(//j(--9(>*_(>(/(-);(w+T(/,g(.)r(B)L(,-g(82s-/)f(..W(6);(-(j(4)[(-*N(G)<(4(4(y
+*κ y[FO(
++ησ eWK(y6_T2
++ινθ wnz0
+,τ ytBz+
++τικ /7/(:--(hN0(8c,(():+5D/(.).(9b2(
++ωβ eW7(:dj(
+,δ xx<v*
+,σ xx<|)
+*λ TY/(eo,((O4)`\SP
++ααδ p)u8
+,ιν y;pp(
+-π 2C229b-*IY6(A\-1;dF-(6,(
+,ν y(47*.P1(5<d)
+-ι WA.,Or-*;dX)@^6(
+-τ y\_-(?mlA
+,τ /b6(hI]7hi0/
++γαλ p2u3
++ευτ ySku(
++ηθ y~UX((==)
++ιλα p5T7()924_8(
++λ 4XF)7@1)If5(s=*..v.(
+,ι p:R/
++μ g1,(9j,(_zR+
+,ωδ yYoh0(*=+
++τηρ yIsu)
+*μαρε yee{+
++ει 2>.2=60(M^(-7jP(Od;,
++ι eWg(>T6(
+,ει MH-2,M4,S(B(O^1((=,F2`1(
+-υ x|mY(d,H3
++ουη yeon,
+*ν eW.(]*/(OQ-(1W+m
++αντ ONl+
++δρ R<2(6T4(,b0(yC?R(
++τ yG,{(
+,αλ ytc{z
++υοξ ytkjR
+,σ y\_y(
+*ξ /7+1DS(6gW1*<P`NUE(N
++ειδ eK3(cME(
+,ωτ a*P(CkF(
++ιαρ Gh1+=X2(]-.(5D<(6B4(KC9)
+*ο eWn(
++υλ T;0(y3n-(-;/4)ec/
+*π y4:y(
++αιν wby(
++ειν -7,3>1(`:`(.(k*2(l(7()+;H8?k()QkCl+/aI(2
+,ρ y[Fv(
++ητ ytmzk
+*ρ bsR(*W1((41(y7@+,(.,?
++αηλ y-x{(
+,κη yfI{+
+-ω ytztH
+,ντ ytuzZ
+,ξ y\_t(
+,σι y1f.(k2tn
+-σ OZ=/=|3(i16(T39*
+,ττ OZ2-=|2(i1:,T3?,(*(L()*J
+,χ .C-(_<0(i1>2S{:;(72+(,13
+-θ eW=(y><<(()=O(+6+
+-ω y{s|?
++γιτ ytvnv
++ιθμ yCK^(
++κυν ytx`d()1b
++ρ yfYw-
++σ yt{ai()<j
++ταρ yt}Sr()Pt
++χαν ytq{c
++ωνι ytwmf
+*σ *V(s(6(5(9(D(R(A*,(1(E(2(1(J(2(,*:(2,0(5*d(1)K(=)D(.+=(<(e(-++(-(d(-*_(-(\(,(3(=(L(2()(-)F(-(j(0+/(2(,(4)U(-(r(-(f(-(W(5*((,)J(0(<(5+L(7*>(1*3(S(,(-(.(.(0(:(m(,*o(4(z(.(*(-()-<()(6(Y(.(K(/(](0(D(v-O5(*-(5(I(0(+(2(z(A(r(@(x(1)>(,(=(.)W(0(4(4-~(/([*?()(5*_(3(9(5(R(.(+(C(g(2+\(-(+(A)b(0(\(4(}(,(k(.)0(-(N(-)J(u(}(B(K(2(1(/)z(,)1(,,B(9)E(-(z(/(4(3(.(8(5(F(*(,)8(,(?(>+{(,*m(F(m(9*O(9)1(8(z(5(9(,(F(B)d(3(X(1-{(/+F(,(^(0(H(4(:(0(/(,(H(.(h(.)p(-*r(?*H(v(L(=(-(-(A,))6(T)^(:(t(4)}(0*A(-(4(/+_(-(6(2(Y(;(B(,()(7)@(3)0(,(N(,*b(u(=(-(W(0*5,A(P(0(x(-(7(6(Q(,)f(.)n(K+3(/)W(-(](A(W(5*F(-(N(u(S(/(O(J(9(2(p(w(z(,)@(9(/(@(7(2(E(0(](8
++βατ yd`w(
++σ /71)Du9)+)0(4]-(M~9(1W.(F~-(
++τ y.;T(UY9(
+*τ eWJ(?>9(I>0(
++αν yf`z+
++ιαν y2s7(j6kW
++σ cF7(*99(?>=(
++τ eW5(?>2(Jt2(6Q0(
+*υ /b3(u3U(m=2(
++θ R</(It1()l-(7A0(b0.(
++λ yfzz)
++ρ yu.ub
+,ικ yu/Zq
+,ομ yu0ld
+-σ yu1pg
++τ +I(/<R)S(H(J(`(R(7(K+R(,;{(--U+2(*).(-+3(*(2(*(0()(0(,(2(7(:*C(L-^(8/-(0.O)4()(-(<1Q(+(,(**K()9_()({()(v(;(F()0Q(2)M()(F(,(D(0(m()(O()(U(./Z()*M(6(?(/+W(o(^(2(P(O+0()(.)*(`(3*4())3()(1(Z(T()(V))*2(*(/(8)33P(5(8,:()(U()(U(/(k+V(W)_(j(i({*2({Ec)9(*(7(*(6(*(/.*(8+}(-(q(S+/(.;F(g.<(31|(:
+,ην tG_(g@A(
+-τ FX/(W_0*()-(*v<)()3(I|-(
+,οβ z+}](
+-ε eWm(
+-λ ^*D(Fk5(cNB*
+-μ EpZ(PJK,
+-τ ^*/(C3WL
+-υ `kY(
+,ωσ c>K(X7U(
+*φ d,*ry-g(0(9*W()T`()(t()9O9[/B
++ρ n=\Dy6c8*
+*χ GD0R()(9*Y4GL=*7()+?()30();Dl`*>J<+B()([
++αρι ytAq?
++ει G@S(F?4(vk1(
++ηλ y^1x+
++ι G@6(*^J+Hq-(Z--0?P0((-1(
+,ν eWq(
+,στ GE9F*\.Ty4v.(,u6((1/7
++υδρ /bB(K1T(
+,ν .MLDy}aS(
+,τε Ivf(
+-η GD|+
+)δο ^It*
+)ε (W(9)0(j,c22(c(-)9(,(6(/)[(-(S(-(f(Q.{(/*L(,(.(?)+/0*V(g)V(5*k(2)-(2+B(G)S(/*N(0+g(0(A(.)?(-(.(-+j(6)0(2(~(P*L(.-=(1(<(-*8(8(:(/)_(8)gF,)U(,)p(,(?(/+r(6(X(2(6(/+j(9)?(0,M(?*8(@)k(2(Q(2(8(6(S(,)L(Q(a(-(4(.+v(/*t+-(f(6(3(6)_(I)<(D(u(6(Y(?)L(0(:(E(A(N*O(1(<(3(R(v*6(.)k(j)((1*5(2(H(0(<(0(y(t)j(/(/(.(W(2)P(,(U(2(C(.,=(3)P(3(Q(/*:(g(\(-(Y(6(Q(9),(/(b(6(m(6(|(C(;(=(2(-)k(-+W(.+<(K*}(2)+({0j(/*y*1(V*.)0(.(A(7)5(5)s(-))(-(:(-*V+2+C(0(-(f+e6:)[(:+@(Q(?(/(k(B(.(>*E(,(N(9()(2+0(.
+*α eWM(
+*γ eWf(
++ον eKP(-RQ(
++ραπ eKM(y*`S)
+*δ pgq4
+*ε [|A(1ZZ(
+*η y{<Y(
++ν y{>P((rD(
++σ y{<M(
+*θ eK8(41*43A2(UrD,
++ανα eWN(DUI(
+,πτ eKv(
+,ρρ eWT(=)C(
+,υμ .C-(*_R*Pn,(3a,((4.(U42(
++ε N}4(>E2(y*{F(?U>()30(
+,αμ z(lk(
+-ν z(l|(
+-τ z(l{(
+,ικ 9n*,i--(X.Y:()+3
+-μ eWh(
+-ν yrIz(
+,με oSdAy*{9(
+,ρα R\@)5j2(x{@?(1==+
+,σπ y1n<(QWS(2^:,
+,ωρ eK9((4;(YT4(gh:(
++λιμ 7p2+*pF?J_,(0>4(yA~/(
++ναν y=;J((;X(
+,εω y=N2((.q*
+,ηκ Ug,+7c/(W+5((.M,
+-ξ eC6(Vw.((8X5nc0(
++ραμ x|mx(
++υκ ydq](
+*ι eK9((4Q(?>0(
++ν /b8(]t;(DP/*r]6,
++ρ yH69)
++σ /b/(JY0(;//((<?(FA0(
++χ y8w*f+a2[)pX\m-,)
+,ιζ eWP(W`J(
+-σ y\_v(
+,ομ y>J6(1nS+H.5(
+*κ by*76/+-(2)-(V).X;-((R2+(,*5(,):*?23(**24R(?)3.(
++εεσ y?P>(
++μαι eWw(
+,ηρ ;(@.4}-(^2=,^;.(623*
++ν EX(.O+H+()B7(u(0DI7.04*-Y_(.
+,ι l`[VKn9(
+,ογ l\@(,@7(@~9(L];+(Z0*
+-π l\5(E?>(L]>(
++τ j_w9
+,αι x|mA(YFL(
+,ην jcH*
+,ον ;j.((4-(Q`4(-2VU(+0]
+*λ YI(27>+0,2WP;Q(2(+(1()(.2=(/<q(,-P)1.0)-+J)/E?+.-h(1+V(6
++αμω yuEjm
+,υτ ySkD(RiL(
++ε eW4(`T8(.P6+(o0(2O5(
+,θ eK9((4;(y4q9(
+,ι yNDoQ(*+.
+-ο yNDl4(*-+
+-σ lAJ*O49(
+-ω O75.x~5L2(*/,
+,σ =]/(<^0(;CJ(?>/(PV.(
+-θ eW6(-F.(aw2,(V/((*0(
+-ι Nc4((S-(>H0(gl2((*E*
+-τ Nc2(>sA(Bg=*=]1)
+-φ y\_M(@h?w
+,τ Nc.)Y[0-=Z0)LT2+)O7)().,
+-α Nc4(Y[8(Ue?(
+-ο Ncn(
+,υτ Tp*6(v+5<Y+,-5(/Lu*1(,*9(+)5(+4,(.-+.q*0(1,>7N(>()-;U_+:
+,ωτ eW2(glq+
++ικ ljeL
++ο /bC(yU`O(
+,υμ GC/(`z+-LX0+(W/)5(9(
+-ν /b0(]t7(v0F(;x-(
++χιν yuFtp
++ων y5(-(M-h9
+-ι yuDg*
+*μ eWR(tn3()A3(
++εν VT;L<c02y2FL*
++ηρ yuRZE
+-ε yuRs7
++ν [c/+1s1(?>,(ir.5(d<+(*+p
++π yuSx(
++υρ yuYhk
+*ν eW3(?>0(^q.(
++εδ yuava
+,σ D~C(Sx>-y6g9(
++ηθη lCp)
++τ yuhr)
+*ξ MD-(G?0(]l\@
++ασ yMhC+5]`(
+*ο y{OM(
++ν y{>K((rO(
++σ y|2u(
+*ρ eW?(/:-(8,.(Um,2,,2.
++αστ y;f@(Cx\0
+,τ eW4(m,0-,,]5
+-ε eC5((<A(q0L+
+-ο eW3(U7?)3r-(4*1-,,@+
++βελ yuwsv
++εβι yu{vr
+-ω yuzrS
+,ντ yu}t{
++θρε eKM(\wL*
++π V:P.mD;.@l/(
+,ν V:0(WHF0={-*fQ.(
+-ο .C;(y(?S(
++τερ l[7(y1cZ)
+,υλ yvAt7
++φθη V:i(
++ψ V:C,7E2(]~8.fQ=)
+*σ eWD(?>.(^q5(
++σαρ y[LG_(^,,()(T(4(-(+N_B3(s7>(5
+*τ eK=(?JA(x}hB(
++αγμ O.2(>Q/(?>-(Jt-(()2,;{-(=i,(
+,κτ x|m^(Ur@(
+,λα 2g<(ZcA(-R8(Oz<(
+,με eWt(
+-ι x|mv(
+,πε wci+
+,ρα OZ<+=p4((4-(y>@K1
+-τ y\+gS(7*E2q(-
+,χθ eWN(?>I(
++ειχ y>JU)m-@(
+,λε O73+></((41(V|3)8o=*
+,χθ eWr(
++ηρ eK`(x{N?+
+-η x|m/(G56)?d.(-:0+0hA/
++ιμ eKO(9XD(+\3(
+-η L7+,0o(18X2(9I:*(+:.
++οκ q01)[^K,(*52
+,λμ ?4S1yP/.)365(
++ρ eW:(u`W5
+,αγ y[L`.C4-`
+-δ ku5(^:(/8z>+(59C6h,(3^.s
+-ε eWr(
+-η y\:|H
+-κ y;I1)H,LL(h1@(*,0(+1)
+-μ 0Q,(G84(iM5(9S-(7r6-(m7)>6,(
+-π eW1(tvbaC3-w
+-ρ yvZtn
+-τ y\+a(
+-υ z-^q+
+-χ 90L(TO5(Uu0(Bf0(
+,ιμ eWt(y=;(:
+,ωμ z-^f-
++ταρ y\;p-(),,
+,ιγ IIZ{
++υπω eKm(
+,ρω Jw^@
+,φω eW@(y4zM(
+,χη 0:0*4M-+:,B*>g4(v<-(=P.((A.(
+*υ ,S/(xxB-(D^/(B;7(
++ηρ yjnv(
++κρ yv\wf
++ξ Nc2((-E*>n/(v0/(
++σ y\_e(
++τ eWq(
++χ O<1(UY0(5A5(sN/(,N7*
+*φρ IYn4y8x-(
+,ικ yus{r
+*χθ eK/()e-(1u,(MQX-E72(
+,ει y?Pz(
+,ησ y?MD*(*?:E8?(
++ν ;c2V(/hV(4-0
+,ητ ;j7((4R+V~0(0y0(
+,ικ ;j;((4U0yJa-(
+-τ ;u;J()E9Q`-(-2*-
+,ολ ;jD((4R*
+-υ eWs(
+*ω y{dt(
++ν y{@I)
++ργι q6v-
++σ t.026)<0qR)1
+)ζαμπλ z/KzZ
+*ιμ y|Vpx
+,ισ y|WI32BVj
++νεη I\6L()UQyFa2(
++τζα yIpr(
+*ουρο y|Xyx
+)η *8(X(O(>)O(u)|(0(9(2(*(B(g(-(A(.(R(L(k(.(O(3(*(2(T(/(.(>(<(-)U(.(x(/+9(/)F(/(:(6(C(-([(4*C(,(Z(1(4(6(4(8(.(-(_(-(X(3)P(5(8(-(G(2,_(,)N(,(.(2(k(0(}(.,N(/)<(0(s(,):(-(-(3)t(4(G(2(*,**j(.*q(4)\):+u(F.\(2)_.()/(2*2(0(<(6(3(-+D(0(B(5);(Q(d(1*A(,(|(5*6*,+R(/+E(2(r(?(b(?(MC,*T({)b(2(=(9(8(0(E(-*j(0(1(8(f(,+8(w*Q(Q*](.(0(4(U(F(>(?)*(-(*(0)w(/+2(R(2(J(0(2)x(2)s(5+j(,(6(/*1(F(W(,+,(1*+(.)-(.(I(0(B(-(S(3(,(5)\(w(e(s*:(?*p(A)j(t(b(-(,(3(C(0(+(/(g(.*8(5*b(20:(0*1(<(6(9(D(/(5(;)u(/)0(-*6(2)5,2)5(N(I(A,6(-(G(,,p(-(P(,(y(.)o(,)-(,)((4+>(=(-(/(*(-(7(,(-(.(5(/(3(-)W(@).(/
+*γαν yf[_W
+*δ eW.(6S.(.n*,){3(y,;,(
+*ε eWu(
+*ησ eWz(
+*θ yjmT-
+*κ eW@(M61B()5UhP9>
+*λ ,S<(yS(?(
++αυγ o?9*5V=(
++εβο BWaQ
+,μα yuGuv
++ικα ytK8((--((:[)
+-ο ytK;)(-,((:S*
++οθ yWSS(
+*μ yi9@(:MA(
++ερ YM,((*6)E6H+()3,)0-(
+*ν (9(5(u(?)=(t(8(T(1(4(0(K(C(w(e(D(C(W(o(,(0(3(;(9(*(,(*(0(*(7()(2(5(s(+(.(*(,(-(2()(0(*(0(,(9(A(w(/(?(*(-(.(.(-(-(,(,()(,(6,*(3(z()(-(*(/()(?(+(0(.(9(*(,(-(-(-(v(W(t(*(4()(.(/(v(7(5(9(M(/(W()(\(1(s(<(4()(1(*(8(5(.(-(0()(3()(3()(2(9(1(*(-(.(9(+(8(5(/()(-(+(9(*(5(*(1(0(-(-(,(S(0(5(/(d(-(*(.(/(9()(2()(2(5(-()(t(3(-(1(2(K(-(1(p()(B(0(.()(,(6(r(9(^()(7(6(.(i(F(`(](+(@(-(.(+(5()(<(E(R(*(3(4(o(,(/(9(1(1(0()(2(*(2(:(-()(u(0(7()(2(*(?(,(5()(<(e(,(;(-(*(-(5(F(@(?(,(/()(9(M(-()(;(+(.(7(Z()(-(*(,(,(,(S(-(*(1(3(-(1(1(1(-(+(7(1(w(;(6(1(0(<(/(+(,(.(.()(K(F(0(T(/()(9(A(.()(x(4(5()(4(-(=(+(/(*(.(,(q(-(/(4(,(+(/(-(-()(-(6(0(0(/(4(,()(7()(1(5(?(,(0(F(t(F(.(+(/(*(-()(/()(w(7(=(D(9(5(,(*(/(*(1(-(,(6(2(_(9(k(6(,(9(P(@(a(Z()(7(*(.(3(D(L(/(?(u(g(2(k(3(E(0(Q(2(G(,(0(:(.(5(-(3(5(2(1(2)0(?()(5(5(/(.(2(5(U(P(Z(*(.(*(2(L(/(;(0)7(K(S(R()(5(2(/(0(,(8(4()(0(A(-(J(3(*(Q(;(v()(4(F(1()(/(1(3(.(1(0(2(*(5()(Z()(;(1(,(1(.(-(o(+(0(2(-(6(.(@(,(-(0()(/(-(,(*(/(+(1(,(-()(,(.(,()(,(.(/(+(8(,(t(*(4(/(-(,(.(.(.()(;(*(-(*(/(,(.(0(,(+(-(-(-()(-(1(F(,(7(/(9(,(.(-(4(*(/(:(-(1(m()(5(3(1()(.(:(-(7(-(.(.(5(-(,(>(2(1(+(n(1(/(-(7(*(.(*(3(9(F(*(6(*(2(0(A(*(-(>(/()(-(R(.(;(F(*(X(.(-(5(5(n(-(0(-(2(1(@(2(*(/(,(/(8(1(1(.(+(Q()(0(E(7(n(w(7(.(+(A(O(m(R(-(0(0()(/(0(9(.(4(,(5(2(5(,(/()(D(9(-(.(-(-(-(,(0(3(5(9(.(2(,(6(0(7(6(*(o(/(;(4(/(8(d(,(B(-(1()(G(1(-(/(-()(2()(L()(?(/(9(,(;()(2(*(J()(0()(1(*(2(.(,(,(3(;(.(5(/(/(E(.(,(,(2(6(6(3(N(1(0(+(4(+(?(2(-(c(/(*(/(/(;(4(/(H(.(^(-()(.(*(3(.(4(6(/()(:(5(/(9(/(+(0(1(0(+(/(1(,()(C(+(2(.(3(A(A(.(4(g(0(?(.(+(V(@(q(+(/(.(:()(.(,(,(,(3(.(E(5(/(0(.(D47()(A()(2(T(.(6(-(>(-(-(F(+(;(L(.(@(,(*(2()(7(0(4(,(=()(2(2(4(?(E(+(/(-(,(2(-(/(u(/-+(8(2(Q(9(K(,(@(2(-(2(-(-(.(E(9(-(-(/()(.(3(2(+(3(>(2(G(q)2(/(F(,()(G(-(W({(](2(I(<(9(2(/(*(2(+(:(2(A(4(/(.(-()(.(_(/(-(@(1(-(,(2(5(-(.(0(-(.()(-()(3()(/(/(n(6(6(-(4(-(,(,(-()(-(0(9(*(2()(7()(3()(4(*(6(,(r(2(P(2(/(C(1(/(,(1(-(-(H(*(6()(-()(P()(P()(G(*(.(*(,(*(0()(,()(,(*(.()(2()(/(*(G()(1(-(2(*(-(+(U()(.()(;(+(=(7(0(*(2(-(5()(F()(/(1(-()(2(*(t()(5(,(6(A(/(C(F()(,(5(/(3(,(F(.(G(/(=(u(-(3(-(9(.(,(+(.()(9(*(.(+(C(*(-(2(,(=(,(F(/(+(u(*(.(+(3(1(.(5(/),(0(*(,(0(0(M(0(+(1(:(2()(-(*(;(5(-(1(7()(S(1(1(*(.(a(1(+(T(/(?(7(V(9(/(^(-(9(1(/(2(*(D(7(7(H(w(>(1()(H(7(/(G(\(9(-(B(-(U(-(,(_(,(.()(.()(=(4(D(8(<()0?(7(?(+(0(;(D(Z(-(@(F)z(9(/(2(6(0(>(0(>(4(Y(.(5(,(@(,(6(I(D(.(C(-(0(0(1(.(>.*(/(2(/(8(E(0(-(.(-(-(/(.(*(A(+(1(4(/()(N(.(-(,(/(,(.(+(5(4(-(<(2(2(.(*(0(-(-(,(/(*(3(/(4(+(9(+(1()(,(1(1(3(-(F(t()(3(0(-(*(,(,(9(<(,(.(,()(4()(=()(,(+(/(5(/(>(2(4(,()(2(+(8(<(0(-(0()(,(*(2(0(2(*(1()(0(.(-(.(5(.(2(8(0(<(,(-(1(2(.(+(-()(;()(7(+(w(6(-()(3(3(0(-(-()(0(P(/(3(l(1(;(/(4(+(,(2(<(-(F(3(,(*(3(/(-(B(.(,(-()(/(8(,(*(4(,(.(3(-(,(7(1(/(*(/(,(2(*(,(H(0()(.(/(>(+(.()(0()(2(-(6()(N(+(3(3(6()(L(*(,(1(.(0(H(r(F(:(3(L(,()(.(*(.(*(7(,(;(*(-(7(H(7(.(I(/(-(9(,(t(+(C(J(,(<(S(T(/(D(q(/(9(e(?()(2(@(,()(2(*(9()(/(0(,(+(,(J(w(=(B(:(F()(,(2(q(*(.(>(/(H(8(*(o(-(A(9(.(7(.(A(@(7(<(-(.(J(r(C(,(<(1(.(1(:(A(-(2(7(?()(?(,(1(Z(1(G(,(1(=(I(.(7(t(E(/()(.(2(7(U(,(?(-(0(.(C(0(.(,(.(N(+(W(6(3(;(C()(A(6(2(8(9(u(q(^(,(/(6(;(2()(,(*(7()(4(C(,(_(1()(<(G(.(-(,(J(A(5(,(8(-(8(1(L(b(K(3(>(,(-(/(*(=(7(-(>(3(B(-(-(-(-(-(.(9()(2(8(-(7(.(0(h(<(/(*(.(=(/(C(2(7(H(4(0(A(-(;(,(.(L()(0()(u(.(0(<(.(5(.(e(7(5(0(U(s(1(-()(-()(,(:(1(:(/(/(9(-(-(/(B()(Q(-(R()(G(/(.(0(x(0(z(:(2(/(.()(/(+(-(8(/()(F()(s(*(2(*(2(+(3()(/(4(1(.(E(4(X(/(2()(3(B(,(Q(-(,(,()(?(2(7(-(4(;(L(/(-(\(K(,(8(8(m(+(-(*(A(;(7(2(,(=(-(2(2(,(=(,(.(:(/(2(8(5(,(A(3(U(/(](;(Q(-()(<(z(-(.(2()(;()(:(+(_(5(.(:(t(.(B(7(0(d(t(-(2(F(.(*(2()(H(,(,(*(3()(.(,(-(+(9()(,(.(.()(7(1(,(7(7(1(.(,(d(N(<(0(9(6(2(<(0(+(6(4(5(*(-(.(A(4(t(8(.()(;(v(9(J(P(q(5(E(0(I(0()(>(*(,(B(.(I(2(0(e(-(-(,(2(*(-(/(.(,(/(9(-(0(,()(.(/(/()(/(1(-(1(F(7(F(*(,(+(-()(1(+(,(0(-(1(2()(>()(-()(8()(0(7(-(1(6(*(S(J(1(.(9(@(?(,(.(+(,(9(0(0(-(*(w(,(Q(4(A()(.()(2(F(5(A(=(.(,(-(-(+(1()(-(,(-()(-(*(3(<(-()(-()(,()(,()(,(.(F(,(v()(o(9(.(3(-(3(-()(3(-(-()(5(.(<(,(9(-(0(8(2(-(/(+(,(-(2(H(/(+(/(X(3()(Z(8(-(`(/()(,(/(-(8(0(?(-(*1+(H.,(1(.(`(1(.(,(h(,(U(.(5(?(8(,(+(.(*(9(6(4(A(x(7(1(4(0(+(,(/(-()(/(;(,(,(;()(?()(2(+(.()(2()(-(,(.()(/(*(/()(6(,(3()(-(.(7(*(>(,(,()(K()(?(*(3(+(/()(D(+(1(,(G(*(2(+(:(6(5(.(@(+(,(/(;(*(@(.(-()(?()(1()(4()(4(2(-(+(2(-(2()(-(<(,()(-(/(/(.(=(,(-(1(3()(.()(1(,(-()(2(/(5(*(3(*(-(+(0(+(5()(:(/(4(*(2(+(9()(4(*(0(+(-(*(,(1(5(-(0(/(7(*(<(,(2(+(.()(-(,(<(0(S()(2(*(/()(>(*(.(4(2()(>(8(>()(0()(-(,(/()(2()(,(-(2(I(@(/(E(6(,(8(/(M(t(+(-(7(<(/(,(C(O(u(B(i(-(7(/(?(0(0(/(q(D(.(,(*(/(m(-(+(4(3(M(=(;(/(2(g(0(I(3(T(-(V(W()(,(*(1(I(2(h(-(9(9(.(L(5(a()(.(+(.(B(7(/(.(.(.()(/(+(/(1(5(,(-(B(6(F(/(/(,(+(/(.(@(S(-(J(/(0(m(1(.(,(0(*(.(<(3(<(2(0(F(;(v(,(-(*(1(-(-(.(J(,(1(23I(A(1()(.(,(3(-(:(:(0(*(0(3(z(0(.(N(t(9(-(+(/(+(A(6(-(1(/(.(-(9(2(,(8(-(9(,(1()(-(A(5(.(4()(/(*(l(-(.(,(/(*(-(*(0(.(?(m(9(-(2(3(/(A(3(R(/(5(M(1(1(5(0(6(-(-(,(-(,(5(4(D(9)a(8(0(I()(t(P(6(5(G(*(i(E(2()(7(/(0(W(-(1(-()(2()(0(*(0(/(2()(2(,(-(*(>()(-()(2()(/()(2()(,()(0(*(.()(:(*(.(?(/(*(/(4(2(s(t()(?(5(@(-(2(E(S(9(,(8(<(F(t(D(7(2(E(9(,(,(2()(?(*(H(*(-(.(-(0(5(7(8(q(9(A(L()(,(<(-(0(0(3(6(7(a(8(C(/(?(;(-(+(-(+(-(.(?(3(,()(9(8(.(*(=()(A(4(/(0(-(+(.(P(:(8(.(W(V(.(.(?(-(2(A(+(,(G(3()(<(R(9(8(9(Q(:(*(L()(/(+(2(,(5(-(w(/(;(O(.(/(H(:(,()(:(.(4(D(5(8(/(_(9(2(/(*(`()(4(.(6(+(2(*(-(b(t(9(1()(k(B(m(-(;
++αλλ ?hv(
++δ t+.((DD(*8-(
++ικα c=,(y:>5).+:*(/,,()?-
+*ξ eKt(
+*ρ Ni-+,6/+:_1(^K5-Dv+.0a@+(++.
++ησ Rw-(8N1(*91(?>-(G5:*MX5(()/5(..+
+-α y8~x(
+-η y8~Z(Y[G)
++ιδα yv*vx
++ουμ eWe(
+-ν Rw7(q+6(?dK(5s6(
++ωμ `ht(
+*σ (4(9(=(H(.(8(3(c(g(u(0(8(F(o(T(I(G(7()(B(y(2({3/(6.-(*(-(5(=()(4(*(3()(-(2(:()(2(*(1(3(4(/(5(6(1(7(V(*(2(>(1(8(2()(.(*(-(-(@).(v(H(2(^(1(+(5(N(0(.(1(*(,(*(t()(4(3(I(J(2(H(6(G(-(5(@(+(N(:(/(b(6(P(8(.(/(K(9(U(4(2(4(Q(2(T(8()(6(*(/(3(4(P(0(B(1()(.(*(-(1(2(=(1()(-()(0(K(/(,(0(0(y(S(G(A(.(.(O(-(/()(<(+(p(?(/(7(2(k(0(:(2()(/(Z(.(?(/(,(,(.(,(9(1(^(4(E(-(2(.(4(2(0(-(4(,(9(6(+(0(=(?(+(-(7(6(9(?(R(.(+(2(3(9(/(/(D(4(C(.(+(F(?(`(;(;(;(8(/(-(R(r)Z(2(`(2(J(0(S(3(a(1(Y(0(-(/(`(-(:(2(.(-(.(/(<(0(-(-(K(3(F(0(/(4(.(5(?(.(2(>(1(>()(R(3(0(F(9(N(5(2(-()(,(/(o(+(B(*(/(4(<(;(-)[(:(1(/(*(2(F(?(4(P(](?(,(,(+(:(/(/(=(3(,(.(5(-(5(<(1(C(G(,(-(-(D(7(*(9(2(,(,(.(*(-(.(.()(-(.(,(1(6(*(,(9(-(6(-(7(.(2(2()(S(7(2(8(3(0(B(6(0(-(.(,(u(+(-(5(9(1(-(-(T(,(.(/(7()(9(,(-(6(,(v(A(F(0()(4(O(w(1(0(O(1(5(4(3(.(4(8()(3(*(/(1(L(:(,(.(/(A(r()(t(0(,(n(8(G(0(7(2(),,()(I(:(2(B(2(,(0(@(-(-(-(3(/()(1(3(/(*(.(4(-(:(,(1(-(*(,(0(9()(5(,(5(7(/(C(1(;(w(@(u()(?(3(4(;(G(,(,(,(:()(4(+(1(A(,()(,(+(,(.(2()(U(+(.(5(6(5(2(9(B(\(2(2(;(3(2(1(-(4(?(,(4(2(-(*(2(+(0()(-()(8()(/(P(0(<(0()(F(>(/(:(;(3(.(0(.(7(2()(0(-(0(3(0(6(C()(6(2(4(*(0(,(/()(=(@(0(-(0(;(,(+(.(/(A(:(/(B(.(C(2(@(7(-(1(7//(;(.(A(/(-(8(1(5(5(1(2(7(F(2(.(,(*(I()(5(/(6()(<(4(-(+(<(?(9(6(.()(=(3(,(C(5(+(1(@(2(.(-(Y(8(0(=(=(m(1(F(2(1(/(t(/(2(5(2(+(6(5(-(0(5(H(S(4(w(+(1(F(M(2(m(,(2(R(?(I(-(?(Z(+(4(0(r(9(5(D(/(O(/(D(-(1(/(+(=(.(/(F(X(M.,(?(2(,(-(4(-()(-()(/(.(-(+(1()(F(-(,()(3(,(:()(-(7(\(-(4()(.()(3(0(7(-(t(1(,(7(.(/(2(-(.(3(.(.(/()(y(-(8()(.(4(7(/(0(3(-(0(-(1(-(:(,(.(d()(1(4(-(*(.(*(,(.(.(0(0(,(/(0(6(*(8(,(-(+(q(*(>(-(1(2(0(1(-(:(2(0(6(G(9(+(9(F(2(+(S(A(/(5(1(*(2(.(0(*(,(+(;(0(/(5(3(1(:(J(1(.(C(=(-(?(/(>(=(.(1(2(-(F(-(.(-(,(/(<(6()(2()(1(.(3(6(3(/(n(;(0(*(2()(x(6(-(\(8(0(5()(/(j(>(/(,()(6(G(K(7(1(R(F(X(,(;(,(0(C(G(G(2(-()(,(0(2(7(<(A(.(2(-(-(,(.(@(+(.(H(.(:(-(*(r)\(-(<(,(`(X(=+2(*(2(-(.(h(1(4(/(d(5(+(3(0(-(@(r(U(,(<(,(E(,(*(6(-(2(8(-(+(-(0(.(.(-(.(-(+(F(7(;(1(-(1(O(/(6(0(2(/(-(I(4(F(-(2(2(=(0(6(2(1(0()(1(-(5(-(-(9(3(A(-(7(6(4(.(+(-(,(-(,(8(,(,(/(0(2(0(-(C(s(,(,(2(T(B(+(8(6(R(O(/(5(5(+(L()(t(9(-()(.(.(-(>(.(0(.()(3(+(0(-(1()(:(/(.(-(-()(.(,(C(9(.(,(@()(-(*(1()(.(>(,(G(A(/(.(4(1()(1(4(7(U(8(G(3(-(8(@(0(0(6(F(e(E(2(.(e(9(o(0(-(*(4(-(2(=(,(^(P(2(3(9(1(/(/(3(@()(C(6(,(d(8(2(1(/(.(0(,(,(/(2(-(5(6(1(.(g(-(D(I(](J()(7(,(.()(2(7(/(<(/(*(/({(,(a(>(<(b(<(3(*(<(=(2(,(2(X(D(>(1(/(1(3(2(;(.()(7(5(9(*(9(U(,(Z(.(0(,(6(-(@(Y(+(,(+(I(n(.(1(,(^(L(`(2);(-(<(,(3(?(D(3(2(2(*(S(3(O(9(.(m(.(z(,(>(1(.(.()(0(M(2(E(.(-(5()(,(9(9(;(5(,(.(8(.(C(-(>(-(+(,(-(/(>(4(/(,(5(-(D(-(A({(0(,(+(9(?(2()(7(0(F(9(=(E(r(*(r(,(-(2(6(+(.(=(K(9(/(-(g(2(/(+(,(S(,()(4(/(2()(5()(.(-(X(:(u(*(.(5(-(V(1(3(-(\(1(4(u(9(O(>(5(Y(8(G(.(,(6(.(1()(1()(x(@(.(.(6()(2(8(-(>(/(>(3(_(2)B(-(.(2(E(-(.(,(,(0(?(0(0(2(}(2(:(.(.(4(/,-()(2(*(-(/(2()(.(B(w(+(-(2(.(+(6(Y(/(+(0(+(.(B(C(1(-(5(1(2(8(g(?(Q(6(7(5(*(2(9(?(t(9(,(-(*(U(G(/(k(;(9(,()(.(?(,(@(H(*(3(1(.(.(2(-(2(6(,(-(-(*(9(3(-(/(-(5(5(.(-()(-(1(B(/(/(/(.(*(4(>(.(<(U(/(>(-(\(*(4(.(y(:(-(,(.()(3()(-(O(A(*(6()(B(4(5(0(/(*(6()(`(+(-()(S(5(-(0(-(6(/(*(-()(-(-(0(;(/(/(-(1(7(-(/(3(-(B(-(:(6(/(E(Z(2(-(0(+(.()(-(@(t(D(](1(-(.(6(9(I()(0(*(0(1(0(+(.(3(-(/(1(0(-(7(U(9(L(1-+(>(2(6(-)/(N(z(0(7(n(.(0(0(/(+(2(R(9(+(o(,(6(/(C(+(1(,(0(1(-(/(,(5(-(*(-(,(-(-(.(U(1(/(Q(6(8(/(2(6(o(,(0(7(2()(-(-(2(2(,(6(.(*(7()(?(+(-()(-(/(,(1(7(7(Q()(,(3(/(C(D()(O(?(/(1(<(/(.(5(-(*(9()(8(;(.()(4(K(w(A(,(Q(I(6(9(6(F(/(/(5(9(0(9(H(,(/(U(2(.(.(8(I(=(+(0(5(/(:(/(,(2(.(5()(,(7(s(G(j(;(T(8(-(?(6(N(.(7(p(`(.(+(B(2(3(9(=(A(1()(3(F(2(8(6(3(0(U(,(1(H(3(2(,(.(3(4(?(,(U(,(.(1(H(.(m(/(,(.()(-(;(-(0(-(0(,(+(.(5(1(*(,(5(1(3(0(;(-(-(/(.(9(+(,(=(2(=(.(+(7(U(,(9(.(5(I(0(,(a(-()(-(0(/(3(:().5([(2(*(-(+(,(,(/()(<(:(,(+(8(*(/(+(3(.(<(1(-(.(0(>(3(.(0(<(/(+(-(+(-(,(0(+(9(7(-(2(-(*(-(>(,()(2()(:(1(2(*(/(A({(F(@(6(.(G(-(r(2(,(:(4(e(?(7(2(,(3(W(3(K(:(2(/(0(A(2(A(0(;(<(|(/(1(5(K(.(,(/(L(.(9(-(5(9(I(-(;(?(1(-(=(d(*(-(6(.(;(2()(4(7(P(G(0(0(,(5(Q()(-(9(E(-(-(A(0(3(.(-(w(+(/(-(E(Q(P()(,(>(.(L(,(>(;(+(O(/(A(<(,(Q(=(/(1(@(7()(-(+(3(A(7(<(t()(-(:(-()(-(/(Z(7(=(A(2(,(-()(1(1(,(+(/(,(=(7(-(3(3(4(.()(R(A(-(.(-(+(^(-(9(\(@(M(X(E(,(1(-(+(4(2(5(K(3(7(0()(-(/(1(B(.(+(-(1(.(1(,(f(2(1(S(-(t(1(1(6(.(R(/(O(8(0(v(-(;(*(,(U(s(D(r(3(-(*(1(9(^
++δ eW6(9|F(GW/(CB.(Ph1(
++ο xyn})
+*τ 7~5(UXg(
+)θ eWn(
+)ι (e(:2l(:(Y(2(d*,(*0k())?(,+10b(t)E(,-/(:6_.</s(,*h(.)F(F(9)k)i(0(*(2(V(3+1(6)S(/6P(-2G(R5=(2.|(6(8(/.f(?-j(1,H(/7K*5(dWC()*e(-*U()*g()+>()(?(2(w(M(-())E(*(<(;(Z*y(21R(94`(A*_(?*-(3(P(X)H(4/:(U*c(,
+*α eWX(Z6A(
++ρ ywyv{
+*βερι yw{Z*())d()4^
++ουρ yx)mt
+*γρ yx.P[(*9Y()D\
+,αν yx/{g
+*δ eKs(
+*ε l[P(oW2(
+*η eWD(_I93\1F)
++ʹ yEpa*
+*θ 9E(;T:2(laI;(-+AD)(.
++ασσ eWv(
++ε eWG(?>K(
+,μ eW:(laH(
+-ε ]A-(0*.((<=(?>-(D^.(B;0(OO2(
+,ντ eWA(?>W(
++ημ ^/@(Yx1(B9X*
+,ν yCr(7
++ο yxPap
+*κ eK2((4J(y=~0(0X.(
++τ eW-(41.2()).Lk34())/()*83M:+(V,K(,(;(=*07a,(
+*λ eYg(/8>(
++λ ynBQ*
+*μ vxf`(++1())6^X,6
++αι yx69T()A*
+,λφ yVYl(
+,τ Kk9(S5a(F3.(
++η v{6)^Ym+
+,θ vxb(y56/(
+-ε y[Fp(
+,σ vx\(df/(OO/(
+,τε vxf(
+-ι TAs(
++ι eW.(3B(..202^]HNOe:4
+,οτ Yn1(21,(x}a5+:^/(.,.(
+,ωτ .C-(p`2/\}0*)_924(-,
++οθε yx5,((1gp
++ω Kk4(S5J)(,8-
+,μ vxx(
+-ε eW4(9IM*-t.(
+,ν yx5X(
+-τ Kk3((0,.Ac.(9I>*(+3(dc4(
+,ρ eW2(l4-(/o81(+,,*1,(>0/)6b,(
+-ε y\_n(
+-η eW.(*K+.<r,(\e2+(+0-@91(6q-L
+-ι QW+/Z~(8G7*9(L(?([(L,}A9/v+6@5M?6l,-)s*G
+-ο TA9(m3.(@/@+*4?(
+,σ eWm(
+*ν 4[*g(54T(+*F,G(>@k+.(*(g(+(p()([(,)`(+(a()(`()(G(P)-(F(t(x(2-|(v?H(.)p(Z:8(/+M(S8z-\)b(43;(2,n(3/8+R(0+F(+)9(<+f(+(<(/(6(2(Z(1(Z(+)g(:+/(++l(*(g())g()(L()(;(>+E(,/+(3(C(1*/(J(5(+)=(9(a(-)](++g()(r(8(C()(2,W(1.f(-0)(?8D*4*R(-
++αξ eKv(
+,σσ ??O(eVH(
++ωσκ yBLn(
+*ο l[t*
++ν l[t*
++σ eK,(/8t+
+*πτ y\)?(
+*σ /`(x-0/@4K(L6r(.**(,3Q(/)6)U(p(\_}*.*-(,@|+@(+*A()(`)4+C(,-+(3(B()(M(ATn())Z(),e()*B()(>(*(;(6(/(*(4(P(?()(F31(.._(-
++σαρ y[LM((nU(
++τ lHy(
+*τ yxN_F
++αν yxOd\
++λ D~1(y[O9/(-?2
++ρωσ eW.(yG.L(()D-
++υ yxTwW
+*ω l[n)
++ν yl*{(
+)κοπ NnS(>hM(
+)λημ eYX(
++παθ eW7(IL5(D<E(Ta?)
+*ι eWt(
+)με z,5|(
+*η [o.(H},(MlD(Ds8+(O9U
++θ yZs@)9y(;
+*ιν z+Rv(
+)ν eW@(?>4(y/A,(
+*α y?|0(l2j(
+*δ x}yw(
+)ξ ,SJ(xxB<(D^:(
+)ο (-(E()(7(4(w()(6(L(e()(F(:(j(7(=(0(O(*(<(@(F(,(W(;(m()([(-(,(-(m(.(I(,(v(1(t(b(6(O(m(*(Y(e(2(-(_(A(t()(h(3(-()(-(7(L()(D(R(2(/(.(A(,(J(/()(I(+(0(:(-()(1(1(2(*(-(M(,()(-(@(-(Q(s(3(R(0(,(*(N(A(,(/(0(,(2(8(;(.(,(?(C(-(-(*(1(+(6(*(,(+(7(D(C(0(@(J(1(@(2(F(,(*(-(.(.(C(t(/(-(=(/(K(-(.(-(2(@()(y(0(/(+(5(f(/(*(2(,(9(s(3(2(.(0(1(.(5(0(8(<(3(J(3(g(0(?(F(E(1(3(?(h(2(a(,(*(/(2(0(L(,(2(,(0(4(6(/(0(0(F(.(A(-(7(5(?(M(8(n(,(U(=(x()(-()(,(>(,(@(2(B(<()(-(+(-(N(,(Z(w(9(,(9(.([(2(,(/(*(,(+(.(,(5(,(/(/(3(-(.(?(<)/(.(8(.(L(-(|(.(3(,(+(y()(.(2(>(2(Y(>(.()(r(U(.(=(0(<(t(:(L(,(,(C(.(>(8(-(8()(-(-(?()(6(M(;(K(1(F(2(C(9()(,(7(.(-(-(N(1(0(0(1(?(-(g(2(9(P(,(6(9(-(v(C(m(>(t(h(5([(K(L(q(V(s(.(@(W(2(@(-(*(w(+(3(*(3(E(9(,(5(/(-(n(/(2(-(1(-()(2(6(/(,(.()(n(3(.(5(2(+(m(9(/(5(H(/(1(8(,(9(/(.(s(4(s(.(.(3(.(/(-()(.(2(5(P(,(,(1(m(2(1(/(*(I(5(-(S(,(.(P()(/(@(W(5(9(I(8(0(-()(F(5(/(7(.()(.(@(,(>(N(A(1(>(J),(D(=(,(:(/(<(t(7(/(=(2(*(,()(.()(/(9(2(+(2(+(,(7(u(q(/(?(1(*(=(,(5(6(,(A(2()(3(+(6(4(/()(3(7(2(-(.(=(1(0(-(.(.(0(U(*(.(S(h(b(,(0(L(4(-(0(/(7(/(2(5(+(/(H(6(B(Y(-(0(.(6(C(,(*(0(*(-(;(.(1(4()(u(`(/(m(6(9(Z()(<(/(3(;(2(.(Z(D(V(8(.(a(:(/(/(-(:(4(W(H(@(7(.(+(;(.(2()(2(+(.(+(4()(/(/(y(,(.(1(/(6(l(H(.(8(/(/(2(8(-()(<(0(1(7(.()(6(,(0(3(>(+(,(1(/(:(;(7(8()(p(+(,(-(.(3(1(5(.(N(,()(7(6(.(5(,(++,(*(r(M(K(E(L(+(n(D(-(K(3(.(>(9(t(E(k(*62(5(?(?(2()(1(G(-(5(:(h(r(,(m(1(;(^(H(.(v(5(-(<(6(G(3(H(.(*(](/(/(5(x()(-()(M(,(.(-(2(0(,(5(3(8(g(-(2()(B(<(4(/(m(>(O()(=(D(.(,(0(6(D(1(9()(D(7(7(+(2(>(,(?(8(D(/(-(.(*(J(/(0(+(/(8(1(+(-(8(1(5(U()(-(1(:(2(2(7(2(@(2(4(0()(6(>(6(H(?()(1(-(4(5(p(0(-(,(0(<(l()(@)W(1(H(0(3(2(d(F(.(7(6(0(@(2(i(-(2(](*(.(Q(S(@(-(*(=(Q(r(*(,(>(6()(>(/(F([(r(E(2(Y(0(J,-(0(L(*(A(<(-(?(-(C(j(+(;(4(T()(-(Y(2(X(,(B28(.*2()(8()(,(.(7(=(=(*(2(-(;(I(t()(6(-(0(/(?(5(T(0(T()(S(?(s(@5S(*(/(3(^(5(-(:(?(-(N()(,(0(-(5(.(1(0()(1(/(3(+(,(0(-(4(/(2(-(:(,(-(`(>(O(N(,(6(5(<(0(;(o(8(,(0(1()(,(+(,(1(-(*(,(*(2(,(.()(8()(4()(/(,(/(2(-(8(3()(9(0(7(+(,()(9(5(7(9(-(*(.(7(3()(2(6(,(*(.(-(/(>(<(K([(8(,(3(2(*(/()(9(L(<()(2(,(E()(.(*(,(8(.(@(d(0(2(8(/(-(-(,(-(8(-(0(J(J([(3(u(+(/(/(0(5(0(/(m(n(3(.(.(2(8()(5(B(B(_(D(/(9()(-(I(/(+(-(Z(0(4(.(A(p(@(n(0(0(H(?(8(B(-(.(3(.(/(5(J(.(2(7(s(/(O(.(s(\(8(Z(@(3()(3(=(d(J(4(L(4(,(1(*(4(/(7(=(2(5(=(*(s(=(=()(u(+(2(+(J(0(-(9(-(<(.(I(8(b(-(6(7(9(2(F(8(6(6(<(?(<(t(=(?(@(,(>(7(O(-(3(/(,(^(,(t(g(-(f(v(g(.(8(.(^(-(-(.(](F(+(-(-(T(/(,(1(q(.(1(,(-(4(-(<(-(*(/(?(3(/(.(;(/(Z(0()(,(+(9(U(1(,(-(7(2(=(,(h(.(2(-(9(-(P(-(0(B(t(.(5(9(-(K(/(0(R(9(5(G(^(,(4(-(7(8()(/(/(.(=(K(-(1(+(p(U(.(0(5(*(.(8(,(+(?(*(.(*(6(-(s(4(,(-(s(B(:(.(,(?(7(:(<(*(1(2(-(+(.(*(i()(1(+(2(/(4(:(-(4(-(=(1(q(?(F(W(*(4(4(t(3(-(5(:)Y(:()(.(+(F(;(9(-(s(6(-(/(3(*(-(1(/(5(1(5(2(<(s(3(?(*(0(*(8(F(2(H(F(c(2(3(m(4(0(<(t(^(,(4(4(8(s(8(/(y(1(A(9(2(z(.(I(0(6(2(,(7(,(F(0(2(3(E(3(+(.()(2(:(;(K(/()(.(,(3(:(.(8(-(<(2(-(.(.(q(O(-(3(.(?(-(8(,(,(7(P(,(7(.(-(I(](3(J(P()(:(2(7(M(2(2(7(1(,(4(/(.(?(2(0(+(,(*(/(J(-(,(W(1(4(*(2(D(<(*(0(F(.()(5(6(.()(p(4(,(9(?(.(.(R(/()(>(/(Q(,(/(O(?(3(3(*(?()(Z(>(,(G(,(/(-(?(2(R(i(1(X(.(1(U(@(6(.(,F@(6(2(*(n(H(W(1(0(X(.(9(<(B(F(?(1(*(<(A(/(<(/()(.(-(1(/(J(J(.(5(3(6(9(+(/()(:(8(.(-(=(-(9(.(/(D(.()(2(E(2(+(.(.(:(1(a(9(0(,(Z()(:(;(5(.(V(x(t(2(.(I(.(.(/(E(D(*(q(R(.(C(t(D(-(1(4(,(1(J(-(+(9(1(0(2(=(+(,(Z(4(>(7(,(9(S(5(1(.(:([(B(V(0(X(P(q(+(.(<(.()(.(4(H()(3)3(9(o(-(@(4()(-(*(2()(x()(@(>(\(/(-(,(B(7(/(7+.(2(F(A(.(F(/(+(5(1(-(f(/(0(1(.(,(B(1(-(/()(9(-(3(7(,(K(9(+(0(C(c(A(1(G(2()(3(O(-(0(,()(/(-(?(1(3(1(>(.(A(/(q(.(3(+(_(4(2(,(-(G(,()(/(+(2(S(m(H(.(4(2(.(1(Y(,(n(N(,(g(7(2(+(u(U(/()(e()(l(@(n(*(M(.(2()(n()(0(*(/(5(@(7(2(+(/(/(e(3(g(2(u(7(Z(R(.(.(/(*(/(=(/(2(0(b(A(,(5(E(m()(2(6(>(+(b(Y(-(^(,(E(/(7(4(:(1(*(7(7(8(:(6(C(3)7(/(6(-(`(/(+(-(i(>(=(4(1(3()(5(O(0(5(l(-(,(>(,(Q(3(*(p(s(-()(4(N(1(D(<(7(`(-(s(.(/(0(m(6(,(<(.(,(-(_(6(3(p(9(E(2(2(X(b(*(P(3(v(G(3()(1(4(t(.(.(+(-(G(,(+(-(,(V(S(-(G(A(C(F(B(C(*(X)<(L
+*α eWt(
+*γ x|m3(^24()KJ(
+*δ vWA),D.(
++ομ x|mq(
+*η eWc(yAA8(
++σ xzJ@(a=K(
+*θ eW2(yDIk(
+*ι eW0(
++αδ `m/);C2(+N-(x{s9)
+,νδ eCA(==:(xxrL(
+,σδ eKP(:38(KW4(
+,υτ `j)M(+0E>h)3()2F+b(21w)De[,.0e@E
++γαρ dS5)=R>*3=9+
++ν +W(1`{?67v(/-[O93=68,_(-M8).->)-
++οιδ yrIT(**O(
+-σ ytK@(
+,νδ `m0(D(,(v]R(
+,σδ `m?(y;]S(
+,υδ /b?(L^=(
+-σ xzXr(
+-τ `j(B(+2N>h)2()2J5Z)De[+.0eHR
++σ +y(q)+(,)e(.)3(5)C(,(0(;(=(3(@(/+?(0(:(-*z(>()(H(7(w)O(-(>*-(b(9(}(6)5(-(2(8(5(=(+(5(A(3(,(w(C(-(P(?+{(.)7(1,b(7+s(4(C(.)R(5(T(5(+(-(B(.)A(>(*(4([(.(c(/(6(-)t(@)v(3,c(2(9(8(_(;(H(/(\(2(f(6+s(/()(0(Y(2*)(h*.(/.:(A)d(,(M(=(?(/(V(/*z(/*W(5+,-2()(/)-(6)q(-)47K()(5()(0)3(C(5(A(N(/(>(.(L-)(8(>(V(<)y(1(-(-(0(6(:(2(2(2(*(2(D(0(E(4(](i(*(5(0(-(.(2(T+.(C(-(I(-(2(6(a(,)/(/)X(1(<(4(o(0(C(>(`(0(t(5)u*D)c(-(+(5)r(,(>(1(-(Z)t(;+*(//B(.(2(8(B(C(:(-(1(-(A(-(0(9(1(2(7(/(>(7)o(N(N(m(X(9*5(3*L(/*1(1(v(>)D(;+7(3()(.(*(.(T(2*5(1(U(.)((4(M(-)U(2(](-)N(x(44+*7+9)D(-(`(<(*(2(^(B(3(.(7(t)J(<(A(8(g(D(I(,(4(9*4(/)G(2)x(F)b(<)@(m(*(0))(r*4(/(O(.(6(.(0(A)2,>*^(2(K(,(K(R*n(.(;(4(q(2)K(;(0(3(\(5(0(7(1(u(K(2(*(-(<(5+*(1*f(,*7(1(6(.(A(-)](7(U(S
+,δ 4X<(R[2(?:B(.O3(
++τ eWw(
++χ y>JD/5*U[
+,αρ dSb(
+,ωρ y}wv(
++ωδ vWg(
+,νδ z(l@(
+,σδ c=2(*61(944(DuF(
+*κ kr+/)y(2\mN,Cc*/Dk7Y
++ε yKGf(
+,εσ yL;[(
+,τ yD)4(/Yg(
++η yKGE((sB(
+*λ >1f*fd-(
++λ eWH(WTX(
++μ >1:+()87(,2J(}30NK,(
+,η >28+9C.(CCL(7o0(kb4*
+-θ ?4I(5L6(@~I(
+-ρ >2A/(+4BOJ8(?>.(wa34
+-σ >602(}H0Ws1((*,(l]4(
+-τ eKg(
+,ω >1])<3-(PD-(a/0(
+-μ >1A(Gv.(4r1)cB2(491(I;1(
+-ν >1E*(/2C({2*yESB(
++ομ yeM{(
+-ω yeM|+
+*μ Tw)]]7,)Oq)_5U938R:>2,)=
++ογρ yxxu)
+,ι eKE(y.BQ(
+,ρρ rFs9
++ωτε eW<(fza(
+*ν (-(=(.(A(4(/(*(1(3(/(*(S(.(B(2(D(4(A(*(J(/(i(*(v)-(W(t(k(A(p(3(m(|(;(7(-(H(/(7(.(+(2(A(.()(.(/(B()(H(/(2()(8(-(2()(0(8(?(*(.(+(t(.(?(*(9(.(2(_(3(0(?(J(3(f(,(/(x(=(7(*(/()(0(+(0(7(A(N(,(0(.(0(2(J(;(4(-(J(,()(2(5(A(>(/(/(-(0(-(5(8(.(.()(.(=(=(h(1()(2(B(8(7(9(/(V(u(/()(,(O(=(0(6(4(.(1(,(1(F(c(-(=(,(A(.(\(/(F(/(Z(,(W(z()(M(a(1(I(4(:(8(x(S(,(?(1(/(*(0(+(/(I(0(2(-(,(@(*(0(-(=(C(-(-(-(Z(3(<(1(K(1(/(7(5(1(D(3(3(5(](\(?(P(*(=(+(;(](N(G(C(3(<(/(/(3(9(,(-(Y(2()(x(4(.(+(.(t(,(5(3(-(t(b(5(+(>(P(3(D(9(R(/()(w(7(@(T(G(,(B)5(2(G(?(R(2(=(0(Q(.(+(<(-(?(+(.)D(a(=(/(V(2(S(>(T(-(S(A(;(2(/(=(7(/)7(2(A(<(-(D(=([(.(,(\(-(7(8(I(P(3(/)b(K(.(.(T(0(+(-(C(-(<(.(6(V(E(2(3(1(+(?(*(9(h(B()(;(<(2(V(4(5(-(+(-(O(E(-(p(*(-(H(8(<(4(5(n(6(4(S(-(u(z(=(>(I(0(=(B(F(6(4(4(.(?)6(C(5(/(*(0(=(,(,(W(x(3(G(1(1(,(6(2(e(h(h(-)@(-(-(=(2(-(7(2(J(2(5(;(0(6(=(.(b(,(3(-(>(9(E(u(0(1(9(3(k(.(*(2()(1(M(-(0(P(6(2(,(0(*(3(z(K(](-()(,(0(.(/(s(M(1(F(-(+.((U(G(-(9(G79()+C(*({(*(7(4(s(J(.(.(6(*(2(*(9(N(-()(X(5(,()(2(*(.(=(5()(2()(.(-(0(;(/(L(-(+(L(9(B(H(7(O(.(K(C(+(3(1(2()(3(+({(7(/(|(,(C(2(?(D(7(1(C(-(.(a(*(@(3(?(6(-(I(1(4(/(6(6(*(-(F(6(*(2(I(/(+(-(-(0(,(x(;(0(,(<(g(P(7(V)I(2(+(0(4(-(3(u(.(-(U(0(-(8(=(9(+(8(<(.()(E()(F(7(9(4(u(h(f(-(6(`(L(T(,(9(2(4(0)A(?(U(-()(8(1(B(_(7(),=(U(-(K(F(C(;(W(/(1(1)/(-(P(u()(u(1(4(*(D()(0(P(/(q(-(/(2(e(3(*(1(~(-(*(c(+(-(,(C(*(F(/(-()(5(Z(2(=(.(\(@(7(/(G(9(0(0(0(8(N(9(3(/(\(F(9(2(,(/(0(p(9(.(/(?(*(A(?(2(-(2(3(1()(?(.(0(4(=(/(-(/(,(;(/(-(.(*(,(+(.(_(n(,(n(6(-()(0(1+-(*(/(;(0(+(2(+(w()(2(8(7(G(2(5(,(9(9(R(,(;(2(-(-(i(<(+(.(,(?()(.(O(2(3(N(C(1(1(,(*(4()(.(3(7(,(N(8(/(5(m(C(1(2(x(3(3(/(U()(2(j(0(X(I(S(,(K(-()(F()(s(+(.()(?(b(2(q(D(j(0(-(<(U(-(<(/(0(-(F(-(+(4)H(,(:(4(F(3(X(0(X(2(J(/(=(3(1(F(*(0(+(1):(0(3(5(4(1(+(2(P(-(-(I(3(t(?(T(G(F(*(S(*(2(K(.(`(7(6(0(,(u(G(0(P(1(3(,()(,(g(q(7(2(+(,()(7))(,*;(.(.(-(,(/(*(F(+(`(4(.(1(-(8(/(0(/(T(4(I(-(G(6(I(/(,(0(=(u(u(1(3(.(0(/(4(,()(,(*(:(e(9(U(.(<(,(9(,(1(Z(T(1(5(t(U(-()(1(q(P(\(V(,(.(*(9(;(-(,(0()(-(;(F(l(X(^(,(q(5(\(1(*(5(R(2(0(:)@(-(.(0(:(=(.(,(3(-(*(3(3(Q(Y(8)9(.(=(0(@(;()(9)I(:(.(O(V(,([(1(1(t(-(,(?(;(*(2(+(/(3(1(+(9(G(@(,(-(,(4(T(P(=(1(<(,(I(9()(6(8(-(<(4(?(/(a(4(,(A(-+1(,(;(@9/(j(p)-(u(R(.(2(-(2(A(3(v(5(,(*(,(/(1(.(,()(6()(8(-(/(/(,(.(-(/(8(^(@()(/(-(,(N(,(B(.(>(,(J(7(,(-(<(E(C(.(-(M(+(9(H(u(E(.(<(H(-(2(0(=(0(s(9(1(9(A(@(-(0(.(Z(4(:(:(*(A(=(N(7(0(o(8(4(,(7(0(8(3(4(;(K(1()(.(7(1(i(T(?(-(2(t(2(.(L(8(8([(O(9(+(;(7(-(*(5(:(4(9(6)?(n(>(7(9(L(_(/(*(0(F(.(.(B(_(-(P(`(-(2(4(B(+(9(A(L(/(-(c(4(C(I(V(-(@(9(5(M(J(S(9(m(t(/(A(m(/(.(/(v(1(0(/,@(+(w(Z(l(V(>(u(t(<(.(-(Q(Q(.(K(p(D(-(Z(4(B(0(/(6(/(2(,(9(A(1(.(A(,(.(1(-(U(-(*(=(?(I(1(:(*(0(?(,(/(0(1(2()(2(<(.)2(.(<(=(C(2(8(8(9(7(/(2(\(-(T(3)*(.(,(6(.(.)*(O(T(p(S(S(-(7()(0(,(/(.(7(O(>(J(,(8(u(-(/({(0)*(9(5(9(+(2(d(/(9(?(3(?(E(4(N(S(e(.(7(H(2(-(Q(0
++δ tG.(+G<**q,(*=,(
++τωσ y~Uk(
+*ξ :M`6(>+cyRU.,
++αρ yyOpP
++ει ye9m+
+,υ ,S-(5y4)S2-(:c,1k}L.
++οτ xxG/1kq`2
+*ο eWp(
++ν yIps(
++σ eWx(
+*π DR(1fs(6/sqN(*(0lq(t+C),
++αζι yy0nk
+,ρα yCHA(+c=(9gC(
+-χ y`*9((@4)@lF{
++ερ y]C|(
++ικ y4:I((*KT
+-ω y4:`(
++οτη eW2(KA>**I.(iR.)+L+g.W3=().T
++τ y~ZW(
+*ρ y|L,*+Hk(
++ανν y|Pt+
++ευτ yy5it
++νικ yy6dc
+*σ eK.((4;(?>-(^q0(
++αυτ ytP0-(:_9,`3+(+(Z()(4
++ουτ 04.0S:(0yA2//()(T(0(R(1S>(-)B,[2,(,(1(*(c
++σ y[w.(@jA(
+*τ oM(z>Y(2.W*1g)({({,++5(y*u85(/2k()Mk
++ηνι y{^y(
++θ ^/;(<G@0(-?3
++σ eW7(<r3(
+*υ (=,+()(.(4(,(-(2(+(.(-(2(A(>(0(.(+(:(-(p(,(s()(-(1(,(*(F(.(/(2(,(-(-(,(-(4(-(0(0(+(.(/(u(7(-(7(n(/(.(+(.(*(r(1(A(*(-(-(<(-(-(0(-(.(/(,(/(,(0(F(0(.(.(*(1(0(1(/(-(/(.(<(@(,(m(3(,(.(-(3(-()(1(3(C(1(,(1(2(*(-(+23(6+,(*(4(-(.(:(0(*(-(*(4()(/(*(-(-(2(?(t(,(/(7(6()(2(3(0()(D(3(,(-(-()(=(3(-(4(-(2(U(/(-(1(-()(>(3(,(K(-(.(.(\(4(,(.(5(v(+(,(=(>(R(,(+(/(2(-(,(2(,(2(2(-()(-(L(1(3(,()(.(.(J(*(-()(/(?(H(E(0(P(.(^(O(+(8(;(4)B(.(=(j(-(,(7(3(/(6(,(-(+(x(+(?(:(4()(4(@(7(*(C(3(R(A(u(8(T(i(E()(.()(2()(Q()(t(e(E(/(8()(/(/(Q(-(2()(4(1(.(K(-(9(7(n(-(@(-(T(,(D(t(I(,(6(.(/(5(<(E()(/(3(.(O(2(8(2(+(-(.(/(L(,(H(/(@(0(.(U(T(q(8(/()(-(F(5(6(E()(;(B(.()(4()(.(.(/(V(L(>(;()(0(+(>(,(6(-(5(4(t(;(2(G(9()(,(*(@(2(9(0(/(2(.(O(2(*(.(L(t(N(7(K(I(6(Q(>(?(E(/(@(c(+(,(-(4(6(3()(3(9(6(C(,(5(0(6(J(m(O(F(2(A(I(1(K(4(;(+(B(=(.(<(r(,(=()(.(?(U(2(7(<(-(*(5(?(1(:(4(G(1(+(x(*(>(.(v(3(.(?(t(0(F(7(2(C(/(4(,(/(u(9(H(-(7(@(1(2(r(3(6(1(3(2(2(=(,(3(2(?(8(d(-(P(,(B(;(?(5()(.(Z(U(0(,(6(^(N(-(.(.(1(,(0(-(/(1(Q(v(1(F(8(s(3(S(+(,(-(-(?(8(8(/(,(0()(.(J(u(9(M(.(5(3(2(5(/(-(8(+(.(+(/(>(0(8,+(.(-(+(8(I(0(*(9(8(1(d(.(L(,(8(.(/-0(Z(.(_(Q(4(.(0(0(4+D(-(.(5(.(,(.(*(,(*(,()(2(.(D(+(2(X(1(J(.(+(/()(2(<(/(6(?()(3(,(-(4(6(B(,(*(-(-(-(/(=(A(v(+(0(A(,(+(5(_(5(+(-(6(3(,(C(?(0(3(1(.(7(>(9(P(-(/(.(.(Z(E(,(L(0(6(F(2(6(H(/(6(-(-(J()(1(C(@(*(,(*(.()(_(<(.(*(2(E(2(3(4(0-/(h(X(7(@(7(5(8(,(3(5(-(,(3(0(-(.(+(3(/(/(6(0(+(1(0(S(-(2(;(/(/(2(3(/(@,,(+(8(5(2(y(T(1(7(8(1(I(.(C(,(>(/(3(-(+.2()(.(:(/(1(;(H(3(8(J(h(D(C(.(8(5(-/+(4,((9(S(-(-(7(K(J(D(,(2(8(-(U+,(J(3()(-(6(8(5(/(*(9(:(.(:(6(3(-(H(q(/(,(/(0()(2(*(,(M(/()(-()(-(,(-()(0(6(3(?(-(*(,(<(-(0(/()(4()(:(A(1(/(.(.(,(.(6(>(E(;(0(@(,(.(2(+(2(/(F(T(K(.(k()(-(@(0()(-(+*3(,(G(,(4()(y()(f(*(H(9(2()(0(J(,(/(Z(/(0(<(.()(6(B(/(E(,(1(?(-(?(S(2(4(2(+(.(0(Y(,(Q(z(6(e(-(P(n(*(2(/(A(3(,(<(7()(.(I(2(*(4()(.(;(-(e(u(7(.(7(6(.(-(/(q(t(5(-(i(,(y(A(4(*(,(>(S(C(A)3(b(<(`(O(?(+(2(0+=(*(0(d(5()(,(@(2(-(0(9(2(1(,(7(.(V(3(1(c(4(,(*(<(O(.(0(4(3(,(*(T(0(E(;(-(*(1(,(-(4(.(H(,(2(.(-(2(i(,(_(q(.(-(5(.(3(-(N(2(1(.(,(6(E(A(?(@(V(,(=(F(:(t(1(e(*(2(I(9(*(N(.(1(L(0()(0(1(-(>(d(A(V(:(r()(.(O(](-(1(*(V(-(2(1(-(5(-(/(H(:(B(*(B()(5(D(2(D(,(/(.(*(-(,(2(+(-(/(1()(y()(9()(1(1(-(*(1(*(;(.(0(?(:(9(0(T(.(5(k(Y(7(5(0(,(.(X(K(*(/(7(-()(t(E(4(+(-(+(/(*(p(:(-(G(@(7(3(O(,(,(9(-(0(F(/(6(J(=(r(M(/(B(u(-(O(0(s(7(,(1(2(P(-(,(2(5(](9(S(1(0(-(6(5(2(.(S(,(-()(b(,(5()(=(5(3(?(.()(T(3(-(8(0()(.(/(2(I(S()(1(.(:(A(2(.(<(<(,(L(v(=(W(,(2(:(/(<(>(s(-(4(1(2(.(4(,(Z(r(2(/(=(1(K(0)-(.(7(_(0(.(|(1(4(,()(-(2(G()(_(A(9(/(E(5(t(4(2(2(,(>(-(,(-(B(L(0(D(8(s(4(0(V(/(L(0(C(,(*(-(G(N(<(s(;(0(5(2(.(-(-(3()(:(+(t(+(4(*(0()(1(4(4(M(w(*(-(H(-(Y(0(6(S(`(/()(.(J(C(W(.(-(2(P(/(7(.(+(0(+(6(C(/(>(.(H(2(?(2(T(D(B(.(+(n(:(<(B(r(.(/(6(-(i(?(U(0(5(,(,(3(*(,()(,(/(-(L(D(0(.(C(0(3(3(9(.(S(L(/(-)0(3(*(,(:(.(5(1(5(m(.(-(z(8(B(t(,(3(-+-()(,(=(B(3(/(-(A(-(K(R(I()(2(8(-(A(4(@(4(>(V(H(5(3(0(](7(C(:(Q(m(K(0()(7(4(2(-(2(5(/)((.(8(0(S(A(9(-(2(9(0(t(-(/()(-(7(1(*(-(8(,(.(-(O(5(1(,(4(/(*(2(9(0(H(.(-(4(<(K(*(Q(.(2(/(K(7(3(:(/()(-(,(-(3(0(*(2(*(8()(/(7(-(+(B(.(-(-(v(5(1(/(/(+(-(2(-(/(3()(2(9(-(*(-(+(Z(C(C(C(.(M(.(+(,(6(1(0(-(b(S)_(n(Z-+(?(D(D(3(0,+(6(0(O(L(*(.(J(/(1(3(1(-(-(F(8(1(-(.(4(-(2(2(2(-(J(6(7(,(*(5(.(Q(S(3(*(.(.(9(f(2(-(,(*(4(5(8(9(.(,(7(-(2(6(4(K(,(,(B(3(0(=(-()(/(-(F(V(.(0(1(*(<(/(/(1(L(/(/(1(:()(X(c(-(+(;(+(0(1(.(3(5(0(,(,(q()(B(0(<(3(x(;(:(>(9(1(3(F(/(-(\(,(-(/(J(h(,(=(-(=(2(9(.(+(f(<(L(S(t()(,(;(7(Q(@()(/(-(2([(1()(1(4(.(H(-(7(-()(0(*(t(1(8(<(6(,(>(.(?(5(E(6(w(=(2(2(A(+(9(~(3(<(-(/(,(;(.(+(-(G(2(2(6(f(.(*(-(,(/(:(9(+(7(I(3(0(?(@(>)@(3(7(K(0(.(P(:(S(7(*(9(/(2(7(1(,(/(/(6(0(-(D(,(B(,(,(u(/(Z(J(3(L(-(0(-(,(/(U(F(8(?(i(.(6(,(p(2(4(5(+(,(f(9(H(-(1(.(+(.(R(a(*(q(8(z(2(1()(3(-([()(\(0(,(<(.(-(V(;(3(.(.(M(,(.(-(-(7(?(2(,(.(.(\(7(F(3(y()(,(C(6(I(-(,(2(z(-(8(,()(,(<(0(V(S(9(?(R(R(](K(A(.(B(9()(/(@(,(5(4(,(3(7(/(+(1(<(-(/(/(Y(o(E(3(+(B(,(0(Q(d(5(.(/(1(C(5(@(/(@(A(a(/(+(p(B(0(6(-(4(/()(.(;(1(<(g(R(3(*(-(*(D(-(5(-(/(-(.(9(t()(J(,(2()(0()(h(+(-(+(.(/(/()(.(/(-(+(.(-(.(*(.()(9(7(s(+(F(n(3(3(w(-(0(9(9(;(G
++δ eW,(9(0((|9++,-(3+3+
+,αι y.\5*()c+()0+
++θ vW8(*U=(c><(/5,2
++λδ x{|G)x~TId
+,λι y{SWA
++μ y8}>()wF(IoD(
+,φα yJ6x(
++ν x|m\(y)g?(
+,αν OM?+()E-6T1(
+,εκ P70(,20(92.(r?/(
+,ο dC.(](E)(*G*
+,τε x|mZ(
++πισ ybK{(
++ρ y{xV,
+,αχ y{jaU
+,κ y{i-*(3WU(++e
+-ι y{tP)()B:
+-ο y{vf[
+,μ y{xK/
+-α yz@/()`1+()QR
++σ -:(C*u(5)E(1(C(3(0(2(i(s(.(,(:(7+H(4)+(C+/(7(t(Y()(9)J(/*.(,(C(u):(.)k(/(Z(0-O(-(J(-)9(5(,(,)[(2(4(-(](.(o(0(=(,(0(6)j(/(k(2(1(=(e(<(<(s)*(-(I(-(*(-*H(,(.(`(](5)d(3(:(2(2(8(6(0(S(-(T(0(=(-)S(-(`(/(8(-(1(A):(9)O(-(b(.(`(0(;(1(K(7(8(/(B(/)5(-(h(,)L?N()(=()(A)Y(,+7(P)<(-(E(,(G(1**(-(X(0+>(?)`(3(4(0(N(.(Q(/(3(2,1(0(O*<(*(C(-(.*f(.)](x)s(0*>(s(K(/)8(.)E(@)k(7)<(6()(-(O(.(9(.(|(c(S(>(1(6(>(.(:(/(,(<)=(4(Z(-)*(u(j(D(V(1(/(w+=(M)N(H)A(2*V(?)5(B(s(2(p(0)<(8)F(2);(?(,(2(c(C(W(.(-(-()(H(+(9(,(4)S(-(Q(v(>(,*j(/(>(-(-(.)](:(Y(.(f(:(M(.(/(s(V(,)>(,(T(1(?(B(,(3(4(0)y(2*o(-(F(1):(/)_(.(L(7(<(<(I(-(.(4*.B0(~+4(*(.()(/(0(.([(,(*(0*](.(6(F)9(.*9(8(O(1(|(7(d(-(6(,(0(z()(M)9(.(I(2(*(1(>(2(X(w(R(.(@(;*`(2*:(0(h(5(~(.(*(/(-(2(,(.(8(-)T+N(>(.(V(>+)(C(.(0(8(6*o(2)h(1(c(J(W(F(g(-(K(-(M(-(H(<+;(-*?(-*U(4
+,δ 4XE(Xj>(\17(
++τ (|(t/I(0,Y(-+0(4(A(,(-(9)_(S()(--t(.)8(-)2)?(P(:(,(1(I(.(/(N(6(8+6(3**(>49(2*u(4)+(,-U(.(*(C()(,()(1(/(<,z(>(3(2(*(-(](3*c(-*5(-*5(6*[(n)e(,,q+5(-(2()*/(>*1(,(Q(.(.()(/(<)2(>(/(y(2(A(.()(.(5/O()(L(*(2(6Fb()(V()(X(.(?(*(F(E+K(<*S(*(F(:(0(-*A())D()(2(7(G()+K()(x(I(0({/C(+)H()*F()(H(*(I(/(>(2)B)V*1-:(/)i(0(=(.*h(1(8+9(/(\()(W(.(J())R-[(.(J(Z(*(>+\(0-6(@,0(,,1(8)J(--7(00.(,)<(-(Q(-(e(8)v(-(_)J+2(.(9(3)C(0(T(-(y*5)_)1(G(.),(,.n(916(-(0(S(t(/.h(t()(v+X(6,v(=,/(1
+,εσ )?(2d4M)94E0*U71
+,ισ eKR(94S(
+,ο eWu(
+-ι vFE(.OH(
+-ν ]Q,(-l,(*A9(9(9()7@(Cf/(
+,σ vWz(
+-τ eKQ(94S(
+,ω eWc(
+-ν eWU(?>E(
++υτ vFz(
+*φι yfB{(
+*χ ,SM(a,N(
++αρ yxkdo
+*ω eWt(
+)περ yW4|(
+)ρ eK=(tz0()AF(
+*α eW9(yB=c(
++γ eW-(8jmW
+,ελ yycsw
+,ικ yydvG
+,κυ yym_(
+,ωδ eW-(=)-(*=,(x{t;o(*5K()>l
++ιαν O6,(yRZrq
++κτα yyXg)
++λλ yykpj
++μ y3rV(XzN(
+,μα yg|{(
++ν eWn(
+,οτ 902(9/C(CHC(?>0(]x0(
+,ωσ 904(9/<(CH6(P}0(7V.(+2/(
+-τ eWp(
++π Oa@(GI-(5j:(@j2*
+,εζ d+(,LS(40U(J(+o01L(J,J([+>(3Vp+h
+-ξ y:/t(
+,ιζ y:/w(
++υ z*I*.+<rN
+,λ @/xG
+,μα eW.(yG.>+()P6
++φ _A/2y0je+
++χ <K_5(-62Q/2(
+,ει <Kl4
+,ηλ H/45+n`<
+,υν y?|x(
+-τ .C-(65_>Q/2([t-(
+,ων yyWlt
+*ε y-<(ztuh\(*-0(-/-(6(9
++μ .C.(I4.0F]-+y3~C>(*=8
++π /b2(G~=*GI,)5j7(@j/*hK2+
+,τ y>ZST(+2).40)
++φ 4N*o(),I(=+-(1-+()+}(p*mWw4(]A7c()+A()(.()+B/=(0(e,.8p.(
++χ /b7(K-K9()6G
++ψ /bQ(G~K(
+,αμ o+e(
+*ηγορ s3w+
+*ι ycH(1:e(@+|(5(/8;(*?Z(-AC(6(2(,*7(3(1()14(/(1
++αδ yv.(8,/-k(I).()mW
+-ι yv.15,0/o(H=2()D)
+,κ yjs(,7O+2(6)u(*_]
+-ο 7~/(6e)?y[EF`(A4F(7+D()//
+,ρι yz8\P
+-χ xy3B(R8S(
++β eW0(y+a0*(5EP>6.*(*2*
+,αλ yz:tf
+,ολ .C-(y81,Rcrg.
+-υ :)-(io,(x}OL+1n.(
+,ων yJBt(
++γαμ ON3(s@:(ZY92,8@n
+,εν prC(
+,ων yz7VS(@+T
++δ yiFf-
++ετι yzK\F(1/R
++ημε YM9((/.(xy?2(6r(.;`9)+r.)(=(7(*8m
+,ρ y?_/)c,\U
+-α yzMww
++θει yzkwh
++κλι x|m.(x|VFN()+Q
+,ογ yzFRd
+,υμ m\S(hgL-
++μερ 7uD([.H(
+,ην yzUky
++οδ eW@(?>T(x})(_
++πετ yzZ?H
+,ηχ Qoa)
+,λ yz]96()_3
+-α yCK6(_9L\(*?,
+-ο yz]J?()Q.
+,οδ yz_zl
+-θ WtH)5b<(akFS
+-λ yz`zt
+,το yzabw
++σ y\6(,Ahb5(7*-(++D
+,αγ ww2*m04(7v9*,nFj
+-θ y<({4
+,εξ yl`[+
+,κα TsN+yIKL(
+,μα @zA((+L4y\x@*
+-ε yzg^y
+-υ y;Iz(
+,ολ @zO(y\{S(
+,σ yzV7((0://:2(*>/(
+-ο eWu(
+,υπ xx+-(,j-(QP:(J+8)0w8((E42
+,χι y;IT+bU3(,=?)(-.(
++τ yuv,/(Hme())`,4(M
+,αι YML(yDqS(
+-τ yv?h(
+,τ yz^(0
++φυλ yz[xs
++χ E2GM/1,+-52K0k(43K-(j^;MQ@(b
+,ιν g1P(i-K+
+,ω E2[*y><G(
++ωδι yzXvt
+*καν xx-z0
+*οι yzq_P(*1s()6-
++μ eW,(y:].()vdL
+,ε yx77(
++π 2H(5+*(,y-?(.)kM;(m36)J)3,k(-.`*,;B+5)<1,6X(R5m(T
+,αι dQ.)(/-)y>@./(.+?())v()Et(*,w(*+l(,,g,f/*(*+-
+-ρ yp)5>2xV]+}2+
+,ικ 4{+-_]84`;4(T12+))+1(0Fn
+,ολ 4{3-\D.(+A/(=Y0(fS0(9IHy
+-φ y=;u(
++σ eWy(
++υλ y{.y,
+-λ s}2(0o1(x}@`L
++φ 4c+W();e<^NI(*(]+3(0;z(I,n/>]`(G(*,n()(=(**jco,+
+,ιμ 5]ULWy0(]D0/_0-R(*0s
++χ ycc/C(;m^
+,ι y_=S(21P+
+*σ eWt(
+*υ TAJ(9>J(
++βλι F1{+
++γ eW;(y>SN8,K<4
+,ητ z)Nv>
+,ι vWL(
+,ον yJt2(Y6fS
+,ω ^/y(
++μαλ /](3>sA,ON?.
++πη /]M6fBN+
++φ VD-U(*SZ^L.+(*)3mF+Q/t8-
+,αι y{4Lz()D(
+,ερ .C1(P*P@7:2(y8+<(
+,ηλ eWg(
+,ων VFZ+yLl;7
+*ω y+/0(wj=8(+\=
++αδ yzruf
++γ LC.(:p,(.K/(PsN-M<<(
+,λ mvJ96vD(
++θ y-}/(Va1(O}?(()G,
++ικ yuS?(-IY;
+,λ yzu{`
+)σ /b,(7\2(N@:(?>2(_E/(
+*αακ y-`p,
+*περ bsy(
+*ραηλ y-xo,.z,,
+*τ y.;O(<9?(AH9(
+)τα yxNS)
++ν R<\(y1_G(
+*ε ,Sp(
+*ι y\_N((cS(
+)υ eK8((4;(y=b9(
+*αν y|CNt()Bh()<Z
+*γχαν :7(,@--(;//((01((40(v0,(7\.).51)
+*θ eKC(>@I+ZP2(
+*μ ysXw)
++β CF+NyN_/*9]2-
+,ωρ _l<:7o/(xyIZ*
++παν y|Gwv
+*ν eWB(?>1(@60(-]<(
++αικ y={|(
++δαρ y|Hsw
++χαν eWr(
+*π h5,+,KFE(Y(\(r1-(2(/y6B?b(*)7
++ικ lX7(y7rgK
+-ω lXF(():,`;1(V^=5
++ουμ eWj(
+-ν x|XX)
++τ Ch,*In,(2;)2]=-(()76XY;((*1F
++ω eKr(
+,σ z-/U(
+*ρ Es0ZGc.(y>t^U
++ανν y|N(l()(w()qt()(x
+,χ y|MyZ
++β eWv(
++ευ eWt(
++ι y|LG-(.T|
++οφα y|S`w
++ρην y|T{X
++σην y|TlF
+*σ eWS(v0C(
+*τ eKP(vwM(
++θ hP2(Ab2(H[2(
+*φ ;b-*W^R;y/98+1,0((s)2
++θ x|mD(
++λ CfOj()*-+H*.,0-`/k+S<W+Ay3K(,6),(
+,οτ eWc(
+,ω Cg{.
+-τ Cf8*h22(Wn^(
++ων y|JvL
+,σ y|Jd3
+*χ <b*/:.-/GK)5()(-()/.()+-(,(0()2Sn<(/O2+E
++ικ y|F{z
++ω NhO(y]FO(
+,μ NhM(V-2(y/A<(
+*ψ eWF(yA+L(
+)ψιστ 5Rt+
+)ω (n(W)E(y(\(E(](o({(6(N(,(d(3(:(9()(1(-(-(@(-(L(1()(-(4(.(p(>(C(.(2(?(6(.(I(4(*(0()(2(I(:(,(.(C(2(?(8()(-(3(3(+(7(*(D(Z(/(V(@(+(,(A(.(@(.(9(/(9(2(e(2(+(0+O(:(p(2).(J(4(/(*(9(2(.)~(2(9(0()(2(\(,(+(,)-(9(2(t(v(5(,(6(k(B(+(2(V(w(G(-(L(D*i(-)3(5(9(-(+(1()(5()(2(M(,*/(2(<(.(9(2(6(,)((,)](8)7(.(k(/(e({(F(6(.(1(G(-(I(-(N(2(8(5(H(<(>(.(;(=(=(1)V(M(/(2(=1-(j(/(,(1(*(A(Z(,(C(1(8(-(h(.(A(p()(-(.(2(@(3(9(>(P(,(O(-(:(B(@(,())8(~(0(J(2(C(/(I(-+N(.(*(C(j(2(/-2(j(1(*(>)/(1(m(<(/(?(5.-(.(8(1(.*f+-()(.*A-((U(L*b(S)D(2(V(,(x(4()(2(z(^(T(@(/(8(N(,+a(2(L(1)@(2(*(8(*(.(S(2(B(9(:(E(P(4)H(7(/(6(s(9(L(>(Q*;(`(-(Q(@(8(/*3(-(g(-)-(4(.7+)S(/(Y(2(>(O)](?(m(2(|(2(>(M)>(t)W(9()(1(_(/(-(2(6(D+G(6(x(](H(:)O(-(M(2()(9(n(@(E(x(A(7(+(-(1(4).(/)c(=)y(-(7(-).(2(n(,(4(-).(9**(n(Q(2(L(.(^(-(>(-(Q(.(+(2(P(0(+(0()(-(h(-(>(/(2(7(:(:(j(2(,(1()(1(*(2)a(-(J(7(+(/(@(2(4(2(/(/(z(,()(x()(\()(?),(,(G(/*G(7(k(2(|(1)e(2(W(-(-(6(*(1(-(/(_(4)1(0)_(;(@(?(*(2*.(1(i(P(T(9))(1(*(?()(3(8(L(k(:)t-*(+(6)K(C(e(j(L(-(A(.(.(-)A(2(?(.(O(2(B(/(0(.([(-(6(-(_(u(](3(=(5(>(F(O(2))(.*c(0(/(-(O(-(u(2(b(3(+(1)7(7(A(1(/(1)Z(-(@(,(>(C(t(1)3(9(U(.(6(-(+(6)H+:)g(0(3(0(2(?(G(.(o(,+8(,()(7(9(,(X(4(1(-(+(/(](1(*(-(/(5(i(:(^(=(u(2(5(,)0(0(3(0(}(F(y(x([(-(s(6(H(7(6*,(<(v(8(o(<(6(j(w(j(5(F(-)T(4(+(=(+(-(Y(I(K(z
+*ανν y,?v(
+*β y,E{)
++ι yxg[0()Hi
+,τ yxgZ,(*Hx
+*γ r@v1
+*δ t+0(*T:(.>6(.W0+
+*κρατ yliw(
+*μ ycde*(+8(
++αι ycg{)
+,τ P7z(
+*ν (6(N(h(g(5(8(<(/(;(Y(:(C(>(t)k(R(k+,(2(E(,+/()(f(:(.(A(l(5(j(@(2(9(/(=(3(-(.()(-()(3()(3(W(4(a(.()(f(5(-(N(0(H(L(/(1(8(7(1(,(@(,(.(/()(-(X(5(5(,(:(1(K(/(:(,(>(4(0(A(+(<(+(@(/(2(.(/(C(/(7(2()(;(9(/(Q(9(4(Z(?(-(4(/(N(4()(/(*(4(7(6(+(-(](<(Q(/)G(/(+(6(.(;(B(1(G(.(7(?(4(y(C(0(9(7(<(.(,(7(,(/(0(0(Z(,(|(3()(,(0(?(0(3([(-(H(G(0(/(6(q(7(0(0(1(/(9(.(r(-(/(I(;(2(0(+(3(3(7(/(-(+(-(b(W(.(,(F(1(>(/(3(m()(q(4(2(7(/(M(@(0(,([(/(h(0(+(3(9(0(;(t(+(,(<(6(;(1(/(E(.(0(?(3(,(2(>(5(6(-(6(0(*(0(,(-(+(/(.(.(v(<(=(.(+(,(,(/(4(D()(-(.(.(.(>(}(D(6(;()(2(+(3(E(w(G(/(6(-(@(,()(P(F(/()(7(7(2(+(.(X(5(4(9(6(?(u(1(?(.(.(A(*(.(+(-(D(N(<(-(+(t(P(=(/(2(=(9(0(2(4(/(*(0()(,(R(.(*(1(.(,(7(/(0(2(/(5(-(/(,(/(+(0(9(-(9(,(:(=(A(/(Z(.(+(G(4(,(.(-(H(4(2(2(0(,(,(-(2(.()(;()(0(*(<(0(-(<(3(5(<(C(v(0(,)/(d(;(3(;(M(B(.(1(2(1(F(5(-(8(2(=(,(_(C(1(0(Y+,(7(-(,(.(7(H(4(-(8(/(+(,(,(f(C(0(.(,(*(-(5(4(G(O(4(9(/(.(5(.(*(4()(-(:(1(6(.(6(@(+(9(/(-(0(7(-(-(+(,(/(6(9(2(+(;(2(.(1(,(=(x(/(1(3(7(J(,(3(,(S(4(A(5(2(j(7(4(+(.(/(1(D(0(L(-(1(/(5(4(8(C(*(n(1(-(*(,(*(B(<(-(R(9(>(.(/(2(/(1(0(/(>(9(1(1(I(B(+(1(6(1(*(2(1(5(-(.()(/()(1(*(6(.(N(>+.(:(<(*(D()(,(O(F(.(l(8(.(B(t(6(?(E(?(Y(.(I(0(;(-(.(0(:(/(?(/(<(A(G(D(-(R(2(/(K(4(K(8(>(4(28H()(<(+(.(<(/(=(V(N(-(8(9(7(.(5(.()(=(/(,(0(,(3(9(4(;(2(0(q(2()(4(,(/([(>(6(.(.(w(-/-(+(,(,(F(3(5(8(4(5(.(2(-(.(,(5(9(+(5(.(1(9(;(6(8(:(4(.(L(9(/(6(;(1(/(,(,(3(.(1(-(6(2(-(-(/(I(8(J(1(,(,(0(-(2(:(2(g(u(.(/(+(.(3(3(3(4(O(1()(,(6(-(F(,(.(-()(-(3(.()(E(<(0(4(7(,(:(.(.(1(-(K(/(*(.(7(2(*(-(I(.(4(8(*(.(+(.()(/(M(2(,(.(.(9(/(.(;({(3(0(K(,(U(=(0(?(N(9(2(.(5(/(3(0(,(-(6(/(A(C(^(t(M(o(,(/(G(9(A(-(e(-(,(>(*(2(9(2(-(D(I(-(5(1(K(5(|(-(c(3(:(/(-(-(*(3(6(9(m(.(,(2(L(S(:(N(,(t(+(5(<(0(@(9(U(9(6(,(81>()(2()(.(U(-(-(\(H(2()(3(,(L(0(0(H(/(+(2(1(/(.(-(2(6(?(,(/(1(d(S(>(/(*(2(-(;(*(5(9(0(.(4(+(3(-(7()(0(<(.)((0(-(-(,(.(Y(1()(G(i(.(*(v(5(.(+(V(T(/(*(/(=(.(7(2()(/(2(-(A(9(4(D(1(3(7(5()(-(/(3)0(q(e(-(.(9(,(8()(0(H(m(5(,(S(2(-(.(.(3(,(-(R(/(M(2(F(,(2(3(G(u(d(4()(2(F(-),(9(2(?(H(,(F(2(*(/()(9(?(2()(4(0(d(:(@(c(,(C(-)?(-()(/)((,(6(2(R(/)0(O(O(.(@(.(.(5(M(M(K(-(E(-(,(@(0(2(-(@(R(I(*(3(.(6(n(,(3(-(*(y(j(<(W(-()(@(2(2(C(t(:(6(:(?(@(3(/(-()(8(,(/(.(,(0(4(l(-(.(r(.(4()(3()(0(+(0(4(3(;(u(A(2(5(`(P(=(E(/(7(-(a(2(5(-(M(.(R(-(R(S(*(1(0(.(,(.(3(-(3(4(/(.(/(-(6(2(,(,(F(,(3(4()(/(6(1(3(2(?(,(8(7(*(7(D(-(A(/(*(X(/(q(9(/(?(,(E(H(5(-(-(-(-(0(.(b(2(.(.(.(*(,(<(.(H(0(0(3(/(R(K(>()(A(9(r(9(p(0(2(,(t(p(2(?(/(2(,(N(,(=(;(9(8(*(6()(.(+(-(:(4(*(>(<(/(:(0(R(.(+(.(.(8(+(9(1(3(:(3()(1(/(.(=(F()(,(*(2(M(/(*(2(7(H(*(3(+(4(,(-(>(H(.(,(+(2(8(/(,(,(+(1(+(-(@(0(b(/(W(/(;(H(3(.(*(E(Z(1()(S(5(-(B(0(,(,(r(2(C(,()(/(E(/(3(-()(,(.(1(1(/(2(-(+(=(*(,(3(Y()(/()(<(/(4(2(.(*(-(?(-(0(1(>(8()(C(8(4(4(?(P(2(1(2()(-(;(-(+(0(,(5(1(1()(2(+(,(J(/(<(-(+(3(4(m(B(-(M(/(0(/(-(,(/(,(+(0(,(9(/(0(9(5(J(-(>(-(0(D(4(:(2(N)A(F(,(0(*0.(O(g()(-(6(2(+(V(*(t(2(7(*(,(-(-(C(0(-(-(,-+(*(,(Y(3(5(-(,(.(9(1(7(0(*(1(R(.(U+;(/(:(*(/()(-(,(-(3(-(.(8(,(.(U(,(*(>(-(.(:(1(.(1(,(-(,(/(?(,(=(/(2(5(Y(x(*(.(1(r(*(.(9.R(7(5(X(9(A(F(R(t(5(-(J(8(H(2(.(B(1(?(6(0(.(,(A(-()(1(4(1(*(-(0(4(0(p(m(u(*(,(L(0(W(,(/(/(;(-(0(w(7(9()(.(E(4(?(u(B(/(.(-(?(,(L(N(M(-(I(-(5(.(.(0(0(.(*(=(,(s(^(2(,(x(](?)0(-(;(,(2(-(8(1(.(5(a(5(.(.(4(1(G(3(G(:(,(2(^(D(B(=(5(2(7(1(D(D(+(F(5(-(1(,(8(?(2(2(1(q(,(;(+(2(9(0(>(E(7(3(,(,(/*2(>(,(5./(,*W(+(.()(-(/(2(3(-)w(-(<(/)((5(*(.(H(/(/(.(G(I(O(6({(t(I(-(,(?(-(V([(/()(/(.(m(9(0(.(0(*(6(W(/(2(/(0(2),(J(7(/(>(L(.(-(Q(?(+(l()(5(^(-(4(k(/(0(*(-(b(-(-(.(H(,(.(,(C(0(;(8(1(-(,(1(/(2(5(2(4(2(F(/(-(6(P(q(a(.(*(?(7(6(F(F(+(?(8(,(5(G(7(3(F(0(0(/(6(0(5(2(+(/(.(1(2(-(6(7(>(=(?(-(9(4(:(-(V(v(+(2()(2(<(?(C(R(*(,(K(-({(2(-(0(?(2(/(0(Y(g
++δ eW.(8n6(6_0(UH/(
+*οντ eWv(
+*σ eWJ(?>.(.W2*
+*τερ yeZ\(
++ηρ yeZZ+,~E+
+*υ eWr(
+(υ eK1((44([t.(B;2(62(/
+)ʹ 7~z(
+)αιν xx0(y
+*κινθ wnu_
+*λ z*1z8
++ιν z*2kZ
+)βρ OXR=Xl6/()00Ng(,
++ιζ 2_7+()-)DwJ2Xl2+
+-ω OXx(
+,κο OXG(XlG(
+,ξ 2_S(DxN(
+,οπ yBLM(MrS(
+,σ 2Y9/(..(DxS+Xl2(
+-α OXw(
+-θ 2[E(D|V*=r/(
+-μ 2[H(D|G(=j2(
+-τ OXS,=~:(Ct/+
+)γει yf8S>>d95
+*ι yep`.
++αζ eWl(
+,ιν AA.(yLWN+>z.*(,-(
+,ν y,pW(
++ει yf8Q5>d>2
+-ν eWD(y(-L8
++ν wswx
++ωσ eK6(\)7(DpY(
+*νατι xz*d+
+*ρ wX7+(0Kb()*/;.+.
++οτη wXS*(1B@
+)δα :-s+yos-(
++τ :-zP(0(z
+*ρ woz=
++αγω x|mg(
++ευσ eWj(
++ι wocX()9`
+,ζ 2_D(Dx`)
++οπα wqjG
+,χο :/ma
++ωπι wqx>
+*ωρ :-zE
+)ε Y=8(;F\(
+*ι yq{y(
+*λ z*1{K
+*τ x{57:VHQR()1L
+)ια y?|V(
+*δσ l[v(
+*ε l[T(()2(MK,+
++ωσ l[z(
+*λσ l[u(
+*ο l[g6()7;(/(3(F(2(P(3,K(A@W(2w5(M
++θεσ 1AcMcC;((*+-
+-τ 1AV,()(HcA5(o,8(
++ν l[u4(0(8]d(,
++πατ eWt(
+,οι __5(4{9(()?(
++σ l[v6-B(,
++τ eKE(/;R1
+,ητ .C,(f@<((+RE
+*ω l[q+
++ν l\m0
+)κ yBLm(
+)λα eW3(QnN+
++ι y8Fz)
++κτ OMN(
++σ y8DK((*L+
+*η y8Dj2(*,+
++ν y8Dg2[C*-
++σ y8Dd3(*11
+*ικ y8D2)(*Q9ep5+
+*ωδ Pq;*fTX*
++ν y8DL((*S(
+)μα z,5|(
++ν z(?x(
++σ yGq(;D*)/CK,*+;2-(bkK(+(?
++τερ z(?x(
+*ε z,5u?
++ν y,p<(4{g4
+,αι wuFt()Ew
++τερ z(1(2(6o3
+*ην y9l9+pe^(
+*ιν ycQ)-G)jZ()*2(a2-)`(m
+*ν CL)`+v3+,`)-0b*.K>({(+L\8T8-qA(-
++ειτ AC2(o4P+i-1(
++ησ GC9(X\4*8T3(()<,
++ο wwv)
+,λο D|/(*F8(X\@+(*/t8R<(
+,πο GCZ(
+,υμ D|-(*F?(i1I)kk-(
+-ν GC6(,`,-A[.(:H6*8T2((*<-
++ωδ ww`)
+-ι Dx3((,.(*F.(X\C-()/q8S8)
+*ω z(?m(
++ν y}j(d)@*J(.(L(/,0(/`X+;63())B(a0,)`(7
+)ν eWZ(?>?(
+)ον l[w(
+*σ l[y(
+*υ eW-(/,t(
+)π (1(L,J-((6G->r(C4|(1:k.)HW(?(,/(kg/-=E(:
+*α eWv(
++γ ->,-`A/(Gd*-W*1(6e)-8iI9
+,ορ 4X0(QO6(/CF(?R3(
++ιθρ ZDI@y><N((.12
+,νι eWA(C1I*o;=(
+,τι eK\(\);(
++κο yD:iJ()).(f0,
+-υ ?5*-NJ0(]`5>()/F().+(),=(f-+(>/-
++λει y[FJ(
+,λα y>XC(
+-η yp[Uc
++νδρ y={>(jf\(
+,τ xy3-(K=?+(FF(^r.(
+-η R<F(;C?(
++παν yEgS*
++ρ eK,((40(p\T(
+,ιθ yq0_l
+,ν eWu(
+,ξ eW.(+.)2).(1()N1y/\/,(+1*
+,χ R<2(;/5*(01((4.(+-(0)034=7)1Te*-)>)->L1*9y(/
++σπι eW?(y)6^/
++τ O6T2)C-,
+,ει 7~/(?7K+)C-*
+-υ O6g*
+,ι w{ic
+-κ O6o*
+*ε eW9(?>[(
++βαλ .CF(_<;(
+,ιβ y4:H(
++γρα yq;R<
++δ ypjf(
+,ει eW6(VZ1*4BT)
+-ξ eWD(*.I,=89(
++ζευ y.p6(io=)(5X)
++ικ G8=(F3,((<0(dE2(
+,λη :K2(Rw9((<-(+/?)9y.(a//(
+,ξ yh?v(
++κει e`B(^1G(
+,κα eK:(0M9yy+gF+
+,ρι eW3(y*gL(+V@(
++λαβ eC<(+C:(^=/1<q,(=c2((_2(
+-μ eC|(
+,ει R<9(;Cd(
+,θ eWB(?>/(^q0(OO2(
++μει eW1(eD2)+@-+(S24KWD3
+,νη eWh(
+,φα R<1(;C6(=)2(*=-()B4(qi:*
+-η x|mU(
++ναν 1eZ(Eh8(Os6(
+,εγ eWw(
+,ην ypml(
+,οο ys1{(
+-σ eKU(
++ξαι +Ku(
+,ου k4/(9a/(V?C(0Z-(;x2(
++πεσ eWL(
++ρ UP(-,y(-56(4()(8*L(3[k(.3g)/()(9,aWLCC./(C1@/-(-1S(2(.(H
+,αγ x|m.(I>/(<b-(2B4)4i,(
+-θ yW4{(
+-ι eWM(,`F,A`1(
+-ν eW9(y4w;)(10*(:9*/-+-
+-π xzX3(,k4)VoQ(
+-ρ ]z7(/\2(pMF(C_23
+-σ cC0(*<1(r\O9()=5
+,β eKK((4S(y<@(,
+-α b2),+M2(*)-2()*2*L*8()(25}+:xyR2*(*-,/F+4
+-ε w|5,xy[N)
+-η eW?(?>V(
+-λ /bA(
+-ο eW.()c(=(G0/(1/5*C,D5}-L=k1--d0(]g-*(],*
+,δε y4:U(fFN(
+-ο y]Ci(
+,εβ TA6(9>;([t2(Bv<(
+-θ y\_m(
+-ι X-@55RN((y.(y4c-(
+-κ .<3)(/9(_<;()Y.(
+-ν r(Z*`x3(
+-ξ eW](
+-π .<=*d54-y00G(2|6(
+-υ 9p+-yCW0()kJ(
+-χ b2+0+M-(*+1,*K(4i{-(.L.(?1/(
+,ηγ UQs)
+-κ yrQ{(
+-ν z+>`(
+-π eWg(
+-ρ yrIz((5(2
+-υ yW4\(
+-φ ;b-+y^ohL
+,θ YY/(K<>(]X5(?+3(
+-ε Xk2(*~1(y?(9(
+-υ yrYf;
+,ιδ OC9(0j?+5Q/(`T-(e+/(
+-σ eW`(
+,κ b09++OQ(vk5(
+-α eWV(spB(
+-ε P2*[yJE/((-.+(,6*(:-(
+-ο y>95(\I7b()/)(7-((,0c6i+d
+,λα eWx(
+,μα To1*8g.(p\Y(+55(
+-ε y`*\(
+,νι vFL(eAD(
+,ογ eWo(
+-π OCS(><9(`T7(
+-ρ OC/(0j4.5Q-(,2=6;4/(bl,1
+-υ eG.)(8-(y3l-))7+-()40(13.(52)())v(*)w(+(2()*c8R)v
+-χ Yn-(0C19-PE5lG.)
+-ψ OCD)0j3+5Q-(y4zD+
+,πλ yR4B(H^<(
+,σο yfBH(
+,τα xzX4(uM2))72((fC,
+-ε eK2((49(`T/(Qy-()Z;*(:0(
+-ι )H-(X9;(,I.(/\8(:N1N,o-(
+,υμ yrYW4
+-ψ eW.()h2+()7-;?-(v{D1
+,φε eW{(
+-ι yrRy(
+-ρ X.@(5E7(l.4(;l@)
+-υ eW.(*{-+()*/RB+1+k5([)5,(70)
+-ω eWu(
+,χ eW@(?>I(
+-ρ yuSj(
+,ω K?7{.|,(2;-(HF6(Ml2(N}?(
++σημ eWr(
+,κε yred-
+,τ eW=(eD-(OC6(
+-η id=()x=(y@QH(
+-ρ \O.(y+13,++D.7m.(
+,χ yRv=--EE+8+9(.E)<
+-η yX<{(
+-ο yRvF)-ES(
++ταγ ypm^))[>(
+-ξ yk..(-R,((61/(/X+
++υθο xzX7(I9f+
+-υ xzX,(I9L/()13?t0(
++χ yBL:(<g.(-SF()x:(
+*ηγ eWr(
+,αγ ypfL+
++κ yD9\/
+,ο eW-(]b42TK/1(+95(51+
+-υ eW/(=)4(HcAY
++νεγ y8}h(
+,τ y~1t(
++ρ y;Wo*
+,εσ y*<,*9CV+*`-(07.(
+-τ eW.(-^,+>..19CS2
+,ξ eWL(,G7(qh:(
+,χ Gw(/*F)0B)1)(,:))<1(1`2)
+*ι ,S9(K}8+=.7(O[/(
++ρ yW4b(
++σχν yRvG2-F978*:(.>+7
+*ν \o+,y8IjN
++ο \mz+
+,υν \oz*
++ωσ eWE(x{3/)3V9((?4{
+,ττ \mv*
+*ο ,SM4(691)J(07{(M+6(-75(s*2(A-r(0^J(50L(;0/(.)*(C41*.@S(0)t(2(v4F(0(/(3(.(**-([(5(K(,(|(/2Z)>1w(-
++β yW}G(
+,αλ eW3(v01(<9D.),37
+,εβ =].(Oy3(A`Q+rH,(
+,λε eWN(
+-η WIA(yAOb(
+,ολ \eD*f)A(<z?(
+,ρυ :-7(y^y]3
++γασ y~Nm(
+,ει 4Xd(
+,ρα Wi=05m0(*]/(y1.?E(++:
+,υ .CW(
++δ y}wy(
+,εδ 4Xn(
+-ε y(8^+
+-ι Vl,)9HX6`?6*
+-ξ x|m,(^q.(>I4(()<+9-,(
+-χ eW0(*93.sv.(>I,(()?+
+,η D+,+(-:Z()S\yQ)/(
+-λ y]C.(67P)-G:*5h-(
+-σ x|mm(
+,ια xx):nw]KT(+(S5>-(
+-κ yDin*
+,οχ /bg(ykF<(
+,ρη eWu(
+,υ eWQ(@pM(
++ζογ eW>(HN`*
+,υγ y.}k0iy(7
++θ ;(?.3X2(F~-(:T+??@0)59-*
+,εσ ;(A23X4)YS+=?@.)59/+
+-τ xx,R3CI6(
+,ηκ .C9(8{.(7Y<(>f8(:T-/
++ισ \O<(10\(
++κ eK6(y3J6*(+;+4b*6
+,αθ eWL(CiG(
+-ι yqXz*
+-τ eW3(A|-(p,I*(p7P
+,ει ypm]9){*32h+T
+,λε eWv(
+-ι /b=(uiH+
+,ρι eW,(8t*e)[Awo?,(+V4(()C4
+,υπ yq*U-
+-ψ xzXL(y+GM(
++λαβ gi,+(t2(VF,(J12)9+3+
+-μ :K1(Rw4(+C<+q</(@>0*
+,ει eW/(1P/(p]5*(,:+(*8(
+-λ eKH(vB>(+}C(
+,ην yy3t+
+-π y*|A(Jo2(L\=(
+-ψ TA.(<E4*^9L.SA0+
+,οι y]C2(+Hf(
++μει eW3(v02(<3+.*J.,(*4/
+-ν eW4(,<-*a;-(8`-(>U89(*20
+,ιμ 0u5+KK-(7--(AO9(;|<(
+,ν eW6(=)-(>:F(I[/(
+-η /Q-(E*3+(2+-@y1(?>2(;|0(+?+@(61-
+,ον yL8fBTa53
++νο eC>((<2(?>4(uCG(
+-ι yGo<+SAP3
+-μ x|mv(
+-ο eCy(
+-σ /bL(u3L(
++πεπ 4Xv(
+-σ eK@(?JZ(
+,ιπ 7~,(3`7*6\,(yFD4((;-((-0)(T+M(*(2(=-2
+,λα yh?x(
+-η eWt(
+,οδ yM*1(A~XU<d5(().(
+-ι /b6(]t5(y*g@(
+,τ R<2(yHqo:
+-ε 4@+:yfm39(+R3
+-η eWY(
++ρετ y;Wu(
++σημ bs3(y0^Z(
+,κε `h,(y9|pH
+,τ wz(?(0F;V;4+(8*2A/-(0k20(+,*
+-α HS(-WO([(/)g()PYSD(1*v<1(8*9Ir.2(+0,
+-ε yh?X(
+-η `h/(,nD(y5]:+
+-ι R<@(WvL(.f<)
+-ρ x|m.(a\-++98/()9.6j(4
+,χ eC,(l[<.-EL,(),+8*-(
+-ε yRv6--Ee0
++ταγ yD:2,T[O0(+2+4a+4
+-ξ `G3(-8,(`T/(=[,(<6;*(+;+
+-σ yp]-*(+6,(58*(+?-
+-τ eW<(y3>6((+W+
+-χ yD:P(
+,εμ eWS(?>4(^q1(
+-τ `G-(y8A3*(5V+(+0)
+,ιθ eC,((<7(qr0((:*,@</(),14(k0;
+,οπ ,S3(`o<(y5mJ*
+,ρε ypXQ(
+-ο yz0(w
+,υπ TA/(.w/)2F.(/).(:y<,2\4(
++υλ TA9(9>C(yFW8(
+,ργ 0x0*\^-(U(S,
++φαι eW2(@X6(-h.(D[;(9y2()|-(
+,ερ eWP(y3AK)
+,ητ y+3Z(YT3(
+,ορ TA6(9>;(y<iU+
++χει eW3(>A.(W<,(D[:+(59*
+,θο ??:(gk?(qHN2
+,ρ TUw(
+-α yq;x)
+,ωρ .C-(@t3*FG2(x{w+:-o-((1/4
++ψηφ a*g)
+,ι ys1r38k,>
+*τι yY,-*AKm(
+*ω eWi(
++πια x|m`(
+,τε xzX2(wU2+(+X+
++ρει y=3y(
+)ρασ z(l`((1B)
+*ι \Ot(
+*καν xx-q\
+-ι xx-v1
+)σ yW40(-Sb(
+*σωπ xx.{`
+*τασπ xx/sL
+,τ jA2(1V,(_/I+
++ερ ySk<+()=9(*(6(),2(++?(,*-
+-α YM<(xyF2((4K8>8.(
+-η UH//(//*(>+3)~1(Q01)[V-(=K1+
+-ο Qv2(66B,(B2(-82(
+)τ eWT(
+*ι eCv(
+*ο eWY(yAAB(
++σ l[z(
+*ων ?)n(
+)υχ 7u|(
+)φ ,S?)(60(`u-(y3)/(
+*αιν :).(=FD,>87(y9.H<
+,ρ ??u(
++ντ OGU+>86(
+-ι /b9(40:(ybsP*
++ρπα ??p(
++σ eW[(
+*ε 4XA(ZX@(xxj?(
++ιμε y(8Z+]I-(<~1(
++ξ =]?(Oy2(=)3(c(2(
++σ y`sA)
+,τα y]C:(;}d*
+-η id9(c02(KTS,
+-ω Nr,(Bq3(y/\L.
+*ηγ yA~7(3m4(6rO(
+,ησ eWq(
+-τ eWu(
+*ιστ eKo(
+-α eWH(,5.(;10(sS;*
+*ορωμ g12(Rj9+-1?([4?(
+)ψε 5SF+S=0(D-0(y*90)
+*η eW?(*,L*y2s8(
++λ 5E2)X:,(*,HNy1JF=4](O
+,οτ 5P2FX/,(*,1-y1JJ54^)K
+-φ 5E9(yXx5*2g2()TA*
+,ωσ yp}y(
+*ιμεδ y[Fu(
++στ 5R`SZ18/
+*ο 5E<)(6/-9~+/F-.(?>-(s84+
++θ 5EQ(oPO(
++σ 5E6)(6;@9~-F]C7(s86/
++υμε /b0(-b2(X:/()hJ,
+,σθ g@x*
+,τ Q`-(=_a0*w1(W.0(
+*ω 1e.(+m<,HM,)9H8-XL,(
++θ `y/+,Q3()tS</g/(
+,ησ eW3()i`8*v/)
+-τ g@c-y370(0l7(
++ν y\_l(3_7(
++σ a=)2,B2((i+7(~9/()M>=T0(
+)ωμαι ycgm(
+(φ (J-((02*(u0(d70(y?*-(
+)ʹ eWq(
+)α eWm(
+*βι j_{0
++ρικ jcq)
+*γ LCIC()+6()+I:T(Q(0*:()(,(),5()(?(+)Q.W-(Ps9?oa+1
++εσ LCh(
++ησθ LCx(
+,τ LCH*j0<+-{1(GF,(
++ομε eW_(
++ωμ LC4):U9JWZ@*1B4()f2(
+*δ j}uv
+*ε y5QR(
++θ yP7Tb
++ιν yG,<(OM>(
+*ι Y6@(*n7(()/2;k)[
++δρ .C0(_<<(8[(6().37N-()n6+Gl(_FC4*>7.(
+-ο .C2(_<3(8]149B.(f*I+
+-υ .Cq(
++ν 9[5@()+4(*/9=H+-:f(6RE(Dri:+
+,οι eW9(1P3(5m2(jl3(?:9(
+*κ eWo(
++ε yP4qL
+,ωλ yP5k{
++τ jux(
+,ιο ju@(]zP(
+*λαγγ /74+DT/(y,UNe
+-ξ yP9`2
+,κρ Cz3((V7D(+KZ
+,ρ yP:wV
++εκ yP;XL
++λ yP<ya
+*μ Y6b*452(
++εν xzXt(
++ιλι k4\)
+*ν 9\-2(*.1(*11GU2(4I/(y4^(,9x2(
++ει 9^9)k7>(m=9(:t2(
+-σ x|mL(wJ2(
+,ρ 901+x}MJ1:`-+
+-ο eW;(P}_(
+-ω 906.TO.(P}G1:`2-
++ησ 9\H,Sn-((4:(yA+,(
++οτα y\_p(
++τ x|m_(
+,αζ 7u.(;Y/(B06(=U4(()01
+-σ xzx)0(4-)()7\T86j*w*1Bj1+:~/)
++ωμ 9^[)
+*ο y5(D(
++σ y5(1((Q,((*;)(?,(
+*ρ bs3(lKWC(*4`()-p
++α yP@sS
+,γγ O]11=y/(y?Id6
+-ξ O]8.yUCZ.
++ετρ yPC|w
++ισα yP?/?(-pL
++μακ x},)-;3*,(-.+()=a?19z8L8F()+NEO.\()0;
+,ου 9xK,Nr7(XC9(
++νακ yPG\F
++υγγ sas8
+*σ 409V)V(PKW=*(6(13~.)CY/)L]).GV(L
++αηλ yPIx`
++γαν x|mp(
++κ 4-.)M16((/5*4.,((<-(
+*τ Y6_(yRx1(
++ν k>(49W3(W1Z))L4s0o+:
+,ω y0znT
++ρι eW](-FD(
+*υ eWX(=GC(
++λ x|Y6.9EN+FB20
+,ιζ X.A(5Q=(v0E(
+,οτ x|Y;+C<5+<L..Sn0((/,,
+,ωσ x|mf(
++στ kVz/
+-ι kVa-()=Y
+)εβρου k\gGMR5(
+*γγ y5(3((Q,((*>*`}?*
+*ιδ y;~.)7;GD(+4[Zs-(
+,ομ yK:j+
+,ωλ =}9(OY?(df>O9I9(
++σ yK:l>
+,αμ y\_T(@XF(
+*νακι x|Rz+
+*ρ 2U*/(/(2(**4(Y,E(*)MU6(>3U22(-(3()/G(31<(*(S()+C(**;-C(5]}(I+3(<
++αι yPPOv
++εζα yPOP?
+,κυ yPNuC
++ητ kuN(
++ιστ yHEB(
++τερ x|mu(
++ωμ ku|(
+,νυ yBCS((*8(X-4(432(
+,ρ yPMj3
+*σ 4-?(toI(
+*υ \I2(+|,G<a*,(h;9M@1(;}5G
++γ o+M<(,-2();L(*+O
+,ετ o/Z+lXH(
+,ωμ o/v,
++κτ o0`,y9{43
++ξ o/_/k?/(
+)η yrOw(
+*λικ kiu,
+,ξ kk|5
+*μ 4**G3G(-0:(/9Z6)4I.(-Z33(<(-=V:*Mo(0<[+,
++ειω yBlk(
++ιζ eWt(
+,σθ x|,v(
+*σ 0^(-*.(-)?(,(0(:():T(*(G(R(.(+(-0((0*l(.Al52GP(L/6({(0(V)(Vk()*e()(5(-(z-6(a-R).2Q(@F2(F<K(<
++ασ Y=@(y*19(
++ι y)ty(
++τ l9m)y:_4(
+)θαν /bA(]t-(i.1+(05*
++ρ PF@+()>(:{,(*0/().,(
+,ησ yBLd(
+,τ PG]5sJ2*
+-ι PFL)y4AL(
++σ /b8(]t/(i65--D(0)b-(UJ-(
+,ασ /bx(
+,ωμ cFL(xxAR(
+*εγ eWu(
+,γ y4\S/(.6.qw,(
+,ξ ??.(N@9(N-F(5o7(d60(
++ιρ PFI=()4+=8-(yC-*;
+*η eK^(
+*ιμεν 4o/(Hw.(fl2(OA-(
++ν eWt(
+,οπ ?Jj@
+*ογγ cC3(y1zN2=?5(
++ν y+sfW()-C()/U0(,,
+,ερ y+sm+
+,ησ 4XK(y3LQ(
+,ου y+s\+()B2
++ρ PG^FYg4,F1(<O1(2
+,οπ haw-
+)ιαλ yPSqi
+*λ 5e(,(.(2(**,(**2(,(A(-+2(A(2(1(R(*(W(*(w()(w(*]j()(4()*.(=(S9p+E9W+0n<(./>)26w(x
++αγα 5{-v3SY()1@(
+-ρ yPVwZ
+,δε 6g5(9o1(MvA8()2(a.9h
+,ιτ /bw(
+,λη yp6.)6G@((=J(
+-λ 6g>(2e1(/29(u4M*
+,μα U@7(vS=((.M(
+,νθ 5n(23`DV)o({/84J1m(1JQ-((r,*(*4?CK./<X(S
+-ο eWv(
+,ργ =}87()N=<S-)xyU1*
+-ε 5m9*(3,)yI=.(QT.((8S(
+-χ 60I-DJ<(y,R<(
+,υτ 6gK*4~-)y<x1(AA:(
++ε y@,E(
+,ορ l9y(
+,ργ /bv(
+,υσ eW_(
++η yI>sB
+,δο 5m-((y3(x{D.*w{],
+,μ yPXy2
+-ο yPXuF
+,σ TAw(
+,τ yPYxl
++ι 6Led(C1+
+,κ 4XZ(
+,ππ yPZ{L
+,στ yP[{1
+,ωσ 6Jn(
++οδε \Oz(
+-ο 603+DJ2(GNQ(2|/)y(/1(
+-ω y>Do(
+,ζω z*)v(
+,θ yP~w)
+-ε 5m2,(y0)G46(*p.(v{+](L/)7Z2,
+,ικ y;~p)
+,κα eWQ(9KK)
+-ε =~?)OX9(NYL*
+-ο yI)R(O0A(
+,λο yP\HYGYZ(
+,μα ZnO9I~/(rHI+
+-η yP]tD
+-ι yP]yA
+,νε 5K(HAxa9y(L*=HH-(
+,ξε w@r:XI*V
+,π l\_(
+-α l\4(^^G(,KF>
+-ε eWF(y*9V+
+-λ TA:(/Yg(
+-ο Z+2*3T4(A*-(0J2((0.0HZ,J@5+,/E.((-3,
+-ρ 4Xu(
+-τ 6g;(y=w]*
+,σα =].(0)J(():(Gw-(yEP8(
+-κ yBQt(
+-ο yPT)/(3swIB(-
+-τ 2[3)+:2+(y@+2e/*K.2(k4/)
+-ω P7e(
+,τ 6JJ)6|5(+32)xzV2(.B1*
+-ε 6g8(-7=*Q`6(/-6(Zl6(
+-η 6gT(
+-ι 60-6()+QWN2(9M),;*5-+f-,/^,FYl,)
+,υμ Z*{(
+-ν 5mH-(\-(K_8*y*]<(
+,φρ AM2+(*9*2|2*A30(:,4*oc,(
+,χρ 5m5/090-31@(DO-(
++τατ 6K2M:3L59P-(
+,ρ 6gj,Uk/(k7,{
++ων yPT|0
+*μωθη yDg(5
+,σ eKw(
+*νε yPcy\
+*ρμιλ l~y{
+*σκ m+m,
+)λαβια mDuS
++κκ m6v?
++μιν m<p4
+,ου m?F[()>`
+*εβ ;r(<ed(2+>,(y)Ci(
++γ :h7(9X.+A>1(<O,(-J/,PC,o(t2]Y}0=
+,μα .C9(_<@(
+-ο eW@(AqP.
++ψ y~1i(
+*ηναφ yCC]+TvA)
+*ι y3OA-HD](
++ππ yPZs)
+*ο 6J{(
++γ m=aU4i-)5_.P
+,ιζ eW?(AqN+
+-ν m>mH
+,ωδ eWl(
++ι PI(F=6r(
++ξ m=q3
++σ 6Ju(
+*υαρ eW@(\kH+
+-ι eW<(2v.8L].(-?U2
+*ων 6Jz(
++ρ mTm)
+,εν mVx0
+,ια mWi\
+-ν mTs)
+)οβ n-*17q(0()(6()(5;d=G(=*2()(-<g(/()(.NU.)(1(.)ySX(*+<(*(2()+8(-)/)q(,/`(|
++εισ y?|.(*AF,]vE((*4+
+,ρ eW,(0U151.1=Bh*-cEL^*(*8)t2>
+-ω y]C-(@n0((/j1
++ηθ y:],((>/--16(^>+0)y/)(*30.[0(
+-η eW/([t-(]h=*(+7I(+/U.],(
+-ω y?|2(`:i-
++ουμ fQ,(SJ,,Ik0(CU9+(*/-()*-(*?<.O+3
++ωμε yx7g)
+*δ y:]?)eW`*
+*ινικ eW1(cn?8.,/Z(F;Q1o,h
+-ξ yJFU-.J8.
++τ /b9(S:5(2b1(?>-(y)C5(
+,ησ /bu(
+-τ >@.(D\m)<C.(
+*λιδ ynky?
+*ν Ch@F+C(g(4/-4D(_:+2(9;;Gxx-)5
++ευ y+.4)()-(BPJ+
+-θ y+.{(
+-σ y+.0*?F1(+3R-
+-τ vjh,3C;(
++ικ vjF(nI^3
++ωντ eWY(VvB(
+*ορ PG^(
+*ρ eW2(0F/*+Y),2e-+7/)2Xu(/=77B+V,7
++ε ku2(-V5((*AL
+,ι ky_IDm;?
+,σ eKG((=;(8v3(LQ1(
+-ω x{-{(
++ητ kz9(y4v^,
+-ω y+Ag(
++μιγ Ixx+
++ολο yzA|(
+,υν Kk-(9I,(<B2,j81(
++τ eW2(`yj1Fz(1
+,ηγ yGC](
+,ι eW,(`j=7(7FBFz3H
+-κ rx@+(0,*1M,+?>B+2`7Q
+,ω TAv(
+-σ eWt(
+*σ y?ZW)`Z9*
++σατ F-B)J4/(.-5wx~K0j
+*υνδα TAu(
+)ρα Y@7(/P2(fm.(Ok94
++γ yI;v(
+,γ nJxE
+-ε m8[)
+-ι nJ_0p_@(
+,ελ ]z3(4z3(*B`+
+,ησ yBLu(
+,κ nJj-
+,μ `h-(TM5@(12|[PF7(1+x
++ζ Y6?(ZN2(q}2(
++σ Y60((2/(0@+8+~.(+h-)fS*E
++τρι ??J(yUU(5
+,τ eWp(
+*ε 7u=(UX1*S`=(9c-*Es-(
++αρ yZzrF
+,τ yZr9((0_B
++δερ nV9\
++ν 7u2(y*9V*
+,ιτ yPlfZ
+,οβ ??8(?CS(6|9(
++ρι nOL(
+*ην eKt(
+*ικ eW.(9Yd>JC.(
+,τ eW1(9[=:x~.-++t?7
+-ο yz.u)
+,ωδ *W,(c(9(9[92(*9Ay*x6.
++ξατ hGT-
++ττ eW?(*o2;6i<6(+1SJ@1(d1-(
+*ον _\(/-z-(r~204g2B(**A+F8,(++4()+2
+,ε eWo(
+-ι vW1(.>-(]X-()|:(4C1((-3L
+,η 7u9)Ua.(SW/(GO-+4i(,+F5+(*/*
+-σ eW-(r~^0
+,ιμ yYVj34k/(
+,ου eW.(Od(,NK7(1^.0+H5*(++,()/2
+,τ RV`)yBV9*
+-ι (9(9REX1(*(/()*6F`-(TW(:NC5:
++υδ ??5(N@g(
+,ρ EO/+5PO/Qu,(W27.
+-η .C`(yz(A(
+-ι :M2+3ZEM(-,*y)}-+(*).4r-*
+-ο RwZ(y1g=(
+*υαγ nZRY
++γ yPmt6
+,αν Q4h(yW](l
+,ι yPmwD().x
++κτω o?f)
+)υγ >Z(0S/+/-IWC(,+.()-1gl*9
++αδ 4X-(X~,(,I=6-:::xx40(9[.(
+-ε eW:(1SR+5j5(
++ωμ o/m2
+*εσθ y?Mz(
++τ g1u(
+*λ ++(x>K(,yIZ(/4c(,2TaJ(+/^
++αγ Rwe(
+,κ EO=?5PQ?-X)0())0.r).yHr(,
+-ι RwM(Qu=(
+-τ 4X2(Xr8(jM?`2U=(
+,ξ Rv.C()@1:_2(^K,*MX/)()*9
+-α Rw`(
+-η Rwt(
+-ω Rw^(nT5(
+,ρχ yPqMl
+,σσ RwN0y1g1(5s2)
+,ττ <e(,1e+,0F/,,6<2:_/(^K/,MX9+(++1>U(0
+,χθ /b-(G/;(,66(:_5(y,{9(
++λ mnV:()E[
+*ν 4XL(L]M(
++τ W17(8(2(1u>)MQ=(g24(
+*ομεν y?M:*()41(*.(@:1(+c0(
++υσ y[Fn(
+*ρ yG,N(
++α N}3)hASV
++μ ??M(6jE)
+*σ +c(11B(45K(,Af(v)x(]/A(A.d(v/D(-,c(Z.F(>)+(6(?(1(t(N*s(F4:(,.F(.(awl()+:()(g()(g()(c)R(G*-(16F(0(>(uFc)5/O(--M(z
++η kA=*7?/(,q8/x{4J(
++ι y(HM>B,=(@y2(
+,κ y?Z0)()kO9?+hS6(B
+-ω y?Z9)()Z29?)-
+,ολ TA1(<~0(UB;(()8(9@9x8q1(
+*τ :I92S6-(kFWOEn-8()(U
++ει yQuL*()M2
+,υ y@,.(9q`-()2+2h.(
+-σ yQuF+()O/2h6(
++ικ y}r/w()SH
++λ ]zV(
++ουρ eW?(kGZ+
+*χ 7ue(yt9:(
+)ωκ yPecU
++αι yPfDe()Fy
+*μ ycdt(
++αι ycgt(
+*ν C4(3.|(L=L(.yK(cJ(*).(W(2(74Z(*)t
++ειτ y6[i(
++ησ y|1<(.LK(
+,τι z+UF((+O(
++ουν z+U[(
+*ραθ WPz+
+-ε WPP+?W;(x{+2(
+,σ WPx)
+*σ y.W(4(M(V.+A;(*(-(QD](?@\(,*<
++σατ h9O(
++τηρ 8G)4U8,(Ny:,(*-(()Lc
++φορ y50^1aI4(
+*τ y.W+G(L(L.,P>(QET
++αγω xzv9*(+9(9.0(O_-(
+,ψι y5Qe(
++ειν eW.(NVRFCd6.
++ηρ yjYx(
++ι xzu.+()-(TslF
+,ζ eW-(+_(-9fFM()82(+3+
+,σ eW.(=FC0()B,(+1(
+-α xzvP(y/[S(
+-θ eW0(=GX.`h1(
+-μ xzvX5(+7*
+-τ xzvM+(+9(y-I1(
++οδο xzyH(9W?(
+,ει .CF(_<5(NVE0
+,φο x|mx(
+(χ eW/(?>.(y0K4)
+)ʹ /bB(]t7(cA7(T.9)
+)α eWp(
+*γαν HB{a
+*ζαρ HbqQ
+-ι Hby;
+*ι eWn(
++ρ >F1\(6(-7X(405+-B3(g(6?<().a(*0b()+k*H(,<Q-5*/(1[--0(1)o()(o
+,ωμ x|mr(
+*λ eWl(
++αζ cC.(7LpC
+,ν HCz`
++δ HHn3
+,αι HH,K()e`()/f
+,ι HHc4
++εβ D5Et,>U_
+,π HL)L963/3p-((4.(5IG2Hk-*
+-α x~:L(-^?(=[2(
+-η xy-e(
+-ω .u,/6m*6]=7.(09C(+16gb.(
++ιλ t@f`
+,ν n\t]
+-α n\{+
++κ 20/L(5-)(*1c(-,P>(+ZD)-9):5(T/(/L2(:-k,(
+,ευ eW\(-2;+
+,ηδ HEoO
+,ιδ HF{c
+,ο 20c<[O<(
+-π HGeV
+-τ jaK(
+-υ eWu(
+*μ HMITW3R.
++αιζ eWL(:3S*
+-λ Kkp(
++ευν HN9uE1X(
++ζ tEep
++ωσ HMf-
+*να HOqd
+,να HPyc
+-ι HPu+
++δρη HQxF
+*οσ HAm`
+*ρ FX-+Qz3N(.(-*=VK()*-(+(1<\*4
++αγ HSg*
+,δρ yy>^(
+,κ F-4)+k/(yBc.(@LV1
+-τ HSCk?9*21e--+62-)L/+So0*
+-ω y|xg*
+,σσ eWq(
++ησ eW8(2{X((*(_>t2-
++ι AF,(L9?(5?8(()1((+(2:g1(
+,εν x|m^(
+-σ eK6((4D(H+F+
+,ζ Mb(.6~-)()*?,=(;,_3(5?.((+.Z=457()(2
+,κλ HUif
+,σ HV3@<3U;>53*
+-α eWB(JR?+S]C(
+-θ eWt(
+-τ /Q?(O_-(CfP+cD.(
+,τ rni@()-/(.*Z
+-ι HWu(
+-ω HWl)
++μ HXpl
+,ον pSk)
+-σ pSt(
++οπο pSy(
++ρ HY7m()`b
++σια H[{\
++τ H\eiiG0*]0,(
+,ι H\y0
+,ου H_[NyJ74(
+-φ H^Og()><y6T-(
++υβδ H`{v
+*σ eW-(8BUZy(@-(5(/.
++αν HapV
+*υν [H7(27:(V9N.
+,οτ ??J(N4N(
+,ωθ eWv(
+)ε eW>(9(.(e6.((]5(
+*βρ HdMxT3L+
+*ηρ y7;f(
+*ι eWw(
++λ [M)0SVI-(.Kl(+0V
++μ eW-(8IOYx~\F,
+,αζ eW,(:hF+x|=F+
+-ρ yy>tj
+,ερ urhI
+,ων ur+7(-Ff()*2)y+i9:+J`6)13BB8
++ρ X<*2(-+F]yrZ(G(Z(0(k(0(S=L+M.G)0
+,αγ /b9(M_/+/~5*(/-+Xr9((R2gLI-(
+,εσ y7;R(
+,ιζ y\_^(
+-σ eC.(iYS1
+,ο eWF(f_Z+
+-γ 1e2(?4dOCQ1(
+-η eWp(
+-θ x|PB+9jQ(9O-(
+-κ y7;g(
+-μ eWt(
+-ν XAB=]]2(>@<7
+-π ju1(KE5((TRT
+-τ Px(,-O(/qB9,()KS
+-υ eW9(PcH(8F9(
+,ων Hp{(
+-σ eWd(yEw?(
+*λανδ HewU
++ιδο vEqY
++κι HfNjKtB(
++ων ydT4(9|^\
+*ν eK,((41(-F.(,@,()d3(
++εφρ Hguv
++ναι pvH)
+*ρ xzo(<;Kw0
++α y7;{(
++μελ HhoL
++ουβ HktN
+-δ Hkq+
+-σ Hkm1yQc.((C-(
++ρον HjgE
++σ OJ.(UK.((}6;wFY(
+,αι :0(2yd0b.
+,ων HiMg()BI
+*τ eWS(
++ρ y7;k(
++ται 6h(2VnW(
+*χον juA(,24((84(
+)ην yv2t(
+*ρ z)*li
++ει z)+{i
+,υ TA5(y/->(LcB(
+-σ z)*u(
+*σ eWR(y8Z?(
+)θαμαλ +|-(aZ1(:3B*x}T.(
+*εσ eW,(7jX9(H2e
+*ον ylt,(1=O(
+,ι yhZ/(5\8(()?)
+*ων yuJD+(g^(
+)ιι eWv(
+*λι y;Ip5()+?
+,αδ Hn)IqZa9()*5gl(X
+-ρ Hn/PEb/(St0(fy].
+,οσ y;Ie(
+*μαρ E;.+Vx,,*6]<_q0(
+*ν eW?(/V2(y?)2(
+*ο HlY?Kn;(=4/(
++ν Hl24xx,eZ
++σ Hl<,Dja(
+*ρ y7;u(
+*τ y{`x.
++ων yMA)0VG^R())I+V2*
+-ι eWs(
+*ω HlZ-KnH(
++ν Hl-+?{/(`4]TQL.(
+)λαμ HsY-
+,υδ Hsd^
++νιδ CS,(y`57+
+*ευ eWA(F{<3/kA1V*0(
+,αζ FS2.G,4(Fw>/()6/ki80
+-σ eWa(tn:(
+*ημ JOx(
+*ιαρ yuts{
++δ VFY(79G(
+*ο uDj/
++ερ z)jk2
+*ωρ Hr0HDd4(yC;]A
++σσ y3Xw(
+)νο yZRv*
+*ωμ yi`A(<?;(
+)οβαρ HtvD
+*ικ ySW,((+-/J\^.().)
++ρ ySQr]
+,ει E^B(y5rM+
+,ωδ yBLp(
++στ I0i)[e-(
+-ι I0z(
+*λ .|*-;06FKR/(.65>(/7`
+*ν yKGl(
++δρ Enma
++τ x|mf(
+*οσ TA.(y.9I+C_;(
+*ρ HwqZ*R+/
++δ HxpbKO2(
++ει HwC+(*LFD]2(
+,υ .C/(B\7*(*?=D]4(?>-(x|t4D
+-ε .Cw(
+-σ i|N(
++ηγ eW3(JN,+(,3/g}-5)a;7
+-η y\_n(
+-ι eW:(?>.(3<8(i_E/
+-ο y[F@(?Ca+
++οστ Hw|*
++τ krLZ)y.q,u(K()*K*`33S[*-EF+-)Y)c.s(-
+,αζ eWJ(v0B(
+-σ eWA(y)?[9
+*σ l[{(
++ρο H}g`
+*υ I@ZJKC:(
++μν I?pX
++ν y3O,,O+W:C_1(
++σ I@(5y9:n/
+)ραμ y3rZ)
++φ /b6(]t6(cA9(F4>(
+*ε TL,((1F68u,(aY.(
++ι eK-(@k+-()*-@y;00??5cN(|(8+2()1?(,.0
+,ωδ eW-(YZC(l49*(*/2()2)
++λ I({h
++μετ v:@t()R{
++στ I0x(
++ωστ TLD*(1S-
+,φε TU{(
+*η TL+-(+(//K*/ju*6(*)3(9(z()79()+?(J(?,_2_()8qBZ(/8](23o+5
++ζ `)+1;n3(2G;0()2,I99*
++ματ 9b/)7F)ZDV2(av.+<92(Mz(S
++ν TL-)8v<(aa8*d2-(
++σ 14(]\K-(yFP-1(**.(+0-(.+=(1*|()1+
+,αι eW\(?>:(
+-μ eW2(v0.(O7/((>@1(500
+,θ eW/(yFW/((2,3(*-((*E+
+,ι /b9(ySc-(?+4(9tT+
+-μ /b-(Dy.+y_aG<()*H(*;0
+,μ yHN`8A_4(
+-ω [Z1(B|3(PvS+A_5(
+,ομ x|m8(L+B(
+,τ AO/,)1R+J~0(p^,*AD,3
+-ε AO9(K{<((4/(yFaA8
+-η yHNb+
+-ο AO?0)1,((*?4J|,(
+,ωμ /b6(]h7(yFeL<
++τ ^(/(/W6(yFm[1
+*ι I/)0DP9(ER-Fx}u4/(3>?()+P
++ατ eWm(
++ν y.ev(
++σ I/2ZDP,(yDHQ@(302
+,θ I02(y`oq,
+-ε I0;(
+,ι x|mn(
+,τ H~*W(-(Y(*(Q(*{p()(|0D(yyC-(2=M(.
+-ε I0y(
+-ι I0u0yNN){
+-ο I0j)V:0(
+-ω I0|(
++τ eWt(
+*ο Kk_*0U/(yX1-(
++ι D~1(.ll*
++ν 2K)--[-.2)(./8(1:g(-()(2())3,{(,gt(-41(H?|*2.`(C(0(:(ydD
+,ι [yQ21];(y7C4(
+-κ I70.yTDB((,I4
+-σ [wO*
+,ογ H@1((wRFy(Z2(b42(
++σ ?+z)
+,ι ?){(
+*υσ :y),,/V9(*FS27)>
+,αν I;s8
+-ρ I;u3
+-φ I;{Q
+,ε ?+}+
+,ηλ ?+_(
+,ι ?)n8(*-+
+-ν ?+r*
+-π I<|w
+,ο ?+o3
+-β ?+G(,:LG.(.)Z[,(
+-γ I=x)
+-ε ?)M((*I(
+-κ ?)7((*<)2:5(y([2(
+-λ I=y)
+-π I=Z+D60(
+-ρ ?+>)2:G+N@-5X)1(^,/(
+-σ I:+7(+mA
+-τ ?+1)2:2+3,,(0s-(kc/(5C.(K8./-P,(
+-υ ?)H(2<7)
+-φ ?)d((*>(
+-χ G<6(*)S*
+*ω Kkj2y`O,(
++βατ I59V2_1(y@a36
++ματ I6_k
+,εθ z-/Q((*L3
+-ν eW2(v01(O7+/(>.+(5:F(3+.(1-6
++ντ eW:(yFvY0
++τ P7K(*i?-5o8(
+)υδαιο N*v(
+*λ yqV_1
+*μ wXS+Y))2<d1)3@4?
+*ναικ km=)Q6F(nm;(
+*ρι \Oq(
+*σ eWC(g=5(
+*τρ yFhnG
+)ωλ JDqD
++ευ JE}@
++οτη JEm(
+*μ 3Dz2
++ατ 3D`;qQ:(
+*ν Huxx
++ει yy4Q)
+,υ Mv[+?`;(
+-τ MvL2=O,(*90(0X<-
++ιατ Hv_H
+*ρ ../@*Q(5+6*./=(4,;(L-p+,,{)09Z)-2R(w)`(-KY4.G;(-.)+5.[A6(4(g3b739H(.+1(-
++ειτ y\_](
+,πι H{nr
++ηβ Hzkl
+,θ eKp(
+,σ eWM(v0@(
+,τ ,S3(@SM(y6dA(
+-ι E({0
++ι 3e.-q0.(6LT,So-(
+,ζ ,S@((67(ych*0)F=;()/,
+-ε eWt(
+,σ ,SD(y<:,(Q+M1
+-θ ,S@((67(ye/3+()9,
+-μ ,S1(V[-+y6bV2
+-τ ,S8(ye>Z*
++ουν eW1(pk4(-DL(
+(ψ xx3M(
+)aλm yYnt(
+)αλ Dy72y<qM0(+7(
++m yYnm)
++ατ `G.(xxNYB
++λ Dd5)(<0+7e*,y-5CK()8h
+,ετ yYkz*
+,ωμ yYkm)
++μ yLi*F5-nZ
+,ικ yYng)():+
+,ωδ Dx0(y<uG+()02()Em
++τ Dx\+km/(P30+
+,ηρ yYqwS()+r
+*μμ :nqB
+*ρ eWw(
+)εγ ??0(yD/.(./7(DR/(+>K2
+*καδ s`V1o:=(
++τ eK/(x{*4(8{.(6mQ3
+*λλ yYtu=
+,ι eWi(
+-ζ @0|F
+*υδ k/@F()*YMrPg()+?(3.)(,(E()(C()(Z
+,αδ k/T)+HP(
+-π 9X1(YV0(mnTS()7.
+,ηγ k/A(MsM((43(
+,οδ \:3(6tO*[h<(:/.+Jb0(
+-ε eW=(-W6(N(C(
+-λ y9zk+
+-μ k/U.y3A/((/<(.o/(
+-π k/A+moV[Jb.(
+-ρ yNhZ(
+-χ k/:(mo`/
+,ων W5-(;yX1V<9((--(
+-σ k/v(
++σ x|m/(<A?((,25()2K0@/(ib-(
+,τ y9zC,()LI
+)ηλαφ OOV->0>(
+-η OO=/>0S(Z6-(Cy/(
+-ω OOB+y5s:(
+*σ x|mP(
+*φ D42^8v--6,)/J^-)bzG0062G
++ιδ x|m<(31@2mP:U
+,ζ aH6*CMF(^q3((c7(
+,σ TA.((T4)(=[+
+-θ a*{)
+)ιθυρι ys:xS
+*λ hR*2YkI:?K.+930*)0,(
+*ττακ yYwuw
+*χι TA?(eiX?Ib5(
+)οα y5RX(
+*γ eK0(yCj=(()K9
+*φ .C-(_<-(y/f7(*dK6
+*χ 7u{)
+)υγ 7uf(
++ησ EYw(
+*ν 7uv(
+*ξ n`J(()2(rR9=
+*χ 7r(:(+z`()*Z(.(X()(a.p(TWq(9bh(25Y(.6x(u
++αγω /b,(0;;(?,F*y8B3/5d0+
++ικ 7uO)(+A-yJ))u<R/(
++ολε 7ux(
+,ρρ 7u{(
+,φθ 7u|(
++ρ nagZ
+,οτ n`=+()S11(-(
++ωφε 7up(
+)φ y3Uw(
+)ωμ C5]By/H9(4^5(
++ι C5?=g1(yC3=T,48(
+,ζ yS{_(
+,σ yk+w(
+*χ 7u|)
+(ω ().>3Q(.FL44KW(2(B(/AD(.(1(5*q(01)?b*P(-+q(;5c(1-?:2*~(0Bu(3(](83](4
+)α yIXSI:V4(Dn4(
+*νν eW4(Egm(
+)γ yFL`-
+)δ y,E;(fnO(
+*α Dx3((,S+(]7*
++σ Dx4((,C*(]2*y(N3g
+*ε C3(@Zh6+(*0*)Y-3(**25e/)d|1)
+*η D|[.y)-16
++γ UEI0()5F6(E(
++ν Dy-+(+g/
++σ Dx4*(,U/(].+
+*ι wf1(5P9(6>4(75,(GY?(
++ν \I<+n*+5(79)(2AZ
++σ \Id(
+*ων DxE((,P*
+)ε eWs(
+*τ eC2(+C2(q<;*5L4(*n0(
+)ηθ TA7(9*@((0-((4/(vk.(Nk6(
+)θε ,S?(wTb+
+)κα y@,I(
+*ε x|ml(
++αν yEhvR
++ιωσ eWx(
+*ησ eW3(6OS(0n@(
+*οδομ 1{D2Oe.7-L-3.Q8(,H0,
++νομ [3R+2@0(yFc<(
+*τειρ e5D(UsU-
+*υμορ ByU(J]I(
+)λετ yNUf*
+*ιγωθ yrIw(
++σθη y\_V(=iI(
+*οθρε y\_t(
+)μεν o(1(Q~-((^1(Q-O,.M2(
+*ην ]z6(/H6(
+*ιλ R<m(
+*νυ y/3s(
+*ο Q[0*752(,n-(:)\.
++ιωθ <n3+PF-((>9(-R9(/P(.xxG@)
+-σ <nR+7y3(-6F(
++λογ MkC0(0.+?O0((00(qK,.8P.(
++ν QZ_I
++πλα yg2R8
++σ Q[-+\\(>(+^OFY.(BR-(
++τ Q[f*
+,ατ Q[|+
+,ερ Q[o*
+,ητ Q[t9
++φορ w_>BNX:w+2L)
+*ων wXq.
++σ Q[|+
+)ν R</+.?(182(0)/*/pa0+(b+/(_9?(z2Z(++/3E(/+8(0,B(-6,(=
+*ειδι iKU5]l,+7/5+.,-(
+*ησ 4X,(y4}I(>EV6
+*ι eW5(y@ZRL-|2(
+*ομ 9b?(S`H(\(9(
+,αζ 9b=(St?([k?((-1*
+-σ 9b:,Sh-([w0)(-<>):,-
++υμε ay{2
+*περ y[FW(*=L(
+)ον yIhb(;Z>(
++τ eC1((<,(+/4(q<?)5L;(
+*υ z-/Z(
+)πασ ??U(
+*ερ Qv8(Rv9(/+,(XMF(
+*λιζ y,py(
+,σ eWw(
+-μ ;H}0
+*ον eWp(
+*τ eKF(yCTQ(
+)ρ yHK{+
+*α eW,(9O^2x}T2(
++θ z)wk(
++ι TY.(8}0(0V07]r)v5M+/(*6*;\?G
+,ζ ??o(
+,οτ TY1(y-nB+;X8)(,.-8V.,
+,ωθ ju@(nR9()F;(>b9(
++ν v~_0x}T/(
++ρι yHSG*O>B*
++σ v~`.x}T5(
++τ eWs(
+*γιζ xzXt(
+,σθ e57((>2(FiZ4
+*η yuSx(
+*ιγεν yHum;
++μ eW2(1:5(Hp]3
++σ O.2(-}5-8?.(w>,(9c?*<q2(
+,αμ yo=\(
+-τ UYR(37P(
+,θ UY:)7qQ(w6.(
+,με G}7(5[L.*h.4<V+-
+,τ UYE(7q4((48(
+*κισ 0pV3x}K9)
+*μ /b,(Ga,((1-(UH2(Y~-(8R/((C/(=V-(
++ημε ,a0(+)C(yP25(0=0(L-5(
+,τ x|m?(KFB(
+*ολογ w0qU
+*υ yd;uh
++ξ _i34-m:(09O@JC2(
+*ων 7~5(g([)S[/(
+)σ (j(=(/(7(J(q*k(9*f(y)M*1,j(F(,(=)o(18k(5(f)T.6(B-y(4(g(0,2(/(*(-.?(/(3(51k(5*4(.(V(1(,(8*5(/(3(.-0(/*g(k*u(F(R(6*[(;(@(--:)8.g(5(.(v+*(t(2(9(O(A)~(c*g(;*I(1)j(.,((-(*(s(*(2*U(,*[(/(9(t(D(-)_(-(M(5([(2+f(p(k)?,U(,.F(>(p(4(H(J)4(/(3(4(40J(0(1(5+6(z(/(l(?*c(-(q(9(O(.-Z(/)A(7(7(6*<(9()/K(0(B,V(E(j(?)*(B*o)W()(y()(,(0(t(*2h()({(.(-(e(,*s(0(A(m(b(:,r-L(a(-)-(,(p(]()(]()(5(i(;*cLM(6*F(2*S()(0(0(,(^(9(.(7)w(,
+*α `hv(
++ν .C4(Rr,(tP,)5P<)6{2(1]/(1O/(
+,ν J-0(U7tU
++υτω c>5+*A2(Gk*-625)WB=/
+*ε Il(/Cj.(.C(.Qf(5EU5)7:>*1G3*1O,(
+*η `h-(gWhN
+*θ z-/|(
+*ι ?)/(NV.(1R3*x{}L*(D,(>/.(
++ν ?)4(=D(:9:4(1R2*x{}F*>K1(
+*παρ =]3(OyH(?>5(^V;(
++ερ H=)0Xn(50X)/L**75P//(=;F)(*65|79(0(>13)2(4-/1O27-~0*(6*.
+-ο y\DG()=3(5g<(
++ιρ eWj(
+*τ 04-1l>(28l4+(,,-,_(4M8),+i*/(<,/P.W/
+)τα ?)o1
+*ειλ eWr(
+*ι ?)F((.DLNP2(]d(3
+*οσ ?)f(
+*ων ?)h(NV7(
+)υ eWj(
+)φειλ TLQ((3J2
++λ y/S4C:+/(>(,-(+8L(B/A(,*8(v+:SR/+
+,ει /b/(Dy.,y_d`@
+,ηθ eW-()Y.(oj0-,k-(Oa>*
+-σ yAV9(>(@((E8,-B-(MD-(
+,ιμ eK2(yFrQ/(+5*
+,ο /b?(yU`^(
+-υ ^(3(/W0(FA2(<e=(Ao1(
+*θ 9`>2Sj9(yCTF+
+)χετ /b1(JY2(;C8(1S-(3U-(*=/(m@0(
+*οσ eWu(
+*ρ eWr(
+(ϛ eWQ(?>=(y)24(
+)ʹ +KN5(E1*yg8,/9b*3*w5-
+(ϟʹ ,FZ,+D?(
+)αʹ ,Gy+
+)βʹ ,Hz-
+)δʹ ,Jy,
+)εʹ ,Lv+
+)ζʹ ,Ny+
+)θʹ ,P{-
+)ϛʹ ,Mz-
 ''';

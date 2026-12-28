@@ -1,0 +1,134 @@
+{
+  "plotinus-enneades:grc": [
+    {
+      "status": "existing-reader",
+      "language": "grc",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "coverage": "Greek Enneads, Volkmann 1883–84; compare numbering before alignment",
+      "reader_id": "tlg2000.tlg001.1st1k-grc1",
+      "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AGreekLit%3Atlg2000.tlg001.1st1K-grc1%3A1.5/"
+    }
+  ],
+  "michael-in-ethica-v:grc": [
+    {
+      "status": "existing-reader",
+      "language": "grc",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "coverage": "Hayduck 1901, Greek commentary on Ethics V; original First1K witness, not VN corrections",
+      "reader_id": "tlg4034.tlg006.1st1k-grc1",
+      "url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg4034/tlg006"
+    }
+  ],
+  "itinerarium-mentis-in-deum:en": [
+    {
+      "status": "existing-reader",
+      "language": "en",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "coverage": "Wroot working translation; separately licensed, not historical gold",
+      "reader_id": "wroot-bonaventure.bon-itin-en",
+      "url": "https://bonaventure.wrootpress.com/"
+    },
+    {
+      "status": "historical-edition-lead",
+      "language": "en",
+      "licence": null,
+      "coverage": "Thomas Davidson 1887, The Soul’s Progress in God, pp. 288–325; historical text described as public domain; verify complete print and separate digital additions/export terms",
+      "url": "https://adfonteslibrary.org/work-bonaventure-itinerarium"
+    }
+  ],
+  "ordinatio:la": [
+    {
+      "status": "existing-reader-review-edition",
+      "language": "la",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "coverage": "SCTA Ordinatio; collection licence, not a fresh per-edition or HF verification; inspect TEI headers and volumes",
+      "reader_id": "scta.jdso8u",
+      "url": "https://scta.info/resource/jdso8u"
+    },
+    {
+      "status": "existing-related-witness",
+      "language": "la",
+      "licence": "LicenseRef-Public-Domain",
+      "coverage": "BLB OCR of historical Scriptum super Sententias I and III, not necessarily the same recension; not HQ",
+      "reader_ids": [
+        "medieval-ocr.blb-7568737",
+        "medieval-ocr.blb-7648133"
+      ]
+    }
+  ],
+  "ordinatio:en": [
+    {
+      "status": "permission-needed",
+      "language": "en",
+      "licence": null,
+      "coverage": "Modern English translation by Peter Simpson; free online reading alone is not redistribution permission"
+    }
+  ],
+  "scholastica-commentaria-in-primam-partem:la": [
+    {
+      "status": "historical-scan-lead",
+      "language": "la",
+      "licence": "LicenseRef-Public-Domain",
+      "coverage": "Báñez, historical print, Bizkaia library labels PD with attribution/integrity conditions; no cleared HQ etext verified",
+      "url": "https://liburutegibiltegi.bizkaia.eus/handle/20.500.11938/69855?show=full"
+    }
+  ],
+  "scholastica-commentaria-in-secundam-secundae:la": [
+    {
+      "status": "existing-related-witness",
+      "language": "la",
+      "licence": "CC-BY-4.0",
+      "tier": "A",
+      "coverage": "Báñez De fide, spe et charitate 1584; related II–II material; compare scope, not a complete replacement",
+      "reader_id": "salamanca.w0025",
+      "url": "https://id.salamanca.school/texts/W0025"
+    }
+  ],
+  "suarez-disputationes-metaphysicae:la": [
+    {
+      "status": "permission-needed",
+      "language": "la",
+      "licence": null,
+      "coverage": "Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant.",
+      "url": "https://homepage.ruhr-uni-bochum.de/michael.renemann/suarez/index.html"
+    },
+    {
+      "status": "historical-scan-lead",
+      "language": "la",
+      "licence": null,
+      "coverage": "1597 print cited by VN; verify scan terms and locate independent licensed HQ text, not the held modern transcription",
+      "url": "https://digibug.ugr.es/handle/10481/11562"
+    }
+  ],
+  "cursus-theologicus-tomus-ii:la": [
+    {
+      "status": "historical-edition-lead",
+      "language": "la",
+      "licence": null,
+      "coverage": "Vivès 1883 catalogue record; no verified export or digital witness",
+      "url": "https://bibliotheque.dominicains.fr/cgi-bin/koha/opac-detail.pl?biblionumber=60903"
+    }
+  ],
+  "elementatio-theologica-proclus:grc": [
+    {
+      "status": "independent-partial-lane",
+      "language": "grc",
+      "licence": null,
+      "coverage": "Creuzer 1822, 13 selected propositions; separate VN-03/09 lane, wait for its own rights review and HF pin",
+      "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/"
+    }
+  ],
+  "proclus-in-platonis-cratylum:en": [
+    {
+      "status": "independent-partial-lane",
+      "language": "en",
+      "licence": null,
+      "coverage": "Taylor 1804 historical extract; separate VN-03/09 lane; not the modern VN composite or a complete translation",
+      "url": "https://plato-scroll.com/s/taylor-plato-notes-2/"
+    }
+  ]
+}

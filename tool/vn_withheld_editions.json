@@ -1,0 +1,1341 @@
+{
+  "schema": 1,
+  "checked": "2026-12-28",
+  "policy": "Per-language exclusions. Incomplete and unreviewed are not a finding of copyright restriction. No blocked access bypass; no new use of uncertain rights. Alternative leads are not acquisition permits.",
+  "inventory_rows": 694,
+  "inventory_states": {
+    "access-denied": 7,
+    "candidate": 253,
+    "existing-original": 309,
+    "existing-paired": 40,
+    "export-error": 5,
+    "hold": 15,
+    "incomplete": 24,
+    "published-verified": 36,
+    "rights-review": 5
+  },
+  "uninspected_candidates": 253,
+  "counts": {
+    "access-blocked": 7,
+    "export-invalid": 5,
+    "incomplete": 24,
+    "legacy-reader-hold": 2,
+    "rights-hold": 15,
+    "rights-review": 5
+  },
+  "records": [
+    {
+      "slug": "cajetan-in-analytica-posteriora-aristotelis",
+      "language": "en",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "Commentaria in Analytica Posteriora Aristotelis",
+      "work_url": "https://veteranovis.org/works/cajetan-in-analytica-posteriora-aristotelis",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "HTTP 403 on public export; not retried",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cajetan-in-categorias-aristotelis",
+      "language": "en",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "Commentaria in Praedicamenta Aristotelis",
+      "work_url": "https://veteranovis.org/works/cajetan-in-categorias-aristotelis",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "HTTP 403",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "lennerz-de-deo-uno",
+      "language": "la",
+      "author": "Heinrich Lennerz",
+      "title": "De Deo uno",
+      "work_url": "https://veteranovis.org/works/lennerz-de-deo-uno",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "HTTP 403; do not retry",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "michael-in-ethica-v",
+      "language": "en",
+      "author": "Michael of Ephesus",
+      "title": "In librum quintum Ethicorum Nicomacheorum commentarium",
+      "work_url": "https://veteranovis.org/works/michael-in-ethica-v",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "VN commentary inventory records new export blocked; no retries or alternate VN access routes.",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "michael-in-ethica-v",
+      "language": "grc",
+      "author": "Michael of Ephesus",
+      "title": "In librum quintum Ethicorum Nicomacheorum commentarium",
+      "work_url": "https://veteranovis.org/works/michael-in-ethica-v",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "VN commentary inventory records new export blocked; no retries or alternate VN access routes.",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [
+        {
+          "status": "existing-reader",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Hayduck 1901, Greek commentary on Ethics V; original First1K witness, not VN corrections",
+          "reader_id": "tlg4034.tlg006.1st1k-grc1",
+          "url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg4034/tlg006"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "molina-concordia-liberi-arbitrii",
+      "language": "en",
+      "author": "Luis de Molina",
+      "title": "Concordia liberi arbitrii cum gratiae donis, divina praescientia, providentia, praedestinatione et reprobatione",
+      "work_url": "https://veteranovis.org/works/molina-concordia-liberi-arbitrii",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "HTTP 403 on public export; not retried",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "suarez-disputationes-metaphysicae",
+      "language": "en",
+      "author": "Francisco Suárez",
+      "title": "Disputationes metaphysicae",
+      "work_url": "https://veteranovis.org/works/suarez-disputationes-metaphysicae",
+      "catalogue_state": "access-denied",
+      "category": "access-blocked",
+      "reason": "HTTP 403; do not retry",
+      "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
+      "vn_retry_allowed": false,
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
+      "language": "es",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-8545",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae/vetera-novis/la-tei.xml",
+        "sha256": "1c3df2d5a8263e0763ae90897f1c6d2c226963148bda45d7f713a190a1240d09",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis",
+      "language": "en",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Prima Pars Philosophiae Naturalis",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-7892",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis/vetera-novis/la-tei.xml",
+        "sha256": "d2bd030e7845e956b972bcdc5d5e26ccba1e43aa22d269c59ff21ab22d4e7c69",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis",
+      "language": "es",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Prima Pars Philosophiae Naturalis",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-11323",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis/vetera-novis/la-tei.xml",
+        "sha256": "d2bd030e7845e956b972bcdc5d5e26ccba1e43aa22d269c59ff21ab22d4e7c69",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-artis-logicae",
+      "language": "es",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-artis-logicae",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-10734",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-secunda-pars-artis-logicae/vetera-novis/la-tei.xml",
+        "sha256": "f89f590daf35cb6f80f5b1a1523b5675725f80daf40e15bea9b0ec73f39a2a12",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+      "language": "es",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-12504",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis/vetera-novis/la-tei.xml",
+        "sha256": "8598ce7518cf0bbb6888af84bad149323324b99a80467f98ec1d79d0f465220b",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "brizeno-tomus-alter",
+      "language": "en",
+      "author": "Alonso Briceño",
+      "title": "Celebriores Controversiae in Primum Sententiarum Ioannis Scoti — Tomus Alter (de Scientia Dei et Ideis)",
+      "work_url": "https://veteranovis.org/works/brizeno-tomus-alter",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "brizeno-tomus-alter",
+      "language": "la",
+      "author": "Alonso Briceño",
+      "title": "Celebriores Controversiae in Primum Sententiarum Ioannis Scoti — Tomus Alter (de Scientia Dei et Ideis)",
+      "work_url": "https://veteranovis.org/works/brizeno-tomus-alter",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "compendium-theologiae-dogmaticae-tomus-ii",
+      "language": "la",
+      "author": "Christian Pesch",
+      "title": "Compendium Theologiae Dogmaticae Tomus II: De Deo Uno, De Deo Trino, De Deo Fine Ultimo Et De Novissimis",
+      "work_url": "https://veteranovis.org/works/compendium-theologiae-dogmaticae-tomus-ii",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-controversiis-tertia-controversia-generalis-de-summo-pontifice",
+      "language": "la",
+      "author": "Robert Bellarmine",
+      "title": "De Controversiis, Tertia Controversia Generalis: De Summo Pontifice",
+      "work_url": "https://veteranovis.org/works/de-controversiis-tertia-controversia-generalis-de-summo-pontifice",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-fide-catholica",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "De fide catholica",
+      "work_url": "https://veteranovis.org/works/de-fide-catholica",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-fide-catholica",
+      "language": "la",
+      "author": "Alan of Lille",
+      "title": "De fide catholica",
+      "work_url": "https://veteranovis.org/works/de-fide-catholica",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "denis-the-carthusian-de-auctoritate-summi-pontificis-et-generalis-concilii",
+      "language": "la",
+      "author": "Denis the Carthusian",
+      "title": "De Auctoritate Summi Pontificis et Generalis Concilii",
+      "work_url": "https://veteranovis.org/works/denis-the-carthusian-de-auctoritate-summi-pontificis-et-generalis-concilii",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "expositio-super-elementationem-theologicam-procli",
+      "language": "en",
+      "author": "Berthold of Moosburg",
+      "title": "Expositio super Elementationem theologicam Procli",
+      "work_url": "https://veteranovis.org/works/expositio-super-elementationem-theologicam-procli",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "expositio-super-elementationem-theologicam-procli",
+      "language": "la",
+      "author": "Berthold of Moosburg",
+      "title": "Expositio super Elementationem theologicam Procli",
+      "work_url": "https://veteranovis.org/works/expositio-super-elementationem-theologicam-procli",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "heinrich-lehrbuch",
+      "language": "de",
+      "author": "Johann Baptist Heinrich",
+      "title": "Lehrbuch der katholischen Dogmatik",
+      "work_url": "https://veteranovis.org/works/heinrich-lehrbuch",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "hurtado-universa-philosophia",
+      "language": "en",
+      "author": "Pedro Hurtado de Mendoza",
+      "title": "Universa Philosophia",
+      "work_url": "https://veteranovis.org/works/hurtado-universa-philosophia",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "hurtado-universa-philosophia",
+      "language": "la",
+      "author": "Pedro Hurtado de Mendoza",
+      "title": "Universa Philosophia",
+      "work_url": "https://veteranovis.org/works/hurtado-universa-philosophia",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "matthew-of-aquasparta-quaestiones-de-christo",
+      "language": "la",
+      "author": "Matthew of Aquasparta",
+      "title": "Tomus II: Quaestiones de Christo",
+      "work_url": "https://veteranovis.org/works/matthew-of-aquasparta-quaestiones-de-christo",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "ordinatio",
+      "language": "en",
+      "author": "John Duns Scotus",
+      "title": "Ordinatio",
+      "work_url": "https://veteranovis.org/works/ordinatio",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [
+        {
+          "status": "permission-needed",
+          "language": "en",
+          "licence": null,
+          "coverage": "Modern English translation by Peter Simpson; free online reading alone is not redistribution permission"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "ordinatio",
+      "language": "la",
+      "author": "John Duns Scotus",
+      "title": "Ordinatio",
+      "work_url": "https://veteranovis.org/works/ordinatio",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [
+        {
+          "status": "existing-reader-review-edition",
+          "language": "la",
+          "licence": "CC-BY-NC-SA-4.0",
+          "tier": "B",
+          "coverage": "SCTA Ordinatio; collection licence, not a fresh per-edition or HF verification; inspect TEI headers and volumes",
+          "reader_id": "scta.jdso8u",
+          "url": "https://scta.info/resource/jdso8u"
+        },
+        {
+          "status": "existing-related-witness",
+          "language": "la",
+          "licence": "LicenseRef-Public-Domain",
+          "coverage": "BLB OCR of historical Scriptum super Sententias I and III, not necessarily the same recension; not HQ",
+          "reader_ids": [
+            "medieval-ocr.blb-7568737",
+            "medieval-ocr.blb-7648133"
+          ]
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plotinus-enneades",
+      "language": "grc",
+      "author": "Plotinus",
+      "title": "Enneads",
+      "work_url": "https://veteranovis.org/works/plotinus-enneades",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [
+        {
+          "status": "existing-reader",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Greek Enneads, Volkmann 1883–84; compare numbering before alignment",
+          "reader_id": "tlg2000.tlg001.1st1k-grc1",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AGreekLit%3Atlg2000.tlg001.1st1K-grc1%3A1.5/"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "scholastica-commentaria-in-primam-partem",
+      "language": "en",
+      "author": "Domingo Báñez",
+      "title": "Scholastica commentaria in Primam Partem Summae Theologicae",
+      "work_url": "https://veteranovis.org/works/scholastica-commentaria-in-primam-partem",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "scholastica-commentaria-in-primam-partem",
+      "language": "es",
+      "author": "Domingo Báñez",
+      "title": "Scholastica commentaria in Primam Partem Summae Theologicae",
+      "work_url": "https://veteranovis.org/works/scholastica-commentaria-in-primam-partem",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "scholastica-commentaria-in-primam-partem",
+      "language": "la",
+      "author": "Domingo Báñez",
+      "title": "Scholastica commentaria in Primam Partem Summae Theologicae",
+      "work_url": "https://veteranovis.org/works/scholastica-commentaria-in-primam-partem",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [
+        {
+          "status": "historical-scan-lead",
+          "language": "la",
+          "licence": "LicenseRef-Public-Domain",
+          "coverage": "Báñez, historical print, Bizkaia library labels PD with attribution/integrity conditions; no cleared HQ etext verified",
+          "url": "https://liburutegibiltegi.bizkaia.eus/handle/20.500.11938/69855?show=full"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "scholastica-commentaria-in-secundam-secundae",
+      "language": "es",
+      "author": "Domingo Báñez",
+      "title": "Scholastica commentaria in Secundam Secundae Summae Theologicae",
+      "work_url": "https://veteranovis.org/works/scholastica-commentaria-in-secundam-secundae",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "scholastica-commentaria-in-secundam-secundae",
+      "language": "la",
+      "author": "Domingo Báñez",
+      "title": "Scholastica commentaria in Secundam Secundae Summae Theologicae",
+      "work_url": "https://veteranovis.org/works/scholastica-commentaria-in-secundam-secundae",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [
+        {
+          "status": "existing-related-witness",
+          "language": "la",
+          "licence": "CC-BY-4.0",
+          "tier": "A",
+          "coverage": "Báñez De fide, spe et charitate 1584; related II–II material; compare scope, not a complete replacement",
+          "reader_id": "salamanca.w0025",
+          "url": "https://id.salamanca.school/texts/W0025"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "summa-philosophiae-alamannus",
+      "language": "en",
+      "author": "Cosmus Alamannus",
+      "title": "Summa philosophiae",
+      "work_url": "https://veteranovis.org/works/summa-philosophiae-alamannus",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "summa-philosophiae-alamannus",
+      "language": "la",
+      "author": "Cosmus Alamannus",
+      "title": "Summa philosophiae",
+      "work_url": "https://veteranovis.org/works/summa-philosophiae-alamannus",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "summa-theologiae-scotisticae",
+      "language": "la",
+      "author": "Sébastien Dupasquier",
+      "title": "Summa Theologiae Scotisticae Vol. I",
+      "work_url": "https://veteranovis.org/works/summa-theologiae-scotisticae",
+      "catalogue_state": "incomplete",
+      "category": "incomplete",
+      "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
+      "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "elementatio-theologica-proclus",
+      "language": "grc",
+      "author": "Proclus",
+      "title": "Elementatio theologica",
+      "work_url": "https://veteranovis.org/works/elementatio-theologica-proclus",
+      "catalogue_state": "existing-original",
+      "category": "legacy-reader-hold",
+      "reason": "Dodds 1933/1963 source credit specifies propositions 1–65, whereas the previously mirrored TEI has 211. Rights for 66–211 are not evidenced; withhold the entire original reader offer pending a separately verified scope-limited witness.",
+      "next_action": "Obtain explicit scope rights or independently clear a 1–65-only witness. Review historical HF catalogue/raw exposure separately; preserve immutable audit history.",
+      "hf_revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+      "sha256": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297",
+      "alternatives": [
+        {
+          "status": "independent-partial-lane",
+          "language": "grc",
+          "licence": null,
+          "coverage": "Creuzer 1822, 13 selected propositions; separate VN-03/09 lane, wait for its own rights review and HF pin",
+          "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "proclus-in-platonis-cratylum",
+      "language": "en",
+      "author": "Proclus",
+      "title": "In Platonis Cratylum commentaria",
+      "work_url": "https://veteranovis.org/works/proclus-in-platonis-cratylum",
+      "catalogue_state": "existing-paired",
+      "category": "legacy-reader-hold",
+      "reason": "Taylor 1804 historical translation contains modern VN bracketed supplements with no separately evidenced grant. Existing reader exclusion retained.",
+      "next_action": "Use a separately cleared historical Taylor witness; retain the immutable receipt and review historical HF catalogue/raw exposure separately.",
+      "sha256": "855e9b765b8652b04c691fba27f836db7c300a01bd5aae692cec25773510d583",
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-4.0",
+        "file": "authors/proclus/works/proclus-in-platonis-cratylum/vetera-novis/grc-tei.xml",
+        "sha256": "8ef852cc806e8300f3918e536e75e0f2b165a7b55faff65b1c241b747976c1aa",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "independent-partial-lane",
+          "language": "en",
+          "licence": null,
+          "coverage": "Taylor 1804 historical extract; separate VN-03/09 lane; not the modern VN composite or a complete translation",
+          "url": "https://plato-scroll.com/s/taylor-plato-notes-2/"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "athenaeum-minoriticum-novum-et-vetus",
+      "language": "pt",
+      "author": "Antonio Castel",
+      "title": "Athenaeum minoriticum, novum et vetus",
+      "work_url": "https://veteranovis.org/works/athenaeum-minoriticum-novum-et-vetus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-form-d0cf7d7e49db0eb4; unrecognized source licence: src-form-d0cf7d7e49db0eb4 CC0-1.0",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-form-d0cf7d7e49db0eb4",
+          "title": "Source cited through the website form",
+          "url": "https://bibliotecafloridablanca.um.es/handle/11169/16708",
+          "licence_code": "CC0-1.0",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/antonio-castel/works/athenaeum-minoriticum-novum-et-vetus/vetera-novis/la-tei.xml",
+        "sha256": "8c5419bd2ed2059fe5d1f2f85b79dcf3cdba15dc2068818a4f248e2bf1e7b879",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "caietani-commentaria-in-primam-partem",
+      "language": "en",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "Commentaria in Primam Partem Summae Theologiae",
+      "work_url": "https://veteranovis.org/works/caietani-commentaria-in-primam-partem",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "mixed component licences require individual review",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-cajetan-prima-pars-en-20261001",
+          "title": "AI-assisted English translation of Thomas de Vio Caietanus, Commentaria in Primam Partem Summae Theologiae",
+          "url": "https://archive.org/details/operaomniaiussu05thom",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "AI-assisted English translation prepared as an original Vetera Novis contribution; pending human editorial review."
+        },
+        {
+          "id": "src-cajetan-prima-pars-en-ox-20260822",
+          "title": "AI-assisted English translation of Thomas de Vio Caietanus, Commentaria in Primam Partem Summae Theologiae",
+          "url": "https://archive.org/details/operaomniaiussui04thom",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "AI-assisted English translation prepared as an original Vetera Novis contribution; pending human editorial review."
+        },
+        {
+          "id": "src-schola-cajetan-1a-en-q55-119",
+          "title": "Cajetan, Commentaria in Primam Partem Summae Theologiae - English translation, qq. 55-119",
+          "url": "https://veteranovis.org/works/caietani-commentaria-in-primam-partem",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "Vetera Novis (veteranovis.org)"
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-primam-partem/vetera-novis/la-tei.xml",
+        "sha256": "5d62a79dc8ce38d73bcbc9913d158dee327bae62f106dc72cfbaaefc6e600d87",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
+      "language": "en",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Underlying Reiser base/editorial rights need separate confirmation",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-john-poinsot-prima-logica-english-2026-11-02",
+          "title": "Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae — English translation",
+          "url": "https://lyceum.institute/wp-content/uploads/2025/08/Poinsot1631-35-CursusPhilosophicus_Reiser.zip",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from John of St Thomas, Cursus Philosophicus Thomisticus, Reiser edition, vol. I-I."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae/vetera-novis/la-tei.xml",
+        "sha256": "1c3df2d5a8263e0763ae90897f1c6d2c226963148bda45d7f713a190a1240d09",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-artis-logicae",
+      "language": "en",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-artis-logicae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Underlying Reiser base/editorial rights need separate confirmation",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-john-poinsot-secunda-logica-english-2026-11-02",
+          "title": "Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae — English translation",
+          "url": "https://lyceum.institute/wp-content/uploads/2025/08/Poinsot1631-35-CursusPhilosophicus_Reiser.zip",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from John of St Thomas, Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae, edited by Beatus Reiser, Marietti."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-secunda-pars-artis-logicae/vetera-novis/la-tei.xml",
+        "sha256": "f89f590daf35cb6f80f5b1a1523b5675725f80daf40e15bea9b0ec73f39a2a12",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+      "language": "en",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Underlying Reiser base/editorial rights need separate confirmation",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-john-poinsot-reiser-1948-tertia-tail-la-english",
+          "title": "English translation of cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+          "url": "https://scholathomistica.com/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), made from the Latin transcribed from John Poinsot, Cursus Philosophicus, ed. Beatus Reiser, tomus II-I (Marietti, Turin, 1948)."
+        },
+        {
+          "id": "src-john-poinsot-reiser-english-2026",
+          "title": "English translation of Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis",
+          "url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from the live Latin text and checked against John Poinsot, Cursus Philosophicus, edited by Beatus Reiser, volume II-I, second corrected edition (Marietti, 1948–1950)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis/vetera-novis/la-tei.xml",
+        "sha256": "8598ce7518cf0bbb6888af84bad149323324b99a80467f98ec1d79d0f465220b",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis",
+      "language": "en",
+      "author": "John of St. Thomas",
+      "title": "Cursus Philosophicus Thomisticus, Tertia Pars Philosophiae Naturalis",
+      "work_url": "https://veteranovis.org/works/cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Underlying Reiser base/editorial rights need separate confirmation",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-john-poinsot-reiser-1937-de-anima-la-english",
+          "title": "English translation of cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis",
+          "url": "https://scholathomistica.com/works/cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), made from the Latin transcribed from John Poinsot, Cursus Philosophicus, ed. Beatus Reiser, tomus III (Marietti, Turin, 1937)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis/vetera-novis/la-tei.xml",
+        "sha256": "876e033e0d2961d95d248c218f8244f7fbd300166abcd7e0b7b20f0084d81792",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-theologicus-tomus-ii",
+      "language": "en",
+      "author": "John of St. Thomas",
+      "title": "Cursus Theologicus, Tomus II",
+      "work_url": "https://veteranovis.org/works/cursus-theologicus-tomus-ii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-cursus-theologicus-tomus-ii-en-2026",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-cursus-theologicus-tomus-ii-en-2026",
+          "title": "English translation of John of St. Thomas, Cursus theologicus, tomus II (AI translation by Claude, from the Vivès text of 1883)",
+          "url": "https://veteranovis.org/",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "cursus-theologicus-tomus-ii",
+      "language": "la",
+      "author": "John of St. Thomas",
+      "title": "Cursus Theologicus, Tomus II",
+      "work_url": "https://veteranovis.org/works/cursus-theologicus-tomus-ii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-cursus-theologicus-tomus-ii-vives-1883",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-cursus-theologicus-tomus-ii-vives-1883",
+          "title": "Cursus theologicus, tomus II (Vivès, Paris 1883)",
+          "url": "https://lyceum.institute/",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "public_domain_edition",
+          "credit": ""
+        }
+      ],
+      "alternatives": [
+        {
+          "status": "historical-edition-lead",
+          "language": "la",
+          "licence": null,
+          "coverage": "Vivès 1883 catalogue record; no verified export or digital witness",
+          "url": "https://bibliotheque.dominicains.fr/cgi-bin/koha/opac-detail.pl?biblionumber=60903"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "itinerarium-mentis-in-deum",
+      "language": "en",
+      "author": "Bonaventure",
+      "title": "Itinerarium mentis in Deum",
+      "work_url": "https://veteranovis.org/works/itinerarium-mentis-in-deum",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-en-translation",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-quaracchi-t5-1882-itinerarium-en-translation",
+          "title": "Bonaventure, Itinerarium mentis in Deum (English translation, Schola AI Agent, 2026)",
+          "url": "https://archive.org/details/doctorisseraphic05bona",
+          "licence_code": "CC0-1.0",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/bonaventure/works/itinerarium-mentis-in-deum/vetera-novis/la-tei.xml",
+        "sha256": "5934ad086472f6ae80351048035e5dbb9b4bb0736f4fe62ae46179b09b6357d1",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [
+        {
+          "status": "existing-reader",
+          "language": "en",
+          "licence": "CC-BY-NC-4.0",
+          "tier": "B",
+          "coverage": "Wroot working translation; separately licensed, not historical gold",
+          "reader_id": "wroot-bonaventure.bon-itin-en",
+          "url": "https://bonaventure.wrootpress.com/"
+        },
+        {
+          "status": "historical-edition-lead",
+          "language": "en",
+          "licence": null,
+          "coverage": "Thomas Davidson 1887, The Soul’s Progress in God, pp. 288–325; historical text described as public domain; verify complete print and separate digital additions/export terms",
+          "url": "https://adfonteslibrary.org/work-bonaventure-itinerarium"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "itinerarium-mentis-in-deum",
+      "language": "es",
+      "author": "Bonaventure",
+      "title": "Itinerarium mentis in Deum",
+      "work_url": "https://veteranovis.org/works/itinerarium-mentis-in-deum",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-es-translation",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-quaracchi-t5-1882-itinerarium-es-translation",
+          "title": "Bonaventure, Itinerarium mentis in Deum (Spanish translation, Schola AI Agent, 2026)",
+          "url": "https://archive.org/details/doctorisseraphic05bona",
+          "licence_code": "CC0-1.0",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/bonaventure/works/itinerarium-mentis-in-deum/vetera-novis/la-tei.xml",
+        "sha256": "5934ad086472f6ae80351048035e5dbb9b4bb0736f4fe62ae46179b09b6357d1",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "scotus-academicus",
+      "language": "es",
+      "author": "Claude Frassen",
+      "title": "Scotus Academicus, Tomus primus: De Deo in se subsistente",
+      "work_url": "https://veteranovis.org/works/scotus-academicus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Bibliography declares English translation in six source titles/IDs but Spanish credit and requested Spanish TEI; retain separately and request unambiguous source identity/scope.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-scotus-academicus-en-v2-v3",
+          "title": "English translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        },
+        {
+          "id": "src-scotus-academicus-en-v3-v3",
+          "title": "English translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        },
+        {
+          "id": "src-scotus-academicus-en-v4-v3",
+          "title": "English translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        },
+        {
+          "id": "src-scotus-academicus-en-v5",
+          "title": "English translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        },
+        {
+          "id": "src-scotus-academicus-en-v6",
+          "title": "English translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        },
+        {
+          "id": "src-scotus-academicus-en-v7",
+          "title": "English translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        },
+        {
+          "id": "src-scotus-academicus-es-v1",
+          "title": "Spanish translation of R. P. Claudius Frassen O.F.M., Scotus Academicus, seu universae Doctoris Subtilis theologica dogmata (Tomus primus: De Deo in se subsistente; Editio nova, Romae 1900), as an original contribution to Vetera Novis",
+          "url": "https://archive.org/details/scotusacademicus0000rpcl",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "Traducción al español como contribución original a Vetera Novis"
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/claude-frassen/works/scotus-academicus/vetera-novis/la-tei.xml",
+        "sha256": "fc86fe2b72df1677ac94c5d2d8ac74b4fc7825437179beddab8c723a1c40f43a",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "suarez-disputationes-metaphysicae",
+      "language": "la",
+      "author": "Francisco Suárez",
+      "title": "Disputationes metaphysicae",
+      "work_url": "https://veteranovis.org/works/suarez-disputationes-metaphysicae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "possible limited permission: src-suarez-dm-1597-la-2026",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-suarez-dm-1597-la-2026",
+          "title": "Disputationes metaphysicae, Salamanca 1597 — digital transcription, readings checked against the print",
+          "url": "https://digibug.ugr.es/handle/10481/11562",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": "Latin text from the digital transcription of the Disputationes metaphysicae coordinated by Michael Renemann, with contributions by Salvador Castellote, Jean-Paul Coujou, John P. Doyle and Shane Duarte, published in Vetera Novis with the transcriber's written permission. Readings were checked against the copy of the Salamanca 1597 edition (apud Ioannem et Andream Renaut fratres) held by the Universidad de Granada, and the apparatus of variant readings from the earlier and later editions is the transcription's own, carried with each passage."
+        }
+      ],
+      "alternatives": [
+        {
+          "status": "permission-needed",
+          "language": "la",
+          "licence": null,
+          "coverage": "Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant.",
+          "url": "https://homepage.ruhr-uni-bochum.de/michael.renemann/suarez/index.html"
+        },
+        {
+          "status": "historical-scan-lead",
+          "language": "la",
+          "licence": null,
+          "coverage": "1597 print cited by VN; verify scan terms and locate independent licensed HQ text, not the held modern transcription",
+          "url": "https://digibug.ugr.es/handle/10481/11562"
+        }
+      ],
+      "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "summa-summae-s-thomae-sive-compendium-theologiae",
+      "language": "en",
+      "author": "Charles René Billuart",
+      "title": "Summa summae S. Thomae sive compendium theologiae",
+      "work_url": "https://veteranovis.org/works/summa-summae-s-thomae-sive-compendium-theologiae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-schola-billuart-summa-summae-en; mixed component licences require individual review; public-domain basis not explicit: src-schola-billuart-summa-summae-en; review undated public-domain edition: src-schola-billuart-summa-summae-en",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-schola-billuart-summa-summae-en",
+          "title": "English translation of Billuart, Summa Summae S. Thomae (tomus I), by Vetera Novis (AI-assisted, human-reviewed)",
+          "url": "https://veteranovis.org/works/summa-summae-s-thomae-sive-compendium-theologiae",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        },
+        {
+          "id": "src-vetera-novis-billuart-ti-1754-en",
+          "title": "English translation of Billuart, Summa summae S. Thomae, Tomus I (Liège 1754), by Vetera Novis (AI-assisted)",
+          "url": "https://veteranovis.org/works/summa-summae-s-thomae-sive-compendium-theologiae",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), AI-assisted, CC BY 4.0."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/charles-rene-billuart/works/summa-summae-s-thomae-sive-compendium-theologiae/vetera-novis/la-tei.xml",
+        "sha256": "0225dd3a1d0d8088fd599a11c18c1d1f13eed359d86655fb17fa2f9f724ca615",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "summa-summae-s-thomae-tomus-ii",
+      "language": "en",
+      "author": "Charles René Billuart",
+      "title": "Summa summae S. Thomae, Tomus II",
+      "work_url": "https://veteranovis.org/works/summa-summae-s-thomae-tomus-ii",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-schola-billuart-summa-summae-t2-en; mixed component licences require individual review; public-domain basis not explicit: src-schola-billuart-summa-summae-t2-en; review undated public-domain edition: src-schola-billuart-summa-summae-t2-en",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-schola-billuart-summa-summae-t2-en",
+          "title": "English translation of Billuart, Summa Summae S. Thomae (tomus II), by Vetera Novis (AI-assisted, human-reviewed)",
+          "url": "https://veteranovis.org/works/summa-summae-s-thomae-tomus-ii",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        },
+        {
+          "id": "src-vetera-novis-billuart-tii-1754-en",
+          "title": "English translation of Billuart, Summa summae S. Thomae, Tomus II (Liège 1754), by Vetera Novis (AI-assisted)",
+          "url": "https://veteranovis.org/works/summa-summae-s-thomae-tomus-ii",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), AI-assisted, CC BY 4.0."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/charles-rene-billuart/works/summa-summae-s-thomae-tomus-ii/vetera-novis/la-tei.xml",
+        "sha256": "32261b3249e8ea697b20b7c44291d696acd899c7d2033372e0a70392da0fb929",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "summa-totius-logicae-aristotelis",
+      "language": "pt",
+      "author": "Pseudo-Thomas Aquinas",
+      "title": "Summa totius Logicae Aristotelis",
+      "work_url": "https://veteranovis.org/works/summa-totius-logicae-aristotelis",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-form-0e4f566fb012dac8; unrecognized source licence: src-form-0e4f566fb012dac8 CC0-1.0",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-form-0e4f566fb012dac8",
+          "title": "Source cited through the website form",
+          "url": "https://archive.org/details/sanctithomaeaqui17thom",
+          "licence_code": "CC0-1.0",
+          "licence_url": null,
+          "basis": "public_domain_edition",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/pseudo-thomas-aquinas/works/summa-totius-logicae-aristotelis/vetera-novis/la-tei.xml",
+        "sha256": "8da4731170985cee9304d899b1ee01606f277139cf4814ac742aa4c7db5e4750",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "garcia-cuadrado-introduccion-sagrada-doctrina",
+      "language": "es",
+      "author": "José Ángel García Cuadrado",
+      "title": "Introducción a La sagrada doctrina de Domingo Báñez",
+      "work_url": "https://veteranovis.org/works/garcia-cuadrado-introduccion-sagrada-doctrina",
+      "catalogue_state": "rights-review",
+      "category": "rights-review",
+      "reason": "Exact edition rights not yet established; not a redistribution grant.",
+      "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "garcia-cuadrado-introduccion-tratado-guerra",
+      "language": "es",
+      "author": "José Ángel García Cuadrado",
+      "title": "Introducción a De bello de Domingo Báñez",
+      "work_url": "https://veteranovis.org/works/garcia-cuadrado-introduccion-tratado-guerra",
+      "catalogue_state": "rights-review",
+      "category": "rights-review",
+      "reason": "Exact edition rights not yet established; not a redistribution grant.",
+      "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "lennerz-de-deo-uno",
+      "language": "en",
+      "author": "Heinrich Lennerz",
+      "title": "De Deo uno",
+      "work_url": "https://veteranovis.org/works/lennerz-de-deo-uno",
+      "catalogue_state": "rights-review",
+      "category": "rights-review",
+      "reason": "Exact edition rights not yet established; not a redistribution grant.",
+      "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "lennerz-de-gratia-redemptoris",
+      "language": "en",
+      "author": "Heinrich Lennerz",
+      "title": "De gratia Redemptoris",
+      "work_url": "https://veteranovis.org/works/lennerz-de-gratia-redemptoris",
+      "catalogue_state": "rights-review",
+      "category": "rights-review",
+      "reason": "Exact edition rights not yet established; not a redistribution grant.",
+      "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "lennerz-de-gratia-redemptoris",
+      "language": "la",
+      "author": "Heinrich Lennerz",
+      "title": "De gratia Redemptoris",
+      "work_url": "https://veteranovis.org/works/lennerz-de-gratia-redemptoris",
+      "catalogue_state": "rights-review",
+      "category": "rights-review",
+      "reason": "Exact edition rights not yet established; not a redistribution grant.",
+      "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    }
+  ],
+  "partial_published": [
+    {
+      "slug": "caietani-commentaria-in-primam-partem",
+      "language": "es",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "Commentaria in Primam Partem Summae Theologiae",
+      "work_url": "https://veteranovis.org/works/caietani-commentaria-in-primam-partem",
+      "catalogue_state": "published-verified",
+      "published_sections": 281,
+      "original_sections": 586,
+      "missing_sections": 305,
+      "next_action": "Seek a separately cleared witness for missing sections; never infer or silently fill them."
+    },
+    {
+      "slug": "caietani-quaestiones-de-sacramentis",
+      "language": "en",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "Quaestiones de Sacramentis",
+      "work_url": "https://veteranovis.org/works/caietani-quaestiones-de-sacramentis",
+      "catalogue_state": "published-verified",
+      "published_sections": 1,
+      "original_sections": 31,
+      "missing_sections": 30,
+      "next_action": "Seek a separately cleared witness for missing sections; never infer or silently fill them."
+    }
+  ]
+}

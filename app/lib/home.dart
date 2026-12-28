@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/routes.dart';
 import 'data/shelf.dart';
 import 'pages/library_page.dart';
+import 'pages/learn_page.dart';
 import 'pages/lookup_page.dart';
 import 'pages/quote_page.dart';
 import 'pages/search_all_page.dart';
@@ -33,11 +34,15 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late int _page = widget.initialTab.clamp(0, 4);
+  late int _page = widget.initialTab.clamp(0, 5);
+  late final Set<int> _mounted = {_page};
 
   void _selectTab(int index) {
     if (_page == index) return;
-    setState(() => _page = index);
+    setState(() {
+      _page = index;
+      _mounted.add(index);
+    });
     unawaited(
       SystemNavigator.routeInformationUpdated(uri: Uri.parse(tabRouteName(index)), replace: true),
     );
@@ -54,6 +59,7 @@ class _HomePageState extends State<HomePage> {
     (Icons.translate_outlined, Icons.translate, tr('Dictionaries'), const LookupPage()),
     (Icons.format_quote_outlined, Icons.format_quote, tr('Quotations'), const QuotePage()),
     (Icons.tune_outlined, Icons.tune, tr('Settings'), const SettingsPage()),
+    (Icons.school_outlined, Icons.school, tr('Learn'), const LearnPage()),
   ];
 
   static const _shortcuts = <ShortcutActivator, Intent>{
@@ -64,6 +70,7 @@ class _HomePageState extends State<HomePage> {
     SingleActivator(LogicalKeyboardKey.digit3, alt: true): _SelectTabIntent(2),
     SingleActivator(LogicalKeyboardKey.digit4, alt: true): _SelectTabIntent(3),
     SingleActivator(LogicalKeyboardKey.digit5, alt: true): _SelectTabIntent(4),
+    SingleActivator(LogicalKeyboardKey.digit6, alt: true): _SelectTabIntent(5),
   };
 
   /// The letters of the names in the bar below: closer together than usual, or
@@ -71,46 +78,68 @@ class _HomePageState extends State<HomePage> {
   static TextStyle? _barStyle(BuildContext context) =>
       Theme.of(context).textTheme.labelMedium?.copyWith(fontSize: 11.5, letterSpacing: 0);
 
+  (double, TextScaler, TextDirection, TextStyle?, String)? _namesFitKey;
+  bool _namesFitValue = true;
+
   /// Whether the bar below has room for all [names]. Otherwise it shows only
   /// that of the open page.
-  static bool _namesFit(BuildContext context, List<String> names) {
-    final room = MediaQuery.sizeOf(context).width / names.length;
+  bool _namesFit(BuildContext context, List<String> names, String locale) {
+    final width = MediaQuery.sizeOf(context).width;
     // The bar itself lets its letters grow no further.
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
-    return names.every((name) {
+    final direction = Directionality.of(context);
+    final style = _barStyle(context);
+    final key = (width, scaler, direction, style, locale);
+    if (_namesFitKey == key) return _namesFitValue;
+    final room = width / names.length;
+    final fits = names.every((name) {
       final painter = TextPainter(
-        text: TextSpan(text: name, style: _barStyle(context)),
-        textDirection: Directionality.of(context),
+        text: TextSpan(text: name, style: style),
+        textDirection: direction,
         textScaler: scaler,
       )..layout();
-      final fits = painter.width <= room;
+      final ok = painter.width <= room;
       painter.dispose();
-      return fits;
+      return ok;
     });
+    _namesFitKey = key;
+    return _namesFitValue = fits;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = FolioWords.of(context);
+    final shelf = ShelfScope.read(context);
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final pages = _pages;
-    final body = IndexedStack(index: _page, children: [for (final p in pages) p.$4]);
-    final items = ShelfScope.of(context).items.where((i) => isText(i.info));
-    final words = items.fold(0, (n, i) => n + i.words);
-    final bar = StatusBar(
-      facts: [
-        if (items.isNotEmpty)
-          Text(
-            l10n.plural(
-              items.length,
-              '1 text, {0} words',
-              '{0} texts, {1} words',
-              oneValues: [l10n.grouped(words)],
-              otherValues: [items.length, l10n.grouped(words)],
-            ),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+    final body = IndexedStack(
+      index: _page,
+      children: [
+        for (var i = 0; i < pages.length; i++)
+          _mounted.contains(i) ? pages[i].$4 : const SizedBox.shrink(),
       ],
+    );
+    final bar = ListenableBuilder(
+      listenable: shelf.library,
+      builder: (context, _) {
+        final items = shelf.items.where((i) => isText(i.info));
+        final words = items.fold(0, (n, i) => n + i.words);
+        return StatusBar(
+          facts: [
+            if (items.isNotEmpty)
+              Text(
+                l10n.plural(
+                  items.length,
+                  '1 text, {0} words',
+                  '{0} texts, {1} words',
+                  oneValues: [l10n.grouped(words)],
+                  otherValues: [items.length, l10n.grouped(words)],
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+          ],
+        );
+      },
     );
     return Shortcuts(
       shortcuts: _shortcuts,
@@ -162,7 +191,8 @@ class _HomePageState extends State<HomePage> {
                         selectedIndex: _page,
                         onDestinationSelected: _selectTab,
                         labelTextStyle: WidgetStatePropertyAll(_barStyle(context)),
-                        labelBehavior: _namesFit(context, [for (final p in pages) p.$3])
+                        labelBehavior:
+                            _namesFit(context, [for (final p in pages) p.$3], l10n.language)
                             ? NavigationDestinationLabelBehavior.alwaysShow
                             : NavigationDestinationLabelBehavior.onlyShowSelected,
                         destinations: [

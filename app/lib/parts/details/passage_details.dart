@@ -441,190 +441,224 @@ class _PassageDetailsState extends State<_PassageDetails> {
             StudySection('wroot-source-index', tr('Source citation and authority index'), [
               _WrootSources(key: ValueKey(_ref), chunk: _ref, language: info.language),
             ]),
-          StudySection('readings', tr('Readings'), [
-            if (show(_StudyTask.readings)) ...[
-              for (final a in annotations)
-                if (a.type != 'note' &&
-                    a.data['kind'] != damaged &&
-                    // What the text has at a reading that the reader added stands in the text.
-                    (a.data[ownMark] == null || a.data['shown'] == null))
-                  _annotation(context, a),
-              if (_versions case final versions when versions.length > 1)
-                _Versions(
-                  versions,
-                  _pack.info.language,
-                  _shelf.textSize,
-                  rightToLeft: _pack.info.rightToLeft,
-                  edition: _pack.passageText(widget.detail.passage),
-                ),
-              if (_hasOrder)
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    icon: const Icon(Icons.low_priority, size: 18),
-                    label: Text(tr('Order of the readings…')),
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+          StudySection.lazy(
+            'readings',
+            tr('Readings'),
+            available:
+                show(_StudyTask.readings) &&
+                (annotations.any(
+                      (a) =>
+                          a.type != 'note' && (a.data[ownMark] == null || a.data['shown'] == null),
+                    ) ||
+                    _versions.length > 1 ||
+                    _hasOrder ||
+                    _hasManuscripts),
+            builder: () => [
+              if (show(_StudyTask.readings)) ...[
+                for (final a in annotations)
+                  if (a.type != 'note' &&
+                      a.data['kind'] != damaged &&
+                      // What the text has at a reading that the reader added stands in the text.
+                      (a.data[ownMark] == null || a.data['shown'] == null))
+                    _annotation(context, a),
+                if (_versions case final versions when versions.length > 1)
+                  _Versions(
+                    versions,
+                    _pack.info.language,
+                    _shelf.textSize,
+                    rightToLeft: _pack.info.rightToLeft,
+                    edition: _pack.passageText(widget.detail.passage),
+                  ),
+                if (_hasOrder)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                      icon: const Icon(Icons.low_priority, size: 18),
+                      label: Text(tr('Order of the readings…')),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+                        ),
                       ),
                     ),
                   ),
+                // There can be dozens of them, and few readers want to see them.
+                if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
+                    when mended.isNotEmpty)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(tr('{0} places mended', ['${mended.length}'])),
+                    subtitle: Text(tr('What the digital text had there before')),
+                    children: [for (final a in mended) _annotation(context, a)],
+                  ),
+              ],
+              if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
+            ],
+          ),
+          StudySection.lazy(
+            'compare',
+            tr('Compare'),
+            available: show(_StudyTask.compare) || task == _StudyTask.compare,
+            builder: () => [
+              if (show(_StudyTask.compare))
+                Later<List<Json>>(
+                  _editions,
+                  explain: explain,
+                  (rows) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (rows.isEmpty && task == _StudyTask.compare)
+                        Message(tr('No other installed edition covers this passage.')),
+                      if (rows.isNotEmpty) SectionTitle(tr('Translations and other editions')),
+                      for (final (index, e) in _ordered(rows).indexed)
+                        if (index < 2) ...[
+                          Row(
+                            children: [
+                              Expanded(child: SectionTitle(e['title'] as String)),
+                              if (task == _StudyTask.compare)
+                                _preference(_shelf, e['id'] as String),
+                            ],
+                          ),
+                          _edition(context, e),
+                        ] else
+                          ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
+                            key: ValueKey(e['id']),
+                            title: Text(e['title'] as String),
+                            leading: task == _StudyTask.compare
+                                ? _preference(_shelf, e['id'] as String)
+                                : null,
+                            children: [_edition(context, e)],
+                          ),
+                    ],
+                  ),
                 ),
-              // There can be dozens of them, and few readers want to see them.
-              if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
-                  when mended.isNotEmpty)
-                ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  title: Text(tr('{0} places mended', ['${mended.length}'])),
-                  subtitle: Text(tr('What the digital text had there before')),
-                  children: [for (final a in mended) _annotation(context, a)],
+              if (task == _StudyTask.compare) _moreSources(context, notes: false),
+            ],
+          ),
+          StudySection.lazy(
+            'notes',
+            tr('Notes'),
+            available: show(_StudyTask.notes) || task == _StudyTask.notes,
+            builder: () => [
+              if (task == _StudyTask.notes)
+                Wrap(
+                  children: [
+                    _browseNotes(context, _pack, passage),
+                    _moreSources(context, notes: true),
+                  ],
+                ),
+              if (show(_StudyTask.notes))
+                Later<List<Json>>(
+                  _notes,
+                  explain: explain,
+                  (notes) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (task == _StudyTask.notes &&
+                          notes.isEmpty &&
+                          bundled.isEmpty &&
+                          personal.isEmpty &&
+                          (mark?.note.isEmpty ?? true))
+                        Message(tr('No notes for this passage.')),
+                      if (notes.isNotEmpty || bundled.isNotEmpty) SectionTitle(tr('Study notes')),
+                      for (final id in {for (final n in _ordered(notes)) n['id'] as String})
+                        if (_shelf.packs.where((p) => p.id == id).firstOrNull case final source?)
+                          ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
+                            key: ValueKey(id),
+                            leading: task == _StudyTask.notes ? _preference(_shelf, id) : null,
+                            title: Text(source.shownTitle),
+                            subtitle: Text(
+                              [trLanguage(source.language), ?source.shownEdition].join(' · '),
+                            ),
+                            initiallyExpanded:
+                                !scripture || widget.detail.commentaryIds != null || _isRange,
+                            children: [
+                              for (final n in notes.where((n) => n['id'] == id)) ...[
+                                if (_isRange || notes.length > 1 || n['ref'] != _ref)
+                                  Text(
+                                    shownRef(
+                                      (n['ref'] as String).split('~').first,
+                                      source.references,
+                                    ),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                SelectableText(
+                                  n['text'] as String,
+                                  textDirection: directionOf(n['text'] as String),
+                                  style: readingStyle(
+                                    context,
+                                    n['language'] as String,
+                                    _shelf.textSize * 0.88,
+                                  ),
+                                ),
+                                const SizedBox(height: 14),
+                              ],
+                              SourceCredit(source),
+                            ],
+                          ),
+                      if (bundled.isNotEmpty)
+                        ExpansionTile(
+                          tilePadding: EdgeInsets.zero,
+                          title: Text(
+                            noteSourceOf(info.id) ?? info.shownEdition ?? info.shownTitle,
+                          ),
+                          subtitle: Text(tr('Included with this edition')),
+                          children: [
+                            for (final a in bundled) _annotation(context, a),
+                            SourceCredit(info, name: tr('Notes in the text')),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
             ],
-            if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
-          ]),
-          StudySection('compare', tr('Compare'), [
-            if (show(_StudyTask.compare))
-              Later<List<Json>>(
-                _editions,
-                explain: explain,
-                (rows) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (rows.isEmpty && task == _StudyTask.compare)
-                      Message(tr('No other installed edition covers this passage.')),
-                    if (rows.isNotEmpty) SectionTitle(tr('Translations and other editions')),
-                    for (final (index, e) in _ordered(rows).indexed)
-                      if (index < 2) ...[
-                        Row(
-                          children: [
-                            Expanded(child: SectionTitle(e['title'] as String)),
-                            if (task == _StudyTask.compare) _preference(_shelf, e['id'] as String),
-                          ],
-                        ),
-                        _edition(context, e),
-                      ] else
-                        ExpansionTile(
-                          tilePadding: EdgeInsets.zero,
-                          key: ValueKey(e['id']),
-                          title: Text(e['title'] as String),
-                          leading: task == _StudyTask.compare
-                              ? _preference(_shelf, e['id'] as String)
-                              : null,
-                          children: [_edition(context, e)],
-                        ),
-                  ],
+          ),
+          if (vnLinks.isNotEmpty && task == _StudyTask.all)
+            StudySection.lazy(
+              'vn-commentaries',
+              trMessage('Commentaries and apparatus'),
+              available: true,
+              collapsed: true,
+              builder: () => [
+                Text(
+                  'Vetera Novis · ${vnLinks.length} · ${trMessage('Source-declared references')}',
                 ),
-              ),
-            if (task == _StudyTask.compare) _moreSources(context, notes: false),
-          ]),
-          StudySection('notes', tr('Notes'), [
-            if (task == _StudyTask.notes)
-              Wrap(
-                children: [
-                  _browseNotes(context, _pack, passage),
-                  _moreSources(context, notes: true),
-                ],
-              ),
-            if (show(_StudyTask.notes))
-              Later<List<Json>>(
-                _notes,
-                explain: explain,
-                (notes) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (task == _StudyTask.notes &&
-                        notes.isEmpty &&
-                        bundled.isEmpty &&
-                        personal.isEmpty &&
-                        (mark?.note.isEmpty ?? true))
-                      Message(tr('No notes for this passage.')),
-                    if (notes.isNotEmpty || bundled.isNotEmpty) SectionTitle(tr('Study notes')),
-                    for (final id in {for (final n in _ordered(notes)) n['id'] as String})
-                      if (_shelf.packs.where((p) => p.id == id).firstOrNull case final source?)
-                        ExpansionTile(
-                          tilePadding: EdgeInsets.zero,
-                          key: ValueKey(id),
-                          leading: task == _StudyTask.notes ? _preference(_shelf, id) : null,
-                          title: Text(source.shownTitle),
-                          subtitle: Text(
-                            [trLanguage(source.language), ?source.shownEdition].join(' · '),
-                          ),
-                          initiallyExpanded:
-                              !scripture || widget.detail.commentaryIds != null || _isRange,
-                          children: [
-                            for (final n in notes.where((n) => n['id'] == id)) ...[
-                              if (_isRange || notes.length > 1 || n['ref'] != _ref)
-                                Text(
-                                  shownRef(
-                                    (n['ref'] as String).split('~').first,
-                                    source.references,
-                                  ),
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              SelectableText(
-                                n['text'] as String,
-                                textDirection: directionOf(n['text'] as String),
-                                style: readingStyle(
-                                  context,
-                                  n['language'] as String,
-                                  _shelf.textSize * 0.88,
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                            ],
-                            SourceCredit(source),
-                          ],
-                        ),
-                    if (bundled.isNotEmpty)
-                      ExpansionTile(
-                        tilePadding: EdgeInsets.zero,
-                        title: Text(noteSourceOf(info.id) ?? info.shownEdition ?? info.shownTitle),
-                        subtitle: Text(tr('Included with this edition')),
+                for (final link in vnLinks)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(link.author),
+                        subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
+                        trailing: const Icon(Icons.open_in_new),
+                        onTap: () async {
+                          if (!await launchUrl(
+                                link.url,
+                                mode: LaunchMode.externalApplication,
+                              ).catchError((_) => false) &&
+                              mounted) {
+                            _shelf.notices.say(tr('Could not open source index. Try again'));
+                          }
+                        },
+                      ),
+                      Wrap(
                         children: [
-                          for (final a in bundled) _annotation(context, a),
-                          SourceCredit(info, name: tr('Notes in the text')),
+                          if (link.greekEdition case final id?
+                              when !id.startsWith('vetera-commentaries-b.') ||
+                                  !shelf.forStore && !storeBuild)
+                            _vnReaderButton(id, link.localRef, trLanguage('grc')),
+                          if (link.englishEdition case final id?)
+                            _vnReaderButton(id, link.localRef, trLanguage('en')),
                         ],
                       ),
-                  ],
-                ),
-              ),
-          ]),
-          if (vnLinks.isNotEmpty && task == _StudyTask.all)
-            StudySection('vn-commentaries', trMessage('Commentaries and apparatus'), [
-              Text('Vetera Novis · ${vnLinks.length} · ${trMessage('Source-declared references')}'),
-              for (final link in vnLinks)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(link.author),
-                      subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
-                      trailing: const Icon(Icons.open_in_new),
-                      onTap: () async {
-                        if (!await launchUrl(
-                              link.url,
-                              mode: LaunchMode.externalApplication,
-                            ).catchError((_) => false) &&
-                            mounted) {
-                          _shelf.notices.say(tr('Could not open source index. Try again'));
-                        }
-                      },
-                    ),
-                    Wrap(
-                      children: [
-                        if (link.greekEdition case final id?
-                            when !id.startsWith('vetera-commentaries-b.') ||
-                                !shelf.forStore && !storeBuild)
-                          _vnReaderButton(id, link.localRef, trLanguage('grc')),
-                        if (link.englishEdition case final id?)
-                          _vnReaderButton(id, link.localRef, trLanguage('en')),
-                      ],
-                    ),
-                  ],
-                ),
-            ], collapsed: true),
+                    ],
+                  ),
+              ],
+            ),
           if (vnPrimary.isNotEmpty && task == _StudyTask.all)
             StudySection('vn-primary', trMessage('Source-declared references'), [
               for (final link in vnPrimary)
@@ -635,15 +669,20 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   endRef: link.lastColumn,
                 ),
             ]),
-          StudySection('related', tr('Related passages'), [
-            if (!_isRange && show(_StudyTask.related)) ...[
-              _CrossReferences(_pack, passage),
-              _PassageCitations(_pack, passage),
-              _CitingArticles(_pack, passage),
+          StudySection.lazy(
+            'related',
+            tr('Related passages'),
+            available: show(_StudyTask.related) && (!_isRange || from < _pack.end(lastPassage)),
+            builder: () => [
+              if (!_isRange && show(_StudyTask.related)) ...[
+                _CrossReferences(_pack, passage),
+                _PassageCitations(_pack, passage),
+                _CitingArticles(_pack, passage),
+              ],
+              if (show(_StudyTask.related) && from < _pack.end(lastPassage))
+                _Similar(_pack, passage, lastPassage),
             ],
-            if (show(_StudyTask.related) && from < _pack.end(lastPassage))
-              _Similar(_pack, passage, lastPassage),
-          ]),
+          ),
         ], focused: task != _StudyTask.all),
         if (scripture)
           Align(
@@ -679,20 +718,25 @@ class _PassageDetailsState extends State<_PassageDetails> {
   );
 
   /// Whether one can say of the readings here which arose from which.
-  bool get _hasOrder {
+  late final bool _hasOrder = () {
     final Detail(:passage, :lastPassage) = widget.detail;
     return passage == lastPassage &&
         TextStates.mayBeIn(_pack) &&
         TextStates.of(_pack).places.any((p) => hasOrder(p) && passageOfPlace(_pack, p) == passage);
-  }
+  }();
 
   /// The texts that the passage has in the manuscripts, hands and stages of which the edition tells.
-  List<Json> get _versions {
+  late final List<Json> _versions = () {
     final Detail(:passage, :lastPassage) = widget.detail;
-    if (passage != lastPassage || !TextStates.mayBeIn(_pack)) return const [];
+    if (passage != lastPassage || !TextStates.mayBeIn(_pack)) return const <Json>[];
     final all = TextStates.of(_pack);
     return versionsJson(all, all.versionsOf(_pack, passage));
-  }
+  }();
+
+  /// Indices of bundled notes in [widget.detail.passage] for O(1) lookup.
+  late final Map<Annotation, int> _noteIndices = {
+    for (final (i, note) in notesOf(_pack, widget.detail.passage).indexed) note: i,
+  };
 
   List<Widget> _variants(BuildContext context) => [
     if (_manuscripts case final asked?) ...[
@@ -914,9 +958,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
               builder: (context, all) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final text
-                      in all.data?[notesOf(_pack, widget.detail.passage).indexOf(a)] ??
-                          const <String>[]) ...[
+                  for (final text in all.data?[_noteIndices[a]] ?? const <String>[]) ...[
                     const SizedBox(height: 4),
                     Text(tr('Translated by a machine'), style: theme.textTheme.bodySmall),
                     SelectableText(text, style: theme.textTheme.bodyLarge),
@@ -1134,9 +1176,12 @@ class _Versions extends StatelessWidget {
     );
   }
 
+  static final _whitespace = RegExp(r'\s+');
+  static final _edgePunct = RegExp(r'^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$', unicode: true);
+
   /// [text] with the words coloured that [edition] does not have at that place, and in grey what is not known.
   static List<TextSpan> _marked(ColorScheme colors, String edition, String text) {
-    final words = text.split(' '), others = edition.split(RegExp(r'\s+'));
+    final words = text.split(' '), others = edition.split(_whitespace);
     // Two long chapters would take too long.
     final own = words.length * others.length > 250000
         ? null
@@ -1166,8 +1211,7 @@ class _Versions extends StatelessWidget {
   }
 
   /// The word without marks around it, which may stand at another one.
-  static String _bare(String word) =>
-      word.replaceAll(RegExp(r'^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$', unicode: true), '');
+  static String _bare(String word) => word.replaceAll(_edgePunct, '');
 
   /// Which of [b] are in the longest row that it has in common with [a].
   static Set<int> _inBoth(List<String> a, List<String> b) {
@@ -1213,7 +1257,9 @@ class _ManuscriptsState extends State<_Manuscripts> {
   String? _selectedWitness;
   Future<Json>? _transcript;
 
-  static String _baseWitness(String raw) => raw.replaceFirst(RegExp(r'[*CcVvSs]\w*$'), '');
+  static final _witnessSuffix = RegExp(r'[*CcVvSs]\w*$');
+
+  static String _baseWitness(String raw) => raw.replaceFirst(_witnessSuffix, '');
 
   /// Lists visible Gregory-Aland witnesses for on-demand transcription,
   /// putting papyri and majuscules before minuscules.

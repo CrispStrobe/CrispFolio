@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/rendering.dart'
     show
         ScrollDirection,
@@ -67,6 +67,7 @@ import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'proofread_page.dart';
 import 'reader/controller.dart';
 import 'reading_plan_dialog.dart';
+import 'learn_page.dart';
 import 'screen_page.dart';
 import 'search_page.dart';
 import 'sessions_page.dart';

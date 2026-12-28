@@ -145,6 +145,47 @@ class Shelf extends ChangeNotifier
 
   final Storage _storage;
   late final scans = LocalScans(_storage);
+
+  LearningProfile? _learningProfile;
+  LearningProfile? get learningProfile => _learningProfile;
+  Future<LearningProfile>? _learningLoad;
+  Future<void> _learningWrites = Future<void>.value();
+  bool learningOverlay = false;
+
+  /// Load separately: a corrupt learner profile never prevents reading.
+  Future<LearningProfile> openLearningProfile() => _learningLoad ??= () async {
+    final stored = await _json('learning-profile.json');
+    return _learningProfile = stored == null ? LearningProfile() : LearningProfile.fromJson(stored);
+  }();
+
+  Future<void> _writeLearning(LearningProfile Function(LearningProfile) edit) {
+    final write = _learningWrites.then((_) async {
+      final current = await openLearningProfile();
+      final next = edit(LearningProfile.fromJson(current.toJson()));
+      await _save('learning-profile.json', next.toJson());
+      _learningProfile = next;
+      _learningLoad = Future<LearningProfile>.value(next);
+      notifyListeners();
+    });
+    _learningWrites = write.then((_) {}, onError: (_) {});
+    return write;
+  }
+
+  Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
+      _writeLearning((profile) {
+        edit(profile);
+        return profile;
+      });
+
+  Future<void> replaceLearningProfile(LearningProfile profile) =>
+      _writeLearning((_) => LearningProfile.fromJson(profile.toJson()));
+
+  Future<void> toggleLearningOverlay() async {
+    await openLearningProfile();
+    learningOverlay = !learningOverlay;
+    notifyListeners();
+  }
+
   final SecretStore? _secrets;
   final Downloader _download;
   final Linker _link;
@@ -766,12 +807,14 @@ class Shelf extends ChangeNotifier
   List<ShelfItem>? _indexedItems;
   List<PackInfo> _cachedPacks = const [];
   Set<String> _cachedItemIds = const {};
+  Map<String, ShelfItem> _cachedItemsById = const {};
 
   void _syncItemCache() {
     if (identical(_indexedItems, items)) return;
     _indexedItems = items;
     _cachedPacks = List.unmodifiable([for (final i in items) i.info]);
     _cachedItemIds = {for (final i in items) i.info.id};
+    _cachedItemsById = {for (final i in items) i.info.id: i};
   }
 
   @override
@@ -779,6 +822,13 @@ class Shelf extends ChangeNotifier
     _syncItemCache();
     return _cachedPacks;
   }
+
+  ShelfItem? itemById(String id) {
+    _syncItemCache();
+    return _cachedItemsById[id];
+  }
+
+  PackInfo? packById(String id) => itemById(id)?.info;
 
   /// Whether the text [id] is here. So is each state of a text that is here, see [packOfState].
   bool has(String id) {
@@ -791,15 +841,36 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> load() async {
-    final (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
-      _json('index.json'),
-      _json('meaning.json'),
-      _loadService(),
-      _json('marks.json'),
-      _json('choices.json'),
-      _json('settings.json'),
-      _json('sessions.json'),
-    ).wait;
+    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions;
+    final TranslationService? storedService;
+    if (_storage case final BatchStorage batch) {
+      final files = await batch.readMany(const [
+        'index.json',
+        'meaning.json',
+        'service.json',
+        'marks.json',
+        'choices.json',
+        'settings.json',
+        'sessions.json',
+      ]);
+      index = _decodeJson(files['index.json']);
+      meaning = _decodeJson(files['meaning.json']);
+      storedService = await _loadServiceFrom(_decodeJson(files['service.json']));
+      storedMarks = _decodeJson(files['marks.json']);
+      storedChoices = _decodeJson(files['choices.json']);
+      s = _decodeJson(files['settings.json']);
+      storedSessions = _decodeJson(files['sessions.json']);
+    } else {
+      (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
+        _json('index.json'),
+        _json('meaning.json'),
+        _loadService(),
+        _json('marks.json'),
+        _json('choices.json'),
+        _json('settings.json'),
+        _json('sessions.json'),
+      ).wait;
+    }
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     _setPrepared(meaning);
     service = storedService;
@@ -809,19 +880,21 @@ class Shelf extends ChangeNotifier
     choices = {...?storedChoices?.cast()};
     sessions.restore(storedSessions);
     if (s != null) {
-      theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
-      textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
+      final settings = s;
+      theme = ThemeMode.values.asNameMap()[settings['theme']] ?? theme;
+      textSize = (settings['textSize'] as num?)?.toDouble() ?? textSize;
       Set<String> installed(String key) =>
-          (s[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
+          (settings[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
       final readable = {
         for (final p in packs)
           if (const {'plain', 'bible'}.contains(p.references)) p.id,
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
-      studyPreset = StudyPreset.values.asNameMap()[s['studyPreset']] ?? StudyPreset.automatic;
+      studyPreset =
+          StudyPreset.values.asNameMap()[settings['studyPreset']] ?? StudyPreset.automatic;
       studyLayouts.clear();
-      if (s['studyLayouts'] case final Json layouts) {
+      if (settings['studyLayouts'] case final Json layouts) {
         for (final entry in layouts.entries) {
           if (entry.value case final Json rows) {
             studyLayouts[entry.key] = {
@@ -833,24 +906,24 @@ class Shelf extends ChangeNotifier
         }
       }
       _nlpSelections.clear();
-      if (s['nlpSelections'] case final Json choices) {
+      if (settings['nlpSelections'] case final Json choices) {
         for (final m in allModels.whereType<CrispNlpModel>()) {
           if (choices[m.language] == m.id) _nlpSelections[m.language] = m.id;
         }
       }
       studyTasks = {
-        for (final e in (s['studyTasks'] as Json? ?? const {}).entries)
+        for (final e in (settings['studyTasks'] as Json? ?? const {}).entries)
           if (has(e.key) && e.value is String) e.key: e.value as String,
       };
-      places = {...?(s['places'] as Json?)?.cast()};
-      beside = {...?(s['beside'] as Json?)?.cast()};
-      parallelHistory.restore(s['parallelHistory']);
+      places = {...?(settings['places'] as Json?)?.cast()};
+      beside = {...?(settings['beside'] as Json?)?.cast()};
+      parallelHistory.restore(settings['parallelHistory']);
       workspaces.clear();
-      if (s['workspaces'] case final List<Object?> saved) {
+      if (settings['workspaces'] case final List<Object?> saved) {
         workspaces.addAll(saved.map(ReadingWorkspace.parse).whereType<ReadingWorkspace>());
       }
       _alignmentCache.clear();
-      if (s['alignmentCache'] case final List<Object?> entries) {
+      if (settings['alignmentCache'] case final List<Object?> entries) {
         for (final entry in entries.take(128)) {
           if (entry case [
             final String a,
@@ -866,21 +939,21 @@ class Shelf extends ChangeNotifier
       final byName = ReadingView.values.asNameMap();
       views = {
         // How earlier versions kept it.
-        for (final id in s['interlinear'] as List? ?? const <Object?>[])
+        for (final id in settings['interlinear'] as List? ?? const <Object?>[])
           id! as String: ReadingView.words,
         for (final MapEntry(:key, :value)
-            in ((s['views'] as Json?) ?? const <String, Object?>{}).entries)
+            in ((settings['views'] as Json?) ?? const <String, Object?>{}).entries)
           key: ?byName[value],
       };
-      bySentence = s['bySentence'] as bool? ?? true;
-      linkAlone = s['linkAlone'] as bool? ?? true;
-      showTransliteration = s['transliteration'] as bool? ?? true;
+      bySentence = settings['bySentence'] as bool? ?? true;
+      linkAlone = settings['linkAlone'] as bool? ?? true;
+      showTransliteration = settings['transliteration'] as bool? ?? true;
       glossEditions
         ..clear()
-        ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
-      showPoints = s['points'] as bool? ?? true;
+        ..addAll((settings['glossEditions'] as List? ?? const []).whereType<String>());
+      showPoints = settings['points'] as bool? ?? true;
       double limit(String key) {
-        final n = s[key];
+        final n = settings[key];
         return n is num && n >= 0.05 && n <= 0.95 ? n.toDouble() : .5;
       }
 
@@ -966,10 +1039,10 @@ class Shelf extends ChangeNotifier
   Future<void> writeReadingProgress(String id, Json progress) =>
       _save('reading-plan-$id.json', progress);
 
-  Future<Json?> _json(String name) async {
-    final bytes = await _storage.read(name);
-    return bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
-  }
+  static Json? _decodeJson(Uint8List? bytes) =>
+      bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
+
+  Future<Json?> _json(String name) async => _decodeJson(await _storage.read(name));
 
   Future<void> _save(String name, Json value) =>
       _storage.write(name, utf8.encode(jsonEncode(value)));
@@ -1218,8 +1291,10 @@ class Shelf extends ChangeNotifier
   /// The service that may translate, if the user has chosen one.
   TranslationService? service;
 
-  Future<TranslationService?> _loadService() async {
-    final loaded = TranslationService.fromJson(await _json('service.json'));
+  Future<TranslationService?> _loadService() async => _loadServiceFrom(await _json('service.json'));
+
+  Future<TranslationService?> _loadServiceFrom(Json? raw) async {
+    final loaded = TranslationService.fromJson(raw);
     final secrets = _secrets;
     if (loaded == null || secrets == null) return loaded;
     if (loaded.key.isNotEmpty) {

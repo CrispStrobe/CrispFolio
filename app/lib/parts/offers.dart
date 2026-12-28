@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/catalogue_cache.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../pages/meaning_page.dart';
@@ -19,7 +20,7 @@ import 'study_sections.dart';
 
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
 Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
-  final info = entry.info();
+  final info = cachedEntryInfo(entry);
   await _tell(
     shelf,
     tr('Downloading {0}', [info.shownTitle]),
@@ -42,7 +43,7 @@ Future<void> getBooks(Shelf shelf, String title, List<CatalogueEntry> books) {
     () async {
       for (final book in books) {
         cancel.throwIfCancelled();
-        if (!shelf.has(book.info().id)) await shelf.install(book, cancel: cancel);
+        if (!shelf.has(cachedEntryInfo(book).id)) await shelf.install(book, cancel: cancel);
         done++;
       }
     }(),
@@ -55,7 +56,7 @@ Future<void> getBooks(Shelf shelf, String title, List<CatalogueEntry> books) {
 
 /// The size is approximate, so the end of it is left open.
 double? _share(Shelf shelf, CatalogueEntry entry) {
-  final share = (shelf.downloads[entry.info().id] ?? 0) / 1e6 / entry.megabytes;
+  final share = (shelf.downloads[cachedEntryInfo(entry).id] ?? 0) / 1e6 / entry.megabytes;
   return share < 0.98 ? share : null;
 }
 
@@ -181,150 +182,159 @@ class OfferTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context);
-    final info = entry.info();
-    final received = shelf.downloads[info.id];
+    FolioWords.of(context);
+    final shelf = ShelfScope.read(context);
+    final info = cachedEntryInfo(entry);
     final local = localQuranSource(info.id);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      onTap: () => showAbout(context, info),
-      title: Text(inWork == null ? info.shownTitle : info.shownEdition ?? info.shownTitle),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (note case final n? when n.isNotEmpty) Text(n),
-          if (inWork == null) ...[
-            if (describe(info).isNotEmpty) Text(describe(info)),
-          ]
-          // An edition may have the title in its own language.
-          else if (info.shownEdition != null && info.shownTitle != inWork)
-            Text(info.shownTitle),
-          Text(
-            [
-              if (language) trLanguage(info.language),
-              ?from,
-              info.licence.name,
-              if (local == null) decimal(entry.size) else tr('Open local file'),
-            ].join(' · '),
-          ),
-          if (entry.verifiedArchive case final url? when received == null && !shelf.has(info.id))
-            Wrap(
-              children: [
-                TextButton(
-                  onPressed: () async {
-                    if (!await launchUrl(url).catchError((_) => false)) {
-                      shelf.notices.say(url.toString());
-                    }
-                  },
-                  child: Text(tr('Publisher ZIP')),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    try {
-                      final file = await (pickArchive?.call() ?? openFile());
-                      if (file == null || !context.mounted) return;
-                      if (await file.length() > 64 * 1024 * 1024) {
-                        throw FormatException(
-                          'The text differs from the verified copy of ${info.title}',
-                        );
-                      }
-                      final bytes = await file.readAsBytes();
-                      if (!context.mounted || shelf.has(info.id)) return;
-                      await _tell(
-                        shelf,
-                        tr('Preparing for reading and search'),
-                        shelf.install(entry, archive: bytes),
-                        done: tr('{0} is ready', [info.shownTitle]),
-                      );
-                    } catch (e) {
-                      shelf.notices.say(explain(e), kind: NoticeKind.error);
-                    }
-                  },
-                  child: Text(tr('Verify and install ZIP')),
-                ),
-              ],
-            ),
-          if (received != null)
-            ValueListenableBuilder<int?>(
-              valueListenable: shelf.progress.download(info.id),
-              builder: (_, live, _) {
-                final bytes = live ?? received;
-                final share = _share(shelf, entry);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    final downloadProgress = shelf.progress.download(info.id);
+    return ListenableBuilder(
+      listenable: Listenable.merge([shelf.library, downloadProgress]),
+      builder: (context, _) {
+        final received = shelf.downloads[info.id];
+        return ListTile(
+          contentPadding: EdgeInsets.zero,
+          onTap: () => showAbout(context, info),
+          title: Text(inWork == null ? info.shownTitle : info.shownEdition ?? info.shownTitle),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (note case final n? when n.isNotEmpty) Text(n),
+              if (inWork == null) ...[
+                if (describe(info).isNotEmpty) Text(describe(info)),
+              ]
+              // An edition may have the title in its own language.
+              else if (info.shownEdition != null && info.shownTitle != inWork)
+                Text(info.shownTitle),
+              Text(
+                [
+                  if (language) trLanguage(info.language),
+                  ?from,
+                  info.licence.name,
+                  if (local == null) decimal(entry.size) else tr('Open local file'),
+                ].join(' · '),
+              ),
+              if (entry.verifiedArchive case final url?
+                  when received == null && !shelf.has(info.id))
+                Wrap(
                   children: [
-                    const SizedBox(height: 8),
-                    // The size is approximate, so the end of it is left open.
-                    LinearProgressIndicator(
-                      value: share,
-                      semanticsLabel: tr('Downloading {0}', [info.shownTitle]),
+                    TextButton(
+                      onPressed: () async {
+                        if (!await launchUrl(url).catchError((_) => false)) {
+                          shelf.notices.say(url.toString());
+                        }
+                      },
+                      child: Text(tr('Publisher ZIP')),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      share == null
-                          ? tr('Preparing for reading and search')
-                          : tr('{0} of {1}', [
-                              decimal(CatalogueEntry.sizeOf(bytes / 1e6)),
-                              decimal(entry.size),
-                            ]),
+                    TextButton(
+                      onPressed: () async {
+                        try {
+                          final file = await (pickArchive?.call() ?? openFile());
+                          if (file == null || !context.mounted) return;
+                          if (await file.length() > 64 * 1024 * 1024) {
+                            throw FormatException(
+                              'The text differs from the verified copy of ${info.title}',
+                            );
+                          }
+                          final bytes = await file.readAsBytes();
+                          if (!context.mounted || shelf.has(info.id)) return;
+                          await _tell(
+                            shelf,
+                            tr('Preparing for reading and search'),
+                            shelf.install(entry, archive: bytes),
+                            done: tr('{0} is ready', [info.shownTitle]),
+                          );
+                        } catch (e) {
+                          shelf.notices.say(explain(e), kind: NoticeKind.error);
+                        }
+                      },
+                      child: Text(tr('Verify and install ZIP')),
                     ),
                   ],
-                );
-              },
-            ),
-        ],
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (MediaQuery.sizeOf(context).width >= 480)
-            ListenableBuilder(
-              listenable: shelf.sessions,
-              builder: (context, _) {
-                final fav = shelf.sessions.isFavoriteAsset(info.id);
-                return IconButton(
-                  tooltip: fav ? tr('Remove favorite') : tr('Mark as favorite'),
-                  visualDensity: VisualDensity.compact,
-                  icon: Icon(
-                    fav ? Icons.star : Icons.star_border,
-                    size: 20,
-                    color: fav ? Theme.of(context).colorScheme.primary : null,
-                  ),
-                  onPressed: () => unawaited(shelf.sessions.toggleFavoriteAsset(info.id)),
-                );
-              },
-            ),
-          IconButton(
-            tooltip: tr('Technical metadata'),
-            icon: const Icon(Icons.info_outline, size: 20),
-            onPressed: () => showAbout(context, info),
+                ),
+              if (received != null)
+                ValueListenableBuilder<int?>(
+                  valueListenable: downloadProgress,
+                  builder: (_, live, _) {
+                    final bytes = live ?? received;
+                    final raw = bytes / 1e6 / entry.megabytes;
+                    final share = raw < 0.98 ? raw : null;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 8),
+                        // The size is approximate, so the end of it is left open.
+                        LinearProgressIndicator(
+                          value: share,
+                          semanticsLabel: tr('Downloading {0}', [info.shownTitle]),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          share == null
+                              ? tr('Preparing for reading and search')
+                              : tr('{0} of {1}', [
+                                  decimal(CatalogueEntry.sizeOf(bytes / 1e6)),
+                                  decimal(entry.size),
+                                ]),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+            ],
           ),
-          if (received != null)
-            IconButton(
-              tooltip: tr('Cancel'),
-              icon: const Icon(Icons.close),
-              onPressed: () => shelf.cancelDownload(info.id),
-            )
-          else if (shelf.has(info.id))
-            IconButton(
-              tooltip: tr('Read {0}', [info.shownTitle]),
-              icon: const Icon(Icons.menu_book_outlined),
-              onPressed: onRead ?? () => openReader(context, info.id),
-            )
-          else if (local != null)
-            IconButton.filledTonal(
-              tooltip: tr('Open local file'),
-              icon: const Icon(Icons.file_open_outlined),
-              onPressed: () => _openQuranFile(context, shelf, info, local),
-            )
-          else
-            IconButton.filledTonal(
-              tooltip: tr('Download {0}', [info.shownTitle]),
-              icon: const Icon(Icons.download),
-              onPressed: onGet ?? () => getEntry(shelf, entry),
-            ),
-        ],
-      ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (MediaQuery.sizeOf(context).width >= 480)
+                ListenableBuilder(
+                  listenable: shelf.sessions,
+                  builder: (context, _) {
+                    final fav = shelf.sessions.isFavoriteAsset(info.id);
+                    return IconButton(
+                      tooltip: fav ? tr('Remove favorite') : tr('Mark as favorite'),
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        fav ? Icons.star : Icons.star_border,
+                        size: 20,
+                        color: fav ? Theme.of(context).colorScheme.primary : null,
+                      ),
+                      onPressed: () => unawaited(shelf.sessions.toggleFavoriteAsset(info.id)),
+                    );
+                  },
+                ),
+              IconButton(
+                tooltip: tr('Technical metadata'),
+                icon: const Icon(Icons.info_outline, size: 20),
+                onPressed: () => showAbout(context, info),
+              ),
+              if (received != null)
+                IconButton(
+                  tooltip: tr('Cancel'),
+                  icon: const Icon(Icons.close),
+                  onPressed: () => shelf.cancelDownload(info.id),
+                )
+              else if (shelf.has(info.id))
+                IconButton(
+                  tooltip: tr('Read {0}', [info.shownTitle]),
+                  icon: const Icon(Icons.menu_book_outlined),
+                  onPressed: onRead ?? () => openReader(context, info.id),
+                )
+              else if (local != null)
+                IconButton.filledTonal(
+                  tooltip: tr('Open local file'),
+                  icon: const Icon(Icons.file_open_outlined),
+                  onPressed: () => _openQuranFile(context, shelf, info, local),
+                )
+              else
+                IconButton.filledTonal(
+                  tooltip: tr('Download {0}', [info.shownTitle]),
+                  icon: const Icon(Icons.download),
+                  onPressed: onGet ?? () => getEntry(shelf, entry),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -505,29 +515,37 @@ class _ReadingAidsState extends State<ReadingAids> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.pack.info;
-    final aids = [
-      for (final a in aidsFor(
-        info,
-        readers: shelf.readers,
-        canHold: shelf.canHold,
-        edition: _edition,
-        kinds: widget.kinds,
-      ))
-        if ((!shelf.forStore || a.storeSafe) &&
-            !(widget.missing && shelf.has(a.id)) &&
-            isOffered(a, widget.pack))
-          a,
-    ];
+    final byKind = <AidKind, List<Aid>>{};
+    for (final a in aidsFor(
+      info,
+      readers: shelf.readers,
+      canHold: shelf.canHold,
+      edition: _edition,
+      kinds: widget.kinds,
+    )) {
+      if ((!shelf.forStore || a.storeSafe) &&
+          !(widget.missing && shelf.has(a.id)) &&
+          isOffered(a, widget.pack)) {
+        (byKind[a.kind] ??= []).add(a);
+      }
+    }
     List<Aid> choices(AidKind kind) {
-      final rows = aids.where((a) => a.kind == kind).toList();
-      if (kind != AidKind.translation && kind != AidKind.commentary) return rows;
+      final rows = byKind[kind] ?? const <Aid>[];
+      if (rows.isEmpty || (kind != AidKind.translation && kind != AidKind.commentary)) {
+        return rows;
+      }
       // Preserve catalogue relevance among sources of equal priority.
-      int priority(Aid a) => shelf.preferredSources.contains(a.id)
-          ? 0
-          : shelf.has(a.id)
-          ? 1
-          : 2;
-      return [for (var i = 0; i < 3; i++) ...rows.where((a) => priority(a) == i)];
+      final preferred = <Aid>[], installed = <Aid>[], rest = <Aid>[];
+      for (final a in rows) {
+        if (shelf.preferredSources.contains(a.id)) {
+          preferred.add(a);
+        } else if (shelf.has(a.id)) {
+          installed.add(a);
+        } else {
+          rest.add(a);
+        }
+      }
+      return [...preferred, ...installed, ...rest];
     }
 
     return StudySections('aids', [
@@ -708,7 +726,7 @@ class _AidTile extends StatelessWidget {
   /// Whether a model or a further text came after the points were added.
   bool _couldBeBetter(Shelf shelf) {
     for (final entry in moreMarksFor(pack.info)) {
-      final more = entry.info();
+      final more = cachedEntryInfo(entry);
       if (shelf.has(more.id) && isMarkedBefore(pack.info, more)) return true;
     }
     final model = markModelFor(shelf, pack.info.language);
@@ -720,11 +738,9 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     final id = pack.info.id, entry = aid.entry, model = aid.model;
-    final provenance = VowelProvenance(
-      pack.info,
-      shelf,
-      applied: aid.kind == AidKind.points && model == null && !aid.more,
-    );
+    final provenance = aid.kind == AidKind.points
+        ? VowelProvenance(pack.info, shelf, applied: model == null && !aid.more)
+        : null;
     final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
@@ -816,7 +832,7 @@ class _AidTile extends StatelessWidget {
         null,
       ),
       AidKind.points when hasAddedMarks(pack.info) && !_couldBeBetter(shelf) => (
-        provenance.label,
+        provenance!.label,
         null,
         null,
       ),
@@ -880,7 +896,12 @@ class _AidTile extends StatelessWidget {
         showModelAbout(context, model, details: benchmark);
         return;
       }
-      provenance.show(context, title: title, details: benchmark, offered: entry?.info());
+      provenance!.show(
+        context,
+        title: title,
+        details: benchmark,
+        offered: entry == null ? null : cachedEntryInfo(entry),
+      );
     }
 
     // Models and further texts for the points add nothing by themselves.
@@ -951,7 +972,7 @@ class _AidTile extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           if (aid.kind == AidKind.points &&
-              (model != null || entry != null || provenance.recorded.isNotEmpty))
+              (model != null || entry != null || provenance!.recorded.isNotEmpty))
             IconButton(
               tooltip: tr('Technical metadata'),
               icon: const Icon(Icons.info_outline, size: 18),
@@ -965,18 +986,36 @@ class _AidTile extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: SizedBox.square(
                     dimension: 20,
-                    child: ListenableBuilder(
-                      listenable: shelf.progress,
-                      builder: (_, _) => CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        value: adding
-                            ? shelf.adding[(id, aid.kind)]
-                            : entry != null
-                            ? _share(shelf, entry)
-                            : shelf.modelDownloads[aid.id],
-                        semanticsLabel: tr('Working on {0}', [name]),
-                      ),
-                    ),
+                    child: adding
+                        ? ValueListenableBuilder<double?>(
+                            valueListenable: shelf.progress.adding(id, aid.kind),
+                            builder: (_, done, _) => CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              value: done ?? shelf.adding[(id, aid.kind)],
+                              semanticsLabel: tr('Working on {0}', [name]),
+                            ),
+                          )
+                        : entry != null
+                        ? ValueListenableBuilder<int?>(
+                            valueListenable: shelf.progress.download(aid.id),
+                            builder: (_, live, _) {
+                              final bytes = live ?? shelf.downloads[aid.id] ?? 0;
+                              final raw = bytes / 1e6 / entry.megabytes;
+                              return CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                value: raw < 0.98 ? raw : null,
+                                semanticsLabel: tr('Working on {0}', [name]),
+                              );
+                            },
+                          )
+                        : ValueListenableBuilder<double?>(
+                            valueListenable: shelf.progress.model(aid.id),
+                            builder: (_, done, _) => CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              value: done ?? shelf.modelDownloads[aid.id],
+                              semanticsLabel: tr('Working on {0}', [name]),
+                            ),
+                          ),
                   ),
                 ),
                 IconButton(

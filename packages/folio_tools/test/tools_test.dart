@@ -1279,6 +1279,11 @@ void main() {
       'themes': <String, Object?>{},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
+      'learn-deck': {'text': 'gnt'},
+      'learn-coverage': {'text': 'gnt'},
+      'learn-review': {'text': 'gnt'},
+      'learn-answer': {'text': 'tree', 'id': '["la","arma",""]', 'mode': 'declare'},
+      'learn-tsv': {'text': 'gnt'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),

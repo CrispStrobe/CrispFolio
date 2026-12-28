@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, hadithEditions;
 import 'package:material_ui/material_ui.dart';
 
+import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
@@ -51,19 +53,16 @@ Future<void> _queueResolved(
 }
 
 Future<_ResolvedAsset> _resolveAsset(Shelf shelf, String id) async {
-  for (final info in shelf.packs) {
-    if (info.id == id) return _ResolvedAsset(id: id, title: info.shownTitle);
+  if (shelf.packById(id) case final info?) {
+    return _ResolvedAsset(id: id, title: info.shownTitle);
   }
-  for (final entry in catalogue.followedBy(hadithEditions)) {
-    final info = entry.info();
-    if (info.id == id) {
-      return _ResolvedAsset(
-        id: id,
-        title: info.shownTitle,
-        entry: entry,
-        megabytes: entry.megabytes.toDouble(),
-      );
-    }
+  if (catalogueLookup()[id] case final hit?) {
+    return _ResolvedAsset(
+      id: id,
+      title: hit.info.shownTitle,
+      entry: hit.entry,
+      megabytes: hit.entry.megabytes.toDouble(),
+    );
   }
   try {
     final found = await knownText(shelf, id);
@@ -86,25 +85,15 @@ Future<_ResolvedAsset> _resolveAsset(Shelf shelf, String id) async {
 }
 
 bool _readingText(Shelf shelf, String id) {
-  for (final info in shelf.packs) {
-    if (info.id == id) return isText(info);
-  }
-  for (final entry in catalogue.followedBy(hadithEditions)) {
-    final info = entry.info();
-    if (info.id == id) return isText(info);
-  }
+  if (shelf.packById(id) case final info?) return isText(info);
+  if (catalogueLookup()[id] case final hit?) return isText(hit.info);
   // An uninstalled text in the extended corpus can still be downloaded.
   return true;
 }
 
 String _displayAssetTitle(Shelf shelf, String id) {
-  for (final info in shelf.packs) {
-    if (info.id == id) return info.shownTitle;
-  }
-  for (final entry in catalogue.followedBy(hadithEditions)) {
-    final info = entry.info();
-    if (info.id == id) return info.shownTitle;
-  }
+  if (shelf.packById(id) case final info?) return info.shownTitle;
+  if (catalogueLookup()[id] case final hit?) return hit.info.shownTitle;
   for (final task in shelf.sessions.downloadQueue) {
     if (task.id == id && task.title.isNotEmpty) return trTitle(task.title);
   }
@@ -695,7 +684,7 @@ class _SessionCard extends StatelessWidget {
     final colors = theme.colorScheme;
     final missing = shelf.sessions.missingAssets(session).toSet();
     final promotable = session.comparedIds.where((id) => _readingText(shelf, id)).toSet();
-    final primaryInfo = shelf.packs.where((p) => p.id == session.primaryId).firstOrNull;
+    final primaryInfo = shelf.packById(session.primaryId);
     final refText = session.ref == null
         ? null
         : primaryInfo != null
@@ -1246,11 +1235,30 @@ class _AssetPickerDialog extends StatefulWidget {
 
 class _AssetPickerDialogState extends State<_AssetPickerDialog> {
   String _query = '';
+  late Shelf _shelf;
+  List<({_ResolvedAsset asset, String titleLower, String idLower})> _candidates = const [];
+  Set<String> _favs = const {};
 
   @override
-  Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context);
-    final q = _query.trim().toLowerCase();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    FolioWords.of(context);
+    _shelf = ShelfScope.of(context);
+    _rebuildCandidates();
+  }
+
+  @override
+  void didUpdateWidget(_AssetPickerDialog oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.onlyDownloadable != widget.onlyDownloadable ||
+        oldWidget.onlyTexts != widget.onlyTexts ||
+        !setEquals(oldWidget.excludeIds, widget.excludeIds)) {
+      _rebuildCandidates();
+    }
+  }
+
+  void _rebuildCandidates() {
+    final shelf = _shelf;
     final candidates = <_ResolvedAsset>[];
     final seen = <String>{...widget.excludeIds};
 
@@ -1262,7 +1270,7 @@ class _AssetPickerDialogState extends State<_AssetPickerDialog> {
       }
     }
     for (final entry in catalogue.followedBy(hadithEditions)) {
-      final info = entry.info();
+      final info = cachedEntryInfo(entry);
       if (widget.onlyDownloadable && shelf.has(info.id)) continue;
       if ((storeBuild || shelf.forStore) && !info.licence.storeSafe) continue;
       if ((!widget.onlyTexts || isText(info)) && seen.add(info.id)) {
@@ -1288,11 +1296,24 @@ class _AssetPickerDialogState extends State<_AssetPickerDialog> {
       return a.title.compareTo(b.title);
     });
 
-    final filtered = [
+    _favs = favs;
+    _candidates = [
       for (final item in candidates)
-        if (q.isEmpty || item.title.toLowerCase().contains(q) || item.id.toLowerCase().contains(q))
-          item,
+        (asset: item, titleLower: item.title.toLowerCase(), idLower: item.id.toLowerCase()),
     ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = _shelf;
+    final favs = _favs;
+    final q = _query.trim().toLowerCase();
+    final filtered = q.isEmpty
+        ? [for (final c in _candidates) c.asset]
+        : [
+            for (final c in _candidates)
+              if (c.titleLower.contains(q) || c.idLower.contains(q)) c.asset,
+          ];
 
     return AlertDialog(
       title: Text(widget.title),

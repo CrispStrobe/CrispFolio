@@ -53,15 +53,21 @@ existing lexical packs or the classical Arabic ranker.
   upstream notices](https://github.com/CrispStrobe/CrispNLP/commit/28960df5e18572c162fb8c0b857f6d4914db1838):
   184,238 senses, 120,630 synsets, 424,366 relation records; preserve both
   Princeton 3.0 and 3.1 notices, label AI-assisted definitions unreviewed.
-  The existing Dart WN-LMF importer drops source sense/ILI evidence from
-  emitted articles: extend it or consume the shared lexical contract.
-  Compact data and publish a verified external pack before catalogue promotion. Qabas ND is excluded. No new duplicate
+  The Dart WN-LMF importer (`packages/folio_import/lib/src/wordnet.dart`) now
+  preserves `Sense`/`Synset`/`LexicalEntry` IDs, valid Collaborative Interlingual
+  Index (`ili`, ignoring placeholder `ili="in"`), lexicon/source/licence metadata,
+  unreviewed AI-assisted definition flags, and multilingual cross-link labels in
+  structured `wordnet` annotations. Compact data and publish a verified external
+  pack before catalogue promotion. Qabas ND is excluded. No new duplicate
   source assets for the existing ChainBank. Distinguish translation language,
   sense, provenance and licence.
 - **AR-LEX-07/11** Reuse concordance; return actual passages with edition,
-  reference, genre, century and tier; extend the existing Tatoeba EN-DE importer before adding Arabic:
-  preserve both sentence IDs, individual contributor credit and per-sentence
-  licence from a pinned attributed export. Do not fabricate
+  reference, genre, century and tier; `packages/folio_import/lib/src/tatoeba.dart`
+  now parses detailed attributed exports (`sentences_detailed.csv` and
+  `sentences_CC0.tsv`), preserves both source and translation sentence IDs,
+  individual contributor credit and per-sentence licence in `tatoeba` annotations,
+  and supports fail-closed licence and attribution filtering; pin an attributed
+  EN-DE / AR export before promoting Arabic Tatoeba packs. Do not fabricate
   examples or date a sense based solely on a modern morphology dictionary.
 - **AR-LEX-09/10/15** Check `tool/arabic_camelbert/README.md` before training
   or quantization: the frozen encoder adds 1/49 development correct and
@@ -381,11 +387,11 @@ Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, n
 | TC-07 | P1: deterministic catalogue/coverage tooling and rights gating; publish only new cleared editions in HF, preserve existing parents, verify immutable size/digest and catalog receipts and pin reader URLs. | Tier A PD/CC0/CC BY; Tier B only separately cleared SA/NC/GPL with applicable restrictions. Exclude ND, research-only, unclear rights and all TorahCloud material with training prohibition from training. No automated TorahCloud fetch. Test locally, keep CI minimal. |
 | TC-08 | P2: use authorized independent data for passage-level reading (chapter/daf/mishnah), translation alignment, attribution, commentary anchors and calendars. | Reuse existing reader/aligner; separate source-attested from inferred links, test unmatched sections and bilingual references; do not copy TorahCloud's proprietary interface or compiled alignments. |
 
-**TC checkpoint (2026-12-28):** [PR #182](https://github.com/CrispStrobe/CrispFolio/pull/182) implements the 81-entry discovery audit, 71 locally byte/rights-verified independent Sefaria edition files (61 A, 10 B; 102,217,208 bytes), exact-source deduplication against HF, fail-closed reader indexing and six focused Python tests. The single [publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52385030599) remains to verify the HF revision and create reader pins before merging implementation; do not treat the local dry run as publication. Complete remaining edition/identity and tractate-level rights checks and cross-language correspondence review before closing TC lanes.
+**TC checkpoint (2026-12-28):** [PR #182](https://github.com/CrispStrobe/CrispFolio/pull/182) implements the 81-entry discovery audit, 71 locally byte/rights-verified independent Sefaria edition files (61 A, 10 B; 102,217,208 bytes), exact-source deduplication against HF, fail-closed reader indexing and six focused Python tests. The single [publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52385030599) completed successfully; the 324-edition consolidated registry was published and its reader pins verified before merging implementation. Complete remaining edition/identity and tractate-level rights checks and cross-language correspondence review before closing TC lanes.
 
-TC-05/08 follow-up: [tractate rights and structural reference checks](docs/TORAHCLOUD_FOLLOWUP.md) are merged to main. All 63 registered Mishnah versions are labelled PD and all 37 registered Bavli versions CC BY-SA by the live Sefaria version API. 27 cross-language pairs were compared; nine have identical nonempty reference paths (unreviewed structural candidates only). Local Dart verification in PR #182: four focused tests passed, all 71 payloads imported (77,811 readable passages), and 61 A / 10 B rows passed the store-safety gate using a local-only fixture receipt. The publication job is still queued; do not activate unverified remote links.
+TC-05/08 follow-up: [tractate rights and structural reference checks](docs/TORAHCLOUD_FOLLOWUP.md) are merged to main. All 63 registered Mishnah versions are labelled PD and all 37 registered Bavli versions CC BY-SA by the live Sefaria version API. 27 cross-language pairs were compared; nine have identical nonempty reference paths (unreviewed structural candidates only). Local Dart verification in PR #182: four focused tests passed, all 71 payloads imported (77,811 readable passages), and 61 A / 10 B rows passed the store-safety gate using a local-only fixture receipt. The publication job subsequently succeeded; the actual published reader rows supersede the fixture.
 
-- TC-05/06 update: 253 exact Mishnah/Bavli exports verified locally (all 100 base tractates); consolidated TC registry 324 editions. Source-specific rights and reference audit in [docs/TORAHCLOUD_FOLLOWUP.md](docs/TORAHCLOUD_FOLLOWUP.md). Kaufmann source CC BY-SA 3.0 only, despite Sefaria PD labels. TC-07 publisher queued; receipt/pins and merge remain gated.
+- TC-05/06 update: 253 exact Mishnah/Bavli exports verified locally (all 100 base tractates); consolidated TC registry 324 editions. Source-specific rights and reference audit in [docs/TORAHCLOUD_FOLLOWUP.md](docs/TORAHCLOUD_FOLLOWUP.md). Kaufmann source CC BY-SA 3.0 only, despite Sefaria PD labels. TC-07 publication succeeded; 324 manifest/catalog entries, registry hash, 16 independent payload samples and both pinned reader tables verified; PR #182 merged. [HF revision](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/ddcf663e4f587f1bc68b7afded43efefb72e6622); merge `934e76b3bd7285fa17a8866cab9f1b159c513755`. Remaining: 9 unresolved and 4 homonymous titles, separate Kaufmann SA edition ingestion, semantic alignment review and completeness checks.
 
 ## Corpus-based learning and vocabulary (LEARN-01–09, claimed 2026-12-28)
 
@@ -405,6 +411,8 @@ Tertius (https://latinperdiem.com/tertius/) is a feature reference, not a softwa
 
 Scope is independent of ongoing corpus acquisition, alignment and reader-parity lanes. Claim before implementation to avoid duplicated work. Keep CI minimal: focused local tests where SDK available, one consolidated implementation change/CI run, and at most one bounded source publication job using the existing HF secret after rights verification. No unverified remote URL or claims of publication. Document incomplete lanes rather than declaring parity prematurely.
 
+**LEARN implementation checkpoint (2026-12-28):** [PR #186](https://github.com/CrispStrobe/CrispFolio/pull/186) contains the first independent Dart learning engine, scoped vocabulary decks, distinct skill evidence, reader overlay, contextual exercises, Flutter Learn workspace and CLI/MCP API. WordUniverse's AGPL implementation was reviewed but not incorporated into MIT code. No Dart/Flutter SDK in the task environment; consolidated package CI required. [Moss source publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52389799897) succeeded, exact 2,060 lines / 145 sections independently read back at [HF f307b714](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0/learning/tier-b/moss-first-greek-reader); CC BY-NC 4.0, Tier B only, exact original impression unconfirmed, no vocabulary appendix or gold labels. The PR contains the immutable reader pin and digest check. Remaining acceptance work: independent sense and collection identities, richer source-attested word families and grammar, native/historical speech, interlinear overlay, Anki collection scheduling interoperability, device/large-library validation, plus edition-specific e-texts and clearance for Souter/Nunn/Blass/Metzger and other readers. Do not mark all lanes done.
+
 
 ## SeferFit Otzar discovery and independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
@@ -421,4 +429,9 @@ Claimed for systematic implementation; coordinate with TC-01–08, COR-02, SCH-0
 | OTZ-07 | P1: Hebrew vocalization and quality index. | Record niqqud percentage and denominator, distinguish meteg/cantillation and Hebrew/Aramaic, generated vs editorial versus reviewed marks; preserve raw text and exclude machine marks from gold. |
 | OTZ-08 | P2: register exceptionally valuable historical editions; defer bulky scan downloads. | Item-level reuse rights, stable direct holding-library link and edition identity; facsimile-only records must not count as text. |
 
+**OTZ checkpoint (2026-12-28):** [PR #187](https://github.com/CrispStrobe/CrispFolio/pull/187) stages 42 editions/variants (30 A, 12 B), including five historical Dicta page-matched pairs. Exact edition registry, source hashes and attribution; 5 Python tests, 37,674 actual reader passages, dry-run additive HF merge against the verified TorahCloud revision `ddcf663e4f587f1bc68b7afded43efefb72e6622` pass. No exact duplicate against the concurrent 324-entry TC registry. One [publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) queued; no confirmed HF receipt yet; keep reader rows gated and integrate main's concurrent Judaica collection registrations before merging. Remaining candidate editions still require individual rights and coverage review; no bulk approval, no scans.
+
 Keep free-tier CI minimal; run local tests and use at most one consolidated publication job if direct HF writes cannot be verified. Publish only verified source bytes and receipts, pin immutable reader URLs only after readback and real reader validation. Do not copy SeferFit's interface or catalogue as a whole.
+
+- **VN-12 withheld-edition register and independent replacements (2026-12-28):** [edition/language register](docs/VN-WITHHELD-EDITIONS.md), machine-readable `tool/vn_withheld_editions.json`; 15 rights holds, seven blocked exports (including both Michael of Ephesus languages from the earlier commentary audit), five invalid exports, five pending rights reviews, 24 incomplete, two legacy reader holds; two additional partial published translations. 253 untouched candidates remain separately. No retries/bypasses for access-denied exports. Record distinct independently cleared witnesses and gaps; first investigate Plotinus, Michael, Bonaventure, Scotus, Báñez, Suárez and John of St Thomas. Existing Tier B texts retain their original terms. No scan or unlicensed modern text is uploaded as a replacement. Suppress the whole legacy Dodds Greek offer until a separately verified scope-limited witness is available; retain Taylor composite exclusion. Audit active HF catalogue/raw exposure separately without rewriting historical receipts.
+- **VN-05–07 second release verified:** run 52387525697 completed; independent full SHA-256/catalogue/manifest and original section-reference readback at HF `a0661b23e0a4e301b41e8e18dff07d590e34b2db`. Total 36 new verified witnesses (35 A, one B), with 28 separate section views of earlier sources; generated reader 60 A / four B. No new CI job for metadata or catalogue regeneration.

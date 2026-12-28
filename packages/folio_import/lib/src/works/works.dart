@@ -23,6 +23,7 @@ import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
+import 'french_thought.g.dart' deferred as french_thought;
 import 'ganjoor.g.dart' deferred as ganjoor;
 import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
@@ -39,6 +40,8 @@ import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
+import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
+import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
@@ -146,6 +149,12 @@ Future<String> rowsOf(String collection) async {
     case 'ayn-nazar':
       await ayn_nazar.loadLibrary();
       return ayn_nazar.rows;
+    case 'judaica-etext-a':
+      await judaica_etext_a.loadLibrary();
+      return judaica_etext_a.rows;
+    case 'judaica-etext-b':
+      await judaica_etext_b.loadLibrary();
+      return judaica_etext_b.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
@@ -257,6 +266,9 @@ Future<String> rowsOf(String collection) async {
     case 'german-thought':
       await german_thought.loadLibrary();
       return german_thought.rows;
+    case 'french-thought':
+      await french_thought.loadLibrary();
+      return french_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;

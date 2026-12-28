@@ -79,12 +79,14 @@ class _SearchAllPageState extends State<SearchAllPage> {
 
   List<PackInfo> _texts(Shelf shelf) => switch (widget.books) {
     null => shelf.packs.where(isText).toList(),
-    final books => [for (final id in books.ids) ...shelf.packs.where((p) => p.id == id)],
+    final books => [for (final id in books.ids) ?shelf.packById(id)],
   };
 
   static Future<_Found> _search(Shelf shelf, Query query, List<PackInfo> from) async {
     final texts = <(Pack, List<Hit>)>[], nothing = <String>[], skipped = <String>[];
-    for (final info in from) {
+    for (var i = 0; i < from.length; i++) {
+      if (i > 0) await Future<void>.delayed(Duration.zero);
+      final info = from[i];
       final pack = await shelf.open(info.id);
       if (query.layers.any((l) => !pack.queryLayers.contains(l))) {
         skipped.add(info.shownTitle);

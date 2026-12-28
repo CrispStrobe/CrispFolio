@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Far more Greek words linked with their Latin.** The list of the words that render each other is learned anew, from 144 volumes of the Patrologia Graeca instead of 45, and with the
+  rarer renderings. Against links made by hand in the New Testament the app now finds 85.5 % (78.5 % with the old list, 64 % before the small words were linked), and 96 % of its links are right, as before.
+  In works that the list was not learned from: Theodoret on Romans 70 % of the words instead of 59, Cosmas 51 instead of 42, Agathias 34 instead of 26.
+  How it was measured: [DESIGN.md](DESIGN.md).
+- **Better Greek of volumes 41 and 42 of the Patrologia Graeca.** The *Panarion* of Epiphanius has been read from the pictures: 87 and 85 % of the longer Greek words are in two other texts at least,
+  before 80 and 79 %. So the Greek of no volume but the Hexapla comes from the text recognition of the Internet Archive any more.
 - **[Pages release 65ba366e](https://github.com/CrispStrobe/CrispFolio/actions/runs/52382842145).** Verified 197 deployed assets and 81 model entries. The browser opened Lane on the first click, found the contextual Arabic model with its desktop requirement, recovered from an interrupted upgrade and reopened the Arabic text offline. The release ran 400 passing Dart tests and 166 passing Flutter tests. A separate offline CPU run passed 622 tests, verified all 40 commentary source files and rebuilt the 39 eligible editions into 7,861 sections with 4,604,225 tokens.
 - **French collection checks.** Checked the 254 distinct catalogue entries and read back the pinned Tocqueville, Marx and Wollstonecraft samples. Made page-marker parsing compatible with Python 3.11 and included the French volume test in the web release checks.
 

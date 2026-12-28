@@ -116,7 +116,9 @@ TextStyle readingStyle(
   };
   final hebrew = shelf?.hebrewLetters ?? HebrewLetters.plain;
   final greek = shelf?.greekLetters ?? GreekLetters.plain;
-  final (family, scale, height) = switch (language.split('-').first) {
+  final dash = language.indexOf('-');
+  final baseLang = dash < 0 ? language : language.substring(0, dash);
+  final (family, scale, height) = switch (baseLang) {
     'hbo' || 'he' || 'arc' => (hebrew.family, 1.1, 1.85),
     'yi' => ('Noto Serif Hebrew', 1.1, 1.85),
     'ar' => (arabic.family, 1.3, 1.75),
@@ -127,7 +129,7 @@ TextStyle readingStyle(
     'grc' => (greek.family, 1.0, 1.55),
     _ => ('Gentium Plus', 1.0, 1.55),
   };
-  final features = switch (language.split('-').first) {
+  final features = switch (baseLang) {
     'ar' when arabic == ArabicLetters.vowels && shelf != null && !shelf.showCaseEndings => [
       FontFeature.stylisticSet(1),
     ],

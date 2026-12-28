@@ -44,7 +44,7 @@ final class SessionsRoute extends FolioRoute {
   const SessionsRoute();
 }
 
-const _tabPaths = ['/', '/search', '/dictionaries', '/quotations', '/settings'];
+const _tabPaths = ['/', '/search', '/dictionaries', '/quotations', '/settings', '/learn'];
 
 /// Formats a canonical route URL for top-level tab [index].
 String tabRouteName(int index, {String? query}) {
@@ -137,6 +137,8 @@ FolioRoute parseFolioRoute(String? raw) {
       return const HomeTabRoute(3);
     case 'settings':
       return const HomeTabRoute(4);
+    case 'learn':
+      return const HomeTabRoute(5);
     case 'marks':
       return const MarksRoute();
     case 'sessions':

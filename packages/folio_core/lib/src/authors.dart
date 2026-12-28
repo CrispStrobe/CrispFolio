@@ -539,7 +539,12 @@ const _names = <String, List<String>>{
   'Vahshi Bafqi': ['وحشی بافقی', 'Wahshi Bafqi'],
   'Valerian of Cimiez': ['Valerianus Cemeliensis', 'Valerianus Cemeliensis Episcopus'],
   'Valerius of Bierzo': ['Valerius Bergidensis'],
-  'Various authors': ['AA VV', 'AA VV (Auctores Varii)', 'Auctores Varii'],
+  'Various authors': [
+    'AA VV',
+    'AA VV (Auctores Varii)',
+    'Auctores Varii',
+    'Reichenau (collection)',
+  ],
   'Varro': ['M. Terentius Varro'],
   'Venantius Fortunatus': ['Venantius Fortunatus Episcopus'],
   'Victor of Vita': ['Victor Vitensis'],

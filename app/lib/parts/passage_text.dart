@@ -28,6 +28,7 @@ class PassageText extends StatefulWidget {
     this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
     this.scoreLabels = false,
+    this.learningProfile,
     this.points = false,
     this.caseEndings = true,
     this.edition = false,
@@ -68,6 +69,7 @@ class PassageText extends StatefulWidget {
   final String? scoreSource;
   final ScoreLimits scoreLimits;
   final bool scoreColors, scoreLabels;
+  final LearningProfile? learningProfile;
   final bool points;
 
   /// Whether Arabic words keep their final case and mood vowels.
@@ -169,6 +171,7 @@ class _PassageTextState extends State<PassageText> {
   List<int>? _builtCounterparts;
   List<Span> _builtMarked = const [];
   String? _builtScoreSource;
+  LearningProfile? _builtLearningProfile;
   ScoreLimits _builtScoreLimits = const (mt: .5, al: .5);
   bool _builtScoreColors = false,
       _builtScoreLabels = false,
@@ -184,9 +187,17 @@ class _PassageTextState extends State<PassageText> {
   List<int>? _counterpartsInStretch() {
     final set = widget.counterparts;
     if (set.isEmpty) return null;
+    final from = widget.from, to = widget.to;
     List<int>? hits;
-    for (var t = widget.from; t < widget.to; t++) {
-      if (set.contains(t)) (hits ??= []).add(t);
+    if (set.length < to - from) {
+      for (final t in set) {
+        if (t >= from && t < to) (hits ??= []).add(t);
+      }
+      if (hits != null && hits.length > 1) hits.sort();
+    } else {
+      for (var t = from; t < to; t++) {
+        if (set.contains(t)) (hits ??= []).add(t);
+      }
     }
     return hits;
   }
@@ -266,9 +277,21 @@ class _PassageTextState extends State<PassageText> {
     }
     if (widget.onWord == null) return;
     _ensureOffsets();
-    for (var i = 0; i < _offsets.length; i++) {
+    if (_offsets.isEmpty) return;
+    // Binary search for the last token whose start offset <= [offset].
+    var lo = 0, hi = _offsets.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (_offsets[mid] <= offset) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    // Check matching tokens backwards in case consecutive zero-length tokens share an offset.
+    for (var i = lo - 1; i >= 0; i--) {
       final end = _offsets[i] + _wordLengths[i];
-      if (offset < _offsets[i] || offset > end) continue;
+      if (offset > end) break;
       // The end of a line answers for all the empty space behind it.
       final boxes = box.getBoxesForSelection(
         TextSelection(baseOffset: _offsets[i], extentOffset: end),
@@ -338,6 +361,7 @@ class _PassageTextState extends State<PassageText> {
         !hasCitations &&
         !widget.diplomatic &&
         scoreReader == null &&
+        widget.learningProfile == null &&
         !isAristotle &&
         !hasPlaces &&
         !doubted) {
@@ -400,6 +424,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCounterparts = null;
       _builtMarked = const [];
       _builtScoreSource = widget.scoreSource;
+      _builtLearningProfile = widget.learningProfile;
       _builtScoreLimits = widget.scoreLimits;
       _builtScoreColors = widget.scoreColors;
       _builtScoreLabels = widget.scoreLabels;
@@ -430,7 +455,17 @@ class _PassageTextState extends State<PassageText> {
       if (hasMarked && widget.marked.any((m) => token >= m.start && token < m.end)) {
         return markedColor;
       }
-      return differing.isNotEmpty && differing.contains(token) ? colors.tertiaryContainer : null;
+      if (differing.isNotEmpty && differing.contains(token)) return colors.tertiaryContainer;
+      final profile = widget.learningProfile;
+      if (profile == null) return null;
+      final status = profile.status(LearningKey.at(pack, token));
+      return switch (status) {
+        LearningStatus.mastered => Colors.green.withValues(alpha: .18),
+        LearningStatus.declared => Colors.blue.withValues(alpha: .18),
+        LearningStatus.learning => Colors.amber.withValues(alpha: .25),
+        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
+        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+      };
     }
 
     for (final a in annotations) {
@@ -594,6 +629,12 @@ class _PassageTextState extends State<PassageText> {
     final hasWithout = without.isNotEmpty;
     final hasLineAt = lineAt.isNotEmpty;
     final hasPassageNotes = passageNotes.isNotEmpty;
+    Map<int, List<Annotation>>? pointNotes;
+    if (hasPassageNotes) {
+      for (final a in passageNotes) {
+        if (a.start == a.end) ((pointNotes ??= {})[a.start] ??= []).add(a);
+      }
+    }
     final fontSize = widget.style.fontSize ?? 16;
 
     for (var t = widget.from; t < widget.to; t++) {
@@ -626,9 +667,8 @@ class _PassageTextState extends State<PassageText> {
           }
         }
       }
-      if (hasPassageNotes) {
-        for (final a in passageNotes) {
-          if (a.start != t || a.end != t) continue;
+      if (pointNotes?[t] case final notesAt?) {
+        for (final a in notesAt) {
           if (a.type == 'milestone' && a.data['unit'] == 'line' && a.data['at'] == null) {
             var n = a.data['n'] ?? '';
             if (n.startsWith(refPrefix)) n = n.substring(refPrefix.length);
@@ -679,10 +719,12 @@ class _PassageTextState extends State<PassageText> {
     if (hasWithout && widget.to == end && without[end] != null) {
       writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
     }
-    if (hasPassageNotes && widget.to == end) {
-      for (final a in passageNotes) {
-        if (a.type == 'gap' && a.start == end && a.end == end) {
-          writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+    if (widget.to == end) {
+      if (pointNotes?[end] case final notesAtEnd?) {
+        for (final a in notesAtEnd) {
+          if (a.type == 'gap') {
+            writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+          }
         }
       }
     }
@@ -710,6 +752,7 @@ class _PassageTextState extends State<PassageText> {
     _builtCounterparts = effectiveCounterparts;
     _builtMarked = widget.marked.isEmpty ? const [] : List.of(widget.marked);
     _builtScoreSource = widget.scoreSource;
+    _builtLearningProfile = widget.learningProfile;
     _builtScoreLimits = widget.scoreLimits;
     _builtScoreColors = widget.scoreColors;
     _builtScoreLabels = widget.scoreLabels;
@@ -745,6 +788,7 @@ class _PassageTextState extends State<PassageText> {
         listEquals(_builtCounterparts, effectiveCounterparts) &&
         listEquals(_builtMarked, widget.marked) &&
         _builtScoreSource == widget.scoreSource &&
+        identical(_builtLearningProfile, widget.learningProfile) &&
         _builtScoreLimits == widget.scoreLimits &&
         _builtScoreColors == widget.scoreColors &&
         _builtScoreLabels == widget.scoreLabels &&

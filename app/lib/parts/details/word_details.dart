@@ -84,7 +84,7 @@ class _WordDetailsState extends State<_WordDetails> {
       final language = _pack.info.language;
       final seen = <String>{};
       final candidates = [
-        if (strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)) (strong, false),
+        if (strong != null && _strongPattern.hasMatch(strong)) (strong, false),
         if (_lexemes[i] case final entry?) (entry.headword, false),
         if (_lexemes[i] case final entry?) (entry.laneHeadword, false),
         if (lemma != null && (!_arabic || !_guessed(part))) (lemma, false),
@@ -250,6 +250,25 @@ class _WordDetailsState extends State<_WordDetails> {
                   : tr('Edition text: {0}', [editionText]),
               style: theme.textTheme.bodySmall,
             ),
+          ),
+        if (LearningKey.at(_pack, word.$2) case final learningKey?)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (_shelf.learningProfile case final profile?)
+                Text(
+                  '${tr('Vocabulary status')}: ${learningStatusLabel(profile.status(learningKey))}',
+                ),
+              TextButton.icon(
+                icon: const Icon(Icons.school_outlined),
+                label: Text(tr('Learn this word')),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LearnPage(initialPack: _pack, initialKey: learningKey),
+                  ),
+                ),
+              ),
+            ],
           ),
         // In the text of a manuscript or a stage.
         for (final a in _pack.annotationsOf(widget.detail.passage))
@@ -1107,6 +1126,8 @@ class _WordDetailsState extends State<_WordDetails> {
     final other = widget.beside?.call(_pack);
 
     final theme = Theme.of(context).textTheme;
+    final sampleStyle = readingStyle(context, language, 17);
+    final otherSampleStyle = other == null ? null : readingStyle(context, other.info.language, 15);
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -1213,7 +1234,7 @@ class _WordDetailsState extends State<_WordDetails> {
                             textDirection: _pack.info.rightToLeft
                                 ? TextDirection.rtl
                                 : TextDirection.ltr,
-                            style: readingStyle(context, language, 17),
+                            style: sampleStyle,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -1224,7 +1245,7 @@ class _WordDetailsState extends State<_WordDetails> {
                                 textDirection: other.info.rightToLeft
                                     ? TextDirection.rtl
                                     : TextDirection.ltr,
-                                style: readingStyle(context, other.info.language, 15),
+                                style: otherSampleStyle,
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -1308,6 +1329,7 @@ class _WordDetailsState extends State<_WordDetails> {
         }
       }
     }
+    final relativeStyle = groups.isEmpty ? null : readingStyle(context, _pack.info.language, 17);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1327,11 +1349,7 @@ class _WordDetailsState extends State<_WordDetails> {
             children: [
               for (final word in words.take(16))
                 ActionChip(
-                  label: Text(
-                    word,
-                    textDirection: TextDirection.rtl,
-                    style: readingStyle(context, _pack.info.language, 17),
-                  ),
+                  label: Text(word, textDirection: TextDirection.rtl, style: relativeStyle),
                   onPressed: () {
                     Navigator.pop(context);
                     widget.onSearch('"$word"');

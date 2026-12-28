@@ -47,35 +47,70 @@ class WordUsage {
     final text = pack.layer('text')!, lemma = pack.layer('lemma');
     final pos = pack.layer('pos'), morph = pack.layer('morph');
     final head = lemma?.value(token) ?? '';
-    final analyses = _Counts<AttestedReading>(), guesses = _Counts<AttestedReading>();
     final guess = pack.layer('guess');
-    final previous = _Counts<String>(), next = _Counts<String>();
+    final hasEmptyGuess = guess != null && guess.terms.length > 0 && guess.terms[0].isEmpty;
+    final guessEmptyId = hasEmptyGuess ? 0 : -1;
+    final hasReadingLayers = lemma != null || pos != null || morph != null;
+    final analysisIds = _Counts<(int, int, int)>(), guessIds = _Counts<(int, int, int)>();
+    final previousIds = _Counts<int>(), nextIds = _Counts<int>();
     final positions = _positions(text, text.value(token), pack.tokenCount);
+    final passageCount = pack.passageCount;
+    var p = -1, pStart = 0, pEnd = 0;
+    for (final t in positions) {
+      if (hasReadingLayers) {
+        final readingId = (
+          lemma == null ? -1 : lemma.id(t),
+          pos == null ? -1 : pos.id(t),
+          morph == null ? -1 : morph.id(t),
+        );
+        final predicted = generated || (guess != null && guess.id(t) != guessEmptyId);
+        (predicted ? guessIds : analysisIds).add(readingId, t);
+      }
+      if (t >= pEnd) {
+        if (p >= 0 && p + 1 < passageCount && pack.start(p + 1) <= t && t < pack.end(p + 1)) {
+          p++;
+        } else {
+          p = pack.passageOf(t);
+        }
+        pStart = pack.start(p);
+        pEnd = pack.end(p);
+      }
+      if (t > pStart) previousIds.add(text.id(t - 1), t);
+      if (t + 1 < pEnd) nextIds.add(text.id(t + 1), t);
+    }
     // Frequent particles can have tens of thousands of occurrences. Reuse
     // canonical spellings within this query, without retaining an edition.
-    final normalized = <String, String>{};
-    String canonical(String raw) => normalized[raw] ??= compose(raw);
-    for (final t in positions) {
-      final reading = (
-        lemma: canonical(lemma?.value(t) ?? ''),
-        pos: pos?.value(t) ?? '',
-        morph: morph?.value(t) ?? '',
-      );
-      if (reading.lemma.isNotEmpty || reading.pos.isNotEmpty || reading.morph.isNotEmpty) {
-        final predicted = generated || (guess?.value(t) ?? '').isNotEmpty;
-        (predicted ? guesses : analyses).add(reading, t);
+    final lemmaCanon = <int, String>{};
+    final textCanon = <int, String>{};
+    List<UsageExample<AttestedReading>> decodeReadings(_Counts<(int, int, int)> raw) {
+      final merged = _Counts<AttestedReading>();
+      for (final item in raw._items.values) {
+        final (lemmaId, posId, morphId) = item.value;
+        final l = lemmaId < 0 ? '' : (lemmaCanon[lemmaId] ??= compose(lemma!.terms[lemmaId]));
+        final ps = posId < 0 ? '' : pos!.terms[posId];
+        final m = morphId < 0 ? '' : morph!.terms[morphId];
+        if (l.isEmpty && ps.isEmpty && m.isEmpty) continue;
+        merged.addAll((lemma: l, pos: ps, morph: m), item.count, item.example);
       }
-      final passage = pack.passageOf(t);
-      if (t > pack.start(passage)) previous.add(canonical(text.value(t - 1)), t);
-      if (t + 1 < pack.end(passage)) next.add(canonical(text.value(t + 1)), t);
+      return merged.ranked();
     }
-    final before = previous.ranked();
-    final after = next.ranked();
+
+    List<UsageExample<String>> decodeNeighbours(_Counts<int> raw) {
+      final merged = _Counts<String>();
+      for (final item in raw._items.values) {
+        final word = textCanon[item.value] ??= compose(text.terms[item.value]);
+        merged.addAll(word, item.count, item.example);
+      }
+      return merged.ranked();
+    }
+
+    final before = decodeNeighbours(previousIds);
+    final after = decodeNeighbours(nextIds);
     return WordUsage._(
       positions.length,
       occurrences(pack, head, byLemma: true),
-      analyses.ranked(),
-      guesses.ranked(),
+      decodeReadings(analysisIds),
+      decodeReadings(guessIds),
       before,
       after,
       _scoreCollocations(before, text, positions.length, pack.tokenCount),
@@ -126,15 +161,27 @@ int _count(Layer layer, String value, int length) {
   return count;
 }
 
-Iterable<int> _positions(Layer layer, String value, int length) {
+List<int> _positions(Layer layer, String value, int length) {
   final ids = layer.equivalents(value);
   if (!layer.indexed) {
+    if (ids.length == 1) {
+      final only = ids.first;
+      return [
+        for (var i = 0; i < length; i++)
+          if (layer.id(i) == only) i,
+      ];
+    }
+    final idSet = ids.toSet();
     return [
       for (var i = 0; i < length; i++)
-        if (ids.contains(layer.id(i))) i,
+        if (idSet.contains(layer.id(i))) i,
     ];
   }
-  final out = Uint32List(_count(layer, value, length));
+  var total = 0;
+  for (final id in ids) {
+    total += layer.count(id);
+  }
+  final out = Uint32List(total);
   var at = 0;
   for (final id in ids) {
     at = layer.positions(id, out, at);
@@ -149,6 +196,19 @@ class _Counts<T> {
   void add(T value, int token) {
     final item = _items[value];
     _items[value] = (value: value, count: (item?.count ?? 0) + 1, example: item?.example ?? token);
+  }
+
+  void addAll(T value, int count, int example) {
+    final item = _items[value];
+    if (item == null) {
+      _items[value] = (value: value, count: count, example: example);
+    } else {
+      _items[value] = (
+        value: value,
+        count: item.count + count,
+        example: example < item.example ? example : item.example,
+      );
+    }
   }
 
   List<UsageExample<T>> ranked() {

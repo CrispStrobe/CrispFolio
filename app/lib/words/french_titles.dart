@@ -9,6 +9,10 @@ const frenchTitles = {
   if (!storeBuild)
     "Wroot source ledger (unverified editorial evidence)":
         "Registre des sources Wroot (données éditoriales non vérifiées)",
+  if (!storeBuild) "A First Greek Reader (readings)": "A First Greek Reader (textes de lecture)",
+  if (!storeBuild)
+    "Exocortex transcription; exact print impression unconfirmed":
+        "Transcription Exocortex ; tirage imprimé exact non confirmé",
   'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext':
       'Brève introduction à l’étude de la théologie · 1819 · Texte de lecture',
   'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch':

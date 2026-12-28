@@ -765,12 +765,20 @@ SEFARIA = {
 def sefaria():
     books = json.loads(read(SRC + 'Sefaria-Export/books.json'))
     books = books['books'] if isinstance(books, dict) else books
+    audited_mishnah = {
+        (r['title'], r['edition'], r['path'])
+        for r in json.loads(read(HERE + '/tool/torahcloud_tractate_rights.json'))['tractates']
+        if r['id'].startswith('sefaria.mishnah.') and r.get('current_license') == 'Public Domain'
+    }
     for b in books:
         c = b.get('categories', [])
         kind = c[0] if c[:1] == ['Mishnah'] and len(c) == 2 else c[1] if c[:1] == ['Talmud'] and len(c) < 4 else ''
         if kind not in SEFARIA or b['language'] != 'Hebrew' or b['versionTitle'] != SEFARIA[kind][0]:
             continue
         edition, licence, credit, language, name = SEFARIA[kind]
+        if kind == 'Mishnah':
+            key = (b['title'], edition, b['json_url'].split('/json/')[1])
+            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unverified'
         title = re.sub(r'^(Mishnah|Jerusalem Talmud) ', '', b['title'])
         whole = {'mishnah': 'Mishnah', 'bavli': 'Babylonian Talmud', 'yerushalmi': 'Jerusalem Talmud'}[name]
         size = {'mishnah': 60_000, 'bavli': 900_000, 'yerushalmi': 500_000}[name]
@@ -1013,6 +1021,11 @@ def vetera_novis(collection):
     for w in data['works']:
         # Some are there in translation only: their files have headings and no text.
         if w['collection'] != collection or w['language'] not in w['available_languages']:
+            continue
+        # The Dodds source credit clears only propositions 1–65, but the
+        # historical HF payload contains all 211. No reader offer until a
+        # separately verified scope-limited witness is published (VN-12).
+        if (w['slug'], w['language']) == ('elementatio-theologica-proclus', 'grc'):
             continue
         credit = w.get('credit') or ''
         if credit in ('', 'Vetera Novis (veteranovis.org)'):
@@ -1599,6 +1612,8 @@ COLLECTIONS = {
     'otzar-etext-a': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-etext-a'),
     'otzar-etext-b': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-etext-b'),
     'otzar-dicta': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-dicta'),
+    'judaica-etext-a': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-a'),
+    'judaica-etext-b': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-b'),
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,

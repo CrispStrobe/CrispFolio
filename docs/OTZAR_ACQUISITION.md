@@ -70,3 +70,7 @@ quality review stay open.
   merges additive catalogue records against the current HF parent, rechecks
   payload and catalogue bytes at the resulting revision, then generates reader
   rows and a receipt. Do not equate local staging with remote publication.
+
+## Publication
+
+First batch published and read back by [workflow 52391382462](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) at [HF revision `0e4e12ef426368615ae9f7b24fa078d303dd197d`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/0e4e12ef426368615ae9f7b24fa078d303dd197d). The receipt covers 48 files (42 variants, five catalogue tables, one audit); 37,674 passages passed the actual Dart reader import.

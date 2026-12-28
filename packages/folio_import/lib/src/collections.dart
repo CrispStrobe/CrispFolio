@@ -220,6 +220,8 @@ class Collection {
             'persian-translations',
             'vetera-commentaries-a',
             'vetera-commentaries-b',
+            'judaica-etext-a',
+            'judaica-etext-b',
             'vetera-library-a',
             'vetera-library-b',
             'otzar-etext-a',
@@ -582,7 +584,7 @@ const _lettersNote =
     'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
 const _oneScriptNote =
-    'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 and 42 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
+    'The program that read the scan knew the letters of only one language, mostly the Latin ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
 
 /// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
 const _greekReadNote =
@@ -600,7 +602,7 @@ const _bothScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/beb94642819966d3ee92074bd8f8a86a487b7a05/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d57006d73c886b170af41bedff3602e9aa481dfe/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -636,6 +638,9 @@ Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) asyn
   final kind = switch (label) {
     'Historical digital edition; transcription unreviewed' ||
     'Historical digital edition; transcription unreviewed (section view)' => 'edition',
+    'Provisional AI working translation' ||
+    'Provisional AI working translation (partial)' ||
+    // Download tickets from the first release used the shorter labels.
     'Provisional working translation' ||
     'Provisional working translation (partial)' ||
     'Historical translation; transcription unreviewed' ||
@@ -3072,6 +3077,30 @@ final List<Collection> collections = [
     source: 'https://library.dicta.org.il',
     notes: const ['Optional Tier B downloads; machine-generated marks, not independently proofread.'],
     build: _otzarEdition,
+  ),
+  Collection(
+    id: 'judaica-etext-a',
+    title: 'Jewish classics: independently sourced e-texts',
+    about: 'Historical Hebrew, Midrash, Jewish thought, mysticism and translations',
+    licence: 'CC-BY-4.0',
+    credit: 'Sefaria and the individual contributors named in each edition.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'judaica-etext-b',
+    title: 'Jewish classics: optional restricted e-texts',
+    about: 'Hebrew e-texts with non-commercial or share-alike grants',
+    licence: 'CC-BY-NC-4.0',
+    credit: 'Sefaria and the individual contributors named in each edition.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Tier B only; excluded from store builds. Respect each individual edition licence.',
+    ],
+    build: _hqEdition,
   ),
   Collection(
     id: 'hq-hebrew',

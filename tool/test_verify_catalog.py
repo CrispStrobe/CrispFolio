@@ -58,6 +58,41 @@ class CatalogAudit(unittest.TestCase):
             for item in receipt["files"]
         })
 
+    def test_both_lta_collections_match_their_publication_receipts(self):
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()}
+        for name, prefix in [('medieval_priority', 'medieval-tei-research.lta-'),
+                             ('medieval_lta_expansion', 'lta-annotated.')]:
+            receipt = json.loads(Path(f'tool/{name}_published.json').read_text())
+            expected = {item['id']: (receipt['revision'], item['path'], item['sha256'], item['licence'])
+                        for item in receipt['files'] if item['id'].startswith(prefix)}
+            self.assertTrue(expected)
+            self.assertEqual({k: v for k, v in rows.items() if k.startswith(prefix)}, expected)
+
+    def test_vetera_reader_matches_all_pinned_releases(self):
+        from vetera_library_index import rows
+        for collection in ("vetera-library-a", "vetera-library-b"):
+            path = verify_catalog.SRC / "works" / (collection.replace("-", "_") + ".g.dart")
+            generated = [line.split("\t") for line in path.read_text().splitlines() if "\t" in line]
+            expected = list(rows(collection))
+            self.assertEqual(len(generated), len(expected))
+            for actual, source in zip(generated, expected):
+                self.assertEqual(actual, source, source[0])
+
+    def test_digest_first_pins_follow_the_reader(self):
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()}
+        pin = json.loads(Path("tool/torahcloud_revision.json").read_text())["revision"]
+        for name in ("dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"):
+            lines = (verify_catalog.SRC / "works" / f"{name}.g.dart").read_text().splitlines()
+            records = [line.split("\t") for line in lines if "\t" in line]
+            self.assertTrue(records)
+            for record in records:
+                path, digest, rev = record[6].split("|")
+                if name.startswith("judaica_etext_"):
+                    self.assertEqual(rev, pin)
+                self.assertEqual(rows[record[0]], (rev, path, digest, record[7]))
+
     def test_catalogue_rejects_mismatched_pin_data(self):
         rev, path = "a" * 40, "authors/a"
         with tempfile.TemporaryDirectory() as d:

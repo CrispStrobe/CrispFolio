@@ -203,11 +203,20 @@ String trTitle(String title) => FolioWords(appLanguage).title(title);
 
 extension ShownInfo on core.PackInfo {
   String get shownTitle => trTitle(title);
-  String? get shownEdition => edition == null
-      ? null
-      : id.startsWith('vetera-commentaries-')
-      ? trMessage(edition!)
-      : trTitle(edition!);
+  String? get shownEdition {
+    final label = edition;
+    if (label == null) return null;
+    if (id.startsWith('vetera-library-')) {
+      // Earlier saved packs used the shorter wording for these AI witnesses.
+      return trMessage(switch (label) {
+        'Provisional working translation' => 'Provisional AI working translation',
+        'Provisional working translation (partial)' =>
+          'Provisional AI working translation (partial)',
+        _ => label,
+      });
+    }
+    return id.startsWith('vetera-commentaries-') ? trMessage(label) : trTitle(label);
+  }
 }
 
 /// The names of grammar in [english], as `folio_core` gives them.

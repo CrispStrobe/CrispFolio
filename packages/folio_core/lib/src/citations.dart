@@ -225,21 +225,35 @@ int? _parseNumber(String raw) {
 }
 
 int? _parseRoman(String s) {
-  if (s.isEmpty || !RegExp(r'^[IVXLCDM]+$', caseSensitive: false).hasMatch(s)) return null;
-  const values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000};
-  final up = s.toUpperCase();
+  if (s.isEmpty) return null;
   var total = 0, prev = 0;
-  for (var i = up.length - 1; i >= 0; i--) {
-    final v = values[up[i]]!;
+  for (var i = s.length - 1; i >= 0; i--) {
+    final v = switch (s.codeUnitAt(i) | 0x20) {
+      0x69 => 1,
+      0x76 => 5,
+      0x78 => 10,
+      0x6C => 50,
+      0x63 => 100,
+      0x64 => 500,
+      0x6D => 1000,
+      _ => 0,
+    };
+    if (v == 0) return null;
     total += v < prev ? -v : v;
     prev = v;
   }
   return total > 0 && total <= 200 ? total : null;
 }
 
+final _prefixJunk = RegExp(r'[\s.]');
+final _whitespace = RegExp(r'\s+');
+final _nonAlphaNum = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+final _migneColumn = RegExp(r'\d+(?=[A-D]?$)');
+final _bekkerPage = RegExp(r'^\d+[ab](?=\d)');
+
 String? _resolveBook(String prefix, String name, {required bool hasDot, required bool compact}) {
   final cleanName = name.replaceAll('.', '').toLowerCase();
-  final cleanPrefix = prefix.replaceAll(RegExp(r'[\s.]'), '').toLowerCase();
+  final cleanPrefix = prefix.isEmpty ? '' : prefix.replaceAll(_prefixJunk, '').toLowerCase();
   if (cleanPrefix.isEmpty &&
       !hasDot &&
       _needsPeriod.contains(cleanName) &&
@@ -308,7 +322,14 @@ final _notAristotleGuard = RegExp(
   unicode: true,
 );
 
-typedef _ClassicalPattern = ({RegExp pattern, String author, String work, RegExp? guard});
+typedef _ClassicalPattern = ({
+  RegExp pattern,
+  String author,
+  String work,
+  RegExp? guard,
+  bool hasPage,
+  bool hasSecond,
+});
 
 const _aristotle = r'(?:Arist(?:ot(?:eles|elis|le|\.)?)?|Philosoph(?:us)?)';
 const _augustine = r'Aug(?:ust(?:in(?:us|e)?)?)?';
@@ -345,6 +366,8 @@ _ClassicalPattern _classical(
   author: author,
   work: work,
   guard: guard,
+  hasPage: pages,
+  hasSecond: parts != null,
 );
 
 _ClassicalPattern _ofAristotle(String work, String title) =>
@@ -407,265 +430,412 @@ final _migneRe = RegExp(
   unicode: true,
 );
 
+typedef _ClassicalGroup = ({RegExp trigger, List<_ClassicalPattern> patterns});
+
+/// Classical and patristic patterns partitioned by author so mentioning one
+/// author does not run the regexes of all the others.
+final List<_ClassicalGroup> _classicalGroups = [
+  (
+    trigger: RegExp('Arist|Philosoph', caseSensitive: false),
+    patterns: [
+      _ofAristotle('metaphysica', r'Metaph(?:ysic(?:a|s|orum))?'),
+      _ofAristotle(
+        'ethica-nicomachea',
+        r'(?:Eth(?:ica)?\.?\s*Nic(?:omachea)?|Nic(?:omachean)?\.?\s*Eth(?:ics)?|EN|NE)',
+      ),
+      _ofAristotle('de-anima', r'(?:De\s+An(?:ima)?|On\s+the\s+Soul)'),
+      _ofAristotle('physica', r'Phys(?:ic(?:a|s|orum))?'),
+      _ofAristotle('politica', r'Pol(?:itic(?:a|s|orum))?'),
+      _ofAristotle('categoriae', r'Cat(?:egor(?:iae|ia|y|ies))?'),
+      _ofAristotle(
+        'de-interpretatione',
+        r'(?:De\s+Interp(?:retatione)?|On\s+Interpretation|Peri\s+Hermeneias)',
+      ),
+      _ofAristotle(
+        'analytica-priora',
+        r'(?:Prior\s+Anal(?:ytics)?|Anal(?:ytica)?\.?\s*Prior(?:a|ora)?|Erste\s+Analytik)',
+      ),
+      _ofAristotle(
+        'analytica-posteriora',
+        r'(?:Posterior\s+Anal(?:ytics)?|Anal(?:ytica)?\.?\s*Posterior(?:a|ora)?|Zweite\s+Analytik)',
+      ),
+      _ofAristotle('topica', r'Top(?:ic(?:s|a)?|ik)?'),
+      _ofAristotle(
+        'de-sophisticis-elenchis',
+        r'(?:Soph(?:istical)?\.?\s*(?:Refutations?|Elenchi?)|'
+            r'De\s+Soph(?:isticis)?\.?\s*Elenchis?|Sophistische\s+Widerlegungen?)',
+      ),
+      _ofAristotle('ethica-eudemia', r'(?:Eudemian\s+Ethics?|Ethica\s+Eudemia)'),
+      _ofAristotle('magna-moralia', r'(?:Magna\s+Moralia|Great\s+Ethics)'),
+      _ofAristotle('oeconomica', r'(?:Oecon(?:omica)?|Economics?)'),
+      _ofAristotle('de-caelo', r'(?:De\s+Caelo|On\s+the\s+Heavens?)'),
+      _ofAristotle(
+        'de-generatione-et-corruptione',
+        r'(?:De\s+Gener(?:atione)?(?:\s+et\s+Corruptione)?|On\s+Generation\s+and\s+Corruption)',
+      ),
+      _ofAristotle('meteorologica', r'(?:Meteorolog(?:ica|y)?)'),
+      _ofAristotle(
+        'historia-animalium',
+        r'(?:Hist(?:oria)?\.?\s*Animal(?:ium)?|History\s+of\s+Animals?)',
+      ),
+      _ofAristotle(
+        'de-partibus-animalium',
+        r'(?:De\s+Part(?:ibus)?\.?\s*Animal(?:ium)?|Parts\s+of\s+Animals?)',
+      ),
+      _ofAristotle(
+        'de-generatione-animalium',
+        r'(?:De\s+Gener(?:atione)?\.?\s*Animal(?:ium)?|Generation\s+of\s+Animals?)',
+      ),
+      _ofAristotle('rhetorica', r'(?:Rhet(?:oric(?:a|s)?|orik)?)'),
+      _ofAristotle('poetica', r'(?:Poet(?:ic(?:a|s)?|ik)?)'),
+      _ofAristotle('de-mundo', r'(?:De\s+Mundo|On\s+the\s+Universe)'),
+      _ofAristotle('mechanica', r'(?:Mechan(?:ica|ics)?)'),
+      _ofAristotle('problemata', r'(?:Problem(?:ata|s)?)'),
+      _ofAristotle('de-colore', r'(?:De\s+Color(?:ibus)?|On\s+Colours?)'),
+      _ofAristotle('physiognomonica', r'(?:Physiognomon(?:ica|y)?)'),
+      _ofAristotle('de-plantis', r'(?:De\s+Plant(?:is)?|On\s+Plants?)'),
+      _ofAristotle(
+        'de-lineis-insecabilibus',
+        r'(?:De\s+Lineis\s+Insecabilibus|On\s+Indivisible\s+Lines?)',
+      ),
+      _ofAristotle('de-spiritu', r'(?:De\s+Spiritu|On\s+Breath)'),
+      _ofAristotle('de-mirabilibus-auscultationibus', r'(?:De\s+Mirabilibus|Mirabilia)'),
+    ],
+  ),
+  (
+    trigger: RegExp('Aug', caseSensitive: false),
+    patterns: [
+      _classical('augustine', 'de-trinitate', _augustine, r'De\s+Trin(?:itate)?'),
+      _classical(
+        'augustine',
+        'de-civitate-dei',
+        _augustine,
+        r'(?:De\s+Civ(?:itate)?\.?\s*Dei|City\s+of\s+God)',
+      ),
+      _classical('augustine', 'confessiones', _augustine, r'Conf(?:ess(?:ion(?:es|um|s)?)?)?'),
+    ],
+  ),
+  (
+    trigger: RegExp('Boeth', caseSensitive: false),
+    patterns: [
+      _classical(
+        'boethius',
+        'consolatio-philosophiae',
+        _boethius,
+        r'(?:De\s+)?Cons(?:ol(?:atione|atio)?)?\.?\s*Phil(?:osophiae)?',
+        parts: r'prosa|pros|pr|p|metrum|metr|m',
+      ),
+      _classical('boethius', 'de-trinitate', _boethius, r'De\s+Trin(?:itate)?', parts: null),
+    ],
+  ),
+  (
+    trigger: RegExp('Anselm', caseSensitive: false),
+    patterns: [
+      _classical('anselm', 'proslogion', r'Anselm(?:us)?', r'Prosl(?:ogion)?', parts: null),
+    ],
+  ),
+  (
+    trigger: RegExp('Dion', caseSensitive: false),
+    patterns: [
+      _classical(
+        'dionysius',
+        'de-divinis-nominibus',
+        r'(?:Ps\.?-?\s*)?Dion(?:ys(?:ius)?)?',
+        r'De\s+Div(?:inis)?\.?\s*Nom(?:inibus)?',
+      ),
+    ],
+  ),
+];
+
 /// Titles that several have used, such as De Trinitate, count only with the author.
 final List<_ClassicalPattern> _classicalPatterns = [
-  _ofAristotle('metaphysica', r'Metaph(?:ysic(?:a|s|orum))?'),
-  _ofAristotle(
-    'ethica-nicomachea',
-    r'(?:Eth(?:ica)?\.?\s*Nic(?:omachea)?|Nic(?:omachean)?\.?\s*Eth(?:ics)?|EN|NE)',
-  ),
-  _ofAristotle('de-anima', r'(?:De\s+An(?:ima)?|On\s+the\s+Soul)'),
-  _ofAristotle('physica', r'Phys(?:ic(?:a|s|orum))?'),
-  _ofAristotle('politica', r'Pol(?:itic(?:a|s|orum))?'),
-  _ofAristotle('categoriae', r'Cat(?:egor(?:iae|ia|y|ies))?'),
-  _ofAristotle(
-    'de-interpretatione',
-    r'(?:De\s+Interp(?:retatione)?|On\s+Interpretation|Peri\s+Hermeneias)',
-  ),
-  _ofAristotle(
-    'analytica-priora',
-    r'(?:Prior\s+Anal(?:ytics)?|Anal(?:ytica)?\.?\s*Prior(?:a|ora)?|Erste\s+Analytik)',
-  ),
-  _ofAristotle(
-    'analytica-posteriora',
-    r'(?:Posterior\s+Anal(?:ytics)?|Anal(?:ytica)?\.?\s*Posterior(?:a|ora)?|Zweite\s+Analytik)',
-  ),
-  _ofAristotle('topica', r'Top(?:ic(?:s|a)?|ik)?'),
-  _ofAristotle(
-    'de-sophisticis-elenchis',
-    r'(?:Soph(?:istical)?\.?\s*(?:Refutations?|Elenchi?)|'
-        r'De\s+Soph(?:isticis)?\.?\s*Elenchis?|Sophistische\s+Widerlegungen?)',
-  ),
-  _ofAristotle('ethica-eudemia', r'(?:Eudemian\s+Ethics?|Ethica\s+Eudemia)'),
-  _ofAristotle('magna-moralia', r'(?:Magna\s+Moralia|Great\s+Ethics)'),
-  _ofAristotle('oeconomica', r'(?:Oecon(?:omica)?|Economics?)'),
-  _ofAristotle('de-caelo', r'(?:De\s+Caelo|On\s+the\s+Heavens?)'),
-  _ofAristotle(
-    'de-generatione-et-corruptione',
-    r'(?:De\s+Gener(?:atione)?(?:\s+et\s+Corruptione)?|On\s+Generation\s+and\s+Corruption)',
-  ),
-  _ofAristotle('meteorologica', r'(?:Meteorolog(?:ica|y)?)'),
-  _ofAristotle(
-    'historia-animalium',
-    r'(?:Hist(?:oria)?\.?\s*Animal(?:ium)?|History\s+of\s+Animals?)',
-  ),
-  _ofAristotle(
-    'de-partibus-animalium',
-    r'(?:De\s+Part(?:ibus)?\.?\s*Animal(?:ium)?|Parts\s+of\s+Animals?)',
-  ),
-  _ofAristotle(
-    'de-generatione-animalium',
-    r'(?:De\s+Gener(?:atione)?\.?\s*Animal(?:ium)?|Generation\s+of\s+Animals?)',
-  ),
-  _ofAristotle('rhetorica', r'(?:Rhet(?:oric(?:a|s)?|orik)?)'),
-  _ofAristotle('poetica', r'(?:Poet(?:ic(?:a|s)?|ik)?)'),
-  _ofAristotle('de-mundo', r'(?:De\s+Mundo|On\s+the\s+Universe)'),
-  _ofAristotle('mechanica', r'(?:Mechan(?:ica|ics)?)'),
-  _ofAristotle('problemata', r'(?:Problem(?:ata|s)?)'),
-  _ofAristotle('de-colore', r'(?:De\s+Color(?:ibus)?|On\s+Colours?)'),
-  _ofAristotle('physiognomonica', r'(?:Physiognomon(?:ica|y)?)'),
-  _ofAristotle('de-plantis', r'(?:De\s+Plant(?:is)?|On\s+Plants?)'),
-  _ofAristotle(
-    'de-lineis-insecabilibus',
-    r'(?:De\s+Lineis\s+Insecabilibus|On\s+Indivisible\s+Lines?)',
-  ),
-  _ofAristotle('de-spiritu', r'(?:De\s+Spiritu|On\s+Breath)'),
-  _ofAristotle('de-mirabilibus-auscultationibus', r'(?:De\s+Mirabilibus|Mirabilia)'),
-  _classical('augustine', 'de-trinitate', _augustine, r'De\s+Trin(?:itate)?'),
-  _classical(
-    'augustine',
-    'de-civitate-dei',
-    _augustine,
-    r'(?:De\s+Civ(?:itate)?\.?\s*Dei|City\s+of\s+God)',
-  ),
-  _classical('augustine', 'confessiones', _augustine, r'Conf(?:ess(?:ion(?:es|um|s)?)?)?'),
-  _classical(
-    'boethius',
-    'consolatio-philosophiae',
-    _boethius,
-    r'(?:De\s+)?Cons(?:ol(?:atione|atio)?)?\.?\s*Phil(?:osophiae)?',
-    parts: r'prosa|pros|pr|p|metrum|metr|m',
-  ),
-  _classical('boethius', 'de-trinitate', _boethius, r'De\s+Trin(?:itate)?', parts: null),
-  _classical('anselm', 'proslogion', r'Anselm(?:us)?', r'Prosl(?:ogion)?', parts: null),
-  _classical(
-    'dionysius',
-    'de-divinis-nominibus',
-    r'(?:Ps\.?-?\s*)?Dion(?:ys(?:ius)?)?',
-    r'De\s+Div(?:inis)?\.?\s*Nom(?:inibus)?',
-  ),
+  for (final g in _classicalGroups) ...g.patterns,
 ];
 
 /// Tells quickly that none of [_classicalPatterns] can match.
 final _anyAuthor = RegExp('Arist|Philosoph|Aug|Boeth|Anselm|Dion', caseSensitive: false);
-final _digit = RegExp(r'\d');
+
+bool _hasAsciiDigit(String text) {
+  for (var i = 0; i < text.length; i++) {
+    final c = text.codeUnitAt(i);
+    if (c >= 0x30 && c <= 0x39) return true;
+  }
+  return false;
+}
+
+/// Every match of [_summaRe] has `q`/`Q` followed later by `a`/`A`.
+bool _mayMatchSumma(String text) {
+  var qAt = -1;
+  for (var i = 0; i < text.length; i++) {
+    final c = text.codeUnitAt(i);
+    if (c == 0x71 || c == 0x51) {
+      qAt = i;
+      break;
+    }
+  }
+  if (qAt < 0) return false;
+  for (var i = qAt + 1; i < text.length; i++) {
+    final c = text.codeUnitAt(i);
+    if (c == 0x61 || c == 0x41) return true;
+  }
+  return false;
+}
+
+/// Every match of [_scgRe] has `C`/`c` followed by `G`, `.G`, or `ontra`.
+bool _mayMatchScg(String text) {
+  final len = text.length;
+  for (var i = 0; i + 1 < len; i++) {
+    final c = text.codeUnitAt(i);
+    if (c != 0x43 && c != 0x63) continue;
+    final next = text.codeUnitAt(i + 1);
+    if (next == 0x47) return true;
+    if (next == 0x2E && i + 2 < len && text.codeUnitAt(i + 2) == 0x47) return true;
+    if (next == 0x6F &&
+        i + 5 < len &&
+        text.codeUnitAt(i + 2) == 0x6E &&
+        text.codeUnitAt(i + 3) == 0x74 &&
+        text.codeUnitAt(i + 4) == 0x72 &&
+        text.codeUnitAt(i + 5) == 0x61) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Every match of [_platoRe] contains case-insensitive `plat`.
+bool _mayMatchPlato(String text) {
+  final end = text.length - 3;
+  for (var i = 0; i < end; i++) {
+    if ((text.codeUnitAt(i) | 0x20) == 0x70 &&
+        (text.codeUnitAt(i + 1) | 0x20) == 0x6C &&
+        (text.codeUnitAt(i + 2) | 0x20) == 0x61 &&
+        (text.codeUnitAt(i + 3) | 0x20) == 0x74) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Every match of [_migneRe] has `P` followed within 1..3 code units by `G` or `L`.
+bool _mayMatchMigne(String text) {
+  final len = text.length;
+  for (var i = 0; i + 1 < len; i++) {
+    if (text.codeUnitAt(i) != 0x50) continue;
+    final limit = i + 4 < len ? i + 4 : len;
+    for (var j = i + 1; j < limit; j++) {
+      final c = text.codeUnitAt(j);
+      if (c == 0x47 || c == 0x4C) return true;
+    }
+  }
+  return false;
+}
+
+/// Every match of [_scriptureRe] has a book-name starter `[A-ZÄÖÜÉÈ]`,
+/// followed later by `,`, `:`, or `.`, followed later by an ASCII digit.
+bool _mayMatchScripture(String text) {
+  final len = text.length;
+  var i = 0;
+  for (; i < len; i++) {
+    final c = text.codeUnitAt(i);
+    if ((c >= 0x41 && c <= 0x5A) || c == 0xC4 || c == 0xD6 || c == 0xDC || c == 0xC9 || c == 0xC8) {
+      break;
+    }
+  }
+  if (i >= len) return false;
+  for (i++; i < len; i++) {
+    final c = text.codeUnitAt(i);
+    if (c == 0x2C || c == 0x3A || c == 0x2E) break;
+  }
+  if (i >= len) return false;
+  for (i++; i < len; i++) {
+    final c = text.codeUnitAt(i);
+    if (c >= 0x30 && c <= 0x39) return true;
+  }
+  return false;
+}
 
 /// Finds explicit biblical, scholastic, and classical/patristic citations in
 /// [text], sorted by offset with non-overlapping spans.
 List<InlineCitation> findCitations(String text) {
   final found = <InlineCitation>[];
   // All forms end with one, and most passages of most texts have none.
-  if (!_digit.hasMatch(text)) return found;
+  if (!_hasAsciiDigit(text)) return found;
 
   // 1. Scholastic: Summa Theologiae.
-  for (final m in _summaRe.allMatches(text)) {
-    if (m[1] == null) {
-      // A bare `2 q. 3 a. 1` can be anything.
-      if (m[3] != null && int.tryParse(m[3]!) != null && m[4] == null && m[5] == null) continue;
-      final before = text.substring(m.start > 48 ? m.start - 48 : 0, m.start);
-      if (_notThomasGuard.hasMatch(before)) continue;
+  if (_mayMatchSumma(text)) {
+    for (final m in _summaRe.allMatches(text)) {
+      if (m[1] == null) {
+        // A bare `2 q. 3 a. 1` can be anything.
+        if (m[3] != null && int.tryParse(m[3]!) != null && m[4] == null && m[5] == null) continue;
+        final before = text.substring(m.start > 48 ? m.start - 48 : 0, m.start);
+        if (_notThomasGuard.hasMatch(before)) continue;
+      }
+      final part = m[6] != null
+          ? 'suppl'
+          : m[2] != null
+          ? '${_parseNumber(m[2]!)}-2'
+          : '${_parseNumber(m[3]!)}';
+      found.add(
+        InlineCitation(
+          start: m.start,
+          end: m.end,
+          display: m[0]!,
+          kind: CitationKind.scholastic,
+          targetRef: '$part.${int.parse(m[7]!)}.${int.parse(m[8]!)}',
+          authorHint: 'thomas',
+          workHint: 'summa-theologiae',
+        ),
+      );
     }
-    final part = m[6] != null
-        ? 'suppl'
-        : m[2] != null
-        ? '${_parseNumber(m[2]!)}-2'
-        : '${_parseNumber(m[3]!)}';
-    found.add(
-      InlineCitation(
-        start: m.start,
-        end: m.end,
-        display: m[0]!,
-        kind: CitationKind.scholastic,
-        targetRef: '$part.${int.parse(m[7]!)}.${int.parse(m[8]!)}',
-        authorHint: 'thomas',
-        workHint: 'summa-theologiae',
-      ),
-    );
   }
 
   // 2. Scholastic: Summa Contra Gentiles.
-  for (final m in _scgRe.allMatches(text)) {
-    final book = _parseNumber(m[1]!);
-    final chapter = int.tryParse(m[2]!);
-    if (book == null || chapter == null) continue;
-    found.add(
-      InlineCitation(
-        start: m.start,
-        end: m.end,
-        display: m[0]!,
-        kind: CitationKind.scholastic,
-        targetRef: '$book.$chapter',
-        authorHint: 'thomas',
-        workHint: 'summa-contra-gentiles',
-      ),
-    );
+  if (_mayMatchScg(text)) {
+    for (final m in _scgRe.allMatches(text)) {
+      final book = _parseNumber(m[1]!);
+      final chapter = int.tryParse(m[2]!);
+      if (book == null || chapter == null) continue;
+      found.add(
+        InlineCitation(
+          start: m.start,
+          end: m.end,
+          display: m[0]!,
+          kind: CitationKind.scholastic,
+          targetRef: '$book.$chapter',
+          authorHint: 'thomas',
+          workHint: 'summa-contra-gentiles',
+        ),
+      );
+    }
   }
 
   // 3. Classical & Patristic.
-  for (final spec in _anyAuthor.hasMatch(text) ? _classicalPatterns : const <_ClassicalPattern>[]) {
-    for (final m in spec.pattern.allMatches(text)) {
-      if (spec.guard case final guard?) {
-        final before = text.substring(m.start > 48 ? m.start - 48 : 0, m.start);
-        if (guard.hasMatch(before)) continue;
+  if (_anyAuthor.hasMatch(text)) {
+    for (final group in _classicalGroups) {
+      if (!group.trigger.hasMatch(text)) continue;
+      for (final spec in group.patterns) {
+        for (final m in spec.pattern.allMatches(text)) {
+          if (spec.guard case final guard?) {
+            final before = text.substring(m.start > 48 ? m.start - 48 : 0, m.start);
+            if (guard.hasMatch(before)) continue;
+          }
+          final String ref;
+          if (spec.hasPage && m.namedGroup('page') != null) {
+            ref = '${m.namedGroup('page')!}${m.namedGroup('line') ?? ''}'.toLowerCase();
+          } else {
+            final first = _parseNumber(m.namedGroup('first')!);
+            if (first == null) continue;
+            final second = spec.hasSecond ? m.namedGroup('second') : null;
+            ref = second == null ? '$first' : '$first.$second';
+          }
+          found.add(
+            InlineCitation(
+              start: m.start,
+              end: m.end,
+              display: m[0]!,
+              kind: CitationKind.classical,
+              targetRef: ref,
+              authorHint: spec.author,
+              workHint: spec.work,
+            ),
+          );
+        }
       }
-      final names = m.groupNames.toSet();
-      String? group(String name) => names.contains(name) ? m.namedGroup(name) : null;
-      final String ref;
-      if (group('page') case final page?) {
-        ref = '$page${group('line') ?? ''}'.toLowerCase();
-      } else {
-        final first = _parseNumber(m.namedGroup('first')!);
-        if (first == null) continue;
-        ref = [first, ?group('second')].join('.');
-      }
+    }
+  }
+
+  if (_mayMatchPlato(text)) {
+    for (final m in _platoRe.allMatches(text)) {
+      final title = m[1]!.toLowerCase().replaceAll('.', '').replaceAll(_whitespace, ' ');
+      // What follows can be the number of the book: `Rep. II 368a`.
+      final work = _dialogues[title] ?? _dialogues[title.replaceFirst(_bookAfter, '')];
+      if (work == null) continue;
       found.add(
         InlineCitation(
           start: m.start,
           end: m.end,
           display: m[0]!,
           kind: CitationKind.classical,
-          targetRef: ref,
-          authorHint: spec.author,
-          workHint: spec.work,
+          targetRef: m[2]!.toLowerCase(),
+          authorHint: 'plato',
+          workHint: work,
         ),
       );
     }
   }
 
-  for (final m in _platoRe.allMatches(text)) {
-    final title = m[1]!.toLowerCase().replaceAll('.', '').replaceAll(RegExp(r'\s+'), ' ');
-    // What follows can be the number of the book: `Rep. II 368a`.
-    final work = _dialogues[title] ?? _dialogues[title.replaceFirst(_bookAfter, '')];
-    if (work == null) continue;
-    found.add(
-      InlineCitation(
-        start: m.start,
-        end: m.end,
-        display: m[0]!,
-        kind: CitationKind.classical,
-        targetRef: m[2]!.toLowerCase(),
-        authorHint: 'plato',
-        workHint: work,
-      ),
-    );
-  }
-
   // 4. Migne, by volume and column.
-  for (final m in _migneRe.allMatches(text)) {
-    final volume = _parseNumber(m[2]!);
-    if (volume == null || volume > (m[1] == 'G' ? 161 : 221)) continue;
-    final column = int.parse(m[3]!), last = int.tryParse(m[5] ?? '') ?? 0;
-    final letter = m.namedGroup('letter') ?? '';
-    // The works of Augustine have marks with the volume, as they can go over two.
-    final greek = m[1] == 'G';
-    found.add(
-      InlineCitation(
-        start: m.start,
-        end: m.end,
-        display: m[0]!,
-        kind: CitationKind.classical,
-        targetRef: greek ? '$column$letter' : '$volume.$column$letter',
-        targetEndRef: greek && last > column ? '$last' : null,
-        authorHint: 'migne',
-        workHint: 'p${m[1]!.toLowerCase()}$volume',
-      ),
-    );
+  if (_mayMatchMigne(text)) {
+    for (final m in _migneRe.allMatches(text)) {
+      final volume = _parseNumber(m[2]!);
+      if (volume == null || volume > (m[1] == 'G' ? 161 : 221)) continue;
+      final column = int.parse(m[3]!), last = int.tryParse(m[5] ?? '') ?? 0;
+      final letter = m.namedGroup('letter') ?? '';
+      // The works of Augustine have marks with the volume, as they can go over two.
+      final greek = m[1] == 'G';
+      found.add(
+        InlineCitation(
+          start: m.start,
+          end: m.end,
+          display: m[0]!,
+          kind: CitationKind.classical,
+          targetRef: greek ? '$column$letter' : '$volume.$column$letter',
+          targetEndRef: greek && last > column ? '$last' : null,
+          authorHint: 'migne',
+          workHint: 'p${m[1]!.toLowerCase()}$volume',
+        ),
+      );
+    }
   }
 
   // 5. Scripture.
-  for (final m in _scriptureRe.allMatches(text)) {
-    final name = m[2]!, hasDot = m[3] != null, compact = m[6]!.isEmpty;
-    var start = m.start;
-    var code = _resolveBook(m[1] ?? '', name, hasDot: hasDot, compact: compact);
-    if (code == null && m[1] != null) {
-      // The number belongs to a list or a sentence: `1. Rom. 5, 12`.
-      code = _resolveBook('', name, hasDot: hasDot, compact: compact);
-      start = text.indexOf(name, m.start + m[1]!.length);
-    }
-    if (code == null) continue;
-    final written = m[4]!;
-    if (!hasDot && written == written.toLowerCase() && int.tryParse(written) == null) continue;
-    if (!hasDot && _measure.matchAsPrefix(text, m.end) != null) continue;
-    final chapter = _parseNumber(written), verse = int.parse(m[7]!);
-    if (chapter == null || verse == 0) continue;
-    var end = m.end;
-    String? last;
-    if (_rangeRe.matchAsPrefix(text, m.end) case final range?) {
-      final to = int.tryParse(range[1] ?? '');
-      if (range[4] != null) {
-        end = range.end;
-        // How far `ff.` goes is left to the reader.
-        if (range[5] == null) last = '$code.$chapter.${verse + 1}';
-      } else if (range[2] == m[5] && to! > chapter && to <= chapter + 3) {
-        end = range.end;
-        last = '$code.$to.${int.parse(range[3]!)}';
-      } else if (to! >= verse) {
-        end = m.end + range[0]!.indexOf(range[1]!) + range[1]!.length;
-        last = '$code.$chapter.$to';
+  if (_mayMatchScripture(text)) {
+    for (final m in _scriptureRe.allMatches(text)) {
+      final name = m[2]!, hasDot = m[3] != null, compact = m[6]!.isEmpty;
+      var start = m.start;
+      var code = _resolveBook(m[1] ?? '', name, hasDot: hasDot, compact: compact);
+      if (code == null && m[1] != null) {
+        // The number belongs to a list or a sentence: `1. Rom. 5, 12`.
+        code = _resolveBook('', name, hasDot: hasDot, compact: compact);
+        start = text.indexOf(name, m.start + m[1]!.length);
       }
+      if (code == null) continue;
+      final written = m[4]!;
+      if (!hasDot && written == written.toLowerCase() && int.tryParse(written) == null) continue;
+      if (!hasDot && _measure.matchAsPrefix(text, m.end) != null) continue;
+      final chapter = _parseNumber(written), verse = int.parse(m[7]!);
+      if (chapter == null || verse == 0) continue;
+      var end = m.end;
+      String? last;
+      if (_rangeRe.matchAsPrefix(text, m.end) case final range?) {
+        final to = int.tryParse(range[1] ?? '');
+        if (range[4] != null) {
+          end = range.end;
+          // How far `ff.` goes is left to the reader.
+          if (range[5] == null) last = '$code.$chapter.${verse + 1}';
+        } else if (range[2] == m[5] && to! > chapter && to <= chapter + 3) {
+          end = range.end;
+          last = '$code.$to.${int.parse(range[3]!)}';
+        } else if (to! >= verse) {
+          end = m.end + range[0]!.indexOf(range[1]!) + range[1]!.length;
+          last = '$code.$chapter.$to';
+        }
+      }
+      found.add(
+        InlineCitation(
+          start: start,
+          end: end,
+          display: text.substring(start, end),
+          kind: CitationKind.scripture,
+          targetRef: '$code.$chapter.$verse',
+          targetEndRef: last,
+          bookCode: code,
+        ),
+      );
     }
-    found.add(
-      InlineCitation(
-        start: start,
-        end: end,
-        display: text.substring(start, end),
-        kind: CitationKind.scripture,
-        targetRef: '$code.$chapter.$verse',
-        targetEndRef: last,
-        bookCode: code,
-      ),
-    );
   }
+
+  if (found.length <= 1) return found;
 
   // Sort by start offset (longer match first on ties) and drop overlaps.
   found.sort((a, b) => a.start != b.start ? a.start.compareTo(b.start) : b.end.compareTo(a.end));
@@ -837,8 +1007,7 @@ typedef _Holding = ({String author, String work, String? part});
 final _holdings = Expando<List<_Holding>>();
 
 List<_Holding> _holdingsOf(PackInfo info) => _holdings[info] ??= () {
-  final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-  String plain(String s) => ' ${fold(s, info.language).replaceAll(sign, ' ').trim()} ';
+  String plain(String s) => ' ${fold(s, info.language).replaceAll(_nonAlphaNum, ' ').trim()} ';
   // Commentaries name their subject in the title, so an author who is known decides.
   final author = info.author ?? '', titles = plain('${info.id} ${info.title}');
   final by = author.isEmpty ? titles : plain(author);
@@ -934,7 +1103,7 @@ class CitationMatcher {
         // Many works share a volume; only one or two have the column.
         final at = _inMigne.firstMatch(target.edition!)!, end = citation.targetEndRef;
         if (at[4] != null) {
-          final column = int.parse(RegExp(r'\d+(?=[A-D]?$)').stringMatch(ref)!);
+          final column = int.parse(_migneColumn.stringMatch(ref)!);
           if (column < int.parse(at[4]!) || column > int.parse(at[5]!)) return const [];
         }
         // In the scan of a volume the columns are marks with the volume before them.
@@ -943,7 +1112,7 @@ class CitationMatcher {
       }
       final part = h.part;
       if (part != null) return [if (ref.startsWith('$part.')) ref.substring(part.length + 1)];
-      final page = RegExp(r'^\d+[ab](?=\d)').stringMatch(ref);
+      final page = _bekkerPage.stringMatch(ref);
       return [ref, ?page];
     }
     return const [];
