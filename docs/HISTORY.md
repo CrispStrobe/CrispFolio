@@ -164,8 +164,10 @@ Completed plan items and lanes, newest first.
 - **Hebrew books from Wikisource.** 25 books with 5.1 million words that the library did not have, among them *Yalkut Shimoni*, *Menorat HaMaor* with
   vowel points, four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah* and *Kedushat Levi*
   ([which, and which not](SOURCES.md#hebrew-books-from-wikisource)). They can be had in the browser, too.
+- **Maggid Mishneh beside the Mishneh Torah.** The chapters that Hebrew Wikisource has of Vidal of Tolosa's commentary: 90,000 words, mostly on
+  *Shabbat*, *Leavened Bread*, *Creditor and Debtor*, *Plaintiff and Defendant* and *Inheritances*.
 - **Kessef Mishneh beside the Mishneh Torah.** Joseph Karo's commentary, 1.1 million words from Hebrew Wikisource. The import finds the
-  halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh)).
+  halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh-and-maggid-mishneh)).
 - **Gaps in the Mishneh Torah filled.** Sefaria's copy lacks 86 sections, such as *Damages to Property* 8 and *Virgin Maiden* 3, and has wrong
   numbers in two chapters where sections are lost. They now come from Hebrew Wikisource itself. Whoever has *Nashim*, *Kedushah*, *Haflaah*,
   *Taharah*, *Nezikim* or *Mishpatim* gets them by downloading the book again.

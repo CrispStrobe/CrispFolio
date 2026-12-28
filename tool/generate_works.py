@@ -55,6 +55,13 @@ def natural(s):
     return [int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s)]
 
 
+def numbered(part):
+    """The rows of a part in Wikimedia's dump, `7`, with the chapter, if each has one, `7*2`."""
+    if 'chapters' not in part:
+        return map(str, part['rows'])
+    return (f'{row}*{chapter}' for row, chapter in zip(part['rows'], part['chapters'], strict=True))
+
+
 def ranges(numbers):
     """`7 20-23` for [7, 20, 21, 22, 23]; other names stay as they are."""
     out, run = [], []
@@ -1267,13 +1274,17 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
 
 
 def on_maimonides():
-    # Karo's commentary comes from Hebrew Wikisource. It is the best known, so it is the first.
-    for slug, book in json.loads(read(f'{HERE}/tool/kessef_mishneh.json')).items():
-        parts = book['treatises']
-        yield row(f'mishneh-torah-commentaries.kessef-mishneh.{slug}', 'he', sum(p['bytes'] for p in parts.values()),
-                  'Joseph Karo', f"Kessef Mishneh on Mishneh Torah: {book['title']}", 'Hebrew Wikisource, December 2023',
-                  '|'.join(f"{name}={p['row']}:{p['sha256']}:{p['text']}" for name, p in parts.items()), 'CC-BY-SA-4.0',
-                  'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org')
+    # These two are from Hebrew Wikisource. They are the best known, so they come first.
+    works = json.loads(read(f'{HERE}/tool/wikisource_maimonides.json'))
+    for work, author, title in (('kessef-mishneh', 'Joseph Karo', 'Kessef Mishneh'),
+                                ('maggid-mishneh', 'Vidal of Tolosa', 'Maggid Mishneh, some chapters,')):
+        for slug, book in works[work].items():
+            parts = book['treatises']
+            yield row(f'mishneh-torah-commentaries.{work}.{slug}', 'he', sum(p['bytes'] for p in parts.values()),
+                      author, f"{title} on Mishneh Torah: {book['title']}", 'Hebrew Wikisource, December 2023',
+                      '|'.join(f"{name}={'+'.join(numbered(p))}:{p['sha256']}:{p['text']}"
+                               for name, p in parts.items()), 'CC-BY-SA-4.0',
+                      'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org')
     yield from sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works')
 
 
