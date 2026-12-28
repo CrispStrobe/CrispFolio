@@ -84,6 +84,15 @@ class PersianTei(unittest.TestCase):
                          [('7', '2', ['a2 / b', 'c / d']), ('w1', '1', ['a1 / b', 'c / d'])])
         self.assertEqual(top.find(f'.//{N}note').text, 'C. L. Note.')
 
+    def test_stanzas_keep_the_order_of_the_translator(self):
+        one = ('<p class="center"><a id="FITZ5{0}"></a>{0}.</p><div class="poem"><div class="stanza"><span class="i0">a{0}<a id="q" class="fnanchor">[3]</a><br></span>'
+               '<span class="i0">b<br></span><span class="i0">c<br></span><span class="i0">d<br></span></div></div><p>Remark</p>')
+        page = '<a id="ANALYSIS_OF">' + one.format('I') + one.format('II') + one.format('III') + '<a id="APPENDIX">'
+        tei = persian_tei.convert({**WORK, 'form': 'stanzas', 'persian': {'1': 9, '3': 2}}, page)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
+        self.assertEqual([(d.get('n'), d.find(N + 'head').text, d.find(N + 'ab').text) for d in top],
+                         [('9', '1', 'aI / b\n'), ('f2', '2', 'aII / b\n'), ('2', '3', 'aIII / b\n')])
+
 
 if __name__ == '__main__':
     unittest.main()

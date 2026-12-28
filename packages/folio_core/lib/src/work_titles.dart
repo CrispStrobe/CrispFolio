@@ -1188,7 +1188,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Commentaria in Matthaeum': ['Commentary on the Gospel of Matthew'],
   },
   'Omar Khayyam': {
-    'Rubaiyat': ['The Quatrains'],
+    'Rubaiyat': ['The Quatrains', 'Rubaiyat of Omar Khayyam'],
   },
   'Orosius': {
     'Commenitorium Orosii ad Augustinum de Errore Priscillianistarum et Origenistarum': [

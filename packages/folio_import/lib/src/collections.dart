@@ -617,7 +617,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'ad3b90cc886f51e27434d6a0a50899d7a2cefdf3';
+const _persianCommit = '4bef90a42425b86aa9bf59752f1861db9c767fd4';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1533,6 +1533,7 @@ final List<Collection> collections = [
       'The verses of Hafez are translated freely, a whole ghazal at a time.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
       'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
+      'FitzGerald rendered Khayyam very freely; 41 of his 101 stanzas stand beside a Persian quatrain.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(

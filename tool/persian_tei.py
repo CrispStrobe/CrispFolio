@@ -227,6 +227,20 @@ def quatrains(work, page):
     return [f'<div type="textpart" subtype="quatrain" n="{place}">\n<head>{n}</head>\n{found[n]}</div>\n' for place, n in places]
 
 
+def stanzas(work, page):
+    """Stanzas in the order of the translator, who made one poem of them. Those that render a quatrain of the Persian
+    text have its number, the others `f` and their own, which is above each of them."""
+    page = page[page.index('<a id="ANALYSIS_OF">'):page.index('<a id="APPENDIX">')]
+    out = []
+    for n, piece in enumerate(re.split(r'<a id="FITZ5[IVXLC]+"></a>', page)[1:], 1):
+        piece = re.sub(r'<a [^>]*class="fnanchor.*?</a>', '', piece.split('</div>')[0], flags=re.S)
+        lines = [plain(v) for v in re.findall(r'<span class="i\d+">(.*?)</span>', piece, re.S)]
+        assert len(lines) == 4, n
+        text = '\n<lb/>'.join(' / '.join(escape(v, False) for v in half) for half in (lines[:2], lines[2:]))
+        out.append(f'<div type="textpart" subtype="quatrain" n="{work["persian"].get(str(n), f"f{n}")}">\n<head>{n}</head>\n<ab>{text}</ab>\n</div>\n')
+    return out
+
+
 def header(work):
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -237,7 +251,7 @@ def header(work):
 <sourceDesc><bibl>{escape(work['source'])}</bibl></sourceDesc>
 </fileDesc>
 <encodingDesc><p>Made by tool/persian_tei.py of CrispFolio from the text as volunteers transcribed it for Project Gutenberg
-(no. {work['gutenberg']}). The numbers are those of the Persian text in the Persian Digital Library, not of the book:
+(no. {work['gutenberg']}). The numbers are those of the Persian text of this program, not of the book:
 what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.</p></encodingDesc>
 </teiHeader>
 <text xml:lang="eng"><body>
@@ -246,7 +260,7 @@ what the translator has beyond the Persian couplet stands with the one before. P
 
 
 def convert(work, page):
-    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains}[work['form']](work, page)
+    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 
