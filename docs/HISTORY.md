@@ -11,6 +11,7 @@ Completed plan items and lanes, newest first.
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
+  The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
 - **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 140, 144, 145, 147, 149, 150, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:

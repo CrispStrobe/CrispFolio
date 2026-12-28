@@ -98,6 +98,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each. The owner has approved
   uploading and offering those of which at least 80 % of the long words are known.
+  Better versions of packs may replace offered ones without asking (2026-12-28).
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
