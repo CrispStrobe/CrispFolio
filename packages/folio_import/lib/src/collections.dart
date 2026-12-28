@@ -160,6 +160,8 @@ class Collection {
                   'pack:migne-patrologiae-cursus-completus-series-graeca',
                 ))
                   _allScriptsNote
+                else if (work.place.endsWith('goog') || work.place.endsWith('uoft'))
+                  _bothScriptsNote
                 else
                   note,
             ],
@@ -574,10 +576,14 @@ const _greekReadNote =
 const _allScriptsNote =
     'The program that read the scan knew Greek, Latin and Hebrew letters. The columns in the other language are a text of their own. Many words in the tables of the Hexapla are out of order, and its Hebrew is unreliable.';
 
+/// Instead of [_oneScriptNote], of the scans of the books at universities that the Internet Archive read as Greek and Latin.
+const _bothScriptsNote =
+    'The program that read the scan knew Greek and Latin letters. The columns in the other language are a text of their own.';
+
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7dd4056ad85bd42da684908c4800325cbb5a3962/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/af166e3107fac0fa7e34b4d9e95c325097cd69f2/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -1487,7 +1493,7 @@ final List<Collection> collections = [
     title: 'Patrologia Graeca (Migne), all volumes',
     about:
         'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR '
-        'and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes',
+        'and clement315’s CC BY 4.0 Greek text, with the Latin of all volumes',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); '
