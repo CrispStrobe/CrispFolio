@@ -753,45 +753,55 @@ MapEntry<String, String> _withoutGaps(String treatise, String source) {
   return MapEntry(treatise, sections.isEmpty ? source : withSections(source, sections));
 }
 
-/// A commentary on the Mishneh Torah. That of Karo comes from Wikisource, `Vows=55875:digest:path`: the row in
-/// Wikimedia's dump, the SHA-256 of its text, and the file with the text that it explains.
+/// A commentary on the Mishneh Torah. *Kessef Mishneh* and *Maggid Mishneh* come from Wikisource,
+/// `Vows=55875:digest:path` or `Fasts=7*1+9*2:digest:path`: the row in Wikimedia's dump, or a row for each chapter, the
+/// SHA-256 of their text, and the file with the text that they explain.
 Future<ImportResult> _maimonidesComments(PackInfo info, Work work, Loader fetch) async {
-  if (!work.id.startsWith('mishneh-torah-commentaries.kessef-mishneh.')) {
-    return _mishnahComments(info, work, fetch);
-  }
   final treatises = [
     for (final part in work.place.split('|'))
-      if (RegExp(r'^(.+?)=(\d+):([0-9a-f]+):(.+)$').firstMatch(part) case final m?)
-        (name: m[1]!, row: m[2]!, digest: m[3]!, path: m[4]!),
+      if (RegExp(r'^(.+?)=([\d*+]+):([0-9a-f]+):(.+)$').firstMatch(part) case final m?)
+        (
+          name: m[1]!,
+          rows: [
+            for (final row in m[2]!.split('+'))
+              if ([...row.split('*').map(int.parse)] case [final row, ...final rest])
+                (row: row, chapter: rest.firstOrNull),
+          ],
+          digest: m[3]!,
+          path: m[4]!,
+        ),
   ];
+  if (treatises.isEmpty) return _mishnahComments(info, work, fetch);
   final book = work.id.split('.').last;
+  final addresses = wikisourceAddresses(treatises.expand((t) => t.rows.map((r) => r.row)));
   final sources = await fetch.all([
-    for (final (:name, :row, digest: _, :path) in treatises) ...[
-      Uri.https('datasets-server.huggingface.co', '/rows', {
-        'dataset': 'wikimedia/wikisource',
-        'config': '20231201.he',
-        'split': 'train',
-        'offset': row,
-        'length': '1',
-      }).replace(fragment: 'kessef-mishneh-$row.json'),
+    ...addresses,
+    for (final (:name, rows: _, digest: _, :path) in treatises)
       Uri.parse(
         'https://storage.googleapis.com/sefaria-export/json/$path',
       ).replace(fragment: 'mishneh-torah.$book-${name.toLowerCase().replaceAll(' ', '-')}.json'),
-    ],
   ]);
+  final pages = wikisourceTexts(sources.take(addresses.length));
   final problems = ImportResult(PackBuilder(info));
   final result = importMishnah(
     {
-      for (final (i, (:name, row: _, :digest, path: _)) in treatises.indexed)
+      for (final (i, (:name, :rows, :digest, path: _)) in treatises.indexed)
         name: () {
-          final text = switch (jsonDecode(sources[2 * i])) {
-            {'rows': [{'row': {'text': final String text}}]} => text,
-            _ => '',
-          };
+          final parts = [
+            for (final r in rows) (chapter: r.chapter, text: pages[r.row]?.text ?? ''),
+          ];
+          final text = parts.map((part) => part.text).join('\n');
           if (sha256.convert(utf8.encode(text)).toString() != digest) {
             throw FormatException('The text differs from the verified copy of ${work.title}');
           }
-          return commentsByWords(text, _withoutGaps(name, sources[2 * i + 1]).value, problems);
+          final page = [
+            for (final (:chapter, :text) in parts) ...[if (chapter != null) 'פרק $chapter', text],
+          ].join('\n');
+          return commentsByWords(
+            page,
+            _withoutGaps(name, sources[addresses.length + i]).value,
+            problems,
+          );
         }(),
     },
     info,
@@ -2471,14 +2481,15 @@ final List<Collection> collections = [
     id: 'mishneh-torah-commentaries',
     title: 'Commentaries on the Mishneh Torah',
     about:
-        'Kessef Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach '
+        'Kessef Mishneh, Maggid Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach '
         'and others, to read beside the book',
     licence: 'LicenseRef-Public-Domain',
     credit: 'Sefaria, https://www.sefaria.org, and Hebrew Wikisource',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     notes: const [
-      'Kessef Mishneh is from Hebrew Wikisource (CC BY-SA). A program found the halakhah by the words '
+      'Kessef Mishneh and Maggid Mishneh are from Hebrew Wikisource (CC BY-SA). Of Maggid Mishneh it has only '
+          'some chapters. Where the numbers of the halakhot are missing, a program found them by the words '
           'that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some '
           'references to pages of the Talmud are missing in our source.',
     ],
