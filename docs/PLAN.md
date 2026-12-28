@@ -152,6 +152,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.
 - **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
   is not known, and Meiri on Eruvin, Berakhot, Shevuot and Makkot likewise. Look for the edition of *Netzach Yisrael*.
+  Find a better text of *Parashat Derakhim*, *Tur Bareket* and *Sefer Karnayim*: in the dump the first has errors from a scan, and the others lack words.
 - **Byzantine authors that the library lacks**: Psellos' *Chronographia*, Skylitzes, Choniates' *History*, Eustathios on the capture of Thessaloniki, the
   *Chronicle of the Morea*, Machairas, and the lexicon of Hesychius. Greek Wikisource has them, but names no edition, and Hesychius there cites a papyrus published
   in 1927, so it is a modern edition. Read old ones anew instead: Sathas for Psellos (1874), the Bonn corpus for Skylitzes, Choniates and Eustathios, Schmidt for
