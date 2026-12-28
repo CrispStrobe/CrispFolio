@@ -67,9 +67,11 @@ jobs:
           nice -n 10 dart test -j 1 \
             packages/folio_core/test/{aligned,core,facing_columns,line_groups,work_identity}_test.dart \
             packages/folio_import/test/{church_fathers,collections,plato,scanned_columns,speakers}_test.dart \
-            packages/folio_tools/test/aids_test.dart
+            packages/folio_tools/test/{aids,crisp_nlp}_test.dart
           cd app
-          nice -n 10 flutter test --no-pub -j 2 test/{sessions,words,workspaces,study_preset,vowel_comparison,parallel_navigation,translate,word_alignment}_test.dart
+          nice -n 10 flutter test --no-pub -j 2 \
+            test/{sessions,words,workspaces,study_preset,vowel_comparison,parallel_navigation}_test.dart \
+            test/{crisp_nlp,model_catalogue,translate,word_alignment}_test.dart
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"

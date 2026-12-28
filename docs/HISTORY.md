@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Biblical Hebrew.** Added the optional CrispNLP checkpoint to the
+  desktop reader and CLI. Verified the pinned 9,336,480-byte file against
+  the catalogue digest. General Hebrew remains the default.
+
 - **Imported collections.** All 230 files in the four-collection validation
   bundle passed their digest checks and opened as nonempty reading packs.
   The 13 political works, 14 early modern works, eight French texts and
