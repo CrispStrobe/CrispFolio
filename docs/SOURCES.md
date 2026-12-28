@@ -238,7 +238,7 @@ its README puts it under CC BY-SA 4.0. Neither says which printed editions the t
   nine Persian couplets he has none of his own. Now and then he changes the order of two couplets, and the numbers follow the English order.
 - **Iqbal, *Secrets of the Self* (Nicholson).** Line by line. The prologue is section 2 of the Persian text, whose section 1 is a motto from Rumi. 18 couplets
   on time (19.26 to 19.43) are not in the edition of 1920.
-- **Hafez (Bell).** 43 poems, each beside its ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.
+- **Hafez (Bell).** 43 poems, 39 of them beside their ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.
   Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
 - **Left out**: the prefaces, and the anecdotes from Eflaki that Redhouse put before the poem. The notes of the translators are there.
 
