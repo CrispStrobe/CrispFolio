@@ -2422,20 +2422,22 @@
   "migne-graeca.41": {
    "scan": "patrologiae_cursus_completus_gr_vol_041",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_041/patrologiae_cursus_completus_gr_vol_041_djvu.xml",
-   "bytes": 3649007,
+   "bytes": 3598663,
    "columns": [
     "41"
    ],
-   "legible": "grc"
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   },
   "migne-graeca.42": {
    "scan": "patrologiae_cursus_completus_gr_vol_042",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_042/patrologiae_cursus_completus_gr_vol_042_djvu.xml",
-   "bytes": 2883349,
+   "bytes": 2864713,
    "columns": [
     "42"
    ],
-   "legible": "grc"
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   },
   "migne-graeca.43": {
    "scan": "patrologiae_cursus_completus_gr_vol_043",
