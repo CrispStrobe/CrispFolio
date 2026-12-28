@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **French philosophy and theology before 1901.** 254 volumes, 18.7 million words, [from French Wikisource](SOURCES.md#french-philosophy-and-theology-wikisource), with the pages of the prints and all notes:
+  Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Comte, Proudhon, Renan, Guyau, Durkheim, Bergson; Mandeville, Hume, Kant, Hegel, Schopenhauer, Marx and Nietzsche in French; John of the Cross,
+  Francis de Sales, Scupoli, Darby, Solovyov and Church Fathers. Kant, Spinoza, Marx, Nietzsche, Pascal, Montaigne, More, Hume and others stand beside the original or the English translation.
 - **Commentary review.** Held back the English Proclus composite because of modern additions. The reader offers 20 Greek and 19 English witnesses. The configurable passage pane has 518 local Greek and 350 local English links with reverse navigation. The other 13 references retain external links. The independent extract publication job was retired after an upstream HTTP 503.
 - **Catalogue.** Removed the spurious Reichenau author from all three training partitions and kept the library and editors in the credits.
 
