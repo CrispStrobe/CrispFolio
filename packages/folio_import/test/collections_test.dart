@@ -1885,40 +1885,29 @@ void main() {
     }
   });
 
-  test(
-    'Independent historical translations require immutable verified bytes',
-    () async {
-      final entries = collections
-          .where((c) => c.id == 'vn-independent-replacements')
-          .toList();
-      expect(
-        entries.length,
-        generated_index.hasVnIndependentReplacements ? 1 : 0,
-      );
-      if (!generated_index.hasVnIndependentReplacements) return;
-      final works = await worksOf(entries.single);
-      final davidson = works.singleWhere(
-        (w) => w.id == 'vn-independent-replacements.davidson-1887-adfontes',
-      );
-      final entry = entries.single.entry(davidson);
-      expect(entry.info().licence.storeSafe, isTrue);
-      expect(entry.info().licence.id, 'LicenseRef-Public-Domain');
-      final [path, revision, digest] = davidson.place.split('|');
-      expect(path, endsWith('/davidson-1887-adfontes/en-tei.xml'));
-      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
-      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
-      await expectLater(
-        entry.build((uri, {range}) async {
-          expect(
-            uri.path,
-            '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
-          );
-          return utf8.encode('not the pinned file');
-        }),
-        throwsFormatException,
-      );
-    },
-  );
+  test('Independent historical translations require immutable verified bytes', () async {
+    final entries = collections.where((c) => c.id == 'vn-independent-replacements').toList();
+    expect(entries.length, generated_index.hasVnIndependentReplacements ? 1 : 0);
+    if (!generated_index.hasVnIndependentReplacements) return;
+    final works = await worksOf(entries.single);
+    final davidson = works.singleWhere(
+      (w) => w.id == 'vn-independent-replacements.davidson-1887-adfontes',
+    );
+    final entry = entries.single.entry(davidson);
+    expect(entry.info().licence.storeSafe, isTrue);
+    expect(entry.info().licence.id, 'LicenseRef-Public-Domain');
+    final [path, revision, digest] = davidson.place.split('|');
+    expect(path, endsWith('/davidson-1887-adfontes/en-tei.xml'));
+    expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+    expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+    await expectLater(
+      entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return utf8.encode('not the pinned file');
+      }),
+      throwsFormatException,
+    );
+  });
 
   test('author expansion is hidden until complete immutable publication', () async {
     final entries = collections.where((c) => c.id == 'author-expansion').toList();
@@ -1936,10 +1925,13 @@ void main() {
       expect(path, endsWith('-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
-      await expectLater(entry.build((uri, {range}) async {
-        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
-        return utf8.encode('wrong source');
-      }), throwsFormatException);
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
     }
   });
 
