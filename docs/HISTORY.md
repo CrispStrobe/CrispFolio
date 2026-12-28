@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Who speaks in the *Saturnalia*.** Macrobius narrates his dialogue (*Et Avienus:*, *Tunc ille:*), so no edition marks its
+  speakers. All seven books were read for it, and 264 lines in `macrobius_turns.dart` now say where each of fourteen persons begins to speak:
+  `speaker:Servius nux` finds the grammarian on nuts, `speaker:Horus anulus` the Egyptian on the ring finger. Vettius and
+  Praetextatus are one person, and the two Albini are kept apart. As a check, nobody addresses themself. `nameTurns` can do
+  the same for other narrated dialogues; if a text is no longer the one that was read, it gets a warning and no speakers.
 - **Whom Gellius quotes.** In the *Noctes Atticae* (Rolfe's Latin text), 1,353 quotations and speeches of six words and more now know whose they
   are: 137 persons (`gellius_quotes.dart`). `speaker:Cato terra*` finds only Cato's own words, and `speaker:Favorinus` what the philosopher
   says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
