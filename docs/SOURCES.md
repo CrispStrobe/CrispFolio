@@ -72,7 +72,7 @@ are listed in `tool/works_without_text.txt` and left out.
 |---|---|---|---|---|
 | `perseus-greek`, `perseus-latin` | PerseusDL/canonical-greekLit and canonical-latinLit | 1,612 and 520 | CC BY-SA 4.0 | Editions and English translations |
 | `first1k` | OpenGreekAndLatin/First1KGreek | 1,203 | CC BY-SA 4.0 | Without the Coptic Mark, which has terms of its own |
-| `glaux` | GLAUx, alekkeersmaekers/glaux | 1,241 | CC BY-SA 4.0; some CC BY-NC-SA 4.0 | Lemma, form and syntax, mostly by a program. The Septuagint is part of it. Each text also has the terms of its source: those with ND or GPL terms, and those taken from the NA text or OpenEdition, are left out |
+| `glaux` | GLAUx, alekkeersmaekers/glaux | 1,241 | CC BY-SA 4.0; some CC BY-NC-SA 4.0 | Lemma, form and syntax, mostly by a program. The Septuagint is part of it. Plays and dialogues have their speakers from the edition in Perseus, and Athenaeus those whom he quotes. Each text also has the terms of its source: those with ND or GPL terms, and those taken from the NA text or OpenEdition, are left out |
 | `philosophy-translations` | Project Gutenberg and Internet Archive OCR | 27 works | Public domain | 21 PG e-texts (Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume, Nietzsche; PG License retained verbatim) plus Schleiermacher’s six-volume German Plato from public-domain Internet Archive OCR (not proofread, volume-level works without Stephanus alignment); snapshot `tool/philosophy_works.json`, mirrored under `authors/<author>/works/<work>/<source>/` |
 | `political-philosophy` | Project Gutenberg | 13 works | Public domain | Machiavelli, Hobbes, Locke, Adam Smith, Mill, Marx and Engels, Paine and Wollstonecraft; PG e-texts kept verbatim with the PG License retained; snapshot `tool/political_philosophy_works.json`, mirrored under `authors/<author>/works/<work>/project-gutenberg/` |
 | `early-modern-thought` | Project Gutenberg | 14 works | Public domain | Montaigne, Descartes (Latin and English), Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther; PG e-texts kept verbatim with PG License; snapshot `tool/early_modern_works.json` |
@@ -97,7 +97,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7`, plus manuscript TEI of Porete, La Coche, the Livre des esperitz, the Chanson de Roland, La Grivoise, Villard’s plate list, a Vitae sanctorum excerpt and Le langaige du Bresil at `418596a` | 234 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `wikisource-german` | Older German translations from de.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `b99645e3` | 111 | Public domain | [below](#ancient-and-medieval-works-in-german-wikisource) |
 | `german-fathers` | PDF files of etgladium.de with the proofread text of the *Bibliothek der Kirchenväter*, Fribourg; TEI in `cstr/crispfolio-sources` at `c44e74cc` | 9 | Public domain | [below](#church-fathers-in-german) |
-| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `251a95ca` | 262 | Public domain | [below](#church-fathers-in-german-from-scans) |
+| `german-fathers-scans` | Scans of the first *Bibliothek der Kirchenväter* (Kempten 1869–1888) in the Internet Archive, read by machine; TEI in `cstr/crispfolio-sources` at `8905a5e9` | 277 | Public domain | [below](#church-fathers-in-german-from-scans) |
 | `isicily` | I.Sicily | 58 | CC BY 4.0 | By place |
 | `edcs` | Epigraphik-Datenbank Clauss/Slaby, dataset of the SDAM project, Zenodo 7072337 | 68 | CC BY 4.0 | Half a million inscriptions by province. Abbreviations are resolved |
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
@@ -116,6 +116,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `talmud-acharonim` | Sefaria-Export | 227 works | Public domain | *Shita Mekubetzet*, *Chokhmat Shlomo*, Maharsha on the laws, Maharam, Maharam Schiff, *Be'er Sheva*, *Penei Yehoshua*, *Gevurat Ari*, Akiva Eiger, Chatam Sofer and Rashash, 9.7 million words, unpointed. A program found the lines. [Files and versions](../tool/sefaria_acharonim_works.json), see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
+| `mishneh-torah-commentaries` | Sefaria-Export and Hebrew Wikisource | 305 works | 291 public domain, *Kessef Mishneh* CC BY-SA 4.0 | Joseph Karo's *Kessef Mishneh* and forty other commentaries on Maimonides' code from *Migdal Oz* to *Ohr Sameach*, a text for each book, 11.9 million words, unpointed. [Files and versions](../tool/sefaria_maimonides_works.json), see below |
 | `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
 | `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
 | `hebrew-law` | Sefaria-Export | 184 works | 177 public domain, 7 CC BY-SA 4.0 | The Rif and the Rosh with their commentaries, the Tur with *Beit Yosef*, *Bach* and others, more than 50 commentaries on the Shulchan Arukh, *Ohr Zarua*, *Mishnah Berurah*, *Arukh HaShulchan* and more, 48.7 million words. Same list, see below |
@@ -191,7 +192,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | Source | Licence | State |
 |---|---|---|
 | Church Fathers in German, English and French, bkv.unifr.ch | The site: "can therefore be used freely", with a word on the origin | On 2026-12-27: 443 German, 396 English and 238 French translations and 111 Greek and Latin texts of 817 works, most under their numbers in the *Clavis*, so that they can stand beside the originals here. Its robots file (2026-08-06) lets AI programs read the texts, a page every 10 seconds, but no files. EPUBs for a first batch were downloaded separately with 11-second waits (`tool/download_bkv.py`, run by the user) and converted with `tool/import_bkv.py`; the printed volumes also come from the Internet Archive (next row). The date of death of each translator is checked item by item (see the BKV row below) |
-| Church Fathers in German, scans of the *Bibliothek der Kirchenväter* 1869–1888, archive.org | Printed before 1889, so public domain | On 2026-12-27: about 80 volumes open to all, whole. The text there reads the long ſ of most of them as f: 68 % of the words of Ambrose's *De fuga saeculi* are right. The page images, read again with Tesseract and Mannheim's model `frak2021`, give 98.8 %. [Forty-nine volumes are in](#church-fathers-in-german-from-scans). The only open scans of the second of Ephrem and the second of Gregory the Great lack parts of many pages, so only the texts without such a page were taken from them. The letters of the popes (six volumes, tr. Severin Wenzlowsky) are read and come next |
+| Church Fathers in German, scans of the *Bibliothek der Kirchenväter* 1869–1888, archive.org | Printed before 1889, so public domain | On 2026-12-27: about 80 volumes open to all, whole. The text there reads the long ſ of most of them as f: 68 % of the words of Ambrose's *De fuga saeculi* are right. The page images, read again with Tesseract and Mannheim's model `frak2021`, give 98.8 %. [Fifty-five volumes are in](#church-fathers-in-german-from-scans). The only open scans of the second of Ephrem and the second of Gregory the Great lack parts of many pages, so only the texts without such a page were taken from them. Of the seven volumes of papal letters the first is left out: nearly all of it is the forged letters of Pseudo-Isidore |
 | Political Philosophy Reader (Noah Levin, LibreTexts) | LibreTexts page: CC BY; ASCCC list says CC BY-SA; check original PDF and per-chapter acknowledgements | Optional OER study companion of excerpts and editorial framing, largely duplicate of primary texts we already hold. Not mirrored; link only |
 | Open Book Publishers and Open Humanities Press | Mixed CC BY, CC BY-NC, CC BY-NC-SA and CC BY-NC-ND per book/chapter | Modern scholarly monographs, not primary texts. Could be a separate studies collection if selected CC BY titles are cleared; ND excluded, NC/SA Tier B only. Not mirrored |
 | OpenLearn, *Reading Political Philosophy: From Machiavelli to Mill* | CC BY-NC-SA 4.0; the Routledge book is all rights reserved | Audio/discussion course with acknowledgement exceptions; Tier B at best and not primary texts. Link only |
@@ -381,8 +382,8 @@ Justin's *Dialogue with Trypho* and Eusebius are there too, but their translator
 
 ### Church Fathers in German, from scans
 
-5,995,000 words from forty-nine volumes, printed 1869–1884 and one in 1924: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
-ten works of Ambrose (Franz Xaver Schulte), Leo's 96 sermons (M. M. Wilden), 128 sermons of Peter Chrysologus (Marcellus Held), Basil's nine homilies on the *Hexaemeron*, 21 of his sermons, his rules, 97 letters and three short ascetic pieces
+6,336,000 words from fifty-five volumes, printed 1869–1884 and one in 1924: fourteen works of Tertullian (Heinrich Kellner), Irenaeus *Against Heresies* whole (Heinrich Hayd),
+ten works of Ambrose (Franz Xaver Schulte), Leo's 96 sermons (M. M. Wilden), 128 sermons of Peter Chrysologus (Marcellus Held), the letters of the popes from Julius I to Anastasius II (Severin Wenzlowsky), Basil's nine homilies on the *Hexaemeron*, 21 of his sermons, his rules, 97 letters and three short ascetic pieces
 (Valentin Gröne), of Gregory of Nyssa the *Life of Macrina*, the *Great Catechism*, *On the Making of Man* and *On the Soul and the Resurrection* (Heinrich Hayd) and twenty works of sermons and eulogies (Joseph Fisch), and of Athanasius *Against the Heathen*, *On the Incarnation*, the four orations *Against the Arians*, the *Life of Antony*, two defences, two letters and the exposition of the Psalms (Joseph Fisch),
 Hilary *On the Trinity* (Joseph Fisch), of Jerome 72 letters, the lives of Paul, Hilarion and Malchus and the books against Helvidius, Jovinian and Vigilantius (Peter Leipelt), the Apostolic Fathers with Hermas,
 the *Letter to Diognetus* and the martyrdoms of Ignatius and Polycarp (Joseph Chrysostomus Mayer), of Clement *Who is the Rich Man*, the *Exhortation* (Lorenz Hopfenmüller) and the *Instructor* (J. Wimmer),
@@ -407,6 +408,7 @@ see [tool/fraktur_scans](../tool/fraktur_scans/README.md). [Works, pages and num
 - **Eusebius.** The print divides books 2–5 and 7 of the *Church History* into more chapters than today's editions. They have the usual numbers here, so that they stand beside the Greek and the English; a chapter that the print divides goes on as 18b, 19b.
 - **Cyprian's letters** 62 and 76 have the numbers of the Ante-Nicene Fathers; Hartel's edition counts the first as 63.
 - **Roman type.** The volume of 1924 was read with Tesseract's German model `deu`, which knows its letters and italics. Where it read a comma, but the Fraktur model a full stop, the full stop stands. The two corrections printed in the volume are made.
+- **The popes.** Fourteen popes from 337 to 498, with the letters written to them, under the numbers of the edition the translator followed (Coustant, the Ballerini, Thiel); Leo's stand beside the English ones. The letters of Gelasius from the *Collectio Britannica* are a work of their own, since they are counted anew. Left out are the translator's introductions and notes, his reports of lost letters, the letters he counts as forged, and for now the six treatises and the fragments of Gelasius. The letters of Boniface I and Celestine I come from a cleaner text already here.
 - **Peter Chrysologus.** The volume prints the sermons by subject. Here they have the numbers of the Latin edition, which the print gives below each heading, and stand beside the Latin. Three of these numbers are misprints and were put right after the Latin: 153 for 163, 132 for 134, 98 for 93.
 - **Commas and quotation marks.** A comma read as a full stop before a small letter (*Ich denke. daß*) and a closing quotation mark read as a second stop (*Brod werden.. Der*) are mended by rule, about 6,000 places in all volumes.
 - **Pages cut in the scan.** The last page of the twelfth catechesis of Cyril has no left edge in the scan and was missing; it is supplied from the copy of the Bavarian State Library (`11287526bsb`). The line ends cut in Irenaeus, Clement and Tertullian (one page each) are completed, and the reckoning with Greek letters in Irenaeus I, 14-16 is corrected after the print.
@@ -778,6 +780,26 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   lines are wrong; Azulai (editions of 1959 and 1960) and Yosef Chaim of Baghdad (2019), which are new; and *Arukh LaNer*, Jacob
   Emden, *Shita Mekubetzet* on Ketubot and others whose licence Sefaria does not know.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
+  Sefaria's copy of Wikisource lacks 86 sections of eight treatises, such as chapter 8 of *Damages to Property*, chapter 3 of *Virgin Maiden* and
+  most of chapter 2 of *Vows*. Inside chapter 8 of *Appraisals* and chapter 17 of *Forbidden Intercourse*, sections are lost, so the numbers after them are
+  wrong. `tool/mishneh_torah_gaps.py` takes these sections and the two chapters from Hebrew Wikisource itself, by Wikimedia's dump of
+  December 2023, and writes them (CC BY-SA 4.0, 127 sections, 6,100 words) to `packages/folio_import/lib/src/mishneh_torah_gaps.g.dart`. The import fills
+  them in.
+- **`mishneh-torah-commentaries`**: `python3 tool/sefaria_maimonides_works.py` chooses them and writes
+  `tool/sefaria_maimonides_works.json`; then run `python3 tool/generate_works.py . mishneh-torah-commentaries`. A text for each commentary
+  and book, `mishneh-torah-commentaries.migdal-oz.nashim`, with the places of `mishneh-torah`, such as `Divorce.2.5`, and a line for each
+  comment. Most files are of Sefaria's “Friedberg Edition”, without the year of a print, so the rules are those of the
+  [library](#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria). All 291 were imported: 10.8 million words at 35,048 places,
+  no letters lost. 24 places are not in `mishneh-torah`, mostly since the prints count the sections otherwise. Left out are Ra'avad, *Maggid Mishneh*, *Kessef Mishneh* and
+  *Lechem Mishneh*, which are after Torat Emet or have no known licence; *Even HaAzel*, *Avodat HaMelekh*, *Chemdat Yisrael*, *Ma'asai
+  LaMelekh*, *Kevod Melakhim* and *Yekhahen Pe'er*, which are too late; *Yad David* and Zalman of Vilna, whose authors we could not
+  tell; and Steinsaltz (CC BY-NC).
+
+  *Kessef Mishneh* (14 texts, 1.1 million words) is from Hebrew Wikisource, which has all 83 treatises, by Wikimedia's dump of December
+  2023. The app gets each page from Hugging Face's interface to that dump, and checks its SHA-256. `python3 tool/kessef_mishneh.py`
+  finds the pages. They have only the chapters, so the import finds the halakhah by the words that a comment quotes
+  ([how, and how often it is right](DESIGN.md#kessef-mishneh)). The dump lacks what Wikisource makes with templates: about 1,450 references, mostly pages
+  of the Talmud, 609 of them in *Shoftim*. The import warns of these.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
 
 ### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
@@ -807,7 +829,9 @@ is one section. In *Choshen Mishpat* the marks have other numbers than the comme
 three words stand in the section with the same number in 50 to 58 % of the cases, in the one before or after it in 4 to 6 %. 179 of the 11,584 are at
 sections that this print does not have. *Darkhei Moshe* only counts its comments there, and most of them have no mark, so it is a text by itself.
 353 of the 189,479 comments with marks have none, and `0` in place of the section.
-Commentaries without marks, such as that of Akiva Eiger, are texts to read by themselves. *Mishnah Berurah* begins with chapter 187, since Sefaria has the chapters before it only without a known licence.
+Eighteen more only say in words what they explain: the glosses of Akiva Eiger, Chatam Sofer, *Chokhmat Shlomo*, *Levushei Serad*, *Yad
+Ephraim* and others. The import reads the section from that ([how](DESIGN.md#glosses-on-the-shulchan-arukh)); 1,187 of the 16,751 do not
+tell it, and have `0`. *Dagul MeRevava*, *Eliyah Rabbah* and others whose sections are not found are texts to read by themselves. *Mishnah Berurah* begins with chapter 187, since Sefaria has the chapters before it only without a known licence.
 
 `yerushalmi-commentaries` has *Penei Moshe* and *Mareh HaPanim*, *Korban HaEdah* and *Sheyarei Korban*, the Ridbaz and his *Tosafot
 HaRid*, and glosses of the Vilna Gaon, Azulai, Lonzano, David Oppenheim, Moses Sofer, Elijah Guttmacher and Mordechai Yafeh Margaliyot.

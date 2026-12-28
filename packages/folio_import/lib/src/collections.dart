@@ -4,10 +4,10 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'anthology.dart';
-import 'athenaeus.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
+import 'carried_speakers.dart';
 import 'catena.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
@@ -23,9 +23,11 @@ import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
+import 'mishneh_torah_gaps.g.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
+import 'quotations.dart';
 import 'report.dart';
 import 'scta.dart';
 import 'paged_tei.dart';
@@ -34,12 +36,14 @@ import 'talmud_lines.dart' show Beside;
 import 'tei.dart';
 import 'translators.dart';
 import 'treebanks.dart';
+import 'turns.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
 import 'works/hebrew_law.g.dart' as law;
 import 'works/mishnah_commentaries.g.dart' as on_mishnah;
+import 'works/mishneh_torah_commentaries.g.dart' as on_maimonides;
 import 'works/talmud_acharonim.g.dart' as later_on_talmud;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
@@ -270,6 +274,7 @@ List<CatalogueEntry> commentariesOn(PackInfo text) {
       if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
       if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-'))
         ('hebrew-law', law.rows),
+      if (base.startsWith('mishneh-torah.')) ('mishneh-torah-commentaries', on_maimonides.rows),
       if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
       if (base.startsWith('sefaria.bavli.')) ...const [
         ('talmud-commentaries', on_talmud.rows),
@@ -481,8 +486,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       // The Catenae Graecorum Patrum in Novum Testamentum.
       if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
       if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
-      if (work.id.startsWith('tlg0008.tlg001.')) return importAthenaeus(source, info);
-      return importTei(source, info, cited: true);
+      return importQuotations(source, info) ?? importTei(source, info, cited: true);
     };
 
 /// The numbers in `7 20-23`, which may also be `1234a`.
@@ -500,6 +504,42 @@ Iterable<String> _numbers(String ranges) sync* {
 }
 
 int _number(String s) => int.parse(RegExp(r'^\d+').stringMatch(s)!);
+
+const _perseusGreek = 'PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9';
+
+/// The edition in Perseus that tells who speaks in the work `0006-003` of GLAUx, which leaves the names
+/// out, or null. Narrated dialogues such as the *Republic* have no names there either. Two of Plutarch's
+/// lives and the Homeric epigrams have them only at a verse or two and are left out.
+String? _spokenIn(String place) {
+  final [author, work] = place.split('-');
+  if (!_numbers(_spoken[author] ?? '').contains('${int.parse(work)}')) return null;
+  final version = switch (place) {
+    '0008-001' => 'grc4',
+    '0059-001' => 'grc1',
+    _ => 'grc2',
+  };
+  return 'tlg$author.tlg$work.perseus-$version';
+}
+
+/// Works with speakers by the number of their author in the Thesaurus Linguae Graecae.
+const _spoken = {
+  // Thucydides for the Melian dialogue, Theocritus, Euripides, and what Plutarch wrote as dialogues.
+  '0003': '1',
+  '0005': '1',
+  '0006': '1-19',
+  '0007': '77 91 95 113 129 130 138',
+  // Athenaeus and whom he quotes, Sophocles, Aristophanes, Bion.
+  '0008': '1',
+  '0011': '1-8',
+  '0019': '1-11',
+  '0036': '2 3',
+  // Plato, Lucian, Aeschylus, Bacchylides, Philostratus.
+  '0059': '1 3-8 10-15 17 19-29 31-35',
+  '0062': '15-26 30-32 34 35 39 40 43-47 50 55 61 63 65-71',
+  '0085': '1-7',
+  '0199': '2',
+  '0638': '4 5',
+};
 
 const _perseus =
     'Perseus Digital Library, Tufts University, with funding from the National Endowment for the '
@@ -628,7 +668,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = '251a95cae6142fa0e40258c6fcf11a7ed121d1c5';
+const _germanScansCommit = '8905a5e9055883365bf60b780dce1a075e80a786';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -695,15 +735,89 @@ Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) as
 
 /// A file for each treatise, `Repentance=path`.
 Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
-    importMishnah(await _sefariaParts(work, fetch), info);
+    importMishnah((await _sefariaParts(work, fetch)).map(_withoutGaps), info);
+
+/// The [source] of a [treatise] of the Mishneh Torah, with the sections that Sefaria lacks.
+MapEntry<String, String> _withoutGaps(String treatise, String source) {
+  final sections = [
+    for (final row in const LineSplitter().convert(mishnehTorahGaps))
+      if (row.split('\t') case [
+        final name,
+        final chapter,
+        final section,
+        final text,
+      ] when name == treatise)
+        (chapter: int.parse(chapter), section: int.parse(section), text: text),
+  ];
+  return MapEntry(treatise, sections.isEmpty ? source : withSections(source, sections));
+}
+
+/// A commentary on the Mishneh Torah. That of Karo comes from Wikisource, `Vows=55875:digest:path`: the row in
+/// Wikimedia's dump, the SHA-256 of its text, and the file with the text that it explains.
+Future<ImportResult> _maimonidesComments(PackInfo info, Work work, Loader fetch) async {
+  if (!work.id.startsWith('mishneh-torah-commentaries.kessef-mishneh.')) {
+    return _mishnahComments(info, work, fetch);
+  }
+  final treatises = [
+    for (final part in work.place.split('|'))
+      if (RegExp(r'^(.+?)=(\d+):([0-9a-f]+):(.+)$').firstMatch(part) case final m?)
+        (name: m[1]!, row: m[2]!, digest: m[3]!, path: m[4]!),
+  ];
+  final book = work.id.split('.').last;
+  final sources = await fetch.all([
+    for (final (:name, :row, digest: _, :path) in treatises) ...[
+      Uri.https('datasets-server.huggingface.co', '/rows', {
+        'dataset': 'wikimedia/wikisource',
+        'config': '20231201.he',
+        'split': 'train',
+        'offset': row,
+        'length': '1',
+      }).replace(fragment: 'kessef-mishneh-$row.json'),
+      Uri.parse(
+        'https://storage.googleapis.com/sefaria-export/json/$path',
+      ).replace(fragment: 'mishneh-torah.$book-${name.toLowerCase().replaceAll(' ', '-')}.json'),
+    ],
+  ]);
+  final problems = ImportResult(PackBuilder(info));
+  final result = importMishnah(
+    {
+      for (final (i, (:name, row: _, :digest, path: _)) in treatises.indexed)
+        name: () {
+          final text = switch (jsonDecode(sources[2 * i])) {
+            {'rows': [{'row': {'text': final String text}}]} => text,
+            _ => '',
+          };
+          if (sha256.convert(utf8.encode(text)).toString() != digest) {
+            throw FormatException('The text differs from the verified copy of ${work.title}');
+          }
+          return commentsByWords(text, _withoutGaps(name, sources[2 * i + 1]).value, problems);
+        }(),
+    },
+    info,
+    comments: 2,
+  );
+  problems.warnings.forEach(result.warn);
+  return result;
+}
 
 /// One file, `=path`, or one for each part, `Berakhot=path`. Beside a commentary on the Shulchan
-/// Arukh or the Tur, `Magen Avraham=path` is the text that has the marks of its places.
+/// Arukh or the Tur, `Magen Avraham=path` is the text that has the marks of its places, and beside glosses
+/// on it, `Glosses=path` or, if they are on one of its commentaries, `Glosses on Magen Avraham=path`.
 Future<ImportResult> _sefariaLibrary(PackInfo info, Work work, Loader fetch) async =>
     switch (await _sefariaParts(work, fetch)) {
       {'': final source} && final files => switch (files.entries.where((f) => f.key != '')) {
         Iterable(isEmpty: true) => importSefaria(source, info),
-        final texts => importMarkedCommentary(source, texts.single.value, texts.single.key, info),
+        final texts => switch (texts.single) {
+          MapEntry(key: 'Glosses', value: final text) => importGlosses(source, text, info),
+          MapEntry(:final key, value: final text) when key.startsWith('Glosses on ') =>
+            importGlosses(source, text, info, on: key.substring('Glosses on '.length)),
+          MapEntry(:final key, value: final text) => importMarkedCommentary(
+            source,
+            text,
+            key,
+            info,
+          ),
+        },
       },
       final parts => importMishnah(parts, info),
     };
@@ -1075,7 +1189,7 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _perseus,
     source: 'https://github.com/PerseusDL/canonical-greekLit',
-    build: _cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
+    build: _cts(_perseusGreek),
   ),
   Collection(
     id: 'perseus-latin',
@@ -1104,15 +1218,34 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: 'GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0',
     source: 'https://github.com/alekkeersmaekers/glaux',
-    notes: const ['The analysis was made by a program, unless the edition names a treebank.'],
-    build: (info, work, fetch) async => importGlaux(
-      await fetch(
-        raw(
-          'alekkeersmaekers/glaux/b077d8f6ff429a5c7245954bc16bb7d1d7948823/xml/${work.place}.xml',
+    notes: const [
+      'The analysis was made by a program, unless the edition names a treebank.',
+      'Who speaks in plays and dialogues is taken from the edition of the same work in Perseus.',
+    ],
+    build: (info, work, fetch) async {
+      final result = importGlaux(
+        await fetch(
+          raw(
+            'alekkeersmaekers/glaux/b077d8f6ff429a5c7245954bc16bb7d1d7948823/xml/${work.place}.xml',
+          ),
         ),
-      ),
-      info,
-    ),
+        info,
+      );
+      if (_spokenIn(work.place) case final id?) {
+        final about = PackInfo(
+          id: id,
+          title: work.title,
+          language: work.language,
+          licence: info.licence,
+          attribution: _perseus,
+          source: 'https://github.com/$_perseusGreek',
+        );
+        final row = [id, work.language, work.kilobytes, '', work.title].join('\t');
+        final other = await _cts(_perseusGreek)(about, Work(row), fetch);
+        carrySpeakers(result, Pack.open(other.pack.build()));
+      }
+      return result;
+    },
   ),
   Collection(
     id: 'diorisis',
@@ -1424,16 +1557,20 @@ final List<Collection> collections = [
     licence: 'LicenseRef-Public-Domain',
     credit: 'LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit',
     source: 'https://penelope.uchicago.edu/Thayer/E/Roman/home.html',
-    build: (info, work, fetch) async => importLacusCurtius(
-      await _pages(
-        work.language == 'grc'
-            ? 'cltk/greek_text_lacus_curtius/40e5bf04c3697f371952a27fa86b54fc88025b73/html'
-            : 'cltk/latin_text_lacus_curtius/b00b7b44ee10398e31ed11967bf98d5725cdfd9b/html',
-        work,
-        fetch,
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async {
+      final result = importLacusCurtius(
+        await _pages(
+          work.language == 'grc'
+              ? 'cltk/greek_text_lacus_curtius/40e5bf04c3697f371952a27fa86b54fc88025b73/html'
+              : 'cltk/latin_text_lacus_curtius/b00b7b44ee10398e31ed11967bf98d5725cdfd9b/html',
+          work,
+          fetch,
+        ),
+        info,
+      );
+      nameTurns(result, info.id);
+      return result;
+    },
   ),
   Collection(
     id: 'latin-library',
@@ -1734,7 +1871,7 @@ final List<Collection> collections = [
     id: 'german-fathers-scans',
     title: 'Church Fathers in German, from Scans',
     about:
-        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Irenaeus, Clement of Alexandria, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Augustine, Peter Chrysologus, Leo the Great, Gregory the Great, Ephrem and other Syrian poets',
+        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Irenaeus, Clement of Alexandria, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Augustine, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, Ephrem and other Syrian poets',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',
@@ -2316,7 +2453,28 @@ final List<Collection> collections = [
     credit: 'Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
+    notes: const [
+      'Sefaria’s copy lacks some sections, such as chapter 8 of Damages to Property. They come from '
+          'Hebrew Wikisource itself.',
+    ],
     build: _sefariaTreatises,
+  ),
+  Collection(
+    id: 'mishneh-torah-commentaries',
+    title: 'Commentaries on the Mishneh Torah',
+    about:
+        'Kessef Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach '
+        'and others, to read beside the book',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org, and Hebrew Wikisource',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    notes: const [
+      'Kessef Mishneh is from Hebrew Wikisource (CC BY-SA). A program found the halakhah by the words '
+          'that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some '
+          'references to pages of the Talmud are missing in our source.',
+    ],
+    build: _maimonidesComments,
   ),
   Collection(
     id: 'mishnah-commentaries',
@@ -2339,6 +2497,11 @@ final List<Collection> collections = [
     licence: 'LicenseRef-Public-Domain',
     credit: 'Sefaria, https://www.sefaria.org',
     source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const [
+      'Akiva Eiger and other glosses on the Shulchan Arukh say at their beginning what they explain. '
+          'A program found the section by that, or by the words that they quote; a test had 96 of '
+          '100 of the latter right. Where it found none, the place has a 0.',
+    ],
     closedToBrowsers: true,
     build: _sefariaLibrary,
   ),

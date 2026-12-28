@@ -424,6 +424,7 @@ class Corpus<T> {
         final title = switch (id.split('.').first) {
           'tlg7000' => 'Epigrammata',
           'tlg0008' => 'Apud Athenaeum',
+          'phi1254' => 'Apud Gellium',
           _ => 'Fragmenta in catenis',
         };
         final key =
@@ -1003,11 +1004,16 @@ bool explains(PackInfo commentary, PackInfo text) {
   if (_onTur.firstMatch(basePackId(commentary.id)) case final m?) {
     return basePackId(text.id) == 'hebrew-law.tur-${m[1]}';
   }
+  if (_onMaimonides.firstMatch(basePackId(commentary.id)) case final m?) {
+    return basePackId(text.id) == 'mishneh-torah.${m[1]}';
+  }
   final other = _onJerusalem.firstMatch(basePackId(commentary.id))?[1];
   if (other != null) return basePackId(text.id) == 'sefaria.yerushalmi.$other';
   final tractate = _onTalmud.firstMatch(basePackId(commentary.id))?[1];
   return tractate != null && basePackId(text.id) == 'sefaria.bavli.$tractate';
 }
+
+final _onMaimonides = RegExp(r'^mishneh-torah-commentaries\.[a-z-]+\.([a-z]+)$');
 
 // Yachin and Boaz have numbers of their own.
 final _onMishnah = RegExp(r'^mishnah-commentaries\.(?!yachin$|boaz$)');
@@ -1017,14 +1023,18 @@ const _shulchanArukh = ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mi
 // Those whose places are known. Others only count their comments on a chapter.
 final _onShulchanArukh = RegExp(
   '^hebrew-law\\.(?:'
-  '(biur-halacha|magen-avraham|mishnah-berurah|(?:ateret-zekenim|beer-hagolah|beur-hagra|chok-yaakov|'
-  'eshel-avraham|shaarei-teshuvah|turei-zahav)-on-shulchan-arukh-orach-chayim)|'
-  '((?:beer-hagolah|beur-hagra|chiddushei-hilkhot-niddah|kereti|peleti|pitchei-teshuva|'
-  'siftei-kohen|torat-hashlamim|turei-zahav)-on-shulchan-arukh-yoreh-deah)|'
-  '(beit-shmuel|chelkat-mechokek|(?:beer-hagolah|beur-hagra|pitchei-teshuva|turei-zahav)'
-  '-on-shulchan-arukh-even-haezer)|'
-  '(urim-vetumim-.+|(?:beer-hagolah|beur-hagra|ketzot-hachoshen|meirat-einayim|'
-  'netivot-hamishpat-beurim|netivot-hamishpat-hidushim|pitchei-teshuva|siftei-kohen)'
+  '(biur-halacha|magen-avraham|mishnah-berurah|(?:ateret-zekenim|beer-hagolah|beur-hagra|'
+  'chatam-sofer|chok-yaakov|chokhmat-shlomo|eshel-avraham|levushei-serad|netiv-chayim|'
+  'rabbi-akiva-eiger|shaarei-teshuvah|turei-zahav|yad-ephraim)-on-shulchan-arukh-orach-chayim)|'
+  '((?:beer-hagolah|beur-hagra|chiddushei-hilkhot-niddah|kereti|mateh-yehonatan|'
+  'nekudot-hakesef|peleti|pitchei-teshuva|rabbi-akiva-eiger|siftei-kohen|torat-hashlamim|'
+  'turei-zahav|yad-avraham|yad-ephraim)-on-shulchan-arukh-yoreh-deah)|'
+  '(beit-shmuel|chelkat-mechokek|(?:beer-hagolah|beur-hagra|chokhmat-shlomo|pitchei-teshuva|'
+  'rabbi-akiva-eiger|turei-zahav)-on-shulchan-arukh-even-haezer)|'
+  '(urim-vetumim-.+|(?:beer-hagolah|beur-hagra|chatam-sofer|chokhmat-shlomo|'
+  'haggahot-imrei-barukh|kessef-hakodashim|ketzot-hachoshen|meirat-einayim|'
+  'netivot-hamishpat-beurim|netivot-hamishpat-hidushim|pitchei-teshuva|rabbi-akiva-eiger|'
+  'siftei-kohen)'
   '-on-shulchan-arukh-choshen-mishpat))\$',
 );
 

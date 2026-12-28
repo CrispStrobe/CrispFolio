@@ -555,6 +555,155 @@ void main() {
     );
   });
 
+  test('a comment of Karo has the halakhah whose words it quotes', () async {
+    const code = {
+      'text': [
+        [
+          'אחד הנודר מפי עצמו או שהדירו חבירו',
+          'סתם נדרים להחמיר ופירושן להקל',
+          'האומר לחבירו הרי עלי קרבן',
+        ],
+        ['ארבעה דברים יש בין נדרים לשבועות'],
+      ],
+    };
+    const page = '''
+פרק א
+אחד הנודר מפי עצמו וכו'. משנה שם (דף ח':):
+
+ועוד יש לומר דבר אחר:
+
+ומ"ש סתם נדרים להחמיר וכו'. בפרק ב' דנדרים :
+
+פרק ב
+הלכה א
+שם במשנה:
+סליקו הלכות נדרים
+
+נדרים
+''';
+    final problems = ImportResult(PackBuilder(catalogue.first.info()));
+    final comments = jsonDecode(commentsByWords(page, jsonEncode(code), problems)) as Map;
+    expect(comments['text'], [
+      [
+        ["אחד הנודר מפי עצמו וכו'. משנה שם (דף ח':):", 'ועוד יש לומר דבר אחר:'],
+        ['ומ"ש סתם נדרים להחמיר וכו\'. בפרק ב\' דנדרים :'],
+      ],
+      [
+        ['שם במשנה:', 'סליקו הלכות נדרים'],
+      ],
+    ]);
+    expect(problems.warnings, {'reference that the source lacks': 1, 'category left out': 1});
+
+    final karo = (await worksOf(
+      named('mishneh-torah-commentaries'),
+    )).singleWhere((w) => w.id == 'mishneh-torah-commentaries.kessef-mishneh.haflaah');
+    final asked = <Uri>[];
+    await expectLater(
+      named('mishneh-torah-commentaries').entry(karo).build((uri, {range}) async {
+        asked.add(uri);
+        return utf8.encode(
+          jsonEncode(
+            uri.host.startsWith('datasets')
+                ? {
+                    'rows': [
+                      {
+                        'row': {'text': page},
+                      },
+                    ],
+                  }
+                : code,
+          ),
+        );
+      }),
+      throwsFormatException,
+    );
+    expect(asked, hasLength(8));
+  });
+
+  test('sections that the Mishneh Torah of Sefaria lacks are from Wikisource', () async {
+    final torts = (await worksOf(
+      named('mishneh-torah'),
+    )).singleWhere((w) => w.id == 'mishneh-torah.nezikim');
+    final result = await named('mishneh-torah')
+        .entry(torts)
+        .build(
+          (uri, {range}) async => utf8.encode(
+            jsonEncode({
+              'text': [
+                ['כל נפש חיה', 'כמה משלם'],
+                if (uri.path.contains('Damages')) ...[for (var i = 2; i < 8; i++) <String>[]],
+              ],
+            }),
+          ),
+        );
+    final pack = Pack.open(result.pack.build());
+    final refs = refsOf(pack);
+    expect(refs.where((r) => r.startsWith('Damages-to-Property.8.')), hasLength(14));
+    expect(refs.take(3), [
+      'Damages-to-Property.1.1',
+      'Damages-to-Property.1.2',
+      'Damages-to-Property.8.1',
+    ]);
+    expect(pack.passageText(2), startsWith('שור של ישראל שנגח שור של הקדש'));
+    expect(refs, containsAll(['Theft.1.1', 'One-Who-Injures-a-Person-or-Property.5.8']));
+
+    // Where some sections stand, the others go between them, unless these are all of the chapter.
+    List<Object?> fill(List<int> sections) =>
+        (jsonDecode(
+                  withSections('{"text":[["א","","ג"]]}', [
+                    for (final n in sections) (chapter: 1, section: n, text: '$n'),
+                  ]),
+                )
+                as Map)['text']
+            as List;
+    expect(fill([2, 3, 5]), [
+      ['א', '2', 'ג', '', '5'],
+    ]);
+    expect(fill([1, 2, 3, 4]), [
+      ['1', '2', '3', '4'],
+    ]);
+  });
+
+  test('a comment on the Mishneh Torah has the place that it explains', () async {
+    final all = await worksOf(named('mishneh-torah-commentaries'));
+    var beside = 0;
+    late List<CatalogueEntry> onWomen;
+    for (final w in await worksOf(named('mishneh-torah'))) {
+      final comments = commentariesOn(named('mishneh-torah').entry(w).info());
+      beside += comments.length;
+      if (w.id == 'mishneh-torah.nashim') onWomen = comments;
+    }
+    expect(beside, all.length);
+    final oz = onWomen.singleWhere(
+      (e) => e.info().id == 'mishneh-torah-commentaries.migdal-oz.nashim',
+    );
+    final result = await oz.build(
+      (uri, {range}) async => utf8.encode(
+        jsonEncode({
+          'text': [
+            <Object>[],
+            [
+              <String>[],
+              ['קודם מתן תורה', 'כיון שנתנה תורה'],
+            ],
+          ],
+        }),
+      ),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), [
+      for (final treatise in [
+        'Marriage',
+        'Divorce',
+        'Levirate-Marriage-and-Release',
+        'Virgin-Maiden',
+      ])
+        '$treatise.2.2',
+      'Woman-Suspected-of-Infidelity.2.2',
+    ]);
+    expect(pack.passageText(0), 'קודם מתן תורה\nכיון שנתנה תורה');
+  });
+
   test('a comment on the Shulchan Arukh has the section where its mark stands', () async {
     final law = await worksOf(named('hebrew-law'));
     expect(
@@ -567,7 +716,31 @@ void main() {
             ].single,
           ).length,
       ],
-      [10, 9, 6, 11],
+      [16, 14, 8, 16],
+    );
+    // Those that are placed by the text beside them stand beside it, and no others.
+    final parts = [
+      for (final id in ['sefaria-classics', 'hebrew-law'])
+        for (final w in await worksOf(named(id)))
+          if (id == 'sefaria-classics' || w.id.startsWith('hebrew-law.tur-'))
+            named(id).entry(w).info(),
+    ];
+    expect(
+      {
+        for (final w in law)
+          if (parts.any((text) => explains(named('hebrew-law').entry(w).info(), text))) w.id,
+      },
+      {
+        for (final w in law)
+          if (RegExp(r'^=.*\|[^=|]+=Halakhah/(?:Shulchan%20Arukh|Tur)/').hasMatch(w.place) ||
+              // These have the numbers of the sections themselves.
+              w.id == 'hebrew-law.biur-halacha' ||
+              RegExp(
+                r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-choshen-mishpat$',
+              ).hasMatch(w.id) ||
+              w.id == 'hebrew-law.beur-hagra-on-shulchan-arukh-orach-chayim')
+            w.id,
+      },
     );
 
     String mark(String attributes) => '<i data-commentator=$attributes></i>';
@@ -665,6 +838,49 @@ void main() {
       named('hebrew-law').entry(magen).info(),
     );
     expect(refsOf(Pack.open(berurah.pack.build())), ['1.2.1', '1.2.2']);
+  });
+
+  test('a gloss on the Shulchan Arukh has the section that it names', () async {
+    String mark(String name, int number) => '<i data-commentator="$name" data-order="$number"></i>';
+    final code = [
+      [
+        'יתגבר כארי לעמוד בבוקר לעבודת בוראו',
+        'המשכים להתחנן לפני בוראו יכוון לשעות${mark('Magen Avraham', 1)}${mark('Magen Avraham', 2)}',
+        'ראוי לכל ירא שמים שיהא מיצר${mark('Turei Zahav', 2)}',
+        'טוב מעט תחנונים בכוונה מהרבות${mark('Magen Avraham', 4)}',
+      ],
+      ['לא ילבש חלוקו מיושב'],
+    ];
+    final glosses = [
+      [
+        '(מג"א סק"ב) בשעות. נ"ב עיין לקמן',
+        'שם בא"ד. כצ"ל:',
+        'סעיף ג\' בהגה ובלילה. נ"ב סעיף א\'',
+        'ט"ז ס"ק ב\' ועוד',
+        // By its words, between the third and the fourth.
+        '[שו"ע] תחנונים בכוונה. נ"ב עיין',
+        // The section after the note is what it quotes.
+        'במ"א ס"ק ד\' ס"א שם',
+        'נראה לי',
+        // Magen Avraham has no such note.
+        'מ"א סק"ט',
+      ],
+      ['שם'],
+    ];
+    final work = (await worksOf(
+      named('hebrew-law'),
+    )).singleWhere((w) => w.id == 'hebrew-law.rabbi-akiva-eiger-on-shulchan-arukh-orach-chayim');
+    final result = await named('hebrew-law')
+        .entry(work)
+        .build(
+          (uri, {range}) async =>
+              utf8.encode(jsonEncode({'text': uri.path.contains('Eiger') ? glosses : code})),
+        );
+    expect(refsOf(Pack.open(result.pack.build())), [
+      ...['1.2.1', '1.2.2', '1.3.3', '1.3.4', '1.4.5', '1.4.6', '1.0.7', '1.0.8'],
+      '2.1.1',
+    ]);
+    expect(result.warnings, {'comment that does not tell its place in the text': 2});
   });
 
   test('a commentary has a passage for each verse, and a line for each comment', () {

@@ -4,8 +4,24 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
-- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
-  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
+- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
+  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
+  supplied names for 241 previously unattributed quotations in Athenaeus.
+- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
+  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
+  to find where Medea says *child*. The importer skips attributions and warns
+  if fewer than 80% of words match in order.
+- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
+  three held-out volumes, coverage grew by one percentage point at comparable
+  precision ([method](DESIGN.md#collections)).
+- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
+  identifies fourteen people across seven books. Search for
+  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
+  and a cue no longer matches, the importer warns and leaves the text unlabelled.
+- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
+  1,353 quotations and speeches of six words or more. Each attribution was
+  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
+  The author index includes 53 fragmentary writers under *Apud Gellium*.
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
@@ -106,6 +122,16 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **Kessef Mishneh beside the Mishneh Torah.** Joseph Karo's commentary, 1.1 million words from Hebrew Wikisource. The import finds the
+  halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh)).
+- **Gaps in the Mishneh Torah filled.** Sefaria's copy lacks 86 sections, such as *Damages to Property* 8 and *Virgin Maiden* 3, and has wrong
+  numbers in two chapters where sections are lost. They now come from Hebrew Wikisource itself. Whoever has *Nashim*, *Kedushah*, *Haflaah*,
+  *Taharah*, *Nezikim* or *Mishpatim* gets them by downloading the book again.
+- **Forty commentaries beside the Mishneh Torah.** `mishneh-torah-commentaries` has 291 texts with 10.8 million words, from *Migdal Oz* and
+  *Kiryat Sefer* to *Mishneh LaMelech*, *Sha'ar HaMelekh* and *Ohr Sameach* ([files and rules](SOURCES.md#commentaries-on-the-talmud-and-the-mishneh-torah-from-sefaria)).
+  The library lists the later commentaries on the Talmud with the others, too.
+- **Akiva Eiger, Chatam Sofer, *Chokhmat Shlomo*, *Levushei Serad*, *Yad Ephraim* and others beside the Shulchan Arukh.** 18 works with
+  16,751 glosses, which say at their beginning what they explain; 93 % have their section ([how](DESIGN.md#glosses-on-the-shulchan-arukh)).
 - **The Tur is complete with its commentaries.** *Beit Yosef*, *Bach*, *Drisha* and *Prisha* now stand beside *Choshen Mishpat*, too, and
   *Darkhei Moshe* beside the other three parts, 16,223 comments ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
 - **A download that the app was closed in comes back paused.** Its state was not saved when it began.
@@ -204,7 +230,7 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Peter Chrysologus, Leo, Gregory the Great, Ephrem and other Syrian poets in German.** 262 works, 5,995,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Peter Chrysologus, Leo and other popes, Gregory the Great, Ephrem and other Syrian poets in German.** 277 works, 6,336,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.

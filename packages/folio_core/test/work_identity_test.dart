@@ -342,6 +342,18 @@ void main() {
     expect(explains(moshe, _info('sefaria.yerushalmi.demai', 'Jerusalem Talmud, Demai')), isFalse);
   });
 
+  test('a commentary on the Mishneh Torah goes with its book', () {
+    final migdal = _info('mishneh-torah-commentaries.migdal-oz.nashim', 'Migdal Oz', author: 'S');
+    expect(
+      [
+        for (final book in ['nashim', 'nezikim'])
+          explains(migdal, _info('mishneh-torah.$book', 'Mishneh Torah')),
+        explains(migdal, _info('mishnah', 'Mishnah')),
+      ],
+      [true, false, false],
+    );
+  });
+
   test('a commentary on the Tur goes with its part', () {
     final tur = _info('hebrew-law.tur-yoreh-deah', 'Tur');
     expect(

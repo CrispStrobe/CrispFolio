@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
 
+import 'glosses.dart';
 import 'report.dart';
 import 'talmud_lines.dart';
 import 'tokenise.dart';
@@ -35,56 +36,113 @@ ImportResult importMarkedCommentary(String source, String text, String name, Pac
   return result;
 }
 
-/// Where the marks of one commentary stand in the text that it explains.
-class _Marks {
-  _Marks(Object? text, this.name, this._result) {
-    _chaptersOf(text, const []);
-  }
-
-  void _chaptersOf(Object? node, List<String> path) {
+/// Glosses on [text], a part of the Shulchan Arukh, and on its commentaries, which say at their beginning what
+/// they explain. They have places as in [importMarkedCommentary]. If they are on one commentary, [on] is its name.
+ImportResult importGlosses(String source, String text, PackInfo info, {String? on}) {
+  final result = ImportResult(PackBuilder(info));
+  final json = jsonDecode(source) as Map<String, Object?>;
+  final chapters = _codeChapters((jsonDecode(text) as Map<String, Object?>)['text']);
+  final numbers = {for (final (i, path) in chapters.keys.indexed) path: i};
+  final glosses = Glosses([...chapters.values], on: on);
+  final sections = <String, List<int>>{};
+  void walk(Object? node, List<String> path) {
     switch (node) {
       case final Map<Object?, Object?> parts:
         for (final MapEntry(:key, :value) in parts.entries) {
           final name = '${key ?? ''}'.trim();
-          _chaptersOf(value, [...path, if (name.isNotEmpty) name]);
+          walk(value, [...path, if (name.isNotEmpty) name]);
         }
-      case final List<Object?> sections when sections.any((s) => s is String):
-        final of = <int, int>{};
-        for (final (i, section) in sections.indexed) {
-          for (final m in _mark.allMatches(section is String ? section : '')) {
-            final number = m[1] != name
-                ? null
-                : int.tryParse(_order.firstMatch(m[2]!)?[1] ?? '') ??
-                      _value(_label.firstMatch(m[2]!)?[1] ?? '');
-            if (number != null) of.putIfAbsent(number, () => i + 1);
-          }
-        }
-        _chapters[path.join('.')] = (sections: sections.length, of: of);
+      case final List<Object?> comments when numbers[path.join('.')] != null:
+        sections[path.join('.')] = [
+          for (final place in glosses.of(numbers[path.join('.')]!, [
+            for (final comment in comments) _strings(comment).join('\n'),
+          ]))
+            place?.section ?? 0,
+        ];
       case final List<Object?> chapters:
         for (final (i, chapter) in chapters.indexed) {
-          _chaptersOf(chapter, [...path, '${i + 1}']);
+          walk(chapter, [...path, '${i + 1}']);
         }
     }
   }
 
-  final String name;
-  final ImportResult _result;
-  final _chapters = <String, ({int sections, Map<int, int> of})>{};
+  walk(json['text'], const []);
+  _read(
+    json,
+    result,
+    const [],
+    sections: (place) {
+      for (var chapter = place.length - 1; chapter > 0; chapter--) {
+        if (sections[place.take(chapter).join('.')] case final of?) {
+          final section = of[int.parse(place[chapter]) - 1];
+          if (section == 0) result.warn('comment that does not tell its place in the text');
+          return [...place.take(chapter), '$section', ...place.skip(chapter)];
+        }
+      }
+      return place;
+    },
+  );
+  return result;
+}
 
-  // Some lack the first quotation mark.
-  static final _mark = RegExp('<i [^>]*data-commentator="?([^"]*)"([^>]*)>');
-  static final _order = RegExp(r'data-order="(\d+)(?:\.\d+)?"'),
-      _label = RegExp('data-label="([^"]*)"');
-
-  static int? _value(String letters) {
-    const values = {
-      'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, //
-      'ל': 30, 'מ': 40, 'נ': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'צ': 90, 'ק': 100, 'ר': 200, 'ש': 300,
-      'ת': 400,
-    };
-    final sum = letters.split('').fold(0, (sum, c) => sum + (values[c] ?? 0));
-    return sum == 0 ? null : sum;
+/// The chapters of a code by their places, such as `Seder HaGet` or `12`.
+Map<String, CodeChapter> _codeChapters(Object? text) {
+  final chapters = <String, CodeChapter>{};
+  void walk(Object? node, List<String> path) {
+    switch (node) {
+      case final Map<Object?, Object?> parts:
+        for (final MapEntry(:key, :value) in parts.entries) {
+          final name = '${key ?? ''}'.trim();
+          walk(value, [...path, if (name.isNotEmpty) name]);
+        }
+      case final List<Object?> sections when sections.any((s) => s is String):
+        final notes = <String, Map<int, int>>{};
+        for (final (i, section) in sections.indexed) {
+          for (final m in _mark.allMatches(section is String ? section : '')) {
+            final number =
+                int.tryParse(_order.firstMatch(m[2]!)?[1] ?? '') ??
+                _value(_label.firstMatch(m[2]!)?[1] ?? '');
+            if (number != null) (notes[m[1]!] ??= {}).putIfAbsent(number, () => i + 1);
+          }
+        }
+        chapters[path.join('.')] = CodeChapter([
+          for (final section in sections) section is String ? section : '',
+        ], notes);
+      case final List<Object?> parts:
+        for (final (i, chapter) in parts.indexed) {
+          walk(chapter, [...path, '${i + 1}']);
+        }
+    }
   }
+
+  walk(text, const []);
+  return chapters;
+}
+
+// Some lack the first quotation mark.
+final _mark = RegExp('<i [^>]*data-commentator="?([^"]*)"([^>]*)>');
+final _order = RegExp(r'data-order="(\d+)(?:\.\d+)?"'), _label = RegExp('data-label="([^"]*)"');
+
+int? _value(String letters) {
+  const values = {
+    'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, //
+    'ל': 30, 'מ': 40, 'נ': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'צ': 90, 'ק': 100, 'ר': 200, 'ש': 300,
+    'ת': 400,
+  };
+  final sum = letters.split('').fold(0, (sum, c) => sum + (values[c] ?? 0));
+  return sum == 0 ? null : sum;
+}
+
+/// Where the marks of one commentary stand in the text that it explains.
+class _Marks {
+  _Marks(Object? text, String name, this._result)
+    : _chapters = {
+        for (final MapEntry(:key, value: chapter) in _codeChapters(text).entries)
+          key: (sections: chapter.sections.length, of: chapter.notes[name] ?? const {}),
+      };
+
+  final ImportResult _result;
+  final Map<String, ({int sections, Map<int, int> of})> _chapters;
 
   /// [place] with the section after the chapter.
   List<String> of(List<String> place) {
@@ -191,6 +249,115 @@ ImportResult importMishnah(Map<String, String> tractates, PackInfo info, {int? c
         _import(source, result, [name.replaceAll(' ', '-')], comments: comments, headed: true),
   );
   return result;
+}
+
+/// A commentary on [code], a treatise of the Mishneh Torah in a file of Sefaria, as such a file: chapters with the
+/// comments on each halakhah. [page] has it from Wikisource, a paragraph for each comment, which begins with the
+/// words that it explains. The import finds the halakhah by these. A comment whose words are not found goes with
+/// the one before it, or with the first that is found in its chapter.
+String commentsByWords(String page, String code, ImportResult result) {
+  final chapters = [
+    for (final chapter in (jsonDecode(code) as Map<String, Object?>)['text']! as List<Object?>)
+      [
+        if (chapter is List)
+          for (final section in chapter) _strings(section).join(' ').replaceAll(_tag, ' '),
+      ],
+  ];
+  final lines = TalmudLines(chapters);
+  final comments = <int, List<({int? at, String text})>>{};
+  var chapter = 0;
+  int? heading;
+  final paragraphs = [
+    for (final line in page.split('\n'))
+      if (line.trim() case final text when text.isNotEmpty) text,
+  ];
+  for (final (i, text) in paragraphs.indexed) {
+    if (_headed.firstMatch(text) case final m?) {
+      final number = _value(m[2]!)!;
+      if (m[1] == 'פרק') {
+        (chapter, heading) = (number, null);
+      } else {
+        heading = number;
+      }
+    } else if (i > 0 && i == paragraphs.length - 1 && _category.hasMatch(text)) {
+      // The name of its category at Wikisource.
+      result.warn('category left out');
+    } else {
+      final lost = _lost.allMatches(text).length;
+      if (lost > 0) result.warn('reference that the source lacks', lost);
+      (comments[chapter] ??= []).add((at: heading, text: text));
+    }
+  }
+  return jsonEncode({
+    'text': [
+      for (var c = 1; c <= comments.keys.fold(chapters.length, math.max); c++)
+        if (comments[c] case final here?)
+          () {
+            final count = c <= chapters.length ? chapters[c - 1].length : 0;
+            final found = count == 0
+                ? List<int?>.filled(here.length, null)
+                : lines.between(
+                    c - 1,
+                    [for (final comment in here) comment.text.replaceFirst(_said, '')],
+                    0,
+                    count - 1,
+                  );
+            var at = found.nonNulls.firstOrNull ?? 0;
+            final sections = <int, List<String>>{};
+            for (final (i, comment) in here.indexed) {
+              at = comment.at == null ? found[i] ?? at : comment.at! - 1;
+              (sections[at] ??= []).add(comment.text);
+            }
+            return [
+              for (var s = 0; s <= sections.keys.reduce(math.max); s++)
+                sections[s] ?? const <String>[],
+            ];
+          }()
+        else
+          const <Object?>[],
+    ],
+  });
+}
+
+final _category = RegExp('^[א-ת"]+(?: [א-ת"]+){0,4}\$');
+final _tag = RegExp('<[^>]*>');
+final _headed = RegExp('^(פרק|הלכה) ([א-ת"\']{1,4})[:.]?\$');
+
+/// "What our master wrote" before the words of Maimonides.
+final _said = RegExp(
+  '^(?:ו?מ"ש|ומה שכתב|ו?כתב|וכן מ"ש|זה שכתב|וז"ל)[ :.]+(?:רבינו |הרמב"ם |עוד |ז"ל )?',
+);
+
+/// Where Wikisource has a template, such as the page of the Talmud, the dump has only the blanks around it.
+final _lost = RegExp(r'\S  \S|\S [:.,)]|\( ?\)');
+
+/// A file of Sefaria with [sections] of its text added, where it has none. If they are all sections of a chapter,
+/// and the file has fewer, they replace that, since the numbers there are wrong.
+String withSections(String source, Iterable<({int chapter, int section, String text})> sections) {
+  final json = jsonDecode(source) as Map<String, Object?>;
+  final text = [...json['text']! as List<Object?>];
+  final chapters = <int, Map<int, String>>{};
+  for (final (:chapter, :section, text: words) in sections) {
+    (chapters[chapter] ??= {})[section] = words;
+  }
+  for (final MapEntry(key: chapter, value: added) in chapters.entries) {
+    while (text.length < chapter) {
+      text.add(const <Object?>[]);
+    }
+    final had = switch (text[chapter - 1]) {
+      final List<Object?> sections => sections,
+      _ => const <Object?>[],
+    };
+    final whole = had.length < added.length && added.length == added.keys.reduce(math.max);
+    text[chapter - 1] = [
+      for (var i = 1; i <= math.max(had.length, added.keys.reduce(math.max)); i++)
+        switch (had.elementAtOrNull(i - 1)) {
+          final section? when !whole && section.toString().trim().isNotEmpty => section,
+          _ => added[i] ?? '',
+        },
+    ];
+  }
+  return jsonEncode({...json, 'text': text});
 }
 
 /// A commentary on the Bible, or a translation, with one passage for each verse,

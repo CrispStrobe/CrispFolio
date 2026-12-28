@@ -32,7 +32,10 @@ are in English and indexed only folded. `refers`, `subject`, `frame` and `head` 
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
 `speaker` names the author of an extract, at the words that name them in the text, and in plays and
 dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
-In Athenaeus it names whom he quotes, and `Athenaeus` at everything else, quotations without a certain author included.
+In Athenaeus and Gellius it names whom they quote, and `Athenaeus` or `Gellius` at everything else, quotations without a certain author included. In the narrated dialogue of Macrobius' *Saturnalia* the speakers are the guests, and `Macrobius` is at what he says himself.
+GLAUx analyses every word but leaves the speakers out. `carrySpeakers` takes them from the edition of the same work in
+Perseus (`_spoken` in `collections.dart`): `sameWords` finds the words that both have, and one that only GLAUx has
+gets the speaker around it. Under 80 % in common, it says nothing.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
@@ -1082,6 +1085,41 @@ The earlier commentaries gain nothing from this, so they are placed as before.
 
 `explains` finds the tractate by the id of the commentary, not by the numbers: many lines have no comment, and
 a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts of `talmud-commentaries`.
+
+### Glosses on the Shulchan Arukh
+
+Glosses such as those of Akiva Eiger have no marks in the text, and only a count of their own. But most begin with what they are on.
+`Glosses` (`glosses.dart`) reads that, in this order:
+
+| What they say | Glosses | The section |
+| --- | ---: | --- |
+| The chapter has one section | 612 | that |
+| "Section 2" | 4,127 | that |
+| "Magen Avraham, note 11" | 6,768 | where the Lemberg edition has the mark of note 11. If it lacks it, that of notes 10 and 12, if they are together |
+| "There" and no more | 2,299 | that of the gloss before |
+| Words of the Shulchan Arukh | 1,722 | the one with these words, by `TalmudLines`, in the order of the glosses, between those already placed. Not if two fit alike |
+
+A section that is named after a note belongs to what the gloss quotes. "There, in the gloss of Isserles" can be another section, so it goes by its
+words. These numbers are without the glosses on appendices.
+
+To see how often the words are right, we hid from the program all that 4,127 glosses say about their section. It found one for 87 % of them, and
+96 % of these were the same. That the glosses before and after are on one section did not tell enough: 6 of 36 were right, so that is not used.
+Of the "there", 91 % agree with the words, where these were found. At most 4 % of the glosses of a work go back in their
+chapter, partly because some explain all of *Magen Avraham* first and then the Taz.
+
+Works with a section for less than four in five glosses are not placed: *Beit Meir*, *Dagul MeRevava*, *Eliyah Rabbah* and *Ezer MiKodesh*. The numbers
+in *Tiferet Yisrael* are not those of the sections: its words agree in 13 %.
+
+### Kessef Mishneh
+
+Hebrew Wikisource has Joseph Karo's commentary by chapters, without the numbers of the halakhot. But a comment begins with the words of Maimonides
+that it is on: "וכל שליח שאמר וכו'". `commentsByWords` finds these as `TalmudLines` does for the Talmud, in the order of the
+halakhot, after it has taken off "and what our master wrote". A comment whose words are not found goes with the one before it, since most of
+them carry it on.
+
+Sefaria has another copy, with numbers, but only for non-commercial use, so we take nothing from it. For 15,044 comments we
+compared the places with it on our own machine: 93 % are the same, and 98 % at most one halakhah off. Some of the latter are differences of the prints.
+Of the comments with words that were found, 95 % were right; of those that only went with the one before, about two in three.
 
 ### Finished files
 

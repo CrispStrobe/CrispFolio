@@ -69,6 +69,21 @@ void main() {
     expect(alongside(h, 1, t), [0]);
   });
 
+  test('untranslated words retain supplied glosses and transliteration without a translation', () {
+    final s = pack(
+      info('q', 'ar'),
+      {'1.1': 'بسم الله'},
+      layers: {
+        0: {'gloss': 'in the name', 'translit': 'bismi-'},
+        1: {'translit': 'Allāh:'},
+      },
+    );
+    final units = interlinear(s, 0);
+    expect(units.map((u) => u.transliteration(s)), ['bismi', 'Allāh']);
+    expect(units.map((u) => u.gloss(s)), ['in the name', null]);
+    expect(units.every((u) => u.words.isEmpty && u.again.isEmpty), isTrue);
+  });
+
   group('links', () {
     test('by Strong’s numbers, with repeated words and articles', () {
       final s = pack(

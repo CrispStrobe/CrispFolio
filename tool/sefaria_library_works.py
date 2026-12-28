@@ -243,6 +243,18 @@ MARKED = {
                         "Netivot HaMishpat, Hidushim", "Pitchei Teshuva", "Siftei Kohen", "Urim VeTumim, Tumim",
                         "Urim VeTumim, Urim"],
 }
+# Glosses that say at their beginning what they explain, and the commentary that most of them are on. The import finds the
+# section by that (packages/folio_import/lib/src/glosses.dart). Left out are those of which it finds too few: Beit Meir,
+# Dagul MeRevava, Eliyah Rabbah, Ezer MiKodesh; and Tiferet Yisrael, whose numbers are not those of the sections.
+GLOSSES = {
+    "Orach Chayim": {"Chatam Sofer": "", "Chokhmat Shlomo": "", "Levushei Serad": "Magen Avraham", "Netiv Chayim": "",
+                     "Rabbi Akiva Eiger": "", "Yad Ephraim": "Magen Avraham"},
+    "Yoreh De'ah": {"Mateh Yehonatan": "", "Nekudot HaKesef": "Turei Zahav", "Rabbi Akiva Eiger": "", "Yad Avraham": "",
+                    "Yad Ephraim": ""},
+    "Even HaEzer": {"Chokhmat Shlomo": "", "Rabbi Akiva Eiger": ""},
+    "Choshen Mishpat": {"Chatam Sofer": "", "Chokhmat Shlomo": "", "Haggahot Imrei Barukh": "", "Kessef HaKodashim": "",
+                        "Rabbi Akiva Eiger": ""},
+}
 ONE_TRACTATE = [
     ("rashi-on-avot", "Rashi", "Rashi on Avot", "Rashi on Avot"),
     ("shemaiah-on-middot", "Shemaiah of Troyes", "Rabbi Shemaiah on Middot", "R' Shemaiah on Mishnah Middot"),
@@ -340,6 +352,10 @@ def main() -> None:
                     continue
                 [file] = [f for f in versions[f"Shulchan Arukh, {part}"] if "Lemberg" in f["version"]]
                 return {name.replace("Pitchei", "Pithei"): file}
+        for part, names in GLOSSES.items():
+            if (name := title.replace("Yoreh Deah", "Yoreh De'ah").removesuffix(f" on Shulchan Arukh, {part}")) in names:
+                [file] = [f for f in versions[f"Shulchan Arukh, {part}"] if "Lemberg" in f["version"]]
+                return {f"Glosses on {names[name]}".removesuffix(" on "): file}
         return {}
 
     grouped = set()

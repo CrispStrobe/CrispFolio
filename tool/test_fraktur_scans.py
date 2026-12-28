@@ -399,6 +399,52 @@ class FrakturScans(unittest.TestCase):
             self.assertEqual(scan.mend(left), right)
         self.assertEqual(scan.mend('„Amen,“ so sagt er'), '„Amen,“ so sagt er')
 
+    def test_a_mark_of_a_note_read_as_a_letter(self):
+        self.assertEqual(scan.mend('lange bewahrt hat,s wenn er sagt:“ „Wer will.“'), 'lange bewahrt hat, wenn er sagt: „Wer will.“')
+        self.assertEqual(scan.mend('Er sagte: „Wer will,“ „der komme.“'), 'Er sagte: „Wer will,“ „der komme.“')
+
+    def test_running_heads_of_letters(self):
+        for t in ('28. Brief d. P. an Flavianus v. J. 449. 201', '280 XXXVII. Damasus I. (366—384); echte Schreiben.'):
+            self.assertTrue(scan.TITLE.match(t), t)
+        self.assertFalse(scan.TITLE.match('Wir haben deinen Brief gelesen, geliebtester Bruder, und'))
+
+    def test_named_chapters_of_a_letter(self):
+        P = [
+            (1, 'p', 'Leo dem Bischofe (seinen Gruß).'),
+            (1, 'p', '1. Cap. Durch den Bericht. 2. Cap. Damit also. Hiezu 2. Tim. 3.'),
+            (2, 'head', '3. Cap. Ueber die Priester.'),
+            (2, 'p', 'Obwohl sie, um leichter zu täuschen.'),
+        ]
+        C = tei.counted(P, 3)
+        self.assertEqual([(n, h) for n, _, h, _ in C], [(1, ''), (2, ''), (3, 'Ueber die Priester.')])
+        self.assertEqual(C[1][3], [('p', 'Damit also. Hiezu 2. Tim. 3.')])
+        # one that has only a heading is not lost
+        self.assertEqual(tei.counted([(1, 'head', '1. Cap. Als ich kam.')], 1)[0][3], [('p', 'Als ich kam.')])
+
+    def test_numbered_sections_of_a_letter(self):
+        S = tei.numbered(
+            ['Leo dem Bischofe.', '1. Seit Langem.', '2. (1. Cap.) Ein Diakon darf nicht. 3. Wer aber kommt.', 'Er bleibe.', '5. Endlich.']
+        )
+        self.assertEqual(
+            S,
+            [
+                (None, ['Leo dem Bischofe.']),
+                (1, ['Seit Langem.']),
+                (2, ['Ein Diakon darf nicht.']),
+                (3, ['Wer aber kommt.', 'Er bleibe.']),
+                (5, ['Endlich.']),
+            ],
+        )
+        self.assertEqual(tei.numbered(['Nur ein Satz.', '1. Und einer.']), [])
+
+    def test_the_greeting_of_a_letter_with_chapters_stays(self):
+        P = [(5, 'p', 'Leo (sendet) dem Septimus (seinen Gruß).'), (5, 'p', '1. Cap. Nachdem wir. 2. Cap. Wir befehlen.')]
+        w = {'cap': True, 'letters': {'v': [[2, 'An Septimus', 5, 100, 5, 9**9, 2]]}}
+        with mock.patch.object(tei, 'stream', lambda *a, **k: (P, [])):
+            text = str(tei.letters(w))
+        self.assertIn('Leo (sendet) dem Septimus', text)
+        self.assertIn('Wir befehlen.', text)
+
     def test_only_proofread_pages_of_wikisource_count(self):
         page = '<pagequality level="%d" user="" />\'\'\'Das\'\'\' Thal, die Eßluſt'
         self.assertEqual(wikisource_words.words(page % 3), ['Das', 'Thal', 'die', 'Eßlust'])
