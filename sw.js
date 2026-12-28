@@ -1,6 +1,8 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-551edf81c';
-const PREFIX = 'crispfolio-' + self.registration.scope + '|';
+const CACHE_VERSION = '0.2.0+2-822aa7ea';
+const SCOPE = self.registration.scope;
+const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
+const PREFIX = 'crispfolio-' + SCOPE + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
 const PRECACHE_URLS = [
   "./",
@@ -26,9 +28,7 @@ const PRECACHE_URLS = [
   "./assets/assets/fonts/OFL-notosansthai.txt",
   "./assets/assets/fonts/OFL-notoserifhebrew.txt",
   "./assets/assets/fonts/OFL-scheherazadenew.txt",
-  "./assets/assets/fonts/PoetryKitab.ttf",
   "./assets/assets/fonts/ScheherazadeNew-Regular.ttf",
-  "./assets/assets/fonts/TashkeelKitab.ttf",
   "./assets/assets/historical_arabic_judaica_facsimiles.json",
   "./assets/assets/icon.png",
   "./assets/assets/medieval_sources.json",
@@ -39,7 +39,6 @@ const PRECACHE_URLS = [
   "./assets/packages/folio_core/LICENSE-SIL.txt",
   "./assets/packages/folio_import/LICENSE-PYSWORD.txt",
   "./assets/packages/folio_import/LICENSE-TUSTEP.txt",
-  "./assets/packages/folio_tools/arabic_words.xz",
   "./assets/packages/material_ui/shaders/ink_sparkle.frag",
   "./assets/shaders/ink_sparkle.frag",
   "./assets/shaders/stretch_effect.frag",
@@ -77,11 +76,22 @@ const PRECACHE_URLS = [
   "./worker.wasm",
   "./worker_bootstrap.js"
 ];
+const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'model-inventory.json']);
+const SKIP_PATH = /^(sources|readings|models|packs|meaning)\//;
+const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
+
+let cachePromise;
+function openCache() {
+  return cachePromise || (cachePromise = caches.open(CACHE_NAME).catch(error => {
+    cachePromise = undefined;
+    throw error;
+  }));
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const existing = await caches.has(CACHE_NAME);
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await openCache();
     // Keep the last working shell if this deployment is incomplete. Limit
     // concurrent requests on a slow link. Optional resources load on demand.
     const queue = PRECACHE_URLS.slice();
@@ -99,7 +109,10 @@ self.addEventListener('install', event => {
     // Finish any outstanding writes before reclaiming a failed installation.
     await Promise.all([fill(), fill(), fill()]);
     if (failure) {
-      if (!existing) await caches.delete(CACHE_NAME);
+      if (!existing) {
+        cachePromise = undefined;
+        await caches.delete(CACHE_NAME);
+      }
       throw failure;
     }
   })());
@@ -122,24 +135,24 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || request.headers.has('Range') ||
       request.headers.has('Authorization') || request.cache === 'no-store') return;
   const url = new URL(request.url);
-  if (!url.href.startsWith(self.registration.scope)) return;
-  const path = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+  if (!url.href.startsWith(SCOPE)) return;
+  const path = url.pathname.slice(SCOPE_PATH_LEN);
   // The reader owns installed texts and models. Duplicating them here can
   // exhaust the browser's storage and make a removed resource reappear.
-  if (/^(sources|readings|models|packs|meaning)\//.test(path)) return;
+  if (SKIP_PATH.test(path)) return;
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await openCache();
     if (request.mode === 'navigate') {
       return (await cache.match('./index.html')) || fetch(request);
     }
-    if (['version.json', 'reader-release.json', 'model-inventory.json'].includes(path)) {
+    if (VERSIONED_MANIFESTS.has(path)) {
       try {
         return await fetch(request);
       } catch {
         return (await cache.match(request, {ignoreSearch: true})) || Response.error();
       }
     }
-    const worker = /^worker(_bootstrap)?\.(m?js|wasm)$/.test(path);
+    const worker = WORKER_PATH.test(path);
     const cached = await cache.match(request, {ignoreSearch: worker});
     if (cached) return cached;
     const response = await fetch(request);
