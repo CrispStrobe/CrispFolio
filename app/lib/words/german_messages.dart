@@ -17,6 +17,12 @@ const germanMessages = {
   "Incomplete GLTP source: {0}": "Unvollständige GLTP-Quelle: {0}",
   "Invalid GLTP ref/text row: {0}": "Ungültige GLTP-Zeile mit Stellenangabe und Text: {0}",
   "Incomplete GLTP edition": "Unvollständige GLTP-Ausgabe",
+  "ReF: diplomatic German theology and mysticism excerpts":
+      "ReF: diplomatische Auszüge deutscher Theologie und Mystik",
+  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Historische Handschriften- und Frühdrucklesarten, u. a. Seuse, Tauler, Merswin, Bucer und Luther",
+  "Zwingli and Swiss Reformation: selected historical translations":
+      "Zwingli und Schweizer Reformation: ausgewählte historische Übersetzungen",
+  "1901 English translations, including the Sixty-Seven Articles, letters and disputation": "Englische Übersetzungen von 1901, u. a. die Siebenundsechzig Artikel, Briefe und Disputation",
   "Reformed & Puritan Library": "Reformierte & Puritanische Bibliothek",
   "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 48 EEBO-TCP-Klassiker (Stufe A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",

@@ -83,6 +83,7 @@ import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'ref_transcriptions.g.dart' deferred as ref_transcriptions;
 import 'reformed_library_a.g.dart' deferred as reformed_library_a;
 import 'reformed_library_b.g.dart' deferred as reformed_library_b;
 import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
@@ -111,12 +112,17 @@ import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
+import 'zwingli_oll.g.dart' deferred as zwingli_oll;
 
 const hasLtaExpansion = true;
 
 const hasAuthorExpansion = true;
 
 const hasVnIndependentReplacements = true;
+
+const hasRefTranscriptions = true;
+
+const hasZwingliOll = true;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -262,6 +268,12 @@ Future<String> rowsOf(String collection) async {
     case 'author-expansion':
       await author_expansion.loadLibrary();
       return author_expansion.rows;
+    case 'ref-transcriptions':
+      await ref_transcriptions.loadLibrary();
+      return ref_transcriptions.rows;
+    case 'zwingli-oll':
+      await zwingli_oll.loadLibrary();
+      return zwingli_oll.rows;
     case 'reichenau-ground-truth':
       await reichenau_ground_truth.loadLibrary();
       return reichenau_ground_truth.rows;

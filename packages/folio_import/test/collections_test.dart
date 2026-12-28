@@ -1962,6 +1962,53 @@ void main() {
     }
   });
 
+  test('ReF diplomatic collection requires verified immutable receipt', () async {
+    final entries = collections.where((c) => c.id == 'ref-transcriptions').toList();
+    expect(entries.length, generated_index.hasRefTranscriptions ? 1 : 0);
+    if (!generated_index.hasRefTranscriptions) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 17);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('Zwingli historical translation requires verified immutable receipt', () async {
+    final entries = collections.where((c) => c.id == 'zwingli-oll').toList();
+    expect(entries.length, generated_index.hasZwingliOll ? 1 : 0);
+    if (!generated_index.hasZwingliOll) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 5);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.storeSafe, isTrue);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
   test('Reichenau ground truth is pinned, separately labelled and Tier B only', () async {
     final collection = named('reichenau-ground-truth');
     final works = await worksOf(collection);

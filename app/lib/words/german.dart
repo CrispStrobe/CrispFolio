@@ -1882,4 +1882,5 @@ const german = {
   'Attested inflections': 'Belegte Flexionsformen',
   'First 20 forms shown; all are available in the CLI.':
       'Die ersten 20 Formen werden angezeigt; alle sind über die CLI verfügbar.',
+  'Due reviews only': 'Nur fällige Wiederholungen',
 };
