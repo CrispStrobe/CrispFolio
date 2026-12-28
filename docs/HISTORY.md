@@ -16,6 +16,9 @@ Completed plan items and lanes, newest first.
 - **Ghazali's *Alchemy of Happiness* beside the Persian.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
   See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa
+  logicae*, Geoffrey of Monmouth, Dudo, Henry of Huntingdon, Peter Comestor's *Historia scholastica*, thirteen works of Petrarch and three of Boccaccio, six of Nicholas of Cusa, Alberti's *Momus*, Pontano's
+  poems, Spinoza's political treatise, Herberstein on Muscovy and Cantemir on Moldavia. See [Sources](SOURCES.md#latin-works-from-wikisource).
 - **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
   Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
 - **The Latin of the Patrologia Graeca is complete.** Volumes 41 to 44, 86 part 2, 87 part 1 and 88 were the last without it: 2.5 million words of Epiphanius, Gregory of Nyssa, Evagrius,

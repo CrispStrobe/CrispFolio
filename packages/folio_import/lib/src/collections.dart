@@ -2611,6 +2611,29 @@ final List<Collection> collections = [
     ],
   ),
   Collection(
+    id: 'latin-wikisource',
+    title: 'Latin works from Wikisource',
+    about:
+        'Servius on the Aeneid, Hyginus’ Fabulae, Ockham’s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, '
+        'Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(
+        work.place,
+        language: 'la',
+        poems: work.group == 'Poetry and drama',
+      );
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, '
+          'and not all pages are proofread. A program marks the headings.',
+      'Words in angle or square brackets are mostly additions of an editor.',
+    ],
+  ),
+  Collection(
     id: 'midrash',
     title: 'Midrash (Sefaria)',
     about:
