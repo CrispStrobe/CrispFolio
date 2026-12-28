@@ -4115,6 +4115,36 @@
    "bytes": 2607639,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.160.grc": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_160",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_160/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_160_djvu.xml",
+   "columns": [
+    "160"
+   ],
+   "bytes": 2616210,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
+  },
+  "migne-graeca.129.grc": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_129",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_129/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_129_djvu.xml",
+   "columns": [
+    "129"
+   ],
+   "bytes": 2365927,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
+  },
+  "migne-graeca.130.grc": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_130",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_130/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_130_djvu.xml",
+   "columns": [
+    "130"
+   ],
+   "bytes": 2591499,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   }
  }
 }
