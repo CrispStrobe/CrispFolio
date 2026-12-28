@@ -145,6 +145,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
   the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
   have no mark.
+- **Ra'avad, *Maggid Mishneh* and *Kessef Mishneh*** Hebrew Wikisource (CC BY-SA) has about 80 pages of each of the last two and
+  some of Ra'avad and *Lechem Mishneh*. See how complete they are and how they mark what they explain, and offer them beside the
+  Mishneh Torah. Wikimedia's dump on Hugging Face has the text, but without what comes from templates.
 - `tool/sefaria_library_works.json` has 508 of the 512 KB that a file may have. Give the next texts
   from Sefaria a list of their own.
 - Check Rashba’s edition rights. Show the second series of Chatam Sofer on
