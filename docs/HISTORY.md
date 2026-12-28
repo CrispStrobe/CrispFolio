@@ -14,14 +14,32 @@ Completed plan items and lanes, newest first.
 - **Ghazali's *Alchemy of Happiness* beside the Persian.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
   See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
+  Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
+- **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of
+  Theodoret on the prophets, by up to 33 in his commentary on Paul, by 32 in all of volume 20, by 7 to 119 in volume 88; in Sozomen's sixth book the error grows from page to page.
+  Each Greek column now has the number of the one across from the Latin that renders it. The heads of the scanned pages confirm that: where the numbers differ, 8,300 pages show the
+  new one and 130 the old one. Theodoret on Paul is at PG 82, 36–877 again, Chrysostom's story of the book of magic at PG 60, 274, where others cite them. So the Latin stands beside
+  the Greek here, too: of the words of Theodoret on Romans, 52 % are linked with their translation instead of 7 %, on Isaiah 42 % instead of 6 %. Works that are off by one column, many
+  of them in volume 50, stay as they are.
+- **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
+  have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
+  beside one that translates them. In parts of 15 volumes, that links 35 to 41 % of the words of Chrysostom instead of 8 to 16 %, 37 % instead of 15 % in Cyril on Luke
+  (volume 72) and 40 % instead of 25 % in volume 69. Where the columns were right already, it stays at 33 to 45 %. With the columns of the Latin in reverse, so that nothing is right, 0 to 9 % are.
+- **Notes do not hide a column.** Where a page of Greek ends with notes in Latin, these stood beside the text instead of the column of Latin that faces it.
 - **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
   pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
-  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %; the words that the word
-  list links with one there, which shows whether it is the right place, went from 8 % to 26 %.
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %.
 - **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
   from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
 - **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
   could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
+- **Independent scholarly reading.** Separate scroll panes with optional
+  scroll-end lock, bounded sentence proposals with digest-guarded local
+  reuse, bilingual concordance from stored word links, and comparative TEI
+  with edition-local references and estimated links. See the
+  [scope and checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).
+
 - **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
@@ -320,8 +338,8 @@ Completed plan items and lanes, newest first.
   The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 23, 24, 34, 39, 65, 105, 106, 108, 127, 128, 129, 130, 132, 133, 135, 137, 138, 140, 141, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  7,062,733 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 23, 24, 34, 39, 65, 66, 105, 106, 108, 110, 127, 128, 129, 130, 132, 133, 135, 136, 137, 138, 140, 141, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  7,874,555 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 

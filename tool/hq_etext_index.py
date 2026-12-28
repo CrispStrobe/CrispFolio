@@ -4,6 +4,7 @@ Call rows('hq-arabic'|'hq-hebrew', repository_root) from generate_works.py,
 or directly to emit the two Dart row files. The original TEI is preserved in
 the dataset but the reader lists Galen's checked plain-text reading variant once.
 """
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -18,7 +19,13 @@ def rows(collection, root=ROOT):
     if ar:
         r = json.loads((root / "tool/hq_etext_works.json").read_text())
         extra = json.loads((root / "tool/hq_arabic_prose_supplement.json").read_text())
-        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"]
+        registry = (root / "tool/hq_arabic_classical_supplement.json").read_bytes()
+        pin = json.loads((root / "tool/hq_arabic_classical_revision.json").read_text())
+        if (hashlib.sha256(registry).hexdigest() != pin["registry_sha256"] or
+                not re.fullmatch(r"[0-9a-f]{40}", pin["revision"])):
+            raise ValueError("unverified classical Arabic supplement pin")
+        classical = [dict(x, revision=pin["revision"]) for x in json.loads(registry)["books"]]
+        source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"] + classical
     else:
         source = json.loads((root / "tool/hq_hebrew_works.json").read_text())["works"]
     for x in source:
@@ -51,7 +58,7 @@ def rows(collection, root=ROOT):
             licence, lang, url = "LicenseRef-Public-Domain", x["language"], x["source"]["url"]
             description = x["heTitle"] + ("; predominantly Aramaic, with Hebrew sections." if lang == "arc" else "; version-verified digital edition.")
         cells = [f"{collection}.{ident}", lang, max(1, round(x["bytes"]/1000)), x["author_name"],
-                 title, edition, x["path"]+"|"+x["sha256"], licence, credit,
+                 title, edition, "|".join([x["path"],x["sha256"]]+([x["revision"]] if "revision" in x else [])), licence, credit,
                  "plain", "", "", group, description, url]
         cells = [re.sub(r"[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+", " ", str(c)).strip() for c in cells]
         if "'''" in "\t".join(cells):

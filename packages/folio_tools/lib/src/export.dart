@@ -82,11 +82,21 @@ Uint8List exportText(
     for (final other in beside)
       if (registeredEditorialAlignment(pack, other) != null) other.info.id: 'chapter-estimate',
   };
-  // Comparative TEI currently repeats the source references in translations;
-  // TMX would assert translation units. Neither is safe for estimated cuts.
-  if (structure.isNotEmpty && const {'tei', 'tmx'}.contains(format)) {
+  // A translation memory would assert translation units for estimated cuts.
+  if (structure.isNotEmpty && format == 'tmx') {
     throw UserError(
-      'Export estimated chapter comparisons as documents, CSV or JSONL, or export each edition separately.',
+      'Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.',
+    );
+  }
+  if (structure.isNotEmpty && format == 'tei') {
+    return utf8.encode(
+      _comparisonTei(
+        [pack, ...beside],
+        passages ?? Iterable<int>.generate(pack.passageCount),
+        marks: marks,
+        caseEndings: caseEndings,
+        edition: edition && pack.layerNames.contains(editionLayer),
+      ),
     );
   }
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);

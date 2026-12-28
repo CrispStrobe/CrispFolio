@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'editorial_alignment.dart';
 import 'match_texts.dart';
@@ -38,19 +39,9 @@ bool standTogether(Pack a, Pack b) =>
 /// stands beside `124.502B`; in most volumes of Chrysostom he printed them on pages of their own that face each other
 /// and have the same numbers, so that `53.103` stands beside `53.103`.
 class FacingColumns {
-  FacingColumns._(this._stretches, Pack pack, Pack other)
-    : _here = _LikeWords(pack),
-      _there = _LikeWords(other),
-      _fine = List.filled(_stretches.length, null),
-      _linked = List.filled(_stretches.length, null) {
-    if (WordPairs.greekLatin case final pairs?) {
-      final first = pack.info.language == 'grc';
-      if (first && other.info.language == 'la' ||
-          pack.info.language == 'la' && other.info.language == 'grc') {
-        _linker = _Linker(pairs, _here, _there, first: first);
-      }
-    }
-  }
+  FacingColumns._(this._stretches, this._here, this._there, this._linker)
+    : _fine = List.filled(_stretches.length, null),
+      _linked = List.filled(_stretches.length, null);
 
   /// Those of [pack] and [other], or null if these are not two languages of the same volume.
   static FacingColumns? of(Pack pack, Pack other) {
@@ -65,22 +56,29 @@ class FacingColumns {
     final a = _parts(pack), b = a.isEmpty ? a : _parts(other);
     if (b.isEmpty) return null;
     final out = <_Stretch>[];
-    for (final MapEntry(key: (volume, column), value: here) in a.entries) {
-      // The two columns of a page are 501 and 502, never 502 and 503.
-      int facing(int column) => column.isOdd ? column + 1 : column - 1;
-      // In most volumes of Chrysostom whole pages face each other, both with the columns 501 and 502. What is there
-      // around tells which it is; both can be in one volume.
-      var same = 0;
+    // The two columns of a page are 501 and 502, never 502 and 503.
+    int across(int column) => column.isOdd ? column + 1 : column - 1;
+    int words(Map<String, (int, int)>? parts) =>
+        parts?.values.fold(0, (sum, p) => sum! + p.$2 - p.$1) ?? 0;
+    final mine = {for (final e in a.entries) e.key: words(e.value)},
+        theirs = {for (final e in b.entries) e.key: words(e.value)};
+    // In most volumes of Chrysostom whole pages face each other, both with the columns 501 and 502. Then as many
+    // words stand in 501 as in 502, in both languages. Else there are a few at most, from notes or headings.
+    int facing(String volume, int column) {
+      var same = 0, beside = 0;
       for (var n = column - 6; n <= column + 6; n++) {
-        if (!a.containsKey((volume, n))) continue;
-        if (b.containsKey((volume, n))) {
-          same++;
-        } else if (b.containsKey((volume, facing(n)))) {
-          same--;
-        }
+        final here = mine[(volume, n)] ?? 0;
+        same += math.min(here, theirs[(volume, n)] ?? 0);
+        beside += math.min(here, theirs[(volume, across(n))] ?? 0);
       }
-      final there = b[(volume, same > 0 ? column : facing(column))];
+      return same * 2 > beside ? column : across(column);
+    }
+
+    final faced = <(String, int)>{};
+    for (final MapEntry(key: (volume, column), value: here) in a.entries) {
+      final place = (volume, facing(volume, column)), there = b[place];
       if (there == null) continue;
+      faced.add(place);
       final letters = [
         for (final l in here.keys)
           if (there.containsKey(l)) l,
@@ -106,7 +104,25 @@ class FacingColumns {
     // A short work may be all there with fewer.
     if (out.length < 8 && out.length * 2 < a.length) return null;
     out.sort((x, y) => x.from - y.from);
-    return FacingColumns._(out, pack, other);
+    final here = _LikeWords(pack), there = _LikeWords(other), pairs = WordPairs.greekLatin;
+    final first = pack.info.language == 'grc';
+    if (pairs == null ||
+        !(first && other.info.language == 'la' ||
+            pack.info.language == 'la' && other.info.language == 'grc')) {
+      return FacingColumns._(out, here, there, null);
+    }
+    // A few more, as the numbers of one of them can be wrong.
+    for (final (volume, column) in faced.toList()) {
+      for (var n = column - 4; n <= column + 4; n += 2) {
+        if (b.containsKey((volume, n))) faced.add((volume, n));
+      }
+    }
+    final linker = _Linker(pairs, here, there, first: first);
+    final all = faced.toList()..sort((x, y) => x.$1 != y.$1 ? x.$1.compareTo(y.$1) : x.$2 - y.$2);
+    final followed = linker.follow(out, [
+      for (final place in all) ...b[place]!.values.toList()..sort((x, y) => x.$1 - y.$1),
+    ]);
+    return FacingColumns._(followed, here, there, linker);
   }
 
   /// So many words from its place, by the length of the lines, a translation is looked for.
@@ -169,7 +185,13 @@ class FacingColumns {
       final m = _place.firstMatch(a.data['n']!);
       if (m == null) continue;
       final end = i + 1 < marks.length ? marks[i + 1].$2.start : pack.tokenCount;
-      (out[(m[1]!, int.parse(m[2]!))] ??= {}).putIfAbsent(m[3] ?? 'A', () => (a.start, end));
+      // A page of Greek can end with notes in Latin. Then its columns are there twice, and those of the page that
+      // faces it are the longer ones.
+      (out[(m[1]!, int.parse(m[2]!))] ??= {}).update(
+        m[3] ?? 'A',
+        (had) => end - a.start > had.$2 - had.$1 ? (a.start, end) : had,
+        ifAbsent: () => (a.start, end),
+      );
     }
     return out;
   }
@@ -180,7 +202,7 @@ class FacingColumns {
   final List<List<_Stretch>?> _fine;
   final List<_Linked?> _linked;
   final _LikeWords _here, _there;
-  _Linker? _linker;
+  final _Linker? _linker;
 
   /// Whether the words themselves are linked, too.
   bool get linksWords => _linker != null;
@@ -312,6 +334,181 @@ class _Linker {
 
   /// So many words lie between the places that are kept.
   static const _step = 12;
+
+  /// So many words are looked at together for where they stand in the other text, which is told in steps of
+  /// [_stride] words, up to [_strides] of them before or after the place that the columns show.
+  static const _block = 40, _stride = 20, _strides = 45;
+
+  /// A word that has more translations than these within that reach says nothing about its place.
+  static const _often = 12;
+
+  /// What it takes to change the place by a step, and to change it by any number of them, in words that are linked.
+  static const _drift = .5, _jump = 5.0;
+
+  /// The [stretches], moved to where most of their words have one that translates them. Pages that face each other
+  /// do not always end with the same word, and one of the texts may have wrong numbers for its columns. [parts] are
+  /// those of the other text one after the other.
+  List<_Stretch> follow(List<_Stretch> stretches, List<(int, int)> parts) {
+    // The place of each part, if the other text had nothing but them.
+    final begins = <int>[];
+    var length = 0;
+    final order = <int>[];
+    for (final (i, (from, to)) in parts.indexed) {
+      begins.add(length);
+      length += to - from;
+      order.add(i);
+    }
+    order.sort((x, y) => parts[x].$1 - parts[y].$1);
+    int? placeOf(int token) {
+      var low = 0, high = order.length;
+      while (low < high) {
+        final middle = (low + high) >> 1;
+        parts[order[middle]].$1 <= token ? low = middle + 1 : high = middle;
+      }
+      if (low == 0) return null;
+      final (from, to) = parts[order[low - 1]];
+      return token <= to ? begins[order[low - 1]] + token - from : null;
+    }
+
+    final where = <int, List<int>>{};
+    for (final (i, (from, to)) in parts.indexed) {
+      for (var u = from; u < to; u++) {
+        final number = _other.number(u);
+        if (number >= 0) (where[number] ??= []).add(begins[i] + u - from);
+      }
+    }
+    const width = (2 * _strides + .8) * _stride;
+    // Where the words stand that translate one. Those that are everywhere tell nothing.
+    final telling = <int, List<int>>{};
+    List<int> translating(int number) => telling[number] ??= () {
+      final all = [for (final n in _pairs.partners(number, first: _first).keys) ...?where[n]];
+      return all.length * width > _often * length ? const <int>[] : (all..sort());
+    }();
+
+    // The blocks: the words `from` up to `to` of a stretch, and where these two stand by the columns.
+    final blocks = <({int stretch, int from, int to, double at, double end})>[];
+    for (final (i, s) in stretches.indexed) {
+      final start = placeOf(s.otherFrom);
+      if (start == null) continue;
+      final n = math.max(1, ((s.to - s.from) / _block).round());
+      final much = (s.otherTo - s.otherFrom) / (s.to - s.from);
+      int at(int k) => s.from + (s.to - s.from) * k ~/ n;
+      for (var k = 0; k < n; k++) {
+        blocks.add((
+          stretch: i,
+          from: at(k),
+          to: at(k + 1),
+          at: start + (at(k) - s.from) * much,
+          end: start + (at(k + 1) - s.from) * much,
+        ));
+      }
+    }
+
+    const states = 2 * _strides + 1;
+    var score = [for (var s = 0; s < states; s++) s == _strides ? 0.0 : -_jump];
+    final before = <Uint8List>[];
+    for (final b in blocks) {
+      final found = List.filled(states + 2, 0.0);
+      for (var t = b.from; t < b.to; t++) {
+        final place = b.at + (t - b.from) * (b.end - b.at) / (b.to - b.from);
+        final all = translating(_mine.number(t));
+        if (all.isEmpty) continue;
+        var low = 0, high = all.length;
+        while (low < high) {
+          final middle = (low + high) >> 1;
+          all[middle] < place - width / 2 ? low = middle + 1 : high = middle;
+        }
+        final hits = [
+          for (; low < all.length && all[low] < place + width / 2; low++)
+            ((all[low] - place) / _stride).round() + _strides,
+        ];
+        if (hits.length > _often) continue;
+        for (final h in hits) {
+          found[h + 1] += .6 / hits.length;
+          found[h] += .2 / hits.length;
+          found[h + 2] += .2 / hits.length;
+        }
+      }
+      // From the best state, or from one beside it.
+      var top = 0;
+      for (var s = 1; s < states; s++) {
+        if (score[s] > score[top]) top = s;
+      }
+      final next = List.filled(states, 0.0), from = Uint8List(states);
+      for (var s = 0; s < states; s++) {
+        var best = score[top] - _jump, by = top;
+        for (var o = math.max(0, s - 3); o <= math.min(states - 1, s + 3); o++) {
+          final way = score[o] - _drift * (s - o).abs();
+          if (way > best || way == best && o == s) (best, by) = (way, o);
+        }
+        next[s] = best + found[s + 1];
+        from[s] = by;
+      }
+      score = next;
+      before.add(from);
+    }
+    var state = _strides;
+    for (var s = 0; s < states; s++) {
+      if (score[s] > score[state]) state = s;
+    }
+    final moved = List.filled(blocks.length, 0);
+    for (var i = blocks.length - 1; i >= 0; i--) {
+      moved[i] = (state - _strides) * _stride;
+      state = before[i][state];
+    }
+
+    final out = <_Stretch>[];
+    var next = 0;
+    for (final (i, s) in stretches.indexed) {
+      final first = next;
+      while (next < blocks.length && blocks[next].stretch == i) {
+        next++;
+      }
+      final own = [for (var k = first; k < next; k++) k];
+      if (own.every((k) => moved[k] == 0)) {
+        out.add(s);
+        continue;
+      }
+      // Blocks that are moved alike stay together.
+      for (var k = first; k < next;) {
+        var last = k;
+        while (last + 1 < next && moved[last + 1] == moved[k]) {
+          last++;
+        }
+        final (from, to) = (blocks[k].from, blocks[last].to);
+        var a = (blocks[k].at + moved[k]).round(), b = (blocks[last].end + moved[k]).round();
+        // The next one begins where this one ends.
+        if (last + 1 < next) b = (blocks[last + 1].at + moved[last + 1]).round();
+        a = a.clamp(0, length);
+        b = b.clamp(0, length);
+        k = last + 1;
+        if (b <= a) continue;
+        // The parts of the other text that this goes through.
+        for (var j = _partAt(begins, a); j < parts.length && begins[j] < b; j++) {
+          final (start, stop) = parts[j];
+          final c = math.max(a, begins[j]), d = math.min(b, begins[j] + stop - start);
+          int here(int place) => from + ((place - a) * (to - from) / (b - a)).round();
+          if (d <= c || here(d) <= here(c)) continue;
+          out.add((
+            from: here(c),
+            to: here(d),
+            otherFrom: start + c - begins[j],
+            otherTo: start + d - begins[j],
+          ));
+        }
+      }
+    }
+    return out;
+  }
+
+  static int _partAt(List<int> begins, int place) {
+    var low = 0, high = begins.length;
+    while (low < high) {
+      final middle = (low + high) >> 1;
+      begins[middle] <= place ? low = middle + 1 : high = middle;
+    }
+    return math.max(0, low - 1);
+  }
 
   _Linked link(_Stretch s, List<_Stretch> near) {
     final a = math.max(near.first.from, s.from - 60), b = math.min(near.last.to, s.to + 60);

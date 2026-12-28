@@ -1,5 +1,30 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Bilingual concordance": "Zweisprachige Konkordanz",
+  "Reverse lookup direction": "Suchrichtung umkehren",
+  "No stored word links for these editions.":
+      "Für diese Ausgaben sind keine Wortverknüpfungen gespeichert.",
+  "Search form or lemma": "Wortform oder Lemma suchen",
+  "Include doubtful links": "Unsichere Verknüpfungen einbeziehen",
+  "Link confidence is not human verification.":
+      "Verknüpfungssicherheit ist keine menschliche Prüfung.",
+  "No linked renderings found.": "Keine verknüpften Übersetzungen gefunden.",
+  "Sure: {0}; doubtful: {1}": "Sicher: {0}; unsicher: {1}",
+  "Open source occurrence": "Beleg im Ausgangstext öffnen",
+  "Open target occurrence": "Beleg im Zieltext öffnen",
+  "No sufficiently supported sentence match.": "Keine hinreichend belegte Satzentsprechung.",
+  "Proposed sentence match": "Vorgeschlagene Satzentsprechung",
+  "Statistical matching": "Statistischer Abgleich",
+  "Refine sentence suggestions": "Satzvorschläge verfeinern",
+  "Open passage in reader": "Stelle im Leser öffnen",
+  "Synchronized by proposed sentence match.":
+      "Nach dem vorgeschlagenen Satzabgleich synchronisiert.",
+  "Synchronized by editorial position.": "Nach der editorischen Position synchronisiert.",
+  "No supported counterpart at this position.":
+      "Keine hinreichend belegte Entsprechung an dieser Stelle.",
+  "Each pane can scroll independently.": "Jeder Lesebereich lässt sich unabhängig scrollen.",
+  "Synchronize after scrolling": "Nach dem Scrollen synchronisieren",
+  "Independent parallel panes": "Unabhängige parallele Lesebereiche",
   "Already downloaded or in the queue": "Bereits heruntergeladen oder in der Warteschlange",
   "Low recognition confidence": "Unsichere Texterkennung",
   "Readings differ": "Abweichende Lesarten",
@@ -579,6 +604,8 @@ const german = {
   'Unverified suggestions from division lengths and recurring words.':
       'Ungeprüfte Vorschläge nach Abschnittslänge und wiederkehrenden Wörtern.',
   'Unverified suggestions from division lengths.': 'Ungeprüfte Vorschläge nach Abschnittslänge.',
+  'Unverified suggestions between two saved passage links.':
+      'Ungeprüfte Vorschläge zwischen zwei gespeicherten Stellenverknüpfungen.',
   'Unverified suggestions by relative position in the whole text.':
       'Ungeprüfte Vorschläge nach relativer Position im Gesamttext.',
   'Restore original order': 'Ursprüngliche Reihenfolge wiederherstellen',

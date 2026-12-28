@@ -577,7 +577,7 @@ const _allScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e2d318a3e2b440a003ea04f59c354fcd8cd299a7/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7dd4056ad85bd42da684908c4800325cbb5a3962/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -1523,6 +1523,7 @@ final List<Collection> collections = [
       'A program read the printed pages, with an error in every 100 to 200 letters, and more on bad '
           'pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.',
       'The Latin translation, the prefaces and the notes of Migne are left out.',
+      'The files count the columns of some works wrongly. CrispFolio gives them the numbers of the print.',
     ],
     build: (info, work, fetch) async => importMigneGreek(
       await fetch(
@@ -2674,6 +2675,20 @@ final List<Collection> collections = [
         'Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'dcgas',
+    title: 'Graeco-Arabic Studies',
+    about: '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
+    source: 'https://www.graeco-arabic-studies.org/texts',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds.',
+      'Original TEI, including editions with deliberately removed pointing.',
+    ],
     build: _hqEdition,
   ),
   Collection(

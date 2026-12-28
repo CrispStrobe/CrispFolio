@@ -13,6 +13,7 @@ import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'church_fathers.g.dart' deferred as church_fathers;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
+import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
 import 'early_modern_thought.g.dart' deferred as early_modern_thought;
@@ -106,6 +107,9 @@ Future<String> rowsOf(String collection) async {
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'dcgas':
+      await dcgas.loadLibrary();
+      return dcgas.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;

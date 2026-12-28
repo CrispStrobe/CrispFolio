@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "collection": "high-quality-arabic-etext",
+  "source_doi": "https://doi.org/10.5878/7rbh-gy93",
+  "source_licence": "https://creativecommons.org/licenses/by/4.0/",
+  "inputs": {
+    "metadata": {
+      "name": "metadata.tsv",
+      "url": "https://api.researchdata.se/dataset/2024-145/1/file/documentation/metadata.tsv",
+      "bytes": 313465,
+      "sha256": "078a27624404c9ccb5163ff38d90e3580e6d2a5ce4c23e77c330d28a35d52189"
+    },
+    "html": {
+      "name": "corpus-html.zip",
+      "url": "https://api.researchdata.se/dataset/2024-145/1/file/data/corpus-html.zip",
+      "bytes": 234386121,
+      "sha256": "67d83c865332962c13aa60ee549e560b5adbc3915e6a65edfdc3c3d697ee2b1d"
+    },
+    "txt": {
+      "name": "corpus-txt.zip",
+      "url": "https://api.researchdata.se/dataset/2024-145/1/file/data/corpus-txt.zip",
+      "bytes": 206082183,
+      "sha256": "e4f96ba66c92b3d01a328e2f20129f293f69c09e29d649f8117b685d0b903df3"
+    }
+  },
+  "selection": "Three classical and medieval witnesses first printed in 1923–1930: science/fiqh, adab, Graeco-Arabic philosophy. Editions and dates are not composition dates. Source publisher text; not OCR or verified gold.",
+  "books": [
+    {
+      "booknr": "25242408",
+      "metadata": {
+        "booknr": "25242408",
+        "category": "linguistics,philosophy",
+        "title": "مفاتيح العلوم",
+        "author": "محمد بن أحمد بن يوسف الخوارزمي",
+        "pubdate": "2020-04-09",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "46881",
+        "origpubdate": "1930",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1930",
+        "transdate.full": "",
+        "category.main": "linguistics"
+      },
+      "author": "al-khwarizmi-al-katib",
+      "author_name": "Muḥammad ibn Aḥmad al-Ḫwārizmī",
+      "work": "mafatih-al-ulum",
+      "work_title": "Mafātīḥ al-ʿulūm",
+      "source": "hindawi-hallberg-25242408",
+      "source_title": "مفاتيح العلوم",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/al-khwarizmi-al-katib/works/mafatih-al-ulum/hindawi-hallberg-25242408/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/25242408/",
+      "bytes": 439841,
+      "sha256": "45a9f1dcdd124708c5c1039842b43aecaf86cedf2455d86c7da5fcf9b54abf82",
+      "html_sha256": "d0590af26ad6bd7670bd1ef31b8c2f96109e76c113a22246363b890b4f65f409",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "pointing": {
+        "arabic_words": 37182,
+        "marked_words": 9983
+      },
+      "historical_scope": "Tenth-century encyclopedia, 1930 edition edited by Muḥammad Kamāl al-Dīn al-Adhamī, Hindawi 2020. Fiqh, theology, grammar, philosophy and sciences."
+    },
+    {
+      "booknr": "90909497",
+      "metadata": {
+        "booknr": "90909497",
+        "category": "literature",
+        "title": "أخبار الحمقى والمغفلين",
+        "author": "أبو الفرج بن الجوزي",
+        "pubdate": "2020-04-08",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "42911",
+        "origpubdate": "1928",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1928",
+        "transdate.full": "",
+        "category.main": "literature"
+      },
+      "author": "ibn-al-jawzi",
+      "author_name": "Ibn al-Ǧawzī",
+      "work": "akhbar-al-humqa-wa-al-mughaffalin",
+      "work_title": "Aḫbār al-ḥumqā wa-l-muġaffalīn",
+      "source": "hindawi-hallberg-90909497",
+      "source_title": "أخبار الحمقى والمغفلين",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/ibn-al-jawzi/works/akhbar-al-humqa-wa-al-mughaffalin/hindawi-hallberg-90909497/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/90909497/",
+      "bytes": 348922,
+      "sha256": "c3237823442afd8cd80dc892171ab3a564411ef7d8200be676a04e9693eb4adb",
+      "html_sha256": "23e760ca943428824f2c48c65255b252134fcc518498e2520b4b88f71485ca9e",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "pointing": {
+        "arabic_words": 35795,
+        "marked_words": 3051
+      },
+      "historical_scope": "Twelfth-century adab and anecdotes, 1928 edition, Hindawi 2020. Includes transmission reports and verse."
+    },
+    {
+      "booknr": "71846303",
+      "metadata": {
+        "booknr": "71846303",
+        "category": "philosophy",
+        "title": "أربع رسائل لقدماء فلاسفة اليونان وابن العبري",
+        "author": "لويس شيخو",
+        "pubdate": "2018-09-10",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "24353",
+        "origpubdate": "1923",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1923",
+        "transdate.full": "",
+        "category.main": "philosophy"
+      },
+      "author": "louis-cheikho",
+      "author_name": "Louis Cheikho",
+      "work": "four-graeco-arabic-treatises",
+      "work_title": "Arbaʿ rasāʾil li-qudamāʾ falāsifat al-Yūnān wa-Ibn al-ʿIbrī",
+      "source": "hindawi-hallberg-71846303",
+      "source_title": "أربع رسائل لقدماء فلاسفة اليونان وابن العبري",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/louis-cheikho/works/four-graeco-arabic-treatises/hindawi-hallberg-71846303/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/71846303/",
+      "bytes": 202868,
+      "sha256": "8a604edfd747046113524dccbe4059dcc3a4493a8086ae26ef9c7c2de1bb5c57",
+      "html_sha256": "c8422365a4d47740892f3513984c7f90c7e806b16705427e52f2523e4e75a094",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "pointing": {
+        "arabic_words": 19399,
+        "marked_words": 3165
+      },
+      "historical_scope": "1923 collection edited by Louis Cheikho, Hindawi 2018. Includes texts attributed to Themistius, Aristotle, Bar Hebraeus and Plato; collection-level attribution, not an assertion of authenticity."
+    }
+  ],
+  "tei": []
+}
