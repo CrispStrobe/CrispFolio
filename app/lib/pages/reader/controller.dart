@@ -237,10 +237,12 @@ class ReaderController extends ChangeNotifier {
   /// Additional Bible editions displayed alongside [_beside] in multi-column
   /// side-by-side comparison (e.g. Luther + Vulgate + Greek NT).
   final _extraColumns = <Pack>[];
-  List<Pack> get extraColumns => List.unmodifiable(_extraColumns);
+  List<Pack> get extraColumns =>
+      _extraColumns.isEmpty ? const [] : List.unmodifiable(_extraColumns);
 
   /// All texts chosen to stand beside [pack].
-  List<Pack> get compared => [?_beside, ..._extraColumns];
+  List<Pack> get compared =>
+      _beside == null && _extraColumns.isEmpty ? const [] : [?_beside, ..._extraColumns];
 
   /// Those of them that [view] has room for: only columns show more than one.
   List<Pack> comparedIn(ReadingView view) => switch (view) {

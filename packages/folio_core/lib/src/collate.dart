@@ -136,7 +136,7 @@ List<CollationPart> collationParts(Pack base, Pack witness) {
   Map<String, List<int>> chapters(Pack pack) {
     final out = <String, List<int>>{};
     for (var p = 0; p < pack.passageCount; p++) {
-      final ref = pack.refs[p].replaceFirst(RegExp(r'\.head\d*$'), '.0');
+      final ref = pack.refs[p].replaceFirst(_headRefRe, '.0');
       final dot = byBook ? ref.indexOf('.') : ref.lastIndexOf('.');
       (out[dot < 0 ? '' : ref.substring(0, dot)] ??= []).add(p);
     }
@@ -344,36 +344,56 @@ CollationReport collateWitnesses(
     if (!checkPunctuation) return;
     final aFirst = a[aStart], aLast = a[aEnd - 1];
     final bFirst = b[bStart], bLast = b[bEnd - 1];
-    final baseWord = [for (var k = aStart; k < aEnd; k++) a[k].surface].join(' ');
-    final witnessWord = [for (var k = bStart; k < bEnd; k++) b[k].surface].join(' ');
-    final context = _contextAround(a, aStart, aEnd);
+    final beforeDiffers = aFirst.before != bFirst.before;
+    final afterDiffers = aLast.after != bLast.after;
+    if (!beforeDiffers && !afterDiffers) return;
 
-    final aQuote = _hasOpeningQuote(aFirst.before);
-    final bQuote = _hasOpeningQuote(bFirst.before);
-    if (aQuote != bQuote) {
-      addFlag(
-        CollationFlag(
-          kind: CollationKind.punctuation,
-          baseRef: aFirst.ref,
-          witnessRef: bFirst.ref,
-          baseText: '${aFirst.before.trimLeft()}$baseWord',
-          witnessText: '${bFirst.before.trimLeft()}$witnessWord',
-          context: context,
-          words: (start: aFirst.token, end: aLast.token + 1, behind: false),
-          detail: aQuote ? 'opening quote only in base' : 'opening quote only in witness',
-        ),
-      );
+    String? baseWord, witnessWord, context;
+    void loadContext() {
+      baseWord ??= [for (var k = aStart; k < aEnd; k++) a[k].surface].join(' ');
+      witnessWord ??= [for (var k = bStart; k < bEnd; k++) b[k].surface].join(' ');
+      context ??= _contextAround(a, aStart, aEnd);
     }
 
-    final aOpenBracket = _openBracketKind(aFirst.before);
-    final bOpenBracket = _openBracketKind(bFirst.before);
-    final aCloseBracket = _closeBracketKind(aLast.after);
-    final bCloseBracket = _closeBracketKind(bLast.after);
-    final openSquareMismatch =
-        aOpenBracket != bOpenBracket && (aOpenBracket == 'square' || bOpenBracket == 'square');
-    final closeSquareMismatch =
-        aCloseBracket != bCloseBracket && (aCloseBracket == 'square' || bCloseBracket == 'square');
+    if (beforeDiffers) {
+      final aQuote = _hasOpeningQuote(aFirst.before);
+      final bQuote = _hasOpeningQuote(bFirst.before);
+      if (aQuote != bQuote) {
+        loadContext();
+        addFlag(
+          CollationFlag(
+            kind: CollationKind.punctuation,
+            baseRef: aFirst.ref,
+            witnessRef: bFirst.ref,
+            baseText: '${aFirst.before.trimLeft()}$baseWord',
+            witnessText: '${bFirst.before.trimLeft()}$witnessWord',
+            context: context!,
+            words: (start: aFirst.token, end: aLast.token + 1, behind: false),
+            detail: aQuote ? 'opening quote only in base' : 'opening quote only in witness',
+          ),
+        );
+      }
+    }
+
+    var openSquareMismatch = false;
+    var aOpenBracket = 'none', bOpenBracket = 'none';
+    if (beforeDiffers) {
+      aOpenBracket = _openBracketKind(aFirst.before);
+      bOpenBracket = _openBracketKind(bFirst.before);
+      openSquareMismatch =
+          aOpenBracket != bOpenBracket && (aOpenBracket == 'square' || bOpenBracket == 'square');
+    }
+    var closeSquareMismatch = false;
+    var aCloseBracket = 'none', bCloseBracket = 'none';
+    if (afterDiffers) {
+      aCloseBracket = _closeBracketKind(aLast.after);
+      bCloseBracket = _closeBracketKind(bLast.after);
+      closeSquareMismatch =
+          aCloseBracket != bCloseBracket &&
+          (aCloseBracket == 'square' || bCloseBracket == 'square');
+    }
     if (openSquareMismatch || closeSquareMismatch) {
+      loadContext();
       final detail = _bracketDetail(
         openSquareMismatch ? aOpenBracket : aCloseBracket,
         openSquareMismatch ? bOpenBracket : bCloseBracket,
@@ -385,7 +405,7 @@ CollationReport collateWitnesses(
           witnessRef: bFirst.ref,
           baseText: '${aFirst.before.trimLeft()}$baseWord${aLast.after.trimRight()}',
           witnessText: '${bFirst.before.trimLeft()}$witnessWord${bLast.after.trimRight()}',
-          context: context,
+          context: context!,
           words: (start: aFirst.token, end: aLast.token + 1, behind: false),
           detail: detail,
         ),
@@ -478,9 +498,13 @@ CollationReport collateWitnesses(
 
 final _stripHyphensRe = RegExp(r'[\-\u00AD\u2010\u2011\u2E17]');
 final _openingQuoteRe = RegExp('["«»“„‚‘‹›]');
+final _spaceRe = RegExp(r'\s');
+final _headRefRe = RegExp(r'\.head\d*$');
 
 /// French sets a space after an opening mark: `« Je suis`.
 final _spacedQuoteRe = RegExp(r'([«‹])[\s\u00A0\u202F]+$');
+
+final _normTerms = Expando<List<String?>>();
 
 List<_WitnessToken> _extractTokens(Pack pack, String layerName, Iterable<int>? passages) {
   final layer = pack.layer(layerName);
@@ -489,6 +513,7 @@ List<_WitnessToken> _extractTokens(Pack pack, String layerName, Iterable<int>? p
   }
   final afterLayer = pack.layer('after');
   final lang = pack.info.language;
+  final normCache = _normTerms[layer] ??= List<String?>.filled(layer.terms.length, null);
   final list = <_WitnessToken>[];
   final indices = passages ?? [for (var p = 0; p < pack.passageCount; p++) p];
   for (final p in indices) {
@@ -496,9 +521,9 @@ List<_WitnessToken> _extractTokens(Pack pack, String layerName, Iterable<int>? p
     final start = pack.start(p);
     final end = pack.end(p);
     for (var t = start; t < end; t++) {
-      final surface = layer.value(t);
-      final cleaned = surface.replaceAll(_stripHyphensRe, '');
-      final norm = fold(cleaned, lang);
+      final id = layer.id(t);
+      final surface = layer.terms[id];
+      final norm = normCache[id] ??= fold(surface.replaceAll(_stripHyphensRe, ''), lang);
       if (norm.isEmpty) continue;
       final before = t == start ? pack.lead(p) : (afterLayer?.value(t - 1) ?? '');
       final after = afterLayer?.value(t) ?? '';
@@ -534,12 +559,12 @@ bool _hasOpeningQuote(String before) {
   // What stands before the last space closes the words before it, as `»` does in
   // French; right before a word it opens them, as in German.
   final near = before.replaceFirstMapped(_spacedQuoteRe, (m) => m[1]!);
-  final lastSpace = near.lastIndexOf(RegExp(r'\s'));
+  final lastSpace = near.lastIndexOf(_spaceRe);
   return _openingQuoteRe.hasMatch(lastSpace < 0 ? near : near.substring(lastSpace + 1));
 }
 
 String _openBracketKind(String before) {
-  final lastSpace = before.lastIndexOf(RegExp(r'\s'));
+  final lastSpace = before.lastIndexOf(_spaceRe);
   final tail = lastSpace < 0 ? before : before.substring(lastSpace + 1);
   if (tail.contains('[')) return 'square';
   if (tail.contains('(')) return 'paren';
@@ -547,7 +572,7 @@ String _openBracketKind(String before) {
 }
 
 String _closeBracketKind(String after) {
-  final firstSpace = after.indexOf(RegExp(r'\s'));
+  final firstSpace = after.indexOf(_spaceRe);
   final head = firstSpace < 0 ? after : after.substring(0, firstSpace);
   if (head.contains(']')) return 'square';
   if (head.contains(')')) return 'paren';

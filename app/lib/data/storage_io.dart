@@ -51,8 +51,11 @@ class _FolderStorage implements Storage {
 
   @override
   Future<Uint8List?> read(String name) async {
-    final file = _file(name);
-    return await file.exists() ? file.readAsBytes() : null;
+    try {
+      return await _file(name).readAsBytes();
+    } on PathNotFoundException {
+      return null;
+    }
   }
 
   @override

@@ -10,16 +10,21 @@ import 'passage_text.dart';
 /// Whether a pack is a text to read, not a dictionary or a commentary.
 bool isText(PackInfo info) => const {'bible', 'plain'}.contains(info.references);
 
+// What a layer has, as in `gloss:"to kill"`, is no word of the text.
+final _otherSpellingsWord = RegExp(
+  r'''\p{L}+:"[^"]*"|(?<=^|[\s"-])([\p{L}\p{M}'’]+)(?=$|[\s"])''',
+  unicode: true,
+);
+
 /// The query [source] with `~` after every plain word, or null if there is
 /// nothing to add it to.
 String? withOtherSpellings(String source) {
-  // What a layer has, as in `gloss:"to kill"`, is no word of the text.
-  final word = RegExp(
-    r'''\p{L}+:"[^"]*"|(?<=^|[\s"-])([\p{L}\p{M}'’]+)(?=$|[\s"])''',
-    unicode: true,
+  final trimmed = source.trim();
+  final wider = trimmed.replaceAllMapped(
+    _otherSpellingsWord,
+    (m) => m[1] == null ? m[0]! : '${m[0]}~',
   );
-  final wider = source.trim().replaceAllMapped(word, (m) => m[1] == null ? m[0]! : '${m[0]}~');
-  return wider == source.trim() ? null : wider;
+  return wider == trimmed ? null : wider;
 }
 
 /// Offers to search again for other spellings.

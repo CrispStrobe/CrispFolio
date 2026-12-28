@@ -82,10 +82,13 @@ class _ReaderState extends State<_Reader> {
   bool? _showScan;
   bool _scanOnly = false;
   final _folioImages = <String, Uint8List>{};
+  static const _citationsCacheMax = 512;
   final _citationsCache = <int, List<ResolvedCitation>>{};
   final _citationsPending = <int>{};
+  bool _citationsNotifyScheduled = false;
   List<PackInfo>? _citationsPacks;
   bool _hasCitationPeers = false;
+  bool _canCollate = false;
   String _citationsLibraryKey = '';
 
   /// Something was added to the words of the text. Places stay the same.
@@ -117,6 +120,7 @@ class _ReaderState extends State<_Reader> {
     _folios = folioPagesOf(widget.pack);
     _citationsCache.clear();
     _citationsPending.clear();
+    _citationsPacks = null;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _updates.value++;
     });
@@ -1093,6 +1097,7 @@ class _ReaderState extends State<_Reader> {
     if (!identical(packs, _citationsPacks)) {
       _citationsPacks = packs;
       _hasCitationPeers = hasCitationPeers(shelf, _info);
+      _canCollate = canCollate(shelf, _pack);
       final libKey = _hasCitationPeers ? [for (final p in packs) p.id].join('\x00') : '';
       if (libKey != _citationsLibraryKey) {
         _citationsLibraryKey = libKey;
@@ -1140,13 +1145,14 @@ class _ReaderState extends State<_Reader> {
                     SliverList.builder(
                       addAutomaticKeepAlives: false,
                       itemCount: anchor,
-                      itemBuilder: (_, i) => _row(anchor - 1 - i, view, rowStyle),
+                      itemBuilder: (_, i) =>
+                          _row(anchor - 1 - i, view, rowStyle, beside, extraColumns),
                     ),
                     SliverList.builder(
                       key: _anchorKey,
                       addAutomaticKeepAlives: false,
                       itemCount: _pack.passageCount - anchor,
-                      itemBuilder: (_, i) => _row(anchor + i, view, rowStyle),
+                      itemBuilder: (_, i) => _row(anchor + i, view, rowStyle, beside, extraColumns),
                     ),
                     // Made only when somebody comes near the end.
                     SliverList.builder(
@@ -1258,17 +1264,24 @@ class _ReaderState extends State<_Reader> {
         ? null
         : shelf.sessions.sessionById(shelf.sessions.activeSessionId!);
 
-    final canCite = hasCitationPeers(shelf, _info);
-    final canCol = canCollate(shelf, _pack);
+    final canCite = _hasCitationPeers;
+    final canCol = _canCollate;
     final scanOpen =
         _folios.isNotEmpty && (_showScan ?? (_wide && !_folios.any((f) => f.imageUrl != null)));
-    Widget viewBar(double? linkingProgress) => _ViewBar(
+    final linkingProgress = beside == null || view == ReadingView.text
+        ? null
+        : shelf.progress.linking(_info.id, beside.info.id);
+    final initialLinkingProgress = beside == null || view == ReadingView.text
+        ? null
+        : shelf.linking[(_info.id, beside.info.id)];
+    final views = _ViewBar(
       pack: _pack,
       view: view,
       compared: compared,
       others: _others,
       suggestedBibles: controller.suggestedBibles,
       progress: linkingProgress,
+      initialProgress: initialLinkingProgress,
       onNextReview: () async {
         final start = controller.current.value;
         final limits = shelf.scoreLimits;
@@ -1302,13 +1315,6 @@ class _ReaderState extends State<_Reader> {
       onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),
       inTitle: _viewsInTitle,
     );
-    final views = beside == null || view == ReadingView.text
-        ? viewBar(null)
-        : ValueListenableBuilder<double?>(
-            valueListenable: shelf.progress.linking(_info.id, beside.info.id),
-            builder: (_, linkingProgress, _) =>
-                viewBar(linkingProgress ?? shelf.linking[(_info.id, beside.info.id)]),
-          );
     final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
     void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
     final languageInBar = _wideFor(600);
@@ -1778,24 +1784,49 @@ class _ReaderState extends State<_Reader> {
     return false;
   }
 
+  void _cacheCitations(int passage, List<ResolvedCitation> value) {
+    if (_citationsCache.length >= _citationsCacheMax && !_citationsCache.containsKey(passage)) {
+      _citationsCache.remove(_citationsCache.keys.first);
+    }
+    _citationsCache[passage] = value;
+  }
+
+  void _scheduleCitationsRebuild() {
+    if (_citationsNotifyScheduled) return;
+    _citationsNotifyScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _citationsNotifyScheduled = false;
+      if (mounted) setState(() {});
+    });
+  }
+
   List<ResolvedCitation> _citationsFor(int passage) {
     final shelf = _shelf;
     if (shelf == null || !_hasCitationPeers) return const [];
     final cached = _citationsCache[passage];
     if (cached != null) return cached;
     final pack = _pack;
-    if (!_passageHasDigit(pack, passage) || findCitations(pack.passageText(passage)).isEmpty) {
-      return _citationsCache[passage] = const [];
+    if (!_passageHasDigit(pack, passage)) {
+      _cacheCitations(passage, const []);
+      return const [];
+    }
+    final found = findCitations(pack.passageText(passage));
+    if (found.isEmpty) {
+      _cacheCitations(passage, const []);
+      return const [];
     }
     final libKey = _citationsLibraryKey;
     if (_citationsPending.add(passage)) {
+      final ref = pack.refs[passage];
+      final items = [for (final c in found) (passage: passage, ref: ref, citation: c)];
       unawaited(
-        resolvePassageCitations(shelf, pack, passage).then((resolved) {
-          _citationsPending.remove(passage);
-          if (!mounted || !identical(_pack, pack) || _citationsLibraryKey != libKey) return;
-          _citationsCache[passage] = resolved;
-          if (resolved.isNotEmpty) setState(() {});
-        }),
+        resolveFoundCitations(shelf, pack.info, items)
+            .then((resolved) {
+              if (!mounted || !identical(_pack, pack) || _citationsLibraryKey != libKey) return;
+              _cacheCitations(passage, resolved);
+              if (resolved.isNotEmpty) _scheduleCitationsRebuild();
+            })
+            .whenComplete(() => _citationsPending.remove(passage)),
       );
     }
     return const [];
@@ -1912,7 +1943,13 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  Widget _row(int passage, ReadingView view, _RowStyle rowStyle) {
+  Widget _row(
+    int passage,
+    ReadingView view,
+    _RowStyle rowStyle,
+    Pack? beside,
+    List<Pack> extraColumns,
+  ) {
     final controller = _controller!;
     final baseMarked = controller.marked[passage];
     final reveal = _tokenReveal;
@@ -1932,8 +1969,8 @@ class _ReaderState extends State<_Reader> {
       pack: _pack,
       passage: passage,
       view: view,
-      beside: view == ReadingView.text ? null : controller.beside,
-      extraColumns: view == ReadingView.columns ? controller.extraColumns : const [],
+      beside: beside,
+      extraColumns: extraColumns,
       marked: marked,
       reveal: reveal,
       inRange: controller.isInCitedRange(passage),

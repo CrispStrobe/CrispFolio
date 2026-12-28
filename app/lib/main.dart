@@ -84,6 +84,9 @@ class FolioApp extends StatefulWidget {
 }
 
 class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
+  static final _lightTheme = folioTheme(Brightness.light);
+  static final _darkTheme = folioTheme(Brightness.dark);
+
   @override
   void initState() {
     super.initState();
@@ -160,8 +163,8 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
       builder: (context, _) => MaterialApp(
         title: 'CrispFolio',
         debugShowCheckedModeBanner: false,
-        theme: folioTheme(Brightness.light),
-        darkTheme: folioTheme(Brightness.dark),
+        theme: _lightTheme,
+        darkTheme: _darkTheme,
         themeMode: widget.shelf.appearance.theme,
         locale: Locale(widget.shelf.appearance.language),
         supportedLocales: [for (final l in appLanguages.keys) Locale(l)],
