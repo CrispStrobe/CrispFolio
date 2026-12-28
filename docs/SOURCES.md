@@ -124,6 +124,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
 | `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 25 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, 5.1 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
+| `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 62 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī, al-Bīrūnī and others, 8.7 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -847,6 +848,27 @@ passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
   5:3 and 16. About 4,600 references are lost,
   since the dump has nothing of what a template makes. The import warns of these.
 - **Left out**: names of categories, tables of contents, and indexes with the pages of a print.
+
+### Arabic books from Wikisource
+
+`python3 tool/arabic_wikisource.py FOLDER` finds the pages of `arabic-wikisource` in the same dump, in its Arabic part, and writes
+`tool/arabic_wikisource.json`; then run `python3 tool/generate_works.py . arabic-wikisource`. A paragraph is a passage: `3.12` is
+paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
+
+- **Chosen** are books by authors who died before 1800, whole or nearly so. Four have vowel points throughout: *Muḫtār al-Ṣiḥāḥ*,
+  *al-Miṣbāḥ al-munīr*, *al-Mustaṣfā* and *Kitāb al-miḥan*. Others, such as *Fiqh al-luġa* and *al-Muqtaḍab*, have some. Mostly Wikisource does not say which print a text is from.
+- **Also from OpenITI**: the *Fihrist*, *Miʿyār al-ʿilm*, *Tahāfut al-falāsifa*, *al-Mustaṣfā* and *Bidāyat al-muǧtahid*. That copy may not be used
+  commercially and is not in the versions for app stores; this one is free.
+- **Not chosen**: books of which Wikisource has only parts, such as Yāqūt's *Muʿǧam al-buldān* (3 of 5), al-Muqaddasī, al-Qazwīnī and
+  *ʿUyūn al-anbāʾ*; al-Yaʿqūbī's *History*, full of errors from a scan; texts from a site or a modern editor or translator, such as
+  Avicenna's *Naǧāt* and Nāṣir-i Ḫusraw; what the library has already.
+- **Gaps in the source**: *Kitāb al-zahra* lacks chapters 83 and 84, al-Idrīsī climate 7, part 1, and Ibn Khaldūn his preface. *Fiqh al-luġa* is the first of
+  two parts. The blessings after the names of the Prophet and his companions are templates at Wikisource and so are not in the dump; the import
+  warns of about 25,000 places.
+- **Left out**, with a warning: the numbers of printed pages, names of categories, and what a typist or a modern editor says of the book, such
+  as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*.
+- **Headings** are the names of the pages, and short lines without a stop that begin with words such as *bāb*, *faṣl* or *ḏikr*, about 7,300 of them. In a book without
+  such words, for example *al-Buḫalāʾ*, they stay ordinary lines.
 
 ### Jewish law, thought and mysticism, and the Mishnah, from Sefaria
 
