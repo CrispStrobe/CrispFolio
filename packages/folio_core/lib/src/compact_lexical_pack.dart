@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -89,8 +88,9 @@ String compactLexicalFold(String language, String word) {
           (c >= 0x06d6 && c <= 0x06dc) ||
           (c >= 0x06df && c <= 0x06e4) ||
           (c >= 0x06e7 && c <= 0x06e8) ||
-          (c >= 0x06ea && c <= 0x06ed))
+          (c >= 0x06ea && c <= 0x06ed)) {
         continue;
+      }
       if (c == 0x0671) c = 0x0627;
     }
     out.add(c);
@@ -144,7 +144,7 @@ class CompactLexicalPack {
   CompactLexicalPack._(this._read, this.size, this._cachePages);
   static const _pageSize = 4096;
   final int _cachePages;
-  final _pages = LinkedHashMap<int, Uint8List>();
+  final _pages = <int, Uint8List>{};
   final LexicalRangeReader _read;
   final int size;
   late final int _ns, entryCount, _sd, _ed, _stringsBegin, _stringsEnd, _entriesEnd;

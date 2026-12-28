@@ -1,7 +1,7 @@
 // Standalone VM and JavaScript smoke test; no dart:io or Flutter.
 import 'dart:convert';
 
-import '../lib/src/compact_lexical_pack.dart';
+import 'package:folio_core/folio_core.dart';
 import '../test/compact_lexical_fixture.dart';
 
 Future<void> main() async {
@@ -13,8 +13,9 @@ Future<void> main() async {
       (hits.single['relations'] as List).single['targetLemma'] != 'كِتَابَة') {
     throw StateError('wrong lexical result');
   }
-  if ((await p.lookup('ar', 'كتب', field: CompactLexicalQuery.root)).length != 2)
+  if ((await p.lookup('ar', 'كتب', field: CompactLexicalQuery.root)).length != 2) {
     throw StateError('wrong root result');
+  }
   try {
     await CompactLexicalPack.fromBytes(base64Decode(compactFixtureB));
     throw StateError('Tier B allowed by default');
