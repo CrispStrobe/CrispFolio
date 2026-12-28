@@ -61,21 +61,21 @@ def measure_page(page, url, mobile, commit, lookup_only):
     download.wait_for(state="visible")
     result = {"mobile": mobile, "cold_ms": elapsed(start)}
     start = tap(download)
-    # In continuous text a paragraph has one accessible label. The individual
-    # word buttons belong to the interlinear view, on both screen sizes.
-    button(r"^Details of 1[.]1$").wait_for(state="visible")
+    button(r"Details of 1\.1$").wait_for(state="visible")
     result["open_ms"] = elapsed(start)
-    print("Cold load", result, file=sys.stderr, flush=True)
-    view = button(r"^Reading view")
-    if not button(r"^Reading view Word by word").count():
+    # A parallel edition opens in columns on wide screens and lines on narrow
+    # screens. Individual word actions exist only in the interlinear view.
+    view = button("Reading view")
+    if "Word by word" not in view.aria_snapshot():
         tap(view)
-        switch = tap(page.get_by_role("menuitem", name=re.compile(r"^Word by word")).first)
+        choice = page.get_by_role("menuitem", name=re.compile("Word by word")).first
+        start = tap(choice)
         word.wait_for(state="visible")
-        result["interlinear_ms"] = elapsed(switch)
+        result["interlinear_ms"] = elapsed(start)
     else:
         word.wait_for(state="visible")
     start = tap(word)
-    readings = button(r"^CAMeL Morph readings")
+    readings = button("CAMeL Morph readings")
     readings.wait_for(state="visible")
     result["details_ms"] = elapsed(start)
     if not mobile and not lookup_only:
