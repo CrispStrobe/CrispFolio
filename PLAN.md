@@ -431,27 +431,20 @@ Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, n
 
 ## Corpus-based learning and vocabulary
 
-Use the [learning guide and rights register](docs/LEARNING.md) for existing
-behaviour, profile compatibility and evidence. Keep these tasks separate.
+The [learning guide](docs/LEARNING.md) covers review semantics, attribution,
+licence checks and reproducible measurements. Keep private progress local.
 
-| ID | Next work | Acceptance |
+| Lane | Implemented and exercised | Remaining verification |
 | --- | --- | --- |
-| LEARN-01 | Add author, book, chapter and user-list scopes. | Preserve source glosses, IDs and rights. Test overlapping scopes and duplicate references. |
-| LEARN-02 | Exercise restart, clock changes, lapses and portable schedules. | Round-trip due dates, distinct-day evidence and old unqualified review records without assigning them a new sense. |
-| LEARN-03 | Compare section readiness and overlap in a large collection. | Show the most useful unknown lemmas with exact running-token denominators and separate declared knowledge. Measure peak memory. |
-| LEARN-04 | Check the vocabulary overlay on phones and with screen readers. | Preserve word selection, alignment cues, scroll position and offline settings in both reading modes. |
-| LEARN-05 | Add attested derivatives, compounds and cognates in Greek, Latin, Hebrew and Arabic. | Cite each relationship and distinguish root families from lexical senses and personal mnemonics. |
-| LEARN-06 | Extend cloze and tag exercises to principal parts, syntax and graded readings. | Verify each prompt against a cited edition and reject ambiguous alternatives. |
-| LEARN-07 | Test offline Android speech on a device and evaluate licensed historical pronunciations. | Test missing voices, changing locale and returning from background with networking disabled. Label modern synthetic voices and historical traditions separately. |
-| LEARN-08 | Verify the Moss impression and appendix. Check Souter 1916, Nunn 1920, Blass verb tables and independent bilingual readers. | Verify transcription rights, completeness, attribution and immutable publication receipts. Hold Metzger 1946 until territory-specific rights are documented. |
-| LEARN-09 | Add per-profile preferences and verify native and web persistence against the shared CLI. | Restore sessions offline, explain the next due date and keep private notes out of summaries. |
-
-- Verify independent licence and authorship evidence before including the
-  remaining historical teaching texts. Keep the 19 existing editions in Tier B.
-
-- Extend TSV interchange to scheduling in Anki packages. Test strict identity
-  matching, separate profile management and native and browser restarts.
-- Verify sense mappings and grammatical evidence before adding them to editions.
+| LEARN-01 | Single-edition book, chapter, range and overlapping reference selections. Author and multi-edition selection, saved words, filtering, TSV enrolment. | Broaden author authority matching beyond exact named authors. |
+| LEARN-02 | WordUniverse ease adaptation, distinct UTC days, lapse retry and clock guards. [Anki bridge](docs/LEARNING-ANKI.md) for private recognition or production schedules, tested with Anki 26.11. | Test GUI import on more Anki releases. FSRS state and review histories stay in Anki. |
+| LEARN-03 | Ranked book and section coverage, next words, exact lexical overlap. Full SBLGNT measurement with peak RSS in the guide. | Measure retention and latency on memory-constrained devices. |
+| LEARN-04 | Reader and interlinear overlays follow each learner. Selection and word details remain available. | Manual VoiceOver and TalkBack checks with text selection and parallel columns. |
+| LEARN-05 | 22 cited links for Greek, Latin, Hebrew and Arabic. Explicit sense IDs, source root families and private notes remain independent. | Expand reviewed coverage and acquire independent sense mappings. No automatic transfer from spelling alone. |
+| LEARN-06 | Source cloze, inflection, selected Greek and Latin principal parts, syntax from dependencies and explicit subject references. Reject competing answers for a form slot. | Extend curated grammar sequences and validate pedagogical quality. |
+| LEARN-07 | [Local speech](docs/LEARNING-SPEECH.md) on Android, web, Apple runners and optional Linux system voice. | Apple build and offline handset playback, backgrounding and voice changes. No historical recording claims. |
+| LEARN-08 | Moss, GLTP and Dodson edition registers, checksum enforcement and round-trip tests. See [source status](docs/LEARNING.md#source-and-rights-register-learn-08) for publication and holds. | Check Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending appropriate rights. |
+| LEARN-09 | Named profiles with per-learner review settings, overlay, lists and notes. Local profile reload and corrupt index isolation, next due time and shared CLI/MCP schedule. | Verify real IndexedDB and device restart, interrupted study sessions and large-profile switching. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
