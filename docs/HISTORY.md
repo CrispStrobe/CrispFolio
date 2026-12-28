@@ -14,9 +14,11 @@ Completed plan items and lanes, newest first.
   primary and mark catalogue entries as favourites before downloading.
   Dictionaries stay separate from the texts. Each book now has a bounded
   cache of plain passages that can be reclaimed with the book.
-- **Pages checks at `bd2d8677`.** Verified the release files, the first
-  Lane lookup for الرحمن, both worker revisions and model search. The
-  restart test needed a more specific target for the imported text.
+- **Pages checks at `c5ff2292`.** Verified the release files, both worker
+  revisions, model search and the first Lane lookup for الرحمن. After
+  restarting, the local text and article reopened. A fresh download
+  succeeded after the app rejected a simulated obsolete worker without
+  sending it a job. The checks ran in the existing Pages job.
 
 - **Reader and sessions.** Plain passages defer word offsets until needed.
   Rows share their text styles. Readers can update a saved session in
