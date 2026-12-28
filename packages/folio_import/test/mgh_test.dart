@@ -106,4 +106,36 @@ void main() {
     );
     expect(passages(pack).keys, ['Lo_I.1', 'Lo_II.1']);
   });
+
+  test('what is left of the marks of notes is taken out', () {
+    final (pack, _) = read(
+      volume([
+        charter(
+          'MGH D F I 1',
+          '1',
+          '',
+          '<ab>F(ridericus)) deiʹ) gratiaʹʹ), rex") et) semper s) augustus. 13) Si qui) etiam.8) '
+              'de ęc-\n<lb n="2"/>clesiaʹ [nostra]) <w lemma="famulantes" xml:id="w1" corresp="#w1 #w2">famu-</w>\n'
+              '<lb n="3"/><w lemma="famulantes" xml:id="w2" corresp="#w1 #w2">lantesʹ)</w>, sancte *) Cho#x030c;nradi '
+              'librarum V) auri (SR. NN.)ʹ) (M.)) subscripsi) ʹ) (SI.) largissimix02b9; ʹ.</ab>',
+        ),
+      ]),
+    );
+    expect(passages(pack), {
+      '1':
+          'F(ridericus) dei gratia, rex et semper augustus. 13) Si qui etiam. '
+          'de ęcclesia [nostra] famulantes, sancte Cho\u030cnradi librarum V auri (SR. NN.) (M.) subscripsi (SI.) largissimi.',
+    });
+  });
+
+  test('a volume with few brackets keeps them, and works keep their quotation marks', () {
+    String work(String text) =>
+        '<TEI><text><body><div n="A" type="work"><ab><pb n="1"/>$text</ab></div></body></text></TEI>';
+    final many = List.filled(250, 'verbum').join(' ');
+    expect(passages(read(work('$many finis).')).$1)['1'], endsWith('verbum finis).'));
+    expect(
+      passages(read(work("serviat 'ultima Thyle'). habet regnum) et")).$1)['1'],
+      "serviat 'ultima Thyle'. habet regnum et",
+    );
+  });
 }

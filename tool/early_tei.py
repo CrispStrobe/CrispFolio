@@ -230,7 +230,7 @@ def divided(found):
     for ref, s in found:
         parts = ['']
         for p in s.split('\n'):
-            if len(re.findall(r'\w+', parts[-1] + p)) > 600 and re.search(r'\w', parts[-1]):
+            if len(re.findall(r'\w+', parts[-1] + p)) > 600 and re.search(r'\w', re.sub('\x04[^\x05]*\x05', '', parts[-1])):
                 parts.append('')
             parts[-1] += ('\n' if parts[-1] else '') + p
         out += [(ref + (LETTERS[i] if i else ''), p) for i, p in enumerate(parts)]

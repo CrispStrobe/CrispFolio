@@ -664,10 +664,10 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'bca55be6e517432251f35267e712a3df83f52ebc';
+const _persianCommit = '7cfe14e1a87f25040ec07ea7c34d0eb0196bd148';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
-const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
+const _wikisourceCommit = 'e44c6ef81fdf5fd3e9e8394f27f9f99262d08dee';
 
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '418596adaf98666472e4ffce1ecfe0dd752ce095';
@@ -1781,9 +1781,9 @@ final List<Collection> collections = [
     credit: 'The volunteers of Wikisource; divided and numbered for this program',
     source: 'https://en.wikisource.org',
     notes: const [
-      'The volunteers compared 80 of the 118 works with the printed pages, but only half of the Anabasis. The others can '
+      'The volunteers compared 83 of the 121 works with the printed pages, but only half of the Anabasis. The others can '
           'have more mistakes.',
-      'Introductions and notes of the editors are left out.',
+      'Introductions and notes of the editors are left out. McCrindle translated only chapters 1 to 17 of the Indica. The fragments of Megasthenes have the numbers of Müller; S57 is one that only Schwanbeck has.',
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
           'the translation where the original is cited by other numbers.',
     ],

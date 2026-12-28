@@ -90,10 +90,10 @@ are listed in `tool/works_without_text.txt` and left out.
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `43effa70` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, the *Bustan* of Clarke and of Rückert and FitzGerald's *Bird-Parliament* and Field's *Alchemy of Happiness* from scans; TEI in `cstr/crispfolio-sources` at `bca55be6` | 13 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, the *Bustan* of Clarke and of Rückert and FitzGerald's *Bird-Parliament* and Field's *Alchemy of Happiness* from scans; TEI in `cstr/crispfolio-sources` at `7cfe14e1` | 13 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
-| `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
+| `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `e44c6ef` | 121 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
 | `wikisource-french` | Older French translations from fr.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `03620ec7`, plus manuscript TEI of Porete, La Coche, the Livre des esperitz, the Chanson de Roland, La Grivoise, Villard’s plate list, a Vitae sanctorum excerpt and Le langaige du Bresil at `418596a` | 234 | Public domain | [below](#ancient-and-medieval-works-in-french-wikisource) |
 | `wikisource-german` | Older German translations from de.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `b99645e3` | 111 | Public domain | [below](#ancient-and-medieval-works-in-german-wikisource) |
 | `german-fathers` | PDF files of etgladium.de with the proofread text of the *Bibliothek der Kirchenväter*, Fribourg; TEI in `cstr/crispfolio-sources` at `c44e74cc` | 9 | Public domain | [below](#church-fathers-in-german) |
@@ -304,6 +304,7 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   each verse. His notes are there, but for the long Latin quotation from Tholuck in the one on the valleys. The assignments are ours, and in the bird's sermon on the vanities of the world, which gathers images from many tales, others could be defended.
 - **Ghazali, *The Alchemy of Happiness* (Field).** Claud Field's book of 1910 is an abridgement of 23,000 words, made from a Hindustani version of the *Kimiya-ye Saʿadat*. We took the
   text that programs had read from three scans of the printed book ([this one](https://archive.org/details/alchemyofhappine00algh) decides) and a modern typed one, and compared the four word by word.
+  The copy that the volunteers of Wikisource typed, without the introduction, served as a last check: it differed in 20 places, and one of these was a word that we had lost.
   Field divides his text otherwise than the Persian editions, so we cut his 158 paragraphs where the Persian paragraph changes: 261 passages, each with the number of the paragraph
   (`rokn.2.67.8`) or paragraphs (`onvan.1.8.1-5`) that it renders or sums up. They cover 439 of the 3,355 paragraphs: most of the four preliminary chapters, and from the pillars the chapters on
   music, marriage, self-examination and the love of God. We set the places by reading, a language model pointed out doubtful ones, and we read these again; all of 45 drawn at random were right. Where he condenses several pages, the
@@ -350,15 +351,21 @@ passages are numbered.
 
 ### Ancient and Medieval Works in English (Wikisource)
 
-`tool/wikisource_tei.py` makes a TEI file for each of 118 works from the wikitext of en.wikisource.org and the scanned pages it includes;
+`tool/wikisource_tei.py` makes a TEI file for each of 121 works from the wikitext of en.wikisource.org and the scanned pages it includes;
 `tool/wikisource_works.json` says from which pages and how its passages are numbered.
 
 - **Terms.** Only translators who are known to have died before 1956, so that the texts are in the public domain in Europe as well as in the United States.
   Left out for that reason: the *Sixth Ennead* in MacKenna's Plotinus, translated with B. S. Page (died 1993), Mozley's Statius (1928), Jamil-ur-Rehman's
   Averroes (1921) and Cardew's *Eclogues* (1908), the years of whose deaths we did not find.
   Procopius waits until 2027, because H. B. Dewing died in 1956. The Aristophanes of 1912 names no translator, only the Athenian Society that printed it.
-- **How exact.** The volunteers of Wikisource compared 80 works with the printed pages, but of Chinnock's *Anabasis* only half. 38 stand there wholly or in part without scans:
+- **How exact.** The volunteers of Wikisource compared 83 works with the printed pages, but of Chinnock's *Anabasis* only half. 38 stand there wholly or in part without scans:
   nine comedies of Aristophanes, most of the *Heimskringla*, Julian, Dionysius the Areopagite, Williams's *Aeneid*, Longus, most of Proclus, Sallustius, Demophilus, Geoffrey and Nennius. The notes of the collection tell the reader so.
+- **Megasthenes.** McCrindle counts the fragments as Schwanbeck did, the Greek of Müller has its own numbers. Each fragment names the ancient author who quotes it, and so all 55 Greek passages but one, `7~2`,
+  have their English: `18` is Schwanbeck's XX. Fragments that Müller does not have keep Schwanbeck's number, `S57`, and a letter where the print has one, `S15B`. Where McCrindle only refers to his
+  *Indica* of Arrian, the sentences are taken from there; the heading tells both numbers and the author.
+- **Misprints of the transcriptions.** A program compared the words of all works with each other. Whatever stands in one place only and is one letter from a common word was read,
+  and `tool/wikisource_corrections.json` mends some 500 certain mistakes: *withoat*, *peopie*, *there- fore*, a long s read as f. More than a hundred of them stood in Geoffrey of Monmouth, whose text has
+  no scans. Old spellings and doubtful words are as they were. We did not look at the printed pages for them; the converter stops when a correction no longer finds its words.
 - **Places** are those of the originals where the print has them: Plotinus, Iamblichus, Arrian and Sallustius by chapters, Juvenal, Persius,
   Seneca, Sophocles, Euripides and Swanwick's Aeschylus by lines of the originals, every tenth, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
   count the paragraphs. A program compared 74 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
