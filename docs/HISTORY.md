@@ -13,8 +13,8 @@ Completed plan items and lanes, newest first.
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 108, 127, 128, 132, 133, 135, 144, 145, 147, 149, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  3,932,091 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 140, 144, 145, 147, 149, 150, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  4,681,348 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 
