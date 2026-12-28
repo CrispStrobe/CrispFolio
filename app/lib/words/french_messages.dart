@@ -4,10 +4,8 @@
 const frenchMessages = {
   "Public domain and CC BY-SA 3.0 US, depending on the edition":
       "Domaine public ou CC BY-SA 3.0 US selon l’édition",
-  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
-      "Project Gutenberg, Internet Archive et Perseus Digital Library. La source et la licence figurent dans chaque édition.",
-  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
-      "Les traductions historiques de Hafez sont dans le domaine public. Les éditions de Clarke et de Hammer-Purgstall publiées par Perseus sont sous licence CC BY-SA 3.0 US. Les versions distribuées par les boutiques ne proposent pas ces éditions au téléchargement.",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.": "Project Gutenberg, Internet Archive et Perseus Digital Library. La source et la licence figurent dans chaque édition.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.": "Les traductions historiques de Hafez sont dans le domaine public. Les éditions de Clarke et de Hammer-Purgstall publiées par Perseus sont sous licence CC BY-SA 3.0 US. Les versions distribuées par les boutiques ne proposent pas ces éditions au téléchargement.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Exportez les comparaisons estimées de chapitres en document, TEI, CSV ou JSONL, ou exportez chaque édition séparément.",
   'Invalid alignment row': 'Ligne d’alignement non valide',
   'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
@@ -409,6 +407,22 @@ const frenchMessages = {
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Édition de l’Idéalisme allemand',
   'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes': 'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe et Schiller dans l’Edition Deutscher Idealismus : 305 volumes TEI allemands',
+  'HumaReC trilingual Pauline letters': 'Lettres de Paul en trois langues (HumaReC)',
+  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Lectures de manuscrits en arabe, en grec et en latin ; quatre lettres, dont Romains et 1 Corinthiens en partie seulement',
+  'ʿAyn al-Naẓar (CERES)': 'ʿAyn al-Naẓar (CERES)',
+  'Arabic dialectical logic and aligned English translation; 56 numbered segments':
+      'Logique dialectique arabe et traduction anglaise en regard ; 56 segments numérotés',
+  'Scholarly witness language mismatch': 'La langue du témoin ne correspond pas aux indications',
+  'Invalid scholarly passage row': 'Une ligne de l’édition n’est pas valide',
+  'German philosophy and theology before 1901': 'Philosophie et théologie allemandes avant 1901',
+  'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel et d’autres dans les éditions de leur temps, et le Nouveau Testament de Luther de 1522',
+  'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 ou 2.0, CC BY 4.0 ou CC0',
+  'The spelling, the letters and the errors are those of the prints.':
+      'L’orthographe, les lettres et les fautes sont celles des éditions imprimées.',
+  'The prints of 1522 have no verses: the Deutsches Textarchiv says where they begin.': 'Les éditions de 1522 n’ont pas de versets : le Deutsches Textarchiv indique où ils commencent.',
+  'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.': 'Les fractions sont écrites sur une ligne, comme m/(c + v). Les formules absentes de la source sont signalées comme lacunes.',
+  'Formulas that the source does not have': 'Formules absentes de la source',
+  'Formulas that are shown in TeX': 'Formules affichées en TeX',
   'Byzantine Greek New Testament (unaccented)': 'Nouveau Testament grec byzantin (sans accents)',
   'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books':
       'Le texte byzantin de Robinson–Pierpont en grec sans accents ni esprits : les 27 livres',

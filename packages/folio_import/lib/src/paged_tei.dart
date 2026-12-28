@@ -3,6 +3,7 @@ import 'package:xml/xml.dart';
 
 import 'report.dart';
 import 'tei.dart';
+import 'tex.dart';
 
 /// Imports a printed edition in TEI that is cited by its pages, as Fichte,
 /// Hegel and Goethe are: `91.2` is the second paragraph, line of verse or
@@ -11,8 +12,42 @@ import 'tei.dart';
 ///
 /// In the base format of the Deutsches Textarchiv, the number of a division
 /// says how deep it is, so the divisions give no places.
-ImportResult importPaged(String source, PackInfo info) =>
-    importTei(source, info, cited: true, prepare: _byPages);
+///
+/// Fractions and other simple formulas in TeX are written in a line, as `m/(c + v)`.
+ImportResult importPaged(String source, PackInfo info) {
+  var absent = 0, difficult = 0;
+  final result = importTei(
+    source,
+    info,
+    cited: true,
+    prepare: (text) {
+      for (final e in text.descendantElements.where((e) => e.localName == 'formula').toList()) {
+        final tex = e.innerText;
+        if (tex.trim().isEmpty) {
+          // It stands only in the picture of the page.
+          absent++;
+          e.replace(
+            XmlElement.tag(
+              'gap',
+              attributes: [XmlAttribute(XmlName.qualified('reason'), 'formula')],
+            ),
+          );
+        } else if (e.getAttribute('notation') == 'TeX') {
+          final plain = plainFormula(tex);
+          if (plain == null) {
+            difficult++;
+          } else {
+            e.innerText = plain;
+          }
+        }
+      }
+      _byPages(text);
+    },
+  );
+  if (absent > 0) result.warn('Formulas that the source does not have', absent);
+  if (difficult > 0) result.warn('Formulas that are shown in TeX', difficult);
+  return result;
+}
 
 const _wholes = {
   'p', 'l', 'ab', 'head', 'trailer', 'salute', 'signed', 'speaker', 'stage', 'item', 'cell', //
@@ -28,7 +63,9 @@ void _byPages(XmlElement text) {
     if (hyphen) closed = true;
     if (hyphen || e.localName == 'fw' || e.getAttribute('subtype') == 'toc_headings') e.remove();
   }
+  _openFigures(text);
   _joinNotes(text);
+  notesBeforeWords(text);
   _joinParagraphs(text, always: closed);
 
   var page = 'front';
@@ -37,7 +74,9 @@ void _byPages(XmlElement text) {
     final name = e.localName;
     if (name == 'pb') {
       // Pages without a printed number have it in brackets, or none.
-      final n = e.getAttribute('n')?.replaceAll(RegExp(r'[\[\]\s]'), '') ?? '';
+      // `109[107]` is page 107 with a misprinted number.
+      final given = e.getAttribute('n') ?? '';
+      final n = (_misprinted.firstMatch(given)?[1] ?? given).replaceAll(RegExp(r'[\[\]\s]'), '');
       if (n.isNotEmpty) {
         page = n;
         e.setAttribute('n', n);
@@ -111,6 +150,66 @@ String _own(XmlElement e) => [
   for (final n in e.children)
     if (n is XmlElement) ...[if (n.localName != 'note') _own(n)] else n.value ?? '',
 ].join();
+
+final _misprinted = RegExp(r'^[^\[]+\[(\d+|[IVXLCDM]+)\]$', caseSensitive: false);
+
+/// Puts the words in a picture, and the page that begins in it, among those around it, and its
+/// title within a paragraph in a note.
+void _openFigures(XmlElement text) {
+  for (final figure in text.descendantElements.where((e) => e.localName == 'figure').toList()) {
+    if (figure.innerText.trim().isEmpty) continue;
+    final block = const {'div', 'body', 'front', 'back'}.contains(figure.parentElement?.localName);
+    final inner = figure.children.toList();
+    figure.children.clear();
+    figure.replace(
+      XmlElement.tag(
+        block ? 'div' : 'note',
+        attributes: [XmlAttribute(XmlName.qualified('type'), 'figure')],
+        children: [
+          for (final n in inner)
+            if (n is XmlElement && n.localName == 'head')
+              XmlElement.tag(block ? 'p' : 'hi', children: [for (final c in n.children) c.copy()])
+            else
+              n,
+        ],
+      ),
+    );
+  }
+}
+
+/// Puts a note that stands within a word before it: the printer had it in the margin beside a line that
+/// ends in a hyphen, and the word goes on after it.
+void notesBeforeWords(XmlElement text) {
+  bool blank(XmlNode n) =>
+      n is XmlText && n.value.trim().isEmpty || n is XmlElement && n.localName == 'lb';
+  for (final note in text.descendantElements.where((e) => e.localName == 'note').toList()) {
+    final all = note.parent!.children;
+    var from = all.indexOf(note);
+    final at = from;
+    while (from > 0 && (blank(all[from - 1]) || _isNote(all[from - 1]))) {
+      from--;
+    }
+    var to = at + 1;
+    while (to < all.length && (blank(all[to]) || _isNote(all[to]))) {
+      to++;
+    }
+    if (from == 0 || to == all.length || all[from - 1] is! XmlText) continue;
+    final word = all[from - 1] as XmlText;
+    final begun = _begunWord.firstMatch(word.value);
+    if (begun == null || !_small.hasMatch(_written(all[to]))) continue;
+    // It is a line of its own only if a line ends there.
+    if (!all.getRange(from, to).any((n) => n is XmlElement && n.localName == 'lb')) continue;
+    final part = word.value.substring(begun.start);
+    word.value = word.value.substring(0, begun.start);
+    note.remove();
+    all.insertAll(from, [note, XmlText(part)]);
+  }
+}
+
+bool _isNote(XmlNode n) => n is XmlElement && n.localName == 'note';
+String _written(XmlNode n) => (n is XmlElement ? n.innerText : n.value ?? '').trimLeft();
+final _begunWord = RegExp(r'\p{L}[\p{L}\p{M}]*[-¬]\s*$', unicode: true);
+final _small = RegExp(r'^\p{Ll}', unicode: true);
 
 /// Puts notes together that go on at the foot of the next page.
 void _joinNotes(XmlElement text) {
