@@ -11,6 +11,7 @@ class _RowStyle {
     required ReadingView view,
     required Pack? beside,
     required List<Pack> extraColumns,
+    this.selectionRegistrar,
   }) : narrow = MediaQuery.sizeOf(context).width < 600,
        columns = view == ReadingView.columns,
        theme = Theme.of(context),
@@ -21,6 +22,7 @@ class _RowStyle {
     selectionColor =
         DefaultSelectionStyle.of(context).selectionColor ?? colors.primary.withValues(alpha: 0.3);
     numStyle = theme.textTheme.bodyMedium?.copyWith(color: colors.tertiary);
+    otherRefStyle = theme.textTheme.bodySmall?.copyWith(color: colors.tertiary);
     gutter = !narrow
         ? 60.0
         : columns
@@ -32,6 +34,20 @@ class _RowStyle {
     sourceStyle = readingStyle(context, pack.info.language, size);
     // The number stands on the first line, however high the script makes it.
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
+    rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
+    rowPadding = EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3);
+    numberConstraints = BoxConstraints(minWidth: gutter - 8, maxWidth: gutter - 8, minHeight: line);
+    numberPadding = EdgeInsets.only(top: math.max(0, (line - 23) / 2));
+    columnGapWidget = narrow ? const SizedBox(width: 12) : const SizedBox(width: 32);
+    activeNumberDecoration = BoxDecoration(
+      color: colors.primaryContainer,
+      borderRadius: const BorderRadius.all(Radius.circular(6)),
+    );
+    inRangeDecoration = BoxDecoration(
+      color: colors.primaryContainer.withValues(alpha: 0.22),
+      border: BorderDirectional(start: BorderSide(color: colors.primary, width: 3)),
+      borderRadius: const BorderRadius.all(Radius.circular(4)),
+    );
     final variant = colors.onSurfaceVariant;
     sourceTitleStyle = readingStyle(
       context,
@@ -52,6 +68,19 @@ class _RowStyle {
     sourceHasEdition = showEdition && pack.hasLayer(editionLayer);
     sourceDiplomatic = !showEdition && hasDiplomaticAnnotations(pack);
     sourceIsArabic = isArabic(pack.info.language);
+    besideLinked = beside != null && linked(pack, beside);
+    if (view == ReadingView.words) {
+      interlinearMutedSourceStyle = sourceStyle.copyWith(color: variant);
+      interlinearSmallStyle = theme.textTheme.bodySmall!.copyWith(
+        fontSize: size * 0.72,
+        height: 1.35,
+      );
+      if (beside != null && besideLinked) {
+        final b = readingStyle(context, beside.info.language, size * 0.84).copyWith(height: 1.35);
+        interlinearBelowStyle = b;
+        interlinearMutedBelowStyle = b.copyWith(color: variant);
+      }
+    }
     final below = view != ReadingView.columns;
     for (final p in [?beside, ...extraColumns]) {
       final base = readingStyle(context, p.info.language, small);
@@ -71,13 +100,22 @@ class _RowStyle {
   final ThemeData theme;
   final TextScaler textScaler;
   final TextDirection parentDirection;
+  final SelectionRegistrar? selectionRegistrar;
   final bool narrow;
   final bool columns;
   late final ColorScheme colors;
   late final Color markedColor, selectionColor;
-  late final TextStyle? numStyle;
+  late final TextStyle? numStyle, otherRefStyle;
+  late final BoxConstraints rowConstraints, numberConstraints;
+  late final EdgeInsets rowPadding, numberPadding;
+  late final Widget columnGapWidget;
+  late final BoxDecoration activeNumberDecoration, inRangeDecoration;
   late final double gutter, size, small, line;
   late final TextStyle sourceStyle, sourceTitleStyle;
+  TextStyle? interlinearMutedSourceStyle,
+      interlinearSmallStyle,
+      interlinearBelowStyle,
+      interlinearMutedBelowStyle;
   final otherStyles = <Pack, TextStyle>{};
   final otherTitleStyles = <Pack, TextStyle>{};
   final otherHasEdition = <Pack, bool>{};
@@ -95,7 +133,8 @@ class _RowStyle {
       arabicMetre,
       sourceHasEdition,
       sourceDiplomatic,
-      sourceIsArabic;
+      sourceIsArabic,
+      besideLinked;
   late final ScoreLimits scoreLimits;
 
   bool hasEditionOf(Pack pack, bool isSource) => isSource
@@ -147,7 +186,14 @@ class _RowLayoutCache {
   (Pack, Pack?, ReadingView, bool)? _key;
   final _entries = <int, _RowArrangement>{};
 
-  _RowArrangement get(Pack pack, int passage, Pack? beside, ReadingView view, bool bySentence) {
+  _RowArrangement get(
+    Pack pack,
+    int passage,
+    Pack? beside,
+    ReadingView view,
+    bool bySentence, {
+    required bool besideLinked,
+  }) {
     final key = (pack, beside, view, bySentence);
     if (key != _key) {
       _key = key;
@@ -175,7 +221,7 @@ class _RowLayoutCache {
         for (final q in beginningBeside(pack, passage, beside)) ..._RowState._titles(beside, q),
     ];
     final units = view == ReadingView.words
-        ? interlinear(pack, passage, beside != null && linked(pack, beside) ? beside : null)
+        ? interlinear(pack, passage, besideLinked ? beside : null)
         : const <InterlinearUnit>[];
     final originals = view == ReadingView.words && beside != null && rendersWordsOf(pack, beside)
         ? OriginalWords(pack, passage, beside)
@@ -358,18 +404,31 @@ class _RowState extends State<_Row> {
   late _RowArrangement _arranged;
   (Pack, Pack?, ReadingView, bool)? _shown;
 
-  void _arrange(bool bySentence) {
+  void _arrange(bool bySentence, {required bool besideLinked}) {
     final pack = widget.pack, beside = widget.beside;
     final now = (pack, beside, widget.view, bySentence);
     if (now == _shown) return;
     _shown = now;
     _lineSuggestions.clear();
-    _arranged = widget.layoutCache.get(pack, widget.passage, beside, widget.view, bySentence);
+    _arranged = widget.layoutCache.get(
+      pack,
+      widget.passage,
+      beside,
+      widget.view,
+      bySentence,
+      besideLinked: besideLinked,
+    );
   }
 
-  static bool _isHeading(Pack pack, int passage) => pack
-      .annotationsOf(passage)
-      .any((a) => a.type == 'head' && a.end == pack.end(passage) && a.end > a.start);
+  static bool _isHeading(Pack pack, int passage, [List<Annotation>? notes]) {
+    final anns = notes ?? pack.annotationsOf(passage);
+    if (anns.isEmpty) return false;
+    final end = pack.end(passage);
+    for (final a in anns) {
+      if (a.type == 'head' && a.end == end && a.end > a.start) return true;
+    }
+    return false;
+  }
 
   /// Headings that an edition prints above a passage.
   static List<String> _titles(Pack pack, int passage, [List<Annotation>? notes]) {
@@ -396,7 +455,7 @@ class _RowState extends State<_Row> {
     ),
   );
 
-  Widget _text(BuildContext context, Stretch part) {
+  Widget _text(BuildContext context, Stretch part, List<Annotation> sourceNotes) {
     final rs = widget.rowStyle, pack = widget.pack;
     if (widget.view == ReadingView.words) {
       final beside = widget.beside;
@@ -406,7 +465,7 @@ class _RowState extends State<_Row> {
           pack: pack,
           units: unitsOf(_arranged.units, part),
           size: rs.size,
-          translation: beside != null && linked(pack, beside) ? beside : null,
+          translation: rs.besideLinked ? beside : null,
           originals: _arranged.originals,
           transliteration: rs.showTransliteration,
           scoreLimits: rs.scoreLimits,
@@ -419,6 +478,14 @@ class _RowState extends State<_Row> {
           reveal: widget.reveal,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
+          cursor: false,
+          colors: rs.colors,
+          markedColor: rs.markedColor,
+          sourceStyle: rs.sourceStyle,
+          mutedSourceStyle: rs.interlinearMutedSourceStyle,
+          smallStyle: rs.interlinearSmallStyle,
+          belowStyle: rs.interlinearBelowStyle,
+          mutedBelowStyle: rs.interlinearMutedBelowStyle,
           onWord: (token) => widget.onWord(pack, token),
         ),
       );
@@ -429,6 +496,7 @@ class _RowState extends State<_Row> {
       part,
       isSource: true,
       knownPassage: widget.passage,
+      notes: sourceNotes,
       marked: widget.marked,
     );
   }
@@ -459,6 +527,7 @@ class _RowState extends State<_Row> {
     Stretch part, {
     required bool isSource,
     int? knownPassage,
+    List<Annotation>? notes,
     List<Span> marked = const [],
   }) {
     final rs = widget.rowStyle;
@@ -479,8 +548,13 @@ class _RowState extends State<_Row> {
       markedColor: rs.markedColor,
       textScaler: rs.textScaler,
       selectionColor: rs.selectionColor,
-      lead: part.from == pack.start(passage) ? pack.lead(passage) : leadBefore(pack, part.from),
-      style: _isHeading(pack, passage) ? style.copyWith(fontSize: style.fontSize! * 1.2) : style,
+      selectionRegistrar: rs.selectionRegistrar,
+      lead: part.from == pack.start(passage)
+          ? pack.lead(passage)
+          : leadBefore(pack, part.from, passage: passage),
+      style: _isHeading(pack, passage, notes)
+          ? style.copyWith(fontSize: style.fontSize! * 1.2)
+          : style,
       marked: marked,
       reveal: isSource ? widget.reveal : null,
       selected: _selected(pack),
@@ -511,12 +585,22 @@ class _RowState extends State<_Row> {
     bool alone = false,
   }) {
     final passage = otherPack.passageOf(part.from);
-    final ref = otherPack.refs[passage], theme = widget.rowStyle.theme;
+    final ref = otherPack.refs[passage], rs = widget.rowStyle;
+    final notes = otherPack.annotationsOf(passage);
     final showRef =
         part.from == otherPack.start(passage) &&
         (alone || otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
-    final doubt = part.to == otherPack.end(passage) ? _doubt(theme, otherPack, passage) : null;
-    final words = _words(context, otherPack, part, isSource: false, knownPassage: passage);
+    final doubt = part.to == otherPack.end(passage)
+        ? _doubt(rs.theme, otherPack, passage, notes)
+        : null;
+    final words = _words(
+      context,
+      otherPack,
+      part,
+      isSource: false,
+      knownPassage: passage,
+      notes: notes,
+    );
     final Widget body = !showRef && doubt == null
         ? words
         : Column(
@@ -524,10 +608,7 @@ class _RowState extends State<_Row> {
             children: [
               if (showRef)
                 SelectionContainer.disabled(
-                  child: Text(
-                    shownRef(ref, otherPack.info.references),
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
-                  ),
+                  child: Text(shownRef(ref, otherPack.info.references), style: rs.otherRefStyle),
                 ),
               words,
               ?doubt,
@@ -546,8 +627,16 @@ class _RowState extends State<_Row> {
   }) => _otherOf(context, widget.beside!, part, parentDirection: parentDirection, alone: alone);
 
   /// Why a machine translation or diplomatic transcription may be wrong here.
-  static Widget? _doubt(ThemeData theme, Pack pack, int passage) {
-    final why = pack.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
+  static Widget? _doubt(ThemeData theme, Pack pack, int passage, [List<Annotation>? notes]) {
+    final anns = notes ?? pack.annotationsOf(passage);
+    if (anns.isEmpty) return null;
+    Annotation? why;
+    for (final a in anns) {
+      if (a.type == Doubt.mark) {
+        why = a;
+        break;
+      }
+    }
     if (why == null) return null;
     final parts = <String>[
       for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason),
@@ -573,7 +662,7 @@ class _RowState extends State<_Row> {
         parent != null && (widget.passage == 0 || _parent(pack.refs[widget.passage - 1]) != parent);
     final notes = pack.annotationsOf(widget.passage);
     final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone' && a.type != 'line');
-    _arrange(rs.bySentence);
+    _arrange(rs.bySentence, besideLinked: rs.besideLinked);
     _wasHighlighted = _isHighlighted();
     final lines = _arranged.lines;
     final onlyPassages = _arranged.only;
@@ -582,7 +671,6 @@ class _RowState extends State<_Row> {
 
     final narrow = rs.narrow;
     final gutter = rs.gutter;
-    final line = rs.line;
 
     final marked = shelf.markAt(pack.info.id, ref);
     final dot = ref.lastIndexOf('.');
@@ -595,6 +683,28 @@ class _RowState extends State<_Row> {
       softWrap: false,
       style: rs.numStyle,
     );
+    Widget numberBox = Padding(
+      padding: rs.numberPadding,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: marked == null
+            ? numLabel
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  numLabel,
+                  Icon(
+                    marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
+                    size: 16,
+                    color: rs.colors.primary,
+                  ),
+                ],
+              ),
+      ),
+    );
+    if (_active) {
+      numberBox = DecoratedBox(decoration: rs.activeNumberDecoration, child: numberBox);
+    }
     final number = SelectionContainer.disabled(
       child: Semantics(
         // Its own stop for screen readers, apart from the verse.
@@ -608,31 +718,7 @@ class _RowState extends State<_Row> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onPassage,
-          child: Container(
-            width: gutter - 8,
-            constraints: BoxConstraints(minHeight: line),
-            padding: EdgeInsets.only(top: math.max(0, (line - 23) / 2)),
-            alignment: Alignment.topCenter,
-            decoration: _active
-                ? BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(6),
-                  )
-                : null,
-            child: marked == null
-                ? numLabel
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      numLabel,
-                      Icon(
-                        marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
-                        size: 16,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ],
-                  ),
-          ),
+          child: ConstrainedBox(constraints: rs.numberConstraints, child: numberBox),
         ),
       ),
     );
@@ -645,7 +731,7 @@ class _RowState extends State<_Row> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: first ?? const SizedBox.shrink()),
-              SizedBox(width: narrow ? 12 : 32),
+              rs.columnGapWidget,
               Expanded(
                 child: second.length == 1
                     ? second.single
@@ -682,9 +768,9 @@ class _RowState extends State<_Row> {
       child: child,
     );
 
-    final sourceDoubt = _doubt(theme, pack, widget.passage);
+    final sourceDoubt = _doubt(theme, pack, widget.passage, notes);
     Widget lineRow(AlignedLine l) {
-      final child = pair(l.source == null ? null : _text(context, l.source!), [
+      final child = pair(l.source == null ? null : _text(context, l.source!, notes), [
         for (final s in l.other) _other(context, s, parentDirection: direct),
       ]);
       return gap == 0.0
@@ -704,14 +790,14 @@ class _RowState extends State<_Row> {
                     ? _text(context, (
                         from: pack.start(widget.passage),
                         to: pack.end(widget.passage),
-                      ))
+                      ), notes)
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           _text(context, (
                             from: pack.start(widget.passage),
                             to: pack.end(widget.passage),
-                          )),
+                          ), notes),
                           sourceDoubt,
                         ],
                       ),
@@ -750,16 +836,9 @@ class _RowState extends State<_Row> {
       ),
     );
     final Widget mainRow = widget.inRange
-        ? Container(
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer.withValues(alpha: 0.22),
-              border: BorderDirectional(
-                start: BorderSide(color: theme.colorScheme.primary, width: 3),
-              ),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: verseRow,
+        ? DecoratedBox(
+            decoration: rs.inRangeDecoration,
+            child: Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: verseRow),
           )
         : verseRow;
 
@@ -810,11 +889,8 @@ class _RowState extends State<_Row> {
         : Directionality(textDirection: direct, child: body);
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3),
-          child: aligned,
-        ),
+        constraints: rs.rowConstraints,
+        child: Padding(padding: rs.rowPadding, child: aligned),
       ),
     );
   }

@@ -1095,14 +1095,6 @@ class _ReaderState extends State<_Reader> {
         _citationsPending.clear();
       }
     }
-    final rowStyle = _RowStyle(
-      context: context,
-      shelf: shelf,
-      pack: _pack,
-      view: view,
-      beside: beside,
-      extraColumns: extraColumns,
-    );
     final list = RepaintBoundary(
       child: NotificationListener<ScrollNotification>(
         onNotification: (notification) {
@@ -1123,31 +1115,44 @@ class _ReaderState extends State<_Reader> {
         child: SelectionArea(
           child: SelectionContainer(
             delegate: _selectionDelegate,
-            child: CustomScrollView(
-              key: _listKey,
-              controller: _scroll,
-              center: _anchorKey,
-              scrollCacheExtent: const ScrollCacheExtent.pixels(350),
-              slivers: [
-                SliverList.builder(
-                  addAutomaticKeepAlives: false,
-                  itemCount: anchor,
-                  itemBuilder: (_, i) => _row(anchor - 1 - i, view, rowStyle),
-                ),
-                SliverList.builder(
-                  key: _anchorKey,
-                  addAutomaticKeepAlives: false,
-                  itemCount: _pack.passageCount - anchor,
-                  itemBuilder: (_, i) => _row(anchor + i, view, rowStyle),
-                ),
-                // Made only when somebody comes near the end.
-                SliverList.builder(
-                  addAutomaticKeepAlives: false,
-                  itemCount: 1,
-                  itemBuilder: (_, _) => _NextBook(_info),
-                ),
-                const SliverToBoxAdapter(child: SizedBox(height: 80)),
-              ],
+            child: Builder(
+              builder: (listContext) {
+                final rowStyle = _RowStyle(
+                  context: listContext,
+                  shelf: shelf,
+                  pack: _pack,
+                  view: view,
+                  beside: beside,
+                  extraColumns: extraColumns,
+                  selectionRegistrar: SelectionContainer.maybeOf(listContext),
+                );
+                return CustomScrollView(
+                  key: _listKey,
+                  controller: _scroll,
+                  center: _anchorKey,
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(350),
+                  slivers: [
+                    SliverList.builder(
+                      addAutomaticKeepAlives: false,
+                      itemCount: anchor,
+                      itemBuilder: (_, i) => _row(anchor - 1 - i, view, rowStyle),
+                    ),
+                    SliverList.builder(
+                      key: _anchorKey,
+                      addAutomaticKeepAlives: false,
+                      itemCount: _pack.passageCount - anchor,
+                      itemBuilder: (_, i) => _row(anchor + i, view, rowStyle),
+                    ),
+                    // Made only when somebody comes near the end.
+                    SliverList.builder(
+                      addAutomaticKeepAlives: false,
+                      itemCount: 1,
+                      itemBuilder: (_, _) => _NextBook(_info),
+                    ),
+                    const SliverToBoxAdapter(child: SizedBox(height: 80)),
+                  ],
+                );
+              },
             ),
           ),
         ),
