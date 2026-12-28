@@ -1,6 +1,6 @@
 # Independent Neoplatonic historical witnesses (VN-03/08/09/11)
 
-Reviewed 2026-12-28. This is separate from the Vetera Novis 29-language-witness batch, with no full-text VN endpoint acquisition. The exact upstream and derived-byte pins, rights evidence, and structural link receipts are in [neoplatonic_witnesses.json](../tool/neoplatonic_witnesses.json). Seven Tier A editions (3,431,274 bytes) validated locally; **HF publication and reader pinning pending**.
+Reviewed 2026-12-28. This is separate from the Vetera Novis 29-language-witness batch, with no full-text VN endpoint acquisition. The exact upstream and derived-byte pins, rights evidence, and structural link receipts are in [neoplatonic_witnesses.json](../tool/neoplatonic_witnesses.json). Seven Tier A editions (3,431,274 bytes) validated locally; **HF publication and reader pinning pending** ([one dedicated job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52386386285)).
 
 | Edition | Scope | Rights and limitations |
 | --- | --- | --- |
@@ -21,6 +21,18 @@ Sources: [Plato Scroll attribution](https://plato-scroll.com/about#licences), [W
 ## Rights discrepancy in previous VN Greek release
 
 The already-pinned Dodds Greek payload (HF revision `ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2`, SHA-256 `e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297`) has 211 proposition divisions, but both the individual TEI bibliography and attribution specify **only 1–65**. All 211 point to that same bibliography. The 146 further propositions are not independently cleared. Do not republish, train on, or benchmark with 66–211 on the present evidence. Request clarification from VN or find a separately cleared edition; existing immutable payload is not overwritten by this batch. The unrelated independent Creuzer witness has its own explicit rights.
+
+## Independent Greek sample (VN-11)
+
+Compare the three overlapping Creuzer propositions within the Dodds explicitly declared scope, with both source digests checked. Normalize Unicode, remove combining marks, casefold, and tokenize Greek letter runs. All 43 lemma tokens agree. Proof differences:
+
+| Proposition | Creuzer words | Compared Dodds words | Token edits |
+| --- | ---: | ---: | ---: |
+| 12 (partial Creuzer, prefix comparison) | 102 | 101 | 5 |
+| 56 | 156 | 157 | 9 |
+| 57 | 187 | 220 | 38 |
+
+These counts cannot establish a transcription error rate: editions differ, a witness may omit text, and the normalization suppresses diacritics. Investigate proposition 57 against the printed pages before using it as gold. [Receipt](../tool/neoplatonic_greek_sample.json) and [reproduction script](../tool/verify_neoplatonic_greek_sample.py) contain no reproduced Greek text. No propositions beyond 65 were compared.
 
 ## Reproduce
 
