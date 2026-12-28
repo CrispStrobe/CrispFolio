@@ -97,7 +97,10 @@ existing lexical packs or the classical Arabic ranker.
 ### P0 · Permanent reader checks
 
 Automate these journeys with small fixtures and repeat them against the published
-app and local builds. Cover empty caches, restart, offline use after download,
+app and local builds (`app/test/qa_journeys_test.dart` automates offline
+fixtures for `QA-01`–`QA-08`, including German labels, large text, phone/tablet
+widths, offline restart, and TEI apparatus round-trip; live release and physical
+tablet checks remain ongoing). Cover empty caches, restart, offline use after download,
 German labels, large type, phone and tablet widths. Keep remote downloads out
 of routine unit tests. Use the [physical tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet).
 
@@ -144,7 +147,7 @@ record unresolved gaps and repeat the journeys with real editions.
 | COR-02 | Acquire edited Judaeo-Arabic originals and Hebrew translations. Start with Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi and the Ibn Tibbon family. | Match version, language, script, translator, rights and source bytes. Check chapter navigation on real payloads. |
 | COR-03 | Acquire structured fiqh across five schools and philosophical prose. | Track uncovered schools and volumes. Verify imports, variant identities and work-specific redistribution rights before release. |
 | SCH-01 | Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for the *Guide* and its five commentaries. | Check both directions against the edition. Show gaps and leave unreviewed candidates labelled. |
-| SCH-02 | Add a reversible Judaeo-Arabic script view and search aids. | Preserve source code points, final forms, marks and mixed text. Expose ambiguous conversions and test exact round trips. |
+| SCH-02 | Reversible Judaeo-Arabic script view and cross-script search keys implemented in `packages/folio_core/lib/src/judaeo_arabic.dart` (`judaeoArabicToArabic`, `arabicToJudaeoArabic`, `judaeoArabicSearchKeys`; UI toggle integration remains). | Preserve source code points, final forms, marks and mixed text. Expose ambiguous conversions and test exact round trips. |
 | STEIN-01 | Index Steinschneider’s *Die hebräischen Übersetzungen des Mittelalters* by numbered entry and page. | Sample German, Hebrew and Arabic text against scans. Record printed page and scan leaf separately. Retain original OCR, corrections and evidence for each identified work, translation, manuscript and shelfmark. |
 | DIA-01 | Build independent Arabic and Hebrew evaluation sets. | Hold out authors and editions, flag near duplicates, separate sources and genres. Exclude OCR, predictions, modern introductions and Aramaic from Hebrew gold evaluation. |
 
@@ -159,13 +162,13 @@ record unresolved gaps and repeat the journeys with real editions.
 
 | Priority | ID | Scope |
 | --- | --- | --- |
-| P0 | SCH-03 | Evidence-backed terminology concordance across Arabic, Hebrew, Greek and Latin. Pilot العقل الفعّال, השכל הפועל, νοῦς ποιητικός and intellectus agens. Record attribution, passage and confidence for each proposed sense. |
+| P0 | SCH-03 | Evidence-backed terminology concordance across Arabic, Judaeo-Arabic, Hebrew, Greek and Latin implemented in `packages/folio_core/lib/src/term_concordance.dart` (pilots العقل الفعّال, אלעקל אלפעאל, השכל הפועל, νοῦς ποιητικός, intellectus agens with real pack attestation extraction, attribution, confidence and review status; UI browser remains). |
 | P0 | SCH-04 | Stable author, work, translation and edition IDs with script and title variants. |
 | P1 | SCH-05 | Citation and quotation candidates with source spans, review status and precision on held-out examples. |
 | P1 | SCH-06 | Reconcile manuscript shelfmarks and printed references, retaining conflicting identifications. |
 | P1 | SCH-07 | Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions. |
 | P1 | SCH-08 | Historical dictionaries with edition, lemma, sense, citation and licence. |
-| P2 | SCH-09 | Classify variants such as orthography, omission and transposition. Preserve uncertain readings. |
+| P2 | SCH-09 | Variant classification (omission, addition, substitution, orthography, expansion, correction, lacuna, unclear) implemented in `packages/folio_core/lib/src/manuscript_apparatus.dart`; transposition detection and UI filters remain. |
 | P2 | SCH-10 | Trace translation and reception through reviewed, citable relationships. |
 
 ## Release and evaluation
@@ -223,7 +226,7 @@ Keep editions with unresolved rights out of the catalogue.
 
 ### Scholarly reading
 
-- **MED-32** Extend parallel reading to manuscript, print and critical editions. Preserve TEI apparatus (app, lem, rdg, witness sigla), abbreviation and expansion, and IIIF folio and column links. Test omissions, additions and competing readings without injecting variants into the base text.
+- **MED-32** Parallel manuscript/print/critical apparatus extraction, IIIF folio/column anchor resolution, non-destructive abbreviation expansion, and side-by-side witness divergence comparison implemented in `packages/folio_core/lib/src/manuscript_apparatus.dart` (preserving diplomatic base text without injecting variants; interactive multi-witness UI pane integration remains).
 - **MED-33** Resolve liber, distinctio, quaestio, articulus and argumentum citations. Combine lemma concordances with quotation and paraphrase search. Test *esse*, *intellectus* and *unitas* across editions. Show side-by-side evidence and distinguish candidate parallels from documented dependence.
 - **MED-34** Check paragraph correspondence, source identifications and disputed attributions in the [Wroot Bonaventure](https://bonaventure.wrootpress.com/) working drafts against Quaracchi and SCTA. Preserve apparatus and edition differences. Verify the auxiliary index against the pinned archive before publication. Keep the structured corpus in Tier B and investigate separate permission for a store edition.
 
