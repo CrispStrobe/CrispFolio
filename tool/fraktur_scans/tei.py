@@ -10,6 +10,7 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     run       the sections are counted through the whole work
     starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page; then [page, top] of its end where the next is left out; [page, top] in place of the first top is where its text begins
     opening   of a speech: how the text below the title begins, where it is in the same type
+    before    `volume`, `starts` and `end` of an earlier volume, where the sermons run through two
     letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading
     verses    the text of a chapter may begin with a verse in spaced type like the heading above it
     summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
@@ -64,7 +65,7 @@ def source(w, volumes):
 def used(w):
     if 'letters' in w:
         return list(w['letters'])
-    return list(dict.fromkeys([b.get('volume', w.get('volume')) for b in w.get('books', [{}])]))
+    return list(dict.fromkeys([b.get('volume', w.get('volume')) for b in w.get('books', [*w.get('before', []), {}])]))
 
 
 def header(w, volumes):
@@ -474,7 +475,12 @@ def clean(t):
     t = re.sub(r'^[\W_]*(?=\w)', lambda m: ''.join(c for c in m[0] if c in '„('), out)
     t = re.sub(r'(?<=[.!?“])\s*[ö*·]$', '', t)
     # marks of notes that have lost their bracket, and stains
-    t = re.sub(r'(?<=[a-zäöüß,“] )(?:\d|½\d?|\d{0,2}[²³]) (?=(?!und|oder|bis|selbst|mal)[a-zäöüß])', '', t)
+    t = re.sub(
+        r'(?<=[a-zäöüß,“] )(?:\d|½\d?|\d{0,2}[²³]) (?=(?!und|oder|bis|selbst|mal)[a-zäöüß])',
+        # `I. Mos. 1, 4 von der Scheidung`
+        lambda m: m[0] if re.search(r'[A-Z][a-zäöü]{0,8}\. \d+, $', t[: m.start()]) else '',
+        t,
+    )
     t = re.sub(r'\s?[*＋◻˙%ᷣ]|(?<!\w)ů(?!\w)', '', t)
     t = re.sub(r'(Ewig\w{2,6}|Herrn)([.!,]?) \W?men\.$', r'\1\2 Amen.', t)
     return re.sub(r'\s+', ' ', t).strip()
@@ -498,7 +504,8 @@ def build(w):
     if 'letters' in w:
         return [(None, letters(w))]
     if 'starts' in w:
-        return [(None, speeches(w['volume'], w))]
+        # the speeches of earlier volumes have lists of their own
+        return [(None, [c for x in [*w.get('before', []), w] for c in speeches(x['volume'], {**w, **x})])]
     if 'starts' in w['books'][0]:
         return [(b['n'], speeches(w['volume'], {**w, **b})) for b in w['books']]
     books = [(b.get('n'), book(b.get('volume', w.get('volume')), b, w.get('mark'), w.get('run'))) for b in w['books']]

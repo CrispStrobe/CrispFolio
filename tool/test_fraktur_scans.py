@@ -182,6 +182,18 @@ class FrakturScans(unittest.TestCase):
     def test_what_is_left_of_marks(self):
         self.assertEqual(tei.clean('· Einige) von ihnen (nicht alle) kamen. ö'), 'Einige von ihnen (nicht alle) kamen.')
 
+    def test_a_verse_is_no_mark(self):
+        self.assertEqual(
+            tei.clean('Beweis, daß I. Mos. 1, 4 von der Scheidung zu verstehen sei.'), 'Beweis, daß I. Mos. 1, 4 von der Scheidung zu verstehen sei.'
+        )
+        self.assertEqual(tei.clean('Da er sah, 4 daß es gut war.'), 'Da er sah, daß es gut war.')
+
+    def test_sermons_in_two_volumes(self):
+        w = {'before': [{'volume': 'a', 'starts': [[1, 5, 'Eins']], 'end': 9}], 'volume': 'b', 'starts': [[2, 3, 'Zwei']], 'end': 7}
+        with mock.patch.object(tei, 'speeches', lambda v, w: [(n, a, t, v, w['end']) for n, a, t in w['starts']]):
+            self.assertEqual(tei.build(w), [(None, [(1, 5, 'Eins', 'a', 9), (2, 3, 'Zwei', 'b', 7)])])
+        self.assertEqual(tei.used(w), ['a', 'b'])
+
     def test_a_mark_without_its_bracket(self):
         self.assertEqual(tei.clean('nämlich 3 auf keine Weise, wie 8 und 10, * sagt er'), 'nämlich auf keine Weise, wie 8 und 10, sagt er')
 
@@ -235,6 +247,26 @@ class FrakturScans(unittest.TestCase):
     def test_square_brackets_read_as_letters(self):
         with mock.patch.multiple(scan, KNOWN={'und': 9, 'Vater': 9, 'leben': 9, 'eben': 9}, BAD={'lund', 'laß'}):
             self.assertEqual(scan.mend('der Sohn lund Vater! ist, leben! und laß ihn!'), 'der Sohn [und Vater] ist, leben! und laß ihn!')
+
+    def test_square_brackets_that_open_late_or_stay_open(self):
+        known = mock.patch.object(scan, 'KNOWN', {'auf', 'was', 'wirklich', 'amatores'})
+        bad = mock.patch.object(scan, 'BAD', {'swas', 'swirklich', 'lamatores'})
+        with known, bad:
+            for read, right in [
+                ('auch Das swas auf der Bühne geschieht! schändliche', 'auch Das [was auf der Bühne geschieht] schändliche'),
+                ('alsbald swirklich! geschah', 'alsbald [wirklich] geschah'),
+                ('Liebhaber lamatores], wo', 'Liebhaber [amatores], wo'),
+                ('auch jener ([Leo!] beschwört', 'auch jener [Leo] beschwört'),
+                ('die Schützer [der Stadt! waren', 'die Schützer [der Stadt] waren'),
+                ('ihr Thoren, seid weise! und doch', 'ihr Thoren, seid weise! und doch'),
+            ]:
+                self.assertEqual(scan.mend(read), right)
+
+    def test_a_section_that_begins_the_page_is_no_running_head(self):
+        text = [line(300 + 70 * i, 'Und ſo weiter in dem Texte dieſes Buches,') for i in range(20)]
+        for first, top, head in [('46. Warum alſo, ſagſt du mir das', 230, None), ('46 Über den Gottesſtaat', 230, '46 Über den Gottesſtaat')]:
+            got = scan.split([line(top, first)] + text, SIZE, (28.0, 70, 25.0, 60))[0]
+            self.assertEqual(got and got['t'], head)
 
     def test_a_page_scanned_at_half_the_size_is_made_larger(self):
         size, L = hocr.larger([1220, 2000], [line(100, 'Und ſo weiter', 14.0, 50, 950)])

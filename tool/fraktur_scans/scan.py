@@ -71,6 +71,8 @@ def _split(L, size, norms=None, sect=False):
         and L[0]['top'] < size[1] * 0.09
         and len(L) > 1
         and (re.search(r'\d|[⁰-⁹]| [cCe]\. ?[IVXL]', L[0]['t']) or L[1]['top'] - L[0]['top'] > 95)
+        # a section that begins with the page
+        and not (L[1]['top'] - L[0]['top'] <= 95 and re.match(r'\d{1,3}[.)] [A-ZÄÖÜ„]\S* \S+ \S+ .*[^\W\d]\W?$', norm(L[0]['t'])))
         and len(L[0]['t']) < 75
     ):
         head, L = L[0], L[1:]
@@ -174,9 +176,12 @@ def norm(t):
 BEFORE = set('aus auf ein mit nach über unter vor durch nicht bei bis wider hin her ab an um zu hinweg'.split())
 
 
+WHOLE = {'fürder', 'Prunkes', 'Bereitsein', 'sühnendes', 'Vernunftgründen'}
+
+
 def part(w, spaced):
     """Joined words, parted: `undoft` -> `und oft`. In spaced type any two or three known words, else only beside a small word."""
-    if w in KNOWN or w not in BAD or len(w) < 5 or w == 'fürder':
+    if w in KNOWN or w not in BAD or len(w) < 5 or w in WHOLE:
         return w
     # what the volumes have often is a word: `Martyrer` is not `Martyr er`; but `ander` is `an der`
     if OFTEN.get(w, 0) >= 20 and not any({w[:i], w[i:]} <= SMALL for i in range(2, len(w) - 1)):
@@ -214,9 +219,29 @@ def part(w, spaced):
     return best[1] if best else w
 
 
-def bracket(m):
-    word = m[1] == 'l' and (m[2] not in KNOWN or 'l' + m[2] in KNOWN or 'l' + m[2] not in BAD or m[2] in ('aß', 'ehret'))
-    return m[0] if word else f'[{m[2]}{m[3]}]'
+BRACKET = re.compile(r'(?<![\w\[(„])([lsIJ\[])([A-Za-zÄÖÜäöüß]+)((?: [A-Za-zÄÖÜäöüßàé]+,?){0,6})[!l]?[!\]](?=[ ,;:.“]|$)')
+
+
+def opens(m):
+    """Whether the first letter is a bracket: in `lund Vater!`, but not in `lebe Vater!`."""
+    w = m[1] + m[2]
+    if m[1] == '[' or m[1] == 'l' and m[2] in KNOWN and w not in KNOWN and w in BAD and m[2] not in ('aß', 'ehret'):
+        return True
+    # what follows shows that no sentence ends here
+    sure = m[0][-1] == ']' or re.match(r' [a-zäöü]|[,;]', m.string[m.end() :])
+    inside = re.search(r'[(\[][^()\[\]]*$', m.string[max(0, m.start() - 80) : m.start()])
+    return sure and not inside and (w in BAD and (m[2] in KNOWN or m[0][-1] == ']' and m[1] == 'l') or w == 'lauf')
+
+
+def brackets(t):
+    at = 0
+    while m := BRACKET.search(t, at):
+        # the bracket may open at a later word
+        at = m.start() + 1
+        if opens(m):
+            t = f'{t[: m.start()]}[{m[2]}{m[3]}]{t[m.end() :]}'
+            at = m.end() - 1
+    return t
 
 
 def mark(m):
@@ -237,11 +262,14 @@ def mend(t, spaced=False, sect=False):
     if sect:
         t = re.sub(r'(?<=[.!?“”’)—]) (\d{1,2})\s?\)\s?(?=[„(\[]?[A-ZÄÖÜ])', r' ⟦\1⟧ ', t)
     # brackets that were read as letters and signs, `lund Vater!` for `[und Vater]`
-    t = re.sub(r'(?<![\w\[(„])([l\[])([A-Za-zÄÖÜäöüß]+)((?: [A-Za-zÄÖÜäöüß]+,?){0,6})[!l]?[!\]](?=[ ,;:.“]|$)', bracket, t)
+    t = brackets(t)
     t = re.sub(r"[A-Za-zÄÖÜäöüß]+", lambda m: FIX.get(m[0], m[0]), t)
+    # `([Leo! beschwört`, and `[der Stadt! waren`
+    t = re.sub(r'[(\[]{2}([^()\[\]!]{2,60})(?:!\]?|\])(?=[ ,;:.“])(?!\))', r'[\1]', t)
+    t = re.sub(r'\[([^()\[\]!]{2,80})!(?= [a-zäöü„]|[,;])(?![^()\[\]]{0,80}\])', r'[\1]', t)
     # `(somit! verpflichtet` is `[somit] verpflichtet`: an opened bracket that never closes
     t = re.sub(r'\(([^()\[\]]{2,60}?)!?\]', r'[\1]', t)
-    t = re.sub(r'\(([^()\[\]!]{2,60})!(?= [a-zäöü„])(?![^()\[\]]{0,200}[)\]])', r'[\1]', t)
+    t = re.sub(r'\(([^()\[\]!]{2,60})!(?= [a-zäöü„]|[,;])(?![^()\[\]]{0,200}[)\]])', r'[\1]', t)
     t = re.sub(r'\(0(?=[A-Z])', '(', t)
     # `ꝰ` is a question mark, or after the end of a sentence the mark of a note, and `.?` before that a quotation mark
     t = re.sub(r'\.\?ꝰ[?)]*', '.“', t)
@@ -271,12 +299,13 @@ def mend(t, spaced=False, sect=False):
 
     def shift(m):
         a, b = m[1], m[2]
-        if a not in KNOWN and a in BAD and a + b in KNOWN:
-            return a + b
+        whole = FIX.get(a + b, a + b)
+        if a not in KNOWN and a in BAD and (whole in KNOWN or whole in SEEN):
+            return whole
         if b in KNOWN or b not in BAD:
             return m[0]
-        if a + b in KNOWN:
-            return a + b
+        if whole in KNOWN or whole in SEEN:
+            return whole
         if a[:-1] in KNOWN and a[-1] + b in KNOWN:
             return a[:-1] + ' ' + a[-1] + b
         return m[0]
