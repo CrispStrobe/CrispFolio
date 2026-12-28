@@ -236,24 +236,39 @@ List<AlignedLine> _align(
   if (here.isEmpty) return const (before: [], after: []);
   bool missing(int q) => alongside(other, q, pack).isEmpty;
   bool near(int q, int to) => _section(other.refs[q]) == _section(other.refs[to]);
-  final before = <int>[], after = <int>[];
-  final first = here.reduce(math.min), last = here.reduce(math.max);
-  // Several passages may render the first one. The first of them shows the rest.
-  final parts = partsBeside(pack, passage, other);
-  var q = first - 1;
-  for (; q >= 0 && near(q, first) && missing(q); q--) {
-    before.insert(0, q);
+  var first = here.first, last = first;
+  for (var i = 1; i < here.length; i++) {
+    final p = here[i];
+    if (p < first) first = p;
+    if (p > last) last = p;
   }
-  // What follows another passage of the section stands there.
-  if (q >= 0 && near(q, first) || parts != null && parts.first != passage) before.clear();
-  // Several passages may render the last one. The last of them shows the rest.
-  final back = alongside(other, last, pack);
-  if (back.isEmpty || back.last == passage) {
-    for (var q = last + 1; q < other.passageCount && near(q, last) && missing(q); q++) {
-      after.add(q);
+  List<int>? before;
+  var q = first - 1;
+  if (q >= 0 && near(q, first) && missing(q)) {
+    // Several passages may render the first one. The first of them shows the rest.
+    final parts = partsBeside(pack, passage, other);
+    if (parts == null || parts.first == passage) {
+      before = <int>[];
+      for (; q >= 0 && near(q, first) && missing(q); q--) {
+        before.insert(0, q);
+      }
+      // What follows another passage of the section stands there.
+      if (q >= 0 && near(q, first)) before = null;
     }
   }
-  return (before: before, after: after);
+  List<int>? after;
+  if (last + 1 < other.passageCount && near(last + 1, last) && missing(last + 1)) {
+    // Several passages may render the last one. The last of them shows the rest.
+    final back = alongside(other, last, pack);
+    if (back.isEmpty || back.last == passage) {
+      after = <int>[];
+      for (var r = last + 1; r < other.passageCount && near(r, last) && missing(r); r++) {
+        after.add(r);
+      }
+    }
+  }
+  if (before == null && after == null) return const (before: [], after: []);
+  return (before: before ?? const [], after: after ?? const []);
 }
 
 String _section(String ref) {

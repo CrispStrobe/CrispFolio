@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:file_selector/file_selector.dart' show XFile, openFile;
 import 'package:url_launcher/url_launcher.dart' show launchUrl;
 import 'package:folio_core/folio_core.dart';
@@ -275,6 +277,23 @@ class OfferTile extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (MediaQuery.sizeOf(context).width >= 480)
+            ListenableBuilder(
+              listenable: shelf.sessions,
+              builder: (context, _) {
+                final fav = shelf.sessions.isFavoriteAsset(info.id);
+                return IconButton(
+                  tooltip: fav ? tr('Remove favorite') : tr('Mark as favorite'),
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    fav ? Icons.star : Icons.star_border,
+                    size: 20,
+                    color: fav ? Theme.of(context).colorScheme.primary : null,
+                  ),
+                  onPressed: () => unawaited(shelf.sessions.toggleFavoriteAsset(info.id)),
+                );
+              },
+            ),
           IconButton(
             tooltip: tr('Technical metadata'),
             icon: const Icon(Icons.info_outline, size: 20),

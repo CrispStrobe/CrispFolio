@@ -177,8 +177,12 @@ String trPlural(
     FolioWords(appLanguage)
         .plural(count, one, other, oneValues: oneValues, otherValues: otherValues);
 
-String _fill(String text, List<Object?> values) =>
-    values.isEmpty ? text : text.replaceAllMapped(_place, (m) => '${values[int.parse(m[1]!)]}');
+String _fill(String text, List<Object?> values) => switch (values.length) {
+  0 => text,
+  1 => text.replaceAll('{0}', '${values[0]}'),
+  2 => text.replaceAll('{0}', '${values[0]}').replaceAll('{1}', '${values[1]}'),
+  _ => text.replaceAllMapped(_place, (m) => '${values[int.parse(m[1]!)]}'),
+};
 
 final _place = RegExp(r'\{(\d)\}');
 
