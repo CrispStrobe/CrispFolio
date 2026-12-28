@@ -67,7 +67,7 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 dart test -j 1 \
             packages/folio_core/test/{aligned,core,facing_columns,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
-            packages/folio_import/test/{alto,carried_speakers,church_fathers,collections,hebrew_wikisource,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,vn_links,work_corpus}_test.dart \
+            packages/folio_import/test/{alto,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,vn_links,work_corpus}_test.dart \
             packages/folio_translate/test/htr_abi_test.dart \
             packages/folio_tools/test/{aids,crisp_nlp,editorial_alignment,ocr_export,parallel_navigation,reading_parity_commands,who_speaks}_test.dart
           cd app
