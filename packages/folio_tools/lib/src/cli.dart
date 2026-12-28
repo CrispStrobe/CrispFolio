@@ -201,6 +201,7 @@ final _own = {
         'For Arabic, --without-vowels keeps original UTF-8 token offsets.\nInstall the selected weights with folio get ${crispNlpModels.map((m) => m.id).join(' ')}. '
         'For Biblical Hebrew, run folio get nlp-he-v3-biblical and use folio nlp he-biblical.\n'
         'For broader coverage, run folio get nlp-he-v3-biblical-broader and use folio nlp he-biblical-broader.\n'
+        'For 31 books, run folio get nlp-he-v3-biblical-library and use folio nlp he-biblical-library.\n'
         'For contextual Qurʾanic Arabic, run folio get nlp-ar-v3-tafsir-encoder and use '
         'folio nlp ar-tafsir-encoder.\n'
         'The earlier Qurʾanic model is available as nlp-ar-v3-tafsir (folio nlp ar-tafsir).\n'
