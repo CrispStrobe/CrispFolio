@@ -93,6 +93,8 @@
       "compared": "the text of the scans and a modern typed one",
       "table": "alchemy-of-happiness-field.tsv",
       "form": "prose"
-    }
+    },
+    {"id": "persian-en.hafez-divan-clarke-ocr-1", "file": "authors/hafez/works/divan/ia-thedivan01hafiuoft/en-ocr.txt", "author": "Hafez", "title": "The Dīvān (Clarke, raw OCR vol. 1)", "of": "Divan", "translators": ["Henry Wilberforce Clarke"], "source": "The Dīvān, Calcutta 1891, vol. 1; uncorrected original-print OCR", "form": "raw-ocr", "revision": "ae8627801277c4f4b55cc5edad6aaea3f4c880cc", "sha256": "ff0642a51eb193c474965f9929faf8d60e0c419648eaab9a0ce5e65c9dba00f8", "credit": "Robarts Library, University of Toronto; Internet Archive; H. Wilberforce Clarke (1840–1905), Calcutta 1891.", "source_url": "https://archive.org/details/thedivan01hafiuoft"},
+    {"id": "persian-en.hafez-divan-clarke-ocr-2", "file": "authors/hafez/works/divan/ia-thedivan02hafiuoft/en-ocr.txt", "author": "Hafez", "title": "The Dīvān (Clarke, raw OCR vol. 2)", "of": "Divan", "translators": ["Henry Wilberforce Clarke"], "source": "The Dīvān, Calcutta 1891, vol. 2; uncorrected original-print OCR", "form": "raw-ocr", "revision": "ae8627801277c4f4b55cc5edad6aaea3f4c880cc", "sha256": "ac0ea92c5f128363b68976af266210f18b34fefc1b81882a20b75e3df86c0399", "credit": "Robarts Library, University of Toronto; Internet Archive; H. Wilberforce Clarke (1840–1905), Calcutta 1891.", "source_url": "https://archive.org/details/thedivan02hafiuoft"}
  ]
 }

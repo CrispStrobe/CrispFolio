@@ -1494,6 +1494,8 @@ COLLECTIONS = {
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
+    'humarec': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('humarec'),
+    'ayn-nazar': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('ayn-nazar'),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
