@@ -170,3 +170,48 @@ back to the column if no line is recorded. Share links remain passage-level.
 This is one-shot navigation, not continuous synchronized scrolling. Flutter
 widget tests cover the long-passage jump and chapter selection; hosted UI
 verification is still required.
+
+
+### Chapter-anchored parallel reading: Nicomachean Ethics
+
+The pinned Greek column edition and Peters' 1893 English translation have 116
+shared book/chapter identifiers across ten books. The reader now uses these
+edition-local starts to constrain parallel previews and synchronized facing
+rows, even when a Greek column contains more than one chapter or a Peters
+paragraph count differs from the Greek column count. The exact two editions
+and immutable source revisions are required; missing, duplicate or reordered
+anchors withhold structural alignment. Older whole-work projection caches do
+not override the reviewed map. This is a shared scrolling layout, not
+independent pane scroll locking. Existing word links remain separate.
+
+Between chapter starts, half-open proportional token cuts are monotonic and
+partition the complete target text without repeats or gaps. They are **position
+estimates**, not translation units or verified sentence/word correspondence.
+The row layout shows actual edition-local references and the reader labels
+the estimate. Documents carry a comparison note, CSV/JSONL identify the
+estimated alignment, and comparative TEI/TMX are held until they can represent
+distinct source addresses and non-exact correspondence honestly. Single-edition
+TEI remains available. No Bekker coordinates are assigned to Peters.
+
+Reproduced from the pinned Peters XML (SHA-256 above) and Greek JSON (828,752
+bytes, SHA-256 `c2a26d5c998c23a6c36395fa39956d68da8d4d6de6302effa3e92b4fa39c45ce`).
+The actual reopened packs yielded 1,205 English paragraph previews and 176 Greek
+column previews, all inside their structurally corresponding chapter, and
+complete non-repeating target token coverage in both directions. In a separate
+test, alternating chapter anchors were withheld and passage midpoints in those
+chapters were projected using the remaining anchors:
+
+| Direction | Held-out queries | Whole-work proportion | Chapter-anchored interpolation |
+| --- | ---: | ---: | ---: |
+| English → Greek | 581 | 345 (59.4%) | 571 (98.3%) |
+| Greek → English | 91 | 59 (64.8%) | 88 (96.7%) |
+
+This measures correspondence of chapter identifiers, not independently
+judged translation positions. It is not human gold or word-level accuracy.
+Reproduce with `ETHICS_GREEK_JSON` and `PETERS_ETHICS_TEI` pointing to the
+immutable payloads and run
+`dart test packages/folio_tools/test/editorial_alignment_test.dart`.
+No source re-publication was needed. Next: independently annotated semantic
+anchors within chapters, more licence-cleared edition pairs, validation of
+independent-pane synchronization, lexicon integration and safe comparative
+TEI export with distinct references.

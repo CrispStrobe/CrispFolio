@@ -159,6 +159,12 @@ class ParallelIndex {
   late final _shared =
       sharesWrootChunks(source.info, target.info) ||
       hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
+  late final _editorialPair = isRegisteredEditorialPair(source, target);
+  late final _editorial = registeredEditorialAlignment(source, target);
+
+  /// Approximate edition-local position for a visible token in a reviewed pair.
+  EditorialProjection? editorialPosition(int sourceToken) => _editorial?.project(sourceToken);
+
   late final _left = passageSizes(source), _right = passageSizes(target);
   late final _plan = divisionPlan(_left, _right) ?? _chaptersPlan(source, target);
   late final _points = landmarks(source, target, _plan!);
@@ -194,6 +200,7 @@ class ParallelIndex {
       return none;
     }
     final token = (source.start(passage) + source.end(passage)) / 2;
+    if (_editorialPair) return _atEditorial(token.floor());
     if (_reference) {
       final choices = <ParallelPreview>[];
       for (final i in alongside(source, passage, target)) {
@@ -224,6 +231,46 @@ class ParallelIndex {
     }
     final prediction = _predict(passage);
     return prediction == null ? none : _render(prediction);
+  }
+
+  /// Use an explicit word position (rather than a passage midpoint) when an
+  /// editorial chapter map is available. Other pairs keep their existing
+  /// passage-level behavior; this is not a continuous word-alignment claim.
+  ParallelSuggestions atToken(int token) => token < 0 || token >= source.tokenCount
+      ? (method: 'none', choices: <ParallelPreview>[])
+      : _editorialPair
+      ? _atEditorial(token)
+      : at(source.passageOf(token));
+
+  ParallelSuggestions _atEditorial(int token) {
+    final projection = editorialPosition(token);
+    if (projection == null) return (method: 'none', choices: <ParallelPreview>[]);
+    final (key: _, token: estimate, :start, :end) = projection;
+    final center = target.passageOf(estimate), hits = <ParallelPreview>[];
+    final seen = <int>{};
+    void add(int passage, int at) {
+      if (at < start || at >= end || !seen.add(at)) return;
+      final a = math.max(start, math.max(target.start(passage), at - 22));
+      final b = math.min(end, math.min(target.end(passage), at + 23));
+      if (a < b) hits.add((passage: passage, token: at, text: target.text(a, b).trim()));
+    }
+
+    add(center, estimate);
+    for (final delta in [-1, 1, -2, 2]) {
+      final p = center + delta;
+      if (p < 0 || p >= target.passageCount) continue;
+      final from = math.max(start, target.start(p)), to = math.min(end, target.end(p));
+      if (from < to) add(p, (from + to - 1) ~/ 2);
+    }
+    // Both suggestions and snippets remain inside the target chapter, even
+    // when several chapters begin inside the same Greek column.
+    if (hits.length == 1) {
+      for (final delta in [-45, 45, -90, 90]) {
+        final at = estimate + delta;
+        if (at >= target.start(center) && at < target.end(center)) add(center, at);
+      }
+    }
+    return (method: 'chapter', choices: hits);
   }
 
   _Prediction? _predict(int passage) {

@@ -179,10 +179,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Reconcile Isagoge coordinates and improve scrolling and alignment within columns. | Reopen pinned packs and test unequal paragraph counts, missing passages and approximate projection labels. |
+| ARI-04 | Chapter-anchored facing rows and previews for the pinned Greek/Peters Ethics pair implemented; next reconcile Isagoge coordinates, extend reviewed edition pairs and validate independently scrollable pane synchronization. | [116 anchors, held-out structural evaluation and actual pack coverage](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics); retain edition-local addresses and explicitly estimated positions. |
 | ARI-05 | Complete bilingual lexicon search. | Test accent handling, author filters and stable frequency sorting. |
 | ARI-06 | Extend morphology, phrase and word links. | Verify each annotation licence independently and preserve source offsets. |
-| ARI-07 | Validate text and JSON exports in the reader and add a review step for corrections. | Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-07 | Validate comparison exports, add distinct edition-local references in comparative TEI, and add a review step for corrections. | Label estimates; do not export estimated rows as verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 

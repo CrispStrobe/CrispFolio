@@ -286,6 +286,9 @@ Future<void> _chooseParallelText(
                   'lexical' => tr(
                     'Unverified suggestions from division lengths and recurring words.',
                   ),
+                  'chapter' => tr(
+                    'Shared book and chapter; estimated position within the chapter.',
+                  ),
                   'structure' => tr('Unverified suggestions from division lengths.'),
                   'address' => tr('Same editorial address; estimated position within it.'),
                   'sentence' => tr('Same editorial address; approximate sentence match.'),
