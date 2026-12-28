@@ -7,9 +7,9 @@ Needs the pictures of the pages, which are loaded into again/, and tesseract-ocr
 
 import sys, os, re, json, gzip, html, subprocess, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from hocr import WORK, WORD, page, place
+from hocr import HAND, WORK, WORD, page, place
 
-HAND = os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json'
+LINES = HAND + '/lines.json'
 GREEK = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
 LINE = re.compile(r"<span class='ocr_(?:line|header|textfloat|caption)' id='[^']*' title=\"bbox (\d+) (\d+) (\d+) (\d+)")
 
@@ -105,7 +105,7 @@ def read(vol, files):
 
 
 def write(vol):
-    with open(HAND, encoding='utf8') as f:
+    with open(LINES, encoding='utf8') as f:
         d = json.load(f)
     x = d.setdefault(vol, {})
     for r in sys.stdin.read().strip('\n').split('\n'):
@@ -120,7 +120,7 @@ def write(vol):
         else:
             print('not found:', r)
     d[vol] = dict(sorted(x.items()))
-    with open(HAND, 'w', encoding='utf8') as f:
+    with open(LINES, 'w', encoding='utf8') as f:
         f.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 
