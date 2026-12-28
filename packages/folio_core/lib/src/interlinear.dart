@@ -50,6 +50,10 @@ class InterlinearUnit {
 
 /// [words] of [pack], with `…` where others stand between them.
 String wordsAsText(Pack pack, List<int> words, {bool caseEndings = true}) {
+  if (words.isEmpty) return '';
+  if (words.length == 1) {
+    return shownWord(pack, words.first, marks: false, caseEndings: caseEndings);
+  }
   final out = StringBuffer(), after = pack.layer('after')!;
   for (final (i, w) in words.indexed) {
     if (i > 0) {
@@ -66,6 +70,10 @@ String wordsAsText(Pack pack, List<int> words, {bool caseEndings = true}) {
 String? _joined(Pack source, int from, int to, String name, String within) {
   final layer = source.layer(name);
   if (layer == null) return null;
+  if (to == from + 1) {
+    final value = layer.value(from);
+    return value.isEmpty ? null : value;
+  }
   final after = source.layer('after')!;
   final out = StringBuffer();
   for (var t = from; t < to; t++) {
@@ -77,6 +85,8 @@ String? _joined(Pack source, int from, int to, String name, String within) {
   return out.isEmpty ? null : out.toString();
 }
 
+final _trailingSigns = RegExp(r'[-:]+$');
+
 String? _transliteration(
   Pack source,
   int from,
@@ -86,7 +96,14 @@ String? _transliteration(
 }) {
   final given = _joined(source, from, to, 'translit', '');
   // An edition may write the signs between verses and words, too.
-  if (given != null) return given.replaceFirst(RegExp(r'[-:]+$'), '');
+  if (given != null) return given.replaceFirst(_trailingSigns, '');
+  if (to == from + 1) {
+    return transliterate(
+      shownWord(source, from, marks: marks, caseEndings: caseEndings),
+      source.info.language,
+      caseEndings: caseEndings,
+    );
+  }
   final after = source.layer('after')!;
   final out = StringBuffer();
   for (var t = from; t < to; t++) {
@@ -103,7 +120,7 @@ String? _transliteration(
 bool rendersWordsOf(Pack text, Pack original) => switch (linkLayerBetween(original, text)) {
   null => false,
   // Both have the numbers. The original is the one that explains its words.
-  'strong' => original.layerNames.contains('lemma') && !text.layerNames.contains('lemma'),
+  'strong' => original.hasLayer('lemma') && !text.hasLayer('lemma'),
   _ => true,
 };
 
@@ -198,28 +215,45 @@ class OriginalWords {
   };
 }
 
-String _raised(int? number) => [
-  for (final d in '${number ?? ''}'.split(''))
-    if (d.isNotEmpty) '⁰¹²³⁴⁵⁶⁷⁸⁹'[int.parse(d)],
-].join();
+const _superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+String _raised(int? number) {
+  if (number == null) return '';
+  if (number >= 0 && number < 10) return _superscripts[number];
+  final digits = '$number';
+  final out = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    final d = digits.codeUnitAt(i) - 0x30;
+    if (d >= 0 && d <= 9) out.write(_superscripts[d]);
+  }
+  return out.toString();
+}
 
 /// Divides [passage] of [source] into columns. With a [translation] whose
 /// words are linked to the source, words that are rendered together share one.
 List<InterlinearUnit> interlinear(Pack source, int passage, [Pack? translation]) {
+  final passageEnd = source.end(passage);
+  if (translation == null) {
+    final units = <InterlinearUnit>[];
+    for (var t = source.start(passage); t < passageEnd;) {
+      final to = source.writtenWord(t).$2;
+      units.add(InterlinearUnit._(t, to, const [], const [], true));
+      t = to;
+    }
+    return units;
+  }
   final byToken = <int, Set<int>>{};
   final doubtful = <int>{};
-  if (translation != null) {
-    for (final l in linksOf(source, passage, translation)) {
-      byToken.putIfAbsent(l.source, () => {}).add(l.word);
-      if (!l.sure) doubtful.add(l.word);
-    }
+  for (final l in linksOf(source, passage, translation)) {
+    byToken.putIfAbsent(l.source, () => {}).add(l.word);
+    if (!l.sure) doubtful.add(l.word);
   }
   final units = <InterlinearUnit>[];
   final shown = <int>{};
-  for (var t = source.start(passage); t < source.end(passage);) {
+  for (var t = source.start(passage); t < passageEnd;) {
     var to = source.writtenWord(t).$2;
     final words = {for (var i = t; i < to; i++) ...?byToken[i]};
-    while (to < source.end(passage) && words.isNotEmpty) {
+    while (to < passageEnd && words.isNotEmpty) {
       final next = source.writtenWord(to).$2;
       final more = {for (var i = to; i < next; i++) ...?byToken[i]};
       if (more.length != words.length || !more.containsAll(words)) break;
