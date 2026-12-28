@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Invalid alignment row': 'Ligne d’alignement non valide',
   'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
   'Nobody offers the text "{0}" for download.':
       'Personne ne propose le texte « {0} » au téléchargement.',

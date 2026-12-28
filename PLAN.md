@@ -23,8 +23,9 @@ verified item to history with its test evidence. Keep unfinished checks here.
 - **CAP-02** Measure memory and offline installation, cancellation, retry and
   removal on a phone, desktop and browser. Verify that the source, revision
   and evaluation shown for each downloaded model match its exact bytes.
-- **CAP-03** Compare vocalizers on one passage and retain manual corrections.
-  Distinguish dictionary morphology, scholarly annotation and model output.
+- **CAP-03** Measure vocalizer disagreements on independently reviewed Arabic
+  and Hebrew passages. Reopen corrected passages after replacing model files.
+  Compare dictionary morphology, scholarly annotation and predictions.
   Test multilingual semantic search and retrieval of parallel passages.
   Follow the [desktop and memory checks](docs/PLAN.md#reader-checks).
 

@@ -233,62 +233,83 @@ Future<StudySession?> showSaveSessionDialog(
   ReadingView? view,
 }) async {
   final shelf = ShelfScope.read(context);
-  final controller = TextEditingController(text: defaultName);
-  var favorite = false;
-  try {
-    final created = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (dialogContext, setDialogState) => AlertDialog(
-          title: Text(tr('Save session')),
-          content: SizedBox(
-            width: 400,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextField(
-                  controller: controller,
-                  autofocus: true,
-                  decoration: InputDecoration(labelText: tr('Session name')),
-                  onSubmitted: (_) => Navigator.pop(dialogContext, true),
-                ),
-                const SizedBox(height: 12),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: favorite,
-                  onChanged: (v) => setDialogState(() => favorite = v ?? false),
-                  title: Text(tr('Mark as favorite')),
-                  controlAffinity: ListTileControlAffinity.leading,
-                ),
-              ],
+  final result = await showDialog<(String, bool)>(
+    context: context,
+    builder: (_) => _SessionNameDialog(defaultName),
+  );
+  if (result == null || !context.mounted) return null;
+  final session = await shelf.sessions.createSession(
+    name: result.$1.isEmpty ? defaultName : result.$1,
+    primaryId: primaryId,
+    comparedIds: comparedIds,
+    ref: ref,
+    endRef: endRef,
+    view: view,
+    favorite: result.$2,
+  );
+  shelf.notices.say(tr('Session "{0}" saved', [session.name]));
+  return session;
+}
+
+// The field stays mounted during the route's closing animation. Its state
+// owns the controller until the field leaves the widget tree.
+class _SessionNameDialog extends StatefulWidget {
+  const _SessionNameDialog(this.name, {this.rename = false});
+
+  final String name;
+  final bool rename;
+
+  @override
+  State<_SessionNameDialog> createState() => _SessionNameDialogState();
+}
+
+class _SessionNameDialogState extends State<_SessionNameDialog> {
+  late final _name = TextEditingController(text: widget.name);
+  bool _favorite = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _save() => Navigator.pop(context, (_name.text.trim(), _favorite));
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.rename ? tr('Rename session') : tr('Save session')),
+    content: SizedBox(
+      width: 400,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _name,
+              autofocus: true,
+              decoration: InputDecoration(labelText: tr('Session name')),
+              onSubmitted: (_) => _save(),
             ),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(tr('Cancel'))),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text(tr('Save')),
-            ),
+            if (!widget.rename) ...[
+              const SizedBox(height: 12),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _favorite,
+                onChanged: (v) => setState(() => _favorite = v ?? false),
+                title: Text(tr('Mark as favorite')),
+                controlAffinity: ListTileControlAffinity.leading,
+              ),
+            ],
           ],
         ),
       ),
-    );
-    if (created != true) return null;
-    final session = await shelf.sessions.createSession(
-      name: controller.text.trim().isEmpty ? defaultName : controller.text.trim(),
-      primaryId: primaryId,
-      comparedIds: comparedIds,
-      ref: ref,
-      endRef: endRef,
-      view: view,
-      favorite: favorite,
-    );
-    shelf.notices.say(tr('Session "{0}" saved', [session.name]));
-    return session;
-  } finally {
-    controller.dispose();
-  }
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+      FilledButton(onPressed: _save, child: Text(tr('Save'))),
+    ],
+  );
 }
 
 /// AppBar button that opens [SessionsPage] and displays a badge when downloads
@@ -485,32 +506,12 @@ class _SessionsTab extends StatelessWidget {
 
   Future<void> _renameSession(BuildContext context, StudySession session) async {
     final shelf = ShelfScope.read(context);
-    final controller = TextEditingController(text: session.name);
-    try {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(tr('Rename session')),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            decoration: InputDecoration(labelText: tr('Session name')),
-            onSubmitted: (_) => Navigator.pop(dialogContext, true),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(tr('Cancel'))),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text(tr('Save')),
-            ),
-          ],
-        ),
-      );
-      if (ok == true && controller.text.trim().isNotEmpty) {
-        await shelf.sessions.renameSession(session.id, controller.text.trim());
-      }
-    } finally {
-      controller.dispose();
+    final result = await showDialog<(String, bool)>(
+      context: context,
+      builder: (_) => _SessionNameDialog(session.name, rename: true),
+    );
+    if (context.mounted && result != null && result.$1.isNotEmpty) {
+      await shelf.sessions.renameSession(session.id, result.$1);
     }
   }
 

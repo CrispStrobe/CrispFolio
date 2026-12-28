@@ -613,7 +613,8 @@ class SessionStore extends ChangeNotifier {
     if (task.status == DownloadStatus.downloading) {
       _tokens.remove(id)?.cancel();
       _cancelActive(id);
-      _running.remove(id);
+      // Keep this slot occupied until the old attempt releases its resources.
+      // Its finally block will pick up the replacement from the queue.
     }
     _queue[idx] = task.copyWith(status: DownloadStatus.queued, bytesReceived: 0, error: null);
     await _save();
@@ -697,7 +698,7 @@ class SessionStore extends ChangeNotifier {
   void trackDownloadFinished(String id, {Object? error, bool cancelled = false}) {
     final idx = _taskIndex(id);
     if (idx < 0) return;
-    if (_removedIds.remove(id)) return;
+    if (_removedIds.remove(id) || _queue[idx].status == DownloadStatus.queued) return;
     if (_pausedIds.remove(id) || cancelled) {
       if (_queue[idx].status != DownloadStatus.paused) {
         _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.paused, error: null);
@@ -742,7 +743,7 @@ class SessionStore extends ChangeNotifier {
         );
       }
       await _installEntry(entry, cancel: token);
-      if (!_disposed) {
+      if (!_disposed && !token.isCancelled) {
         final doneIdx = _taskIndex(id);
         if (doneIdx >= 0 && !_removedIds.contains(id)) {
           _queue[doneIdx] = _queue[doneIdx].copyWith(status: DownloadStatus.completed, error: null);
@@ -750,7 +751,7 @@ class SessionStore extends ChangeNotifier {
         }
       }
     } on CancelledException {
-      if (!_disposed && !_removedIds.contains(id)) {
+      if (!_disposed && identical(_tokens[id], token) && !_removedIds.contains(id)) {
         final idx = _taskIndex(id);
         if (idx >= 0 && _queue[idx].status != DownloadStatus.paused) {
           _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.paused, error: null);
@@ -758,7 +759,7 @@ class SessionStore extends ChangeNotifier {
         }
       }
     } catch (e) {
-      if (!_disposed && !_removedIds.contains(id)) {
+      if (!_disposed && identical(_tokens[id], token) && !_removedIds.contains(id)) {
         final idx = _taskIndex(id);
         if (idx >= 0) {
           _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.failed, error: '$e');
