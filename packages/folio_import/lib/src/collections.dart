@@ -209,6 +209,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'lta-annotated',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -2252,6 +2253,25 @@ final List<Collection> collections = [
     ],
     build: _medievalEtext,
   ),
+  if (index.hasLtaExpansion)
+    Collection(
+      id: 'lta-annotated',
+      title: 'Latin Text Archive: annotated medieval editions',
+      about: 'Scholastic, political and theological texts with LTA lexical analysis',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities',
+      source: 'https://lta.bbaw.de/',
+      notes: const [
+        'Noncommercial only, Tier B. The source TEI and editor credits are preserved.',
+        'Automatic lexical links are not manually verified. Ambiguous links remain in the source.',
+        'PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importLta(source, info);
+      },
+    ),
   Collection(
     id: 'reichenau-ground-truth',
     title: 'Reichenau incunabula: corrected training excerpts',

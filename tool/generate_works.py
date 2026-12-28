@@ -1127,6 +1127,31 @@ def reichenau_ground_truth():
         raise ValueError('Missing Reichenau reading partition')
 
 
+def lta_annotated():
+    receipt = json.loads(read(HERE + '/tool/medieval_lta_expansion_published.json'))
+    revision = receipt['revision']
+    if (not re.fullmatch(r'[0-9a-f]{40}', revision)
+            or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', receipt['receipt'])):
+        raise ValueError('Unpinned LTA expansion')
+    audit = json.loads(read(HERE + '/tool/medieval_lta_expansion_audit.json'))
+    approved = {'lta-annotated.' + e['id'].lower().replace('_', '-'): e
+                for e in audit['editions'] if e['decision'] == 'publish-tier-b'}
+    if len(receipt['files']) != len(approved) or {w['id'] for w in receipt['files']} != set(approved):
+        raise ValueError('Incomplete LTA expansion receipt')
+    for w in receipt['files']:
+        e = approved[w['id']]
+        if (w['bytes'] != e['bytes'] or w['sha256'] != e['sha256']
+                or w['licence'] != 'CC-BY-NC-4.0'
+                or w['tier'] != 'B' or w['language'] != 'la'
+                or w['quality'] not in ('annotated-analytical-tei', 'annotated-edition-tei')
+                or not w['path'].endswith('/la-tei.xml') or w['bytes'] <= 0
+                or not re.fullmatch(r'[0-9a-f]{64}', w['sha256'])):
+            raise ValueError('Unverified LTA reader edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  '|'.join((w['path'], revision, w['sha256'])), w['licence'], w['credit'],
+                  description=w['notes'], source_url=w['url'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1583,6 +1608,7 @@ COLLECTIONS = {
     'medieval-ocr': medieval_ocr,
     'medieval-tei': lambda: medieval_priority('medieval-tei'),
     'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
+    **({'lta-annotated': lta_annotated} if os.path.exists(HERE + '/tool/medieval_lta_expansion_published.json') else {}),
     'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
@@ -1681,6 +1707,7 @@ def write_library():
         f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
         for file in sorted(p for ps in parts.values() for p in ps):
             f.write(f"import '{file}' deferred as {alias(file)};\n")
+        f.write(f"\nconst hasLtaExpansion = {str(bool(parts.get('lta-annotated'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'

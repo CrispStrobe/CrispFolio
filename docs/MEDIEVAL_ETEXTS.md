@@ -295,6 +295,9 @@ gated on the publication receipt and independent immutable read-back.
 After a green publication run, execute
 `python tool/integrate_lta_expansion.py --revision REVISION --receipt AUDIT_PATH`
 to verify all payloads directly and generate the reader pin manifest.
+Then run `python tool/generate_works.py /tmp lta-annotated`.
+The generated collection flag is false before a verified manifest exists;
+no unverified or empty collection is offered to the reader.
 The audit's `divisions` field counts literal TEI `div` elements only,
 not numbered `div1`–`div7` elements; it is not a completeness score.
 
