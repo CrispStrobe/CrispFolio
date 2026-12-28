@@ -34,9 +34,10 @@ def tall(R):
 
 
 def read(im, box, k):
+    from PIL import Image, ImageStat
+
     if box[3] - box[1] < 20 or box[2] - box[0] < 20:
         return []
-    from PIL import Image, ImageStat
     im = im.crop([int(x * k) for x in box])
     o = Image.new('L', (im.width + 80, im.height + 60), int(ImageStat.Stat(im).median[0]))
     o.paste(im, (40, 30))
