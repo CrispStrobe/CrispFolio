@@ -2,6 +2,16 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Missing or inconsistent commentary edition label":
+      "Fehlende oder widersprüchliche Angabe zur Kommentarausgabe",
+  "Reichenau incunabula: corrected training excerpts":
+      "Reichenauer Inkunabeln · korrigierte Trainingsauszüge",
+  "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Manuell korrigierte PAGE-Transkriptionen der BLB in lateinischen, deutschen und mehrsprachigen Gruppen",
+  "Malformed Reichenau TEI: {0}": "Ungültiges Reichenauer TEI-Dokument: {0}",
+  "Missing or duplicate Reichenau source ID": "Fehlende oder doppelte Reichenauer Quellenkennung",
+  "Missing Reichenau page identifier": "Fehlende Reichenauer Seitenkennung",
+  "Invalid Reichenau source line": "Ungültige Reichenauer Quellzeile",
+  "No readable Reichenau ground-truth lines": "Keine lesbaren Reichenauer Referenzzeilen",
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (Koranarabisch, kontextbezogen)',
   "Vetera Novis · Greek philosophy in English":
       "Vetera Novis · Griechische Philosophie auf Englisch",
@@ -154,6 +164,7 @@ const germanMessages = {
       'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
   'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
   'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
+  'Source-declared references': 'Quellenbelegte Verweise',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -473,18 +484,9 @@ const germanMessages = {
   'Scholarly witness language mismatch':
       'Die Sprache des Textzeugen stimmt nicht mit den Angaben überein',
   'Invalid scholarly passage row': 'Eine Zeile der Ausgabe ist ungültig',
-  'Reichenau incunabula: corrected training excerpts':
-      'Reichenauer Inkunabeln: korrigierte Trainingsauszüge',
-  'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions': 'Von Menschen korrigierte PAGE-Transkriptionen der Badischen Landesbibliothek, nach Latein, Deutsch und gemischten Texten getrennt',
   'Training excerpts, not complete works or continuous editions. Not independent evaluation data.': 'Trainingsauszüge, keine vollständigen Werke oder fortlaufenden Ausgaben. Keine unabhängigen Prüfdaten.',
   'Page and line references follow the source archive order, not a reconstruction of reading order.': 'Seiten- und Zeilenangaben folgen der Reihenfolge im Quellarchiv, nicht einer rekonstruierten Lesefolge.',
   'CC BY-SA 4.0 (Tier B); omitted from store-safe distribution. Original PAGE XML is kept separately.': 'CC BY-SA 4.0 (Stufe B); in den Store-Versionen nicht enthalten. Das ursprüngliche PAGE-XML wird getrennt aufbewahrt.',
-  'Malformed Reichenau TEI: {0}': 'Fehlerhaftes Reichenau-TEI: {0}',
-  'Missing or duplicate Reichenau source ID':
-      'Quellkennung der Reichenauer Texte fehlt oder ist doppelt',
-  'Missing Reichenau page identifier': 'Seitenkennung der Reichenauer Texte fehlt',
-  'Invalid Reichenau source line': 'Ungültige Quellzeile der Reichenauer Texte',
-  'No readable Reichenau ground-truth lines': 'Keine lesbaren Zeilen in den Reichenauer Texten',
   'French philosophy and theology before 1901': 'Französische Philosophie und Theologie vor 1901',
   'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations': 'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson und andere, dazu Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche und Kirchenväter in älteren Übersetzungen',
   'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.': 'Die Freiwilligen haben die Scans der Drucke abgeschrieben und Seite für Seite verglichen. Neun Seiten sind noch nicht verglichen.',

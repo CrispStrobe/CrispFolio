@@ -344,15 +344,23 @@ void main() {
     expect(trTitle('My notes, in French'), 'My notes, in French');
   });
 
-  test('the packages still say what is translated', () {
+  test('the packages still say what is translated', () async {
+    // ShownInfo.shownEdition translates these labels from generated rows.
+    // _code intentionally excludes generated sources and translation tables.
+    final editions = <String>{
+      for (final collection in collections)
+        if (collection.id.startsWith('vetera-commentaries-'))
+          for (final work in await worksOf(collection)) ?work.edition,
+    };
+    expect(editions, isNotEmpty);
+    for (final lang in _translations) {
+      expect(editions.difference(lang.messages.keys.toSet()), isEmpty, reason: lang.name);
+    }
     final said = [
+      ...editions,
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
       ..._code('lib'),
-      // Their editions say what kind of text it is.
-      for (final part in ['a', 'b'])
-        File('../packages/folio_import/lib/src/works/vetera_commentaries_$part.g.dart')
-            .readAsStringSync(),
     ].join('\n').replaceAll(r'\', '');
     for (final lang in _translations) {
       expect(

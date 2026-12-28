@@ -157,6 +157,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     ];
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
+    final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -245,6 +246,67 @@ class _PassageDetailsState extends State<_PassageDetails> {
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
         if (_place case final place?) SelectableText(place, style: theme.textTheme.bodySmall),
+        if (vnLinks.isNotEmpty && task == _StudyTask.all)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(trMessage('Commentaries and apparatus')),
+            subtitle: Text(
+              'Vetera Novis · ${vnLinks.length} · ${trMessage('Source-declared references')}',
+            ),
+            children: [
+              for (final link in vnLinks)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(link.author),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${link.locus} · ${link.section} · Vetera Novis'),
+                      for (final edition in link.candidates)
+                        if (shelf.has(edition.id))
+                          TextButton.icon(
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: Text(
+                              [
+                                trLanguage(edition.language),
+                                if (shelf.packs.firstWhere((p) => p.id == edition.id).shownEdition
+                                    case final label?)
+                                  label,
+                              ].join(' · '),
+                            ),
+                            onPressed: () async {
+                              try {
+                                final pack = await shelf.open(edition.id);
+                                if (!context.mounted) return;
+                                if (!pack
+                                    .find(link.reference)
+                                    .any((i) => pack.refs[i] == link.reference)) {
+                                  shelf.notices.say(
+                                    tr('Reference not present in the installed edition'),
+                                  );
+                                  return;
+                                }
+                                await openReader(context, edition.id, ref: link.reference);
+                              } catch (e) {
+                                if (context.mounted) shelf.notices.say(trMessage(e.toString()));
+                              }
+                            },
+                          ),
+                    ],
+                  ),
+                  trailing: const Icon(Icons.open_in_new),
+                  onTap: () async {
+                    if (!await launchUrl(
+                          link.url,
+                          mode: LaunchMode.externalApplication,
+                        ).catchError((_) => false) &&
+                        mounted) {
+                      _shelf.notices.say(tr('Could not open source index. Try again'));
+                    }
+                  },
+                ),
+            ],
+          ),
         if (!_isRange && task == _StudyTask.all)
           for (final name in speakersOf(_pack, passage))
             Align(

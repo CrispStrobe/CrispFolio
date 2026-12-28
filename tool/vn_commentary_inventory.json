@@ -1,0 +1,3810 @@
+{
+  "checked": "2026-12-28",
+  "source": "https://veteranovis.org/library",
+  "note": "Bibliographic and source-declared citation metadata only, not a full-text export. The 21 entry set includes Isagoge and Alexander De anima as related works; 19 outgoing commentary relationships. No claim of independent verification of the source’s link meanings.",
+  "works": [
+    {
+      "slug": "alexander-de-anima",
+      "title": "De anima cum Mantissa",
+      "author": "Alexander of Aphrodisias",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 48
+        },
+        {
+          "language": "en",
+          "sections_with_text": 48
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Alexander of Aphrodisias, On the Soul and Mantissa (English translation)",
+            "source_url": "https://archive.org/details/supplementumaris02akad",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Ivo Bruns, Supplementum Aristotelicum II.1, Berlin: Georg Reimer, 1887."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Alexander of Aphrodisias, De anima liber cum mantissa (First1KGreek, after Bruns, Supplementum Aristotelicum II.1)",
+            "source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg0732",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg010.1st1K-grc1.xml and tlg0732.tlg011.1st1K-grc1.xml, based on Alexandri Aphrodisiensis praeter commentaria scripta minora: De anima liber cum mantissa, ed. Ivo Bruns (Supplementum Aristotelicum II.1, Berlin: Reimer, 1887), pp. 1-186, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg0732.tlg010.1st1k-grc1",
+        "tlg0732.tlg011.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [],
+      "links": []
+    },
+    {
+      "slug": "alexander-in-metaphysica",
+      "title": "In Aristotelis Metaphysica commentaria",
+      "author": "Alexander of Aphrodisias",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 325
+        },
+        {
+          "language": "en",
+          "sections_with_text": 325
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Alexander of Aphrodisias, On Aristotle's Metaphysics I–V (English translation)",
+            "source_url": "https://archive.org/details/commentariaina01akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca I, Berlin: Georg Reimer, 1891."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Alexander of Aphrodisias, In Metaphysica commentaria (First1KGreek, after Hayduck, CAG I)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg004/tlg0732.tlg004.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg004.1st1K-grc1.xml, based on Alexander of Aphrodisias, In Aristotelis Metaphysica commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca I, Berlin: Reimer, 1891), pp. 1-439, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg0732.tlg004.1st1k-grc1",
+        "greek-commentary.metaphysics-commentary-i-v"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-metaphysica"
+      ],
+      "links": [
+        {
+          "section_id": 122039,
+          "section": "liber.1/caput.1/lemma.1",
+          "target": "aristotelis-metaphysica:980a21-980a26"
+        },
+        {
+          "section_id": 122040,
+          "section": "liber.1/caput.1/lemma.2",
+          "target": "aristotelis-metaphysica:980a27-980b24"
+        },
+        {
+          "section_id": 122041,
+          "section": "liber.1/caput.1/lemma.3",
+          "target": "aristotelis-metaphysica:980b25-981a11"
+        },
+        {
+          "section_id": 122042,
+          "section": "liber.1/caput.1/lemma.4",
+          "target": "aristotelis-metaphysica:981a12-981b12"
+        },
+        {
+          "section_id": 122043,
+          "section": "liber.1/caput.1/lemma.5",
+          "target": "aristotelis-metaphysica:981b13-981b24"
+        },
+        {
+          "section_id": 122044,
+          "section": "liber.1/caput.1/lemma.6",
+          "target": "aristotelis-metaphysica:981b25-981b26"
+        },
+        {
+          "section_id": 122045,
+          "section": "liber.1/caput.1/lemma.7",
+          "target": "aristotelis-metaphysica:981b27-982a3"
+        },
+        {
+          "section_id": 122046,
+          "section": "liber.1/caput.2/lemma.1",
+          "target": "aristotelis-metaphysica:982a4-982a5"
+        },
+        {
+          "section_id": 122047,
+          "section": "liber.1/caput.2/lemma.2",
+          "target": "aristotelis-metaphysica:982a6-982a20"
+        },
+        {
+          "section_id": 122048,
+          "section": "liber.1/caput.2/lemma.3",
+          "target": "aristotelis-metaphysica:982a21-982a24"
+        },
+        {
+          "section_id": 122049,
+          "section": "liber.1/caput.2/lemma.4",
+          "target": "aristotelis-metaphysica:982a25"
+        },
+        {
+          "section_id": 122050,
+          "section": "liber.1/caput.2/lemma.5",
+          "target": "aristotelis-metaphysica:982a26-982b10"
+        },
+        {
+          "section_id": 122051,
+          "section": "liber.1/caput.2/lemma.6",
+          "target": "aristotelis-metaphysica:982b11-983a23"
+        }
+      ]
+    },
+    {
+      "slug": "alexander-in-meteorologica",
+      "title": "In Aristotelis Meteorologicorum libros commentaria",
+      "author": "Alexander of Aphrodisias",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 95
+        },
+        {
+          "language": "en",
+          "sections_with_text": 95
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Alexander of Aphrodisias, Commentary on Aristotle's Meteorology (English translation)",
+            "source_url": "https://archive.org/details/commentariaina03pt2akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca III.2, Berlin: Georg Reimer, 1899."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Alexander of Aphrodisias, In Aristotelis Meteorologicorum libros commentaria (First1KGreek, after Hayduck, CAG III.2)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg008/tlg0732.tlg008.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg008.1st1K-grc1.xml, based on Alexander of Aphrodisias, In Aristotelis Meteorologicorum libros commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca III.2, Berlin: Reimer, 1899), pp. 1-227, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg0732.tlg008.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-meteorologica"
+      ],
+      "links": [
+        {
+          "section_id": 140477,
+          "section": "liber.1/lemma.1",
+          "target": "aristotelis-meteorologica:338a20-339a8"
+        },
+        {
+          "section_id": 140478,
+          "section": "liber.1/lemma.2",
+          "target": "aristotelis-meteorologica:339a9-339a18"
+        },
+        {
+          "section_id": 140479,
+          "section": "liber.1/lemma.3",
+          "target": "aristotelis-meteorologica:339a19-339a20"
+        },
+        {
+          "section_id": 140480,
+          "section": "liber.1/lemma.4",
+          "target": "aristotelis-meteorologica:339a21-339a26"
+        },
+        {
+          "section_id": 140481,
+          "section": "liber.1/lemma.5",
+          "target": "aristotelis-meteorologica:339a27-340a12"
+        },
+        {
+          "section_id": 140482,
+          "section": "liber.1/lemma.6",
+          "target": "aristotelis-meteorologica:340a13-340a16"
+        },
+        {
+          "section_id": 140483,
+          "section": "liber.1/lemma.7",
+          "target": "aristotelis-meteorologica:340a17-340b5"
+        },
+        {
+          "section_id": 140484,
+          "section": "liber.1/lemma.8",
+          "target": "aristotelis-meteorologica:340b6-340b10"
+        },
+        {
+          "section_id": 140485,
+          "section": "liber.1/lemma.9",
+          "target": "aristotelis-meteorologica:340b11-340b28"
+        },
+        {
+          "section_id": 140486,
+          "section": "liber.1/lemma.10",
+          "target": "aristotelis-meteorologica:340b29-341a8"
+        },
+        {
+          "section_id": 140487,
+          "section": "liber.1/lemma.11",
+          "target": "aristotelis-meteorologica:341a9-341a36"
+        },
+        {
+          "section_id": 140488,
+          "section": "liber.1/lemma.12",
+          "target": "aristotelis-meteorologica:341b1-342a33"
+        },
+        {
+          "section_id": 140489,
+          "section": "liber.1/lemma.13",
+          "target": "aristotelis-meteorologica:342a34-342b13"
+        },
+        {
+          "section_id": 140490,
+          "section": "liber.1/lemma.14",
+          "target": "aristotelis-meteorologica:342b14-342b24"
+        },
+        {
+          "section_id": 140491,
+          "section": "liber.1/lemma.15",
+          "target": "aristotelis-meteorologica:342b25-343a19"
+        },
+        {
+          "section_id": 140492,
+          "section": "liber.1/lemma.16",
+          "target": "aristotelis-meteorologica:343a20-343a25"
+        },
+        {
+          "section_id": 140493,
+          "section": "liber.1/lemma.17",
+          "target": "aristotelis-meteorologica:343a26-343a34"
+        },
+        {
+          "section_id": 140494,
+          "section": "liber.1/lemma.18",
+          "target": "aristotelis-meteorologica:343a35-343b7"
+        },
+        {
+          "section_id": 140495,
+          "section": "liber.1/lemma.19",
+          "target": "aristotelis-meteorologica:343b8-344a4"
+        },
+        {
+          "section_id": 140496,
+          "section": "liber.1/lemma.20",
+          "target": "aristotelis-meteorologica:344a5-345a10"
+        },
+        {
+          "section_id": 140497,
+          "section": "liber.1/lemma.21",
+          "target": "aristotelis-meteorologica:345a11-345b30"
+        },
+        {
+          "section_id": 140498,
+          "section": "liber.1/lemma.22",
+          "target": "aristotelis-meteorologica:345b31-346b15"
+        },
+        {
+          "section_id": 140499,
+          "section": "liber.1/lemma.23",
+          "target": "aristotelis-meteorologica:346b16-347b10"
+        },
+        {
+          "section_id": 140500,
+          "section": "liber.1/lemma.24",
+          "target": "aristotelis-meteorologica:347b11-348a35"
+        },
+        {
+          "section_id": 140501,
+          "section": "liber.1/lemma.25",
+          "target": "aristotelis-meteorologica:348a36-348b25"
+        },
+        {
+          "section_id": 140502,
+          "section": "liber.1/lemma.26",
+          "target": "aristotelis-meteorologica:348b26-349a8"
+        },
+        {
+          "section_id": 140503,
+          "section": "liber.1/lemma.27",
+          "target": "aristotelis-meteorologica:349a9-349b26"
+        },
+        {
+          "section_id": 140504,
+          "section": "liber.1/lemma.28",
+          "target": "aristotelis-meteorologica:349b27-350b21"
+        },
+        {
+          "section_id": 140505,
+          "section": "liber.1/lemma.29",
+          "target": "aristotelis-meteorologica:350b22-351a18"
+        },
+        {
+          "section_id": 140506,
+          "section": "liber.1/lemma.30",
+          "target": "aristotelis-meteorologica:351a19-353a28"
+        }
+      ]
+    },
+    {
+      "slug": "alexander-de-sensu",
+      "title": "In librum De sensu commentarium",
+      "author": "Alexander of Aphrodisias",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 72
+        },
+        {
+          "language": "en",
+          "sections_with_text": 72
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Alexander of Aphrodisias, Commentary on Aristotle's On Sense and Sensible Objects (English translation)",
+            "source_url": "https://archive.org/details/p1commentariainari03bero",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Paul Wendland (Commentaria in Aristotelem Graeca III.1, Berlin: Reimer, 1901)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Alexander of Aphrodisias, In librum De sensu commentarium (First1KGreek, after Wendland, CAG III.1)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg007/tlg0732.tlg007.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg007.1st1K-grc1.xml, based on Alexander of Aphrodisias, In librum De sensu commentarium, ed. Paul Wendland (Commentaria in Aristotelem Graeca III.1, Berlin: Reimer, 1901), pp. 1-173, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg0732.tlg007.1st1k-grc1",
+        "vetera-novis-sa.alexander-de-sensu"
+      ],
+      "existing_vn_hf": {
+        "slug": "alexander-de-sensu",
+        "file": "authors/alexander-of-aphrodisias/works/alexander-de-sensu/vetera-novis/grc-tei.xml",
+        "bytes": 618155,
+        "sha256": "6bc7eb27a544b7021f32a5ae378cf206299760c52d3e868eff0505cb6cda76c0",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-de-sensu"
+      ],
+      "links": [
+        {
+          "section_id": 93396,
+          "section": "liber.1/lemma.1",
+          "target": "aristotelis-de-sensu:436a1-436a4"
+        },
+        {
+          "section_id": 93397,
+          "section": "liber.1/lemma.2",
+          "target": "aristotelis-de-sensu:436a5-436b7"
+        },
+        {
+          "section_id": 93398,
+          "section": "liber.1/lemma.3",
+          "target": "aristotelis-de-sensu:436b8-437a17"
+        },
+        {
+          "section_id": 93399,
+          "section": "liber.1/lemma.4",
+          "target": "aristotelis-de-sensu:437a18-437b9"
+        },
+        {
+          "section_id": 93400,
+          "section": "liber.1/lemma.5",
+          "target": "aristotelis-de-sensu:437b10-437b18"
+        },
+        {
+          "section_id": 93401,
+          "section": "liber.1/lemma.6",
+          "target": "aristotelis-de-sensu:437b19-438a4"
+        },
+        {
+          "section_id": 93402,
+          "section": "liber.1/lemma.7",
+          "target": "aristotelis-de-sensu:438a5-438a7"
+        },
+        {
+          "section_id": 93403,
+          "section": "liber.1/lemma.8",
+          "target": "aristotelis-de-sensu:438a7-438a11"
+        },
+        {
+          "section_id": 93404,
+          "section": "liber.1/lemma.9",
+          "target": "aristotelis-de-sensu:438a12-438a24"
+        },
+        {
+          "section_id": 93405,
+          "section": "liber.1/lemma.10",
+          "target": "aristotelis-de-sensu:438a25-438b1"
+        },
+        {
+          "section_id": 93406,
+          "section": "liber.1/lemma.11",
+          "target": "aristotelis-de-sensu:438b2-438b7"
+        },
+        {
+          "section_id": 93407,
+          "section": "liber.1/lemma.12",
+          "target": "aristotelis-de-sensu:438b8-438b15"
+        },
+        {
+          "section_id": 93408,
+          "section": "liber.1/lemma.13",
+          "target": "aristotelis-de-sensu:438b16-439a11"
+        },
+        {
+          "section_id": 93409,
+          "section": "liber.1/lemma.14",
+          "target": "aristotelis-de-sensu:439a12-439a17"
+        },
+        {
+          "section_id": 93410,
+          "section": "liber.1/lemma.15",
+          "target": "aristotelis-de-sensu:439a18-439a24"
+        },
+        {
+          "section_id": 93411,
+          "section": "liber.1/lemma.16",
+          "target": "aristotelis-de-sensu:439a25-439a26"
+        },
+        {
+          "section_id": 93412,
+          "section": "liber.1/lemma.17",
+          "target": "aristotelis-de-sensu:439a26-439a32"
+        },
+        {
+          "section_id": 93413,
+          "section": "liber.1/lemma.18",
+          "target": "aristotelis-de-sensu:439a33-439b17"
+        },
+        {
+          "section_id": 93414,
+          "section": "liber.1/lemma.19",
+          "target": "aristotelis-de-sensu:439b18-440a5"
+        },
+        {
+          "section_id": 93415,
+          "section": "liber.1/lemma.20",
+          "target": "aristotelis-de-sensu:440a6-440a14"
+        },
+        {
+          "section_id": 93416,
+          "section": "liber.1/lemma.21",
+          "target": "aristotelis-de-sensu:440a15-440a19"
+        },
+        {
+          "section_id": 93417,
+          "section": "liber.1/lemma.22",
+          "target": "aristotelis-de-sensu:440a20-440a22"
+        },
+        {
+          "section_id": 93418,
+          "section": "liber.1/lemma.23",
+          "target": "aristotelis-de-sensu:440a22-440a23"
+        },
+        {
+          "section_id": 93419,
+          "section": "liber.1/lemma.24",
+          "target": "aristotelis-de-sensu:440a23-440a30"
+        },
+        {
+          "section_id": 93420,
+          "section": "liber.1/lemma.25",
+          "target": "aristotelis-de-sensu:440a31-440b26"
+        },
+        {
+          "section_id": 93421,
+          "section": "liber.1/lemma.26",
+          "target": "aristotelis-de-sensu:440b27-440b28"
+        },
+        {
+          "section_id": 93422,
+          "section": "liber.1/lemma.27",
+          "target": "aristotelis-de-sensu:440b28-441a2"
+        },
+        {
+          "section_id": 93423,
+          "section": "liber.1/lemma.28",
+          "target": "aristotelis-de-sensu:441a3-441b22"
+        },
+        {
+          "section_id": 93424,
+          "section": "liber.1/lemma.29",
+          "target": "aristotelis-de-sensu:441b23-441b28"
+        },
+        {
+          "section_id": 93425,
+          "section": "liber.1/lemma.30",
+          "target": "aristotelis-de-sensu:441b29-442a11"
+        },
+        {
+          "section_id": 93426,
+          "section": "liber.1/lemma.31",
+          "target": "aristotelis-de-sensu:442a12-442a28"
+        },
+        {
+          "section_id": 93427,
+          "section": "liber.1/lemma.32",
+          "target": "aristotelis-de-sensu:442a29-442b3"
+        },
+        {
+          "section_id": 93428,
+          "section": "liber.1/lemma.33",
+          "target": "aristotelis-de-sensu:442b4-442b16"
+        },
+        {
+          "section_id": 93429,
+          "section": "liber.1/lemma.34",
+          "target": "aristotelis-de-sensu:442b17-442b22"
+        },
+        {
+          "section_id": 93430,
+          "section": "liber.1/lemma.35",
+          "target": "aristotelis-de-sensu:442b23-442b26"
+        }
+      ]
+    },
+    {
+      "slug": "porphyry-in-categorias",
+      "title": "In Aristotelis Categorias expositio per interrogationem et responsionem",
+      "author": "Porphyry",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 66
+        },
+        {
+          "language": "en",
+          "sections_with_text": 66
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Porphyry, On Aristotle's Categories by Question and Answer (English translation)",
+            "source_url": "https://archive.org/details/p1porphyriiisago04porp",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Porphyry, In Aristotelis Categorias expositio per interrogationem et responsionem (First1KGreek, after Busse, CAG IV.1)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2034/tlg007/tlg2034.tlg007.opp-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2034.tlg007.opp-grc1.xml, based on Porphyry, In Aristotelis Categorias expositio per interrogationem et responsionem, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887), pp. 55-142, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg2034.tlg007.opp-grc1",
+        "vetera-novis-sa.porphyry-in-categorias"
+      ],
+      "existing_vn_hf": {
+        "slug": "porphyry-in-categorias",
+        "file": "authors/porphyry/works/porphyry-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 387037,
+        "sha256": "cf20e947cf7e45765bdb8b07b46fd5e81b53883ba9d3875b2e1550a16b876be6",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-categories"
+      ],
+      "links": [
+        {
+          "section_id": 96310,
+          "section": "caput.1/lemma.1",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 96311,
+          "section": "caput.1/lemma.2",
+          "target": "aristotle-categories:1a2-1a5"
+        },
+        {
+          "section_id": 96312,
+          "section": "caput.1/lemma.3",
+          "target": "aristotle-categories:1a6-1a11"
+        },
+        {
+          "section_id": 96313,
+          "section": "caput.1/lemma.4",
+          "target": "aristotle-categories:1a12-1a15"
+        },
+        {
+          "section_id": 96314,
+          "section": "caput.2/lemma.1",
+          "target": "aristotle-categories:1a16-1a19"
+        },
+        {
+          "section_id": 96315,
+          "section": "caput.2/lemma.2",
+          "target": "aristotle-categories:1a20-1a22"
+        },
+        {
+          "section_id": 96316,
+          "section": "caput.2/lemma.3",
+          "target": "aristotle-categories:1a23-1a28"
+        },
+        {
+          "section_id": 96317,
+          "section": "caput.2/lemma.4",
+          "target": "aristotle-categories:1a29-1b2"
+        },
+        {
+          "section_id": 96318,
+          "section": "caput.2/lemma.5",
+          "target": "aristotle-categories:1b3-1b9"
+        },
+        {
+          "section_id": 96319,
+          "section": "caput.2/lemma.6",
+          "target": "aristotle-categories:1a24-1a25"
+        }
+      ]
+    },
+    {
+      "slug": "porphyry-isagoge",
+      "title": "Isagoge",
+      "author": "Porphyry",
+      "complete": true,
+      "languages": [
+        {
+          "language": "la",
+          "sections_with_text": 27
+        },
+        {
+          "language": "grc",
+          "sections_with_text": 27
+        },
+        {
+          "language": "en",
+          "sections_with_text": 27
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "The Introduction of Porphyry (O. F. Owen)",
+            "source_url": "https://github.com/johnhboyer-sys/aristotle-reader/tree/6c251a5/sources/isa-owen",
+            "license_code": "public_domain",
+            "license_url": null,
+            "rights_basis": "public_domain_life_70",
+            "attribution_text": "English translation by Octavius Freire Owen, in The Organon, or Logical Treatises, of Aristotle, with the Introduction of Porphyry, vol. II (London: Henry G. Bohn, 1853), pp. 609-633, public domain."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Porphyry, Isagoge (ed. A. Busse, 1887)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2034/tlg006/tlg2034.tlg006.opp-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2034.tlg006.opp-grc1.xml, based on Adolf Busse, Porphyrii Isagoge et in Aristotelis Categorias commentarium (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887), available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ],
+        "la": [
+          {
+            "title": "Porphyry, Isagoge, translated by Boethius (ed. A. Busse, 1887)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2034/tlg006/tlg2034.tlg006.opp-lat1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Boethius's Latin translation from OpenGreekAndLatin First1KGreek, tlg2034.tlg006.opp-lat1.xml, based on Adolf Busse, Porphyrii Isagoge et in Aristotelis Categorias commentarium (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887), pp. 25-51, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg2034.tlg006.opp-grc1",
+        "vetera-novis-sa.porphyry-isagoge",
+        "tlg2034.tlg006.reader-eng",
+        "tlg2034.tlg006.reader-grc"
+      ],
+      "existing_vn_hf": {
+        "slug": "porphyry-isagoge",
+        "file": "authors/porphyry/works/porphyry-isagoge/vetera-novis/grc-tei.xml",
+        "bytes": 73244,
+        "sha256": "7b13284f7832541ee9602be3e6f813cde5312add534fc45138b8203fb666e457",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "existing Owen 1853",
+      "targets": [],
+      "links": []
+    },
+    {
+      "slug": "dexippus-in-categorias",
+      "title": "In Aristotelis Categorias dubitationes et solutiones",
+      "author": "Dexippus",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 97
+        },
+        {
+          "language": "en",
+          "sections_with_text": 97
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Dexippus, Questions and Answers on Aristotle's Categories (English translation)",
+            "source_url": "https://archive.org/details/p2dexippiinarist04dexi",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.2, Berlin: Reimer, 1888)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Dexippus, In Aristotelis Categorias dubitationes et solutiones (OpenGreekAndLatin, after Busse, CAG IV.2)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/cag-dev/master/commentaria_04_2.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin cag-dev, commentaria_04_2.xml, based on Dexippus, In Aristotelis Categorias dubitationes et solutiones, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.2, Berlin: Reimer, 1888), pp. 1-71, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg2036.tlg001.1st1k-grc1",
+        "ogl.commentaria-04-2",
+        "vetera-novis-sa.dexippus-in-categorias"
+      ],
+      "existing_vn_hf": {
+        "slug": "dexippus-in-categorias",
+        "file": "authors/dexippus/works/dexippus-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 310701,
+        "sha256": "d6f72a2b8389e643069882eea841872f8551f60ce254efcb520ac2cb38a59539",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-categories"
+      ],
+      "links": [
+        {
+          "section_id": 105091,
+          "section": "liber.1/quaestio.6",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105092,
+          "section": "liber.1/quaestio.7",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105093,
+          "section": "liber.1/quaestio.8",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105094,
+          "section": "liber.1/quaestio.9",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105095,
+          "section": "liber.1/quaestio.10",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105096,
+          "section": "liber.1/quaestio.11",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105097,
+          "section": "liber.1/quaestio.12",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105098,
+          "section": "liber.1/quaestio.13",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105099,
+          "section": "liber.1/quaestio.14",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105100,
+          "section": "liber.1/quaestio.15",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105101,
+          "section": "liber.1/quaestio.16",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105102,
+          "section": "liber.1/quaestio.17",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105103,
+          "section": "liber.1/quaestio.18",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 105104,
+          "section": "liber.1/quaestio.19",
+          "target": "aristotle-categories:1a6-1a7"
+        },
+        {
+          "section_id": 105105,
+          "section": "liber.1/quaestio.20",
+          "target": "aristotle-categories:1a16-1a17"
+        },
+        {
+          "section_id": 105106,
+          "section": "liber.1/quaestio.21",
+          "target": "aristotle-categories:1a24-1a25"
+        },
+        {
+          "section_id": 105107,
+          "section": "liber.1/quaestio.22",
+          "target": "aristotle-categories:1a24-1a25"
+        },
+        {
+          "section_id": 105108,
+          "section": "liber.1/quaestio.23",
+          "target": "aristotle-categories:1a24-1a25"
+        },
+        {
+          "section_id": 105109,
+          "section": "liber.1/quaestio.24",
+          "target": "aristotle-categories:1a24-1a25"
+        },
+        {
+          "section_id": 105110,
+          "section": "liber.1/quaestio.25",
+          "target": "aristotle-categories:1a20-1a22"
+        },
+        {
+          "section_id": 105111,
+          "section": "liber.1/quaestio.26",
+          "target": "aristotle-categories:1b10-1b12"
+        },
+        {
+          "section_id": 105112,
+          "section": "liber.1/quaestio.27",
+          "target": "aristotle-categories:1b10-1b12"
+        },
+        {
+          "section_id": 105113,
+          "section": "liber.1/quaestio.28",
+          "target": "aristotle-categories:1b16-1b24"
+        },
+        {
+          "section_id": 105114,
+          "section": "liber.1/quaestio.29",
+          "target": "aristotle-categories:1b16-1b24"
+        },
+        {
+          "section_id": 105115,
+          "section": "liber.1/quaestio.30",
+          "target": "aristotle-categories:1b16-1b24"
+        },
+        {
+          "section_id": 105116,
+          "section": "liber.1/quaestio.31",
+          "target": "aristotle-categories:1b16-1b17"
+        },
+        {
+          "section_id": 105117,
+          "section": "liber.1/quaestio.32",
+          "target": "aristotle-categories:1b16-1b17"
+        },
+        {
+          "section_id": 105118,
+          "section": "liber.1/quaestio.33",
+          "target": "aristotle-categories:1b16-1b17"
+        },
+        {
+          "section_id": 105119,
+          "section": "liber.1/quaestio.34",
+          "target": "aristotle-categories:1b6-1b7"
+        },
+        {
+          "section_id": 105120,
+          "section": "liber.1/quaestio.35",
+          "target": "aristotle-categories:1b6-1b7"
+        },
+        {
+          "section_id": 105121,
+          "section": "liber.1/quaestio.36",
+          "target": "aristotle-categories:1b25-1b27"
+        },
+        {
+          "section_id": 105122,
+          "section": "liber.1/quaestio.37",
+          "target": "aristotle-categories:1b25-1b27"
+        },
+        {
+          "section_id": 105123,
+          "section": "liber.1/quaestio.38",
+          "target": "aristotle-categories:1b25-1b27"
+        },
+        {
+          "section_id": 105124,
+          "section": "liber.1/quaestio.39",
+          "target": "aristotle-categories:1b25-1b27"
+        },
+        {
+          "section_id": 105125,
+          "section": "liber.1/quaestio.40",
+          "target": "aristotle-categories:1b25-1b27"
+        }
+      ]
+    },
+    {
+      "slug": "themistius-in-analytica-posteriora",
+      "title": "Analyticorum posteriorum paraphrasis",
+      "author": "Themistius",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 51
+        },
+        {
+          "language": "en",
+          "sections_with_text": 51
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Themistius, Paraphrase of Aristotle's Posterior Analytics (English translation)",
+            "source_url": "https://archive.org/details/commentariaina05pt13akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Maximilian Wallies, Commentaria in Aristotelem Graeca V.1, Berlin: Georg Reimer, 1900."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Themistius, Analyticorum posteriorum paraphrasis (First1KGreek, after Wallies, CAG V.1)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2001/tlg038/tlg2001.tlg038.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2001.tlg038.1st1K-grc1.xml, based on Themistius, Analyticorum posteriorum paraphrasis, ed. Maximilian Wallies (Commentaria in Aristotelem Graeca V.1, Berlin: Reimer, 1900), pp. 1-66, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg2001.tlg038.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-analytica-posteriora"
+      ],
+      "links": [
+        {
+          "section_id": 140324,
+          "section": "liber.1/caput.1",
+          "target": "aristotelis-analytica-posteriora:71a1-71b8"
+        },
+        {
+          "section_id": 140325,
+          "section": "liber.1/caput.2",
+          "target": "aristotelis-analytica-posteriora:71b9-72b4"
+        },
+        {
+          "section_id": 140326,
+          "section": "liber.1/caput.3",
+          "target": "aristotelis-analytica-posteriora:72b5-73a20"
+        },
+        {
+          "section_id": 140327,
+          "section": "liber.1/caput.4",
+          "target": "aristotelis-analytica-posteriora:73a21-74a3"
+        },
+        {
+          "section_id": 140328,
+          "section": "liber.1/caput.5",
+          "target": "aristotelis-analytica-posteriora:74a4-74b4"
+        },
+        {
+          "section_id": 140329,
+          "section": "liber.1/caput.6",
+          "target": "aristotelis-analytica-posteriora:74b5-75a37"
+        },
+        {
+          "section_id": 140330,
+          "section": "liber.1/caput.7",
+          "target": "aristotelis-analytica-posteriora:75a38-75b20"
+        },
+        {
+          "section_id": 140331,
+          "section": "liber.1/caput.8",
+          "target": "aristotelis-analytica-posteriora:75b21-75b36"
+        },
+        {
+          "section_id": 140332,
+          "section": "liber.1/caput.9",
+          "target": "aristotelis-analytica-posteriora:75b37-76a30"
+        },
+        {
+          "section_id": 140333,
+          "section": "liber.1/caput.10",
+          "target": "aristotelis-analytica-posteriora:76a31-77a4"
+        },
+        {
+          "section_id": 140334,
+          "section": "liber.1/caput.11",
+          "target": "aristotelis-analytica-posteriora:77a5-77a35"
+        },
+        {
+          "section_id": 140335,
+          "section": "liber.1/caput.12",
+          "target": "aristotelis-analytica-posteriora:77a36-78a21"
+        },
+        {
+          "section_id": 140336,
+          "section": "liber.1/caput.13",
+          "target": "aristotelis-analytica-posteriora:78a22-79a16"
+        },
+        {
+          "section_id": 140337,
+          "section": "liber.1/caput.14",
+          "target": "aristotelis-analytica-posteriora:79a17-79a32"
+        },
+        {
+          "section_id": 140338,
+          "section": "liber.1/caput.15",
+          "target": "aristotelis-analytica-posteriora:79a33-79b22"
+        },
+        {
+          "section_id": 140339,
+          "section": "liber.1/caput.16",
+          "target": "aristotelis-analytica-posteriora:79b23-81a37"
+        },
+        {
+          "section_id": 140340,
+          "section": "liber.1/caput.18",
+          "target": "aristotelis-analytica-posteriora:81a38-81b9"
+        },
+        {
+          "section_id": 140341,
+          "section": "liber.1/caput.19",
+          "target": "aristotelis-analytica-posteriora:81b10-82a20"
+        },
+        {
+          "section_id": 140342,
+          "section": "liber.1/caput.20",
+          "target": "aristotelis-analytica-posteriora:82a21-82b36"
+        },
+        {
+          "section_id": 140343,
+          "section": "liber.1/caput.22",
+          "target": "aristotelis-analytica-posteriora:82b37-84b2"
+        },
+        {
+          "section_id": 140344,
+          "section": "liber.1/caput.24",
+          "target": "aristotelis-analytica-posteriora:85a13-86a30"
+        },
+        {
+          "section_id": 140345,
+          "section": "liber.1/caput.25",
+          "target": "aristotelis-analytica-posteriora:86a31-86b39"
+        },
+        {
+          "section_id": 140346,
+          "section": "liber.1/caput.26",
+          "target": "aristotelis-analytica-posteriora:87a1-87a30"
+        },
+        {
+          "section_id": 140347,
+          "section": "liber.1/caput.27",
+          "target": "aristotelis-analytica-posteriora:87a31-87a37"
+        },
+        {
+          "section_id": 140348,
+          "section": "liber.1/caput.28",
+          "target": "aristotelis-analytica-posteriora:87a38-87b4"
+        },
+        {
+          "section_id": 140349,
+          "section": "liber.1/caput.29",
+          "target": "aristotelis-analytica-posteriora:87b5-87b18"
+        },
+        {
+          "section_id": 140350,
+          "section": "liber.1/caput.30",
+          "target": "aristotelis-analytica-posteriora:87b19-87b27"
+        },
+        {
+          "section_id": 140351,
+          "section": "liber.1/caput.31",
+          "target": "aristotelis-analytica-posteriora:87b28-88a17"
+        },
+        {
+          "section_id": 140352,
+          "section": "liber.1/caput.32",
+          "target": "aristotelis-analytica-posteriora:88a18-88b29"
+        },
+        {
+          "section_id": 140353,
+          "section": "liber.1/caput.33",
+          "target": "aristotelis-analytica-posteriora:88b30-89b9"
+        },
+        {
+          "section_id": 140354,
+          "section": "liber.1/caput.34",
+          "target": "aristotelis-analytica-posteriora:89b10-89b20"
+        }
+      ]
+    },
+    {
+      "slug": "themistius-in-physica",
+      "title": "In Aristotelis Physica paraphrasis",
+      "author": "Themistius",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 69
+        },
+        {
+          "language": "en",
+          "sections_with_text": 69
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Themistius, Paraphrase of Aristotle's Physics (English translation)",
+            "source_url": "https://archive.org/details/commentariaina05pt13akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Heinrich Schenkl, Commentaria in Aristotelem Graeca V.2, Berlin: Georg Reimer, 1900."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Themistius, In Aristotelis Physica paraphrasis (First1KGreek, after Schenkl, CAG V.2)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2001/tlg039/tlg2001.tlg039.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2001.tlg039.1st1K-grc1.xml, based on Themistius, In Aristotelis Physica paraphrasis, ed. Heinrich Schenkl (Commentaria in Aristotelem Graeca V.2, Berlin: Reimer, 1900), pp. 1-236, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg2001.tlg039.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-physica"
+      ],
+      "links": [
+        {
+          "section_id": 139998,
+          "section": "liber.1/caput.1",
+          "target": "aristotelis-physica:184a10-184b14"
+        },
+        {
+          "section_id": 139999,
+          "section": "liber.1/caput.2",
+          "target": "aristotelis-physica:184b15-186a3"
+        },
+        {
+          "section_id": 140000,
+          "section": "liber.1/caput.3",
+          "target": "aristotelis-physica:186a4-187a11"
+        },
+        {
+          "section_id": 140001,
+          "section": "liber.1/caput.4",
+          "target": "aristotelis-physica:187a12-188a18"
+        },
+        {
+          "section_id": 140002,
+          "section": "liber.1/caput.5",
+          "target": "aristotelis-physica:188a19-189a10"
+        },
+        {
+          "section_id": 140003,
+          "section": "liber.1/caput.6",
+          "target": "aristotelis-physica:189a11-189b29"
+        },
+        {
+          "section_id": 140004,
+          "section": "liber.1/caput.7",
+          "target": "aristotelis-physica:189b30-191a22"
+        },
+        {
+          "section_id": 140005,
+          "section": "liber.1/caput.8",
+          "target": "aristotelis-physica:191a23-191b34"
+        },
+        {
+          "section_id": 140006,
+          "section": "liber.1/caput.9",
+          "target": "aristotelis-physica:191b35-192b4"
+        },
+        {
+          "section_id": 140007,
+          "section": "liber.2/caput.1",
+          "target": "aristotelis-physica:192b8-193b21"
+        },
+        {
+          "section_id": 140008,
+          "section": "liber.2/caput.2",
+          "target": "aristotelis-physica:193b22-194b15"
+        },
+        {
+          "section_id": 140009,
+          "section": "liber.2/caput.3",
+          "target": "aristotelis-physica:194b16-195b30"
+        },
+        {
+          "section_id": 140010,
+          "section": "liber.2/caput.4",
+          "target": "aristotelis-physica:195b31-196b9"
+        },
+        {
+          "section_id": 140011,
+          "section": "liber.2/caput.5",
+          "target": "aristotelis-physica:196b10-197a35"
+        },
+        {
+          "section_id": 140012,
+          "section": "liber.2/caput.6",
+          "target": "aristotelis-physica:197a36-198a13"
+        },
+        {
+          "section_id": 140013,
+          "section": "liber.2/caput.7",
+          "target": "aristotelis-physica:198a14-198b9"
+        },
+        {
+          "section_id": 140014,
+          "section": "liber.2/caput.8",
+          "target": "aristotelis-physica:198b10-199b33"
+        },
+        {
+          "section_id": 140015,
+          "section": "liber.2/caput.9",
+          "target": "aristotelis-physica:199b34-200b8"
+        }
+      ]
+    },
+    {
+      "slug": "themistius-in-de-anima",
+      "title": "In libros Aristotelis De anima paraphrasis",
+      "author": "Themistius",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 31
+        },
+        {
+          "language": "en",
+          "sections_with_text": 31
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Themistius, Paraphrase of Aristotle's On the Soul (English translation)",
+            "source_url": "https://archive.org/details/commentariaina05pt13akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Richard Heinze, Commentaria in Aristotelem Graeca V.3, Berlin: Georg Reimer, 1899."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Themistius, In libros Aristotelis De anima paraphrasis (First1KGreek, after Heinze, CAG V.3)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2001/tlg040/tlg2001.tlg040.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2001.tlg040.1st1K-grc1.xml, based on Themistius, In libros Aristotelis De anima paraphrasis, ed. Richard Heinze (Commentaria in Aristotelem Graeca V.3, Berlin: Reimer, 1899), pp. 1-126, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg2001.tlg040.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-de-anima"
+      ],
+      "links": [
+        {
+          "section_id": 127957,
+          "section": "liber.1/caput.1",
+          "target": "aristotle-de-anima:402a1-403b19"
+        },
+        {
+          "section_id": 127958,
+          "section": "liber.1/caput.2",
+          "target": "aristotle-de-anima:403b20-405b30"
+        },
+        {
+          "section_id": 127959,
+          "section": "liber.1/caput.3",
+          "target": "aristotle-de-anima:405b31-406b25"
+        },
+        {
+          "section_id": 127960,
+          "section": "liber.2/caput.3",
+          "target": "aristotle-de-anima:406b26-407b26"
+        },
+        {
+          "section_id": 127961,
+          "section": "liber.2/caput.4",
+          "target": "aristotle-de-anima:407b27-409a30"
+        },
+        {
+          "section_id": 127962,
+          "section": "liber.2/caput.5",
+          "target": "aristotle-de-anima:409a31-411b30"
+        }
+      ]
+    },
+    {
+      "slug": "syrianus-in-metaphysica",
+      "title": "In Aristotelis Metaphysica commentaria",
+      "author": "Syrianus",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 262
+        },
+        {
+          "language": "en",
+          "sections_with_text": 262
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Syrianus, Commentary on Aristotle's Metaphysics (English translation)",
+            "source_url": "https://archive.org/details/commentariaina06pt12akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Wilhelm Kroll (Commentaria in Aristotelem Graeca VI.1, Berlin: Reimer, 1902)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Syrianus, In Metaphysica commentaria (First1KGreek, after Kroll, CAG VI.1)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4017/tlg001/tlg4017.tlg001.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4017.tlg001.1st1K-grc1.xml, based on Syrianus, In Metaphysica commentaria, ed. Wilhelm Kroll (Commentaria in Aristotelem Graeca VI.1, Berlin: Reimer, 1902), pp. 1-195, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4017.tlg001.1st1k-grc1",
+        "vetera-novis-sa.syrianus-in-metaphysica"
+      ],
+      "existing_vn_hf": {
+        "slug": "syrianus-in-metaphysica",
+        "file": "authors/syrianus/works/syrianus-in-metaphysica/vetera-novis/grc-tei.xml",
+        "bytes": 1000508,
+        "sha256": "49229059ed7a8c5028019cd6440eb2aca2af54aa8d0365459e5805fb3f63436f",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-metaphysica"
+      ],
+      "links": [
+        {
+          "section_id": 107195,
+          "section": "liber.3/caput.1/lemma.1",
+          "target": "aristotelis-metaphysica:995b6"
+        },
+        {
+          "section_id": 107196,
+          "section": "liber.3/caput.1/lemma.2",
+          "target": "aristotelis-metaphysica:995b6-995b17"
+        },
+        {
+          "section_id": 107197,
+          "section": "liber.3/caput.1/lemma.3",
+          "target": "aristotelis-metaphysica:995b18-995b20"
+        },
+        {
+          "section_id": 107198,
+          "section": "liber.3/caput.1/lemma.4",
+          "target": "aristotelis-metaphysica:995b20-995b26"
+        },
+        {
+          "section_id": 107199,
+          "section": "liber.3/caput.1/lemma.5",
+          "target": "aristotelis-metaphysica:995b27-995b31"
+        },
+        {
+          "section_id": 107200,
+          "section": "liber.3/caput.1/lemma.6",
+          "target": "aristotelis-metaphysica:995b31-995b33"
+        },
+        {
+          "section_id": 107201,
+          "section": "liber.3/caput.1/lemma.7",
+          "target": "aristotelis-metaphysica:995b34-995b36"
+        },
+        {
+          "section_id": 107202,
+          "section": "liber.3/caput.1/lemma.8",
+          "target": "aristotelis-metaphysica:996a1-996a2"
+        },
+        {
+          "section_id": 107203,
+          "section": "liber.3/caput.1/lemma.9",
+          "target": "aristotelis-metaphysica:996a2-996a3"
+        },
+        {
+          "section_id": 107204,
+          "section": "liber.3/caput.1/lemma.10",
+          "target": "aristotelis-metaphysica:996a4-996a8"
+        },
+        {
+          "section_id": 107205,
+          "section": "liber.3/caput.1/lemma.11",
+          "target": "aristotelis-metaphysica:996a9-996a11"
+        },
+        {
+          "section_id": 107206,
+          "section": "liber.3/caput.1/lemma.12",
+          "target": "aristotelis-metaphysica:996a12-996a17"
+        }
+      ]
+    },
+    {
+      "slug": "proclus-in-platonis-cratylum",
+      "title": "In Platonis Cratylum commentaria",
+      "author": "Proclus",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 185
+        },
+        {
+          "language": "en",
+          "sections_with_text": 185
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Additional Notes on the Cratylus, from the Manuscript Scholia of Proclus (Thomas Taylor)",
+            "source_url": "https://archive.org/details/vol5worksofplato00plat",
+            "license_code": "public_domain",
+            "license_url": null,
+            "rights_basis": "public_domain_life_70",
+            "attribution_text": "English translation by Thomas Taylor, in The Works of Plato, vol. V (London: R. Wilks, 1804), pp. 641-720, public domain. The words in brackets, which Taylor leaves out, are translated from the Greek by Vetera Novis (veteranovis.org)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Procli Diadochi in Platonis Cratylum commentaria, ed. Georgius Pasquali, Leipzig: Teubner, 1908",
+            "source_url": "https://archive.org/details/proclidiadochii00pasqgoog",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "public_domain_edition",
+            "attribution_text": "Proclus, In Platonis Cratylum commentaria, from the edition of Giorgio Pasquali (Leipzig: Teubner, 1908), pp. 1-113. Transcription by Vetera Novis (veteranovis.org), CC BY 4.0."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "vetera-novis.proclus-in-platonis-cratylum",
+        "greek-commentary.proclus-cratylus-taylor"
+      ],
+      "existing_vn_hf": {
+        "slug": "proclus-in-platonis-cratylum",
+        "file": "authors/proclus/works/proclus-in-platonis-cratylum/vetera-novis/grc-tei.xml",
+        "bytes": 397091,
+        "sha256": "8ef852cc806e8300f3918e536e75e0f2b165a7b55faff65b1c241b747976c1aa",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "independent Taylor 1804 extracts; mixed rights of VN supplements unresolved",
+      "targets": [
+        "plato-cratylus"
+      ],
+      "links": [
+        {
+          "section_id": 93151,
+          "section": "caput.18",
+          "target": "plato-cratylus:383b"
+        },
+        {
+          "section_id": 93152,
+          "section": "caput.19",
+          "target": "plato-cratylus:383a-384c"
+        },
+        {
+          "section_id": 93153,
+          "section": "caput.20",
+          "target": "plato-cratylus:383a-384c"
+        },
+        {
+          "section_id": 93154,
+          "section": "caput.21",
+          "target": "plato-cratylus:384c"
+        },
+        {
+          "section_id": 93155,
+          "section": "caput.22",
+          "target": "plato-cratylus:384a"
+        },
+        {
+          "section_id": 93156,
+          "section": "caput.23",
+          "target": "plato-cratylus:384b"
+        },
+        {
+          "section_id": 93157,
+          "section": "caput.24",
+          "target": "plato-cratylus:384b-384c"
+        },
+        {
+          "section_id": 93158,
+          "section": "caput.25",
+          "target": "plato-cratylus:383a-384c"
+        },
+        {
+          "section_id": 93159,
+          "section": "caput.26",
+          "target": "plato-cratylus:384b-384c"
+        },
+        {
+          "section_id": 93160,
+          "section": "caput.27",
+          "target": "plato-cratylus:384b-384c"
+        },
+        {
+          "section_id": 93161,
+          "section": "caput.28",
+          "target": "plato-cratylus:384c"
+        },
+        {
+          "section_id": 93162,
+          "section": "caput.29",
+          "target": "plato-cratylus:384c-385a"
+        },
+        {
+          "section_id": 93163,
+          "section": "caput.30",
+          "target": "plato-cratylus:384d"
+        },
+        {
+          "section_id": 93164,
+          "section": "caput.31",
+          "target": "plato-cratylus:385d"
+        },
+        {
+          "section_id": 93165,
+          "section": "caput.32",
+          "target": "plato-cratylus:384d-384e"
+        },
+        {
+          "section_id": 93166,
+          "section": "caput.33",
+          "target": "plato-cratylus:384c-385a"
+        },
+        {
+          "section_id": 93167,
+          "section": "caput.34",
+          "target": "plato-cratylus:384c-385a"
+        },
+        {
+          "section_id": 93168,
+          "section": "caput.35",
+          "target": "plato-cratylus:384c-385a"
+        },
+        {
+          "section_id": 93169,
+          "section": "caput.36",
+          "target": "plato-cratylus:385b-385c"
+        },
+        {
+          "section_id": 93170,
+          "section": "caput.37",
+          "target": "plato-cratylus:385b-387c"
+        },
+        {
+          "section_id": 93171,
+          "section": "caput.38",
+          "target": "plato-cratylus:386a-386d"
+        },
+        {
+          "section_id": 93172,
+          "section": "caput.39",
+          "target": "plato-cratylus:385b-387c"
+        },
+        {
+          "section_id": 93173,
+          "section": "caput.40",
+          "target": "plato-cratylus:385b-387c"
+        },
+        {
+          "section_id": 93174,
+          "section": "caput.41",
+          "target": "plato-cratylus:386c-386d"
+        },
+        {
+          "section_id": 93175,
+          "section": "caput.42",
+          "target": "plato-cratylus:385b-387c"
+        },
+        {
+          "section_id": 93176,
+          "section": "caput.43",
+          "target": "plato-cratylus:387c"
+        },
+        {
+          "section_id": 93177,
+          "section": "caput.44",
+          "target": "plato-cratylus:387b-387c"
+        },
+        {
+          "section_id": 93178,
+          "section": "caput.45",
+          "target": "plato-cratylus:387c"
+        },
+        {
+          "section_id": 93179,
+          "section": "caput.46",
+          "target": "plato-cratylus:387b-387c"
+        },
+        {
+          "section_id": 93180,
+          "section": "caput.47",
+          "target": "plato-cratylus:387b-387c"
+        },
+        {
+          "section_id": 93181,
+          "section": "caput.48",
+          "target": "plato-cratylus:387d-388c"
+        },
+        {
+          "section_id": 93182,
+          "section": "caput.49",
+          "target": "plato-cratylus:388a-388d"
+        },
+        {
+          "section_id": 93183,
+          "section": "caput.50",
+          "target": "plato-cratylus:387e-388c"
+        },
+        {
+          "section_id": 93184,
+          "section": "caput.51",
+          "target": "plato-cratylus:388d-389a"
+        },
+        {
+          "section_id": 93185,
+          "section": "caput.52",
+          "target": "plato-cratylus:389a-389b"
+        },
+        {
+          "section_id": 93186,
+          "section": "caput.53",
+          "target": "plato-cratylus:389b-389c"
+        },
+        {
+          "section_id": 93187,
+          "section": "caput.54",
+          "target": "plato-cratylus:389c"
+        },
+        {
+          "section_id": 93188,
+          "section": "caput.55",
+          "target": "plato-cratylus:387e-389d"
+        },
+        {
+          "section_id": 93189,
+          "section": "caput.56",
+          "target": "plato-cratylus:387e-389d"
+        },
+        {
+          "section_id": 93190,
+          "section": "caput.57",
+          "target": "plato-cratylus:387e-389d"
+        },
+        {
+          "section_id": 93191,
+          "section": "caput.58",
+          "target": "plato-cratylus:387e-389d"
+        },
+        {
+          "section_id": 93192,
+          "section": "caput.59",
+          "target": "plato-cratylus:390c"
+        },
+        {
+          "section_id": 93193,
+          "section": "caput.60",
+          "target": "plato-cratylus:390b-390d"
+        },
+        {
+          "section_id": 93194,
+          "section": "caput.61",
+          "target": "plato-cratylus:390d-391a"
+        },
+        {
+          "section_id": 93195,
+          "section": "caput.62",
+          "target": "plato-cratylus:390b"
+        },
+        {
+          "section_id": 93196,
+          "section": "caput.63",
+          "target": "plato-cratylus:390c"
+        },
+        {
+          "section_id": 93197,
+          "section": "caput.64",
+          "target": "plato-cratylus:390e-391e"
+        },
+        {
+          "section_id": 93198,
+          "section": "caput.65",
+          "target": "plato-cratylus:390e-391e"
+        },
+        {
+          "section_id": 93199,
+          "section": "caput.66",
+          "target": "plato-cratylus:390e-391e"
+        },
+        {
+          "section_id": 93200,
+          "section": "caput.67",
+          "target": "plato-cratylus:391b-391c"
+        },
+        {
+          "section_id": 93201,
+          "section": "caput.68",
+          "target": "plato-cratylus:390e-391e"
+        },
+        {
+          "section_id": 93202,
+          "section": "caput.69",
+          "target": "plato-cratylus:390e-391e"
+        },
+        {
+          "section_id": 93203,
+          "section": "caput.70",
+          "target": "plato-cratylus:391c-391d"
+        },
+        {
+          "section_id": 93204,
+          "section": "caput.71",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93205,
+          "section": "caput.72",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93206,
+          "section": "caput.73",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93207,
+          "section": "caput.74",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93208,
+          "section": "caput.75",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93209,
+          "section": "caput.76",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93210,
+          "section": "caput.77",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93211,
+          "section": "caput.78",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93212,
+          "section": "caput.79",
+          "target": "plato-cratylus:391d-391e"
+        },
+        {
+          "section_id": 93213,
+          "section": "caput.80",
+          "target": "plato-cratylus:394b-394c"
+        },
+        {
+          "section_id": 93214,
+          "section": "caput.81",
+          "target": "plato-cratylus:394b"
+        },
+        {
+          "section_id": 93215,
+          "section": "caput.82",
+          "target": "plato-cratylus:393b-393c"
+        },
+        {
+          "section_id": 93216,
+          "section": "caput.83",
+          "target": "plato-cratylus:393b-394c"
+        },
+        {
+          "section_id": 93217,
+          "section": "caput.84",
+          "target": "plato-cratylus:393b-394c"
+        },
+        {
+          "section_id": 93218,
+          "section": "caput.85",
+          "target": "plato-cratylus:393b-394c"
+        },
+        {
+          "section_id": 93219,
+          "section": "caput.86",
+          "target": "plato-cratylus:393d-393e"
+        },
+        {
+          "section_id": 93220,
+          "section": "caput.87",
+          "target": "plato-cratylus:394e"
+        },
+        {
+          "section_id": 93221,
+          "section": "caput.88",
+          "target": "plato-cratylus:394e-395a"
+        },
+        {
+          "section_id": 93222,
+          "section": "caput.89",
+          "target": "plato-cratylus:394e-395a"
+        },
+        {
+          "section_id": 93223,
+          "section": "caput.90",
+          "target": "plato-cratylus:395a-395b"
+        },
+        {
+          "section_id": 93224,
+          "section": "caput.91",
+          "target": "plato-cratylus:394e-395e"
+        },
+        {
+          "section_id": 93225,
+          "section": "caput.92",
+          "target": "plato-cratylus:394e-395e"
+        },
+        {
+          "section_id": 93226,
+          "section": "caput.93",
+          "target": "plato-cratylus:395c-395d"
+        },
+        {
+          "section_id": 93227,
+          "section": "caput.94",
+          "target": "plato-cratylus:395d-395e"
+        },
+        {
+          "section_id": 93228,
+          "section": "caput.95",
+          "target": "plato-cratylus:395e"
+        },
+        {
+          "section_id": 93229,
+          "section": "caput.96",
+          "target": "plato-cratylus:396b-396c"
+        },
+        {
+          "section_id": 93230,
+          "section": "caput.97",
+          "target": "plato-cratylus:395e-396b"
+        },
+        {
+          "section_id": 93231,
+          "section": "caput.98",
+          "target": "plato-cratylus:395e-396b"
+        },
+        {
+          "section_id": 93232,
+          "section": "caput.99",
+          "target": "plato-cratylus:395e-396b"
+        },
+        {
+          "section_id": 93233,
+          "section": "caput.100",
+          "target": "plato-cratylus:396a"
+        },
+        {
+          "section_id": 93234,
+          "section": "caput.101",
+          "target": "plato-cratylus:396a-396b"
+        },
+        {
+          "section_id": 93235,
+          "section": "caput.102",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93236,
+          "section": "caput.103",
+          "target": "plato-cratylus:396a-396b"
+        },
+        {
+          "section_id": 93237,
+          "section": "caput.104",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93238,
+          "section": "caput.105",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93239,
+          "section": "caput.106",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93240,
+          "section": "caput.107",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93241,
+          "section": "caput.108",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93242,
+          "section": "caput.109",
+          "target": "plato-cratylus:396b"
+        },
+        {
+          "section_id": 93243,
+          "section": "caput.110",
+          "target": "plato-cratylus:396b-396c"
+        },
+        {
+          "section_id": 93244,
+          "section": "caput.111",
+          "target": "plato-cratylus:396a-396c"
+        },
+        {
+          "section_id": 93245,
+          "section": "caput.112",
+          "target": "plato-cratylus:396b-396c"
+        },
+        {
+          "section_id": 93246,
+          "section": "caput.113",
+          "target": "plato-cratylus:396b-396e"
+        },
+        {
+          "section_id": 93247,
+          "section": "caput.114",
+          "target": "plato-cratylus:396c"
+        },
+        {
+          "section_id": 93248,
+          "section": "caput.115",
+          "target": "plato-cratylus:396c"
+        },
+        {
+          "section_id": 93249,
+          "section": "caput.116",
+          "target": "plato-cratylus:396d"
+        },
+        {
+          "section_id": 93250,
+          "section": "caput.117",
+          "target": "plato-cratylus:397e"
+        },
+        {
+          "section_id": 93251,
+          "section": "caput.118",
+          "target": "plato-cratylus:398c-398d"
+        },
+        {
+          "section_id": 93252,
+          "section": "caput.119",
+          "target": "plato-cratylus:398c-398d"
+        },
+        {
+          "section_id": 93253,
+          "section": "caput.120",
+          "target": "plato-cratylus:400b"
+        },
+        {
+          "section_id": 93254,
+          "section": "caput.121",
+          "target": "plato-cratylus:396e-397a"
+        },
+        {
+          "section_id": 93255,
+          "section": "caput.122",
+          "target": "plato-cratylus:397a-397c"
+        },
+        {
+          "section_id": 93256,
+          "section": "caput.123",
+          "target": "plato-cratylus:397a-397c"
+        },
+        {
+          "section_id": 93257,
+          "section": "caput.124",
+          "target": "plato-cratylus:397a-397c"
+        },
+        {
+          "section_id": 93258,
+          "section": "caput.125",
+          "target": "plato-cratylus:397c-397d"
+        },
+        {
+          "section_id": 93259,
+          "section": "caput.126",
+          "target": "plato-cratylus:397c-397d"
+        },
+        {
+          "section_id": 93260,
+          "section": "caput.127",
+          "target": "plato-cratylus:397c-397e"
+        },
+        {
+          "section_id": 93261,
+          "section": "caput.128",
+          "target": "plato-cratylus:397d-397e"
+        },
+        {
+          "section_id": 93262,
+          "section": "caput.129",
+          "target": "plato-cratylus:397d-398c"
+        },
+        {
+          "section_id": 93263,
+          "section": "caput.130",
+          "target": "plato-cratylus:397d-398d"
+        },
+        {
+          "section_id": 93264,
+          "section": "caput.131",
+          "target": "plato-cratylus:398b"
+        },
+        {
+          "section_id": 93265,
+          "section": "caput.132",
+          "target": "plato-cratylus:399a-399b"
+        },
+        {
+          "section_id": 93266,
+          "section": "caput.133",
+          "target": "plato-cratylus:397d-400d"
+        },
+        {
+          "section_id": 93267,
+          "section": "caput.134",
+          "target": "plato-cratylus:400d-401a"
+        },
+        {
+          "section_id": 93268,
+          "section": "caput.135",
+          "target": "plato-cratylus:400d-401a"
+        },
+        {
+          "section_id": 93269,
+          "section": "caput.136",
+          "target": "plato-cratylus:400d-401a"
+        },
+        {
+          "section_id": 93270,
+          "section": "caput.137",
+          "target": "plato-cratylus:400d-401a"
+        },
+        {
+          "section_id": 93271,
+          "section": "caput.138",
+          "target": "plato-cratylus:401b-401d"
+        },
+        {
+          "section_id": 93272,
+          "section": "caput.139",
+          "target": "plato-cratylus:401b-401e"
+        },
+        {
+          "section_id": 93273,
+          "section": "caput.140",
+          "target": "plato-cratylus:401c-401d"
+        },
+        {
+          "section_id": 93274,
+          "section": "caput.141",
+          "target": "plato-cratylus:401e-402b"
+        },
+        {
+          "section_id": 93275,
+          "section": "caput.142",
+          "target": "plato-cratylus:402a-402b"
+        },
+        {
+          "section_id": 93276,
+          "section": "caput.143",
+          "target": "plato-cratylus:402b"
+        },
+        {
+          "section_id": 93277,
+          "section": "caput.144",
+          "target": "plato-cratylus:402b"
+        },
+        {
+          "section_id": 93278,
+          "section": "caput.145",
+          "target": "plato-cratylus:402b"
+        },
+        {
+          "section_id": 93279,
+          "section": "caput.146",
+          "target": "plato-cratylus:402b-402c"
+        },
+        {
+          "section_id": 93280,
+          "section": "caput.147",
+          "target": "plato-cratylus:402c-402d"
+        },
+        {
+          "section_id": 93281,
+          "section": "caput.148",
+          "target": "plato-cratylus:402d"
+        },
+        {
+          "section_id": 93282,
+          "section": "caput.149",
+          "target": "plato-cratylus:402d"
+        },
+        {
+          "section_id": 93283,
+          "section": "caput.150",
+          "target": "plato-cratylus:402d"
+        },
+        {
+          "section_id": 93284,
+          "section": "caput.151",
+          "target": "plato-cratylus:402d-403a"
+        },
+        {
+          "section_id": 93285,
+          "section": "caput.152",
+          "target": "plato-cratylus:402e-403a"
+        },
+        {
+          "section_id": 93286,
+          "section": "caput.153",
+          "target": "plato-cratylus:403e-404b"
+        },
+        {
+          "section_id": 93287,
+          "section": "caput.154",
+          "target": "plato-cratylus:403a"
+        },
+        {
+          "section_id": 93288,
+          "section": "caput.155",
+          "target": "plato-cratylus:403b"
+        },
+        {
+          "section_id": 93289,
+          "section": "caput.156",
+          "target": "plato-cratylus:403c-403d"
+        },
+        {
+          "section_id": 93290,
+          "section": "caput.157",
+          "target": "plato-cratylus:403c-403d"
+        },
+        {
+          "section_id": 93291,
+          "section": "caput.158",
+          "target": "plato-cratylus:403d-403e"
+        },
+        {
+          "section_id": 93292,
+          "section": "caput.159",
+          "target": "plato-cratylus:403e"
+        },
+        {
+          "section_id": 93293,
+          "section": "caput.160",
+          "target": "plato-cratylus:403e-404a"
+        },
+        {
+          "section_id": 93294,
+          "section": "caput.161",
+          "target": "plato-cratylus:404a"
+        },
+        {
+          "section_id": 93295,
+          "section": "caput.162",
+          "target": "plato-cratylus:403e-404a"
+        },
+        {
+          "section_id": 93296,
+          "section": "caput.163",
+          "target": "plato-cratylus:404b"
+        },
+        {
+          "section_id": 93297,
+          "section": "caput.164",
+          "target": "plato-cratylus:404b"
+        },
+        {
+          "section_id": 93298,
+          "section": "caput.165",
+          "target": "plato-cratylus:404b"
+        },
+        {
+          "section_id": 93299,
+          "section": "caput.166",
+          "target": "plato-cratylus:404b"
+        },
+        {
+          "section_id": 93300,
+          "section": "caput.167",
+          "target": "plato-cratylus:404b"
+        },
+        {
+          "section_id": 93301,
+          "section": "caput.168",
+          "target": "plato-cratylus:404b"
+        },
+        {
+          "section_id": 93302,
+          "section": "caput.169",
+          "target": "plato-cratylus:404b-404c"
+        },
+        {
+          "section_id": 93303,
+          "section": "caput.170",
+          "target": "plato-cratylus:404c"
+        },
+        {
+          "section_id": 93304,
+          "section": "caput.171",
+          "target": "plato-cratylus:404b-404d"
+        },
+        {
+          "section_id": 93305,
+          "section": "caput.172",
+          "target": "plato-cratylus:404c-404d"
+        },
+        {
+          "section_id": 93306,
+          "section": "caput.173",
+          "target": "plato-cratylus:404c-404d"
+        },
+        {
+          "section_id": 93307,
+          "section": "caput.174",
+          "target": "plato-cratylus:404e-406a"
+        },
+        {
+          "section_id": 93308,
+          "section": "caput.175",
+          "target": "plato-cratylus:405a"
+        },
+        {
+          "section_id": 93309,
+          "section": "caput.176",
+          "target": "plato-cratylus:405a-406a"
+        },
+        {
+          "section_id": 93310,
+          "section": "caput.177",
+          "target": "plato-cratylus:406a"
+        },
+        {
+          "section_id": 93311,
+          "section": "caput.178",
+          "target": "plato-cratylus:406a-406b"
+        },
+        {
+          "section_id": 93312,
+          "section": "caput.179",
+          "target": "plato-cratylus:406b"
+        },
+        {
+          "section_id": 93313,
+          "section": "caput.180",
+          "target": "plato-cratylus:406b-406c"
+        },
+        {
+          "section_id": 93314,
+          "section": "caput.181",
+          "target": "plato-cratylus:406b-406c"
+        },
+        {
+          "section_id": 93315,
+          "section": "caput.182",
+          "target": "plato-cratylus:406c"
+        },
+        {
+          "section_id": 93316,
+          "section": "caput.183",
+          "target": "plato-cratylus:406c-406d"
+        },
+        {
+          "section_id": 93317,
+          "section": "caput.184",
+          "target": "plato-cratylus:406d"
+        },
+        {
+          "section_id": 93318,
+          "section": "caput.185",
+          "target": "plato-cratylus:406d-407c"
+        }
+      ]
+    },
+    {
+      "slug": "ammonius-in-categorias",
+      "title": "In Aristotelis Categorias commentarius",
+      "author": "Ammonius Hermiae",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 200
+        },
+        {
+          "language": "en",
+          "sections_with_text": 200
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Ammonius, Commentary on Aristotle's Categories (English translation)",
+            "source_url": "https://archive.org/details/commentariainari04akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.4, Berlin: Reimer, 1895)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Ammonius, In Aristotelis Categorias commentarius (First1KGreek, after Busse, CAG IV.4)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4016/tlg002/tlg4016.tlg002.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4016.tlg002.1st1K-grc1.xml, based on Ammonius, In Aristotelis Categorias commentarius, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.4, Berlin: Reimer, 1895), pp. 1-106, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4016.tlg002.1st1k-grc1",
+        "vetera-novis-sa.ammonius-in-categorias"
+      ],
+      "existing_vn_hf": {
+        "slug": "ammonius-in-categorias",
+        "file": "authors/ammonius-hermiae/works/ammonius-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 400647,
+        "sha256": "5f23483bf2098519af28a324579e7b85d33b3484991a439de5e0b09c0e2fdc8a",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-categories"
+      ],
+      "links": [
+        {
+          "section_id": 104782,
+          "section": "caput.1/lemma.1",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 104783,
+          "section": "caput.1/lemma.2",
+          "target": "aristotle-categories:1a1-1a2"
+        },
+        {
+          "section_id": 104784,
+          "section": "caput.1/lemma.3",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 104785,
+          "section": "caput.1/lemma.4",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 104786,
+          "section": "caput.1/lemma.5",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 104787,
+          "section": "caput.1/lemma.6",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 104788,
+          "section": "caput.1/lemma.7",
+          "target": "aristotle-categories:1a1-1a3"
+        },
+        {
+          "section_id": 104789,
+          "section": "caput.1/lemma.8",
+          "target": "aristotle-categories:1a2"
+        },
+        {
+          "section_id": 104790,
+          "section": "caput.1/lemma.9",
+          "target": "aristotle-categories:1a2-1a3"
+        },
+        {
+          "section_id": 104791,
+          "section": "caput.1/lemma.10",
+          "target": "aristotle-categories:1a4"
+        },
+        {
+          "section_id": 104792,
+          "section": "caput.1/lemma.11",
+          "target": "aristotle-categories:1a5"
+        },
+        {
+          "section_id": 104793,
+          "section": "caput.1/lemma.12",
+          "target": "aristotle-categories:1a6-1a11"
+        },
+        {
+          "section_id": 104794,
+          "section": "caput.1/lemma.13",
+          "target": "aristotle-categories:1a12-1a15"
+        }
+      ]
+    },
+    {
+      "slug": "ammonius-de-interpretatione",
+      "title": "In Aristotelis De interpretatione commentarius",
+      "author": "Ammonius Hermiae",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 66
+        },
+        {
+          "language": "en",
+          "sections_with_text": 66
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Commentary on Aristotle's On Interpretation (English translation)",
+            "source_url": "https://archive.org/details/commentariainari04akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.5, Berlin: Reimer, 1897)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Ammonius, In Aristotelis De interpretatione commentarius (First1KGreek, after Busse, CAG IV.5)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4016/tlg003/tlg4016.tlg003.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4016.tlg003.1st1K-grc1.xml, based on Ammonius, In Aristotelis De interpretatione commentarius, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.5, Berlin: Reimer, 1897), pp. 1-272, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4016.tlg003.1st1k-grc1",
+        "vetera-novis-sa.ammonius-de-interpretatione"
+      ],
+      "existing_vn_hf": {
+        "slug": "ammonius-de-interpretatione",
+        "file": "authors/ammonius-hermiae/works/ammonius-de-interpretatione/vetera-novis/grc-tei.xml",
+        "bytes": 1209946,
+        "sha256": "6a6ea09eca820e77ac58982186e00922c6d7e29a0c3cbaa620fecc107fe29b5d",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-peri-hermeneias"
+      ],
+      "links": [
+        {
+          "section_id": 91558,
+          "section": "caput.1/lemma.1",
+          "target": "aristotelis-peri-hermeneias:16a1"
+        },
+        {
+          "section_id": 91559,
+          "section": "caput.1/lemma.2",
+          "target": "aristotelis-peri-hermeneias:16a1-16a2"
+        },
+        {
+          "section_id": 91560,
+          "section": "caput.1/lemma.3",
+          "target": "aristotelis-peri-hermeneias:16a3-16a9"
+        },
+        {
+          "section_id": 91561,
+          "section": "caput.1/lemma.4",
+          "target": "aristotelis-peri-hermeneias:16a9-16a18"
+        },
+        {
+          "section_id": 91562,
+          "section": "caput.2/lemma.1",
+          "target": "aristotelis-peri-hermeneias:16a19-16a21"
+        },
+        {
+          "section_id": 91563,
+          "section": "caput.2/lemma.2",
+          "target": "aristotelis-peri-hermeneias:16a21-16a29"
+        },
+        {
+          "section_id": 91564,
+          "section": "caput.2/lemma.3",
+          "target": "aristotelis-peri-hermeneias:16a29-16a32"
+        },
+        {
+          "section_id": 91565,
+          "section": "caput.2/lemma.4",
+          "target": "aristotelis-peri-hermeneias:16a32-16b5"
+        }
+      ]
+    },
+    {
+      "slug": "asclepius-in-metaphysica",
+      "title": "In Aristotelis Metaphysicorum libros I–VII commentaria",
+      "author": "Asclepius of Tralles",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 555
+        },
+        {
+          "language": "en",
+          "sections_with_text": 555
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Asclepius of Tralles, On Aristotle's Metaphysics I–VII (English translation)",
+            "source_url": "https://archive.org/details/commentariaina06pt12akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca VI.2, Berlin: Georg Reimer, 1888."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Asclepius, In Metaphysicorum libros A–Z commentaria (First1KGreek, after Hayduck, CAG VI.2)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4018/tlg001/tlg4018.tlg001.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4018.tlg001.1st1K-grc1.xml, based on Asclepius, In Aristotelis Metaphysicorum libros A–Z commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca VI.2, Berlin: Reimer, 1888), pp. 1-452, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4018.tlg001.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-metaphysica"
+      ],
+      "links": [
+        {
+          "section_id": 126502,
+          "section": "liber.1/caput.1/lemma.1",
+          "target": "aristotelis-metaphysica:980a22"
+        },
+        {
+          "section_id": 126503,
+          "section": "liber.1/caput.1/lemma.2",
+          "target": "aristotelis-metaphysica:980a22"
+        },
+        {
+          "section_id": 126504,
+          "section": "liber.1/caput.1/lemma.3",
+          "target": "aristotelis-metaphysica:980a22-980a27"
+        },
+        {
+          "section_id": 126505,
+          "section": "liber.1/caput.1/lemma.4",
+          "target": "aristotelis-metaphysica:980a28"
+        },
+        {
+          "section_id": 126506,
+          "section": "liber.1/caput.1/lemma.5",
+          "target": "aristotelis-metaphysica:980a29-980b24"
+        },
+        {
+          "section_id": 126507,
+          "section": "liber.1/caput.1/lemma.6",
+          "target": "aristotelis-metaphysica:980b25"
+        },
+        {
+          "section_id": 126508,
+          "section": "liber.1/caput.1/lemma.7",
+          "target": "aristotelis-metaphysica:980b26"
+        },
+        {
+          "section_id": 126509,
+          "section": "liber.1/caput.1/lemma.8",
+          "target": "aristotelis-metaphysica:980b27"
+        },
+        {
+          "section_id": 126510,
+          "section": "liber.1/caput.1/lemma.9",
+          "target": "aristotelis-metaphysica:980b28-981a4"
+        },
+        {
+          "section_id": 126511,
+          "section": "liber.1/caput.1/lemma.10",
+          "target": "aristotelis-metaphysica:981a5-981a11"
+        },
+        {
+          "section_id": 126512,
+          "section": "liber.1/caput.1/lemma.11",
+          "target": "aristotelis-metaphysica:981a12-981a20"
+        },
+        {
+          "section_id": 126513,
+          "section": "liber.1/caput.1/lemma.12",
+          "target": "aristotelis-metaphysica:981a21-981a23"
+        },
+        {
+          "section_id": 126514,
+          "section": "liber.1/caput.1/lemma.13",
+          "target": "aristotelis-metaphysica:981a24-981b9"
+        },
+        {
+          "section_id": 126515,
+          "section": "liber.1/caput.1/lemma.14",
+          "target": "aristotelis-metaphysica:981b10-981b12"
+        },
+        {
+          "section_id": 126516,
+          "section": "liber.1/caput.1/lemma.15",
+          "target": "aristotelis-metaphysica:981b13-981b14"
+        },
+        {
+          "section_id": 126517,
+          "section": "liber.1/caput.1/lemma.16",
+          "target": "aristotelis-metaphysica:981b13-981b16"
+        },
+        {
+          "section_id": 126518,
+          "section": "liber.1/caput.1/lemma.17",
+          "target": "aristotelis-metaphysica:981b17-981b24"
+        },
+        {
+          "section_id": 126519,
+          "section": "liber.1/caput.1/lemma.18",
+          "target": "aristotelis-metaphysica:981b25-981b31"
+        },
+        {
+          "section_id": 126520,
+          "section": "liber.1/caput.1/lemma.19",
+          "target": "aristotelis-metaphysica:982a1"
+        },
+        {
+          "section_id": 126521,
+          "section": "liber.1/caput.1/lemma.20",
+          "target": "aristotelis-metaphysica:982a1-982a3"
+        }
+      ]
+    },
+    {
+      "slug": "philoponus-in-de-anima",
+      "title": "In Aristotelis De anima libros commentaria",
+      "author": "John Philoponus",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 656
+        },
+        {
+          "language": "en",
+          "sections_with_text": 656
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "John Philoponus, Commentary on Aristotle's On the Soul (English translation)",
+            "source_url": "https://archive.org/details/commentariaina15akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca XV, Berlin: Georg Reimer, 1897."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Ioannes Philoponus, In Aristotelis De anima libros commentaria (First1KGreek, after Hayduck, CAG XV)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4015/tlg008/tlg4015.tlg008.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4015.tlg008.1st1K-grc1.xml, based on Ioannis Philoponi in Aristotelis De anima libros commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca XV, Berlin: Reimer, 1897), pp. 1-607, available under CC BY-SA 4.0; corrected against the print, and page 24 supplied from it, by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4015.tlg008.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-de-anima"
+      ],
+      "links": [
+        {
+          "section_id": 134213,
+          "section": "liber.1/caput.1/lemma.1",
+          "target": "aristotle-de-anima:402a1"
+        },
+        {
+          "section_id": 134214,
+          "section": "liber.1/caput.1/lemma.2",
+          "target": "aristotle-de-anima:402a1-402a3"
+        },
+        {
+          "section_id": 134215,
+          "section": "liber.1/caput.1/lemma.3",
+          "target": "aristotle-de-anima:402a4-402a6"
+        },
+        {
+          "section_id": 134216,
+          "section": "liber.1/caput.1/lemma.4",
+          "target": "aristotle-de-anima:402a6"
+        },
+        {
+          "section_id": 134217,
+          "section": "liber.1/caput.1/lemma.5",
+          "target": "aristotle-de-anima:402a6"
+        },
+        {
+          "section_id": 134218,
+          "section": "liber.1/caput.1/lemma.6",
+          "target": "aristotle-de-anima:402a7-402a8"
+        },
+        {
+          "section_id": 134219,
+          "section": "liber.1/caput.1/lemma.7",
+          "target": "aristotle-de-anima:402a8"
+        },
+        {
+          "section_id": 134220,
+          "section": "liber.1/caput.1/lemma.8",
+          "target": "aristotle-de-anima:402a9"
+        },
+        {
+          "section_id": 134221,
+          "section": "liber.1/caput.1/lemma.9",
+          "target": "aristotle-de-anima:402a10"
+        },
+        {
+          "section_id": 134222,
+          "section": "liber.1/caput.1/lemma.10",
+          "target": "aristotle-de-anima:402a11-402a12"
+        },
+        {
+          "section_id": 134223,
+          "section": "liber.1/caput.1/lemma.11",
+          "target": "aristotle-de-anima:402a12"
+        },
+        {
+          "section_id": 134224,
+          "section": "liber.1/caput.1/lemma.12",
+          "target": "aristotle-de-anima:402a13-402a15"
+        },
+        {
+          "section_id": 134225,
+          "section": "liber.1/caput.1/lemma.13",
+          "target": "aristotle-de-anima:402a16-402a18"
+        },
+        {
+          "section_id": 134226,
+          "section": "liber.1/caput.1/lemma.14",
+          "target": "aristotle-de-anima:402a19-402a20"
+        },
+        {
+          "section_id": 134227,
+          "section": "liber.1/caput.1/lemma.15",
+          "target": "aristotle-de-anima:402a21"
+        },
+        {
+          "section_id": 134228,
+          "section": "liber.1/caput.1/lemma.16",
+          "target": "aristotle-de-anima:402a22-402a24"
+        },
+        {
+          "section_id": 134229,
+          "section": "liber.1/caput.1/lemma.17",
+          "target": "aristotle-de-anima:402a25-402a26"
+        },
+        {
+          "section_id": 134230,
+          "section": "liber.1/caput.1/lemma.18",
+          "target": "aristotle-de-anima:402b1"
+        },
+        {
+          "section_id": 134231,
+          "section": "liber.1/caput.1/lemma.19",
+          "target": "aristotle-de-anima:402b1-402b4"
+        },
+        {
+          "section_id": 134232,
+          "section": "liber.1/caput.1/lemma.20",
+          "target": "aristotle-de-anima:402b5-402b6"
+        },
+        {
+          "section_id": 134233,
+          "section": "liber.1/caput.1/lemma.21",
+          "target": "aristotle-de-anima:402b7-402b8"
+        },
+        {
+          "section_id": 134234,
+          "section": "liber.1/caput.1/lemma.22",
+          "target": "aristotle-de-anima:402b9-402b15"
+        },
+        {
+          "section_id": 134235,
+          "section": "liber.1/caput.1/lemma.23",
+          "target": "aristotle-de-anima:402b16-402b17"
+        },
+        {
+          "section_id": 134236,
+          "section": "liber.1/caput.1/lemma.24",
+          "target": "aristotle-de-anima:402b18-402b21"
+        },
+        {
+          "section_id": 134237,
+          "section": "liber.1/caput.1/lemma.25",
+          "target": "aristotle-de-anima:402b22-402b24"
+        },
+        {
+          "section_id": 134238,
+          "section": "liber.1/caput.1/lemma.26",
+          "target": "aristotle-de-anima:402b25-402b26"
+        },
+        {
+          "section_id": 134239,
+          "section": "liber.1/caput.1/lemma.27",
+          "target": "aristotle-de-anima:402b26-403a2"
+        },
+        {
+          "section_id": 134240,
+          "section": "liber.1/caput.1/lemma.28",
+          "target": "aristotle-de-anima:403a3-403a6"
+        },
+        {
+          "section_id": 134241,
+          "section": "liber.1/caput.1/lemma.29",
+          "target": "aristotle-de-anima:403a7"
+        },
+        {
+          "section_id": 134242,
+          "section": "liber.1/caput.1/lemma.30",
+          "target": "aristotle-de-anima:403a8-403a9"
+        },
+        {
+          "section_id": 134243,
+          "section": "liber.1/caput.1/lemma.31",
+          "target": "aristotle-de-anima:403a10-403a11"
+        },
+        {
+          "section_id": 134244,
+          "section": "liber.1/caput.1/lemma.32",
+          "target": "aristotle-de-anima:403a12-403a15"
+        },
+        {
+          "section_id": 134245,
+          "section": "liber.1/caput.1/lemma.33",
+          "target": "aristotle-de-anima:403a16-403a18"
+        },
+        {
+          "section_id": 134246,
+          "section": "liber.1/caput.1/lemma.34",
+          "target": "aristotle-de-anima:403a19-403a20"
+        },
+        {
+          "section_id": 134247,
+          "section": "liber.1/caput.1/lemma.35",
+          "target": "aristotle-de-anima:403a21"
+        },
+        {
+          "section_id": 134248,
+          "section": "liber.1/caput.1/lemma.36",
+          "target": "aristotle-de-anima:403a22-403a23"
+        },
+        {
+          "section_id": 134249,
+          "section": "liber.1/caput.1/lemma.37",
+          "target": "aristotle-de-anima:403a24-403a26"
+        },
+        {
+          "section_id": 134250,
+          "section": "liber.1/caput.1/lemma.38",
+          "target": "aristotle-de-anima:403a27-403a28"
+        },
+        {
+          "section_id": 134251,
+          "section": "liber.1/caput.1/lemma.39",
+          "target": "aristotle-de-anima:403a29-403a31"
+        },
+        {
+          "section_id": 134252,
+          "section": "liber.1/caput.1/lemma.40",
+          "target": "aristotle-de-anima:403b1-403b2"
+        },
+        {
+          "section_id": 134253,
+          "section": "liber.1/caput.1/lemma.41",
+          "target": "aristotle-de-anima:403b2"
+        },
+        {
+          "section_id": 134254,
+          "section": "liber.1/caput.1/lemma.42",
+          "target": "aristotle-de-anima:403b3"
+        },
+        {
+          "section_id": 134255,
+          "section": "liber.1/caput.1/lemma.43",
+          "target": "aristotle-de-anima:403b3-403b5"
+        },
+        {
+          "section_id": 134256,
+          "section": "liber.1/caput.1/lemma.44",
+          "target": "aristotle-de-anima:403b6-403b7"
+        },
+        {
+          "section_id": 134257,
+          "section": "liber.1/caput.1/lemma.45",
+          "target": "aristotle-de-anima:403b7-403b8"
+        },
+        {
+          "section_id": 134258,
+          "section": "liber.1/caput.1/lemma.46",
+          "target": "aristotle-de-anima:403b9-403b10"
+        },
+        {
+          "section_id": 134259,
+          "section": "liber.1/caput.1/lemma.47",
+          "target": "aristotle-de-anima:403b10-403b13"
+        },
+        {
+          "section_id": 134260,
+          "section": "liber.1/caput.1/lemma.48",
+          "target": "aristotle-de-anima:403b14-403b15"
+        },
+        {
+          "section_id": 134261,
+          "section": "liber.1/caput.1/lemma.49",
+          "target": "aristotle-de-anima:403b15"
+        },
+        {
+          "section_id": 134262,
+          "section": "liber.1/caput.1/lemma.50",
+          "target": "aristotle-de-anima:403b16-403b19"
+        }
+      ]
+    },
+    {
+      "slug": "pseudo-simplicius-in-de-anima",
+      "title": "In libros Aristotelis De anima commentaria",
+      "author": "Pseudo-Simplicius",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 566
+        },
+        {
+          "language": "en",
+          "sections_with_text": 566
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Pseudo-Simplicius, Commentary on Aristotle's On the Soul (English translation)",
+            "source_url": "https://archive.org/details/commentariaina11akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca XI, Berlin: Georg Reimer, 1882."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Simplicius [attributed], In libros Aristotelis De anima commentaria (First1KGreek, after Hayduck, CAG XI)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg005/tlg4013.tlg005.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4013.tlg005.1st1K-grc1.xml, based on Simplicii in libros Aristotelis De anima commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca XI, Berlin: Reimer, 1882), pp. 1-329, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4013.tlg005.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-de-anima"
+      ],
+      "links": [
+        {
+          "section_id": 134903,
+          "section": "liber.1/caput.1/lemma.1",
+          "target": "aristotle-de-anima:402a1"
+        },
+        {
+          "section_id": 134904,
+          "section": "liber.1/caput.1/lemma.2",
+          "target": "aristotle-de-anima:402a2"
+        },
+        {
+          "section_id": 134905,
+          "section": "liber.1/caput.1/lemma.3",
+          "target": "aristotle-de-anima:402a3"
+        },
+        {
+          "section_id": 134906,
+          "section": "liber.1/caput.1/lemma.4",
+          "target": "aristotle-de-anima:402a4-402a7"
+        },
+        {
+          "section_id": 134907,
+          "section": "liber.1/caput.1/lemma.5",
+          "target": "aristotle-de-anima:402a7-402a8"
+        },
+        {
+          "section_id": 134908,
+          "section": "liber.1/caput.1/lemma.6",
+          "target": "aristotle-de-anima:402a8-402a9"
+        },
+        {
+          "section_id": 134909,
+          "section": "liber.1/caput.1/lemma.7",
+          "target": "aristotle-de-anima:402a10-402a20"
+        },
+        {
+          "section_id": 134910,
+          "section": "liber.1/caput.1/lemma.8",
+          "target": "aristotle-de-anima:402a21-402a22"
+        },
+        {
+          "section_id": 134911,
+          "section": "liber.1/caput.1/lemma.9",
+          "target": "aristotle-de-anima:402a22-402a24"
+        },
+        {
+          "section_id": 134912,
+          "section": "liber.1/caput.1/lemma.10",
+          "target": "aristotle-de-anima:402a25-402a26"
+        },
+        {
+          "section_id": 134913,
+          "section": "liber.1/caput.1/lemma.11",
+          "target": "aristotle-de-anima:402b1"
+        },
+        {
+          "section_id": 134914,
+          "section": "liber.1/caput.1/lemma.12",
+          "target": "aristotle-de-anima:402b1-402b2"
+        },
+        {
+          "section_id": 134915,
+          "section": "liber.1/caput.1/lemma.13",
+          "target": "aristotle-de-anima:402b2"
+        },
+        {
+          "section_id": 134916,
+          "section": "liber.1/caput.1/lemma.14",
+          "target": "aristotle-de-anima:402b3-402b4"
+        },
+        {
+          "section_id": 134917,
+          "section": "liber.1/caput.1/lemma.15",
+          "target": "aristotle-de-anima:402b5"
+        },
+        {
+          "section_id": 134918,
+          "section": "liber.1/caput.1/lemma.16",
+          "target": "aristotle-de-anima:402b6-402b7"
+        },
+        {
+          "section_id": 134919,
+          "section": "liber.1/caput.1/lemma.17",
+          "target": "aristotle-de-anima:402b7"
+        },
+        {
+          "section_id": 134920,
+          "section": "liber.1/caput.1/lemma.18",
+          "target": "aristotle-de-anima:402b8"
+        },
+        {
+          "section_id": 134921,
+          "section": "liber.1/caput.1/lemma.19",
+          "target": "aristotle-de-anima:402b9-402b10"
+        },
+        {
+          "section_id": 134922,
+          "section": "liber.1/caput.1/lemma.20",
+          "target": "aristotle-de-anima:402b11-402b15"
+        },
+        {
+          "section_id": 134923,
+          "section": "liber.1/caput.1/lemma.21",
+          "target": "aristotle-de-anima:402b16-402b24"
+        },
+        {
+          "section_id": 134924,
+          "section": "liber.1/caput.1/lemma.22",
+          "target": "aristotle-de-anima:402b25-403a2"
+        },
+        {
+          "section_id": 134925,
+          "section": "liber.1/caput.1/lemma.23",
+          "target": "aristotle-de-anima:403a3-403a6"
+        },
+        {
+          "section_id": 134926,
+          "section": "liber.1/caput.1/lemma.24",
+          "target": "aristotle-de-anima:403a7"
+        },
+        {
+          "section_id": 134927,
+          "section": "liber.1/caput.1/lemma.25",
+          "target": "aristotle-de-anima:403a8-403a9"
+        },
+        {
+          "section_id": 134928,
+          "section": "liber.1/caput.1/lemma.26",
+          "target": "aristotle-de-anima:403a10-403a11"
+        },
+        {
+          "section_id": 134929,
+          "section": "liber.1/caput.1/lemma.27",
+          "target": "aristotle-de-anima:403a12-403a15"
+        },
+        {
+          "section_id": 134930,
+          "section": "liber.1/caput.1/lemma.28",
+          "target": "aristotle-de-anima:403a16-403a23"
+        },
+        {
+          "section_id": 134931,
+          "section": "liber.1/caput.1/lemma.29",
+          "target": "aristotle-de-anima:403a24-403a26"
+        },
+        {
+          "section_id": 134932,
+          "section": "liber.1/caput.1/lemma.30",
+          "target": "aristotle-de-anima:403a27"
+        },
+        {
+          "section_id": 134933,
+          "section": "liber.1/caput.1/lemma.31",
+          "target": "aristotle-de-anima:403a27-403a28"
+        },
+        {
+          "section_id": 134934,
+          "section": "liber.1/caput.1/lemma.32",
+          "target": "aristotle-de-anima:403a29-403b1"
+        },
+        {
+          "section_id": 134935,
+          "section": "liber.1/caput.1/lemma.33",
+          "target": "aristotle-de-anima:403b2-403b5"
+        },
+        {
+          "section_id": 134936,
+          "section": "liber.1/caput.1/lemma.34",
+          "target": "aristotle-de-anima:403b6-403b8"
+        },
+        {
+          "section_id": 134937,
+          "section": "liber.1/caput.1/lemma.35",
+          "target": "aristotle-de-anima:403b9"
+        },
+        {
+          "section_id": 134938,
+          "section": "liber.1/caput.1/lemma.36",
+          "target": "aristotle-de-anima:403b9-403b11"
+        },
+        {
+          "section_id": 134939,
+          "section": "liber.1/caput.1/lemma.37",
+          "target": "aristotle-de-anima:403b12"
+        },
+        {
+          "section_id": 134940,
+          "section": "liber.1/caput.1/lemma.38",
+          "target": "aristotle-de-anima:403b13-403b14"
+        },
+        {
+          "section_id": 134941,
+          "section": "liber.1/caput.1/lemma.39",
+          "target": "aristotle-de-anima:403b15"
+        },
+        {
+          "section_id": 134942,
+          "section": "liber.1/caput.1/lemma.40",
+          "target": "aristotle-de-anima:403b16-403b19"
+        }
+      ]
+    },
+    {
+      "slug": "simplicius-in-categorias",
+      "title": "In Aristotelis Categorias commentarium",
+      "author": "Simplicius of Cilicia",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 67
+        },
+        {
+          "language": "en",
+          "sections_with_text": 67
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Simplicius, Commentary on Aristotle's Categories (English translation)",
+            "source_url": "https://archive.org/details/inaristoteliscat08simp",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Karl Kalbfleisch (Commentaria in Aristotelem Graeca VIII, Berlin: Reimer, 1907)."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Simplicius, In Aristotelis Categorias commentarium (First1KGreek, after Kalbfleisch, CAG VIII)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg003/tlg4013.tlg003.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4013.tlg003.1st1K-grc1.xml, based on Simplicius, In Aristotelis Categorias commentarium, ed. Karl Kalbfleisch (Commentaria in Aristotelem Graeca VIII, Berlin: Reimer, 1907), pp. 1-438, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4013.tlg003.1st1k-grc1",
+        "vetera-novis-sa.simplicius-in-categorias"
+      ],
+      "existing_vn_hf": {
+        "slug": "simplicius-in-categorias",
+        "file": "authors/simplicius-of-cilicia/works/simplicius-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 2024513,
+        "sha256": "d4a31c18238abed8bd4134579c6fa56bf1a6d2f15e4264565f3f693b5b8b3556",
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2"
+      },
+      "vn_export_status": "verified-existing-Greek",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-categories"
+      ],
+      "links": [
+        {
+          "section_id": 105943,
+          "section": "caput.1/lemma.1",
+          "target": "aristotle-categories:1a1"
+        },
+        {
+          "section_id": 105944,
+          "section": "caput.1/lemma.2",
+          "target": "aristotle-categories:1a1-1a5"
+        },
+        {
+          "section_id": 105945,
+          "section": "caput.1/lemma.3",
+          "target": "aristotle-categories:1a6-1a11"
+        },
+        {
+          "section_id": 105946,
+          "section": "caput.1/lemma.4",
+          "target": "aristotle-categories:1a12-1a15"
+        }
+      ]
+    },
+    {
+      "slug": "simplicius-in-de-caelo",
+      "title": "In Aristotelis De caelo commentaria",
+      "author": "Simplicius of Cilicia",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 307
+        },
+        {
+          "language": "en",
+          "sections_with_text": 307
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Simplicius, Commentary on Aristotle's On the Heavens (English translation)",
+            "source_url": "https://archive.org/details/commentariaina07akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of J. L. Heiberg, Commentaria in Aristotelem Graeca VII, Berlin: Georg Reimer, 1894."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Simplicius, In Aristotelis De caelo commentaria (First1KGreek, after Heiberg, CAG VII)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg001/tlg4013.tlg001.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4013.tlg001.1st1K-grc1.xml, based on Simplicii in Aristotelis De caelo commentaria, ed. J. L. Heiberg (Commentaria in Aristotelem Graeca VII, Berlin: Reimer, 1894), pp. 1-731, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4013.tlg001.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-de-caelo"
+      ],
+      "links": [
+        {
+          "section_id": 137855,
+          "section": "liber.1/caput.1/lemma.1",
+          "target": "aristotelis-de-caelo:268a1-268a5"
+        },
+        {
+          "section_id": 137856,
+          "section": "liber.1/caput.1/lemma.2",
+          "target": "aristotelis-de-caelo:268a6-268a27"
+        },
+        {
+          "section_id": 137857,
+          "section": "liber.1/caput.1/lemma.3",
+          "target": "aristotelis-de-caelo:268a28-268b4"
+        },
+        {
+          "section_id": 137858,
+          "section": "liber.1/caput.1/lemma.4",
+          "target": "aristotelis-de-caelo:268b5-268b10"
+        },
+        {
+          "section_id": 137859,
+          "section": "liber.1/caput.2/lemma.1",
+          "target": "aristotelis-de-caelo:268b11-268b13"
+        },
+        {
+          "section_id": 137860,
+          "section": "liber.1/caput.2/lemma.2",
+          "target": "aristotelis-de-caelo:268b14-268b19"
+        },
+        {
+          "section_id": 137861,
+          "section": "liber.1/caput.2/lemma.3",
+          "target": "aristotelis-de-caelo:268b20-268b25"
+        },
+        {
+          "section_id": 137862,
+          "section": "liber.1/caput.2/lemma.4",
+          "target": "aristotelis-de-caelo:268b26-269a1"
+        },
+        {
+          "section_id": 137863,
+          "section": "liber.1/caput.2/lemma.5",
+          "target": "aristotelis-de-caelo:269a2-269a6"
+        },
+        {
+          "section_id": 137864,
+          "section": "liber.1/caput.2/lemma.6",
+          "target": "aristotelis-de-caelo:269a7-269a8"
+        },
+        {
+          "section_id": 137865,
+          "section": "liber.1/caput.2/lemma.7",
+          "target": "aristotelis-de-caelo:269a9-269a17"
+        },
+        {
+          "section_id": 137866,
+          "section": "liber.1/caput.2/lemma.8",
+          "target": "aristotelis-de-caelo:269a18-269a29"
+        },
+        {
+          "section_id": 137867,
+          "section": "liber.1/caput.2/lemma.9",
+          "target": "aristotelis-de-caelo:269a30-269a31"
+        },
+        {
+          "section_id": 137868,
+          "section": "liber.1/caput.2/lemma.10",
+          "target": "aristotelis-de-caelo:269a32-269b1"
+        },
+        {
+          "section_id": 137869,
+          "section": "liber.1/caput.2/lemma.11",
+          "target": "aristotelis-de-caelo:269b2-269b9"
+        },
+        {
+          "section_id": 137870,
+          "section": "liber.1/caput.2/lemma.12",
+          "target": "aristotelis-de-caelo:269b10-269b12"
+        },
+        {
+          "section_id": 137871,
+          "section": "liber.1/caput.2/lemma.13",
+          "target": "aristotelis-de-caelo:269b13-269b17"
+        }
+      ]
+    },
+    {
+      "slug": "pseudo-alexander-in-metaphysica",
+      "title": "In Aristotelis Metaphysicorum libros VI–XIV commentaria",
+      "author": "Michael of Ephesus",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 278
+        },
+        {
+          "language": "en",
+          "sections_with_text": 278
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Michael of Ephesus, On Aristotle's Metaphysics VI–XIV (English translation)",
+            "source_url": "https://archive.org/details/commentariaina01akaduoft",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca I, Berlin: Georg Reimer, 1891."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Pseudo-Alexander (Michael of Ephesus), In Metaphysica commentaria, books E–N (First1KGreek, after Hayduck, CAG I)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg004/tlg0732.tlg004.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg004.1st1K-grc1.xml, based on (Pseudo-)Alexander of Aphrodisias, In Aristotelis Metaphysica commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca I, Berlin: Reimer, 1891), pp. 440-837, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg0732.tlg004.1st1k-grc1",
+        "greek-commentary.metaphysics-commentary-vi-xiv"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotelis-metaphysica"
+      ],
+      "links": [
+        {
+          "section_id": 122813,
+          "section": "liber.6/caput.1/lemma.1",
+          "target": "aristotelis-metaphysica:1025b3-1025b17"
+        },
+        {
+          "section_id": 122814,
+          "section": "liber.6/caput.1/lemma.2",
+          "target": "aristotelis-metaphysica:1025b18-1026a5"
+        },
+        {
+          "section_id": 122815,
+          "section": "liber.6/caput.1/lemma.3",
+          "target": "aristotelis-metaphysica:1026a6-1026a15"
+        },
+        {
+          "section_id": 122816,
+          "section": "liber.6/caput.1/lemma.4",
+          "target": "aristotelis-metaphysica:1026a16-1026a32"
+        },
+        {
+          "section_id": 122817,
+          "section": "liber.6/caput.2/lemma.1",
+          "target": "aristotelis-metaphysica:1026a33-1026b23"
+        },
+        {
+          "section_id": 122818,
+          "section": "liber.6/caput.2/lemma.2",
+          "target": "aristotelis-metaphysica:1026b24-1027a25"
+        },
+        {
+          "section_id": 122819,
+          "section": "liber.6/caput.2/lemma.3",
+          "target": "aristotelis-metaphysica:1027a26-1027a28"
+        },
+        {
+          "section_id": 122820,
+          "section": "liber.6/caput.3/lemma.1",
+          "target": "aristotelis-metaphysica:1027a29-1027b16"
+        }
+      ]
+    },
+    {
+      "slug": "michael-in-ethica-v",
+      "title": "In librum quintum Ethicorum Nicomacheorum commentarium",
+      "author": "Michael of Ephesus",
+      "complete": true,
+      "languages": [
+        {
+          "language": "grc",
+          "sections_with_text": 77
+        },
+        {
+          "language": "en",
+          "sections_with_text": 77
+        }
+      ],
+      "rights": {
+        "en": [
+          {
+            "title": "Michael of Ephesus, Commentary on Book V of Aristotle's Nicomachean Ethics (English translation)",
+            "source_url": "https://archive.org/details/p3inlibrumquintum22mich",
+            "license_code": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "rights_basis": "own_contribution",
+            "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca XXII.3, Berlin: Georg Reimer, 1901."
+          }
+        ],
+        "grc": [
+          {
+            "title": "Michael of Ephesus, In librum quintum Ethicorum Nicomacheorum commentarium (First1KGreek, after Hayduck, CAG XXII.3)",
+            "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4034/tlg006/tlg4034.tlg006.1st1K-grc1.xml",
+            "license_code": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rights_basis": "open_license",
+            "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4034.tlg006.1st1K-grc1.xml, based on Michaelis Ephesii in librum quintum Ethicorum Nicomacheorum commentarium, ed. Michael Hayduck (Commentaria in Aristotelem Graeca XXII.3, Berlin: Reimer, 1901), pp. 1-72, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+          }
+        ]
+      },
+      "download_restricted_languages": [],
+      "download_partial_languages": [],
+      "local_ids": [
+        "tlg4034.tlg006.1st1k-grc1"
+      ],
+      "existing_vn_hf": null,
+      "vn_export_status": "new-export-blocked",
+      "english_status": "new export blocked; upstream reports CC BY",
+      "targets": [
+        "aristotle-nicomachean-ethics"
+      ],
+      "links": [
+        {
+          "section_id": 140585,
+          "section": "liber.5/caput.1/lemma.1",
+          "target": "aristotle-nicomachean-ethics:1129a3-1129a16"
+        },
+        {
+          "section_id": 140586,
+          "section": "liber.5/caput.1/lemma.2",
+          "target": "aristotle-nicomachean-ethics:1129a17-1129a31"
+        },
+        {
+          "section_id": 140587,
+          "section": "liber.5/caput.1/lemma.3",
+          "target": "aristotle-nicomachean-ethics:1129a32-1129a34"
+        },
+        {
+          "section_id": 140588,
+          "section": "liber.5/caput.1/lemma.4",
+          "target": "aristotle-nicomachean-ethics:1129b1-1129b10"
+        },
+        {
+          "section_id": 140589,
+          "section": "liber.5/caput.1/lemma.5",
+          "target": "aristotle-nicomachean-ethics:1129b11-1129b25"
+        },
+        {
+          "section_id": 140590,
+          "section": "liber.5/caput.1/lemma.6",
+          "target": "aristotle-nicomachean-ethics:1129b26-1129b28"
+        },
+        {
+          "section_id": 140591,
+          "section": "liber.5/caput.1/lemma.7",
+          "target": "aristotle-nicomachean-ethics:1129b29-1130a5"
+        },
+        {
+          "section_id": 140592,
+          "section": "liber.5/caput.1/lemma.8",
+          "target": "aristotle-nicomachean-ethics:1130a6-1130a15"
+        },
+        {
+          "section_id": 140593,
+          "section": "liber.5/caput.2/lemma.1",
+          "target": "aristotle-nicomachean-ethics:1130a16-1130a27"
+        },
+        {
+          "section_id": 140594,
+          "section": "liber.5/caput.2/lemma.2",
+          "target": "aristotle-nicomachean-ethics:1130a28-1130b21"
+        },
+        {
+          "section_id": 140595,
+          "section": "liber.5/caput.2/lemma.3",
+          "target": "aristotle-nicomachean-ethics:1130b22-1130b27"
+        },
+        {
+          "section_id": 140596,
+          "section": "liber.5/caput.2/lemma.4",
+          "target": "aristotle-nicomachean-ethics:1130b28-1130b32"
+        },
+        {
+          "section_id": 140597,
+          "section": "liber.5/caput.2/lemma.5",
+          "target": "aristotle-nicomachean-ethics:1130b33-1131a9"
+        }
+      ]
+    }
+  ]
+}

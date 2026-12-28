@@ -2,6 +2,17 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Missing or inconsistent commentary edition label":
+      "Mention d’édition du commentaire absente ou incohérente",
+  "Reichenau incunabula: corrected training excerpts":
+      "Incunables de Reichenau · extraits corrigés pour l’entraînement",
+  "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Transcriptions PAGE de la BLB corrigées à la main et regroupées en latin, allemand et textes multilingues",
+  "Malformed Reichenau TEI: {0}": "Document TEI de Reichenau mal formé : {0}",
+  "Missing or duplicate Reichenau source ID":
+      "Identifiant de source de Reichenau absent ou en double",
+  "Missing Reichenau page identifier": "Identifiant de page de Reichenau absent",
+  "Invalid Reichenau source line": "Ligne source de Reichenau invalide",
+  "No readable Reichenau ground-truth lines": "Aucune ligne de référence lisible de Reichenau",
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (arabe coranique, contextuel)',
   "Vetera Novis · Greek philosophy in English": "Vetera Novis · Philosophie grecque en anglais",
   "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 commentaires en anglais et un texte grec. Deux traductions historiques et 18 traductions provisoires par IA.",
@@ -154,6 +165,7 @@ const frenchMessages = {
       'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
+  'Source-declared references': 'Références déclarées par la source',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -472,18 +484,9 @@ const frenchMessages = {
       'Logique dialectique arabe et traduction anglaise en regard ; 56 segments numérotés',
   'Scholarly witness language mismatch': 'La langue du témoin ne correspond pas aux indications',
   'Invalid scholarly passage row': 'Une ligne de l’édition n’est pas valide',
-  'Reichenau incunabula: corrected training excerpts':
-      'Incunables de Reichenau : extraits corrigés pour l’entraînement',
-  'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions': 'Transcriptions PAGE corrigées par des personnes à la Badische Landesbibliothek, réparties en latin, allemand et textes mixtes',
   'Training excerpts, not complete works or continuous editions. Not independent evaluation data.': 'Extraits d’entraînement, et non des œuvres complètes ou des éditions suivies. Ce ne sont pas des données d’évaluation indépendantes.',
   'Page and line references follow the source archive order, not a reconstruction of reading order.': 'Les pages et les lignes suivent l’ordre de l’archive source, et non un ordre de lecture reconstitué.',
   'CC BY-SA 4.0 (Tier B); omitted from store-safe distribution. Original PAGE XML is kept separately.': 'CC BY-SA 4.0 (niveau B) ; absent des versions pour les boutiques. Le PAGE XML d’origine est conservé séparément.',
-  'Malformed Reichenau TEI: {0}': 'TEI de Reichenau mal formé : {0}',
-  'Missing or duplicate Reichenau source ID':
-      'Identifiant de source de Reichenau absent ou en double',
-  'Missing Reichenau page identifier': 'Identifiant de page de Reichenau absent',
-  'Invalid Reichenau source line': 'Ligne source de Reichenau non valide',
-  'No readable Reichenau ground-truth lines': 'Aucune ligne lisible dans les textes de Reichenau',
   'French philosophy and theology before 1901': 'Philosophie et théologie en français avant 1901',
   'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations': 'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson et d’autres, avec Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche et des Pères de l’Église dans des traductions anciennes',
   'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.': 'Les volontaires ont transcrit les fac-similés et les ont comparés page par page. Neuf pages n’ont pas encore été comparées.',

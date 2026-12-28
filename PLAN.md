@@ -191,7 +191,22 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-01 | Cross-check [the edition inventory](docs/VETERA-COMMENTARIES.md) against the earlier Greek corpus. | Document differences in attribution, corrections and book boundaries for each overlapping edition. |
 | VN-02 | Review future Greek edition changes against the pinned source register. | Keep historical witnesses and permissions separate. Verify links, licence, credit and exact bytes before replacing any file. |
 | VN-03 | Seek historical English editions for the 18 provisional translations. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
-| VN-04 | Connect commentary passages to the original Aristotle/Plato passages and related commentaries in the existing scholarly reader. | Preserve source-attested Bekker/Stephanus references, source edition and book/chapter; label inferred links distinctly. Test multiple independent commentators, ambiguous references, omitted spans, duplicate versions and link roundtrips with small offline fixtures. |
+| VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Verify publication and readback of the three independent extracts before registration. |
+
+
+### Vetera Novis full-catalogue follow-up (VN-05–11, 2026-12-28)
+
+VN-01–04 are tracked separately in PR #178; do not duplicate or replace existing pinned witnesses. This lane owns the additional catalogue/language inventory and clearance pipeline. See [VN licensing and acquisition](docs/VETERA-LICENSING.md) once the inventory is staged.
+
+| ID | Next action | Acceptance checks |
+| --- | --- | --- |
+| VN-05 | Synchronize the official VN catalogue across works and languages. | Reconcile existing HF and reader editions by slug, language and source; distinguish complete, incomplete, unlicensed and changed witnesses. |
+| VN-06 | Add eligible English translations, prioritizing medieval and early modern scholasticism. | Verify language-specific sources and licence, preserve TEI and section IDs; label provisional AI as reader-only, not gold or training data. |
+| VN-07 | Add eligible Spanish, Portuguese and Latin translations. | Same clearance and immutable publication criteria as VN-06; exclude permission-only, ND, research-only and unidentified editions. |
+| VN-08 | Audit mixed licences and editorial additions, including Proclus/Taylor, and SA provenance. | Keep every component and attribution; require explicit rights for additions, hold ambiguous cases, never relicense upstream SA. |
+| VN-09 | Seek truly independent Tier A historical Greek transcriptions where current editions are Tier B. | Do not remove SA notice from a reused digital text; independently establish public-domain or permissive source, provenance and quality. |
+| VN-10 | Generalize alignment of editions and translations using stable source sections. | Separate structural correspondences, source-attested commentary links and inferred lexical/sentence links; support arbitrary languages and abstention. |
+| VN-11 | Evaluate Greek/Latin transcription and English translation quality on independent witnesses. | Independent historical editions, coverage, discrepancy and reviewed samples; no use of VN AI translations as independent gold. |
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
