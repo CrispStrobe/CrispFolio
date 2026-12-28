@@ -614,8 +614,12 @@ def packs(out, sources):
     with open(path, encoding='utf8') as f:
         listed = json.load(f)
     for rows in sorted(glob.glob(out + '/*.rows.jsonl.gz')):
-        volume = os.path.basename(rows).split('.')[0]
-        latin, id = listed['works'][f'migne-graeca.{volume}'], f'migne-graeca.{volume}.grc'
+        volume = os.path.basename(rows).removesuffix('.rows.jsonl.gz')
+        id = f'migne-graeca.{volume}.grc'
+        latin = listed['works'][f'migne-graeca.{volume}']
+        if latin['legible'] == 'grc':
+            # There the Archive read the Greek, only not well.
+            id = id[:-4]
         made = f'{sources}/{id}.txt.gz'
         if not os.path.exists(made):
             with gzip.open(made + '.part', 'wt', encoding='utf8') as f:
@@ -623,7 +627,7 @@ def packs(out, sources):
             os.replace(made + '.part', made)
         listed['works'].setdefault(id, {
             'scan': latin['scan'], 'from': latin['from'], 'columns': latin['columns'], 'bytes': 0, 'legible': 'grc',
-            'read': 'tool/read_greek.py'})
+        })['read'] = 'tool/read_greek.py'
         print(id, flush=True)
     with open(path, 'w', encoding='utf8') as f:
         json.dump(listed, f, ensure_ascii=False, indent=1)

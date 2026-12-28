@@ -507,14 +507,17 @@ Iterable<({int width, int height, List<List<_Word>> lines})> _pages(String xml) 
 
 /// The lines in Greek of a volume of the Patrologia Graeca whose scan was read with Latin letters: what stands in
 /// them is illegible, but their places are known, so that a program that knows Greek can read them on the picture.
+///
+/// Of a volume that was read with Greek letters, these are the lines that look Greek.
 Iterable<({int width, int height, List<ScannedBox> lines})> illegibleLines(String xml) sync* {
-  for (final p in _allPages(xml)) {
+  final pages = _allPages(xml), greek = _knewGreek(xml, pages.length);
+  for (final p in pages) {
     final lines = <ScannedBox>[];
     for (final part in p.parts) {
-      final latin = {for (final r in legibleRows(part.rows, 'la')) r.y};
+      final read = {for (final r in legibleRows(part.rows, greek ? 'grc' : 'la')) r.y};
       lines.addAll([
         for (final r in part.rows)
-          if (!latin.contains(r.y)) r.box,
+          if (read.contains(r.y) == greek) r.box,
       ]);
     }
     yield (width: p.width, height: p.height, lines: lines);
@@ -533,13 +536,16 @@ List<({List<String> rows, List<({int at, String n})> marks})> greekPlaces(
   final pages = _allPages(xml);
   _findAllLetters(pages);
   final places = _places([for (final p in pages) p.numbers], 1);
-  // In a few volumes it was the Greek that was read, and the Latin is illegible.
-  final greek = RegExp('[α-ω]{4}').allMatches(xml).length > 10 * pages.length;
+  final greek = _knewGreek(xml, pages.length);
   return [
     for (final (i, page) in pages.indexed)
       if (_greekMarks(page, places[i]?.number, volume, legible: greek) case final here) here,
   ];
 }
+
+/// Whether the program that read the scan knew Greek: in a few volumes it was the Greek that was read, and the Latin is
+/// illegible.
+bool _knewGreek(String xml, int pages) => RegExp('[α-ω]{4}').allMatches(xml).length > 10 * pages;
 
 ({List<String> rows, List<({int at, String n})> marks}) _greekMarks(
   _Page page,
