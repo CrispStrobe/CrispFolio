@@ -230,6 +230,7 @@ class Collection {
             'reformed-library-a',
             'reformed-library-b',
             'vn-independent-replacements',
+            'vn-spanish-wikisource',
             'otzar-etext-a',
             'otzar-etext-b',
             'otzar-dicta',
@@ -2437,6 +2438,25 @@ final List<Collection> collections = [
       source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
       notes: const [
         'Historical body texts; edition and coverage limits are stated separately. Not word-alignment gold.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
+  if (index.hasVnSpanishWikisource)
+    Collection(
+      id: 'vn-spanish-wikisource',
+      title: 'Plato · Spanish Wikisource',
+      about:
+          'Historical translations by Patricio de Azcárate, optional Tier B.',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Patricio de Azcárate; Spanish Wikisource contributors, exact revision credits',
+      source: 'https://es.wikisource.org',
+      notes: const [
+        'Historical Spanish body, including notes and print-page locators where supplied. '
+            'Not independent translation or alignment gold. CC BY-SA digital witness.',
       ],
       build: (info, work, fetch) async {
         final source = await _verifiedWitness(work, fetch);

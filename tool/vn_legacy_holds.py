@@ -50,7 +50,7 @@ def remove_active(tables, manifest):
             tables['sources'].pop(source, None)
 
 
-def publish():
+def _publish_once():
     import os
     from huggingface_hub import HfApi, CommitOperationAdd, CommitOperationDelete, hf_hub_download
     from mirror_hq_etext import REPO, TABLES, load_jsonl, jsonl
@@ -96,6 +96,17 @@ def publish():
         if read(p, rev) != b:
             raise ValueError('Hold catalogue readback mismatch: ' + p)
     print('Verified active VN quarantine at HF revision:', rev)
+
+def publish():
+    import time
+    from huggingface_hub.errors import HfHubHTTPError
+    for attempt in range(3):
+        try:
+            return _publish_once()
+        except HfHubHTTPError as err:
+            if attempt==2 or err.response is None or err.response.status_code not in (409,412):
+                raise
+            time.sleep(2**attempt)
 
 
 if __name__ == '__main__':
