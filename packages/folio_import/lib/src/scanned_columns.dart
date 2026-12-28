@@ -435,13 +435,33 @@ List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
   for (var s = 1; s < score.length; s++) {
     if (score[s] > score[state]) state = s;
   }
+  final states = List.filled(read.length, 0);
   for (var i = read.length - 1; i >= 0; i--) {
-    final number = starts[state % count] + 2 * i;
-    out[i] = number > 0 ? (number: number, volume: state ~/ count) : null;
+    states[i] = state;
     state = before[i][state];
   }
+  // Where a type is read wrongly on every page, as the 3 of old print as a 5, a whole hundred seems to be another one:
+  // the numbers are off by just so many hundreds, for no more than the pages of one.
+  final right = [...states];
+  for (var from = 0, to = 0; from < states.length; from = to) {
+    while (to < states.length && states[to] == states[from]) {
+      to++;
+    }
+    // The pages after the last number say nothing.
+    var end = to;
+    while (end > from && !ahead(end - 1).contains(starts[states[from] % count])) {
+      end--;
+    }
+    if (from == 0 || end - from > 55) continue;
+    final last = right[from - 1], off = starts[states[from] % count] - starts[last % count];
+    if (off % 100 == 0 && last ~/ count == states[from] ~/ count) right.fillRange(from, to, last);
+  }
+  for (final (i, s) in right.indexed) {
+    final number = starts[s % count] + 2 * i;
+    out[i] = number > 0 ? (number: number, volume: s ~/ count) : null;
+  }
   // Title pages and plates before the first and after the last number that fits have none.
-  bool fits(int i) => ahead(i).contains(out[i]!.number - 2 * i);
+  bool fits(int i) => ahead(i).contains(starts[states[i] % count]);
   for (var v = 0; v < volumes; v++) {
     final pages = [
       for (var i = 0; i < out.length; i++)
