@@ -2611,6 +2611,25 @@ final List<Collection> collections = [
     ],
   ),
   Collection(
+    id: 'persian-wikisource',
+    title: 'Persian books from Wikisource',
+    about:
+        'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Persian Wikisource contributors, CC BY-SA 4.0, https://fa.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'fa');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.',
+      'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.',
+      'The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what '
+          'Wikisource fills in by itself.',
+    ],
+  ),
+  Collection(
     id: 'latin-wikisource',
     title: 'Latin works from Wikisource',
     about:

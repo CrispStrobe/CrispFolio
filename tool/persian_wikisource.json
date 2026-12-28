@@ -1,0 +1,5 @@
+{"works": [
+{"id": "zinat-al-majales", "author": "Majd al-Din Mohammad Hoseyni Majdi", "title": "Zinat al-Majales", "kind": "literature", "edition": "", "page": "زینت‌المجالس", "sha256": "74c79c372bc7167297b85d9acc170da0efbed45e373ba695b6b92d06c9d29855", "bytes": 3410049, "parts": [["", 4250, 1, 1], ["", 4315, 2, 2], ["", 4251, 4, 64], ["", 4317, 68, 23]]},
+{"id": "shah-waliallah-ezalat-al-khafa", "author": "Shah Waliallah of Delhi", "title": "Ezalat al-Khafaʾ ʿan Khelafat al-Kholafaʾ", "kind": "religion", "edition": "", "page": "إزالة الخفاء عن خلافة الخلفاء/مقدمه", "sha256": "7c7b721e219f889cc8309ab7417abf02d49d338740cccfcb79fe26cafce035d6", "bytes": 3525209, "parts": [["", 4019, 1, 10], ["", 4139, 11, 4]]},
+{"id": "shah-abdolaziz-tohfeh", "author": "Shah ʿAbd al-ʿAziz of Delhi", "title": "Tohfeh-ye Esna ʿAshariyyeh", "kind": "religion", "edition": "", "page": "تحفه اثنا عشریه/مقدمه", "sha256": "196e47692989ac7bed1c493610eebc19ba95cc290e134b1996926334bad84f14", "bytes": 2490726, "parts": [["", 4006, 1, 13]]}
+]}
