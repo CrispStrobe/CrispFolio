@@ -74,6 +74,7 @@ void main() {
 
   for (final (lang, alias, source) in [
     ('he', 'he-biblical', 'וַיְהִי'),
+    ('he', 'he-biblical-broader', 'וַיְהִי'),
     ('ar', 'ar-tafsir', 'نَصْرُ'),
     ('ar', 'ar-tafsir-encoder', 'نَصْرُ'),
   ]) {

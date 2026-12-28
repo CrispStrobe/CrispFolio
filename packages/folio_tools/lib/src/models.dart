@@ -356,6 +356,7 @@ const meaningModels = [
 const _continuedPath = '534282385c96b41eda3925255e86c92f7f6634fc/followup';
 const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
 const _biblicalPath = 'a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical';
+const _broaderPath = 'a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader';
 const _tafsirPath = 'f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir';
 const _tafsirEncoderPath = '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder';
 const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
@@ -371,6 +372,8 @@ class CrispNlpModel extends LocalModel {
             ? 'CrispStrobe, CrispNLP v3 Tafsir mixed precision'
             : variant == 'tafsir-encoder'
             ? 'CrispStrobe, CrispNLP v3 Tafsir contextual encoder mixed precision'
+            : variant == 'biblical-broader'
+            ? 'CrispStrobe, CrispNLP v3 with MACULA Hebrew (CC BY 4.0)'
             : 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address: variant == null
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
@@ -387,6 +390,8 @@ class CrispNlpModel extends LocalModel {
                       ? _distilledPath
                       : variant == "biblical"
                       ? _biblicalPath
+                      : variant == "biblical-broader"
+                      ? _broaderPath
                       : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
@@ -494,6 +499,14 @@ const _biblicalHebrew = CrispNlpModel(
   variant: 'biblical',
 );
 
+const _broaderBiblicalHebrew = CrispNlpModel(
+  'he',
+  'CrispNLP v3 (Biblical Hebrew, broader books)',
+  9,
+  '00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257',
+  variant: 'biblical-broader',
+);
+
 const _tafsirArabic = CrispNlpModel(
   'ar',
   'CrispNLP v3 (Qurʾanic Arabic)',
@@ -521,6 +534,7 @@ final crispNlpModels = List<CrispNlpModel>.unmodifiable([
 CrispNlpModel? crispNlpFor(String language) {
   final key = language.toLowerCase();
   if (key == 'he-biblical') return _biblicalHebrew;
+  if (key == 'he-biblical-broader') return _broaderBiblicalHebrew;
   if (key == 'ar-tafsir') return _tafsirArabic;
   if (key == 'ar-tafsir-encoder') return _tafsirEncoderArabic;
   final base = key.split('-').first;
@@ -555,6 +569,7 @@ final allModels = List<LocalModel>.unmodifiable([
   ..._distilled.values,
   ..._continued.values,
   _biblicalHebrew,
+  _broaderBiblicalHebrew,
   _tafsirArabic,
   _tafsirEncoderArabic,
   ...models,
