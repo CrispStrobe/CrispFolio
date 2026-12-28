@@ -10,8 +10,6 @@ Completed plan items and lanes, newest first.
   retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for
   19.2.40 finds it.
-- **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
-  number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Source checks.** An offline CPU run imported 30 files with 1,526,624
   tokens. All 15,309 matched translation passages led back to the same
   passage through the Persian original. Clarke’s Hafez had 4,158 matches,
@@ -29,6 +27,8 @@ Completed plan items and lanes, newest first.
   outstanding writes finish. A reinstall keeps the existing cache. The upgrade
   check now accepts the previous published reader, interrupts a reading download,
   verifies its digest on retry and checks the imported text after an offline restart.
+- **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
+  number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
   3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
@@ -163,6 +163,11 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,
+  among the Hebrew books from Wikisource ([which](SOURCES.md#hebrew-books-from-wikisource)).
+- **Arabic books from Wikisource.** 62 classical works with 8.7 million words: history from al-Ṭabarī to al-Suyūṭī, Ibn Khaldūn's *Muqaddima*, geography
+  and travel, *adab*, grammar and dictionaries, theology, law and philosophy, and science. They can be read in the browser, too, and all but five
+  were not in the library in any form ([which, and which not](SOURCES.md#arabic-books-from-wikisource)).
 - **Hebrew books from Wikisource.** 25 books with 5.1 million words that the library did not have, among them *Yalkut Shimoni*, *Menorat HaMaor* with
   vowel points, four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah* and *Kedushat Levi*
   ([which, and which not](SOURCES.md#hebrew-books-from-wikisource)). They can be had in the browser, too.

@@ -37,7 +37,7 @@ export 'src/diorisis.dart';
 export 'src/forms.dart';
 export 'src/gutenberg.dart';
 export 'src/hadith.dart';
-export 'src/hebrew_wikisource.dart';
+export 'src/wikisource.dart';
 export 'src/graeca_contents.dart';
 export 'src/greek_edition.dart';
 export 'src/fragments.dart';

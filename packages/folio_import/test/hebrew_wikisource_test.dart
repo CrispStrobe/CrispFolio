@@ -31,7 +31,7 @@ void main() {
   });
 
   test('the pages of a book are in the order for reading', () async {
-    final pages = HebrewWikisourcePages(placeOf(texts));
+    final pages = WikisourcePages(placeOf(texts));
     expect(pages.pages.map((p) => (p.row, p.place.join('.'))), [
       (40, 'Introduction'),
       (8, 'Gate-1.1'),
@@ -73,9 +73,9 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(25));
+    expect(works, hasLength(33));
     for (final work in works) {
-      final pages = HebrewWikisourcePages(work.place);
+      final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
       for (final address in pages.addresses) {
@@ -87,6 +87,83 @@ void main() {
       }
       expect(books.entry(work).info().source, startsWith('https://he.wikisource.org/wiki/'));
     }
-    expect(HebrewWikisourcePages(works.first.place).pages, hasLength(2020));
+    expect(WikisourcePages(works.first.place).pages, hasLength(2020));
+  });
+
+  test('of a poem only the pointed lines are taken', () async {
+    const title = 'שיר';
+    const text =
+        'מחבר: רבי יהודה הלוי\nלִבִּי בְמִזְרָח / וְאָנֹכִי\n\nבְּסוֹף מַעֲרָב:קישורים חיצוניים\n|\nשירי חשק';
+    final work = (await worksOf(books)).singleWhere((w) => w.id.endsWith('poems-judah-halevi'));
+    final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=5:1';
+    final result = WikisourcePages(place, poems: true).read([
+      jsonEncode({
+        'rows': [
+          {
+            'row_idx': 5,
+            'row': {'title': title, 'text': text},
+          },
+        ],
+      }),
+    ], books.entry(work).info());
+    final pack = Pack.open(result.pack.build());
+    expect(
+      {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: pack.passageText(i)},
+      {'1.1': 'לִבִּי בְמִזְרָח / וְאָנֹכִי', '1.2': 'בְּסוֹף מַעֲרָב:'},
+    );
+    expect(result.pack.annotations.single.data['text'], 'שיר');
+    expect(result.warnings, {'note without vowel points left out': 2});
+  });
+
+  test('an Arabic book keeps its text without the marks of the typists', () async {
+    final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
+    final works = await worksOf(arabic);
+    expect(works, hasLength(62));
+    for (final work in works) {
+      final pages = WikisourcePages(work.place, language: 'ar');
+      expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
+      expect(arabic.entry(work).info().source, startsWith('https://ar.wikisource.org/wiki/'));
+    }
+
+    const title = 'كتاب - الجزء الأول';
+    const text =
+        '__لافهرس__\nنبذة: جاء أبوابًا في أربعة أجزاء\n3*كتاب الوضوء.\n@-قال النبي  نعم.\n(1/204)\nقفا نبك\tمن ذكرى\n'
+        'بَابُ الْفَاعِل\nباب الدار مفتوح ... وقلبي\n***\nقول الله تعالى\n12\nلغة\n\nكتاب\n5';
+    final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+    final pages = WikisourcePages(place, language: 'ar');
+    expect(pages.addresses.single.queryParameters['config'], '20231201.ar');
+    final result = pages.read([
+      jsonEncode({
+        'rows': [
+          {
+            'row_idx': 3,
+            'row': {'title': title, 'text': text},
+          },
+        ],
+      }),
+    ], arabic.entry(works.first).info());
+    final pack = Pack.open(result.pack.build());
+    expect(
+      [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)],
+      [
+        'كتاب الوضوء.',
+        'قال النبي نعم.',
+        'قفا نبك \u2003من ذكرى',
+        'بَابُ الْفَاعِل',
+        'باب الدار مفتوح ... وقلبي',
+        'قول الله تعالى',
+      ],
+    );
+    expect(
+      [for (final a in result.pack.annotations) (a.start, a.end, a.data['text'])],
+      [(0, 0, 'الجزء الأول'), (0, 2, null), (9, 11, null)],
+    );
+    expect(result.warnings, {
+      'number of a printed page left out': 1,
+      'category left out': 4,
+      'remark of today left out': 1,
+      'blessing that the source lacks': 1,
+      'part without words left out': 2,
+    });
   });
 }

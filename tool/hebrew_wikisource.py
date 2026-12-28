@@ -122,6 +122,20 @@ LEFT = {
     "torat-habayit-haarokh": "בית שביעי",
 }
 
+# Pointed poems, each on a page of its own, by the numbers of their pages in the dump. The import takes only the pointed lines, so
+# that notes and links stay out. Those of the prayer books, the dirges and the penitential prayers are in the library already.
+POEMS = {
+    "ibn-gabirol": ("Solomon ibn Gabirol", "Poems", [1181, 1185, 1240, *range(1262, 1270), 75880]),
+    "judah-halevi": ("Judah Halevi", "Poems", [32895, 82555, 32896, 32897, 2109, 1276, 97352, 99014, 104320, 104321]),
+    "abraham-ibn-ezra": ("Abraham ibn Ezra", "Poems", [588, 1168, 1302, 47730, 104122, 47774, 99016, 104322]),
+    "moses-ibn-ezra": ("Moses ibn Ezra", "Poems", [299, 1243, 100993]),
+    "duran": ("Simeon ben Zemah Duran", "Poems", [*range(45646, 45654)]),
+    "najara": ("Israel Najara", "Poems", [1219, 1235, 1239, 84109, 95288, 107111]),
+    "shabazi": ("Shalom Shabazi", "Poems", [14730, 15402, 37099, 37102]),
+    "various": ("", "Poems by Dunash, Samuel ha-Nagid, Isaac ibn Ghiyyat, Baruch of Mainz and Solomon Alkabetz",
+                [1298, 1161, 100990, 1246, 1409]),
+}
+
 
 def number(name: str) -> int | None:
     name = re.sub("^(פרק|סימן|רמז|שער|פסוק) ", "", name).replace('"', "").replace("'", "")
@@ -171,6 +185,7 @@ def order(slug: str, spec: str, pages: dict) -> list[tuple[str, int | None, str]
 def main(folder: str) -> None:
     books = {page: slug for slug, (page, *_) in WORKS.items()}
     found: dict[str, dict] = {slug: {} for slug in WORKS}
+    poems: dict[int, tuple[str, str]] = {row: ("", "") for *_, rows in POEMS.values() for row in rows}
     before = 0
     for i in range(3):
         file = pq.ParquetFile(fetch(folder, f"p{i}.parquet", DUMP % i))
@@ -179,6 +194,8 @@ def main(folder: str) -> None:
                 book, _, path = page["title"].partition("/")
                 if book in books:
                     found[books[book]][path] = (row, page["title"], page["text"])
+                if row in poems:
+                    poems[row] = page["title"], page["text"]
             before += file.metadata.row_group(group).num_rows
     works = []
     for slug, (page, author, title, kind, edition, spec) in WORKS.items():
@@ -206,6 +223,12 @@ def main(folder: str) -> None:
         works.append({"id": slug, "author": author, "title": title, "kind": kind, "edition": edition, "page": page,
                       "sha256": digest.hexdigest(), "bytes": sum(len(pages[p][2].encode()) for *_, p in parts), "parts": runs})
         print(slug, len(parts), "pages", len(runs), "runs", works[-1]["bytes"] // 1000, "kB")
+    for slug, (author, title, rows) in POEMS.items():
+        digest = hashlib.sha256("".join(f"{name}\n{text}\n" for name, text in map(poems.get, rows)).encode())
+        works.append({"id": f"poems-{slug}", "author": author, "title": title, "kind": "poetry", "edition": "pointed",
+                      "page": poems[rows[0]][0], "sha256": digest.hexdigest(), "bytes": sum(len(poems[r][1].encode()) for r in rows),
+                      "parts": [["", row, i, 1] for i, row in enumerate(rows, 1)]})
+        print(slug, " ; ".join(poems[r][0] for r in rows))
     with open(os.path.join(HERE, "hebrew_wikisource.json"), "w", encoding="utf-8") as f:
         f.write('{"works": [\n' + ",\n".join(json.dumps(w, ensure_ascii=False) for w in works) + "\n]}\n")
 

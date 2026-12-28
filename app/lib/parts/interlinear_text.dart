@@ -29,6 +29,14 @@ class InterlinearText extends StatelessWidget {
     this.reveal,
     this.selected,
     this.counterparts = const {},
+    this.cursor = true,
+    this.colors,
+    this.markedColor,
+    this.sourceStyle,
+    this.mutedSourceStyle,
+    this.smallStyle,
+    this.belowStyle,
+    this.mutedBelowStyle,
   });
 
   final Pack pack;
@@ -58,18 +66,35 @@ class InterlinearText extends StatelessWidget {
   final Set<int> counterparts;
   final void Function(int token) onWord;
 
+  /// Whether to wrap the interlinear grid in a [MouseRegion] with a click cursor.
+  /// Callers that already provide a row-level [MouseRegion] can set this false.
+  final bool cursor;
+
+  /// Optional precomputed theme/text styles from a shared row style so scrolling
+  /// interlinear rows do not repeat [Theme.of] or [readingStyle] lookups.
+  final ColorScheme? colors;
+  final Color? markedColor;
+  final TextStyle? sourceStyle, mutedSourceStyle, smallStyle, belowStyle, mutedBelowStyle;
+
+  static const _unitPadding = EdgeInsets.symmetric(horizontal: 5, vertical: 2);
+  static const _highlightRadius = BorderRadius.all(Radius.circular(6));
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final source = readingStyle(context, pack.info.language, size);
-    final mutedSource = source.copyWith(color: colors.onSurfaceVariant);
-    final small = theme.textTheme.bodySmall!.copyWith(fontSize: size * 0.72, height: 1.35);
     final other = translation;
+    final colors = this.colors ?? Theme.of(context).colorScheme;
+    final source = sourceStyle ?? readingStyle(context, pack.info.language, size);
+    final mutedSource = mutedSourceStyle ?? source.copyWith(color: colors.onSurfaceVariant);
+    final small =
+        smallStyle ??
+        Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: size * 0.72, height: 1.35);
     final below = other == null
         ? null
-        : readingStyle(context, other.info.language, size * 0.84).copyWith(height: 1.35);
-    final mutedBelow = below?.copyWith(color: colors.onSurfaceVariant);
+        : belowStyle ??
+              readingStyle(context, other.info.language, size * 0.84).copyWith(height: 1.35);
+    final mutedBelow = other == null
+        ? null
+        : mutedBelowStyle ?? below!.copyWith(color: colors.onSurfaceVariant);
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
     final otherDirection = other != null && other.info.rightToLeft
         ? TextDirection.rtl
@@ -86,7 +111,7 @@ class InterlinearText extends StatelessWidget {
     final hasMarksLayer = points && pack.hasLayer(marksLayer);
     final hasCounterparts = counterparts.isNotEmpty;
     final hasMarked = marked.isNotEmpty;
-    final markedBg = hasMarked ? markColor(context) : null;
+    final markedBg = hasMarked ? (markedColor ?? markColor(context)) : null;
     final sel = selected;
 
     Widget unit(InterlinearUnit u) {
@@ -171,15 +196,12 @@ class InterlinearText extends StatelessWidget {
           if (sounds.isNotEmpty) Text(sounds, style: small, textDirection: TextDirection.ltr),
         ],
       );
-      final Widget padded = Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        child: column,
-      );
+      final Widget padded = Padding(padding: _unitPadding, child: column);
       final Widget box = chosen || found
           ? DecoratedBox(
               decoration: BoxDecoration(
                 color: chosen ? colors.primaryContainer : markedBg,
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: _highlightRadius,
               ),
               child: padded,
             )
@@ -210,15 +232,13 @@ class InterlinearText extends StatelessWidget {
       );
     }
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: Wrap(
-        textDirection: direction,
-        spacing: 6,
-        runSpacing: 10,
-        children: [for (final u in units) unit(u)],
-      ),
+    final grid = Wrap(
+      textDirection: direction,
+      spacing: 6,
+      runSpacing: 10,
+      children: [for (final u in units) unit(u)],
     );
+    return cursor ? MouseRegion(cursor: SystemMouseCursors.click, child: grid) : grid;
   }
 
   Widget _translation(

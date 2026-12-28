@@ -7,13 +7,13 @@ import 'package:folio_core/folio_core.dart';
 import 'report.dart';
 import 'tokenise.dart';
 
-/// The pages of a book in Wikimedia's dump of Hebrew Wikisource, in the order for reading.
+/// The pages of a book in Wikimedia's dump of Hebrew or Arabic Wikisource, in the order for reading.
 ///
 /// The place of such a work is `digest;Name=row:number*pages|…`. The first page of `Genesis=72256:1*22` has the
 /// row 72256 and the place `Genesis.1`; the next 21 follow it. A page without a number has only the name, or none if
 /// it is the whole book.
-class HebrewWikisourcePages {
-  HebrewWikisourcePages(String place)
+class WikisourcePages {
+  WikisourcePages(String place, {this.language = 'he', this.poems = false})
     : digest = place.split(';').first,
       pages = [
         for (final part in place.split(';').last.split('|'))
@@ -32,10 +32,14 @@ class HebrewWikisourcePages {
 
   /// The SHA-256 of the titles and texts, each with a new line after it.
   final String digest;
+  final String language;
+
+  /// Whether the pages are pointed poems between notes without points, which are left out.
+  final bool poems;
   final List<({int row, List<String> place})> pages;
 
   /// Where to get them.
-  late final List<Uri> addresses = wikisourceAddresses(pages.map((page) => page.row));
+  late final List<Uri> addresses = wikisourceAddresses(pages.map((page) => page.row), language);
 
   /// Imports the pages from the [answers] to [addresses]: a passage for each paragraph.
   ImportResult read(List<String> answers, PackInfo info) {
@@ -52,12 +56,29 @@ class HebrewWikisourcePages {
     var above = const <String>[];
     for (final (:row, :place) in pages) {
       final (:title, :text) = texts[row]!;
-      final [book, ...path] = title.split('/');
+      final arabic = language == 'ar';
+      final [book, ...path] = poems ? ['', title] : title.split(arabic ? RegExp('/| - ') : '/');
       final at = pack.tokenCount, heads = pack.annotations.length;
-      for (final (i, paragraph) in _paragraphs(text, book, path, result).indexed) {
-        final lost = _lost.allMatches(paragraph).length;
-        if (lost > 0) result.warn('reference that the source lacks', lost);
+      final paragraphs = arabic
+          ? _arabicParagraphs(text, title, result)
+          : [
+              for (final paragraph
+                  in poems ? _verses(text, result) : _paragraphs(text, book, path, result))
+                (paragraph, false),
+            ];
+      for (final (i, (paragraph, heading)) in paragraphs.indexed) {
+        final first = pack.tokenCount;
+        final gap = arabic ? _blessing : _lost;
+        if (poems ? 0 : gap.allMatches(paragraph).length case final lost when lost > 0) {
+          result.warn(
+            arabic ? 'blessing that the source lacks' : 'reference that the source lacks',
+            lost,
+          );
+        }
         addPassage(pack, [...place, '${i + 1}'].join('.'), paragraph.replaceAll(_spaces, ' '));
+        if (heading) {
+          pack.annotations.add(Annotation('head', first, pack.tokenCount));
+        }
       }
       if (pack.tokenCount == at) continue;
       // The headings that the page before had not. What it says of the book itself is its title.
@@ -75,7 +96,7 @@ class HebrewWikisourcePages {
 }
 
 /// Where to get the pages with these [rows] of the dump, at most a hundred with each request.
-List<Uri> wikisourceAddresses(Iterable<int> rows) {
+List<Uri> wikisourceAddresses(Iterable<int> rows, [String language = 'he']) {
   final runs = <(int, int)>[];
   for (final row in {...rows}.toList()..sort()) {
     if (runs.lastOrNull case (final first, final last) when row - last <= 20 && row - first < 100) {
@@ -88,11 +109,11 @@ List<Uri> wikisourceAddresses(Iterable<int> rows) {
     for (final (first, last) in runs)
       Uri.https('datasets-server.huggingface.co', '/rows', {
         'dataset': 'wikimedia/wikisource',
-        'config': '20231201.he',
+        'config': '20231201.$language',
         'split': 'train',
         'offset': '$first',
         'length': '${last - first + 1}',
-      }).replace(fragment: 'hebrew-wikisource-$first-$last.json'),
+      }).replace(fragment: '$language-wikisource-$first-$last.json'),
   ];
 }
 
@@ -145,6 +166,98 @@ List<String> _paragraphs(String text, String book, List<String> path, ImportResu
   return out;
 }
 
+/// The lines of a poem: those that have vowel points.
+List<String> _verses(String text, ImportResult result) {
+  final out = <String>[];
+  for (final whole in text.replaceAll(_markup, '').split('\n')) {
+    final line = whole.trim().replaceFirst(_glued, ':');
+    final letters = _hebrew.allMatches(line).length;
+    if (letters == 0) continue;
+    if (_points.allMatches(line).length > letters * 0.4) {
+      out.add(line);
+    } else {
+      result.warn('note without vowel points left out');
+    }
+  }
+  return out;
+}
+
+final _hebrew = RegExp('[א-ת]');
+final _points = RegExp('[\u05b0-\u05bc\u05c1\u05c2\u05c7]');
+
+/// The heading of the links below a poem, where a template stood between them.
+final _glued = RegExp(r':[א-ת ]+$');
+
+/// The paragraphs of an Arabic page and whether each is a heading, without the marks of the typists, the names of the book and
+/// of its categories below the text, and what people of today wrote about the book.
+List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult result) {
+  if (_pageMark.allMatches(text).length case final marks when marks > 0) {
+    result.warn('number of a printed page left out', marks);
+  }
+  final lines = [
+    for (final line in text.replaceAll(_pageMark, ' ').replaceAll(_markup, '').split('\n'))
+      if (line.trim() case final line when line.isNotEmpty) line,
+  ];
+  final names = {...title.split('/'), ...title.split(' - '), title.split(' (').first};
+  bool isName(String line) => names.contains(line) || _belowArabic.contains(line);
+  var kept = lines.length;
+  while (kept > 0 && (isName(lines[kept - 1]) || !_letter.hasMatch(lines[kept - 1]))) {
+    kept--;
+  }
+  if (kept < lines.length) result.warn('category left out', lines.length - kept);
+  final out = <(String, bool)>[];
+  for (final line in lines.take(kept)) {
+    if (out.isEmpty && isName(line)) continue;
+    if (_today.hasMatch(line)) {
+      result.warn('remark of today left out');
+    } else if (!wordPattern.hasMatch(line) || line.startsWith('__')) {
+      result.warn('part without words left out');
+    } else {
+      final words = line.replaceAll(_typing, '').trim().replaceAll(_verse, ' \u2003');
+      final plain = words.replaceAll(_vowels, '');
+      final marked = _markedHeading.hasMatch(line) && plain.length < 150;
+      out.add((words, marked || _heading.hasMatch(plain)));
+    }
+  }
+  return out;
+}
+
+final _belowArabic = {
+  ...'لغة|قصص|معاجم الألفاظ|تحميل مختار الصحاح|حواش|الحواشي|المبرد|ابن الجوزي|ابن السكيت|الشافعي'
+      .split('|'),
+  ...'الخطيب البغدادي|أبو العرب التميمي|البيروني|كتاب سيبويه|نزهة المشتاق|تجارب الأمم|(يتبع...)'
+      .split('|'),
+  ...'بداية المجتهد ونهاية المقتصد|[بداية المجتهد وكفاية المقتصد]|الكامل في اللغة والأدب'.split(
+    '|',
+  ),
+  ...'المزهر في علوم اللغة وأنواعها|<الكامل في اللغة|الكتــاب'.split('|'),
+};
+
+/// The beginnings of what the typists or an editor wrote about a book, not its author.
+final _today = RegExp(
+  '^(?:يقول الدكتور الطبيب الأستاذ: سلمان قطاية|نبذة: جاء أبواب|تأليف أبو بشر عمرو بن عثمان بن قنبر الملقب|'
+  'كتاب يظهر موضوعه من عنوانه|وهذا الكتاب هو أحد أصول علم الأدب واركانه)',
+);
+
+final _letter = RegExp('[\u0621-\u064a]');
+final _vowels = RegExp('[\u064b-\u065f\u0670]');
+
+/// Marks for headings and paragraphs, `== … ==`, `3*` and `@-`.
+final _typing = RegExp(r'^(?:=+|\d\*|@-)|=+$');
+final _markedHeading = RegExp(r'^(?:==|\d\*)');
+
+/// Between the halves of a verse.
+final _verse = RegExp(r' *\t[\t ]*');
+
+/// The number of a volume and page of the print, `(1/204)`, on a line of its own.
+final _pageMark = RegExp(r'^ *(?:\(\d+/\d+\)|<ص \d+>) *$', multiLine: true);
+
+/// A short line such as "The second chapter on…", without a stop at its end, and not a verse.
+final _heading = RegExp(
+  '^(?=.{1,90}\$)(?!.*(?:\\.\\.|\\*\\*|\u2003))(?:(?:ال)?(?:باب|فصل|مقدمة|خاتمة)|ثم دخلت سنة .*|هذا باب .*|'
+  '(?:ال)?(?:باب|فصل|ذكر|سنة|مقالة|طبقة|خلافة|قسم|كتاب|مسألة|فن|مقدمة|خاتمة|بيان|قول(?! الله)|صفة|نوع)(?: .*[^.،؛:!؟"]|:.*))\$',
+);
+
 /// The names of categories, and headings of lists that the dump lacks, if they are the last lines of a page.
 final _below = {
   ...'הערות|הערות שוליים|מראי מקומות|טקסטים מנוקדים|תניא|קבלה|הקדמות|מחלוקות ביהדות'.split('|'),
@@ -158,7 +271,10 @@ final _below = {
 };
 final _link = RegExp(r'^/.*/$');
 final _markup = RegExp(r'<[a-zA-Z/][^>\n]*>|[\u200e\u200f\u202a-\u202e\ufeff]');
-final _spaces = RegExp(r'\s+');
+final _spaces = RegExp(r'[^\S\u2003]+');
 
 /// Where Wikisource has a template, such as the page of the Talmud, the dump has only the blanks around it.
 final _lost = RegExp(r'\S  \S|\S [:.,)]|\( ?\)');
+
+/// Arabic Wikisource has templates for the blessings after the names of the Prophet and his companions.
+final _blessing = RegExp(r'\S  \S|(?:الله|النبي|رسوله|نبيه) (?:[:،؛)]|\.(?!\.))');
