@@ -1,8 +1,9 @@
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/folio_tools.dart' show Json, linkNote;
+import 'package:folio_tools/folio_tools.dart' show Json;
 
 import 'reading_view.dart';
 import 'study_preset.dart';
+import 'word_alignment.dart';
 
 /// A local reference to a reading layout. Texts, corrections and links stay in
 /// their packs. Remember the method so a new alignment never passes as the old one.
@@ -28,15 +29,7 @@ class ReadingWorkspace {
   final bool bySentence;
   final Map<String, String> alignments;
 
-  static String? alignment(PackInfo source, PackInfo other) {
-    for (final (a, b) in [(source, other), (other, source)]) {
-      final prefix = linkNote(a.id);
-      for (final note in b.notes) {
-        if (note.startsWith(prefix)) return note.substring(prefix.length);
-      }
-    }
-    return null;
-  }
+  static String? alignment(Pack source, Pack other) => ActiveAlignment.of(source, other).saved;
 
   Json toJson() => {
     'name': name,

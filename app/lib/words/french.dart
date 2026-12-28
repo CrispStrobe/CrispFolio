@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "No word links yet": "Aucun alignement de mots",
+  "Links supplied with the edition": "Alignement fourni avec l’édition",
+  "Method not recorded": "Méthode non précisée",
+  "Current alignment · {0}": "Alignement actuel · {0}",
+  "Your corrections take precedence.": "Vos corrections sont prioritaires.",
   "Compare vowel marks": "Comparer les voyelles",
   "Input without vowel marks": "Texte sans voyelles ajoutées",
   "Preview experimental model": "Essayer le modèle expérimental",

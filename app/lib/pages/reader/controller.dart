@@ -498,7 +498,7 @@ class ReaderController extends ChangeNotifier {
     start: citedRangeStartRef,
     end: citedRangeEndRef,
     editions: [for (final p in compared) p.info.id, for (final c in requestedCommentaries) c.id],
-    alignments: {for (final p in compared) p.info.id: ?ReadingWorkspace.alignment(info, p.info)},
+    alignments: {for (final p in compared) p.info.id: ?ReadingWorkspace.alignment(_pack, p)},
     view: viewFor(roomy: roomy),
     preset: shelf.studyPreset,
     bySentence: shelf.bySentence,

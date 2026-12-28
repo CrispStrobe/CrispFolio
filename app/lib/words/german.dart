@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "No word links yet": "Noch keine Wortzuordnungen",
+  "Links supplied with the edition": "Wortzuordnungen der Ausgabe",
+  "Method not recorded": "Methode nicht vermerkt",
+  "Current alignment · {0}": "Aktuelle Zuordnung · {0}",
+  "Your corrections take precedence.": "Ihre Korrekturen haben Vorrang.",
   "Compare vowel marks": "Vokalzeichen vergleichen",
   "Input without vowel marks": "Eingabe ohne Vokalzeichen",
   "Preview experimental model": "Experimentelles Modell ausprobieren",
