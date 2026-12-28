@@ -157,9 +157,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Persian texts
 
-- More translations beside the works of the [Persian Digital Library](SOURCES.md#persian-poets-in-english): Whinfield's
-  selections from all six books of the *Masnavi*, of which Redhouse has the first, Edwards for
-  the *Bustan*, and more of Hafez than the 43 poems of Bell. For Edwards the year of death is to be found first.
+- German beside Saadi's *Bustan*: Friedrich Rückert's verse (1882; scan `bostanausdempers00sadiuoft`, in Fraktur, to be read
+  anew). The English one shows how: [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - English beside the works [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): FitzGerald's *Bird-Parliament* and Field's
   *Alchemy of Happiness*. Neither is on Project Gutenberg.
 

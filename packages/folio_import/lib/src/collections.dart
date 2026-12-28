@@ -654,7 +654,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'afb7cbc7bf2215df2004251803847b307389e806';
+const _persianCommit = '90488901b624b33a2ce925cc3553cd5f196c76f6';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1589,21 +1589,25 @@ final List<Collection> collections = [
   ),
   Collection(
     id: 'persian-translations',
-    title: 'Persian Poets in English',
+    title: 'Persian Poets in English and German',
     about:
-        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Khayyam’s '
-        'quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal',
+        'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
+        'all six, Khayyam’s quatrains, Saadi’s Golestan and Bustan, Iqbal, and Hafez, also in the German of 1812',
     licence: 'LicenseRef-Public-Domain',
     credit:
-        'Project Gutenberg, with the numbers of the Persian couplets that were found for this program',
+        'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
     source: 'https://www.gutenberg.org',
     notes: const [
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
-      'The verses of Hafez are translated freely, a whole ghazal at a time.',
+      'Clarke and Hammer-Purgstall have the whole Divan of Hafez, Bell renders 43 poems freely. In these two and in '
+          'Clarke’s Bustan, w1, w2 are verses and poems that the Persian edition lacks.',
+      'Programs read Clarke’s Bustan from two scans; a word may still be misread. His footnotes are left out.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
       'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
+      'Whinfield translated about an eighth of the Masnavi and tells in prose what happens between; s1, s2 are '
+          'these summaries.',
       'FitzGerald rendered Khayyam very freely; 41 of his 101 stanzas stand beside a Persian quatrain.',
     ],
     build: (info, work, fetch) async => importTei(

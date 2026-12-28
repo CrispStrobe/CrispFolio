@@ -4,6 +4,40 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
+  3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
+  couplets, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
+  text was corrected after the book of 1898.
+- **The whole Divan of Hafez in English and German.** Clarke (1891) and Hammer-Purgstall (1812), from Perseus, now have the numbers of the
+  Persian couplets, 4,158 and 3,884 of them. 219 of the German poems had been given the number of another poem.
+- **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
+  nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
+  `speaker=` still asks for the exact name.
+- **The other quotations in Athenaeus.** The 472 set-off quotations that had no name were read again: 241 have one now, so that
+  2,876 of 3,107 are known in Kaibel's edition and 2,721 of 3,053 in Gulick's. Often he only says it afterwards
+  (`φησὶν Ἄλεξις`), or does not name Homer, Euripides or Aristophanes at all; those were found in their works. A check of
+  all names that stand after a quotation showed four old mistakes, now corrected. 28 authors are new, among them Hybrias, Ariphron, Hedyle and
+  Theopompus of Colophon. Lines that only say where a quotation is from are Athenaeus' own. The other 231 stay without a name:
+  proverbs, oracles, epitaphs, drinking songs, and where he doubts himself.
+- **Speakers in GLAUx.** 125 plays and dialogues of GLAUx, 1.47 million words with lemma, form and syntax, now also say
+  who speaks: all of Aeschylus, Sophocles, Euripides and Aristophanes, Plato except the narrated dialogues, Lucian, dialogues of
+  Plutarch, Theocritus, the Melian dialogue, and Athenaeus with those whom he quotes. `speaker:Μήδεια lemma:τέκνον` finds
+  every form in which Medea says *child*. The names come from the edition of the same work in Perseus: 99.2 % of the words
+  are found there in the same order, and the others get the speaker around them. The two sides at Melos are now
+  `Ἀθηναῖοι` and `Μήλιοι`, no longer `Αθ` and `Μηλ`, in Perseus too.
+- **Who speaks in the *Saturnalia*.** Macrobius narrates his dialogue (*Et Avienus:*, *Tunc ille:*), so no edition marks its
+  speakers. All seven books were read for it, and 264 lines in `macrobius_turns.dart` now say where each of fourteen persons begins to speak:
+  `speaker:Servius nux` finds the grammarian on nuts, `speaker:Horus anulus` the Egyptian on the ring finger. Vettius and
+  Praetextatus are one person, and the two Albini are kept apart. As a check, nobody addresses themself. `nameTurns` can do
+  the same for other narrated dialogues; if a text is no longer the one that was read, it gets a warning and no speakers.
+- **Whom Gellius quotes.** In the *Noctes Atticae* (Rolfe's Latin text), 1,353 quotations and speeches of six words and more now know whose they
+  are: 137 persons (`gellius_quotes.dart`). `speaker:Cato terra*` finds only Cato's own words, and `speaker:Favorinus` what the philosopher
+  says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
+  among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
+  since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
+- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
+  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
 - **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
   also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
   supplied names for 241 previously unattributed quotations in Athenaeus.
@@ -53,7 +87,7 @@ Completed plan items and lanes, newest first.
   not even those of the *Patrologia Graeca*, though the app did.
 - **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
   Persian quatrain that they render, after the analysis of Edward Heron-Allen
-  ([how](SOURCES.md#persian-poets-in-english)).
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
 - **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
   divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
   Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
@@ -83,7 +117,7 @@ Completed plan items and lanes, newest first.
   Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
   our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
   4,013 of Rumi. The notes of the translators are there too
-  ([how](SOURCES.md#persian-poets-in-english)).
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
 - **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
   couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
   *Masnavi* had no translation beside them for that reason, now one.
