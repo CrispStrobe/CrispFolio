@@ -7,6 +7,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/src/translation.dart';
 import 'package:folio_tools/src/models.dart';
 import 'package:folio_tools/src/parallel_navigation.dart';
+import 'package:folio_tools/src/parallel_refinement.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
@@ -109,6 +110,8 @@ void main() {
     expect(hit.method, 'address');
     expect(hit.choices.single.passage, 1);
     expect(suggestParallel(source, 1, target).choices, isEmpty);
+    expect(refinementWindow(source, 0, target), (from: 0, to: 10, start: 10, end: 20));
+    expect(refinementWindow(source, 1, target), isNull);
     expect(suggestParallel(target, 0, source).choices.single.passage, 2);
     expect(sameWork(source.info, witness('en', ['bon-a-1'], rev: 'other').info), isFalse);
   });
@@ -136,6 +139,8 @@ void main() {
     final c = witness('tlg0086.tlg017.reader-eng', ['1a', '1b']);
     expect(suggestParallel(a, 0, b).choices, isEmpty);
     expect(suggestParallel(a, 1, b).method, 'address');
+    expect(refinementWindow(a, 0, b), isNull);
+    expect(refinementWindow(a, 1, b), (from: 1, to: 2, start: 0, end: 1));
     expect(suggestParallel(a, 0, c).method, 'position');
   });
 

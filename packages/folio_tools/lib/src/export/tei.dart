@@ -5,6 +5,7 @@ List<String> _teiHead(
   List<String> credits, {
   String type = '',
   _TeiApparatus? apparatus,
+  bool comparison = false,
 }) {
   final info = texts.first.info;
   return [
@@ -12,7 +13,8 @@ List<String> _teiHead(
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"$type><teiHeader><fileDesc>',
     '<titleStmt><title>${_x(info.title)}</title>'
         '${info.author == null ? '' : '<author>${_x(info.author!)}</author>'}</titleStmt>',
-    '<publicationStmt>$_teiPublisher<availability><licence>${_x(info.licence.id)}</licence>'
+    '<publicationStmt>$_teiPublisher<availability>'
+        '${comparison ? [for (final (i, p) in texts.indexed) '<licence corresp="#edition$i">${_x(p.info.licence.id)}</licence>'].join() : '<licence>${_x(info.licence.id)}</licence>'}'
         '</availability></publicationStmt>',
     if (apparatus?.sources case final sources? when sources.isNotEmpty)
       // Lists cannot stand beside paragraphs.
@@ -133,6 +135,89 @@ String _tei(
       one(0)
     else
       '<text><group>\n${[for (var i = 0; i < texts.length; i++) one(i)].join('\n')}\n</group></text>',
+    '</TEI>',
+    '',
+  ].join('\n');
+}
+
+/// Comparative reading excerpts retain the address of the edition whose
+/// words they contain. Links join XML identifiers, not shared verse numbers.
+/// A cut inside a passage is explicitly a fragment; the comparison is an
+/// estimated navigation aid, not a translation memory.
+String _comparisonTei(
+  List<Pack> texts,
+  Iterable<int> passages, {
+  required bool marks,
+  required bool caseEndings,
+  required bool edition,
+}) {
+  final primary = texts.first;
+  final selected = passages.toSet().toList()..sort();
+  final states = TextStates.mayBeIn(primary) ? _TeiApparatus(primary, selected) : null;
+  final apparatus = states == null || states.isEmpty ? null : states;
+  final bodies = [for (final _ in texts) <String>[]];
+  final groups = [for (final _ in texts.skip(1)) <String>[]];
+  for (final (row, p) in selected.indexed) {
+    if (primary.end(p) <= primary.start(p) &&
+        primary.lead(p).trim().isEmpty &&
+        !(apparatus?.isAt(p) ?? false)) {
+      continue;
+    }
+    final id = 'e0r$row';
+    bodies.first.add(
+      '<ab xml:id="$id" n="${_attribute(primary.refs[p])}">'
+      '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus)}</ab>',
+    );
+    for (var i = 1; i < texts.length; i++) {
+      final target = texts[i], ids = <String>[];
+      // For the registered pair, this is a monotone, half-open partition.
+      // Other companions retain their existing comparison behavior.
+      final spans = [
+        for (final range in partBeside(primary, p, target))
+          if (range.from < range.to)
+            for (var q = target.passageOf(range.from); q <= target.passageOf(range.to - 1); q++)
+              if (max(range.from, target.start(q)) < min(range.to, target.end(q)))
+                (from: max(range.from, target.start(q)), to: min(range.to, target.end(q))),
+      ];
+      for (final (j, span) in spans.indexed) {
+        final q = target.passageOf(span.from), fragment = 'e${i}r${row}s$j';
+        final initial = span.from == target.start(q), finalPart = span.to == target.end(q);
+        final part = initial && finalPart
+            ? ''
+            : ' part="${initial
+                  ? 'I'
+                  : finalPart
+                  ? 'F'
+                  : 'M'}"';
+        ids.add(fragment);
+        bodies[i].add(
+          '<ab xml:id="$fragment" n="${_attribute(target.refs[q])}"$part>'
+          '${_x(stretchText(target, span, caseEndings: caseEndings))}</ab>',
+        );
+      }
+      if (ids.isNotEmpty) {
+        groups[i - 1].add('<link target="#$id ${ids.map((s) => '#$s').join(' ')}"/>');
+      }
+    }
+  }
+  return [
+    ..._teiHead(
+      texts,
+      _credits(texts, marks: marks, edition: edition),
+      apparatus: apparatus,
+      comparison: true,
+    ),
+    '<standOff>',
+    for (var i = 1; i < texts.length; i++)
+      if (groups[i - 1].isNotEmpty)
+        '<linkGrp type="${registeredEditorialAlignment(primary, texts[i]) != null ? 'chapter-estimate' : 'comparison'}">'
+            '${groups[i - 1].join('\n')}</linkGrp>',
+    '</standOff>',
+    '<text><group>',
+    for (final (i, text) in texts.indexed)
+      '<text xml:id="edition$i" xml:lang="${_attribute(text.info.language)}" n="${_attribute(text.info.id)}"><body>\n'
+          '${bodies[i].join('\n')}\n</body></text>',
+    '</group></text>',
     '</TEI>',
     '',
   ].join('\n');

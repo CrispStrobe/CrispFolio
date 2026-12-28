@@ -3,6 +3,7 @@
 library;
 
 export 'package:folio_translate/folio_translate.dart' show WordMatching;
+
 export 'src/aids.dart';
 export 'src/align_benchmark.dart';
 export 'src/analysis.dart';
@@ -40,3 +41,4 @@ export 'src/version.dart';
 export 'src/whole_texts.dart' show Listener, machinesFor, placesOf;
 export 'src/parallel_navigation.dart';
 export 'src/parallel_history.dart';
+export 'src/parallel_refinement.dart';
