@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(35));
+    expect(works, hasLength(52));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
@@ -88,6 +88,44 @@ void main() {
       expect(books.entry(work).info().source, startsWith('https://he.wikisource.org/wiki/'));
     }
     expect(WikisourcePages(works.first.place).pages, hasLength(2020));
+  });
+
+  test('a book whose pages have no path', () async {
+    final info = books.entry((await worksOf(books)).first).info();
+    String read(List<(String, String)> texts) {
+      final all = [for (final (title, text) in texts) '$title\n$text\n'].join();
+      final place = '${sha256.convert(utf8.encode(all))};Genesis=1:1*${texts.length}';
+      final result = WikisourcePages(place).read([
+        jsonEncode({
+          'rows': [
+            for (final (i, (title, text)) in texts.indexed)
+              {
+                'row_idx': i + 1,
+                'row': {'title': title, 'text': text},
+              },
+          ],
+        }),
+      ], info);
+      final pack = Pack.open(result.pack.build());
+      return [
+        for (var i = 0; i < pack.passageCount; i++) '${pack.refs[i]} ${pack.passageText(i)}',
+        for (final a in result.pack.annotations) a.data['text'] ?? '${a.start}-${a.end}',
+        '${result.warnings}',
+      ].join('\n');
+    }
+
+    expect(
+      read([
+        ('אברבנאל על בראשית א', 'פסוק א\n{{דה מפרש|בראשית}} ברא:\nאברבנאל על בראשית'),
+        ('אברבנאל על בראשית ב', 'ויכלו\nב\nקישורים חיצוניים\nראו באתר אחר'),
+      ]),
+      'Genesis.1.1 פסוק א\nGenesis.1.2 בראשית ברא:\nGenesis.2.1 ויכלו\n'
+      'בראשית א\n0-2\nבראשית ב\n{category left out: 4}',
+    );
+    expect(
+      read([('ספר ברית מנוחה הקדמה', 'צריך כל\nאיש\n\nלנהוג')]),
+      'Genesis.1.1 צריך כל איש\nGenesis.1.2 לנהוג\nהקדמה\n{}',
+    );
   });
 
   test('of a poem only the pointed lines are taken', () async {
@@ -145,7 +183,7 @@ void main() {
   test('an Arabic book keeps its text without the marks of the typists', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
-    expect(works, hasLength(77));
+    expect(works, hasLength(212));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'ar');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
@@ -192,5 +230,80 @@ void main() {
       'blessing that the source lacks': 1,
       'part without words left out': 2,
     });
+  });
+
+  test('headings and remarks of today are left out, and a missing verse is told', () async {
+    final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
+    final works = await worksOf(arabic);
+    (List<String>, Map<String, int>) read(String title, String text) {
+      final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+      final result = WikisourcePages(place, language: 'ar').read([
+        jsonEncode({
+          'rows': [
+            {
+              'row_idx': 3,
+              'row': {'title': title, 'text': text},
+            },
+          ],
+        }),
+      ], arabic.entry(works.first).info());
+      final pack = Pack.open(result.pack.build());
+      return ([for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)], result.warnings);
+    }
+
+    var (lines, warnings) = read(
+      'فصل المقال فيما بين الحكمة والشريعة من الاتصال',
+      'بسم الله الرحمن الرحيم\nهل أوجب الشرع الفلسفة؟\nفإن الغرض من هذا القول أن نفحص.\nالمسألة التي ذكرها الشيخ',
+    );
+    expect(lines, [
+      'بسم الله الرحمن الرحيم',
+      'فإن الغرض من هذا القول أن نفحص.',
+      'المسألة التي ذكرها الشيخ',
+    ]);
+    expect(warnings, {'heading of a modern editor left out': 1});
+    (lines, warnings) = read('رسالة', 'نبذة عن الرسالة\nبعثت إلى علي\nنص الرسالة\nحاطك الله');
+    expect(lines, ['حاطك الله']);
+    expect(warnings, {'remark of today left out': 1});
+    (lines, warnings) = read('كتاب', 'قال الشاعر:\nوقال آخر:\nقفا نبك');
+    expect(lines, ['قال الشاعر:', 'وقال آخر:', 'قفا نبك']);
+    expect(warnings, {'verse missing in the source': 1});
+  });
+
+  test('the number of a printed page within a sentence is not read as text', () async {
+    final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
+    final works = await worksOf(arabic);
+    (List<String>, Map<String, int>) read(String title, String text) {
+      final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+      final result = WikisourcePages(place, language: 'ar').read([
+        jsonEncode({
+          'rows': [
+            {
+              'row_idx': 3,
+              'row': {'title': title, 'text': text},
+            },
+          ],
+        }),
+      ], arabic.entry(works.first).info());
+      final pack = Pack.open(result.pack.build());
+      return ([for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)], result.warnings);
+    }
+
+    const left = 'number of a printed page left out';
+    var (lines, warnings) = read(
+      'موافقات الشاطبي - الجزء الأول',
+      'المباح هو\n158\tأكل كذا\nوله 3 شروط',
+    );
+    expect(lines, ['المباح هو', 'أكل كذا', 'وله 3 شروط']);
+    expect(warnings, {left: 1});
+    (lines, warnings) = read('مبسوط السرخسي - الجزء الأول', 'كلها ثم أدخلها\n[ 80 ]\nفي الخابية');
+    expect(lines, ['كلها ثم أدخلها', 'في الخابية']);
+    expect(warnings, {left: 1});
+    (lines, warnings) = read('كتاب الورع', '1 - قال رسول الله Y كن ورعا [ ص 44 ] 46\n[ ص 45 ] نعم');
+    expect(lines, ['1 - قال رسول الله كن ورعا', 'نعم']);
+    expect(warnings, {left: 2, 'mark of a typist left out': 1});
+    // In another book such a number may be part of the text.
+    (lines, warnings) = read('كتاب', 'قال\n158\tأكل كذا');
+    expect(lines.join(), contains('158'));
+    expect(warnings, isEmpty);
   });
 }

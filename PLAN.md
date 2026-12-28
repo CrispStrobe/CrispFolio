@@ -261,3 +261,8 @@ for suspected omissions. Compare review time and errors with colouring off.
 Keep raw model scores labelled as evidence until calibrated. Preserve existing
 packs and private corrections. Run targeted local tests, consolidate code CI
 on free runners and avoid duplicate jobs for data-only changes.
+
+## HQ classical Arabic publication follow-up
+
+- [x] Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
+- [x] [DCGAS Arabic scholarly witnesses](docs/DCGAS-ARABIC.md): 15 individually licensed CC BY-SA TEI editions, published and independently byte-verified at HF revision `7780b56659e0eac7a17d02d2bcab84089e188b96`. Dedicated optional reader collection, exact digest/revision pins, coverage counts and catalog rebuild verification. Not training or app-store material.

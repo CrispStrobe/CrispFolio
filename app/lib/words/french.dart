@@ -580,6 +580,8 @@ const french = {
       'Suggestions non vérifiées selon la longueur des sections et les mots récurrents.',
   'Unverified suggestions from division lengths.':
       'Suggestions non vérifiées selon la longueur des sections.',
+  'Unverified suggestions between two saved passage links.':
+      'Suggestions non vérifiées entre deux liens de passages enregistrés.',
   'Unverified suggestions by relative position in the whole text.':
       'Suggestions non vérifiées selon la position relative dans le texte entier.',
   'Restore original order': 'Rétablir l’ordre initial',

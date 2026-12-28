@@ -6,10 +6,18 @@ Completed plan items and lanes, newest first.
 
 - **Volumes 41 to 43 of the Patrologia Graeca (Epiphanius) have their Latin, too**, from scans by Google that the Internet Archive read as Greek
   and Latin. 302,386, 331,403 and 400,572 words; of the longer ones 90, 90 and 81 % are in other Latin texts. Volume 43 has French notes to Nonnus.
+- **107 Greek works have the columns of the print.** The files of clement315 count some of them wrongly, mostly by one page, which has two: all homilies on Acts, those on Romans
+  from the 21st, most of Cyril on Luke, his *Glaphyra* on Exodus to Deuteronomy, seven books of his *On Worship*. The Latin beside them gave it away, and the heads of the
+  scanned pages decided it: 7 of 10 show the corrected number, one in 30 the old one. Chrysostom's story of the book of magic is at PG 60, 274 again, where others cite it. In
+  volume 50 many are off by one column; the heads cannot tell which is right, so they stay.
+- **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
+  have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
+  beside one that translates them. In parts of 15 volumes, that links 35 to 41 % of the words of Chrysostom instead of 8 to 16 %, 37 % instead of 15 % in Cyril on Luke
+  (volume 72) and 40 % instead of 25 % in volume 69. Where the columns were right already, it stays at 33 to 45 %. With the columns of the Latin in reverse, so that nothing is right, 0 to 9 % are.
+- **Notes do not hide a column.** Where a page of Greek ends with notes in Latin, these stood beside the text instead of the column of Latin that faces it.
 - **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
   pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
-  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %; the words that the word
-  list links with one there, which shows whether it is the right place, went from 8 % to 26 %.
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %.
 - **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
   from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
 - **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
@@ -173,8 +181,18 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **74 Arabic treatises from Wikisource**, 545,000 words, now 212 works with 24 million: al-Kindī's *On First Philosophy*, al-Ghazālī's *Munqidh*, Averroes' *Decisive Treatise*,
+  Abū Bakr al-Rāzī, logic, religious controversy, creeds, 27 booklets on hadith, Ibn al-Kalbī's *Idols*, Ibn Faḍlān's travels. *Kitāb al-zahra* is out again: its poems are missing in the
+  source ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
+- **62 more Arabic books from Wikisource**, 12.8 million words, then 139 works with 23.5 million: law and its principles (al-Sarakhsī's *Mabsūṭ*, Ibn Ḥazm, al-Āmidī, al-Shāṭibī),
+  hadith and its scholars (al-Bukhārī's *Tārīkh*, al-Dāraquṭnī, Ibn al-Ṣalāḥ, Ibn Ḥajar), theology and philosophy (al-Ghazālī's *Iḥyāʾ*, al-Fārābī, Averroes, Ibn Taymiyya,
+  Ibn al-Qayyim), language, history, al-Battānī's astronomy and Avicenna's *Canon* ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
 - **How good the added marks are on verse, law and dictionaries.** Measured on six pointed texts from Wikisource, Hebrew and Arabic: 73 to 88 % of the words right
   ([table](DESIGN.md#points-and-accents)). The measuring program no longer gets out of step at a mark without a letter, which had cost al-Ġazālī 6 points.
+- **17 more Hebrew books from Wikisource**, 2.5 million words: Abarbanel on the Torah, *Tochachat Chayim* and *Moed LeKhol Chai* by Chaim Palagi, *Chafetz Chaim on
+  Sifra*, *Tosafot Yeshanim*, *Derashot HaRan*, *Chana Ariel*, *Asarah Maamarot*, *Berit Menuchah*, *Yosher Divrei Emet*, *Ner Mitzvah*, *Mechir Yayin*, Ibn Ezra's *Yesod Mora*,
+  Ibn Gabirol on the moral qualities, *Tzori HaYagon*, *Tzurat HaOlam* and *Megillat Eivah* ([gaps, and what is not chosen](SOURCES.md#hebrew-books-from-wikisource)).
+  What was left of templates and names of categories in *Yalkut Shimoni*, *Shitah Mekubetzet*, *Chavot Yair* and *Kedushat Levi* is gone.
 - ***Shitah Mekubetzet* on Ketubot and Rabbeinu Chananel on Shabbat**, 1.2 million words, among the Hebrew books from Wikisource
   ([how to cite them](SOURCES.md#hebrew-books-from-wikisource)).
 - **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,
@@ -302,8 +320,8 @@ Completed plan items and lanes, newest first.
   The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 23, 24, 34, 39, 65, 105, 106, 108, 127, 128, 129, 130, 132, 133, 135, 137, 138, 140, 141, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  7,062,733 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 23, 24, 34, 39, 65, 105, 106, 108, 110, 127, 128, 129, 130, 132, 133, 135, 136, 137, 138, 140, 141, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  7,588,398 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 

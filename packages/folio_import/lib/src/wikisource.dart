@@ -57,14 +57,19 @@ class WikisourcePages {
     for (final (:row, :place) in pages) {
       final (:title, :text) = texts[row]!;
       final arabic = language == 'ar';
-      final [book, ...path] = poems ? ['', title] : title.split(arabic ? RegExp('/| - ') : '/');
+      final series = arabic || poems ? null : _series.firstMatch(title);
+      final [book, ...path] = poems
+          ? ['', title]
+          : series != null
+          ? [series[1]!, series[2]!]
+          : title.split(arabic ? RegExp('/| - ') : '/');
       final at = pack.tokenCount, heads = pack.annotations.length;
       final paragraphs = arabic
           ? _arabicParagraphs(text, title, result)
           : [
               for (final paragraph
                   in poems ? _verses(text, result) : _paragraphs(text, book, path, result))
-                (paragraph, false),
+                (paragraph, !poems && _place.hasMatch(paragraph)),
             ];
       for (final (i, (paragraph, heading)) in paragraphs.indexed) {
         final first = pack.tokenCount;
@@ -135,8 +140,10 @@ Map<int, ({String title, String text})> wikisourceTexts(Iterable<String> answers
 
 /// The paragraphs of a page, without its own name and what Wikisource has below the text.
 List<String> _paragraphs(String text, String book, List<String> path, ImportResult result) {
+  // Here the lines are those of the print.
+  if (book == 'ספר ברית מנוחה') text = text.replaceAll(_brokenLine, ' ');
   var lines = [
-    for (final line in text.replaceAll(_markup, '').split('\n'))
+    for (final line in text.replaceAll(_markup, '').replaceAll(_braces, '').split('\n'))
       if (line.trim() case final line when line.isNotEmpty) line,
   ];
   if (lines.indexWhere((line) => line == 'תוכן הספר' || line == 'תוכן עניינים') case final at
@@ -146,13 +153,28 @@ List<String> _paragraphs(String text, String book, List<String> path, ImportResu
   }
   String letters(String s) => s.replaceAll(RegExp('[^א-ת]'), '');
   final last = path.isEmpty ? '' : letters(path.last);
-  final names = {letters(book), letters(path.join()), last, 'סימן$last', 'פרק$last'};
+  final number = path.isEmpty ? '' : letters(path.last.split(' ').last);
+  final inSeries = _seriesNames.contains(book);
+  final names = {
+    letters(book),
+    letters('$book${path.join()}'),
+    letters(path.join()),
+    last,
+    'סימן$last',
+    'פרק$last',
+    'פרק$number',
+  };
   while (lines.isNotEmpty && (lines.first == '../' || names.contains(letters(lines.first)))) {
     lines.removeAt(0);
   }
   bool isBelow(String line) =>
-      _below.contains(line) || line.startsWith('$book/') || line.startsWith('$book על ');
-  var kept = lines.length;
+      _below.contains(line) ||
+      inSeries && (letters(line) == last || letters(line) == number) ||
+      line.startsWith('$book/') ||
+      line.startsWith('$book על ');
+  // Links to other sites, near the end.
+  var kept = lines.indexOf('קישורים חיצוניים', math.max(0, lines.length - 8));
+  if (kept < 0) kept = lines.length;
   while (kept > 0 && (lines[kept - 1] == book || isBelow(lines[kept - 1]))) {
     kept--;
   }
@@ -160,7 +182,11 @@ List<String> _paragraphs(String text, String book, List<String> path, ImportResu
   for (final line in lines.take(kept)) {
     if (line == book || _link.hasMatch(line)) {
       result.warn('category left out');
-    } else if (!wordPattern.hasMatch(line) || line == 'Add Hebrew for Paragraph') {
+    } else if (_todayHebrew.hasMatch(line)) {
+      result.warn('remark of today left out');
+    } else if (!wordPattern.hasMatch(line) ||
+        line == '__תוכן__' ||
+        line == 'Add Hebrew for Paragraph') {
       result.warn('part without words left out');
     } else {
       out.add(line);
@@ -201,16 +227,43 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
     marks += _pageMarkIbnKathir.allMatches(text).length;
     text = text.replaceAll(_pageMarkIbnKathir, ' ');
   }
+  // What a reader of today wrote before al-Kindī's letter.
+  final before = text.indexOf(_aboutLetter);
+  if (before >= 0) {
+    result.warn('remark of today left out');
+    text = text.substring(_aboutLetter.matchAsPrefix(text, before)!.end);
+  }
+  // The editor's last words stand in the line of the author's.
+  text = text.replaceFirst('تَمَّ دِرَاسَةُ وَتَحْقِيقُ', '\nتَمَّ دِرَاسَةُ وَتَحْقِيقُ');
+  for (final (book, mark) in _pageMarkAtLine) {
+    if (!title.startsWith(book)) continue;
+    marks += mark.allMatches(text).length;
+    text = text.replaceAll(mark, ' ');
+  }
   if (marks > 0) {
     result.warn('number of a printed page left out', marks);
   }
+  if (_typistMark.allMatches(text).length case final count when count > 0) {
+    result.warn('mark of a typist left out', count);
+    text = text.replaceAll(_typistMark, ' ');
+  }
   final lines = [
-    for (final line in text.replaceAll(_pageMark, ' ').replaceAll(_markup, '').split('\n'))
+    for (final line
+        in text
+            .replaceAll(_pageMark, ' ')
+            .replaceAll(_markup, '')
+            .replaceAll(_contents, '')
+            .replaceAllMapped(_linkInText, (m) => m[1]!)
+            .split('\n'))
       if (line.trim() case final line when line.isNotEmpty) line,
   ];
-  final names = {...title.split('/'), ...title.split(' - '), title.split(' (').first};
+  final names = {title, ...title.split('/'), ...title.split(' - '), title.split(' (').first};
   bool isName(String line) => names.contains(line) || _belowArabic.contains(line);
-  bool isBelow(String line) => isName(line) || isIbnKathir && _belowIbnKathir.contains(line);
+  bool isBelow(String line) =>
+      isName(line) ||
+      line.length == 1 && title.startsWith('تهذيب التهذيب/') ||
+      line == 'أبو بكر الصديق' && title == 'فضائل أبي بكر الصديق للعشاري' ||
+      isIbnKathir && _belowIbnKathir.contains(line);
   var kept = lines.length;
   while (kept > 0 && (isBelow(lines[kept - 1]) || !_letter.hasMatch(lines[kept - 1]))) {
     kept--;
@@ -221,6 +274,8 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
     if (out.isEmpty && isName(line)) continue;
     if (_today.hasMatch(line)) {
       result.warn('remark of today left out');
+    } else if (title == _decisiveTreatise && line.length < 60 && !_ofAverroes.hasMatch(line)) {
+      result.warn('heading of a modern editor left out');
     } else if (!wordPattern.hasMatch(line) || line.startsWith('__')) {
       result.warn('part without words left out');
     } else {
@@ -230,8 +285,22 @@ List<(String, bool)> _arabicParagraphs(String text, String title, ImportResult r
       out.add((words, marked || _heading.hasMatch(plain)));
     }
   }
+  for (var i = 1; i < out.length; i++) {
+    if (_beforeVerse.hasMatch(out[i - 1].$1) && _beforeVerse.hasMatch(out[i].$1)) {
+      result.warn('verse missing in the source');
+    }
+  }
   return out;
 }
+
+/// The words before a verse. Where the same follow at once, the verse was in a template, which the dump does not have.
+final _beforeVerse = RegExp(r'(?:وقال آخر|وقال الآخر|قال الشاعر|وقال أيضاً|وأنشدوا|وأنشد)\s*:$');
+
+final _aboutLetter = RegExp(r'نبذة عن الرسالة[^\n]*\n[\s\S]{0,300}?\nنص الرسالة[^\n]*\n');
+
+/// Averroes' treatise has 28 headings of a modern editor: the short lines without a stop, but for these.
+const _decisiveTreatise = 'فصل المقال فيما بين الحكمة والشريعة من الاتصال';
+final _ofAverroes = RegExp(r'[.،:؛]$|^(?:بسم الله|يوماً يمان|المسألة التي|والسلام)');
 
 final _belowArabic = {
   ...'لغة|قصص|معاجم الألفاظ|تحميل مختار الصحاح|حواش|الحواشي|المبرد|ابن الجوزي|ابن السكيت|الشافعي'
@@ -242,6 +311,14 @@ final _belowArabic = {
     '|',
   ),
   ...'المزهر في علوم اللغة وأنواعها|<الكامل في اللغة|الكتــاب'.split('|'),
+  ...'نحو|شعر|فلسفة|رسائل فلسفية|نصوص فلسفية|ابن رشد|الفارابي|أبو بكر الرازي|المرزوقي|البتاني'
+      .split('|'),
+  ...'ابن حجر العسقلاني|عبد الله بن عبد الحكم المصري|زاد المعاد في هدي خير العباد|رسائل'.split('|'),
+  ...'رسائل الكندي الفلسفية|<رسائل الكندي الفلسفية|العقيدة|الغزالي|ابن أبي الدنيا|الجاحظ|ابن حزم'
+      .split('|'),
+  ...'ابن قدامة|ابن تيمية|ابن الأكفاني|إفحام اليهود|تاريخ إسلامي|القدس|كتب الحديث'.split('|'),
+  ...'رحلات|ابن فضلان|محمد بن ناماور الخونجي|صحيفة همام بن منبه'.split('|'),
+  ...'القانون فى الطب|مقدمة لسان الميزان|وضوء|صلاة|إمامة الصلاة|جمعة|صيام|زكاة|مناسك'.split('|'),
 };
 
 /// Categories below pages of Ibn Kathīr's history. In other books these names can be part of the text.
@@ -254,7 +331,7 @@ final _belowIbnKathir = {
 
 /// The beginnings of what the typists or an editor wrote about a book, not its author.
 final _today = RegExp(
-  '^(?:يقول الدكتور الطبيب الأستاذ: سلمان قطاية|نبذة: جاء أبواب|تأليف أبو بشر عمرو بن عثمان بن قنبر الملقب|'
+  '^(?:الرجوع إلى فهرس الكتاب\$|تَمَّ دِرَاسَةُ وَتَحْقِيقُ|\\(الباعث الحثيث\\)|يقول الدكتور الطبيب الأستاذ: سلمان قطاية|نبذة: جاء أبواب|تأليف أبو بشر عمرو بن عثمان بن قنبر الملقب|'
   'كتاب يظهر موضوعه من عنوانه|وهذا الكتاب هو أحد أصول علم الأدب واركانه)',
 );
 
@@ -274,6 +351,19 @@ final _pageMark = RegExp(r'^ *(?:\(\d+/\d+\)|<ص \d+>) *$', multiLine: true);
 /// The number of a printed page in Ibn Kathīr's history. Elsewhere, and after these two verses, it is a citation of sura 38, Ṣād.
 final _pageMarkIbnKathir = RegExp(r'(?<!من فواق *|من المتكلفين\. *)\[ *ص *: *\d+ *\]');
 
+/// Other numbers of printed pages. In the first two books, which have next to no paragraphs of their own, a new passage begins
+/// there.
+final _pageMarkAtLine = [
+  ('مبسوط السرخسي - ', RegExp(r'^\s*\[ \d+ \]\s*?$', multiLine: true)),
+  ('موافقات الشاطبي - ', RegExp(r'^\d+\t', multiLine: true)),
+  ('كتاب المرض والكفارات', _pageMarkInText),
+  ('كتاب الورع', _pageMarkInText),
+];
+final _pageMarkInText = RegExp(r'\[ ص \d+ \](?: \d+ *$)?', multiLine: true);
+
+/// A typist's mark before the words of a tradition.
+final _typistMark = RegExp(r'(?<!\S)Y(?!\S)');
+
 /// A short line such as "The second chapter on…", without a stop at its end, and not a verse.
 final _heading = RegExp(
   '^(?=.{1,90}\$)(?!.*(?:\\.\\.|\\*\\*|\u2003))(?:(?:ال)?(?:باب|فصل|مقدمة|خاتمة)|ثم دخلت سنة .*|هذا باب .*|'
@@ -290,10 +380,42 @@ final _below = {
     '|',
   ),
   ...'ספר תורה|רופאים|שבועה|י"ג מידות של רחמים|עשר ספירות|מידת החסד|ספירות הנצח וההוד'.split('|'),
+  ...'מוסר|דיינים|קללה|שבת הלבשה|משה רבנו|אדם הראשון|ארבע גלויות|קושיית הבית יוסף לחנוכה|נרות חנוכה'
+      .split('|'),
+  ...'חג חנוכה|אוטוביוגרפיה|הקדמות למקרא|יום-טוב ליפמן הלר|פירוש לוית חן|דרך אמת'.split('|'),
+  ...'הכנסת אורחים|הלבשה|רעש|שם טוב בן יוסף אבן פלקירה'.split('|'),
+  'אימרות בשם: רבי יחיאל מיכל מזלוטשוב',
   for (final one in 'הכתר|החכמה|הבינה|החסד|הגבורה|התפארת|היסוד|המלכות'.split('|')) 'ספירת $one',
 };
 final _link = RegExp(r'^/.*/$');
+
+/// The books whose pages have no path: `תוכחת חיים פרשת נח`, not `תוכחת חיים/פרשת נח`.
+final _series = RegExp('^(${_seriesNames.join('|')})(?: על)? (.+)\$');
+const _seriesNames = {
+  ...{'אברבנאל', 'תוכחת חיים', 'דרשות הר"ן', 'מועד לכל חי', 'עשרה מאמרות', 'ספר ברית מנוחה'},
+  ...{'יושר דברי אמת', 'נר מצוה'},
+};
+
+/// The end of a line within a paragraph.
+final _brokenLine = RegExp(r'(?<=\S)[ \t]*\n(?![ \t]*\n)');
+
+/// What is left of a template.
+final _braces = RegExp(r'\{\{(?:דה מפרש\||קטן|רמז בילקוט שמעוני\|\$1\|רמז \|רמז \$2\|)?|\}\}');
+
+/// A chapter, verse or leaf on a line of its own.
+final _place = RegExp(
+  '^(?:פרק|פסוק|סימן|דף) [א-ת]{1,3}(?:["\'][א-ת])?(?: עמוד [אב]| ע"[אב])?[:.]?\$',
+);
+
+/// The beginnings of what Wikisource says about the author of a book.
+final _todayHebrew = RegExp(
+  '^(?:דפוס הענא תעו, דפוס פראג|רבי +חי ופעל רוב ימיו בטולדו|שיטתו התאולוגית כוללת מושגים קבליים)',
+);
 final _markup = RegExp(r'<[a-zA-Z/][^>\n]*>|[\u200e\u200f\u202a-\u202e\ufeff]');
+
+/// A link that was left in an Arabic page, with its words, and a table of contents.
+final _linkInText = RegExp(r'\[\[(?:[^\[\]|\n]*\|)?([^\[\]|\n]*)\]\]');
+final _contents = RegExp(r'\{\{فهرس[^{}]*\}\}');
 final _spaces = RegExp(r'[^\S\u2003]+');
 
 /// Where Wikisource has a template, such as the page of the Talmud, the dump has only the blanks around it.

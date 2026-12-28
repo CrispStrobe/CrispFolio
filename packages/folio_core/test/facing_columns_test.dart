@@ -2,7 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 /// The columns [odd], [odd] + 2 … of a volume, each with the letters A to D of [words] words, one passage for [line]
-/// words. The words tell their place: `501B3`. With [step] 1 it has every column.
+/// words. The words tell their place: `501B3`. With [step] 1 it has every column,
+/// and those between with [stray] words, if given.
 Pack volume(
   String id,
   String language,
@@ -11,6 +12,7 @@ Pack volume(
   int words = 10,
   int line = 5,
   int step = 2,
+  int? stray,
 }) {
   final pack = PackBuilder(
     PackInfo(
@@ -32,7 +34,7 @@ Pack volume(
           'n': '124.$column${letter == 'A' ? '' : letter}',
         }),
       );
-      for (var w = 0; w < words; w++, at++) {
+      for (var w = 0; w < (page.isOdd ? stray ?? words : words); w++, at++) {
         if (at % line == 0) pack.passage('$id${at ~/ line}');
         pack.token('$column$letter$w', after: at % 5 == 4 ? '. ' : ' ');
       }
@@ -168,6 +170,24 @@ void main() {
       expect(better, lessThan(off() * .6));
     });
 
+    test('columns with wrong numbers are found all the same', () {
+      final a = greek(), b = latin();
+      List<String> renderings(Pack latin) => [
+        for (var n = 130; n < 350; n += 10)
+          shown(latin, FacingColumns.of(a, latin)!.beside(n, n + 10)),
+      ];
+      final right = renderings(b);
+      // The same Latin, but its columns are counted a page further.
+      final words = [for (var t = 0; t < b.tokenCount; t++) word(b, t)];
+      final counted = renderings(told('l', 'la', 504, words));
+      var same = 0;
+      for (final (i, r) in right.indexed) {
+        final other = counted[i].split(' ').toSet();
+        if (r.split(' ').where(other.contains).length * 2 > other.length) same++;
+      }
+      expect(same, greaterThan(right.length * .9));
+    });
+
     test('what stands beside one part ends where that of the next begins', () {
       final a = greek(), b = latin(), facing = FacingColumns.of(a, b)!;
       var end = 0;
@@ -210,6 +230,11 @@ void main() {
     final b = volume('l', 'la', 501, pages: 8, step: 1, words: 15, line: 30);
     expect(shown(b, partBeside(a, a.passageOf(40 + 15), b)), startsWith('502B8'));
     expect(shown(a, partBeside(b, b.passageOf(60), a)), startsWith('502A0'));
+  });
+
+  test('a few stray words in the columns between do not make pages that face each other', () {
+    final b = volume('l', 'la', 502, pages: 7, step: 1, stray: 1);
+    expect(shown(b, partBeside(greek, greek.passageOf(40 + 15), b)), startsWith('504B'));
   });
 
   test('only columns of one opening face each other', () {

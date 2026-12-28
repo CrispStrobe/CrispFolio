@@ -82,7 +82,8 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 128),
+      ('hq-arabic', 131),
+      ('dcgas', 15),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
@@ -101,6 +102,13 @@ void main() {
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (name == 'dcgas') {
+          expect(fields, hasLength(3));
+          expect(revision, '7780b56659e0eac7a17d02d2bcab84089e188b96');
+          expect(path, endsWith('/ar-tei.xml'));
+          expect(entry.info().licence.corpusTier, CorpusTier.b);
+          expect(entry.info().licence.storeSafe, isFalse);
+        }
         if (name == 'arabic-vocalized' &&
             (path.startsWith('authors/al-tusi/works/') ||
                 path.startsWith('authors/al-kulayni/works/al-kafi-vol-1-book-') ||
@@ -1707,7 +1715,7 @@ void main() {
     expect({for (final w in latin) w.id}, {for (var n = 1; n <= 221; n++) 'migne-latina.$n'});
     expect(latin.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
     final greek = await worksOf(named('patrologia-graeca-migne'));
-    expect(greek, hasLength(302));
+    expect(greek, hasLength(304));
     expect(
       {for (final w in greek) int.parse(w.id.split('.')[1])},
       {for (var n = 1; n <= 161; n++) n},

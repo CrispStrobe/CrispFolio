@@ -579,6 +579,8 @@ const german = {
   'Unverified suggestions from division lengths and recurring words.':
       'Ungeprüfte Vorschläge nach Abschnittslänge und wiederkehrenden Wörtern.',
   'Unverified suggestions from division lengths.': 'Ungeprüfte Vorschläge nach Abschnittslänge.',
+  'Unverified suggestions between two saved passage links.':
+      'Ungeprüfte Vorschläge zwischen zwei gespeicherten Stellenverknüpfungen.',
   'Unverified suggestions by relative position in the whole text.':
       'Ungeprüfte Vorschläge nach relativer Position im Gesamttext.',
   'Restore original order': 'Ursprüngliche Reihenfolge wiederherstellen',
