@@ -1306,12 +1306,14 @@ def wikisource(language, code, kinds):
 
 def hebrew_wikisource():
     return wikisource('Hebrew', 'he', {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law',
-                                       'talmud': 'On the Talmud', 'mysticism': 'Kabbalah and Hasidism', 'poetry': 'Poetry'})
+                                       'talmud': 'On the Talmud', 'mysticism': 'Kabbalah and Hasidism', 'poetry': 'Poetry',
+                                       'history': 'History'})
 
 
 def arabic_wikisource():
     return wikisource('Arabic', 'ar', {'history': 'History', 'geography': 'Geography and travel', 'literature': 'Literature',
                                        'language': 'Language', 'thought': 'Law, theology and philosophy',
+                                       'law': 'Law and its principles', 'hadith': 'Hadith and its scholars',
                                        'science': 'Science and learning'})
 
 
