@@ -567,7 +567,7 @@ const _oneScriptNote =
 
 /// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
 const _greekReadNote =
-    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; they are a text of their own.';
+    'The Greek columns were read from the pictures of the scan by a model for printed polytonic Greek (CLLG). The Latin columns are left out here; of most volumes they are a text of their own.';
 
 /// Instead of [_oneScriptNote], of the volumes of Origen of which the Internet Archive has a scan that it read as Greek,
 /// Latin and Hebrew.
@@ -577,7 +577,7 @@ const _allScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65a66e442a7a01a98176216315803bfbbf944a70/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/2d4df18182a6ebc88852f31105a7aac3dc2a23b3/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'

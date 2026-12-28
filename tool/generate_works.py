@@ -842,6 +842,11 @@ def patrologia_latina_migne():
                   f"ia:{w['identifier']}", 'LicenseRef-Public-Domain', '')
 
 
+GREEK_READ = ('J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
+              'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
+              'https://doi.org/10.5281/zenodo.23999544)')
+
+
 def patrologia_graeca_migne():
     data = json.loads(read(HERE + '/tool/migne_graeca_volumes.json'))
     commit = data['clement315']['commit']
@@ -865,13 +870,13 @@ def patrologia_graeca_migne():
             # By the edition a citation finds the columns that are marks.
             if id in CORRECTED:
                 edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
+        if 'read' in CORRECTED.get(id, {}):
+            # The same, but its Greek was read again.
+            credit = GREEK_READ
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
         if (greek := id + '.grc') in CORRECTED and 'read' in CORRECTED[greek]:
             yield row(greek, 'grc', CORRECTED[greek]['bytes'], 'Patres Ecclesiae Graecae', title + ', textus Graecus',
-                      edition, place, licence,
-                      'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
-                      'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
-                      'https://doi.org/10.5281/zenodo.23999544)')
+                      edition, place, licence, GREEK_READ)
         # The Latin columns of a volume whose Greek is there from elsewhere, and further parts.
         parts = [(f'{id}.{p}', f', pars {p}') for p in (2, 3)] if n == 16 else []
         # Of these the Internet Archive has another scan whose Greek is legible.
