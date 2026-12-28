@@ -493,7 +493,9 @@ def letters(w):
     for (n, title, a, top, z, end, last), v in sorted(
         ((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: (int(re.match(r'\d+', str(x[0][0]))[0]), str(x[0][0]))
     ):
-        P, _ = stream(v, a, z, begin={a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)}, near=6 if w.get('cap') else 0)
+        P, _ = stream(
+            v, a, z, begin={a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)}, near=6 if w.get('cap') else 0, plain=n in w.get('plain', ())
+        )
         # the title of the next letter, but not the names of those who signed
         while P[-1][1] != 'p' and not re.match('Ich .*[.]$', P[-1][2]):
             P.pop()
@@ -577,6 +579,20 @@ def clean(t):
     t = re.sub(r'\s?[*＋◻˙%ᷣ]|(?<!\w)ů(?!\w)', '', t)
     t = re.sub(r'(Ewig\w{2,6}|Herrn)([.!,]?) \W?men\.$', r'\1\2 Amen.', t)
     return stops(re.sub(r'\s+', ' ', t).strip())
+
+
+def unopened(t, deep=0):
+    """The text without closing marks of speech that nothing has opened, `im nächsten Jahre“ stirbt`: they are marks of notes. `deep`: how many are open before; the number at the end is given too."""
+    out = ''
+    for i, c in enumerate(t):
+        if c == '„':
+            deep += 1
+        elif c == '“' and deep:
+            deep -= 1
+        elif c == '“' and re.search(r'[a-zäöüß]$', out) and re.match(r' [a-zäöü]', t[i + 1 :]):
+            continue
+        out += c
+    return out, deep
 
 
 def stops(t):
@@ -687,12 +703,15 @@ def tei(w, books):
         used = {}
         for c, pg, h, S in B:
             before = used.get(c, 0)
+            deep = 0
             if c is not None:
                 s += f'<div type="textpart" subtype="chapter" n="{c}{LETTERS[before]}">\n' + (
                     f'<head>{escape(heading(h))}</head>\n' if heading(h) else ''
                 )
             for k, T, *title in S:
                 T = [t for t in map(clean, shorter(joined(T))) if t]
+                for i, t in enumerate(T):
+                    T[i], deep = unopened(t, deep)
                 parts = [T]
                 if k or c is not None and len(S) == 1:
                     parts = divided(T)

@@ -399,6 +399,12 @@ class FrakturScans(unittest.TestCase):
             self.assertEqual(scan.mend(left), right)
         self.assertEqual(scan.mend('„Amen,“ so sagt er'), '„Amen,“ so sagt er')
 
+    def test_a_mark_of_a_note_read_as_the_end_of_a_quotation(self):
+        self.assertEqual(tei.unopened('Im nächsten Jahre“ stirbt der Kaiser.'), ('Im nächsten Jahre stirbt der Kaiser.', 0))
+        self.assertEqual(tei.unopened('Er sagt „vorher“ und nachher.'), ('Er sagt „vorher“ und nachher.', 0))
+        # opened in the paragraph before
+        self.assertEqual(tei.unopened('und den Sohn“ hat er gesagt.', 1), ('und den Sohn“ hat er gesagt.', 0))
+
     def test_a_mark_of_a_note_read_as_a_letter(self):
         self.assertEqual(scan.mend('lange bewahrt hat,s wenn er sagt:“ „Wer will.“'), 'lange bewahrt hat, wenn er sagt: „Wer will.“')
         self.assertEqual(scan.mend('Er sagte: „Wer will,“ „der komme.“'), 'Er sagte: „Wer will,“ „der komme.“')
