@@ -120,6 +120,8 @@ const hasAuthorExpansion = true;
 
 const hasVnIndependentReplacements = true;
 
+const hasVnSpanishWikisource = false;
+
 const hasRefTranscriptions = true;
 
 const hasZwingliOll = true;

@@ -230,6 +230,7 @@ class Collection {
             'reformed-library-a',
             'reformed-library-b',
             'vn-independent-replacements',
+            'vn-spanish-wikisource',
             'otzar-etext-a',
             'otzar-etext-b',
             'otzar-dicta',
@@ -2446,6 +2447,24 @@ final List<Collection> collections = [
         return importTei(source, info, paragraphs: true);
       },
     ),
+  if (index.hasVnSpanishWikisource)
+    Collection(
+      id: 'vn-spanish-wikisource',
+      title: 'Plato · Spanish Wikisource',
+      about: 'Historical translations by Patricio de Azcárate, optional Tier B.',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Patricio de Azcárate; Spanish Wikisource contributors, exact revision credits',
+      source: 'https://es.wikisource.org',
+      notes: const [
+        'Historical Spanish body, including notes and print-page locators where supplied. '
+            'Not independent translation or alignment gold. CC BY-SA digital witness.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
   Collection(
     id: 'vetera-library-a',
     title: 'Vetera Novis · multilingual editions',
@@ -3271,18 +3290,20 @@ final List<Collection> collections = [
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [
-      'Only works that SCTA marks for offline reading are offered; works marked download:false are left out.',
+      'Live API reading is limited to offline-enabled works; separately distributed TEI is included only with a reviewed component grant and immutable source.',
       'Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against '
           'the corpus CC BY-NC-SA 4.0 notice.',
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
-    build: (info, work, fetch) async => importScta(
-      work.place.startsWith('authors/')
+    build: (info, work, fetch) async {
+      final pinned = work.place.startsWith('authors/');
+      final source = pinned
           ? await _verifiedWitness(work, fetch)
           : await fetch(
               Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
-            ),
-      info,
-    ),
+            );
+      if (pinned) info.revision = work.place.split('|')[1];
+      return importScta(source, info);
+    },
   ),
 ];

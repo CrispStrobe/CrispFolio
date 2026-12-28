@@ -1191,6 +1191,27 @@ def author_expansion():
                   description=v['notes'],source_url=v['reader_source'])
 
 
+    # Additional GAMS letters are independently pinned; the original 42-entry
+    # receipt and its exact expected set remain untouched.
+    extra_path=HERE+'/tool/hammer_expansion_published.json'
+    if os.path.exists(extra_path):
+        extra=json.loads(read(extra_path))
+        audit=json.loads(read(HERE+'/tool/scta_priority_audit.json'))['hammer']
+        expected={e['path']:e for e in audit['editions'] if e['decision']=='publish-tier-b'}
+        if not re.fullmatch(r'[0-9a-f]{40}',extra['revision']) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',extra['receipt']):
+            raise ValueError('Unpinned further Graz letters')
+        if len(extra['files'])!=len(expected) or {v['path'] for v in extra['files']}!=set(expected):
+            raise ValueError('Incomplete further Graz letters')
+        for v in extra['files']:
+            e=expected[v['path']]
+            if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-NC-4.0'
+                    or v['id']!='author-expansion.letter-'+e['id'] or v['language']!=e['language']):
+                raise ValueError('Unverified further Graz letter '+v['path'])
+            yield row(v['id'],v['language'],v['bytes'],v['author'],v['title'],v['edition'],
+                      '|'.join((v['path'],extra['revision'],v['sha256'])),v['licence'],v['credit'],
+                      description=v['notes'],source_url=v['url'])
+
+
 def ref_transcriptions():
     receipt = json.loads(read(HERE+'/tool/ref_transcriptions_published.json'))
     audit = json.loads(read(HERE+'/tool/ref_transcriptions_audit.json'))
@@ -1675,6 +1696,8 @@ COLLECTIONS = {
     'reformed-library-b': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-b'),
     **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),
+    **({'vn-spanish-wikisource': lambda: runpy.run_path(HERE + '/tool/vn_spanish_index.py')['rows']()}
+       if os.path.exists(HERE + '/tool/vn_spanish_revision.json') else {}),
     'vetera-commentaries-a': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-a'),
     'vetera-commentaries-b': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-b'),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
@@ -1819,6 +1842,7 @@ def write_library():
 
         f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
         f.write(f"\nconst hasVnIndependentReplacements = {str(bool(parts.get('vn-independent-replacements'))).lower()};\n")
+        f.write(f"\nconst hasVnSpanishWikisource = {str(bool(parts.get('vn-spanish-wikisource'))).lower()};\n")
 
         f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
         f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")
