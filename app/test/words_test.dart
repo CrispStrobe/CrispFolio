@@ -144,7 +144,7 @@ void main() {
             for (final (title, _) in exportFormats.values) title,
             for (final d in Doubt.values) d.reason,
             for (final m in allModels) m.title,
-            for (final c in collections) ...[c.title, c.about],
+            for (final c in collections) ...[c.title, c.about, ?c.licenceSummary],
             for (final l in languageNames.values)
               if (!lang.words.containsKey(l)) l,
             for (final s in ServiceKind.values)

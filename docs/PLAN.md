@@ -103,6 +103,12 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
 
+### Local transcription of old print
+
+- **Eynollah and corrected lines**. After CrispEmbed's pull request 391 is merged, raise the pinned
+  revision in `native/build.sh` to it and check the size of the libraries. Until then both work
+  only with a library of one's own.
+
 ### Next verification
 
 - **DID-05A–C**. Run the [guard benchmark](HEXAMETER.md#guarded-latin-holdout-and-runtime)
@@ -329,3 +335,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     - Add a 1:1 active-line magnifier to `FolioScanView` and report character
       error rates on fixed historical scans for `latin`, `grc`, `fraktur`,
       `hbo` and `ar`.
+
+### HAFEZ-PD-01 · Independent print witnesses
+
+- Preserve the existing Perseus Clarke/Hammer TEI and credits as CC BY-SA 3.0 US (Tier B), including the work-level origin links. The collection has mixed rights.
+- After the one-off free publisher verifies both Toronto Clarke OCR files at an immutable HF revision, add separately labelled Tier A raw OCR variants, without sharing their passage IDs with the Perseus alignment. Record the revision and hashes. Do not label the OCR as HQ or proofread.
+- Find an independently rights-cleared complete Hammer-Purgstall 1812–13 scan, improve Fraktur OCR independently, and audit sample page/poem boundaries before adding a full Tier A reading. The current [source audit](../tool/hafez_independent_ocr.json) lists restricted, incomplete or low-quality candidates.

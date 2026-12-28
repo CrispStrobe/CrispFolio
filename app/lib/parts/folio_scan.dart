@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart'
+    show DragStartBehavior, GestureDisposition, PanGestureRecognizer;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +16,7 @@ import '../theme.dart';
 import '../words/words.dart';
 
 part 'folio_compare.dart';
+part 'line_editor.dart';
 
 /// One transcribed manuscript line with its pixel geometry on a folio scan.
 class FolioLine {
@@ -249,6 +253,7 @@ class FolioScanView extends StatefulWidget {
     required this.onSelectPassage,
     this.localImages = const {},
     this.onAttachImage,
+    this.onEditLines,
     this.onClose,
     this.onExpand,
     this.expanded = false,
@@ -272,6 +277,7 @@ class FolioScanView extends StatefulWidget {
   }) : _isComparison = true,
        selectedPassage = null,
        onAttachImage = null,
+       onEditLines = null,
        onClose = null,
        onExpand = null,
        expanded = true;
@@ -283,6 +289,10 @@ class FolioScanView extends StatefulWidget {
   final void Function(int passage) onSelectPassage;
   final Map<String, Uint8List> localImages;
   final Future<void> Function(String folio)? onAttachImage;
+
+  /// Takes the lines of a page after their layout was edited. Without it they
+  /// cannot be edited.
+  final Future<void> Function(FolioPage page, List<PageLine> lines)? onEditLines;
   final VoidCallback? onClose, onExpand;
   final bool expanded;
   final void Function(_ScanPosition)? _onViewChange;
@@ -539,6 +549,21 @@ class _FolioScanViewState extends State<FolioScanView> {
     );
   }
 
+  Future<void> _editLines(Shelf? shelf) async {
+    final page = _page;
+    final lines = await Navigator.of(context).push<List<PageLine>>(
+      MaterialPageRoute(
+        builder: (_) => LineEditorPage(
+          pack: widget.pack,
+          page: page,
+          image: _scanImage(page, shelf),
+          selectedPassage: _activeLine?.passage,
+        ),
+      ),
+    );
+    if (lines != null && mounted) await widget.onEditLines?.call(page, lines);
+  }
+
   Widget _scanMenu() => PopupMenuButton<VoidCallback>(
     tooltip: tr('Scan controls'),
     onSelected: (action) => action(),
@@ -548,6 +573,11 @@ class _FolioScanViewState extends State<FolioScanView> {
         PopupMenuItem(value: () => _zoom(1 / 1.5), child: Text(tr('Zoom out'))),
         PopupMenuItem(value: () => _setPosition(_fit), child: Text(tr('Fit page'))),
       ],
+      if (widget.onEditLines != null && _page.hasDimensions && _page.lines.isNotEmpty)
+        PopupMenuItem(
+          value: () => unawaited(_editLines(ShelfScope.maybeOf(context))),
+          child: Text(tr('Edit lines')),
+        ),
       PopupMenuItem(value: _rotate, child: Text(tr('Rotate clockwise'))),
       if (_activeLine != null)
         PopupMenuItem(value: () => _centerLine(), child: Text(tr('Center selected line'))),

@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Persian edition credits.** The collection now distinguishes historical
+  translations from digital editions in English, German and French. The two
+  Perseus editions retain their attribution, source links and CC BY-SA 3.0 US
+  licence. Independently acquired OCR has its own references.
+- **Upgrade check.** The reader moved from `069be8e4` to `1c19f435` in Chromium.
+  A truncated reading download succeeded on retry and matched its published
+  digest. Two open tabs kept the working reader through an interrupted update.
+  The new build reopened the imported Arabic text offline.
+- **Lines of a scan can be corrected.** In the proofreading view, "Edit lines" moves baselines and outlines, divides, joins, adds, deletes and sorts lines and names
+  their kind of region. Texts, notes and earlier readings move with their lines (`editPageLines` in `folio_core`), and the page index of a scanned book follows.
+- **Eynollah reads old print in Folio.** Its text line model can be the segmenter and its OCR model the recognizer, in the app and in `folio transcribe`. Lines come with outline, baseline, region
+  and reading order. A line whose outline was corrected is read by that outline, with Kraken models straightened along the baseline. Both need a CrispEmbed newer than the pinned one.
+- **PAGE XML with regions.** The export writes one region for lines that belong together, with its own outline and kind, and the reading order. Before, all lines of a page
+  stood in one region as large as the page.
 - **More Greek words linked with their Latin.** Small words such as καί, and a word that stands alone between two linked ones, now have their translation, too. Against links made by hand
   in the New Testament, the app finds 78.5 % instead of 64 %, and 96 % of its links are right as before. Theodoret on Romans has 59 % of its words linked, before 52 %. Links that rest on
   the place alone are marked as doubtful.

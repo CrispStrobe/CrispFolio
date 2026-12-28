@@ -12,6 +12,8 @@ if(NOT MSVC)
     src/crispembed.cpp
     src/ppocrv6_ocr.cpp
     src/kraken_blla.cpp
+    src/eynollah_seg.cpp
+    src/eynollah_ocr.cpp
     src/math_ocr.cpp
     src/qwen35_ocr.cpp
     src/qwen2vl_ocr.cpp
@@ -49,6 +51,23 @@ function(add_folio)
       crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
       crispembed_blla_last_error crispembed_blla_free
     )
+  endif()
+  # Straightens a line along its baseline, as Kraken does.
+  file(STRINGS ${CMAKE_SOURCE_DIR}/src/crispembed.h found_line REGEX "crispembed_line_image\\(")
+  if(found_line)
+    list(APPEND functions crispembed_line_image crispembed_line_image_free)
+  endif()
+  # Historical print with Eynollah, once it reports baselines that fit the outlines.
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/eynollah_ocr.h)
+    file(STRINGS ${CMAKE_SOURCE_DIR}/src/eynollah_ocr.h found_eynollah
+      REGEX "eynollah_ocr_baseline_path\\(")
+    if(found_eynollah)
+      list(APPEND functions
+        eynollah_seg_init eynollah_seg_lines eynollah_seg_last_error eynollah_seg_free
+        eynollah_ocr_init eynollah_ocr_set_page eynollah_ocr_line eynollah_ocr_baseline_path
+        eynollah_ocr_last_error eynollah_ocr_free
+      )
+    endif()
   endif()
   if(EXISTS ${CMAKE_SOURCE_DIR}/src/ppocrv6_ocr.cpp)
     list(APPEND functions

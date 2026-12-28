@@ -643,10 +643,11 @@ NativeHtrEngine openNativeHtrEngine({
     recognizer: resolved,
     needSegmenter: needSeg,
     needLayout: needLayout,
+    segmenterModel: segmenterModel,
   )) {
     throw UserError(
       'This CrispEmbed does not export ${resolved.name}'
-      '${needLayout ? ' + Heron' : ''}${needSeg ? ' + Kraken BLLA' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
+      '${needLayout ? ' + Heron' : ''}${needSeg ? ' + line segmenter' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
     );
   }
   return NativeHtrEngine(
