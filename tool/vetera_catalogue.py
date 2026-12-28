@@ -167,7 +167,7 @@ def parse_export(row, raw):
             holds.append('review scope of modern additions: '+sid)
     if not sources:
         raise ValueError('no language-specific bibliography')
-    sections, used = {}, set()
+    sections, usage = {}, collections.Counter()
     for parent in b.iter(NS+'div'):
         for el in parent:
             if el.tag!=NS+'div' or el.get('type') not in ('edition','translation'):
@@ -178,20 +178,39 @@ def parse_export(row, raw):
                 raise ValueError('invalid, duplicate or empty language section')
             if not source or any(not ref.startswith('#') or ref[1:] not in sources for ref in source):
                 raise ValueError('section source not identified: '+sid)
-            used.update(ref[1:] for ref in source)
+            usage.update(ref[1:] for ref in source)
             sections[sid]=len(list(el.iter(NS+'p')))
     if not sections:
         raise ValueError('no readable sections')
     # An unreferenced bibliography may still describe additional matter, so
     # keep all evidence and conservatively hold if a grant is missing.
     codes = {s['licence_code'] for s in sources.values()}
-    if len(codes)!=1:
-        holds.append('mixed component licences require individual review')
     effective = RIGHTS.get(next(iter(codes))) if len(codes)==1 else None
+    # A mixed translation needs its own audited grant map. Discovery never
+    # supplies one. Bind the review to the entire TEI (including credits and
+    # source pointers) after the publisher normalizes the export date.
+    review = row.get('component_review')
+    if review is not None:
+        actual = {sid: [src['licence_code'], usage[sid]] for sid, src in sources.items()}
+        if (holds or codes != {'CC0-1.0', 'CC-BY-4.0'} or
+                row['language'] == row['original_language'] or
+                set(usage) != set(sources) or sum(usage.values()) != len(sections) or
+                review.get('sha256') != digest(raw) or review.get('components') != actual or
+                set(review.get('scope', {})) != codes or
+                not all(isinstance(s, str) and s.strip() for s in review['scope'].values())):
+            raise ValueError('mixed translation differs from its reviewed components')
+        # Combined offer requires attribution. Individual grants stay intact.
+        effective = 'CC-BY-4.0'
+    elif len(codes)!=1:
+        holds.append('mixed component licences require individual review')
     if row['author_death'] is not None and row['author_death']>1956 and any(s['basis'].startswith('public_domain') for s in sources.values() if s['basis']):
         holds.append('recent author: review jurisdiction-specific public domain')
-    quality = ('provisional-ai-translation' if row['language']!=row['original_language'] and
-               any(s['basis']=='own_contribution' for s in sources.values()) else
+    # An open licence can also identify an AI-assisted working translation.
+    working = review is not None or any(
+        s['basis']=='own_contribution' or
+        re.search(r'\bAI[- ](?:assisted|generated|agent)\b', s['title']+' '+s['credit'], re.I)
+        for s in sources.values())
+    quality = ('provisional-ai-translation' if row['language']!=row['original_language'] and working else
                'historical-translation-review-required' if row['language']!=row['original_language'] else
                'digital-edition-review-required')
     return dict(bytes=len(raw), sha256=digest(raw), language=row['language'], sources=list(sources.values()),
