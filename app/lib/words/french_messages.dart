@@ -2,6 +2,17 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Missing or inconsistent commentary edition label":
+      "Mention d’édition du commentaire absente ou incohérente",
+  "Reichenau incunabula: corrected training excerpts":
+      "Incunables de Reichenau · extraits corrigés pour l’entraînement",
+  "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Transcriptions PAGE de la BLB corrigées à la main et regroupées en latin, allemand et textes multilingues",
+  "Malformed Reichenau TEI: {0}": "Document TEI de Reichenau mal formé : {0}",
+  "Missing or duplicate Reichenau source ID":
+      "Identifiant de source de Reichenau absent ou en double",
+  "Missing Reichenau page identifier": "Identifiant de page de Reichenau absent",
+  "Invalid Reichenau source line": "Ligne source de Reichenau invalide",
+  "No readable Reichenau ground-truth lines": "Aucune ligne de référence lisible de Reichenau",
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (arabe coranique, contextuel)',
   "Vetera Novis · Greek philosophy in English": "Vetera Novis · Philosophie grecque en anglais",
   "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 commentaires en anglais et un texte grec. Deux traductions historiques et 18 traductions provisoires par IA.",
@@ -154,6 +165,7 @@ const frenchMessages = {
       'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
+  'Source-declared references': 'Références déclarées par la source',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -890,15 +902,6 @@ const frenchMessages = {
       'Le tableau ne dit pas quel témoin a quels mots',
   'No witness is called "{0}". There are: {1}': 'Aucun témoin ne s’appelle « {0} ». Il y a : {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Ce n’est pas une collation. Il faut pour chaque témoin une colonne avec son sigle au-dessus, ou une ligne avec son sigle devant',
-  'Reichenau incunabula: corrected training excerpts':
-      'Incunables de Reichenau : extraits d’entraînement corrigés',
-  'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions': 'Transcriptions PAGE de la BLB corrigées par des humains, en latin, en allemand et dans les deux langues',
-  'Missing or duplicate Reichenau source ID':
-      'Identifiant d’une source de Reichenau manquant ou en double',
-  'Missing Reichenau page identifier': 'Identifiant d’une page de Reichenau manquant',
-  'Invalid Reichenau source line': 'Ligne non valide dans une source de Reichenau',
-  'No readable Reichenau ground-truth lines':
-      'Aucune ligne lisible dans les transcriptions de Reichenau',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

@@ -34,6 +34,18 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('a Greek commentary cannot be relabelled as a human translation', () async {
+    final collection = named('vetera-commentaries-b');
+    final fields = (await worksOf(collection)).first.row.split('\t');
+    fields[5] = 'Historical human translation';
+    final files = Files({});
+    await expectLater(
+      collection.entry(Work(fields.join('\t'))).build(files.call),
+      throwsFormatException,
+    );
+    expect(files.asked, isEmpty);
+  });
+
   test('commentaries preserve both edition pins, translator status and store limits', () async {
     final pairs = <String, Map<String, PackInfo>>{};
     final kinds = <String>[];

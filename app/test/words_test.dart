@@ -345,13 +345,22 @@ void main() {
   });
 
   test('the packages still say what is translated', () async {
+    // ShownInfo.shownEdition translates these labels from generated rows.
+    // _code intentionally excludes generated sources and translation tables.
+    final editions = <String>{
+      for (final collection in collections)
+        if (collection.id.startsWith('vetera-commentaries-'))
+          for (final work in await worksOf(collection)) ?work.edition,
+    };
+    expect(editions, isNotEmpty);
+    for (final lang in _translations) {
+      expect(editions.difference(lang.messages.keys.toSet()), isEmpty, reason: lang.name);
+    }
     final said = [
+      ...editions,
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
       ..._code('lib'),
-      // Editions, such as provisional translations: they are in the generated files.
-      for (final c in collections)
-        for (final w in await worksOf(c)) ?w.edition,
     ].join('\n').replaceAll(r'\', '');
     for (final lang in _translations) {
       expect(

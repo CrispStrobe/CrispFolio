@@ -2,6 +2,16 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Missing or inconsistent commentary edition label":
+      "Fehlende oder widersprüchliche Angabe zur Kommentarausgabe",
+  "Reichenau incunabula: corrected training excerpts":
+      "Reichenauer Inkunabeln · korrigierte Trainingsauszüge",
+  "BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions": "Manuell korrigierte PAGE-Transkriptionen der BLB in lateinischen, deutschen und mehrsprachigen Gruppen",
+  "Malformed Reichenau TEI: {0}": "Ungültiges Reichenauer TEI-Dokument: {0}",
+  "Missing or duplicate Reichenau source ID": "Fehlende oder doppelte Reichenauer Quellenkennung",
+  "Missing Reichenau page identifier": "Fehlende Reichenauer Seitenkennung",
+  "Invalid Reichenau source line": "Ungültige Reichenauer Quellzeile",
+  "No readable Reichenau ground-truth lines": "Keine lesbaren Reichenauer Referenzzeilen",
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (Koranarabisch, kontextbezogen)',
   "Vetera Novis · Greek philosophy in English":
       "Vetera Novis · Griechische Philosophie auf Englisch",
@@ -154,6 +164,7 @@ const germanMessages = {
       'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
   'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
   'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
+  'Source-declared references': 'Quellenbelegte Verweise',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
@@ -895,15 +906,6 @@ const germanMessages = {
       'Die Tabelle sagt nicht, welcher Textzeuge welche Wörter hat',
   'No witness is called "{0}". There are: {1}': 'Kein Textzeuge heißt „{0}“. Es gibt: {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Das ist keine Kollation. Sie braucht für jeden Textzeugen eine Spalte mit seinem Sigel darüber oder eine Zeile mit seinem Sigel davor',
-  'Reichenau incunabula: corrected training excerpts':
-      'Reichenauer Inkunabeln: berichtigte Übungsauszüge',
-  'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions': 'Von Menschen berichtigte PAGE-Umschriften der BLB auf Latein, Deutsch und in beiden Sprachen',
-  'Missing or duplicate Reichenau source ID':
-      'Kennung einer Reichenauer Quelle fehlt oder ist doppelt',
-  'Missing Reichenau page identifier': 'Kennung einer Reichenauer Seite fehlt',
-  'Invalid Reichenau source line': 'Ungültige Zeile in einer Reichenauer Quelle',
-  'No readable Reichenau ground-truth lines':
-      'Keine lesbaren Zeilen in den Reichenauer Umschriften',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
