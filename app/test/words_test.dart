@@ -349,6 +349,10 @@ void main() {
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
       ..._code('lib'),
+      // Their editions say what kind of text it is.
+      for (final part in ['a', 'b'])
+        File('../packages/folio_import/lib/src/works/vetera_commentaries_$part.g.dart')
+            .readAsStringSync(),
     ].join('\n').replaceAll(r'\', '');
     for (final lang in _translations) {
       expect(
