@@ -13,9 +13,12 @@ class HQReaderIndexTests(unittest.TestCase):
         classical=json.loads((index.ROOT/"tool/hq_arabic_classical_supplement.json").read_text())
         pin=json.loads((index.ROOT/"tool/hq_arabic_classical_revision.json").read_text())
         added=[dict(x,revision=pin["revision"]) for x in classical["books"]]
+        dense=json.loads((index.ROOT/"tool/hq_arabic_dense_supplement.json").read_text())
+        pin=json.loads((index.ROOT/"tool/hq_arabic_dense_revision.json").read_text())
+        added+=[dict(x,revision=pin["revision"]) for x in dense["books"]]
         plain=json.loads((index.ROOT/"tool/arabic_plain_index.json").read_text())
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain,131),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain,140),
             ("hq-hebrew",he["works"],14),
         ):
             rows=list(index.rows(name))
