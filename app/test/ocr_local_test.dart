@@ -38,6 +38,17 @@ HtrPageResult page(List<String> labels, {String model = 'one'}) => HtrPageResult
 );
 
 void main() {
+  test('flag reversed lines without moving them or losing another review reason', () {
+    final source = page(['first', 'second']);
+    final lines = source.lines.reversed.toList();
+    final rows = reviewEvidence(lines, (primary: source, second: null));
+    expect(rows.map((r) => r['original']), ['second', 'first']);
+    expect(rows.last['reason'], 'order');
+    final paired = reviewEvidence(lines, (primary: source, second: page(['second', 'other'])));
+    expect(paired.last['orderWarning'], 'true');
+    expect(paired.last['reason'], 'disagreement');
+  });
+
   test('page comparisons preserve physical lines and isolate punctuation', () {
     final primary = page(['Das iſt', 'ſein Werk.', 'Ende']);
     final secondary = page(['Das ist sein Werk! Endo'], model: 'two');

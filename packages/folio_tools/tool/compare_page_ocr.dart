@@ -39,6 +39,12 @@ void main(List<String> args) {
     }
     final ocr = (page['ocr'] ?? page) as Map<String, dynamic>;
     final rows = (ocr['lines'] as List<Object?>).cast<Map<String, dynamic>>();
+    List<num> box(int i) => (rows[i]['bbox'] as List<Object?>?)?.whereType<num>().toList() ?? [];
+    final warnings = [
+      for (var i = 1; i < rows.length; i++)
+        if (rows[i]['column'] == rows[i - 1]['column'] && ocrOrderWarning(box(i - 1), box(i)))
+          i + 1,
+    ];
     final lines = [for (final row in rows) row['text'] as String];
     final other = projectOcrPage(lines, utf8.decode(data));
     pages.add({
@@ -47,6 +53,7 @@ void main(List<String> args) {
       'primary': ocr['recognizer'] ?? source['recognizer'],
       'secondary_sha256': identity['model'],
       'aligned': other != null,
+      if (warnings.isNotEmpty) 'check_order_at': warnings,
       if (other != null)
         'lines': [
           for (final (i, line) in lines.indexed)

@@ -120,6 +120,18 @@ Map<String, String> lineEvidence(HtrLine line, LocalReading reading, List<HtrLin
 /// Keep a page recognizer's reflowed text out of the physical line editor.
 /// The unmodified secondary page stays in the page annotation.
 List<Map<String, String>> reviewEvidence(List<HtrLine> lines, LocalReading pair) {
+  final result = _readings(lines, pair);
+  for (var i = 1; i < lines.length; i++) {
+    final before = lines[i - 1], current = lines[i];
+    if (before.column == current.column && ocrOrderWarning(before.bbox, current.bbox)) {
+      result[i]['orderWarning'] = 'true';
+      result[i]['reason'] ??= 'order';
+    }
+  }
+  return result;
+}
+
+List<Map<String, String>> _readings(List<HtrLine> lines, LocalReading pair) {
   final second = pair.second;
   if (second != null && second.lines.length == 1 && second.lines.single.type == 'page') {
     final slices = projectOcrPage(

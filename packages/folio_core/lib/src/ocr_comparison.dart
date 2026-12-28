@@ -109,3 +109,16 @@ String? ocrPunctuationDraft(String original, String other) {
   });
   return result == original ? null : result;
 }
+
+/// A later line wholly above its predecessor in the same horizontal band
+/// merits inspection. Never reorder the evidence, especially across columns.
+bool ocrOrderWarning(List<num> previous, List<num> current) {
+  bool valid(List<num> box) =>
+      box.length == 4 &&
+      box.every((n) => n.isFinite && n >= 0) &&
+      box[2] > box[0] &&
+      box[3] > box[1];
+  if (!valid(previous) || !valid(current) || current[3] >= previous[1]) return false;
+  final overlap = min(previous[2], current[2]) - max(previous[0], current[0]);
+  return overlap * 2 >= max(previous[2] - previous[0], current[2] - current[0]);
+}
