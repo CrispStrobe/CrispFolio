@@ -33,13 +33,13 @@ DICTA_TARGETS = {
 def sha(data): return hashlib.sha256(data).hexdigest()
 def dump(data): return (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode()
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-def get(url, host, cap=50_000_000):
+def get(url, host, cap=50_000_000, user_agent=None):
     p=urlsplit(url)
     if p.scheme!="https" or p.hostname!=host or p.username or p.password:
         raise ValueError("unexpected URL")
     # Refuse redirects: exact source host, no fallback mirror.
     proc=subprocess.run(["curl","-fsS","--max-time","120","--max-filesize",str(cap),
-                         "--proto","=https",url],capture_output=True,check=True)
+                         "--proto","=https",*(["--user-agent",user_agent] if user_agent else []),url],capture_output=True,check=True)
     if not proc.stdout or len(proc.stdout)>cap: raise ValueError("invalid download size")
     return proc.stdout
 

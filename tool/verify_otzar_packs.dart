@@ -10,6 +10,7 @@ Future<void> main(List<String> args) async {
   final registry = jsonDecode(File(args[0]).readAsStringSync()) as Map;
   int passages = 0;
   for (final r in registry['works'] as List) {
+    if (r['reader_registered'] != null) continue; // existing PBY direct reader tested separately
     final collectionId = r['provider'] == 'dicta'
         ? 'otzar-dicta'
         : 'otzar-etext-${(r['tier'] as String).toLowerCase()}';
@@ -56,6 +57,15 @@ Future<void> main(List<String> args) async {
         (i) => pack.refs[i],
       ).any((ref) => !allowed.contains(ref))) {
         throw StateError('OCR page references shifted: ${r['id']}');
+      }
+    }
+    if (r['provider'] == 'wikisource') {
+      final keys = (r['pages'] as List).map((page) => page['key'] as String).toSet();
+      final refs = List.generate(pack.refs.length, (i) => pack.refs[i]);
+      if (keys.any((key) => !refs.any((ref) => ref.startsWith('$key.'))) ||
+          refs.any((ref) => !keys.any((key) => ref.startsWith('$key.'))) ||
+          pack.passageCount != r['reader_passages']) {
+        throw StateError('Wikisource section coverage or passage count changed');
       }
     }
     if (r['required_sections'] case final Map sections) {
