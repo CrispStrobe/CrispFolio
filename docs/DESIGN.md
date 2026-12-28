@@ -1293,8 +1293,8 @@ before it if there are several, and the siglum of the book as `witness`).
   height alone, 31 have their translation there or within a line. The others are farther off, mostly near
   footnotes, or the scans are too bad to tell.
 
-  If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 14,000 beginnings of Greek words with the
-  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of forty-five
+  If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 19,000 Greek words without their endings, with the
+  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of 144
   volumes themselves, by the first model of IBM in both directions; a word is known by what stays of it without its ending (`pairStem`). When a page is shown, each
   word is explained by those near its place, two that explain each other best are linked, and the links correct the places. That takes
   a few milliseconds for a letter of a column, so nothing is prepared or stored. A reader cannot correct these links, as they are in no file.
@@ -1306,18 +1306,33 @@ before it if there are several, and the siglum of the book as `witness`).
   instead of length (8, 18 and 34 words for the half, three quarters and nine tenths either way), and to let fewer or more neighbours decide a place.
   Until then a word was known by its first six letters. Without endings instead, 35 % of the Greek words are linked where it was 31 %, and 16 % in
   volume 134 where it was 13 %. Of the held-out ones among them 92 to 94 % are right instead of 95 or 96 %, but more in number. Learned from eight volumes, measured in three others.
-  With words from forty-five volumes instead of twenty-four, one Greek word in a hundred more is linked, just as reliably: 31, 26 and 20 % in
-  volumes 108, 149 and 156, which were in neither. Pairs that stand together fewer than five times are left out; to leave out those below eight
-  costs links of names.
+  With words from forty-five volumes instead of twenty-four, one Greek word in a hundred more is linked, just as reliably.
+
+  Since the columns of 313 works are right and 144 volumes can be counted, the list is a new one. Pairs belong to it that stand together ten times at least, and in a twentieth of all cases
+  of one of the two words. It was a fifth: that left out many a good rendering of words with several. Measured with the steps below, by the New Testament (links found, links right) and by the
+  words linked in Theodoret on Romans, his church history, Agathias and Cosmas, which were not counted, and in Chrysostom's tenth homily on Romans, which was:
+
+  | List | Found | Right | Theodoret | History | Agathias | Chrysostom | Cosmas |
+  |---|---|---|---|---|---|---|---|
+  | 45 volumes, a fifth | 78.5 % | 95.6 % | 59 % | 31 % | 26 % | 51 % | 42 % |
+  | 144 volumes, a fifth | 80.2 % | 95.7 % | 62 % | 32 % | 28 % | 55 % | 45 % |
+  | 144 volumes, a tenth | 83.7 % | 95.7 % | 67 % | 36 % | 32 % | 61 % | 49 % |
+  | 144 volumes, a twentieth | 85.5 % | 95.7 % | 70 % | 38 % | 34 % | 63 % | 51 % |
+  | 144 volumes, a fiftieth | 86.4 % | 95.8 % | 71 % | 33 % | 35 % | 64 % | 52 % |
+
+  With the Latin 5,000 words off, so that nothing is right, 10 to 20 % are linked, mostly small words, by the first list 8 to 15 %: a part of what a looser list links by chance, but most
+  of the gain is real. Of names, whose likeness was hidden, 97 to 100 % are linked rightly by each list. The second round of the learning finds no pairs that the first has not
+  found, so the first needs all volumes, too: with 14 in the first, the list was shorter than the old one.
+  Volumes 36, 82, 88, 104, 108, 149 and 156 are not counted, to measure by.
+
   Small words such as καί have another one near always, so these two rounds leave most of them out. Two more steps link them: `_between` takes, for a word that is left, the
   partner that stands where the two linked words before and after it say; `_opposite` links a word that stands alone between two linked ones, articles aside, with the single
   word between their partners, whatever the two are. Such a link is a doubtful one (`sure` .1): the app marks it, and `Renderings` does not count it.
 
   Measured by the Greek New Testament and the Vulgate, linked by hand in the PROIEL treebank (CC BY-NC-SA, so not in this repository), where 68 % of the Greek words have a partner:
-  the links found went from 64 % to 71 % by `_between` and to 78.5 % by `_opposite`, and 96 % of the links are right before and after. The words left over may not be more than
+  with the list of 45 volumes, the links found went from 64 % to 71 % by `_between` and to 78.5 % by `_opposite`, and 96 % of the links are right before and after. The words left over may not be more than
   one: with two or three in a row fewer are right. Migne's Latin is freer. In five works, with the likeness of names hidden from the
-  program, 98 to 100 % of the links by known words and 68 of 85 by place alone are right. 59 % of the words of Theodoret on Romans are linked, 51 % in Chrysostom's tenth homily on
-  Romans, 42 % in Cosmas, 26 % in Agathias. All of them can never be: every seventh word is an article, which Latin does not have.
+  program, 98 to 100 % of the links by known words and 68 of 85 by place alone are right. All words can never be linked: every seventh word is an article, which Latin does not have.
 
   `Renderings` counts from the links how a word is rendered throughout a text, for any two texts with linked words. It takes the forms of a word
   together, by lemmas or without endings, leaves out small words such as articles, and looks at 400 places of a frequent word in the app.

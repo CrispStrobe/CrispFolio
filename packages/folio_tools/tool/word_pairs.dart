@@ -90,8 +90,8 @@ class _Counts {
       ..latinWords.addAll(latinWords);
   }
 
-  /// The lines that [WordPairs.parse] reads: pairs of which one stands for the other in a fifth of all cases, and at
-  /// least five times.
+  /// The lines that [WordPairs.parse] reads: pairs of which one stands for the other in a twentieth of all cases, and at
+  /// least ten times.
   Iterable<String> lines() sync* {
     double share(
       Map<String, Map<String, double>> all,
@@ -112,9 +112,9 @@ class _Counts {
       final line = <String>[];
       for (final l in pairs[g]!.toList()..sort()) {
         // What was there a few times only may be misread, and helps hardly anywhere.
-        if (math.max(greek[g]?[l] ?? 0, latin[l]?[g] ?? 0) < 5) continue;
+        if (math.max(greek[g]?[l] ?? 0, latin[l]?[g] ?? 0) < 10) continue;
         final a = share(greek, greekWords, g, l), b = share(latin, latinWords, l, g);
-        if (math.max(a, b) >= .2) line.add('$l${two(a)}${two(b)}');
+        if (math.max(a, b) >= .05) line.add('$l${two(a)}${two(b)}');
       }
       if (line.isNotEmpty) yield '$g ${line.join(' ')}';
     }
