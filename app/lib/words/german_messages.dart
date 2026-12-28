@@ -2,45 +2,21 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "Judaica witness language mismatch": "Die Sprache der Judaica-Ausgabe stimmt nicht überein",
-  "Unverified mixed Hebrew/Aramaic edition": "Ungeprüfte Ausgabe in Hebräisch und Aramäisch",
-  "Jewish classics: independently sourced e-texts":
-      "Jüdische Klassiker aus unabhängigen Textquellen",
-  "Historical Hebrew, Midrash, Jewish thought, mysticism and translations":
-      "Historisches Hebräisch, Midrasch, jüdisches Denken, Mystik und Übersetzungen",
   "Sefaria and the individual contributors named in each edition.":
       "Sefaria und die in der jeweiligen Ausgabe genannten Mitwirkenden.",
   "Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.": "Stufe A mit Quellen- und Rechteangaben je Ausgabe. Die Abschnitte der Quelle bleiben erhalten. Vollständigkeit und Zuordnungen wurden nicht unabhängig geprüft.",
-  "Jewish classics: optional restricted e-texts":
-      "Jüdische Klassiker mit Nutzungseinschränkungen (optional)",
-  "Hebrew e-texts with non-commercial or share-alike grants": "Hebräische Texte für nichtkommerzielle Nutzung oder mit Weitergabe unter gleichen Bedingungen",
   "Tier B only; excluded from store builds. Respect each individual edition licence.": "Nur Stufe B, in App-Store-Versionen ausgeschlossen. Bitte beachten Sie die Lizenz jeder Ausgabe.",
   "Provisional AI working translation (partial)": "Vorläufige KI-Arbeitsübersetzung (Auszug)",
-  "Latin Text Archive: annotated medieval editions":
-      "Latin Text Archive · Annotierte mittelalterliche Editionen",
-  "Scholastic, political and theological texts with LTA lexical analysis":
-      "Scholastische, politische und theologische Texte mit lexikalischer Analyse des LTA",
   "Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities":
       "Latin Text Archive, Berlin-Brandenburgische Akademie der Wissenschaften",
   "Noncommercial only, Tier B. The source TEI and editor credits are preserved.": "Nur für nichtkommerzielle Zwecke (Stufe B). TEI-Quelle und Herausgeberangaben bleiben erhalten.",
   "Automatic lexical links are not manually verified. Ambiguous links remain in the source.": "Die automatisch erstellten Wortverknüpfungen sind ungeprüft. Mehrdeutige Zuordnungen bleiben in der Quelle.",
   "PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.": "Bei Lesetexten aus der Patrologia Latina fehlen einige gedruckte Satzzeichen. Es handelt sich weder um diplomatische noch um vollständige kritische Editionen.",
   "LTA lemma links are source-declared automatic analyses, not manually verified readings.": "Das LTA kennzeichnet die Lemmazuordnungen als automatisch erstellt. Sie sind nicht von Hand geprüft.",
-  "Vetera Novis · multilingual editions": "Vetera Novis · Mehrsprachige Editionen",
-  "Individually licensed multilingual editions and source section views (Tier A).": "Mehrsprachige Editionen und Abschnittsansichten der Quellen mit jeweils eigener Lizenz (Stufe A).",
-  "Public domain, CC0 or CC BY by edition": "Je nach Ausgabe gemeinfrei, CC0 oder CC BY",
   "Vetera Novis; attribution is recorded for each witness":
       "Vetera Novis · Quellenangaben zu jedem Textzeugen",
   "Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.": "Vorläufige Übersetzungen dienen als Lesehilfe und sind nicht unabhängig wissenschaftlich geprüft. Genaue Abschnittsverweise ordnen keine einzelnen Wörter zu.",
-  "Vetera Novis · multilingual editions (restricted open)":
-      "Vetera Novis · Mehrsprachige Editionen mit Nutzungseinschränkungen",
-  "Separately cleared optional witnesses, omitted from store builds (Tier B).":
-      "Einzeln geprüfte, optionale Textzeugen, die in den Store-Versionen fehlen (Stufe B).",
-  "Per-edition open licences with additional restrictions":
-      "Offene Lizenzen mit zusätzlichen Bedingungen je nach Ausgabe",
   "Respect the exact per-edition licence, including share-alike or noncommercial restrictions.": "Bitte die Lizenz jeder Ausgabe beachten, insbesondere zur Weitergabe unter gleichen Bedingungen oder zur nichtkommerziellen Nutzung.",
-  "Unknown VN language witness label": "Unbekannte Bezeichnung der Sprachfassung bei Vetera Novis",
-  "Unsupported VN witness kind": "Nicht unterstützte Art von Textzeugen bei Vetera Novis",
   "Historical digital edition; transcription unreviewed":
       "Historische Digitalausgabe mit ungeprüfter Transkription",
   "Historical digital edition; transcription unreviewed (section view)":
@@ -961,6 +937,32 @@ const germanMessages = {
       'Die Tabelle sagt nicht, welcher Textzeuge welche Wörter hat',
   'No witness is called "{0}". There are: {1}': 'Kein Textzeuge heißt „{0}“. Es gibt: {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Das ist keine Kollation. Sie braucht für jeden Textzeugen eine Spalte mit seinem Sigel darüber oder eine Zeile mit seinem Sigel davor',
+  'Latin Text Archive: annotated medieval editions':
+      'Latin Text Archive: annotierte mittelalterliche Ausgaben',
+  'Scholastic, political and theological texts with LTA lexical analysis':
+      'Scholastische, politische und theologische Texte mit lexikalischer Analyse des LTA',
+  'Vetera Novis · multilingual editions': 'Vetera Novis · mehrsprachige Ausgaben',
+  'Individually licensed multilingual editions and source section views (Tier A).':
+      'Einzeln lizenzierte mehrsprachige Ausgaben und Ansichten nach Quellenabschnitten (Stufe A).',
+  'Public domain, CC0 or CC BY by edition': 'Gemeinfrei, CC0 oder CC BY je nach Ausgabe',
+  'Vetera Novis · multilingual editions (restricted open)':
+      'Vetera Novis · mehrsprachige Ausgaben (eingeschränkt offen)',
+  'Separately cleared optional witnesses, omitted from store builds (Tier B).':
+      'Gesondert geprüfte optionale Textzeugen, in Store-Builds ausgelassen (Stufe B).',
+  'Per-edition open licences with additional restrictions':
+      'Offene Lizenzen je Ausgabe mit zusätzlichen Auflagen',
+  'Unsupported VN witness kind': 'Nicht unterstützte Art eines Vetera-Novis-Textzeugen',
+  'Unknown VN language witness label': 'Unbekannte Sprachkennung eines Vetera-Novis-Textzeugen',
+  'Jewish classics: independently sourced e-texts':
+      'Jüdische Klassiker: unabhängig bezogene E-Texte',
+  'Historical Hebrew, Midrash, Jewish thought, mysticism and translations':
+      'Historisches Hebräisch, Midrasch, jüdisches Denken, Mystik und Übersetzungen',
+  'Jewish classics: optional restricted e-texts':
+      'Jüdische Klassiker: optionale eingeschränkte E-Texte',
+  'Hebrew e-texts with non-commercial or share-alike grants':
+      'Hebräische E-Texte mit nichtkommerziellen oder Share-Alike-Lizenzen',
+  'Judaica witness language mismatch': 'Sprache des Judaica-Textzeugen stimmt nicht überein',
+  'Unverified mixed Hebrew/Aramaic edition': 'Ungeprüfte gemischt hebräisch-aramäische Ausgabe',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

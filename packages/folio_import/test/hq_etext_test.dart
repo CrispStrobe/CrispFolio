@@ -126,8 +126,8 @@ void main() {
         'categories': ['Talmud', 'Bavli', 'Seder Moed'],
         'sectionNames': ['Daf', 'Line'],
         'text': [
-          [],
-          [],
+          <String>[],
+          <String>[],
           ['מלה'],
           ['אמר'],
         ],
