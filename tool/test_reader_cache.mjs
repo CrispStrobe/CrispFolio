@@ -1,0 +1,67 @@
+// node --test tool/test_reader_cache.mjs
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const sw = readFileSync(new URL('../app/web/sw.js', import.meta.url), 'utf8');
+const scope = 'https://reader.example/library/';
+
+function setup(missing) {
+  const handlers = {}, added = [], removed = [], fetched = [];
+  const cache = {
+    add: async request => {
+      if (request.url === missing) throw Error('Cannot install');
+      added.push(request.url);
+    },
+    match: async request => request === './index.html' ? 'offline' : undefined,
+    put: async () => {}
+  };
+  const self = {
+    registration: {scope},
+    clients: {claim: async () => {}},
+    addEventListener: (key, fn) => {handlers[key] = fn;}
+  };
+  const caches = {
+    open: async () => cache,
+    keys: async () => ['crispfolio-' + scope + '|old', 'crispfolio-https://reader.example/other/|v1'],
+    delete: key => removed.push(key),
+  };
+  class LocalRequest {
+    constructor(url) { this.url = url; }
+  }
+  runInNewContext(sw, {self, caches, URL, Request: LocalRequest, fetch: async request => {
+    fetched.push(request.url);
+    return {status: 200};
+  }});
+  function dispatch(type, path = '', extra = {}) {
+    let result;
+    const respond = value => {result = value;};
+    handlers[type]({waitUntil: respond, respondWith: respond,
+      request: {method: 'GET', url: new URL(path, scope).href, headers: new Headers(), ...extra}});
+    return result;
+  }
+  return {dispatch, added, removed, fetched};
+}
+
+test('failed shell install rejects the upgrade', async () => {
+  const state = setup('./index.html');
+  await assert.rejects(state.dispatch('install'), /Cannot install/);
+  assert.deepEqual(state.removed, []);
+});
+
+test('offline navigation and updates stay within the deployment path', async () => {
+  const {dispatch, added, removed, fetched} = setup();
+  await dispatch('install');
+  assert.ok(added.includes('./index.html'));
+  await dispatch('activate');
+  assert.deepEqual(removed, ['crispfolio-' + scope + '|old']);
+  assert.equal(await dispatch('fetch', '?page=1', {mode: 'navigate'}), 'offline');
+  for (const path of ['../other/worker.js', 'readings/v1/lane.folio.gz', 'sources/a', 'models/a']) {
+    assert.equal(dispatch('fetch', path), undefined);
+  }
+  assert.equal(dispatch('fetch', 'scan', {headers: new Headers({Range:'bytes=0-4'})}), undefined);
+  assert.equal(dispatch('fetch', 'version.json', {cache:'no-store'}), undefined);
+  await dispatch('fetch', 'version.json');
+  assert.deepEqual(fetched, [scope + 'version.json']);
+});

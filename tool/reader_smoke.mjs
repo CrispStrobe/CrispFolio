@@ -13,7 +13,7 @@ const browser = await chromium.launch({
   args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
 });
 try {
-  const page = await browser.newPage({locale: 'en-US', viewport: {width: 1260, height: 900}});
+  const page = await browser.newPage({locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 900}});
   page.setDefaultTimeout(90000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

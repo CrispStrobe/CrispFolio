@@ -10,8 +10,8 @@ from urllib.request import urlopen
 
 REQUIRED = {
     'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'main.dart.wasm',
-    'worker_bootstrap.js', 'worker.js', 'worker.wasm', 'worker.mjs',
-    'model-inventory.json', 'version.json',
+    'worker_bootstrap.js', 'worker.js', 'worker.wasm', 'worker.mjs', 'worker.support.js',
+    'model-inventory.json', 'version.json', 'sw.js', 'manifest.json',
 }
 
 

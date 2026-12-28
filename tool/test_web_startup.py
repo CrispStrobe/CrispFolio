@@ -47,6 +47,8 @@ class StartupTest(unittest.TestCase):
         (self.site / "ocr-codecs").mkdir()
         (self.site / "ocr-codecs/model.wasm").write_bytes(b"ocr")
 
+        (self.site / "main.dart_module4.wasm").touch()
+        (self.site / "main.dart.js_1.part.js").touch()
         urls = write_service_worker(self.site, "0.2.0-abc123")
         rendered = sw.read_text(encoding="utf-8")
         self.assertIn("0.2.0-abc123", rendered)
@@ -54,6 +56,8 @@ class StartupTest(unittest.TestCase):
         self.assertIn("./manifest.json", urls)
         self.assertIn("./main.dart.wasm", urls)
         self.assertNotIn("./sw.js", urls)
+        self.assertNotIn("./main.dart_module4.wasm", urls)
+        self.assertNotIn("./main.dart.js_1.part.js", urls)
         self.assertNotIn("./main.dart.part.1.wasm", urls)
         self.assertFalse(any(u.startswith("./sources/") for u in urls))
         self.assertFalse(any(u.startswith("./ocr-codecs/") for u in urls))

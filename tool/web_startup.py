@@ -54,7 +54,7 @@ def write_service_worker(site: Path, version: str) -> list[str]:
         if rel.name.startswith(".") or rel.suffix == ".symbols" or rel.suffix == ".map":
             continue
         # Keep deferred wasm parts out of initial install precache; they are cached on demand.
-        if ".part." in rel.name:
+        if ".part." in rel.name or rel.name.startswith("main.dart_module"):
             continue
         urls.append("./" + "/".join(quote(part) for part in rel.parts))
 
