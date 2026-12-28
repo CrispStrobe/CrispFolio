@@ -184,6 +184,29 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | ARI-06 | Bounded statistical/model sentence suggestions and digest-guarded local cache implemented; independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
 | ARI-07 | Comparative TEI preserves distinct edition-local refs and estimated links; validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
+### Vetera Novis Greek commentary refresh (VN-01–04, 2026-12-28)
+
+The [Vetera Novis library](https://vetera-novis.com/) advertises a growing set
+of Greek commentaries on Aristotle and Plato with English. Reconcile its
+current public catalogue with our Dec 25 snapshot (`tool/vetera_novis_works.json`)
+and the existing [source register](docs/SOURCES.md). This is an edition-level
+delta, not a bulk reimport: a work already in First1K Greek or CAG can still
+benefit from an independently corrected edition. The advertised set of 20
+requires a complete inventory before claiming parity. Coordinate with ARI-04–07
+for shared alignment, citation and parallel-reader mechanisms.
+
+| ID | Next action | Acceptance checks |
+| --- | --- | --- |
+| VN-01 | Inventory the live Greek Aristotle/Plato commentary set and compare work, edition and language coverage against both generated Vetera Novis catalogues and First1K/CAG. Start with Alexander of Aphrodisias (*Metaphysics*, *De anima*, *Mantissa*), Themistius (*De anima*), Asclepius (*Metaphysics* I–VII), Michael of Ephesus/Pseudo-Alexander (VI–XIV), Philoponus, Simplicius, Ammonius, Syrianus and Proclus. | Record canonical work/edition IDs, source and edition dates, editor/translator, language, completeness, corrected-text status, available rights evidence, and whether each is already present, an edition delta or missing. Resolve attribution and book boundaries; distinguish complete texts from excerpts. Do not equate public readability with redistribution rights. |
+| VN-02 | Acquire cleared high-quality Greek edition deltas first, including correction-rich witnesses; retain existing independent editions. | Verify text and transcription rights individually; Tier A for permissive/PD, Tier B for eligible restricted open terms under project policy; exclude ND, research-only and unverified rights. Respect site robots/access conditions (use authorised export or permission when needed). Preserve source attribution, revision, references and checksums; upload cleared artefacts to HF, verify bytes and generated reader URLs before cataloguing. Link-only otherwise. |
+| VN-03 | Add Greek–English parallel editions only where translation redistribution is independently established; seek suitable public-domain historical English editions as alternatives. | Identify translator, edition and translation-specific licence, and disclose machine-assisted versus human translation and review status. Reuse ARI-06 alignment with edition-local citations, confidence and abstention; no fabricated complete or verified translation alignment. |
+| VN-04 | Connect commentary passages to the original Aristotle/Plato passages and related commentaries in the existing scholarly reader. | Preserve source-attested Bekker/Stephanus references, source edition and book/chapter; label inferred links distinctly. Test multiple independent commentators, ambiguous references, omitted spans, duplicate versions and link roundtrips with small offline fixtures. |
+
+Do not merge modern copyrighted base editions or English renderings solely
+on the strength of the website's availability. Track acquisition/review
+evidence in the source register; keep corpus-only changes free of redundant
+CI runs and reuse existing test jobs for reader changes.
+
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
