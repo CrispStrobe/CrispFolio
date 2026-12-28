@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
+  pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %; the words that the word
+  list links with one there, which shows whether it is the right place, went from 8 % to 26 %.
+- **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
+  from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
 - **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
   could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
 - **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
