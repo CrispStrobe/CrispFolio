@@ -657,7 +657,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = '43effa70627081bc3054fa78e3b714900ecc7ffc';
+const _persianCommit = '17aa9e7faf5922d8b6c1d62e6fae68f01efa99c2';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1658,7 +1658,8 @@ final List<Collection> collections = [
     title: 'Persian Poets in English and German',
     about:
         'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
-        'all six, Khayyam’s quatrains, Saadi’s Golestan and Bustan, Iqbal, and Hafez; the Bustan and Hafez also in German',
+        'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, and Hafez; '
+        'the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
@@ -1678,6 +1679,8 @@ final List<Collection> collections = [
       'Whinfield translated about an eighth of the Masnavi and tells in prose what happens between; s1, s2 are '
           'these summaries.',
       'FitzGerald rendered Khayyam very freely; 41 of his 101 stanzas stand beside a Persian quatrain.',
+      'His Bird-Parliament retells about a quarter of Attar’s poem in an order of its own. Each passage has the '
+          'number of the tale or of the couplets that it retells, such as 7.2 or 19.2.38-47.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(

@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
+  retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for
+  19.2.40 finds it.
 - **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
   number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;

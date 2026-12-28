@@ -12,4 +12,5 @@ persian-de.saadi-bostan-rueckert	de	479	Saadi	Bostan (Rückert)	Saadi’s Bostan
 persian-en.saadi-gulistan-ross	en	249	Saadi	The Gulistan (Ross)	The Gulistan, or Flower-Garden (1823), in: The Persian Literature, vol. 2 (New York, 1900); tr. James Ross	persian/saadi-gulistan-ross.xml
 persian-en.khayyam-quatrains-whinfield	en	227	Omar Khayyam	The Quatrains (Whinfield)	The Quatrains of Omar Khayyam (London, 1883), in: The Sufistic Quatrains of Omar Khayyam (New York, 1903); tr. Edward Henry Whinfield	persian/khayyam-quatrains-whinfield.xml
 persian-en.khayyam-rubaiyat-fitzgerald	en	38	Omar Khayyam	Rubaiyat of Omar Khayyam (FitzGerald)	Rubaiyat of Omar Khayyam, in its last form of 101 stanzas, as printed in Edward Heron-Allen’s analysis (London, 1899), in: The Sufistic Quatrains of Omar Khayyam (New York, 1903); tr. Edward FitzGerald	persian/khayyam-rubaiyat-fitzgerald.xml
+persian-en.attar-bird-parliament-fitzgerald	en	88	Attar of Nishapur	Bird-Parliament (FitzGerald)	A Bird’s-Eye View of Farid-Uddin Attar’s Bird-Parliament, in: Letters and Literary Remains, vol. 2 (London, 1889); tr. Edward FitzGerald	persian/attar-bird-parliament-fitzgerald.xml
 ''';

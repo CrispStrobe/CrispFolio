@@ -424,6 +424,38 @@ class Pack {
     return _prefixIndex[ref] ?? const [];
   }
 
+  /// The passages that have several numbers of a section, by the section: `19.2.38-47` in `19.2`.
+  late final Map<String, List<({int from, int to, int passage})>> _spans = () {
+    final out = <String, List<({int from, int to, int passage})>>{};
+    for (var i = 0; i < refs.length; i++) {
+      if (spanOf(refs[i]) case (final section, final from, final to)) {
+        (out[section] ??= []).add((from: from, to: to, passage: i));
+      }
+    }
+    return out;
+  }();
+
+  /// The passage that has several numbers, among them [ref]: `19.2.38-47` for `19.2.40`. Null if there is none.
+  int? spanning(String ref) {
+    if (_spans.isEmpty) return null;
+    final dot = ref.lastIndexOf('.'), number = int.tryParse(ref.substring(dot + 1));
+    if (number == null) return null;
+    for (final s in _spans[dot < 0 ? '' : ref.substring(0, dot)] ?? const <Never>[]) {
+      if (s.from <= number && number <= s.to) return s.passage;
+    }
+    return null;
+  }
+
+  static final _span = RegExp(r'^(?:(.*)\.)?(\d+)-(\d+)$');
+
+  /// The section of [ref] and its first and last number, if it has several: `19.2`, 38 and 47 for `19.2.38-47`.
+  static (String, int, int)? spanOf(String ref) {
+    if (!ref.contains('-')) return null;
+    final m = _span.firstMatch(ref);
+    final from = int.tryParse(m?[2] ?? ''), to = int.tryParse(m?[3] ?? '');
+    return from == null || to == null || to <= from ? null : (m![1] ?? '', from, to);
+  }
+
   /// Passages for a reference as a reader writes it, ranges included:
   /// `Joh 1,1-5`, `Mk 1-2`, `§ 3-7`. Where the text does not have the letter of a
   /// place, as in `PG 3, 585 B`, the number alone leads to it. In the Quran, the
@@ -483,8 +515,9 @@ class Pack {
   };
 
   List<int> _resolve(String ref) {
-    final single = find(normaliseRef(ref, info.references));
+    final written = normaliseRef(ref, info.references), single = find(written);
     if (single.isNotEmpty) return single;
+    if (spanning(written) case final passage?) return [passage];
     final parts = ref.split(RegExp('[-–]'));
     if (parts.length != 2) {
       final found = _markedAs(ref);

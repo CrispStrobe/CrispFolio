@@ -160,8 +160,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Persian texts
 
-- English beside the works [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): FitzGerald's *Bird-Parliament* and Field's
-  *Alchemy of Happiness*. Neither is on Project Gutenberg; they could be read
+- English beside Ghazali's *Kimiya-ye Saʿadat* [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): Field's
+  *Alchemy of Happiness* (1910). It is not on Project Gutenberg; it could be read
   from scans as [the two translations of the *Bustan*](SOURCES.md#persian-poets-in-english-and-german) were.
 
 ### Translations of the Church Fathers

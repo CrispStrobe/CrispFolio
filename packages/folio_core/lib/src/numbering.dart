@@ -75,8 +75,8 @@ final _alongsideCache = Expando<Expando<Map<int, List<int>>>>();
 /// The passages of [other] that hold the same text as [passage] of [pack].
 /// Differences in counting biblical verses are allowed for, and titles of
 /// psalms that an edition prints within the first verse. If [other] is divided
-/// less finely, it is the passage that [passage] is a part of: 5.47 for 5.47.2, or the group of lines
-/// from 35 on for line 37 ([LineGroups]).
+/// less finely, it is the passage that [passage] is a part of: 5.47 for 5.47.2, 5.40-50 for 5.47, or the group of
+/// lines from 35 on for line 37 ([LineGroups]).
 List<int> alongside(Pack pack, int passage, Pack other) {
   final byOther = _alongsideCache[pack] ??= Expando<Map<int, List<int>>>();
   final cache = byOther[other] ??= <int, List<int>>{};
@@ -105,6 +105,12 @@ List<int> besideByNumber(Pack pack, int passage, Pack other) {
   if (pack.info.references != 'bible' || pack.info.numbering == other.info.numbering) {
     final found = other.find(ref);
     if (found.isNotEmpty || pack.info.references == 'bible') return found;
+    if (other.spanning(ref) case final several?) return [several];
+    if (Pack.spanOf(ref) case (final section, final from, final to)) {
+      final above = section.isEmpty ? '' : '$section.';
+      final own = [for (var n = from; n <= to; n++) ...other.find('$above$n')];
+      if (own.isNotEmpty) return own;
+    }
     for (var dot = ref.lastIndexOf('.'); dot > 0; dot = ref.lastIndexOf('.', dot - 1)) {
       final larger = other.find(ref.substring(0, dot));
       if (larger.isEmpty) continue;
@@ -156,6 +162,10 @@ List<int>? partsBeside(Pack pack, int passage, Pack other) {
   }
   if (alongside(pack, passage, other) case [final whole]) {
     final ref = other.refs[whole];
+    if (Pack.spanOf(ref) != null) {
+      final parts = besideByNumber(other, whole, pack);
+      return parts.length > 1 && parts.contains(passage) ? parts : null;
+    }
     if (pack.refs[passage].startsWith('$ref.')) {
       // What the other text has itself, such as a heading, is not among them.
       final own = {
