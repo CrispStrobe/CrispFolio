@@ -361,10 +361,11 @@ class _ReaderState extends State<_Reader> {
     if (list == null) return;
     int? top;
     for (final MapEntry(key: passage, value: row) in _rows.entries) {
+      if (top != null && passage >= top) continue;
       final box = row.findRenderObject() as RenderBox?;
       if (box == null || !box.attached || !box.hasSize) continue;
       final bottom = box.localToGlobal(Offset(0, box.size.height), ancestor: list).dy;
-      if (bottom > 24 && (top == null || passage < top)) top = passage;
+      if (bottom > 24) top = passage;
     }
     if (top != null) _controller!.trackPassage(top);
   }

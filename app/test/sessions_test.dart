@@ -497,4 +497,37 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Favorites tab batch downloads missing favorites and StatusBar links to queue', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final offered = catalogue.first;
+    final missingId = offered.info().id;
+    final shelf = await shelfWith([greek()]);
+    await shelf.sessions.toggleFavoriteAsset(missingId);
+    await shelf.sessions.enqueue(offered, startNow: false);
+
+    // StatusBar on HomePage shows paused queue indicator and opens Download queue tab.
+    await tester.pumpWidget(FolioApp(shelf: shelf));
+    await tester.pumpAndSettle();
+    expect(find.text('Download queue · Paused'), findsOneWidget);
+    await tester.tap(find.text('Download queue · Paused'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(missingId), findsOneWidget);
+
+    // Remove the paused task, then batch-download missing favorite from Favorites tab.
+    await tester.tap(find.byTooltip('Remove from queue'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Favorites'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Download missing'));
+    await tester.pumpAndSettle();
+    expect(shelf.has(missingId), isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }
