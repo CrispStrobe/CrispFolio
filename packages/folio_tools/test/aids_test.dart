@@ -60,6 +60,16 @@ void main() {
       'talmud-commentaries.rashi.berakhot',
       'talmud-commentaries.tosafot.berakhot',
       for (final who in ['ramban', 'ritva', 'agadot']) 'talmud-novellae.$who.berakhot',
+      for (final who in [
+        'shita',
+        'chokhmat-shlomo',
+        'halachot',
+        'penei-yehoshua',
+        'gilyon-hashas',
+        'eiger',
+        'rashash',
+      ])
+        'talmud-acharonim.$who.berakhot',
     ]);
     final hebrew = _info('hbo', 'bible');
     expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));

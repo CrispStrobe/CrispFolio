@@ -151,9 +151,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   do not have the numbers of the comments. Compare the quoted words
   instead, to place these commentaries beside the Tur. Find a free text of
   chapters 1–186 of *Mishnah Berurah*.
-- Review later Babylonian Talmud commentaries by Penei Yehoshua, Akiva Eiger
-  and Chatam Sofer. Check Rashba’s edition rights and test matching quotes
-  introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
+- Check Rashba’s edition rights. Show the second series of Chatam Sofer on
+  Chullin and Ketubot beside the tractate. Find better lines for *Haflaah*
+  and *Chiddushei HaRim*, whose comments run over several paragraphs. Check for duplicate editions in
   the vocalized and biblical commentary collections.
 - **Medieval Hebrew poets** Locate editions before 1931 of Shmuel ha-Nagid,
   Ibn Gabirol, Judah Halevi and Moses ibn Ezra. Check editions by Brody,

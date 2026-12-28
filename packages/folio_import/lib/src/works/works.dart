@@ -70,6 +70,7 @@ import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
 import 'tafsir.g.dart' deferred as tafsir;
+import 'talmud_acharonim.g.dart' deferred as talmud_acharonim;
 import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'talmud_novellae.g.dart' deferred as talmud_novellae;
 import 'targums.g.dart' deferred as targums;
@@ -238,6 +239,9 @@ Future<String> rowsOf(String collection) async {
     case 'talmud-novellae':
       await talmud_novellae.loadLibrary();
       return talmud_novellae.rows;
+    case 'talmud-acharonim':
+      await talmud_acharonim.loadLibrary();
+      return talmud_acharonim.rows;
     case 'mishneh-torah':
       await mishneh_torah.loadLibrary();
       return mishneh_torah.rows;
