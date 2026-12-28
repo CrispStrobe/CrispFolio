@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-28",
   "hf_revision": "5b80c02da41c3074e8b9d6c62952dbba4d87b460",
-  "status": "active-exposure-confirmed; quarantine pending",
+  "status": "quarantined",
   "records": [
     {
       "id": "proclus/elementatio-theologica-proclus/vetera-novis/grc-tei",
@@ -20,5 +20,8 @@
       "manifest": true
     }
   ],
-  "action": "Run python tool/vn_legacy_holds.py --publish with existing HF secret in next VN publication job; verify current raw paths and catalog/manifest absence. Preserve all history and independent replacements; no rights clearance implied."
+  "action": "Both held raw paths and active catalogue records were removed. Retain the immutable historical receipts and exclude both identities from reacquisition and reader offers.",
+  "verified": "2026-12-29",
+  "quarantine_revision": "d1ef189a2ae83bb7ec3fbb96f3214461e62f191e",
+  "run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291"
 }

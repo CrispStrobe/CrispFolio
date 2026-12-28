@@ -290,16 +290,11 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
   Verify Volkmann 1883 and the historical English editions independently.
   Resolve the conflicting Dodds coverage for propositions 66–211. Keep the
   two legacy holds and retain share-alike terms on derived transcriptions.
-- **VN-05–08/10** Check publication receipts for the nine English working
-  translations and nine [Spanish dialogues](tool/vn_spanish_works.json)
-  before offering them. Review the remaining English candidates, Frassen
+- **VN-05–08/10** Review the remaining English candidates, Frassen
   metadata and Portuguese attribution gaps. Resolve the six base-edition
-  holds before deriving further companion texts.
-- **VN-08/12** Check the two held Proclus objects against
-  [the recorded paths](tool/vn_legacy_exposure.json). Verify their removal
-  from the active catalogue and payloads in the shared publication job.
-  Preserve unrelated source records and publication history.
-
+  holds before deriving further companion texts. Review the [387 structural
+  matches](tool/vetera_library_releases/20261229-b04-alignment.json) before
+  using them to evaluate translations.
 - **VN-12** Review the [withheld editions](docs/VN-WITHHELD-EDITIONS.md)
   against independent sources. Keep rights holds separate from incomplete
   exports and exclude unverified supplementary text.

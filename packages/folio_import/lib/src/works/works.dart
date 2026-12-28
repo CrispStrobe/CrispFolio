@@ -108,6 +108,7 @@ import 'vetera_library_b.g.dart' deferred as vetera_library_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'vn_independent_replacements.g.dart' deferred as vn_independent_replacements;
+import 'vn_spanish_wikisource.g.dart' deferred as vn_spanish_wikisource;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
 import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
@@ -121,7 +122,7 @@ const hasAuthorExpansion = true;
 
 const hasVnIndependentReplacements = true;
 
-const hasVnSpanishWikisource = false;
+const hasVnSpanishWikisource = true;
 
 const hasRefTranscriptions = true;
 
@@ -163,6 +164,9 @@ Future<String> rowsOf(String collection) async {
     case 'vn-independent-replacements':
       await vn_independent_replacements.loadLibrary();
       return vn_independent_replacements.rows;
+    case 'vn-spanish-wikisource':
+      await vn_spanish_wikisource.loadLibrary();
+      return vn_spanish_wikisource.rows;
     case 'vetera-commentaries-a':
       await vetera_commentaries_a.loadLibrary();
       return vetera_commentaries_a.rows;

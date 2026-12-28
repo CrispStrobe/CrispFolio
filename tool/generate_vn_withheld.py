@@ -140,7 +140,7 @@ def markdown(d):
     for r in d['partial_published']:
         lines.append(f"| {esc(r['title'])} ({r['language']}) | {r['published_sections']}/{r['original_sections']} | {r['missing_sections']} |")
     lines += ['', '## Historical raw HF exposure', '',
-              'Two previously published composites/scope-mismatched witnesses are recorded as legacy reader holds. Both are excluded from generated reader offers. The exact two legacy files and their variant/manifest records were confirmed active at HF revision 5b80c02da41c3074e8b9d6c62952dbba4d87b460. See tool/vn_legacy_exposure.json. The rebuild and reacquisition guards exclude them; python tool/vn_legacy_holds.py --publish is prepared for the next VN job to remove only these exact active paths and catalogue entries with digest/parent checks. Remote quarantine is pending; historical immutable receipts remain intact. Do not treat an immutable historical URL as permission to redistribute.', '',
+              'The [publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291) verified removal of both held raw files and their active catalogue and manifest records at HF revision d1ef189a2ae83bb7ec3fbb96f3214461e62f191e. The rebuild and reacquisition guards still exclude both identities. Historical receipts remain intact. See tool/vn_legacy_exposure.json.', '',
               'See `tool/vn_withheld_editions.json` for machine-readable reasons, reported source declarations, prior original references, alternative leads, and per-edition next actions.', '']
     return '\n'.join(lines)
 
