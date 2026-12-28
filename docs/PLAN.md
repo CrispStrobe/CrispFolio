@@ -133,8 +133,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Corpus identity and attribution
 
-- Identify the remaining anonymous quotations in Athenaeus and extend
-  speaker attribution to Gellius, Macrobius and GLAUx.
 - Match new Arabic, Hebrew and early modern works to existing editions.
   Check the four charter volumes for remnants of inline note markers.
 
