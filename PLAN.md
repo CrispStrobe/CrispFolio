@@ -186,7 +186,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 
 ### Vetera Novis Greek commentary refresh (VN-01–04, 2026-12-28)
 
-The [Vetera Novis library](https://vetera-novis.com/) advertises a growing set
+The [Vetera Novis library](https://veteranovis.org/) advertises a growing set
 of Greek commentaries on Aristotle and Plato with English. Reconcile its
 current public catalogue with our Dec 25 snapshot (`tool/vetera_novis_works.json`)
 and the existing [source register](docs/SOURCES.md). This is an edition-level
