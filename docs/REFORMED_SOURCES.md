@@ -74,13 +74,20 @@ Seven published volumes of Cotton Mather's *Biblia Americana* (1693–1728), edi
 - **AI translations** linked on RBO without open redistribution licences (Monergism *"All rights reserved"* e-books, *The Faith Received* at Mere Orthodoxy, and unlicensed Discord/Substack translations).
 - **Internet Archive Controlled Digital Lending** links and US-only non-renewal Loeb volumes.
 
+## Publication receipt
+
+- **Hugging Face dataset**: `cstr/crispfolio-sources` at immutable commit `b9db52725ebdcfbdcf326e04d8820ea8a55b251b`
+- **Publication workflow run**: [reformed-library-publish.yml #52403061706](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403061706)
+- **Verified totals**: 72 works (65 Tier A in `reformed-library-a`, 7 Tier B in `reformed-library-b`), 7,401 sections, 126,381 paragraphs, 11,837,297 words, 76,372,110 TEI bytes; Dart smoke import verified 72/72 packs (`41,007` passages, `11,907,527` tokens).
+- **Pinned release & revision files**: [`tool/reformed_library_release.json`](../tool/reformed_library_release.json) and [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json).
+
 ## Verification and reproduction
 
 ```sh
 python3 -m unittest discover -s tool -p test_reformed_library.py -v
 python3 tool/reformed_library.py --cache /path/to/cache --output /path/to/out
 dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_release.json /path/to/out
-python3 tool/reformed_library_index.py --registry tool/reformed_library_release.json --revision <HF_COMMIT>
+python3 tool/reformed_library_index.py --registry tool/reformed_library_release.json --revision b9db52725ebdcfbdcf326e04d8820ea8a55b251b
 python3 -I tool/generate_works.py SOURCES reformed-library-a reformed-library-b
 python3 tool/verify_catalog.py
 ```

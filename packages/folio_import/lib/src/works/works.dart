@@ -83,6 +83,8 @@ import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'reformed_library_a.g.dart' deferred as reformed_library_a;
+import 'reformed_library_b.g.dart' deferred as reformed_library_b;
 import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
@@ -140,6 +142,12 @@ Future<String> rowsOf(String collection) async {
     case 'vetera-library-b':
       await vetera_library_b.loadLibrary();
       return vetera_library_b.rows;
+    case 'reformed-library-a':
+      await reformed_library_a.loadLibrary();
+      return reformed_library_a.rows;
+    case 'reformed-library-b':
+      await reformed_library_b.loadLibrary();
+      return reformed_library_b.rows;
     case 'vn-independent-replacements':
       await vn_independent_replacements.loadLibrary();
       return vn_independent_replacements.rows;
