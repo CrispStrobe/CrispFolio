@@ -4,8 +4,10 @@ const german = {
   "Input without vowel marks": "Eingabe ohne Vokalzeichen",
   "Preview experimental model": "Experimentelles Modell ausprobieren",
   "Preview": "Vorschau",
-  "Compare predictions without changing the text or your corrections.": "Vergleichen Sie die Vorschläge. Der Text und Ihre Korrekturen bleiben unverändert.",
-  "The result could not be matched to the words of this passage.": "Das Ergebnis ließ sich den Wörtern dieser Stelle nicht zuordnen.",
+  "Compare predictions without changing the text or your corrections.":
+      "Vergleichen Sie die Vorschläge. Der Text und Ihre Korrekturen bleiben unverändert.",
+  "The result could not be matched to the words of this passage.":
+      "Das Ergebnis ließ sich den Wörtern dieser Stelle nicht zuordnen.",
   // Model catalogue
   "Model catalogue": "Modellkatalog",
   "Search models": "Modelle suchen",

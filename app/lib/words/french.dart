@@ -4,8 +4,10 @@ const french = {
   "Input without vowel marks": "Texte sans voyelles ajoutées",
   "Preview experimental model": "Essayer le modèle expérimental",
   "Preview": "Aperçu",
-  "Compare predictions without changing the text or your corrections.": "Comparez les propositions sans modifier le texte ni vos corrections.",
-  "The result could not be matched to the words of this passage.": "Impossible de faire correspondre le résultat aux mots de ce passage.",
+  "Compare predictions without changing the text or your corrections.":
+      "Comparez les propositions sans modifier le texte ni vos corrections.",
+  "The result could not be matched to the words of this passage.":
+      "Impossible de faire correspondre le résultat aux mots de ce passage.",
   // Model catalogue
   "Model catalogue": "Catalogue de modèles",
   "Search models": "Rechercher des modèles",
