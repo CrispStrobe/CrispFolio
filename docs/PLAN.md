@@ -134,7 +134,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Corpus identity and attribution
 
 - Match new Arabic, Hebrew and early modern works to existing editions.
-  Check the four charter volumes for remnants of inline note markers.
 
 - Prepare reviewed expansion layers for early prints, keeping the diplomatic text and linking each expansion to its source.
 

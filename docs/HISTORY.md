@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Marks of notes in the *Monumenta*.** The TEI of ten volumes, eight of them charters, had lost the letters of the note marks but kept what stood beside them: `nostriʹ)`, `gratia)`, `Rihdrudʹ`.
+  These 23,600 brackets and strokes are gone, so that a search finds these words, and words divided at the end of a line are whole where such a mark had prevented it.
+  Real brackets and the numbers of articles, `13)`, stay. All 153 volumes were imported before and after; only these and three with broken codes of letters differ.
 - **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
