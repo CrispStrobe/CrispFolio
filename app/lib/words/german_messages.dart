@@ -489,6 +489,15 @@ const germanMessages = {
   'Hebrew books from Wikisource': 'Hebräische Bücher aus Wikisource',
   'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, the Rashba’s Torat HaBayit, poems of the Middle Ages and others': 'Jalkut Schimoni, Menorat HaMaor, der Maharal, Nefesch HaChajim, Meschech Chochma, Keduschat Levi, Torat HaBajit des Raschba, Gedichte des Mittelalters und andere',
   'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. Some references, such as those to pages of the Talmud, are missing in our source.': 'Dies ist die hebräische Wikisource vom Dezember 2023. Freiwillige haben die Bücher abgeschrieben, und nicht alle Seiten sind Korrektur gelesen. Einige Verweise, etwa auf Seiten des Talmuds, fehlen in unserer Quelle.',
+  'Latin works from Wikisource': 'Lateinische Werke aus Wikisource',
+  'Servius on the Aeneid, Hyginus’ Fabulae, Ockham’s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others': 'Servius zur Aeneis, die Fabulae des Hyginus, Ockhams Summa logicae, Geoffrey von Monmouth, Petrus Comestor, Petrarca, Boccaccio, Nikolaus von Kues, Alberti, Pontano, Spinoza und andere',
+  'This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Dies ist die lateinische Wikisource vom Dezember 2023. Freiwillige haben die Werke eingestellt, meist ohne die gedruckte Ausgabe zu nennen, und nicht alle Seiten sind Korrektur gelesen. Die Überschriften kennzeichnet ein Programm.',
+  'Words in angle or square brackets are mostly additions of an editor.':
+      'Wörter in spitzen oder eckigen Klammern sind meist Zusätze eines Herausgebers.',
+  'number of a printed page left out': 'Nummer einer gedruckten Seite weggelassen',
+  'number of a verse left out': 'Nummer eines Verses weggelassen',
+  'category or link to another language left out':
+      'Kategorie oder Link zu einer anderen Sprache weggelassen',
   'Arabic books from Wikisource': 'Arabische Bücher aus Wikisource',
   'al-Ṭabarī’s and Ibn Kathīr’s histories, Ibn Khaldūn’s Muqaddima, the Fihrist, Sībawayh’s Kitāb, Kalīla wa-Dimna, al-Idrīsī, al-Ghazālī, al-Sarakhsī, Avicenna, al-Bīrūnī and others': 'die Geschichtswerke at-Tabaris und Ibn Kathirs, Ibn Chalduns Muqaddima, der Fihrist, Sibawaihs Kitab, Kalila wa-Dimna, al-Idrisi, al-Ghazali, as-Sarachsi, Avicenna, al-Biruni und andere',
   'This is Arabic Wikisource of December 2023. Volunteers put the books there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Dies ist die arabische Wikisource vom Dezember 2023. Freiwillige haben die Bücher eingestellt, meist ohne die gedruckte Ausgabe zu nennen, und nicht alle Seiten sind Korrektur gelesen. Die Überschriften kennzeichnet ein Programm.',

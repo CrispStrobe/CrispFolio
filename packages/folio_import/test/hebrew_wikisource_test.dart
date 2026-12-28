@@ -232,6 +232,71 @@ void main() {
     });
   });
 
+  test('a Latin work keeps the additions of its editor, not what Wikisource has around it', () async {
+    final latin = collections.singleWhere((c) => c.id == 'latin-wikisource');
+    final works = await worksOf(latin);
+    expect(works, hasLength(95));
+    for (final work in works) {
+      final pages = WikisourcePages(work.place, language: 'la');
+      expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
+      expect(latin.entry(work).info().source, startsWith('https://la.wikisource.org/wiki/'));
+    }
+    (List<String>, List<(int, int, Object?)>, Map<String, int>) read(
+      String title,
+      String text, {
+      bool poems = false,
+    }) {
+      final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+      final pages = WikisourcePages(place, language: 'la', poems: poems);
+      expect(pages.addresses.single.queryParameters['config'], '20231201.la');
+      final result = pages.read([
+        jsonEncode({
+          'rows': [
+            {
+              'row_idx': 3,
+              'row': {'title': title, 'text': text},
+            },
+          ],
+        }),
+      ], latin.entry(works.first).info());
+      final pack = Pack.open(result.pack.build());
+      return (
+        [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)],
+        [for (final a in result.pack.annotations) (a.start, a.end, a.data['text'])],
+        result.warnings,
+      );
+    }
+
+    var (lines, heads, warnings) = read(
+      'Summa/Liber II',
+      'Philosophia\nLiber II\n<center>CAP. III. De rebus\nQuod <non> est, [est] quo\u00adque.\n***\nIV. De aliis\n12\n'
+          'Saeculi quinti decimi opera\n\nen:Summa/Book 2',
+    );
+    expect(lines, ['CAP. III. De rebus', 'Quod <non> est, [est] quoque.', 'IV. De aliis', '12']);
+    expect(heads.first, (0, 0, 'Liber II'));
+    expect(heads, hasLength(4));
+    expect(warnings, {
+      'category or link to another language left out': 3,
+      'part without words left out': 1,
+    });
+    // The numbers of the verses stand in the margin or on lines of their own.
+    (lines, heads, warnings) = read(
+      'Eridanus/1.2',
+      '<poem>LIBER PRIMUS\nArma cano    5\n10\nLiber eram quondam',
+      poems: true,
+    );
+    expect(lines, ['LIBER PRIMUS', 'Arma cano', 'Liber eram quondam']);
+    expect(heads, hasLength(1));
+    expect(warnings, {'number of a verse left out': 2});
+    // Lines of a print, with the marks of its pages.
+    (lines, heads, warnings) = read(
+      'De sphaera',
+      '[Cap. 1.]\n\nTerra est ro-\ntunda /13/\net grauis.\n\nCaelum',
+    );
+    expect(lines, ['[Cap. 1.]', 'Terra est rotunda et grauis.', 'Caelum']);
+    expect(warnings, {'number of a printed page left out': 1});
+  });
+
   test('headings and remarks of today are left out, and a missing verse is told', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
