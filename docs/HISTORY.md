@@ -6,7 +6,7 @@ Completed plan items and lanes, newest first.
 
 - **107 Greek works have the columns of the print.** The files of clement315 count some of them wrongly, mostly by one page, which has two: all homilies on Acts, those on Romans
   from the 21st, most of Cyril on Luke, his *Glaphyra* on Exodus to Deuteronomy, seven books of his *On Worship*. The Latin beside them gave it away, and the heads of the
-  scanned pages decided it: 7 of 10 show the corrected number, one in 25 the old one. Chrysostom's story of the book of magic is at PG 60, 274 again, where others cite it. In
+  scanned pages decided it: 7 of 10 show the corrected number, one in 30 the old one. Chrysostom's story of the book of magic is at PG 60, 274 again, where others cite it. In
   volume 50 many are off by one column; the heads cannot tell which is right, so they stay.
 - **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
   have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
