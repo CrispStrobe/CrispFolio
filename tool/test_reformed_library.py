@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Unit tests for Reformed Books Online Tier A & B licensing, TEI conversion, and pin gating."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+import reformed_library as rl
+import reformed_library_index as rli
+from licence_tiers import tier
+
+
+class ReformedLibraryTests(unittest.TestCase):
+    def test_tier_separation_and_nd_rejection(self):
+        self.assertEqual(tier('LicenseRef-Public-Domain'), 'A')
+        self.assertEqual(tier('CC0-1.0'), 'A')
+        self.assertEqual(tier('CC-BY-4.0'), 'A')
+        self.assertEqual(tier('CC-BY-SA-4.0'), 'B')
+        self.assertEqual(tier('CC-BY-ND-4.0'), 'excluded')
+
+        bad = dict(
+            slug='bad-nd',
+            author_id='test',
+            author='Test',
+            work_id='bad',
+            source_id='rbo',
+            title='Bad ND',
+            edition='Test',
+            year='1648',
+            publisher='RBO',
+            licence='CC-BY-ND-4.0',
+            credit='Test',
+            source_url='https://example.org/bad.pdf',
+            source_page='https://example.org/',
+            source_sha256='0' * 64,
+            tei_sha256='1' * 64,
+            tei_bytes=100,
+            quality='cleared',
+            notes='notes',
+            rights_basis='nd',
+            sections=1,
+            paragraphs=1,
+            words=10,
+        )
+        with self.assertRaises(ValueError):
+            rl.catalog_record(bad)
+
+    def test_rbo_pdf_rejects_cc_by_nd(self):
+        import fitz
+
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((72, 72), 'This work is licensed under Creative Commons Attribution-NoDerivatives 4.0 International License.')
+        raw = doc.tobytes()
+        spec = dict(rl.RBO_PDFS[0], start_page=1)
+        with self.assertRaises(ValueError):
+            rl.convert_rbo_pdf(spec, raw)
+
+    def test_biblia_americana_requires_cc_by_sa_imprint(self):
+        import fitz
+
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((72, 72), 'All rights reserved. No open access license.')
+        raw = doc.tobytes()
+        with self.assertRaises(ValueError):
+            rl.convert_biblia_americana(rl.BIBLIA_AMERICANA[0], raw)
+
+    def test_eebo_conversion_normalizes_long_s_and_hyphens(self):
+        sample = '''<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text><body>
+    <div type="chapter">
+      <head>CHAP. I. Of Faith.</head>
+      <p>THis is the <hi>fir&#x017F;t</hi> \u017fentence with an end-of-line hy<g ref="char:EOLhyphen"/>phen and vvord.</p>
+    </div>
+  </body></text>
+</TEI>'''.encode('utf-8')
+        tei, stats = rl.convert_eebo_xml('A99999', 'Sample', 'Author', 'London, 1650', sample)
+        text = tei.decode('utf-8')
+        self.assertIn('This is the <hi rend="italic">first</hi> sentence', text)
+        self.assertIn('hyphen', text)
+        self.assertIn('word', text)
+        self.assertEqual(stats['sections'], 1)
+        self.assertEqual(stats['paragraphs'], 1)
+
+    def test_missing_pin_yields_no_rows(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / rl.REGISTRY.name).write_text(json.dumps({'schema': 1, 'works': []}), encoding='utf-8')
+            self.assertEqual(list(rli.rows('reformed-library-a', root)), [])
+            self.assertEqual(list(rli.rows('reformed-library-b', root)), [])
+
+    def test_registry_if_present_has_strict_tiers(self):
+        if not rl.REGISTRY.is_file():
+            return
+        reg = json.loads(rl.REGISTRY.read_text(encoding='utf-8'))
+        a_works = [w for w in reg['works'] if w['tier'] == 'A']
+        b_works = [w for w in reg['works'] if w['tier'] == 'B']
+        self.assertEqual(len(a_works), 65)
+        self.assertEqual(len(b_works), 7)
+        for w in a_works:
+            self.assertEqual(tier(w['licence']), 'A')
+        for w in b_works:
+            self.assertEqual(tier(w['licence']), 'B')
+            self.assertFalse(w['commercial_training_candidate'])
+
+
+if __name__ == '__main__':
+    unittest.main()
