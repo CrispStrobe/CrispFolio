@@ -288,10 +288,23 @@ translation; its edition-specific credit and source references remain
 in the TEI. A copyright notice alone does not negate an explicit licence
 on a separate export.
 
-The bounded manual publisher verifies the pinned SHA-256, header identity,
+The bounded publisher verifies the pinned SHA-256, header identity,
 export flag, licence, language and annotation counts again before uploading
 to HF, never overwriting a divergent payload. Reader catalogue entries are
 gated on the publication receipt and independent immutable read-back.
+After a green publication run, execute
+`python tool/integrate_lta_expansion.py --revision REVISION --receipt AUDIT_PATH`
+to verify all payloads directly and generate the reader pin manifest.
+The audit's `divisions` field counts literal TEI `div` elements only,
+not numbered `div1`–`div7` elements; it is not a completeness score.
+
+The LTA reader imports source-declared single-lemma links only
+(`lta-unique-wf`, `lta-multiple-wfs-unique-lemma`) and does not invent
+a preferred lemma for ambiguous or unlinked forms. This also improves the
+16 original LTA reader entries, which now check the pinned SHA-256 on
+download. The exact original TEI remains authoritative.
+Run `dart run packages/folio_import/tool/verify_lta.dart DOWNLOAD_DIRECTORY [IDS...]`
+for local reader-pack verification against the reviewed bytes.
 
 ## MED-24–27 publication and reader
 

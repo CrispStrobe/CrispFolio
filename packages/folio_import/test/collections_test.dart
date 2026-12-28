@@ -1973,7 +1973,12 @@ void main() {
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
           expect(path, endsWith('-tei.xml'));
-          expect(entry.info().licence.id, 'CC0-1.0');
+          if (work.id.startsWith('medieval-tei-research.lta-')) {
+            expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+            expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
+          } else {
+            expect(entry.info().licence.id, 'CC0-1.0');
+          }
           await expectLater(
             entry.build((uri, {range}) async {
               expect(uri.host, 'huggingface.co');

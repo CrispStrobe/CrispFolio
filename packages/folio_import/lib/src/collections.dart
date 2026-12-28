@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'lta.dart';
 import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
@@ -651,6 +652,11 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei-research.lta-')) {
+    final source = await _verifiedWitness(work, fetch);
+    info.revision = work.place.split('|')[1];
+    return importLta(source, info);
+  }
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
@@ -2242,6 +2248,7 @@ final List<Collection> collections = [
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
+      'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
     ],
     build: _medievalEtext,
   ),

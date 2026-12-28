@@ -1135,8 +1135,12 @@ def medieval_priority(collection):
         expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
         if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
             raise ValueError('Unverified medieval edition ' + w['id'])
+        # LTA has a separate importer for its source-declared lexical analyses.
+        # Pin its bytes in addition to the immutable revision.
+        place = ('|'.join((w['path'], receipt['revision'], w['sha256']))
+                 if w['id'].startswith('medieval-tei-research.lta-') else w['path'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
-                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+                  place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
 
