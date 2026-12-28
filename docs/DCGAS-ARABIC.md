@@ -52,10 +52,13 @@ required in ordinary CI.
 replay completed; not yet published on HF.** Do not advertise new reader URLs
 until the exact HF revision has been independently reopened and all payloads
 verified. At publication, add a dedicated optional Tier B reading collection,
-revision-pinned TEI entries and Arabic coverage, and extend the catalog rebuild
-verification to preserve this audit. Batch this with any remaining qualified
-DCGAS editions in one free publication run, after the earlier HQ Arabic job
-finishes (rather than duplicating pending jobs).
+revision-pinned TEI entries and Arabic coverage. Publication run 52308727521
+is already queued; do not start a duplicate. Catalog rebuilding now restores
+the exact 15 staged editions from the checksum-named audit and original TEI
+payloads, refusing missing/changed audits, partial payloads, and changed
+rights/metadata. This was tested with all 15 real locally staged editions and
+four offline unit tests. It is an offline safeguard, not evidence that the
+pending HF publication has completed.
 
 Separately, [Misraj/SadeedDiac-25](https://huggingface.co/datasets/Misraj/SadeedDiac-25)
 is a 1,200-paragraph CC BY-NC-SA-4.0 expert-reviewed evaluation dataset. Crisp

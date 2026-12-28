@@ -110,6 +110,40 @@ def merge(tables,manifest,rows):
         if manifest.setdefault(v['id'],nested)!=nested:raise ValueError('manifest collision: '+v['id'])
 
 
+
+def restore(output, tables, registry=REGISTRY):
+    """Retain the verified immutable DCGAS release on a catalog rebuild.
+
+    An entirely absent release is allowed before publication. Partial data,
+    missing audit evidence, changed metadata or corrupted bytes fail closed.
+    Never read the network or silently rewrite a payload here.
+    """
+    raw = registry.read_bytes()
+    reg = json.loads(raw)
+    expected = [record(row) for row in reg['works']]
+    paths = [output / row['variants']['path'] for row in expected]
+    audits = list((output / 'audit').glob('dcgas-arabic-*.json'))
+    previous = output / 'catalog' / 'variants.jsonl'
+    previously_indexed = False
+    if not audits and previous.is_file():
+        ids = {row['variants']['id'] for row in expected}
+        with previous.open(encoding='utf-8') as stream:
+            previously_indexed = any(json.loads(line)['id'] in ids for line in stream if line.strip())
+    if not audits and not any(p.exists() for p in paths) and not previously_indexed:
+        return 0
+    if len(audits) != 1 or audits[0].name != 'dcgas-arabic-' + sha(raw) + '.json' or audits[0].read_bytes() != raw:
+        raise ValueError('missing or changed DCGAS release audit')
+    for row, path in zip(reg['works'], paths):
+        pin = row['metadata']
+        if not path.is_file():
+            raise ValueError('missing DCGAS staged payload: ' + str(path))
+        data = path.read_bytes()
+        if len(data) != pin['bytes'] or sha(data) != pin['sha256'] or metadata(pin['name'], data) != pin:
+            raise ValueError('DCGAS staged payload mismatch: ' + str(path))
+    merge(tables, {}, expected)
+    return len(expected)
+
+
 def publish(output,rows,audit):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError
