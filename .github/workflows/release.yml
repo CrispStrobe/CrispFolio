@@ -30,6 +30,24 @@ env:
   FLUTTER_VERSION: '3.50.4'
 
 jobs:
+  measure:
+    name: Measure deployed reader without publishing
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_reader && !inputs.deploy_web
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Measure cold Arabic reader and first word lookup
+        run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
+          python3 -m pip install --quiet playwright==1.56.0
+          nice -n 10 python3 tool/benchmark_reader.py https://crispstrobe.github.io/CrispFolio/ --lookup-only
+
   web:
     name: Deploy Web App
     if: github.event_name == 'push' || inputs.deploy_web

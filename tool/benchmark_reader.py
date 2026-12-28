@@ -4,6 +4,7 @@ import json
 import os
 import re
 import time
+import sys
 
 from playwright.sync_api import sync_playwright
 
@@ -13,8 +14,13 @@ def measure(browser, url, mobile, *, commit=None, lookup_only=False):
                                   viewport=({"width": 390, "height": 844} if mobile else
                                             {"width": 1365, "height": 1050}),
                                   is_mobile=mobile, has_touch=mobile)
+    page = context.new_page()
     try:
-        return measure_page(context.new_page(), url, mobile, commit, lookup_only)
+        return measure_page(page, url, mobile, commit, lookup_only)
+    except Exception:
+        if not page.is_closed():
+            print(page.locator("body").aria_snapshot()[:3500], file=sys.stderr, flush=True)
+        raise
     finally:
         context.close()
 
@@ -22,7 +28,10 @@ def measure(browser, url, mobile, *, commit=None, lookup_only=False):
 def measure_page(page, url, mobile, commit, lookup_only):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.set_default_timeout(60000)
+    page.on("requestfailed", lambda r: print("Failed", r.url.split("?")[0][:160], r.failure, file=sys.stderr))
+    page.on("response", lambda r: print(r.status, r.url.split("?")[0][:160], file=sys.stderr)
+            if r.status >= 400 else None)
+    page.set_default_timeout(30000)
 
     def button(name):
         return page.get_by_role("button", name=re.compile(name)).first
@@ -52,6 +61,7 @@ def measure_page(page, url, mobile, commit, lookup_only):
     download.wait_for(state="visible")
     result = {"mobile": mobile, "cold_ms": elapsed(start)}
     start = tap(download)
+    print("Cold load", result, file=sys.stderr, flush=True)
     word.wait_for(state="visible")
     result["open_ms"] = elapsed(start)
     start = tap(word)
