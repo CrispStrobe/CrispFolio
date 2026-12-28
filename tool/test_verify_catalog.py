@@ -69,6 +69,16 @@ class CatalogAudit(unittest.TestCase):
             self.assertTrue(expected)
             self.assertEqual({k: v for k, v in rows.items() if k.startswith(prefix)}, expected)
 
+    def test_vetera_reader_matches_all_pinned_releases(self):
+        from vetera_library_index import rows
+        for collection in ("vetera-library-a", "vetera-library-b"):
+            path = verify_catalog.SRC / "works" / (collection.replace("-", "_") + ".g.dart")
+            generated = [line.split("\t") for line in path.read_text().splitlines() if "\t" in line]
+            expected = list(rows(collection))
+            self.assertEqual(len(generated), len(expected))
+            for actual, source in zip(generated, expected):
+                self.assertEqual(actual, source, source[0])
+
     def test_digest_first_pins_follow_the_reader(self):
         rows = {key: (rev, path, digest, licence)
                 for rev, key, path, digest, licence in verify_catalog.entries()}
