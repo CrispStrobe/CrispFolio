@@ -251,6 +251,18 @@ class _WordDetailsState extends State<_WordDetails> {
               style: theme.textTheme.bodySmall,
             ),
           ),
+        if (LearningKey.at(_pack, word.$2) case final learningKey?)
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (_shelf.learningProfile case final profile?)
+              Text('${tr('Vocabulary status')}: ${tr(profile.status(learningKey).name)}'),
+            TextButton.icon(
+              icon: const Icon(Icons.school_outlined),
+              label: Text(tr('Learn this word')),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => LearnPage(initialPack: _pack, initialKey: learningKey),
+              )),
+            ),
+          ]),
         // In the text of a manuscript or a stage.
         for (final a in _pack.annotationsOf(widget.detail.passage))
           if (a.type == stateMark && a.start < word.$3 && a.end > word.$2)

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/routes.dart';
 import 'data/shelf.dart';
 import 'pages/library_page.dart';
+import 'pages/learn_page.dart';
 import 'pages/lookup_page.dart';
 import 'pages/quote_page.dart';
 import 'pages/search_all_page.dart';
@@ -33,7 +34,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late int _page = widget.initialTab.clamp(0, 4);
+  late int _page = widget.initialTab.clamp(0, 5);
 
   void _selectTab(int index) {
     if (_page == index) return;
@@ -54,6 +55,7 @@ class _HomePageState extends State<HomePage> {
     (Icons.translate_outlined, Icons.translate, tr('Dictionaries'), const LookupPage()),
     (Icons.format_quote_outlined, Icons.format_quote, tr('Quotations'), const QuotePage()),
     (Icons.tune_outlined, Icons.tune, tr('Settings'), const SettingsPage()),
+    (Icons.school_outlined, Icons.school, tr('Learn'), const LearnPage()),
   ];
 
   static const _shortcuts = <ShortcutActivator, Intent>{
@@ -64,6 +66,7 @@ class _HomePageState extends State<HomePage> {
     SingleActivator(LogicalKeyboardKey.digit3, alt: true): _SelectTabIntent(2),
     SingleActivator(LogicalKeyboardKey.digit4, alt: true): _SelectTabIntent(3),
     SingleActivator(LogicalKeyboardKey.digit5, alt: true): _SelectTabIntent(4),
+    SingleActivator(LogicalKeyboardKey.digit6, alt: true): _SelectTabIntent(5),
   };
 
   /// The letters of the names in the bar below: closer together than usual, or

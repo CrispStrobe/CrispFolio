@@ -1,0 +1,22 @@
+{
+  "id": "moss-first-greek-reader-exocortex",
+  "title": "A First Greek Reader; with notes and vocabulary (readings only)",
+  "author": "Charles Melville Moss",
+  "language": "grc",
+  "licence": "CC-BY-NC-4.0",
+  "tier": "B",
+  "attribution": "Charles Melville Moss; digitisation and proofreading by exocortex-ancientgreek, CC BY-NC 4.0. CrispFolio extracts only source-attested text and heading/line IDs; no substantive changes.",
+  "source": "https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/readers/moss-first-greek-reader/index.html",
+  "source_revision": "39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4",
+  "source_blob": "7b0940a2b7c70e866a6365f466efb5b39bc91780",
+  "licence_evidence": "https://github.com/exocortex-ancientgreek/exocortex-greek-readers#license",
+  "scan_reference": "https://archive.org/details/firstgreekreader00mossrich",
+  "edition_note": "Upstream identifies the work and scan reference but does not state the exact impression date in the page metadata. Do not equate this with the exact 1893 print until collated. Teaching adaptations, not critical editions.",
+  "transcription": "double OCR with manual collation; upstream warns of residual errors",
+  "coverage": "145 reading sections and all 2,060 numbered lines; no notes or vocabulary appendix",
+  "lines": 2060,
+  "sections": 145,
+  "tsv_sha256": "2da604c635f890ad91bb1dc54245ebc7d669370de1eaa71f2e1b62010bff7811",
+  "tsv_bytes": 191045,
+  "limitations": "NC: optional noncommercial only; no App Store bundling. Not independent linguistic gold."
+}
