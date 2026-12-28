@@ -208,5 +208,94 @@
       "coverage": "Spanish digital PDF available, no identified historical translator or downstream grant confirmed; do not import merely because Latin work is PD.",
       "url": "https://www.documentacatholicaomnia.eu/03d/1221-1274%2C_Bonaventura%2C_Itinerarium_Mentis_in_Deum%2C_ES.pdf"
     }
+  ],
+  "plato-alcibiades-1:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Primer Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-alcibiades-2:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue El segundo Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-cleitophon:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Clitofón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-crito:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Critón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Crit%C3%B3n"
+    }
+  ],
+  "plato-euthyphro:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Eutifrón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-ion:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Ion and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-laches:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Laques and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-phaedrus:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Fedro and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "plato-philebus:es": [
+    {
+      "status": "independent-etext-lead",
+      "language": "es",
+      "licence": null,
+      "coverage": "Spanish Wikisource author index links the separate dialogue Filebo and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
+      "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+    }
+  ],
+  "elementatio-theologica-proclus:la": [
+    {
+      "status": "historical-edition-lead",
+      "language": "la",
+      "licence": null,
+      "coverage": "Independent medieval Moerbeke Latin needed; modern Meiner Berthold edition rights and 1–34 vs 1–65 scope unresolved. Seek historical print or independently licensed medieval transcription, not the held VN composite."
+    }
   ]
 }
