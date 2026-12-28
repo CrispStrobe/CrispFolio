@@ -61,11 +61,8 @@ int _u64(ByteData b, int at) {
 }
 
 bool _ident(String s) =>
-    s.isNotEmpty &&
-    s.length <= 256 &&
-    RegExp(r'^[a-zA-Z0-9._:-]+$').hasMatch(s);
-bool _url(String s) =>
-    s.length > 8 && s.startsWith('https://') && !s.contains(' ');
+    s.isNotEmpty && s.length <= 256 && RegExp(r'^[a-zA-Z0-9._:-]+$').hasMatch(s);
+bool _url(String s) => s.length > 8 && s.startsWith('https://') && !s.contains(' ');
 
 /// CRLEX2's conservative normalization, *not* [fold] used for corpus search.
 /// Only Arabic vowel/selected Qurʾanic marks and tatweel are removed. Hamza
@@ -121,17 +118,9 @@ class CompactLexicalSource {
       sha256 = s[5],
       attribution = s[6],
       licenceUrl = s[7];
-  final String id,
-      language,
-      licenceId,
-      url,
-      revision,
-      sha256,
-      attribution,
-      licenceUrl;
-  Licence get licence => Licence.parse(
-    licenceId == 'PDM-1.0' ? 'LicenseRef-Public-Domain' : licenceId,
-  );
+  final String id, language, licenceId, url, revision, sha256, attribution, licenceUrl;
+  Licence get licence =>
+      Licence.parse(licenceId == 'PDM-1.0' ? 'LicenseRef-Public-Domain' : licenceId);
   CompactLexicalJson toJson() => {
     'id': id,
     'language': language,
@@ -158,13 +147,7 @@ class CompactLexicalPack {
   final _pages = LinkedHashMap<int, Uint8List>();
   final LexicalRangeReader _read;
   final int size;
-  late final int _ns,
-      entryCount,
-      _sd,
-      _ed,
-      _stringsBegin,
-      _stringsEnd,
-      _entriesEnd;
+  late final int _ns, entryCount, _sd, _ed, _stringsBegin, _stringsEnd, _entriesEnd;
   late final List<_Section> _sections;
   late final CompactLexicalSource source;
 
@@ -183,10 +166,7 @@ class CompactLexicalPack {
 
   /// Convenient adapter for an already resident byte buffer; prefer range
   /// access on memory-constrained native devices.
-  static Future<CompactLexicalPack> fromBytes(
-    Uint8List bytes, {
-    bool allowTierB = false,
-  }) => open(
+  static Future<CompactLexicalPack> fromBytes(Uint8List bytes, {bool allowTierB = false}) => open(
     bytes.length,
     (o, n) async => Uint8List.sublistView(bytes, o, o + n),
     allowTierB: allowTierB,
@@ -195,19 +175,14 @@ class CompactLexicalPack {
 
   Future<Uint8List> _bytes(int offset, int n) async {
     _check(
-      offset >= 0 &&
-          n >= 0 &&
-          offset <= size &&
-          n <= size - offset &&
-          n <= _maxRecord,
+      offset >= 0 && n >= 0 && offset <= size && n <= size - offset && n <= _maxRecord,
       'read outside bounds',
     );
     if (n == 0) return Uint8List(0);
     if (_cachePages == 0 || n >= _pageSize) return _direct(offset, n);
     final page = offset ~/ _pageSize, start = offset % _pageSize;
     final first = await _page(page);
-    if (start + n <= first.length)
-      return Uint8List.sublistView(first, start, start + n);
+    if (start + n <= first.length) return Uint8List.sublistView(first, start, start + n);
     final out = Uint8List(n), initial = first.length - start;
     out.setRange(0, initial, first, start);
     out.setRange(initial, n, await _page(page + 1));
@@ -235,8 +210,7 @@ class CompactLexicalPack {
     return data;
   }
 
-  Future<ByteData> _data(int o, int n) async =>
-      ByteData.sublistView(await _bytes(o, n));
+  Future<ByteData> _data(int o, int n) async => ByteData.sublistView(await _bytes(o, n));
   Future<String> _str(int id) async {
     _check(id >= 0 && id < _ns, 'invalid string ID');
     final d = await _data(_sd + 8 * id, 16), a = _u64(d, 0), b = _u64(d, 8);
@@ -273,10 +247,7 @@ class CompactLexicalPack {
     _ed = _u64(h, 48);
     final so = _u64(h, 56);
     _check(
-      _ns > 0 &&
-          _ns <= 0xffffffff &&
-          entryCount > 0 &&
-          entryCount <= 0xffffffff,
+      _ns > 0 && _ns <= 0xffffffff && entryCount > 0 && entryCount <= 0xffffffff,
       'invalid counts',
     );
     _check(
@@ -285,23 +256,17 @@ class CompactLexicalPack {
     );
     var next = _ed + 16 * entryCount;
     _sections = [
-      for (var k = 0; k < 6; k++)
-        (offset: _u64(h, 64 + 16 * k), count: _u64(h, 72 + 16 * k)),
+      for (var k = 0; k < 6; k++) (offset: _u64(h, 64 + 16 * k), count: _u64(h, 72 + 16 * k)),
     ];
     for (final s in _sections) {
-      _check(
-        s.count <= 0xffffffff && s.offset == next,
-        'invalid index section',
-      );
+      _check(s.count <= 0xffffffff && s.offset == next, 'invalid index section');
       next += 16 * s.count;
     }
     _check(next <= size, 'truncated directories');
     _stringsBegin = _u64(await _data(_sd, 8), 0);
     _stringsEnd = _u64(await _data(_sd + 8 * _ns, 8), 0);
     _check(
-      _stringsBegin == next &&
-          _stringsEnd >= _stringsBegin &&
-          _stringsEnd <= size,
+      _stringsBegin == next && _stringsEnd >= _stringsBegin && _stringsEnd <= size,
       'bad string table',
     );
     final first = await _dir(_ed, entryCount, 0),
@@ -317,9 +282,7 @@ class CompactLexicalPack {
     );
     _entriesEnd = last.offset + last.count;
     final s = await _data(so, 32);
-    source = CompactLexicalSource._([
-      for (var i = 0; i < 8; i++) await _str(_u32(s, 4 * i)),
-    ]);
+    source = CompactLexicalSource._([for (var i = 0; i < 8; i++) await _str(_u32(s, 4 * i))]);
     _check(
       _ident(source.id) &&
           _ident(source.language) &&
@@ -331,8 +294,7 @@ class CompactLexicalPack {
       'bad source metadata',
     );
     _check(
-      _a.contains(source.licenceId) ||
-          (_b.contains(source.licenceId) && allowTierB && !storeBuild),
+      _a.contains(source.licenceId) || (_b.contains(source.licenceId) && allowTierB && !storeBuild),
       'excluded licence or Tier B opt-in required',
     );
     _check(
@@ -368,8 +330,7 @@ class CompactLexicalPack {
     final counts = [for (var i = 0; i < 4; i++) _u32(raw, 4 * i)];
     final [nf, nd, nr, nx] = counts;
     _check(
-      40 + 20 * nf + 16 * nd + 12 * nr + 16 * nx == d.count &&
-          counts.every((n) => n <= _maxPosts),
+      40 + 20 * nf + 16 * nd + 12 * nr + 16 * nx == d.count && counts.every((n) => n <= _maxPosts),
       'bad entry counts',
     );
     return counts;
@@ -406,11 +367,7 @@ class CompactLexicalPack {
         pattern = await next(),
         ref = await next();
     _check(
-      id == await _str(d.key) &&
-          _ident(id) &&
-          lemma.isNotEmpty &&
-          pos.isNotEmpty &&
-          ref.isNotEmpty,
+      id == await _str(d.key) && _ident(id) && lemma.isNotEmpty && pos.isNotEmpty && ref.isNotEmpty,
       'bad record identity',
     );
     final forms = <CompactLexicalJson>[],
@@ -435,9 +392,7 @@ class CompactLexicalPack {
       });
     }
     for (var i = 0; i < counts[2]; i++) {
-      final kind = await next(),
-          target = await next(),
-          reference = await next();
+      final kind = await next(), target = await next(), reference = await next();
       final h = heads[target] ?? await _head(target);
       if (heads.length < 4096) heads[target] = h;
       relations.add({

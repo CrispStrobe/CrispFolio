@@ -13,8 +13,7 @@ Future<void> main() async {
       (hits.single['relations'] as List).single['targetLemma'] != 'كِتَابَة') {
     throw StateError('wrong lexical result');
   }
-  if ((await p.lookup('ar', 'كتب', field: CompactLexicalQuery.root)).length !=
-      2)
+  if ((await p.lookup('ar', 'كتب', field: CompactLexicalQuery.root)).length != 2)
     throw StateError('wrong root result');
   try {
     await CompactLexicalPack.fromBytes(base64Decode(compactFixtureB));
