@@ -81,6 +81,27 @@ void main() {
     expect(source.anchor(deck, word.key, witness('b')), isNull);
   });
 
+  test('exact cloze spelling stays separate from recognition and summary is anonymous', () {
+    final deck = LearningDeck(fixture());
+    final profile = LearningProfile();
+    final now = DateTime.utc(2026, 1, 1);
+    final exercise = deck.contextualExercises(LearningSkill.spelling).first;
+    expect(exercise.prompt, contains('____'));
+    expect(exercise.contextId, isNotEmpty);
+    expect(exercise.accepts(exercise.answer), isTrue);
+    expect(exercise.accepts('not the source form'), isFalse);
+    profile.answer(exercise, LearningOutcome.correct, now);
+    expect(profile.review(exercise.key, LearningSkill.recognition), isNull);
+    expect(
+      profile.review(exercise.key, LearningSkill.spelling, contextId: exercise.contextId)!.streak,
+      1,
+    );
+    final skills = profile.summary(now)['skills'] as Map;
+    expect((skills['spelling'] as Map)['scheduled'], 1);
+    expect((skills['recognition'] as Map)['scheduled'], 0);
+    expect(profile.summary(now).toString(), isNot(contains(exercise.key.id)));
+  });
+
   test('exact accents, scope, denominator and source references', () {
     final deck = LearningDeck(fixture());
     expect(deck.total, 6);

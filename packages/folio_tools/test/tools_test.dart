@@ -60,7 +60,7 @@ void main() {
     final example = (first['attestations'] as List).first as Json;
     expect(example['gloss'], first['gloss']);
     expect(example['edition'], 'gnt');
-    for (final skill in ['recognition', 'production', 'morphology']) {
+    for (final skill in ['recognition', 'production', 'morphology', 'spelling']) {
       final result = await run('learn-review', {'text': 'gnt', 'skill': skill});
       final question = (result['exercises'] as List).cast<Json>().first;
       expect(question['edition'], 'gnt');

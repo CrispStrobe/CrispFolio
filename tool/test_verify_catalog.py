@@ -81,14 +81,17 @@ class CatalogAudit(unittest.TestCase):
 
     def test_author_and_otzar_editions_match_their_receipts(self):
         rows = list(verify_catalog.entries())
-        for prefix, receipt, records in [
-            ("author-expansion.", "author_expansion_published", "author_expansion_published"),
-            ("otzar-", "otzar_revision", "otzar_editions"),
+        for prefix, batches in [
+            ("author-expansion.", [("author_expansion_published", "author_expansion_published")]),
+            ("otzar-", [("otzar_revision", "otzar_editions"),
+                        ("otzar_followup_revision", "otzar_followup_editions")]),
         ]:
-            revision = json.loads(Path(f"tool/{receipt}.json").read_text())["revision"]
-            registry = json.loads(Path(f"tool/{records}.json").read_text())
-            expected = [(revision, item["path"], item["sha256"], item["licence"])
-                        for item in registry.get("files", registry.get("works"))]
+            expected = []
+            for receipt, records in batches:
+                revision = json.loads(Path(f"tool/{receipt}.json").read_text())["revision"]
+                registry = json.loads(Path(f"tool/{records}.json").read_text())
+                expected.extend((revision, item["path"], item["sha256"], item["licence"])
+                                for item in registry.get("files", registry.get("works")))
             actual = [(rev, path, digest, licence) for rev, key, path, digest, licence in rows
                       if key.startswith(prefix)]
             self.assertCountEqual(actual, expected)

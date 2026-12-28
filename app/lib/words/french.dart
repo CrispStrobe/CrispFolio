@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Spelling from context": "Orthographe en contexte",
+  "Restore the exact source form, including its diacritics.":
+      "Rétablissez la forme exacte du texte, signes diacritiques compris.",
   "Edition gloss": "Glose de l’édition",
   "Today’s reading": "Lecture du jour",
   "Copy progress": "Copier la progression",
