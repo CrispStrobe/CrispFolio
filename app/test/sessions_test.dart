@@ -381,14 +381,9 @@ void main() {
     await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/gnt/JHN.1.1'));
     await tester.pumpAndSettle();
 
-    // Tap the first plain-text verse and verify the word detail pane opens.
-    final verse = find.byWidgetPredicate(
-      (w) => w is RichText && w.text.toPlainText().contains('ἀρχῇ'),
-    );
-    expect(verse, findsOneWidget);
-    await tester.tap(verse);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('beginning'), findsWidgets);
+    // Hit the glyphs of the second word, not the midpoint of a wide row.
+    await tapWord(tester, 'ἀρχῇ');
+    expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
