@@ -273,6 +273,27 @@ class ParallelIndex {
     return (method: 'chapter', choices: hits);
   }
 
+  /// Interpolate only inside the open interval between confirmed passages.
+  ParallelSuggestions? betweenLinks(int i, (int, int) left, (int, int) right) {
+    final (a, b) = left;
+    final (c, d) = right;
+    if (a < 0 ||
+        a >= i ||
+        i >= c ||
+        c >= source.passageCount ||
+        b < 0 ||
+        b + 1 >= d ||
+        d >= target.passageCount) {
+      return null;
+    }
+    final start = source.end(a), span = source.start(c) - start;
+    final first = target.end(b), length = target.start(d) - first;
+    if (source.end(i) <= source.start(i) || span <= 0 || length <= 0) return null;
+    final ratio = ((source.start(i) + source.end(i)) / 2 - start) / span;
+    final token = first + math.min<int>(length - 1, (ratio * length).floor());
+    return _render(('anchors', token, b + 1, d));
+  }
+
   _Prediction? _predict(int passage) {
     if (source.end(passage) <= source.start(passage)) return null;
     final token = (source.start(passage) + source.end(passage)) / 2;

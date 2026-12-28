@@ -62,6 +62,26 @@ def kedushat() -> str:
                      "Kedushot for Purim=קדושות לפורים", "Kedushot for Hanukkah=קדושות לחנוכה", "Words of the Author's Son=דברי בני המחבר"])
 
 
+def tochachat() -> str:
+    other = {"Achrei Mot": "אחרי מות", "Bechukotai": "בחקתי", "Shelach": "שלח לך", "Pinchas": "פינחס", "Chukat": "חוקת",
+             "Ki Tavo": "כי תבוא"}
+    before = {"Shemot": "Opening to Exodus=פתיחה לכרך שמות", "Vayikra": "Opening to Leviticus=פתיחה לכרך ג'|"}
+    lacking = {"Shemot", "Vaera", "Bo", "Beshalach", "Yitro"}
+    parts = (before.get(n, "") + ("" if n in lacking else f"{n}=פרשת {other.get(n, h)}") for n, h in WEEKS.items())
+    return "|".join([*filter(None, parts),
+                     "For Passover=לחג הפסח|For Shavuot=לחג השבועות|For Sukkot=לחג הסוכות|For a Circumcision=למילה|"
+                     "For the Birth of a Daughter=לזבד הבת|Midbar Kedemot=מדבר קדמות"])
+
+
+def chana() -> str:
+    other = {"Behaalotecha": "בהעלתך", "Chukat": "חוקת", "Behar": "בהר בחקתי"}
+    lacking = {"Miketz", "Pekudei", "Metzora", "Achrei Mot", "Kedoshim", "Bechukotai", "Vayeilech"}
+    names = {"Behar": "Behar and Bechukotai"}
+    return "|".join([*(f"{names.get(n, n)}={other.get(n, h)}" for n, h in WEEKS.items() if n not in lacking),
+                     'For Lag BaOmer=ל"ג בעומר|For Hanukkah=חנוכה|The Exodus=יציאת מצרים|Matzah and the Cups=מאמר מצה וכוסות|'
+                     "Humility and Joy=השפלות והשמחה/*"])
+
+
 GATES = "ראשון|שני|שלישי|רביעי|חמישי|ששי|שביעי".split("|")
 WORDS = ("ראשון|שני|שלישי|רביעי|חמישי|שישי|שביעי|שמיני|התשיעי|עשירי|אחד עשר|שנים עשר|שלשה עשר|ארבעה עשר|חמשה עשר|ששה עשר|"
          "שבעה עשר|שמונה עשר|תשעה עשר|עשרים|עשרים ואחד|עשרים ושנים|עשרים ושלשה|עשרים וארבעה|עשרים וחמשה|עשרים וששה|"
@@ -105,6 +125,35 @@ WORKS = {
                                   "|".join([*(f"Chapter {i} Leaf=פרק {c}/דף *" for i, c in enumerate("אבגדהוזח", 1)),
                                             *(f"Chapter {i}=פרק {c}" for i, c in enumerate("ט י יא יב יג".split(), 9))])),
     "chananel-shabbat": ('רבינו חננאל על הש"ס/שבת', "Chananel ben Chushiel", "Rabbeinu Chananel on Shabbat", "talmud", "", "=פרק *"),
+    "tosafot-yeshanim": ('תוספות ישנים על הש"ס', "", "Tosafot Yeshanim on Yoma, Yevamot and Keritot", "talmud", "",
+                         "Yoma=יומא/פרק *|Yevamot=יבמות/פרק *|Keritot=כריתות/פרק *"),
+    "abarbanel-torah": ("אברבנאל על התורה", "Isaac Abarbanel", "Abarbanel on the Torah", "bible", "",
+                        "Genesis=בראשית *|Exodus=שמות *|Leviticus Introduction=ויקרא הקדמה|Leviticus=ויקרא *|"
+                        "Numbers Introduction=במדבר הקדמה|Numbers=במדבר *|Deuteronomy Introduction=דברים הקדמה|Deuteronomy=דברים *"),
+    "tochachat-chayim": ("תוכחת חיים", "Chaim Palagi", "Tochachat Chayim", "bible", "", tochachat()),
+    "chana-ariel": ("חנה אריאל", "Yitzchak Eizik Epstein of Homel", "Chana Ariel", "mysticism", "", chana()),
+    "drashot-haran": ('דרשות הר"ן', "Nissim of Gerona", "Derashot HaRan", "thought", "", "=*"),
+    "moed-lekhol-chai": ("מועד לכל חי", "Chaim Palagi", "Moed LeKhol Chai", "law", "", "Opening=פתיחת הספר|=סימן *|Omission=השמטה"),
+    "chafetz-chaim-sifra": ("חפץ חיים על ספרא", "Israel Meir Kagan", "Chafetz Chaim on Sifra", "midrash", "", ""),
+    "asarah-maamarot": ("עשרה מאמרות", "Menahem Azariah da Fano", "Asarah Maamarot, Part 1", "mysticism", "", "|".join([
+        *(f"Chikkur Din {i}=מאמר חקור דין {h} *" for i, h in enumerate("אבגדה", 1)),
+        *(f"Em Kol Chai {i}=מאמר אם כל חי {h} *" for i, h in enumerate("אבג", 1)),
+        "On the Middot=מאמר המידות *|Olam Katan=מאמר עולם קטן *|On the Times=מאמר העיתים *"])),
+    "berit-menuchah": ("ברית מנוחה", "", "Berit Menuchah", "mysticism", "", "Introduction=הקדמה|" + "|".join(
+        f"Way {i}=הדרך ה{h}" for i, h in enumerate("ראשונה שניה שלישית רביעית חמישית שישית שביעית שמינית תשיעית עשירית".split(), 1)
+        if i != 9)),
+    "yosher-divrei-emet": ("יושר דברי אמת", "Meshullam Feivush Heller", "Yosher Divrei Emet", "mysticism", "",
+                           "Introduction=הקדמה|Part 1=קונטרס ראשון *|Part 2=קונטרס השני *"),
+    "ner-mitzvah": ("נר מצוה", "Judah Loew of Prague", "Ner Mitzvah", "thought", "",
+                    "The Four Kingdoms=ענייני ארבע מלכויות|The Miracle=נס חנוכה|Lighting the Candles=הדלקת נרות חנוכה"),
+    "mechir-yayin": ("מחיר יין", "Moses Isserles", "Mechir Yayin on Esther", "bible", "", ""),
+    "yesod-mora": ("יסוד מורא", "Abraham ibn Ezra", "Yesod Mora", "thought", "", "Introduction=הקדמה|Gate=*"),
+    "tikkun-middot": ("תיקון מידות הנפש", "Solomon ibn Gabirol", "The Improvement of the Moral Qualities", "thought", "",
+                      "Introduction=הקדמה|" + "|".join(f"Part {i}=חלק {h}" for i, h in enumerate(GATES[:5], 1))),
+    "tzori-hayagon": ("צרי היגון", "Shem-Tov ibn Falaquera", "Tzori HaYagon", "thought", "Prague 1612", ""),
+    "tzurat-haolam": ("צורת העולם", "Isaac ibn Latif", "Tzurat HaOlam", "thought", "", ""),
+    "megillat-eivah": ("מגילת איבה", "Yom-Tov Lipmann Heller", "Megillat Eivah", "history", "",
+                       "=תוכן|Addition by the Author's Son=הוספה מבן המחבר"),
     "chavot-yair": ("חות יאיר", "Yair Chaim Bacharach", "Chavot Yair", "law", "", "=*|Prayers and Poems=נספח תפילות ופיוטים"),
     "kaf-hachayim-palagi": ("כף החיים (פאלאג'י)", "Chaim Palagi", "Kaf HaChayim", "law", "", "Opening=פתיחת הספר|=*"),
     "chayim-beyad": ("חיים ביד", "Chaim Palagi", "Chayim BeYad", "law", "", "Opening=פתיחת הספר|=*"),
@@ -125,7 +174,18 @@ LEFT = {
     "maharal-or-chadash": "פרק ב|פרק ו", "nefesh-hachayim": "להורדה", "tomer-devorah": "כל הספר במהדורה מנוקדת",
     "chayim-beyad": "מפתחות|להורדה", "kaf-hachayim-palagi": "מפתחות", "emunat-chakhamim": "להורדה",
     "torat-habayit-haarokh": "בית שביעי",
+    # In the page of the chapter, too.
+    "abarbanel-torah": "בראשית|שמות|במדבר|ויקרא|הגדה של פסח|דברים פרשת שופטים|"
+                       + "|".join(f"דברים {p}" for p in "טז יח|טז יט|טז כ|טז כא|טז כב|יז א|יז יד|יז טו".split("|")),
+    "tosafot-yeshanim": "שבת/פרק א", "moed-lekhol-chai": "באי מועד - מפתחות הסימנים|להורדה",
     "shitah-mekubetzet-ketubot": "פרק א|פרק ג|פרק ד|פרק ה",
+}
+
+# Books without a path for their pages: `דרשות הר"ן א`, not `דרשות הר"ן/א`.
+SERIES = {
+    "אברבנאל על": "abarbanel-torah", "תוכחת חיים": "tochachat-chayim", 'דרשות הר"ן': "drashot-haran",
+    "מועד לכל חי": "moed-lekhol-chai", "עשרה מאמרות": "asarah-maamarot", "ספר ברית מנוחה": "berit-menuchah",
+    "יושר דברי אמת": "yosher-divrei-emet", "נר מצוה": "ner-mitzvah",
 }
 
 # Pointed poems, each on a page of its own, by the numbers of their pages in the dump. The import takes only the pointed lines, so
@@ -167,10 +227,41 @@ def menorat(pages: dict) -> list:
     return out + [("Conclusion", None, "חתימה")]
 
 
+def sifra(pages: dict) -> list:
+    """The parts of the Sifra, each with its sections and chapters in the order of the contents on the first page."""
+    names = ("Vayikra Nedavah=ויקרא נדבה|Vayikra Chovah=ויקרא חובה|Tzav=צו|Shemini=שמיני|Tazria Yoledet=תזריע יולדת|"
+             "Tazria Negaim=תזריע נגעים|Metzora=מצורע מצורע|Metzora Zavim=מצורע זבים|Acharei Mot=אחרי מות|Kedoshim=קדושים|Emor=אמור|"
+             "Behar=בהר|Bechukotai=בחקותי").split("|")
+    out = [("Introduction", None, "הקדמה"), ("The Thirteen Rules", None, 'י"ג מדות דר\' ישמעאל')]
+    lines = [m[0] for m in re.finditer(r"פרשה/ ?פרק.*|(?:פרשה|פרק) [א-ת]+\*?", pages[""][2])]
+    starts = [i for i, line in enumerate(lines) if line == "פרשה א" or line.startswith("פרשה/")] + [len(lines)]
+    assert len(starts) == len(names) + 1
+    for part, first, last in zip(names, starts, starts[1:]):
+        name, path = part.split("=")
+        if name == "Shemini":
+            out.append(("Shemini Mekhilta", None, "שמיני/מכילתא דמלואים"))
+        for line in lines[first:last]:
+            line = "פרק א" if "/" in line else line
+            n = number(line.split(" ")[1].rstrip("*"))
+            kind = "Chapter" if line.startswith("פרק") else "Section"
+            page = f"{path}/{line}"
+            if line.endswith("*"):
+                out.append((f"{name} {kind} {n}b", None, page))
+            elif page in pages:
+                out.append((f"{name} {kind}", n, page))
+            else:
+                print("chafetz-chaim-sifra lacks", page)
+        if name == "Tzav":
+            out.append(("Tzav Mekhilta", None, "צו/מכילתא דמלואים"))
+    return out
+
+
 def order(slug: str, spec: str, pages: dict) -> list[tuple[str, int | None, str]]:
     """Name, number and page of each part, in the order for reading."""
     if slug == "menorat-hamaor":
         return menorat(pages)
+    if slug == "chafetz-chaim-sifra":
+        return sifra(pages)
     if not spec:
         return [("", None, "")]
     out = []
@@ -201,7 +292,10 @@ def main(folder: str) -> None:
                 tractate, _, below = path.partition("/")
                 if f"{book}/{tractate}" in books:
                     book, path = f"{book}/{tractate}", below
-                if book in books:
+                series = next((s for s in SERIES if page["title"].startswith((s + " ", s + "/"))), "")
+                if series:
+                    found[SERIES[series]][page["title"][len(series) + 1:]] = (row, page["title"], page["text"])
+                elif book in books and books[book] not in SERIES.values():
                     found[books[book]][path] = (row, page["title"], page["text"])
                 if row in poems:
                     poems[row] = page["title"], page["text"]
@@ -212,6 +306,8 @@ def main(folder: str) -> None:
         if slug == "yalkut-shimoni":
             # The name of this page has lost its number, 247.
             pages["מלכים ב/רמז רמז"] = pages.pop("מלכים ב/רמז/רמז")
+        if slug == "asarah-maamarot":
+            pages["מאמר חקור דין א א"] = pages.pop("מאמר חקור דין/חלק א/ פרק א")
         parts = order(slug, spec, pages)
         if slug == "yalkut-shimoni":
             # Another section has this number, too. It begins the laws of Mishpatim.

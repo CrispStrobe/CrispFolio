@@ -123,8 +123,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-responsa` | Sefaria-Export | 64 works | 64 public domain | From the Geonim, Maimonides and Rashba to *Noda BiYehudah* and the Chatam Sofer, 21 million words. Same list, see below |
 | `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
-| `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 35 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, and eight texts of pointed poems, 6.3 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
-| `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 77 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī, al-Bīrūnī and others, 10.8 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
+| `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 52 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, Abarbanel on the Torah, *Derashot HaRan*, *Yesod Mora* and others, and eight texts of pointed poems, 8.8 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
+| `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 212 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī's *Iḥyāʾ*, al-Sarakhsī's *Mabsūṭ*, Ibn Ḥajar on the transmitters of hadith, Avicenna's *Canon*, al-Bīrūnī, 74 treatises and others, 24 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
@@ -858,16 +858,22 @@ their pages in Wikimedia's dump, which it keeps in the folder, and writes `tool/
 hundred pages at once from Hugging Face's interface to the dump, and checks the SHA-256 of the whole book. A paragraph is a
 passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
 
-- **Chosen** are books that are whole or nearly so. Their authors died by 1926; *Meshekh Chokhmah*, the latest, came out in 1927. The books say
+- **Chosen** are books that are whole or nearly so. Their authors died by 1933; *Meshekh Chokhmah*, the latest, came out in 1927, and *Chafetz Chaim on Sifra* about 1911. The books say
   nothing of another site as their source, and have no notes or brackets of an edition of our time.
 - **Not chosen**, for the time being: the Maharal's *Netzach Yisrael*, which has the brackets of a new edition; Parts 2, 4 and 5 of the *Tanya*, since the points of
   Part 2 are from Torat Emet, and the page does not say whose those of the other two are; books of Rabbi Nachman's circle from the site
   breslev.eip.co.il; *Torah Or*, without *Bo*, *Beshalach* and *Yitro*; the Rashba on the Talmud, whose edition is not known.
+  *Gur Aryeh*, *Magid Meisharim* and *Gevurot Ari* have additions of our time. In *Tur Bareket* and *Sefer Karnayim* Wikisource puts names and quotations into
+  templates, so words are missing in one place of twenty. *Parashat Derakhim* and *Yikkavu HaMayim* are full of errors from a scan. *Midrash LePerushim* has 43 of
+  70 sermons, *Ayil Meshulash* none of its 102 drawings, and the page of the Zohar does not say where its text is from.
 - **Gaps in the source**: 47 numbers of *Yalkut Shimoni* have no page (19 of 966 in the Torah, 28 of 1,085 in the Prophets and Writings). Some
   may be with the section before. *Menorat HaMaor* lacks rule 6 of lamp 3, on marriage, and *Chavot Yair* responsum 34, and *Derekh Chaim* Avot 1:7, 9 and 11 and
   5:3 and 16. About 4,600 references are lost,
   since the dump has nothing of what a template makes. The import warns of these.
-- **Left out**: names of categories, tables of contents, and indexes with the pages of a print.
+  Abarbanel lacks Genesis 50, Exodus 5, 11, 36 and 37, and Numbers 18, 30, 34 and 36; some of these he may have explained with the chapter before. *Tochachat Chayim* lacks
+  the portions from *Shemot* to *Yitro*, *Chana Ariel* six portions, and *Berit Menuchah* the ninth way. *Asarah Maamarot* has Part 1 only, *Tosafot Yeshanim*
+  Yoma, Keritot and most of Yevamot.
+- **Left out**: names of categories, tables of contents, and indexes with the pages of a print. In *Tzurat HaOlam*, what Wikisource says about its author, too.
 - **On the Talmud**: *Shitah Mekubetzet* on Ketubot (1.1 million words) and Rabbeinu Chananel on Shabbat (103,000), which our copies from Sefaria lack.
   `Chapter 3 Leaf 39.17` is paragraph 17 of leaf 39; from chapter 9 on there is a page for the chapter only, and the leaf stands in the text. Rabbeinu Chananel
   passes over some leaves with legends, such as 88b to 90a. Meiri on Eruvin, Berakhot, Shevuot and Makkot is not chosen: no page says which edition it is.
@@ -882,22 +888,34 @@ passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
 `tool/arabic_wikisource.json`; then run `python3 tool/generate_works.py . arabic-wikisource`. A paragraph is a passage: `3.12` is
 paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
 
-- **Chosen** are books by authors who died before 1800, whole or nearly so. Four have vowel points throughout: *Muḫtār al-Ṣiḥāḥ*,
-  *al-Miṣbāḥ al-munīr*, *al-Mustaṣfā* and *Kitāb al-miḥan*. Others, such as *Fiqh al-luġa* and *al-Muqtaḍab*, have some. Mostly Wikisource does not say which print a text is from.
-- **Also from OpenITI**: the *Fihrist*, *Miʿyār al-ʿilm*, *Tahāfut al-falāsifa*, *al-Mustaṣfā* and *Bidāyat al-muǧtahid*. That copy may not be used
-  commercially and is not in the versions for app stores; this one is free.
+- **Chosen** are books by authors who died before 1800, whole or nearly so. Six have vowel points throughout: *Muḫtār al-Ṣiḥāḥ*,
+  *al-Miṣbāḥ al-munīr*, *al-Mustaṣfā*, *Kitāb al-miḥan*, al-Ǧaṣṣāṣ's *Fuṣūl* and ʿIzz al-Dīn's *Qawāʿid al-aḥkām*. Others, such as *Fiqh al-luġa* and *al-Muqtaḍab*, have some. Mostly Wikisource does not say which print a text is from.
+- **74 treatises**, 545,000 words, of 1,400 to 15,000 words each: al-Kindī's *On First Philosophy* and three others, al-Ġazālī's *Munqiḏ min al-ḍalāl* and four others,
+  Averroes' *Decisive Treatise*, Abū Bakr al-Rāzī, al-Ḫūnaǧī and Mullā Ṣadrā on logic, al-Samawʾal and Ibn Ḥazm against Judaism, al-Ǧāḥiẓ against Christianity, creeds and
+  letters of Ibn Qudāma, Ibn Taymiyya and others, 27 booklets on hadith, Ibn al-Kalbī's *Idols*, Ibn Faḍlān's travels.
+- **Also from elsewhere**: the *Fihrist*, *Miʿyār al-ʿilm*, *Tahāfut al-falāsifa*, *al-Mustaṣfā*, *Bidāyat al-muǧtahid* and the *Iḥyāʾ*, whole, from OpenITI. Those copies may
+  not be used commercially and are not in the versions for app stores; these are free. The *Canon*, al-Battānī's astronomical book and Averroes on the *Prior Analytics* are in `alcorpus` as well.
 - **Not chosen**: books of which Wikisource has only parts, such as Yāqūt's *Muʿǧam al-buldān* (3 of 5), al-Muqaddasī, al-Qazwīnī and
   *ʿUyūn al-anbāʾ*; al-Yaʿqūbī's *History*, full of errors from a scan; texts from a site or a modern editor or translator, such as
   Avicenna's *Naǧāt* and Nāṣir-i Ḫusraw; what the library has already.
+  Nor these: *Darʾ taʿāruḍ al-ʿaql*, *al-Ǧawāb al-ṣaḥīḥ* and *Badāʾiʿ al-fawāʾid*, with headings that seem to be of a modern editor; *Taqrīb al-Tahḏīb*, *al-Rūḥ*,
+  *al-Furūsiyya*, *al-ʿUṯmāniyya*, al-Naǧāšī and Ibn Ḥibbān's *Sīra*, with many words that an editor added in brackets; *al-Muġnī*, the *Muṣannaf* of ʿAbd al-Razzāq,
+  *Madāriǧ al-sālikīn*, *Kitāb al-ʿayn*, *al-Tīǧān* and Ibn al-Hayṯam's *Optics*, of which much is missing; *Miftāḥ dār al-saʿāda*, copied from another site.
+  Of the treatises not these: al-Fārābī on politics, *al-Adab al-ṣaġīr*, *ʿAqīdat al-Ṭaḥāwī*, *Lumʿat al-iʿtiqād*, Aḥmad ibn Ḥanbal against the Ǧahmiyya, Ibn Ḥazm's
+  *Nubaḏ* and others, with headings of a modern editor; al-Abharī's *Īsāġūǧī*, al-Ṣābūnī and al-Siǧzī, with an editor's words in brackets.
+- **Verses are missing** where a template held them, since the dump has no templates. For this *Kitāb al-zahra*, an anthology that was here for a short time without its poems, is gone,
+  and Ibn Šuhayd's *al-Tawābiʿ wa-l-zawābiʿ* and al-Sīrāfī on the grammarians of Basra were not taken. The *Iḥyāʾ* lacks about 14 verses. Two arithmetic books, *Ḫulāṣat al-ḥisāb* and
+  *Raqāʾiq al-ḥaqāʾiq*, were not taken either, since tables or numbers are missing.
 - **Ibn Kathīr's *al-Bidāya wa-l-nihāya*** is in 14 volumes, and the book on the end times is a work of its own. Wikisource has each volume twice, as sections
   and on a single page; the library takes the sections. About 900 words are only on the single pages, such as the year 537 and some lives of the
   year 74 and after. The year 317, out of place there, stands between 316 and 318 here.
   `[ص:401]` is the number of a printed page in this work and is left out; in other books, and twice here, it cites sura 38.
-- **Gaps in the source**: *Kitāb al-zahra* lacks chapters 83 and 84, al-Idrīsī climate 7, part 1, and Ibn Khaldūn his preface. *Fiqh al-luġa* is the first of
-  two parts. The blessings after the names of the Prophet and his companions are templates at Wikisource and so are not in the dump; the import
-  warns of about 40,000 places.
-- **Left out**, with a warning: the numbers of printed pages, names of categories, and what a typist or a modern editor says of the book, such
-  as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*.
+- **Gaps in the source**: al-Idrīsī lacks climate 7, part 1, and Ibn Khaldūn his preface. *Fiqh al-luġa* is the first of
+  two parts. Of al-Ġazālī's *Iḥyāʾ* there are the preface and books 1 to 28 of 40, of Avicenna's *Canon* books 1 and 3 of 5, and of Ibn Isḥāq parts 1 to 4.
+  The manuscript of Ibn Ḫuzayma ends in the book on the pilgrimage. The blessings after the names of the Prophet and his companions are templates at Wikisource and so are not in the dump; the import
+  warns of about 108,000 places.
+- **Left out**, with a warning: the numbers of printed pages (6,100 in *al-Mabsūṭ* and 1,500 in *al-Muwāfaqāt* stand within a sentence; a passage begins there), names of categories, and what a typist or a modern editor says of the book, such
+  as the introduction to al-Ḏahabī's *Taḏkirat al-ḥuffāẓ*, and 28 headings in Averroes' *Decisive Treatise*.
 - **Headings** are the names of the pages, and short lines without a stop that begin with words such as *bāb*, *faṣl* or *ḏikr*, about 7,300 of them. In a book without
   such words, for example *al-Buḫalāʾ*, they stay ordinary lines.
 
