@@ -349,7 +349,16 @@ void main() {
         for (final id in ['bach-yoreh-deah', 'bach-orach-chayim', 'darkhei-moshe-yoreh-deah'])
           explains(_info('hebrew-law.$id', 'On it'), tur),
       ],
-      [true, false, false],
+      [true, false, true],
+    );
+    // The numbers of its comments are not those of the marks there.
+    final last = _info('hebrew-law.tur-choshen-mishpat', 'Tur');
+    expect(
+      [
+        for (final id in ['beit-yosef-choshen-mishpat', 'darkhei-moshe-choshen-mishpat'])
+          explains(_info('hebrew-law.$id', 'On it'), last),
+      ],
+      [true, false],
     );
   });
 

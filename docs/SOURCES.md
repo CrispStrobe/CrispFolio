@@ -757,9 +757,12 @@ A comment on the Mishnah has the place that it explains, `Berakhot.1.1`, so that
 Thirty-six texts in `hebrew-law` stand beside the four parts of the Shulchan Arukh in `sefaria-classics`: *Magen Avraham*, Taz, Shakh,
 Sma, *Mishnah Berurah*, *Biur Halacha*, *Be'er HaGolah*, the Vilna Gaon and others. The files number the comments on a chapter only, but the
 Lemberg edition of the Shulchan Arukh has each number as a mark (`data-commentator`) at the words that it explains, and the import takes the
-section from there: `1.2.3` is comment 3 on chapter 1, whose mark is in section 2. In the same way, *Beit Yosef*, *Bach*, *Drisha* and
-*Prisha* stand beside the first three parts of the Tur (`hebrew-law.tur-orach-chayim`); in *Choshen Mishpat* the marks have other numbers
-than the comments. 337 of the 184,840 comments have no mark, and `0` in place of the section.
+section from there: `1.2.3` is comment 3 on chapter 1, whose mark is in section 2. In the same way, *Beit Yosef*, *Bach*, *Drisha*,
+*Prisha* and *Darkhei Moshe* stand beside the first three parts of the Tur (`hebrew-law.tur-orach-chayim`), where nearly every chapter
+is one section. In *Choshen Mishpat* the marks have other numbers than the comments, but the comments have those of the sections: their first
+three words stand in the section with the same number in 50 to 58 % of the cases, in the one before or after it in 4 to 6 %. 179 of the 11,584 are at
+sections that this print does not have. *Darkhei Moshe* only counts its comments there, and most of them have no mark, so it is a text by itself.
+353 of the 189,479 comments with marks have none, and `0` in place of the section.
 Commentaries without marks, such as that of Akiva Eiger, are texts to read by themselves. *Mishnah Berurah* begins with chapter 187, since Sefaria has the chapters before it only without a known licence.
 
 `yerushalmi-commentaries` has *Penei Moshe* and *Mareh HaPanim*, *Korban HaEdah* and *Sheyarei Korban*, the Ridbaz and his *Tosafot
