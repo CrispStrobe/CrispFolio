@@ -38,6 +38,24 @@ Completed plan items and lanes, newest first.
   since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
 - **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
   as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
+- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
+  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
+  supplied names for 241 previously unattributed quotations in Athenaeus.
+- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
+  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
+  to find where Medea says *child*. The importer skips attributions and warns
+  if fewer than 80% of words match in order.
+- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
+  three held-out volumes, coverage grew by one percentage point at comparable
+  precision ([method](DESIGN.md#collections)).
+- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
+  identifies fourteen people across seven books. Search for
+  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
+  and a cue no longer matches, the importer warns and leaves the text unlabelled.
+- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
+  1,353 quotations and speeches of six words or more. Each attribution was
+  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
+  The author index includes 53 fragmentary writers under *Apud Gellium*.
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
