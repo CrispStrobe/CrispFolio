@@ -21,6 +21,21 @@ class ReaderIndexTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'abstained'):
             link_rows(reg, alignment)
 
+    def test_cratylus_coverage_and_abstention(self):
+        alignment = json.loads((HERE/'vn_taylor_alignment.json').read_bytes())
+        pairs = alignment['pairs']
+        self.assertEqual(len(pairs), 187)
+        for side, linked, total in [('left', 199, 228), ('right', 270, 273)]:
+            refs = {r for p in pairs for r in p[side]}
+            omitted = set(alignment['abstentions'][side])
+            self.assertEqual(len(refs), linked)
+            self.assertFalse(refs & omitted)
+            self.assertEqual(len(refs | omitted), total)
+            if side == 'right':
+                self.assertEqual(refs | omitted, {str(n) for n in range(1, 274)})
+            else:
+                self.assertEqual(refs, set(alignment['section_view']['refs']))
+
     def test_no_pin_no_offer_and_reject_registry_revision_drift(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

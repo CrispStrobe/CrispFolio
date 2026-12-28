@@ -139,7 +139,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
     notices.say(tr('Copied with its reference'));
   }
 
-  Widget _vnReaderButton(String id, String ref, String label, {String? endRef}) {
+  Widget _vnReaderButton(
+    String id,
+    String ref,
+    String label, {
+    String? endRef,
+    String? collectionName,
+  }) {
     final shelf = _shelf;
     final installed = shelf.packs.where((p) => p.id == id).firstOrNull;
     final status = installed?.shownEdition;
@@ -153,11 +159,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 if (!shelf.has(id)) {
                   // A link already identifies its collection. Avoid loading the
                   // rest of the catalogue just to offer one edition.
-                  final collectionId = id.startsWith('vetera-') || id.startsWith('neoplatonic.')
-                      ? id.split('.').first
-                      : id.contains('.plato-')
-                      ? 'plato'
-                      : 'aristotle';
+                  final collectionId =
+                      collectionName ??
+                      (id.startsWith('vetera-') || id.startsWith('neoplatonic.')
+                          ? id.split('.').first
+                          : id.contains('.plato-')
+                          ? 'plato'
+                          : 'aristotle');
                   final collection = collections.firstWhere((c) => c.id == collectionId);
                   final work = (await worksOf(collection)).where((w) => w.id == id).firstOrNull;
                   if (!mounted || work == null) return;
@@ -228,6 +236,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final scripture = _bible || isQuran(_pack);
     final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
     final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
+    final ethics = ethicsLemmaLinks(
+      info.id,
+      _isRange ? '' : _ref,
+      forStore: shelf.forStore || storeBuild,
+    );
     final historical = neoplatonicLinks(
       info.id,
       _isRange ? '' : _ref,
@@ -651,6 +664,29 @@ class _PassageDetailsState extends State<_PassageDetails> {
                         endRef: link.endRef,
                       ),
                   ],
+              ],
+            ),
+          if (ethics.isNotEmpty && task == _StudyTask.all)
+            StudySection.lazy(
+              'ethics-lemmas',
+              'Michael of Ephesus · First1K',
+              available: true,
+              collapsed: true,
+              builder: () => [
+                Text(trMessage('Source-declared references')),
+                for (final link in ethics)
+                  _vnReaderButton(
+                    link.id,
+                    link.ref,
+                    [
+                      link.title,
+                      trLanguage(link.language),
+                      link.ref,
+                      if (link.language == 'grc')
+                        link.printed == link.line ? link.line : '${link.printed} → ${link.line}',
+                    ].join(' · '),
+                    collectionName: link.collection,
+                  ),
               ],
             ),
           if (vnLinks.isNotEmpty && task == _StudyTask.all)

@@ -91,10 +91,20 @@ void main() {
       '9',
       '10',
     ]);
-    for (final ref in ['5.1', '13.1', '16.1']) {
+    for (final ref in ['5.1', '13.1', '175.1']) {
       expect(neoplatonicLinks(greek, ref, forStore: false), isEmpty);
     }
-    expect(neoplatonicLinks(english, '1', forStore: false), isEmpty);
+    for (final ref in ['1', '240', '273']) {
+      expect(neoplatonicLinks(english, ref, forStore: false), isEmpty);
+    }
+    expect(neoplatonicLinks(english, '35', forStore: true).single.ref, '184.1');
+    expect(neoplatonicLinks(english, '36', forStore: true).single.ref, '102.1');
+    expect(neoplatonicLinks(english, '115', forStore: true).map((l) => l.ref), ['102.1', '104.1']);
+    expect(neoplatonicLinks(english, '43', forStore: true).map((l) => l.ref), ['51.2', '51.3']);
+    expect(
+      neoplatonicLinks(sections, 'section-93184', forStore: true).where((l) => l.ref == '43'),
+      hasLength(1),
+    );
     expect(neoplatonicLinks(english, 'notes.26', forStore: false), isEmpty);
   });
 

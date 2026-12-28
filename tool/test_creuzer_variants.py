@@ -19,7 +19,7 @@ class TestCreuzerVariants(unittest.TestCase):
         self.assertEqual(self.data['archive_id'],
                          'creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822')
         self.assertEqual([(r['proposition'], r['page'], r['leaf'], len(tokens(r['text'])))
-                          for r in self.rows], [(12, 22, 37, 104), (57, 92, 107, 31)])
+                          for r in self.rows], [(12, 22, 37, 104), (57, 92, 107, 31), (171, 256, 271, 18)])
         for row in self.rows:
             self.assertTrue(row['scan_member'].endswith(f"_{row['leaf']:04}.jp2"))
             self.assertEqual(digest(row['text']), row['text_sha256'])
