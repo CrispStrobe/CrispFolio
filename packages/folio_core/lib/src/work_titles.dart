@@ -1097,6 +1097,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'The Divine Liturgy of Mark': ['The Divine Liturgy of Saint Mark'],
   },
   'Livy': {
+    'Ab urbe condita': ['The Roman History'],
     'Periochae': ['Periocha'],
   },
   'Lucan': {
@@ -1307,6 +1308,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Lacaenarum Apophthegmata': ['Sayings of Spartan Women'],
     'Platonicae quaestiones': ['Platonic Questions'],
     'Tiberius and Caius Gracchus': ['Tiberius et Gaius Gracchus'],
+  },
+  'Polybius': {
+    'Histories': ['Histories, Extracts from Books 6–18'],
   },
   'Polycarp': {
     'Epistula ad Philippenses': [

@@ -55,6 +55,11 @@ class EarlyEnglishTei(unittest.TestCase):
         said, _ = passages(''.join(book(n, f'<p>Poem {n}.</p>') for n in (1, 2, 3, 4)), moved=[['1', 'pr'], ['2', 3, -1]])
         self.assertEqual(said, {'pr': 'Poem 1.', '1': 'Poem 2.', '2': 'Poem 3.', '4': 'Poem 4.'})
 
+    def test_chapters_that_belong_to_the_next_book(self):
+        text = ''.join(book(n, f'<p>Chapter {n}.</p>', 'chapter') for n in (1, 2, 3, 4))
+        said, _ = passages(book(7, text), by=['book', 'chapter'], moved=[['7.2', 3, -1, '8'], ['7.4', '8.m1']])
+        self.assertEqual(said, {'7.1': 'Chapter 1.', '8.1': 'Chapter 2.', '8.2': 'Chapter 3.', '8.m1': 'Chapter 4.'})
+
     def test_verses_stay_lines(self):
         said, _ = passages(book(1, '<lg><l>I sing of arms,</l><l>and of the man.</l></lg>'), leaf='verses')
         self.assertEqual(said, {'1': 'I sing of arms, / and of the man.'})
@@ -69,6 +74,19 @@ class EarlyEnglishTei(unittest.TestCase):
     def test_roman_chapters_within_a_book(self):
         said, _ = passages(book(1, '<p>I. First.</p><p>More.</p><p>II. Second.</p>'), leaf='roman')
         self.assertEqual(said, {'1.c1': 'First.\nMore.', '1.c2': 'Second.'})
+
+    def test_some_divisions_of_a_printed_volume(self):
+        body = ''.join(book(n, f'<p>Life {n}.</p>', 'life') for n in (1, 2, 3))
+        self.assertEqual(list(passages(body, by=[], pick=['life', 2], leaf='numbered')[0].values()), ['Life 2.'])
+
+    def test_a_list_of_where_the_numbers_begin(self):
+        text = ''.join(f'<p>{s}</p>' for s in ('First.', '2 Second.', 'More.', 'Fourth and fifth.'))
+        said, _ = passages(book(1, text, 'life'), by=[], pick=['life', 1], leaf='given', starts={'1': 1, '2': 2, '4': 4})
+        self.assertEqual(said, {'1': 'First.', '2': 'Second.\nMore.', '4': 'Fourth and fifth.'})
+
+    def test_marks_that_point_to_notes(self):
+        self.assertEqual(passages(book(1, '<p>He * came to `Rome.</p>'))[0]['1'], 'He came to Rome.')
+        self.assertIn('* * *', passages(book(1, '<p>He came * * * to Rome.</p>'))[0]['1'])
 
 
 if __name__ == '__main__':

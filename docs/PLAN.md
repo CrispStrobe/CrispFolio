@@ -183,10 +183,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Look for proofread replacements for raw OCR such as Terry's *Sibylline Oracles*.
   Establish the translators' death dates for Mozley's Statius, which would add
   *Thebaid* 6 to 12, and for Averroes.
-- **A second batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Holland's Pliny,
-  Livy, Suetonius and *Moralia*, North's Plutarch, Chapman's Homer, Golding's and Sandys' Ovid,
-  May's Lucan, Creech's Lucretius, Casaubon's Marcus Aurelius, the *Ten Tragedies* of Seneca; and
-  English books of their own time: More, Agrippa, Calvin, Luther, Machiavelli.
+- **A third batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Books of
+  their own time in English: More, Agrippa, Calvin, Luther, Machiavelli, Erasmus, Boccaccio, Tasso, Ariosto,
+  Castiglione, Montaigne, Grotius, Bodin, Spinoza, Descartes, Böhme, the *Golden Legend*. Give North's Plutarch and
+  Hobbes's Thucydides the chapters of the Greek, as was done for Suetonius.
 - **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-seven are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check

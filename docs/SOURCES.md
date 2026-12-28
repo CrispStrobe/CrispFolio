@@ -375,18 +375,24 @@ passages are numbered.
 
 ### English Translations Printed before 1701
 
-`tool/early_english_tei.py` makes a TEI file for each of 61 works, 4.7 million words, from the books of the [Early English Books Online Text Creation Partnership](https://textcreationpartnership.org);
+`tool/early_english_tei.py` makes a TEI file for each of 284 works, 13.3 million words, from the books of the [Early English Books Online Text Creation Partnership](https://textcreationpartnership.org);
 [`tool/early_english_works.json`](../tool/early_english_works.json) says from which book and how its passages are numbered.
 
 - **Terms.** CC0 1.0, as the header of each file says.
 - **How exact.** Two people typed each book from pictures of the print, and what they could not read is marked: `•` for a letter, `[…]` for a word or more. We do not guess these places.
-  Most books have fewer than five in a thousand words; Saltonstall's *Ex Ponto* has 40, Twyne's Dionysius 23, Warr's *Declamations* 19, the *Morals of Confucius* 15, Le Grys's Velleius 14 and Speed's Valerius Maximus 13.
+  Most books have fewer than five in a thousand words; Saltonstall's *Ex Ponto* has 40, Twyne's Dionysius 23, Warr's *Declamations* 19, the *Morals of Confucius* 15, Le Grys's Velleius 14 and Speed's Valerius Maximus 13;
+  of the second batch Chaucer's Boethius 33, Heywood's *Ars* 21, Burnaby's Petronius 19 and Sandys's Ovid 17. In Holland's *Domitian* eleven places in a thousand words lack a word or more.
 - **Spelling** is that of the print. Only the long s, `vv` for w, large first letters and the strokes for n and m are written out, where the words of all the books leave one reading.
 - **Places** are those of the originals where the print has them. A program compared the names in each chapter with those in the originals of the catalogue. So Martial, *De viris illustribus*,
   *Tristia* 1 and *Ex Ponto* 1 have the numbers in use today and not those of the old editions, and the *Heroides* those of Ovid's poems although the print has another order (`2b` and `7b` are second versions).
   Where the translation counts chapters and the original is cited otherwise, they are `c1`, `c2`; Florus' four old books are `b1` to `b4`, because editions of today have two. `p1`, `p2` count paragraphs or groups of verses.
-- **Not whole**: Diodorus has books 1–5 and 11–20, all that survive whole, and the fragments that were known in 1700; the *Thebaid* books 1–5; Philostratus books 1–2; Martial a choice of 588 poems; Theodoret extracts.
-- **Left out**: prefaces, summaries, marginal notes and indexes of the translators; Killigrew's own poems behind his Martial; Ross's continuation of Silius.
+  Holland's Suetonius numbers only some of its paragraphs; the others got their chapters by comparing names and lengths with the Latin, and all numbers that he prints agreed, but in *Vespasian* and *Titus*, where
+  he is one behind from some place on. Hanmer's Eusebius joins some chapters and splits others; it has the numbers in use today, and the *Martyrs of Palestine*, which he prints within book 8, are `8.m1` to `8.m11`.
+- **Not whole**: Diodorus has books 1–5 and 11–20, all that survive whole, and the fragments that were known in 1700; the *Thebaid* books 1–5; Philostratus books 1–2; Martial a choice of 588 poems; Theodoret extracts; Polybius books 1–5 and extracts; Surrey's *Aeneid* books 2 and 4.
+- **Left out**: prefaces, summaries, marginal notes and indexes of the translators; Killigrew's own poems behind his Martial; Ross's continuation of Silius; Douglas's prologues to the books of the *Aeneid*;
+  of North's Plutarch the lives of Hannibal and Scipio, which are not Plutarch's.
+- **Not taken**: Healey's *City of God* (18 places in a thousand words lack a word or more) and Chapman's *Hero and Leander* (one word in sixteen is damaged); of Holland's *Moralia* the *Sayings of Kings*,
+  whose pages are missing in the typed copy.
 
 ### Ancient and Medieval Works in French (Wikisource)
 
