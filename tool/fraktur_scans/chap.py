@@ -61,7 +61,8 @@ def pick(P, last, wild=True, first=1, text=0.45, limits=None, tail=1.2):
         m = k != 'any' and TOKEN.match(t)
         if m:
             r = readings(m[1])
-            rest = t[m.end() :]
+            # `2.—3. Gaben der Hirten`: a heading over several numbers, which stand again before their texts
+            rest = re.sub(r'^[—–-] ?\d{1,2}\. ?', '', t[m.end() :]) if k == 'head' else t[m.end() :]
             free = wild and k == 'head' and (len(m[1]) <= 3 or rest == 'Kap' or limits) or re.search(r'\d', m[1])
         elif k == 'any':
             m = None
@@ -117,7 +118,11 @@ def chapters(P, last, first=1, mark=None, limits=None):
         )
     }
     out = []
+    over = False
     for i, (pg, k, t) in enumerate(P):
+        if over and k == 'p' and re.match(rf'\W?{out[-1][0]}[.,] ', t):
+            t = TOKEN.sub('', t, count=1)
+        over = i in at and k == 'head' and re.match(r'\W?\w{1,3}\.[—–-] ?\d', t)
         if i in at:
             out.append([at[i][0], pg, at[i][1] if k == 'head' else '', [] if k == 'head' else [(k, at[i][1])]])
             continue

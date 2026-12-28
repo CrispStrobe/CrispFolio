@@ -8,12 +8,13 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     books     n, pages (images, not printed numbers), chapters (how many), from (the first), preface, cap (`Cap. IV.` as a line of its own)
     mark      what follows the number of a section: `.` or `)`
     run       the sections are counted through the whole work
-    starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page
+    starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page; then [page, top] of its end where the next is left out; [page, top] in place of the first top is where its text begins
     opening   of a speech: how the text below the title begins, where it is in the same type
     letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading
     verses    the text of a chapter may begin with a verse in spaced type like the heading above it
     summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
     until     [page, top] where the text ends, if it ends within a page
+    twice     of a volume: images of pages that were photographed again, from … to; they are left out
     shift     added to the numbers of the chapters, for one that the print counts otherwise
     summaries a summary stands between the heading and the text and is left out
     psalms    a commentary on the psalms: chapters are psalms and sections verses
@@ -375,20 +376,15 @@ def book(v, b, mark, run):
 
 def after_summary(v, a, top=0):
     """Where a letter begins whose title stands above a summary: (page, top). The summary ends at the first wide gap, or with its page."""
-    for n in (a, a + 1):
+    for n in (a, next((n for n in range(a + 1, a + 40) if os.path.exists(place(v, n)) and page(place(v, n))[1]), a + 1)):
         size, L = page(place(v, n))
         L = trim(L, size)
         L = split(L, size)[1] if n > a else [l for l in L if l['top'] >= top]
         # the title and `Inhalt` are in large type
-        i = (
-            max(
-                [j for j, l in enumerate(L[:9]) if l['w'] > (32 if len(l['t']) > 40 else 30.8) or re.match(r'\W*[IJ].{0,3}h ?alt', l['t'])],
-                default=-1,
-            )
-            + 1
-            if n == a
-            else 0
-        )
+        i = 0
+        if n == a:
+            said = [j for j, l in enumerate(L[:12]) if re.match(r'\W*[IJ] ?.{0,3}(?:h ?a|b ?a)l? ?t?\b.{0,4}$', l['t'])]
+            i = 1 + max(said or [j for j, l in enumerate(L[:9]) if l['w'] > (32 if len(l['t']) > 40 else 30.8)], default=-1)
         for k in range(i + 1, len(L)):
             x, y = L[k - 1 : k + 1]
             # on the second page only if what stands above is in the smaller type of the summary
@@ -404,8 +400,14 @@ def speeches(v, w):
     out = []
     B = w['starts']
     for (n, a, title, *top), nx in zip(B, B[1:] + [[0, w['end'] + 1, '']]):
+        # where it ends, if what follows is left out
+        if top and isinstance(top[-1], list):
+            nx = [0, top[-1][0], '', top.pop()[1]]
         part = {}
-        if w.get('summaries'):
+        if top and isinstance(top[0], list):
+            a, start = top[0]
+            part[a] = (start, 9**9)
+        elif w.get('summaries'):
             a, start = after_summary(v, a, *top)
             part[a] = (start, 9**9)
         elif top:  # its title and its text begin within a page
@@ -497,6 +499,8 @@ def build(w):
         return [(None, letters(w))]
     if 'starts' in w:
         return [(None, speeches(w['volume'], w))]
+    if 'starts' in w['books'][0]:
+        return [(b['n'], speeches(w['volume'], {**w, **b})) for b in w['books']]
     books = [(b.get('n'), book(b.get('volume', w.get('volume')), b, w.get('mark'), w.get('run'))) for b in w['books']]
     return books
 
@@ -556,7 +560,7 @@ def tei(w, books):
                 if k or c is not None and len(S) == 1:
                     parts = divided(T)
                     # a speech without numbers, by its paragraphs
-                    if not k and ('starts' in w or 'letters' in w) and len(parts) > 1:
+                    if not k and ('starts' in w or 'letters' in w or many and 'starts' in w['books'][0]) and len(parts) > 1:
                         k, parts = 'p', [[t] for t in T]
                 for i, part in enumerate(parts):
                     p = ''.join(f'<p>{escape(t)}</p>\n' for t in part)
