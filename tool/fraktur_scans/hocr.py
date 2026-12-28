@@ -50,7 +50,10 @@ def volume(d):
     F = sorted(glob.glob(d + '/*.hocr.gz'))
     os.makedirs(WORK + '/pages', exist_ok=True)
     if not os.path.exists(k) or len(json.load(open(k))) < len(F):
-        json.dump({os.path.basename(f)[:4]: parse(f) for f in F}, open(k, 'w'), ensure_ascii=False)
+        part = f'{k}.{os.getpid()}'  # others may read the volume at the same time
+        with open(part, 'w', encoding='utf8') as f:
+            json.dump({os.path.basename(f)[:4]: parse(f) for f in F}, f, ensure_ascii=False)
+        os.replace(part, k)
     vol = os.path.basename(d.rstrip('/'))
     out = {**json.load(open(k)), **by_hand(vol)}
     with open(os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json', encoding='utf8') as f:

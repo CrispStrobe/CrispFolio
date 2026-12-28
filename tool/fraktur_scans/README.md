@@ -7,6 +7,8 @@
 2. `lex.py FOLDER` (with proofread TEI) and `fix.py` collect misread words (`mebr` for `mehr`), but only if a German dictionary does not know them.
    Then `again.py` reads the worst pages a second time, and the word lists are made anew.
    `tall.py VOLUME…` repairs lines whose first word was read together with the first letter of the short line below.
+   `wikisource_words.py` counts the words of the proofread pages of German Wikisource (129 million on 2026-12-28), and `unknown.py` lists the words
+   of a finished work that neither they nor the dictionary know. `by_hand/words.json` holds the misreadings found so, looked over one by one.
    `greek.py` reads the Greek words in the text again with Tesseract's own model `grc`; what it proposes has to be looked over.
    `by_hand/` holds the pages that no program can read, copied from their pictures, and single corrected lines, mostly of headings.
    For a book in roman type, read it with both `frak2021` and `MODEL=deu`; `roman.py` then joins the two.
