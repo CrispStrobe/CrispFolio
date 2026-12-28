@@ -3,14 +3,16 @@
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
   'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (Koranarabisch, kontextbezogen)',
-  "Vetera Novis · Greek philosophy in English": "Vetera Novis · Griechische Philosophie auf Englisch",
+  "Vetera Novis · Greek philosophy in English":
+      "Vetera Novis · Griechische Philosophie auf Englisch",
   "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 englische Kommentare und ein griechischer Text. Zwei historische Übersetzungen und 18 vorläufige KI-Übersetzungen.",
   "Public domain or CC BY 4.0 by edition": "Je nach Ausgabe gemeinfrei oder CC BY 4.0",
   "Vetera Novis · Greek commentaries": "Vetera Novis · Griechische Kommentare",
   "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 griechische Ausgaben mit entsprechenden englischen Abschnittsnummern. Optionaler Download außerhalb der Store-Versionen.",
   "Unsupported commentary language": "Nicht unterstützte Kommentarsprache",
   "Wrong commentary witness language": "Falsche Sprache der Kommentarausgabe",
-  "Missing or repeated commentary section ID": "Fehlende oder doppelte Abschnittskennung im Kommentar",
+  "Missing or repeated commentary section ID":
+      "Fehlende oder doppelte Abschnittskennung im Kommentar",
   "Empty commentary section": "Leerer Kommentarabschnitt",
   "No commentary sections": "Keine Kommentarabschnitte",
   "Provisional AI working translation": "Vorläufige KI-Arbeitsübersetzung",
@@ -33,18 +35,13 @@ const germanMessages = {
       "Quelle, Urheberangabe oder Lizenz ungeklärt.",
   "The recorded licence excludes commercial use.":
       "Die erfasste Lizenz schließt kommerzielle Nutzung aus.",
-  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
-      "Unveränderte Textnutzung und Anbieterbedingungen genau prüfen; keine Bearbeitungserlaubnis vorausgesetzt.",
-  "AI use requires separate review of text, annotation, provider and data terms.":
-      "KI-Nutzung erfordert eine gesonderte Prüfung von Text-, Annotations-, Anbieter- und Datenbedingungen.",
-  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
-      "Gemeinfreiheit oder CC0 erfasst; Herkunft dokumentieren und Gebiet sowie Anbieterbedingungen prüfen.",
-  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
-      "Nur zulässige nichtkommerzielle Nutzung; Hinweise erhalten und etwaige Share-Alike-Pflichten erfüllen.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.": "Unveränderte Textnutzung und Anbieterbedingungen genau prüfen; keine Bearbeitungserlaubnis vorausgesetzt.",
+  "AI use requires separate review of text, annotation, provider and data terms.": "KI-Nutzung erfordert eine gesonderte Prüfung von Text-, Annotations-, Anbieter- und Datenbedingungen.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.": "Gemeinfreiheit oder CC0 erfasst; Herkunft dokumentieren und Gebiet sowie Anbieterbedingungen prüfen.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.": "Nur zulässige nichtkommerzielle Nutzung; Hinweise erhalten und etwaige Share-Alike-Pflichten erfüllen.",
   "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
       "Urheberangabe und Lizenz erhalten; geltende Share-Alike- oder Copyleft-Pflichten erfüllen.",
-  "Retain required credit, notices and licence; verify edition and provider terms.":
-      "Erforderliche Urheberangaben, Hinweise und Lizenz erhalten; Ausgabe und Anbieterbedingungen prüfen.",
+  "Retain required credit, notices and licence; verify edition and provider terms.": "Erforderliche Urheberangaben, Hinweise und Lizenz erhalten; Ausgabe und Anbieterbedingungen prüfen.",
   "Opening of the creation narrative.": "Beginn der Schöpfungserzählung.",
   "Creation in the Johannine prologue.": "Schöpfung im Johannesprolog.",
   "Heaven and earth in a discourse about divine signs.":
@@ -898,6 +895,15 @@ const germanMessages = {
       'Die Tabelle sagt nicht, welcher Textzeuge welche Wörter hat',
   'No witness is called "{0}". There are: {1}': 'Kein Textzeuge heißt „{0}“. Es gibt: {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Das ist keine Kollation. Sie braucht für jeden Textzeugen eine Spalte mit seinem Sigel darüber oder eine Zeile mit seinem Sigel davor',
+  'Reichenau incunabula: corrected training excerpts':
+      'Reichenauer Inkunabeln: berichtigte Übungsauszüge',
+  'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions': 'Von Menschen berichtigte PAGE-Umschriften der BLB auf Latein, Deutsch und in beiden Sprachen',
+  'Missing or duplicate Reichenau source ID':
+      'Kennung einer Reichenauer Quelle fehlt oder ist doppelt',
+  'Missing Reichenau page identifier': 'Kennung einer Reichenauer Seite fehlt',
+  'Invalid Reichenau source line': 'Ungültige Zeile in einer Reichenauer Quelle',
+  'No readable Reichenau ground-truth lines':
+      'Keine lesbaren Zeilen in den Reichenauer Umschriften',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

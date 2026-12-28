@@ -344,11 +344,14 @@ void main() {
     expect(trTitle('My notes, in French'), 'My notes, in French');
   });
 
-  test('the packages still say what is translated', () {
+  test('the packages still say what is translated', () async {
     final said = [
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
       ..._code('lib'),
+      // Editions, such as provisional translations: they are in the generated files.
+      for (final c in collections)
+        for (final w in await worksOf(c)) ?w.edition,
     ].join('\n').replaceAll(r'\', '');
     for (final lang in _translations) {
       expect(

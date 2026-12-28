@@ -10,7 +10,8 @@ const frenchMessages = {
   "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 éditions grecques avec renvois aux sections anglaises correspondantes. Téléchargement facultatif hors des versions des boutiques.",
   "Unsupported commentary language": "Langue du commentaire non prise en charge",
   "Wrong commentary witness language": "Langue de l’édition du commentaire incorrecte",
-  "Missing or repeated commentary section ID": "Identifiant de section manquant ou répété dans le commentaire",
+  "Missing or repeated commentary section ID":
+      "Identifiant de section manquant ou répété dans le commentaire",
   "Empty commentary section": "Section de commentaire vide",
   "No commentary sections": "Aucune section de commentaire",
   "Provisional AI working translation": "Traduction de travail provisoire par IA",
@@ -33,18 +34,12 @@ const frenchMessages = {
       "Source, attribution ou licence non résolue.",
   "The recorded licence excludes commercial use.":
       "La licence enregistrée exclut l’usage commercial.",
-  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
-      "Vérifier l’autorisation exacte de texte inchangé et les conditions du fournisseur ; aucune adaptation implicite.",
-  "AI use requires separate review of text, annotation, provider and data terms.":
-      "L’usage de l’IA exige un examen distinct des textes, annotations et conditions du fournisseur et des données.",
-  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
-      "Domaine public ou CC0 enregistré ; conserver la provenance et vérifier territoire et conditions du fournisseur.",
-  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
-      "Usage non commercial admissible uniquement ; conserver les avis et respecter les obligations de partage à l’identique.",
-  "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
-      "Conserver attribution et licence ; respecter les obligations de partage à l’identique ou de copyleft.",
-  "Retain required credit, notices and licence; verify edition and provider terms.":
-      "Conserver attribution, avis et licence requis ; vérifier édition et conditions du fournisseur.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.": "Vérifier l’autorisation exacte de texte inchangé et les conditions du fournisseur ; aucune adaptation implicite.",
+  "AI use requires separate review of text, annotation, provider and data terms.": "L’usage de l’IA exige un examen distinct des textes, annotations et conditions du fournisseur et des données.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.": "Domaine public ou CC0 enregistré ; conserver la provenance et vérifier territoire et conditions du fournisseur.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.": "Usage non commercial admissible uniquement ; conserver les avis et respecter les obligations de partage à l’identique.",
+  "Retain credit and licence; meet applicable share-alike or copyleft obligations.": "Conserver attribution et licence ; respecter les obligations de partage à l’identique ou de copyleft.",
+  "Retain required credit, notices and licence; verify edition and provider terms.": "Conserver attribution, avis et licence requis ; vérifier édition et conditions du fournisseur.",
   "Opening of the creation narrative.": "Ouverture du récit de la création.",
   "Creation in the Johannine prologue.": "Création dans le prologue johannique.",
   "Heaven and earth in a discourse about divine signs.":
@@ -895,6 +890,15 @@ const frenchMessages = {
       'Le tableau ne dit pas quel témoin a quels mots',
   'No witness is called "{0}". There are: {1}': 'Aucun témoin ne s’appelle « {0} ». Il y a : {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Ce n’est pas une collation. Il faut pour chaque témoin une colonne avec son sigle au-dessus, ou une ligne avec son sigle devant',
+  'Reichenau incunabula: corrected training excerpts':
+      'Incunables de Reichenau : extraits d’entraînement corrigés',
+  'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions': 'Transcriptions PAGE de la BLB corrigées par des humains, en latin, en allemand et dans les deux langues',
+  'Missing or duplicate Reichenau source ID':
+      'Identifiant d’une source de Reichenau manquant ou en double',
+  'Missing Reichenau page identifier': 'Identifiant d’une page de Reichenau manquant',
+  'Invalid Reichenau source line': 'Ligne non valide dans une source de Reichenau',
+  'No readable Reichenau ground-truth lines':
+      'Aucune ligne lisible dans les transcriptions de Reichenau',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

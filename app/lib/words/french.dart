@@ -6,19 +6,21 @@ const french = {
   "Section position: {0}% · about {1} min left":
       "Position dans la section : {0}% · env. {1} min restantes",
   "{0}% position in text, {1} words in all": "Position dans le texte : {0}%, {1} mots au total",
-  "This edition has ambiguous passage references.": "Les références de cette édition sont ambiguës.",
+  "This edition has ambiguous passage references.":
+      "Les références de cette édition sont ambiguës.",
   "Import progress": "Importer la progression",
   "Paste the copied plan and progress": "Coller le plan et la progression copiés",
-  "Invalid progress or a different edition. Your plan is unchanged.": "Progression invalide ou édition différente. Votre plan reste inchangé.",
-  "Replace this plan with {0} of {1} reading days completed?": "Remplacer ce plan en reprenant {0} jours de lecture terminés sur {1} ?",
+  "Invalid progress or a different edition. Your plan is unchanged.":
+      "Progression invalide ou édition différente. Votre plan reste inchangé.",
+  "Replace this plan with {0} of {1} reading days completed?":
+      "Remplacer ce plan en reprenant {0} jours de lecture terminés sur {1} ?",
   "Reading plan": "Plan de lecture",
   "Commercial use": "Utilisation commerciale",
   "Offline storage": "Stockage hors ligne",
   "Redistribution": "Redistribution",
   "AI prompts": "Requêtes IA",
   "AI training": "Entraînement IA",
-  "Licence metadata only; check edition, territory and provider terms separately.":
-      "Métadonnées de licence uniquement ; vérifier séparément édition, territoire et conditions du fournisseur.",
+  "Licence metadata only; check edition, territory and provider terms separately.": "Métadonnées de licence uniquement ; vérifier séparément édition, territoire et conditions du fournisseur.",
   "Could not save or load reading progress: {0}":
       "Impossible de sauvegarder ou charger la progression : {0}",
   "Starting a new plan replaces previous progress; changed editions cannot reuse it.":
@@ -34,8 +36,7 @@ const french = {
   "Mark as read again ({0})": "Marquer comme relu ({0})",
   "New plan": "Nouveau plan",
   "Comparative reading topics": "Thèmes de lecture comparative",
-  "Editorial candidates for shared topics, not claims of historical influence or equivalence.":
-      "Suggestions éditoriales de thèmes communs, sans prétention d’influence historique ou d’équivalence.",
+  "Editorial candidates for shared topics, not claims of historical influence or equivalence.": "Suggestions éditoriales de thèmes communs, sans prétention d’influence historique ou d’équivalence.",
   "Edition not installed": "Édition non installée",
   "Reference not present in the installed edition": "Référence absente de l’édition installée",
   "Bilingual concordance": "Concordance bilingue",
