@@ -449,6 +449,44 @@
       "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
     },
     {
+      "id": "nlp-he-v3-biblical",
+      "title": "CrispNLP v3 (Biblical Hebrew)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 9,
+      "storedMegabytes": 9,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical/he_v3_biblical-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "a63f88828904e1e6f10325caf844c6f6d5e92772",
+      "sha256": "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
       "id": "wmt21-en-x",
       "title": "WMT21 dense-24-wide en→x (Q4_K, 7 languages, native)",
       "tasks": [
