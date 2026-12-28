@@ -13,7 +13,7 @@ import 'tokenise.dart';
 /// row 72256 and the place `Genesis.1`; the next 21 follow it. A page without a number has only the name, or none if
 /// it is the whole book.
 class WikisourcePages {
-  WikisourcePages(String place, {this.language = 'he'})
+  WikisourcePages(String place, {this.language = 'he', this.poems = false})
     : digest = place.split(';').first,
       pages = [
         for (final part in place.split(';').last.split('|'))
@@ -33,6 +33,9 @@ class WikisourcePages {
   /// The SHA-256 of the titles and texts, each with a new line after it.
   final String digest;
   final String language;
+
+  /// Whether the pages are pointed poems between notes without points, which are left out.
+  final bool poems;
   final List<({int row, List<String> place})> pages;
 
   /// Where to get them.
@@ -54,15 +57,19 @@ class WikisourcePages {
     for (final (:row, :place) in pages) {
       final (:title, :text) = texts[row]!;
       final arabic = language == 'ar';
-      final [book, ...path] = title.split(arabic ? RegExp('/| - ') : '/');
+      final [book, ...path] = poems ? ['', title] : title.split(arabic ? RegExp('/| - ') : '/');
       final at = pack.tokenCount, heads = pack.annotations.length;
       final paragraphs = arabic
           ? _arabicParagraphs(text, title, result)
-          : [for (final paragraph in _paragraphs(text, book, path, result)) (paragraph, false)];
+          : [
+              for (final paragraph
+                  in poems ? _verses(text, result) : _paragraphs(text, book, path, result))
+                (paragraph, false),
+            ];
       for (final (i, (paragraph, heading)) in paragraphs.indexed) {
         final first = pack.tokenCount;
-        if ((arabic ? _blessing : _lost).allMatches(paragraph).length case final lost
-            when lost > 0) {
+        final gap = arabic ? _blessing : _lost;
+        if (poems ? 0 : gap.allMatches(paragraph).length case final lost when lost > 0) {
           result.warn(
             arabic ? 'blessing that the source lacks' : 'reference that the source lacks',
             lost,
@@ -158,6 +165,28 @@ List<String> _paragraphs(String text, String book, List<String> path, ImportResu
   if (kept < lines.length) result.warn('category left out', lines.length - kept);
   return out;
 }
+
+/// The lines of a poem: those that have vowel points.
+List<String> _verses(String text, ImportResult result) {
+  final out = <String>[];
+  for (final whole in text.replaceAll(_markup, '').split('\n')) {
+    final line = whole.trim().replaceFirst(_glued, ':');
+    final letters = _hebrew.allMatches(line).length;
+    if (letters == 0) continue;
+    if (_points.allMatches(line).length > letters * 0.4) {
+      out.add(line);
+    } else {
+      result.warn('note without vowel points left out');
+    }
+  }
+  return out;
+}
+
+final _hebrew = RegExp('[א-ת]');
+final _points = RegExp('[\u05b0-\u05bc\u05c1\u05c2\u05c7]');
+
+/// The heading of the links below a poem, where a template stood between them.
+final _glued = RegExp(r':[א-ת ]+$');
 
 /// The paragraphs of an Arabic page and whether each is a heading, without the marks of the typists, the names of the book and
 /// of its categories below the text, and what people of today wrote about the book.

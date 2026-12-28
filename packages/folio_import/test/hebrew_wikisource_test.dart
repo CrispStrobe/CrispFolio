@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(25));
+    expect(works, hasLength(33));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
@@ -88,6 +88,31 @@ void main() {
       expect(books.entry(work).info().source, startsWith('https://he.wikisource.org/wiki/'));
     }
     expect(WikisourcePages(works.first.place).pages, hasLength(2020));
+  });
+
+  test('of a poem only the pointed lines are taken', () async {
+    const title = 'שיר';
+    const text =
+        'מחבר: רבי יהודה הלוי\nלִבִּי בְמִזְרָח / וְאָנֹכִי\n\nבְּסוֹף מַעֲרָב:קישורים חיצוניים\n|\nשירי חשק';
+    final work = (await worksOf(books)).singleWhere((w) => w.id.endsWith('poems-judah-halevi'));
+    final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=5:1';
+    final result = WikisourcePages(place, poems: true).read([
+      jsonEncode({
+        'rows': [
+          {
+            'row_idx': 5,
+            'row': {'title': title, 'text': text},
+          },
+        ],
+      }),
+    ], books.entry(work).info());
+    final pack = Pack.open(result.pack.build());
+    expect(
+      {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: pack.passageText(i)},
+      {'1.1': 'לִבִּי בְמִזְרָח / וְאָנֹכִי', '1.2': 'בְּסוֹף מַעֲרָב:'},
+    );
+    expect(result.pack.annotations.single.data['text'], 'שיר');
+    expect(result.warnings, {'note without vowel points left out': 2});
   });
 
   test('an Arabic book keeps its text without the marks of the typists', () async {

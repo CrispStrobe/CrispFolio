@@ -149,8 +149,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   some chapters of the first, which the library offers, and 12 of the last. Its Ra'avad is from Sefaria, so after Torat Emet.
 - **More from Arabic Wikisource** (`tool/arabic_wikisource.py`). Ibn Kathīr's *al-Bidāya wa-l-nihāya* has 2,296 pages, some of them
   twice. Name the printed editions behind the texts, where the page numbers or the wording show them.
-- **Hebrew poems from Hebrew Wikisource.** About 230, mostly pointed, by Ibn Gabirol, Judah Halevi, both Ibn Ezras, Kalir and others. Leave out
-  the notes around the poems, and poems whose author is modern or uncertain.
+- **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
+  them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.
 - **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
   is not known. Look for the edition of *Netzach Yisrael*. The Tosafot of Rid, *Shitah Mekubetzet* and *Yad Ramah* have more
   tractates than the library has.

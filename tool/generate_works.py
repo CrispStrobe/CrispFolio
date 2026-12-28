@@ -1301,7 +1301,7 @@ def wikisource(language, code, kinds):
 
 def hebrew_wikisource():
     return wikisource('Hebrew', 'he', {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law',
-                                       'mysticism': 'Kabbalah and Hasidism'})
+                                       'mysticism': 'Kabbalah and Hasidism', 'poetry': 'Poetry'})
 
 
 def arabic_wikisource():
