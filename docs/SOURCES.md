@@ -89,8 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
-| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `23db8c8a` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell and Ross from Project Gutenberg (61724, 57317, 74883, 13060); TEI in `cstr/crispfolio-sources` at `23db8c8a` | 4 | Public domain | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english) |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `ad3b90cc` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross and Whinfield from Project Gutenberg (61724, 57317, 74883, 13060, 38511); TEI in `cstr/crispfolio-sources` at `ad3b90cc` | 5 | Public domain | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -198,7 +198,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
-| More old translations of the Persian poets (Whinfield, Arnold, Edwards, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english) |
+| More old translations of the Persian poets (Arnold, Edwards, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english) |
 | Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
@@ -242,10 +242,10 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 
 ### Persian Poets in English
 
-`tool/persian_tei.py` makes TEI of four translations that volunteers transcribed for Project Gutenberg;
+`tool/persian_tei.py` makes TEI of five translations that volunteers transcribed for Project Gutenberg;
 `tool/persian_translations_works.json` says which couplet renders which Persian one.
 
-- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945 and James Ross in 1831; the books are from 1881, 1897, 1920 and 1823. We take the text
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831 and Edward Whinfield in 1922; the books are from 1881, 1897, 1920, 1823 and 1883. We take the text
   without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
 - **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
@@ -257,6 +257,9 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
 - **Saadi, *Golestan* (Ross).** 230 of the 290 tales and maxims; the edition of 1900 leaves out the others and Saadi's preface. In chapters
   1, 4 and 6 its numbers are those of our text; in the others they drift, so we read the beginnings of all tales in both languages. Two tales that Ganjoor lacks are `2.28b` and `3.4b`.
+- **Khayyam, *Quatrains* (Whinfield).** Whinfield translated 500 quatrains from several manuscripts and editions, Ganjoor has the 178 of the selection of Forughi and Ghani. A language model (LaBSE) proposed
+  the most similar ones, with the prose of Nicolas as a bridge, and we read every pair: 109 are the same quatrain and have its number; the other 391 follow as `w1` and
+  so on, with Whinfield's own numbers. Those that only begin alike or say something similar were not joined.
 - **Left out**: the prefaces, and the anecdotes from Eflaki that Redhouse put before the poem. The notes of the translators are there.
 
 ### Church Fathers in English

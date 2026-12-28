@@ -10,9 +10,11 @@ Completed plan items and lanes, newest first.
   Qur'an, Naser Khosrow, Nasir al-Din Tusi, Jami and others ([how](SOURCES.md#persian-classics-from-ganjoor)).
 - **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
   (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920), 43 poems of Hafez by Gertrude
-  Bell (1897) and Saadi's *Golestan* by James Ross (1823) stand beside the Persian. The translators
-  count otherwise than our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for 4,013 of Rumi. The notes of the
-  translators are there too ([how](SOURCES.md#persian-poets-in-english)).
+  Bell (1897), Saadi's *Golestan* by James Ross (1823) and 109 of Khayyam's quatrains by Edward
+  Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
+  our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
+  4,013 of Rumi. The notes of the translators are there too
+  ([how](SOURCES.md#persian-poets-in-english)).
 - **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
   couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
   *Masnavi* had no translation beside them for that reason, now one.

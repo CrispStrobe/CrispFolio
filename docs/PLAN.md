@@ -172,7 +172,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   selections from all six books of the *Masnavi*, of which Redhouse has the first, Edwards for
   the *Bustan*, and more of Hafez than the 43 poems of Bell. For Edwards the year of death is to be found first.
 - English beside the works [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): FitzGerald's *Bird-Parliament*
-  and *Rubaiyat*, Whinfield's *Quatrains* and Field's *Alchemy of Happiness*. The quatrains are to be found by their sense.
+  and *Rubaiyat* (paraphrases; Heron-Allen's analysis in Gutenberg 38511 tells which quatrains they use) and Field's *Alchemy of Happiness*.
 
 ### Translations of the Church Fathers
 

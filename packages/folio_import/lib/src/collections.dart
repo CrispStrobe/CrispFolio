@@ -617,7 +617,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = '23db8c8aea523f108e6c107b3bf4778835d80302';
+const _persianCommit = 'ad3b90cc886f51e27434d6a0a50899d7a2cefdf3';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1520,8 +1520,8 @@ final List<Collection> collections = [
     id: 'persian-translations',
     title: 'Persian Poets in English',
     about:
-        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Saadi’s '
-        'Golestan, poems of Hafez, and Iqbal',
+        'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, Khayyam’s '
+        'quatrains, Saadi’s Golestan, poems of Hafez, and Iqbal',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Project Gutenberg, with the numbers of the Persian couplets that were found for this program',
@@ -1532,6 +1532,7 @@ final List<Collection> collections = [
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
       'The verses of Hafez are translated freely, a whole ghazal at a time.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
+      'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(

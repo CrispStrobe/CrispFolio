@@ -210,6 +210,23 @@ def tales(work, page):
     return out
 
 
+def quatrains(work, page):
+    """Quatrains of two couplets, first those of the Persian text by its numbers, then the others as `w` and the translator's
+    number, which is above each of them."""
+    found = {}
+    for number, piece in re.findall(r'<a id="WHIN(\d+)"></a>(.*?)(?=<a id="WHIN\d+">|<h2|$)', page, re.S):
+        lines = [plain(v) for v in re.findall(r'<span class="i\d+">(.*?)</span>', piece.split('</div>')[0], re.S)]
+        assert len(lines) == 4, number
+        note = re.search(r'<p class="small"><a id="NOTE_WHIN\d+"></a>[\d. ]*(.*?)</p>', piece, re.S)
+        halves = [' / '.join(escape(v, False) for v in half) for half in (lines[:2], lines[2:])]
+        halves[1] += f'<note>{escape(plain(note[1]), False)}</note>' if note else ''
+        found[int(number)] = ''.join(f'<div type="textpart" subtype="couplet" n="{i}">\n<ab>{h}</ab>\n</div>\n' for i, h in enumerate(halves, 1))
+    persian = work['persian']
+    places = [*persian.items(), *((f'w{n}', n) for n in sorted(found.keys() - persian.values()))]
+    assert len({n for _, n in places}) == len(places)
+    return [f'<div type="textpart" subtype="quatrain" n="{place}">\n<head>{n}</head>\n{found[n]}</div>\n' for place, n in places]
+
+
 def header(work):
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -229,7 +246,7 @@ what the translator has beyond the Persian couplet stands with the one before. P
 
 
 def convert(work, page):
-    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales}[work['form']](work, page)
+    body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 
