@@ -97,11 +97,18 @@ final _origins = {
   RegExp(r'^wroot-bonaventure\.'): 'wroot-bonaventure',
   RegExp(r'^vetera-novis\.'): 'vetera-novis',
   RegExp(r'^philosophy-translations\.'): 'philosophy-translations',
+  RegExp(r'^political-philosophy\.'): 'political-philosophy',
+  RegExp(r'^early-modern-thought\.'): 'early-modern-thought',
   RegExp(r'\.(?:perseus|1st1k|opp)-[a-z]+\d*[a-z]?$'): 'perseus',
 };
 
 /// Collections in which the credit names the translator, where the edition does not.
-const _translations = {'philosophy-translations', 'vetera-novis'};
+const _translations = {
+  'philosophy-translations',
+  'political-philosophy',
+  'early-modern-thought',
+  'vetera-novis',
+};
 
 final _translatedBy = RegExp(
   r'translated by: (.*?)(?=; (?:translated|transcribed|edited|proofread|checked|and:)|$)',

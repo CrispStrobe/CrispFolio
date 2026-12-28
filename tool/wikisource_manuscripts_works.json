@@ -1,0 +1,421 @@
+{
+  "collection_id": "wikisource-french",
+  "collection_title": "Ancient and Medieval Works in French (Wikisource)",
+  "source": "French Wikisource",
+  "checked": "2026-12-27",
+  "note": "Proofread transcriptions of manuscripts and early prints on French Wikisource. Every work is public domain in the US and EU/UK; page-level quality is checked by tool/wikisource_manuscripts.py before TEI output.",
+  "works": [
+    {
+      "id": "wikisource-fr.porete-mirouer-des-simples-ames",
+      "author_id": "marguerite-porete",
+      "author": "Marguerite Porete",
+      "work_id": "mirouer-des-simples-ames",
+      "title": "Le Mirouer des simples ames anienties",
+      "language": "fr",
+      "tei_lang": "frm",
+      "wrapper_type": "translation",
+      "wikisource_index": "Porete - Le Miroir des simples âmes.pdf",
+      "wikisource_title": "Le Miroir des simples âmes",
+      "source_title": "Chantilly, Bibliothèque du Musée Condé, Ms 157 (ancien 986), 15e siècle",
+      "edition_title": "Middle French text, c. 1300; manuscript of the 15th century",
+      "source_page": "https://fr.wikisource.org/wiki/Le_Miroir_des_simples_%C3%A2mes",
+      "source_url": "https://fr.wikisource.org/wiki/Livre:Porete_-_Le_Miroir_des_simples_%C3%A2mes.pdf",
+      "mirror_path": "wikisource-fr/porete-mirouer-des-simples-ames.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Marguerite Porete, Le Mirouer des simples ames anienties (Chantilly, Bibliothèque du Musée Condé, Ms 157, 15th century); transcription proofread by French Wikisource volunteers, https://fr.wikisource.org/wiki/Le_Miroir_des_simples_%C3%A2mes; TEI by CrispFolio",
+      "rights_basis": "Marguerite Porete died 1310; the Chantilly manuscript is of the 15th century. The original text and the faithful transcription of the public-domain manuscript are public domain in the US and EU/UK.",
+      "quality": "proofread transcription of the manuscript scan; editorial comments, folio numbers and marginal notes omitted; lacunae marked in the source are left out",
+      "source_bibl": "Chantilly, Bibliothèque du Musée Condé, Ms 157 (ancien 986), 15th century. Middle French text, c. 1300.",
+      "wikisource_bibl": "Transcribed and proofread by the volunteers of French Wikisource: Le Miroir des simples âmes (scan Porete - Le Miroir des simples âmes.pdf), https://fr.wikisource.org/wiki/Le_Miroir_des_simples_%C3%A2mes",
+      "encoding_note": "Made by tool/porete_tei.py of CrispFolio from the proofread pages 8-242 of the scan on French Wikisource.\nThe manuscript's folio numbers, running heads, modern editorial comments and marginal notes are left out.\nChapter divisions follow the rubrics and the table of contents (Prologue and chapters 2-139); p1, p2 are paragraphs, counted by the program.",
+      "pages": [
+        8,
+        242
+      ],
+      "min_page_quality": 2,
+      "structure": {
+        "kind": "chapters",
+        "toc": {
+          "from": 8,
+          "to": 17,
+          "title_replacements": {
+            "Le plogue.": "Le prologue.",
+            "le plogue.": "le prologue."
+          },
+          "split_first_title": {
+            "cut": ", le prologue.",
+            "head": "Le prologue."
+          }
+        },
+        "opening_poem": {
+          "page": 18,
+          "n": "poeme-initial",
+          "head": "Poème initial"
+        },
+        "body": {
+          "from": 20,
+          "to": 242
+        },
+        "chapter_marker": "T2",
+        "chapter_count": 139,
+        "final_poem_marker": "Po(?)r cil qui ce livre",
+        "final_poem_n": "poeme-final",
+        "final_poem_head": "Poème final"
+      },
+      "chapters": 139,
+      "sections": 641,
+      "words": 59605,
+      "bytes": 362029,
+      "sha256": "8ce862f042b387cc2477924efbcef5aa89241c1ec2d1f385023aabd7b29be0cf",
+      "page_quality": {
+        "qualities": {
+          "3": 229,
+          "2": 5,
+          "0": 1
+        },
+        "blank": [
+          19
+        ]
+      }
+    },
+    {
+      "id": "wikisource-fr.la-coche-manuscrit-1542",
+      "author_id": "marguerite-de-navarre",
+      "author": "Marguerite de Navarre",
+      "work_id": "la-coche-manuscrit-1542",
+      "title": "La Coche (manuscrit 1542)",
+      "language": "fr",
+      "tei_lang": "frm",
+      "wrapper_type": "edition",
+      "wikisource_index": "Marguerite de Navarre - La Coche, 1542.pdf",
+      "wikisource_title": "La Coche (manuscrit 1542)",
+      "source_title": "Chantilly, Bibliothèque du Musée Condé, Ms 522 (1542)",
+      "edition_title": "La Coche, ou le Débat d'amour; manuscript of 1542, illuminated by the Master of François de Rohan",
+      "source_page": "https://fr.wikisource.org/wiki/La_Coche_(manuscrit_1542)",
+      "source_url": "https://fr.wikisource.org/wiki/Livre:Marguerite_de_Navarre_-_La_Coche,_1542.pdf",
+      "mirror_path": "wikisource-fr/la-coche-manuscrit-1542.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Marguerite de Navarre, La Coche, ou le Débat d'amour (Chantilly, Bibliothèque du Musée Condé, Ms 522, 1542); transcription proofread by French Wikisource volunteers, https://fr.wikisource.org/wiki/La_Coche_(manuscrit_1542); TEI by CrispFolio",
+      "rights_basis": "Marguerite de Navarre died 1549; La Coche was written in 1541 and the Chantilly manuscript is dated 1542. Public domain in the US and EU/UK.",
+      "quality": "validated transcription of the manuscript scan; all 88 content pages proofread; manuscript folio numbers kept as section references; running heads and modern editorial comments omitted; long s normalized to s",
+      "source_bibl": "Chantilly, Bibliothèque du Musée Condé, Ms 522, 1542. La Coche, ou le Débat d'amour; illuminated by the Master of François de Rohan.",
+      "wikisource_bibl": "Transcribed and proofread by the volunteers of French Wikisource: La Coche (manuscrit 1542) (scan Marguerite de Navarre - La Coche, 1542.pdf), https://fr.wikisource.org/wiki/La_Coche_(manuscrit_1542)",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from the proofread pages 11-98 of the scan on French Wikisource.\nThe section numbers are the manuscript folios (2r-45v); verse lines are kept with lb.\nThe manuscript's running heads and modern editorial comments are left out.",
+      "pages": [
+        11,
+        98
+      ],
+      "min_page_quality": 3,
+      "structure": {
+        "kind": "verses",
+        "from": 11,
+        "to": 98,
+        "subtype": "poem",
+        "n": "1",
+        "head": "La Coche",
+        "folio_refs": true
+      },
+      "chapters": 0,
+      "sections": 88,
+      "words": 9463,
+      "bytes": 69978,
+      "sha256": "78a3f7dd322f83e3cb16b8ff5c8d4587fb6a5e27878ab7ff762842f3cb5ee79c",
+      "page_quality": {
+        "qualities": {
+          "4": 88
+        },
+        "blank": []
+      }
+    },
+    {
+      "id": "wikisource-fr.livre-des-esperitz",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work_id": "livre-des-esperitz",
+      "title": "Le Livre des esperitz",
+      "language": "fr",
+      "tei_lang": "frm",
+      "wrapper_type": "edition",
+      "wikisource_index": "Livre des esperitz - MS O.8.29.djvu",
+      "wikisource_title": "Livre des esperitz",
+      "source_title": "Cambridge, Trinity College, MS O.8.29 (milieu du XVe siècle)",
+      "edition_title": "Le Livre des esperitz, anonymous French grimoire; manuscript of the mid-15th century",
+      "source_page": "https://fr.wikisource.org/wiki/Livre_des_esperitz",
+      "source_url": "https://fr.wikisource.org/wiki/Livre:Livre_des_esperitz_-_MS_O.8.29.djvu",
+      "mirror_path": "wikisource-fr/livre-des-esperitz.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Le Livre des esperitz, anonymous (Cambridge, Trinity College, MS O.8.29, mid-15th century); transcription proofread by French Wikisource volunteers, https://fr.wikisource.org/wiki/Livre_des_esperitz; TEI by CrispFolio",
+      "rights_basis": "Anonymous medieval French text; the manuscript is of the mid-15th century. The original text and its public-domain transcription are public domain in the US and EU/UK.",
+      "quality": "proofread transcription of the manuscript scan; pages 1-8; abbreviations and manuscript spellings preserved; one page at Wikisource level 2 and seven at level 3",
+      "source_bibl": "Cambridge, Trinity College, MS O.8.29, mid-15th century. Le Livre des esperitz.",
+      "wikisource_bibl": "Transcribed and proofread by the volunteers of French Wikisource: Livre des esperitz (scan Livre des esperitz - MS O.8.29.djvu), https://fr.wikisource.org/wiki/Livre_des_esperitz",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from the proofread pages 1-8 of the scan on French Wikisource.\nThe section numbers p1-p8 are the scan pages; abbreviations and manuscript spellings are preserved.\nModern editorial comments and Wikisource navigation are left out.",
+      "pages": [
+        1,
+        8
+      ],
+      "min_page_quality": 2,
+      "structure": {
+        "kind": "pages",
+        "from": 1,
+        "to": 8,
+        "subtype": "book",
+        "n": "1",
+        "head": "Le Livre des esperitz",
+        "folio_refs": false
+      },
+      "chapters": 0,
+      "sections": 8,
+      "words": 2532,
+      "bytes": 15952,
+      "sha256": "518edf0b2b24ffc659a3f3fe87c55d0129773fa746dc263b5fe869a42ee6aae5",
+      "page_quality": {
+        "qualities": {
+          "2": 1,
+          "3": 7
+        },
+        "blank": []
+      }
+    },
+    {
+      "id": "wikisource-fr.chanson-de-roland-oxford",
+      "author_id": "turold",
+      "author": "Turold",
+      "work_id": "chanson-de-roland-oxford",
+      "title": "La Chanson de Roland (manuscrit d’Oxford)",
+      "language": "fr",
+      "tei_lang": "fro",
+      "wrapper_type": "edition",
+      "wikisource_index": "La Chanson de Roland - MS Oxford.djvu",
+      "wikisource_title": "La Chanson de Roland/Manuscrit d’Oxford",
+      "source_title": "Oxford, Bodleian Library, MS Digby 23, part 2 (late 11th or early 12th century)",
+      "edition_title": "La Chanson de Roland, Anglo-Norman manuscript MS Digby 23, part 2",
+      "source_page": "https://fr.wikisource.org/wiki/La_Chanson_de_Roland/Manuscrit_d%E2%80%99Oxford",
+      "source_url": "https://fr.wikisource.org/wiki/Livre:La_Chanson_de_Roland_-_MS_Oxford.djvu",
+      "mirror_path": "wikisource-fr/chanson-de-roland-oxford.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Turold (attributed), La Chanson de Roland (Oxford, Bodleian Library, MS Digby 23, part 2, late 11th or early 12th century); transcription by French Wikisource volunteers, https://fr.wikisource.org/wiki/La_Chanson_de_Roland/Manuscrit_d%E2%80%99Oxford; TEI by CrispFolio",
+      "rights_basis": "Old French chanson de geste attributed to Turold; the Oxford manuscript is of the late 11th or early 12th century. Public domain in the US and EU/UK.",
+      "quality": "transcription of the manuscript scan with mixed proofreading: 65 pages at Wikisource level 3 and 78 pages at level 1; errors and unverified readings remain; laisse and line numbers are preserved as milestones",
+      "source_bibl": "Oxford, Bodleian Library, MS Digby 23, part 2 (late 11th or early 12th century). La Chanson de Roland (Old French).",
+      "wikisource_bibl": "Transcribed by the volunteers of French Wikisource: La Chanson de Roland, manuscrit d’Oxford (scan La Chanson de Roland - MS Oxford.djvu), https://fr.wikisource.org/wiki/La_Chanson_de_Roland/Manuscrit_d%E2%80%99Oxford",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from the pages 1-143 of the scan on French Wikisource.\nThe section numbers are the manuscript folios (1r-72r); verse lines are kept with lb; laisse and line numbers are milestones.\nThe transcription has mixed Wikisource page quality and has not been fully proofread.",
+      "pages": [
+        1,
+        143
+      ],
+      "min_page_quality": 1,
+      "structure": {
+        "kind": "verses",
+        "from": 1,
+        "to": 143,
+        "subtype": "poem",
+        "n": "1",
+        "head": "La Chanson de Roland",
+        "folio_refs": true,
+        "folio_pattern": "\\{\\{Transcription Roland\\|f=([^}|]+)"
+      },
+      "chapters": 0,
+      "sections": 143,
+      "words": 27989,
+      "bytes": 217097,
+      "sha256": "20b5dfa74e42177334ef512a48d16421236655610976ee33f04329a0db48de00",
+      "page_quality": {
+        "qualities": {
+          "3": 65,
+          "1": 78
+        },
+        "blank": []
+      }
+    },
+    {
+      "id": "wikisource-fr.grivoise-du-temps-charoloise",
+      "author_id": "anonymous",
+      "author": "Anonymous (attributed to Louise-Anne de Bourbon-Condé)",
+      "work_id": "grivoise-du-temps-charoloise",
+      "title": "La Grivoise du temps ou la Charoloise (manuscrit 1747)",
+      "language": "fr",
+      "tei_lang": "fr",
+      "wrapper_type": "edition",
+      "wikisource_index": "La Grivoise du temps ou la Charoloise (manuscrit), 1747.djvu",
+      "wikisource_title": "La Grivoise du temps ou la Charoloise (manuscrit)",
+      "source_title": "Châteauroux, Médiathèque de Châteauroux, manuscript dated 1747",
+      "edition_title": "La Grivoise du temps ou la Charoloise, histoire secrette nouvelle et veritable faite en 1746 et mise au jour en 1747 (attribution contested)",
+      "source_page": "https://fr.wikisource.org/wiki/La_Grivoise_du_temps_ou_la_Charoloise_(manuscrit)",
+      "source_url": "https://fr.wikisource.org/wiki/Livre:La_Grivoise_du_temps_ou_la_Charoloise_(manuscrit),_1747.djvu",
+      "mirror_path": "wikisource-fr/grivoise-du-temps-charoloise.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "La Grivoise du temps ou la Charoloise (manuscript dated 1747; attribution to Louise-Anne de Bourbon-Condé contested); transcription proofread by French Wikisource volunteers, https://fr.wikisource.org/wiki/La_Grivoise_du_temps_ou_la_Charoloise_(manuscrit); TEI by CrispFolio",
+      "rights_basis": "Manuscript dated 1747; the author is anonymous or attributed to Louise-Anne de Bourbon-Condé (attribution contested). The work and its public-domain transcription are public domain in the US and EU/UK.",
+      "quality": "proofread transcription of the manuscript scan; pages 9-618; abbreviations and 18th-century spelling preserved; Wikisource level 3 throughout",
+      "source_bibl": "Châteauroux, Médiathèque de Châteauroux, manuscript dated 1747. La Grivoise du temps ou la Charoloise.",
+      "wikisource_bibl": "Transcribed and proofread by the volunteers of French Wikisource: La Grivoise du temps ou la Charoloise (manuscrit) (scan La Grivoise du temps ou la Charoloise (manuscrit), 1747.djvu), https://fr.wikisource.org/wiki/La_Grivoise_du_temps_ou_la_Charoloise_(manuscrit)",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from the proofread pages 9-618 of the scan on French Wikisource.\nThe section numbers p1-p610 are the scan pages; paragraphs and verse lines are kept.\nModern editorial comments and Wikisource navigation are left out.",
+      "pages": [
+        9,
+        618
+      ],
+      "min_page_quality": 3,
+      "structure": {
+        "kind": "pages",
+        "from": 9,
+        "to": 618,
+        "subtype": "book",
+        "n": "1",
+        "head": "La Grivoise du temps ou la Charoloise",
+        "folio_refs": false
+      },
+      "chapters": 0,
+      "sections": 610,
+      "words": 69490,
+      "bytes": 421191,
+      "sha256": "31a23fda27a4d9205e181da269a34089c88f0ed149e3f352b028232bba96d087",
+      "page_quality": {
+        "qualities": {
+          "3": 610
+        },
+        "blank": []
+      }
+    },
+    {
+      "id": "wikisource-fr.villard-de-honnecourt-planches",
+      "author_id": "villard-de-honnecourt",
+      "author": "Villard de Honnecourt",
+      "work_id": "villard-de-honnecourt-planches",
+      "title": "Carnet de Villard de Honnecourt — liste des planches",
+      "language": "fr",
+      "tei_lang": "fr",
+      "wrapper_type": "edition",
+      "wikisource_title": "Carnet (Villard de Honnecourt)/Planches",
+      "source_title": "Paris, Bibliothèque nationale de France, fr. 19093 (13th century)",
+      "edition_title": "Carnet de Villard de Honnecourt; modern French plate captions from the French Wikisource gallery",
+      "source_page": "https://fr.wikisource.org/wiki/Carnet_(Villard_de_Honnecourt)/Planches",
+      "source_url": "https://fr.wikisource.org/wiki/Carnet_(Villard_de_Honnecourt)/Planches",
+      "mirror_path": "wikisource-fr/villard-de-honnecourt-planches.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Villard de Honnecourt, Carnet (Paris, Bibliothèque nationale de France, fr. 19093, 13th century); modern plate captions from French Wikisource, https://fr.wikisource.org/wiki/Carnet_(Villard_de_Honnecourt)/Planches; TEI by CrispFolio",
+      "rights_basis": "Villard de Honnecourt's 13th-century manuscript is public domain; the modern plate captions from French Wikisource are a finding aid to the public-domain manuscript. Public domain in the US and EU/UK.",
+      "quality": "finding aid only: the modern editorial captions from the Wikisource gallery list of plates; the manuscript drawings and Old French captions are not transcribed and images are not mirrored",
+      "source_bibl": "Paris, Bibliothèque nationale de France, fr. 19093, 13th century. Carnet de Villard de Honnecourt (list of plates).",
+      "wikisource_bibl": "Plate captions from French Wikisource: Carnet (Villard de Honnecourt), liste des planches, https://fr.wikisource.org/wiki/Carnet_(Villard_de_Honnecourt)/Planches",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from the plate list on French Wikisource.\nThe sections planche1-plancheN give the modern editorial captions; the manuscript drawings and Old French captions are not transcribed.",
+      "structure": {
+        "kind": "list",
+        "page": "Carnet (Villard de Honnecourt)/Planches",
+        "pattern": ":'''\\[\\[[^\\]]*\\|Planche (\\d+)\\]\\]''' — ([^\\n]+)",
+        "n_prefix": "planche",
+        "head": "Liste des planches"
+      },
+      "chapters": 0,
+      "sections": 66,
+      "words": 592,
+      "bytes": 9075,
+      "sha256": "00d502fd3d954e9ea3659862a925160d43892821c356fe9ee7d6d87f45a697f2",
+      "page_quality": {
+        "qualities": {},
+        "blank": []
+      }
+    },
+    {
+      "id": "wikisource-fr.vitae-sanctorum-ms149",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work_id": "vitae-sanctorum-ms149",
+      "title": "Vitae sanctorum (MS 149, partial)",
+      "language": "la",
+      "tei_lang": "la",
+      "wrapper_type": "edition",
+      "wiki": "la",
+      "index_namespace": "Liber",
+      "wikisource_index": "FR-631136102 MS 149 Vitae sanctorum.pdf",
+      "wikisource_title": "Vitae sanctorum (MS 149 Claromontensis)",
+      "source_title": "Clermont-Ferrand, Bibliothèque du patrimoine de Clermont Auvergne Métropole, MS 149 (12th-15th century)",
+      "edition_title": "Vitae sanctorum; partial Latin transcription, pages 9-19",
+      "source_page": "https://la.wikisource.org/wiki/Liber:FR-631136102_MS_149_Vitae_sanctorum.pdf",
+      "source_url": "https://la.wikisource.org/wiki/Liber:FR-631136102_MS_149_Vitae_sanctorum.pdf",
+      "mirror_path": "wikisource-fr/vitae-sanctorum-ms149.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Anonymous, Vitae sanctorum (Clermont-Ferrand, Bibliothèque du patrimoine de Clermont Auvergne Métropole, MS 149, 12th-15th century); partial Latin transcription from Latin Wikisource, https://la.wikisource.org/wiki/Liber:FR-631136102_MS_149_Vitae_sanctorum.pdf; TEI by CrispFolio",
+      "rights_basis": "Anonymous medieval Latin hagiographical manuscript, 12th-15th century. Public domain in the US and EU/UK.",
+      "quality": "partial transcription only: Latin Wikisource has transcribed pages 9-19 (11 pages); the rest of the manuscript through page 402 is not transcribed. Latin text and marginal notes; long s normalized.",
+      "source_bibl": "Clermont-Ferrand, Bibliothèque du patrimoine de Clermont Auvergne Métropole, MS 149, 12th-15th century. Vitae sanctorum.",
+      "wikisource_bibl": "Partial transcription on Latin Wikisource: Vitae sanctorum (MS 149 Claromontensis), https://la.wikisource.org/wiki/Liber:FR-631136102_MS_149_Vitae_sanctorum.pdf",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from pages 9-19 of the scan on Latin Wikisource (the only pages transcribed there on 2026-12-27).\nThe section numbers p1-p11 are the scan pages; marginal notes remain inline in brackets.\nThe transcription is incomplete; the remainder of the manuscript is untranscribed.",
+      "pages": [
+        9,
+        19
+      ],
+      "min_page_quality": 3,
+      "structure": {
+        "kind": "pages",
+        "from": 9,
+        "to": 19,
+        "subtype": "book",
+        "n": "1",
+        "head": "Vitae sanctorum",
+        "folio_refs": false
+      },
+      "chapters": 0,
+      "sections": 11,
+      "words": 2265,
+      "bytes": 17708,
+      "sha256": "606dd875d7e43a6f2a836522ed4f84a82e29fb360b3502cd7247ec83778bc35c",
+      "page_quality": {
+        "qualities": {
+          "4": 9,
+          "3": 2
+        },
+        "blank": []
+      }
+    },
+    {
+      "id": "wikisource-fr.langaige-du-bresil",
+      "author_id": "anonymous",
+      "author": "Anonymous (attributed to Jehan Lamy)",
+      "work_id": "langaige-du-bresil",
+      "title": "Le langaige du Bresil",
+      "language": "fr",
+      "tei_lang": "frm",
+      "wrapper_type": "edition",
+      "wikisource_index": "Le langaige du Bresil.pdf",
+      "wikisource_title": "Le langaige du Bresil",
+      "source_title": "Paris, Bibliothèque nationale de France, fr. 24269, fol. 53r-54r (c. 1540)",
+      "edition_title": "Le langaige du Bresil, French-Tupi vocabulary from the 1540s",
+      "source_page": "https://fr.wikisource.org/wiki/Le_langaige_du_Bresil",
+      "source_url": "https://fr.wikisource.org/wiki/Livre:Le_langaige_du_Bresil.pdf",
+      "mirror_path": "wikisource-fr/langaige-du-bresil.xml",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "Le langaige du Bresil (Paris, Bibliothèque nationale de France, fr. 24269, fol. 53r-54r, c. 1540; attributed to Jehan Lamy); transcription proofread by French Wikisource volunteers, https://fr.wikisource.org/wiki/Le_langaige_du_Bresil; TEI by CrispFolio",
+      "rights_basis": "Sixteenth-century French-Tupi vocabulary manuscript (c. 1540) in the Bibliothèque nationale de France; public domain in the US and EU/UK.",
+      "quality": "validated transcription of the three-page manuscript scan on French Wikisource (pages level 3); French headwords and Tupi phrases preserved",
+      "source_bibl": "Paris, Bibliothèque nationale de France, fr. 24269, fol. 53r-54r, c. 1540. Le langaige du Bresil.",
+      "wikisource_bibl": "Transcribed and proofread by the volunteers of French Wikisource: Le langaige du Bresil (scan Le langaige du Bresil.pdf), https://fr.wikisource.org/wiki/Le_langaige_du_Bresil",
+      "encoding_note": "Made by tool/wikisource_manuscripts.py of CrispFolio from the proofread pages 1-3 of the scan on French Wikisource.\nThe section numbers are the manuscript folios (53r-54r); entries are kept as printed in the page transcription.",
+      "pages": [
+        1,
+        3
+      ],
+      "min_page_quality": 3,
+      "structure": {
+        "kind": "pages",
+        "from": 1,
+        "to": 3,
+        "subtype": "book",
+        "n": "1",
+        "head": "Le langaige du Bresil",
+        "folio_refs": true
+      },
+      "chapters": 0,
+      "sections": 3,
+      "words": 322,
+      "bytes": 4015,
+      "sha256": "faed92cb9a9de31ac9fc2039925499eab1009f58bd6149abad8e7dc0aa8f3c0c",
+      "page_quality": {
+        "qualities": {
+          "3": 3
+        },
+        "blank": []
+      }
+    }
+  ]
+}

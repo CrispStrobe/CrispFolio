@@ -2,12 +2,90 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-28
+
+- **Study pane.** Added presets for biblical and Quranic studies, classical philology,
+  historical texts and manuscripts. The automatic setting follows the selection.
+  Each preset stores order, visibility and expansion separately for words,
+  passages and study tools. The editor keeps drafts when previewing another
+  preset. Tests cover cancellation, reset, a missing section, restoration and
+  a narrow right-to-left screen. Automatic mode keeps citations and readings
+  directly accessible. Guessed roots start collapsed.
+- **Reading workspaces.** The reader menu saves a named passage or range with
+  editions, commentary, layout, study preset and alignment information.
+  Reopening resolves references and flags missing editions or changed links.
+  Removing a workspace leaves the underlying texts intact. Added tests for
+  restart, stale references, missing editions and the save and remove dialogs.
+- **Models.** The settings catalogue combines language tools, built-in methods,
+  browser OCR and native weights. It searches by task, model and language,
+  shows the required runtime and separates stored files from usable models.
+  Source links, licences, evaluation notes and revision information appear in
+  the details. `dart tool/model_inventory.dart` exports 78 entries, including
+  23 translation entries and four word alignment methods. Corrected the Qari URL.
+- **Manuscript comparison.** Variants open paired witness regions with linked
+  zoom and pan, independent folio selection and rotation. The scan keeps the
+  selected line when the displayed text changes. Tests cover different image
+  dimensions, phone layouts and returning to the variant.
+- **Sources and review.** Verified SHA-256 digests for 230 new catalogue files
+  in the four collections described below. Added the Peters 1893 English
+  *Nicomachean Ethics* with its own references, page markers and verified file
+  digest. Integrated six optional Arabic editions and an unlabelled set of
+  32 passages for independent review. Added duplicate filtering for OCR layout
+  regions and a benchmark against physical lines.
+- **Web reader.** Added checksums for the app, deferred modules, browser workers,
+  service worker and model inventory. An obsolete worker is discarded before
+  it receives text. Offline caches are scoped to one deployment. Added tests
+  for incomplete installation and cache isolation, plus a browser check for
+  first-click dictionary lookup, model search and an obsolete worker.
+- **Verification.** At `346ad2a6` the combined run passed 1,373 package tests,
+  448 browser tests and 349 app tests. Both web build configurations passed.
+  The subsequent integrations have separate checks.
+
 ## 2026-12-27
+
+- **French manuscript pipeline, *La Coche*, *Livre des esperitz*, *Chanson de Roland*,
+  *La Grivoise*, Villard and *Vitae sanctorum*.** Generalized the Porete conversion into
+  `tool/wikisource_manuscripts.py`, driven by `tool/wikisource_manuscripts_works.json`:
+  proofread-page fetching, page-quality checks, manuscript-template expansion, chaptered
+  prose, verse with folio references, page-by-page prose, gallery lists and output digests.
+  Reproduces the Porete TEI byte for byte (SHA-256 `8ce862f0…`). Added Marguerite de
+  Navarre’s *La Coche* from Chantilly, Musée Condé, Ms 522 (1542): 88 folio sections
+  (2r–45v), 1,402 verse lines. Also added the anonymous *Livre des esperitz* from Cambridge,
+  Trinity College, MS O.8.29 (mid-15th century): eight page sections; Turold’s *Chanson de
+  Roland* from Oxford MS Digby 23 (143 folio sections, mixed Wikisource quality);
+  *La Grivoise du temps ou la Charoloise* (1747 manuscript, 610 page sections);
+  Villard de Honnecourt’s 66-caption plate list (finding aid only); and a partial Latin
+  *Vitae sanctorum* (Clermont MS 149, 11 pages only). Also added *Le langaige du Bresil*
+  (BnF fr. 24269, c. 1540), a three-folio French-Tupi vocabulary. Published at `418596a`.
+
+- **Marguerite Porete, *Mirouer des simples ames*.** Added the full Middle French TEI
+  (table of contents, opening poem, Prologue and 138 chapters, closing poem) to the
+  `wikisource-french` collection, made from the proofread pages of the Chantilly
+  manuscript scan on French Wikisource. Tool `tool/porete_tei.py`; published in
+  `cstr/crispfolio-sources` at `6e345ad`.
+
+- **Early modern philosophy and theology.** Added the `early-modern-thought` collection
+  with 14 public-domain Project Gutenberg works: Montaigne, Descartes (Latin and English),
+  Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther.
+
+- **Political philosophy from Project Gutenberg.** Added the `political-philosophy` collection
+  with 13 public-domain English texts: Machiavelli, Hobbes, Locke, Adam Smith, Mill, Marx and
+  Engels, Paine and Wollstonecraft. Snapshot `tool/political_philosophy_works.json`; PG files
+  verbatim with their licence.
+
+- **Bibliothek der Kirchenväter batch.** `tool/import_bkv.py` converts the
+  downloaded BKV EPUBs with the same text extraction as the HF aggregation,
+  audits translators per item and adds 195 cleared works to `public-domain`
+  (197 BKV works in the collection); 59 are held pending (Stegmann, Mitterer,
+  Eberhard and missing years). `importBkv` now reads mixed-case `Kapitel`
+  headings and spaced page markers (`S. 8 Text`) while leaving `S. 24 f.`
+  citations alone. `tool/download_bkv.py` fetches EPUBs with 11-second waits. Published in
+  `cstr/crispfolio-sources` at `e0a79e9` (137 new files, 139 BKV works total); a further commit `ae8b9c7` adds the 8 political-philosophy works; `a9fb42f` adds the next BKV batch (172 new files); `805ebda` adds 12 more BKV texts and 5 more political-philosophy works (13 total); `ca67c33` adds the next BKV batch (8 files); `fbc8325` adds the `early-modern-thought` collection (14 works) and 3 more BKV files.
 
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Leo, Gregory the Great, Ephrem and other Syrian poets in German.** 251 works, 4,975,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Leo, Gregory the Great, Ephrem and other Syrian poets in German.** 254 works, 5,498,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
@@ -306,6 +384,9 @@ Completed plan items and lanes, newest first.
   the *Bucolica* of Calpurnius Siculus this concerns six witnesses, among them two collections of excerpts. Verses that an editor strikes out, as at the end of *Iphigenia in Aulis*, stay in the
   text in a lighter colour. Words that were moved have both orders. In the texts of the Online Critical Pseudepigrapha it is recorded which manuscripts agree
   with the text ([how](DESIGN.md#states-of-a-text)).
+- **Lines beside groups of lines.** Prose translations of poems number only every fifth line or so. Line 37 now stands beside the part that begins with 35, in Homer, Pindar, the Greek
+  and Roman plays, Vergil, Horace and Ovid, also where the numbers stand within a long paragraph. Before, most lines had nothing beside them, or the
+  sentences had to be matched by a program first ([how](DESIGN.md#translations)).
 
 ## 2026-12-26
 

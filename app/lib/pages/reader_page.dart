@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/rendering.dart'
     show Selectable, SelectionEvent, SelectionResult, SelectionStatus;
 import 'package:flutter/services.dart';
@@ -25,6 +25,7 @@ import '../data/parsha.dart';
 import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/reading_workspace.dart';
 import '../data/routes.dart';
 import '../data/arabic_letters.dart';
 import '../data/diacritics_fonts.dart';
@@ -59,6 +60,7 @@ import 'proofread_page.dart';
 import 'reader/controller.dart';
 import 'screen_page.dart';
 import 'search_page.dart';
+import 'sessions_page.dart';
 import 'settings_page.dart';
 import 'statistics_page.dart';
 import 'translate_page.dart';
@@ -72,6 +74,7 @@ part 'reader/row.dart';
 part 'reader/states.dart';
 part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
+part 'reader/workspaces.dart';
 
 /// Opens a text at [ref] (or cited range `[ref]..[endRef]`), or where the
 /// reader left it. [compared] opens parallel editions alongside it; [query]

@@ -434,26 +434,27 @@ def speeches(v, w):
             out.append((n, a, title, [(None, T[:i] + [T[i][:at]])]))
             n, T = m, [T[i][at:]] + T[i + 1 :]
         if w.get('margin'):
-            T = beside(T)
-        S = [(m, [t for _, t in x]) for m, x in sections(T, w['mark'], skips=w.get('skips', False))] if w.get('mark') else [(None, T)]
-        out.append((n, a, title, [(m, [t.replace(VERSE, '') for t in x]) for m, x in S]))
+            S = beside(T)
+        elif w.get('mark'):
+            S = [(m, [t for _, t in x]) for m, x in sections(T, w['mark'], skips=w.get('skips', False))]
+        else:
+            S = [(None, T)]
+        out.append((n, a, title, S))
     return out
-
-
-# stands before the number of a verse, which is not that of a section
-VERSE = '\u2063' * 4
 
 
 def beside(T):
-    """Paragraphs of a text whose sections are numbered in the margin; there `4. So wie er uns` is a verse that is explained."""
-    out = []
+    """[(number, [texts])] of a text whose sections are numbered in the margin, `⟦4⟧`; there `4. So wie er uns` is a verse that is explained."""
+    S = [(None, [])]
     for t in T:
-        if m := re.match(r'\W{0,2}⟦(\d+)⟧ ?', t):
-            t = f'{m[1]}. {t[m.end():]}'
-        elif re.match(r'\W{0,3}[\dIl]{1,3}\W', t):
-            t = VERSE + t
-        out.append(t)
-    return out
+        a, *rest = re.split(r'(?:^\W{1,2}| ?)⟦(\d+)⟧ ?', t)
+        if a.strip() or not rest:
+            S[-1][1].append(a)
+        for n, x in zip(rest[::2], rest[1::2]):
+            S.append((int(n), [x]))
+    if len(S) > 1 and S[1][0] > 1:
+        S[0] = (1, S[0][1])
+    return [x for x in S if x[1]]
 
 
 def letters(w):

@@ -27,6 +27,22 @@ void main() {
   final model = meaningModels.firstWhere((m) => m.id == 'meaning');
   final a = readEdition('a.txt', 'de', utf8.encode('Die Sonne scheint.'));
   final b = readEdition('b.txt', 'fr', utf8.encode('La lune brille.\n\nLe soleil brille.'));
+  test('maps validate both editions, direction and data before reuse', () {
+    for (final (language, word) in [('la', 'lux'), ('ar', 'نور'), ('grc', 'φῶς')]) {
+      final left = readEdition('left.txt', language, utf8.encode('$word.\n\n$word.'));
+      final right = readEdition('right.txt', 'en', utf8.encode('Light.\n\nSun.'));
+      final map = compareWithMap(left, 0, right, null).replacement!;
+      final warm = compareWithMap(left, 1, right, map);
+      expect(warm.replacement, isNull);
+      expect(warm.result.choices, suggestParallel(left, 1, right).choices);
+      expect(compareWithMap(right, 0, left, map).replacement, isNotNull);
+      final edited = readEdition('right.txt', 'en', utf8.encode('Night.\n\nSun.'));
+      expect(compareWithMap(left, 0, edited, map).replacement, isNotNull);
+      expect(compareWithMap(left, 0, right, map.sublist(1)).replacement, isNotNull);
+      map.last ^= 1;
+      expect(compareWithMap(left, 0, right, map).replacement, isNotNull);
+    }
+  });
   test('fallback and reversible semantic ordering', () async {
     final result = suggestParallel(a, 0, b);
     expect(result.method, 'position');
@@ -146,6 +162,14 @@ void main() {
     expect(hits.method, 'lexical');
     expect(la.refs[hits.choices.first.passage], '3.1.1');
     expect(hits.choices.every((h) => la.refs[h.passage].startsWith('3.1.')), isTrue);
+    final map = compareWithMap(ar, start, la, null).replacement!;
+    final omitted = compareWithMap(ar, ar.find('1.2.1.1').single, la, map);
+    expect(omitted.replacement, isNull);
+    expect(omitted.result.choices, isEmpty);
+    final warm = compareWithMap(ar, start, la, map);
+    expect(warm.replacement, isNull);
+    expect(warm.result.method, 'lexical');
+    expect(warm.result.choices, hits.choices);
     final reverse = suggestParallel(la, hits.choices.first.passage, ar);
     expect(ar.refs[reverse.choices.first.passage], startsWith('1.2.12.'));
   }, skip: snapshot == null);

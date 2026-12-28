@@ -2,7 +2,7 @@ import json
 import unittest
 from licence_tiers import tier, tier_index
 from mirror_arabic_vocalized import edition, merge, TABLES
-from mirror_tashkeela import lines
+from mirror_tashkeela import lines, automatic_notice
 
 class TierTests(unittest.TestCase):
     def test_allowed_and_blocked(self):
@@ -26,6 +26,11 @@ class TierTests(unittest.TestCase):
         self.assertEqual(row["licence_tier"], "B")
         self.assertFalse(row["store_eligible"])
         self.assertFalse(row["commercial_training_candidate"])
+
+    def test_automatic_vocalization_notice(self):
+        self.assertTrue(automatic_notice("الكِتَاب مَشْكُول ومُرَقَّم آلياً".encode()))
+        self.assertTrue(automatic_notice("تم تشكيل الكتاب حاسوبيا".encode()))
+        self.assertFalse(automatic_notice("تم إعداد هذا الملف آليا بواسطة المكتبة الشاملة. الكتاب مشكول وترقيمه موافق للمطبوع".encode()))
 
     def test_segments_preserve_marks(self):
         self.assertEqual(list(lines("قَالَ  فِي\n\nالْبَيْتِ".encode())),

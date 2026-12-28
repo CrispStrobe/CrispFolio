@@ -93,7 +93,8 @@ def _split(L, size, norms=None, sect=False):
         L = L[1:]
     if (
         L
-        and L[0]['top'] < size[1] * 0.09
+        # on a page that lies low in its picture it is told by its small type
+        and L[0]['top'] < size[1] * (0.11 if L[0]['w'] < 0.85 * st.median(l['w'] for l in L) else 0.09)
         and len(L) > 1
         and (re.search(r'\d|[⁰-⁹]| [cCe]\. ?[IVXL]', L[0]['t']) or L[1]['top'] - L[0]['top'] > 95)
         # a section that begins with the page
@@ -211,7 +212,7 @@ WHOLE = {'fürder', 'Prunkes', 'Bereitsein', 'sühnendes', 'Vernunftgründen'}
 
 def part(w, spaced):
     """Joined words, parted: `undoft` -> `und oft`. In spaced type any two or three known words, else only beside a small word."""
-    if w in KNOWN or w not in BAD or len(w) < 5 or w in WHOLE:
+    if w in KNOWN or w not in BAD or len(w) < 5 or w in WHOLE or w.startswith('nichtswürdig'):
         return w
     # what the volumes have often is a word: `Martyrer` is not `Martyr er`; but `ander` is `an der`
     if OFTEN.get(w, 0) >= 20 and not any({w[:i], w[i:]} <= SMALL for i in range(2, len(w) - 1)):
@@ -310,7 +311,7 @@ def mend(t, spaced=False, sect=False):
     # marks of the notes: 1) ) ?) “) 2)
     t = re.sub(r"(?<=[A-Za-zäöüß.,;:!?“])\s?[\d*¹²³⁴⁵⁶⁷⁸⁹]{1,2}\s?\)(?=\W|$)", mark, t)
     t = re.sub(r"(?<=[.,;:!“])\s?[?*“”\"']?\)(?=\s|$|[.,;:])", mark, t)
-    t = re.sub(r'(?<=“) Y\)*(?= )', '', t)
+    t = re.sub(r'(?<=“)(?: ?[YNLtsnle½⁵]|[1l])\)*(?=[.,;:?!]?(?: |$))', '', t)
     t = re.sub(r'(?<=[“.,;:!?)]) ?(?:Y|\d ?)?½[\d⁰-⁹]?[./]?(?= |$)|(?<=[a-zäöüß]) (?:\d ?)?½(?= [A-ZÄÖÜ„]|$)', '', t)
     t = re.sub(r'\bPf\. ?(?=\d)', 'Ps. ', t)
     t = re.sub(r'\bff(?=[a-zäöü]{2})', 'f', t)

@@ -39,6 +39,11 @@ final class MarksRoute extends FolioRoute {
   const MarksRoute();
 }
 
+/// The saved study sessions, favorites, and download queue page.
+final class SessionsRoute extends FolioRoute {
+  const SessionsRoute();
+}
+
 const _tabPaths = ['/', '/search', '/dictionaries', '/quotations', '/settings'];
 
 /// Formats a canonical route URL for top-level tab [index].
@@ -134,6 +139,8 @@ FolioRoute parseFolioRoute(String? raw) {
       return const HomeTabRoute(4);
     case 'marks':
       return const MarksRoute();
+    case 'sessions':
+      return const SessionsRoute();
     case 'read' when segments.length >= 2:
       final ids = [
         for (final part in segments[1].split(','))

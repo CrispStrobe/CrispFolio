@@ -9,6 +9,9 @@ cd "$(dirname "$0")/.."
 
 ./tool/build_web.sh
 site=app/build/web
+dart tool/model_inventory.dart > "$site/model-inventory.json"
+python3 tool/web_release.py "$site"
+python3 tool/web_release.py "$site" --check "$(git rev-parse HEAD)"
 # Public domain sources whose own servers refuse web pages. Copies are kept, so
 # that they are downloaded only once.
 root=$PWD

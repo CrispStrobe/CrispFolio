@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
+  'Nobody offers the text "{0}" for download.':
+      'Personne ne propose le texte « {0} » au téléchargement.',
   'Invalid embedding batch': 'Le modèle a renvoyé des vecteurs de texte invalides.',
   'Invalid or stale passage links': 'Liens entre passages non valides ou obsolètes',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',
@@ -29,6 +32,9 @@ const frenchMessages = {
   "Unexpected characters after quoted TSV field":
       "Caractères inattendus après un champ TSV entre guillemets",
   "Unterminated quoted TSV field": "Champ TSV entre guillemets non terminé",
+  'Invalid Peters edition pin': 'Référence de version de l’édition Peters non valide',
+  'Peters edition differs from the verified copy':
+      'L’édition Peters diffère de la version vérifiée',
   "Aristotle edition rights unresolved": "Droits de cette édition d’Aristote non établis.",
   "awesome-align-co (mBERT)": "awesome-align-co (mBERT)",
   "CrispNLP v3 continued training (Arabic)": "CrispNLP v3 à entraînement prolongé (arabe)",
@@ -336,7 +342,7 @@ const frenchMessages = {
   'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Irenaeus, Clement of Alexandria, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Augustine, Leo the Great, Gregory the Great, Ephrem and other Syrian poets': 'Traductions allemandes de la Bibliothek der Kirchenväter (1869–1888, 1924), lues par machine : les Pères apostoliques, Tatien, Théophile, Irénée, Clément d’Alexandrie, Tertullien, Cyprien, Hilaire, Eusèbe, Épiphane, Athanase, Cyrille de Jérusalem, Basile, Grégoire de Nazianze, Grégoire de Nysse, Jean Chrysostome, Ambroise, Jérôme, Augustin, Léon le Grand, Grégoire le Grand, Éphrem et d’autres poètes syriaques',
   'Ancient and Medieval Works in French (Wikisource)':
       'Œuvres antiques et médiévales en français (Wikisource)',
-  'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others': 'Traductions anciennes de Platon, Aristote, Xénophon, des Vies de Plutarque, d’Hérodote, Homère, des dramaturges grecs, de Plotin, Galien, Virgile, Ovide, Horace, Lucrèce, Tacite, du Coran, d’Ibn Battûta, du Rig-Véda, de l’Edda et d’autres',
+  'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others, with manuscript transcriptions and editions including Porete’s Mirouer des simples ames, La Coche, the Livre des esperitz, the Chanson de Roland and La Grivoise du temps': 'Traductions anciennes de Platon, Aristote, Xénophon, des Vies de Plutarque, d’Hérodote, Homère, des dramaturges grecs, de Plotin, Galien, Virgile, Ovide, Horace, Lucrèce, Tacite, du Coran, d’Ibn Battûta, du Rig-Véda, de l’Edda et d’autres, avec des transcriptions et éditions de manuscrits dont le Mirouer des simples ames de Porete, La Coche, le Livre des esperitz, la Chanson de Roland et La Grivoise du temps',
   'Ancient and Medieval Works in German (Wikisource)':
       'Œuvres antiques et médiévales en allemand (Wikisource)',
   'Older translations: all of Lucian, Dante’s Divine Comedy and Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Schiller’s Virgil and Euripides': 'Traductions allemandes anciennes : tout Lucien, la Divine Comédie et les œuvres latines de Dante, les deux Edda, Éginhard, Aphraate, Isaac de Ninive, Virgile et Euripide par Schiller',
@@ -355,7 +361,11 @@ const frenchMessages = {
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
-  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
+  'Political philosophy in English': 'Philosophie politique en anglais',
+  'Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and Engels, Paine and Wollstonecraft': 'Textes du domaine public sur la pensée politique de Machiavel, Hobbes, Locke, Smith, Mill, Marx et Engels, Paine et Wollstonecraft',
+  'Early modern philosophy and theology': 'Philosophie et théologie des Temps modernes',
+  'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther in public-domain editions': 'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman et Luther dans des éditions du domaine public',
+  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der Kirchenväter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine, Nicolas de Cues et des Pères de l’Église de la Bibliothek der Kirchenväter (Ambroise, Athanase, Augustin et d’autres), dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',

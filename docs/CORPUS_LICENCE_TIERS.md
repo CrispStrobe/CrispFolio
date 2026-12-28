@@ -57,3 +57,7 @@ files, audit `arabic-vocalized-794877189babd5a5.json`, tier snapshot
 catalogs were independently downloaded and checked (27 files). The nine
 variants are explicitly Tier B and not store eligible. Reader entries pin
 both the immutable revision and CSV SHA-256.
+
+### Second Tashkeela batch (2026-12-28)
+
+[Six further classical source witnesses](ARABIC_TASHKEELA_2.md) add 1,405,222 words. The archive and source hashes, local conversion and HF byte readback passed. Reader URLs pin HF revision `d8a3617712e58f884c149fa19067125a92e490b5`. Tier B restrictions remain unchanged.

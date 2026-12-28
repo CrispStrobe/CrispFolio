@@ -2025,6 +2025,26 @@
           "bytes": 547646,
           "sha256": "0cbefcd4d26e934fb6ded1f81b82206b47018a9a20144d1c1f1d134227e73d4e",
           "rights_basis": "Translation and Perseus TEI source are CC BY-SA 4.0; rows and line gutter from The Aristotle Reader."
+        },
+        "peters": {
+          "variant_id": "peters",
+          "pack_suffix": "peters-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "F. H. Peters, 1893 fifth edition; historical reading text from Online Library of Liberty, title-specific public-domain declaration. Modern branding, front/back matter and images excluded.",
+          "edition": "F. H. Peters (Kegan Paul, fifth edition, 1893)",
+          "translator": "F. H. Peters",
+          "source": "Online Library of Liberty",
+          "source_url": "https://dev.oll.libertyfund.org/titles/peters-the-nicomachean-ethics/read",
+          "file": "authors/aristotle/works/en/oll-peters-1893/en-tei.xml",
+          "format": "peters-tei",
+          "hf_revision": "0282c8ffd368230fd484a3d506320cf0bf39681a",
+          "rows": 1205,
+          "bytes": 657155,
+          "sha256": "ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef",
+          "receipt": "audit/peters_1893_ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef.json",
+          "receipt_sha256": "366dae36c3f9358670bbdcd54cc641fcc0ce53e4f9f40889f74bfceaaa699d2f",
+          "rights_basis": "Title-specific public-domain declaration; historical reading text only. Source addresses are Peters book.chapter.paragraph, not Bekker."
         }
       }
     },

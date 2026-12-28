@@ -148,6 +148,31 @@ class Catalog:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+
+def add_peters_edition(c, aid, wid, sid, v, size, digest):
+    """Do not label Peters' historical TEI as Gutenberg or Bekker-aligned JSON."""
+    if (size, digest) != (v["bytes"], v["sha256"]):
+        raise ValueError("Peters TEI differs from verified publication receipt")
+    c.add_source(aid, wid, sid, {
+        "title": v["source"],
+        "publisher": "Online Library of Liberty",
+        "year": "1893",
+        "translator": v["translator"],
+        "licence": v["licence"],
+        "credit": v["credit"],
+        "url": v["source_url"],
+        "notes": "Historical reading text, fifth edition; edition-local book.chapter.paragraph references, not Bekker.",
+    })
+    c.add_variant(aid, wid, sid, "en-tei", {
+        "path": v["file"], "language": v["language"], "format": "xml",
+        "licence": v["licence"], "credit": v["credit"],
+        "bytes": size, "sha256": digest, "quality": "tei",
+        "edition": v["edition"], "translator": v["translator"],
+        "notes": "Peters milestones, printed page markers, original notes; no inferred Bekker correspondence.",
+        "rights_basis": v["rights_basis"], "source_url": v["source_url"],
+        "revision": v["hf_revision"], "receipt": v["receipt"],
+    })
+
 def add_medieval_editions(c: Catalog) -> int:
     """Retain the complete TEI and each readable volume in a staged rebuild."""
     from mirror_medieval_etexts import REGISTRY, TABLES, append_catalog
@@ -288,7 +313,7 @@ def main() -> int:
         path = item["mirror_path"]
         size, sha = c.file_info(path)
         c.add_author(aid, item["author"])
-        c.add_work(aid, wid, item["title"])
+        c.add_work(aid, wid, item.get("work_title") or item["title"])
         ed = item.get("edition", {})
         source_meta = {
             "title": ed.get("edition") or item["title"],
@@ -574,39 +599,42 @@ def main() -> int:
                 "source_books": v.get("source_books", []),
             })
 
-    # 10. Public-domain philosophy translations (Project Gutenberg and Schleiermacher OCR).
+    # 10. Public-domain philosophy and political-philosophy translations.
     phil = json.load(open(os.path.join(ROOT, "tool", "philosophy_works.json"), encoding="utf-8"))
-    for w in phil["works"]:
-        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
-        path = w["mirror_path"]
-        size, sha = c.file_info(path)
-        c.add_author(aid, w["author"])
-        c.add_work(aid, wid, w["title"])
-        c.add_source(aid, wid, sid, {
-            "title": w["source_title"],
-            "edition": w.get("edition_title"),
-            "publisher": "Project Gutenberg" if w["source_kind"] == "project_gutenberg" else "Internet Archive scan",
-            "year": w.get("year"),
-            "translator": w.get("translator") or None,
-            "translator_dates": w.get("translator_dates") or None,
-            "licence": w["licence"],
-            "credit": w["credit"],
-            "url": w["source_page"],
-            "download_url": w["source_url"],
-            "notes": w.get("notes", ""),
-            "rights": {"basis": w.get("rights_basis", ""), "checked": phil.get("checked")},
-            "quality": w.get("quality", ""),
-            "source_kind": w.get("source_kind"),
-            "contents": w.get("contents"),
-        })
-        c.add_variant(aid, wid, sid, vid, {
-            "path": path, "language": w["language"], "format": "txt",
-            "licence": w["licence"], "credit": w["credit"],
-            "bytes": size, "sha256": sha, "quality": w.get("quality", ""),
-            "notes": w.get("notes", ""),
-            "source_url": w["source_url"],
-            "rights_basis": w.get("rights_basis", ""),
-        })
+    pol = json.load(open(os.path.join(ROOT, "tool", "political_philosophy_works.json"), encoding="utf-8"))
+    early = json.load(open(os.path.join(ROOT, "tool", "early_modern_works.json"), encoding="utf-8"))
+    for snapshot in (phil, pol, early):
+        for w in snapshot["works"]:
+            aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+            path = w["mirror_path"]
+            size, sha = c.file_info(path)
+            c.add_author(aid, w["author"])
+            c.add_work(aid, wid, w["title"])
+            c.add_source(aid, wid, sid, {
+                "title": w["source_title"],
+                "edition": w.get("edition_title"),
+                "publisher": "Project Gutenberg" if w["source_kind"] == "project_gutenberg" else "Internet Archive scan",
+                "year": w.get("year"),
+                "translator": w.get("translator") or None,
+                "translator_dates": w.get("translator_dates") or None,
+                "licence": w["licence"],
+                "credit": w["credit"],
+                "url": w["source_page"],
+                "download_url": w["source_url"],
+                "notes": w.get("notes", ""),
+                "rights": {"basis": w.get("rights_basis", ""), "checked": snapshot.get("checked")},
+                "quality": w.get("quality", ""),
+                "source_kind": w.get("source_kind"),
+                "contents": w.get("contents"),
+            })
+            c.add_variant(aid, wid, sid, vid, {
+                "path": path, "language": w["language"], "format": "txt",
+                "licence": w["licence"], "credit": w["credit"],
+                "bytes": size, "sha256": sha, "quality": w.get("quality", ""),
+                "notes": w.get("notes", ""),
+                "source_url": w["source_url"],
+                "rights_basis": w.get("rights_basis", ""),
+            })
 
     # 11. Aristotle in Greek with facing English and German translations,
     # aligned by Bekker column and canonical line milestones.
@@ -623,6 +651,9 @@ def main() -> int:
             parts = path.split("/")
             sid = parts[4] if len(parts) > 5 else "aristotle-reader"
             size, sha = c.file_info(path)
+            if v.get("format") == "peters-tei":
+                add_peters_edition(c, aid, wid, sid, v, size, sha)
+                continue
             if sid == "aristotle-reader":
                 source_meta = {
                     "title": "The Aristotle Reader (aligned corpus)",
@@ -710,6 +741,8 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
+        (os.path.join(ROOT, "tool", "political_philosophy_works.json"), "political_philosophy_works.json"),
+        (os.path.join(ROOT, "tool", "early_modern_works.json"), "early_modern_works.json"),
         (os.path.join(ROOT, "tool", "aristotle_works.json"), "aristotle_works.json"),
         (str(med_registry), "medieval_text_sources_2026-12-25.json"),
         (str(SUPPLEMENT), snapshot(SUPPLEMENT.read_bytes())),
@@ -772,9 +805,9 @@ tables under `catalog/` are the same data split by level.
 
 - **Cleared public-domain texts and transcriptions:** {sum(1 for i in registry['items'] if i.get('mirror'))} files
   (Bonaventure, Aquinas, Boethius, Bernard, à Kempis, Julian of Norwich, Benedict,
-  Jacobus de Voragine, Nicholas of Cusa's Paris 1514 *Opera*; BKV and Project
-  Gutenberg e-text terms retained where applicable). Full rights audit:
-  `audit/clearance.json`.
+  Jacobus de Voragine, Nicholas of Cusa's Paris 1514 *Opera*, and {sum(1 for i in registry['items'] if i.get('mirror') and i.get('source', {}).get('kind') == 'bkv_epub')} Bibliothek der
+  Kirchenväter translations; BKV and Project Gutenberg e-text terms retained where
+  applicable). Full rights audit: `audit/clearance.json`.
 - **Vetera Novis:** {vn_safe + vn_sa} original-language TEI works mirrored from
   [veteranovis.org](https://veteranovis.org) — {vn_safe} works whose components are
   public domain/CC0/CC BY 4.0, and {vn_sa} CC BY-SA 4.0 works (the latter are
@@ -855,6 +888,15 @@ tables under `catalog/` are the same data split by level.
   Hume and Nietzsche, plus Schleiermacher's German Plato (six OCR volumes from Internet Archive).
   The Project Gutenberg files retain the PG License verbatim; Schleiermacher's volumes are raw OCR,
   not proofread and without Stephanus alignment. Snapshot: `audit/philosophy_works.json`.
+
+- **Political philosophy in English:** {len(pol['works'])} public-domain works from Project
+  Gutenberg — Machiavelli, Hobbes, Locke, Adam Smith, Mill, Marx and Engels, Paine and
+  Wollstonecraft. The PG License is retained verbatim in each file. Snapshot:
+  `audit/political_philosophy_works.json`.
+
+- **Early modern philosophy and theology:** {len(early['works'])} public-domain works from
+  Project Gutenberg — Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin,
+  Newman and Luther, in French, Latin and English. Snapshot: `audit/early_modern_works.json`.
 
 - **Edited Arabic, Hebrew and Aramaic texts** include 122 Hindawi books and
   Galen in TEI and reading text (CC BY 4.0), plus 14 public-domain Sefaria

@@ -112,6 +112,25 @@ Secundus paragraphus.
     expect(p.annotationsOf(1).single.data, {'n': '2', 'text': 'Ps. 33.'});
     expect(p.page(p.start(1)), '241');
 
+    // Real BKV EPUBS write "Kapitel" in mixed case and put a space after page numbers.
+    final real = Pack.open(
+      importBkv(
+        'I. Kapitel. Anfang\nS. 8 So begann es.\nVgl. S. 24 f.\nII. Kapitel\nWeiter.\n',
+        info(),
+      ).pack.build(),
+    );
+    expect(
+      {for (var i = 0; i < real.passageCount; i++) real.refs[i]: real.passageText(i)},
+      {
+        '1.head1': 'I. Kapitel. Anfang',
+        '1.1': 'So begann es.',
+        '1.2': 'Vgl. S. 24 f.',
+        '2.head1': 'II. Kapitel',
+        '2.1': 'Weiter.',
+      },
+    );
+    expect(real.page(real.start(1)), '8');
+
     // The second has no number in the text, only a later "2" that is none.
     final gap = Pack.open(
       importBkv(

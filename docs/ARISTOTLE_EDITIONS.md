@@ -119,9 +119,16 @@ independent validation. No new Aristotle publication workflow was launched.
   tokens), 132 headings, 353 printed-page markers, 261 footnotes and four
   marginalia; one historical figure is explicitly omitted, as are front/back
   matter and images. No fabricated missing paragraph numbers or Bekker
-  alignment. **Not published or pinned:** both direct dataset write and HF
-  pull-request write were denied by the connected credential. No GH
-  publication job was launched. Retry only with an authorized dataset writer.
+  alignment. **Published 28 December 2026** using the existing repository HF_TOKEN
+  in one scoped [publisher job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52234659569).
+  Immutable HF revision `0282c8ffd368230fd484a3d506320cf0bf39681a` contains the exact
+  [TEI](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/0282c8ffd368230fd484a3d506320cf0bf39681a/authors/aristotle/works/en/oll-peters-1893/en-tei.xml)
+  and [provenance receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/0282c8ffd368230fd484a3d506320cf0bf39681a/audit/peters_1893_ddb8168c762aae74c70183ab20b21575dd6bb204099799468bfa4f3635c891ef.json)
+  (1,161 bytes, SHA-256 `366dae36c3f9358670bbdcd54cc641fcc0ce53e4f9f40889f74bfceaaa699d2f`).
+  Both were independently fetched and hashed again outside the publisher.
+  The reader checks the TEI digest, keeps the old catalogue revision for all
+  inherited variants and uses Peters' own address scheme. No duplicate data
+  upload or new publication workflow is required for reader changes.
 
 ### Expanded chapter navigation
 

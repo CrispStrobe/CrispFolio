@@ -42,3 +42,5 @@ find "$site/canvaskit" -name '*.symbols' -delete
 # Version and GitHub commit of this build, also available to static checks.
 printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s"\n}\n' \
   "$version" "$hash" "$full" > "$site/version.json"
+# Stamp the offline PWA service worker with this build's cache key and shell files.
+python3 tool/web_startup.py --sw "$version-$hash"

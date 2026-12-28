@@ -74,3 +74,23 @@ python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" build/panel/native \
 ```
 
 On an exploratory subset (96, 206, 216 and 226), browser upscaling before recognition increased CER from 2.85% to 3.05% at 1.5× and 3.09% at 2×. The default keeps original resolution for these scans.
+
+## Reproducing a native full-page run
+
+Use the original PNGs named to match the reference stems and set `CRISPEMBED_LIBRARY` to the compiled library. The runner enumerates reference filenames without reading their text. It uses one worker and one CPU thread across the panel. Install the weights as described in [Local OCR](LOCAL_OCR.md). The last layout argument is optional.
+
+```sh
+export CRISPEMBED_PADDLEOCR_VL_MMAP=1
+nice -n 19 dart packages/folio_tools/tool/benchmark_page_ocr.dart \
+  "$DREY/benchmark/refs" "$DREY/scans" /models/paddleocr-vl-1.8-f16.gguf \
+  build/panel/paddle /models/layout-heron-f32.gguf
+python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" build/panel/paddle \
+  --footnotes tool/drey_notes.json --layout-lines browser.ocr.json \
+  --output build/panel/paddle-results.json
+```
+
+Use a separate directory for each configuration. Repeat the first command to resume. Each completed page has a text file and a JSON receipt with scan, weights, library and text digests, the engine output and elapsed milliseconds. Timing excludes hashing and includes model startup on the first page. Preserve empty outputs in the comparison. Omit `--layout-lines` for text-only scoring.
+
+The optional layout comparison takes the OCR JSON exported from the browser line edition of the same scans. It checks matching image digests and dimensions. Each observed line is counted once if its centre lies inside a detection. The highest scoring enclosing detection supplies its candidate label. Footnotes use reference lines aligned with the browser text. Coverage measures how often a region encloses observed text. One large region can score high even if it merges paragraphs or confuses the body with notes.
+
+On the eight Bern pages, Heron F32 at threshold 0.5 produced 116 boxes. Suppressing lower-scored boxes sharing a label with at least 0.85 intersection over union left 59. Regions covered 257 of 259 browser line centres. Of 82 matched note lines, 58 were labelled list items, 16 text and eight footnotes. Keep region labels as suggestions. The diplomatic line order remains the recognizer’s.

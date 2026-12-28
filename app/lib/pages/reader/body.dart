@@ -177,7 +177,8 @@ class _ReaderState extends State<_Reader> {
       ref: widget.ref,
       endRef: widget.endRef,
       query: widget.query,
-    )..addListener(_onControllerChanged);
+    );
+    controller.layoutChanges.addListener(_onControllerChanged);
     if (widget.word case final word?) {
       final token = word.resolve(widget.pack);
       if (token != null && widget.pack.passageOf(token) == controller.anchor) {
@@ -233,6 +234,47 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
+  ReadingWorkspace? _restored;
+
+  Future<void> _workspaces() async {
+    final item = await showDialog<ReadingWorkspace>(
+      context: context,
+      builder: (_) => _Workspaces(_controller!, roomy: _roomy),
+    );
+    if (item != null && mounted) await _restoreWorkspace(item);
+  }
+
+  Future<void> _restoreWorkspace(ReadingWorkspace item) async {
+    final controller = _controller!;
+    try {
+      final result = await controller.restoreWorkspace(item, roomy: _roomy);
+      if (!mounted) return;
+      if (result == null) {
+        _shelf!.notices.say(
+          tr('The saved passage no longer matches this edition.'),
+          kind: NoticeKind.warning,
+        );
+        return;
+      }
+      _restored = item;
+      _clearTokenReveal();
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+      if (result.opened.any(
+        (p) => item.alignments[p.info.id] != ReadingWorkspace.alignment(_info, p.info),
+      )) {
+        _shelf!.notices.say(
+          tr('The word alignment has changed since this workspace was saved.'),
+          kind: NoticeKind.warning,
+        );
+      }
+      if (result.opened.any((p) => Shelf.isMachine(p.info.id))) _warn();
+      _maybeOpenInitialDetail();
+      _syncRouteUrl();
+    } on Exception catch (e) {
+      if (mounted) _shelf!.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   /// Fetches the texts that a link wants beside this one, and shows them all.
   Future<void> _downloadCompared(List<String> ids) async {
     final shelf = _shelf!;
@@ -248,7 +290,12 @@ class _ReaderState extends State<_Reader> {
       }
       if (!mounted) return;
     }
-    if (ids.any(shelf.has)) await _openCompared(widget.compared);
+    if (!ids.any(shelf.has)) return;
+    if (_restored case final item?) {
+      await _restoreWorkspace(item);
+    } else {
+      await _openCompared(widget.compared);
+    }
   }
 
   Future<void> _openCompared(List<String> ids) async {
@@ -284,9 +331,8 @@ class _ReaderState extends State<_Reader> {
     _selectionDelegate.dispose();
     _scroll.dispose();
     _updates.dispose();
-    _controller
-      ?..removeListener(_onControllerChanged)
-      ..dispose();
+    _controller?.layoutChanges.removeListener(_onControllerChanged);
+    _controller?.dispose();
     super.dispose();
   }
 
@@ -1017,7 +1063,6 @@ class _ReaderState extends State<_Reader> {
     final view = _view;
     final beside = view == ReadingView.text ? null : controller.beside;
     final extraColumns = view == ReadingView.columns ? controller.extraColumns : const <Pack>[];
-    final counterparts = beside == null ? null : controller.counterparts;
     final detail = controller.detail;
     final anchor = controller.anchor;
     final packs = shelf.packs;
@@ -1039,50 +1084,52 @@ class _ReaderState extends State<_Reader> {
       beside: beside,
       extraColumns: extraColumns,
     );
-    final list = NotificationListener<ScrollNotification>(
-      onNotification: (notification) {
-        if (notification.depth != 0) return false;
-        if (notification is ScrollStartNotification) {
-          _selectionDelegate.setScrolling(true);
-        } else if (notification is ScrollEndNotification) {
-          _selectionDelegate.setScrolling(false);
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) return;
-            _track();
-            controller.settleStudy();
-            _savePlaceDebounced();
-          });
-        }
-        return false;
-      },
-      child: SelectionArea(
-        child: SelectionContainer(
-          delegate: _selectionDelegate,
-          child: CustomScrollView(
-            key: _listKey,
-            controller: _scroll,
-            center: _anchorKey,
-            scrollCacheExtent: const ScrollCacheExtent.pixels(600),
-            slivers: [
-              SliverList.builder(
-                addAutomaticKeepAlives: false,
-                itemCount: anchor,
-                itemBuilder: (_, i) => _row(anchor - 1 - i, view, counterparts, rowStyle),
-              ),
-              SliverList.builder(
-                key: _anchorKey,
-                addAutomaticKeepAlives: false,
-                itemCount: _pack.passageCount - anchor,
-                itemBuilder: (_, i) => _row(anchor + i, view, counterparts, rowStyle),
-              ),
-              // Made only when somebody comes near the end.
-              SliverList.builder(
-                addAutomaticKeepAlives: false,
-                itemCount: 1,
-                itemBuilder: (_, _) => _NextBook(_info),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: 80)),
-            ],
+    final list = RepaintBoundary(
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (notification) {
+          if (notification.depth != 0) return false;
+          if (notification is ScrollStartNotification) {
+            _selectionDelegate.setScrolling(true);
+          } else if (notification is ScrollEndNotification) {
+            _selectionDelegate.setScrolling(false);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              _track();
+              controller.settleStudy();
+              _savePlaceDebounced();
+            });
+          }
+          return false;
+        },
+        child: SelectionArea(
+          child: SelectionContainer(
+            delegate: _selectionDelegate,
+            child: CustomScrollView(
+              key: _listKey,
+              controller: _scroll,
+              center: _anchorKey,
+              scrollCacheExtent: const ScrollCacheExtent.pixels(350),
+              slivers: [
+                SliverList.builder(
+                  addAutomaticKeepAlives: false,
+                  itemCount: anchor,
+                  itemBuilder: (_, i) => _row(anchor - 1 - i, view, rowStyle),
+                ),
+                SliverList.builder(
+                  key: _anchorKey,
+                  addAutomaticKeepAlives: false,
+                  itemCount: _pack.passageCount - anchor,
+                  itemBuilder: (_, i) => _row(anchor + i, view, rowStyle),
+                ),
+                // Made only when somebody comes near the end.
+                SliverList.builder(
+                  addAutomaticKeepAlives: false,
+                  itemCount: 1,
+                  itemBuilder: (_, _) => _NextBook(_info),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 80)),
+              ],
+            ),
           ),
         ),
       ),
@@ -1136,6 +1183,29 @@ class _ReaderState extends State<_Reader> {
         ),
       ),
     );
+    Future<void> saveSession() async {
+      final activeCompared = [for (final p in controller.comparedIn(view)) p.info.id];
+      final range = controller.citedRange;
+      final startRef = range == null
+          ? _pack.refs[controller.current.value]
+          : _pack.refs[range.start];
+      final endRef = range == null ? null : _pack.refs[range.end];
+      final defaultName = [
+        _info.shownTitle,
+        for (final p in controller.comparedIn(view)) p.info.shownTitle,
+        shownRef(startRef, _info.references),
+      ].join(' · ');
+      await showSaveSessionDialog(
+        context,
+        primaryId: _info.id,
+        defaultName: defaultName,
+        comparedIds: activeCompared,
+        ref: startRef,
+        endRef: endRef,
+        view: view,
+      );
+    }
+
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
     final scanOpen =
@@ -1192,6 +1262,7 @@ class _ReaderState extends State<_Reader> {
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu([
       [
+        (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
         if (_info.id.startsWith('sefaria.bavli.'))
           (
             Icons.link,
@@ -1268,6 +1339,19 @@ class _ReaderState extends State<_Reader> {
         (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
         if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
         if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
+      ],
+      [
+        (Icons.bookmark_add_outlined, tr('Save session'), () => unawaited(saveSession())),
+        (
+          Icons.layers_outlined,
+          tr('Sessions and downloads'),
+          () => unawaited(openSessionsPage(context)),
+        ),
+        (
+          shelf.sessions.isFavoriteAsset(_info.id) ? Icons.star : Icons.star_border,
+          shelf.sessions.isFavoriteAsset(_info.id) ? tr('Remove favorite') : tr('Mark as favorite'),
+          () => unawaited(shelf.sessions.toggleFavoriteAsset(_info.id)),
+        ),
       ],
       [
         (Icons.edit_document, tr('Proofread & OCR correction…'), openProofread),
@@ -1403,27 +1487,29 @@ class _ReaderState extends State<_Reader> {
                 const SizedBox(width: 4),
               ],
             ),
-            bottomNavigationBar: ReaderBar(
-              pack: _pack,
-              current: controller.current,
-              machine:
-                  Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id),
-              onGoTo: _goTo,
-              onJump: _jump,
-              onBack: controller.canGoBack ? _goBack : null,
-              onForward: controller.canGoForward ? _goForward : null,
-              onWarn: _warn,
-              onStatistics: openStatistics,
+            bottomNavigationBar: RepaintBoundary(
+              child: ReaderBar(
+                pack: _pack,
+                current: controller.current,
+                machine:
+                    Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id),
+                onGoTo: _goTo,
+                onJump: _jump,
+                onBack: controller.canGoBack ? _goBack : null,
+                onForward: controller.canGoForward ? _goForward : null,
+                onWarn: _warn,
+                onStatistics: openStatistics,
+              ),
             ),
             body: () {
               final scan = scanOpen
-                  ? ValueListenableBuilder<int>(
-                      valueListenable: controller.current,
-                      builder: (_, current, _) => FolioScanView(
+                  ? ListenableBuilder(
+                      listenable: Listenable.merge([controller.current, controller.detailChanges]),
+                      builder: (_, _) => FolioScanView(
                         pack: _pack,
                         pages: _folios,
-                        currentPassage: current,
-                        selectedPassage: detail?.passage,
+                        currentPassage: controller.current.value,
+                        selectedPassage: controller.detail?.passage,
                         localImages: _folioImages,
                         onAttachImage: _attachFolioImage,
                         onSelectPassage: _selectFromScan,
@@ -1446,29 +1532,41 @@ class _ReaderState extends State<_Reader> {
                     Expanded(flex: 5, child: page),
                     if (showRight) ...[
                       const VerticalDivider(),
-                      SizedBox(
-                        width: _aside,
-                        child: detail == null
-                            ? _aids()
-                            : DetailView(
-                                key: ObjectKey(detail.pack),
-                                rememberTask: _scripture,
-                                following: controller.following,
-                                onFollow: _scripture && detail.token == null && !detail.isRange
-                                    ? controller.following
-                                          ? () => controller.selectDetail(detail)
-                                          : controller.followStudy
-                                    : null,
-                                onClose: _scripture ? controller.clearDetail : null,
-                                detail: detail,
-                                onSearch: _search,
-                                onWord: (token) => _show(Detail.word(detail.pack, token)),
-                                onPassage: _show,
-                                onCopyLink: _copyStudyLink,
-                                onVisit: _reveal,
-                                beside: _besideOf,
-                                onLinked: () => unawaited(_controller!.renewBeside()),
-                              ),
+                      RepaintBoundary(
+                        child: SizedBox(
+                          width: _aside,
+                          child: ValueListenableBuilder<int>(
+                            valueListenable: controller.detailChanges,
+                            builder: (_, _, _) {
+                              final currentDetail = controller.detail;
+                              return currentDetail == null
+                                  ? _aids()
+                                  : DetailView(
+                                      key: ObjectKey(currentDetail.pack),
+                                      rememberTask: _scripture,
+                                      following: controller.following,
+                                      onFollow:
+                                          _scripture &&
+                                              currentDetail.token == null &&
+                                              !currentDetail.isRange
+                                          ? controller.following
+                                                ? () => controller.selectDetail(currentDetail)
+                                                : controller.followStudy
+                                          : null,
+                                      onClose: _scripture ? controller.clearDetail : null,
+                                      detail: currentDetail,
+                                      onSearch: _search,
+                                      onWord: (token) =>
+                                          _show(Detail.word(currentDetail.pack, token)),
+                                      onPassage: _show,
+                                      onCopyLink: _copyStudyLink,
+                                      onVisit: _reveal,
+                                      beside: _besideOf,
+                                      onLinked: () => unawaited(_controller!.renewBeside()),
+                                    );
+                            },
+                          ),
+                        ),
                       ),
                     ],
                   ],
@@ -1494,16 +1592,17 @@ class _ReaderState extends State<_Reader> {
     padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
     children: [
       if (_wide && _scripture)
-        ValueListenableBuilder<int>(
-          valueListenable: _controller!.current,
-          builder: (_, at, _) => ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.manage_search),
-            title: Text(tr('Study {0}', [shownRef(_pack.refs[at], _info.references)])),
-            subtitle: Text(tr('Words, parallel editions and notes')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: _study,
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.manage_search),
+          title: ValueListenableBuilder<int>(
+            valueListenable: _controller!.current,
+            builder: (_, at, _) =>
+                Text(tr('Study {0}', [shownRef(_pack.refs[at], _info.references)])),
           ),
+          subtitle: Text(tr('Words, parallel editions and notes')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: _study,
         ),
       if (_wide)
         Padding(
@@ -1551,10 +1650,7 @@ class _ReaderState extends State<_Reader> {
         onBeside: _showBeside,
         onTranslate: _translate,
         chapterNotes: _scripture && ChapterNotes.available(_shelf!, _pack)
-            ? ValueListenableBuilder<int>(
-                valueListenable: _controller!.current,
-                builder: (_, at, _) => ChapterNotes(_pack, at),
-              )
+            ? _ChapterNotesWatcher(pack: _pack, current: _controller!.current)
             : null,
       ),
     ],
@@ -1729,14 +1825,14 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  Widget _row(int passage, ReadingView view, (Pack, Set<int>)? counterparts, _RowStyle rowStyle) {
+  Widget _row(int passage, ReadingView view, _RowStyle rowStyle) {
     final controller = _controller!;
-    final detail = controller.detail;
     return _Row(
       key: ValueKey(passage),
       rows: _rows,
       layoutCache: _layoutCache,
       rowStyle: rowStyle,
+      controller: controller,
       pack: _pack,
       passage: passage,
       view: view,
@@ -1749,13 +1845,6 @@ class _ReaderState extends State<_Reader> {
           (start: reveal.token, end: reveal.token + 1),
       ],
       reveal: _tokenReveal,
-      selected: detail?.word,
-      counterparts: counterparts,
-      active:
-          detail != null &&
-          detail.word == null &&
-          passage >= detail.passage &&
-          passage <= detail.lastPassage,
       inRange: controller.isInCitedRange(passage),
       citations: _citationsFor(passage),
       onCitation: (c) => unawaited(openReader(context, c.targetPackId, ref: c.targetRef)),
@@ -1814,12 +1903,25 @@ class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
   final RenderObject? Function() _ancestor;
   final _pendingAdd = <Selectable>{};
   final _rectCache = <Selectable, Rect>{};
+  Timer? _flushTimer;
   bool _scrolling = false;
 
   void setScrolling(bool scrolling) {
-    if (_scrolling == scrolling) return;
-    _scrolling = scrolling;
-    if (!scrolling) _flushPending();
+    if (scrolling) {
+      _flushTimer?.cancel();
+      _flushTimer = null;
+      _scrolling = true;
+      return;
+    }
+    if (!_scrolling) return;
+    // Mouse wheels fire ScrollStart/ScrollEnd on every notch; debounce the
+    // flush briefly so continuous wheel scrolling avoids repeated sorting.
+    _flushTimer?.cancel();
+    _flushTimer = Timer(const Duration(milliseconds: 150), () {
+      _flushTimer = null;
+      _scrolling = false;
+      _flushPending();
+    });
   }
 
   void _flushPending() {
@@ -1849,6 +1951,9 @@ class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
 
   @override
   SelectionResult dispatchSelectionEvent(SelectionEvent event) {
+    _flushTimer?.cancel();
+    _flushTimer = null;
+    _scrolling = false;
     if (_pendingAdd.isNotEmpty) _flushPending();
     return super.dispatchSelectionEvent(event);
   }
@@ -1888,8 +1993,70 @@ class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
 
   @override
   void dispose() {
+    _flushTimer?.cancel();
     _pendingAdd.clear();
     _rectCache.clear();
     super.dispose();
   }
+}
+
+/// Rebuilds [ChapterNotes] only when the active chapter changes rather than on
+/// every single verse scrolled past the top of the viewport.
+class _ChapterNotesWatcher extends StatefulWidget {
+  const _ChapterNotesWatcher({required this.pack, required this.current});
+
+  final Pack pack;
+  final ValueListenable<int> current;
+
+  @override
+  State<_ChapterNotesWatcher> createState() => _ChapterNotesWatcherState();
+}
+
+class _ChapterNotesWatcherState extends State<_ChapterNotesWatcher> {
+  late String _chapter = _chapterOf(widget.pack, widget.current.value);
+  late int _passage = widget.current.value;
+
+  static String _chapterOf(Pack pack, int passage) {
+    final ref = pack.refs[passage];
+    final dot = ref.lastIndexOf('.');
+    return dot < 0 ? ref : ref.substring(0, dot);
+  }
+
+  void _onChanged() {
+    final next = widget.current.value;
+    final chapter = _chapterOf(widget.pack, next);
+    if (chapter == _chapter) return;
+    setState(() {
+      _chapter = chapter;
+      _passage = next;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    widget.current.addListener(_onChanged);
+  }
+
+  @override
+  void didUpdateWidget(_ChapterNotesWatcher oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.current != widget.current) {
+      oldWidget.current.removeListener(_onChanged);
+      widget.current.addListener(_onChanged);
+    }
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.current != widget.current) {
+      _passage = widget.current.value;
+      _chapter = _chapterOf(widget.pack, _passage);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.current.removeListener(_onChanged);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ChapterNotes(widget.pack, _passage);
 }

@@ -14,6 +14,7 @@ import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
+import 'early_modern_thought.g.dart' deferred as early_modern_thought;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
@@ -58,6 +59,7 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
+import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
 import 'salamanca.g.dart' deferred as salamanca;
@@ -110,6 +112,12 @@ Future<String> rowsOf(String collection) async {
     case 'philosophy-translations':
       await philosophy_translations.loadLibrary();
       return philosophy_translations.rows;
+    case 'political-philosophy':
+      await political_philosophy.loadLibrary();
+      return political_philosophy.rows;
+    case 'early-modern-thought':
+      await early_modern_thought.loadLibrary();
+      return early_modern_thought.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;

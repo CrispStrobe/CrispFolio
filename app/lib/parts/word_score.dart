@@ -150,9 +150,24 @@ class ScoreHints extends StatefulWidget {
 
 class _ScoreHintsState extends State<ScoreHints> {
   OverlayEntry? _entry;
-  BuildContext? _paragraphContext;
   Timer? _timer;
   WordScore? _active;
+
+  RenderParagraph? _findParagraph() {
+    RenderParagraph? found;
+    void visit(Element e) {
+      if (found != null) return;
+      final ro = e.renderObject;
+      if (ro is RenderParagraph) {
+        found = ro;
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    if (mounted) visit(context as Element);
+    return found;
+  }
 
   void _hide() {
     _timer?.cancel();
@@ -164,10 +179,8 @@ class _ScoreHintsState extends State<ScoreHints> {
 
   void _show(Offset pos, bool touch) {
     if (!touch && Scrollable.recommendDeferredLoadingForContext(context)) return;
-    final childContext = _paragraphContext;
-    if (childContext == null || !childContext.mounted) return;
-    final render = childContext.findRenderObject();
-    if (render is! RenderParagraph) return;
+    final render = _findParagraph();
+    if (render == null) return;
     final index = render.getPositionForOffset(pos).offset;
     for (final (start, end, score) in widget.ranges) {
       if (index < start || index > end) continue;
@@ -219,12 +232,7 @@ class _ScoreHintsState extends State<ScoreHints> {
     onHover: (event) => _show(event.localPosition, false),
     child: GestureDetector(
       onLongPressStart: (event) => _show(event.localPosition, true),
-      child: Builder(
-        builder: (childContext) {
-          _paragraphContext = childContext;
-          return widget.child;
-        },
-      ),
+      child: widget.child,
     ),
   );
 }

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from web_startup import MARKER, optimize
+from web_startup import MARKER, SW_PRECACHE_MARKER, SW_VERSION_TOKEN, optimize, write_service_worker
 
 
 class StartupTest(unittest.TestCase):
@@ -31,3 +31,33 @@ class StartupTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             optimize(self.site)
         self.assertEqual(self.html.read_text(), MARKER)
+
+    def test_service_worker_stamps_version_and_skips_optional_corpora(self):
+        sw = self.site / "sw.js"
+        sw.write_text(
+            f"const CACHE_VERSION = '{SW_VERSION_TOKEN}';\n"
+            f"const PRECACHE_URLS = {SW_PRECACHE_MARKER} ['./'];\n",
+            encoding="utf-8",
+        )
+        (self.site / "manifest.json").write_text("{}")
+        (self.site / "main.dart.wasm").write_bytes(b"wasm")
+        (self.site / "main.dart.part.1.wasm").write_bytes(b"deferred")
+        (self.site / "sources").mkdir()
+        (self.site / "sources/big.txt").write_text("x")
+        (self.site / "ocr-codecs").mkdir()
+        (self.site / "ocr-codecs/model.wasm").write_bytes(b"ocr")
+
+        (self.site / "main.dart_module4.wasm").touch()
+        (self.site / "main.dart.js_1.part.js").touch()
+        urls = write_service_worker(self.site, "0.2.0-abc123")
+        rendered = sw.read_text(encoding="utf-8")
+        self.assertIn("0.2.0-abc123", rendered)
+        self.assertNotIn(SW_VERSION_TOKEN, rendered)
+        self.assertIn("./manifest.json", urls)
+        self.assertIn("./main.dart.wasm", urls)
+        self.assertNotIn("./sw.js", urls)
+        self.assertNotIn("./main.dart_module4.wasm", urls)
+        self.assertNotIn("./main.dart.js_1.part.js", urls)
+        self.assertNotIn("./main.dart.part.1.wasm", urls)
+        self.assertFalse(any(u.startswith("./sources/") for u in urls))
+        self.assertFalse(any(u.startswith("./ocr-codecs/") for u in urls))

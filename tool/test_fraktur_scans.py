@@ -14,6 +14,7 @@ import roman  # noqa: E402
 import scan  # noqa: E402
 import tall  # noqa: E402
 import tei  # noqa: E402
+import wikisource_words  # noqa: E402
 
 SIZE = [2000, 3100]
 
@@ -46,8 +47,8 @@ class FrakturScans(unittest.TestCase):
         )
 
     def test_sections_numbered_in_the_margin(self):
-        T = tei.beside(['⟦3⟧ Er sagt es.', '4. So wie er uns erwählt hat.', 'Und weiter.'])
-        self.assertEqual(T, ['3. Er sagt es.', tei.VERSE + '4. So wie er uns erwählt hat.', 'Und weiter.'])
+        T = tei.beside(['Vorher.', 'Er kam.“ ⟦2⟧ Dann ging er.', '4. So wie er uns erwählt hat.', '⟦3⟧ Er sagt es.'])
+        self.assertEqual(T, [(1, ['Vorher.', 'Er kam.“']), (2, ['Dann ging er.', '4. So wie er uns erwählt hat.']), (3, ['Er sagt es.'])])
 
     def test_a_first_word_as_tall_as_two_lines(self):
         def words(top, *W):
@@ -366,6 +367,16 @@ class FrakturScans(unittest.TestCase):
         self.assertEqual([(n, a, t) for n, a, t, _ in out], [(1, 11, 'An Petrus'), (4, 20, 'An Paulus')])
         self.assertEqual(asked[:2], [(11, 13, {11: (500, 9**9), 13: (0, 900)}), (20, 22, {20: (700, 9**9), 22: (0, 9**9)})])
         self.assertEqual([n for n, _ in books], [2, 5])
+
+    def test_a_mark_of_a_note_after_a_quotation_goes(self):
+        for left, right in [('Haupt.“e Siehst', 'Haupt.“ Siehst'), ('Ordnung;“ ½ und', 'Ordnung;“ und'), ('Glorie.“Y) Er', 'Glorie.“ Er')]:
+            self.assertEqual(scan.mend(left), right)
+        self.assertEqual(scan.mend('„Amen,“ so sagt er'), '„Amen,“ so sagt er')
+
+    def test_only_proofread_pages_of_wikisource_count(self):
+        page = '<pagequality level="%d" user="" />\'\'\'Das\'\'\' Thal, die Eßluſt'
+        self.assertEqual(wikisource_words.words(page % 3), ['Das', 'Thal', 'die', 'Eßlust'])
+        self.assertIsNone(wikisource_words.words(page % 1))
 
     def test_the_works_name_their_volumes(self):
         d = tei.listed()
