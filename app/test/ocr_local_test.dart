@@ -38,6 +38,14 @@ HtrPageResult page(List<String> labels, {String model = 'one'}) => HtrPageResult
 );
 
 void main() {
+  test('flag replacement characters independently of OCR confidence', () {
+    final primary = page(['good', 'd�mage']);
+    final rows = reviewEvidence(primary.lines, (
+      primary: primary,
+      second: page(['g�od', 'damage']),
+    ));
+    expect(rows.map((r) => r['reason']), ['encoding', 'encoding']);
+  });
   test('flag reversed lines without moving them or losing another review reason', () {
     final source = page(['first', 'second']);
     final lines = source.lines.reversed.toList();

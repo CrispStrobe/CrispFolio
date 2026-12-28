@@ -38,6 +38,7 @@ void main() {
     expect(ocrPunctuationDraft('Druck-', 'Druck'), isNull);
     expect(ocrPunctuationDraft('𐀀،', '𐀀؟'), '𐀀؟');
     expect(ocrPunctuationDraft('', '...'), isNull);
+    expect(ocrPunctuationDraft('a�z', 'a�z.'), isNull);
     expect(ocrPunctuationDraft('Joh 1:12', 'Joh 11:2'), isNull);
     expect(ocrPunctuationDraft('١،٥', '١٥'), isNull);
     expect(ocrPunctuationDraft('١،٥', '١،٥؟'), '١،٥؟');

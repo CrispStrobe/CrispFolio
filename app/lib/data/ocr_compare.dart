@@ -121,6 +121,11 @@ Map<String, String> lineEvidence(HtrLine line, LocalReading reading, List<HtrLin
 /// The unmodified secondary page stays in the page annotation.
 List<Map<String, String>> reviewEvidence(List<HtrLine> lines, LocalReading pair) {
   final result = _readings(lines, pair);
+  for (final entry in result) {
+    if (entry['original']!.contains('�') || (entry['alternative']?.contains('�') ?? false)) {
+      entry['reason'] = 'encoding';
+    }
+  }
   for (var i = 1; i < lines.length; i++) {
     final before = lines[i - 1], current = lines[i];
     if (before.column == current.column && ocrOrderWarning(before.bbox, current.bbox)) {

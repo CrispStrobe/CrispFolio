@@ -30,6 +30,7 @@ const french = {
   "Readings differ": "Lectures divergentes",
   "No text recognized": "Aucun texte reconnu",
   "Check punctuation": "Vérifier la ponctuation",
+  "Check unreadable character": "Vérifier le caractère illisible",
   "Check line order": "Vérifier l’ordre des lignes",
   "No matching line": "Aucune ligne correspondante",
   "Saved alignment · {0}": "Alignement enregistré · {0}",

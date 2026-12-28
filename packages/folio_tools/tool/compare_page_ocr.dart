@@ -46,13 +46,15 @@ void main(List<String> args) {
           i + 1,
     ];
     final lines = [for (final row in rows) row['text'] as String];
-    final other = projectOcrPage(lines, utf8.decode(data));
+    final secondary = utf8.decode(data, allowMalformed: true);
+    final other = projectOcrPage(lines, secondary);
     pages.add({
       'image': name,
       'sha256': page['sha256'],
       'primary': ocr['recognizer'] ?? source['recognizer'],
       'secondary_sha256': identity['model'],
       'aligned': other != null,
+      if (secondary.contains('�')) 'replacement_characters': '�'.allMatches(secondary).length,
       if (warnings.isNotEmpty) 'check_order_at': warnings,
       if (other != null)
         'lines': [

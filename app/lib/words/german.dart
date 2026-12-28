@@ -30,6 +30,7 @@ const german = {
   "Readings differ": "Abweichende Lesarten",
   "No text recognized": "Kein Text erkannt",
   "Check punctuation": "Zeichensetzung prüfen",
+  "Check unreadable character": "Unlesbares Zeichen prüfen",
   "Check line order": "Zeilenfolge prüfen",
   "No matching line": "Keine passende Zeile",
   "Saved alignment · {0}": "Gespeicherte Zuordnung · {0}",

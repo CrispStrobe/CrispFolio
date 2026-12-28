@@ -88,7 +88,7 @@ List<String>? projectOcrPage(List<String> lines, String page) {
 /// A reflowed comparison may suggest punctuation only when every other
 /// character agrees, including spaces, case, combining marks and hyphens.
 String? ocrPunctuationDraft(String original, String other) {
-  if (original == other) return null;
+  if (original == other || original.contains('�') || other.contains('�')) return null;
   // A decimal separator or verse reference belongs to the number. Likewise
   // a punctuation mark must not move inside a letter with combining marks.
   final numbers = RegExp(r'\p{Nd}+(?:[,.;:!?،؛؟]+\p{Nd}+)*', unicode: true);
