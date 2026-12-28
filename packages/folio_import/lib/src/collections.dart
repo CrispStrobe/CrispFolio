@@ -658,7 +658,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = '90488901b624b33a2ce925cc3553cd5f196c76f6';
+const _persianCommit = '43effa70627081bc3054fa78e3b714900ecc7ffc';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1659,7 +1659,7 @@ final List<Collection> collections = [
     title: 'Persian Poets in English and German',
     about:
         'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
-        'all six, Khayyam’s quatrains, Saadi’s Golestan and Bustan, Iqbal, and Hafez, also in the German of 1812',
+        'all six, Khayyam’s quatrains, Saadi’s Golestan and Bustan, Iqbal, and Hafez; the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
@@ -1669,8 +1669,11 @@ final List<Collection> collections = [
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
       'Clarke and Hammer-Purgstall have the whole Divan of Hafez, Bell renders 43 poems freely. In these two and in '
-          'Clarke’s Bustan, w1, w2 are verses and poems that the Persian edition lacks.',
-      'Programs read Clarke’s Bustan from two scans; a word may still be misread. His footnotes are left out.',
+          'the Bustan, w1, w2 are verses and poems that the Persian edition lacks.',
+      'Programs read the Bustan of Clarke and that of Rückert from scans; a word may still be misread. '
+          'The footnotes are left out.',
+      'Rückert, who worked from the first printed Persian text, lacks 351 of the couplets, among '
+          'them the praise of the Prophet.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
       'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
       'Whinfield translated about an eighth of the Masnavi and tells in prose what happens between; s1, s2 are '

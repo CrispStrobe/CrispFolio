@@ -149,6 +149,8 @@ class PersianTei(unittest.TestCase):
         self.assertEqual([[(s.get('n'), [(v.get('n'), v.text) for v in s]) for s in c] for c in body], [
             [('1', [('1', 'In the name / “of God!'), ('w1', 'a / b'), ('w2', 'c / d')])],
             [('2', [('3', 'e / f'), ('2', 'g / h'), ('4', 'k / l')]), ('1', [('9', 'i / j')])]])
+        self.assertIn('from a scan of', persian_tei.header(work))
+        self.assertIn('from two scans of', persian_tei.header({**work, 'scans': 's, t'}))
 
 
 if __name__ == '__main__':
