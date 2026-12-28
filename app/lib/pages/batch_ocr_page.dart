@@ -348,6 +348,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
           second ? 'auto' : shelf.htrKind.name,
           await fingerprint(second ? shelf.htrComparePath : shelf.htrRecognizerPath),
           await fingerprint(shelf.htrSegmenterPath),
+          if (shelf.htrLayoutPath.isNotEmpty) 'layout-v2',
           await fingerprint(shelf.htrLayoutPath),
         ],
       ]);

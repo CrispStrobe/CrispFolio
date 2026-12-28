@@ -418,7 +418,7 @@ Future<TranscriptionSummary> transcribeManuscript(
         :final recognizerPrompt,
       )) ...[
         segmenterModel,
-        if (layoutModel.isNotEmpty) 'layout=$layoutModel',
+        if (layoutModel.isNotEmpty) 'layout-v2=$layoutModel',
         recognizerModel,
         recognizerKind.name,
         recognizerPrompt,

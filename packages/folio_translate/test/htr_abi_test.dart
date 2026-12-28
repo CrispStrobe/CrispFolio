@@ -43,7 +43,10 @@ void main() {
           ]);
           expect(pages.map((page) => page.lines.single.text), ['one', 'two']);
           expect(pages.first.lines.single.confidence, closeTo(0.75, 0.001));
-          final region = pages.last.regions.single;
+          final regions = pages.last.regions;
+          expect(regions.map((r) => r.id), ['layout-1', 'layout-2', 'layout-3']);
+          expect(regions.map((r) => r.type), ['footnote', 'text', 'footnote']);
+          final region = regions.first;
           expect(region.bbox, [1, 2, 3, 4]);
           expect(region.type, 'footnote');
           expect(pages.last.segmenter, 'heron.gguf');
@@ -91,11 +94,15 @@ void *crispembed_layout_init(const char *s, int n) { return malloc(1); }
 void crispembed_layout_free(void *p) { free(p); }
 struct region { float x1, y1, x2, y2, score; int label; const char *name; };
 struct region *crispembed_layout_detect(void *p, const char *file, float threshold, int *n) {
-  static struct region r = {1,2,3,4,.9f,1,"footnote"};
+  static struct region r[] = {
+    {1,2,3,4.1f,.6f,1,"footnote"}, {1,2,3,4,.9f,1,"footnote"},
+    {1,2,3,4,.8f,2,"text"}, {1,2,2,3,.8f,1,"footnote"},
+    {1,2,1,2,.8f,1,"footnote"}
+  };
   FILE *f = fopen(file,"rb");
   if (!f) return NULL;
-  *n = fgetc(f) == 42 && threshold == .5f;
+  *n = fgetc(f) == 42 && threshold == .5f ? 5 : 0;
   fclose(f);
-  return &r;
+  return r;
 }
 ''';
