@@ -110,6 +110,7 @@ class Collection {
     required this.source,
     required this._build,
     this.notes = const [],
+    this.licenceSummary,
     this.closedToBrowsers = false,
     this.alsoMade = false,
     this.madeAt = CatalogueEntry.ourPacks,
@@ -124,6 +125,9 @@ class Collection {
 
   /// The licence of its texts, unless a text has its own.
   final String licence;
+
+  /// Display text for a collection with more than one rights classification.
+  final String? licenceSummary;
   final String credit;
   final String source;
   final List<String> notes;
@@ -208,6 +212,7 @@ class Collection {
             'historical-arabic-judaica',
             'tafsir',
             'quran-studies',
+            'persian-translations',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -583,7 +588,7 @@ const _bothScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f18686683be034eb1564f943e91fae4b97eb4093/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/beb94642819966d3ee92074bd8f8a86a487b7a05/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -664,10 +669,13 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = 'bca55be6e517432251f35267e712a3df83f52ebc';
+const _persianCommit = '7cfe14e1a87f25040ec07ea7c34d0eb0196bd148';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
-const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
+const _wikisourceCommit = 'e44c6ef81fdf5fd3e9e8394f27f9f99262d08dee';
+
+/// Where the translations printed before 1701 are, as tool/early_english_tei.py makes them.
+const _earlyEnglishCommit = '03203283c34a5a73d03768cb27f36a6c0dcdc63c';
 
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '418596adaf98666472e4ffce1ecfe0dd752ce095';
@@ -1679,10 +1687,13 @@ final List<Collection> collections = [
         'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, '
         'Ghazali’s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
+    licenceSummary: 'Public domain and CC BY-SA 3.0 US, depending on the edition',
     credit:
-        'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
-    source: 'https://www.gutenberg.org',
+        'Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.',
+    source:
+        'https://github.com/CrispStrobe/CrispFolio/blob/main/docs/SOURCES.md#persian-poets-in-english-and-german',
     notes: const [
+      'The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.',
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
@@ -1702,17 +1713,25 @@ final List<Collection> collections = [
       'Field’s Alchemy of Happiness, made from a Hindustani version, has something for one in eight of Ghazali’s '
           'paragraphs. Each passage has the number of the Persian paragraphs that it renders or sums up.',
     ],
-    build: (info, work, fetch) async => importTei(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+    build: (info, work, fetch) async {
+      if (work.place.split('|').first.endsWith('-ocr.txt')) {
+        final result = importOcr(await _verifiedWitness(work, fetch), info);
+        // Independent, unaligned print OCR must not acquire the Persian couplet IDs.
+        result.pack.rename((ref) => 'ocr.${work.id}.$ref');
+        return result;
+      }
+      return importTei(
+        await fetch(
+          Uri.https(
+            'huggingface.co',
+            '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+          ),
         ),
-      ),
-      info,
-      cited: true,
-      headingsAbove: true,
-    ),
+        info,
+        cited: true,
+        headingsAbove: true,
+      );
+    },
   ),
   Collection(
     id: 'church-fathers',
@@ -1772,6 +1791,37 @@ final List<Collection> collections = [
     ),
   ),
   Collection(
+    id: 'early-english-books',
+    title: 'English Translations Printed before 1701',
+    about:
+        'Diodorus Siculus, Procopius, Seneca’s Letters, Silius, Statius, Martial, Ovid, Curtius, Justin, Vegetius, Heliodorus, '
+        'the Hermetica, Bartholomaeus Anglicus and others, in the words and the spelling of the 16th and 17th centuries',
+    licence: 'CC0-1.0',
+    credit:
+        'Early English Books Online Text Creation Partnership; divided and numbered for this program',
+    source: 'https://textcreationpartnership.org',
+    notes: const [
+      'Typed by hand from the prints. The spelling is theirs; the long s, vv for w and most abbreviations are written out. '
+          'A dot (•) is a letter that could not be read, […] a word or more.',
+      'The old translators often shorten, add or work from a French or Latin version: read them beside the original, not in its place.',
+      'Prefaces, summaries and notes of the translators are left out. Jones prints his histories between the verses of the Ibis; they are kept.',
+      'Not whole: Diodorus (books 6–10 and 21–40 are lost; their fragments are a text of their own), Statius’ Thebaid (books 1–5), Philostratus (1–2), Martial (a choice), Theodoret (extracts).',
+      'p1, p2 are paragraphs or groups of verses, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 '
+          'are chapters of the translation where the original is cited by other numbers.',
+    ],
+    build: (info, work, fetch) async => importTei(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$_earlyEnglishCommit/${work.place}',
+        ),
+      ),
+      info,
+      cited: true,
+      headingsAbove: true,
+    ),
+  ),
+  Collection(
     id: 'wikisource-translations',
     title: 'Ancient and Medieval Works in English (Wikisource)',
     about:
@@ -1781,9 +1831,9 @@ final List<Collection> collections = [
     credit: 'The volunteers of Wikisource; divided and numbered for this program',
     source: 'https://en.wikisource.org',
     notes: const [
-      'The volunteers compared 80 of the 118 works with the printed pages, but only half of the Anabasis. The others can '
+      'The volunteers compared 83 of the 121 works with the printed pages, but only half of the Anabasis. The others can '
           'have more mistakes.',
-      'Introductions and notes of the editors are left out.',
+      'Introductions and notes of the editors are left out. McCrindle translated only chapters 1 to 17 of the Indica. The fragments of Megasthenes have the numbers of Müller; S57 is one that only Schwanbeck has.',
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
           'the translation where the original is cited by other numbers.',
     ],
@@ -2630,6 +2680,23 @@ final List<Collection> collections = [
     ],
   ),
   Collection(
+    id: 'greek-wikisource',
+    title: 'Modern Greek works from Wikisource',
+    about:
+        'Homer in the verses of Polylas and Eftaliotis, Aeschylus, Virgil’s Georgics, the Gospels, Shakespeare and Molière in modern Greek, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Greek Wikisource contributors, CC BY-SA 4.0, https://el.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'el');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Greek Wikisource of December 2023. Volunteers put the works there, most without naming the printed edition and many with one accent instead of the older marks, and not all pages are proofread. A program marks the headings and the speakers.',
+      'The verses of the Iliad and the Odyssey have the numbers of the ancient ones. Where a translator has fewer or more lines than Homer, a program found out which.',
+    ],
+  ),
+  Collection(
     id: 'latin-wikisource',
     title: 'Latin works from Wikisource',
     about:
@@ -2723,6 +2790,31 @@ final List<Collection> collections = [
         'Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'humarec',
+    title: 'HumaReC trilingual Pauline letters',
+    about:
+        'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians',
+    licence: 'CC-BY-4.0',
+    credit: 'Sara Schulthess, HumaReC, Claire Clivaz and SIB',
+    source: 'https://github.com/humarec/humarec-tei',
+    notes: const [
+      'Original supplied verse references; notes and facsimiles omitted. Missing verses are not filled.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'ayn-nazar',
+    title: 'ʿAyn al-Naẓar (CERES)',
+    about: 'Arabic dialectical logic and aligned English translation; 56 numbered segments',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Walter Edward Young, Frederik Elwert and Center for Religious Studies, Bochum (2019)',
+    source: 'https://git.noc.ruhr-uni-bochum.de/elwerfkp/ayn-al-nazar',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds. Arabic pointing is partial.',
+    ],
     build: _hqEdition,
   ),
   Collection(

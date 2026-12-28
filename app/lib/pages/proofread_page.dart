@@ -286,6 +286,36 @@ class _ProofreadPageState extends State<ProofreadPage> {
     }
   }
 
+  /// Saves the edited lines of one page. The draft of the open line is saved first.
+  Future<void> _saveLines(FolioPage page, List<PageLine> lines) async {
+    if (_saving) return;
+    if (_dirty) {
+      await _saveCurrent();
+      if (!mounted || _dirty) return;
+    }
+    final shelf = ShelfScope.of(context);
+    setState(() => _saving = true);
+    try {
+      final old = _pack;
+      final (:bytes, :moved) = editPageLines(old, page.firstPassage, page.lastPassage, lines);
+      await shelf.add(bytes);
+      final updated = await shelf.open(old.info.id);
+      await shelf.scans.moveLines(old, moved, updated.passageCount);
+      final proof = _proof?.localId == null ? _proof : await shelf.scans.index(updated);
+      if (!mounted) return;
+      setState(() {
+        _pack = updated;
+        _folios = folioPagesOf(updated);
+        _proof = proof;
+        _loadPassage(moved[_passage]);
+      });
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   void _jumpNextMatching(bool Function(ProofreadState) predicate) {
     final total = _pack.passageCount;
     for (var step = 1; step <= total; step++) {
@@ -823,6 +853,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
               selectedPassage: _passage,
               localImages: {selected.page: bytes, ..._localImages},
               onAttachImage: _attachFolioImage,
+              onEditLines: _saveLines,
               onSelectPassage: (p) => unawaited(_selectPassage(p)),
             ),
           )
@@ -843,6 +874,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
             selectedPassage: _passage,
             localImages: _localImages,
             onAttachImage: _attachFolioImage,
+            onEditLines: _saveLines,
             onSelectPassage: (p) => unawaited(_selectPassage(p)),
           )
         : Container(

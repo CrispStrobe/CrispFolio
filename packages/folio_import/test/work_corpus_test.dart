@@ -261,6 +261,7 @@ void main() {
         ids("Qur'an", "Qur'an"),
         unorderedEquals([
           'bubenheim',
+          'eebo.quran-ross',
           'pickthall',
           'quran',
           'rodwell',

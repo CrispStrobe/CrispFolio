@@ -4,6 +4,7 @@ import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
+import 'ayn_nazar.g.dart' deferred as ayn_nazar;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
 import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
@@ -16,6 +17,7 @@ import 'csel.g.dart' deferred as csel;
 import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
+import 'early_english_books.g.dart' deferred as early_english_books;
 import 'early_modern_thought.g.dart' deferred as early_modern_thought;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
@@ -26,6 +28,7 @@ import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
+import 'greek_wikisource.g.dart' deferred as greek_wikisource;
 import 'hadith.g.dart' deferred as hadith;
 import 'hebrew_law.g.dart' deferred as hebrew_law;
 import 'hebrew_mysticism.g.dart' deferred as hebrew_mysticism;
@@ -35,6 +38,7 @@ import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
+import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -112,6 +116,12 @@ Future<String> rowsOf(String collection) async {
     case 'dcgas':
       await dcgas.loadLibrary();
       return dcgas.rows;
+    case 'humarec':
+      await humarec.loadLibrary();
+      return humarec.rows;
+    case 'ayn-nazar':
+      await ayn_nazar.loadLibrary();
+      return ayn_nazar.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
@@ -289,6 +299,9 @@ Future<String> rowsOf(String collection) async {
     case 'latin-wikisource':
       await latin_wikisource.loadLibrary();
       return latin_wikisource.rows;
+    case 'greek-wikisource':
+      await greek_wikisource.loadLibrary();
+      return greek_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;
@@ -322,6 +335,9 @@ Future<String> rowsOf(String collection) async {
     case 'early-writings':
       await early_writings.loadLibrary();
       return early_writings.rows;
+    case 'early-english-books':
+      await early_english_books.loadLibrary();
+      return early_english_books.rows;
     case 'wikisource-translations':
       await wikisource_translations.loadLibrary();
       return wikisource_translations.rows;

@@ -72,6 +72,7 @@ void main() {
     ('church-fathers', 'fathers_works.json', 'fathers.'),
     ('early-writings', 'early_works.json', 'early.'),
     ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
+    ('early-english-books', 'early_english_works.json', 'eebo.'),
     ('wikisource-french', 'wikisource_french_works.json', 'wikisource-fr.'),
     ('wikisource-german', 'wikisource_german_works.json', 'wikisource-de.'),
     ('ganjoor', 'ganjoor_works.json', 'ganjoor.'),
@@ -94,7 +95,7 @@ void main() {
             if (w.variants.any((t) => !t.id.startsWith(prefix))) ...w.variants.map((t) => t.id),
       };
       for (final (i, w) in sources.indexed) {
-        expect(works[i].place, endsWith(w['file']! as String));
+        expect(works[i].place.split('|').first, endsWith(w['file']! as String));
         if (w.containsKey('of')) {
           expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
         }

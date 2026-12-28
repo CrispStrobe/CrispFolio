@@ -594,9 +594,30 @@ def early_writings():
 def wikisource_translations(file='wikisource_works.json', language='en'):
     """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
     for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
-        perseus = ('CC-BY-SA-3.0-US', 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US') if 'perseus' in w else ()
+        licence = credit = source_url = ''
+        place = w['file']
+        description = ''
+        if w.get('form') == 'raw-ocr':
+            if not re.fullmatch(r'[a-f0-9]{40}', w['revision']) or not re.fullmatch(r'[a-f0-9]{64}', w['sha256']):
+                raise ValueError(f"Unpinned OCR edition: {w['id']}")
+            place = f"{place}|{w['revision']}|{w['sha256']}"
+            licence, credit, source_url = 'LicenseRef-Public-Domain', w['credit'], w['source_url']
+            description = 'Uncorrected independent print OCR; no Persian passage alignment.'
+        elif 'perseus' in w:
+            licence = 'CC-BY-SA-3.0-US'
+            credit = 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US'
+            source_url = f"https://github.com/PerseusDL/canonical-farsiLit/blob/master/data/hafez/divan/{w['perseus']}.xml"
+        elif file == 'persian_translations_works.json':
+            if 'gutenberg' in w:
+                credit = f"Project Gutenberg eBook {w['gutenberg']}; public-domain historical translation; see https://www.gutenberg.org/license for the Gutenberg terms"
+                source_url = f"https://www.gutenberg.org/ebooks/{w['gutenberg']}"
+            elif 'archive' in w or 'scans' in w:
+                scans = w.get('archive') or w['scans']
+                credit = f'Internet Archive, {scans}; public-domain historical translation'
+                source_url = f"https://archive.org/details/{scans.split(',')[0].strip()}"
         yield row(w['id'], w.get('language', language), os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'], *perseus)
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), place, licence, credit,
+                  description=description, source_url=source_url)
 
 
 def german_fathers():
@@ -881,13 +902,14 @@ def patrologia_graeca_migne():
         parts = [(f'{id}.{p}', f', pars {p}') for p in (2, 3)] if n == 16 else []
         # Of these the Internet Archive has another scan whose Greek is legible.
         greek = [(i + '.grc', more + ', textus Graecus') for i, more in [(id, '')] + parts
-                 if 'read' not in CORRECTED.get(i + '.grc', {})]
+                 if i != id or 'read' not in CORRECTED.get(i + '.grc', {})]
         for more_id, more in [(id + '.la', ', textus Latinus')] + parts + greek:
             if more_id in CORRECTED:
                 yield row(more_id, 'grc' if more_id.endswith('.grc') else 'la', CORRECTED[more_id]['bytes'],
                           'Patres Ecclesiae Graecae', title + more,
                           f"Migne, Patrologia Graeca {'–'.join(CORRECTED[more_id]['columns'])}",
                           f"ia:{CORRECTED[more_id]['scan']}", 'LicenseRef-Public-Domain',
+                          GREEK_READ if 'read' in CORRECTED[more_id] else
                           'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive')
 
 
@@ -1309,11 +1331,15 @@ def on_maimonides():
 
 def wikisource(language, code, kinds):
     """The place is `digest;Name=row:number*pages|…`, by the order for reading; see wikisource.dart."""
+    def verses(absent, twice):
+        return '~' + '.'.join(map(str, absent)) + '+' * bool(twice) + '.'.join(map(str, twice))
+
     for w in json.loads(read(f'{HERE}/tool/{language.lower()}_wikisource.json'))['works']:
         parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
-                         for name, at, number, pages in w['parts'])
+                         + (verses(*lines) if any(lines) else '') for name, at, number, pages, *lines in w['parts'])
         r = row(f"{language.lower()}-wikisource.{w['id']}", code, w['bytes'], w['author'], w['title'],
-                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else ''), f"{w['sha256']};{parts}")
+                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else '')
+                + (f"; tr. {w['translator']}" if w.get('translator') else ''), f"{w['sha256']};{parts}")
         yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
                f'https://{code}.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
 
@@ -1338,6 +1364,11 @@ def persian_wikisource():
 def latin_wikisource():
     return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'history': 'History and travel',
                                       'law': 'Law', 'literature': 'Literature', 'poetry': 'Poetry and drama', 'science': 'Science'})
+
+
+def greek_wikisource():
+    return wikisource('Greek', 'el', {'translation': 'Translations', 'history': 'History, essays and travel', 'story': 'Novels and stories',
+                                      'drama': 'Drama and poetry'})
 
 
 def hadith():
@@ -1463,6 +1494,8 @@ COLLECTIONS = {
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
+    'humarec': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('humarec'),
+    'ayn-nazar': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('ayn-nazar'),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
@@ -1520,6 +1553,7 @@ COLLECTIONS = {
     'arabic-wikisource': arabic_wikisource,
     'persian-wikisource': persian_wikisource,
     'latin-wikisource': latin_wikisource,
+    'greek-wikisource': greek_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,
@@ -1531,6 +1565,7 @@ COLLECTIONS = {
     'persian-translations': lambda: wikisource_translations('persian_translations_works.json'),
     'church-fathers': church_fathers,
     'early-writings': early_writings,
+    'early-english-books': lambda: wikisource_translations('early_english_works.json'),
     'wikisource-translations': wikisource_translations,
     'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
     'wikisource-german': lambda: wikisource_translations('wikisource_german_works.json', 'de'),

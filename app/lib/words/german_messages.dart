@@ -2,6 +2,12 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Public domain and CC BY-SA 3.0 US, depending on the edition":
+      "Je nach Ausgabe gemeinfrei oder CC BY-SA 3.0 US",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
+      "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
+      "Die historischen Hafis-Übersetzungen sind gemeinfrei. Für die Perseus-Ausgaben von Clarke und Hammer-Purgstall gilt CC BY-SA 3.0 US. In den Store-Versionen sind diese Ausgaben nicht zum Download verfügbar.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, TEI, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
   'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',
@@ -345,6 +351,8 @@ const germanMessages = {
   'Early Christian and Jewish Writings in English':
       'Frühchristliche und jüdische Schriften auf Englisch',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Ältere Übersetzungen von Pseudepigraphen, apokryphen Apostelakten, Heiligenleben, Chroniken, Kirchenordnungen und Liturgien, viele aus dem Syrischen, Koptischen und Äthiopischen',
+  'English Translations Printed before 1701': 'Englische Übersetzungen, gedruckt vor 1701',
+  'Diodorus Siculus, Procopius, Seneca’s Letters, Silius, Statius, Martial, Ovid, Curtius, Justin, Vegetius, Heliodorus, the Hermetica, Bartholomaeus Anglicus and others, in the words and the spelling of the 16th and 17th centuries': 'Diodorus Siculus, Prokop, Senecas Briefe, Silius, Statius, Martial, Ovid, Curtius, Justin, Vegetius, Heliodor, die Hermetica, Bartholomaeus Anglicus und andere, in Wortlaut und Schreibung des 16. und 17. Jahrhunderts',
   'Ancient and Medieval Works in English (Wikisource)':
       'Antike und mittelalterliche Werke auf Englisch (Wikisource)',
   'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Ältere Übersetzungen von Plotin, Proklos, Julian, Vergil, Horaz, Cicero, Pindar, Arrian, den griechischen Dramatikern, Senecas Tragödien, Dionysius Areopagita, al-Ghazali, dem Kalevala und anderen',
@@ -495,6 +503,12 @@ const germanMessages = {
   'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi': 'Zinat al-Madschales, eine Sammlung von Erzählungen und Geschichte von 1595, und zwei Werke über die Kalifen und die Schia von Schah Waliullah und Schah ʿAbd al-ʿAziz aus Delhi',
   'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Dies ist die persische Wikisource vom Dezember 2023. Freiwillige haben die Bücher eingestellt, ohne die gedruckte Ausgabe zu nennen, und nicht alle Seiten sind Korrektur gelesen. Die Überschriften kennzeichnet ein Programm.',
   'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.': 'Die beiden Werke aus Delhi sind Streitschriften sunnitischer Gelehrter des 18. Jahrhunderts gegen die Schia.',
+  'Modern Greek works from Wikisource': 'Neugriechische Werke aus Wikisource',
+  'Homer in the verses of Polylas and Eftaliotis, Aeschylus, Virgil’s Georgics, the Gospels, Shakespeare and Molière in modern Greek, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas and others': 'Homer in den Versen von Polylas und Eftaliotis, Aischylos, Vergils Georgica, die Evangelien, Shakespeare und Molière auf Neugriechisch, dazu Werke von Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas und anderen',
+  'This is Greek Wikisource of December 2023. Volunteers put the works there, most without naming the printed edition and many with one accent instead of the older marks, and not all pages are proofread. A program marks the headings and the speakers.': 'Dies ist die griechische Wikisource vom Dezember 2023. Freiwillige haben die Werke eingestellt, die meisten ohne die gedruckte Ausgabe zu nennen und viele mit einem einzigen Akzent statt der älteren Zeichen, und nicht alle Seiten sind Korrektur gelesen. Die Überschriften und die Sprecher kennzeichnet ein Programm.',
+  'The verses of the Iliad and the Odyssey have the numbers of the ancient ones. Where a translator has fewer or more lines than Homer, a program found out which.': 'Die Verse der Ilias und der Odyssee tragen die Nummern der antiken Verse. Wo ein Übersetzer weniger oder mehr Zeilen hat als Homer, hat ein Programm ermittelt, welche.',
+  'word over two lines joined': 'Wort über zwei Zeilen zusammengefügt',
+  'number of a note left out': 'Nummer einer Anmerkung weggelassen',
   'Latin works from Wikisource': 'Lateinische Werke aus Wikisource',
   'Servius on the Aeneid, Hyginus’ Fabulae, Ockham’s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others': 'Servius zur Aeneis, die Fabulae des Hyginus, Ockhams Summa logicae, Geoffrey von Monmouth, Petrus Comestor, Petrarca, Boccaccio, Nikolaus von Kues, Alberti, Pontano, Spinoza und andere',
   'This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Dies ist die lateinische Wikisource vom Dezember 2023. Freiwillige haben die Werke eingestellt, meist ohne die gedruckte Ausgabe zu nennen, und nicht alle Seiten sind Korrektur gelesen. Die Überschriften kennzeichnet ein Programm.',

@@ -97,11 +97,17 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
-- **GRC-OCR-7**. Read the Greek of volumes 41 and 42 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
+- **GRC-OCR-7**. Read the Greek of volumes 41 and 42 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
   `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83 % of
   the Greek words right as far as other texts have them.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
+
+### Local transcription of old print
+
+- **Eynollah and corrected lines**. After CrispEmbed's pull request 391 is merged, raise the pinned
+  revision in `native/build.sh` to it and check the size of the libraries. Until then both work
+  only with a library of one's own.
 
 ### Next verification
 
@@ -130,7 +136,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Corpus identity and attribution
 
 - Match new Arabic, Hebrew and early modern works to existing editions.
-  Check the four charter volumes for remnants of inline note markers.
 
 - Prepare reviewed expansion layers for early prints, keeping the diplomatic text and linking each expansion to its source.
 
@@ -147,9 +152,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Name the printed editions behind the texts, where the page numbers or the wording show them.
 - **Persian histories** that Wikisource has only in part: Narshakhi's *History of Bukhara*, *Jahangosha-ye Naderi*, *Nezam al-Tavarikh* and the Persian *Taqvim al-Tavarikh*. Find whole texts of old
   editions with a clear licence.
-- **Greek of the 19th century from Greek Wikisource.** Its dump has old translations into modern Greek that could stand beside the originals: the *Iliad* of Polylas and of Pallis, the *Odyssey* of
-  Eftaliotis, Aeschylus of Gryparis, Aristotle's *Parva naturalia* of Gratsiatos, Lucian. It also has Makrygiannis, Roidis, Vizyinos, Papadiamantis and the *Erotokritos*. Check who died when, and
-  which edition each follows; Venizelos' Thucydides came out in 1940 and is not free everywhere.
+- **More from Greek Wikisource** (`tool/greek_wikisource.py`). Find when Pavlos Gratsiatos died, who translated Aristotle's *Parva naturalia*; whole and clean texts of Pallis' *Iliad*, Gryparis' *Seven against Thebes*,
+  the *Erotokritos* from an old edition, and the first chapters of Psycharis' *Το ταξίδι μου*. Name the printed editions behind the texts.
 - **More from Latin Wikisource** (`tool/latin_wikisource.py`). Find free editions of Aquinas *De unitate intellectus* and *De regno*, Boccaccio's *De mulieribus claris*, the second part of the
   *Epistolae obscurorum virorum*, Descartes' *Principia* in better form than in `scta`, and the decrees of Trent.
 - **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
@@ -174,10 +178,15 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Translations of the Church Fathers
 
 - **More English translations.** Check [Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)
-  for Arrian's *Periplus* and *Indica*, Theophrastus' *On the Senses* and,
-  from 2027, Procopius. Look for proofread replacements for raw OCR such as
-  Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
-  establish the translators' death dates for Statius and Averroes.
+  for Dewing's Procopius from 2027. Theophrastus' *On the Senses* is not there; the
+  rest of Arrian's *Indica*, chapters 18 to 43, is only begun, in Vincent's translation.
+  Look for proofread replacements for raw OCR such as Terry's *Sibylline Oracles*.
+  Establish the translators' death dates for Mozley's Statius, which would add
+  *Thebaid* 6 to 12, and for Averroes.
+- **A second batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Holland's Pliny,
+  Livy, Suetonius and *Moralia*, North's Plutarch, Chapman's Homer, Golding's and Sandys' Ovid,
+  May's Lucan, Creech's Lucretius, Casaubon's Marcus Aurelius, the *Ten Tragedies* of Seneca; and
+  English books of their own time: More, Agrippa, Calvin, Luther, Machiavelli.
 - **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; seventy are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
@@ -326,3 +335,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     - Add a 1:1 active-line magnifier to `FolioScanView` and report character
       error rates on fixed historical scans for `latin`, `grc`, `fraktur`,
       `hbo` and `ar`.
+
+### HAFEZ-PD-01 · Independent print witnesses
+
+- Preserve the existing Perseus Clarke/Hammer TEI and credits as CC BY-SA 3.0 US (Tier B), including the work-level origin links. The collection has mixed rights.
+- Done: both Toronto Clarke OCR files have been verified and registered at HF revision `ae8627801277c4f4b55cc5edad6aaea3f4c880cc` as separate Tier A raw OCR variants with unique passage IDs, not HQ, proofread or verse-aligned. See the source audit and History.
+- Find an independently rights-cleared complete Hammer-Purgstall 1812–13 scan, improve Fraktur OCR independently, and audit sample page/poem boundaries before adding a full Tier A reading. The current [source audit](../tool/hafez_independent_ocr.json) lists restricted, incomplete or low-quality candidates.

@@ -2,6 +2,12 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Public domain and CC BY-SA 3.0 US, depending on the edition":
+      "Domaine public ou CC BY-SA 3.0 US selon l’édition",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
+      "Project Gutenberg, Internet Archive et Perseus Digital Library. La source et la licence figurent dans chaque édition.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
+      "Les traductions historiques de Hafez sont dans le domaine public. Les éditions de Clarke et de Hammer-Purgstall publiées par Perseus sont sous licence CC BY-SA 3.0 US. Les versions distribuées par les boutiques ne proposent pas ces éditions au téléchargement.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Exportez les comparaisons estimées de chapitres en document, TEI, CSV ou JSONL, ou exportez chaque édition séparément.",
   'Invalid alignment row': 'Ligne d’alignement non valide',
   'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
@@ -342,6 +348,8 @@ const frenchMessages = {
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
+  'English Translations Printed before 1701': 'Traductions anglaises imprimées avant 1701',
+  'Diodorus Siculus, Procopius, Seneca’s Letters, Silius, Statius, Martial, Ovid, Curtius, Justin, Vegetius, Heliodorus, the Hermetica, Bartholomaeus Anglicus and others, in the words and the spelling of the 16th and 17th centuries': 'Diodore de Sicile, Procope, les Lettres de Sénèque, Silius, Stace, Martial, Ovide, Quinte-Curce, Justin, Végèce, Héliodore, les Hermetica, Barthélemy l’Anglais et d’autres, dans la langue et l’orthographe des XVIe et XVIIe siècles',
   'Ancient and Medieval Works in English (Wikisource)':
       'Œuvres antiques et médiévales en anglais (Wikisource)',
   'Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca’s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others': 'Traductions anciennes de Plotin, Proclus, Julien, Virgile, Horace, Cicéron, Pindare, Arrien, des dramaturges grecs, des tragédies de Sénèque, de Denys l’Aréopagite, d’al-Ghazali, du Kalevala et d’autres',
@@ -494,6 +502,12 @@ const frenchMessages = {
   'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi': 'Zinat al-Madjales, un recueil de récits et d’histoire de 1595, et deux ouvrages sur les califes et le chiisme de Shah Waliullah et de Shah ʿAbd al-ʿAziz de Delhi',
   'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Ceci est la Wikisource en persan de décembre 2023. Des bénévoles y ont mis les livres sans nommer l’édition imprimée, et toutes les pages ne sont pas relues. Un programme marque les titres.',
   'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.': 'Les deux ouvrages de Delhi sont des écrits polémiques de savants sunnites du XVIIIe siècle contre le chiisme.',
+  'Modern Greek works from Wikisource': 'Œuvres en grec moderne de Wikisource',
+  'Homer in the verses of Polylas and Eftaliotis, Aeschylus, Virgil’s Georgics, the Gospels, Shakespeare and Molière in modern Greek, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas and others': 'Homère dans les vers de Polylas et d’Eftaliotis, Eschyle, les Géorgiques de Virgile, les Évangiles, Shakespeare et Molière en grec moderne, et des œuvres de Makriyannis, Papadiamantis, Vizyinos, Roïdis, Psichari, Pénélope Delta, Palamas et d’autres',
+  'This is Greek Wikisource of December 2023. Volunteers put the works there, most without naming the printed edition and many with one accent instead of the older marks, and not all pages are proofread. A program marks the headings and the speakers.': 'Ceci est la Wikisource en grec de décembre 2023. Des bénévoles y ont mis les œuvres, la plupart sans nommer l’édition imprimée et beaucoup avec un seul accent au lieu des anciens signes, et toutes les pages ne sont pas relues. Un programme marque les titres et les personnages qui parlent.',
+  'The verses of the Iliad and the Odyssey have the numbers of the ancient ones. Where a translator has fewer or more lines than Homer, a program found out which.': 'Les vers de l’Iliade et de l’Odyssée portent les numéros des vers antiques. Là où un traducteur a moins ou plus de lignes qu’Homère, un programme a trouvé lesquelles.',
+  'word over two lines joined': 'mot sur deux lignes réuni',
+  'number of a note left out': 'numéro d’une note omis',
   'Latin works from Wikisource': 'Œuvres latines de Wikisource',
   'Servius on the Aeneid, Hyginus’ Fabulae, Ockham’s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others': 'Servius sur l’Énéide, les Fabulae d’Hygin, la Summa logicae d’Ockham, Geoffroy de Monmouth, Pierre le Mangeur, Pétrarque, Boccace, Nicolas de Cues, Alberti, Pontano, Spinoza et d’autres',
   'This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Ceci est la Wikisource en latin de décembre 2023. Des bénévoles y ont mis les œuvres, le plus souvent sans nommer l’édition imprimée, et toutes les pages ne sont pas relues. Un programme marque les titres.',

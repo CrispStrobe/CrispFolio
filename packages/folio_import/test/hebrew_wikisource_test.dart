@@ -326,6 +326,87 @@ void main() {
     expect(warnings, {'number of a printed page left out': 1});
   });
 
+  test('a Greek translation has the numbers of Homer, and a play its speakers', () async {
+    final greek = collections.singleWhere((c) => c.id == 'greek-wikisource');
+    final works = await worksOf(greek);
+    expect(works, hasLength(47));
+    for (final work in works) {
+      final pages = WikisourcePages(work.place, language: 'el');
+      expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
+      expect(greek.entry(work).info().source, startsWith('https://el.wikisource.org/wiki/'));
+    }
+    (Pack, List<String>, Map<String, int>) read(
+      List<(String, String)> parts, {
+      String numbers = '',
+      bool hasFront = false,
+    }) {
+      final digest = sha256.convert(utf8.encode([for (final (a, b) in parts) '$a\n$b\n'].join()));
+      final place = hasFront
+          ? '$digest;Περιεχόμενα=3|=4:1*${parts.length - 1}'
+          : '$digest;=3:1$numbers';
+      final pages = WikisourcePages(place, language: 'el');
+      expect(pages.addresses.first.queryParameters['config'], '20231201.el');
+      final result = pages.read([
+        jsonEncode({
+          'rows': [
+            for (final (i, (title, text)) in parts.indexed)
+              {
+                'row_idx': 3 + i,
+                'row': {'title': title, 'text': text},
+              },
+          ],
+        }),
+      ], greek.entry(works.first).info());
+      return (
+        Pack.open(result.pack.build()),
+        [
+          for (final a in result.pack.annotations)
+            if (a.type == 'head') a.data['text'] ?? '${a.start}-${a.end}',
+        ],
+        result.warnings,
+      );
+    }
+
+    List<String> lines(Pack pack) => [
+      for (var i = 0; i < pack.passageCount; i++) '${pack.refs[i]} ${pack.passageText(i)}',
+    ];
+
+    // The translator lacks verse 2 and has two lines for verse 3.
+    var (pack, heads, warnings) = read([
+      ('Ιλιάδα (Πολυλάς)/α', 'Ψάλλε, θεά,\n\nπού ανδράγαθες\nκαι σκύλους\nαφού εχωρίσθηκαν'),
+    ], numbers: '~2+3');
+    expect(lines(pack), [
+      '1.1 Ψάλλε, θεά,',
+      '1.3 πού ανδράγαθες \u2003και σκύλους',
+      '1.4 αφού εχωρίσθηκαν',
+    ]);
+    expect(heads, ['α']);
+    expect(warnings, isEmpty);
+
+    (pack, heads, warnings) = read([
+      (
+        'Αμλέτος/Πράξις Πρώτη',
+        "ΣΚΗΝΗ Α'.\nΑΜΛΕΤΟΣ (μόνος)\n   Να είναι κανείς\n   [Εξέρχεται]\nΟΦΗΛΙΑ\n   Κύριε!\n\nΤραγωδίες\nen:Hamlet",
+      ),
+    ]);
+    expect(heads, ['Πράξις Πρώτη', '0-2']);
+    expect(
+      [for (var i = 0; i < pack.tokenCount; i++) pack.layer(speakerLayer)!.value(i)].join(','),
+      ',,,,ΑΜΛΕΤΟΣ,ΑΜΛΕΤΟΣ,ΑΜΛΕΤΟΣ,,,ΟΦΗΛΙΑ',
+    );
+    expect(warnings, {'category or link to another language left out': 2});
+
+    // The page of the book names its chapters.
+    (pack, heads, warnings) = read([
+      ('Για την πατρίδα', "Α'. Έλληνες\nΒ'. Σκλαβιά"),
+      ('Για την πατρίδα/Κεφάλαιο Α', 'Ήταν <τί> νύχτα.'),
+      ('Για την πατρίδα/Κεφάλαιο Β', 'Το πρωί έφυ-\nγαν όλοι.'),
+    ], hasFront: true);
+    expect(heads, ['Έλληνες', 'Σκλαβιά']);
+    expect(lines(pack), ['1.1 Ήταν <τί> νύχτα.', '2.1 Το πρωί έφυγαν όλοι.']);
+    expect(warnings, {'word over two lines joined': 1});
+  });
+
   test('headings and remarks of today are left out, and a missing verse is told', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);

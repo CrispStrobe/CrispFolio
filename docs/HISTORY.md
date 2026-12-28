@@ -4,11 +4,41 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Independent Clarke print OCR.** Both 1891 Toronto volumes are registered at HF revision
+  `ae8627801277c4f4b55cc5edad6aaea3f4c880cc` (1,866,853 verified source bytes). The actual
+  readback builds into 14,808 and 7,955 reader passages with 178,578 and 97,705 tokens,
+  respectively, with disjoint OCR-specific reference IDs. These are unproofread raw OCR
+  Tier A witnesses, not aligned editions; the two Perseus editions remain Tier B. The
+  German independent witness remains unresolved. Targeted catalogue, provenance and
+  importer tests passed, including real byte-to-pack smoke, plus 13 Persian TEI and two
+  publisher Python tests.
+
+- **Persian edition credits.** The collection now distinguishes historical
+  translations from digital editions in English, German and French. The two
+  Perseus editions retain their attribution, source links and CC BY-SA 3.0 US
+  licence. Independently acquired OCR has its own references.
+- **Upgrade check.** The reader moved from `069be8e4` to `1c19f435` in Chromium.
+  A truncated reading download succeeded on retry and matched its published
+  digest. Two open tabs kept the working reader through an interrupted update.
+  The new build reopened the imported Arabic text offline.
+- **Lines of a scan can be corrected.** In the proofreading view, "Edit lines" moves baselines and outlines, divides, joins, adds, deletes and sorts lines and names
+  their kind of region. Texts, notes and earlier readings move with their lines (`editPageLines` in `folio_core`), and the page index of a scanned book follows.
+- **Eynollah reads old print in Folio.** Its text line model can be the segmenter and its OCR model the recognizer, in the app and in `folio transcribe`. Lines come with outline, baseline, region
+  and reading order. A line whose outline was corrected is read by that outline, with Kraken models straightened along the baseline. Both need a CrispEmbed newer than the pinned one.
+- **PAGE XML with regions.** The export writes one region for lines that belong together, with its own outline and kind, and the reading order. Before, all lines of a page
+  stood in one region as large as the page.
 - **More Greek words linked with their Latin.** Small words such as καί, and a word that stands alone between two linked ones, now have their translation, too. Against links made by hand
   in the New Testament, the app finds 78.5 % instead of 64 %, and 96 % of its links are right as before. Theodoret on Romans has 59 % of its words linked, before 52 %. Links that rest on
   the place alone are marked as doubtful.
+- **Better Greek of volume 16 part 3 of the Patrologia Graeca.** The Philosophumena under the name of Origen and the end of the Hexapla have been read from the pictures: 90 % of the
+  longer Greek words are in two other texts at least, before 81 %.
+- **No Latin letters in Greek words.** The model that reads the pictures sometimes takes a Greek capital for the Latin one that looks the same, as in Bαβυλών. Then the
+  search did not find the word. `tool/read_greek.py` corrects it, so far in volumes 16 part 3 and 43; in the others it is one word in 300 to 2,000.
 - **Better Greek of volume 43 of the Patrologia Graeca.** Epiphanius and Nonnus have been read again from the pictures: 69 % of the longer Greek words are in two other texts at least, before
   64 %. It is lower than in other volumes since Nonnus writes in the words of Homer. `tool/corrected.dart` with the name of one work makes that one only, not those whose names begin with it.
+- **47 modern Greek works from Wikisource**, 2 million words, in a new collection, `greek-wikisource`: the *Iliad* of Polylas and the *Odyssey* of Eftaliotis, whose lines have Homer's own
+  numbers, Aeschylus, Lucian's *Alexander*, the *Georgics*, the Gospels of Pallis, *Hamlet*, *Macbeth*, *Romeo and Juliet* and Molière, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis,
+  Delta, Palamas and others. See [Sources](SOURCES.md#modern-greek-works-from-wikisource).
 - **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's
   and Shah ʿAbd al-ʿAziz's works on the caliphs and the Shia. See [Sources](SOURCES.md#persian-books-from-wikisource).
 - **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa
@@ -289,6 +319,28 @@ Completed plan items and lanes, newest first.
 - **Verification.** At `346ad2a6` the combined run passed 1,373 package tests,
   448 browser tests and 349 app tests. Both web build configurations passed.
   The subsequent integrations have separate checks.
+- **Arrian and Dionysius Thrax in English.** Arrian's *Indica*, chapters 1 to 17, his *Voyage round the Black Sea* and the oldest Greek grammar, from Wikisource, 13,000 words, stand beside the Greek.
+  The *Voyage* has no numbers in the print of 1805; each of its 25 chapters begins where the Greek does.
+- **Megasthenes in English.** The fragments of his book on India, translated by McCrindle, stand beside the Greek and Latin of Müller, who counts them otherwise: they were matched by the ancient authors
+  who quote them. Another 23 that only Schwanbeck has follow.
+- **Misprints in the works from Wikisource.** Some 500 mistakes in 64 works are mended, among them words that the scans divided, `there- fore`, and words that our converter had lost: “everything” and “prodigy”
+  in Cicero, the “Sing” with which *Hero and Leander* begins. See [Sources](SOURCES.md#ancient-and-medieval-works-in-english-wikisource).
+- **Marks of notes in the *Monumenta*.** The TEI of ten volumes, eight of them charters, had lost the letters of the note marks but kept what stood beside them: `nostriʹ)`, `gratia)`, `Rihdrudʹ`.
+  These 23,600 brackets and strokes are gone, so that a search finds these words, and words divided at the end of a line are whole where such a mark had prevented it.
+  Real brackets and the numbers of articles, `13)`, stay. All 153 volumes were imported before and after; only these and three with broken codes of letters differ.
+- **Ghazali's *Alchemy of Happiness* beside the Persian.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
+  See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+
+### 61 English translations printed before 1701
+
+- **A new collection** from the Text Creation Partnership's typed books, CC0, 4.7 million words: Booth's Diodorus with its fragments, Holcroft's Procopius and the
+  *Secret History*, Zosimus, Herodian, Eunapius, Aelian, Heliodorus, Achilles Tatius, Phalaris, Simplicius on Epictetus, Nemesius, the *Pymander*, Silius,
+  five books of the *Thebaid*, Manilius, Ovid's *Fasti*, *Tristia*, *Ex Ponto*, *Ibis* and *Heroides*, Martial, Seneca's *Letters* and *Natural Questions*, Valerius Maximus,
+  Velleius, Florus, Justin, Curtius, Vegetius, Frontinus, Solinus, Mela, Salvian, Gregory's *Dialogues*, Bartholomaeus Anglicus, Marsilius, Platina, Ibn Ṭufayl, Ross's Koran, Josippon
+  and others. Most stand beside their originals.
+- **Numbers were checked** by the names in each chapter. That showed what the headings do not: Martial's poems off by one in eight books, four lives too many in *De viris illustribus*,
+  one letter of *Ex Ponto* printed as two, and a thirteenth book of "Martial" that is by the translator and his friends.
 
 ## 2026-12-27
 
