@@ -236,7 +236,7 @@ void main() {
 
   test('the words in half the room are the same', () {
     // Enough words for numbers with two and with three digits.
-    final latin = [for (var n = 0; n < 9000; n++) 'verb${1000 + n}'];
+    final latin = [for (var n = 0; n < 9000; n++) 'v${1000 + n}'];
     final lines = [
       'λογ ${latin[8999]}4238 ${latin[0]}0611 ${latin[17]}9900',
       'βιβλ ${latin[4000]}0099',
