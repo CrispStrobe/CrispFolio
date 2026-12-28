@@ -728,6 +728,8 @@ def main() -> int:
     restore_dcgas(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_scholarly_tei import restore as restore_scholarly
     restore_scholarly(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_vetera_commentaries import restore as restore_vetera_commentaries
+    restore_vetera_commentaries(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
