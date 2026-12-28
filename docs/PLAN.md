@@ -103,6 +103,12 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
 
+### Local transcription of old print
+
+- **Eynollah and corrected lines**. After CrispEmbed's pull request 391 is merged, raise the pinned
+  revision in `native/build.sh` to it and check the size of the libraries. Until then both work
+  only with a library of one's own.
+
 ### Next verification
 
 - **DID-05A–C**. Run the [guard benchmark](HEXAMETER.md#guarded-latin-holdout-and-runtime)

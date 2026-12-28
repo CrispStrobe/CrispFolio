@@ -82,12 +82,16 @@ class HtrLine {
   /// Mean token/CTC confidence in `[0, 1]`, or `-1` when unavailable.
   final double confidence;
 
-  HtrLine withReading({required String text, required double confidence}) => HtrLine(
+  HtrLine withReading({
+    required String text,
+    required double confidence,
+    List<HtrPoint>? baseline,
+  }) => HtrLine(
     id: id,
     type: type,
     regionId: regionId,
     column: column,
-    baseline: baseline,
+    baseline: baseline ?? this.baseline,
     boundary: boundary,
     bbox: bbox,
     score: score,
@@ -176,6 +180,11 @@ enum HtrCropMode {
 
   /// Bounding band with pixels outside the line's boundary polygon painted white.
   polygonMask,
+
+  /// The line straightened along its baseline, black outside its outline, as
+  /// Kraken trains its recognizers. Needs a Kraken recognizer, a baseline and
+  /// an outline. All else is read as [band].
+  baseline,
 }
 
 /// Native CrispEmbed recognizer engine family.
@@ -209,6 +218,10 @@ enum HtrRecognizerKind {
   /// `julioalonzom/lector-2b-v1` (Qwen3.5 2B 24-layer VLM, Apache-2.0, compact
   /// page-level Latin print). Supports full-page OCR without a segmenter.
   lector2b,
+
+  /// Eynollah CNN-RNN recognizer for historical print (`arch="eynollah_ocr"`).
+  /// Reads lines by their outline and reports where the letters stand.
+  eynollah,
 
   /// Experimental MiniCPM-OCR. Requires both MiniCPM and Qwen3.5 runtime gates.
   minicpm;
@@ -462,6 +475,7 @@ HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
   final profile = (peekGgufString(ggufPrefix, 'qwen35_ocr.profile') ?? '').toLowerCase();
   final repo = (peekGgufString(ggufPrefix, 'general.source.huggingface.repository') ?? '')
       .toLowerCase();
+  if (arch == 'eynollah_ocr') return HtrRecognizerKind.eynollah;
   if (arch == 'minicpm_ocr') return HtrRecognizerKind.minicpm;
   if (arch == 'trocr') return HtrRecognizerKind.trocr;
   if (arch == 'tesseract_lstm' || arch == 'tesseract') return HtrRecognizerKind.tesseract;
@@ -484,6 +498,14 @@ HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
   if (arch == 'qwen35_ocr' || arch.startsWith('qwen35')) return HtrRecognizerKind.qwen35;
   return HtrRecognizerKind.ppocrv6;
 }
+
+/// Whether a recognizer was trained on line images that Kraken cut out.
+bool isKrakenRecognizer(Uint8List ggufPrefix) =>
+    peekGgufString(ggufPrefix, 'ppocrv6.source_format') == 'kraken';
+
+/// Whether a line segmenter comes from Eynollah, not from Kraken.
+bool isEynollahSegmenter(Uint8List ggufPrefix) =>
+    peekGgufArchitecture(ggufPrefix) == 'eynollah_seg';
 
 /// Segments and diplomatically transcribes manuscript folio images.
 abstract interface class HtrEngine {
