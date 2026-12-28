@@ -4,33 +4,24 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
-- **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
-  nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
-  `speaker=` still asks for the exact name.
-- **The other quotations in Athenaeus.** The 472 set-off quotations that had no name were read again: 241 have one now, so that
-  2,876 of 3,107 are known in Kaibel's edition and 2,721 of 3,053 in Gulick's. Often he only says it afterwards
-  (`φησὶν Ἄλεξις`), or does not name Homer, Euripides or Aristophanes at all; those were found in their works. A check of
-  all names that stand after a quotation showed four old mistakes, now corrected. 28 authors are new, among them Hybrias, Ariphron, Hedyle and
-  Theopompus of Colophon. Lines that only say where a quotation is from are Athenaeus' own. The other 231 stay without a name:
-  proverbs, oracles, epitaphs, drinking songs, and where he doubts himself.
-- **Speakers in GLAUx.** 125 plays and dialogues of GLAUx, 1.47 million words with lemma, form and syntax, now also say
-  who speaks: all of Aeschylus, Sophocles, Euripides and Aristophanes, Plato except the narrated dialogues, Lucian, dialogues of
-  Plutarch, Theocritus, the Melian dialogue, and Athenaeus with those whom he quotes. `speaker:Μήδεια lemma:τέκνον` finds
-  every form in which Medea says *child*. The names come from the edition of the same work in Perseus: 99.2 % of the words
-  are found there in the same order, and the others get the speaker around them. The two sides at Melos are now
-  `Ἀθηναῖοι` and `Μήλιοι`, no longer `Αθ` and `Μηλ`, in Perseus too.
-- **Who speaks in the *Saturnalia*.** Macrobius narrates his dialogue (*Et Avienus:*, *Tunc ille:*), so no edition marks its
-  speakers. All seven books were read for it, and 264 lines in `macrobius_turns.dart` now say where each of fourteen persons begins to speak:
-  `speaker:Servius nux` finds the grammarian on nuts, `speaker:Horus anulus` the Egyptian on the ring finger. Vettius and
-  Praetextatus are one person, and the two Albini are kept apart. As a check, nobody addresses themself. `nameTurns` can do
-  the same for other narrated dialogues; if a text is no longer the one that was read, it gets a warning and no speakers.
-- **Whom Gellius quotes.** In the *Noctes Atticae* (Rolfe's Latin text), 1,353 quotations and speeches of six words and more now know whose they
-  are: 137 persons (`gellius_quotes.dart`). `speaker:Cato terra*` finds only Cato's own words, and `speaker:Favorinus` what the philosopher
-  says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
-  among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
-  since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
-- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
-  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
+- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
+  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
+  supplied names for 241 previously unattributed quotations in Athenaeus.
+- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
+  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
+  to find where Medea says *child*. The importer skips attributions and warns
+  if fewer than 80% of words match in order.
+- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
+  three held-out volumes, coverage grew by one percentage point at comparable
+  precision ([method](DESIGN.md#collections)).
+- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
+  identifies fourteen people across seven books. Search for
+  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
+  and a cue no longer matches, the importer warns and leaves the text unlabelled.
+- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
+  1,353 quotations and speeches of six words or more. Each attribution was
+  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
+  The author index includes 53 fragmentary writers under *Apud Gellium*.
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
