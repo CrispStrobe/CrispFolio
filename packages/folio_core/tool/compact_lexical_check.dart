@@ -59,6 +59,27 @@ Future<void> main(List<String> args) async {
               'native/Dart disagreement: $q ${field.name} fold=$fold',
             );
           }
+          final paged = <CompactLexicalJson>[];
+          var more = true;
+          while (more) {
+            final page = await pack.lookupPage(
+              lang,
+              q,
+              field: field,
+              fold: fold,
+              offset: paged.length,
+              limit: 7,
+            );
+            if (page.total != got.length ||
+                (page.hasMore && page.entries.isEmpty)) {
+              throw StateError('page totals mismatch');
+            }
+            paged.addAll(page.entries);
+            more = page.hasMore;
+          }
+          if (jsonEncode(paged) != jsonEncode(got)) {
+            throw StateError('pagination mismatch: $q');
+          }
           queries++;
           records += got.length;
         }

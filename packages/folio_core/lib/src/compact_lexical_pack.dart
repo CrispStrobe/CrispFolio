@@ -503,18 +503,67 @@ class CompactLexicalPack {
     String word, {
     CompactLexicalQuery field = CompactLexicalQuery.form,
     bool fold = true,
-  }) async {
+  }) async => (await _lookup(language, word, field, fold, 0, null)).entries;
+
+  /// Paginated lookup for interactive readers. Only the requested entries
+  /// (and their referenced relation heads) are decoded; the validated posting
+  /// lists still determine the exact total and native-compatible ordering.
+  Future<CompactLexicalPage> lookupPage(
+    String language,
+    String word, {
+    CompactLexicalQuery field = CompactLexicalQuery.form,
+    bool fold = true,
+    int offset = 0,
+    int limit = 50,
+  }) {
+    if (offset < 0 || limit < 1 || limit > 1000) {
+      throw ArgumentError('Expected offset >= 0 and limit in 1..1000');
+    }
+    return _lookup(language, word, field, fold, offset, limit);
+  }
+
+  Future<CompactLexicalPage> _lookup(
+    String language,
+    String word,
+    CompactLexicalQuery field,
+    bool fold,
+    int offset,
+    int? limit,
+  ) async {
     final normalized = compactLexicalFold(language, word);
-    if (language != source.language || normalized.isEmpty) return [];
+    if (language != source.language || normalized.isEmpty) {
+      return CompactLexicalPage([], 0, offset);
+    }
     final exact = await _posts(field.index, word), seen = exact.toSet();
     final folded = fold
         ? (await _posts(field.index + 3, normalized)).where(seen.add).toList()
         : <int>[];
+    final total = exact.length + folded.length;
+    final start = math.min(offset, total);
+    final end = limit == null ? total : start + math.min(limit, total - start);
     final heads = <String, ({String lemma, String pos})>{};
-    return [
-      for (final (kind, posts) in [('exact', exact), ('folded', folded)])
-        for (final ordinal in posts)
-          await _entry(await _dir(_ed, entryCount, ordinal), kind, heads),
-    ];
+    final entries = <CompactLexicalJson>[];
+    for (var i = start; i < end; i++) {
+      final isExact = i < exact.length;
+      final ordinal = isExact ? exact[i] : folded[i - exact.length];
+      entries.add(
+        await _entry(
+          await _dir(_ed, entryCount, ordinal),
+          isExact ? 'exact' : 'folded',
+          heads,
+        ),
+      );
+    }
+    return CompactLexicalPage(entries, total, offset);
   }
+}
+
+/// One page of one source's results. Offsets refer to an immutable pack and
+/// a fixed (language, word, field, fold) query, never to a global rank.
+class CompactLexicalPage {
+  CompactLexicalPage(List<CompactLexicalJson> entries, this.total, this.offset)
+    : entries = List.unmodifiable(entries);
+  final List<CompactLexicalJson> entries;
+  final int total, offset;
+  bool get hasMore => offset + entries.length < total;
 }
