@@ -13,15 +13,16 @@ import 'package:folio_core/folio_core.dart';
 /// It is the first model of IBM (Brown and others 1993) in both directions: every word is rendered by one near its
 /// place, at first by any, then by those that often stand there. The places come from [FacingColumns] and are
 /// corrected by the links as soon as there are some, and before that by the words that are known already ([WordPairs.load]).
-/// The first [_first] volumes learn each by itself, which finds the first words, and then all go through with what these
-/// know together. 147 volumes take an hour. A volume whose columns do not fit is left out, and named.
+/// Each volume learns by itself, which finds the words, and then all go through once more with what they know together.
+/// The second time finds no new pairs, so nothing is won by taking fewer volumes for the first. 147 volumes take two
+/// hours. A volume whose columns do not fit is left out, and named.
 Future<void> main(List<String> files) async {
   if (files.isEmpty || files.length.isOdd) {
     stderr.writeln('dart run tool/word_pairs.dart greek latin [greek latin …]');
     exit(64);
   }
   final volumes = [for (var i = 0; i < files.length; i += 2) (files[i], files[i + 1])];
-  var counts = (await _all(volumes.take(_first).toList(), null)).without(.6, .003);
+  var counts = (await _all(volumes, null)).without(.6, .003);
   counts = await _all(volumes, counts);
   final lines = counts.lines().toList();
   File('../folio_core/lib/src/greek_latin.g.dart').writeAsStringSync(
@@ -31,9 +32,6 @@ Future<void> main(List<String> files) async {
   );
   print('${lines.length} Greek words');
 }
-
-/// Enough volumes for the frequent words. More take their time and find hardly any others alone.
-const _first = 36;
 
 Future<_Counts> _all(List<(String, String)> volumes, _Counts? known) async {
   final sum = _Counts(), left = [...volumes];

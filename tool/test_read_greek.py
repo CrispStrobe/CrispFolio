@@ -51,6 +51,11 @@ class Replace(unittest.TestCase):
     def test_what_is_latin_stays_as_the_archive_read_it(self):
         self.assertIn('rov', self.replaced([['rum', 100, 150]]).split('</OBJECT>')[1])
 
+    def test_latin_letters_in_a_greek_word_are_greek_ones(self):
+        for word, right in [('Bαβυλὼν', 'Βαβυλὼν'), ('E\u0314τέρου', 'Ἑτέρου'), ('κοιvὸν', 'κοινὸν'), ('κειlμενον', 'κειlμενον'),
+                            ('I.', 'I.'), ('Abαβ', 'Abαβ'), ('λόγος', 'λόγος')]:
+            self.assertEqual(read_greek.in_greek(word), right)
+
     def test_a_broken_word_goes_on_without_an_accent_of_its_own(self):
         rows = [[[90, 0, 300, 100], [['νεώ-', 100, 150]]],
                 [[90, 100, 300, 200], [['\u0301τεροι', 100, 150], ['\u0301', 160, 170], ['ὧδε', 180, 290]]]]

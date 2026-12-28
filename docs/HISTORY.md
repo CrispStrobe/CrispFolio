@@ -7,6 +7,10 @@ Completed plan items and lanes, newest first.
 - **More Greek words linked with their Latin.** Small words such as καί, and a word that stands alone between two linked ones, now have their translation, too. Against links made by hand
   in the New Testament, the app finds 78.5 % instead of 64 %, and 96 % of its links are right as before. Theodoret on Romans has 59 % of its words linked, before 52 %. Links that rest on
   the place alone are marked as doubtful.
+- **Better Greek of volume 16 part 3 of the Patrologia Graeca.** The Philosophumena under the name of Origen and the end of the Hexapla have been read from the pictures: 90 % of the
+  longer Greek words are in two other texts at least, before 81 %.
+- **No Latin letters in Greek words.** The model that reads the pictures sometimes takes a Greek capital for the Latin one that looks the same, as in Bαβυλών. Then the
+  search did not find the word. `tool/read_greek.py` corrects it, so far in volumes 16 part 3 and 43; in the others it is one word in 300 to 2,000.
 - **Better Greek of volume 43 of the Patrologia Graeca.** Epiphanius and Nonnus have been read again from the pictures: 69 % of the longer Greek words are in two other texts at least, before
   64 %. It is lower than in other volumes since Nonnus writes in the words of Homer. `tool/corrected.dart` with the name of one work makes that one only, not those whose names begin with it.
 - **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's

@@ -881,13 +881,14 @@ def patrologia_graeca_migne():
         parts = [(f'{id}.{p}', f', pars {p}') for p in (2, 3)] if n == 16 else []
         # Of these the Internet Archive has another scan whose Greek is legible.
         greek = [(i + '.grc', more + ', textus Graecus') for i, more in [(id, '')] + parts
-                 if 'read' not in CORRECTED.get(i + '.grc', {})]
+                 if i != id or 'read' not in CORRECTED.get(i + '.grc', {})]
         for more_id, more in [(id + '.la', ', textus Latinus')] + parts + greek:
             if more_id in CORRECTED:
                 yield row(more_id, 'grc' if more_id.endswith('.grc') else 'la', CORRECTED[more_id]['bytes'],
                           'Patres Ecclesiae Graecae', title + more,
                           f"Migne, Patrologia Graeca {'–'.join(CORRECTED[more_id]['columns'])}",
                           f"ia:{CORRECTED[more_id]['scan']}", 'LicenseRef-Public-Domain',
+                          GREEK_READ if 'read' in CORRECTED[more_id] else
                           'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive')
 
 

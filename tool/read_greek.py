@@ -274,6 +274,18 @@ def greek(words):
     return len(re.findall('[\u0370-\u03ff\u1f00-\u1fff]', text)) > len(re.findall('[A-Za-z]', text))
 
 
+# Latin letters that look like Greek ones in print.
+ALIKE = str.maketrans('ABEZHIKMNOPTYXaikopuvx', 'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧαικορυνχ')
+
+
+def in_greek(word):
+    """A mostly Greek [word] with its Latin letters in Greek, if all of them look like Greek ones: Bαβυλών is Βαβυλών."""
+    if not re.search('[A-Za-z]', word) or not greek([[word]]):
+        return word
+    made = word.translate(ALIKE)
+    return word if re.search('[A-Za-z]', made) else unicodedata.normalize('NFC', made)
+
+
 def accented(word):
     return any(c in '\u0300\u0301\u0342' for c in unicodedata.normalize('NFD', word))
 
@@ -327,7 +339,7 @@ def replace(xml, pages):
             for (left, top, right, bottom), words in cleaned(rows):
                 y, half = (top + bottom) / 2, (bottom - top) * .36
                 lines.append('<LINE>' + ''.join(
-                    f'<WORD coords="{l},{round(y + half)},{r},{round(y - half)}">{html.escape(w)}</WORD>'
+                    f'<WORD coords="{l},{round(y + half)},{r},{round(y - half)}">{html.escape(in_greek(w))}</WORD>'
                     for w, l, r in words) + '</LINE>\n')
             end = part.rfind('</OBJECT>')
             part = part[:end] + ''.join(lines) + part[end:]
