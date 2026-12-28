@@ -26,6 +26,7 @@ import 'first1k.g.dart' deferred as first1k;
 import 'ganjoor.g.dart' deferred as ganjoor;
 import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
+import 'german_thought.g.dart' deferred as german_thought;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'greek_wikisource.g.dart' deferred as greek_wikisource;
@@ -215,6 +216,9 @@ Future<String> rowsOf(String collection) async {
     case 'idealism-edition':
       await idealism_edition.loadLibrary();
       return idealism_edition.rows;
+    case 'german-thought':
+      await german_thought.loadLibrary();
+      return german_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;
