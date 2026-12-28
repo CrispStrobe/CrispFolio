@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('both collections resolve by title, original author and verified revision', () async {
-    for (final (id, count) in [('hq-arabic', 128), ('hq-hebrew', 14)]) {
+    for (final (id, count) in [('hq-arabic', 131), ('hq-hebrew', 14)]) {
       final collection = collections.singleWhere((c) => c.id == id);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -17,6 +17,11 @@ void main() {
       if (id == 'hq-arabic') {
         expect(worksWith(works, 'إخوان الصفا'), hasLength(4));
         expect(worksWith(works, 'Galen'), hasLength(1));
+        for (final id in ['25242408', '90909497', '71846303']) {
+          final work = works.singleWhere((w) => w.id == 'hq-arabic.$id');
+          expect(work.place.split('|').last,
+              '660d2884fd8702ae64c0862a62ff211a5e475a20');
+        }
       } else {
         expect(worksWith(works, 'Narboni'), hasLength(1));
         expect(works.where((work) => work.language == 'arc'), hasLength(2));

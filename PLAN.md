@@ -261,3 +261,8 @@ for suspected omissions. Compare review time and errors with colouring off.
 Keep raw model scores labelled as evidence until calibrated. Preserve existing
 packs and private corrections. Run targeted local tests, consolidate code CI
 on free runners and avoid duplicate jobs for data-only changes.
+
+## HQ classical Arabic publication follow-up
+
+- [x] Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
+- [ ] [DCGAS Arabic scholarly witnesses](docs/DCGAS-ARABIC.md): 15 locally verified individual CC BY-SA TEI editions, including the Fihrist, Aristotle, Proclus and Ḥunayn. Publish in one focused job, verify immutable HF payloads/catalog, then wire in optional Tier B reader entries and catalog rebuild verification.

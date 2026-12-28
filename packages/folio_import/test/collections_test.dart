@@ -82,7 +82,7 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 128),
+      ('hq-arabic', 131),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
