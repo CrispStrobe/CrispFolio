@@ -140,8 +140,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Hebrew and Arabic pointing
 
-- **FD-32** Compare sentence-level context with the third Hebrew model on
-  held-out works. Measure errors in choosing between known vocalizations.
+- **FD-32** Measure errors in choosing between known vocalizations. Medieval verse is the weakest kind of Hebrew, with
+  [73 % of the words right](DESIGN.md#points-and-accents), and more context alone does not help it. Look for pointed verse with a clear licence to teach the model.
 - **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
   the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
   have no mark.
@@ -152,8 +152,11 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
   them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.
 - **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
-  is not known. Look for the edition of *Netzach Yisrael*. The Tosafot of Rid, *Shitah Mekubetzet* and *Yad Ramah* have more
-  tractates than the library has.
+  is not known, and Meiri on Eruvin, Berakhot, Shevuot and Makkot likewise. Look for the edition of *Netzach Yisrael*.
+- **Byzantine authors that the library lacks**: Psellos' *Chronographia*, Skylitzes, Choniates' *History*, Eustathios on the capture of Thessaloniki, the
+  *Chronicle of the Morea*, Machairas, and the lexicon of Hesychius. Greek Wikisource has them, but names no edition, and Hesychius there cites a papyrus published
+  in 1927, so it is a modern edition. Read old ones anew instead: Sathas for Psellos (1874), the Bonn corpus for Skylitzes, Choniates and Eustathios, Schmidt for
+  Hesychius (1858–1868), Schmitt for the *Chronicle* (1904).
 - `tool/sefaria_library_works.json` has 508 of the 512 KB that a file may have. Give the next texts
   from Sefaria a list of their own.
 - Check Rashba’s edition rights. Show the second series of Chatam Sofer on

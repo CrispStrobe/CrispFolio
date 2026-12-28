@@ -100,6 +100,11 @@ WORKS = {
                               .replace("House 7=", "House 7 Introduction=בית שביעי/הקדמה|House 7=")),
     "avodat-hakodesh-rashba": ("עבודת הקדש", "Solomon ben Aderet", "Avodat HaKodesh (Rashba)", "law", "",
                                "House of Paths Introduction=בית נתיבות/הקדמה|House of Paths=בית נתיבות/*|House of Assembly=בית מועד/*"),
+    # Chapters 1 to 8 have a page for each leaf of the Talmud, and the others one for the chapter. Two chapters can share a leaf.
+    "shitah-mekubetzet-ketubot": ('שיטה מקובצת על הש"ס/כתובות', "Bezalel Ashkenazi", "Shita Mekubetzet on Ketubot", "talmud", "",
+                                  "|".join([*(f"Chapter {i} Leaf=פרק {c}/דף *" for i, c in enumerate("אבגדהוזח", 1)),
+                                            *(f"Chapter {i}=פרק {c}" for i, c in enumerate("ט י יא יב יג".split(), 9))])),
+    "chananel-shabbat": ('רבינו חננאל על הש"ס/שבת', "Chananel ben Chushiel", "Rabbeinu Chananel on Shabbat", "talmud", "", "=פרק *"),
     "chavot-yair": ("חות יאיר", "Yair Chaim Bacharach", "Chavot Yair", "law", "", "=*|Prayers and Poems=נספח תפילות ופיוטים"),
     "kaf-hachayim-palagi": ("כף החיים (פאלאג'י)", "Chaim Palagi", "Kaf HaChayim", "law", "", "Opening=פתיחת הספר|=*"),
     "chayim-beyad": ("חיים ביד", "Chaim Palagi", "Chayim BeYad", "law", "", "Opening=פתיחת הספר|=*"),
@@ -120,6 +125,7 @@ LEFT = {
     "maharal-or-chadash": "פרק ב|פרק ו", "nefesh-hachayim": "להורדה", "tomer-devorah": "כל הספר במהדורה מנוקדת",
     "chayim-beyad": "מפתחות|להורדה", "kaf-hachayim-palagi": "מפתחות", "emunat-chakhamim": "להורדה",
     "torat-habayit-haarokh": "בית שביעי",
+    "shitah-mekubetzet-ketubot": "פרק א|פרק ג|פרק ד|פרק ה",
 }
 
 # Pointed poems, each on a page of its own, by the numbers of their pages in the dump. The import takes only the pointed lines, so
@@ -192,6 +198,9 @@ def main(folder: str) -> None:
         for group in range(file.num_row_groups):
             for row, page in enumerate(file.read_row_group(group, columns=["title", "text"]).to_pylist(), before):
                 book, _, path = page["title"].partition("/")
+                tractate, _, below = path.partition("/")
+                if f"{book}/{tractate}" in books:
+                    book, path = f"{book}/{tractate}", below
                 if book in books:
                     found[books[book]][path] = (row, page["title"], page["text"])
                 if row in poems:
