@@ -33,7 +33,12 @@ class LearningKey {
     final portable = RegExp(r'^[GH][0-9]+[a-z]?$').hasMatch(strong);
     final lexicalId = portable
         ? strong
-        : jsonEncode(['edition', pack.info.id, pack.layer('pos')?.value(token) ?? '', strong]);
+        : jsonEncode([
+            'edition',
+            pack.info.id,
+            pack.layer('pos')?.value(token) ?? '',
+            strong,
+          ]);
     return LearningKey(pack.info.language, compose(lemma), lexicalId);
   }
 }
@@ -85,7 +90,8 @@ class LearningCoverage {
   final int total, analysed, mastered, declared, learning, unknownTypes;
   int get unanalysed => total - analysed;
   double? get fraction => total == 0 ? null : mastered / total;
-  double? get includingDeclared => total == 0 ? null : (mastered + declared) / total;
+  double? get includingDeclared =>
+      total == 0 ? null : (mastered + declared) / total;
   Map<String, Object?> toJson() => {
     'tokens': total,
     'analysed': analysed,
@@ -103,8 +109,9 @@ class LearningCoverage {
 /// merged editions. Missing lemma tokens are in the denominator, not mastered.
 class LearningDeck extends LearningVocabulary {
   LearningDeck(this.pack, {Iterable<int>? passages}) {
-    final selected = (passages ?? Iterable<int>.generate(pack.passageCount)).toSet().toList()
-      ..sort();
+    final selected =
+        (passages ?? Iterable<int>.generate(pack.passageCount)).toSet().toList()
+          ..sort();
     for (final p in selected) {
       if (p < 0 || p >= pack.passageCount) throw RangeError.index(p, pack.refs);
       for (var t = pack.start(p); t < pack.end(p); t++) {
@@ -115,9 +122,13 @@ class LearningDeck extends LearningVocabulary {
         word.count++;
         analysed++;
         String value(String layer) => pack.layer(layer)?.value(t).trim() ?? '';
-        final gloss = value('gloss'), form = value('text'), root = value('root');
-        if (gloss.isNotEmpty) word.glosses.update(gloss, (n) => n + 1, ifAbsent: () => 1);
-        if (form.isNotEmpty) word.forms.update(form, (n) => n + 1, ifAbsent: () => 1);
+        final gloss = value('gloss'),
+            form = value('text'),
+            root = value('root');
+        if (gloss.isNotEmpty)
+          word.glosses.update(gloss, (n) => n + 1, ifAbsent: () => 1);
+        if (form.isNotEmpty)
+          word.forms.update(form, (n) => n + 1, ifAbsent: () => 1);
         if (root.isNotEmpty) word.roots.add(root);
         if (word.examples.length < 6) {
           word.examples.add(
@@ -144,12 +155,13 @@ class LearningDeck extends LearningVocabulary {
   List<String> get editions => [pack.info.id];
 
   @override
-  Iterable<LearningExercise> contextualExercises(LearningSkill skill) => switch (skill) {
-    LearningSkill.diacritics => _diacriticExercises(),
-    LearningSkill.spelling => _clozeExercises(),
-    LearningSkill.morphology => _morphologyExercises(),
-    _ => const [],
-  };
+  Iterable<LearningExercise> contextualExercises(LearningSkill skill) =>
+      switch (skill) {
+        LearningSkill.diacritics => _diacriticExercises(),
+        LearningSkill.spelling => _clozeExercises(),
+        LearningSkill.morphology => _morphologyExercises(),
+        _ => const [],
+      };
 
   List<LearningExercise> diacriticExercises({int limit = 30}) =>
       limit <= 0 ? const [] : _diacriticExercises().take(limit).toList();
@@ -170,20 +182,28 @@ class LearningDeck extends LearningVocabulary {
       for (final e in w.examples) {
         final exact = compose(e.form);
         if (exact.isEmpty) continue;
-        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
+        final unmarked = String.fromCharCodes(
+          decompose(exact).where((r) => !isMark(r)),
+        );
         groups.putIfAbsent(unmarked, () => {})[exact] = e;
       }
     }
     for (final w in words) {
       for (final e in w.examples) {
         final exact = compose(e.form);
-        final unmarked = String.fromCharCodes(decompose(exact).where((r) => !isMark(r)));
+        final unmarked = String.fromCharCodes(
+          decompose(exact).where((r) => !isMark(r)),
+        );
         final alternatives = groups[unmarked];
         if (alternatives == null || alternatives.length < 2) continue;
         final p = pack.passageOf(e.token);
         final before = pack.start(p), after = pack.end(p);
         final prompt = [
-          for (var i = math.max(before, e.token - 6); i < math.min(after, e.token + 7); i++)
+          for (
+            var i = math.max(before, e.token - 6);
+            i < math.min(after, e.token + 7);
+            i++
+          )
             i == e.token ? '____' : pack.layer('text')!.value(i),
         ].join(' ');
         yield LearningExercise(
@@ -223,9 +243,12 @@ class LearningDeck extends LearningVocabulary {
             i == example.token ? '____' : text.value(i),
         ];
         if (visible.length < 2) continue;
-        final prompt = [visible.join(' '), example.gloss, example.pos, example.morph]
-            .where((s) => s.isNotEmpty)
-            .join(' · ');
+        final prompt = [
+          visible.join(' '),
+          example.gloss,
+          example.pos,
+          example.morph,
+        ].where((s) => s.isNotEmpty).join(' · ');
         (answers[prompt] ??= {}).add(answer);
         candidates.add(
           LearningExercise(
@@ -302,7 +325,14 @@ abstract class LearningVocabulary {
           unknownTypes++;
       }
     }
-    return LearningCoverage(total, analysed, mastered, declared, learning, unknownTypes);
+    return LearningCoverage(
+      total,
+      analysed,
+      mastered,
+      declared,
+      learning,
+      unknownTypes,
+    );
   }
 
   /// Next cards: all due playable cards first, then a bounded number of new
@@ -314,17 +344,20 @@ abstract class LearningVocabulary {
     int limit = 20,
     int newLimit = 5,
   }) {
-    if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
+    if (limit < 0 || newLimit < 0)
+      throw ArgumentError('Negative session limit');
     final due = <LearningWord>[], fresh = <LearningWord>[];
     final glossCounts = <String, int>{}, lemmaCounts = <String, int>{};
-    String lemmaKey(LearningWord w) => jsonEncode([w.key.language, w.key.lemma]);
+    String lemmaKey(LearningWord w) =>
+        jsonEncode([w.key.language, w.key.lemma]);
     for (final w in words) {
       lemmaCounts.update(lemmaKey(w), (n) => n + 1, ifAbsent: () => 1);
     }
     if (skill == LearningSkill.production) {
       for (final w in words) {
         final g = compose(w.gloss.trim()).toLowerCase();
-        if (g.isNotEmpty) glossCounts.update(g, (n) => n + 1, ifAbsent: () => 1);
+        if (g.isNotEmpty)
+          glossCounts.update(g, (n) => n + 1, ifAbsent: () => 1);
       }
     }
     for (final word in words) {
@@ -335,17 +368,22 @@ abstract class LearningVocabulary {
       }
       final r = profile.review(word.key, skill);
       if (r == null) {
-        if (skill != LearningSkill.recognition || !profile.isDeclared(word.key)) fresh.add(word);
+        if (skill != LearningSkill.recognition || !profile.isDeclared(word.key))
+          fresh.add(word);
       } else if (!r.due.isAfter(now)) {
         due.add(word);
       }
     }
     due.sort((a, b) {
-      final n = profile.review(a.key, skill)!.due.compareTo(profile.review(b.key, skill)!.due);
+      final n = profile
+          .review(a.key, skill)!
+          .due
+          .compareTo(profile.review(b.key, skill)!.due);
       if (n != 0) return n;
-      final ease = profile.review(a.key, skill)!.easinessFactor.compareTo(
-        profile.review(b.key, skill)!.easinessFactor,
-      );
+      final ease = profile
+          .review(a.key, skill)!
+          .easinessFactor
+          .compareTo(profile.review(b.key, skill)!.easinessFactor);
       if (ease != 0) return ease;
       final frequency = b.count.compareTo(a.count);
       return frequency == 0 ? a.key.id.compareTo(b.key.id) : frequency;
@@ -358,9 +396,13 @@ abstract class LearningVocabulary {
   List<LearningWord> family(LearningWord word) => word.roots.isEmpty
       ? const []
       : words
-          .where((w) =>
-              w != word && w.key.language == word.key.language && w.roots.any(word.roots.contains))
-          .toList();
+            .where(
+              (w) =>
+                  w != word &&
+                  w.key.language == word.key.language &&
+                  w.roots.any(word.roots.contains),
+            )
+            .toList();
 
   /// Inspect every playable representative once, keep overdue reviews ahead
   /// of fresh prompts, and avoid returning already reviewed future cards.
@@ -371,7 +413,8 @@ abstract class LearningVocabulary {
     int limit = 20,
     int newLimit = 5,
   }) {
-    if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
+    if (limit < 0 || newLimit < 0)
+      throw ArgumentError('Negative session limit');
     final due = <LearningExercise>[], fresh = <LearningExercise>[];
     final seen = <String>{};
     LearningReview? review(LearningExercise e) =>
@@ -388,7 +431,8 @@ abstract class LearningVocabulary {
     due.sort((a, b) {
       final n = review(a)!.due.compareTo(review(b)!.due);
       if (n != 0) return n;
-      final ease = review(a)!.easinessFactor.compareTo(review(b)!.easinessFactor);
+      final ease = review(a)!.easinessFactor
+          .compareTo(review(b)!.easinessFactor);
       if (ease != 0) return ease;
       return a.contextId.compareTo(b.contextId);
     });
@@ -403,7 +447,9 @@ class LearningCollection extends LearningVocabulary {
     for (final pack in packs) {
       if (_decks.containsKey(pack.info.id)) {
         if (!identical(_decks[pack.info.id]!.pack, pack)) {
-          throw ArgumentError('Choose only one installed version of each edition');
+          throw ArgumentError(
+            'Choose only one installed version of each edition',
+          );
         }
         continue;
       }
@@ -412,16 +458,29 @@ class LearningCollection extends LearningVocabulary {
       total += deck.total;
       analysed += deck.analysed;
       for (final word in deck.words) {
-        final target = _words.putIfAbsent(word.key.id, () => LearningWord(word.key));
+        final target = _words.putIfAbsent(
+          word.key.id,
+          () => LearningWord(word.key),
+        );
         target.count += word.count;
         for (final e in word.glosses.entries) {
-          target.glosses.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
+          target.glosses.update(
+            e.key,
+            (n) => n + e.value,
+            ifAbsent: () => e.value,
+          );
         }
         for (final e in word.forms.entries) {
-          target.forms.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
+          target.forms.update(
+            e.key,
+            (n) => n + e.value,
+            ifAbsent: () => e.value,
+          );
         }
         target.roots.addAll(word.roots);
-        target.examples.addAll(word.examples.take(math.max(0, 12 - target.examples.length)));
+        target.examples.addAll(
+          word.examples.take(math.max(0, 12 - target.examples.length)),
+        );
       }
     }
     if (_decks.isEmpty) throw ArgumentError('Select at least one edition');
@@ -463,7 +522,9 @@ class LearningExercise {
   bool accepts(String input) {
     final a = compose(input.trim()), b = compose(answer.trim());
     return a.isNotEmpty &&
-        (skill == LearningSkill.recognition ? a.toLowerCase() == b.toLowerCase() : a == b);
+        (skill == LearningSkill.recognition
+            ? a.toLowerCase() == b.toLowerCase()
+            : a == b);
   }
 
   static LearningExercise vocabulary(
@@ -497,13 +558,16 @@ class LearningExercise {
       prompt,
       answer,
       word.examples.firstOrNull?.ref ?? '',
-      multipleChoice && options.length >= 2 ? (options.toList()..sort()) : const [],
+      multipleChoice && options.length >= 2
+          ? (options.toList()..sort())
+          : const [],
       edition: word.examples.firstOrNull?.edition ?? '',
     );
   }
 }
 
-int _day(DateTime date) => date.toUtc().millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+int _day(DateTime date) =>
+    date.toUtc().millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
 
 class LearningReview {
   LearningReview({required this.due});
@@ -545,7 +609,7 @@ class LearningReview {
           };
           due = now.add(Duration(days: days));
         }
-        // Repeated same-day successes cannot increase ease or postpone review.
+      // Repeated same-day successes cannot increase ease or postpone review.
       case LearningOutcome.incorrect:
         failures++;
         _adjustEase(1);
@@ -579,17 +643,21 @@ class LearningReview {
       return value;
     }
 
-    final review = LearningReview(due: DateTime.parse(json['due'] as String).toUtc())
-      ..successes = count('successes')
-      ..failures = count('failures')
-      ..assisted = count('assisted')
-      ..selfAssessed = count('self_assessed')
-      ..streak = count('streak')
-      ..easinessFactor = (json['ease'] as num?)?.toDouble() ?? 2.5
-      ..lastDay = json['last_day'] as int?
-      ..lastAttempt = json['last'] == null ? null : DateTime.parse(json['last'] as String).toUtc();
+    final review =
+        LearningReview(due: DateTime.parse(json['due'] as String).toUtc())
+          ..successes = count('successes')
+          ..failures = count('failures')
+          ..assisted = count('assisted')
+          ..selfAssessed = count('self_assessed')
+          ..streak = count('streak')
+          ..easinessFactor = (json['ease'] as num?)?.toDouble() ?? 2.5
+          ..lastDay = json['last_day'] as int?
+          ..lastAttempt = json['last'] == null
+              ? null
+              : DateTime.parse(json['last'] as String).toUtc();
     if (review.streak > review.successes ||
-        !review.easinessFactor.isFinite || review.easinessFactor < 1.3) {
+        !review.easinessFactor.isFinite ||
+        review.easinessFactor < 1.3) {
       throw const FormatException('Invalid review evidence');
     }
     return review;
@@ -615,8 +683,11 @@ class LearningProfile {
   String _id(LearningKey key, LearningSkill skill, String contextId) =>
       jsonEncode([key.id, skill.name, contextId]);
 
-  LearningReview? review(LearningKey key, LearningSkill skill, {String contextId = ''}) =>
-      _reviews[_id(key, skill, contextId)];
+  LearningReview? review(
+    LearningKey key,
+    LearningSkill skill, {
+    String contextId = '',
+  }) => _reviews[_id(key, skill, contextId)];
 
   bool isDeclared(LearningKey key) => _declared.contains(key.id);
 
@@ -630,7 +701,8 @@ class LearningProfile {
 
   LearningStatus status(LearningKey? key) {
     if (key == null) return LearningStatus.unanalysed;
-    if (review(key, LearningSkill.recognition)?.mastered == true) return LearningStatus.mastered;
+    if (review(key, LearningSkill.recognition)?.mastered == true)
+      return LearningStatus.mastered;
     if (isDeclared(key)) return LearningStatus.declared;
     return review(key, LearningSkill.recognition) == null
         ? LearningStatus.unknown
@@ -644,9 +716,16 @@ class LearningProfile {
     );
   }
 
-  void answer(LearningExercise exercise, LearningOutcome outcome, DateTime now) {
+  void answer(
+    LearningExercise exercise,
+    LearningOutcome outcome,
+    DateTime now,
+  ) {
     final id = _id(exercise.key, exercise.skill, exercise.contextId);
-    final state = _reviews.putIfAbsent(id, () => LearningReview(due: now.toUtc()));
+    final state = _reviews.putIfAbsent(
+      id,
+      () => LearningReview(due: now.toUtc()),
+    );
     state.answer(outcome, now);
   }
 
@@ -685,12 +764,18 @@ class LearningProfile {
   Map<String, Object?> toJson() => {
     'version': 1,
     'declared': _declared.toList()..sort(),
-    'mnemonics': {for (final key in _mnemonics.keys.toList()..sort()) key: _mnemonics[key]},
-    'reviews': {for (final key in _reviews.keys.toList()..sort()) key: _reviews[key]!.toJson()},
+    'mnemonics': {
+      for (final key in _mnemonics.keys.toList()..sort()) key: _mnemonics[key],
+    },
+    'reviews': {
+      for (final key in _reviews.keys.toList()..sort())
+        key: _reviews[key]!.toJson(),
+    },
   };
 
   factory LearningProfile.fromJson(Map<String, Object?> json) {
-    if (json['version'] != 1) throw const FormatException('Unsupported learning profile version');
+    if (json['version'] != 1)
+      throw const FormatException('Unsupported learning profile version');
     final profile = LearningProfile();
     final declared = json['declared'] as List;
     final reviews = json['reviews'] as Map;
@@ -776,9 +861,14 @@ String learningDeckTsv(LearningVocabulary deck) {
       unmatched++;
       continue;
     }
-    final lemma = compose(fields.first.trim()), gloss = compose(fields[1].trim()).toLowerCase();
+    final lemma = compose(fields.first.trim()),
+        gloss = compose(fields[1].trim()).toLowerCase();
     final matches = (byLemma[lemma] ?? const <LearningWord>[])
-        .where((w) => w.glosses.keys.any((g) => compose(g.trim()).toLowerCase() == gloss))
+        .where(
+          (w) => w.glosses.keys.any(
+            (g) => compose(g.trim()).toLowerCase() == gloss,
+          ),
+        )
         .toList();
     if (matches.isEmpty) {
       unmatched++;

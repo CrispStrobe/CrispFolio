@@ -7,12 +7,19 @@ const _profile = Param(
 );
 const _scope = Param('ref', 'Optional source reference or range');
 
-Future<LearningVocabulary> _learningVocabulary(Library library, Json args) async {
+Future<LearningVocabulary> _learningVocabulary(
+  Library library,
+  Json args,
+) async {
   final list = args['editions'] as String?;
   if (list == null || list.trim().isEmpty) return _learningDeck(library, args);
-  if (args['ref'] != null) throw UserError('Reference scope requires one edition');
+  if (args['ref'] != null)
+    throw UserError('Reference scope requires one edition');
   final packs = <Pack>[];
-  final ids = {args['text'] as String, ...list.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty)};
+  final ids = {
+    args['text'] as String,
+    ...list.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty),
+  };
   for (final id in ids) {
     packs.add(await openOnce(library, id));
   }
@@ -20,7 +27,10 @@ Future<LearningVocabulary> _learningVocabulary(Library library, Json args) async
   return LearningCollection(packs);
 }
 
-const _editions = Param('editions', 'Additional comma-separated installed edition IDs');
+const _editions = Param(
+  'editions',
+  'Additional comma-separated installed edition IDs',
+);
 
 Future<LearningDeck> _learningDeck(Library library, Json args) async {
   final pack = await openOnce(library, args['text'] as String);
@@ -42,7 +52,12 @@ final _learningCommands = <Command>[
     'learn-deck',
     'learning_deck',
     'Rank exact edition lemmas by running-token frequency',
-    const [_text, _editions, _scope, Param('limit', 'Maximum lemmas', type: 'integer', fallback: 100)],
+    const [
+      _text,
+      _editions,
+      _scope,
+      Param('limit', 'Maximum lemmas', type: 'integer', fallback: 100),
+    ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args);
       return {
@@ -58,7 +73,10 @@ final _learningCommands = <Command>[
               'gloss': w.gloss,
               'count': w.count,
               'refs': w.examples.map((e) => e.ref).toSet().toList(),
-              'attestations': [for (final e in w.examples) {'edition': e.edition, 'ref': e.ref}],
+              'attestations': [
+                for (final e in w.examples)
+                  {'edition': e.edition, 'ref': e.ref},
+              ],
               'roots': w.roots.toList(),
             },
         ],
@@ -72,14 +90,17 @@ final _learningCommands = <Command>[
     'Measure learner-specific, token-weighted vocabulary coverage; not a comprehension score',
     const [_text, _editions, _scope, _profile],
     (library, args) async {
-      final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
+      final deck = await _learningVocabulary(library, args),
+          profile = _learningProfile(args);
       return {
         if (deck is LearningDeck) 'source': _source(deck.pack.info),
         'editions': deck.editions,
         ...deck.coverage(profile).toJson(),
         'review_summary': profile.summary(DateTime.now()),
         if (deck is LearningCollection)
-          'by_edition': deck.coverageByEdition(profile).map((id, c) => MapEntry(id, c.toJson())),
+          'by_edition': deck
+              .coverageByEdition(profile)
+              .map((id, c) => MapEntry(id, c.toJson())),
       };
     },
     (r) => const JsonEncoder.withIndent('  ').convert(r),
@@ -93,14 +114,20 @@ final _learningCommands = <Command>[
       _editions,
       _scope,
       _profile,
-      Param('skill', 'recognition, production, spelling, diacritics or morphology', fallback: 'recognition'),
+      Param(
+        'skill',
+        'recognition, production, spelling, diacritics or morphology',
+        fallback: 'recognition',
+      ),
       Param('new', 'Number of new words', type: 'integer', fallback: 5),
       Param('limit', 'Maximum exercises', type: 'integer', fallback: 20),
     ],
     (library, args) async {
-      final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
-      final skill = LearningSkill.values.asNameMap()[args['skill']] ??
-      (throw UserError('Unsupported learning skill'));
+      final deck = await _learningVocabulary(library, args),
+          profile = _learningProfile(args);
+      final skill =
+          LearningSkill.values.asNameMap()[args['skill']] ??
+          (throw UserError('Unsupported learning skill'));
       final now = DateTime.now(), limit = args['limit'] as int;
       List<LearningExercise> exercises;
       switch (skill) {
@@ -108,7 +135,11 @@ final _learningCommands = <Command>[
         case LearningSkill.diacritics:
         case LearningSkill.morphology:
           exercises = deck.contextualSession(
-            profile, now, skill: skill, limit: limit, newLimit: args['new'] as int,
+            profile,
+            now,
+            skill: skill,
+            limit: limit,
+            newLimit: args['new'] as int,
           );
         case LearningSkill.recognition:
         case LearningSkill.production:
@@ -122,7 +153,12 @@ final _learningCommands = <Command>[
           );
           exercises = words
               .map(
-                (w) => LearningExercise.vocabulary(deck, w, vocabularySkill, multipleChoice: true),
+                (w) => LearningExercise.vocabulary(
+                  deck,
+                  w,
+                  vocabularySkill,
+                  multipleChoice: true,
+                ),
               )
               .toList();
       }
@@ -131,7 +167,11 @@ final _learningCommands = <Command>[
         'editions': deck.editions,
         'exercises': [
           for (final e in exercises)
-            if (profile.review(e.key, e.skill, contextId: e.contextId)?.due.isAfter(now) != true)
+            if (profile
+                    .review(e.key, e.skill, contextId: e.contextId)
+                    ?.due
+                    .isAfter(now) !=
+                true)
               {
                 'id': e.key.id,
                 'skill': e.skill.name,
@@ -156,18 +196,40 @@ final _learningCommands = <Command>[
       _editions,
       _scope,
       _profile,
-      Param('id', 'Exact lexical ID from learn-deck or learn-review', required: true),
-      Param('skill', 'recognition, production, spelling, morphology or diacritics', fallback: 'recognition'),
-      Param('context', 'Exact context ID for a spelling, morphology or diacritics exercise'),
-      Param('answer', 'Unaided typed answer; empty if assisted/incorrect', fallback: ''),
-      Param('mode', 'typed, assisted, incorrect, declare, undeclare or enroll', fallback: 'typed'),
+      Param(
+        'id',
+        'Exact lexical ID from learn-deck or learn-review',
+        required: true,
+      ),
+      Param(
+        'skill',
+        'recognition, production, spelling, morphology or diacritics',
+        fallback: 'recognition',
+      ),
+      Param(
+        'context',
+        'Exact context ID for a spelling, morphology or diacritics exercise',
+      ),
+      Param(
+        'answer',
+        'Unaided typed answer; empty if assisted/incorrect',
+        fallback: '',
+      ),
+      Param(
+        'mode',
+        'typed, assisted, incorrect, declare, undeclare or enroll',
+        fallback: 'typed',
+      ),
     ],
     (library, args) async {
-      final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
+      final deck = await _learningVocabulary(library, args),
+          profile = _learningProfile(args);
       final word = deck.word(args['id'] as String);
-      if (word == null) throw UserError('Lexical ID not available in the scope');
-      final skill = LearningSkill.values.asNameMap()[args['skill']] ??
-      (throw UserError('Unsupported learning skill'));
+      if (word == null)
+        throw UserError('Lexical ID not available in the scope');
+      final skill =
+          LearningSkill.values.asNameMap()[args['skill']] ??
+          (throw UserError('Unsupported learning skill'));
       final mode = args['mode'] as String;
       if (mode == 'declare' || mode == 'undeclare') {
         profile.declare(word.key, mode == 'declare');
@@ -175,27 +237,48 @@ final _learningCommands = <Command>[
         profile.enroll(word.key, DateTime.now());
       } else {
         final LearningExercise exercise;
-        if (skill == LearningSkill.morphology || skill == LearningSkill.diacritics ||
+        if (skill == LearningSkill.morphology ||
+            skill == LearningSkill.diacritics ||
             skill == LearningSkill.spelling) {
           final context = args['context'] as String?;
-          final matches = deck.contextualExercises(skill).where(
-            (e) => e.key.id == word.key.id && e.contextId == context,
-          ).toList();
-          if (matches.length != 1) throw UserError('Choose one exact available contextual exercise');
+          final matches = deck
+              .contextualExercises(skill)
+              .where((e) => e.key.id == word.key.id && e.contextId == context)
+              .toList();
+          if (matches.length != 1)
+            throw UserError('Choose one exact available contextual exercise');
           exercise = matches.single;
         } else {
-          if (skill != LearningSkill.recognition && skill != LearningSkill.production) {
+          if (skill != LearningSkill.recognition &&
+              skill != LearningSkill.production) {
             throw UserError('Invalid vocabulary skill');
           }
           if (word.gloss.isEmpty) throw UserError('No source gloss');
-          if (deck.words.where((w) => w.key.language == word.key.language &&
-              w.key.lemma == word.key.lemma).length != 1 ||
+          if (deck.words
+                      .where(
+                        (w) =>
+                            w.key.language == word.key.language &&
+                            w.key.lemma == word.key.lemma,
+                      )
+                      .length !=
+                  1 ||
               (skill == LearningSkill.production &&
-                  deck.words.where((w) => w.gloss.toLowerCase() == word.gloss.toLowerCase()).length !=
+                  deck.words
+                          .where(
+                            (w) =>
+                                w.gloss.toLowerCase() ==
+                                word.gloss.toLowerCase(),
+                          )
+                          .length !=
                       1)) {
             throw UserError('Ambiguous answer; use contextual exercises');
           }
-          exercise = LearningExercise.vocabulary(deck, word, skill, multipleChoice: false);
+          exercise = LearningExercise.vocabulary(
+            deck,
+            word,
+            skill,
+            multipleChoice: false,
+          );
         }
         final outcome = switch (mode) {
           'typed' =>
@@ -217,7 +300,9 @@ final _learningCommands = <Command>[
     'learning_tsv',
     'Export source-attributed vocabulary TSV for Anki',
     const [_text, _editions, _scope],
-    (library, args) async => {'tsv': learningDeckTsv(await _learningVocabulary(library, args))},
+    (library, args) async => {
+      'tsv': learningDeckTsv(await _learningVocabulary(library, args)),
+    },
     (r) => r['tsv'] as String,
   ),
 ];
