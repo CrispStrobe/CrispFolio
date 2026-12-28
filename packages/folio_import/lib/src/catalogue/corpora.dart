@@ -1,5 +1,35 @@
 part of '../catalogue.dart';
 
+// Built by tool/arabic_tatoeba.dart from the credited snapshot at this
+// revision, so phones never have to fetch whole weekly language exports.
+const _arabicTatoebaPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    'f6386aedea224dd6841c7654f9348eeb32c6523b/packs';
+
+CatalogueEntry _arabicTatoeba(String language, String name, num size, int count) =>
+    CatalogueEntry.made(
+      size,
+      () => PackInfo(
+        id: 'tatoeba-ar-$language',
+        title: 'Tatoeba Arabic and $name',
+        edition: 'Tatoeba linked Arabic and $name sentences',
+        language: 'ar',
+        licence: Licence.parse('CC-BY-2.0-FR'),
+        attribution:
+            'Tatoeba contributors, CC BY 2.0 FR or CC0 1.0 per sentence, https://tatoeba.org',
+        source: 'https://tatoeba.org/en/downloads',
+        revision: '2026-12-26',
+        notes: [
+          '$count direct links, one $name translation per Arabic sentence. Text unchanged.',
+          'Community contributions. Sentences and links may contain errors.',
+          'Individual credits and terms are in the Tatoeba annotations.',
+          'https://creativecommons.org/licenses/by/2.0/fr/',
+          'https://creativecommons.org/publicdomain/zero/1.0/',
+        ],
+      ),
+      madeAt: _arabicTatoebaPacks,
+    );
+
 const _iahltKnessetRepo = 'IAHLT/UD_Hebrew-IAHLTKnesset';
 const _iahltKnessetRevision = '604cb05eacc95e2fc83a5b7b888815f22953b829';
 

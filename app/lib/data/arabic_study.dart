@@ -1,0 +1,172 @@
+import 'package:flutter/foundation.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+
+import 'compact_dictionaries.dart';
+
+// Desktop installations retain the original four-file descriptor. The app
+// authenticates the additional, independently attributed generation table.
+final arabicStudyAssets = [
+  for (final a in reviewedCompactLexicalAssets)
+    if (a.id == chainBankId)
+      CompactLexicalAsset(
+        id: a.id,
+        language: a.language,
+        licence: a.licence,
+        sourceSha256: a.sourceSha256,
+        sourceRevision: a.sourceRevision,
+        datasetRevision: 'f6386aedea224dd6841c7654f9348eeb32c6523b',
+        files: {
+          ...a.files,
+          'forms.tsv': const CompactAssetDigest(
+            2705697,
+            'f62134833d4f7638b5e6e453c88d8f73920613fab8c09c1bb86c6e9ed8ed90bd',
+          ),
+          'forms-ATTRIBUTION.txt': const CompactAssetDigest(
+            3293,
+            '8b611b50e8ffffb306c75812445fcb817098277bbd184fa4b9fd65cf94cc70f8',
+          ),
+          'forms-NOTICE.txt': const CompactAssetDigest(
+            1799,
+            'ce2f9c051786a37e4eb72367e6a6c9ea256b702137d4187bb0bfbda38f860efd',
+          ),
+          'forms-LICENSE.txt': const CompactAssetDigest(
+            442,
+            '214965747a90efe3e5268d367192bb077f1101620662cba71d59d902000b2d94',
+          ),
+        },
+      )
+    else if (a.id == 'arabic-wordnet-v4.1')
+      a,
+];
+
+typedef ArabicReading = ({
+  CompactLexicalJson entry,
+  Map<String, List<String>> forms,
+  List<CompactLexicalJson> masdars,
+});
+typedef ArabicPage = ({List<ArabicReading> readings, int total, String term});
+
+/// One per shelf. No I/O until the dictionary view is opened. Every action
+/// except a manual installation operates exclusively on the local library.
+class ArabicStudy extends ChangeNotifier {
+  ArabicStudy(this.store);
+  final CompactDictionaries store;
+  final _installed = <String>{};
+  bool has(CompactLexicalAsset asset) => _installed.contains(asset.id);
+  bool get available => _installed.isNotEmpty;
+  bool loaded = false, _loading = false, _closed = false;
+  CompactLexicalAsset? busy;
+  Object? error;
+  double? progress;
+  CancellationToken? _cancel;
+  Future<ArabicPrincipalForms>? _table;
+
+  void cancel() => _cancel?.cancel();
+
+  @override
+  void dispose() {
+    _closed = true;
+    cancel();
+    super.dispose();
+  }
+
+  void _changed() {
+    if (!_closed) notifyListeners();
+  }
+
+  Future<void> load() async {
+    if (_loading || loaded || _closed) return;
+    _loading = true;
+    try {
+      error = null;
+      for (final a in arabicStudyAssets) {
+        if (await store.installed(a)) _installed.add(a.id);
+      }
+      loaded = true;
+    } catch (e) {
+      error = e;
+    } finally {
+      _loading = false;
+      _changed();
+    }
+  }
+
+  Future<void> change(CompactLexicalAsset a, {required bool install}) async {
+    if (busy != null || !loaded || _closed) return;
+    busy = a;
+    error = null;
+    _changed();
+    try {
+      if (install) {
+        await store.install(
+          a,
+          cancel: _cancel = CancellationToken(),
+          onProgress: (done, total) {
+            progress = done / total;
+            _changed();
+          },
+        );
+        _installed.add(a.id);
+      } else {
+        if (a.id == chainBankId) _table = null;
+        await store.remove(a);
+        _installed.remove(a.id);
+      }
+    } on CancelledException {
+      // Cancellation rolls back staged files before returning.
+    } catch (e) {
+      error = e;
+      if (!install && !await store.installed(a)) _installed.remove(a.id);
+    } finally {
+      _cancel = null;
+      busy = null;
+      progress = null;
+      _changed();
+    }
+  }
+
+  static const pageSize = 4;
+  Future<ArabicPage> lookup(
+    CompactLexicalAsset a,
+    String word, {
+    bool root = false,
+    bool exact = false,
+    int offset = 0,
+    List<String> lemmas = const [],
+  }) async {
+    final pack = await store.open(a);
+    final forms = a.id != chainBankId
+        ? null
+        : await (_table ??= store.text(a, 'forms.tsv').then(ArabicPrincipalForms.parse));
+    var term = word;
+    Future<CompactLexicalPage> search() => forms != null && !root
+        ? forms.lookup(pack, term, fold: !exact, offset: offset, limit: pageSize)
+        : pack.lookupPage(
+            'ar',
+            term,
+            field: root ? CompactLexicalQuery.root : CompactLexicalQuery.form,
+            fold: !exact,
+            offset: offset,
+            limit: pageSize,
+          );
+    var page = await search();
+    if (!root && !exact) {
+      for (final lemma in lemmas) {
+        if (page.total > 0) break;
+        if (lemma.isEmpty || lemma == word) continue;
+        term = lemma;
+        page = await search();
+      }
+    }
+    final readings = <ArabicReading>[];
+    for (final entry in page.entries) {
+      readings.add((
+        entry: entry,
+        forms: forms?.formsFor(entry) ?? const {},
+        masdars: await arabicMasdarCandidates(pack, entry),
+      ));
+    }
+    return (readings: readings, total: page.total, term: term);
+  }
+}

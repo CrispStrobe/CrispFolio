@@ -139,6 +139,8 @@ final List<CatalogueEntry> catalogue = [
   _rashi,
   _iahltKnesset,
   _tatoebaEnDe,
+  _arabicTatoeba('en', 'English', 4.4, 20000),
+  _arabicTatoeba('de', 'German', 0.69, 2730),
   _drey1819(true),
   _drey1819(false),
   _whitakerLa,

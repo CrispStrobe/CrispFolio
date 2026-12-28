@@ -1,5 +1,28 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Arabic dictionaries and examples": "Dictionnaires et exemples arabes",
+  "Roots, glosses and generated forms": "Racines, gloses et formes générées",
+  "AI-assisted definitions, unreviewed": "Définitions assistées par IA, non vérifiées",
+  "Download ChainBank for roots and verb forms.":
+      "Téléchargez ChainBank pour les racines et les formes verbales.",
+  "No matching entries.": "Aucune entrée correspondante.",
+  "Edition lemma · {0}": "Lemme de l’édition · {0}",
+  "Unreviewed glosses. Generated forms and maṣdars are candidates.":
+      "Gloses non vérifiées. Les formes générées et les maṣdars sont des propositions.",
+  "Previous": "Précédent",
+  "Next": "Suivant",
+  "Past": "Accompli",
+  "Present": "Inaccompli",
+  "Imperative": "Impératif",
+  "Plural": "Pluriel",
+  "Matched a generated form": "Correspondance avec une forme générée",
+  "Diacritics ignored": "Signes diacritiques ignorés",
+  "No gloss. This entry may be hypothetical.":
+      "Sans glose. Cette entrée est peut-être hypothétique.",
+  "Possible maṣdar": "Maṣdar possible",
+  "Source evidence": "Justificatifs de la source",
+  "Past and present use he, imperative uses you (masculine singular). Plurals are indefinite nominatives. A dash means no supported form.": "Accompli et inaccompli à la troisième personne, impératif à la deuxième, au masculin singulier. Pluriels au nominatif indéfini. Un tiret indique l’absence de forme étayée.",
+  "No example found in the texts searched. Download Tatoeba for linked sentences.": "Aucun exemple dans les textes consultés. Téléchargez Tatoeba pour obtenir des phrases bilingues.",
   "Due reviews only": "Révisions dues uniquement",
   "Export Anki TSV with stable identity and rights":
       "Exporter un TSV Anki avec identifiant stable et droits",

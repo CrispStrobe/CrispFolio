@@ -2,6 +2,22 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Invalid principal forms header": "Ungültiger Spaltenkopf der Stammformen",
+  "Invalid principal form or duplicate identifier": "Ungültige Stammform oder doppelte Kennung",
+  "Empty or non-Arabic form": "Leere oder nichtarabische Form",
+  "Empty principal forms": "Keine Stammformen vorhanden",
+  "Forms and dictionary disagree": "Formen und Wörterbuch stimmen nicht überein",
+  "Missing parent in dictionary": "Grundwort fehlt im Wörterbuch",
+  "Unsupported compact licence for {0}":
+      "Nicht unterstützte Lizenz für das kompakte Wörterbuch {0}",
+  "Download failed for {0} (HTTP {1})": "Download von {0} fehlgeschlagen (HTTP {1})",
+  "Oversized file {0}": "Datei {0} zu groß",
+  "Truncated file {0}": "Unvollständige Datei {0}",
+  "Dictionary is not installed: {0}": "Wörterbuch {0} nicht installiert",
+  "Missing or truncated data for {0}": "Fehlende oder unvollständige Daten für {0}",
+  "Stored data changed for {0}": "Gespeicherte Daten von {0} wurden verändert",
+  "Range outside {0}": "Bereich außerhalb von {0}",
+  "Expected ChainBank v1.3 and a valid page": "ChainBank v1.3 und eine gültige Seite erforderlich",
   "ReF: diplomatic German theology and mysticism excerpts":
       "ReF · Diplomatische Auszüge zur deutschen Theologie und Mystik",
   "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Lesarten aus Handschriften und frühen Drucken, unter anderem von Seuse, Tauler, Merswin, Bucer und Luther",

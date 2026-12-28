@@ -11,6 +11,7 @@ import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/parsha.dart';
 import '../data/shelf.dart';
+import '../parts/arabic_dictionary.dart';
 import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -470,6 +471,11 @@ class _LibraryPageState extends State<LibraryPage> {
                 shelf.sessions.downloadQueue.isNotEmpty))
           const SessionsTile(),
         if (snap.resourceGroups.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
+        if (q.isEmpty ||
+            '${tr('Arabic dictionaries and examples')} Arabic ChainBank Camel Morph WordNet العربية'
+                .toLowerCase()
+                .contains(q.toLowerCase()))
+          ArabicDictionaryDownloads(expanded: q.isNotEmpty),
         for (final group in snap.resourceGroups)
           ExpansionTile(
             key: ValueKey((group.title, q.isNotEmpty)),

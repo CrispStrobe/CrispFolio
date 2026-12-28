@@ -43,6 +43,7 @@ import '../pages/search_page.dart';
 import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
+import 'arabic_dictionary.dart';
 import 'edit_reading.dart';
 import 'citations.dart';
 import 'common.dart';

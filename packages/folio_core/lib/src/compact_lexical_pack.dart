@@ -450,6 +450,15 @@ class CompactLexicalPack {
     return posts;
   }
 
+  /// Resolve an exact, source-local identifier for a relation or a companion
+  /// index. Never fall back to another entry with the same spelling.
+  Future<CompactLexicalJson?> entryById(String id) async {
+    if (!_ident(id)) return null;
+    final d = await _search(_ed, entryCount, id);
+    if (d == null) return null;
+    return _entry(d, 'id', {});
+  }
+
   /// Native-compatible query JSON. Exact matches precede folded matches; each
   /// is ordered by stable source-local entry ID. The caller can present root
   /// families separately from precise lemma and form matches.
