@@ -703,6 +703,8 @@ and distilled Hebrew, Persian and Latin. Use `CRISPNLP_REFINED=0` for the origin
 The models have different training coverage. Verify predictions on historical texts
 against the edition or a lexicon, particularly Hebrew outside parliamentary language.
 
+For Qurʾanic Arabic, choose the optional **CrispNLP v3 (Qurʾanic Arabic, contextual)** in the model picker or use `folio get nlp-ar-v3-tafsir-encoder` followed by `folio nlp ar-tafsir-encoder`. See the [contextual model setup and evaluation](docs/crispnlp.md#qurʾanic-arabic).
+
 ## Points and accents
 
 Hebrew, Arabic and Ancient Greek that is written without vowel points or accents gets them from

@@ -357,6 +357,7 @@ const _continuedPath = '534282385c96b41eda3925255e86c92f7f6634fc/followup';
 const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
 const _biblicalPath = 'a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical';
 const _tafsirPath = 'f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir';
+const _tafsirEncoderPath = '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder';
 const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
 
 /// Compact passage taggers. Their token boundaries belong to the result only.
@@ -368,12 +369,17 @@ class CrispNlpModel extends LocalModel {
         licence: 'MIT',
         credit: variant == 'tafsir'
             ? 'CrispStrobe, CrispNLP v3 Tafsir mixed precision'
+            : variant == 'tafsir-encoder'
+            ? 'CrispStrobe, CrispNLP v3 Tafsir contextual encoder mixed precision'
             : 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address: variant == null
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
                   '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
             : variant == 'tafsir'
             ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/$_tafsirPath/ar_v3_tafsir-mixed.gguf'
+            : variant == 'tafsir-encoder'
+            ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+                  '$_tafsirEncoderPath/ar_v3_tafsir-encoder-mixed.gguf'
             : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
                   '${variant == "continued"
                       ? _continuedPath
@@ -496,6 +502,14 @@ const _tafsirArabic = CrispNlpModel(
   variant: 'tafsir',
 );
 
+const _tafsirEncoderArabic = CrispNlpModel(
+  'ar',
+  'CrispNLP v3 (Qurʾanic Arabic, contextual)',
+  14,
+  'bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9',
+  variant: 'tafsir-encoder',
+);
+
 final crispNlpModels = List<CrispNlpModel>.unmodifiable([
   for (final m in _originalNlpModels)
     (useContinuedNlp ? _continued[m.language] : null) ??
@@ -505,9 +519,11 @@ final crispNlpModels = List<CrispNlpModel>.unmodifiable([
 ]);
 
 CrispNlpModel? crispNlpFor(String language) {
-  if (language.toLowerCase() == 'he-biblical') return _biblicalHebrew;
-  if (language.toLowerCase() == 'ar-tafsir') return _tafsirArabic;
-  final base = language.toLowerCase().split('-').first;
+  final key = language.toLowerCase();
+  if (key == 'he-biblical') return _biblicalHebrew;
+  if (key == 'ar-tafsir') return _tafsirArabic;
+  if (key == 'ar-tafsir-encoder') return _tafsirEncoderArabic;
+  final base = key.split('-').first;
   final code =
       const {
         'hbo': 'he',
@@ -540,6 +556,7 @@ final allModels = List<LocalModel>.unmodifiable([
   ..._continued.values,
   _biblicalHebrew,
   _tafsirArabic,
+  _tafsirEncoderArabic,
   ...models,
   ...meaningModels,
   ...analysisModels,
