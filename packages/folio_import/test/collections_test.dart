@@ -1705,7 +1705,7 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(211));
+      expect(scta, hasLength(215));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -1897,7 +1897,7 @@ void main() {
         continue;
       }
       final [path, revision, digest] = work.place.split('|');
-      expect(path, endsWith('/la-tei.xml'));
+      expect(path, endsWith('/${work.language}-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, hasLength(64));
       expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
@@ -1941,8 +1941,8 @@ void main() {
     expect(entries.length, generated_index.hasAuthorExpansion ? 1 : 0);
     if (!generated_index.hasAuthorExpansion) return;
     final works = await worksOf(entries.single);
-    expect(works.length, 42);
-    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 25);
+    expect(works.length, 97);
+    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 80);
     expect(works.where((w) => w.id.startsWith('author-expansion.lta-')).length, 17);
     for (final work in works) {
       final entry = entries.single.entry(work);

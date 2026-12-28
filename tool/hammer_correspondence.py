@@ -30,6 +30,12 @@ SENDERS = {
     'Humboldt Wilhelm von': ('wilhelm-von-humboldt', 'Wilhelm von Humboldt'),
     'Rückert Friedrich': ('friedrich-rueckert', 'Friedrich Rückert'),
     'Schlegel August Wilhelm von': ('august-wilhelm-von-schlegel', 'August Wilhelm von Schlegel'),
+    'Flügel Gustav Leberecht': ('gustav-leberecht-fluegel', 'Gustav Leberecht Flügel'),
+    'Klaproth Julius Heinrich': ('julius-heinrich-klaproth', 'Julius Heinrich Klaproth'),
+    'Fleischer Heinrich Leberecht': ('heinrich-leberecht-fleischer', 'Heinrich Leberecht Fleischer'),
+    'Kremer Alfred von': ('alfred-von-kremer', 'Alfred von Kremer'),
+    'Humboldt Alexander von': ('alexander-von-humboldt', 'Alexander von Humboldt'),
+    'Sprenger Aloys': ('aloys-sprenger', 'Aloys Sprenger'),
 }
 PROJECT = 'Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS'
 NOTES = 'Scholarly letter transcription; full original TEI with editorial notes and provenance. Letter date and extent follow the source; no claim of completeness. Noncommercial only.'

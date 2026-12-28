@@ -221,7 +221,7 @@ See the [edition gap audit and rights leads](docs/AUTHOR_EXPANSION.md). Scope th
 | MED-43 | Tauler, Seuse and related vernacular mysticism. | Vetter and Bihlmeyer witnesses; PiK transmission links; audit TextGrid child transcription rights; MHG versus Latin translations separated. |
 | MED-44 | Zwingli, Bullinger and early Swiss Reformation. | Audit UZH Corpus Reformatorum text redistribution and e-rara text only; separate software licences from modern translations; preserve Latin/German, letters and disputations. |
 
-Continue the remaining author audits independently of the 42 published files.
+Priority continuation (2026-12-28): 13 already indexed SCTA texts reviewed for immutable pins, four additional explicitly licensed works/extracts (Peter of Candia, John of Jandun, Bullinger, Gerhard), 55 further Graz correspondence TEI letters; 72 published, independently verified text-only payloads. See the [component-specific audit](docs/AUTHOR_EXPANSION.md#priority-scta-and-graz-expansion-med-3744-staged-2026-12-28) and `tool/scta_priority_audit.json`. [One successful publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52405241179), immutable HF revision `7c6b2b889cd2d4875f7d4b0e86344f02fd663d76`, independent checksum read-back and reader pins. Hold conflicting/missing grants, metadata-only letters, and unmatched draft components. Continue remaining original-language Scotus/Ockham, Chartres, mystical texts, Hammer monographs and original Reformation confessions via independent edition-specific grants; no automatic ingestion of Reformed Confessions in Parallel.
 Keep editions with unresolved rights out of the catalogue.
 
 ### Scholarly reading
