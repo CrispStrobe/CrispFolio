@@ -109,7 +109,9 @@ final _learningCommands = <Command>[
     ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
-      final skill = LearningSkill.values.asNameMap()[args['skill']];
+      final skill =
+          LearningSkill.values.asNameMap()[args['skill']] ??
+          (throw UserError('Unsupported learning skill'));
       final now = DateTime.now(), limit = args['limit'] as int;
       List<LearningExercise> exercises;
       switch (skill) {
@@ -180,7 +182,9 @@ final _learningCommands = <Command>[
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
       final word = deck.word(args['id'] as String);
       if (word == null) throw UserError('Lexical ID not available in the scope');
-      final skill = LearningSkill.values.asNameMap()[args['skill']];
+      final skill =
+          LearningSkill.values.asNameMap()[args['skill']] ??
+          (throw UserError('Unsupported learning skill'));
       final mode = args['mode'] as String;
       if (mode == 'declare' || mode == 'undeclare') {
         profile.declare(word.key, mode == 'declare');
@@ -194,8 +198,9 @@ final _learningCommands = <Command>[
               .contextualExercises(skill)
               .where((e) => e.key.id == word.key.id && e.contextId == context)
               .toList();
-          if (matches.length != 1)
+          if (matches.length != 1) {
             throw UserError('Choose one exact available contextual exercise');
+          }
           exercise = matches.single;
         } else {
           if (skill != LearningSkill.recognition && skill != LearningSkill.production) {
