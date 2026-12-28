@@ -567,7 +567,31 @@ void main() {
             ].single,
           ).length,
       ],
-      [10, 9, 6, 11],
+      [16, 14, 8, 16],
+    );
+    // Those that are placed by the text beside them stand beside it, and no others.
+    final parts = [
+      for (final id in ['sefaria-classics', 'hebrew-law'])
+        for (final w in await worksOf(named(id)))
+          if (id == 'sefaria-classics' || w.id.startsWith('hebrew-law.tur-'))
+            named(id).entry(w).info(),
+    ];
+    expect(
+      {
+        for (final w in law)
+          if (parts.any((text) => explains(named('hebrew-law').entry(w).info(), text))) w.id,
+      },
+      {
+        for (final w in law)
+          if (RegExp(r'^=.*\|[^=|]+=Halakhah/(?:Shulchan%20Arukh|Tur)/').hasMatch(w.place) ||
+              // These have the numbers of the sections themselves.
+              w.id == 'hebrew-law.biur-halacha' ||
+              RegExp(
+                r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-choshen-mishpat$',
+              ).hasMatch(w.id) ||
+              w.id == 'hebrew-law.beur-hagra-on-shulchan-arukh-orach-chayim')
+            w.id,
+      },
     );
 
     String mark(String attributes) => '<i data-commentator=$attributes></i>';
@@ -665,6 +689,49 @@ void main() {
       named('hebrew-law').entry(magen).info(),
     );
     expect(refsOf(Pack.open(berurah.pack.build())), ['1.2.1', '1.2.2']);
+  });
+
+  test('a gloss on the Shulchan Arukh has the section that it names', () async {
+    String mark(String name, int number) => '<i data-commentator="$name" data-order="$number"></i>';
+    final code = [
+      [
+        'יתגבר כארי לעמוד בבוקר לעבודת בוראו',
+        'המשכים להתחנן לפני בוראו יכוון לשעות${mark('Magen Avraham', 1)}${mark('Magen Avraham', 2)}',
+        'ראוי לכל ירא שמים שיהא מיצר${mark('Turei Zahav', 2)}',
+        'טוב מעט תחנונים בכוונה מהרבות${mark('Magen Avraham', 4)}',
+      ],
+      ['לא ילבש חלוקו מיושב'],
+    ];
+    final glosses = [
+      [
+        '(מג"א סק"ב) בשעות. נ"ב עיין לקמן',
+        'שם בא"ד. כצ"ל:',
+        'סעיף ג\' בהגה ובלילה. נ"ב סעיף א\'',
+        'ט"ז ס"ק ב\' ועוד',
+        // By its words, between the third and the fourth.
+        '[שו"ע] תחנונים בכוונה. נ"ב עיין',
+        // The section after the note is what it quotes.
+        'במ"א ס"ק ד\' ס"א שם',
+        'נראה לי',
+        // Magen Avraham has no such note.
+        'מ"א סק"ט',
+      ],
+      ['שם'],
+    ];
+    final work = (await worksOf(
+      named('hebrew-law'),
+    )).singleWhere((w) => w.id == 'hebrew-law.rabbi-akiva-eiger-on-shulchan-arukh-orach-chayim');
+    final result = await named('hebrew-law')
+        .entry(work)
+        .build(
+          (uri, {range}) async =>
+              utf8.encode(jsonEncode({'text': uri.path.contains('Eiger') ? glosses : code})),
+        );
+    expect(refsOf(Pack.open(result.pack.build())), [
+      ...['1.2.1', '1.2.2', '1.3.3', '1.3.4', '1.4.5', '1.4.6', '1.0.7', '1.0.8'],
+      '2.1.1',
+    ]);
+    expect(result.warnings, {'comment that does not tell its place in the text': 2});
   });
 
   test('a commentary has a passage for each verse, and a line for each comment', () {

@@ -1018,14 +1018,18 @@ const _shulchanArukh = ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mi
 // Those whose places are known. Others only count their comments on a chapter.
 final _onShulchanArukh = RegExp(
   '^hebrew-law\\.(?:'
-  '(biur-halacha|magen-avraham|mishnah-berurah|(?:ateret-zekenim|beer-hagolah|beur-hagra|chok-yaakov|'
-  'eshel-avraham|shaarei-teshuvah|turei-zahav)-on-shulchan-arukh-orach-chayim)|'
-  '((?:beer-hagolah|beur-hagra|chiddushei-hilkhot-niddah|kereti|peleti|pitchei-teshuva|'
-  'siftei-kohen|torat-hashlamim|turei-zahav)-on-shulchan-arukh-yoreh-deah)|'
-  '(beit-shmuel|chelkat-mechokek|(?:beer-hagolah|beur-hagra|pitchei-teshuva|turei-zahav)'
-  '-on-shulchan-arukh-even-haezer)|'
-  '(urim-vetumim-.+|(?:beer-hagolah|beur-hagra|ketzot-hachoshen|meirat-einayim|'
-  'netivot-hamishpat-beurim|netivot-hamishpat-hidushim|pitchei-teshuva|siftei-kohen)'
+  '(biur-halacha|magen-avraham|mishnah-berurah|(?:ateret-zekenim|beer-hagolah|beur-hagra|'
+  'chatam-sofer|chok-yaakov|chokhmat-shlomo|eshel-avraham|levushei-serad|netiv-chayim|'
+  'rabbi-akiva-eiger|shaarei-teshuvah|turei-zahav|yad-ephraim)-on-shulchan-arukh-orach-chayim)|'
+  '((?:beer-hagolah|beur-hagra|chiddushei-hilkhot-niddah|kereti|mateh-yehonatan|'
+  'nekudot-hakesef|peleti|pitchei-teshuva|rabbi-akiva-eiger|siftei-kohen|torat-hashlamim|'
+  'turei-zahav|yad-avraham|yad-ephraim)-on-shulchan-arukh-yoreh-deah)|'
+  '(beit-shmuel|chelkat-mechokek|(?:beer-hagolah|beur-hagra|chokhmat-shlomo|pitchei-teshuva|'
+  'rabbi-akiva-eiger|turei-zahav)-on-shulchan-arukh-even-haezer)|'
+  '(urim-vetumim-.+|(?:beer-hagolah|beur-hagra|chatam-sofer|chokhmat-shlomo|'
+  'haggahot-imrei-barukh|kessef-hakodashim|ketzot-hachoshen|meirat-einayim|'
+  'netivot-hamishpat-beurim|netivot-hamishpat-hidushim|pitchei-teshuva|rabbi-akiva-eiger|'
+  'siftei-kohen)'
   '-on-shulchan-arukh-choshen-mishpat))\$',
 );
 

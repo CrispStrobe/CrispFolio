@@ -1086,6 +1086,30 @@ The earlier commentaries gain nothing from this, so they are placed as before.
 `explains` finds the tractate by the id of the commentary, not by the numbers: many lines have no comment, and
 a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts of `talmud-commentaries`.
 
+### Glosses on the Shulchan Arukh
+
+Glosses such as those of Akiva Eiger have no marks in the text, and only a count of their own. But most begin with what they are on.
+`Glosses` (`glosses.dart`) reads that, in this order:
+
+| What they say | Glosses | The section |
+| --- | ---: | --- |
+| The chapter has one section | 612 | that |
+| "Section 2" | 4,127 | that |
+| "Magen Avraham, note 11" | 6,768 | where the Lemberg edition has the mark of note 11. If it lacks it, that of notes 10 and 12, if they are together |
+| "There" and no more | 2,299 | that of the gloss before |
+| Words of the Shulchan Arukh | 1,722 | the one with these words, by `TalmudLines`, in the order of the glosses, between those already placed. Not if two fit alike |
+
+A section that is named after a note belongs to what the gloss quotes. "There, in the gloss of Isserles" can be another section, so it goes by its
+words. These numbers are without the glosses on appendices.
+
+To see how often the words are right, we hid from the program all that 4,127 glosses say about their section. It found one for 87 % of them, and
+96 % of these were the same. That the glosses before and after are on one section did not tell enough: 6 of 36 were right, so that is not used.
+Of the "there", 91 % agree with the words, where these were found. At most 4 % of the glosses of a work go back in their
+chapter, partly because some explain all of *Magen Avraham* first and then the Taz.
+
+Works with a section for less than four in five glosses are not placed: *Beit Meir*, *Dagul MeRevava*, *Eliyah Rabbah* and *Ezer MiKodesh*. The numbers
+in *Tiferet Yisrael* are not those of the sections: its words agree in 13 %.
+
 ### Finished files
 
 Finished packs, our copies of greCy and the directions for the search by meaning are in the

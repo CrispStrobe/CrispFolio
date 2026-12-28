@@ -807,7 +807,9 @@ is one section. In *Choshen Mishpat* the marks have other numbers than the comme
 three words stand in the section with the same number in 50 to 58 % of the cases, in the one before or after it in 4 to 6 %. 179 of the 11,584 are at
 sections that this print does not have. *Darkhei Moshe* only counts its comments there, and most of them have no mark, so it is a text by itself.
 353 of the 189,479 comments with marks have none, and `0` in place of the section.
-Commentaries without marks, such as that of Akiva Eiger, are texts to read by themselves. *Mishnah Berurah* begins with chapter 187, since Sefaria has the chapters before it only without a known licence.
+Eighteen more only say in words what they explain: the glosses of Akiva Eiger, Chatam Sofer, *Chokhmat Shlomo*, *Levushei Serad*, *Yad
+Ephraim* and others. The import reads the section from that ([how](DESIGN.md#glosses-on-the-shulchan-arukh)); 1,187 of the 16,751 do not
+tell it, and have `0`. *Dagul MeRevava*, *Eliyah Rabbah* and others whose sections are not found are texts to read by themselves. *Mishnah Berurah* begins with chapter 187, since Sefaria has the chapters before it only without a known licence.
 
 `yerushalmi-commentaries` has *Penei Moshe* and *Mareh HaPanim*, *Korban HaEdah* and *Sheyarei Korban*, the Ridbaz and his *Tosafot
 HaRid*, and glosses of the Vilna Gaon, Azulai, Lonzano, David Oppenheim, Moses Sofer, Elijah Guttmacher and Mordechai Yafeh Margaliyot.
