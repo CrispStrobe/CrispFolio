@@ -741,6 +741,8 @@ def main() -> int:
     restore_vn_replacements(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_mtp_sarit import restore as restore_mtp_sarit
     restore_mtp_sarit(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from publish_mtp_macaulay import restore as restore_mtp_macaulay
+    restore_mtp_macaulay(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
