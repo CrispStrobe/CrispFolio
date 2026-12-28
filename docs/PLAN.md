@@ -97,8 +97,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
-- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
-  `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83, 83 and only 69 % of
+- **GRC-OCR-7**. Read the Greek of volumes 41 and 42 and of 16 part 3 from the pictures, too, and replace the packs if better (the owner has approved it). The cloud session of
+  `claude/sweet-newton-v8q165` is reading them. Their text by the Internet Archive has 83 % of
   the Greek words right as far as other texts have them.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
@@ -130,7 +130,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Corpus identity and attribution
 
 - Match new Arabic, Hebrew and early modern works to existing editions.
-  Check the four charter volumes for remnants of inline note markers.
 
 - Prepare reviewed expansion layers for early prints, keeping the diplomatic text and linking each expansion to its source.
 
@@ -145,6 +144,13 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   some chapters of the first, which the library offers, and 12 of the last. Its Ra'avad is from Sefaria, so after Torat Emet.
 - **More about the texts from Arabic Wikisource** (`tool/arabic_wikisource.py`). Find editions free for all uses for books 29 to 40 of the *Iḥyāʾ* (the whole work is here from OpenITI, not for commercial use), books 2, 4 and 5 of the *Canon*, and *Kitāb al-zahra* with its poems. Add the 900 words of Ibn Kathīr that only the single pages have.
   Name the printed editions behind the texts, where the page numbers or the wording show them.
+- **Persian histories** that Wikisource has only in part: Narshakhi's *History of Bukhara*, *Jahangosha-ye Naderi*, *Nezam al-Tavarikh* and the Persian *Taqvim al-Tavarikh*. Find whole texts of old
+  editions with a clear licence.
+- **Greek of the 19th century from Greek Wikisource.** Its dump has old translations into modern Greek that could stand beside the originals: the *Iliad* of Polylas and of Pallis, the *Odyssey* of
+  Eftaliotis, Aeschylus of Gryparis, Aristotle's *Parva naturalia* of Gratsiatos, Lucian. It also has Makrygiannis, Roidis, Vizyinos, Papadiamantis and the *Erotokritos*. Check who died when, and
+  which edition each follows; Venizelos' Thucydides came out in 1940 and is not free everywhere.
+- **More from Latin Wikisource** (`tool/latin_wikisource.py`). Find free editions of Aquinas *De unitate intellectus* and *De regno*, Boccaccio's *De mulieribus claris*, the second part of the
+  *Epistolae obscurorum virorum*, Descartes' *Principia* in better form than in `scta`, and the decrees of Trent.
 - **Songs from Hebrew Wikisource.** About 60 pointed songs for the Sabbath, feasts and weddings name no author or give no date. Find who wrote
   them, and add those that are free. `POEMS` in `tool/hebrew_wikisource.py` has the poems so far.
 - **More from Hebrew Wikisource** (`tool/hebrew_wikisource.py`). Compare the Rashba on the Talmud, 180 chapters, with an old print; its edition
@@ -167,11 +173,12 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Translations of the Church Fathers
 
 - **More English translations.** Check [Wikisource](SOURCES.md#ancient-and-medieval-works-in-english-wikisource)
-  for Arrian's *Periplus* and *Indica*, Theophrastus' *On the Senses* and,
-  from 2027, Procopius. Look for proofread replacements for raw OCR such as
+  for Procopius from 2027. Theophrastus' *On the Senses* is not there; the
+  rest of Arrian's *Indica*, chapters 18 to 43, is only begun, in Vincent's translation.
+  Look for proofread replacements for raw OCR such as
   Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
   establish the translators' death dates for Statius and Averroes.
-- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; fifty-five are in.
+- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-seven are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).

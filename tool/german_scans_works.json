@@ -52,7 +52,19 @@
 "diebriefederppst0006cath": {"title": "Die Briefe der Päpste VI, Bibliothek der Kirchenväter (Kempten, 1879)", "translator": "Severin Wenzlowsky"},
 "diebriefederppst0002cath": {"title": "Die Briefe der Päpste II, Bibliothek der Kirchenväter (Kempten, 1876)", "translator": "Severin Wenzlowsky"},
 "diebriefederppst0003cath": {"title": "Die Briefe der Päpste III, Bibliothek der Kirchenväter (Kempten, 1877)", "translator": "Severin Wenzlowsky"},
-"diebriefederppst0007cath": {"title": "Die Briefe der Päpste VII, Bibliothek der Kirchenväter (Kempten, 1880)", "translator": "Severin Wenzlowsky"}
+"diebriefederppst0007cath": {"title": "Die Briefe der Päpste VII, Bibliothek der Kirchenväter (Kempten, 1880)", "translator": "Severin Wenzlowsky"},
+"achtbcherberdieg0000salv": {"title": "Des Salvianus, Priesters von Marseille, acht Bücher über die göttliche Regierung, Bibliothek der Kirchenväter (Kempten, 1877)", "translator": "Albert Helf"},
+"commonitorium0000vinc": {"title": "Des heiligen Vincenz von Lerin Commonitorium; Markus Minucius Felix, Octavius, Bibliothek der Kirchenväter (Kempten, 1871)", "translator": "Ulrich Uhl"},
+"desheiligenjohan0000john": {"title": "Des heiligen Johannes von Damaskus genaue Darlegung des orthodoxen Glaubens, Bibliothek der Kirchenväter (Kempten, 1880)", "translator": "Heinrich Hayd"},
+"ausgewhlteschrif0000lact": {"title": "Ausgewählte Schriften des Firmianus Laktantius; Ausgewählte Schriften des Sulpicius Severus, Bibliothek der Kirchenväter (Kempten, 1876)", "translator": "P. H. Jansen"},
+"diemozarabischeu0000cath": {"title": "Griechische Liturgien; Die mozarabische und die ambrosianische Liturgie; Dionysius Areopagita, Kirchliche Hierarchie, Bibliothek der Kirchenväter (Kempten, 1877)", "translator": "Remigius Storf"},
+"dietraktateoderg0000zeno": {"title": "Die Traktate oder geistlichen Reden des heiligen Zeno; Des Tyrannius Rufinus Commentar zum Apostolischen Glaubensbekenntniß, Bibliothek der Kirchenväter (Kempten, 1877)", "translator": "Peter Leipelt"},
+"ausgewhlteschrif0000orig_q6m7": {"title": "Ausgewählte Schriften des Origenes I, Bibliothek der Kirchenväter (Kempten, 1874)", "translator": "Joseph Kohlhofer"},
+"ausgewhlteschrif0000orig": {"title": "Ausgewählte Schriften des Origenes II, Bibliothek der Kirchenväter (Kempten, 1876)", "translator": "Johann Röhm"},
+"ausgewhlteschrif0000orig_l9p2": {"title": "Ausgewählte Schriften des Origenes III, Bibliothek der Kirchenväter (Kempten, 1877)", "translator": "Johann Röhm"},
+"ausgewhlteschrif0000theo": {"title": "Ausgewählte Schriften des seligen Theodoretus, Bibliothek der Kirchenväter (Kempten, 1878)", "translator": "Ludwig Küpper"},
+"smmtlicheschrift0000cass_i4t9": {"title": "Sämmtliche Schriften des ehrwürdigen Johannes Cassianus I, Bibliothek der Kirchenväter (Kempten, 1879)", "translator": "Karl Kohlhund"},
+"smmtlicheschrift0000cass": {"title": "Sämmtliche Schriften des ehrwürdigen Johannes Cassianus II, Bibliothek der Kirchenväter (Kempten, 1879)", "translator": "Karl Kohlhund"}
 },
 "works": [
 {"id": "bkv-scan.tertullian-apologeticum", "author": "Tertullian", "title": "Apology", "file": "fathers-de-scans/tertullian-apologeticum.xml", "of": "fathers.tertullian-apology", "volume": "ausgewhlteschrif0001tert", "books": [{"pages": [26, 142], "chapters": 50}]},
@@ -333,5 +345,274 @@
 {"id": "bkv-scan.damasus-epistulae", "author": "Pope Damasus I", "title": "Letters", "file": "fathers-de-scans/damasus-epistulae.xml", "cap": true, "letters": {"diebriefederppst0002cath": [[1, "Verordnung des Kaisers Valentinianus an Damasus", 273, 838, 274, 1192, 0], [2, "Basilius, Bischof von Cäsarea, an Damasus", 275, 1194, 277, 1343, 0], [3, "Damasus und neunzig Bischöfe an die Bischöfe Illyriens", 279, 1260, 283, 857, 0], ["4a", "Synodalschreiben an die Orientalen: erstes Fragment", 285, 1192, 287, 1837, 0], ["4b", "Synodalschreiben an die Orientalen: zweites Fragment", 288, 1616, 291, 1258, 0], [5, "Erster Brief an Paulinus, Bischof von Antiochien", 294, 869, 296, 1280, 0], [6, "Zweiter Brief an Paulinus: Glaubensbekenntniß", 298, 1265, 303, 1033, 0], [7, "Die römische Synode an die Kaiser Gratian und Valentinian", 304, 923, 312, 633, 0], [8, "Kaiser Gratian an den Vicar Aquilinus", 312, 2194, 317, 2141, 0], [9, "An Acholius und andere Bischöfe Macedoniens", 318, 1706, 322, 1560, 0], [10, "An Acholius, Bischof von Thessalonich", 322, 2529, 323, 1784, 0], [11, "Die Synode von Aquileja an den Kaiser Gratian", 324, 2238, 327, 9999, 0], [12, "Die Synode von Constantinopel an Damasus und die Bischöfe des Abendlandes", 328, 2220, 336, 1397, 0], [13, "Synodalschreiben gegen Apollinaris und Timotheus", 337, 1631, 340, 1631, 0], [14, "Römisches Concil über die Erklärung des Glaubens", 342, 1345, 346, 1639, 3], [15, "An Hieronymus", 346, 1907, 347, 1141, 0], [16, "An Hieronymus", 347, 1568, 349, 2076, 0], [17, "Hieronymus an Damasus", 350, 283, 378, 1111, 0]]}},
 {"id": "bkv-scan.siricius-epistulae", "author": "Pope Siricius", "title": "Letters", "file": "fathers-de-scans/siricius-epistulae.xml", "cap": true, "letters": {"diebriefederppst0002cath": [[1, "An Himerius, Bischof von Tarragona", 415, 1353, 429, 858, 0], [2, "Kaiser Valentinian an Pinian", 429, 2369, 430, 1045, 0], [3, "Kaiser Maximus an Siricius", 431, 931, 433, 1020, 0], [4, "An Anysius, Bischof von Thessalonich", 434, 817, 434, 9999, 0], [5, "An die Bischöfe Africas", 436, 799, 442, 1749, 7], [6, "An verschiedene Bischöfe", 443, 925, 447, 1240, 0], [7, "An verschiedene Bischöfe", 448, 1951, 452, 671, 0], [8, "Ambrosius und andere Bischöfe an Siricius", 452, 968, 459, 1850, 0], [9, "An Anysius von Thessalonich", 461, 1012, 464, 1527, 0], [10, "Die römische Synode an die gallischen Bischöfe", 465, 1404, 480, 1533, 0], [11, "Ambrosius an Siricius", 481, 684, 482, 982, 0], [12, "Ambrosius an Siricius", 482, 1120, 483, 1118, 0]]}},
 {"id": "bkv-scan.gelasius-fragmenta", "author": "Pope Gelasius I", "title": "Fragments of Letters", "file": "fathers-de-scans/gelasius-fragmenta.xml", "cap": true, "letters": {"diebriefederppst0007cath": [[1, "An Johannes", 339, 2187, 340, 1202, 0], [2, "An Agilulphus", 341, 448, 341, 1095, 0], [4, "An die Bischöfe Philippus und Gerontius", 342, 784, 343, 652, 0], [5, "An den Bischof Cölestinus", 343, 1509, 344, 1300, 0], [6, "An den Bischof Sabinus", 344, 1793, 345, 299, 0], [7, "An Elpidius, Bischof von Volterra", 345, 1150, 346, 930, 0], [8, "An die Bischöfe Rusticus und Fortunatus", 346, 1675, 348, 301, 0], [9, "An den Bischof Palladius", 348, 1089, 349, 1401, 0], [10, "An den Bischof Victor", 349, 2183, 350, 1443, 0], [11, "An die Bischöfe Gerontius und Johannes", 351, 418, 351, 1365, 0], [12, "An den König Theodericus", 351, 2278, 352, 604, 0], [13, "An die Bischöfe Quinigesius und Constantinus", 352, 1264, 353, 832, 0], [14, "An die Bischöfe Justus und Stephanus", 353, 1810, 354, 1271, 0], [15, "An die Bischöfe Rufinus und Justus", 354, 1985, 355, 1728, 0], [16, "An Secundinus, Bischof von Vulsinium", 356, 419, 356, 1757, 0], [17, "An die Bischöfe Maximus und Eusebius", 357, 432, 358, 676, 0], [18, "An den Bischof Justus", 358, 1488, 359, 618, 0], [19, "Über neu erbaute Kirchen", 359, 1419, 360, 1660, 0], [20, "An den Bischof Sabinus", 361, 448, 362, 317, 0], [21, "An den Bischof Victor", 362, 1026, 363, 1026, 0], [22, "An die Bischöfe Respectus und Leoninus", 363, 1958, 364, 1435, 0], [23, "An den Archidiakon Justinus und den Defensor Faustus", 364, 2364, 366, 816, 0], [24, "An den Archidiakon Justinus und den Defensor Faustus", 366, 1845, 368, 316, 0], [25, "An die Bischöfe Cresconius, Johannes und Messala", 368, 570, 368, 1163, 0], [26, "An die Bischöfe Maximus und Celer", 368, 1416, 369, 305, 0], [27, "An Johannes, Bischof von Pisa", 369, 1053, 369, 1965, 0], [28, "An den Bischof Honorius", 370, 711, 371, 988, 0], [29, "An Laurentius", 371, 1242, 371, 1723, 0], [30, "An die Bischöfe Leontius und Petrus", 371, 1982, 372, 572, 0], [31, "An die Bischöfe Gerontius und Petrus", 372, 1243, 373, 285, 0], [32, "An Anastasius", 373, 1074, 374, 278, 0], [33, "An den Bischof Fortunatus", 374, 1017, 374, 2071, 0], [34, "An Januarius", 375, 459, 375, 1317, 0], [35, "An die erhabene Frau Firmina", 375, 2084, 376, 1182, 0], [36, "An die Königin Hereleuva", 376, 1969, 377, 884, 0], [37, "Über Excommunicirte", 377, 1809, 378, 1328, 0], [38, "An den Bischof Stephanus", 378, 2150, 379, 1521, 0], [39, "An den Bischof Epiphanius", 379, 1758, 380, 687, 0], [40, "An die Bischöfe Victor, Constantinus, Martyrius, Felicissimus, Serenus und Timotheus", 380, 1454, 381, 1805, 0], [41, "An den Bischof Bonifacius", 382, 412, 382, 1860, 0], [42, "An Johannes, Bischof von Vibo", 383, 778, 383, 2190, 0], [43, "An die Bischöfe Siracusius, Constantius und Laurentius", 384, 777, 385, 326, 0], [44, "An die Bischöfe Gerontius, Johannes, Germanus und Petrus", 385, 1128, 386, 626, 0], [45, "An den Bischof Quinigesius", 386, 1360, 387, 325, 0], [46, "An den Bischof Quinigesius", 387, 1039, 387, 2170, 0], [47, "Über den Raub von Mädchen", 387, 2376, 388, 630, 0], [48, "Wie der Hirt einer Kirche beschaffen sein solle", 388, 889, 389, 740, 0], [49, "Über die Katechumenen", 389, 1000, 390, 9999, 0]]}},
-{"id": "bkv-scan.gelasius-tractatus", "author": "Pope Gelasius I", "title": "Treatises", "file": "fathers-de-scans/gelasius-tractatus.xml", "cap": true, "plain": [3, 5, 6], "letters": {"diebriefederppst0007cath": [[1, "Kurzer Abriß der Geschichte der Eutychianer", 393, 925, 406, 1080, 0], [2, "Über die Verurtheilung der Namen des Petrus und Acacius", 407, 955, 416, 1435, 0], [3, "Über die zwei Naturen in Christus, gegen Eutyches und Nestorius", 418, 380, 462, 945, 0], [4, "Tomus über das Band des Anathems", 464, 1880, 481, 920, 0], [5, "Gegen die pelagianische Häresie", 482, 750, 525, 1130, 0], [6, "Gegen den Senator Andromachus und die übrigen Römer, welche die Feier der Lupercalien wieder einführen wollten", 526, 1460, 542, 1100, 0]]}}
+{"id": "bkv-scan.gelasius-tractatus", "author": "Pope Gelasius I", "title": "Treatises", "file": "fathers-de-scans/gelasius-tractatus.xml", "cap": true, "plain": [3, 5, 6], "letters": {"diebriefederppst0007cath": [[1, "Kurzer Abriß der Geschichte der Eutychianer", 393, 925, 406, 1080, 0], [2, "Über die Verurtheilung der Namen des Petrus und Acacius", 407, 955, 416, 1435, 0], [3, "Über die zwei Naturen in Christus, gegen Eutyches und Nestorius", 418, 380, 462, 945, 0], [4, "Tomus über das Band des Anathems", 464, 1880, 481, 920, 0], [5, "Gegen die pelagianische Häresie", 482, 750, 525, 1130, 0], [6, "Gegen den Senator Andromachus und die übrigen Römer, welche die Feier der Lupercalien wieder einführen wollten", 526, 1460, 542, 1100, 0]]}},
+{"id": "bkv-scan.salvian-de-gubernatione-dei", "author": "Salvian", "title": "On the Government of God", "file": "fathers-de-scans/salvian-de-gubernatione-dei.xml", "volume": "achtbcherberdieg0000salv", "books": [{"n": 1, "pages": [26, 55], "chapters": 12}, {"n": 2, "pages": [56, 68], "chapters": 6}, {"n": 3, "pages": [69, 91], "chapters": 11}, {"n": 4, "pages": [92, 128], "chapters": 19}, {"n": 5, "pages": [129, 151], "chapters": 11}, {"n": 6, "pages": [152, 185], "chapters": 18}, {"n": 7, "pages": [186, 223], "chapters": 23}, {"n": 8, "pages": [224, 233], "chapters": 5}]},
+{"id": "bkv-scan.vincent-commonitorium", "author": "Vincent of Lérins", "title": "The Commonitory", "file": "fathers-de-scans/vincent-commonitorium.xml", "of": "fathers.vincent-commonitory", "volume": "commonitorium0000vinc", "books": [{"pages": [163, 243], "chapters": 43, "preface": true}]},
+{"id": "bkv-scan.minucius-felix-octavius", "author": "Minucius Felix", "title": "The Octavius", "file": "fathers-de-scans/minucius-felix-octavius.xml", "of": "fathers.minucius-felix-octavius", "volume": "commonitorium0000vinc", "books": [{"pages": [259, 332], "chapters": 40, "plain": true}], "translator": "Aloys Bieringer"},
+{"id": "bkv-scan.john-of-damascus-de-fide-orthodoxa", "author": "John of Damascus", "title": "An Exact Exposition of the Orthodox Faith", "file": "fathers-de-scans/john-of-damascus-de-fide-orthodoxa.xml", "of": "fathers.john-exact-exposition-of-the-orthodox-faith", "volume": "desheiligenjohan0000john", "books": [{"n": 1, "pages": [31, 73], "chapters": 14, "verses": true}, {"n": 2, "pages": [74, 147], "chapters": 30, "verses": true}, {"n": 3, "pages": [148, 226], "chapters": 29, "verses": true}, {"n": 4, "pages": [227, 312], "chapters": 27, "verses": true}]},
+{"id": "bkv-scan.lactantius-de-mortibus-persecutorum", "author": "Lactantius", "title": "Of the Manner in Which the Persecutors Died", "file": "fathers-de-scans/lactantius-de-mortibus-persecutorum.xml", "of": "fathers.lactantius-manner-in-which-the-persecutors-died", "volume": "ausgewhlteschrif0000lact", "books": [{"pages": [21, 95], "chapters": 52}]},
+{"id": "bkv-scan.lactantius-epitome", "author": "Lactantius", "title": "The Epitome of the Divine Institutes", "file": "fathers-de-scans/lactantius-epitome.xml", "of": "fathers.lactantius-epitome-of-the-divine-institutes", "volume": "ausgewhlteschrif0000lact", "books": [{"pages": [112, 226], "chapters": 73, "preface": true}]},
+{"id": "bkv-scan.lactantius-de-ira-dei", "author": "Lactantius", "title": "A Treatise on the Anger of God", "file": "fathers-de-scans/lactantius-de-ira-dei.xml", "of": "fathers.lactantius-treatise-on-the-anger-of-god", "volume": "ausgewhlteschrif0000lact", "books": [{"pages": [240, 310], "chapters": 23}], "translator": "Remigius Storf"},
+{"id": "bkv-scan.origen-de-oratione", "author": "Origen", "title": "De oratione", "file": "fathers-de-scans/origen-de-oratione.xml", "of": "pg11.de-oratione", "volume": "ausgewhlteschrif0000orig_q6m7", "books": [{"pages": [51, 246], "chapters": 33, "verses": true}]},
+{"id": "bkv-scan.origen-exhortatio-ad-martyrium", "author": "Origen", "title": "Exhortatio ad martyrium", "file": "fathers-de-scans/origen-exhortatio-ad-martyrium.xml", "of": "pg11.exhortatio-ad-martyrium", "volume": "ausgewhlteschrif0000orig_q6m7", "books": [{"pages": [255, 342], "chapters": 50}]},
+{"id": "bkv-scan.origen-contra-celsum", "author": "Origen", "title": "Against Celsus", "file": "fathers-de-scans/origen-contra-celsum.xml", "of": "fathers.origen-against-celsus", "volume": "ausgewhlteschrif0000orig", "books": [{"n": 1, "pages": [27, 160], "chapters": 71, "plain": true}, {"n": 2, "pages": [161, 282], "chapters": 79, "plain": true}, {"n": 3, "pages": [283, 398], "chapters": 80, "plain": true}, {"n": 4, "pages": [399, 569], "chapters": 99, "plain": true}, {"n": 5, "pages": [13, 132], "chapters": 65, "plain": true, "volume": "ausgewhlteschrif0000orig_l9p2"}, {"n": 6, "pages": [133, 291], "chapters": 81, "plain": true, "volume": "ausgewhlteschrif0000orig_l9p2"}, {"n": 7, "pages": [292, 396], "chapters": 70, "plain": true, "from": 9, "volume": "ausgewhlteschrif0000orig_l9p2"}, {"n": 8, "pages": [397, 516], "chapters": 76, "plain": true, "volume": "ausgewhlteschrif0000orig_l9p2"}]},
+{"id": "bkv-scan.theodoret-historia-ecclesiastica", "author": "Theodoret of Cyrus", "title": "Historia ecclesiastica", "file": "fathers-de-scans/theodoret-historia-ecclesiastica.xml", "of": "pg82.historia-ecclesiastica", "volume": "ausgewhlteschrif0000theo", "books": [{"n": 1, "pages": [223, 322], "chapters": 32, "verses": true}, {"n": 2, "pages": [323, 406], "chapters": 28, "verses": true}, {"n": 3, "pages": [407, 440], "chapters": 22, "verses": true}, {"n": 4, "pages": [441, 504], "chapters": 33, "verses": true}, {"n": 5, "pages": [505, 571], "chapters": 39, "verses": true}]},
+{"id": "bkv-scan.cassian-de-institutis", "author": "John Cassian", "title": "The Institutes of the Cœnobia", "file": "fathers-de-scans/cassian-de-institutis.xml", "of": "fathers.john-cassian-institutes-of-the-coenobia", "volume": "smmtlicheschrift0000cass_i4t9", "books": [{"n": 1, "pages": [23, 31], "chapters": 10, "verses": true}, {"n": 2, "pages": [32, 49], "chapters": 18, "verses": true}, {"n": 3, "pages": [50, 64], "chapters": 12, "verses": true}, {"n": 4, "pages": [65, 100], "chapters": 43, "verses": true}, {"n": 5, "pages": [101, 139], "chapters": 41, "verses": true}, {"n": 6, "pages": [140, 156], "chapters": 23, "verses": true}, {"n": 7, "pages": [157, 180], "chapters": 31, "verses": true}, {"n": 8, "pages": [181, 199], "chapters": 21, "verses": true}, {"n": 9, "pages": [200, 206], "chapters": 13, "verses": true}, {"n": 10, "pages": [207, 231], "chapters": 25, "verses": true}, {"n": 11, "pages": [232, 245], "chapters": 18, "verses": true}, {"n": 12, "pages": [246, 277], "chapters": 33, "verses": true}], "translator": "Antonius Abt"},
+{"id": "bkv-scan.cassian-collationes", "author": "John Cassian", "title": "The Conferences", "file": "fathers-de-scans/cassian-collationes.xml", "of": "fathers.john-cassian-conferences", "volume": "smmtlicheschrift0000cass_i4t9", "books": [{"n": 1, "pages": [293, 328], "chapters": 23, "verses": true}, {"n": 2, "pages": [329, 359], "chapters": 26, "verses": true}, {"n": 3, "pages": [360, 390], "chapters": 22, "verses": true}, {"n": 4, "pages": [391, 415], "chapters": 21, "verses": true}, {"n": 5, "pages": [416, 448], "chapters": 27, "verses": true}, {"n": 6, "pages": [449, 474], "chapters": 17, "verses": true}, {"n": 7, "pages": [475, 513], "chapters": 34, "verses": true}, {"n": 8, "pages": [514, 547], "chapters": 25, "verses": true}, {"n": 9, "pages": [548, 584], "chapters": 36, "verses": true}, {"n": 10, "pages": [585, 606], "chapters": 14, "verses": true}, {"n": 11, "pages": [13, 32], "chapters": 15, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 12, "pages": [33, 60], "chapters": 16, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 13, "pages": [61, 101], "chapters": 18, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 14, "pages": [102, 129], "chapters": 19, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 15, "pages": [130, 142], "chapters": 10, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 16, "pages": [143, 171], "chapters": 28, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 17, "pages": [172, 216], "chapters": 30, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 18, "pages": [217, 245], "chapters": 16, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 19, "pages": [246, 266], "chapters": 16, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 20, "pages": [267, 284], "chapters": 11, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 21, "pages": [285, 328], "chapters": 36, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 22, "pages": [329, 352], "chapters": 16, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 23, "pages": [353, 389], "chapters": 21, "volume": "smmtlicheschrift0000cass", "verses": true}, {"n": 24, "pages": [390, 432], "chapters": 26, "volume": "smmtlicheschrift0000cass", "verses": true}]},
+{"id": "bkv-scan.cassian-de-incarnatione", "author": "John Cassian", "title": "On the Incarnation of the Lord, Against Nestorius", "file": "fathers-de-scans/cassian-de-incarnatione.xml", "of": "fathers.john-cassian-the-incarnation-of-the-lord-against", "volume": "smmtlicheschrift0000cass", "books": [{"n": 1, "pages": [440, 452], "chapters": 6, "verses": true}, {"n": 2, "pages": [453, 471], "chapters": 7, "verses": true}, {"n": 3, "pages": [472, 501], "chapters": 16, "verses": true}, {"n": 4, "pages": [502, 522], "chapters": 13, "verses": true}, {"n": 5, "pages": [523, 551], "chapters": 15, "verses": true}, {"n": 6, "pages": [552, 586], "chapters": 23, "verses": true}, {"n": 7, "pages": [587, 633], "chapters": 31, "verses": true}]},
+{"id": "bkv-scan.sulpicius-severus-vita-martini", "author": "Sulpicius Severus", "title": "On the Life of St. Martin", "file": "fathers-de-scans/sulpicius-severus-vita-martini.xml", "of": "fathers.sulpicius-severus-the-life-of-st-martin", "volume": "ausgewhlteschrif0000lact", "books": [{"pages": [338, 373], "chapters": 27, "preface": true, "plain": true}], "translator": "Aloys Bieringer"},
+{"id": "bkv-scan.sulpicius-severus-dialogi", "author": "Sulpicius Severus", "title": "Dialogues", "file": "fathers-de-scans/sulpicius-severus-dialogi.xml", "of": "fathers.sulpicius-severus-dialogues", "volume": "ausgewhlteschrif0000lact", "books": [{"n": 1, "pages": [404, 437], "chapters": 27, "plain": true}, {"n": 2, "pages": [438, 458], "chapters": 14, "plain": true}, {"n": 3, "pages": [459, 480], "chapters": 18, "plain": true}], "translator": "Aloys Bieringer"},
+{"id": "bkv-scan.sulpicius-severus-epistulae", "author": "Sulpicius Severus", "title": "Letters", "file": "fathers-de-scans/sulpicius-severus-epistulae.xml", "of": "fathers.sulpicius-severus-letters", "volume": "ausgewhlteschrif0000lact", "translator": "Aloys Bieringer", "starts": [[1, 374, "An Eusebius"], [2, 379, "An den Diakon Aurelius"], [3, 385, "An Bassula"]], "end": 391},
+{"id": "bkv-scan.theodoret-de-providentia", "author": "Theodoret of Cyrus", "title": "De providentia orationes X", "file": "fathers-de-scans/theodoret-de-providentia.xml", "of": "pg83.de-providentia", "volume": "ausgewhlteschrif0000theo", "translator": "G. M. Schuler", "starts": [[1, 31, "Beweis von dem Dasein einer göttlichen Vorsehung aus dem gestirnten Himmel"], [2, 47, "Beweis hiefür aus den Elementen dieses Erdplaneten"], [3, 58, "Beweis hiefür aus dem Baue des menschlichen Körpers"], [4, 73, "Beweis hiefür aus den von den Menschen erfundenen Künsten"], [5, 85, "Beweis hiefür aus der Herrschaft des Menschen über die vernunftlosen Thiere"], [6, 103, "Reichthum und Armuth sind dem menschlichen Leben nützlich"], [7, 121, "Der Unterschied zwischen Dienern und Herren ist dem menschlichen Leben nothwendig"], [8, 137, "Rechtschaffenen Knechten schadet es nicht, böse Herren zu haben"], [9, 161, "Daß die Tugend nicht unbelohnt bleibe, wenn gleich der Lohn im gegenwärtigen Leben nicht immer sichtbar ist. Von der Auferstehung der Leiber"], [10, 179, "Gott hat einst nicht nur für die Juden, sondern überhaupt für alle Menschen Sorge getragen. Von der Menschwerdung des Erlösers"]], "end": 205},
+{"id": "bkv-scan.rufinus-expositio-symboli", "author": "Rufinus of Aquileia", "title": "Commentarius In Symbolum Apostolorum", "file": "fathers-de-scans/rufinus-expositio-symboli.xml", "of": "tmp385.tmp385.opp-lat1", "volume": "dietraktateoderg0000zeno", "books": [{"pages": [399, 465], "chapters": 44, "plain": true}], "translator": "Heinrich Brüll"},
+{"id": "bkv-scan.zeno-tractatus", "author": "Zeno of Verona", "title": "Tractates", "file": "fathers-de-scans/zeno-tractatus.xml", "books": [{"n": 1, "letters": {"dietraktateoderg0000zeno": [
+ [1, "Über den Glauben", 40, 1086, 50, 99999, 6],
+ [2, "Über die Hoffnung, den Glauben und die Liebe", 53, 1223, 66, 99999, 9],
+ [3, "Über die Gerechtigkeit", 69, 1084, 78, 99999, 7],
+ [4, "Über die Keuschheit", 80, 311, 90, 1202, 7],
+ [5, "Über die Enthaltsamkeit", 91, 1907, 100, 99999, 9],
+ [6, "Über die Geduld", 102, 1038, 111, 99999, 8],
+ [7, "Über die Demuth", 113, 2051, 119, 99999, 5],
+ [8, "Über die Furcht", 121, 290, 125, 99999, 3],
+ [9, "Über die Habsucht I", 127, 281, 133, 99999, 6],
+ [10, "Über die Habsucht II", 134, 1725, 138, 99999, 5],
+ [11, "Über die Habsucht III", 139, 1670, 140, 99999, 1],
+ [12, "Über den Geist und Körper", 143, 746, 152, 99999, 9],
+ [13, "Über die Beschneidung", 154, 2405, 165, 99999, 11],
+ [14, "Über den geistigen Aufbau des Hauses Gottes", 168, 1528, 173, 99999, 6],
+ [15, "Über die dreifache Gattung von Opfern", 175, 1541, 183, 99999, 6],
+ [16, "Über die Auferstehung", 186, 2246, 202, 99999, 14]
+]}}, {"n": 2, "letters": {"dietraktateoderg0000zeno": [
+ [1, "Über die Zeugung des Sohnes gegen die Arianer", 207, 1634, 209, 99999, 2],
+ [2, "Über die Zeugung des Sohnes", 210, 1657, 213, 1243, 1],
+ [3, "Über die Genesis oder die ewige Zeugung des Sohnes Gottes", 213, 1909, 214, 99999, 0],
+ [4, "Über die Genesis oder die ewige Zeugung des Sohnes Gottes", 215, 1635, 217, 1227, 0],
+ [5, "Über den Glauben oder die ewige Zeugung des Sohnes", 217, 1856, 220, 1288, 2],
+ [6, "Über das Schriftwort: „Wenn er das Reich Gott und dem Vater übergeben haben wird“", 220, 1935, 226, 1211, 4],
+ [7, "Über die Geburt des Herrn I", 226, 1755, 232, 1385, 4],
+ [8, "Über die Geburt des Herrn II", 232, 1892, 236, 1308, 2],
+ [9, "Über die Geburt und Majestät des Herrn", 236, 1808, 239, 1240, 2],
+ [10, "Über Abraham I", 239, 1842, 242, 99999, 4],
+ [11, "Über Abraham II", 243, 1754, 248, 99999, 4],
+ [12, "Über Abraham III", 249, 1763, 251, 99999, 2],
+ [13, "Über den Traum Jakobs", 252, 1688, 259, 99999, 5],
+ [14, "Über Judas", 260, 1622, 267, 99999, 4],
+ [15, "Über Job", 268, 1649, 272, 1258, 2],
+ [16, "Über Susanna", 272, 1931, 273, 99999, 0],
+ [17, "Über den Propheten Jonas", 274, 1731, 278, 99999, 3],
+ [18, "Über den himmlischen Geburtstag des heiligen Arkadius", 279, 1910, 286, 1295, 4],
+ [19, "Über das Wort der Genesis: „Lasset uns den Menschen machen nach unsrem Ebenbild und Gleichniß“", 286, 1848, 287, 99999, 0],
+ [21, "Über den hundertsten Psalm", 289, 1738, 294, 1248, 3],
+ [22, "Über Jesaias I", 294, 1847, 298, 99999, 3],
+ [23, "Über Jesaias II", 299, 1523, 299, 99999, 0],
+ [24, "Über Jesaias III", 300, 1541, 300, 99999, 0],
+ [25, "Über Jesaias IV", 301, 1459, 301, 99999, 0],
+ [26, "Über Jesaias V", 302, 1561, 302, 99999, 0],
+ [27, "Über Jesaias VI. Von dem Liede über den Weinberg", 303, 1560, 306, 99999, 3],
+ [28, "Über Jesaias VII", 307, 1486, 308, 99999, 0],
+ [29, "Über Jesaias VIII oder über die Ankunft Christi in der Welt", 309, 1539, 309, 99999, 0],
+ [30, "Einladung zum Taufbrunnen I", 310, 1566, 311, 99999, 0],
+ [31, "Einladung zum Taufbrunnen II", 312, 1519, 312, 99999, 0],
+ [32, "Einladung zum Taufbrunnen III", 313, 1125, 313, 99999, 0],
+ [33, "Einladung zum Taufbrunnen IV", 314, 1380, 314, 99999, 0],
+ [34, "Einladung zum Taufbrunnen V", 315, 1580, 315, 99999, 0],
+ [35, "Einladung zum Taufbrunnen VI", 316, 1179, 316, 99999, 0],
+ [36, "Einladung zum Taufbrunnen VII", 317, 1336, 317, 99999, 0],
+ [37, "Einladung zum Taufbrunnen VIII", 318, 1470, 318, 99999, 0],
+ [38, "An die Neophyten nach der Taufe I", 319, 1166, 320, 99999, 0],
+ [39, "An die Neophyten nach der Taufe II", 321, 1564, 322, 99999, 0],
+ [40, "An die Neophyten nach der Taufe III", 323, 1246, 324, 99999, 0],
+ [42, "An die Neophyten nach der Taufe V", 325, 2376, 326, 99999, 0],
+ [43, "An die Neophyten nach der Taufe VI. Über die zwölf Zeichen", 327, 1434, 330, 99999, 0],
+ [44, "An die Neophyten nach der Taufe VII", 331, 1502, 332, 99999, 0],
+ [45, "Am Ostersonntage I", 333, 1048, 334, 99999, 0],
+ [46, "Über das Osterfest II", 335, 1112, 335, 99999, 0],
+ [48, "Über das Osterfest IV", 336, 2018, 336, 99999, 0],
+ [49, "Über das Osterfest V", 337, 1314, 337, 99999, 0],
+ [50, "Über das Osterfest VI", 338, 1523, 339, 99999, 0],
+ [51, "Über das Osterfest VII", 340, 1400, 340, 99999, 0],
+ [52, "Über das Osterfest VIII", 341, 1327, 341, 99999, 0],
+ [53, "Über das Osterfest IX", 342, 1373, 342, 99999, 0],
+ [54, "Über den Auszug I", 343, 1456, 344, 99999, 0],
+ [55, "Über den Auszug II", 345, 1386, 346, 99999, 0],
+ [56, "Über den Auszug III", 347, 1200, 347, 99999, 0],
+ [57, "Über den Auszug IV", 348, 1411, 349, 99999, 0],
+ [59, "Über den Auszug VI", 350, 2338, 351, 99999, 0],
+ [60, "Über den Auszug VII", 352, 1378, 353, 99999, 0],
+ [61, "Über den Auszug VIII", 354, 1322, 354, 99999, 0],
+ [62, "Über den Auszug IX", 355, 1516, 356, 99999, 0],
+ [63, "Über den Auszug X", 357, 1378, 358, 99999, 0],
+ [64, "Über den Auszug XI", 359, 1360, 359, 99999, 0],
+ [65, "Über den Auszug XII", 360, 1078, 360, 99999, 0],
+ [66, "Über den Auszug XIII", 361, 1441, 361, 99999, 0],
+ [68, "Über den Auszug XV", 362, 2373, 363, 99999, 0],
+ [69, "Über Daniel I", 364, 1385, 365, 99999, 0],
+ [70, "Über Daniel II", 366, 1465, 367, 99999, 0],
+ [71, "Über Daniel III", 368, 1286, 368, 99999, 0],
+ [72, "Über Daniel IV", 369, 1127, 369, 99999, 0],
+ [73, "Über Daniel V", 370, 1414, 370, 99999, 0],
+ [74, "Über Daniel VI", 371, 1311, 371, 99999, 0],
+ [75, "Über Daniel VII", 372, 1356, 372, 99999, 0],
+ [76, "Über Daniel VIII", 373, 1435, 373, 99999, 0],
+ [77, "Über Daniel IX", 374, 1447, 375, 99999, 0]
+]}}]},
+{"id": "bkv-scan.dionysius-ecclesiastical-hierarchy", "author": "Dionysius Areopagita", "title": "De ecclesiastica hierarchia", "file": "fathers-de-scans/dionysius-ecclesiastical-hierarchy.xml", "of": "pg3.de-ecclesiastica-hierarchia", "summed": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von dem Wesen der kirchlichen Hierarchie", 413, 1560, 421, 99999, 5]
+ ]}},
+ {"n": 2, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von der Erleuchtung (Taufe). Einleitung", 422, 1640, 424, 589, 0],
+  [2, "Von der Erleuchtung (Taufe). Das Geheimniß der Erleuchtung", 424, 680, 429, 1612, 8],
+  [3, "Von der Erleuchtung (Taufe). Betrachtung", 429, 1700, 437, 99999, 8]
+ ]}},
+ {"n": 3, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von der Synaxis (Vereinigung). Einleitung", 438, 1650, 440, 882, 0],
+  [2, "Von der Synaxis (Vereinigung). Das Geheimniß der Vereinigung oder Kommunion", 440, 1050, 442, 643, 0],
+  [3, "Von der Synaxis (Vereinigung). Betrachtung", 442, 750, 462, 99999, 15]
+ ]}},
+ {"n": 4, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von der Weihe des Öles. Einleitung", 463, 1550, 464, 259, 0],
+  [2, "Von der Weihe des Öles. Das Geheimniß der Weihe", 464, 380, 464, 1849, 0],
+  [3, "Von der Weihe des Öles. Betrachtung", 464, 1950, 476, 99999, 12]
+ ]}},
+ {"n": 5, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von der Priesterweihe. Einleitung", 477, 1620, 486, 1634, 7],
+  [2, "Von der Priesterweihe. Das Geheimniß der Priesterweihen", 486, 1720, 487, 890, 0],
+  [3, "Von der Priesterweihe. Betrachtung", 487, 990, 492, 2700, 8]
+ ]}},
+ {"n": 6, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von den eingeweihten Ordnungen. Einleitung", 493, 1550, 496, 1037, 3],
+  [2, "Von den eingeweihten Ordnungen. Das Geheimniß der Mönchsweihe", 496, 1140, 497, 1103, 0],
+  [3, "Von den eingeweihten Ordnungen. Betrachtung", 497, 1200, 501, 1600, 6]
+ ]}},
+ {"n": 7, "letters": {"diemozarabischeu0000cath": [
+  [1, "Von den Weihen an den Entschlafenen. Einleitung", 502, 1640, 505, 1713, 3],
+  [2, "Von den Weihen an den Entschlafenen. Das Geheimniß", 505, 1890, 507, 530, 0],
+  [3, "Von den Weihen an den Entschlafenen. Betrachtung", 507, 630, 519, 1000, 11]
+ ]}}
+]},
+{"id": "bkv-scan.liturgy-of-james", "author": "Liturgies", "title": "The Divine Liturgy of James", "file": "fathers-de-scans/liturgy-of-james.xml", "of": "fathers.liturgies-divine-liturgy-of-james", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Katechumenen-Messe. Vorbereitungsgebete", 34, 1545, 36, 2256, 4],
+  [2, "Kleiner Eingang", 36, 2307, 39, 1790, 4],
+  [3, "Kleine Ektenie", 39, 1841, 41, 1525, 3],
+  [4, "Die Schriftlesung", 41, 1576, 42, 306, 0],
+  [5, "Große Ektenie und Entlassung der Katechumenen", 42, 357, 46, 1094, 3]
+ ]}},
+ {"n": 2, "letters": {"diemozarabischeu0000cath": [
+  [1, "Messe der Gläubigen. Großer Eingang", 46, 1523, 48, 1322, 3],
+  [2, "Das Symbolum", 48, 1373, 48, 2186, 0],
+  [3, "Friedenskuß", 48, 2237, 49, 99999, 2],
+  [4, "Große Ektenie", 50, 295, 53, 1464, 2],
+  [5, "Offertorium", 53, 1515, 58, 315, 2],
+  [6, "Präfation und Trisagion", 58, 366, 59, 1321, 0],
+  [7, "Consekration", 59, 1372, 63, 2429, 3],
+  [8, "Fürbitten für die Lebendigen und für die Verstorbenen", 63, 2480, 68, 99999, 0],
+  [9, "Gebete vor der heiligen Kommunion", 69, 319, 74, 1366, 4],
+  [10, "Kommunion", 74, 1417, 76, 2117, 0],
+  [11, "Danksagung nach der heiligen Kommunion", 76, 2168, 77, 903, 0],
+  [12, "Letzter Eingang", 77, 954, 79, 850, 2],
+  [13, "Schlußgebete", 79, 901, 82, 1894, 4]
+ ]}}
+]},
+{"id": "bkv-scan.liturgy-of-mark", "author": "Liturgies", "title": "The Divine Liturgy of Mark", "file": "fathers-de-scans/liturgy-of-mark.xml", "of": "fathers.liturgies-divine-liturgy-of-mark", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Katechumenen-Messe. Fürbitten", 88, 1516, 91, 2272, 3],
+  [2, "Kleiner Eingang", 91, 2323, 94, 1980, 3],
+  [3, "Schriftlesung", 94, 2031, 95, 99999, 0],
+  [4, "Große Ektenie und Entlassung", 96, 329, 98, 2054, 0]
+ ]}},
+ {"n": 2, "letters": {"diemozarabischeu0000cath": [
+  [1, "Messe der Gläubigen. Großer Eingang", 99, 1554, 100, 867, 2],
+  [2, "Friedenskuß", 100, 918, 101, 776, 0],
+  [3, "Offertorium und Symbolum", 101, 827, 102, 1907, 0],
+  [4, "Präfation und Fürbitten", 102, 1958, 110, 1023, 0],
+  [5, "Consekration", 110, 1074, 113, 1085, 3],
+  [6, "Gebete vor der heiligen Kommunion", 113, 1136, 116, 2331, 4],
+  [7, "Kommunion", 116, 2382, 117, 2316, 0],
+  [8, "Danksagung nach der Kommunion", 117, 2367, 118, 2015, 0],
+  [9, "Schlußgebete", 118, 2066, 120, 2094, 3]
+ ]}}
+]},
+{"id": "bkv-scan.liturgy-of-chrysostom", "author": "Liturgies", "title": "The Divine Liturgy of Saint John Chrysostom", "file": "fathers-de-scans/liturgy-of-chrysostom.xml", "of": "early.the-divine-liturgy-of-saint-john-chrysostom", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Proskomidie. Die Vorbereitung der Liturgen", 126, 1770, 133, 297, 5],
+  [2, "Die eigentliche Proskomidie", 133, 348, 142, 99999, 4],
+  [3, "Übergang zur Liturgie", 143, 334, 145, 1184, 2]
+ ]}},
+ {"n": 2, "letters": {"diemozarabischeu0000cath": [
+  [1, "Katechumenen-Messe. Allgemeine Gebete", 146, 1726, 155, 2107, 2],
+  [2, "Der kleine Eingang", 155, 2158, 159, 1195, 2],
+  [3, "Schriftlesung", 159, 1246, 162, 1561, 0],
+  [4, "Ektenie und Entlassung der Katechumenen", 162, 1612, 166, 2654, 2]
+ ]}},
+ {"n": 3, "letters": {"diemozarabischeu0000cath": [
+  [1, "Messe der Gläubigen. Großer Eingang", 167, 1539, 172, 99999, 3],
+  [2, "Große Ektenie und Opfergebet", 173, 312, 175, 1656, 0],
+  [3, "Der Friedenskuß", 175, 1707, 176, 686, 0],
+  [4, "Das Symbolum", 176, 737, 177, 1047, 0],
+  [5, "Präfation und Trisagion", 177, 1098, 179, 1071, 0],
+  [6, "Consekration", 179, 1122, 182, 2262, 3],
+  [7, "Fürbitten", 182, 2313, 187, 1342, 0],
+  [8, "Gebete vor der heiligen Kommunion", 187, 1393, 191, 1500, 5],
+  [9, "Die Kommunion", 191, 1551, 197, 1172, 2],
+  [10, "Letzter Eingang", 197, 1223, 199, 99999, 2],
+  [11, "Die Austheilung des Antidors", 200, 328, 202, 1401, 2],
+  [12, "Schlußgebete", 202, 1452, 205, 1394, 2]
+ ]}}
+]},
+{"id": "bkv-scan.liturgy-of-basil", "author": "Liturgies", "title": "The Divine Liturgy of Saint Basil", "file": "fathers-de-scans/liturgy-of-basil.xml", "of": "early.the-divine-liturgy-of-saint-basil", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Messe der Gläubigen. Großer Eingang", 212, 1299, 216, 99999, 3],
+  [2, "Große Ektenie und Opfergebet", 217, 321, 219, 759, 0],
+  [3, "Der Friedenskuß", 219, 810, 219, 1975, 0],
+  [4, "Das Symbolum", 219, 2026, 219, 99999, 0],
+  [5, "Präfation und Trisagion", 220, 267, 222, 575, 0],
+  [6, "Consekration", 222, 626, 227, 1086, 3],
+  [7, "Die Fürbitten", 227, 1137, 233, 2304, 0],
+  [8, "Gebete vor der heiligen Kommunion", 233, 2355, 237, 1094, 3]
+ ]}}
+]},
+{"id": "bkv-scan.liturgy-of-the-presanctified", "author": "Liturgies", "title": "The Liturgy of the Presanctified Gifts", "file": "fathers-de-scans/liturgy-of-the-presanctified.xml", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Vesperofficium. Eingang der Vesper", 246, 1299, 254, 1186, 3],
+  [2, "Große Ektenie", 254, 1237, 255, 2130, 0],
+  [3, "Die Gradualpsalmen", 255, 2181, 266, 2329, 0],
+  [4, "Der kleine Eingang", 266, 2380, 272, 841, 0],
+  [5, "Die Schriftlesung", 272, 892, 274, 2321, 0],
+  [6, "Ektenie und Entlassung der Katechumenen", 274, 2372, 278, 1944, 2]
+ ]}},
+ {"n": 2, "letters": {"diemozarabischeu0000cath": [
+  [1, "Die Liturgie. Großer Eingang", 279, 1399, 281, 1764, 2],
+  [2, "Große Ektenie", 281, 1815, 283, 1989, 0],
+  [3, "Gebete vor der heiligen Kommunion", 283, 2040, 285, 1844, 3],
+  [4, "Danksagung", 285, 1895, 286, 797, 0],
+  [5, "Schlußgebete", 286, 848, 287, 2844, 0]
+ ]}}
+]},
+{"id": "bkv-scan.mozarabic-liturgy", "author": "Liturgies", "title": "The Mozarabic Liturgy", "file": "fathers-de-scans/mozarabic-liturgy.xml", "translator": "Theodor Kranzfelder", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Vorbereitungsgebete in der Sakristei", 307, 1245, 311, 756, 0],
+  [2, "Staffelgebet", 311, 807, 315, 1207, 0],
+  [3, "Vormesse", 315, 1258, 317, 2069, 0],
+  [4, "Introitus", 317, 2120, 327, 1446, 0],
+  [5, "Offertorium", 327, 1497, 332, 1201, 0],
+  [6, "Messe der Gläubigen", 332, 1252, 338, 1394, 0],
+  [7, "Gedächtnißfeier der Heiligen und im Kirchenfrieden Gestorbenen", 338, 1445, 341, 1146, 0],
+  [8, "Der Friedenskuß", 341, 1197, 344, 1472, 0],
+  [9, "Lobpreisung Gottes. Präfation und Sanktus", 344, 1523, 348, 1215, 0],
+  [10, "Die heilige Wandlung (Kanon)", 348, 1266, 351, 1468, 0],
+  [11, "Glaubensbekenntniß. Brechung des Brodes. Das Gebet des Herrn", 351, 1519, 356, 967, 0],
+  [12, "Der Segen und die heilige Kommunion", 356, 1018, 360, 2464, 0]
+ ]}}
+]},
+{"id": "bkv-scan.ambrosian-liturgy", "author": "Liturgies", "title": "The Ambrosian Liturgy", "file": "fathers-de-scans/ambrosian-liturgy.xml", "translator": "Theodor Kranzfelder", "rites": true, "books": [
+ {"n": 1, "letters": {"diemozarabischeu0000cath": [
+  [1, "Vormesse", 367, 1122, 377, 1119, 0],
+  [2, "Offertorium und Credo", 377, 1170, 382, 1200, 0],
+  [3, "Präfation, Canon und Wandlung", 382, 1251, 392, 1168, 0],
+  [4, "Brodbrechen, Vaterunser, Friedenskuß, Communion", 392, 1219, 397, 926, 0],
+  [5, "Danksagung und Segen", 397, 977, 399, 1294, 0]
+ ]}}
+]}
 ]}

@@ -199,6 +199,9 @@ class _WordDetailsState extends State<_WordDetails> {
     ),
   );
 
+  static final _trailingWordPunct = RegExp(r'[,.;·:]+$');
+  static final _trailingNamedPunct = RegExp(r'[\s,.;·:]+$');
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -211,7 +214,7 @@ class _WordDetailsState extends State<_WordDetails> {
       word.$3,
       marks: _shelf.showPoints,
       caseEndings: _shelf.showCaseEndings,
-    ).trim().replaceAll(RegExp(r'[,.;·:]+$'), '');
+    ).trim().replaceAll(_trailingWordPunct, '');
     final edLayer = _pack.layer(editionLayer);
     final editionText = edLayer == null
         ? null
@@ -219,7 +222,7 @@ class _WordDetailsState extends State<_WordDetails> {
             for (var t = word.$2; t < word.$3; t++)
               '${edLayer.value(t).isEmpty ? _pack.layer('text')!.value(t) : edLayer.value(t)}'
                   '${_pack.layer('after')!.value(t)}',
-          ].join().trim().replaceAll(RegExp(r'[,.;·:]+$'), '');
+          ].join().trim().replaceAll(_trailingWordPunct, '');
     final hasDiff = editionText != null && editionText.isNotEmpty && editionText != diplomatic;
     final shownHeadline = hasDiff && _shelf.showEdition ? editionText : diplomatic;
     const bavli = 'sefaria.bavli.';
@@ -249,7 +252,7 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           ),
         // In the text of a manuscript or a stage.
-        for (final a in _pack.annotationsOf(_pack.passageOf(word.$2)))
+        for (final a in _pack.annotationsOf(widget.detail.passage))
           if (a.type == stateMark && a.start < word.$3 && a.end > word.$2)
             Padding(
               padding: const EdgeInsets.only(top: 2),
@@ -294,7 +297,7 @@ class _WordDetailsState extends State<_WordDetails> {
                       ? null
                       : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
                 ),
-              if (_pack.layerNames.contains('segment')) ...[
+              if (_pack.hasLayer('segment')) ...[
                 SourceCredit(info),
                 Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
               ],
@@ -565,7 +568,7 @@ class _WordDetailsState extends State<_WordDetails> {
     if (byHow.containsKey('A0')) byHow.remove('subject');
     String text(NamedWord w) {
       final at = _pack.passageOf(w.from);
-      final word = _pack.text(w.from, w.to).replaceAll(RegExp(r'[\s,.;·:]+$'), '');
+      final word = _pack.text(w.from, w.to).replaceAll(_trailingNamedPunct, '');
       return at == passage ? word : '$word (${shownRef(_pack.refs[at], info.references)})';
     }
 

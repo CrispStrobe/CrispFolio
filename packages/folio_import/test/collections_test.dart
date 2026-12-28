@@ -82,7 +82,7 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 131),
+      ('hq-arabic', 140),
       ('dcgas', 15),
       ('hq-hebrew', 14),
       ('arabic-vocalized', 52),
@@ -1715,7 +1715,7 @@ void main() {
     expect({for (final w in latin) w.id}, {for (var n = 1; n <= 221; n++) 'migne-latina.$n'});
     expect(latin.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
     final greek = await worksOf(named('patrologia-graeca-migne'));
-    expect(greek, hasLength(305));
+    expect(greek, hasLength(312));
     expect(
       {for (final w in greek) int.parse(w.id.split('.')[1])},
       {for (var n = 1; n <= 161; n++) n},

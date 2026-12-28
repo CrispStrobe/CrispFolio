@@ -2440,11 +2440,12 @@
   "migne-graeca.43": {
    "scan": "patrologiae_cursus_completus_gr_vol_043",
    "from": "https://archive.org/download/patrologiae_cursus_completus_gr_vol_043/patrologiae_cursus_completus_gr_vol_043_djvu.xml",
-   "bytes": 3916308,
+   "bytes": 3837448,
    "columns": [
     "43"
    ],
-   "legible": "grc"
+   "legible": "grc",
+   "read": "tool/read_greek.py"
   },
   "migne-graeca.45.la": {
    "scan": "bim_early-english-books-1641-1700_1858_45",
@@ -4195,6 +4196,69 @@
    "bytes": 2928918,
    "legible": "grc",
    "read": "tool/read_greek.py"
+  },
+  "migne-graeca.41.la": {
+   "scan": "patrologiaecurs126migngoog",
+   "from": "https://archive.org/download/patrologiaecurs126migngoog/patrologiaecurs126migngoog_djvu.xml",
+   "columns": [
+    "41"
+   ],
+   "bytes": 3370700,
+   "legible": "la"
+  },
+  "migne-graeca.42.la": {
+   "scan": "patrologicursus101migngoog",
+   "from": "https://archive.org/download/patrologicursus101migngoog/patrologicursus101migngoog_djvu.xml",
+   "columns": [
+    "42"
+   ],
+   "bytes": 3509044,
+   "legible": "la"
+  },
+  "migne-graeca.43.la": {
+   "scan": "patrologicursus96migngoog",
+   "from": "https://archive.org/download/patrologicursus96migngoog/patrologicursus96migngoog_djvu.xml",
+   "columns": [
+    "43"
+   ],
+   "bytes": 4845457,
+   "legible": "la"
+  },
+  "migne-graeca.44.la": {
+   "scan": "patrologiaecursu44mignuoft",
+   "from": "https://archive.org/download/patrologiaecursu44mignuoft/patrologiaecursu44mignuoft_djvu.xml",
+   "columns": [
+    "44"
+   ],
+   "bytes": 3414410,
+   "legible": "la"
+  },
+  "migne-graeca.86.2.la": {
+   "scan": "patrologicursus59migngoog",
+   "from": "https://archive.org/download/patrologicursus59migngoog/patrologicursus59migngoog_djvu.xml",
+   "columns": [
+    "86"
+   ],
+   "bytes": 4551356,
+   "legible": "la"
+  },
+  "migne-graeca.87.1.la": {
+   "scan": "patrologiaecurs267unkngoog",
+   "from": "https://archive.org/download/patrologiaecurs267unkngoog/patrologiaecurs267unkngoog_djvu.xml",
+   "columns": [
+    "87"
+   ],
+   "bytes": 4139999,
+   "legible": "la"
+  },
+  "migne-graeca.88.la": {
+   "scan": "bim_early-english-books-1641-1700_1860_88",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_1860_88/bim_early-english-books-1641-1700_1860_88_djvu.xml",
+   "columns": [
+    "88"
+   ],
+   "bytes": 4795489,
+   "legible": "la"
   }
  }
 }

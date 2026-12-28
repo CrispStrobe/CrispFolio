@@ -242,11 +242,11 @@ class _ViewBar extends StatelessWidget {
     final first = pack.passageCount > 0 ? pack.start(0) : 0;
     final latin =
         byWord &&
-        (pack.layerNames.contains('translit') ||
+        (pack.hasLayer('translit') ||
             primary != null && rendersWordsOf(pack, primary) ||
             (pack.tokenCount > 0 &&
                 transliterate(pack.layer('text')!.value(first), pack.info.language) != null));
-    final glosses = byWord && pack.layerNames.contains('gloss');
+    final glosses = byWord && pack.hasLayer('gloss');
     final isLinked = primary != null && linked(pack, primary);
     final fittingLinkModels = primary == null
         ? const <WordLinkModel>[]
@@ -254,9 +254,7 @@ class _ViewBar extends StatelessWidget {
     final better = fittingLinkModels.firstOrNull;
     final allOpen = [pack, ...activeCompared];
     final points = allOpen.any((p) => hasAddedMarks(p.info));
-    final edition = allOpen.any(
-      (p) => p.layerNames.contains(editionLayer) || hasDiplomaticAnnotations(p),
-    );
+    final edition = allOpen.any((p) => p.hasLayer(editionLayer) || hasDiplomaticAnnotations(p));
     final aristotle = allOpen.any(hasBekkerColumns);
     final places = aristotle || allOpen.any((p) => p.places.isNotEmpty);
     final caseEndings = allOpen.any(
@@ -277,9 +275,9 @@ class _ViewBar extends StatelessWidget {
         better != null &&
         !isLinkedBy(better, pack.info, primary.info);
     final hasScores = allOpen.any(
-      (p) => p.layerNames.any((n) => n == 'mt-score' || n.startsWith('link:')),
+      (p) => p.hasLayer('mt-score') || p.layerNames.any((n) => n.startsWith('link:')),
     );
-    final hasLetterScores = allOpen.any((p) => p.layerNames.contains(markScoreLayer));
+    final hasLetterScores = allOpen.any((p) => p.hasLayer(markScoreLayer));
     final hasOptions =
         hasScores ||
         hasLetterScores ||

@@ -261,10 +261,13 @@ class _DetailViewState extends State<DetailView> {
   );
 }
 
+final _strongPattern = RegExp(r'^[GH]\d+[a-z]?$');
+final _lemmaMetaPattern = RegExp(r'[\s"|&*?]');
+
 /// A query for every form of a word, or null if it cannot be written.
 String? _formsQuery(Map<String, String> token) {
   final strong = token['strong'], lemma = token['lemma'];
-  if (strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)) return 'strong:$strong';
-  if (lemma != null && !RegExp(r'[\s"|&*?]').hasMatch(lemma)) return 'lemma=$lemma';
+  if (strong != null && _strongPattern.hasMatch(strong)) return 'strong:$strong';
+  if (lemma != null && !_lemmaMetaPattern.hasMatch(lemma)) return 'lemma=$lemma';
   return null;
 }

@@ -186,6 +186,43 @@ class German(unittest.TestCase):
         self.assertEqual(list(passages(f'1. Siehe Herodot I, 1. 2. Buch. {LONG}\n\n2. „So sprach er.“', numbers='beginning')), ['1', '2'])
         self.assertEqual(list(passages(f'Kein Mönch gehe allein. {LONG}\n\nKein Mönch trinke Wein. {LONG}', numbers='paragraphs')), ['1', '2'])
 
+    def test_a_word_that_goes_on_overleaf_is_whole(self):
+        for said in ('{{hws|se|select|hyph=}}', '{{hws|se|lect|title=select}}', '{{hws|s=se|e=lect|title=select}}', '{{hws|s=se|e=lect}}'):
+            self.assertEqual(passages(f'Four hundred {said} {{{{hwe|lect|select}}}} men.', numbers='whole'), passages('Four hundred select men.', numbers='whole'))
+
+    def test_letters_set_apart_keep_the_last_one(self):
+        self.assertEqual(passages('{{initial|S|ing}}, up to the river {{sp|Kôphe|n,}} by two.', numbers='whole'), passages('Sing, up to the river Kôphen, by two.', numbers='whole'))
+
+    def test_a_fragment_takes_its_text_from_the_page_it_refers_to(self):
+        pages = {'Frag. XX.': '{{c|Of the Indus.}}\n\nSee Arrian.', 'Indica': 'Another matter. The Indus is a great river, he says. The Nile is not.'}
+        replace = [['See Arrian.*?(?=The Indus is)', ''], ['(he says[.]).*', r'\1']]
+        work = {
+            'id': 'x',
+            'author': 'Megasthenes',
+            'title': 'Fragmenta',
+            'source': '',
+            'wikisource': '',
+            'numbers': 'whole',
+            'pages': [['18', 'Frag. XX.', 'Indica']],
+            'per': {'18': {'replace': replace}},
+        }
+        tei, count = wikisource_tei.convert(work, types.SimpleNamespace(text=pages.get))
+        self.assertEqual(count, 1)
+        self.assertRegex(tei, 'n="18">\\s*<head>Of the Indus.</head>\\s*<p>The Indus is a great river, he says.</p>')
+        replace.append(['no such words', ''])
+        with self.assertRaises(AssertionError):
+            wikisource_tei.convert(work, types.SimpleNamespace(text=pages.get))
+
+    def test_mistakes_of_the_transcription_are_mended(self):
+        local, wikisource_tei.LOCAL = wikisource_tei.LOCAL, None
+        self.addCleanup(setattr, wikisource_tei, 'LOCAL', local)
+        self.assertEqual(wikisource_tei.corrected({'id': 'x'}, '<p>The king¬ dom . He said . . . what?</p><p>To the end .</p>'), '<p>The kingdom. He said . . . what?</p><p>To the end.</p>')
+        wikisource_tei.CORRECTIONS['x'] = [['peopie', 'people']]
+        self.assertEqual(wikisource_tei.corrected({'id': 'x'}, 'peopie, peopies'), 'people, peopies')
+        with self.assertRaises(AssertionError):
+            wikisource_tei.corrected({'id': 'x'}, 'people')
+        del wikisource_tei.CORRECTIONS['x']
+
     def test_chapters_begin_with_given_words(self):
         wiki = types.SimpleNamespace(text=lambda title: 'Alle Menschen lieben. Ferner lieben sie.\n\nUnd ferner lieben sie wieder.')
         work = {

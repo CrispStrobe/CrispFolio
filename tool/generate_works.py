@@ -1331,6 +1331,15 @@ def arabic_wikisource():
                                        'science': 'Science and learning'})
 
 
+def persian_wikisource():
+    return wikisource('Persian', 'fa', {'literature': 'Literature', 'religion': 'Religion'})
+
+
+def latin_wikisource():
+    return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'history': 'History and travel',
+                                      'law': 'Law', 'literature': 'Literature', 'poetry': 'Poetry and drama', 'science': 'Science'})
+
+
 def hadith():
     data = json.loads(read(HERE + '/tool/hadith_works.json'))
     for w in data['works']:
@@ -1509,6 +1518,8 @@ COLLECTIONS = {
     'yerushalmi-commentaries': lambda: sefaria_files('yerushalmi-commentaries', 'sefaria_yerushalmi_works'),
     'hebrew-wikisource': hebrew_wikisource,
     'arabic-wikisource': arabic_wikisource,
+    'persian-wikisource': persian_wikisource,
+    'latin-wikisource': latin_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

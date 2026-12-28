@@ -7,4 +7,5 @@
   pull request which checks ran.
 - **Additions of texts and data need no question first either.** The owner has agreed to all of them for good: when a
   batch passes the checks, put it on `main`, say what came in, and go on with the next. A pull request is not needed for
-  them. Changes of the app or of how it behaves are not meant.
+  them. That holds for uploads to the owner's Hugging Face dataset `cstr/crispfolio-sources`, too: new texts, and better versions
+  in place of those offered, once licence and quality are checked (2026-12-28). Changes of the app or of how it behaves are not meant.

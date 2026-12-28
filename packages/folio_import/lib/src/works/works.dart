@@ -39,6 +39,7 @@ import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'latin_wikisource.g.dart' deferred as latin_wikisource;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'medieval_tei.g.dart' deferred as medieval_tei;
 import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
@@ -63,6 +64,7 @@ import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
 import 'persian_translations.g.dart' deferred as persian_translations;
+import 'persian_wikisource.g.dart' deferred as persian_wikisource;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
@@ -281,6 +283,12 @@ Future<String> rowsOf(String collection) async {
     case 'arabic-wikisource':
       await arabic_wikisource.loadLibrary();
       return arabic_wikisource.rows;
+    case 'persian-wikisource':
+      await persian_wikisource.loadLibrary();
+      return persian_wikisource.rows;
+    case 'latin-wikisource':
+      await latin_wikisource.loadLibrary();
+      return latin_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;
