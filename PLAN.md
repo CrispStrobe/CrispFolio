@@ -477,6 +477,8 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
 
 **OTZ-05 fourth acquisition claim (2026-12-29):** 61 historical responsa, Musar and early Hasidism titles, 77 Hebrew version records reviewed against live Sefaria licence/index metadata; 55 dated PD candidates for exact-payload validation, 15 unknown rights held, one conflicting Wikisource PD/SA label held, remaining version issues recorded. Preserve all earlier immutable receipts; correct four earlier explicitly OCR-labelled Sefaria witnesses in reader/catalogue metadata without changing their text hashes. One narrow publication job only after local reader validation.
 
+**OTZ-04/05 fifth acquisition claim (2026-12-29):** reconcile all original-language edition records under the Otzar Jewish Thought, Kabbalah, Musar and Reference categories against the latest exact HF paths and pending TC/OTZ registries. Explicit version/translation licence and author/attribution review before payload acquisition; distinguish held audit URLs from actually staged sources; pursue Tier B alternatives for withheld historical texts. Prioritize edited text over OCR; do not start a parallel HF write while OTZ batch four is pending.
+
 Keep CI small. Consolidate publication into one job per batch and check the
 published files against their receipts before enabling new downloads.
 
