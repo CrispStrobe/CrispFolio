@@ -454,6 +454,8 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 
 - Reviewed namespace-qualified `learningSense` identity support and attested form/POS/morphology index (frequency, first edition/ref, late forms, CLI and reader) implemented. Local 14/14 learning + CLI tests, analyzer clean. No production sense mappings or inferred principal parts have been fabricated; curated grammars and reviewed mappings still require acquisition and validation. Targeted remote #52402931551 ran old PR head: package tests passed, Flutter analysis stopped on formatting-induced brace lints; app formatting restored to 100 columns locally, full Flutter/device rerun remains pending.
 
+- **LEARN-09 settings:** skill, review-only / new-card quota, and multiple-choice preference now persist with the private profile, with backward-compatible v1 loading and fail-closed validation; shared `learn-preferences` CLI/MCP and due queue defaults. 15/15 focused local learning/CLI tests, analyzer clean. Multiple user profile management and native/browser restart tests remain open.
+
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
 Reconcile candidate titles with existing holdings. Verify each edition, volume, author and source licence independently.
