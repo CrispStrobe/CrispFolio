@@ -6,6 +6,8 @@
    [`frak2021`](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/) of Mannheim University Library. 98.8 % of the words of Ambrose's *De fuga saeculi* were right.
 2. `lex.py FOLDER` (with proofread TEI) and `fix.py` collect misread words (`mebr` for `mehr`), but only if a German dictionary does not know them.
    Then `again.py` reads the worst pages a second time, and the word lists are made anew.
+   `tall.py VOLUME…` repairs lines whose first word was read together with the first letter of the short line below.
+   `greek.py` reads the Greek words in the text again with Tesseract's own model `grc`; what it proposes has to be looked over.
    `by_hand/` holds the pages that no program can read, copied from their pictures, and single corrected lines, mostly of headings.
    For a book in roman type, read it with both `frak2021` and `MODEL=deu`; `roman.py` then joins the two.
 3. `hocr.py` and `scan.py` leave out running heads and notes, by the size of the letters and the gaps between the lines, and make paragraphs and headings.

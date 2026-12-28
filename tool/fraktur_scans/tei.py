@@ -18,6 +18,7 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     twice     of a volume: images of pages that were photographed again, from … to; they are left out
     shift     added to the numbers of the chapters, for one that the print counts otherwise
     summaries a summary stands between the heading and the text and is left out
+    margin    the numbers of the sections stand in the margin; in by_hand/lines.json they are written into the lines, `⟦3⟧`
     psalms    a commentary on the psalms: chapters are psalms and sections verses
     translator  if the work has another than its volume
     spelled   the chapters are counted in words, before this noun: `Vierte Frage`
@@ -432,7 +433,26 @@ def speeches(v, w):
             at = T[i].index(start)
             out.append((n, a, title, [(None, T[:i] + [T[i][:at]])]))
             n, T = m, [T[i][at:]] + T[i + 1 :]
-        out.append((n, a, title, [(m, [t for _, t in x]) for m, x in sections(T, w['mark'])] if w.get('mark') else [(None, T)]))
+        if w.get('margin'):
+            T = beside(T)
+        S = [(m, [t for _, t in x]) for m, x in sections(T, w['mark'], skips=w.get('skips', False))] if w.get('mark') else [(None, T)]
+        out.append((n, a, title, [(m, [t.replace(VERSE, '') for t in x]) for m, x in S]))
+    return out
+
+
+# stands before the number of a verse, which is not that of a section
+VERSE = '\u2063' * 4
+
+
+def beside(T):
+    """Paragraphs of a text whose sections are numbered in the margin; there `4. So wie er uns` is a verse that is explained."""
+    out = []
+    for t in T:
+        if m := re.match(r'\W{0,2}⟦(\d+)⟧ ?', t):
+            t = f'{m[1]}. {t[m.end():]}'
+        elif re.match(r'\W{0,3}[\dIl]{1,3}\W', t):
+            t = VERSE + t
+        out.append(t)
     return out
 
 
