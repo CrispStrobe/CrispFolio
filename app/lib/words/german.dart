@@ -6,6 +6,7 @@ const german = {
   "Section position: {0}% · about {1} min left":
       "Abschnittsposition: {0}% · ca. {1} Min. verbleibend",
   "{0}% position in text, {1} words in all": "{0}% Textposition, insgesamt {1} Wörter",
+  "This edition has ambiguous passage references.": "Die Stellenangaben dieser Ausgabe sind nicht eindeutig.",
   "Reading plan": "Leseplan",
   "Commercial use": "Kommerzielle Nutzung",
   "Offline storage": "Offline-Speicherung",

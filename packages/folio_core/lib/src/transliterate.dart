@@ -15,8 +15,10 @@ String? transliterate(String text, String language, {bool caseEndings = true}) {
   final isGreek = family == 'greek' && language != 'cop';
   final isArabicFamily = family == 'arabic';
   if (!isGreek && !isArabicFamily) return null;
-  final key = (text, language, isArabicFamily && caseEndings);
-  final cached = _translitCache[key];
+  // Only keep short interlinear units. Long passages can be unique and
+  // would otherwise keep both source and output alive after closing a text.
+  final key = text.length <= 128 ? (text, language, isArabicFamily && caseEndings) : null;
+  final cached = key == null ? null : _translitCache[key];
   if (cached != null) return cached;
   final String result;
   if (isGreek) {
@@ -26,6 +28,7 @@ String? transliterate(String text, String language, {bool caseEndings = true}) {
     final input = !caseEndings && hasCaseEndings(language) ? withoutArabicCaseEndings(text) : text;
     result = _arabic(input, persian: persian);
   }
+  if (key == null) return result;
   if (_translitCache.length >= _translitCacheMax) {
     _translitCache.remove(_translitCache.keys.first);
   }

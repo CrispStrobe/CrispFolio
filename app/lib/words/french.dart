@@ -6,6 +6,7 @@ const french = {
   "Section position: {0}% · about {1} min left":
       "Position dans la section : {0}% · env. {1} min restantes",
   "{0}% position in text, {1} words in all": "Position dans le texte : {0}%, {1} mots au total",
+  "This edition has ambiguous passage references.": "Les références de cette édition sont ambiguës.",
   "Reading plan": "Plan de lecture",
   "Commercial use": "Utilisation commerciale",
   "Offline storage": "Stockage hors ligne",

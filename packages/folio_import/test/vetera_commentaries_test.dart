@@ -18,10 +18,7 @@ String tei(String lang, String kind, String heading, String reading) =>
 void main() {
   test('paired source references survive different translated headings', () {
     final grc = Pack.open(
-      importVeteraCommentary(
-        tei('grc', 'edition', 'Λόγος', 'λόγος'),
-        info('grc'),
-      ).pack.build(),
+      importVeteraCommentary(tei('grc', 'edition', 'Λόγος', 'λόγος'), info('grc')).pack.build(),
     );
     final en = Pack.open(
       importVeteraCommentary(
@@ -40,22 +37,13 @@ void main() {
   });
   test('reject malformed reference, duplicate and foreign language', () {
     final raw = tei('grc', 'edition', 'Λόγος', 'λόγος');
+    expect(() => importVeteraCommentary(raw, info('en')), throwsFormatException);
     expect(
-      () => importVeteraCommentary(raw, info('en')),
+      () => importVeteraCommentary(raw.replaceAll('section-44', 'section-20'), info('grc')),
       throwsFormatException,
     );
     expect(
-      () => importVeteraCommentary(
-        raw.replaceAll('section-44', 'section-20'),
-        info('grc'),
-      ),
-      throwsFormatException,
-    );
-    expect(
-      () => importVeteraCommentary(
-        raw.replaceAll('section-44', 'bad'),
-        info('grc'),
-      ),
+      () => importVeteraCommentary(raw.replaceAll('section-44', 'bad'), info('grc')),
       throwsFormatException,
     );
   });

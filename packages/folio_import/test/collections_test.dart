@@ -34,6 +34,37 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('commentaries preserve both edition pins, translator status and store limits', () async {
+    final pairs = <String, Map<String, PackInfo>>{};
+    final kinds = <String>[];
+    for (final tier in ['a', 'b']) {
+      final collection = named('vetera-commentaries-$tier');
+      final works = await worksOf(collection);
+      expect(works, hasLength(tier == 'a' ? 21 : 19));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        final info = entry.info();
+        final [path, revision, digest] = work.place.split('|');
+        expect(info.licence.availableInCorpus(forStore: true), tier == 'a');
+        expect(info.notes, contains(work.description));
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final slug = path.split('/')[3];
+        (pairs[slug] ??= {})[info.language] = info;
+        if (info.language == 'en') kinds.add(info.edition!);
+        final files = Files({path: 'corrupt'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      }
+    }
+    expect(pairs, hasLength(20));
+    for (final pair in pairs.values) {
+      expect(isSameWork(pair['grc']!, pair['en']!), isTrue, reason: pair['en']!.title);
+    }
+    expect(kinds.where((s) => s.startsWith('Historical human')), hasLength(2));
+    expect(kinds.where((s) => s.startsWith('Provisional AI')), hasLength(18));
+  });
+
   test('Persian translation provenance and Hafis tiers follow the edition', () async {
     final collection = named('persian-translations');
     final works = await worksOf(collection);

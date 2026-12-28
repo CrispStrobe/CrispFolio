@@ -2,6 +2,20 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Vetera Novis · Greek philosophy in English": "Vetera Novis · Griechische Philosophie auf Englisch",
+  "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 englische Kommentare und ein griechischer Text. Zwei historische Übersetzungen und 18 vorläufige KI-Übersetzungen.",
+  "Public domain or CC BY 4.0 by edition": "Je nach Ausgabe gemeinfrei oder CC BY 4.0",
+  "Vetera Novis · Greek commentaries": "Vetera Novis · Griechische Kommentare",
+  "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 griechische Ausgaben mit entsprechenden englischen Abschnittsnummern. Optionaler Download außerhalb der Store-Versionen.",
+  "Unsupported commentary language": "Nicht unterstützte Kommentarsprache",
+  "Wrong commentary witness language": "Falsche Sprache der Kommentarausgabe",
+  "Missing or repeated commentary section ID": "Fehlende oder doppelte Abschnittskennung im Kommentar",
+  "Empty commentary section": "Leerer Kommentarabschnitt",
+  "No commentary sections": "Keine Kommentarabschnitte",
+  "Provisional AI working translation": "Vorläufige KI-Arbeitsübersetzung",
+  "Historical human translation": "Historische Übersetzung von Menschenhand",
+  "Corrected digital Greek edition": "Korrigierte digitale griechische Ausgabe",
+  "Greek edition; digitization review required": "Griechische Ausgabe, Digitalisierung zu prüfen",
   "Creation": "Schöpfung",
   "Mercy": "Barmherzigkeit",
   "Justice": "Gerechtigkeit",

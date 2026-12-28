@@ -37,6 +37,7 @@ import 'tei.dart';
 import 'translators.dart';
 import 'treebanks.dart';
 import 'turns.dart';
+import 'vetera_commentaries.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'wikisource.dart';
@@ -213,6 +214,8 @@ class Collection {
             'tafsir',
             'quran-studies',
             'persian-translations',
+            'vetera-commentaries-a',
+            'vetera-commentaries-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -599,6 +602,12 @@ Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
 );
+
+Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) async {
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importVeteraCommentary(source, info);
+}
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(
@@ -2247,6 +2256,27 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'vetera-commentaries-a',
+    title: 'Vetera Novis · Greek philosophy in English',
+    about:
+        '20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain or CC BY 4.0 by edition',
+    credit: 'Vetera Novis',
+    source: 'https://veteranovis.org',
+    build: _commentaryPair,
+  ),
+  Collection(
+    id: 'vetera-commentaries-b',
+    title: 'Vetera Novis · Greek commentaries',
+    about:
+        '19 Greek editions with matching English section references. Optional downloads outside store builds.',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Vetera Novis',
+    source: 'https://veteranovis.org',
+    build: _commentaryPair,
   ),
   Collection(
     id: 'vetera-novis',

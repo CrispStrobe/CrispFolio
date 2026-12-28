@@ -347,6 +347,24 @@ void main() {
     });
   });
 
+  test('transliteration keeps script rules and optional case endings separate', () {
+    for (var pass = 0; pass < 2; pass++) {
+      expect(transliterate('و', 'ar'), 'w');
+      expect(transliterate('و', 'fa'), 'v');
+      expect(transliterate('الْحَمْدُ', 'ar'), 'al-ḥamdu');
+      expect(transliterate('الْحَمْدُ', 'ar', caseEndings: false), 'al-ḥamd');
+      expect(transliterate('ο\u0314', 'grc'), 'ho');
+      expect(transliterate('ο\u0314', 'cop'), isNull);
+      for (var i = 0; i < 520; i++) {
+        expect(transliterate('λόγος $i', 'grc'), 'logos $i');
+      }
+    }
+    expect(
+      transliterate(List.filled(50, 'λόγος').join(' '), 'grc'),
+      List.filled(50, 'logos').join(' '),
+    );
+  });
+
   test('transliteration', () {
     expect(transliterate('Ἐν ἀρχῇ ἦν ὁ λόγος', 'grc'), 'En archē ēn ho logos');
     expect(transliterate('υἱός', 'grc'), 'huios');

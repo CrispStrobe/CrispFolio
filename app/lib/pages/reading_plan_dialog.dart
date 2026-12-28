@@ -63,6 +63,14 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
     }
   }
 
+  Future<void> _start() async {
+    try {
+      await _save(ReadingProgress(_plan(_requested), DateTime.now()));
+    } on ArgumentError {
+      if (mounted) setState(() => _error = tr('This edition has ambiguous passage references.'));
+    }
+  }
+
   Future<void> _save(ReadingProgress next) async {
     setState(() {
       _loading = true;
@@ -93,8 +101,7 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
       content: SizedBox(
         width: 520,
         height: 440,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: ListView(
           children: [
             Text(widget.pack.info.title),
             if (_loading) const LinearProgressIndicator(),
@@ -116,9 +123,7 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
                 onChanged: _loading ? null : (n) => setState(() => _requested = n!),
               ),
               FilledButton(
-                onPressed: _loading || widget.pack.passageCount == 0
-                    ? null
-                    : () => _save(ReadingProgress(_plan(_requested), DateTime.now())),
+                onPressed: _loading || widget.pack.passageCount == 0 ? null : _start,
                 child: Text(tr('Start reading plan')),
               ),
             ] else ...[
@@ -136,10 +141,9 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
                       : () => Navigator.pop(context, days[progress.next].first),
                   child: Text(tr('Continue reading')),
                 ),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: days.length,
-                  itemBuilder: (_, i) {
+              for (var i = 0; i < days.length; i++)
+                Builder(
+                  builder: (_) {
                     final day = days[i];
                     final completed = progress.completions[i] ?? 0;
                     return ListTile(
@@ -169,7 +173,6 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
                     );
                   },
                 ),
-              ),
             ],
           ],
         ),
@@ -188,9 +191,8 @@ class _ReadingPlanDialogState extends State<_ReadingPlanDialog> {
                       ),
                     );
                     if (context.mounted)
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(tr('Reading progress copied'))));
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text(tr('Reading progress copied'))));
                   },
             child: Text(tr('Copy progress')),
           ),

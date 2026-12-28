@@ -88,6 +88,8 @@ import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'talmud_novellae.g.dart' deferred as talmud_novellae;
 import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
+import 'vetera_commentaries_a.g.dart' deferred as vetera_commentaries_a;
+import 'vetera_commentaries_b.g.dart' deferred as vetera_commentaries_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
@@ -114,6 +116,12 @@ Future<String> rowsOf(String collection) async {
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'vetera-commentaries-a':
+      await vetera_commentaries_a.loadLibrary();
+      return vetera_commentaries_a.rows;
+    case 'vetera-commentaries-b':
+      await vetera_commentaries_b.loadLibrary();
+      return vetera_commentaries_b.rows;
     case 'dcgas':
       await dcgas.loadLibrary();
       return dcgas.rows;

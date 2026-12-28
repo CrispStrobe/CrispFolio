@@ -66,13 +66,13 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_publish_hafez_ocr.py'
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{aligned,core,facing_columns,line_groups,line_layout,ocr_comparison,spans,translation,work_identity}_test.dart \
-            packages/folio_import/test/{carried_speakers,church_fathers,collections,hebrew_wikisource,plato,quotations,scanned_columns,speakers,turns,work_corpus}_test.dart \
+            packages/folio_core/test/{aligned,core,facing_columns,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
+            packages/folio_import/test/{alto,carried_speakers,church_fathers,collections,hebrew_wikisource,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,work_corpus}_test.dart \
             packages/folio_translate/test/htr_abi_test.dart \
-            packages/folio_tools/test/{aids,crisp_nlp,editorial_alignment,ocr_export,parallel_navigation,who_speaks}_test.dart
+            packages/folio_tools/test/{aids,crisp_nlp,editorial_alignment,ocr_export,parallel_navigation,reading_parity_commands,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
-            test/{sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation}_test.dart \
+            test/{reading_plan,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation}_test.dart \
             test/{crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
       - name: Configure git
         run: |
