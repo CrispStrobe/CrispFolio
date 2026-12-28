@@ -205,6 +205,35 @@ void main() {
     expect(standTogether(greek, latin), isTrue);
   });
 
+  test('running numbers of paragraphs do not make volumes stand together', () {
+    Pack numbered(String id, String language) {
+      final pack = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'nobody',
+          source: 'test',
+        ),
+      );
+      for (var p = 1; p <= 20; p++) {
+        pack.passage('$p');
+        for (var w = 0; w < 5; w++) {
+          pack.token('w$p$w');
+        }
+      }
+      return Pack.open(pack.build());
+    }
+
+    final latin = numbered('migne-graeca.88.la', 'la');
+    expect(standTogether(numbered('migne-graeca.88', 'grc'), latin), isFalse);
+    expect(standTogether(latin, numbered('migne-graeca.88', 'grc')), isFalse);
+    expect(standTogether(numbered('pg88.agathias', 'grc'), latin), isFalse);
+    // Other texts with the same numbers do.
+    expect(standTogether(numbered('other', 'grc'), latin), isTrue);
+  });
+
   test('volumes know each other by their ids', () {
     expect(sameVolume('pg.124'), {
       'migne-graeca.124',
