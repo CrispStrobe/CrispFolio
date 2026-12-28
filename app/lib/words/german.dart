@@ -1,5 +1,11 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Due reviews only": "Nur fällige Wiederholungen",
+  "Export Anki TSV with stable identity and rights":
+      "Anki-TSV mit dauerhafter Kennung und Rechteangaben exportieren",
+  "Attested inflections": "Belegte Flexionsformen",
+  "First 20 forms shown; all are available in the CLI.":
+      "Hier stehen die ersten 20 Formen. Die Befehlszeile zeigt alle an.",
   "Spelling from context": "Schreibweise im Kontext",
   "Restore the exact source form, including its diacritics.":
       "Gib die genaue Wortform der Quelle mit allen diakritischen Zeichen ein.",
@@ -1877,10 +1883,4 @@ const german = {
   'translation of #{0}': 'Übersetzung von #{0}',
   'links #{0}': 'verknüpft mit #{0}',
   'by {0}': 'von {0}',
-  'Export Anki TSV with stable identity and rights':
-      'Anki-TSV mit stabiler Kennung und Rechten exportieren',
-  'Attested inflections': 'Belegte Flexionsformen',
-  'First 20 forms shown; all are available in the CLI.':
-      'Die ersten 20 Formen werden angezeigt; alle sind über die CLI verfügbar.',
-  'Due reviews only': 'Nur fällige Wiederholungen',
 };

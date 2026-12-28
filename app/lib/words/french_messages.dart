@@ -2,6 +2,17 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "ReF: diplomatic German theology and mysticism excerpts":
+      "ReF · Extraits diplomatiques de théologie et de mystique allemandes",
+  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Leçons de manuscrits et d’imprimés anciens, notamment de Seuse, Tauler, Merswin, Bucer et Luther",
+  "Zwingli and Swiss Reformation: selected historical translations":
+      "Zwingli et la Réforme suisse · Choix de traductions historiques",
+  "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
+      "Traductions anglaises de 1901, dont les soixante-sept articles, des lettres et la dispute",
+  "Plato · Spanish Wikisource": "Platon · Wikisource en espagnol",
+  "Historical translations by Patricio de Azcárate, optional Tier B.":
+      "Traductions historiques de Patricio de Azcárate, en option au niveau B.",
+  "Invalid review preferences": "Préférences de révision non valides",
   "Compact asset is not Tier A: {0}": "Le fichier compact ne relève pas du niveau A : {0}",
   "Incomplete reviewed file list: {0}": "Liste des fichiers vérifiés incomplète : {0}",
   "Missing or wrong size: {0}": "Fichier absent ou taille incorrecte : {0}",
@@ -17,13 +28,6 @@ const frenchMessages = {
   "Incomplete GLTP source: {0}": "Source GLTP incomplète : {0}",
   "Invalid GLTP ref/text row: {0}": "Ligne GLTP avec référence et texte non valide : {0}",
   "Incomplete GLTP edition": "Édition GLTP incomplète",
-  "ReF: diplomatic German theology and mysticism excerpts":
-      "ReF : extraits diplomatiques de théologie et de mystique allemandes",
-  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Leçons de manuscrits historiques et d’imprimés anciens, notamment Seuse, Tauler, Merswin, Bucer et Luther",
-  "Zwingli and Swiss Reformation: selected historical translations":
-      "Zwingli et la Réforme suisse : sélection de traductions historiques",
-  "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
-      "Traductions anglaises de 1901, dont les Soixante-Sept Articles, lettres et disputations",
   "Reformed & Puritan Library": "Bibliothèque réformée et puritaine",
   "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 48 classiques EEBO-TCP (catégorie A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",

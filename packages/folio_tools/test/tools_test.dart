@@ -1335,6 +1335,7 @@ void main() {
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
       'learn-coverage': {'text': 'gnt'},
+      'learn-preferences': {'skill': 'spelling', 'new': 0, 'multiple': 'no'},
       'learn-review': {'text': 'gnt'},
       'learn-answer': {
         'text': 'gnt',
