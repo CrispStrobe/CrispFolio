@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/src/athenaeus.dart';
+import 'package:folio_import/src/quotations.dart';
 import 'package:folio_import/src/athenaeus_quotes.dart';
+import 'package:folio_import/src/gellius_quotes.dart';
 import 'package:test/test.dart';
 
 final _info = PackInfo(
@@ -23,13 +24,18 @@ const _source =
 
 void main() {
   Pack read(int count) {
-    final result = importAthenaeus(
+    final result = importQuotations(
       _source,
       _info,
       quotes: {
-        'x': (count: count, authors: {'Alexis': '0', 'Xenarchus': '1'}),
+        'x': (
+          by: 'Athenaeus',
+          setOff: true,
+          count: count,
+          authors: {'Alexis': '0', 'Xenarchus': '1'},
+        ),
       },
-    );
+    )!;
     expect(result.warnings, count == 3 ? isEmpty : hasLength(1));
     return Pack.open(result.pack.build());
   }
@@ -47,12 +53,36 @@ void main() {
     expect(found('speaker:Athenaeus βολβ*'), hasLength(2));
   });
 
+  test('a quotation within a speech is by whom it quotes', () {
+    final result = importQuotations(
+      '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">'
+      '<div type="textpart" subtype="chapter" n="1"><p>Tum Favorinus: <q>Ennius</q>, inquit, <q>scripsit '
+      '<quote rend="blockquote"><l>o Tite tute</l></quote> olim</q>. Haec ille.</p></div>'
+      '</div></body></text></TEI>',
+      _info,
+      quotes: {
+        'x': (by: 'Gellius', setOff: false, count: 3, authors: {'Favorinus': '0-1', 'Ennius': '2'}),
+      },
+    )!;
+    final pack = Pack.open(result.pack.build()), names = pack.layer(speakerLayer)!;
+    expect(
+      [for (var t = 0; t < pack.tokenCount; t++) names.value(t)],
+      [
+        ...['Gellius', 'Gellius', 'Favorinus', 'Gellius', 'Favorinus'],
+        ...['Ennius', 'Ennius', 'Ennius', 'Favorinus', 'Gellius', 'Gellius'],
+      ],
+    );
+  });
+
   test('other quotations than expected name nobody', () {
     expect(read(4).layerNames, isNot(contains(speakerLayer)));
   });
 
   test('each quotation has one author at most', () {
-    for (final MapEntry(key: id, value: (:count, :authors)) in athenaeusQuotes.entries) {
+    for (final MapEntry(key: id, value: (:count, :authors, by: _, setOff: _)) in {
+      ...athenaeusQuotes,
+      ...gelliusQuotes,
+    }.entries) {
       final seen = <int>{};
       for (final MapEntry(key: author, value: numbers) in authors.entries) {
         for (final run in numbers.split(' ')) {

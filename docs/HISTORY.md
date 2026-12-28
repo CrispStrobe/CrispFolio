@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Whom Gellius quotes.** In the *Noctes Atticae* (Rolfe's Latin text), 1,353 quotations and speeches of six words and more now know whose they
+  are: 137 persons (`gellius_quotes.dart`). `speaker:Cato terra*` finds only Cato's own words, and `speaker:Favorinus` what the philosopher
+  says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
+  among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
+  since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
 - **Who says what in Schleiermacher's Plato.** 25 dialogues in German can be searched by speaker, as the Greek
   can: what Sokrates says of virtue, or Kallikles. The scan often has the names misread (`Sox.`, `Kırr.`, `Tir.`) or
   not at all, so they are found by the order of the speakers in the Greek, and put right in the text. Each work
