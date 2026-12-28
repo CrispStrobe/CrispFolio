@@ -34,6 +34,57 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('Persian translation provenance and Hafis tiers follow the edition', () async {
+    final collection = named('persian-translations');
+    final works = await worksOf(collection);
+    expect(collection.licenceSummary, contains('CC BY-SA 3.0 US'));
+    for (final (id, suffix) in [
+      ('persian-en.hafez-divan-clarke', 'hafez.divan.perseus-eng1.xml'),
+      ('persian-de.hafez-divan-hammer', 'hafez.divan.perseus-ger1.xml'),
+    ]) {
+      final info = collection.entry(works.singleWhere((w) => w.id == id)).info();
+      expect(info.licence.id, 'CC-BY-SA-3.0-US');
+      expect(info.licence.availableInCorpus(forStore: true), isFalse);
+      expect(info.licence.availableInCorpus(forStore: false), isTrue);
+      expect(info.attribution, contains('Maryam Foradi and Saeed Majidi'));
+      expect(info.source, endsWith(suffix));
+    }
+    final bell = collection
+        .entry(works.singleWhere((w) => w.id == 'persian-en.hafez-poems-bell'))
+        .info();
+    expect(bell.licence.storeSafe, isTrue);
+    expect(bell.source, 'https://www.gutenberg.org/ebooks/74883');
+    expect(bell.attribution, contains('https://www.gutenberg.org/license'));
+  });
+
+  test('independent Hafis print OCR verifies bytes and never borrows aligned references', () async {
+    final collection = named('persian-translations');
+    const path = 'authors/hafez/works/divan/test/en-ocr.txt';
+    const revision = '0123456789012345678901234567890123456789';
+    final raw = Uint8List.fromList(utf8.encode('First paragraph.\n\nSecond paragraph.'));
+    final fields = [
+      'persian-en.hafez-divan-clarke-ocr-test',
+      'en',
+      '1',
+      'Hafez',
+      'The Dīvān (Clarke, raw OCR)',
+      'Clarke 1891',
+      '$path|$revision|${sha256.convert(raw)}',
+      'LicenseRef-Public-Domain',
+      'Toronto',
+    ];
+    final entry = collection.entry(Work(fields.join('\t')));
+    expect(entry.info().licence.storeSafe, isTrue);
+    final files = Files({path: raw});
+    final result = await entry.build(files.call);
+    expect(files.asked.single, contains('/resolve/$revision/$path'));
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageCount, 2);
+    expect(refsOf(pack).every((ref) => ref.startsWith('ocr.${entry.info().id}.')), isTrue);
+    final corrupt = Files({path: 'corrupted'});
+    await expectLater(entry.build(corrupt.call), throwsFormatException);
+  });
+
   test('private Quran files are checked and stay outside corpus downloads', () {
     for (final id in ['quran', 'bubenheim']) {
       expect(localQuranSource(id)?.path, endsWith('/quran.json'));

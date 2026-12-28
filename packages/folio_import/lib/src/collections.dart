@@ -110,6 +110,7 @@ class Collection {
     required this.source,
     required this._build,
     this.notes = const [],
+    this.licenceSummary,
     this.closedToBrowsers = false,
     this.alsoMade = false,
     this.madeAt = CatalogueEntry.ourPacks,
@@ -124,6 +125,9 @@ class Collection {
 
   /// The licence of its texts, unless a text has its own.
   final String licence;
+
+  /// Display text for a collection with more than one rights classification.
+  final String? licenceSummary;
   final String credit;
   final String source;
   final List<String> notes;
@@ -208,6 +212,7 @@ class Collection {
             'historical-arabic-judaica',
             'tafsir',
             'quran-studies',
+            'persian-translations',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -1682,10 +1687,13 @@ final List<Collection> collections = [
         'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, '
         'Ghazali’s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
+    licenceSummary: 'Public domain (Tier A); Perseus CC BY-SA 3.0 US (Tier B)',
     credit:
-        'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
-    source: 'https://www.gutenberg.org',
+        'Project Gutenberg, Internet Archive and Perseus Digital Library; see each edition for its source and rights.',
+    source:
+        'https://github.com/CrispStrobe/CrispFolio/blob/main/docs/SOURCES.md#persian-poets-in-english-and-german',
     notes: const [
+      'The Perseus Clarke and Hammer-Purgstall editions are CC BY-SA 3.0 US, not public domain; the original historical translations are public domain. The Perseus editions are download-only, outside store builds.',
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
@@ -1705,17 +1713,25 @@ final List<Collection> collections = [
       'Field’s Alchemy of Happiness, made from a Hindustani version, has something for one in eight of Ghazali’s '
           'paragraphs. Each passage has the number of the Persian paragraphs that it renders or sums up.',
     ],
-    build: (info, work, fetch) async => importTei(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+    build: (info, work, fetch) async {
+      if (work.place.split('|').first.endsWith('-ocr.txt')) {
+        final result = importOcr(await _verifiedWitness(work, fetch), info);
+        // Independent, unaligned print OCR must not acquire the Persian couplet IDs.
+        result.pack.rename((ref) => 'ocr.${work.id}.$ref');
+        return result;
+      }
+      return importTei(
+        await fetch(
+          Uri.https(
+            'huggingface.co',
+            '/datasets/cstr/crispfolio-sources/resolve/$_persianCommit/${work.place}',
+          ),
         ),
-      ),
-      info,
-      cited: true,
-      headingsAbove: true,
-    ),
+        info,
+        cited: true,
+        headingsAbove: true,
+      );
+    },
   ),
   Collection(
     id: 'church-fathers',

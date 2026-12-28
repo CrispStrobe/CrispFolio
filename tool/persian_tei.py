@@ -530,6 +530,9 @@ def main():
     with open(os.path.join(HERE, 'persian_translations_works.json')) as f:
         works = json.load(f)['works']
     for work in works:
+        # Independent historical OCR is mirrored byte-for-byte, not converted to aligned TEI.
+        if work.get('form') == 'raw-ocr':
+            continue
         if only and work['id'] not in only:
             continue
         if 'archive' in work:
