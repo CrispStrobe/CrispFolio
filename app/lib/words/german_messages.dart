@@ -466,6 +466,9 @@ const germanMessages = {
       'Kommentar ohne Zeichen in dem Text, den er erklärt',
   'comment that does not tell its place in the text':
       'Kommentar, der seine Stelle im Text nicht nennt',
+  'Commentaries on the Mishneh Torah': 'Kommentare zur Mischne Tora',
+  'Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha’ar HaMelekh, Ohr Sameach and others, to read beside the book': 'Migdal Os, Kirjat Sefer, Mischne LaMelech, Scha’ar HaMelech, Or Sameach und andere, neben dem Buch zu lesen',
+  'Sefaria’s copy lacks some sections, such as chapter 8 of Damages to Property. They come from Hebrew Wikisource itself.': 'Der Kopie von Sefaria fehlen einige Abschnitte, etwa Kapitel 8 der Vermögensschäden. Sie stammen aus der hebräischen Wikisource selbst.',
   'No pages of the Talmud': 'Keine Seiten des Talmuds',
   'comment whose line was not found put after the one before':
       'Kommentar ohne gefundene Zeile zum vorigen gestellt',
