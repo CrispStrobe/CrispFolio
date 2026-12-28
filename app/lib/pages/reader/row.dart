@@ -514,7 +514,9 @@ class _RowState extends State<_Row> {
     final ref = otherPack.refs[passage], theme = widget.rowStyle.theme;
     final showRef =
         part.from == otherPack.start(passage) &&
-        (alone || otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
+        (alone ||
+            registeredEditorialAlignment(widget.pack, otherPack) != null ||
+            otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
     final doubt = part.to == otherPack.end(passage) ? _doubt(theme, otherPack, passage) : null;
     final words = _words(context, otherPack, part, isSource: false, knownPassage: passage);
     final Widget body = !showRef && doubt == null

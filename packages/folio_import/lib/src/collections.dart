@@ -16,6 +16,7 @@ import 'fragments.dart';
 import 'greek_edition.dart';
 import 'gutenberg.dart';
 import 'hadith.dart';
+import 'hebrew_wikisource.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
@@ -2549,6 +2550,24 @@ final List<Collection> collections = [
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
     build: _sefariaLibrary,
+  ),
+  Collection(
+    id: 'hebrew-wikisource',
+    title: 'Hebrew books from Wikisource',
+    about:
+        'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, '
+        'the Rashba’s Torat HaBayit and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = HebrewWikisourcePages(work.place);
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. '
+          'Some references, such as those to pages of the Talmud, are missing in our source.',
+    ],
   ),
   Collection(
     id: 'midrash',

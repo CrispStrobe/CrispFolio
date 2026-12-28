@@ -1,0 +1,92 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+void main() {
+  final books = collections.singleWhere((c) => c.id == 'hebrew-wikisource');
+
+  // Rows 7 to 9 and 40, in the order for reading.
+  const texts = {
+    40: ('ספר/הקדמה', 'הקדמה\n\nפתח דבר:\nהערות\nספר'),
+    8: ('ספר/שער א/סימן א', 'סימן א\nראשון  (שם):\nתוכן הספר\n סימן ב'),
+    9: ('ספר/שער א/סימן ב', '../\nשני, <small>קטן</small>:\n\n***\nספר על דברים'),
+    7: ('ספר/שער ב/א', 'אבלות'),
+  };
+  String placeOf(Map<int, (String, String)> texts) {
+    final all = [for (final (title, text) in texts.values) '$title\n$text\n'].join();
+    return '${sha256.convert(utf8.encode(all))};Introduction=40|Gate 1=8:1*2|Gate 2=7:1';
+  }
+
+  String answer(Iterable<int> rows) => jsonEncode({
+    'rows': [
+      for (final row in rows)
+        {
+          'row_idx': row,
+          'row': {'title': texts[row]?.$1 ?? 'אחר', 'text': texts[row]?.$2 ?? 'אחר'},
+        },
+    ],
+  });
+
+  test('the pages of a book are in the order for reading', () async {
+    final pages = HebrewWikisourcePages(placeOf(texts));
+    expect(pages.pages.map((p) => (p.row, p.place.join('.'))), [
+      (40, 'Introduction'),
+      (8, 'Gate-1.1'),
+      (9, 'Gate-1.2'),
+      (7, 'Gate-2.1'),
+    ]);
+    expect(
+      pages.addresses.map((a) => '${a.queryParameters['offset']} ${a.queryParameters['length']}'),
+      ['7 3', '40 1'],
+    );
+    final info = books.entry((await worksOf(books)).first).info();
+    final result = pages.read([
+      answer([7, 8, 9]),
+      answer([40]),
+    ], info);
+    final pack = Pack.open(result.pack.build());
+    expect(
+      {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: pack.passageText(i)},
+      {'Introduction.1': 'פתח דבר:', 'Gate-1.1.1': 'ראשון (שם):', 'Gate-1.2.1': 'שני, קטן:'},
+    );
+    expect(
+      [for (final a in result.pack.annotations) (a.start, a.data['text'])],
+      [(0, 'הקדמה'), (2, 'שער א'), (2, 'סימן א'), (4, 'סימן ב')],
+    );
+    expect(result.warnings, {
+      'category left out': 4,
+      'line of a table of contents left out': 2,
+      'reference that the source lacks': 1,
+      'part without words left out': 1,
+    });
+    expect(
+      () => pages.read([
+        answer([7, 8]),
+        answer([40]),
+      ], info),
+      throwsFormatException,
+    );
+  });
+
+  test('each book has its pages once', () async {
+    final works = await worksOf(books);
+    expect(works, hasLength(25));
+    for (final work in works) {
+      final pages = HebrewWikisourcePages(work.place);
+      expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
+      expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
+      for (final address in pages.addresses) {
+        expect(
+          int.parse(address.queryParameters['length']!),
+          lessThanOrEqualTo(100),
+          reason: work.id,
+        );
+      }
+      expect(books.entry(work).info().source, startsWith('https://he.wikisource.org/wiki/'));
+    }
+    expect(HebrewWikisourcePages(works.first.place).pages, hasLength(2020));
+  });
+}

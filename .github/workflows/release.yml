@@ -66,11 +66,11 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 dart test -j 1 \
             packages/folio_core/test/{aligned,core,facing_columns,line_groups,ocr_comparison,translation,work_identity}_test.dart \
-            packages/folio_import/test/{carried_speakers,church_fathers,collections,plato,quotations,scanned_columns,speakers,turns,work_corpus}_test.dart \
-            packages/folio_tools/test/{aids,crisp_nlp,who_speaks}_test.dart
+            packages/folio_import/test/{carried_speakers,church_fathers,collections,hebrew_wikisource,plato,quotations,scanned_columns,speakers,turns,work_corpus}_test.dart \
+            packages/folio_tools/test/{aids,crisp_nlp,editorial_alignment,parallel_navigation,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
-            test/{sessions,words,workspaces,study_preset,vowel_comparison,parallel_navigation}_test.dart \
+            test/{sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation}_test.dart \
             test/{crisp_nlp,model_catalogue,translate,word_alignment,files,ocr_local}_test.dart
       - name: Configure git
         run: |
@@ -84,6 +84,7 @@ jobs:
           after=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
           if [ "$before" != "$after" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "previous=$before" >> "$GITHUB_OUTPUT"
           else
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
@@ -101,6 +102,7 @@ jobs:
         timeout-minutes: 9
         env:
           READER_URL: ${{ steps.deployment.outputs.page_url }}
+          PREVIOUS: ${{ steps.publish.outputs.previous }}
         run: |
           # Use Chrome already on the runner. No Playwright browser installation.
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
@@ -108,7 +110,14 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
           nice -n 10 node tool/reader_smoke.mjs "$READER_URL" "$GITHUB_SHA"
-          nice -n 10 node tool/reader_upgrade.mjs app/build/web
+          previous=()
+          if [[ -n "$PREVIOUS" ]] && git cat-file -e "$PREVIOUS:version.json"; then
+            mkdir -p "$RUNNER_TEMP/previous-reader"
+            git archive "$PREVIOUS" -- . ':(exclude)readings' ':(exclude)sources' ':(exclude).github' |
+              tar -xf - -C "$RUNNER_TEMP/previous-reader"
+            previous+=("$RUNNER_TEMP/previous-reader")
+          fi
+          nice -n 10 node tool/reader_upgrade.mjs app/build/web "${previous[@]}"
 
   cli:
     name: Build CLI (${{ matrix.target }})

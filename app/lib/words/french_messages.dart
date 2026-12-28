@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Export estimated chapter comparisons as documents, CSV or JSONL, or export each edition separately.": "Exportez les comparaisons estimées de chapitres en document, CSV ou JSONL, ou exportez chaque édition séparément.",
   'Invalid alignment row': 'Ligne d’alignement non valide',
   'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
   'Nobody offers the text "{0}" for download.':
@@ -484,6 +485,10 @@ const frenchMessages = {
   'Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century': 'Philosophie, éthique, commentaires du Midrash et de la Haggada, grammaire et prières, du Moyen Âge au début du XXe siècle',
   'Kabbalah and Hasidism': 'Kabbale et hassidisme',
   'Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism': 'Sefer Yetsira, Gikatilla, Cordovero, les écrits de Haïm Vital, des commentaires du Zohar et les maîtres du hassidisme',
+  'Hebrew books from Wikisource': 'Livres hébreux de Wikisource',
+  'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, the Rashba’s Torat HaBayit and others': 'Yalkout Chimoni, Menorat HaMaor, le Maharal, Nefech HaHaïm, Mechekh Hokhma, Kedouchat Levi, Torat HaBayit du Rachba et d’autres',
+  'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. Some references, such as those to pages of the Talmud, are missing in our source.': 'Ceci est la Wikisource en hébreu de décembre 2023. Des bénévoles ont saisi les livres, et toutes les pages ne sont pas relues. Quelques renvois, par exemple aux pages du Talmud, manquent dans notre source.',
+  'line of a table of contents left out': 'ligne d’une table des matières omise',
   'Commentaries on the Jerusalem Talmud': 'Commentaires du Talmud de Jérusalem',
   'Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrków, to read beside the tractate': 'Penei Moché, Korban HaEda, le Ridbaz, le Gaon de Vilna et d’autres d’après l’édition de Piotrków, à lire à côté du traité',
   'Mishneh Torah': 'Michné Torah',

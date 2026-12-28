@@ -10,10 +10,27 @@ Completed plan items and lanes, newest first.
   19.2.40 finds it.
 - **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
   number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Source checks.** An offline CPU run imported 30 files with 1,526,624
+  tokens. All 15,309 matched translation passages led back to the same
+  passage through the Persian original. Clarke’s Hafez had 4,158 matches,
+  Hammer-Purgstall’s 3,884, Clarke’s Saadi 3,979 and Whinfield’s Rumi 3,288.
+  The run passed 559 tests with two skips. The pinned *Ethics* pair reproduced
+  1,205 English and 176 Greek chapter-bounded previews.
+- **Parallel reading in the *Nicomachean Ethics*.** The Greek and Peters
+  editions use 116 shared book and chapter markers. Facing rows and previews
+  preserve each edition’s references. Positions within a chapter are marked
+  as estimates. See the [edition checks](ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics).
+- **Study pane on narrow screens.** The visibility selector has its own row
+  at large text sizes and on small phones. Reorder and visibility controls
+  carry the section name for screen readers.
+- **Offline updates.** A failed installation releases its partial cache after
+  outstanding writes finish. A reinstall keeps the existing cache. The upgrade
+  check now accepts the previous published reader, interrupts a reading download,
+  verifies its digest on retry and checks the imported text after an offline restart.
 - **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
   3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
-  couplets, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
+  numbered entries, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
   text was corrected after the book of 1898.
 - **The whole Divan of Hafez in English and German.** Clarke (1891) and Hammer-Purgstall (1812), from Perseus, now have the numbers of the
   Persian couplets, 4,158 and 3,884 of them. 219 of the German poems had been given the number of another poem.
@@ -44,24 +61,6 @@ Completed plan items and lanes, newest first.
   since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
 - **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
   as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
-- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
-  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
-  supplied names for 241 previously unattributed quotations in Athenaeus.
-- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
-  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
-  to find where Medea says *child*. The importer skips attributions and warns
-  if fewer than 80% of words match in order.
-- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
-  three held-out volumes, coverage grew by one percentage point at comparable
-  precision ([method](DESIGN.md#collections)).
-- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
-  identifies fourteen people across seven books. Search for
-  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
-  and a cue no longer matches, the importer warns and leaves the text unlabelled.
-- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
-  1,353 quotations and speeches of six words or more. Each attribution was
-  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
-  The author index includes 53 fragmentary writers under *Apud Gellium*.
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
@@ -162,6 +161,9 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **Hebrew books from Wikisource.** 25 books with 5.1 million words that the library did not have, among them *Yalkut Shimoni*, *Menorat HaMaor* with
+  vowel points, four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah* and *Kedushat Levi*
+  ([which, and which not](SOURCES.md#hebrew-books-from-wikisource)). They can be had in the browser, too.
 - **Kessef Mishneh beside the Mishneh Torah.** Joseph Karo's commentary, 1.1 million words from Hebrew Wikisource. The import finds the
   halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh)).
 - **Gaps in the Mishneh Torah filled.** Sefaria's copy lacks 86 sections, such as *Damages to Property* 8 and *Virgin Maiden* 3, and has wrong

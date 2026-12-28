@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'editorial_alignment.dart';
 import 'match_texts.dart';
 import 'pack.dart';
 import 'word_pairs.dart';
@@ -27,7 +28,10 @@ final _volumeId = RegExp(r'^(?:pg|migne-graeca)\.(\d+(?:\.\d+)?)(?:\.(?:grc|la))
 final _workId = RegExp(r'^pg(\d+)(?:-(\d))?\.[a-z]');
 
 /// Whether the two texts can stand side by side as they are.
-bool standTogether(Pack a, Pack b) => FacingColumns.of(a, b) != null || dividedAlike(a, b);
+bool standTogether(Pack a, Pack b) =>
+    registeredEditorialAlignment(a, b) != null ||
+    FacingColumns.of(a, b) != null ||
+    dividedAlike(a, b);
 
 /// How the Greek columns of a volume of the Patrologia Graeca run beside the Latin ones that translate them, if
 /// two texts have them apart. Migne printed both on each page, line by line at the same height, so that `124.501B`
