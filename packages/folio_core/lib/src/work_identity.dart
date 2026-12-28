@@ -1027,7 +1027,8 @@ final _onShulchanArukh = RegExp(
 );
 
 final _onTur = RegExp(
-  r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-(orach-chayim|yoreh-deah|even-haezer)$',
+  r'^hebrew-law\.(?:(?:bach|beit-yosef|drisha|prisha)-|darkhei-moshe-(?!choshen))'
+  r'(orach-chayim|yoreh-deah|even-haezer|choshen-mishpat)$',
 );
 
 final _onJerusalem = RegExp(r'^yerushalmi-commentaries\.[a-z-]+\.(.+)$');

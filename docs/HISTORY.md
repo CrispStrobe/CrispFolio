@@ -22,9 +22,11 @@ Completed plan items and lanes, newest first.
   primary and mark catalogue entries as favourites before downloading.
   Dictionaries stay separate from the texts. Each book now has a bounded
   cache of plain passages that can be reclaimed with the book.
-- **Pages checks at `bd2d8677`.** Verified the release files, the first
-  Lane lookup for الرحمن, both worker revisions and model search. The
-  restart test needed a more specific target for the imported text.
+- **Pages checks at `c5ff2292`.** Verified the release files, both worker
+  revisions, model search and the first Lane lookup for الرحمن. After
+  restarting, the local text and article reopened. A fresh download
+  succeeded after the app rejected a simulated obsolete worker without
+  sending it a job. The checks ran in the existing Pages job.
 
 - **Reader and sessions.** Plain passages defer word offsets until needed.
   Rows share their text styles. Readers can update a saved session in
@@ -37,6 +39,8 @@ Completed plan items and lanes, newest first.
 - **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
   Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **The Tur is complete with its commentaries.** *Beit Yosef*, *Bach*, *Drisha* and *Prisha* now stand beside *Choshen Mishpat*, too, and
+  *Darkhei Moshe* beside the other three parts, 16,223 comments ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
 - **A download that the app was closed in comes back paused.** Its state was not saved when it began.
 - **Vowel comparison.** With two compatible models installed, passage study
   offers a read-only comparison. Each preview takes the same unvocalized

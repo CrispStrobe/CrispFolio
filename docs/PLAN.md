@@ -147,10 +147,17 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **FD-32** Compare sentence-level context with the third Hebrew model on
   held-out works. Measure errors in choosing between known vocalizations.
-- **Sefaria** The marks of *Darkhei Moshe* and of the Tur's *Choshen Mishpat*
-  do not have the numbers of the comments. Compare the quoted words
-  instead, to place these commentaries beside the Tur. Find a free text of
-  chapters 1–186 of *Mishnah Berurah*.
+- **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
+  the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
+  have no mark.
+- **Glosses on the Shulchan Arukh** Akiva Eiger, *Yad Ephraim*, Chatam Sofer,
+  *Levushei Serad*, *Nekudot HaKesef* and *Kessef HaKodashim* often name what
+  they explain ("מג"א ס"ק י"א", "סעיף ב'", "שם"). Read the section from
+  that, by the marks of *Magen Avraham*, Taz and Shakh. A first trial gives a
+  section to 95 % of Akiva Eiger on *Orach Chayim*, 87 to 99 % of *Chokhmat
+  Shlomo*, 90 % of *Netiv Chayim*, 85 % of *Levushei Serad* and 82 % of *Yad
+  Ephraim* and *Kessef HaKodashim*; at most 3 % go back in the chapter. Akiva
+  Eiger on the other parts has 38 to 60 % and needs more rules.
 - Check Rashba’s edition rights. Show the second series of Chatam Sofer on
   Chullin and Ketubot beside the tractate. Find better lines for *Haflaah*
   and *Chiddushei HaRim*, whose comments run over several paragraphs. Check for duplicate editions in
