@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
+  3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
   couplets, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
   text was corrected after the book of 1898.

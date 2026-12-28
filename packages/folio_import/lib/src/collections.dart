@@ -654,7 +654,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = '58fec8d46a990e70ad08fb8777e0878ff5dbf2a7';
+const _persianCommit = '90488901b624b33a2ce925cc3553cd5f196c76f6';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1581,7 +1581,7 @@ final List<Collection> collections = [
     title: 'Persian Poets in English and German',
     about:
         'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
-        'all six, Khayyam’s quatrains, Saadi’s Golestan, Iqbal, and Hafez, also in the German of 1812',
+        'all six, Khayyam’s quatrains, Saadi’s Golestan and Bustan, Iqbal, and Hafez, also in the German of 1812',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
@@ -1590,8 +1590,9 @@ final List<Collection> collections = [
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
-      'Clarke and Hammer-Purgstall have the whole Divan of Hafez, Bell renders 43 poems freely. w1, w2 are verses '
-          'and poems that the Persian edition lacks.',
+      'Clarke and Hammer-Purgstall have the whole Divan of Hafez, Bell renders 43 poems freely. In these two and in '
+          'Clarke’s Bustan, w1, w2 are verses and poems that the Persian edition lacks.',
+      'Programs read Clarke’s Bustan from two scans; a word may still be misread. His footnotes are left out.',
       'The English Golestan lacks sixty of the tales and Saadi’s preface.',
       'Of Whinfield’s 500 quatrains, 109 are in the Persian text; the others follow them.',
       'Whinfield translated about an eighth of the Masnavi and tells in prose what happens between; s1, s2 are '

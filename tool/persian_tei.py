@@ -2,7 +2,7 @@
 """Makes TEI of old translations of Persian poets, with the numbers of the Persian couplets.
 
 The input is a folder with the HTML files of Project Gutenberg (<number>.html), an EPUB of the Internet Archive
-(<name>.epub) and TEI files of the Perseus Digital Library (<name>.xml); the works are listed in persian_translations_works.json. The translators number their own couplets, if
+(<name>.epub), TEI files of the Perseus Digital Library (<name>.xml) and tables of couplets read from scans (<name>.tsv); the works are listed in persian_translations_works.json. The translators number their own couplets, if
 any, and divide the text otherwise than the Persian editions; `places` says which couplet of the translation renders
 which Persian one. It was found with a list of words or a language model and then read through.
 
@@ -432,14 +432,37 @@ def divan(work, page):
     return ['<div type="textpart" subtype="genre" n="ghazal">\n', *result, '</div>\n']
 
 
+def table(work, page):
+    """A poem in chapters and sections, from a table with a couplet in each row: the place in the Persian text, the page
+    of the book, and the two halves. What is not in the Persian text has the place `1.26.-`, and gets `1.26.w1`."""
+    chapters = {}
+    for row in page.strip().split('\n')[1:]:
+        place, _, *halves = row.split('\t')
+        chapter, section, line = place.split('.')
+        verses = chapters.setdefault(chapter, {}).setdefault(section, {})
+        if line == '-':
+            line = f"w{sum(n.startswith('w') for n in verses) + 1}"
+        assert line not in verses, place
+        verses[line] = ' / '.join(tidied(h, work.get('language') == 'de') for h in halves)
+    for chapter, sections in chapters.items():
+        yield f'<div type="textpart" subtype="chapter" n="{chapter}">\n'
+        for section, verses in sections.items():
+            yield f'<div type="textpart" subtype="section" n="{section}">\n'
+            yield from (f'<l n="{n}">{escape(verse, False)}</l>\n' for n, verse in verses.items())
+            yield '</div>\n'
+        yield '</div>\n'
+
+
 def header(work):
     german = work.get('language') == 'de'
     licence = ('<licence target="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</licence>' if 'perseus' in work
                else '<licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence>')
     beyond = ('what the translator has beyond the Persian text has numbers with a w. The poems stand in his order.' if 'perseus' in work
+              else 'what the translator has beyond the Persian text has numbers with a w. Preface and footnotes are left out.' if 'table' in work
               else 'what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.')
     source = (f"the Perseus Digital Library has it ({work['perseus']}.xml in PerseusDL/canonical-farsiLit),\n"
               'prepared by Maryam Foradi and Saeed Majidi, with some errors corrected' if 'perseus' in work
+              else f"programs read it from two scans of the printed book in the Internet Archive\n({work['scans']}), three readings that were compared word by word" if 'table' in work
               else f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
               else f"volunteers transcribed it for Project Gutenberg\n(no. {work['gutenberg']})")
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
@@ -460,7 +483,7 @@ def header(work):
 
 def convert(work, page):
     body = {'story': story, 'chapters': chapters, 'poems': poems, 'tales': tales, 'quatrains': quatrains, 'stanzas': stanzas,
-            'selections': selections, 'divan': divan}[work['form']](work, page)
+            'selections': selections, 'divan': divan, 'table': table}[work['form']](work, page)
     return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
 
 
@@ -475,7 +498,7 @@ def main():
             with zipfile.ZipFile(os.path.join(folder, f"{work['archive']}.epub")) as book:
                 tei = convert(work, book)
         else:
-            name = f"{work['perseus']}.xml" if 'perseus' in work else f"{work['gutenberg']}.html"
+            name = f"{work['perseus']}.xml" if 'perseus' in work else work['table'] if 'table' in work else f"{work['gutenberg']}.html"
             with open(os.path.join(folder, name), encoding='utf-8') as f:
                 tei = convert(work, f.read())
         ET.fromstring(tei.encode())

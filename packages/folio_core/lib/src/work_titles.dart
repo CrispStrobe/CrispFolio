@@ -1350,6 +1350,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae': ['Epistolae'],
   },
   'Saadi': {
+    'Bustan': ['The Bustan'],
     'Golestan': ['The Gulistan'],
   },
   'Sallust': {

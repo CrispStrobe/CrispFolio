@@ -163,9 +163,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Persian texts
 
-- More translations beside the works of the [Persian Digital Library](SOURCES.md#persian-poets-in-english-and-german): the *Bustan* by
-  Wilberforce Clarke (1879, he died in 1905; so far only as a scan, `bstnbyshaikh00sadiuoft`, with a commentary below each page) or by Edwards
-  (Project Gutenberg 60471), whose year of death neither library catalogues nor the book give.
+- German beside Saadi's *Bustan*: Friedrich Rückert's verse (1882; scan `bostanausdempers00sadiuoft`, in Fraktur, to be read
+  anew). The English one shows how: [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - English beside the works [from Ganjoor](SOURCES.md#persian-classics-from-ganjoor): FitzGerald's *Bird-Parliament* and Field's
   *Alchemy of Happiness*. Neither is on Project Gutenberg.
 

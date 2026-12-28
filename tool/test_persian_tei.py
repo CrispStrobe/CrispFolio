@@ -141,6 +141,15 @@ class PersianTei(unittest.TestCase):
             ('5', [('1', 'g / h'), ('2', 'k / l')]),
             ('w1', [('1', '(O friend) I go, ‘Abid’s / m'), ('2', 'n / o')])])
 
+    def test_a_table_has_the_place_of_each_couplet_and_what_the_persian_text_lacks(self):
+        rows = ('place\tpage\tfirst half\tsecond half\n0.1.1\t1\tIn the name\t"of God!\n0.1.-\t1\ta\tb\n0.1.-\t1\tc\td\n'
+                 '1.2.3\t26\te\tf\n1.2.2\t26\tg\th\n1.1.9\t27\ti\tj\n1.2.4\t27\tk\tl\n')
+        work = {**WORK, 'form': 'table', 'table': 't', 'scans': 's'}
+        body = ET.fromstring(persian_tei.convert(work, rows).encode()).find(f'.//{N}body')[0]
+        self.assertEqual([[(s.get('n'), [(v.get('n'), v.text) for v in s]) for s in c] for c in body], [
+            [('1', [('1', 'In the name / “of God!'), ('w1', 'a / b'), ('w2', 'c / d')])],
+            [('2', [('3', 'e / f'), ('2', 'g / h'), ('4', 'k / l')]), ('1', [('9', 'i / j')])]])
+
 
 if __name__ == '__main__':
     unittest.main()

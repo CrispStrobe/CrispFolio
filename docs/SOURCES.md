@@ -89,8 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
-| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `58fec8d4` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`; TEI in `cstr/crispfolio-sources` at `58fec8d4` | 9 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `90488901` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, Clarke’s *Bustan* from scans; TEI in `cstr/crispfolio-sources` at `90488901` | 10 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -242,7 +242,7 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 
 ### Persian Poets in English and German
 
-`tool/persian_tei.py` makes TEI of nine translations, six of which volunteers transcribed for Project Gutenberg;
+`tool/persian_tei.py` makes TEI of ten translations, six of which volunteers transcribed for Project Gutenberg;
 `tool/persian_translations_works.json` says which couplet renders which Persian one.
 
 - **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's poem in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905. We take the text
@@ -272,6 +272,12 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
 - **Saadi, *Golestan* (Ross).** 230 of the 290 tales and maxims; the edition of 1900 leaves out the others and Saadi's preface. In chapters
   1, 4 and 6 its numbers are those of our text; in the others they drift, so we read the beginnings of all tales in both languages. Two tales that Ganjoor lacks are `2.28b` and `3.4b`.
+- **Saadi, *Bustan* (Clarke).** Clarke's literal prose of 1879, a line for each half-verse. Nobody had typed it, so three readings of two scans in the Internet Archive
+  ([Toronto](https://archive.org/details/bstnbyshaikh00sadiuoft), [Digital Library of India](https://archive.org/details/in.ernet.dli.2015.110309)) were compared: for each word the majority
+  counts, and what no dictionary knows was read again, some of it in the image of the page. A wrong word may still stand here and there; the
+  [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bustan-clarke.tsv) names the page for each couplet, so that it can be corrected.
+  Clarke follows Graf's edition of 1858, in nearly the same order as our text. A language model (LaBSE) proposed the couplets and we read the weakest pairs: 3,979 of his 4,092 have the number of
+  one of the 4,015 Persian couplets, and all of 60 drawn at random were right. The other 113 are called `w1` and so on. He left out some couplets that he found indecent. His footnotes and the accents on names are not there.
 - **Khayyam, *Quatrains* (Whinfield).** Whinfield translated 500 quatrains from several manuscripts and editions, Ganjoor has the 178 of the selection of Forughi and Ghani. A language model (LaBSE) proposed
   the most similar ones, with the prose of Nicolas as a bridge, and we read every pair: 109 are the same quatrain and have its number; the other 391 follow as `w1` and
   so on, with Whinfield's own numbers. Those that only begin alike or say something similar were not joined.
