@@ -702,41 +702,45 @@ class _LearnPageState extends State<LearnPage> {
               spacing: 12,
               runSpacing: 4,
               children: [
-                DropdownButton<LearningSkill>(
-                  value: _skill,
-                  onChanged: _saving
-                      ? null
-                      : (s) {
-                          if (s != null) {
-                            setState(() {
-                              _skill = s;
-                              _queue = [];
-                              _cursor = 0;
-                            });
-                          }
-                        },
-                  items: [
-                    DropdownMenuItem(
-                      value: LearningSkill.recognition,
-                      child: Text(tr('Word → meaning')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.production,
-                      child: Text(tr('Meaning → word')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.spelling,
-                      child: Text(tr('Spelling from context')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.diacritics,
-                      child: Text(tr('Diacritics')),
-                    ),
-                    DropdownMenuItem(
-                      value: LearningSkill.morphology,
-                      child: Text(tr('Morphology')),
-                    ),
-                  ],
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 280),
+                  child: DropdownButton<LearningSkill>(
+                    isExpanded: true,
+                    value: _skill,
+                    onChanged: _saving
+                        ? null
+                        : (s) {
+                            if (s != null) {
+                              setState(() {
+                                _skill = s;
+                                _queue = [];
+                                _cursor = 0;
+                              });
+                            }
+                          },
+                    items: [
+                      DropdownMenuItem(
+                        value: LearningSkill.recognition,
+                        child: Text(tr('Word → meaning'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.production,
+                        child: Text(tr('Meaning → word'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.spelling,
+                        child: Text(tr('Spelling from context'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.diacritics,
+                        child: Text(tr('Diacritics'), overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: LearningSkill.morphology,
+                        child: Text(tr('Morphology'), overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
                 ),
                 DropdownButton<int>(
                   value: _pace,

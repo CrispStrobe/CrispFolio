@@ -74,7 +74,7 @@ void main() {
 
     // Start a typed recognition session: λόγος (78 occurrences) comes first.
     await tapVisible(tester, find.text('Start review session'));
-    expect(find.text('1/4 · gnt · JHN.1.2'), findsOneWidget);
+    expect(find.text('1/4 · Title of gnt · JHN.1.2'), findsOneWidget);
     expect(find.text('λόγος'), findsOneWidget);
 
     // Answer correctly via typed input (moves to learning; still not mastered on day 1).

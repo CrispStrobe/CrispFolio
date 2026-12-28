@@ -1870,4 +1870,6 @@ const french = {
   'translation of #{0}': 'traduction de #{0}',
   'links #{0}': 'liens #{0}',
   'by {0}': 'par {0}',
+  'Export Anki TSV with stable identity and rights':
+      'Exporter le TSV Anki avec identifiant stable et droits',
 };

@@ -1877,4 +1877,6 @@ const german = {
   'translation of #{0}': 'Übersetzung von #{0}',
   'links #{0}': 'verknüpft mit #{0}',
   'by {0}': 'von {0}',
+  'Export Anki TSV with stable identity and rights':
+      'Anki-TSV mit stabiler Kennung und Rechten exportieren',
 };
