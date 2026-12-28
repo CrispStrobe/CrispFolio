@@ -1,0 +1,6078 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "id": "nlp-ar-v3",
+      "title": "CrispNLP v3 (Arabic)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 10,
+      "storedMegabytes": 10,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/ar_v3_md-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "87678f0c067aca28ae0e8730777e9a775290ea35",
+      "sha256": "6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-grc-v3",
+      "title": "CrispNLP v3 (Ancient Greek)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 6,
+      "storedMegabytes": 6,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/grc_v3_md-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "87678f0c067aca28ae0e8730777e9a775290ea35",
+      "sha256": "db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-he-v3",
+      "title": "CrispNLP v3 (Hebrew)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 9,
+      "storedMegabytes": 9,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/he_v3_md-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "87678f0c067aca28ae0e8730777e9a775290ea35",
+      "sha256": "2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-fa-v3",
+      "title": "CrispNLP v3 (Persian)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "fa"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 9,
+      "storedMegabytes": 9,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/fa_v3_md-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "87678f0c067aca28ae0e8730777e9a775290ea35",
+      "sha256": "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-la-v3",
+      "title": "CrispNLP v3 (Latin)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 6,
+      "storedMegabytes": 6,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/la_v3_md-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "87678f0c067aca28ae0e8730777e9a775290ea35",
+      "sha256": "11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-grc-v3-expanded",
+      "title": "CrispNLP v3 (Ancient Greek)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 7,
+      "storedMegabytes": 7,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/grc_v3_expanded-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "b077e72a6a20e0814ed8a4982213e0e1cd4d6127",
+      "sha256": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-he-v3-components",
+      "title": "CrispNLP v3 (Hebrew)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 9,
+      "storedMegabytes": 9,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/he_v3_components-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "b077e72a6a20e0814ed8a4982213e0e1cd4d6127",
+      "sha256": "cfe18de674282c349ec758fe1318f8507895106c4b077c23e524e19ff7cfc8ac",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-he-v3-distilled",
+      "title": "CrispNLP v3 distilled (Hebrew)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 9,
+      "storedMegabytes": 9,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/he_v3_distilled-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "934d40a24a42e39d5a577bf756dae58f9e01f211",
+      "sha256": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-fa-v3-distilled",
+      "title": "CrispNLP v3 distilled (Persian)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "fa"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 9,
+      "storedMegabytes": 9,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/fa_v3_distilled-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "934d40a24a42e39d5a577bf756dae58f9e01f211",
+      "sha256": "b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-la-v3-distilled",
+      "title": "CrispNLP v3 distilled (Latin)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 6,
+      "storedMegabytes": 6,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/la_v3_distilled-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "934d40a24a42e39d5a577bf756dae58f9e01f211",
+      "sha256": "6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-ar-v3-distilled",
+      "title": "CrispNLP v3 distilled (Arabic)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 13,
+      "storedMegabytes": 13,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/ar_v3_distilled-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "934d40a24a42e39d5a577bf756dae58f9e01f211",
+      "sha256": "a6924808a59a4b6ad920eeedb60c0a0201230f3f58484a218685bb3e52d156fe",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "nlp-ar-v3-continued",
+      "title": "CrispNLP v3 continued training (Arabic)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 13,
+      "storedMegabytes": 13,
+      "credit": "CrispStrobe, CrispNLP v3 compact Q8_0",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "534282385c96b41eda3925255e86c92f7f6634fc",
+      "sha256": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
+      "id": "wmt21-en-x",
+      "title": "WMT21 dense-24-wide en→x (Q4_K, 7 languages, native)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "cs",
+        "de",
+        "en",
+        "ha",
+        "is",
+        "ja",
+        "ru",
+        "zh"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "en",
+          "de"
+        ],
+        [
+          "en",
+          "cs"
+        ],
+        [
+          "en",
+          "ha"
+        ],
+        [
+          "en",
+          "is"
+        ],
+        [
+          "en",
+          "ja"
+        ],
+        [
+          "en",
+          "ru"
+        ],
+        [
+          "en",
+          "zh"
+        ]
+      ],
+      "nativeArchitecture": "m2m100",
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispASR (CRISPASR_LIBRARY)"
+        },
+        "mobile": {
+          "supported": false
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 2543,
+      "storedMegabytes": 2543,
+      "credit": "WMT21 dense-24-wide-en-x by Meta AI, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/wmt21-dense-24-wide-en-x-GGUF/resolve/main/wmt21-dense-24-wide-en-x-q4_k.gguf",
+      "licence": "MIT"
+    },
+    {
+      "id": "wmt21-x-en",
+      "title": "WMT21 dense-24-wide x→en (Q4_K, 7 languages, native)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "cs",
+        "de",
+        "en",
+        "ha",
+        "is",
+        "ja",
+        "ru",
+        "zh"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "en"
+        ],
+        [
+          "cs",
+          "en"
+        ],
+        [
+          "ha",
+          "en"
+        ],
+        [
+          "is",
+          "en"
+        ],
+        [
+          "ja",
+          "en"
+        ],
+        [
+          "ru",
+          "en"
+        ],
+        [
+          "zh",
+          "en"
+        ]
+      ],
+      "nativeArchitecture": "m2m100",
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispASR (CRISPASR_LIBRARY)"
+        },
+        "mobile": {
+          "supported": false
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 2543,
+      "storedMegabytes": 2543,
+      "credit": "WMT21 dense-24-wide-x-en by Meta AI, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/wmt21-dense-24-wide-x-en-GGUF/resolve/main/wmt21-dense-24-wide-x-en-q4_k.gguf",
+      "licence": "MIT"
+    },
+    {
+      "id": "madlad",
+      "title": "MADLAD-400-3B-MT (Q4_K, ~400 languages, native)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar",
+        "de",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "id",
+        "it",
+        "nl",
+        "pl",
+        "pt",
+        "ru",
+        "tr",
+        "ur"
+      ],
+      "multilingual": true,
+      "pairs": [
+        [
+          "*",
+          "de"
+        ],
+        [
+          "*",
+          "en"
+        ],
+        [
+          "*",
+          "nl"
+        ],
+        [
+          "*",
+          "fr"
+        ],
+        [
+          "*",
+          "es"
+        ],
+        [
+          "*",
+          "it"
+        ],
+        [
+          "*",
+          "pt"
+        ],
+        [
+          "*",
+          "pl"
+        ],
+        [
+          "*",
+          "ru"
+        ],
+        [
+          "*",
+          "tr"
+        ],
+        [
+          "*",
+          "ar"
+        ],
+        [
+          "*",
+          "fa"
+        ],
+        [
+          "*",
+          "id"
+        ],
+        [
+          "*",
+          "ur"
+        ]
+      ],
+      "nativeArchitecture": "madlad",
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispASR (CRISPASR_LIBRARY)"
+        },
+        "mobile": {
+          "supported": false
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 2037,
+      "storedMegabytes": 2037,
+      "credit": "MADLAD-400-3B-MT by Google, Apache 2.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/madlad400-3b-mt-GGUF/resolve/main/madlad400-3b-mt-q4_k.gguf",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "m2m100",
+      "title": "M2M-100 418M (Q8_0, 100 languages, native)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar",
+        "bg",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "ga",
+        "he",
+        "hi",
+        "hr",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "ka",
+        "ko",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sr",
+        "sv",
+        "th",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
+        "yi",
+        "zh"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "en"
+        ],
+        [
+          "de",
+          "nl"
+        ],
+        [
+          "de",
+          "fr"
+        ],
+        [
+          "de",
+          "es"
+        ],
+        [
+          "de",
+          "it"
+        ],
+        [
+          "de",
+          "pt"
+        ],
+        [
+          "de",
+          "pl"
+        ],
+        [
+          "de",
+          "ru"
+        ],
+        [
+          "de",
+          "tr"
+        ],
+        [
+          "de",
+          "ar"
+        ],
+        [
+          "de",
+          "fa"
+        ],
+        [
+          "de",
+          "id"
+        ],
+        [
+          "de",
+          "ur"
+        ],
+        [
+          "en",
+          "de"
+        ],
+        [
+          "en",
+          "nl"
+        ],
+        [
+          "en",
+          "fr"
+        ],
+        [
+          "en",
+          "es"
+        ],
+        [
+          "en",
+          "it"
+        ],
+        [
+          "en",
+          "pt"
+        ],
+        [
+          "en",
+          "pl"
+        ],
+        [
+          "en",
+          "ru"
+        ],
+        [
+          "en",
+          "tr"
+        ],
+        [
+          "en",
+          "ar"
+        ],
+        [
+          "en",
+          "fa"
+        ],
+        [
+          "en",
+          "id"
+        ],
+        [
+          "en",
+          "ur"
+        ],
+        [
+          "nl",
+          "de"
+        ],
+        [
+          "nl",
+          "en"
+        ],
+        [
+          "nl",
+          "fr"
+        ],
+        [
+          "nl",
+          "es"
+        ],
+        [
+          "nl",
+          "it"
+        ],
+        [
+          "nl",
+          "pt"
+        ],
+        [
+          "nl",
+          "pl"
+        ],
+        [
+          "nl",
+          "ru"
+        ],
+        [
+          "nl",
+          "tr"
+        ],
+        [
+          "nl",
+          "ar"
+        ],
+        [
+          "nl",
+          "fa"
+        ],
+        [
+          "nl",
+          "id"
+        ],
+        [
+          "nl",
+          "ur"
+        ],
+        [
+          "fr",
+          "de"
+        ],
+        [
+          "fr",
+          "en"
+        ],
+        [
+          "fr",
+          "nl"
+        ],
+        [
+          "fr",
+          "es"
+        ],
+        [
+          "fr",
+          "it"
+        ],
+        [
+          "fr",
+          "pt"
+        ],
+        [
+          "fr",
+          "pl"
+        ],
+        [
+          "fr",
+          "ru"
+        ],
+        [
+          "fr",
+          "tr"
+        ],
+        [
+          "fr",
+          "ar"
+        ],
+        [
+          "fr",
+          "fa"
+        ],
+        [
+          "fr",
+          "id"
+        ],
+        [
+          "fr",
+          "ur"
+        ],
+        [
+          "es",
+          "de"
+        ],
+        [
+          "es",
+          "en"
+        ],
+        [
+          "es",
+          "nl"
+        ],
+        [
+          "es",
+          "fr"
+        ],
+        [
+          "es",
+          "it"
+        ],
+        [
+          "es",
+          "pt"
+        ],
+        [
+          "es",
+          "pl"
+        ],
+        [
+          "es",
+          "ru"
+        ],
+        [
+          "es",
+          "tr"
+        ],
+        [
+          "es",
+          "ar"
+        ],
+        [
+          "es",
+          "fa"
+        ],
+        [
+          "es",
+          "id"
+        ],
+        [
+          "es",
+          "ur"
+        ],
+        [
+          "it",
+          "de"
+        ],
+        [
+          "it",
+          "en"
+        ],
+        [
+          "it",
+          "nl"
+        ],
+        [
+          "it",
+          "fr"
+        ],
+        [
+          "it",
+          "es"
+        ],
+        [
+          "it",
+          "pt"
+        ],
+        [
+          "it",
+          "pl"
+        ],
+        [
+          "it",
+          "ru"
+        ],
+        [
+          "it",
+          "tr"
+        ],
+        [
+          "it",
+          "ar"
+        ],
+        [
+          "it",
+          "fa"
+        ],
+        [
+          "it",
+          "id"
+        ],
+        [
+          "it",
+          "ur"
+        ],
+        [
+          "pt",
+          "de"
+        ],
+        [
+          "pt",
+          "en"
+        ],
+        [
+          "pt",
+          "nl"
+        ],
+        [
+          "pt",
+          "fr"
+        ],
+        [
+          "pt",
+          "es"
+        ],
+        [
+          "pt",
+          "it"
+        ],
+        [
+          "pt",
+          "pl"
+        ],
+        [
+          "pt",
+          "ru"
+        ],
+        [
+          "pt",
+          "tr"
+        ],
+        [
+          "pt",
+          "ar"
+        ],
+        [
+          "pt",
+          "fa"
+        ],
+        [
+          "pt",
+          "id"
+        ],
+        [
+          "pt",
+          "ur"
+        ],
+        [
+          "pl",
+          "de"
+        ],
+        [
+          "pl",
+          "en"
+        ],
+        [
+          "pl",
+          "nl"
+        ],
+        [
+          "pl",
+          "fr"
+        ],
+        [
+          "pl",
+          "es"
+        ],
+        [
+          "pl",
+          "it"
+        ],
+        [
+          "pl",
+          "pt"
+        ],
+        [
+          "pl",
+          "ru"
+        ],
+        [
+          "pl",
+          "tr"
+        ],
+        [
+          "pl",
+          "ar"
+        ],
+        [
+          "pl",
+          "fa"
+        ],
+        [
+          "pl",
+          "id"
+        ],
+        [
+          "pl",
+          "ur"
+        ],
+        [
+          "ru",
+          "de"
+        ],
+        [
+          "ru",
+          "en"
+        ],
+        [
+          "ru",
+          "nl"
+        ],
+        [
+          "ru",
+          "fr"
+        ],
+        [
+          "ru",
+          "es"
+        ],
+        [
+          "ru",
+          "it"
+        ],
+        [
+          "ru",
+          "pt"
+        ],
+        [
+          "ru",
+          "pl"
+        ],
+        [
+          "ru",
+          "tr"
+        ],
+        [
+          "ru",
+          "ar"
+        ],
+        [
+          "ru",
+          "fa"
+        ],
+        [
+          "ru",
+          "id"
+        ],
+        [
+          "ru",
+          "ur"
+        ],
+        [
+          "tr",
+          "de"
+        ],
+        [
+          "tr",
+          "en"
+        ],
+        [
+          "tr",
+          "nl"
+        ],
+        [
+          "tr",
+          "fr"
+        ],
+        [
+          "tr",
+          "es"
+        ],
+        [
+          "tr",
+          "it"
+        ],
+        [
+          "tr",
+          "pt"
+        ],
+        [
+          "tr",
+          "pl"
+        ],
+        [
+          "tr",
+          "ru"
+        ],
+        [
+          "tr",
+          "ar"
+        ],
+        [
+          "tr",
+          "fa"
+        ],
+        [
+          "tr",
+          "id"
+        ],
+        [
+          "tr",
+          "ur"
+        ],
+        [
+          "ar",
+          "de"
+        ],
+        [
+          "ar",
+          "en"
+        ],
+        [
+          "ar",
+          "nl"
+        ],
+        [
+          "ar",
+          "fr"
+        ],
+        [
+          "ar",
+          "es"
+        ],
+        [
+          "ar",
+          "it"
+        ],
+        [
+          "ar",
+          "pt"
+        ],
+        [
+          "ar",
+          "pl"
+        ],
+        [
+          "ar",
+          "ru"
+        ],
+        [
+          "ar",
+          "tr"
+        ],
+        [
+          "ar",
+          "fa"
+        ],
+        [
+          "ar",
+          "id"
+        ],
+        [
+          "ar",
+          "ur"
+        ],
+        [
+          "fa",
+          "de"
+        ],
+        [
+          "fa",
+          "en"
+        ],
+        [
+          "fa",
+          "nl"
+        ],
+        [
+          "fa",
+          "fr"
+        ],
+        [
+          "fa",
+          "es"
+        ],
+        [
+          "fa",
+          "it"
+        ],
+        [
+          "fa",
+          "pt"
+        ],
+        [
+          "fa",
+          "pl"
+        ],
+        [
+          "fa",
+          "ru"
+        ],
+        [
+          "fa",
+          "tr"
+        ],
+        [
+          "fa",
+          "ar"
+        ],
+        [
+          "fa",
+          "id"
+        ],
+        [
+          "fa",
+          "ur"
+        ],
+        [
+          "he",
+          "de"
+        ],
+        [
+          "he",
+          "en"
+        ],
+        [
+          "he",
+          "nl"
+        ],
+        [
+          "he",
+          "fr"
+        ],
+        [
+          "he",
+          "es"
+        ],
+        [
+          "he",
+          "it"
+        ],
+        [
+          "he",
+          "pt"
+        ],
+        [
+          "he",
+          "pl"
+        ],
+        [
+          "he",
+          "ru"
+        ],
+        [
+          "he",
+          "tr"
+        ],
+        [
+          "he",
+          "ar"
+        ],
+        [
+          "he",
+          "fa"
+        ],
+        [
+          "he",
+          "id"
+        ],
+        [
+          "he",
+          "ur"
+        ],
+        [
+          "el",
+          "de"
+        ],
+        [
+          "el",
+          "en"
+        ],
+        [
+          "el",
+          "nl"
+        ],
+        [
+          "el",
+          "fr"
+        ],
+        [
+          "el",
+          "es"
+        ],
+        [
+          "el",
+          "it"
+        ],
+        [
+          "el",
+          "pt"
+        ],
+        [
+          "el",
+          "pl"
+        ],
+        [
+          "el",
+          "ru"
+        ],
+        [
+          "el",
+          "tr"
+        ],
+        [
+          "el",
+          "ar"
+        ],
+        [
+          "el",
+          "fa"
+        ],
+        [
+          "el",
+          "id"
+        ],
+        [
+          "el",
+          "ur"
+        ],
+        [
+          "cs",
+          "de"
+        ],
+        [
+          "cs",
+          "en"
+        ],
+        [
+          "cs",
+          "nl"
+        ],
+        [
+          "cs",
+          "fr"
+        ],
+        [
+          "cs",
+          "es"
+        ],
+        [
+          "cs",
+          "it"
+        ],
+        [
+          "cs",
+          "pt"
+        ],
+        [
+          "cs",
+          "pl"
+        ],
+        [
+          "cs",
+          "ru"
+        ],
+        [
+          "cs",
+          "tr"
+        ],
+        [
+          "cs",
+          "ar"
+        ],
+        [
+          "cs",
+          "fa"
+        ],
+        [
+          "cs",
+          "id"
+        ],
+        [
+          "cs",
+          "ur"
+        ],
+        [
+          "ja",
+          "de"
+        ],
+        [
+          "ja",
+          "en"
+        ],
+        [
+          "ja",
+          "nl"
+        ],
+        [
+          "ja",
+          "fr"
+        ],
+        [
+          "ja",
+          "es"
+        ],
+        [
+          "ja",
+          "it"
+        ],
+        [
+          "ja",
+          "pt"
+        ],
+        [
+          "ja",
+          "pl"
+        ],
+        [
+          "ja",
+          "ru"
+        ],
+        [
+          "ja",
+          "tr"
+        ],
+        [
+          "ja",
+          "ar"
+        ],
+        [
+          "ja",
+          "fa"
+        ],
+        [
+          "ja",
+          "id"
+        ],
+        [
+          "ja",
+          "ur"
+        ],
+        [
+          "zh",
+          "de"
+        ],
+        [
+          "zh",
+          "en"
+        ],
+        [
+          "zh",
+          "nl"
+        ],
+        [
+          "zh",
+          "fr"
+        ],
+        [
+          "zh",
+          "es"
+        ],
+        [
+          "zh",
+          "it"
+        ],
+        [
+          "zh",
+          "pt"
+        ],
+        [
+          "zh",
+          "pl"
+        ],
+        [
+          "zh",
+          "ru"
+        ],
+        [
+          "zh",
+          "tr"
+        ],
+        [
+          "zh",
+          "ar"
+        ],
+        [
+          "zh",
+          "fa"
+        ],
+        [
+          "zh",
+          "id"
+        ],
+        [
+          "zh",
+          "ur"
+        ],
+        [
+          "id",
+          "de"
+        ],
+        [
+          "id",
+          "en"
+        ],
+        [
+          "id",
+          "nl"
+        ],
+        [
+          "id",
+          "fr"
+        ],
+        [
+          "id",
+          "es"
+        ],
+        [
+          "id",
+          "it"
+        ],
+        [
+          "id",
+          "pt"
+        ],
+        [
+          "id",
+          "pl"
+        ],
+        [
+          "id",
+          "ru"
+        ],
+        [
+          "id",
+          "tr"
+        ],
+        [
+          "id",
+          "ar"
+        ],
+        [
+          "id",
+          "fa"
+        ],
+        [
+          "id",
+          "ur"
+        ],
+        [
+          "ur",
+          "de"
+        ],
+        [
+          "ur",
+          "en"
+        ],
+        [
+          "ur",
+          "nl"
+        ],
+        [
+          "ur",
+          "fr"
+        ],
+        [
+          "ur",
+          "es"
+        ],
+        [
+          "ur",
+          "it"
+        ],
+        [
+          "ur",
+          "pt"
+        ],
+        [
+          "ur",
+          "pl"
+        ],
+        [
+          "ur",
+          "ru"
+        ],
+        [
+          "ur",
+          "tr"
+        ],
+        [
+          "ur",
+          "ar"
+        ],
+        [
+          "ur",
+          "fa"
+        ],
+        [
+          "ur",
+          "id"
+        ],
+        [
+          "uk",
+          "de"
+        ],
+        [
+          "uk",
+          "en"
+        ],
+        [
+          "uk",
+          "nl"
+        ],
+        [
+          "uk",
+          "fr"
+        ],
+        [
+          "uk",
+          "es"
+        ],
+        [
+          "uk",
+          "it"
+        ],
+        [
+          "uk",
+          "pt"
+        ],
+        [
+          "uk",
+          "pl"
+        ],
+        [
+          "uk",
+          "ru"
+        ],
+        [
+          "uk",
+          "tr"
+        ],
+        [
+          "uk",
+          "ar"
+        ],
+        [
+          "uk",
+          "fa"
+        ],
+        [
+          "uk",
+          "id"
+        ],
+        [
+          "uk",
+          "ur"
+        ],
+        [
+          "sv",
+          "de"
+        ],
+        [
+          "sv",
+          "en"
+        ],
+        [
+          "sv",
+          "nl"
+        ],
+        [
+          "sv",
+          "fr"
+        ],
+        [
+          "sv",
+          "es"
+        ],
+        [
+          "sv",
+          "it"
+        ],
+        [
+          "sv",
+          "pt"
+        ],
+        [
+          "sv",
+          "pl"
+        ],
+        [
+          "sv",
+          "ru"
+        ],
+        [
+          "sv",
+          "tr"
+        ],
+        [
+          "sv",
+          "ar"
+        ],
+        [
+          "sv",
+          "fa"
+        ],
+        [
+          "sv",
+          "id"
+        ],
+        [
+          "sv",
+          "ur"
+        ],
+        [
+          "da",
+          "de"
+        ],
+        [
+          "da",
+          "en"
+        ],
+        [
+          "da",
+          "nl"
+        ],
+        [
+          "da",
+          "fr"
+        ],
+        [
+          "da",
+          "es"
+        ],
+        [
+          "da",
+          "it"
+        ],
+        [
+          "da",
+          "pt"
+        ],
+        [
+          "da",
+          "pl"
+        ],
+        [
+          "da",
+          "ru"
+        ],
+        [
+          "da",
+          "tr"
+        ],
+        [
+          "da",
+          "ar"
+        ],
+        [
+          "da",
+          "fa"
+        ],
+        [
+          "da",
+          "id"
+        ],
+        [
+          "da",
+          "ur"
+        ],
+        [
+          "no",
+          "de"
+        ],
+        [
+          "no",
+          "en"
+        ],
+        [
+          "no",
+          "nl"
+        ],
+        [
+          "no",
+          "fr"
+        ],
+        [
+          "no",
+          "es"
+        ],
+        [
+          "no",
+          "it"
+        ],
+        [
+          "no",
+          "pt"
+        ],
+        [
+          "no",
+          "pl"
+        ],
+        [
+          "no",
+          "ru"
+        ],
+        [
+          "no",
+          "tr"
+        ],
+        [
+          "no",
+          "ar"
+        ],
+        [
+          "no",
+          "fa"
+        ],
+        [
+          "no",
+          "id"
+        ],
+        [
+          "no",
+          "ur"
+        ],
+        [
+          "fi",
+          "de"
+        ],
+        [
+          "fi",
+          "en"
+        ],
+        [
+          "fi",
+          "nl"
+        ],
+        [
+          "fi",
+          "fr"
+        ],
+        [
+          "fi",
+          "es"
+        ],
+        [
+          "fi",
+          "it"
+        ],
+        [
+          "fi",
+          "pt"
+        ],
+        [
+          "fi",
+          "pl"
+        ],
+        [
+          "fi",
+          "ru"
+        ],
+        [
+          "fi",
+          "tr"
+        ],
+        [
+          "fi",
+          "ar"
+        ],
+        [
+          "fi",
+          "fa"
+        ],
+        [
+          "fi",
+          "id"
+        ],
+        [
+          "fi",
+          "ur"
+        ],
+        [
+          "hu",
+          "de"
+        ],
+        [
+          "hu",
+          "en"
+        ],
+        [
+          "hu",
+          "nl"
+        ],
+        [
+          "hu",
+          "fr"
+        ],
+        [
+          "hu",
+          "es"
+        ],
+        [
+          "hu",
+          "it"
+        ],
+        [
+          "hu",
+          "pt"
+        ],
+        [
+          "hu",
+          "pl"
+        ],
+        [
+          "hu",
+          "ru"
+        ],
+        [
+          "hu",
+          "tr"
+        ],
+        [
+          "hu",
+          "ar"
+        ],
+        [
+          "hu",
+          "fa"
+        ],
+        [
+          "hu",
+          "id"
+        ],
+        [
+          "hu",
+          "ur"
+        ],
+        [
+          "ro",
+          "de"
+        ],
+        [
+          "ro",
+          "en"
+        ],
+        [
+          "ro",
+          "nl"
+        ],
+        [
+          "ro",
+          "fr"
+        ],
+        [
+          "ro",
+          "es"
+        ],
+        [
+          "ro",
+          "it"
+        ],
+        [
+          "ro",
+          "pt"
+        ],
+        [
+          "ro",
+          "pl"
+        ],
+        [
+          "ro",
+          "ru"
+        ],
+        [
+          "ro",
+          "tr"
+        ],
+        [
+          "ro",
+          "ar"
+        ],
+        [
+          "ro",
+          "fa"
+        ],
+        [
+          "ro",
+          "id"
+        ],
+        [
+          "ro",
+          "ur"
+        ],
+        [
+          "bg",
+          "de"
+        ],
+        [
+          "bg",
+          "en"
+        ],
+        [
+          "bg",
+          "nl"
+        ],
+        [
+          "bg",
+          "fr"
+        ],
+        [
+          "bg",
+          "es"
+        ],
+        [
+          "bg",
+          "it"
+        ],
+        [
+          "bg",
+          "pt"
+        ],
+        [
+          "bg",
+          "pl"
+        ],
+        [
+          "bg",
+          "ru"
+        ],
+        [
+          "bg",
+          "tr"
+        ],
+        [
+          "bg",
+          "ar"
+        ],
+        [
+          "bg",
+          "fa"
+        ],
+        [
+          "bg",
+          "id"
+        ],
+        [
+          "bg",
+          "ur"
+        ],
+        [
+          "hr",
+          "de"
+        ],
+        [
+          "hr",
+          "en"
+        ],
+        [
+          "hr",
+          "nl"
+        ],
+        [
+          "hr",
+          "fr"
+        ],
+        [
+          "hr",
+          "es"
+        ],
+        [
+          "hr",
+          "it"
+        ],
+        [
+          "hr",
+          "pt"
+        ],
+        [
+          "hr",
+          "pl"
+        ],
+        [
+          "hr",
+          "ru"
+        ],
+        [
+          "hr",
+          "tr"
+        ],
+        [
+          "hr",
+          "ar"
+        ],
+        [
+          "hr",
+          "fa"
+        ],
+        [
+          "hr",
+          "id"
+        ],
+        [
+          "hr",
+          "ur"
+        ],
+        [
+          "sr",
+          "de"
+        ],
+        [
+          "sr",
+          "en"
+        ],
+        [
+          "sr",
+          "nl"
+        ],
+        [
+          "sr",
+          "fr"
+        ],
+        [
+          "sr",
+          "es"
+        ],
+        [
+          "sr",
+          "it"
+        ],
+        [
+          "sr",
+          "pt"
+        ],
+        [
+          "sr",
+          "pl"
+        ],
+        [
+          "sr",
+          "ru"
+        ],
+        [
+          "sr",
+          "tr"
+        ],
+        [
+          "sr",
+          "ar"
+        ],
+        [
+          "sr",
+          "fa"
+        ],
+        [
+          "sr",
+          "id"
+        ],
+        [
+          "sr",
+          "ur"
+        ],
+        [
+          "sk",
+          "de"
+        ],
+        [
+          "sk",
+          "en"
+        ],
+        [
+          "sk",
+          "nl"
+        ],
+        [
+          "sk",
+          "fr"
+        ],
+        [
+          "sk",
+          "es"
+        ],
+        [
+          "sk",
+          "it"
+        ],
+        [
+          "sk",
+          "pt"
+        ],
+        [
+          "sk",
+          "pl"
+        ],
+        [
+          "sk",
+          "ru"
+        ],
+        [
+          "sk",
+          "tr"
+        ],
+        [
+          "sk",
+          "ar"
+        ],
+        [
+          "sk",
+          "fa"
+        ],
+        [
+          "sk",
+          "id"
+        ],
+        [
+          "sk",
+          "ur"
+        ],
+        [
+          "sl",
+          "de"
+        ],
+        [
+          "sl",
+          "en"
+        ],
+        [
+          "sl",
+          "nl"
+        ],
+        [
+          "sl",
+          "fr"
+        ],
+        [
+          "sl",
+          "es"
+        ],
+        [
+          "sl",
+          "it"
+        ],
+        [
+          "sl",
+          "pt"
+        ],
+        [
+          "sl",
+          "pl"
+        ],
+        [
+          "sl",
+          "ru"
+        ],
+        [
+          "sl",
+          "tr"
+        ],
+        [
+          "sl",
+          "ar"
+        ],
+        [
+          "sl",
+          "fa"
+        ],
+        [
+          "sl",
+          "id"
+        ],
+        [
+          "sl",
+          "ur"
+        ],
+        [
+          "ca",
+          "de"
+        ],
+        [
+          "ca",
+          "en"
+        ],
+        [
+          "ca",
+          "nl"
+        ],
+        [
+          "ca",
+          "fr"
+        ],
+        [
+          "ca",
+          "es"
+        ],
+        [
+          "ca",
+          "it"
+        ],
+        [
+          "ca",
+          "pt"
+        ],
+        [
+          "ca",
+          "pl"
+        ],
+        [
+          "ca",
+          "ru"
+        ],
+        [
+          "ca",
+          "tr"
+        ],
+        [
+          "ca",
+          "ar"
+        ],
+        [
+          "ca",
+          "fa"
+        ],
+        [
+          "ca",
+          "id"
+        ],
+        [
+          "ca",
+          "ur"
+        ],
+        [
+          "is",
+          "de"
+        ],
+        [
+          "is",
+          "en"
+        ],
+        [
+          "is",
+          "nl"
+        ],
+        [
+          "is",
+          "fr"
+        ],
+        [
+          "is",
+          "es"
+        ],
+        [
+          "is",
+          "it"
+        ],
+        [
+          "is",
+          "pt"
+        ],
+        [
+          "is",
+          "pl"
+        ],
+        [
+          "is",
+          "ru"
+        ],
+        [
+          "is",
+          "tr"
+        ],
+        [
+          "is",
+          "ar"
+        ],
+        [
+          "is",
+          "fa"
+        ],
+        [
+          "is",
+          "id"
+        ],
+        [
+          "is",
+          "ur"
+        ],
+        [
+          "ga",
+          "de"
+        ],
+        [
+          "ga",
+          "en"
+        ],
+        [
+          "ga",
+          "nl"
+        ],
+        [
+          "ga",
+          "fr"
+        ],
+        [
+          "ga",
+          "es"
+        ],
+        [
+          "ga",
+          "it"
+        ],
+        [
+          "ga",
+          "pt"
+        ],
+        [
+          "ga",
+          "pl"
+        ],
+        [
+          "ga",
+          "ru"
+        ],
+        [
+          "ga",
+          "tr"
+        ],
+        [
+          "ga",
+          "ar"
+        ],
+        [
+          "ga",
+          "fa"
+        ],
+        [
+          "ga",
+          "id"
+        ],
+        [
+          "ga",
+          "ur"
+        ],
+        [
+          "cy",
+          "de"
+        ],
+        [
+          "cy",
+          "en"
+        ],
+        [
+          "cy",
+          "nl"
+        ],
+        [
+          "cy",
+          "fr"
+        ],
+        [
+          "cy",
+          "es"
+        ],
+        [
+          "cy",
+          "it"
+        ],
+        [
+          "cy",
+          "pt"
+        ],
+        [
+          "cy",
+          "pl"
+        ],
+        [
+          "cy",
+          "ru"
+        ],
+        [
+          "cy",
+          "tr"
+        ],
+        [
+          "cy",
+          "ar"
+        ],
+        [
+          "cy",
+          "fa"
+        ],
+        [
+          "cy",
+          "id"
+        ],
+        [
+          "cy",
+          "ur"
+        ],
+        [
+          "hy",
+          "de"
+        ],
+        [
+          "hy",
+          "en"
+        ],
+        [
+          "hy",
+          "nl"
+        ],
+        [
+          "hy",
+          "fr"
+        ],
+        [
+          "hy",
+          "es"
+        ],
+        [
+          "hy",
+          "it"
+        ],
+        [
+          "hy",
+          "pt"
+        ],
+        [
+          "hy",
+          "pl"
+        ],
+        [
+          "hy",
+          "ru"
+        ],
+        [
+          "hy",
+          "tr"
+        ],
+        [
+          "hy",
+          "ar"
+        ],
+        [
+          "hy",
+          "fa"
+        ],
+        [
+          "hy",
+          "id"
+        ],
+        [
+          "hy",
+          "ur"
+        ],
+        [
+          "ka",
+          "de"
+        ],
+        [
+          "ka",
+          "en"
+        ],
+        [
+          "ka",
+          "nl"
+        ],
+        [
+          "ka",
+          "fr"
+        ],
+        [
+          "ka",
+          "es"
+        ],
+        [
+          "ka",
+          "it"
+        ],
+        [
+          "ka",
+          "pt"
+        ],
+        [
+          "ka",
+          "pl"
+        ],
+        [
+          "ka",
+          "ru"
+        ],
+        [
+          "ka",
+          "tr"
+        ],
+        [
+          "ka",
+          "ar"
+        ],
+        [
+          "ka",
+          "fa"
+        ],
+        [
+          "ka",
+          "id"
+        ],
+        [
+          "ka",
+          "ur"
+        ],
+        [
+          "hi",
+          "de"
+        ],
+        [
+          "hi",
+          "en"
+        ],
+        [
+          "hi",
+          "nl"
+        ],
+        [
+          "hi",
+          "fr"
+        ],
+        [
+          "hi",
+          "es"
+        ],
+        [
+          "hi",
+          "it"
+        ],
+        [
+          "hi",
+          "pt"
+        ],
+        [
+          "hi",
+          "pl"
+        ],
+        [
+          "hi",
+          "ru"
+        ],
+        [
+          "hi",
+          "tr"
+        ],
+        [
+          "hi",
+          "ar"
+        ],
+        [
+          "hi",
+          "fa"
+        ],
+        [
+          "hi",
+          "id"
+        ],
+        [
+          "hi",
+          "ur"
+        ],
+        [
+          "ko",
+          "de"
+        ],
+        [
+          "ko",
+          "en"
+        ],
+        [
+          "ko",
+          "nl"
+        ],
+        [
+          "ko",
+          "fr"
+        ],
+        [
+          "ko",
+          "es"
+        ],
+        [
+          "ko",
+          "it"
+        ],
+        [
+          "ko",
+          "pt"
+        ],
+        [
+          "ko",
+          "pl"
+        ],
+        [
+          "ko",
+          "ru"
+        ],
+        [
+          "ko",
+          "tr"
+        ],
+        [
+          "ko",
+          "ar"
+        ],
+        [
+          "ko",
+          "fa"
+        ],
+        [
+          "ko",
+          "id"
+        ],
+        [
+          "ko",
+          "ur"
+        ],
+        [
+          "vi",
+          "de"
+        ],
+        [
+          "vi",
+          "en"
+        ],
+        [
+          "vi",
+          "nl"
+        ],
+        [
+          "vi",
+          "fr"
+        ],
+        [
+          "vi",
+          "es"
+        ],
+        [
+          "vi",
+          "it"
+        ],
+        [
+          "vi",
+          "pt"
+        ],
+        [
+          "vi",
+          "pl"
+        ],
+        [
+          "vi",
+          "ru"
+        ],
+        [
+          "vi",
+          "tr"
+        ],
+        [
+          "vi",
+          "ar"
+        ],
+        [
+          "vi",
+          "fa"
+        ],
+        [
+          "vi",
+          "id"
+        ],
+        [
+          "vi",
+          "ur"
+        ],
+        [
+          "th",
+          "de"
+        ],
+        [
+          "th",
+          "en"
+        ],
+        [
+          "th",
+          "nl"
+        ],
+        [
+          "th",
+          "fr"
+        ],
+        [
+          "th",
+          "es"
+        ],
+        [
+          "th",
+          "it"
+        ],
+        [
+          "th",
+          "pt"
+        ],
+        [
+          "th",
+          "pl"
+        ],
+        [
+          "th",
+          "ru"
+        ],
+        [
+          "th",
+          "tr"
+        ],
+        [
+          "th",
+          "ar"
+        ],
+        [
+          "th",
+          "fa"
+        ],
+        [
+          "th",
+          "id"
+        ],
+        [
+          "th",
+          "ur"
+        ],
+        [
+          "yi",
+          "de"
+        ],
+        [
+          "yi",
+          "en"
+        ],
+        [
+          "yi",
+          "nl"
+        ],
+        [
+          "yi",
+          "fr"
+        ],
+        [
+          "yi",
+          "es"
+        ],
+        [
+          "yi",
+          "it"
+        ],
+        [
+          "yi",
+          "pt"
+        ],
+        [
+          "yi",
+          "pl"
+        ],
+        [
+          "yi",
+          "ru"
+        ],
+        [
+          "yi",
+          "tr"
+        ],
+        [
+          "yi",
+          "ar"
+        ],
+        [
+          "yi",
+          "fa"
+        ],
+        [
+          "yi",
+          "id"
+        ],
+        [
+          "yi",
+          "ur"
+        ]
+      ],
+      "nativeArchitecture": "m2m100",
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispASR (CRISPASR_LIBRARY)"
+        },
+        "mobile": {
+          "supported": false
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 502,
+      "storedMegabytes": 502,
+      "credit": "M2M-100 418M by Meta AI, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/m2m100-418m-GGUF/resolve/main/m2m100-418m-q8_0.gguf",
+      "licence": "MIT"
+    },
+    {
+      "id": "arabic-german",
+      "title": "OPUS-MT ar→de (Q8_0)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar",
+        "de"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "ar",
+          "de"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 87,
+      "storedMegabytes": 87,
+      "credit": "Opus-MT ar-de by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-ar-de-GGUF/resolve/main/opus-mt-ar-de-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "arabic-english",
+      "title": "OPUS-MT ar→en (Q8_0)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "ar",
+          "en"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 87,
+      "storedMegabytes": 87,
+      "credit": "Opus-MT ar-en by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-ar-en-GGUF/resolve/main/opus-mt-ar-en-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "many-languages",
+      "title": "OPUS-MT tc-bible-big (mul → de/en/nl)",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ang",
+        "ar",
+        "arc",
+        "cu",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "frm",
+        "got",
+        "grc",
+        "hbo",
+        "he",
+        "it",
+        "la",
+        "nl",
+        "ota",
+        "ru",
+        "sa",
+        "syr"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "la",
+          "de"
+        ],
+        [
+          "la",
+          "en"
+        ],
+        [
+          "la",
+          "nl"
+        ],
+        [
+          "grc",
+          "de"
+        ],
+        [
+          "grc",
+          "en"
+        ],
+        [
+          "grc",
+          "nl"
+        ],
+        [
+          "hbo",
+          "de"
+        ],
+        [
+          "hbo",
+          "en"
+        ],
+        [
+          "hbo",
+          "nl"
+        ],
+        [
+          "he",
+          "de"
+        ],
+        [
+          "he",
+          "en"
+        ],
+        [
+          "he",
+          "nl"
+        ],
+        [
+          "arc",
+          "de"
+        ],
+        [
+          "arc",
+          "en"
+        ],
+        [
+          "arc",
+          "nl"
+        ],
+        [
+          "syr",
+          "de"
+        ],
+        [
+          "syr",
+          "en"
+        ],
+        [
+          "syr",
+          "nl"
+        ],
+        [
+          "ar",
+          "de"
+        ],
+        [
+          "ar",
+          "en"
+        ],
+        [
+          "ar",
+          "nl"
+        ],
+        [
+          "fa",
+          "de"
+        ],
+        [
+          "fa",
+          "en"
+        ],
+        [
+          "fa",
+          "nl"
+        ],
+        [
+          "ota",
+          "de"
+        ],
+        [
+          "ota",
+          "en"
+        ],
+        [
+          "ota",
+          "nl"
+        ],
+        [
+          "got",
+          "de"
+        ],
+        [
+          "got",
+          "en"
+        ],
+        [
+          "got",
+          "nl"
+        ],
+        [
+          "cu",
+          "de"
+        ],
+        [
+          "cu",
+          "en"
+        ],
+        [
+          "cu",
+          "nl"
+        ],
+        [
+          "sa",
+          "de"
+        ],
+        [
+          "sa",
+          "en"
+        ],
+        [
+          "sa",
+          "nl"
+        ],
+        [
+          "ang",
+          "de"
+        ],
+        [
+          "ang",
+          "en"
+        ],
+        [
+          "ang",
+          "nl"
+        ],
+        [
+          "el",
+          "de"
+        ],
+        [
+          "el",
+          "en"
+        ],
+        [
+          "el",
+          "nl"
+        ],
+        [
+          "es",
+          "de"
+        ],
+        [
+          "es",
+          "en"
+        ],
+        [
+          "es",
+          "nl"
+        ],
+        [
+          "fr",
+          "de"
+        ],
+        [
+          "fr",
+          "en"
+        ],
+        [
+          "fr",
+          "nl"
+        ],
+        [
+          "frm",
+          "de"
+        ],
+        [
+          "frm",
+          "en"
+        ],
+        [
+          "frm",
+          "nl"
+        ],
+        [
+          "it",
+          "de"
+        ],
+        [
+          "it",
+          "en"
+        ],
+        [
+          "it",
+          "nl"
+        ],
+        [
+          "ru",
+          "de"
+        ],
+        [
+          "ru",
+          "en"
+        ],
+        [
+          "ru",
+          "nl"
+        ],
+        [
+          "de",
+          "en"
+        ],
+        [
+          "de",
+          "nl"
+        ],
+        [
+          "en",
+          "de"
+        ],
+        [
+          "en",
+          "nl"
+        ]
+      ],
+      "bibleOnlySourceLanguages": [
+        "arc",
+        "cu",
+        "fa",
+        "got",
+        "grc",
+        "hbo",
+        "he",
+        "ota",
+        "syr"
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": false,
+          "requirement": "translationConversion"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 945,
+      "storedMegabytes": 236,
+      "credit": "OPUS-MT tc-bible-big-mul-deu_eng_nld by Helsinki-NLP, Apache 2.0",
+      "source": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-mul-deu_eng_nld/resolve/main",
+      "licence": "Apache-2.0"
+    },
+    {
+      "id": "english-german",
+      "title": "English to German",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "en",
+          "de"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 84,
+      "storedMegabytes": 84,
+      "credit": "Opus-MT en-de by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-en-de-GGUF/resolve/main/opus-mt-en-de-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "german-english",
+      "title": "German to English",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "en"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 84,
+      "storedMegabytes": 84,
+      "credit": "Opus-MT de-en by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-de-en-GGUF/resolve/main/opus-mt-de-en-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "french-german",
+      "title": "French to German",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "fr"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "fr",
+          "de"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 86,
+      "storedMegabytes": 86,
+      "credit": "Opus-MT fr-de by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-fr-de-GGUF/resolve/main/opus-mt-fr-de-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "french-english",
+      "title": "French to English",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "fr",
+          "en"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 85,
+      "storedMegabytes": 85,
+      "credit": "Opus-MT fr-en by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-fr-en-GGUF/resolve/main/opus-mt-fr-en-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "italian-german",
+      "title": "Italian to German",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "it"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "it",
+          "de"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 85,
+      "storedMegabytes": 85,
+      "credit": "Opus-MT it-de by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-it-de-GGUF/resolve/main/opus-mt-it-de-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "italian-english",
+      "title": "Italian to English",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "it"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "it",
+          "en"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 97,
+      "storedMegabytes": 97,
+      "credit": "Opus-MT it-en by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-it-en-GGUF/resolve/main/opus-mt-it-en-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "spanish-german",
+      "title": "Spanish to German",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "es"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "es",
+          "de"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 86,
+      "storedMegabytes": 86,
+      "credit": "Opus-MT es-de by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-es-de-GGUF/resolve/main/opus-mt-es-de-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "spanish-english",
+      "title": "Spanish to English",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "es",
+          "en"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 88,
+      "storedMegabytes": 88,
+      "credit": "Opus-MT es-en by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-es-en-GGUF/resolve/main/opus-mt-es-en-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "hebrew-german",
+      "title": "Modern Hebrew to German",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "he",
+          "de"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 87,
+      "storedMegabytes": 87,
+      "credit": "Opus-MT he-de by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-he-de-GGUF/resolve/main/opus-mt-he-de-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "hebrew-english",
+      "title": "Modern Hebrew to English",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "he",
+          "en"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": false,
+          "requirement": "modelTooLarge"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 265,
+      "storedMegabytes": 265,
+      "credit": "Opus-MT tc big he-en by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-tc-big-he-en-GGUF/resolve/main/opus-mt-tc-big-he-en-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "english-french",
+      "title": "English to French",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "en",
+          "fr"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 86,
+      "storedMegabytes": 86,
+      "credit": "Opus-MT en-fr by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-en-fr-GGUF/resolve/main/opus-mt-en-fr-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "english-spanish",
+      "title": "English to Spanish",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "en",
+          "es"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 88,
+      "storedMegabytes": 88,
+      "credit": "Opus-MT en-es by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-en-es-GGUF/resolve/main/opus-mt-en-es-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "english-italian",
+      "title": "English to Italian",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "it"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "en",
+          "it"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 96,
+      "storedMegabytes": 96,
+      "credit": "Opus-MT en-it by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-en-it-GGUF/resolve/main/opus-mt-en-it-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "german-french",
+      "title": "German to French",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "fr"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "fr"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 86,
+      "storedMegabytes": 86,
+      "credit": "Opus-MT de-fr by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-de-fr-GGUF/resolve/main/opus-mt-de-fr-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "german-spanish",
+      "title": "German to Spanish",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "es"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "es"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 86,
+      "storedMegabytes": 86,
+      "credit": "Opus-MT de-es by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-de-es-GGUF/resolve/main/opus-mt-de-es-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "german-italian",
+      "title": "German to Italian",
+      "tasks": [
+        "translation"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "it"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "it"
+        ]
+      ],
+      "distinctLanguages": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 86,
+      "storedMegabytes": 86,
+      "credit": "Opus-MT de-it by Helsinki-NLP, CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/opus-mt-de-it-GGUF/resolve/main/opus-mt-de-it-q8_0.gguf",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "meaning-large",
+      "title": "multilingual-e5-base (Q8_0, 768-d, ~100 languages)",
+      "tasks": [
+        "semanticSearch",
+        "passageAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [],
+      "multilingual": true,
+      "pairs": [
+        [
+          "*",
+          "*"
+        ]
+      ],
+      "alignment": "neural",
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": false,
+          "requirement": "modelTooLarge"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 302,
+      "storedMegabytes": 302,
+      "credit": "multilingual-e5-base by Microsoft, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/da4250447f282af221d862c22984cfdcab15c637/multilingual-e5-base-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "da4250447f282af221d862c22984cfdcab15c637",
+      "sha256": "30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf",
+      "notes": "Passage matching is offered for editions with different divisions."
+    },
+    {
+      "id": "meaning",
+      "title": "multilingual-e5-small (Q8_0, 384-d, ~100 languages)",
+      "tasks": [
+        "semanticSearch",
+        "passageAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [],
+      "multilingual": true,
+      "pairs": [
+        [
+          "*",
+          "*"
+        ]
+      ],
+      "alignment": "neural",
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 132,
+      "storedMegabytes": 132,
+      "credit": "multilingual-e5-small by Microsoft, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "178420da727e544c2689e89b6648b205ad176eda",
+      "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "notes": "Passage matching is offered for editions with different divisions."
+    },
+    {
+      "id": "meaning-hebrew",
+      "title": "MiqraBERT (AlephBERT Hebrew Bible embeddings)",
+      "tasks": [
+        "semanticSearch",
+        "passageAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "arc",
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "hbo",
+          "hbo"
+        ],
+        [
+          "hbo",
+          "he"
+        ],
+        [
+          "hbo",
+          "arc"
+        ],
+        [
+          "he",
+          "hbo"
+        ],
+        [
+          "he",
+          "he"
+        ],
+        [
+          "he",
+          "arc"
+        ],
+        [
+          "arc",
+          "hbo"
+        ],
+        [
+          "arc",
+          "he"
+        ],
+        [
+          "arc",
+          "arc"
+        ]
+      ],
+      "alignment": "neural",
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 504,
+      "storedMegabytes": 126,
+      "credit": "MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT",
+      "source": "https://huggingface.co/davidmsmiley/MiqraBERT/resolve/1ab168a2306a28652bd86afa47f77a04c51781f8",
+      "licence": "Apache-2.0",
+      "revision": "1ab168a2306a28652bd86afa47f77a04c51781f8",
+      "notes": "Passage matching is offered for editions with different divisions."
+    },
+    {
+      "id": "words-grc",
+      "title": "odyCy grc_odycy_joint_sm (Ancient Greek)",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 20,
+      "storedMegabytes": 20,
+      "credit": "odyCy by the Center for Humanities Computing Aarhus, MIT",
+      "approximateMemoryPerWorkerMegabytes": 80,
+      "source": "https://huggingface.co/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl",
+      "licence": "MIT"
+    },
+    {
+      "id": "words-grc-classical",
+      "title": "greCy grc_perseus_trf (Perseus + LOGION, Classical Greek)",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": false,
+      "downloadMegabytes": 168,
+      "storedMegabytes": 168,
+      "credit": "greCy (grc_perseus_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the Perseus treebank (CC BY-NC-SA 2.5) and LOGION",
+      "approximateMemoryPerWorkerMegabytes": 672,
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_perseus_trf-0.0.0.zip",
+      "licence": "CC-BY-NC-SA-4.0",
+      "revision": "b19dc9ccff504b28c79f89829f382187a2774fc9"
+    },
+    {
+      "id": "words-grc-koine",
+      "title": "greCy grc_proiel_trf (PROIEL + LOGION, NT/Herodotus)",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": false,
+      "downloadMegabytes": 168,
+      "storedMegabytes": 168,
+      "credit": "greCy (grc_proiel_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the PROIEL treebank (CC BY-NC-SA 3.0) and LOGION",
+      "approximateMemoryPerWorkerMegabytes": 672,
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_proiel_trf-3.7.5.zip",
+      "licence": "CC-BY-NC-SA-4.0",
+      "revision": "b19dc9ccff504b28c79f89829f382187a2774fc9"
+    },
+    {
+      "id": "words-grc-nt",
+      "title": "greCy grc_proiel_sm (PROIEL, NT/Herodotus)",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": false,
+      "downloadMegabytes": 66,
+      "storedMegabytes": 66,
+      "credit": "greCy (grc_proiel_sm) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the PROIEL treebank (CC BY-NC-SA 3.0)",
+      "approximateMemoryPerWorkerMegabytes": 264,
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_proiel_sm-0.0.0.whl",
+      "licence": "CC-BY-NC-SA-4.0",
+      "revision": "b19dc9ccff504b28c79f89829f382187a2774fc9"
+    },
+    {
+      "id": "words-la",
+      "title": "LatinCy la_core_web_sm (Latin)",
+      "tasks": [
+        "morphology",
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 19,
+      "storedMegabytes": 19,
+      "credit": "LatinCy by Patrick J. Burns, MIT",
+      "approximateMemoryPerWorkerMegabytes": 76,
+      "source": "https://huggingface.co/latincy/la_core_web_sm/resolve/main/la_core_web_sm-3.9.8-py3-none-any.whl",
+      "licence": "MIT"
+    },
+    {
+      "id": "words-la-md",
+      "title": "LatinCy la_core_web_md (Latin, vectors)",
+      "tasks": [
+        "morphology",
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 70,
+      "storedMegabytes": 70,
+      "credit": "LatinCy (la_core_web_md) by Patrick J. Burns, MIT",
+      "approximateMemoryPerWorkerMegabytes": 280,
+      "source": "https://huggingface.co/latincy/la_core_web_md/resolve/main/la_core_web_md-3.9.8-py3-none-any.whl",
+      "licence": "MIT"
+    },
+    {
+      "id": "words-la-lg",
+      "title": "LatinCy la_core_web_lg (Latin, large vectors)",
+      "tasks": [
+        "morphology",
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": false,
+          "requirement": "modelTooLarge"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 283,
+      "storedMegabytes": 283,
+      "credit": "LatinCy (la_core_web_lg) by Patrick J. Burns, MIT",
+      "approximateMemoryPerWorkerMegabytes": 1132,
+      "source": "https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-3.9.8-py3-none-any.whl",
+      "licence": "MIT"
+    },
+    {
+      "id": "words-de",
+      "title": "spaCy de_core_news_sm (German)",
+      "tasks": [
+        "morphology",
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 15,
+      "storedMegabytes": 15,
+      "credit": "de_core_news_sm by Explosion, MIT, from the TIGER corpus",
+      "approximateMemoryPerWorkerMegabytes": 60,
+      "source": "https://huggingface.co/spacy/de_core_news_sm/resolve/main/de_core_news_sm-any-py3-none-any.whl",
+      "licence": "MIT"
+    },
+    {
+      "id": "words-en",
+      "title": "spaCy en_core_web_sm (English)",
+      "tasks": [
+        "morphology",
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 13,
+      "storedMegabytes": 13,
+      "credit": "en_core_web_sm by Explosion, MIT",
+      "approximateMemoryPerWorkerMegabytes": 52,
+      "source": "https://huggingface.co/spacy/en_core_web_sm/resolve/main/en_core_web_sm-any-py3-none-any.whl",
+      "licence": "MIT"
+    },
+    {
+      "id": "words-fr",
+      "title": "spaCy fr_core_news_sm (French)",
+      "tasks": [
+        "morphology",
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "fr"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": false,
+      "downloadMegabytes": 16,
+      "storedMegabytes": 16,
+      "credit": "fr_core_news_sm by Explosion, LGPL-LR, from the UD Sequoia treebank",
+      "approximateMemoryPerWorkerMegabytes": 64,
+      "source": "https://huggingface.co/spacy/fr_core_news_sm/resolve/main/fr_core_news_sm-any-py3-none-any.whl",
+      "licence": "LGPL-LR"
+    },
+    {
+      "id": "words-he",
+      "title": "DictaBERT-tiny-joint (Modern Hebrew)",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 185,
+      "storedMegabytes": 46,
+      "credit": "DictaBERT-tiny-joint by Dicta, CC BY 4.0",
+      "approximateMemoryPerWorkerMegabytes": 184,
+      "source": "https://huggingface.co/dicta-il/dictabert-tiny-joint/resolve/main",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "words-he-large",
+      "title": "DictaBERT-joint (Modern Hebrew, 12-layer BERT)",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 710,
+      "storedMegabytes": 177,
+      "credit": "DictaBERT-joint by Dicta, CC BY 4.0",
+      "approximateMemoryPerWorkerMegabytes": 708,
+      "source": "https://huggingface.co/dicta-il/dictabert-joint/resolve/main",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "names-grc",
+      "title": "UGARIT grc-ner-xlmr (Ancient Greek NER)",
+      "tasks": [
+        "names"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 1110,
+      "storedMegabytes": 100,
+      "credit": "grc-ner-xlmr by Ugarit (Chiara Palladino and Tariq Yousef), MIT",
+      "approximateMemoryPerWorkerMegabytes": 400,
+      "source": "https://huggingface.co/UGARIT/grc-ner-xlmr/resolve/8a538339b620c0f5c10942c7a63d7fbdf32a2cd7",
+      "licence": "MIT",
+      "revision": "8a538339b620c0f5c10942c7a63d7fbdf32a2cd7"
+    },
+    {
+      "id": "links",
+      "title": "PhilBerta-WordAlignment (grc/la ↔ en/la)",
+      "tasks": [
+        "wordAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "en",
+        "grc",
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "grc",
+          "en"
+        ],
+        [
+          "en",
+          "grc"
+        ],
+        [
+          "grc",
+          "la"
+        ],
+        [
+          "la",
+          "grc"
+        ],
+        [
+          "la",
+          "en"
+        ],
+        [
+          "en",
+          "la"
+        ]
+      ],
+      "alignment": "supervised",
+      "matchingMethods": [
+        "softmax",
+        "entmax15",
+        "inter",
+        "itermax",
+        "mwmf",
+        "fwd",
+        "rev"
+      ],
+      "experimentalOutsidePairs": false,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 116,
+      "storedMegabytes": 116,
+      "credit": "PhilBerta-WordAlignment by GLAUx, Apache 2.0, based on PhilBerta by Heidelberg-NLP, converted by cstr",
+      "source": "https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/main/philberta-word-alignment-q8_0.gguf",
+      "licence": "Apache-2.0",
+      "sha256": "504102a8bfc141aea1e94ae36892defa809b2e13a34db38ad368856d98de471c"
+    },
+    {
+      "id": "links-ugarit",
+      "title": "UGARIT grc-alignment (XLM-R multilingual)",
+      "tasks": [
+        "wordAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "bg",
+        "ca",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "grc",
+        "hr",
+        "hu",
+        "it",
+        "la",
+        "nb",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sr",
+        "sv",
+        "tr",
+        "uk"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "grc",
+          "de"
+        ],
+        [
+          "de",
+          "grc"
+        ],
+        [
+          "grc",
+          "en"
+        ],
+        [
+          "en",
+          "grc"
+        ],
+        [
+          "grc",
+          "nl"
+        ],
+        [
+          "nl",
+          "grc"
+        ],
+        [
+          "grc",
+          "fr"
+        ],
+        [
+          "fr",
+          "grc"
+        ],
+        [
+          "grc",
+          "es"
+        ],
+        [
+          "es",
+          "grc"
+        ],
+        [
+          "grc",
+          "it"
+        ],
+        [
+          "it",
+          "grc"
+        ],
+        [
+          "grc",
+          "pt"
+        ],
+        [
+          "pt",
+          "grc"
+        ],
+        [
+          "grc",
+          "ro"
+        ],
+        [
+          "ro",
+          "grc"
+        ],
+        [
+          "grc",
+          "ca"
+        ],
+        [
+          "ca",
+          "grc"
+        ],
+        [
+          "grc",
+          "pl"
+        ],
+        [
+          "pl",
+          "grc"
+        ],
+        [
+          "grc",
+          "cs"
+        ],
+        [
+          "cs",
+          "grc"
+        ],
+        [
+          "grc",
+          "ru"
+        ],
+        [
+          "ru",
+          "grc"
+        ],
+        [
+          "grc",
+          "uk"
+        ],
+        [
+          "uk",
+          "grc"
+        ],
+        [
+          "grc",
+          "hu"
+        ],
+        [
+          "hu",
+          "grc"
+        ],
+        [
+          "grc",
+          "sv"
+        ],
+        [
+          "sv",
+          "grc"
+        ],
+        [
+          "grc",
+          "da"
+        ],
+        [
+          "da",
+          "grc"
+        ],
+        [
+          "grc",
+          "no"
+        ],
+        [
+          "no",
+          "grc"
+        ],
+        [
+          "grc",
+          "nb"
+        ],
+        [
+          "nb",
+          "grc"
+        ],
+        [
+          "grc",
+          "fi"
+        ],
+        [
+          "fi",
+          "grc"
+        ],
+        [
+          "grc",
+          "tr"
+        ],
+        [
+          "tr",
+          "grc"
+        ],
+        [
+          "grc",
+          "el"
+        ],
+        [
+          "el",
+          "grc"
+        ],
+        [
+          "grc",
+          "la"
+        ],
+        [
+          "la",
+          "grc"
+        ],
+        [
+          "grc",
+          "hr"
+        ],
+        [
+          "hr",
+          "grc"
+        ],
+        [
+          "grc",
+          "sr"
+        ],
+        [
+          "sr",
+          "grc"
+        ],
+        [
+          "grc",
+          "bg"
+        ],
+        [
+          "bg",
+          "grc"
+        ],
+        [
+          "la",
+          "de"
+        ],
+        [
+          "de",
+          "la"
+        ],
+        [
+          "la",
+          "en"
+        ],
+        [
+          "en",
+          "la"
+        ],
+        [
+          "la",
+          "nl"
+        ],
+        [
+          "nl",
+          "la"
+        ],
+        [
+          "la",
+          "fr"
+        ],
+        [
+          "fr",
+          "la"
+        ],
+        [
+          "la",
+          "es"
+        ],
+        [
+          "es",
+          "la"
+        ],
+        [
+          "la",
+          "it"
+        ],
+        [
+          "it",
+          "la"
+        ],
+        [
+          "la",
+          "pt"
+        ],
+        [
+          "pt",
+          "la"
+        ],
+        [
+          "la",
+          "ro"
+        ],
+        [
+          "ro",
+          "la"
+        ],
+        [
+          "la",
+          "ca"
+        ],
+        [
+          "ca",
+          "la"
+        ],
+        [
+          "la",
+          "pl"
+        ],
+        [
+          "pl",
+          "la"
+        ],
+        [
+          "la",
+          "cs"
+        ],
+        [
+          "cs",
+          "la"
+        ],
+        [
+          "la",
+          "ru"
+        ],
+        [
+          "ru",
+          "la"
+        ],
+        [
+          "la",
+          "uk"
+        ],
+        [
+          "uk",
+          "la"
+        ],
+        [
+          "la",
+          "hu"
+        ],
+        [
+          "hu",
+          "la"
+        ],
+        [
+          "la",
+          "sv"
+        ],
+        [
+          "sv",
+          "la"
+        ],
+        [
+          "la",
+          "da"
+        ],
+        [
+          "da",
+          "la"
+        ],
+        [
+          "la",
+          "no"
+        ],
+        [
+          "no",
+          "la"
+        ],
+        [
+          "la",
+          "nb"
+        ],
+        [
+          "nb",
+          "la"
+        ],
+        [
+          "la",
+          "fi"
+        ],
+        [
+          "fi",
+          "la"
+        ],
+        [
+          "la",
+          "tr"
+        ],
+        [
+          "tr",
+          "la"
+        ],
+        [
+          "la",
+          "el"
+        ],
+        [
+          "el",
+          "la"
+        ],
+        [
+          "la",
+          "hr"
+        ],
+        [
+          "hr",
+          "la"
+        ],
+        [
+          "la",
+          "sr"
+        ],
+        [
+          "sr",
+          "la"
+        ],
+        [
+          "la",
+          "bg"
+        ],
+        [
+          "bg",
+          "la"
+        ]
+      ],
+      "alignment": "supervised",
+      "matchingMethods": [
+        "softmax",
+        "entmax15",
+        "inter",
+        "itermax",
+        "mwmf",
+        "fwd",
+        "rev"
+      ],
+      "experimentalOutsidePairs": false,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true,
+          "requirement": "extraWorkers",
+          "minimumWorkers": 2
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 272,
+      "storedMegabytes": 272,
+      "credit": "Ancient Greek alignment model by Ugarit (Tariq Yousef et al.), CC BY 4.0, converted by cstr",
+      "source": "https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/main/ugarit-grc-alignment-q8_0.gguf",
+      "licence": "CC-BY-4.0",
+      "sha256": "021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d"
+    },
+    {
+      "id": "links-awesome",
+      "title": "awesome-align-co (mBERT)",
+      "tasks": [
+        "wordAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "de",
+        "en",
+        "fr",
+        "ro",
+        "zh"
+      ],
+      "multilingual": false,
+      "pairs": [
+        [
+          "de",
+          "en"
+        ],
+        [
+          "en",
+          "de"
+        ],
+        [
+          "fr",
+          "en"
+        ],
+        [
+          "en",
+          "fr"
+        ],
+        [
+          "ro",
+          "en"
+        ],
+        [
+          "en",
+          "ro"
+        ],
+        [
+          "zh",
+          "en"
+        ],
+        [
+          "en",
+          "zh"
+        ]
+      ],
+      "alignment": "neural",
+      "matchingMethods": [
+        "softmax",
+        "entmax15",
+        "inter",
+        "itermax",
+        "mwmf",
+        "fwd",
+        "rev"
+      ],
+      "experimentalOutsidePairs": true,
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 161,
+      "storedMegabytes": 161,
+      "credit": "awesome-align with CO by aneuraz, multilingual BERT, converted by cstr",
+      "source": "https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf",
+      "licence": "BSD-3-Clause",
+      "revision": "6cba192511c60c3299235ea8767c23cc87efeb61",
+      "sha256": "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109",
+      "notes": "The reader allows experimental use outside the listed pairs."
+    },
+    {
+      "id": "marks-arabic",
+      "title": "Ichkil 0.3.0 (Arabic diacritization, Q8_0)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 8,
+      "storedMegabytes": 8,
+      "credit": "Ichkil 0.3.0 by Maaouia BenHamed, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "e34a516ccb4105939ac611bb1b665117f8563358",
+      "sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+      "evaluation": "Word confidence calibrated on WikiNews."
+    },
+    {
+      "id": "marks-tashkeel",
+      "title": "CrispTashkeel (experimental Arabic diacritization, Q8_0)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "experimental": true,
+      "storeSafe": true,
+      "downloadMegabytes": 3,
+      "storedMegabytes": 3,
+      "credit": "CrispTashkeel by CrispStrobe, CC BY 4.0, using al-Mawardi (ClArTTS) and al-Kulayni (Thaqalayn), experimental, uncalibrated",
+      "source": "https://huggingface.co/cstr/CrispTashkeel-GGUF/resolve/78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77/arabic-q8_0.gguf",
+      "licence": "CC-BY-4.0",
+      "revision": "78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77",
+      "sha256": "9f4d5564611149d8f062fb1580c5e6bda22ef7e105ae34f1e5c9408c1c4b73ae",
+      "evaluation": "Experimental model with uncalibrated confidence."
+    },
+    {
+      "id": "marks-hebrew",
+      "title": "Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 16,
+      "storedMegabytes": 16,
+      "credit": "Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr",
+      "source": "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
+      "licence": "MIT",
+      "revision": "0d2ec27da3e5bf3d6d089677f47b925c7dcab85e",
+      "sha256": "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef",
+      "evaluation": "Word confidence calibrated on the Nakdimon test texts."
+    },
+    {
+      "id": "marks-older-hebrew-rules",
+      "title": "Crisp Diacritics (rules for older Hebrew)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "arc",
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 3,
+      "storedMegabytes": 3,
+      "credit": "the rules of Crisp Diacritics by CrispStrobe, SIL Open Font License 1.1, learnt from the Open Scriptures Hebrew Bible (CC BY 4.0), Project Ben-Yehuda and rabbinic texts",
+      "source": "https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/89b31db661418afc11e549541a3b04347a45399a/dart/lib/assets/hebrew.cdr",
+      "licence": "OFL-1.1",
+      "sha256": "dd89817280dc924338253136e01f8cc23c9f7177ec3f90a7f710f78e64d645fd"
+    },
+    {
+      "id": "marks-rabbinic-hebrew",
+      "title": "rabbinic-hebrew-points (niqqud for the Bible, Mishnah and Talmud, Q8_0)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "arc",
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 12,
+      "storedMegabytes": 12,
+      "credit": "Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the Mishnah after the Kaufmann manuscript, Rashi, the Jerusalem Talmud edited by Heinrich W. Guggenheimer (CC BY), editions of Metsudah Publications (CC BY) and works from Project Ben-Yehuda",
+      "source": "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/97ed83be54c3f01ae33c7033c04687f899fcc6aa/rabbinic-hebrew-points-q8_0.gguf",
+      "licence": "CC-BY-4.0",
+      "revision": "97ed83be54c3f01ae33c7033c04687f899fcc6aa",
+      "sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5"
+    },
+    {
+      "id": "marks-older-hebrew",
+      "title": "older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "arc",
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": false
+        },
+        "mobile": {
+          "supported": false
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "existingInstallationsOnly": true,
+      "storeSafe": true,
+      "downloadMegabytes": 12,
+      "storedMegabytes": 12,
+      "credit": "Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the Mishnah after the Kaufmann manuscript",
+      "source": "https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "f44e8a5d7c8bd292678ea368f148bf9b946cb379",
+      "sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b"
+    },
+    {
+      "id": "marks-greek",
+      "title": "ancient-greek-accents (polytonic diacritics, Q8_0)",
+      "tasks": [
+        "vocalization"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "grc"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": false,
+      "downloadMegabytes": 12,
+      "storedMegabytes": 12,
+      "credit": "Ancient Greek accents by CrispStrobe, CC BY-SA 4.0, trained on the Greek works of the Perseus Digital Library",
+      "source": "https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",
+      "licence": "CC-BY-SA-4.0",
+      "revision": "9a29d948430c5230a50f5dfeb956c0ff7f11bdea",
+      "sha256": "35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad"
+    },
+    {
+      "id": "statistical",
+      "title": "Statistical (built-in, offline)",
+      "tasks": [
+        "wordAlignment",
+        "passageAlignment"
+      ],
+      "delivery": "builtIn",
+      "languages": [],
+      "multilingual": true,
+      "pairs": [],
+      "alignment": "statistical",
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "source": "https://github.com/CrispStrobe/CrispFolio/blob/main/packages/folio_core/lib/src/align_texts.dart",
+      "licence": "MIT",
+      "notes": "Uses shared Strong’s numbers or co-occurrence from the two texts. Arabic uses clitic stemming.",
+      "evaluation": "Small reference samples with German and English translations of Arabic, Ancient Greek, Latin and Hebrew.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/tool/benchmark_aligners.dart"
+    },
+    {
+      "id": "arabic-word-rules",
+      "title": "Arabic word inspection",
+      "tasks": [
+        "morphology"
+      ],
+      "delivery": "builtIn",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "source": "https://github.com/CrispStrobe/CrispFolio/blob/main/packages/folio_core/lib/src/arabic_morph.dart",
+      "licence": "MIT",
+      "notes": "Uses rules for possible roots, clitics and word forms when the edition lacks annotation."
+    },
+    {
+      "id": "paddleocr-vl-1.8-f16",
+      "title": "paddleocr-vl-1.8-f16",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "qwen2vl",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 2392875328,
+      "source": "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF/resolve/b922e8c1af97c449479d30786096c5d1362b0c13/paddleocr-vl-1.8-f16.gguf",
+      "licence": "Apache-2.0",
+      "revision": "b922e8c1af97c449479d30786096c5d1362b0c13",
+      "sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3"
+    },
+    {
+      "id": "minicpm-ocr-1.0-q8_0",
+      "title": "minicpm-ocr-1.0-q8_0",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "minicpm",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_MINICPM_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_MINICPM_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 1525926080,
+      "source": "https://huggingface.co/cstr/MiniCPM-OCR-1.0-GGUF/resolve/195ba6b111e8d2455fcde9c09903679317ce4e4b/minicpm-ocr-1.0-q8_0.gguf",
+      "licence": "Apache-2.0",
+      "revision": "195ba6b111e8d2455fcde9c09903679317ce4e4b",
+      "sha256": "381065950c5cc5fa5579e7dcde2b0ba9091386732941ad555673e30064e4d412"
+    },
+    {
+      "id": "layout-heron-f32",
+      "title": "layout-heron-f32",
+      "tasks": [
+        "layout"
+      ],
+      "delivery": "managed",
+      "languages": [],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 168513216,
+      "source": "https://huggingface.co/cstr/layout-heron-gguf/resolve/5feaea857592aaf8da6bde611371b651010f7566/layout-heron-f32.gguf",
+      "licence": "Apache-2.0",
+      "revision": "5feaea857592aaf8da6bde611371b651010f7566",
+      "sha256": "b67d21a44de83bf63e98636b6f387b1d691577c33770d54e241d97f592bfd728"
+    },
+    {
+      "id": "qari-ocr-2b-q4_k",
+      "title": "qari-ocr-2b-q4_k",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "qwen2vl",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 1732684160,
+      "source": "https://huggingface.co/cstr/qari-ocr-crispembed-GGUF/resolve/9fde29df98b116289c0bd055d541f26c3799bb33/qari-ocr-2b-q4_k.gguf",
+      "licence": "Apache-2.0",
+      "revision": "9fde29df98b116289c0bd055d541f26c3799bb33",
+      "sha256": "09ffa04d7876be43000faae76a4f1f99f80d09d2adbb12aa935ac232030df074",
+      "notes": "Qwen2-VL-2B Arabic OCR preserving vocalization/tashkeel and classical typography."
+    },
+    {
+      "id": "lector-4b-v2-f16",
+      "title": "lector-4b-v2-f16",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "lighton4b",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 9091117408,
+      "source": "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-f16.gguf",
+      "licence": "Apache-2.0",
+      "revision": "581c2ec364a32b1a98cd2e459a415a77734e10cf",
+      "sha256": "f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19",
+      "evaluation": "Source checkpoint report: 1.4% character error on 249 held-out Latin print pages; long-s F1 0.996.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/LECTOR.md"
+    },
+    {
+      "id": "lector-4b-v2-q8_0",
+      "title": "lector-4b-v2-q8_0",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "lighton4b",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 4863799680,
+      "source": "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-q8_0.gguf",
+      "licence": "Apache-2.0",
+      "revision": "581c2ec364a32b1a98cd2e459a415a77734e10cf",
+      "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+      "evaluation": "Source checkpoint report: 1.4% character error on 249 held-out Latin print pages; long-s F1 0.996.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/LECTOR.md"
+    },
+    {
+      "id": "lector-4b-v2-q4_k",
+      "title": "lector-4b-v2-q4_k",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "lighton4b",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 2761404800,
+      "source": "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-q4_k.gguf",
+      "licence": "Apache-2.0",
+      "revision": "581c2ec364a32b1a98cd2e459a415a77734e10cf",
+      "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+      "evaluation": "Source checkpoint report: 1.4% character error on 249 held-out Latin print pages; long-s F1 0.996.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/LECTOR.md"
+    },
+    {
+      "id": "lector-2b-v1-f16",
+      "title": "lector-2b-v1-f16",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "lector2b",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 4438235072,
+      "source": "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-f16.gguf",
+      "licence": "Apache-2.0",
+      "revision": "56f7ad470f46edc6b16382bdd7317a7f28df2129",
+      "sha256": "5337ce713a6cf7184218077889fccd10156531a834ddf654b862039bf76fe01b",
+      "notes": "Compact Qwen3.5-2B fine-tune for modern/19th-20th c. Latin print."
+    },
+    {
+      "id": "lector-2b-v1-q8_0",
+      "title": "lector-2b-v1-q8_0",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "lector2b",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 2389211104,
+      "source": "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-q8_0.gguf",
+      "licence": "Apache-2.0",
+      "revision": "56f7ad470f46edc6b16382bdd7317a7f28df2129",
+      "sha256": "d59474030c091dc5a51bf97a460f75041a99640d2aeaaf038a9cdc44dc43b1e7",
+      "notes": "Compact Qwen3.5-2B fine-tune for modern/19th-20th c. Latin print."
+    },
+    {
+      "id": "lector-2b-v1-q4_k",
+      "title": "lector-2b-v1-q4_k",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "lector2b",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)",
+          "startupGates": [
+            "CRISPEMBED_QWEN35_OCR",
+            "CRISPEMBED_LECTOR_OCR",
+            "CRISPEMBED_QWEN35_QUANT"
+          ]
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "downloadBytes": 1448572896,
+      "source": "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-q4_k.gguf",
+      "licence": "Apache-2.0",
+      "revision": "56f7ad470f46edc6b16382bdd7317a7f28df2129",
+      "sha256": "cf7659c1689d3b7ccdf76ad8287c1969d046b851100d749466ec023950ebc5c6",
+      "notes": "Compact Qwen3.5-2B fine-tune for modern/19th-20th c. Latin print."
+    },
+    {
+      "id": "qari-ocr-2b",
+      "title": "Qari-OCR 2B (Arabic with Diacritics)",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "manualFile",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "qwen2vl",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "source": "https://huggingface.co/NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct/tree/main",
+      "licence": "Apache-2.0",
+      "notes": "Qwen2-VL-2B Arabic OCR preserving vocalization/tashkeel and classical typography."
+    },
+    {
+      "id": "tesseract-gt4histocr",
+      "title": "GT4HistOCR Fraktur (Tesseract LSTM)",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "manualFile",
+      "languages": [
+        "de",
+        "deu_frak",
+        "la"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "tesseract",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "source": "https://github.com/tesseract-ocr/tessdata_best/tree/main",
+      "licence": "CC-BY-4.0",
+      "notes": "2-4 MB GGUF for 15th-19th c. German Fraktur & Early Modern print; preserves long s."
+    },
+    {
+      "id": "tesseract-frk",
+      "title": "Tesseract Fraktur (frk LSTM)",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "manualFile",
+      "languages": [
+        "de",
+        "frk"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "tesseract",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "source": "https://github.com/tesseract-ocr/tessdata_best/tree/main",
+      "licence": "Apache-2.0",
+      "notes": "Ultra-lightweight 3 MB LSTM GGUF for 19th-20th c. German Fraktur."
+    },
+    {
+      "id": "tesseract-ara",
+      "title": "Tesseract Arabic (ara LSTM)",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "manualFile",
+      "languages": [
+        "ar"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "ocrEngine": "tesseract",
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "CrispEmbed (CRISPEMBED_LIBRARY)"
+        },
+        "web": {
+          "supported": false
+        }
+      },
+      "storeSafe": true,
+      "source": "https://github.com/tesseract-ocr/tessdata_best/tree/main",
+      "licence": "Apache-2.0",
+      "notes": "Lightweight CPU Arabic line OCR GGUF."
+    },
+    {
+      "id": "tesseract-browser",
+      "title": "Tesseract.js 7.0.0",
+      "tasks": [
+        "ocr"
+      ],
+      "delivery": "browserAssets",
+      "languages": [
+        "ar",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "frk",
+        "grc",
+        "he",
+        "it",
+        "la",
+        "pt",
+        "syr"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "web": {
+          "supported": true
+        }
+      },
+      "storeSafe": true,
+      "source": "https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd",
+      "licence": "Apache-2.0",
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "notes": "Browser OCR loads language data from the app’s origin when first used.",
+      "evaluation": "Browser OCR results for historical print and Fraktur on the report’s scan samples.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/OCR_BENCHMARK.md"
+    }
+  ]
+}

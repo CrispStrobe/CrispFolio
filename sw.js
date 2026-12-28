@@ -1,0 +1,141 @@
+// tool/web_startup.py fills in the revision and the shell assets at build time.
+const CACHE_VERSION = '0.2.0+2-4881b371';
+const PREFIX = 'crispfolio-' + self.registration.scope + '|';
+const CACHE_NAME = PREFIX + CACHE_VERSION;
+const PRECACHE_URLS = [
+  "./",
+  "./assets/AssetManifest.bin",
+  "./assets/AssetManifest.bin.json",
+  "./assets/FontManifest.json",
+  "./assets/NOTICES",
+  "./assets/assets/drey_proof.json",
+  "./assets/assets/engines.txt",
+  "./assets/assets/fonts/AlegreyaSans-Bold.ttf",
+  "./assets/assets/fonts/AlegreyaSans-Medium.ttf",
+  "./assets/assets/fonts/AlegreyaSans-Regular.ttf",
+  "./assets/assets/fonts/GentiumPlus-Italic.ttf",
+  "./assets/assets/fonts/GentiumPlus-Regular.ttf",
+  "./assets/assets/fonts/NotoSansCoptic-Regular.ttf",
+  "./assets/assets/fonts/NotoSansSyriac.ttf",
+  "./assets/assets/fonts/NotoSansThai.ttf",
+  "./assets/assets/fonts/NotoSerifHebrew.ttf",
+  "./assets/assets/fonts/OFL-alegreyasans.txt",
+  "./assets/assets/fonts/OFL-gentiumplus.txt",
+  "./assets/assets/fonts/OFL-notosanscoptic.txt",
+  "./assets/assets/fonts/OFL-notosanssyriac.txt",
+  "./assets/assets/fonts/OFL-notosansthai.txt",
+  "./assets/assets/fonts/OFL-notoserifhebrew.txt",
+  "./assets/assets/fonts/OFL-scheherazadenew.txt",
+  "./assets/assets/fonts/PoetryKitab.ttf",
+  "./assets/assets/fonts/ScheherazadeNew-Regular.ttf",
+  "./assets/assets/fonts/TashkeelKitab.ttf",
+  "./assets/assets/historical_arabic_judaica_facsimiles.json",
+  "./assets/assets/icon.png",
+  "./assets/assets/medieval_sources.json",
+  "./assets/fonts/MaterialIcons-Regular.otf",
+  "./assets/fonts/fallback/Roboto-Regular.ttf",
+  "./assets/packages/folio_analysis/LICENSE-LATINCY.txt",
+  "./assets/packages/folio_analysis/LICENSE-SPACY.txt",
+  "./assets/packages/folio_core/LICENSE-SIL.txt",
+  "./assets/packages/folio_import/LICENSE-PYSWORD.txt",
+  "./assets/packages/folio_import/LICENSE-TUSTEP.txt",
+  "./assets/packages/folio_tools/arabic_words.xz",
+  "./assets/packages/material_ui/shaders/ink_sparkle.frag",
+  "./assets/shaders/ink_sparkle.frag",
+  "./assets/shaders/stretch_effect.frag",
+  "./canvaskit/canvaskit.js",
+  "./canvaskit/canvaskit.wasm",
+  "./canvaskit/chromium/canvaskit.js",
+  "./canvaskit/chromium/canvaskit.wasm",
+  "./canvaskit/skwasm.js",
+  "./canvaskit/skwasm.wasm",
+  "./canvaskit/skwasm_heavy.js",
+  "./canvaskit/skwasm_heavy.wasm",
+  "./canvaskit/webparagraph/canvaskit.js",
+  "./canvaskit/webparagraph/canvaskit.wasm",
+  "./canvaskit/wimp.js",
+  "./canvaskit/wimp.wasm",
+  "./favicon.png",
+  "./flutter.js",
+  "./flutter_bootstrap.js",
+  "./icons/Icon-192.png",
+  "./icons/Icon-512.png",
+  "./icons/Icon-maskable-192.png",
+  "./icons/Icon-maskable-512.png",
+  "./index.html",
+  "./main.dart.js",
+  "./main.dart.mjs",
+  "./main.dart.wasm",
+  "./manifest.json",
+  "./ocr_browser.mjs",
+  "./privacy.html",
+  "./scan_document.mjs",
+  "./version.json",
+  "./worker.js",
+  "./worker.mjs",
+  "./worker.support.js",
+  "./worker.wasm",
+  "./worker_bootstrap.js"
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Keep the last working shell if this deployment is incomplete. Limit
+    // concurrent requests on a slow link. Optional resources load on demand.
+    const queue = PRECACHE_URLS.slice();
+    async function fill() {
+      while (queue.length) {
+        const path = queue.shift();
+        await cache.add(new Request(path, {cache: 'reload'}));
+      }
+    }
+    await Promise.all([fill(), fill(), fill()]);
+  })());
+  // An old reader can still be editing a transcription or using deferred
+  // modules. Switch versions together once those tabs have closed.
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    for (const key of keys) {
+      if (key.startsWith(PREFIX) && key !== CACHE_NAME) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('Range') ||
+      request.headers.has('Authorization') || request.cache === 'no-store') return;
+  const url = new URL(request.url);
+  if (!url.href.startsWith(self.registration.scope)) return;
+  const path = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+  // The reader owns installed texts and models. Duplicating them here can
+  // exhaust the browser's storage and make a removed resource reappear.
+  if (/^(sources|readings|models|packs|meaning)\//.test(path)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (request.mode === 'navigate') {
+      return (await cache.match('./index.html')) || fetch(request);
+    }
+    if (['version.json', 'reader-release.json', 'model-inventory.json'].includes(path)) {
+      try {
+        return await fetch(request);
+      } catch {
+        return (await cache.match(request, {ignoreSearch: true})) || Response.error();
+      }
+    }
+    const worker = /^worker(_bootstrap)?\.(m?js|wasm)$/.test(path);
+    const cached = await cache.match(request, {ignoreSearch: worker});
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.status === 200 && response.type === 'basic') {
+      // A full cache must not break reading online.
+      try { await cache.put(request, response.clone()); } catch {}
+    }
+    return response;
+  })());
+});
