@@ -434,4 +434,34 @@ void main() {
     expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('SessionsPage filters sessions when 3 or more exist', (tester) async {
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final shelf = await shelfWith([greek(), latin()]);
+    await shelf.sessions.createSession(name: 'Alpha John', primaryId: 'gnt', ref: 'JHN.1.1');
+    await shelf.sessions.createSession(name: 'Beta Latin', primaryId: 'vulgate');
+    await shelf.sessions.createSession(
+      name: 'Gamma Parallel',
+      primaryId: 'gnt',
+      comparedIds: ['vulgate'],
+    );
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/sessions'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Filter sessions'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Beta');
+    await tester.pumpAndSettle();
+    expect(find.text('Beta Latin'), findsOneWidget);
+    expect(find.text('Alpha John'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'nonexistent-xyz');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching sessions'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -508,8 +508,22 @@ class SessionsPage extends StatelessWidget {
   }
 }
 
-class _SessionsTab extends StatelessWidget {
+class _SessionsTab extends StatefulWidget {
   const _SessionsTab();
+
+  @override
+  State<_SessionsTab> createState() => _SessionsTabState();
+}
+
+class _SessionsTabState extends State<_SessionsTab> {
+  final _filterController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _filterController.dispose();
+    super.dispose();
+  }
 
   Future<void> _createNewSession(BuildContext context) async {
     final picked = await _pickAsset(context, title: tr('Choose primary asset'), onlyTexts: true);
@@ -543,11 +557,30 @@ class _SessionsTab extends StatelessWidget {
     );
   }
 
+  bool _matches(Shelf shelf, StudySession session, String q) {
+    if (q.isEmpty) return true;
+    if (session.name.toLowerCase().contains(q)) return true;
+    if (session.ref != null && session.ref!.toLowerCase().contains(q)) return true;
+    for (final id in session.assetIds) {
+      if (id.toLowerCase().contains(q) || _displayAssetTitle(shelf, id).toLowerCase().contains(q)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final store = shelf.sessions;
     final sessions = store.sessions;
+    final q = _query.trim().toLowerCase();
+    final visible = q.isEmpty
+        ? sessions
+        : [
+            for (final session in sessions)
+              if (_matches(shelf, session, q)) session,
+          ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 48),
       children: [
@@ -562,6 +595,27 @@ class _SessionsTab extends StatelessWidget {
             ),
           ],
         ),
+        if (sessions.length >= 3 || q.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          TextField(
+            controller: _filterController,
+            onChanged: (v) => setState(() => _query = v),
+            decoration: InputDecoration(
+              labelText: tr('Filter sessions'),
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: q.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: tr('Clear'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        _filterController.clear();
+                        setState(() => _query = '');
+                      },
+                    ),
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         if (sessions.isEmpty)
           Message(
@@ -569,8 +623,10 @@ class _SessionsTab extends StatelessWidget {
               'No saved sessions yet. Create one here or save your current reading layout from the reader menu.',
             ),
             icon: Icons.layers_outlined,
-          ),
-        for (final session in sessions)
+          )
+        else if (visible.isEmpty)
+          Message(tr('No matching sessions'), icon: Icons.search_off),
+        for (final session in visible)
           _SessionCard(
             session: session,
             active: store.activeSessionId == session.id,
