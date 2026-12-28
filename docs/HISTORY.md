@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Independent scholarly reading.** Separate scroll panes with optional
+  scroll-end lock, bounded sentence proposals with digest-guarded local
+  reuse, bilingual concordance from stored word links, and comparative TEI
+  with edition-local references and estimated links. See the
+  [scope and checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).
+
 - **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it

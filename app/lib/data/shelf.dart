@@ -288,9 +288,81 @@ class Shelf extends ChangeNotifier
     return match.result;
   }
 
+  /// Refine one bounded window, reusing checked model and edition bytes.
+  /// Derived proposals live in disposable local storage, not in either pack.
+  Future<ParallelRefinement?> refineParallel(
+    Pack a,
+    int passage,
+    Pack b, {
+    MeaningSearchModel? model,
+  }) async {
+    final window = refinementWindow(a, passage, b);
+    if (window == null) return null;
+    final key = refinementModelKey(model);
+    final name = '${parallelMapName(a.info.id, b.info.id)}.refined';
+    final entry = key == null ? null : refinementMapName(a, b, window, key);
+    Future<Map<String, String>> cached() async {
+      try {
+        final bytes = await _storage.read(name);
+        if (bytes != null && bytes.length <= 4 * 1024 * 1024) {
+          final data = jsonDecode(utf8.decode(bytes));
+          if (data is Map<String, dynamic>) {
+            return {
+              for (final e in data.entries)
+                if (e.value is String) e.key: e.value as String,
+            };
+          }
+        }
+      } catch (_) {
+        // Old, unavailable or damaged derived cache.
+      }
+      return {};
+    }
+
+    if (entry != null) {
+      final data = await cached();
+      if (data[entry] case final encoded?) {
+        try {
+          final found = ParallelRefinement.decode(a, b, window, key!, base64Decode(encoded));
+          if (found != null) return found;
+        } on FormatException {
+          // Recompute damaged entries.
+        }
+      }
+    }
+    final result = await ParallelRefinement.build(
+      a,
+      b,
+      window,
+      model: model,
+      encoder: model == null ? null : await encoder(model),
+    );
+    final bytes = entry == null ? null : result.encode(a, b);
+    if (entry != null && bytes != null) {
+      try {
+        final data = await cached();
+        data.remove(entry);
+        data[entry] = base64Encode(bytes);
+        while (data.length > 64) {
+          data.remove(data.keys.first);
+        }
+        final encoded = Uint8List.fromList(utf8.encode(jsonEncode(data)));
+        if (encoded.length <= 4 * 1024 * 1024) await _storage.write(name, encoded);
+      } catch (_) {
+        // Storage is optional.
+      }
+    }
+    return result;
+  }
+
   Future<void> forgetComparison(String a, String b) async {
     parallelHistory.forget(a, b);
-    for (final name in [parallelMapName(a, b), parallelMapName(b, a)]) {
+    for (final name in [
+      parallelMapName(a, b),
+      parallelMapName(b, a),
+      '${parallelMapName(a, b)}.refined',
+      '${parallelMapName(b, a)}.refined',
+    ]) {
       try {
         await _storage.delete(name);
       } catch (_) {
