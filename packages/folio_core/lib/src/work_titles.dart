@@ -883,6 +883,10 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Epistulae vii genuinae': ['Epistolae genuinae'],
   },
+  'Immanuel Kant': {
+    'Kritik der praktischen Vernunft': ['The Critique of Practical Reason'],
+    'Kritik der reinen Vernunft': ['The Critique of Pure Reason'],
+  },
   'Irenaeus, Saint, Bishop of Lyon': {
     'Libros quinque adversus haereses': [
       'Adversus haereses',
@@ -1052,6 +1056,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Juvencus': {
     'Evangeliorum libri quattuor': ['Historia evangelica'],
   },
+  'Karl Marx and Friedrich Engels': {
+    'Manifest der Kommunistischen Partei': ['The Communist Manifesto'],
+  },
   'Lactantius': {
     'Divinarum Institutionum': [
       'Divinarum Institutionum Liber I',
@@ -1119,6 +1126,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'In Epistola Pauli ad Galatas': ['In epistulam Pauli ad Galatas'],
     'In Epistolam Pauli ad Ephesios': ['In epistulam Pauli ad Ephesios'],
     'In epistulam Pauli ad Philippenses': ['In Epistola Pauli ad Philippenses Liber Unicus'],
+  },
+  'Martin Luther': {
+    '95 Theses': ['95 Thesen', 'Disputation on the Power and Efficacy of Indulgences'],
   },
   'Martin of Braga': {
     'Inscriptiones in Basilicum et Refractorio': ['Versus'],

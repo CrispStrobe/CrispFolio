@@ -183,6 +183,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Look for proofread replacements for raw OCR such as Terry's *Sibylline Oracles*.
   Establish the translators' death dates for Mozley's Statius, which would add
   *Thebaid* 6 to 12, and for Averroes.
+- **Philosophy and theology before 1901, next.** French originals (Descartes, Pascal, Malebranche, Montesquieu, Rousseau) from French Wikisource; English ones (Hooker, Cudworth, Berkeley,
+  Butler) from Early English Books and Project Gutenberg; Latin ones (Spinoza, Leibniz, Wolff). For the German volumes, find the 158 formulas that
+  [the archive left empty](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv) in the scans.
 - **A second batch of [prints before 1701](SOURCES.md#english-translations-printed-before-1701).** Holland's Pliny,
   Livy, Suetonius and *Moralia*, North's Plutarch, Chapman's Homer, Golding's and Sandys' Ovid,
   May's Lucan, Creech's Lucretius, Casaubon's Marcus Aurelius, the *Ten Tragedies* of Seneca; and

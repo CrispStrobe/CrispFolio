@@ -71,9 +71,11 @@ const Map<String, Map<int, List<int>>> _maps = {
   },
   'german': {
     0x17F: [0x73], // long s
+    0xA75B: [0x72], // round r
     0xDF: [0x73, 0x73], // sharp s
   },
   'other': {
     0x17F: [0x73],
+    0xA75B: [0x72],
   },
 };
