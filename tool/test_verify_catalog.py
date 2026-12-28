@@ -80,20 +80,37 @@ class CatalogAudit(unittest.TestCase):
                 self.assertEqual(actual, source, source[0])
 
     def test_published_editions_match_their_receipts(self):
+        from otzar_index import BATCHES
+
         rows = list(verify_catalog.entries())
         for prefix, batches in [
-            ("ref-transcriptions.", [("ref_transcriptions_published", "ref_transcriptions_published")]),
-            ("zwingli-oll.", [("zwingli_oll_published", "zwingli_oll_published")]),
-            ("author-expansion.", [("author_expansion_published", "author_expansion_published")]),
-            ("otzar-", [("otzar_revision", "otzar_editions"),
-                        ("otzar_followup_revision", "otzar_followup_editions")]),
+            ("ref-transcriptions.", ["ref_transcriptions"]),
+            ("zwingli-oll.", ["zwingli_oll"]),
+            ("author-expansion.", ["author_expansion", "hammer_expansion"]),
+            ("otzar-", BATCHES),
         ]:
             expected = []
-            for receipt, records in batches:
-                revision = json.loads(Path(f"tool/{receipt}.json").read_text())["revision"]
-                registry = json.loads(Path(f"tool/{records}.json").read_text())
-                expected.extend((revision, item["path"], item["sha256"], item["licence"])
-                                for item in registry.get("files", registry.get("works")))
+            for batch in batches:
+                if prefix == "otzar-":
+                    receipt = Path(f"tool/{batch}_revision.json")
+                    if not receipt.exists():  # Pending batches have no reader offers.
+                        continue
+                    revision = json.loads(receipt.read_text())["revision"]
+                    items = json.loads(Path(f"tool/{batch}_editions.json").read_text())["works"]
+                else:
+                    published = json.loads(Path(f"tool/{batch}_published.json").read_text())
+                    revision, items = published["revision"], published["files"]
+                for item in items:
+                    if existing := item.get("reader_registered"):
+                        # A separately catalogued edition must have identical bytes.
+                        name = existing.split(".", 1)[0].replace("-", "_")
+                        file = verify_catalog.SRC / "works" / f"{name}.g.dart"
+                        digests = [line.split("\t")[6].split("|")[1]
+                                   for line in file.read_text().splitlines()
+                                   if line.startswith(existing + "\t")]
+                        self.assertEqual(digests, [item["sha256"]], existing)
+                    else:
+                        expected.append((revision, item["path"], item["sha256"], item["licence"]))
             actual = [(rev, path, digest, licence) for rev, key, path, digest, licence in rows
                       if key.startswith(prefix)]
             self.assertCountEqual(actual, expected)

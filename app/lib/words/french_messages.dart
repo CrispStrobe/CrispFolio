@@ -4,8 +4,7 @@
 const frenchMessages = {
   "ReF: diplomatic German theology and mysticism excerpts":
       "ReF · Extraits diplomatiques de théologie et de mystique allemandes",
-  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther":
-      "Leçons de manuscrits et d’imprimés anciens, notamment de Seuse, Tauler, Merswin, Bucer et Luther",
+  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Leçons de manuscrits et d’imprimés anciens, notamment de Seuse, Tauler, Merswin, Bucer et Luther",
   "Zwingli and Swiss Reformation: selected historical translations":
       "Zwingli et la Réforme suisse · Choix de traductions historiques",
   "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
@@ -19,7 +18,8 @@ const frenchMessages = {
   "Unexpected response for {0}/{1}": "Réponse inattendue pour {0}/{1}",
   "Oversized lexical asset": "Le fichier du dictionnaire est trop volumineux",
   "Truncated lexical asset": "Le fichier du dictionnaire est incomplet",
-  "Compact lexical source was installed concurrently": "Le dictionnaire compact a été installé simultanément par une autre opération",
+  "Compact lexical source was installed concurrently":
+      "Le dictionnaire compact a été installé simultanément par une autre opération",
   "Unverified GLTP source: {0}": "Source GLTP non vérifiée : {0}",
   "Incomplete GLTP source: {0}": "Source GLTP incomplète : {0}",
   "Invalid GLTP ref/text row: {0}": "Ligne GLTP avec référence et texte non valide : {0}",
