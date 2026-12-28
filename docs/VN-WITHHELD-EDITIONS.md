@@ -6,15 +6,15 @@ Per-language exclusions. Incomplete and unreviewed are not a finding of copyrigh
 
 Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, research-only, unknown, permission-limited or unverified component rights.
 
-**694 language rows; 68 exclusion records, 2 additional partial published witnesses, 225 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
+**694 language rows; 87 exclusion records, 5 additional partial published witnesses, 197 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
 
 | Category | Rows |
 |---|---:|
 | access-blocked | 7 |
-| export-invalid | 5 |
+| export-invalid | 15 |
 | incomplete | 24 |
 | legacy-reader-hold | 2 |
-| rights-hold | 25 |
+| rights-hold | 34 |
 | rights-review | 5 |
 
 ## Edition-level register
@@ -33,6 +33,16 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Prima Pars Philosophiae Naturalis](https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis) · `es` | export-invalid | section source not identified: section-11323 | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae](https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-artis-logicae) · `es` | export-invalid | section source not identified: section-10734 | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis](https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis) · `es` | export-invalid | section source not identified: section-12504 | Unresolved |
+| [Alan of Lille: De angelica hierarchia](https://veteranovis.org/works/de-angelica-hierarchia) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Alan of Lille: De arte praedicatoria](https://veteranovis.org/works/de-arte-praedicatoria) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Alan of Lille: De planctu naturae](https://veteranovis.org/works/de-planctu-naturae) · `en` | export-invalid | section source not identified: section-4410 | Unresolved |
+| [Alan of Lille: Expositio super orationem Dominicam](https://veteranovis.org/works/expositio-super-orationem-dominicam) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Alan of Lille: Expositio super symbolum Apostolorum](https://veteranovis.org/works/expositio-super-symbolum-apostolorum) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Alan of Lille: Expositio super symbolum Nicenum](https://veteranovis.org/works/expositio-super-symbolum-nicenum) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Tommaso de Vio Cajetan: On the Divine Institution of The Papacy](https://veteranovis.org/works/on-the-divine-institution-of-the-papacy) · `en` | export-invalid | section source not identified: section-4057 | Unresolved |
+| [Alan of Lille: Rhythmus de amore Veneris](https://veteranovis.org/works/rhythmus-de-amore-veneris) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Alan of Lille: Rhythmus de incarnatione Christi](https://veteranovis.org/works/rhythmus-de-incarnatione-christi) · `en` | export-invalid | no language-specific bibliography | Unresolved |
+| [Alan of Lille: Rhythmus de miseria mundi](https://veteranovis.org/works/rhythmus-de-miseria-mundi) · `en` | export-invalid | no language-specific bibliography | Unresolved |
 | [Alonso Briceño: Celebriores Controversiae in Primum Sententiarum Ioannis Scoti — Tomus Alter (de Scientia Dei et Ideis)](https://veteranovis.org/works/brizeno-tomus-alter) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Alonso Briceño: Celebriores Controversiae in Primum Sententiarum Ioannis Scoti — Tomus Alter (de Scientia Dei et Ideis)](https://veteranovis.org/works/brizeno-tomus-alter) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Christian Pesch: Compendium Theologiae Dogmaticae Tomus II: De Deo Uno, De Deo Trino, De Deo Fine Ultimo Et De Novissimis](https://veteranovis.org/works/compendium-theologiae-dogmaticae-tomus-ii) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
@@ -67,19 +77,28 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Tertia Pars Philosophiae Naturalis](https://veteranovis.org/works/cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis) · `en` | rights-hold | Underlying Reiser base/editorial rights need separate confirmation | Unresolved |
 | [John of St. Thomas: Cursus Theologicus, Tomus II](https://veteranovis.org/works/cursus-theologicus-tomus-ii) · `en` | rights-hold | missing explicit attribution/source: src-cursus-theologicus-tomus-ii-en-2026 | Unresolved |
 | [John of St. Thomas: Cursus Theologicus, Tomus II](https://veteranovis.org/works/cursus-theologicus-tomus-ii) · `la` | rights-hold | missing explicit attribution/source: src-cursus-theologicus-tomus-ii-vives-1883 | historical-edition-lead |
+| [Thomas Aquinas: De aeternitate mundi](https://veteranovis.org/works/de-aeternitate-mundi) · `en` | rights-hold | missing explicit attribution/source: src-schola-de-aeternitate-mundi-en; public-domain basis not explicit: src-schola-de-aeternitate-mundi-en; review undated public-domain edition: src-schola-de-aeternitate-mundi-en | Unresolved |
+| [Giles of Rome: De Ecclesiastica Potestate](https://veteranovis.org/works/de-ecclesiastica-potestate) · `en` | rights-hold | VN contribution CC BY; original receipt explicitly says provenance of the base Latin text was not recorded and its grant covers only VN spelling corrections. | Unresolved |
+| [Thomas Aquinas: De ente et essentia](https://veteranovis.org/works/de-ente-et-essentia) · `en` | rights-hold | missing explicit attribution/source: src-leonine-opuscula-iv-1976-de-ente | Unresolved |
+| [Giles of Rome: Theoremata de Esse et Essentia](https://veteranovis.org/works/de-esse-et-essentia) · `en` | rights-hold | VN English contribution CC BY; existing Latin companion has only generic VN credit, not an edition or underlying rights declaration. | Unresolved |
+| [Thomas Aquinas: De principiis naturae](https://veteranovis.org/works/de-principiis-naturae) · `en` | rights-hold | missing explicit attribution/source: src-schola-de-principiis-naturae-en; public-domain basis not explicit: src-schola-de-principiis-naturae-en; review undated public-domain edition: src-schola-de-principiis-naturae-en | Unresolved |
 | [Proclus: Elementatio theologica](https://veteranovis.org/works/elementatio-theologica-proclus) · `la` | rights-hold | The declared source is modern Meiner Berthold (1984–2001); title specifies Moerbeke proofs 1–34, source ID and actual export specify 1–65. Public-domain medieval wording does not establish modern edition rights; obtain specific rights and scope. Greek companion is also held. | historical-edition-lead |
 | [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `en` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-en-translation | existing-reader; independent-hf-verified |
 | [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `es` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-es-translation | permission-needed |
-| [Plato: Alcibiades 1](https://veteranovis.org/works/plato-alcibiades-1) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-1 | independent-etext-lead |
-| [Plato: Alcibiades 2](https://veteranovis.org/works/plato-alcibiades-2) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-2 | independent-etext-lead |
-| [Plato: Cleitophon](https://veteranovis.org/works/plato-cleitophon) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-cleitophon | independent-etext-lead |
-| [Plato: Crito](https://veteranovis.org/works/plato-crito) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-crito | independent-etext-lead |
-| [Plato: Euthyphro](https://veteranovis.org/works/plato-euthyphro) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-euthyphro | independent-etext-lead |
-| [Plato: Ion](https://veteranovis.org/works/plato-ion) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-ion | independent-etext-lead |
-| [Plato: Laches](https://veteranovis.org/works/plato-laches) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-laches | independent-etext-lead |
-| [Plato: Phaedrus](https://veteranovis.org/works/plato-phaedrus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-phaedrus | independent-etext-lead |
-| [Plato: Philebus](https://veteranovis.org/works/plato-philebus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-philebus | independent-etext-lead |
+| [Plato: Alcibiades 1](https://veteranovis.org/works/plato-alcibiades-1) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-1 | independent-etext-lead; independent-locally-validated |
+| [Plato: Alcibiades 2](https://veteranovis.org/works/plato-alcibiades-2) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-2 | independent-etext-lead; independent-locally-validated |
+| [Plato: Cleitophon](https://veteranovis.org/works/plato-cleitophon) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-cleitophon | independent-etext-lead; independent-locally-validated |
+| [Plato: Crito](https://veteranovis.org/works/plato-crito) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-crito | independent-etext-lead; independent-locally-validated |
+| [Plato: Euthyphro](https://veteranovis.org/works/plato-euthyphro) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-euthyphro | independent-etext-lead; independent-locally-validated |
+| [Plato: Ion](https://veteranovis.org/works/plato-ion) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-ion | independent-etext-lead; independent-locally-validated |
+| [Plato: Laches](https://veteranovis.org/works/plato-laches) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-laches | independent-etext-lead; independent-locally-validated |
+| [Plato: Phaedrus](https://veteranovis.org/works/plato-phaedrus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-phaedrus | independent-etext-lead; independent-locally-validated |
+| [Plato: Philebus](https://veteranovis.org/works/plato-philebus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-philebus | independent-etext-lead; independent-locally-validated |
+| [Alan of Lille: Quod non est celebrandum bis in die](https://veteranovis.org/works/quod-non-est-celebrandum-bis-in-die) · `en` | rights-hold | VN contribution CC0, but old companion is d’Alverny 1965 Textes inédits pp. 290–294; modern editorial rights and translation dependence not established. | Unresolved |
 | [Claude Frassen: Scotus Academicus, Tomus primus: De Deo in se subsistente](https://veteranovis.org/works/scotus-academicus) · `es` | rights-hold | Bibliography declares English translation in six source titles/IDs but Spanish credit and requested Spanish TEI; retain separately and request unambiguous source identity/scope. | Unresolved |
+| [Thomas Aquinas: Sententia libri De anima](https://veteranovis.org/works/sententia-libri-de-anima) · `en` | rights-hold | VN English contribution CC BY, but expressly derived from Gauthier Leonine XLV.1 (1984); old Latin incorporates modern editorial supplements and omissions. Obtain source permission or independent historical base. | Unresolved |
+| [Thomas Aquinas: Sententia libri De sensu et sensato](https://veteranovis.org/works/sententia-libri-de-sensu-et-sensato) · `en` | rights-hold | VN English contribution CC BY, but expressly derived from Gauthier Leonine XLV.2 (1985); old Latin incorporates modern editorial supplements and omissions. Obtain source permission or independent historical base. | Unresolved |
+| [Thomas Aquinas: Sententia libri Ethicorum](https://veteranovis.org/works/sententia-libri-ethicorum) · `en` | rights-hold | VN contribution CC BY; old Latin is Gauthier Leonine XLVII (1969), including editor-supplied readings without markers and excluding bracketed words. Require independent source clearance. | Unresolved |
 | [Francisco Suárez: Disputationes metaphysicae](https://veteranovis.org/works/suarez-disputationes-metaphysicae) · `la` | rights-hold | possible limited permission: src-suarez-dm-1597-la-2026 | permission-needed; historical-scan-lead; historical-scan-lead |
 | [Charles René Billuart: Summa summae S. Thomae sive compendium theologiae](https://veteranovis.org/works/summa-summae-s-thomae-sive-compendium-theologiae) · `en` | rights-hold | missing explicit attribution/source: src-schola-billuart-summa-summae-en; mixed component licences require individual review; public-domain basis not explicit: src-schola-billuart-summa-summae-en; review undated public-domain edition: src-schola-billuart-summa-summae-en | Unresolved |
 | [Charles René Billuart: Summa summae S. Thomae, Tomus II](https://veteranovis.org/works/summa-summae-s-thomae-tomus-ii) · `en` | rights-hold | missing explicit attribution/source: src-schola-billuart-summa-summae-t2-en; mixed component licences require individual review; public-domain basis not explicit: src-schola-billuart-summa-summae-t2-en; review undated public-domain edition: src-schola-billuart-summa-summae-t2-en | Unresolved |
@@ -147,30 +166,39 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 
 ### Plato: Alcibiades 1 (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Primer Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274437); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Alcibiades 2 (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue El segundo Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1633125); CC-BY-SA-4.0; Azcárate vol. XI (1872), dialogue pp. 39–62; pinned Wikisource revisions, 364 reading paragraphs, reference-token coverage 99.59%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Cleitophon (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Clitofón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274326); CC-BY-SA-4.0; Azcárate vol. XI (1872), dialogue pp. 195–201; pinned Wikisource revisions, 15 reading paragraphs, reference-token coverage 99.86%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Crito (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Crit%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Critón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274327); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 91–110; pinned Wikisource revisions, 217 reading paragraphs, reference-token coverage 99.60%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Euthyphro (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Eutifrón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274746); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Ion (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Ion and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274335); CC-BY-SA-4.0; Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Laches (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Laques and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274336); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Phaedrus (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Fedro and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1274333); CC-BY-SA-4.0; Azcárate vol. II (1871), dialogue pp. 261–349; pinned Wikisource revisions, 799 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Plato: Philebus (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Filebo and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
+- [independent-locally-validated](https://es.wikisource.org/w/index.php?oldid=1633118); CC-BY-SA-4.0; Azcárate vol. III (1871), dialogue pp. 19–141; pinned Wikisource revisions, 2296 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied..
 
 ### Francisco Suárez: Disputationes metaphysicae (la)
 - [permission-needed](https://homepage.ruhr-uni-bochum.de/michael.renemann/suarez/index.html); rights not newly cleared; Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant. Intelex Past Masters catalogue expressly credits reproduction with permission from the creators; downstream grant not established..
@@ -183,6 +211,9 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 |---|---:|---:|
 | Commentaria in Primam Partem Summae Theologiae (es) | 281/586 | 305 |
 | Quaestiones de Sacramentis (en) | 1/31 | 30 |
+| De caelo (la) | 29/40 | 11 |
+| De generatione et corruptione (la) | 5/21 | 16 |
+| Meteorologica (la) | 19/41 | 22 |
 
 ## Historical raw HF exposure
 

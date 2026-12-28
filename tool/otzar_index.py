@@ -3,7 +3,7 @@ import hashlib, json, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 COLLECTIONS={"otzar-etext-a","otzar-etext-b","otzar-dicta"}
-BATCHES=("otzar","otzar_followup")
+BATCHES=("otzar","otzar_followup","otzar_alternatives")
 def rows(collection,root=ROOT):
     if collection not in COLLECTIONS:raise ValueError("unknown Otzar collection")
     seen=set()
@@ -23,6 +23,7 @@ def rows(collection,root=ROOT):
 
 def batch_rows(collection,records,pin):
     for r in records:
+        if r.get("reader_registered"):continue
         typ="otzar-dicta" if r["provider"]=="dicta" else "otzar-etext-"+r["tier"].lower()
         if typ!=collection:continue
         point=r["pointing"];total=point["hebrew_script_words"]

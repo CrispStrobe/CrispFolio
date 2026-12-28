@@ -5,23 +5,23 @@
   "inventory_rows": 694,
   "inventory_states": {
     "access-denied": 7,
-    "candidate": 225,
+    "candidate": 197,
     "existing-original": 309,
     "existing-paired": 40,
-    "export-error": 5,
-    "hold": 25,
+    "export-error": 15,
+    "hold": 34,
     "incomplete": 24,
-    "published-verified": 36,
-    "reviewed-for-publication": 18,
+    "published-verified": 54,
+    "reviewed-for-publication": 9,
     "rights-review": 5
   },
-  "uninspected_candidates": 225,
+  "uninspected_candidates": 197,
   "counts": {
     "access-blocked": 7,
-    "export-invalid": 5,
+    "export-invalid": 15,
     "incomplete": 24,
     "legacy-reader-hold": 2,
-    "rights-hold": 25,
+    "rights-hold": 34,
     "rights-review": 5
   },
   "records": [
@@ -229,6 +229,206 @@
         "file": "authors/john-of-st-thomas/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis/vetera-novis/la-tei.xml",
         "sha256": "8598ce7518cf0bbb6888af84bad149323324b99a80467f98ec1d79d0f465220b",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-angelica-hierarchia",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "De angelica hierarchia",
+      "work_url": "https://veteranovis.org/works/de-angelica-hierarchia",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/de-angelica-hierarchia/vetera-novis/la-tei.xml",
+        "sha256": "18a483e19000e5d10f6c0d9c20e50311b60bbc511fb38b7380765911380f4e56",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-arte-praedicatoria",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "De arte praedicatoria",
+      "work_url": "https://veteranovis.org/works/de-arte-praedicatoria",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/de-arte-praedicatoria/vetera-novis/la-tei.xml",
+        "sha256": "af26c288f0497259b021a8312cf450a052d0c3de34b68db5f6ed32c00388b6ad",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-planctu-naturae",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "De planctu naturae",
+      "work_url": "https://veteranovis.org/works/de-planctu-naturae",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-4410",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/de-planctu-naturae/vetera-novis/la-tei.xml",
+        "sha256": "be5c5f3603db19116d02df5e3cdb63f5384c3476b5359002494341a61d0b4e0a",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "expositio-super-orationem-dominicam",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Expositio super orationem Dominicam",
+      "work_url": "https://veteranovis.org/works/expositio-super-orationem-dominicam",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/expositio-super-orationem-dominicam/vetera-novis/la-tei.xml",
+        "sha256": "979639869f29272bc71196bc5b587474e4920625746ce8c7eaec8955a49d1c58",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "expositio-super-symbolum-apostolorum",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Expositio super symbolum Apostolorum",
+      "work_url": "https://veteranovis.org/works/expositio-super-symbolum-apostolorum",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/expositio-super-symbolum-apostolorum/vetera-novis/la-tei.xml",
+        "sha256": "7fef1d0b62522330ead5ec587d5bddbbee9c195e47d5508b7b181dd192e9958c",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "expositio-super-symbolum-nicenum",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Expositio super symbolum Nicenum",
+      "work_url": "https://veteranovis.org/works/expositio-super-symbolum-nicenum",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/expositio-super-symbolum-nicenum/vetera-novis/la-tei.xml",
+        "sha256": "07a50d9aeb4a42ff47cfa541c759067e193789e141954505a85416bd7d698409",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "on-the-divine-institution-of-the-papacy",
+      "language": "en",
+      "author": "Tommaso de Vio Cajetan",
+      "title": "On the Divine Institution of The Papacy",
+      "work_url": "https://veteranovis.org/works/on-the-divine-institution-of-the-papacy",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "section source not identified: section-4057",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/tommaso-de-vio-cajetan/works/on-the-divine-institution-of-the-papacy/vetera-novis/la-tei.xml",
+        "sha256": "a8a1c567b53b44a29cf066be27ca440f0387c40f4a5f890191b19a457ef9dbc7",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "rhythmus-de-amore-veneris",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Rhythmus de amore Veneris",
+      "work_url": "https://veteranovis.org/works/rhythmus-de-amore-veneris",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/rhythmus-de-amore-veneris/vetera-novis/la-tei.xml",
+        "sha256": "13d0bea7acc9e4fe04059969ddaf38d0324d757b8492051eef74e7c015ca63b6",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "rhythmus-de-incarnatione-christi",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Rhythmus de incarnatione Christi",
+      "work_url": "https://veteranovis.org/works/rhythmus-de-incarnatione-christi",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/rhythmus-de-incarnatione-christi/vetera-novis/la-tei.xml",
+        "sha256": "c415287cae33aa0ca7ecef82572df0288021c4a11ba659e5d1ac0bbc1dd6a3a9",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "rhythmus-de-miseria-mundi",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Rhythmus de miseria mundi",
+      "work_url": "https://veteranovis.org/works/rhythmus-de-miseria-mundi",
+      "catalogue_state": "export-error",
+      "category": "export-invalid",
+      "reason": "no language-specific bibliography",
+      "next_action": "Request a corrected source-attributed export; otherwise find an independent edition.",
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/rhythmus-de-miseria-mundi/vetera-novis/la-tei.xml",
+        "sha256": "d519a27be95d50ad494d62de64d936c10bf46c7a0881a25a4de270bf3c09c85e",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
       "alternatives": [],
       "alternative_status": "unresolved"
@@ -981,6 +1181,166 @@
       "alternative_status": "leads-recorded"
     },
     {
+      "slug": "de-aeternitate-mundi",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "De aeternitate mundi",
+      "work_url": "https://veteranovis.org/works/de-aeternitate-mundi",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-schola-de-aeternitate-mundi-en; public-domain basis not explicit: src-schola-de-aeternitate-mundi-en; review undated public-domain edition: src-schola-de-aeternitate-mundi-en",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-schola-de-aeternitate-mundi-en",
+          "title": "English translation of Thomas Aquinas, De aeternitate mundi (Leonine t. XLIII), by Vetera Novis (AI-assisted, human-reviewed)",
+          "url": "https://veteranovis.org/works/de-aeternitate-mundi",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/thomas-aquinas/works/de-aeternitate-mundi/vetera-novis/la-tei.xml",
+        "sha256": "ac04d5d1d37c24405af3cce5478b23e86c0bdf24964874c2a73b8b93ad3060cb",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-ecclesiastica-potestate",
+      "language": "en",
+      "author": "Giles of Rome",
+      "title": "De Ecclesiastica Potestate",
+      "work_url": "https://veteranovis.org/works/de-ecclesiastica-potestate",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN contribution CC BY; original receipt explicitly says provenance of the base Latin text was not recorded and its grant covers only VN spelling corrections.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-schola-de-ecclesiastica-potestate-en",
+          "title": "De Ecclesiastica Potestate — English translation",
+          "url": "https://veteranovis.org/works/de-ecclesiastica-potestate",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "Vetera Novis (veteranovis.org)"
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/giles-of-rome/works/de-ecclesiastica-potestate/vetera-novis/la-tei.xml",
+        "sha256": "72da77169b41b9f73ed4b566818ca5f1324c8bf014bd14b9463e7e7efed0192e",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-ente-et-essentia",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "De ente et essentia",
+      "work_url": "https://veteranovis.org/works/de-ente-et-essentia",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-leonine-opuscula-iv-1976-de-ente",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-leonine-opuscula-iv-1976-de-ente",
+          "title": "Sancti Thomae de Aquino Opera omnia iussu Leonis XIII P.M. edita, t. XLIII, Opuscula IV (Rome: Editori di San Tommaso, 1976), De ente et essentia, pp. 369–381",
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k9495t",
+          "licence_code": "CC0-1.0",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/thomas-aquinas/works/de-ente-et-essentia/vetera-novis/la-tei.xml",
+        "sha256": "8aa4710d16273a20a7c3926f050f726dd3e027efaa5604fe9e3c58e6f8f7a0a1",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-esse-et-essentia",
+      "language": "en",
+      "author": "Giles of Rome",
+      "title": "Theoremata de Esse et Essentia",
+      "work_url": "https://veteranovis.org/works/de-esse-et-essentia",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN English contribution CC BY; existing Latin companion has only generic VN credit, not an edition or underlying rights declaration.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-schola-de-esse-et-essentia-en",
+          "title": "Theoremata de Esse et Essentia — English translation",
+          "url": "https://veteranovis.org/works/de-esse-et-essentia",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "Vetera Novis (veteranovis.org)"
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/giles-of-rome/works/de-esse-et-essentia/vetera-novis/la-tei.xml",
+        "sha256": "d38c3a7f96adac1a216e2bb4283baef97a4d06d7baa3bb3e5b4febd2329f72f7",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "de-principiis-naturae",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "De principiis naturae",
+      "work_url": "https://veteranovis.org/works/de-principiis-naturae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-schola-de-principiis-naturae-en; public-domain basis not explicit: src-schola-de-principiis-naturae-en; review undated public-domain edition: src-schola-de-principiis-naturae-en",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-schola-de-principiis-naturae-en",
+          "title": "English translation of Thomas Aquinas, De principiis naturae (Leonine t. XLIII), by Vetera Novis (AI-assisted, human-reviewed)",
+          "url": "https://veteranovis.org/works/de-principiis-naturae",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/thomas-aquinas/works/de-principiis-naturae/vetera-novis/la-tei.xml",
+        "sha256": "7c37086832613953299b9cf7bdf2d34141047209d5640ea1d28b8459d6a3a73d",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "elementatio-theologica-proclus",
       "language": "la",
       "author": "Proclus",
@@ -1150,6 +1510,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Primer Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274437",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-alcibiades-1/azcarate-wikisource/es-tei.xml",
+          "sha256": "00548b06d68ae8989ede828cfac8eb5a2146175459e4190af92610f674b4f3da"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1190,6 +1561,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue El segundo Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. XI (1872), dialogue pp. 39–62; pinned Wikisource revisions, 364 reading paragraphs, reference-token coverage 99.59%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1633125",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-alcibiades-2/azcarate-wikisource/es-tei.xml",
+          "sha256": "64ecb0bb92e548713d2885298d69bd72d8e7dd41fb26cdaed9871b373da70b54"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1230,6 +1612,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Clitofón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. XI (1872), dialogue pp. 195–201; pinned Wikisource revisions, 15 reading paragraphs, reference-token coverage 99.86%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274326",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-cleitophon/azcarate-wikisource/es-tei.xml",
+          "sha256": "581f72ec8cf73a6f1d611c7064c2bd2b979c0f878cdea53c1fd320601a9e7273"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1270,6 +1663,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Critón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Crit%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 91–110; pinned Wikisource revisions, 217 reading paragraphs, reference-token coverage 99.60%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274327",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-crito/azcarate-wikisource/es-tei.xml",
+          "sha256": "80f4eaa06fd4866bb6c90eaa99960f087ff2864072fabfb48e78340c4dbd2fcd"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1310,6 +1714,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Eutifrón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274746",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-euthyphro/azcarate-wikisource/es-tei.xml",
+          "sha256": "c761d7f97e41eb5909c18148a8b8d4bc4a17f72a3da68873acba304e6834769e"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1350,6 +1765,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Ion and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274335",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-ion/azcarate-wikisource/es-tei.xml",
+          "sha256": "485efd55f95affe5aab7613b91d45c36ab9f0c980afd687e57d9e89d2bb8d656"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1390,6 +1816,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Laques and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274336",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-laches/azcarate-wikisource/es-tei.xml",
+          "sha256": "7a360f5bd80ebb02344250f1dcfda1976e205cb4afde22f2d6f7c6292934ab4a"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1430,6 +1867,17 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Fedro and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. II (1871), dialogue pp. 261–349; pinned Wikisource revisions, 799 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1274333",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-phaedrus/azcarate-wikisource/es-tei.xml",
+          "sha256": "ff8519a66bc86e10cf6c8864b3f137ee72e4ac6929083f6780f6b28b6ed158dc"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -1470,9 +1918,52 @@
           "licence": null,
           "coverage": "Spanish Wikisource author index links the separate dialogue Filebo and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance.",
           "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
+        },
+        {
+          "status": "independent-locally-validated",
+          "language": "es",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B",
+          "coverage": "Azcárate vol. III (1871), dialogue pp. 19–141; pinned Wikisource revisions, 2296 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+          "url": "https://es.wikisource.org/w/index.php?oldid=1633118",
+          "registry": "tool/vn_spanish_works.json",
+          "path": "authors/plato/works/plato-philebus/azcarate-wikisource/es-tei.xml",
+          "sha256": "6b8c6c1f2631e1a3098371d5e5712b21684d996f964e7d9e428b025051c98137"
         }
       ],
       "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "quod-non-est-celebrandum-bis-in-die",
+      "language": "en",
+      "author": "Alan of Lille",
+      "title": "Quod non est celebrandum bis in die",
+      "work_url": "https://veteranovis.org/works/quod-non-est-celebrandum-bis-in-die",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN contribution CC0, but old companion is d’Alverny 1965 Textes inédits pp. 290–294; modern editorial rights and translation dependence not established.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-contributor-sonnet5-en",
+          "title": "English translation drafted with Sonnet 5 and reviewed by the contributor",
+          "url": "https://veteranovis.org/terms",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "English translation drafted with Sonnet 5, reviewed and submitted by the contributor under the Vetera Novis contributor terms."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC0-1.0",
+        "file": "authors/alan-of-lille/works/quod-non-est-celebrandum-bis-in-die/vetera-novis/la-tei.xml",
+        "sha256": "4fe71edf369536f8a139a041950a6d3312377c8338122bd621e1ce6038fbffaa",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
     },
     {
       "slug": "scotus-academicus",
@@ -1555,6 +2046,102 @@
         "licence": "CC0-1.0",
         "file": "authors/claude-frassen/works/scotus-academicus/vetera-novis/la-tei.xml",
         "sha256": "fc86fe2b72df1677ac94c5d2d8ac74b4fc7825437179beddab8c723a1c40f43a",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "sententia-libri-de-anima",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "Sententia libri De anima",
+      "work_url": "https://veteranovis.org/works/sententia-libri-de-anima",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN English contribution CC BY, but expressly derived from Gauthier Leonine XLV.1 (1984); old Latin incorporates modern editorial supplements and omissions. Obtain source permission or independent historical base.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-vetera-novis-thomas-de-anima-en",
+          "title": "St Thomas Aquinas, Commentary on Aristotle's De anima, English translation",
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k94964",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from the Latin text of the Leonine edition (vol. 45/1, 1984)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/thomas-aquinas/works/sententia-libri-de-anima/vetera-novis/la-tei.xml",
+        "sha256": "6eec21aa663abc631287b438b00a80c043344cbd1f9661770fb76c941f1a45d9",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "sententia-libri-de-sensu-et-sensato",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "Sententia libri De sensu et sensato",
+      "work_url": "https://veteranovis.org/works/sententia-libri-de-sensu-et-sensato",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN English contribution CC BY, but expressly derived from Gauthier Leonine XLV.2 (1985); old Latin incorporates modern editorial supplements and omissions. Obtain source permission or independent historical base.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-vetera-novis-thomas-de-sensu-en",
+          "title": "St Thomas Aquinas, Commentary on Aristotle's De sensu and De memoria, English translation",
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k9497f",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from the Latin text of the Leonine edition (vol. 45/2, 1985)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/thomas-aquinas/works/sententia-libri-de-sensu-et-sensato/vetera-novis/la-tei.xml",
+        "sha256": "2bf70600cbddb36b45a686ecdf1cf4ad139a58160d39b3c8f11747b479aac073",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "sententia-libri-ethicorum",
+      "language": "en",
+      "author": "Thomas Aquinas",
+      "title": "Sententia libri Ethicorum",
+      "work_url": "https://veteranovis.org/works/sententia-libri-ethicorum",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN contribution CC BY; old Latin is Gauthier Leonine XLVII (1969), including editor-supplied readings without markers and excluding bracketed words. Require independent source clearance.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-vetera-novis-thomas-ethica-en",
+          "title": "St Thomas Aquinas, Commentary on Aristotle's Nicomachean Ethics, English translation",
+          "url": "https://isidore.co/CalibreLibrary/Aquinas%2C%20St.%20Thomas/Opera%20Omnia.%20Tomus%20XLVII,%20Sententia%20libri%20Ethicorum.%20Volumen%20I,%20Praefatio%20;%20Libri%20I-III_%20(3817)/Opera%20Omnia.%20Tomus%20XLVII,%20Sententia%20libri%20Ethicorum.%20Volumen%20I,%20Praefatio%20;%20Libri%20I-III_%20-%20Aquinas,%20St.%20Thomas.pdf",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "English translation by Vetera Novis (veteranovis.org), from the Latin text of the Leonine edition (vol. 47, 1969)."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "la",
+        "licence": "CC-BY-4.0",
+        "file": "authors/thomas-aquinas/works/sententia-libri-ethicorum/vetera-novis/la-tei.xml",
+        "sha256": "d31d1ab8eb0444fb9701e77e00ac007e0a33092d9856a43e1f2b8a61d3e8afd3",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
       "alternatives": [],
@@ -1808,6 +2395,42 @@
       "published_sections": 1,
       "original_sections": 31,
       "missing_sections": 30,
+      "next_action": "Seek a separately cleared witness for missing sections; never infer or silently fill them."
+    },
+    {
+      "slug": "aristotelis-de-caelo",
+      "language": "la",
+      "author": "Aristotle",
+      "title": "De caelo",
+      "work_url": "https://veteranovis.org/works/aristotelis-de-caelo",
+      "catalogue_state": "published-verified",
+      "published_sections": 29,
+      "original_sections": 40,
+      "missing_sections": 11,
+      "next_action": "Seek a separately cleared witness for missing sections; never infer or silently fill them."
+    },
+    {
+      "slug": "aristotelis-de-generatione-et-corruptione",
+      "language": "la",
+      "author": "Aristotle",
+      "title": "De generatione et corruptione",
+      "work_url": "https://veteranovis.org/works/aristotelis-de-generatione-et-corruptione",
+      "catalogue_state": "published-verified",
+      "published_sections": 5,
+      "original_sections": 21,
+      "missing_sections": 16,
+      "next_action": "Seek a separately cleared witness for missing sections; never infer or silently fill them."
+    },
+    {
+      "slug": "aristotelis-meteorologica",
+      "language": "la",
+      "author": "Aristotle",
+      "title": "Meteorologica",
+      "work_url": "https://veteranovis.org/works/aristotelis-meteorologica",
+      "catalogue_state": "published-verified",
+      "published_sections": 19,
+      "original_sections": 41,
+      "missing_sections": 22,
       "next_action": "Seek a separately cleared witness for missing sections; never infer or silently fill them."
     }
   ],
