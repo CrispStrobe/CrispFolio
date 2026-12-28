@@ -49,17 +49,23 @@ def record(row):
         raise ValueError('unreviewed or excluded licence')
     sid='vetera-novis-library-'+lang;ident=f'{a}/{w}/{sid}';vid=lang+'-tei'
     credit='; '.join(s['credit'] for s in m['sources'])+'; Vetera Novis (veteranovis.org)'
+    base=row.get('parallel_original_evidence')
+    if base and m['quality']=='provisional-ai-translation' and base['licence']=='CC-BY-4.0':
+        credit+='; Parallel original witness attribution: '+base['credit']
     notes=('Provisional working translation; not scholarly or independent gold.' if m['quality']=='provisional-ai-translation' else
            'Historical translation source; digital transcription not independently reviewed.' if row['language']!=row['original_language'] else
            'Source-attributed historical digital text; transcription accuracy not independently reviewed.')
     notes+=' Section IDs preserved; no lexical alignment asserted.'
+    coverage=row.get('coverage')
+    if coverage and coverage['scope']=='partial':
+        notes+=f" Partial translation: {coverage['shared']} of {coverage['shared']+coverage['original_only']} original sections present."
     common=dict(licence=lic,tier=t,credit=credit,quality=m['quality'],notes=notes,commercial_training_candidate=False)
     source=dict(id=ident,author=a,work=w,source=sid,title=row['title']+' ('+lang+')',publisher='Vetera Novis',year=None,
                 url=row['work_url'],collection='vetera-library-'+t.lower(),rights={'sources':m['sources'],'contributions':m['contribution_notice'],
-                'source_rights':m['source_rights'],'review':row['review']},**common)
+                'source_rights':m['source_rights'],'review':row['review'],'parallel_original_evidence':base},coverage=coverage,**common)
     variant=dict(id=ident+'/'+vid,author=a,work=w,source=sid,variant=vid,path=f'authors/{a}/works/{w}/{sid}/{vid}.xml',
                  language=lang,format='xml',source_url=row['work_url'],sections=m['section_count'],paragraphs=m['paragraphs'],
-                 sha256=m['sha256'],bytes=m['bytes'],**common)
+                 sha256=m['sha256'],bytes=m['bytes'],coverage=coverage,**common)
     return dict(authors=dict(id=a,name=row['author'],works_path=f'authors/{a}/works'),
                 works=dict(id=f'{a}/{w}',author=a,work=w,title=row['title'],directory=f'authors/{a}/works/{w}'),sources=source,variants=variant)
 
@@ -92,7 +98,10 @@ def restore(output,tables,registry=REGISTRY):
     if not registry.exists():return 0
     raw=registry.read_bytes();reg=json.loads(raw);rows=[record(r) for r in reg['works']]
     audit=output/'audit'/('vetera-library-'+digest(raw)+'.json');paths=[output/r['variants']['path'] for r in rows]
-    if not audit.exists() and not any(p.exists() for p in paths):return 0
+    previous=output/'catalog/variants.jsonl'
+    ids={r['variants']['id'] for r in rows}
+    indexed=previous.is_file() and any(json.loads(line)['id'] in ids for line in previous.read_text().splitlines() if line.strip())
+    if not audit.exists() and not any(p.exists() for p in paths) and not indexed:return 0
     if not audit.is_file() or audit.read_bytes()!=raw:raise ValueError('missing or changed VN release audit')
     for row,path in zip(reg['works'],paths,strict=True):validated(row,path.read_bytes())
     merge(tables,{},rows);return len(rows)

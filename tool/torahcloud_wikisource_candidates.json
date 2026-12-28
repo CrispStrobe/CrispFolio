@@ -1,0 +1,374 @@
+{
+  "checked": "2026-12-28",
+  "scope": "Wikisource search results only, no text copied or cleared; inspect editions, completeness and revisions before redistribution",
+  "candidates": [
+    {
+      "query": "קונטרס ההתפעלות",
+      "pages": [
+        {
+          "title": "קונטרס ההתפעלות",
+          "indexed_word_count": 82,
+          "page_id": 346388
+        },
+        {
+          "title": "קונטרס ההתפעלות/קונטרס ההתפעלות",
+          "indexed_word_count": 6348,
+          "page_id": 371002
+        },
+        {
+          "title": "קונטרס ההתפעלות/הקדמה מבעל המחבר",
+          "indexed_word_count": 600,
+          "page_id": 346387
+        },
+        {
+          "title": "צלם אלהים/קונטרס צלם אלהים",
+          "indexed_word_count": 11729,
+          "page_id": 1704654
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "שערי אורה",
+      "pages": [
+        {
+          "title": "שערי אורה",
+          "indexed_word_count": 6,
+          "page_id": 224334
+        },
+        {
+          "title": "שערי אורה (ג'יקאטיליה)",
+          "indexed_word_count": 76,
+          "page_id": 163586
+        },
+        {
+          "title": "שערי אורה (ג'יקאטיליה)/הקדמה",
+          "indexed_word_count": 1641,
+          "page_id": 171401
+        },
+        {
+          "title": "שערי אורה (ג'יקאטיליה)/השער השביעי",
+          "indexed_word_count": 3182,
+          "page_id": 188452
+        },
+        {
+          "title": "שערי אורה (ג'יקאטיליה)/השער השישי",
+          "indexed_word_count": 5858,
+          "page_id": 187650
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "תורת חיים",
+      "pages": [
+        {
+          "title": "תורת חובות הלבבות",
+          "indexed_word_count": 1560,
+          "page_id": 6285
+        },
+        {
+          "title": "משנה תורה לרמב\"ם",
+          "indexed_word_count": 425,
+          "page_id": 1995
+        },
+        {
+          "title": "ליקוטי הלכות/אורח חיים/ענין ברכות התורה",
+          "indexed_word_count": 1756,
+          "page_id": 248725
+        },
+        {
+          "title": "ליקוטי הלכות/אורח חיים/הלכות קריאת התורה (הכל)",
+          "indexed_word_count": 19255,
+          "page_id": 310000
+        },
+        {
+          "title": "ליקוטי הלכות/אורח חיים/הלכות קריאת התורה (מנוקד) (הכל)",
+          "indexed_word_count": 19460,
+          "page_id": 278290
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "דרך מצותיך",
+      "pages": [
+        {
+          "title": "דרך מצוותיך - מצות מילה",
+          "indexed_word_count": 8833,
+          "page_id": 250822
+        },
+        {
+          "title": "דרך מצוותיך - מצות פריה ורביה",
+          "indexed_word_count": 4610,
+          "page_id": 246284
+        },
+        {
+          "title": "דרך אמת ה",
+          "indexed_word_count": 237,
+          "page_id": 211233
+        },
+        {
+          "title": "דרך אמת ד",
+          "indexed_word_count": 431,
+          "page_id": 211232
+        },
+        {
+          "title": "דרך חיים (מהר\"ל)/פרק א משנה ח",
+          "indexed_word_count": 1294,
+          "page_id": 472272
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "נצח ישראל",
+      "pages": [
+        {
+          "title": "נצח ישראל",
+          "indexed_word_count": 473,
+          "page_id": 181171
+        },
+        {
+          "title": "נצח ישראל/ה",
+          "indexed_word_count": 10961,
+          "page_id": 470138
+        },
+        {
+          "title": "נצח ישראל/הקדמה",
+          "indexed_word_count": 792,
+          "page_id": 470139
+        },
+        {
+          "title": "נצח ישראל/נ",
+          "indexed_word_count": 1317,
+          "page_id": 470185
+        },
+        {
+          "title": "נצח ישראל/א",
+          "indexed_word_count": 1530,
+          "page_id": 470133
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "פרשת דרכים",
+      "pages": [
+        {
+          "title": "פרשת דרכים",
+          "indexed_word_count": 77,
+          "page_id": 254978
+        },
+        {
+          "title": "פרשת דרכים מפתח",
+          "indexed_word_count": 1667,
+          "page_id": 468710
+        },
+        {
+          "title": "פרשת דרכים דרוש ד",
+          "indexed_word_count": 3073,
+          "page_id": 254983
+        },
+        {
+          "title": "פרשת דרכים דרוש א",
+          "indexed_word_count": 10431,
+          "page_id": 254979
+        },
+        {
+          "title": "פרשת דרכים דרוש ב",
+          "indexed_word_count": 7853,
+          "page_id": 254981
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "אדרת אליהו",
+      "pages": [
+        {
+          "title": "אדרת אליהו",
+          "indexed_word_count": 10,
+          "page_id": 270292
+        },
+        {
+          "title": "אדרת אליהו (הגר\"א)/בראשית",
+          "indexed_word_count": 10900,
+          "page_id": 266891
+        },
+        {
+          "title": "אדרת אליהו (הגר\"א)/פרשת בראשית",
+          "indexed_word_count": 17953,
+          "page_id": 270202
+        },
+        {
+          "title": "אדרת אליהו (הגר\"א)/פרשת וירא",
+          "indexed_word_count": 1127,
+          "page_id": 271217
+        },
+        {
+          "title": "אדרת אליהו (הגר\"א)/פרשת וישלח",
+          "indexed_word_count": 312,
+          "page_id": 271219
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "שפתי כהן על התורה",
+      "pages": [
+        {
+          "title": "שפתי כהן",
+          "indexed_word_count": 12,
+          "page_id": 240890
+        },
+        {
+          "title": "שפת אמת/יום הכפורים",
+          "indexed_word_count": 3258,
+          "page_id": 330658
+        },
+        {
+          "title": "ספר החינוך (סדר דפוס פרנקפורט)/שפה",
+          "indexed_word_count": 965,
+          "page_id": 64341
+        },
+        {
+          "title": "שולחן ערוך יורה דעה שפה ב",
+          "indexed_word_count": 133,
+          "page_id": 299810
+        },
+        {
+          "title": "שולחן ערוך יורה דעה שפה א",
+          "indexed_word_count": 343,
+          "page_id": 299809
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "חומת אנך",
+      "pages": [
+        {
+          "title": "חומת אנך על שמואל א כא",
+          "indexed_word_count": 669,
+          "page_id": 382490
+        },
+        {
+          "title": "חומת אנך על שיר השירים ה",
+          "indexed_word_count": 571,
+          "page_id": 368010
+        },
+        {
+          "title": "חומת אנך על שיר השירים",
+          "indexed_word_count": 24,
+          "page_id": 368021
+        },
+        {
+          "title": "חומת אנך על שמואל א כא ב",
+          "indexed_word_count": 76,
+          "page_id": 382484
+        },
+        {
+          "title": "חומת אנך על שמואל א כא י",
+          "indexed_word_count": 86,
+          "page_id": 382487
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "ילקוט ראובני",
+      "pages": [
+        {
+          "title": "ילקוט ראובני",
+          "indexed_word_count": 18,
+          "page_id": 1755708
+        },
+        {
+          "title": "ילקוט שמעוני/שמות/רמז שעט",
+          "indexed_word_count": 634,
+          "page_id": 353033
+        },
+        {
+          "title": "ילקוט ראובני/ויקרא",
+          "indexed_word_count": 299,
+          "page_id": 1755711
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "פענח רזא",
+      "pages": [
+        {
+          "title": "שרי האלף השלם/פענח רזא",
+          "indexed_word_count": 76,
+          "page_id": 271130
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "פנים יפות",
+      "pages": [
+        {
+          "title": "פני יהושע/מגילה",
+          "indexed_word_count": 26918,
+          "page_id": 361938
+        },
+        {
+          "title": "פני יהושע/שבת/פרק ו",
+          "indexed_word_count": 10016,
+          "page_id": 369012
+        },
+        {
+          "title": "פני יהושע/כתובות/פרק יא",
+          "indexed_word_count": 16115,
+          "page_id": 369139
+        },
+        {
+          "title": "פני יהושע/שבת/פרק ג",
+          "indexed_word_count": 42895,
+          "page_id": 369009
+        },
+        {
+          "title": "פני יהושע/בבא מציעא/פרק ד",
+          "indexed_word_count": 31575,
+          "page_id": 369253
+        }
+      ],
+      "status": "discovery-only"
+    },
+    {
+      "query": "מנורת המאור",
+      "pages": [
+        {
+          "title": "מנורת המאור",
+          "indexed_word_count": 9,
+          "page_id": 331277
+        },
+        {
+          "title": "מנורת המאור (אבוהב)/חתימה",
+          "indexed_word_count": 328,
+          "page_id": 1526088
+        },
+        {
+          "title": "מנורת המאור (אלנקאווה)/מנוקד/הקדמה",
+          "indexed_word_count": 3975,
+          "page_id": 1714343
+        },
+        {
+          "title": "מנורת המאור (אבוהב)",
+          "indexed_word_count": 88,
+          "page_id": 331267
+        },
+        {
+          "title": "מנורת המאור (אלנקאווה)",
+          "indexed_word_count": 42,
+          "page_id": 1714341
+        }
+      ],
+      "status": "discovery-only"
+    }
+  ]
+}

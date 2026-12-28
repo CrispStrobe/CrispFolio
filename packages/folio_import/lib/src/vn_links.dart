@@ -73,8 +73,9 @@ List<VeteraCommentaryLink> veteraCommentariesAt(
 
 /// Reverse lookup only on exact, byte-verified paired witness section IDs.
 List<VeteraCommentaryLink> veteraPrimaryLinks(String editionId, String sectionRef) {
-  if (!editionId.startsWith('vetera-commentaries-') || !sectionRef.startsWith('section-'))
+  if (!editionId.startsWith('vetera-commentaries-') || !sectionRef.startsWith('section-')) {
     return const [];
+  }
   return [
     for (final links in _byTarget.values)
       for (final link in links)

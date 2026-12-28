@@ -1,0 +1,48 @@
+{
+  "sample": "Independent Creuzer 1822 vs existing Dodds Greek, declared scope 1–65 only",
+  "source_sha256": {
+    "creuzer_export": "d55d92780f4a39f9da9e82b253e820f16add72223c6e7f64eadd4f9cc616f375",
+    "dodds_tei": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297"
+  },
+  "normalization": "Unicode NFD; remove combining marks; casefold; tokens Greek letter runs; punctuation ignored",
+  "review": "Differences can be edition variants, transcription, or punctuation/tokenization; not a measured error rate.",
+  "lexical_gold": false,
+  "propositions": [
+    {
+      "proposition": 12,
+      "partial": true,
+      "creuzer_lemma_tokens": 10,
+      "dodds_lemma_tokens": 10,
+      "lemma_edits": 0,
+      "creuzer_proof_tokens": 102,
+      "dodds_proof_tokens": 206,
+      "dodds_compared_prefix_tokens": 101,
+      "proof_edits": 5,
+      "comparison": "free trailing suffix on Dodds (Creuzer excerpt)"
+    },
+    {
+      "proposition": 56,
+      "partial": false,
+      "creuzer_lemma_tokens": 20,
+      "dodds_lemma_tokens": 20,
+      "lemma_edits": 0,
+      "creuzer_proof_tokens": 156,
+      "dodds_proof_tokens": 157,
+      "dodds_compared_prefix_tokens": 157,
+      "proof_edits": 9,
+      "comparison": "entire published proofs"
+    },
+    {
+      "proposition": 57,
+      "partial": false,
+      "creuzer_lemma_tokens": 13,
+      "dodds_lemma_tokens": 13,
+      "lemma_edits": 0,
+      "creuzer_proof_tokens": 187,
+      "dodds_proof_tokens": 220,
+      "dodds_compared_prefix_tokens": 220,
+      "proof_edits": 38,
+      "comparison": "entire published proofs"
+    }
+  ]
+}

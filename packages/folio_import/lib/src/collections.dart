@@ -687,6 +687,10 @@ Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) asyn
       : importTei(text, info, prepare: notesBeforeWords);
 }
 
+/// A printed volume from French Wikisource, as tool/french_thought.py makes it.
+Future<ImportResult> _frenchThought(PackInfo info, Work work, Loader fetch) async =>
+    importPaged(await _verifiedWitness(work, fetch), info);
+
 Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
     importGreekEdition(await fetch(_catalog(work.place)), info);
 
@@ -715,7 +719,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = 'e438e02337a12158049d72d64e626a657f250efc';
+const _germanScansCommit = '4cda81b289f9a4f4d8954a5df548acf05c67c4dc';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -2387,6 +2391,22 @@ final List<Collection> collections = [
       'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.',
     ],
     build: _germanThought,
+  ),
+  Collection(
+    id: 'french-thought',
+    title: 'French philosophy and theology before 1901',
+    about:
+        'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the French Wikisource; each work names its page there',
+    source: 'https://fr.wikisource.org',
+    notes: const [
+      'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
+      'Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.',
+      'Some sets are not complete: only the volumes that the volunteers have finished are here.',
+    ],
+    build: _frenchThought,
   ),
   Collection(
     id: 'byzantine-nt',

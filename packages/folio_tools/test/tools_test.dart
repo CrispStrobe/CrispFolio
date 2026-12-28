@@ -1236,9 +1236,6 @@ void main() {
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
-      'themes': <String, Object?>{},
-      'usage': {'text': 'gnt'},
-      'plan': {'text': 'gnt', 'days': 30},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
@@ -1279,6 +1276,9 @@ void main() {
       'paradigm': {'text': 'gnt', 'word': 'λόγος'},
       'inspect': {'language': 'ar', 'words': 'الكتاب'},
       'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'themes': <String, Object?>{},
+      'usage': {'text': 'gnt'},
+      'plan': {'text': 'gnt', 'days': 30},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),

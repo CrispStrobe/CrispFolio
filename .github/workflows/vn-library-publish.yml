@@ -11,13 +11,13 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: crispfolio-hf-medieval-publish
+  group: crispfolio-hf-vetera-library-publish
   cancel-in-progress: false
 jobs:
   publish:
     if: github.ref == 'refs/heads/vn-library-publish-20261228'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
