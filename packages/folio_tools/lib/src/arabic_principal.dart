@@ -109,7 +109,8 @@ class ArabicPrincipalForms {
     for (final id in ordered.skip(offset).take(limit)) {
       final item = byId[id] ?? await pack.entryById(id);
       if (item == null) throw const FormatException('Missing parent in dictionary');
-      if (ids.containsKey(id) && item['match'] != 'exact') {
+      // An attested headword wins ties with a generated reading.
+      if (ids.containsKey(id) && item['match'] != 'exact' && (ids[id]! || !byId.containsKey(id))) {
         formsFor(item);
         item['match'] = ids[id]! ? 'generated' : 'generated-folded';
       }
@@ -134,8 +135,9 @@ Future<List<CompactLexicalJson>> arabicMasdarCandidates(
   if (pack.source.id != chainBankId ||
       parent['pos'] != 'verb' ||
       parent['root'] == '' ||
-      (parent['source'] as CompactLexicalJson)['id'] != chainBankId)
+      (parent['source'] as CompactLexicalJson)['id'] != chainBankId) {
     return const [];
+  }
   final result = <CompactLexicalJson>[];
   for (final edge in (parent['relations'] as List<Object?>).cast<CompactLexicalJson>()) {
     if (edge['targetPos'] != 'noun' || !_masdar.hasMatch(edge['kind'] as String)) continue;

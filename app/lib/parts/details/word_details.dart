@@ -331,7 +331,7 @@ class _WordDetailsState extends State<_WordDetails> {
               if (_arabic) ...[
                 const ArabicDictionaryDownloads(),
                 ArabicDictionary(
-                  shownHeadline,
+                  arabicStudyTerm(shownHeadline),
                   preferredId: info.id,
                   lemmas: [
                     for (final part in _parts)

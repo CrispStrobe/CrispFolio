@@ -26,6 +26,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/arabic_study.dart' show arabicStudyTerm;
 import '../data/arabic_letters.dart' show isArabic;
 import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';

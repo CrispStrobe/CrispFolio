@@ -127,6 +127,8 @@ void main() {
       'one stable page sequence spans direct and generated results without duplicates',
       () async {
         const term = 'كُتُبٌ';
+        final folded = await table.lookup(pack, 'كتب', limit: 100);
+        expect(folded.entries.firstWhere((e) => e['lemma'] == 'كَتَب')['match'], 'folded');
         final all = await table.lookup(pack, term, limit: 100);
         expect(all.entries.first['lemma'], 'كِتَاب');
         expect(all.entries.map((e) => e['lemma']), contains('كَتَب'));

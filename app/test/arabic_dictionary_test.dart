@@ -13,9 +13,10 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _Shelf extends Shelf {
-  _Shelf(this.arabicStudy) : super(MemoryStorage());
+  _Shelf(this._study) : super(MemoryStorage());
+  final ArabicStudy _study;
   @override
-  final ArabicStudy arabicStudy;
+  ArabicStudy get arabicStudy => _study;
 }
 
 class _Study extends ArabicStudy {
@@ -76,6 +77,11 @@ class _Study extends ArabicStudy {
 }
 
 void main() {
+  test('a reader selection keeps vowels and drops surrounding punctuation only', () {
+    expect(arabicStudyTerm('«كِتاب؟»'), 'كِتاب');
+    expect(arabicStudyTerm('كتاب،'), 'كتاب');
+    expect(arabicStudyTerm('قرأ كتابا'), 'قرأ كتابا');
+  });
   testWidgets('a slow previous request cannot replace the selected word or root page', (
     tester,
   ) async {
@@ -93,7 +99,7 @@ void main() {
     );
     await tester.pumpWidget(show('كتب'));
     await tester.pumpWidget(show('يقول'));
-    study.slow.complete((term: 'كتب', total: 0, readings: []));
+    study.slow.complete((term: 'كتب', total: 0, readings: <ArabicReading>[]));
     await tester.pumpAndSettle();
     expect(find.text('قُلْ'), findsOneWidget);
     expect(find.text('قَوْل'), findsOneWidget);

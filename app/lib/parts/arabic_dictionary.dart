@@ -122,7 +122,9 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
     return ListenableBuilder(
       listenable: study,
       builder: (context, _) {
-        final word = _root ?? widget.word;
+        final roots = arabicStudyAssets.any((a) => a.id == chainBankId && study.has(a));
+        final root = roots ? _root : null;
+        final word = root ?? widget.word;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -132,14 +134,18 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
                 children: [
                   ChoiceChip(
                     label: Text(widget.word),
-                    selected: _root == null,
+                    selected: root == null,
                     onSelected: (_) => setState(() => _root = null),
                   ),
-                  ChoiceChip(
-                    label: Text(tr('Root · {0}', [_root ?? widget.word])),
-                    selected: _root != null,
-                    onSelected: (_) => setState(() => _root = widget.word),
-                  ),
+                  if (roots)
+                    ChoiceChip(
+                      label: Text(root == null ? tr('Search as root') : tr('Root · {0}', [root])),
+                      selected: root != null,
+                      onSelected: (active) => setState(() {
+                        _root = active ? widget.word : null;
+                        _exact = false;
+                      }),
+                    ),
                   FilterChip(
                     label: Text(tr('Exact spelling')),
                     selected: _exact,
@@ -148,13 +154,13 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
                 ],
               ),
               for (final a in arabicStudyAssets)
-                if (study.has(a))
+                if (study.has(a) && (root == null || a.id == chainBankId))
                   _SourceResults(
-                    key: ValueKey((study, a.id, word, _root, _exact, widget.lemmas.join('|'))),
+                    key: ValueKey((study, a.id, word, root, _exact, widget.lemmas.join('|'))),
                     study: study,
                     asset: a,
                     word: word,
-                    root: _root != null,
+                    root: root != null,
                     exact: _exact,
                     lemmas: widget.lemmas,
                     onRoot: (root) => setState(() {
@@ -164,9 +170,10 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
                   ),
             ] else if (study.loaded)
               Text(tr('Download ChainBank for roots and verb forms.')),
-            if (_root == null)
+            if (root == null)
               _Passages(
-                key: ValueKey((shelf, widget.word, widget.preferredId)),
+                key: ValueKey((shelf, widget.word, widget.preferredId, _exact)),
+                exact: _exact,
                 shelf: shelf,
                 word: widget.word,
                 preferred: widget.preferredId,
@@ -375,7 +382,14 @@ class _Form extends StatelessWidget {
 }
 
 class _Passages extends StatefulWidget {
-  const _Passages({super.key, required this.shelf, required this.word, this.preferred});
+  const _Passages({
+    super.key,
+    required this.shelf,
+    required this.word,
+    required this.exact,
+    this.preferred,
+  });
+  final bool exact;
   final Shelf shelf;
   final String word;
   final String? preferred;
@@ -401,6 +415,7 @@ class _PassagesState extends State<_Passages> {
       widget.shelf,
       widget.word,
       preferredId: widget.preferred,
+      exact: widget.exact,
       cancel: _cancel = CancellationToken(),
     );
   }

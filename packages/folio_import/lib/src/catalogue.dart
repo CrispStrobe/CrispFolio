@@ -47,6 +47,7 @@ class CatalogueEntry {
     this.verifiedArchive,
     this.alsoMade = false,
     this.madeAt = ourPacks,
+    this.madeSha256,
     this._ticket,
   });
 
@@ -65,11 +66,16 @@ class CatalogueEntry {
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
-  CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourPacks, this._ticket})
-    : _build = null,
-      alsoMade = true,
-      verifiedArchive = null,
-      closedToBrowsers = false;
+  CatalogueEntry.made(
+    this.megabytes,
+    this.info, {
+    this.madeAt = ourPacks,
+    this.madeSha256,
+    this._ticket,
+  }) : _build = null,
+       alsoMade = true,
+       verifiedArchive = null,
+       closedToBrowsers = false;
 
   /// Whether there is a pack made beforehand. Where [canBuild], the sources
   /// still serve if it is not to be had.
@@ -77,6 +83,9 @@ class CatalogueEntry {
 
   /// The folder of that pack: [ourPacks], or the same at another commit.
   final String madeAt;
+
+  /// When present, authenticate the compressed file before decoding it.
+  final String? madeSha256;
 
   /// Whether [build] can make the pack here.
   bool get canBuild => _build != null;

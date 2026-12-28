@@ -1,5 +1,6 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Search as root": "Rechercher comme racine",
   "Arabic dictionaries and examples": "Dictionnaires et exemples arabes",
   "Roots, glosses and generated forms": "Racines, gloses et formes générées",
   "AI-assisted definitions, unreviewed": "Définitions assistées par IA, non vérifiées",

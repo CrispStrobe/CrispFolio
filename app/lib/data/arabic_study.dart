@@ -40,6 +40,12 @@ final arabicStudyAssets = [
       a,
 ];
 
+/// A displayed word may include adjacent punctuation from its edition.
+String arabicStudyTerm(String display) {
+  final words = wordPattern.allMatches(display).take(2).toList();
+  return words.length == 1 && isArabicWord(words.single[0]!) ? words.single[0]! : display;
+}
+
 typedef ArabicReading = ({
   CompactLexicalJson entry,
   Map<String, List<String>> forms,
@@ -117,7 +123,15 @@ class ArabicStudy extends ChangeNotifier {
       // Cancellation rolls back staged files before returning.
     } catch (e) {
       error = e;
-      if (!install && !await store.installed(a)) _installed.remove(a.id);
+      // A broken storage provider may also reject reads. Keep the original
+      // failure visible and let the next explicit refresh recheck readiness.
+      if (!install) {
+        try {
+          if (!await store.installed(a)) _installed.remove(a.id);
+        } catch (_) {
+          loaded = false;
+        }
+      }
     } finally {
       _cancel = null;
       busy = null;
@@ -163,7 +177,7 @@ class ArabicStudy extends ChangeNotifier {
     for (final entry in page.entries) {
       readings.add((
         entry: entry,
-        forms: forms?.formsFor(entry) ?? const {},
+        forms: forms?.formsFor(entry) ?? const <String, List<String>>{},
         masdars: await arabicMasdarCandidates(pack, entry),
       ));
     }

@@ -38,7 +38,7 @@ jobs:
         run: |
           export FOLIO_CHAINBANK_CLX="$PWD/review/lexical/v2/arabic-chainbank-v1.3/dictionary.clx"
           export FOLIO_CHAINBANK_FORMS="$PWD/review/lexical/v2/arabic-chainbank-v1.3/forms.tsv"
-          dart test -r expanded -j 2 packages/folio_core/test/compact_lexical_pack_test.dart packages/folio_import/test/tatoeba_test.dart packages/folio_tools/test/{arabic_principal,compact_lexical_examples}_test.dart
+          dart test -r expanded -j 2 packages/folio_core/test/compact_lexical_pack_test.dart packages/folio_import/test/tatoeba_test.dart packages/folio_tools/test/{arabic_principal,compact_lexical_examples,download}_test.dart
       - name: Verify reader, storage and translations
         if: always()
         working-directory: app

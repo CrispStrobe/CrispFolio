@@ -53,6 +53,7 @@ Future<List<CompactLexicalExample>> compactLexicalExamples(
   String word, {
   String? preferredId,
   bool allowTierB = false,
+  bool exact = false,
   int limit = 3,
   int maxPacks = 5,
   CancellationToken? cancel,
@@ -96,7 +97,7 @@ Future<List<CompactLexicalExample>> compactLexicalExamples(
       cancel?.throwIfCancelled();
       if (pack.info.id != info.id || !eligible(pack.info)) continue;
       var count = 0;
-      for (final hit in _matches(pack, word, key)) {
+      for (final hit in _matches(pack, word, key, exact)) {
         if (!seen.add(hit.text)) continue;
         // Show more than one source when possible.
         (count++ == 0 ? examples : more).add(hit);
@@ -113,7 +114,7 @@ Future<List<CompactLexicalExample>> compactLexicalExamples(
   return [...examples, ...more.take(limit - examples.length)];
 }
 
-Iterable<CompactLexicalExample> _matches(Pack pack, String word, String key) sync* {
+Iterable<CompactLexicalExample> _matches(Pack pack, String word, String key, bool exact) sync* {
   final info = pack.info, text = pack.layer('text');
   if (text == null) return;
   final bilingual = pack.hasLayer('tatoeba-credit~') || _tatoeba(info);
@@ -125,7 +126,8 @@ Iterable<CompactLexicalExample> _matches(Pack pack, String word, String key) syn
     for (final token in layer.firstPositions(at, 32)) {
       // Corpus folding is broader than dictionary folding. Check the original
       // spelling again so e.g. أ and ا remain distinct.
-      if (compactLexicalFold('ar', text.value(token)) != key) continue;
+      final surface = text.value(token);
+      if (exact ? surface != word : compactLexicalFold('ar', surface) != key) continue;
       final p = pack.passageOf(token);
       if (!seen.add(p)) continue;
       if (bilingual) {

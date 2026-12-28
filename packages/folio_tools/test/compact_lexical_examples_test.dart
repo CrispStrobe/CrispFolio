@@ -99,6 +99,8 @@ void main() {
     ]);
     final results = await compactLexicalExamples(MemoryLibrary([book]), ' كتب ');
     expect(results.map((e) => e.text), ['كتب جملة!', 'كَتَبَ زيدٌ رسالة.']);
+    final strict = await compactLexicalExamples(MemoryLibrary([book]), 'كتب', exact: true);
+    expect(strict.map((e) => e.text), ['كتب جملة!']);
     final hit = results.first;
     expect((hit.id, hit.ref, hit.passage), ('prose', '1.2', 1));
     expect(hit.credit, 'Editor · CC BY 4.0 · https://example.org/edition');

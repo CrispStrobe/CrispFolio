@@ -28,6 +28,11 @@ CatalogueEntry _arabicTatoeba(String language, String name, num size, int count)
         ],
       ),
       madeAt: _arabicTatoebaPacks,
+      madeSha256: switch (language) {
+        'de' => 'a8fac816a597e7d3d57a3f05ac816a31bb67aa780f9783e4e5f19d9f7bd173cd',
+        'en' => '00e4b487f4a79b628baaf02e359ddacd66b0f4cdbe8b8217ce8ab6aeda39ca19',
+        _ => throw ArgumentError.value(language),
+      },
     );
 
 const _iahltKnessetRepo = 'IAHLT/UD_Hebrew-IAHLTKnesset';

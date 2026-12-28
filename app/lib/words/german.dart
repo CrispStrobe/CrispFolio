@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Search as root": "Als Wurzel suchen",
   "Arabic dictionaries and examples": "Arabische Wörterbücher und Beispiele",
   "Roots, glosses and generated forms": "Wurzeln, Glossen und generierte Formen",
   "AI-assisted definitions, unreviewed": "Mit KI erstellte Definitionen, ungeprüft",

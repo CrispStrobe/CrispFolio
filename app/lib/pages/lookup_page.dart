@@ -3,6 +3,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/arabic_study.dart' show arabicStudyTerm;
 import '../data/build.dart' show arabicVerseScanner;
 import '../data/shelf.dart';
 import '../parts/arabic_dictionary.dart';
@@ -49,13 +50,17 @@ class _LookupPageState extends State<LookupPage> {
   late bool _isOnline = widget.online;
   String _dictionary = 'DWB';
   late String _local = widget.dictionary ?? '';
+  bool _prefilled = false;
   String? _asked;
   Future<List<Json>>? _result;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (widget.word != null && _asked == null) _run();
+    if (widget.word != null && !_prefilled) {
+      _prefilled = true;
+      _run();
+    }
   }
 
   @override
@@ -95,7 +100,7 @@ class _LookupPageState extends State<LookupPage> {
       _result = null;
     }
     final arabic = !_isOnline && _local.isEmpty && _asked != null && isArabicWord(_asked!);
-    final languages = {for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
+    final languages = <String>{for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
     return PageFrame(
       title: tr('Dictionaries'),
       children: [
@@ -190,7 +195,7 @@ class _LookupPageState extends State<LookupPage> {
           ),
         ),
         if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),
-        if (arabic) ArabicDictionary(_asked!),
+        if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
         if (!_isOnline && installed.isEmpty && !arabic && _asked != null)
           Message(
             tr(
