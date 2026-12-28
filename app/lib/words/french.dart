@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Saved alignment · {0}": "Alignement enregistré · {0}",
+  "Keep current links": "Conserver les liens actuels",
   "No word links yet": "Aucun alignement de mots",
   "Links supplied with the edition": "Alignement fourni avec l’édition",
   "Method not recorded": "Méthode non précisée",

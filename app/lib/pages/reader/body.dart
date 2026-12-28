@@ -259,17 +259,19 @@ class _ReaderState extends State<_Reader> {
       _restored = item;
       _clearTokenReveal();
       if (_scroll.hasClients) _scroll.jumpTo(0);
-      if (result.opened.any(
-        (p) => item.alignments[p.info.id] != ReadingWorkspace.alignment(_pack, p),
-      )) {
-        _shelf!.notices.say(
-          tr('The word alignment has changed since this workspace was saved.'),
-          kind: NoticeKind.warning,
-        );
-      }
       if (result.opened.any((p) => Shelf.isMachine(p.info.id))) _warn();
       _maybeOpenInitialDetail();
       _syncRouteUrl();
+      final changed = result.opened.where((p) => item.hasChanged(_pack, p)).toList();
+      if (changed.isNotEmpty) {
+        final target = await showDialog<Pack>(
+          context: context,
+          builder: (context) => _ChangedAlignments(item, _pack, changed),
+        );
+        if (mounted && target != null && controller.compared.contains(target)) {
+          await _chooseAligner(target);
+        }
+      }
     } on Exception catch (e) {
       if (mounted) _shelf!.notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -781,24 +783,14 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
-  Future<void> _chooseAligner() async {
-    final beside = _controller!.beside;
+  Future<void> _chooseAligner([Pack? target]) async {
+    final beside = target ?? _controller!.beside;
     if (beside == null) return;
     final shelf = _shelf!;
     final shared = [_pack, beside].every((p) => p.layerNames.contains('strong'));
     final active = ActiveAlignment.of(_pack, beside);
     var method = active.method ?? WordMatching.softmax;
-    final current = switch (active.source) {
-      AlignmentSource.none => tr('No word links yet'),
-      AlignmentSource.supplied => tr('Links supplied with the edition'),
-      AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
-      AlignmentSource.statistical => tr('Statistical alignment'),
-      AlignmentSource.other => tr('Method not recorded'),
-      AlignmentSource.model =>
-        active.model == null
-            ? active.credit!
-            : [trMessage(active.model!.title), ?active.method?.name].join(' · '),
-    };
+    final current = _alignmentLabel(active);
     final support = {
       for (final m in linkModels)
         m: alignerSupport(m, _info, beside.info, canRun: shelf.canHold(m)),
@@ -897,23 +889,30 @@ class _ReaderState extends State<_Reader> {
         ),
       ),
     );
-    if (choice == null || !mounted || _controller!.beside != beside) return;
+    if (choice == null || !mounted || !_controller!.compared.contains(beside)) return;
     await _linkWords(
       choice == 'statistical'
           ? null
           : linkModels.firstWhere((m) => m.id == choice).withMatching(method),
+      beside,
     );
   }
 
   /// Links the words of the translation beside, better with a [model].
-  Future<void> _linkWords([WordLinkModel? model]) async {
-    final shelf = _shelf!, other = _controller!.beside!.info;
-    if (model != null && await _wantsBetterLinks(model) != true || !mounted) return;
+  Future<void> _linkWords([WordLinkModel? model, Pack? target]) async {
+    final column = target ?? _controller!.beside;
+    if (column == null) return;
+    final shelf = _shelf!, other = column.info;
+    if (model != null && await _wantsBetterLinks(model, column) != true) return;
+    if (!mounted || !_controller!.compared.contains(column)) return;
     try {
       if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
       final linkedId = await shelf.linkWords(_info.id, other.id, model: model);
-      if (mounted && _controller!.beside?.info.id == other.id) {
-        await _showBeside(linkedId, save: linkedId != other.id);
+      if (!mounted || !_controller!.compared.contains(column)) return;
+      if (linkedId != other.id && identical(column, _controller!.beside)) {
+        await _showBeside(linkedId);
+      } else {
+        await _controller!.renewBeside(column: column, linkedId: linkedId);
       }
     } on CancelledException {
       return;
@@ -922,7 +921,7 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
-  Future<bool?> _wantsBetterLinks(WordLinkModel model) => showDialog<bool>(
+  Future<bool?> _wantsBetterLinks(WordLinkModel model, Pack column) => showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(tr('Link the words better')),
@@ -930,7 +929,7 @@ class _ReaderState extends State<_Reader> {
         [
           tr('{0} compares words in context. Allow at least {1} min. You can keep reading.', [
             '${trMessage(model.title)} · ${model.matching.name}',
-            minutesToLink(_pack, _controller!.beside!, fast: _shelf!.linksFast),
+            minutesToLink(_pack, column, fast: _shelf!.linksFast),
           ]),
           if (!_shelf!.installedModels.contains(model.id))
             tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [

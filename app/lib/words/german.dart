@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Saved alignment · {0}": "Gespeicherte Zuordnung · {0}",
+  "Keep current links": "Aktuelle Zuordnung behalten",
   "No word links yet": "Noch keine Wortzuordnungen",
   "Links supplied with the edition": "Wortzuordnungen der Ausgabe",
   "Method not recorded": "Methode nicht vermerkt",
