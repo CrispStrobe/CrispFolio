@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'lta.dart';
 import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
@@ -208,6 +209,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'lta-annotated',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -218,6 +220,8 @@ class Collection {
             'persian-translations',
             'vetera-commentaries-a',
             'vetera-commentaries-b',
+            'vetera-library-a',
+            'vetera-library-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -624,6 +628,22 @@ Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) asy
   return importVeteraCommentary(source, info);
 }
 
+Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) async {
+  final label = info.edition ?? '';
+  final kind = switch (label) {
+    'Historical digital edition; transcription unreviewed' ||
+    'Historical digital edition; transcription unreviewed (section view)' => 'edition',
+    'Provisional working translation' ||
+    'Provisional working translation (partial)' ||
+    'Historical translation; transcription unreviewed' ||
+    'Historical translation; transcription unreviewed (partial)' => 'translation',
+    _ => throw const FormatException('Unknown VN language witness label'),
+  };
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importVeteraSections(source, info, kind: kind);
+}
+
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(
       await fetch(
@@ -651,6 +671,11 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei-research.lta-')) {
+    final source = await _verifiedWitness(work, fetch);
+    info.revision = work.place.split('|')[1];
+    return importLta(source, info);
+  }
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
@@ -2246,9 +2271,29 @@ final List<Collection> collections = [
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
+      'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
     ],
     build: _medievalEtext,
   ),
+  if (index.hasLtaExpansion)
+    Collection(
+      id: 'lta-annotated',
+      title: 'Latin Text Archive: annotated medieval editions',
+      about: 'Scholastic, political and theological texts with LTA lexical analysis',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities',
+      source: 'https://lta.bbaw.de/',
+      notes: const [
+        'Noncommercial only, Tier B. The source TEI and editor credits are preserved.',
+        'Automatic lexical links are not manually verified. Ambiguous links remain in the source.',
+        'PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importLta(source, info);
+      },
+    ),
   Collection(
     id: 'reichenau-ground-truth',
     title: 'Reichenau incunabula: corrected training excerpts',
@@ -2293,6 +2338,32 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'vetera-library-a',
+    title: 'Vetera Novis · multilingual editions',
+    about: 'Individually licensed multilingual editions and source section views (Tier A).',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.',
+    ],
+    build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'vetera-library-b',
+    title: 'Vetera Novis · multilingual editions (restricted open)',
+    about: 'Separately cleared optional witnesses, omitted from store builds (Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    licenceSummary: 'Per-edition open licences with additional restrictions',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Respect the exact per-edition licence, including share-alike or noncommercial restrictions.',
+    ],
+    build: _veteraLibrary,
   ),
   Collection(
     id: 'vetera-commentaries-a',

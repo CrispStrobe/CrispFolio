@@ -23,6 +23,20 @@ REGISTRY = HERE / 'vetera_library_release.json'
 PIN = HERE / 'vetera_library_revision.json'
 
 
+def release_paths(root=HERE):
+    return [p for p in [root / REGISTRY.name, *sorted((root / 'vetera_library_releases').glob('???????[0-9]-b[0-9][0-9].json'))] if p.is_file()]
+
+
+def releases(root=HERE):
+    seen=set()
+    for path in release_paths(root):
+        raw=path.read_bytes();reg=json.loads(raw)
+        for row in reg['works']:
+            if key(row) in seen:raise ValueError('duplicate VN edition across release receipts: '+str(key(row)))
+            seen.add(key(row))
+        yield path,raw,reg
+
+
 def alignment(left, right):
     """Section identity evidence, not lexical or automatically inferred links."""
     if len(set(left))!=len(left) or len(set(right))!=len(right):
@@ -93,7 +107,7 @@ def acquire(registry,output,cache=None,ca=None):
     return rows
 
 
-def restore(output,tables,registry=REGISTRY):
+def _restore_one(output,tables,registry):
     from mirror_dcgas_arabic import merge
     if not registry.exists():return 0
     raw=registry.read_bytes();reg=json.loads(raw);rows=[record(r) for r in reg['works']]
@@ -105,6 +119,15 @@ def restore(output,tables,registry=REGISTRY):
     if not audit.is_file() or audit.read_bytes()!=raw:raise ValueError('missing or changed VN release audit')
     for row,path in zip(reg['works'],paths,strict=True):validated(row,path.read_bytes())
     merge(tables,{},rows);return len(rows)
+
+
+def restore(output,tables,registry=None):
+    if registry is not None:return _restore_one(output,tables,registry)
+    receipts=list(releases())
+    expected={'vetera-library-'+digest(raw)+'.json' for _,raw,_ in receipts}
+    unknown={p.name for p in (output/'audit').glob('vetera-library-*.json')}-expected
+    if unknown:raise ValueError('unregistered VN release audits: '+str(sorted(unknown)))
+    return sum(_restore_one(output,tables,path) for path,_,_ in receipts)
 
 
 def main():

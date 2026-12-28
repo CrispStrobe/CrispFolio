@@ -515,8 +515,9 @@ def tei(work, text, notes):
         if verses:
             out.append('<lg>\n' + ''.join(f'<l>{v}</l>\n' for v in verses) + '</lg>')
             verses.clear()
+    page_pattern = PAGE % '[^\ue001]*'
     for p in pieces:
-        kind, bare = p[:1], re.sub(f'{NOTE[0]}\\d+{NOTE[1]}|{PAGE % "[^\ue001]*"}|[^\\w{MATH[0]}]', '', p)
+        kind, bare = p[:1], re.sub(f'{NOTE[0]}\\d+{NOTE[1]}|{page_pattern}|[^\\w{MATH[0]}]', '', p)
         if kind == VERSE[0]:
             verses += [v for x in p[1:-1].split(LINE) if (v := inline(x, notes))]
             end()
@@ -532,7 +533,7 @@ def tei(work, text, notes):
             continue
         if kind == HEAD[0]:
             words = re.sub(f'{NOTE[0]}\\d+{NOTE[1]}', '', p[1:-1])
-            if bare and len(words) <= 400 and MATH[0] not in words and re.search(r'[^\W_]', re.sub(PAGE % '[^\ue001]*', '', words)):
+            if bare and len(words) <= 400 and MATH[0] not in words and re.search(r'[^\W_]', re.sub(page_pattern, '', words)):
                 if not after:
                     out.append('</div>\n<div>' if open_ else '<div>')
                     open_ = after = True
@@ -544,7 +545,7 @@ def tei(work, text, notes):
             open_ = True
         if kind == TABLE[0]:
             out.append('<table>\n' + ''.join('<row>' + ''.join(f'<cell>{inline(c, notes)}</cell>' for c in r.split(CELL)) + '</row>\n' for r in p[1:-1].split(ROW)) + '</table>')
-        elif re.fullmatch(f'\\s*(?:{PAGE % "[^\ue001]*"}\\s*)*{SPEAKER[0]}[^{SPEAKER[1]}]*{SPEAKER[1]}[\\s.]*', p):
+        elif re.fullmatch(f'\\s*(?:{page_pattern}\\s*)*{SPEAKER[0]}[^{SPEAKER[1]}]*{SPEAKER[1]}[\\s.]*', p):
             out.append(f'<speaker>{inline(p, notes)}</speaker>')
         else:
             out.append(f'<p>{inline(p, notes)}</p>')

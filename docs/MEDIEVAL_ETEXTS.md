@@ -132,8 +132,8 @@ reader tests, not estimated from download counts.
   Cusanus's *De concordantia catholica* (Kallen 1963/64), Albert's *Politica*
   (Borgnet 1891), Abelard (PL 178), Peter Lombard (PL 191–192) and Bernard
   (PL 182). [Machine-readable edition audit](../tool/medieval_lta_rights_audit.json)
-  records each source, explicit licence and raw-byte checksum. No LTA text
-  payloads copied to HF. Continue with independently permissive witnesses.
+  records each source, explicit licence and raw-byte checksum. The 16 were
+  subsequently published as Tier B (see MED-24–27 below), not store-safe.
 * **Würzburg Arabic and Latin Corpus** [v0.4.0](https://zenodo.org/records/21065898):
   high-priority scholarly corpus, usually manually corrected OCR, but the
   deposit is CC BY-SA 4.0. No store-safe import without a separate grant.
@@ -253,6 +253,64 @@ metadata only; it is not an ingestion manifest.
 The separate priority publication job processes only new assets. The
 registry is `tool/medieval_priority_acquisition.json`; reader integration
 is gated on the actual immutable HF revision and catalogue receipt.
+
+## MED-25 LTA expansion (second batch)
+
+**Release:** 49 exact TEI payloads published in [immutable HF revision `dd6397e09e3e786c2adbfc58b77abeaab9578ba2`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/dd6397e09e3e786c2adbfc58b77abeaab9578ba2). The publication job passed and a separate direct download of every file independently matched the recorded size and SHA-256; all 49 local LTA reader imports succeeded. Receipt: `audit/medieval_cded067a6226944df960a6e2f5a10ad546ca275ae6d36b1adeb0de4c32cad9ba.json`. Catalogue pins generated from that receipt; no new CI run for the catalogue.
+
+
+The [live author index](https://lta.bbaw.de/list/by/author) has only one
+catalogued Cusanus edition, already in the pilot. A targeted selection of 52
+additional records focuses on medieval political philosophy, theology and
+mysticism. All 52 source TEIs were downloaded, parsed and SHA-256 hashed.
+Every header specifies CC BY-NC 4.0 and LTA export enabled. The
+[edition-level audit](../tool/medieval_lta_expansion_audit.json) retains
+original titles, authors, edition labels, source links, editorial
+declarations, token/annotation-status and page/column counts. It excludes
+exact byte duplicates against the HF variant catalogue.
+
+49 editions (194,200,520 bytes, 2,102,987 source word elements, 13 authors)
+are approved as Tier B candidates, **not yet reader-pinned**. 41 are
+PL-derived analytical main readings, with the LTA's explicit warning about
+removed brackets, hyphenation and quotation marks. The other eight use
+edition-specific source material; do not claim independent scholarly
+proofreading or completeness. The 2,060,047 words with a single-lemma
+status and syntactically valid analysis are source annotation counts,
+not a measured accuracy score. Preserve the unmodified TEI and label
+automatic annotation estimates accordingly.
+
+Three files derived from Corpus Thomisticum (Aquinas's *De regno* and
+*Sententia libri Politicorum*, and Peter of Auvergne's continuation) are
+held despite their LTA CC BY-NC headers: the [Corpus Thomisticum](https://www.corpusthomisticum.org/)
+and [edition pages](https://www.corpusthomisticum.org/cpo.html) /
+[continuation](https://www.corpusthomisticum.org/xpo03.html) assert
+all rights reserved. Reconcile this with a specific authorization before
+redistribution. The Ockham *Dialogus* is specifically the LTA's 2014
+annotated Latin export, not the British Academy website or English
+translation; its edition-specific credit and source references remain
+in the TEI. A copyright notice alone does not negate an explicit licence
+on a separate export.
+
+The bounded publisher verifies the pinned SHA-256, header identity,
+export flag, licence, language and annotation counts again before uploading
+to HF, never overwriting a divergent payload. Reader catalogue entries are
+gated on the publication receipt and independent immutable read-back.
+After a green publication run, execute
+`python tool/integrate_lta_expansion.py --revision REVISION --receipt AUDIT_PATH`
+to verify all payloads directly and generate the reader pin manifest.
+Then run `python tool/generate_works.py /tmp lta-annotated`.
+The generated collection flag is false before a verified manifest exists;
+no unverified or empty collection is offered to the reader.
+The audit's `divisions` field counts literal TEI `div` elements only,
+not numbered `div1`–`div7` elements; it is not a completeness score.
+
+The LTA reader imports source-declared single-lemma links only
+(`lta-unique-wf`, `lta-multiple-wfs-unique-lemma`) and does not invent
+a preferred lemma for ambiguous or unlinked forms. This also improves the
+16 original LTA reader entries, which now check the pinned SHA-256 on
+download. The exact original TEI remains authoritative.
+Run `dart run packages/folio_import/tool/verify_lta.dart DOWNLOAD_DIRECTORY [IDS...]`
+for local reader-pack verification against the reviewed bytes.
 
 ## MED-24–27 publication and reader
 

@@ -6,8 +6,14 @@ on:
       - tool/vetera_catalogue.py
       - tool/publish_vetera_library.py
       - tool/vetera_library_release.json
+      - tool/vetera_library_releases/*-b*.json
       - .github/workflows/vn-library-publish.yml
   workflow_dispatch:
+    inputs:
+      registry:
+        description: Reviewed VN release registry path
+        required: true
+        default: tool/vetera_library_releases/20261228-b02.json
 permissions:
   contents: read
 concurrency:
@@ -31,4 +37,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
-        run: python tool/publish_vetera_library.py --output "$RUNNER_TEMP/vetera-library" --publish
+          VN_REGISTRY: ${{ inputs.registry || 'tool/vetera_library_releases/20261228-b02.json' }}
+        run: |
+          python -c 'import re,sys; p=sys.argv[1]; sys.exit(0 if p=="tool/vetera_library_release.json" or re.fullmatch(r"tool/vetera_library_releases/[0-9]{8}-b[0-9]{2}\.json",p) else 1)' "$VN_REGISTRY"
+          python tool/publish_vetera_library.py --registry "$VN_REGISTRY" --output "$RUNNER_TEMP/vetera-library" --publish

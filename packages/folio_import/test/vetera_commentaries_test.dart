@@ -35,6 +35,29 @@ void main() {
     expect(grc.tokenCount, 3); // note not inserted into body
     expect(en.tokenCount, 4);
   });
+  test('multilingual witnesses preserve stable source IDs and explicit kind', () {
+    for (final (language, kind, reading) in [
+      ('la', 'edition', 'Ratio loquitur'),
+      ('es', 'translation', 'La razón habla'),
+      ('pt', 'translation', 'A razão fala'),
+      ('la', 'translation', 'Ratio loquitur'),
+    ]) {
+      final raw = tei(language, kind, 'Title', reading);
+      final pack = Pack.open(importVeteraSections(raw, info(language), kind: kind).pack.build());
+      expect(pack.passageCount, 2);
+      expect(pack.refs[0], 'section-20');
+      expect(pack.refs[1], 'section-44');
+      expect(pack.passageText(0), reading);
+      expect(
+        () => importVeteraSections(
+          raw,
+          info(language),
+          kind: kind == 'edition' ? 'translation' : 'edition',
+        ),
+        throwsFormatException,
+      );
+    }
+  });
   test('reject malformed reference, duplicate and foreign language', () {
     final raw = tei('grc', 'edition', 'Λόγος', 'λόγος');
     expect(() => importVeteraCommentary(raw, info('en')), throwsFormatException);
