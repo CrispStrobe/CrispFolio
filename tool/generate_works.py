@@ -1191,6 +1191,48 @@ def author_expansion():
                   description=v['notes'],source_url=v['reader_source'])
 
 
+def ref_transcriptions():
+    receipt = json.loads(read(HERE+'/tool/ref_transcriptions_published.json'))
+    audit = json.loads(read(HERE+'/tool/ref_transcriptions_audit.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned ReF publication')
+    expected = {e['path']:e for e in audit['editions']}
+    if len(receipt['files']) != len(expected) or {v['path'] for v in receipt['files']} != set(expected):
+        raise ValueError('Incomplete ReF publication')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-SA-4.0'
+                or v['tier']!='B' or v['language']!='de' or v['format']!='xml'
+                or v['source_pdf_sha256']!=e['source_pdf_sha256']
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified ReF witness '+v['path'])
+        yield row('ref-transcriptions.'+e['id'],'de',v['bytes'],v['reader_author'],v['reader_title']+' (excerpt)',
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
+def zwingli_oll():
+    receipt = json.loads(read(HERE+'/tool/zwingli_oll_published.json'))
+    audit = json.loads(read(HERE+'/tool/zwingli_oll_audit.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned Zwingli publication')
+    expected = {e['path']:e for e in audit['editions']}
+    if len(receipt['files']) != len(expected) or {v['path'] for v in receipt['files']} != set(expected):
+        raise ValueError('Incomplete Zwingli publication')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='LicenseRef-Public-Domain'
+                or v['tier']!='A' or v['language']!='en' or v['format']!='xml'
+                or v['source_epub_sha256']!=e['source_epub_sha256']
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified Zwingli witness '+v['path'])
+        yield row('zwingli-oll.'+e['id'],'en',v['bytes'],v['reader_author'],v['reader_title'],
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1672,6 +1714,8 @@ COLLECTIONS = {
     **({'lta-annotated': lta_annotated} if os.path.exists(HERE + '/tool/medieval_lta_expansion_published.json') else {}),
 
     **({'author-expansion': author_expansion} if os.path.exists(HERE+'/tool/author_expansion_published.json') else {}),
+    **({'ref-transcriptions': ref_transcriptions} if os.path.exists(HERE+'/tool/ref_transcriptions_published.json') else {}),
+    **({'zwingli-oll': zwingli_oll} if os.path.exists(HERE+'/tool/zwingli_oll_published.json') else {}),
     'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
@@ -1775,6 +1819,9 @@ def write_library():
 
         f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
         f.write(f"\nconst hasVnIndependentReplacements = {str(bool(parts.get('vn-independent-replacements'))).lower()};\n")
+
+        f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
+        f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'
