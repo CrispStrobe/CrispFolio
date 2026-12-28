@@ -479,6 +479,8 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
 
 - **OTZ-04/07 third acquisition (2026-12-29):** stage 106 exact Wikisource page revisions for *Riqmah*, *Mikhlol* and an explicitly partial *Shorashim* (all Tier B), plus the pinned public-domain Falaquera HF mirror (Tier A; existing direct reader retained). 3,721 new reader passages verified; source attribution and normalized-text hashes preserved. Gersonides Leipzig 1866 already present. Remaining holds recorded in the [source register](tool/otzar_alternative_sources.json); [batch audit](docs/OTZAR_ALTERNATIVES.md). [Single publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406354439) succeeded; all 10 files independently read back at HF revision `385334de6b332615478680f612e646b3e42aa78a`; previous 133 variants remain pinned.
 
+**OTZ-05 fourth acquisition claim (2026-12-29):** 61 historical responsa, Musar and early Hasidism titles, 77 Hebrew version records reviewed against live Sefaria licence/index metadata; 55 dated PD candidates for exact-payload validation, 15 unknown rights held, one conflicting Wikisource PD/SA label held, remaining version issues recorded. Preserve all earlier immutable receipts; correct four earlier explicitly OCR-labelled Sefaria witnesses in reader/catalogue metadata without changing their text hashes. One narrow publication job only after local reader validation.
+
 Keep CI small. Consolidate publication into one job per batch and check the
 published files against their receipts before enabling new downloads.
 
