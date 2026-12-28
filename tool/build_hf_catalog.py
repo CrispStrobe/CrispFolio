@@ -730,6 +730,8 @@ def main() -> int:
     restore_scholarly(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vetera_commentaries import restore as restore_vetera_commentaries
     restore_vetera_commentaries(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from publish_vetera_library import restore as restore_vetera_library
+    restore_vetera_library(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.

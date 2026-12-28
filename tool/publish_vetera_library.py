@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Publish explicitly reviewed VN language witnesses using pinned immutable bytes.
+
+The local export cache is not part of Git. The publication job re-acquires
+only reviewed, publicly downloadable exports, normalizes the generated export
+date alone, checks the entire reviewed receipt, then atomically merges the
+catalogues and verifies the immutable HF revision. No unreviewed download or
+permission-only work can enter this release.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import time
+import urllib.error
+
+from licence_tiers import tier
+from vetera_catalogue import HERE, API, SITE, digest, fetch, key, parse_export, slug
+from mirror_vetera_commentaries import normalize
+
+REGISTRY = HERE / 'vetera_library_release.json'
+PIN = HERE / 'vetera_library_revision.json'
+
+
+def alignment(left, right):
+    """Section identity evidence, not lexical or automatically inferred links."""
+    if len(set(left))!=len(left) or len(set(right))!=len(right):
+        raise ValueError('duplicate alignment identity')
+    a,b=set(left),set(right)
+    common=[x for x in left if x in b]
+    return dict(shared=common,left_only=[x for x in left if x not in b],
+                right_only=[x for x in right if x not in a],
+                ordered=common==[x for x in right if x in a],
+                lexical_verified=False)
+
+
+def validated(row, raw):
+    pin=row['metadata'];normalized=normalize(raw,pin['publication_date'])
+    if parse_export(row,normalized)!=pin or pin['holds'] or not row.get('review') or tier(pin['licence']) not in ('A','B'):
+        raise ValueError('unreviewed or changed language witness: '+str(key(row)))
+    return normalized
+
+
+def record(row):
+    a,w,lang=map(slug,(row['author_id'],row['slug'],row['language']))
+    m=row['metadata'];lic=m['licence'];t=tier(lic)
+    if m['holds'] or not row.get('review') or t not in ('A','B'):
+        raise ValueError('unreviewed or excluded licence')
+    sid='vetera-novis-library-'+lang;ident=f'{a}/{w}/{sid}';vid=lang+'-tei'
+    credit='; '.join(s['credit'] for s in m['sources'])+'; Vetera Novis (veteranovis.org)'
+    notes=('Provisional working translation; not scholarly or independent gold.' if m['quality']=='provisional-ai-translation' else
+           'Historical translation source; digital transcription not independently reviewed.' if row['language']!=row['original_language'] else
+           'Source-attributed historical digital text; transcription accuracy not independently reviewed.')
+    notes+=' Section IDs preserved; no lexical alignment asserted.'
+    common=dict(licence=lic,tier=t,credit=credit,quality=m['quality'],notes=notes,commercial_training_candidate=False)
+    source=dict(id=ident,author=a,work=w,source=sid,title=row['title']+' ('+lang+')',publisher='Vetera Novis',year=None,
+                url=row['work_url'],collection='vetera-library-'+t.lower(),rights={'sources':m['sources'],'contributions':m['contribution_notice'],
+                'source_rights':m['source_rights'],'review':row['review']},**common)
+    variant=dict(id=ident+'/'+vid,author=a,work=w,source=sid,variant=vid,path=f'authors/{a}/works/{w}/{sid}/{vid}.xml',
+                 language=lang,format='xml',source_url=row['work_url'],sections=m['section_count'],paragraphs=m['paragraphs'],
+                 sha256=m['sha256'],bytes=m['bytes'],**common)
+    return dict(authors=dict(id=a,name=row['author'],works_path=f'authors/{a}/works'),
+                works=dict(id=f'{a}/{w}',author=a,work=w,title=row['title'],directory=f'authors/{a}/works/{w}'),sources=source,variants=variant)
+
+
+def acquire(registry,output,cache=None,ca=None):
+    rows=[];seen=set()
+    for row in registry['works']:
+        if key(row) in seen:raise ValueError('duplicate language witness')
+        seen.add(key(row));name=f"{row['slug']}.{row['language']}.xml"
+        path=cache/name if cache else None
+        if path and path.is_file():raw=path.read_bytes()
+        else:
+            # Back off for a short-lived 5xx only. Never retry auth or rate denial.
+            url=API+'/'+slug(row['slug'])+'/export?format=tei&languages='+slug(row['language'])
+            for i in range(3):
+                try:raw=fetch(url,ca);break
+                except urllib.error.HTTPError as e:
+                    if e.code not in (500,502,503,504) or i==2:raise
+                    time.sleep(10*(i+1))
+            time.sleep(1.5)
+        raw=validated(row,raw);rec=record(row);target=output/rec['variants']['path'];target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists() and target.read_bytes()!=raw:raise ValueError('immutable export collision')
+        target.write_bytes(raw);rows.append(rec)
+        print('Validated',row['slug'],row['language'],len(raw),rec['variants']['licence'],flush=True)
+    return rows
+
+
+def restore(output,tables,registry=REGISTRY):
+    from mirror_dcgas_arabic import merge
+    if not registry.exists():return 0
+    raw=registry.read_bytes();reg=json.loads(raw);rows=[record(r) for r in reg['works']]
+    audit=output/'audit'/('vetera-library-'+digest(raw)+'.json');paths=[output/r['variants']['path'] for r in rows]
+    if not audit.exists() and not any(p.exists() for p in paths):return 0
+    if not audit.is_file() or audit.read_bytes()!=raw:raise ValueError('missing or changed VN release audit')
+    for row,path in zip(reg['works'],paths,strict=True):validated(row,path.read_bytes())
+    merge(tables,{},rows);return len(rows)
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--registry',type=Path,default=REGISTRY);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--cache',type=Path);ap.add_argument('--ca');ap.add_argument('--publish',action='store_true');args=ap.parse_args()
+    raw=args.registry.read_bytes();reg=json.loads(raw);rows=acquire(reg,args.output,args.cache,args.ca)
+    print('Verified',len(rows),'language witnesses;',sum(r['variants']['bytes'] for r in rows),'bytes',flush=True)
+    if args.publish:
+        from mirror_dcgas_arabic import publish
+        publish(args.output,rows,raw,audit_prefix='vetera-library',message='Vetera Novis individually cleared multilingual editions [VN-05–08]')
+
+
+if __name__=='__main__':main()

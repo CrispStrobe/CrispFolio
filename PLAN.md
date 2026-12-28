@@ -207,6 +207,9 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-10 | Generalize alignment of editions and translations using stable source sections. | Separate structural correspondences, source-attested commentary links and inferred lexical/sentence links; support arbitrary languages and abstention. |
 | VN-11 | Evaluate Greek/Latin transcription and English translation quality on independent witnesses. | Independent historical editions, coverage, discrepancy and reviewed samples; no use of VN AI translations as independent gold. |
 
+- **VN-05–08 first batch:** [licensing and inventory](docs/VETERA-LICENSING.md): 360 live works, 694 language entries, 18 individually cleared and locally validated witnesses, with HF publication pending in run 52383042753. No new reader URL until independent HF verification. Record the remaining candidates and holds; continue in bounded batches.
+- **VN-10 structural pilot:** 14 pairs with 838 matching ordered IDs verified against original HF SHA-256 receipts; no lexical accuracy claim. VN-09 and VN-11 need independent permissible witnesses and linguistic review.
+
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
 - ECC-01 — Check Friedberg II and the promulgation bulls against the printed edition. Record uncertain readings, source columns and correction evidence.
