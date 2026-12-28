@@ -20,6 +20,7 @@ import 'package:folio_import/folio_import.dart'
         wrootEvidenceId,
         veteraCommentariesAt,
         veteraPrimaryLinks,
+        ethicsLemmaLinks,
         neoplatonicLinks,
         NeoplatonicRelation,
         collections,

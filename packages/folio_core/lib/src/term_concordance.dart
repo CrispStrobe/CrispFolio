@@ -95,7 +95,7 @@ class TermConcept {
     final norm = _normLang(language);
     return [
       for (final e in expressions)
-        if (_normLang(e.language) == norm) e,
+        if (_normLang(e.language) == norm || (norm == 'jrb' && _normLang(e.language) == 'ar')) e,
     ];
   }
 
@@ -349,48 +349,29 @@ class TerminologyConcordance {
       final packLang = _normLang(pack.info.language);
       final exprs = concept.forLanguage(packLang);
       if (exprs.isEmpty) continue;
-      final targets = <(String form, String folded, Set<String> jaKeys)>[
-        for (final expr in exprs)
-          for (final form in expr.allForms)
-            (
-              form,
-              fold(form, packLang),
-              (packLang == 'ar' || packLang == 'he') ? judaeoArabicSearchKeys(form) : const {},
-            ),
-      ];
+      final matcher = _TermMatcher(exprs, packLang);
       for (var p = 0; p < pack.passageCount; p++) {
         final text = pack.passageText(p);
-        final foldedText = fold(text, packLang);
-        final jaTextKeys = (packLang == 'ar' || packLang == 'he')
-            ? judaeoArabicSearchKeys(text)
-            : const <String>{};
-        for (final (form, foldedForm, jaKeys) in targets) {
-          final exact = foldedForm.isNotEmpty && foldedText.contains(foldedForm);
-          final crossScript =
-              !exact &&
-              jaKeys.isNotEmpty &&
-              jaKeys.any((k) => jaTextKeys.any((tk) => tk.contains(k)));
-          if (exact || crossScript) {
-            found.add(
-              TermAttestation(
-                conceptId: concept.id,
-                language: pack.info.language,
-                matchedForm: form,
-                editionId: pack.info.id,
-                editionTitle: pack.info.title,
-                ref: pack.refs[p],
-                passageExcerpt: text.length > 240 ? '${text.substring(0, 240)}…' : text,
-                attribution: pack.info.attribution,
-                licence: pack.info.licence.id,
-                confidence: exact ? 0.9 : 0.75,
-                status: TermReviewStatus.candidate,
-                sense: concept.sense,
-                note: crossScript ? 'Matched via reversible Judaeo-Arabic script key' : '',
-              ),
-            );
-            break;
-          }
-        }
+        final match = matcher.find(text);
+        if (match == null) continue;
+        final (start, end, crossScript) = match;
+        found.add(
+          TermAttestation(
+            conceptId: concept.id,
+            language: pack.info.language,
+            matchedForm: text.substring(start, end),
+            editionId: pack.info.id,
+            editionTitle: pack.info.title,
+            ref: pack.refs[p],
+            passageExcerpt: _excerpt(text, start, end),
+            attribution: pack.info.attribution,
+            licence: pack.info.licence.id,
+            confidence: crossScript ? 0.75 : 0.9,
+            status: TermReviewStatus.candidate,
+            sense: concept.sense,
+            note: crossScript ? 'Matched via reversible Judaeo-Arabic script key' : '',
+          ),
+        );
       }
     }
     return found;
@@ -439,4 +420,81 @@ String _normLang(String raw) {
     'ell' || 'gre' => 'grc',
     _ => base,
   };
+}
+
+/// Precompute variants for the expression only. Each hit retains offsets into
+/// the unmodified source, even when folding removed marks or expanded ligatures.
+class _TermMatcher {
+  _TermMatcher(List<TermExpression> expressions, this.language) {
+    for (final expression in expressions) {
+      for (final form in expression.allForms) {
+        final phrase = form.trim().replaceAll(_spaces, ' ');
+        if (phrase.isEmpty) continue;
+        final keys = judaeoArabicSearchForms(phrase, targetLanguage: language);
+        for (final key in keys) {
+          if (key.isEmpty) continue;
+          final words = key.split(' ');
+          final widths = _lengths[words.first] ??= {};
+          widths.add(words.length);
+          if (key == keys.first) {
+            _direct.add(key);
+          } else {
+            _converted.add(key);
+          }
+        }
+      }
+    }
+  }
+
+  final String language;
+  final _direct = <String>{};
+  final _converted = <String>{};
+  final _lengths = <String, Set<int>>{};
+  static final _spaces = RegExp(r'\s+');
+  static final _words = RegExp(
+    r"[\p{L}\p{M}\p{N}]+(?:['’\u05be][\p{L}\p{M}\p{N}]+)*",
+    unicode: true,
+  );
+
+  (int, int, bool)? find(String text) {
+    (int, int, bool)? alternative;
+    final words = _words.allMatches(text).iterator;
+    while (words.moveNext()) {
+      final word = words.current;
+      final widths = _lengths[fold(word[0]!, language)];
+      if (widths == null) continue;
+      // Only scan ahead after a possible first word. Punctuation between
+      // terms cannot turn two separate sentences into an attestation.
+      var end = word.end;
+      for (var width = 1; ; width++) {
+        if (widths.contains(width)) {
+          final phrase = text.substring(word.start, end).replaceAll(_spaces, ' ');
+          final key = fold(phrase, language);
+          if (_direct.contains(key)) return (word.start, end, false);
+          if (_converted.contains(key)) alternative ??= (word.start, end, true);
+        }
+        if (!widths.any((n) => n > width)) break;
+        final gap = _spaces.matchAsPrefix(text, end);
+        if (gap == null) break;
+        final next = _words.matchAsPrefix(text, gap.end);
+        if (next == null) break;
+        end = next.end;
+      }
+    }
+    return alternative;
+  }
+}
+
+String _excerpt(String text, int start, int end) {
+  const size = 240;
+  if (text.length <= size) return text;
+  final context = (size - (end - start)).clamp(0, size) ~/ 2;
+  final left = (start - context).clamp(0, text.length - size);
+  final right = (left + size).clamp(end, text.length);
+  // Trim only at word boundaries, including for non-BMP letters.
+  final from = left == 0 ? 0 : text.indexOf(_TermMatcher._spaces, left);
+  final to = right == text.length ? right : text.lastIndexOf(_TermMatcher._spaces, right);
+  final a = from < 0 || from > start ? start : from;
+  final b = to < end ? end : to;
+  return '${a == 0 ? '' : '…'}${text.substring(a, b).trim()}${b == text.length ? '' : '…'}';
 }

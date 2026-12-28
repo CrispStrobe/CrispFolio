@@ -12,7 +12,7 @@ void main() {
   test('historical and classical presets group primary links with their apparatus', () {
     for (final preset in [StudyPreset.historical, StudyPreset.classical]) {
       final order = preset.priority('passage');
-      for (final id in ['neoplatonic-links', 'vn-primary']) {
+      for (final id in ['neoplatonic-links', 'vn-primary', 'ethics-lemmas']) {
         expect(order, contains(id));
         expect(order.indexOf(id), lessThan(order.indexOf('vn-commentaries')));
       }
