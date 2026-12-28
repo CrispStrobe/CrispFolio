@@ -9,6 +9,9 @@ Completed plan items and lanes, newest first.
   the place alone are marked as doubtful.
 - **Better Greek of volume 43 of the Patrologia Graeca.** Epiphanius and Nonnus have been read again from the pictures: 69 % of the longer Greek words are in two other texts at least, before
   64 %. It is lower than in other volumes since Nonnus writes in the words of Homer. `tool/corrected.dart` with the name of one work makes that one only, not those whose names begin with it.
+- **47 modern Greek works from Wikisource**, 2 million words, in a new collection, `greek-wikisource`: the *Iliad* of Polylas and the *Odyssey* of Eftaliotis, whose lines have Homer's own
+  numbers, Aeschylus, Lucian's *Alexander*, the *Georgics*, the Gospels of Pallis, *Hamlet*, *Macbeth*, *Romeo and Juliet* and Molière, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis,
+  Delta, Palamas and others. See [Sources](SOURCES.md#modern-greek-works-from-wikisource).
 - **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's
   and Shah ʿAbd al-ʿAziz's works on the caliphs and the Shia. See [Sources](SOURCES.md#persian-books-from-wikisource).
 - **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa

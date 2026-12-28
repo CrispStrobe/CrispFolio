@@ -2630,6 +2630,23 @@ final List<Collection> collections = [
     ],
   ),
   Collection(
+    id: 'greek-wikisource',
+    title: 'Modern Greek works from Wikisource',
+    about:
+        'Homer in the verses of Polylas and Eftaliotis, Aeschylus, Virgil’s Georgics, the Gospels, Shakespeare and Molière in modern Greek, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas and others',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Greek Wikisource contributors, CC BY-SA 4.0, https://el.wikisource.org',
+    source: 'https://huggingface.co/datasets/wikimedia/wikisource',
+    build: (info, work, fetch) async {
+      final pages = WikisourcePages(work.place, language: 'el');
+      return pages.read(await fetch.all(pages.addresses), info);
+    },
+    notes: const [
+      'This is Greek Wikisource of December 2023. Volunteers put the works there, most without naming the printed edition and many with one accent instead of the older marks, and not all pages are proofread. A program marks the headings and the speakers.',
+      'The verses of the Iliad and the Odyssey have the numbers of the ancient ones. Where a translator has fewer or more lines than Homer, a program found out which.',
+    ],
+  ),
+  Collection(
     id: 'latin-wikisource',
     title: 'Latin works from Wikisource',
     about:

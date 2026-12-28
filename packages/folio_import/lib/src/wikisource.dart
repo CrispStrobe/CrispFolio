@@ -6,13 +6,17 @@ import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
 import 'tokenise.dart';
+import 'wikisource_greek.dart';
 import 'wikisource_latin.dart';
 
-/// The pages of a book in Wikimedia's dump of Hebrew, Arabic, Persian or Latin Wikisource, in the order for reading.
+/// The pages of a book in Wikimedia's dump of Hebrew, Arabic, Persian, Latin or Greek Wikisource, in the order for reading.
 ///
 /// The place of such a work is `digest;Name=row:number*pages|…`. The first page of `Genesis=72256:1*22` has the
 /// row 72256 and the place `Genesis.1`; the next 21 follow it. A page without a number has only the name, or none if
 /// it is the whole book.
+///
+/// `=3614:14~9.399+19` is a book of Homer in translation: no line has the verses 9 and 399 of the original, and the
+/// 19th line belongs to the same verse as the one before.
 class WikisourcePages {
   WikisourcePages(String place, {this.language = 'he', this.poems = false})
     : digest = place.split(';').first,
@@ -26,10 +30,16 @@ class WikisourcePages {
                   if (m[1]!.isNotEmpty) m[1]!.replaceAll(' ', '-'),
                   if (m[3] case final n?) '${int.parse(n) + i}',
                 ],
+                absent: _numbers(m[5]),
+                twice: _numbers(m[6]),
               ),
       ];
 
-  static final _part = RegExp(r'^(.*)=(\d+)(?::(\d+))?(?:\*(\d+))?$');
+  static final _part = RegExp(r'^(.*)=(\d+)(?::(\d+))?(?:\*(\d+))?(?:~([\d.]*)(?:\+([\d.]+))?)?$');
+  static Set<int> _numbers(String? list) => {
+    for (final n in (list ?? '').split('.'))
+      if (n.isNotEmpty) int.parse(n),
+  };
 
   /// The SHA-256 of the titles and texts, each with a new line after it.
   final String digest;
@@ -37,7 +47,7 @@ class WikisourcePages {
 
   /// Whether the pages are poems: in Hebrew pointed ones between notes without points, which are left out.
   final bool poems;
-  final List<({int row, List<String> place})> pages;
+  final List<WikisourcePage> pages;
 
   /// Where to get them.
   late final List<Uri> addresses = wikisourceAddresses(pages.map((page) => page.row), language);
@@ -54,8 +64,12 @@ class WikisourcePages {
       throw FormatException('The text differs from the verified copy of ${info.title}');
     }
     final result = ImportResult(PackBuilder(info)), pack = result.pack;
+    if (language == 'el') {
+      readGreek(pages, texts, result);
+      return result;
+    }
     var above = const <String>[];
-    for (final (:row, :place) in pages) {
+    for (final (:row, :place, absent: _, twice: _) in pages) {
       final (:title, :text) = texts[row]!;
       final arabic = language == 'ar' || language == 'fa';
       final latin = language == 'la';
@@ -109,6 +123,9 @@ class WikisourcePages {
     return result;
   }
 }
+
+/// The [row] and [place] of a page, and how its lines follow the verses of the original: see [WikisourcePages].
+typedef WikisourcePage = ({int row, List<String> place, Set<int> absent, Set<int> twice});
 
 /// Where to get the pages with these [rows] of the dump, at most a hundred with each request.
 List<Uri> wikisourceAddresses(Iterable<int> rows, [String language = 'he']) {
