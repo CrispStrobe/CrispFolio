@@ -306,6 +306,16 @@ Completed plan items and lanes, newest first.
   3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
   See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 
+### 61 English translations printed before 1701
+
+- **A new collection** from the Text Creation Partnership's typed books, CC0, 4.7 million words: Booth's Diodorus with its fragments, Holcroft's Procopius and the
+  *Secret History*, Zosimus, Herodian, Eunapius, Aelian, Heliodorus, Achilles Tatius, Phalaris, Simplicius on Epictetus, Nemesius, the *Pymander*, Silius,
+  five books of the *Thebaid*, Manilius, Ovid's *Fasti*, *Tristia*, *Ex Ponto*, *Ibis* and *Heroides*, Martial, Seneca's *Letters* and *Natural Questions*, Valerius Maximus,
+  Velleius, Florus, Justin, Curtius, Vegetius, Frontinus, Solinus, Mela, Salvian, Gregory's *Dialogues*, Bartholomaeus Anglicus, Marsilius, Platina, Ibn Ṭufayl, Ross's Koran, Josippon
+  and others. Most stand beside their originals.
+- **Numbers were checked** by the names in each chapter. That showed what the headings do not: Martial's poems off by one in eight books, four lives too many in *De viris illustribus*,
+  one letter of *Ex Ponto* printed as two, and a thirteenth book of "Martial" that is by the translator and his friends.
+
 ## 2026-12-27
 
 - **French manuscript pipeline, *La Coche*, *Livre des esperitz*, *Chanson de Roland*,

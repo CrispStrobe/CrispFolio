@@ -1532,6 +1532,7 @@ COLLECTIONS = {
     'persian-translations': lambda: wikisource_translations('persian_translations_works.json'),
     'church-fathers': church_fathers,
     'early-writings': early_writings,
+    'early-english-books': lambda: wikisource_translations('early_english_works.json'),
     'wikisource-translations': wikisource_translations,
     'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
     'wikisource-german': lambda: wikisource_translations('wikisource_german_works.json', 'de'),

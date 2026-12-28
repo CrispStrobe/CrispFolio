@@ -369,7 +369,22 @@ passages are numbered.
 - **Places** are those of the originals where the print has them: Plotinus, Iamblichus, Arrian and Sallustius by chapters, Juvenal, Persius,
   Seneca, Sophocles, Euripides and Swanwick's Aeschylus by lines of the originals, every tenth, the *Gesta Romanorum* by tales. Where the translation counts chapters and the original sections, they are `c1`, `c2`; otherwise `p1`, `p2`
   count the paragraphs. A program compared 74 of these texts with originals of the catalogue, to see that equal numbers mean the same text.
-- **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, as Booth's Diodorus, and of Way's Euripides the *Ion*, the *Suppliants* and *Hippolytus*.
+- **Left out**: introductions, summaries and notes of the editors; works that Wikisource has only in part, and of Way's Euripides the *Ion*, the *Suppliants* and *Hippolytus*.
+
+### English Translations Printed before 1701
+
+`tool/early_english_tei.py` makes a TEI file for each of 61 works, 4.7 million words, from the books of the [Early English Books Online Text Creation Partnership](https://textcreationpartnership.org);
+[`tool/early_english_works.json`](../tool/early_english_works.json) says from which book and how its passages are numbered.
+
+- **Terms.** CC0 1.0, as the header of each file says.
+- **How exact.** Two people typed each book from pictures of the print, and what they could not read is marked: `•` for a letter, `[…]` for a word or more. We do not guess these places.
+  Most books have fewer than five in a thousand words; Saltonstall's *Ex Ponto* has 40, Twyne's Dionysius 23, Warr's *Declamations* 19, the *Morals of Confucius* 15, Le Grys's Velleius 14 and Speed's Valerius Maximus 13.
+- **Spelling** is that of the print. Only the long s, `vv` for w, large first letters and the strokes for n and m are written out, where the words of all the books leave one reading.
+- **Places** are those of the originals where the print has them. A program compared the names in each chapter with those in the originals of the catalogue. So Martial, *De viris illustribus*,
+  *Tristia* 1 and *Ex Ponto* 1 have the numbers in use today and not those of the old editions, and the *Heroides* those of Ovid's poems although the print has another order (`2b` and `7b` are second versions).
+  Where the translation counts chapters and the original is cited otherwise, they are `c1`, `c2`; Florus' four old books are `b1` to `b4`, because editions of today have two. `p1`, `p2` count paragraphs or groups of verses.
+- **Not whole**: Diodorus has books 1–5 and 11–20, all that survive whole, and the fragments that were known in 1700; the *Thebaid* books 1–5; Philostratus books 1–2; Martial a choice of 588 poems; Theodoret extracts.
+- **Left out**: prefaces, summaries, marginal notes and indexes of the translators; Killigrew's own poems behind his Martial; Ross's continuation of Silius.
 
 ### Ancient and Medieval Works in French (Wikisource)
 
