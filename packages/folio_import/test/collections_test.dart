@@ -629,8 +629,26 @@ void main() {
           ),
         );
     expect(refsOf(Pack.open(bach.pack.build())), ['Orach Chayim.1.2.1.1', 'Orach Chayim.1.2.1.2']);
-    final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
-    expect(commentariesOn(named('hebrew-law').entry(tur).info()), hasLength(4));
+    List<String> onTur(String part) => [
+      for (final e in commentariesOn(
+        named('hebrew-law').entry(law.singleWhere((w) => w.id == 'hebrew-law.tur-$part')).info(),
+      ))
+        e.info().id,
+    ];
+    expect(
+      onTur('orach-chayim'),
+      unorderedEquals([
+        for (final who in ['bach', 'beit-yosef', 'darkhei-moshe', 'drisha', 'prisha'])
+          'hebrew-law.$who-orach-chayim',
+      ]),
+    );
+    expect(
+      onTur('choshen-mishpat'),
+      unorderedEquals([
+        for (final who in ['bach', 'beit-yosef', 'drisha', 'prisha'])
+          'hebrew-law.$who-choshen-mishpat',
+      ]),
+    );
 
     // Mishnah Berurah counts with letters, and the first quotation mark is missing.
     final berurah = importMarkedCommentary(
@@ -724,6 +742,15 @@ void main() {
           'rid',
           'migash',
           'agadot',
+          'shita',
+          'chokhmat-shlomo',
+          'halachot',
+          'maharam',
+          'schiff',
+          'gilyon-hashas',
+          'eiger',
+          'chatam-sofer',
+          'rashash',
         ])
           '$who.bava-batra',
       ]);
@@ -732,6 +759,15 @@ void main() {
         'rid.megillah-first-recension',
         'rid.megillah-second-recension',
         'agadot.megillah',
+        for (final who in [
+          'halachot',
+          'penei-yehoshua',
+          'gilyon-hashas',
+          'eiger',
+          'chatam-sofer',
+          'rashash',
+        ])
+          '$who.megillah',
       ]);
       final novellae = await worksOf(named('talmud-novellae'));
       expect(novellae, hasLength(140));
@@ -743,6 +779,26 @@ void main() {
           if (work.id != 'talmud-novellae.gershom.makkot')
             (await worksOf(named('sefaria'))).singleWhere((w) => w.id == text).place,
         ]);
+      }
+      final later = await worksOf(named('talmud-acharonim'));
+      expect(later, hasLength(227));
+      for (final work in later) {
+        final info = named('talmud-acharonim').entry(work).info();
+        final text = talmud.singleWhere((t) => explains(info, t)).id;
+        // This one has the lines.
+        if (work.id == 'talmud-acharonim.shita.berakhot') {
+          expect(work.place, isNot(contains('|')));
+          continue;
+        }
+        final [_, tractate, ...beside] = work.place.split('|');
+        final place = (await worksOf(named('sefaria'))).singleWhere((w) => w.id == text).place;
+        expect(tractate, 'Talmud=$place');
+        // Rashi and others on the same tractate.
+        for (final file in beside) {
+          final [who, path] = file.split('=');
+          expect(works.singleWhere((w) => w.place == '=$path').id, endsWith(text.split('.').last));
+          expect(who, isIn(['rashi', 'rashbam', 'tosafot']));
+        }
       }
       expect(commentariesOn(named('sefaria').entry(at('', language: 'he')).info()), isEmpty);
 
@@ -799,6 +855,74 @@ void main() {
       'comment whose line was not found put after the one before': 2,
       'part without words left out': 1,
     });
+  });
+
+  test('a comment on Rashi or the Tosafists stands where they do', () async {
+    final files = {
+      'c': {
+        'text': {
+          '': [
+            <Object?>[],
+            <Object?>[],
+            [
+              "תוס' בד\"ה מאימתי קורין כו' ביאור",
+              'בא"ד ותנא היכא קאי דקתני. ביאור',
+              // Back to the first line, as Rashi is explained after the Tosafists.
+              'רש"י ד"ה משעה שהכהנים נכנסים. ביאור',
+              // Words that only Rashi has.
+              "בד\"ה מיד בצאת הכוכבים כו' ביאור",
+            ],
+          ],
+          'Mahadurah Tanina': [
+            <Object?>[],
+            <Object?>[],
+            ["גמ' וחכמים אומרים עד חצות. ביאור"],
+          ],
+        },
+      },
+      't': {
+        'text': [
+          <Object?>[],
+          <Object?>[],
+          [
+            'משעה שהכהנים נכנסים לאכול בתרומתן',
+            'סוף האשמורה הראשונה',
+            'וחכמים אומרים עד חצות',
+            'מאימתי קורין את שמע',
+          ],
+        ],
+      },
+      'r': {
+        'text': [
+          <Object?>[],
+          <Object?>[],
+          [
+            ['משעה שהכהנים נכנסים. כהנים שנטמאו וטבלו'],
+            ['סוף האשמורה. מיד בצאת הכוכבים'],
+          ],
+        ],
+      },
+      'o': {
+        'text': [
+          <Object?>[],
+          <Object?>[],
+          [
+            <Object?>[],
+            <Object?>[],
+            <Object?>[],
+            ['מאימתי קורין את שמע. תימה דהוה ליה למתני ברישא'],
+          ],
+        ],
+      },
+    };
+    final entry = named('talmud-acharonim').entry(at('=c|Talmud=t|rashi=r|tosafot=o'));
+    final result = await entry.build(
+      (uri, {range}) async => utf8.encode(jsonEncode(files[uri.pathSegments.last])),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['2a.1', '2a.2', '2a.4', 'Mahadurah Tanina.2a.3']);
+    expect(pack.passageText(2).split('\n'), hasLength(2));
+    expect(result.warnings, isEmpty);
   });
 
   test('Targums and commentaries name a file for each book', () async {
@@ -1340,7 +1464,7 @@ void main() {
     expect({for (final w in latin) w.id}, {for (var n = 1; n <= 221; n++) 'migne-latina.$n'});
     expect(latin.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
     final greek = await worksOf(named('patrologia-graeca-migne'));
-    expect(greek, hasLength(293));
+    expect(greek, hasLength(296));
     expect(
       {for (final w in greek) int.parse(w.id.split('.')[1])},
       {for (var n = 1; n <= 161; n++) n},

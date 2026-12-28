@@ -329,8 +329,8 @@ def main() -> None:
 
     def marks(title: str, of: str = "") -> dict:
         """The part of the Shulchan Arukh or the Tur that has the marks of this commentary, after its name there."""
-        # In Choshen Mishpat, the marks of the Tur have other numbers than the comments.
-        if title in ("Bach", "Beit Yosef", "Drisha", "Prisha") and of != "Choshen Mishpat":
+        # In Choshen Mishpat, the comments have the numbers of the sections themselves, but those of Darkhei Moshe.
+        if title in ("Bach", "Beit Yosef", "Darkhei Moshe", "Drisha", "Prisha") and of != "Choshen Mishpat":
             [begin] = [begin for begin, part in PARTS["Tur"].items() if part == of]
             [file] = [f for f in versions["Tur"] if (f["version"] + "$").startswith(begin)]
             return {title: file}

@@ -3,10 +3,10 @@
 
     python3 tool/sefaria_talmud_works.py
 
-Writes tool/sefaria_talmud_works.json. The comments of talmud-commentaries stand at a leaf and line of the Talmud:
+Writes tool/sefaria_talmud_works.json, and tool/sefaria_acharonim_works.json for talmud-acharonim. The comments of talmud-commentaries stand at a leaf and line of the Talmud:
 Rashi, Rashbam, Tosafot, and the commentaries printed in place of Rashi on Nedarim and Tamid. Sefaria orders those of
 talmud-novellae only by leaf; the importer finds the lines (packages/folio_import/lib/src/talmud_lines.dart), and gets
-the tractate for that. The licences are those of tool/sefaria_bible_works.py.
+the tractate for that. Those of talmud-acharonim explain Rashi and Tosafot as well, so it gets these, too. The licences are those of tool/sefaria_bible_works.py.
 """
 from __future__ import annotations
 
@@ -19,7 +19,9 @@ import urllib.request
 
 from sefaria_bible_works import FILES, INDEX, LICENCES, NAMES, start, value
 
-SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sefaria_talmud_works.json")
+HERE = os.path.dirname(os.path.abspath(__file__))
+SNAPSHOT = os.path.join(HERE, "sefaria_talmud_works.json")
+LATER = os.path.join(HERE, "sefaria_acharonim_works.json")
 
 # As Sefaria names it: id, author, and what stands before the tractate in the title.
 COMMENTARIES = {
@@ -29,8 +31,8 @@ COMMENTARIES = {
     "Ran": ("ran", "Nissim of Gerona (Ran)", "Ran on"),
     "Mefaresh": ("mefaresh", "Anonymous (Mefaresh)", "Mefaresh on"),
 }
-# Those that explain Rashi and Tosafot (Maharsha's Halachot, Maharam) or the Rif (Ran, Nimukei Yosef) are left out,
-# as their words are found in too few lines, and Meiri, who tells the Talmud in his own words.
+# Those that explain the Rif (Ran, Nimukei Yosef) are left out, as their words are found in too few lines, and Meiri, who
+# tells the Talmud in his own words.
 NOVELLAE = {
     "Rabbeinu Chananel": ("chananel", "Chananel ben Chushiel", "Rabbeinu Chananel on"),
     "Rabbeinu Gershom": ("gershom", "Gershom ben Judah", "Rabbeinu Gershom on"),
@@ -43,8 +45,25 @@ NOVELLAE = {
     "Yad Ramah": ("ramah", "Meir Abulafia (Ramah)", "Yad Ramah on"),
     "Chidushei Agadot": ("agadot", "Samuel Eidels (Maharsha)", "Maharsha, Chidushei Agadot on"),
 }
-KINDS = {"talmud-commentaries": COMMENTARIES, "talmud-novellae": NOVELLAE}
-COMMENTARY = re.compile(rf"({'|'.join([*COMMENTARIES, *NOVELLAE])}) on (.*?)(?: ((?:First|Second|Third) Recension))?")
+# Haflaah and Chiddushei HaRim are left out: beside the places that Sefaria gives, 86 and 66 % of the lines are right.
+# Those of Azulai (1959, 1960) and of Yosef Chaim of Baghdad (2019) are new editions.
+ACHARONIM = {
+    "Shita Mekubetzet": ("shita", "Bezalel Ashkenazi", "Shita Mekubetzet on"),
+    "Shita Mekubbetzet": ("shita", "Bezalel Ashkenazi", "Shita Mekubetzet on"),
+    "Chokhmat Shlomo": ("chokhmat-shlomo", "Solomon Luria (Maharshal)", "Chokhmat Shlomo on"),
+    "Chidushei Halachot": ("halachot", "Samuel Eidels (Maharsha)", "Maharsha, Chidushei Halachot on"),
+    "Maharam": ("maharam", "Meir of Lublin (Maharam)", "Maharam on"),
+    "Maharam Schiff": ("schiff", "Meir Schiff (Maharam Schiff)", "Maharam Schiff on"),
+    "Be'er Sheva": ("beer-sheva", "Issachar Ber Eilenburg", "Be'er Sheva on"),
+    "Penei Yehoshua": ("penei-yehoshua", "Jacob Joshua Falk", "Penei Yehoshua on"),
+    "Gevurat Ari": ("gevurat-ari", "Aryeh Leib Ginzburg", "Gevurat Ari on"),
+    "Gilyon HaShas": ("gilyon-hashas", "Akiva Eiger", "Gilyon HaShas on"),
+    "Chiddushei Rabbi Akiva Eiger": ("eiger", "Akiva Eiger", "Rabbi Akiva Eiger on"),
+    "Chidushei Chatam Sofer": ("chatam-sofer", "Moses Sofer (Chatam Sofer)", "Chatam Sofer on"),
+    "Rashash": ("rashash", "Samuel Strashun (Rashash)", "Rashash on"),
+}
+KINDS = {"talmud-commentaries": COMMENTARIES, "talmud-novellae": NOVELLAE, "talmud-acharonim": ACHARONIM}
+COMMENTARY = re.compile(rf"({'|'.join(name for names in KINDS.values() for name in names)}) on (.*?)(?: ((?:First|Second|Third) Recension))?")
 TRACTATE = "Wikisource Talmud Bavli"
 # A new edition, which Sefaria gives as in the public domain without a reason.
 UNCERTAIN = "(?i)torat.?emet|gerlitz"
@@ -96,7 +115,11 @@ BOOKS = {
 
 def sections(url: str) -> list[str]:
     with urllib.request.urlopen(url, timeout=120) as r:
-        return json.load(r).get("sectionNames") or []
+        book = json.load(r)
+    # Two series of comments, which both go by leaf.
+    if isinstance(book["text"], dict) and set(book["text"]) == {"", "Mahadurah Tanina"}:
+        return ["Daf", "Comment"]
+    return book.get("sectionNames") or []
 
 
 def main() -> None:
@@ -141,8 +164,15 @@ def main() -> None:
         if names[:1] != ["Daf"] or (collection == "talmud-commentaries" and names[1:] != ["Line", "Comment"]):
             print(f"Left out, by {names}: {title}")
             continue
+        if ("tractate", tractate) not in chosen:
+            print(f"Left out, not on a whole tractate: {title}")
+            continue
         if names[1:2] != ["Line"]:
             files["Talmud"] = chosen["tractate", tractate]
+        if collection == "talmud-acharonim" and "Talmud" in files:
+            files |= {text.lower(): chosen["talmud-commentaries", f"{text} on {tractate}"]
+                      for text in ("Rashi", "Rashbam", "Tosafot")
+                      if ("talmud-commentaries", f"{text} on {tractate}") in chosen}
         slug, author, before = KINDS[collection][who]
         name = " ".join(filter(None, [tractate, recension]))
         out.append({"collection": collection, "id": f"{slug}.{re.sub('[^a-z]+', '-', name.lower())}",
@@ -165,9 +195,11 @@ def main() -> None:
         raise SystemExit(f"Books that are not named here: {list(treatises)}")
     for w in out:
         print(w["collection"], w["id"], w["licence"], len(w["files"]), sum(f["bytes"] for f in w["files"].values()))
-    with open(SNAPSHOT, "w", encoding="utf-8") as f:
-        json.dump({"index": INDEX, "files": FILES, "works": out}, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    for path, later in ((SNAPSHOT, False), (LATER, True)):
+        works = [w for w in out if (w["collection"] == "talmud-acharonim") == later]
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"index": INDEX, "files": FILES, "works": works}, f, ensure_ascii=False, indent=1)
+            f.write("\n")
 
 
 if __name__ == "__main__":

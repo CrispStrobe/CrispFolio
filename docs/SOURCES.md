@@ -80,7 +80,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `aristotle` | The Aristotle Reader, `johnhboyer-sys/aristotle-reader` at `82e392f93282ac0c16764129d475db1fe89d284c`, plus Project Gutenberg | 47 works, 96 offered variants (46 Greek, 47 English, 3 German); one Greek variant held | Greek line corpus CC0 1.0, De Plantis CC BY-SA 4.0; English public domain or CC BY-SA 4.0; German public domain | Greek from the Reader’s line corpus (including Porphyry’s Isagoge); all 47 works have English (Reader primaries where worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and other non-PD primaries, and the Reader’s column-aligned public-domain secondaries: Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima); German Project Gutenberg translations by Rolfes (Topik, Erste Analytik) and Gudemann (Poetik). One JSON row per Bekker column (or synthetic chapter column), with milestone annotations for canonical Bekker lines (`1094a1`, …). Individual licence determines availability; De Plantis Tier B, Rhetorica ad Alexandrum Greek held. Snapshot `tool/aristotle_works.json` |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 30 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan. Finished packs with Migne's columns and letters as marks, which we found by another scan of each volume ([how](DESIGN.md)) |
-| `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 16.3, 17 (Latin) and 41–43, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d`; the Greek of volumes 10, 18, 19, 24, 34, 40, 65, 105, 106, 108, 127, 128, 131, 132, 133, 135, 140, 142, 143, 144, 145, 147, 149, 150, 154, 156, 159 and 161 read from the pictures of the scans ([how](GREEK_OCR.md)) | 293 works, covering all 161 volumes; the Latin is there of all but 41–44, 86.2, 87.1 and 88, and only in part of 50, 52, 55, 58 and 62–64 | Public domain; clement315 texts CC BY 4.0; Greek read with the [CLLG Polytonic Greek Model](https://doi.org/10.5281/zenodo.23999544), CC BY 4.0, which has to be named | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
+| `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 16.3, 17 (Latin) and 41–43, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d`; the Greek of volumes 10, 18, 19, 24, 34, 40, 65, 105, 106, 108, 127, 128, 131, 132, 133, 135, 137, 138, 140, 142, 143, 144, 145, 147, 149, 150, 152, 154, 156, 159 and 161 read from the pictures of the scans ([how](GREEK_OCR.md)) | 296 works, covering all 161 volumes; the Latin is there of all but 41–44, 86.2, 87.1 and 88, and only in part of 50, 52, 55, 58 and 62–64 | Public domain; clement315 texts CC BY 4.0; Greek read with the [CLLG Polytonic Greek Model](https://doi.org/10.5281/zenodo.23999544), CC BY 4.0, which has to be named | Complete Migne Series Graeca. clement315’s Greek-only text is used where available. The rest is raw Internet Archive OCR, which took Greek letters for Latin ones in 59 volumes, and Latin ones for Greek ones in volumes 41–43 (from Google-digitised copies): only the columns of one language are legible. Not proofread |
 | `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
 | `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Finished packs of the raw OCR, in which a program has corrected misread words (`tool/corrected_works.json`); not proofread. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
@@ -89,6 +89,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
+| `persian-translations` | Redhouse, Nicholson and Bell from Project Gutenberg (61724, 57317, 74883); TEI in `cstr/crispfolio-sources` at `13c4f378` | 3 | Public domain | English beside the Persian of `persian`, see [below](#persian-poets-in-english) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -112,6 +113,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `sefaria-pointed` | Sefaria-Export | 10 works | Public domain, CC BY 4.0 and CC BY-SA 4.0 | Further pointed works. Same list, see below |
 | `talmud-commentaries` | Sefaria-Export | 77 works | Public domain; Rashi and Tosafot on Sanhedrin CC BY-SA 4.0 | Rashi, Rashbam, Tosafot, Ran and Mefaresh on the Babylonian Talmud, 4.9 million words, unpointed. [Files and versions](../tool/sefaria_talmud_works.json), see below |
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
+| `talmud-acharonim` | Sefaria-Export | 227 works | Public domain | *Shita Mekubetzet*, *Chokhmat Shlomo*, Maharsha on the laws, Maharam, Maharam Schiff, *Be'er Sheva*, *Penei Yehoshua*, *Gevurat Ari*, Akiva Eiger, Chatam Sofer and Rashash, 9.7 million words, unpointed. A program found the lines. [Files and versions](../tool/sefaria_acharonim_works.json), see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
 | `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
 | `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
@@ -195,7 +197,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
-| Old translations of the Persian poets (Whinfield, Arnold, Bell, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched |
+| More old translations of the Persian poets (Whinfield, Arnold, Ross, Edwards, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english) |
 | Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
@@ -222,6 +224,23 @@ its README puts it under CC BY-SA 4.0. Neither says which printed editions the t
   Ganjoor stand for them here: `ghazal.22.3` is the third couplet of ghazal 22. Where a divan has two groups of ghazals, the second is
   `ghazal-g2`. The *Masnavi* is cited by book and couplet, as in `masnavi-1`: its first book has 4,013 couplets in both,
   so they stand side by side.
+
+### Persian Poets in English
+
+`tool/persian_tei.py` makes TEI of three translations that volunteers transcribed for Project Gutenberg;
+`tool/persian_translations_works.json` says which couplet renders which Persian one.
+
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926 and Reynold Nicholson in 1945; the books are from 1881, 1897 and 1920. We take the text
+  without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
+- **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
+  the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
+  seemed to fit better. What Redhouse has beyond a Persian couplet stands with the one before; for
+  nine Persian couplets he has none of his own. Now and then he changes the order of two couplets, and the numbers follow the English order.
+- **Iqbal, *Secrets of the Self* (Nicholson).** Line by line. The prologue is section 2 of the Persian text, whose section 1 is a motto from Rumi. 18 couplets
+  on time (19.26 to 19.43) are not in the edition of 1920.
+- **Hafez (Bell).** 43 poems, 39 of them beside their ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.
+  Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
+- **Left out**: the prefaces, and the anecdotes from Eflaki that Redhouse put before the poem. The notes of the translators are there.
 
 ### Church Fathers in English
 
@@ -715,8 +734,9 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
 
 ### Commentaries on the Talmud and the Mishneh Torah from Sefaria
 
-`python3 tool/sefaria_talmud_works.py` chooses the files and writes `tool/sefaria_talmud_works.json`; then run
-`python3 tool/generate_works.py . talmud-commentaries talmud-novellae mishneh-torah`.
+`python3 tool/sefaria_talmud_works.py` chooses the files and writes `tool/sefaria_talmud_works.json` and
+`tool/sefaria_acharonim_works.json`; then run
+`python3 tool/generate_works.py . talmud-commentaries talmud-novellae talmud-acharonim mishneh-torah`.
 
 - **`talmud-commentaries`**: a text for each commentator and tractate, such as `talmud-commentaries.rashi.berakhot`. `2a.3` has
   what is said on line 3 of leaf 2a in `sefaria.bavli.berakhot`, a line for each comment. All 84,858 places exist in the
@@ -724,10 +744,16 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   comments that describe a shape, are left out, too, with a warning.
 - **`talmud-novellae`**: the same for commentaries whose files number only the comments on a page. The import reads the
   tractate, too, and finds the line that each comment quotes ([how, and how often it is right](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
-  All 43,928 places exist in the tractates. Left out are commentaries on Rashi and Tosafot (Maharsha's *Chidushei Halachot*, Maharam)
-  and on the Rif (Ran, *Nimukei Yosef*), and Meiri on Eruvin, since the program finds too few of their lines; the *Halachot* of the
+  All 43,928 places exist in the tractates. Left out are commentaries
+  on the Rif (Ran, *Nimukei Yosef*), and Meiri on Eruvin, since the program finds too few of their lines; the *Halachot* of the
   Rosh, which have chapters, not pages (they are in `hebrew-law`); and 17 tractates of Rashba in the new edition of Oraita ("Gerlitz"), which Sefaria
   gives as in the public domain without a reason.
+- **`talmud-acharonim`**: later commentaries, from prints of 1861 to 1908 and the Talmud of Vilna. They explain Rashi and the Tosafists
+  as well, so the import finds their lines there, too. All 227 were imported: 92,549 comments, no letters lost. *Shita Mekubetzet* on
+  Berakhot has the numbers of the lines itself. Chatam Sofer's second series on Chullin and Ketubot has places such as
+  `Mahadurah Tanina.2a.3`, which do not stand beside the tractate. Left out are *Haflaah* and *Chiddushei HaRim*, since too many
+  lines are wrong; Azulai (editions of 1959 and 1960) and Yosef Chaim of Baghdad (2019), which are new; and *Arukh LaNer*, Jacob
+  Emden, *Shita Mekubetzet* on Ketubot and others whose licence Sefaria does not know.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
 
@@ -752,9 +778,12 @@ A comment on the Mishnah has the place that it explains, `Berakhot.1.1`, so that
 Thirty-six texts in `hebrew-law` stand beside the four parts of the Shulchan Arukh in `sefaria-classics`: *Magen Avraham*, Taz, Shakh,
 Sma, *Mishnah Berurah*, *Biur Halacha*, *Be'er HaGolah*, the Vilna Gaon and others. The files number the comments on a chapter only, but the
 Lemberg edition of the Shulchan Arukh has each number as a mark (`data-commentator`) at the words that it explains, and the import takes the
-section from there: `1.2.3` is comment 3 on chapter 1, whose mark is in section 2. In the same way, *Beit Yosef*, *Bach*, *Drisha* and
-*Prisha* stand beside the first three parts of the Tur (`hebrew-law.tur-orach-chayim`); in *Choshen Mishpat* the marks have other numbers
-than the comments. 337 of the 184,840 comments have no mark, and `0` in place of the section.
+section from there: `1.2.3` is comment 3 on chapter 1, whose mark is in section 2. In the same way, *Beit Yosef*, *Bach*, *Drisha*,
+*Prisha* and *Darkhei Moshe* stand beside the first three parts of the Tur (`hebrew-law.tur-orach-chayim`), where nearly every chapter
+is one section. In *Choshen Mishpat* the marks have other numbers than the comments, but the comments have those of the sections: their first
+three words stand in the section with the same number in 50 to 58 % of the cases, in the one before or after it in 4 to 6 %. 179 of the 11,584 are at
+sections that this print does not have. *Darkhei Moshe* only counts its comments there, and most of them have no mark, so it is a text by itself.
+353 of the 189,479 comments with marks have none, and `0` in place of the section.
 Commentaries without marks, such as that of Akiva Eiger, are texts to read by themselves. *Mishnah Berurah* begins with chapter 187, since Sefaria has the chapters before it only without a known licence.
 
 `yerushalmi-commentaries` has *Penei Moshe* and *Mareh HaPanim*, *Korban HaEdah* and *Sheyarei Korban*, the Ridbaz and his *Tosafot

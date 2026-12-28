@@ -300,7 +300,26 @@ class Pack {
   late final Strings refs = _table('refs');
   late final Strings _leads = _table('leads');
   late final Uint32List _starts = _words('starts');
-  late final Map<String, int> _refIndex = {for (var i = 0; i < refs.length; i++) refs[i]: i};
+  static int _dots(String ref) {
+    var count = 0;
+    for (var i = 0; i < ref.length; i++) {
+      if (ref.codeUnitAt(i) == 0x2E) count++;
+    }
+    return count;
+  }
+
+  late final ({Map<String, int> exact, int maxDots}) _refsMeta = () {
+    final map = <String, int>{};
+    var maxDots = 0;
+    for (var i = 0; i < refs.length; i++) {
+      final r = refs[i];
+      map[r] = i;
+      final dots = _dots(r);
+      if (dots > maxDots) maxDots = dots;
+    }
+    return (exact: map, maxDots: maxDots);
+  }();
+  Map<String, int> get _refIndex => _refsMeta.exact;
   late final List<Annotation> annotations = [
     for (final a in jsonDecode(utf8.decode(_require('annotations'))) as List<Object?>)
       Annotation.fromJson(a as Map<String, Object?>),
@@ -395,8 +414,13 @@ class Pack {
   /// Passages named by [ref]: itself, or everything below it, so `MRK.1`
   /// gives a chapter. Empty if there is none.
   List<int> find(String ref) {
-    final exact = _refIndex[ref];
+    final meta = _refsMeta;
+    final exact = meta.exact[ref];
     if (exact != null) return [exact];
+    // A proper prefix of any ref in this pack must have fewer dots than the
+    // deepest ref. Skip building [_prefixIndex] when [ref] cannot be a prefix
+    // (e.g. a verse omitted by one Bible edition during parallel scrolling).
+    if (_dots(ref) >= meta.maxDots) return const [];
     return _prefixIndex[ref] ?? const [];
   }
 

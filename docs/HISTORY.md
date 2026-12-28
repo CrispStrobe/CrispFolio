@@ -4,6 +4,57 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Biblical Hebrew.** Added the optional CrispNLP checkpoint to the
+  desktop reader and CLI. Verified the pinned 9,336,480-byte file against
+  the catalogue digest. General Hebrew remains the default.
+
+- **Imported collections.** All 230 files in the four-collection validation
+  bundle passed their digest checks and opened as nonempty reading packs.
+  The 13 political works, 14 early modern works, eight French texts and
+  195 public-domain volumes yielded 10,348,429 tokens. The offline CPU run
+  also passed 83 package tests.
+- **Reader and sessions.** Interlinear layout reuses word styles. A search
+  narrows saved sessions by name, reference and title. Readers can queue
+  missing session downloads together and open the session after completion.
+  A lookup for a missing verse can skip constructing a whole prefix index.
+- **Word links.** The aligner dialog identifies the links in the selected
+  translation, including the matching method when recorded. It distinguishes
+  links supplied with the edition, shared Strong’s numbers, statistical
+  links and models. Manual corrections take precedence. Saved workspaces
+  also track changes between methods without model notes.
+
+- **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
+  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920) and 43 poems of Hafez by Gertrude
+  Bell (1897) stand beside the Persian. The translators count otherwise than our Persian texts, so each
+  couplet got the number of the one it renders: 4,111 of Redhouse for 4,013 of Rumi. The notes of the
+  translators are there too ([how](SOURCES.md#persian-poets-in-english)).
+- **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
+  couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
+  *Masnavi* had no translation beside them for that reason, now one.
+- **Who speaks in Plato.** The 29 dialogues of the Plato Reader that name their speakers now have the
+  layer `speaker`, in Greek and in English: `speaker:Socrates virtue` finds only his own words. A short
+  table of the persons of each dialogue tells what `ΚΡ.` or `Pol.` stands for. In 26 of them at least
+  99 % of the words agree with the names in the editions of Perseus, except for the English *Laws* with
+  97.5 %, whose source lacks some names, and the *Epinomis*, where Perseus spells Clinias otherwise.
+  Where one person tells the rest, as in the *Protagoras*, the *Euthydemus* and the *Symposium*, all of
+  it is said by whoever tells it. So are exchanges that have only dashes. Texts that are installed
+  already get the layer when they are downloaded again.
+- **Paragraphs and shifted numbers.** Where a section has more paragraphs in one text than in the
+  other, or where the lengths show that the numbers are off for a while, the sentences are compared
+  instead of trusting the number. 98.3 % of the words stand beside their own paragraph in works that
+  were not used for tuning, 51.3 % before. In stretches with shifted numbers it is 94.4 %, 5.4 % before.
+  In TEI files whose speakers are named above the paragraph, as in the English Plato of Perseus, the
+  name now begins the paragraph.
+- **Session texts and favourites.** Readers can make a parallel text
+  primary and mark catalogue entries as favourites before downloading.
+  Dictionaries stay separate from the texts. Each book now has a bounded
+  cache of plain passages that can be reclaimed with the book.
+- **Pages checks at `c5ff2292`.** Verified the release files, both worker
+  revisions, model search and the first Lane lookup for الرحمن. After
+  restarting, the local text and article reopened. A fresh download
+  succeeded after the app rejected a simulated obsolete worker without
+  sending it a job. The checks ran in the existing Pages job.
+
 - **Reader and sessions.** Plain passages defer word offsets until needed.
   Rows share their text styles. Readers can update a saved session in
   place and see download progress. After reopening, unfinished downloads
@@ -12,6 +63,11 @@ Completed plan items and lanes, newest first.
 - **Magen Avraham, Taz, Shakh, *Mishnah Berurah* and others beside the Shulchan Arukh; *Beit Yosef*, *Bach*, *Drisha* and *Prisha* beside
   the Tur.** 48 commentaries show what they say on each section. Marks in the old editions tell where each of the 184,840 comments
   belongs ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
+- **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
+  Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
+  too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **The Tur is complete with its commentaries.** *Beit Yosef*, *Bach*, *Drisha* and *Prisha* now stand beside *Choshen Mishpat*, too, and
+  *Darkhei Moshe* beside the other three parts, 16,223 comments ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
 - **A download that the app was closed in comes back paused.** Its state was not saved when it began.
 - **Vowel comparison.** With two compatible models installed, passage study
   offers a read-only comparison. Each preview takes the same unvocalized
@@ -115,8 +171,8 @@ Completed plan items and lanes, newest first.
   The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
-- **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 140, 144, 145, 147, 149, 150, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
-  4,681,348 words ([how](GREEK_OCR.md)).
+- **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 137, 138, 140, 144, 145, 147, 149, 150, 152, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  5,414,135 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 

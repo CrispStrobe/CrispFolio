@@ -2,7 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
-Pack _read(String body, String language) => Pack.open(
+Pack _read(String body, String language, {bool cited = true}) => Pack.open(
   importTei(
     '<TEI><text><body><div type="edition">$body</div></body></text></TEI>',
     PackInfo(
@@ -13,7 +13,7 @@ Pack _read(String body, String language) => Pack.open(
       attribution: 'Test',
       source: 'Test',
     ),
-    cited: true,
+    cited: cited,
   ).pack.build(),
 );
 
@@ -100,5 +100,21 @@ void main() {
     // Whoever tells the whole Republic says everything in it.
     final told = _read('<p n="1"><said who="#Σωκράτης">κατέβην χθές.</said></p>', 'grc');
     expect(told.layerNames, isNot(contains(speakerLayer)));
+  });
+
+  test('a name above the paragraph belongs to it', () {
+    // As in the English Plato of Perseus.
+    final pack = _read(
+      '<div type="textpart" subtype="section" n="17">'
+          '<said who="#Socrates"><label>Soc.</label> <p>What is virtue?</p></said> '
+          '<said who="#Meno"><label>Men.</label> <p>Power.</p><p>And wealth.</p></said></div>',
+      'en',
+      cited: false,
+    );
+    expect(
+      {for (var p = 0; p < pack.passageCount; p++) pack.refs[p]: pack.passageText(p).trim()},
+      {'17.p1': 'Soc. What is virtue?', '17.p2': 'Men. Power.', '17.p3': 'And wealth.'},
+    );
+    expect(_speakers(pack), {'17.p1': 'Socrates', '17.p2': 'Meno', '17.p3': 'Meno'});
   });
 }

@@ -26,6 +26,7 @@ import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
 import '../data/reading_workspace.dart';
+import '../data/word_alignment.dart';
 import '../data/routes.dart';
 import '../data/sessions.dart';
 import '../data/arabic_letters.dart';

@@ -59,8 +59,22 @@ void main() {
     expect(shelf.sessions.sessionById(s1.id)!.assetIds, ['gnt', 'vulgate', 'lex']);
     expect(shelf.sessions.missingAssets(shelf.sessions.sessionById(s1.id)!), ['lex']);
 
+    // Promote a secondary asset to primary without losing the previous primary.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.comparedIds, ['gnt']);
+    await shelf.sessions.setPrimaryAsset(s1.id, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.comparedIds, ['vulgate']);
+
     // Removing primary promotes the next asset rather than leaving an empty primary.
     await shelf.sessions.removeAssetFromSession(s1.id, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
+
+    // A companion dictionary cannot take the place of the last reading text.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'lex');
+    await shelf.sessions.removeAssetFromSession(s1.id, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
 
@@ -420,4 +434,67 @@ void main() {
     expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('SessionsPage filters sessions when 3 or more exist', (tester) async {
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final shelf = await shelfWith([greek(), latin()]);
+    await shelf.sessions.createSession(name: 'Alpha John', primaryId: 'gnt', ref: 'JHN.1.1');
+    await shelf.sessions.createSession(name: 'Beta Latin', primaryId: 'vulgate');
+    await shelf.sessions.createSession(
+      name: 'Gamma Parallel',
+      primaryId: 'gnt',
+      comparedIds: ['vulgate'],
+    );
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/sessions'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Filter sessions'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Beta');
+    await tester.pumpAndSettle();
+    expect(find.text('Beta Latin'), findsOneWidget);
+    expect(find.text('Alpha John'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'nonexistent-xyz');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching sessions'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'session card Download missing queues downloads and offers Open session on completion',
+    (tester) async {
+      tester.view
+        ..physicalSize = desktop
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final offered = catalogue.first;
+      final missingId = offered.info().id;
+      final shelf = await shelfWith([greek()]);
+      await shelf.sessions.createSession(
+        name: 'Direct Queue Session',
+        primaryId: 'gnt',
+        comparedIds: [missingId],
+        ref: 'JHN.1.1',
+      );
+
+      await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/sessions'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Download missing'));
+      await tester.pumpAndSettle();
+      expect(shelf.has(missingId), isTrue);
+
+      await tester.tap(find.textContaining('Download queue'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Direct Queue Session'), findsOneWidget);
+      expect(find.byTooltip('Open session'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

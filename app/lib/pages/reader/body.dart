@@ -260,7 +260,7 @@ class _ReaderState extends State<_Reader> {
       _clearTokenReveal();
       if (_scroll.hasClients) _scroll.jumpTo(0);
       if (result.opened.any(
-        (p) => item.alignments[p.info.id] != ReadingWorkspace.alignment(_info, p.info),
+        (p) => item.alignments[p.info.id] != ReadingWorkspace.alignment(_pack, p),
       )) {
         _shelf!.notices.say(
           tr('The word alignment has changed since this workspace was saved.'),
@@ -785,10 +785,28 @@ class _ReaderState extends State<_Reader> {
     if (beside == null) return;
     final shelf = _shelf!;
     final shared = [_pack, beside].every((p) => p.layerNames.contains('strong'));
-    final previous = beside.info.notes.where((n) => n.startsWith(linkNote(_info.id))).firstOrNull;
-    var method =
-        WordMatching.values.where((m) => previous?.endsWith(' · ${m.name}') ?? false).firstOrNull ??
-        WordMatching.softmax;
+    final active = ActiveAlignment.of(_pack, beside);
+    var method = active.method ?? WordMatching.softmax;
+    final current = switch (active.source) {
+      AlignmentSource.none => tr('No word links yet'),
+      AlignmentSource.supplied => tr('Links supplied with the edition'),
+      AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
+      AlignmentSource.statistical => tr('Statistical alignment'),
+      AlignmentSource.other => tr('Method not recorded'),
+      AlignmentSource.model =>
+        active.model == null
+            ? active.credit!
+            : [trMessage(active.model!.title), ?active.method?.name].join(' · '),
+    };
+    final support = {
+      for (final m in linkModels)
+        m: alignerSupport(m, _info, beside.info, canRun: shelf.canHold(m)),
+    };
+    final ordered = [
+      for (final state in AlignerSupport.values)
+        for (final m in linkModels)
+          if (support[m] == state) m,
+    ];
     final choice = await showDialog<String>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -802,9 +820,13 @@ class _ReaderState extends State<_Reader> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('${_info.shownTitle} → ${beside.info.shownTitle}'),
-                  if (previous != null) Credit(previous.substring(linkNote(_info.id).length)),
+                  Credit(tr('Current alignment · {0}', [current])),
+                  if (active.corrected) Credit(tr('Your corrections take precedence.')),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
+                    selected:
+                        active.source == AlignmentSource.statistical ||
+                        active.source == AlignmentSource.strong,
                     title: Text(tr('Statistical (built-in, offline)')),
                     subtitle: Text(
                       shared
@@ -836,19 +858,18 @@ class _ReaderState extends State<_Reader> {
                     WordMatching.fwd => tr('Best match for each source word'),
                     WordMatching.rev => tr('Best match for each translated word'),
                   }, style: Theme.of(context).textTheme.bodySmall),
-                  for (final m in [
-                    ...linkModels,
-                  ]..sort((a, b) => _alignRank(a, beside).compareTo(_alignRank(b, beside))))
+                  for (final m in ordered)
                     ListTile(
+                      selected: active.model == m,
                       contentPadding: EdgeInsets.zero,
                       title: Text(trMessage(m.title)),
                       subtitle: Text(
                         [
-                          if (!shelf.canHold(m))
+                          if (support[m] == AlignerSupport.unavailable)
                             tr('Models unavailable on this device')
-                          else if (m.id != 'links-awesome' && !m.supportsPair(_info, beside.info))
+                          else if (support[m] == AlignerSupport.unsupported)
                             tr('Unsupported language pair')
-                          else if (!m.supportsPair(_info, beside.info))
+                          else if (support[m] == AlignerSupport.experimental)
                             tr('Experimental for this language pair'),
                           shelf.installedModels.contains(m.id)
                               ? tr('Installed')
@@ -861,7 +882,11 @@ class _ReaderState extends State<_Reader> {
                         icon: const Icon(Icons.info_outline, size: 18),
                         onPressed: () => showModelAbout(context, m),
                       ),
-                      onTap: _alignRank(m, beside) > 1 ? null : () => Navigator.pop(context, m.id),
+                      onTap: switch (support[m]!) {
+                        AlignerSupport.supported ||
+                        AlignerSupport.experimental => () => Navigator.pop(context, m.id),
+                        _ => null,
+                      },
                     ),
                 ],
               ),
@@ -877,12 +902,6 @@ class _ReaderState extends State<_Reader> {
           ? null
           : linkModels.firstWhere((m) => m.id == choice).withMatching(method),
     );
-  }
-
-  int _alignRank(WordLinkModel m, Pack beside) {
-    if (!_shelf!.canHold(m)) return 3;
-    if (m.supportsPair(_info, beside.info)) return 0;
-    return m.id == 'links-awesome' ? 1 : 2;
   }
 
   /// Links the words of the translation beside, better with a [model].
@@ -1647,9 +1666,8 @@ class _ReaderState extends State<_Reader> {
               Expanded(
                 child: Text(
                   tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
               IconButton(

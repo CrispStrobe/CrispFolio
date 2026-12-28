@@ -486,6 +486,21 @@ for passages like one in such a text, no model is needed then; for words of one'
   words of the *Iliad* and the *Odyssey* into their own five lines, and nearly all others into the
   next ones; with the marks, all stand there. Links between words count the words of the passage with
   the same number first and then the rest of the group (`linkPlaces`), so older links stay right.
+- Paragraphs within sections (`LineGroups` too). Prose is often cited by sections, and only the import
+  numbers the paragraphs in them. If a section has seven in one text and eight in the other, the third
+  need not render the third. Then the section is one group, and the comparison of sentences divides it;
+  it may cut at the end of a paragraph more easily than within one. Headings and names of speakers that
+  only one text has do not count as paragraphs. With the paragraphs of a section put together in one
+  text, 98.3 % of the words of works that were not used for tuning stand beside their own paragraph,
+  and 51.3 % by the numbers alone.
+- Numbers that are off. An edition may leave out a number, so that all sections from 40 to 60 are one
+  too high. The lengths show it: a neighbour fits clearly better than what has the same number, or a
+  row of twelve fits hardly better than if it were shuffled. Such a stretch becomes one group as well.
+  Of the words in stretches that were shifted for a test, 94.4 % stand beside their translation, and
+  5.4 % by number; around them it is 99.4 %. Texts whose sections all have much the same length keep
+  their numbers, as do those where one text lacks many of them.
+- `dividedAlike` holds if such groups cover more than 70 % of both texts. Otherwise a text is matched
+  anew, sentence by sentence.
 - `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - `fillDocx` puts a translation into the Word document that a text was imported from. It finds
@@ -1017,8 +1032,35 @@ commentaries without lines, it finds:
 | | | Ri Migash | 69.8 % |
 
 On a page twenty pages further on, 2 to 4 % are "found". Nobody has checked the lines of these commentaries; they quote less
-strictly than Rashi, so some more will be wrong. Commentaries on Rashi and Tosafot, such as Maharsha's *Chidushei Halachot*, reach
-only 63 to 68 %, and Meiri 36 %, so they are not offered.
+strictly than Rashi, so some more will be wrong. Meiri reaches only 36 % and is not offered.
+
+Later commentaries (`talmud-acharonim`) also explain Rashi and the Tosafists, whose words do not stand in the Talmud. For them
+`TalmudLines` gets these texts, too, whose lines are known. "רש"י", "רשב"ם", "תוס'" or "גמ'" at the beginning of a comment says which
+text it is on, until another one does; a line then has the share of the best comment of that text on it. Where the text changes, a
+comment may go back on the page, at a cost of 0.3. "בא"ד" (in the same comment) keeps the line.
+
+Sefaria publishes places for two thirds of these comments (`links/` in its export), often found by programs as well. We only
+compare with them. The rules were made on Shabbat, Bava Kamma, Gittin and Chullin. On the other tractates:
+
+| Commentary | Places | At most one line off, by the Talmud only | With Rashi and Tosafot | The same line |
+| --- | ---: | ---: | ---: | ---: |
+| Rashash | 12,096 | 73.9 % | 91.9 % | 88.9 % |
+| Maharsha, *Chidushei Halachot* | 7,455 | 79.3 % | 90.9 % | 87.4 % |
+| *Chokhmat Shlomo* | 5,947 | 73.1 % | 92.9 % | 89.9 % |
+| *Shita Mekubetzet* | 5,514 | 94.6 % | 94.4 % | 89.8 % |
+| *Penei Yehoshua* | 4,446 | 94.1 % | 97.5 % | 95.7 % |
+| Chatam Sofer | 2,702 | 95.1 % | 94.6 % | 91.6 % |
+| *Gilyon HaShas* | 2,531 | 81.7 % | 91.5 % | 89.2 % |
+| Maharam | 1,870 | 78.8 % | 93.2 % | 90.0 % |
+| Maharam Schiff | 1,492 | 71.0 % | 92.7 % | 91.0 % |
+| *Be'er Sheva* | 1,076 | 98.6 % | 98.5 % | 97.0 % |
+| *Gevurat Ari* | 981 | 91.6 % | 91.8 % | 86.6 % |
+| Akiva Eiger | 583 | 87.3 % | 93.3 % | 90.4 % |
+| All | 46,693 | 81.9 % | 93.1 % | 90.0 % |
+| Not offered: *Haflaah* | 1,068 | 81.0 % | 86.3 % | 81.2 % |
+| Not offered: *Chiddushei HaRim* | 3,232 | 67.1 % | 65.2 % | 47.9 % |
+
+The earlier commentaries gain nothing from this, so they are placed as before.
 
 `explains` finds the tractate by the id of the commentary, not by the numbers: many lines have no comment, and
 a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts of `talmud-commentaries`.

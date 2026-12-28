@@ -48,19 +48,26 @@ class Numbering {
 
   /// The way the book of [ref] is counted. No verse moves to another book.
   Numbering? _for(String ref) {
-    final book = ref.split('.').first;
+    final dot = ref.indexOf('.');
+    final book = dot < 0 ? ref : ref.substring(0, dot);
     return _books.containsKey(book) ? _books[book] : _usual;
   }
 
   final _original = <String, List<String>>{}, _here = <String, List<String>>{};
 
+  /// Raw remapping to original refs, or null when [ref] is unchanged.
+  List<String>? _mappedToOriginal(String ref) =>
+      _mixes ? _for(ref)?._mappedToOriginal(ref) : _original[ref];
+
+  /// Raw remapping from original refs, or null when [ref] is unchanged.
+  List<String>? _mappedFromOriginal(String ref) =>
+      _mixes ? _for(ref)?._mappedFromOriginal(ref) : _here[ref];
+
   /// What [ref] of this edition is called in the original texts.
-  List<String> toOriginal(String ref) =>
-      _mixes ? _for(ref)?.toOriginal(ref) ?? [ref] : _original[ref] ?? [ref];
+  List<String> toOriginal(String ref) => _mappedToOriginal(ref) ?? [ref];
 
   /// What [ref] of the original texts is called in this edition.
-  List<String> fromOriginal(String ref) =>
-      _mixes ? _for(ref)?.fromOriginal(ref) ?? [ref] : _here[ref] ?? [ref];
+  List<String> fromOriginal(String ref) => _mappedFromOriginal(ref) ?? [ref];
 }
 
 final _alongsideCache = Expando<Expando<Map<int, List<int>>>>();
@@ -109,6 +116,13 @@ List<int> besideByNumber(Pack pack, int passage, Pack other) {
   final title = ref.startsWith('PSA.') && ref.endsWith('.1')
       ? '${ref.substring(0, ref.length - 1)}0'
       : null;
+  if (title == null) {
+    final fromNum = Numbering.named(pack.info.numbering);
+    final toNum = Numbering.named(other.info.numbering);
+    if (fromNum?._mappedToOriginal(ref) == null && toNum?._mappedFromOriginal(ref) == null) {
+      return other.find(ref);
+    }
+  }
   return {
     for (final r in [
       if (title != null && pack.find(title).isEmpty)

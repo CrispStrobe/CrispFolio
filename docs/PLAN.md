@@ -137,7 +137,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 ### Corpus identity and attribution
 
 - Identify the remaining anonymous quotations in Athenaeus and extend
-  speaker attribution to Gellius, Macrobius, Plato and GLAUx.
+  speaker attribution to Gellius, Macrobius, GLAUx and Schleiermacher's Plato.
 - Match new Arabic, Hebrew and early modern works to existing editions.
   Check the four charter volumes for remnants of inline note markers.
 
@@ -147,13 +147,20 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **FD-32** Compare sentence-level context with the third Hebrew model on
   held-out works. Measure errors in choosing between known vocalizations.
-- **Sefaria** The marks of *Darkhei Moshe* and of the Tur's *Choshen Mishpat*
-  do not have the numbers of the comments. Compare the quoted words
-  instead, to place these commentaries beside the Tur. Find a free text of
-  chapters 1–186 of *Mishnah Berurah*.
-- Review later Babylonian Talmud commentaries by Penei Yehoshua, Akiva Eiger
-  and Chatam Sofer. Check Rashba’s edition rights and test matching quotes
-  introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
+- **Sefaria** Find a free text of chapters 1–186 of *Mishnah Berurah*, and
+  the sections of *Darkhei Moshe* on *Choshen Mishpat*, where most comments
+  have no mark.
+- **Glosses on the Shulchan Arukh** Akiva Eiger, *Yad Ephraim*, Chatam Sofer,
+  *Levushei Serad*, *Nekudot HaKesef* and *Kessef HaKodashim* often name what
+  they explain ("מג"א ס"ק י"א", "סעיף ב'", "שם"). Read the section from
+  that, by the marks of *Magen Avraham*, Taz and Shakh. A first trial gives a
+  section to 95 % of Akiva Eiger on *Orach Chayim*, 87 to 99 % of *Chokhmat
+  Shlomo*, 90 % of *Netiv Chayim*, 85 % of *Levushei Serad* and 82 % of *Yad
+  Ephraim* and *Kessef HaKodashim*; at most 3 % go back in the chapter. Akiva
+  Eiger on the other parts has 38 to 60 % and needs more rules.
+- Check Rashba’s edition rights. Show the second series of Chatam Sofer on
+  Chullin and Ketubot beside the tractate. Find better lines for *Haflaah*
+  and *Chiddushei HaRim*, whose comments run over several paragraphs. Check for duplicate editions in
   the vocalized and biblical commentary collections.
 - **Medieval Hebrew poets** Locate editions before 1931 of Shmuel ha-Nagid,
   Ibn Gabirol, Judah Halevi and Moses ibn Ezra. Check editions by Brody,
@@ -161,9 +168,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Persian texts
 
-- Put translations beside the works of the [Persian Digital Library](SOURCES.md#persian-digital-library): Whinfield for the
-  *Masnavi*, Arnold for the *Golestan*, Bell for Hafez. Their numbers of the couplets
-  can differ from ours.
+- More translations beside the works of the [Persian Digital Library](SOURCES.md#persian-poets-in-english): Whinfield's
+  selections from all six books of the *Masnavi*, of which Redhouse has the first, Arnold and Ross for the *Golestan*, Edwards for
+  the *Bustan*, and more of Hafez than the 43 poems of Bell. For Edwards the year of death is to be found first.
 - The *Conference of the Birds*, Khayyam, Saadi's divan and the prose of the *Golestan* are not in that library. Look for them elsewhere.
 
 ### Translations of the Church Fathers
@@ -177,8 +184,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).
-- `dividedAlike` only asks for the same numbers and a similar total. It could also ask whether long passages stand beside long ones, so that an edition with
-  shifted numbers is divided anew. Verse and texts with even sections need care.
 
 ### Latin sources
 

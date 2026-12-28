@@ -1425,6 +1425,7 @@ COLLECTIONS = {
     'sefaria-pointed': lambda: sefaria_files('sefaria-pointed'),
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
     'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
+    'talmud-acharonim': lambda: sefaria_files('talmud-acharonim', 'sefaria_acharonim_works'),
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
@@ -1436,6 +1437,7 @@ COLLECTIONS = {
     'latin-library': latin_library,
     'papyri': papyri,
     'persian': persian,
+    'persian-translations': lambda: wikisource_translations('persian_translations_works.json'),
     'church-fathers': church_fathers,
     'early-writings': early_writings,
     'wikisource-translations': wikisource_translations,

@@ -444,6 +444,26 @@ class SessionStore extends ChangeNotifier {
     await _save();
   }
 
+  /// Promotes [assetId] to be the primary asset of [sessionId], keeping the
+  /// previous primary asset in `comparedIds`.
+  Future<void> setPrimaryAsset(String sessionId, String assetId) async {
+    final idx = _sessions.indexWhere((s) => s.id == sessionId);
+    if (idx < 0 || assetId.isEmpty) return;
+    final s = _sessions[idx];
+    if (s.primaryId == assetId || !s.comparedIds.contains(assetId)) return;
+    final nextCompared = <String>[
+      s.primaryId,
+      for (final id in s.comparedIds)
+        if (id != assetId) id,
+    ];
+    _sessions[idx] = s.copyWith(
+      primaryId: assetId,
+      comparedIds: List.unmodifiable(nextCompared),
+      updatedAt: DateTime.now().toUtc(),
+    );
+    await _save();
+  }
+
   Future<void> removeAssetFromSession(String sessionId, String assetId) async {
     final idx = _sessions.indexWhere((s) => s.id == sessionId);
     if (idx < 0) return;
@@ -459,12 +479,8 @@ class SessionStore extends ChangeNotifier {
           updatedAt: DateTime.now().toUtc(),
         );
       } else if (remainingExtra.isNotEmpty) {
-        final nextPrimary = remainingExtra.removeAt(0);
-        _sessions[idx] = s.copyWith(
-          primaryId: nextPrimary,
-          extraAssetIds: remainingExtra,
-          updatedAt: DateTime.now().toUtc(),
-        );
+        // A dictionary or notes file cannot stand in for the last reading text.
+        return;
       } else {
         // Cannot leave a session with zero assets; remove the session itself.
         _sessions.removeAt(idx);

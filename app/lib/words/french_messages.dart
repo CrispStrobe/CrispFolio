@@ -79,6 +79,7 @@ const frenchMessages = {
   'Install crisp-arud on PATH or set CRISP_ARUD_EXECUTABLE to its full path.':
       'Installer crisp-arud dans le PATH ou définir CRISP_ARUD_EXECUTABLE avec son chemin absolu.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (arabe)',
+  'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (hébreu biblique)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',
   'CrispNLP v3 (Persian)': 'CrispNLP v3 (persan)',
@@ -329,6 +330,8 @@ const frenchMessages = {
   'Persian Digital Library': 'Bibliothèque numérique persane',
   'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal':
       'Poésie et prose persanes, de Roudaki et Ferdowsi à Hafez, Djami et Iqbal',
+  'Persian Poets in English': 'Poètes persans en anglais',
+  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, poems of Hafez, and Iqbal': 'Traductions anciennes à côté du texte persan : le premier livre du Masnavi de Rumi, des poèmes de Hafez, et Iqbal',
   'Church Fathers in English': 'Pères de l’Église en anglais',
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',
@@ -450,6 +453,9 @@ const frenchMessages = {
   'Novellae and further commentaries on the Talmud': 'Novelles et autres commentaires du Talmud',
   'Rabbeinu Chananel, Ramban, Ritva, Tosafot Rid, Maharsha on the legends and others, to read beside the tractate': 'Rabbenou Hananel, Ramban, Ritva, Tossafot Rid, le Maharcha sur les légendes et d’autres, à lire à côté du traité',
   'Where the edition only gives the page of the Talmud, a program found the line, by the words that a comment begins with. In a test with Rashi and the Tosafists, 95 of 100 were right. A comment whose words were not found stands with the one before it.': 'Quand l’édition ne donne que la page du Talmud, un programme a trouvé la ligne, d’après les mots par lesquels un commentaire commence. Dans un test avec Rachi et les Tossafistes, 95 sur 100 étaient justes. Un commentaire dont les mots n’ont pas été trouvés est placé avec le précédent.',
+  'Later commentaries on the Babylonian Talmud': 'Commentaires plus tardifs du Talmud de Babylone',
+  'Maharsha on the laws, Maharam, Penei Yehoshua, Akiva Eiger, Chatam Sofer, Rashash and others, who also explain Rashi and the Tosafists, to read beside the tractate': 'Le Maharcha sur les lois, le Maharam, le Pnei Yehochoua, Akiva Eiger, le Hatam Sofer, le Rachach et d’autres, qui expliquent aussi Rachi et les tossafistes, à lire à côté du traité',
+  'The editions only give the page of the Talmud. A program found the line, by the words that a comment begins with, in the Talmud, Rashi or the Tosafists. Beside the places that Sefaria gives, 93 of 100 were at most one line off. A comment whose words were not found stands with the one before it.': 'Les éditions ne donnent que la page du Talmud. Un programme a trouvé la ligne d’après les premiers mots du commentaire, dans le Talmud, chez Rachi ou chez les tossafistes. Par rapport aux places que donne Sefaria, 93 sur 100 étaient à une ligne près au plus. Un commentaire dont les mots n’ont pas été trouvés se trouve avec le précédent.',
   'No pages of the Talmud': 'Pas de pages du Talmud',
   'comment whose line was not found put after the one before':
       'commentaire sans ligne trouvée placé avec le précédent',

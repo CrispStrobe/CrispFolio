@@ -1027,13 +1027,14 @@ final _onShulchanArukh = RegExp(
 );
 
 final _onTur = RegExp(
-  r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-(orach-chayim|yoreh-deah|even-haezer)$',
+  r'^hebrew-law\.(?:(?:bach|beit-yosef|drisha|prisha)-|darkhei-moshe-(?!choshen))'
+  r'(orach-chayim|yoreh-deah|even-haezer|choshen-mishpat)$',
 );
 
 final _onJerusalem = RegExp(r'^yerushalmi-commentaries\.[a-z-]+\.(.+)$');
 
 final _onTalmud = RegExp(
-  r'^talmud-(?:commentaries|novellae)\.[a-z]+\.(.+?)(?:-(?:first|second|third)-recension)?$',
+  r'^talmud-(?:commentaries|novellae|acharonim)\.[a-z-]+\.(.+?)(?:-(?:first|second|third)-recension)?$',
 );
 
 /// Whether [candidate] may be offered as a parallel text for [base] in the

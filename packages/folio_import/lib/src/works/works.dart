@@ -57,6 +57,7 @@ import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
+import 'persian_translations.g.dart' deferred as persian_translations;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
@@ -70,6 +71,7 @@ import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
 import 'tafsir.g.dart' deferred as tafsir;
+import 'talmud_acharonim.g.dart' deferred as talmud_acharonim;
 import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'talmud_novellae.g.dart' deferred as talmud_novellae;
 import 'targums.g.dart' deferred as targums;
@@ -238,6 +240,9 @@ Future<String> rowsOf(String collection) async {
     case 'talmud-novellae':
       await talmud_novellae.loadLibrary();
       return talmud_novellae.rows;
+    case 'talmud-acharonim':
+      await talmud_acharonim.loadLibrary();
+      return talmud_acharonim.rows;
     case 'mishneh-torah':
       await mishneh_torah.loadLibrary();
       return mishneh_torah.rows;
@@ -280,6 +285,9 @@ Future<String> rowsOf(String collection) async {
     case 'persian':
       await persian.loadLibrary();
       return persian.rows;
+    case 'persian-translations':
+      await persian_translations.loadLibrary();
+      return persian_translations.rows;
     case 'church-fathers':
       await church_fathers.loadLibrary();
       return church_fathers.rows;
