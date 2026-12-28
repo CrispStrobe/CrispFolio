@@ -108,8 +108,12 @@ void main() {
     expect(pack.refs[0], 'Preface.1');
     expect(pack.passageText(0), 'A translated text');
     await expectLater(
-      importHqEtext(info, place.replaceFirst('en-json', 'he-json'),
-          Loader((_, {range}) async => bytes), revision),
+      importHqEtext(
+        info,
+        place.replaceFirst('en-json', 'he-json'),
+        Loader((_, {range}) async => bytes),
+        revision,
+      ),
       throwsFormatException,
     );
   });

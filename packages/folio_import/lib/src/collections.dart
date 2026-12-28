@@ -2945,7 +2945,9 @@ final List<Collection> collections = [
     licence: 'CC-BY-4.0',
     credit: 'Sefaria and the individual contributors named in each edition.',
     source: 'https://www.sefaria.org',
-    notes: const ['Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.'],
+    notes: const [
+      'Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.',
+    ],
     build: _hqEdition,
   ),
   Collection(
@@ -2955,7 +2957,9 @@ final List<Collection> collections = [
     licence: 'CC-BY-NC-4.0',
     credit: 'Sefaria and the individual contributors named in each edition.',
     source: 'https://www.sefaria.org',
-    notes: const ['Tier B only; excluded from store builds. Respect each individual edition licence.'],
+    notes: const [
+      'Tier B only; excluded from store builds. Respect each individual edition licence.',
+    ],
     build: _hqEdition,
   ),
   Collection(
