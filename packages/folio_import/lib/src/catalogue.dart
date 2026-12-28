@@ -19,6 +19,7 @@ import 'report.dart';
 import 'sefaria.dart';
 import 'sword.dart';
 import 'tatoeba.dart';
+import 'tokenise.dart' show addPassage;
 import 'translations.dart';
 import 'ubs.dart';
 import 'usfm.dart';
@@ -152,6 +153,7 @@ final List<CatalogueEntry> catalogue = [
   for (final entry in _critical)
     if (entry.info().licence.availableInCorpus(forStore: storeBuild)) entry,
   if (!storeBuild) _wrootEvidence,
+  if (!storeBuild) _mossLearningReader,
   _quranEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
@@ -179,4 +181,52 @@ final _wrootEvidence = CatalogueEntry(
   ),
   (info, fetch) async => importVerifiedWrootEvidence(await fetch.bytes(wrootEvidenceArchive), info),
   verifiedArchive: wrootEvidenceArchive,
+);
+
+// Optional NC reading witness, never offered by store builds.
+const _mossRevision = 'f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0';
+const _mossSource = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '$_mossRevision/learning/tier-b/moss-first-greek-reader';
+final _mossLearningReader = CatalogueEntry(
+  0.191,
+  () => PackInfo(
+    id: 'moss-first-greek-reader-exocortex',
+    title: 'A First Greek Reader (readings)',
+    author: 'Charles Melville Moss',
+    edition: 'Exocortex transcription; exact print impression unconfirmed',
+    language: 'grc',
+    licence: Licence.parse('CC-BY-NC-4.0'),
+    attribution: 'Charles Melville Moss; Exocortex Ancient Greek transcription, CC BY-NC 4.0',
+    source: '$_mossSource/source.json',
+    revision: _mossRevision,
+    notes: const [
+      'Optional noncommercial reading edition, not for store builds.',
+      '145 sections; 2,060 source-numbered lines, double OCR with manual collation.',
+      'References are section.global line. Readings only; no notes or vocabulary appendix.',
+      'No lemma or gloss evidence is supplied; this is not linguistic gold.',
+      'Original source: https://github.com/exocortex-ancientgreek/exocortex-greek-readers',
+      'Licence: https://creativecommons.org/licenses/by-nc/4.0/',
+    ],
+  ),
+  (info, fetch) async {
+    final bytes = await fetch.bytes(Uri.parse('$_mossSource/readings.tsv'));
+    if (bytes.length != 191045 ||
+        sha256.convert(bytes).toString() !=
+            '2da604c635f890ad91bb1dc54245ebc7d669370de1eaa71f2e1b62010bff7811') {
+      throw const FormatException('Moss reader payload differs from the verified edition');
+    }
+    final pack = PackBuilder(info);
+    final lines = const LineSplitter().convert(utf8.decode(bytes));
+    final seen = <String>{};
+    for (final (i, line) in lines.indexed) {
+      final fields = line.split('\t');
+      if (fields.length != 2 || !fields[0].endsWith('.' + (i + 1).toString()) ||
+          fields[1].isEmpty || !seen.add(fields[0])) {
+        throw const FormatException('Unexpected Moss reading row');
+      }
+      addPassage(pack, fields[0], fields[1]);
+    }
+    if (pack.passageCount != 2060) throw const FormatException('Incomplete Moss reader');
+    return ImportResult(pack);
+  },
 );
