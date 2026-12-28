@@ -2681,7 +2681,8 @@ final List<Collection> collections = [
     title: 'Graeco-Arabic Studies',
     about: '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn',
     licence: 'CC-BY-SA-4.0',
-    credit: 'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
+    credit:
+        'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
     source: 'https://www.graeco-arabic-studies.org/texts',
     notes: const [
       'Optional Tier B downloads; not offered in store builds.',
