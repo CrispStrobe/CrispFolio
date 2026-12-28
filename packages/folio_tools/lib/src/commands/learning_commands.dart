@@ -71,6 +71,17 @@ final _learningCommands = <Command>[
                   {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
               ],
               'roots': w.roots.toList(),
+              'inflections': [
+                for (final f in w.inflections)
+                  {
+                    'form': f.form,
+                    'pos': f.pos,
+                    'morph': f.morph,
+                    'count': f.count,
+                    'edition': f.source.edition,
+                    'ref': f.source.ref,
+                  },
+              ],
             },
         ],
       };
@@ -96,6 +107,39 @@ final _learningCommands = <Command>[
     (r) => const JsonEncoder.withIndent('  ').convert(r),
   ),
   Command(
+    'learn-preferences',
+    'learning_preferences',
+    'Return updated private review preferences and profile without library writes',
+    const [
+      _profile,
+      Param('skill', 'Preferred review skill'),
+      Param('new', 'Preferred new cards (0, 3, 5, 8, 12)', type: 'integer'),
+      Param('multiple', 'Multiple choice: yes or no'),
+    ],
+    (library, args) async {
+      final profile = _learningProfile(args);
+      final skill = args.containsKey('skill')
+          ? LearningSkill.values.asNameMap()[args['skill']]
+          : profile.preferences.skill;
+      if (skill == null) throw UserError('Unsupported learning skill');
+      final limit = args['new'] as int? ?? profile.preferences.newLimit;
+      if (!LearningPreferences.supportedNewLimits.contains(limit)) {
+        throw UserError('Unsupported new-card limit');
+      }
+      final multiple = switch (args['multiple']) {
+        null => profile.preferences.multipleChoice,
+        'yes' => true,
+        'no' => false,
+        _ => throw UserError('Expected yes or no for multiple'),
+      };
+      profile.setPreferences(
+        LearningPreferences(skill: skill, newLimit: limit, multipleChoice: multiple),
+      );
+      return profile.toJson();
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
     'learn-review',
     'learning_review',
     'Generate a due/new review queue without altering local progress',
@@ -104,19 +148,25 @@ final _learningCommands = <Command>[
       _editions,
       _scope,
       _profile,
-      Param(
-        'skill',
-        'recognition, production, spelling, diacritics or morphology',
-        fallback: 'recognition',
-      ),
-      Param('new', 'Number of new words', type: 'integer', fallback: 5),
+      Param('skill', 'recognition, production, spelling, diacritics or morphology'),
+      Param('new', 'Number of new words (defaults to profile)', type: 'integer'),
+      Param('multiple', 'Multiple choice: yes or no (defaults to profile)'),
       Param('limit', 'Maximum exercises', type: 'integer', fallback: 20),
     ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
-      final skill = LearningSkill.values.asNameMap()[args['skill']];
+      final skill = args.containsKey('skill')
+          ? LearningSkill.values.asNameMap()[args['skill']]
+          : profile.preferences.skill;
       if (skill == null) throw UserError('Unsupported learning skill');
       final now = DateTime.now(), limit = args['limit'] as int;
+      final newLimit = args['new'] as int? ?? profile.preferences.newLimit;
+      final multiple = switch (args['multiple']) {
+        null => profile.preferences.multipleChoice,
+        'yes' => true,
+        'no' => false,
+        _ => throw UserError('Expected yes or no for multiple'),
+      };
       List<LearningExercise> exercises;
       switch (skill) {
         case LearningSkill.spelling:
@@ -127,19 +177,13 @@ final _learningCommands = <Command>[
             now,
             skill: skill,
             limit: limit,
-            newLimit: args['new'] as int,
+            newLimit: newLimit,
           );
         case LearningSkill.recognition:
         case LearningSkill.production:
-          final words = deck.session(
-            profile,
-            now,
-            skill: skill,
-            limit: limit,
-            newLimit: args['new'] as int,
-          );
+          final words = deck.session(profile, now, skill: skill, limit: limit, newLimit: newLimit);
           exercises = words
-              .map((w) => LearningExercise.vocabulary(deck, w, skill, multipleChoice: true))
+              .map((w) => LearningExercise.vocabulary(deck, w, skill, multipleChoice: multiple))
               .toList();
       }
       return {
@@ -173,11 +217,7 @@ final _learningCommands = <Command>[
       _scope,
       _profile,
       Param('id', 'Exact lexical ID from learn-deck or learn-review', required: true),
-      Param(
-        'skill',
-        'recognition, production, spelling, morphology or diacritics',
-        fallback: 'recognition',
-      ),
+      Param('skill', 'recognition, production, spelling, morphology or diacritics'),
       Param('context', 'Exact context ID for a spelling, morphology or diacritics exercise'),
       Param('answer', 'Unaided typed answer; empty if assisted/incorrect', fallback: ''),
       Param('mode', 'typed, assisted, incorrect, declare, undeclare or enroll', fallback: 'typed'),
@@ -186,7 +226,9 @@ final _learningCommands = <Command>[
       final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
       final word = deck.word(args['id'] as String);
       if (word == null) throw UserError('Lexical ID not available in the scope');
-      final skill = LearningSkill.values.asNameMap()[args['skill']];
+      final skill = args.containsKey('skill')
+          ? LearningSkill.values.asNameMap()[args['skill']]
+          : profile.preferences.skill;
       final mode = args['mode'] as String;
       if (mode == 'declare' || mode == 'undeclare') {
         profile.declare(word.key, mode == 'declare');

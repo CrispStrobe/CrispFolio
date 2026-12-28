@@ -24,6 +24,7 @@ class LearningKey {
   String get id => jsonEncode([language, lemma, lexicalId]);
 
   static final _strongId = RegExp(r'^[GH][0-9]+[a-z]?$');
+  static final _senseId = RegExp(r'^[a-z][a-z0-9._-]{1,63}:[A-Za-z0-9._~/-]{1,128}$');
 
   static LearningKey? at(Pack pack, int token) {
     final lemma = pack.layer('lemma')?.value(token).trim() ?? '';
@@ -31,10 +32,21 @@ class LearningKey {
     final guess = pack.layer('guess')?.value(token).trim() ?? '';
     if (guess.isNotEmpty && guess != 'false' && guess != '0') return null;
     final strong = pack.layer('strong')?.value(token).trim() ?? '';
-    // A single supplied Strong ID can cross edition boundaries. A missing
-    // or ambiguous ID cannot: retain edition and POS evidence instead.
-    final portable = _strongId.hasMatch(strong);
-    final lexicalId = portable
+    // A curated, namespace-qualified identity is an explicit pack assertion.
+    // The human-readable 'sense' layer is not an identifier. A malformed
+    // supplied ID must never fall back to a portable Strong number.
+    final sense = pack.layer('learningSense')?.value(token).trim() ?? '';
+    final lexicalId = sense.isNotEmpty
+        ? (_senseId.hasMatch(sense)
+              ? jsonEncode(['sense', sense])
+              : jsonEncode([
+                  'edition',
+                  pack.info.id,
+                  pack.layer('pos')?.value(token) ?? '',
+                  strong,
+                  sense,
+                ]))
+        : _strongId.hasMatch(strong)
         ? strong
         : jsonEncode(['edition', pack.info.id, pack.layer('pos')?.value(token) ?? '', strong]);
     return LearningKey(pack.info.language, compose(lemma), lexicalId);
@@ -79,6 +91,18 @@ class LearningExample {
   }
 }
 
+/// An attested form/POS/parsing combination, not a generated paradigm slot.
+/// Count each occurrence and retain its first source passage.
+class LearningInflection {
+  LearningInflection(this.source, [this._count = 1]);
+  final LearningExample source;
+  int _count;
+  int get count => _count;
+  String get form => source.form;
+  String get pos => source.pos;
+  String get morph => source.morph;
+}
+
 class LearningWord {
   LearningWord(this.key);
   final LearningKey key;
@@ -87,6 +111,18 @@ class LearningWord {
   final Map<String, int> forms = {};
   final Set<String> roots = {};
   final List<LearningExample> examples = [];
+
+  final _inflections = <(String, String, String), LearningInflection>{};
+  late final List<LearningInflection> inflections = List.unmodifiable(
+    _inflections.values.toList()..sort((a, b) {
+      final count = b.count.compareTo(a.count);
+      if (count != 0) return count;
+      final form = a.form.compareTo(b.form);
+      if (form != 0) return form;
+      final pos = a.pos.compareTo(b.pos);
+      return pos == 0 ? a.morph.compareTo(b.morph) : pos;
+    }),
+  );
 
   // A later gloss can win even after the bounded example list has filled.
   final _glossSources = <String, LearningExample>{};
@@ -152,22 +188,29 @@ class LearningDeck extends LearningVocabulary {
         analysed++;
         String value(String layer) => pack.layer(layer)?.value(t).trim() ?? '';
         final gloss = value('gloss'), form = value('text'), root = value('root');
+        final pos = value('pos'), morph = value('morph');
+        final formKey = (form, pos, morph);
+        final tagged = form.isNotEmpty && (pos.isNotEmpty || morph.isNotEmpty);
+        final existing = word._inflections[formKey];
+        if (existing != null) existing._count++;
         if (gloss.isNotEmpty) word.glosses.update(gloss, (n) => n + 1, ifAbsent: () => 1);
         if (form.isNotEmpty) word.forms.update(form, (n) => n + 1, ifAbsent: () => 1);
         if (root.isNotEmpty) word.roots.add(root);
         if (word.examples.length < 6 ||
+            (tagged && existing == null) ||
             (gloss.isNotEmpty && !word._glossSources.containsKey(gloss))) {
           final example = LearningExample(
             pack.refs[p],
             t,
             form,
             gloss,
-            value('pos'),
-            value('morph'),
+            pos,
+            morph,
             root,
             edition: pack.info.id,
           );
           if (word.examples.length < 6) word.examples.add(example);
+          if (tagged && existing == null) word._inflections[formKey] = LearningInflection(example);
           if (gloss.isNotEmpty) word._glossSources.putIfAbsent(gloss, () => example);
         }
       }
@@ -294,8 +337,8 @@ class LearningDeck extends LearningVocabulary {
   /// grammar review never promotes vocabulary mastery.
   Iterable<LearningExercise> _morphologyExercises() sync* {
     for (final word in words) {
-      for (final e in word.examples) {
-        if (e.morph.isEmpty && e.pos.isEmpty) continue;
+      for (final inflection in word.inflections) {
+        final e = inflection.source;
         final p = pack.passageOf(e.token);
         final answer = [e.pos, e.morph].where((s) => s.isNotEmpty).join(' · ');
         final start = pack.start(p);
@@ -470,6 +513,14 @@ class LearningCollection extends LearningVocabulary {
         }
         for (final e in word.forms.entries) {
           target.forms.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
+        }
+        for (final e in word._inflections.entries) {
+          final existing = target._inflections[e.key];
+          if (existing == null) {
+            target._inflections[e.key] = LearningInflection(e.value.source, e.value.count);
+          } else {
+            existing._count += e.value.count;
+          }
         }
         for (final e in word._glossSources.entries) {
           target._glossSources.putIfAbsent(e.key, () => e.value);
@@ -658,12 +709,59 @@ class LearningReview {
   }
 }
 
+/// Review settings travel with the private profile, not with a corpus pack.
+class LearningPreferences {
+  const LearningPreferences({
+    this.skill = LearningSkill.recognition,
+    this.newLimit = 5,
+    this.multipleChoice = false,
+  });
+  static const supportedNewLimits = [0, 3, 5, 8, 12];
+  final LearningSkill skill;
+  final int newLimit;
+  final bool multipleChoice;
+
+  LearningPreferences copyWith({LearningSkill? skill, int? newLimit, bool? multipleChoice}) =>
+      LearningPreferences(
+        skill: skill ?? this.skill,
+        newLimit: newLimit ?? this.newLimit,
+        multipleChoice: multipleChoice ?? this.multipleChoice,
+      );
+
+  Map<String, Object?> toJson() => {
+    'skill': skill.name,
+    'new_limit': newLimit,
+    'multiple_choice': multipleChoice,
+  };
+
+  factory LearningPreferences.fromJson(Map<String, Object?> json) {
+    final skill = LearningSkill.values.asNameMap()[json['skill']];
+    final limit = json['new_limit'], multiple = json['multiple_choice'];
+    if (skill == null ||
+        limit is! int ||
+        !supportedNewLimits.contains(limit) ||
+        multiple is! bool) {
+      throw const FormatException('Invalid review preferences');
+    }
+    return LearningPreferences(skill: skill, newLimit: limit, multipleChoice: multiple);
+  }
+}
+
 /// Local, transportable profile. Explicit declaration is not measured mastery.
 /// Unknown/malformed versions fail closed instead of overwriting progress.
 class LearningProfile {
   final Map<String, LearningReview> _reviews = {};
   final Set<String> _declared = {};
   final Map<String, String> _mnemonics = {};
+
+  LearningPreferences _preferences = const LearningPreferences();
+  LearningPreferences get preferences => _preferences;
+  void setPreferences(LearningPreferences value) {
+    if (!LearningPreferences.supportedNewLimits.contains(value.newLimit)) {
+      throw ArgumentError('Unsupported new-card limit');
+    }
+    _preferences = value;
+  }
 
   String? mnemonic(LearningKey key) => _mnemonics[key.id];
   void setMnemonic(LearningKey key, String value) {
@@ -746,6 +844,7 @@ class LearningProfile {
 
   Map<String, Object?> toJson() => {
     'version': 1,
+    'preferences': _preferences.toJson(),
     'declared': _declared.toList()..sort(),
     'mnemonics': {for (final key in _mnemonics.keys.toList()..sort()) key: _mnemonics[key]},
     'reviews': {for (final key in _reviews.keys.toList()..sort()) key: _reviews[key]!.toJson()},
@@ -754,6 +853,11 @@ class LearningProfile {
   factory LearningProfile.fromJson(Map<String, Object?> json) {
     if (json['version'] != 1) throw const FormatException('Unsupported learning profile version');
     final profile = LearningProfile();
+    if (json.containsKey('preferences')) {
+      final preferences = json['preferences'];
+      if (preferences is! Map) throw const FormatException('Invalid review preferences');
+      profile._preferences = LearningPreferences.fromJson(Map<String, Object?>.from(preferences));
+    }
     final declared = json['declared'] as List;
     final reviews = json['reviews'] as Map;
     for (final value in declared) {
