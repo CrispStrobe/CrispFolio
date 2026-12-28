@@ -7,7 +7,6 @@ Needs the pictures of the pages, which are loaded into again/, and tesseract-ocr
 
 import sys, os, re, json, gzip, html, subprocess, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
 from hocr import WORK, WORD, page, place
 
 HAND = os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json'
@@ -48,6 +47,7 @@ def places(vol, n, text):
 
 
 def picture(vol, n):
+    from PIL import Image
     for kind in ('jp2', 'tif'):
         f = f'{WORK}/again/{vol}_{n:04}.{kind}'
         if not os.path.exists(f):
@@ -64,6 +64,7 @@ def picture(vol, n):
 
 def greek(im, box, k):
     """The words in the box and how sure they are."""
+    from PIL import Image
     a, b, c, d = box
     im = im.crop((int((a - 14) * k), int((b - 14) * k), int((c + 14) * k), int((d + 14) * k)))
     im = im.resize((round(im.width * 90 / im.height), 90), Image.LANCZOS)

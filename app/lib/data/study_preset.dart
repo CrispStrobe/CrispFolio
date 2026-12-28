@@ -42,8 +42,8 @@ enum StudyPreset {
   };
 
   bool compact(String scope, String id) => switch ((scope, id)) {
-    ('passage', 'related') => this != biblical && this != quranic,
-    ('passage', 'readings') => this != manuscript && this != classical,
+    ('passage', 'related') => this == historical || this == manuscript || this == classical,
+    ('passage', 'readings') => this == biblical || this == quranic || this == historical,
     ('passage', 'words') => this == manuscript || this == historical,
     ('aids', 'machine' || 'search') => this != automatic,
     _ => false,

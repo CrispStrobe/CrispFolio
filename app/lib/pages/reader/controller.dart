@@ -482,6 +482,7 @@ class ReaderController extends ChangeNotifier {
       return null;
     }
     final result = await compareWith(item.editions, roomy: roomy, replace: true);
+    if (_closed) return null;
     _citedRange = start == null ? null : (start: start, end: end ?? start);
     _missingRef = null;
     _detail = null;
@@ -549,6 +550,7 @@ class ReaderController extends ChangeNotifier {
         incompatible.add(other.info);
       }
     }
+    if (_closed) return const CompareResult();
     if (replace) {
       _beside = null;
       _extraColumns.clear();

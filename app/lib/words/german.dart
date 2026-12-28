@@ -203,7 +203,6 @@ const german = {
   "Compare two recognizers": "Zwei OCR-Modelle vergleichen",
   "OCR page {0} of {1} \u00b7 {2}": "OCR-Seite {0} von {1} · {2}",
   "Second recognizer GGUF (optional)": "Zweites OCR-Modell als GGUF (optional)",
-  "Downloads from Hugging Face are checked before use. Allow extra memory for inference. Start with a smaller model on low-memory devices.": "Downloads von Hugging Face werden vor der Verwendung geprüft. Die Ausführung benötigt zusätzlichen Arbeitsspeicher. Bei wenig Speicher zuerst ein kleineres Modell ausprobieren.",
   "Use for OCR": "Für OCR verwenden",
   "Use for layout": "Für Layout verwenden",
   "OCR models": "OCR-Modelle",

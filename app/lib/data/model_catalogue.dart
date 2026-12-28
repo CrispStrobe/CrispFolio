@@ -107,7 +107,7 @@ class CatalogueModel {
       if (bibleOnly.isNotEmpty) 'bibleOnlySourceLanguages': bibleOnly.toList()..sort(),
       if (alignment != null) 'alignment': alignment!.name,
       if (ocrKind != null) 'ocrEngine': ocrKind!.name,
-      if (model?.native case final architecture?) 'nativeArchitecture': architecture,
+      'nativeArchitecture': ?model?.native,
       if (model is WordLinkModel) ...{
         'matchingMethods': [for (final method in WordMatching.values) method.name],
         'experimentalOutsidePairs': model.id == 'links-awesome',

@@ -355,7 +355,11 @@ const frenchMessages = {
   'Bonaventure in Latin, French, German and English, from audited public-domain editions':
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
-  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
+  'Political philosophy in English': 'Philosophie politique en anglais',
+  'Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and Engels, Paine and Wollstonecraft': 'Textes du domaine public sur la pensée politique de Machiavel, Hobbes, Locke, Smith, Mill, Marx et Engels, Paine et Wollstonecraft',
+  'Early modern philosophy and theology': 'Philosophie et théologie des Temps modernes',
+  'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther in public-domain editions': 'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman et Luther dans des éditions du domaine public',
+  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der Kirchenväter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine, Nicolas de Cues et des Pères de l’Église de la Bibliothek der Kirchenväter (Ambroise, Athanase, Augustin et d’autres), dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
