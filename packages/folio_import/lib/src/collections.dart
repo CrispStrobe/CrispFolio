@@ -37,6 +37,7 @@ import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
 import 'works/hadith.g.dart' as hadith;
+import 'works/hebrew_law.g.dart' as law;
 import 'works/mishnah_commentaries.g.dart' as on_mishnah;
 import 'works/talmud_commentaries.g.dart' as on_talmud;
 import 'works/yerushalmi_commentaries.g.dart' as on_jerusalem;
@@ -265,6 +266,8 @@ List<CatalogueEntry> commentariesOn(PackInfo text) {
   return [
     for (final (id, rows) in [
       if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
+      if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-'))
+        ('hebrew-law', law.rows),
       if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
       if (base.startsWith('sefaria.bavli.')) ...const [
         ('talmud-commentaries', on_talmud.rows),
@@ -680,10 +683,14 @@ Future<ImportResult> _sefariaNovellae(PackInfo info, Work work, Loader fetch) as
 Future<ImportResult> _sefariaTreatises(PackInfo info, Work work, Loader fetch) async =>
     importMishnah(await _sefariaParts(work, fetch), info);
 
-/// One file, `=path`, or one for each part, `Berakhot=path`.
+/// One file, `=path`, or one for each part, `Berakhot=path`. Beside a commentary on the Shulchan
+/// Arukh or the Tur, `Magen Avraham=path` is the text that has the marks of its places.
 Future<ImportResult> _sefariaLibrary(PackInfo info, Work work, Loader fetch) async =>
     switch (await _sefariaParts(work, fetch)) {
-      {'': final source} => importSefaria(source, info),
+      {'': final source} && final files => switch (files.entries.where((f) => f.key != '')) {
+        Iterable(isEmpty: true) => importSefaria(source, info),
+        final texts => importMarkedCommentary(source, texts.single.value, texts.single.key, info),
+      },
       final parts => importMishnah(parts, info),
     };
 

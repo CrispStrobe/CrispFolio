@@ -555,6 +555,100 @@ void main() {
     );
   });
 
+  test('a comment on the Shulchan Arukh has the section where its mark stands', () async {
+    final law = await worksOf(named('hebrew-law'));
+    expect(
+      [
+        for (final part in ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mishpat'])
+          commentariesOn(
+            [
+              for (final w in await worksOf(named('sefaria-classics')))
+                if (w.id == 'sefaria-classics.$part') named('sefaria-classics').entry(w).info(),
+            ].single,
+          ).length,
+      ],
+      [10, 9, 6, 11],
+    );
+
+    String mark(String attributes) => '<i data-commentator=$attributes></i>';
+    final text = {
+      '': [
+        [
+          'א${mark('"Magen Avraham" data-order="1"')}',
+          'ב${mark('"Magen Avraham" data-order="2"')}${mark('"Turei Zahav" data-order="4"')}',
+          'ג${mark('"Magen Avraham" data-order="4"')}${mark('"Magen Avraham" data-order="6"')}',
+        ],
+        ['ד'],
+      ],
+      'Seder': ['ה', 'ו${mark('"Magen Avraham" data-order="1"')}'],
+    };
+    final comments = {
+      'Introduction': ['הקדמה'],
+      '': [
+        ['אחד', 'שנים', 'שלשה', 'ארבעה', 'חמשה', 'ששה'],
+        ['אחד'],
+      ],
+      'Seder': ['אחד'],
+    };
+    final magen = law.singleWhere((w) => w.id == 'hebrew-law.magen-avraham');
+    final result = await named('hebrew-law')
+        .entry(magen)
+        .build(
+          (uri, {range}) async => utf8.encode(
+            jsonEncode({'text': uri.path.contains('/Magen%20Avraham/') ? comments : text}),
+          ),
+        );
+    // Nothing tells whether the third belongs to the second section or the third.
+    expect(refsOf(Pack.open(result.pack.build())), [
+      ...['Introduction.1', '1.1.1', '1.2.2', '1.0.3', '1.3.4', '1.3.5', '1.3.6', '2.1.1'],
+      'Seder.2.1',
+    ]);
+    expect(result.warnings, {'comment without a mark in the text that it explains': 1});
+
+    // The Tur has its parts by name, and the paragraph of the comment in the mark, too.
+    final bach = await named('hebrew-law')
+        .entry(law.singleWhere((w) => w.id == 'hebrew-law.bach-orach-chayim'))
+        .build(
+          (uri, {range}) async => utf8.encode(
+            jsonEncode({
+              'text': {
+                'Orach Chayim': uri.path.contains('/Bach/')
+                    ? [
+                        [
+                          ['אחד', 'ועוד'],
+                        ],
+                      ]
+                    : {
+                        'Introduction': ['הקדמה'],
+                        '': [
+                          ['א', 'ב<i data-commentator="Bach" data-order="1.1"></i>'],
+                        ],
+                      },
+              },
+            }),
+          ),
+        );
+    expect(refsOf(Pack.open(bach.pack.build())), ['Orach Chayim.1.2.1.1', 'Orach Chayim.1.2.1.2']);
+    final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
+    expect(commentariesOn(named('hebrew-law').entry(tur).info()), hasLength(4));
+
+    // Mishnah Berurah counts with letters, and the first quotation mark is missing.
+    final berurah = importMarkedCommentary(
+      '{"text":[["אחד","שנים"]]}',
+      jsonEncode({
+        'text': [
+          [
+            'א',
+            'ב${mark('Mishnah Berurah" data-label="א"')}${mark('Mishnah Berurah" data-label="ב"')}',
+          ],
+        ],
+      }),
+      'Mishnah Berurah',
+      named('hebrew-law').entry(magen).info(),
+    );
+    expect(refsOf(Pack.open(berurah.pack.build())), ['1.2.1', '1.2.2']);
+  });
+
   test('a commentary has a passage for each verse, and a line for each comment', () {
     final pack = Pack.open(
       importVerseCommentary({

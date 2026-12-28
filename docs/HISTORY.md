@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Magen Avraham, Taz, Shakh, *Mishnah Berurah* and others beside the Shulchan Arukh; *Beit Yosef*, *Bach*, *Drisha* and *Prisha* beside
+  the Tur.** 48 commentaries show what they say on each section. Marks in the old editions tell where each of the 184,840 comments
+  belongs ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
+- **A download that the app was closed in comes back paused.** Its state was not saved when it began.
 - **Vowel comparison.** With two compatible models installed, passage study
   offers a read-only comparison. Each preview takes the same unvocalized
   input and requires an explicit request. The reader preserves punctuation,

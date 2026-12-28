@@ -147,10 +147,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **FD-32** Compare sentence-level context with the third Hebrew model on
   held-out works. Measure errors in choosing between known vocalizations.
-- **Sefaria** Preserve the Lemberg edition’s numbered `data-commentator`
-  markers and use them to link Shulchan Arukh passages to the corresponding
-  chapters and comments in `hebrew-law`. Verify links for *Mishnah Berurah*,
-  *Magen Avraham*, Shakh and Taz.
+- **Sefaria** The marks of *Darkhei Moshe* and of the Tur's *Choshen Mishpat*
+  do not have the numbers of the comments. Compare the quoted words
+  instead, to place these commentaries beside the Tur. Find a free text of
+  chapters 1–186 of *Mishnah Berurah*.
 - Review later Babylonian Talmud commentaries by Penei Yehoshua, Akiva Eiger
   and Chatam Sofer. Check Rashba’s edition rights and test matching quotes
   introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
