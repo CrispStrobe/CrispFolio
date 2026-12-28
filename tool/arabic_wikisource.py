@@ -88,6 +88,10 @@ WORKS = {
     "kashi-miftah": ("مفتاح الحساب", "Ǧamšīd al-Kāšī", "Miftāḥ al-ḥisāb", "science"),
     "nabulusi-filaha": ("علم الملاحة في علم الفلاحة", "ʿAbd al-Ġanī al-Nābulusī", "ʿAlam al-malāḥa fī ʿilm al-filāḥa", "science"),
 }
+# Ibn Kathīr's history has a page for each section, and each volume once more on a single page. The years are those of the Hijra.
+BIDAYA = "البداية والنهاية"
+YEARS = ["creation to Moses", "prophets and Arabs before Islam", "to the year 2", "3–8", "9–11", "the Prophet, 11–12", "13–40", "41–73", "74–125",
+         "126–248", "249–405", "406–588", "589–697", "698–767"]
 ORDINALS = {"idrisi-nuzha", "dhahabi-tadhkira", "ibn-dawud-zahra", "sibawayh-kitab", "ghazali-mustasfa", "ibn-al-nafis-tashrih",
             "kashi-miftah"}
 # The first two chapters of the Muqaddima have a page for each section, the others one for each chapter.
@@ -104,6 +108,13 @@ POINTED = {"ghazali-mustasfa", "fayyumi-misbah", "razi-mukhtar", "abu-l-arab-mih
 
 ONES = "الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر".split()
 TENS = "العشرون الثلاثون الأربعون الخمسون الستون السبعون الثمانون التسعون المائة".split()
+VOLUMES = [*ONES, "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر"]
+WORKS |= {f"ibn-kathir-bidaya-{i:02}": (f"{BIDAYA}/الجزء {volume}", "Ibn Kaṯīr", f"al-Bidāya wa-l-nihāya {i} ({years})", "history")
+          for i, (volume, years) in enumerate(zip(VOLUMES, YEARS), 1)}
+WORKS["ibn-kathir-fitan"] = (f"{BIDAYA}/كتاب الفتن والملاحم", "Ibn Kaṯīr", "al-Fitan wa-l-malāḥim (the end times)", "history")
+# The single page, a remark on Umayya of today, and a biography that is there twice.
+LEFT |= {slug: r"صفحة واحدة$|أخبار أمية بن أبي الصلت الثقفي/$|موسى بن نصير أبو عبد الرحمن البلوي$" for slug in WORKS if "bidaya-" in slug}
+
 NUMBERS = {**{w: i for i, w in enumerate(ONES, 1)}, "الأولى": 1, "الثانية": 2, "الحادي": 1, "الحادية": 1, "الاول": 1, "الاولى": 1,
            **{w + "ة": i for i, w in enumerate(ONES[2:], 3)}, **{w: 10 * i for i, w in enumerate(TENS, 2)}}
 
@@ -131,6 +142,9 @@ def main(folder: str) -> None:
         for group in range(file.num_row_groups):
             for row, page in enumerate(file.read_row_group(group, columns=["title", "text"]).to_pylist(), before):
                 book, _, path = page["title"].partition("/")
+                if book == BIDAYA and path:
+                    volume, _, path = path.partition("/")
+                    book += "/" + volume
                 slug = names.get(book)
                 if slug is None:
                     prefix, slug = next(((p, s) for p, s in begin if book.startswith(p)), ("", None))
@@ -146,6 +160,15 @@ def main(folder: str) -> None:
             pages = [p for p in pages if p[0]]
         if slug == "ibn-khaldun-muqaddima":
             pages.sort(key=lambda p: (next(i for i, m in enumerate(MUQADDIMA) if p[0].startswith(m)), number(p[0].removeprefix(" - ")) or 0))
+        if slug == "ibn-kathir-bidaya-11":
+            # The year 317 was typed last.
+            at = next(i for i, p in enumerate(pages) if p[0].endswith("سنة ثمان عشرة وثلاثمائة"))
+            pages.insert(at, pages.pop())
+        if slug == "ibn-kathir-fitan":
+            # The page of the book has its sections in their order.
+            letters = lambda name: re.sub("[^ء-ي]", "", name)[:24]
+            contents = [letters(line) for line in next(p[3] for p in found[slug] if not p[0]).split("\n")]
+            pages.sort(key=lambda p: contents.index(letters(p[0])))
         if slug in ORDINALS:
             def place(entry):
                 key = []
