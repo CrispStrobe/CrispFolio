@@ -78,4 +78,43 @@ void main() {
       expect(unlocated.box, isNull);
     }
   });
+
+  test('PAGE keeps regions, their kind and the reading order', () {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'sample',
+        title: 'Two columns',
+        language: 'de',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'source',
+        source: 'sample',
+      ),
+    );
+    b.annotations.add(Annotation('page', 0, 0, {'n': '1', 'width': '300', 'height': '200'}));
+    for (final (i, (kind, box)) in [
+      ('heading', '10,10,200,20'),
+      ('MainZone', '10,40,100,20'),
+      ('MainZone', '10,60,90,20'),
+      ('MainZone', '150,40,100,20'),
+      ('MainZone', '150,60,120,20'),
+      ('Glosse; {x}', '10,100,50,10'),
+    ].indexed) {
+      b.passage('1.${i + 1}');
+      b.token('w$i');
+      b.annotations.add(Annotation('line', i, i + 1, {'region': kind, 'bbox': box}));
+    }
+    final files = ZipDecoder().decodeBytes(exportOcr(Pack.open(b.build()), OcrExport.page));
+    final source = utf8.decode(files.single.content);
+    final regions = XmlDocument.parse(
+      source,
+    ).descendantElements.where((e) => e.localName == 'TextRegion').toList();
+    expect(regions.map((r) => r.getAttribute('type')), ['heading', 'paragraph', 'paragraph', null]);
+    expect(regions.last.getAttribute('custom'), 'structure {type:Glosse   x ;}');
+    expect(regions[2].childElements.first.getAttribute('points'), '150,40 270,40 270,80 150,80');
+    final page = parsePageXml(source);
+    expect(
+      [for (final r in page.regions) r.lines.map((l) => l.text).join(' ')],
+      ['w0', 'w1 w2', 'w3 w4', 'w5'],
+    );
+  });
 }

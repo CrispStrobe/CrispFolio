@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Lines of a scan can be corrected.** In the proofreading view, "Edit lines" moves baselines and outlines, divides, joins, adds, deletes and sorts lines and names
+  their kind of region. Texts, notes and earlier readings move with their lines (`editPageLines` in `folio_core`), and the page index of a scanned book follows.
+- **PAGE XML with regions.** The export writes one region for lines that belong together, with its own outline and kind, and the reading order. Before, all lines of a page
+  stood in one region as large as the page.
 - **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
   Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
 - **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of

@@ -258,7 +258,7 @@ ProofreadEditResult editPassage(
 
   for (var p = 0; p < pack.passageCount; p++) {
     if (p == passage && (changed || oldStarts[p] == oldEnds[p])) {
-      final (:lead, :tokens) = _tokenisePassage(cleaned);
+      final (:lead, :tokens) = tokenisePassage(cleaned);
       builder.passage(pack.refs[p], lead: lead);
       newStarts[p] = builder.tokenCount;
       for (final (:word, :after) in tokens) {
@@ -717,7 +717,8 @@ List<OcrSuggestion> suggestOcrCorrections(
 
 final _wordPattern = RegExp(r"[\p{L}\p{M}\p{N}]+(?:['’ʼ\-][\p{L}\p{M}\p{N}]+)*", unicode: true);
 
-({String lead, List<({String word, String after})> tokens}) _tokenisePassage(String text) {
+/// The words of [text] with what stands between them.
+({String lead, List<({String word, String after})> tokens}) tokenisePassage(String text) {
   final matches = _wordPattern.allMatches(text).toList();
   if (matches.isEmpty) {
     if (text.isEmpty) return (lead: '', tokens: const []);
