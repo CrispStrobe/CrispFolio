@@ -2,10 +2,13 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "ReF: diplomatic German theology and mysticism excerpts": "ReF: diplomatische Auszüge aus deutscher Theologie und Mystik",
+  "ReF: diplomatic German theology and mysticism excerpts":
+      "ReF · Diplomatische Auszüge zur deutschen Theologie und Mystik",
   "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Lesarten aus Handschriften und frühen Drucken, unter anderem von Seuse, Tauler, Merswin, Bucer und Luther",
-  "Zwingli and Swiss Reformation: selected historical translations": "Zwingli und die Schweizer Reformation: ausgewählte historische Übersetzungen",
-  "1901 English translations, including the Sixty-Seven Articles, letters and disputation": "Englische Übersetzungen von 1901 mit den 67 Artikeln, Briefen und der Disputation",
+  "Zwingli and Swiss Reformation: selected historical translations":
+      "Zwingli und die Schweizer Reformation · Ausgewählte historische Übersetzungen",
+  "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
+      "Englische Übersetzungen von 1901, darunter die 67 Artikel, Briefe und die Disputation",
   "Plato · Spanish Wikisource": "Platon · Spanische Wikisource",
   "Historical translations by Patricio de Azcárate, optional Tier B.": "Historische Übersetzungen von Patricio de Azcárate, optional in Stufe B.",
   "Invalid review preferences": "Ungültige Einstellungen für die Wiederholung",
@@ -18,7 +21,8 @@ const germanMessages = {
   "Unexpected response for {0}/{1}": "Unerwartete Antwort für {0}/{1}",
   "Oversized lexical asset": "Die Wörterbuchdatei ist zu groß",
   "Truncated lexical asset": "Die Wörterbuchdatei ist unvollständig",
-  "Compact lexical source was installed concurrently": "Das kompakte Wörterbuch wurde gleichzeitig an anderer Stelle installiert",
+  "Compact lexical source was installed concurrently":
+      "Das kompakte Wörterbuch wurde gleichzeitig an anderer Stelle installiert",
   "Unverified GLTP source: {0}": "Ungeprüfte GLTP-Quelle: {0}",
   "Incomplete GLTP source: {0}": "Unvollständige GLTP-Quelle: {0}",
   "Invalid GLTP ref/text row: {0}": "Ungültige GLTP-Zeile mit Stellenangabe und Text: {0}",
