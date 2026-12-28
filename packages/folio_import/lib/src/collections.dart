@@ -1493,7 +1493,7 @@ final List<Collection> collections = [
     title: 'Patrologia Graeca (Migne), all volumes',
     about:
         'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR '
-        'and clement315’s CC BY 4.0 Greek text, with the Latin of most volumes',
+        'and clement315’s CC BY 4.0 Greek text, with the Latin of all volumes',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); '

@@ -4,14 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
-- **Volumes 41 to 43 of the Patrologia Graeca (Epiphanius) have their Latin, too**, from scans by Google that the Internet Archive read as Greek
-  and Latin. 302,386, 331,403 and 400,572 words; of the longer ones 90, 90 and 81 % are in other Latin texts. Volume 43 has French notes to Nonnus.
-- **107 Greek works have the columns of the print.** The files of clement315 count some of them wrongly, mostly by one page, which has two: all homilies on Acts, those on Romans
-  from the 21st, most of Cyril on Luke, his *Glaphyra* on Exodus to Deuteronomy, seven books of his *On Worship*. The Latin beside them gave it away, and the heads of the
-  scanned pages decided it: 7 of 10 show the corrected number, one in 30 the old one. Chrysostom's story of the book of magic is at PG 60, 274 again, where others cite it. In
-  volume 50 many are off by one column; the heads cannot tell which is right, so they stay.
 - **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
   Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
+- **The Latin of the Patrologia Graeca is complete.** Volumes 41 to 44, 86 part 2, 87 part 1 and 88 were the last without it: 2.5 million words of Epiphanius, Gregory of Nyssa, Evagrius,
+  Procopius of Gaza and John Climacus, six of them from scans of university copies that the Internet Archive read as Greek and Latin. Of the longer words, 77 to 90 % are in other
+  Latin texts, fewest in volume 43, which has French notes to Nonnus. In volumes 44, 86.2, 87.1 and 88, 28 to 38 % of the Greek words are linked with their translation.
 - **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of
   Theodoret on the prophets, by up to 33 in his commentary on Paul, by 32 in all of volume 20, by 7 to 119 in volume 88; in Sozomen's sixth book the error grows from page to page.
   Each Greek column now has the number of the one across from the Latin that renders it. The heads of the scanned pages confirm that: where the numbers differ, 8,300 pages show the
