@@ -365,6 +365,7 @@ def mend(t, spaced=False, sect=False):
     t = re.sub(r"[‚,]*‚[‚,]*(?=[\s“;:.]|$)", lambda m: ',' if ',' in m[0] else '', t)
     # the mark of a note read as a letter, `gegeben hat,s wenn`, or as a quotation mark, `der Herr sagt:“ „Wer`
     t = re.sub(r'(?<=[a-zäöüß]{3})([,.;:!]“?)(?:(?:[a-zJYV«‘]\)?|[/½]\)?)(?=\s|$)|(?<=:)“(?= „))', r'\1', t)
+    t = re.sub(r'(?<=[a-zäöüß]{2}:)[a-zé]\)?(?= „)', '', t)
     # what stands alone and is no word
     t = re.sub(r"(?<=\s)(?:[ö*%^|_~=+<>»«]|[?“”]?\)+[,.]?|[b-np-zäöü](?!\.))(?=\s|$)(?! ?\.)", "", t)
     if spaced:

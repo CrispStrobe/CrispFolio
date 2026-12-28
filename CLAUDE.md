@@ -5,3 +5,6 @@
 - **Additions of texts and data never need GitHub CI.** Run the checks on your own machine, open the pull request and merge
   it at once with `[skip ci]` in the title of the merge commit. Merge only the commit that you checked, and say in the
   pull request which checks ran.
+- **Additions of texts and data need no question first either.** The owner has agreed to all of them for good: when a
+  batch passes the checks, put it on `main`, say what came in, and go on with the next. A pull request is not needed for
+  them. Changes of the app or of how it behaves are not meant.
