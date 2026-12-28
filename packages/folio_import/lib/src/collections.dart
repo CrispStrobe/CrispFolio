@@ -3269,18 +3269,20 @@ final List<Collection> collections = [
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [
-      'Only works that SCTA marks for offline reading are offered; works marked download:false are left out.',
+      'Live API reading is limited to offline-enabled works; separately distributed TEI is included only with a reviewed component grant and immutable source.',
       'Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against '
           'the corpus CC BY-NC-SA 4.0 notice.',
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
-    build: (info, work, fetch) async => importScta(
-      work.place.startsWith('authors/')
+    build: (info, work, fetch) async {
+      final pinned = work.place.startsWith('authors/');
+      final source = pinned
           ? await _verifiedWitness(work, fetch)
           : await fetch(
               Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
-            ),
-      info,
-    ),
+            );
+      if (pinned) info.revision = work.place.split('|')[1];
+      return importScta(source, info);
+    },
   ),
 ];
