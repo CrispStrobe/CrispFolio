@@ -444,8 +444,10 @@ class Pack {
       ];
     }
     // Both ends are there, but the wrong way round.
-    if (ref.split(RegExp('[-–]')) case [final a, final b]
-        when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
+    if (ref.split(RegExp('[-–]')) case [
+      final a,
+      final b,
+    ] when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
       return found;
     }
     final numbers = ref.replaceAll(_quarter, '');
