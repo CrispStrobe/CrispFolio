@@ -1083,11 +1083,38 @@ class _FavoritesTab extends StatelessWidget {
     }
   }
 
+  Future<void> _downloadAllMissingFavorites(BuildContext context, List<String> missingIds) async {
+    final shelf = ShelfScope.read(context);
+    final resolved = [for (final id in missingIds) await _resolveAsset(shelf, id)];
+    final downloadable = [
+      for (final asset in resolved)
+        if (asset.entry != null) asset,
+    ];
+    if (downloadable.isEmpty) {
+      shelf.notices.say(tr('Not offered for download'), kind: NoticeKind.warning);
+      return;
+    }
+    for (final asset in downloadable) {
+      await shelf.sessions.enqueue(asset.entry!);
+    }
+    shelf.notices.say(
+      trPlural(
+        downloadable.length,
+        'Added 1 download to the queue',
+        'Added {0} downloads to the queue',
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final store = shelf.sessions;
     final favAssets = store.favoriteAssets.toList()..sort();
+    final missingFavorites = [
+      for (final id in favAssets)
+        if (!shelf.has(id)) id,
+    ];
     final favSessions = [
       for (final s in store.sessions)
         if (s.favorite) s,
@@ -1105,6 +1132,12 @@ class _FavoritesTab extends StatelessWidget {
               label: Text(tr('Add favorite asset')),
               onPressed: () => unawaited(_addFavorite(context)),
             ),
+            if (missingFavorites.isNotEmpty)
+              OutlinedButton.icon(
+                icon: const Icon(Icons.download),
+                label: Text(tr('Download missing')),
+                onPressed: () => unawaited(_downloadAllMissingFavorites(context, missingFavorites)),
+              ),
           ],
         ),
         if (favSessions.isNotEmpty) ...[

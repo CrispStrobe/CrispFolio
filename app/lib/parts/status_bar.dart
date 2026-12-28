@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../pages/about_page.dart';
+import '../pages/sessions_page.dart';
 import '../words/words.dart';
 
 /// Lets each message leave the bar after a while. Stands once above all pages.
@@ -113,6 +114,7 @@ class StatusBar extends StatelessWidget {
                                       child: Row(children: facts),
                                     ),
                             ),
+                            const _QueueStatusButton(),
                             if (notices.past.isNotEmpty) const _PastNotices(),
                             TextButton(
                               onPressed: () => openAbout(context),
@@ -200,6 +202,32 @@ class _NoticeLine extends StatelessWidget {
 };
 
 /// The way back to messages that have left the bar.
+class _QueueStatusButton extends StatelessWidget {
+  const _QueueStatusButton();
+
+  @override
+  Widget build(BuildContext context) {
+    if (ModalRoute.of(context)?.settings.name == '/sessions') return const SizedBox.shrink();
+    final sessions = ShelfScope.read(context).sessions;
+    return ListenableBuilder(
+      listenable: sessions,
+      builder: (context, _) {
+        final active = sessions.activeDownloadCount;
+        final paused = sessions.hasPausedDownloads;
+        if (active == 0 && !paused) return const SizedBox.shrink();
+        final label = active > 0
+            ? trPlural(active, '1 active download', '{0} active downloads')
+            : '${tr('Download queue')} · ${tr('Paused')}';
+        return TextButton.icon(
+          icon: Icon(active > 0 ? Icons.downloading : Icons.pause_circle_outline, size: 16),
+          label: Text(label),
+          onPressed: () => unawaited(openSessionsPage(context, initialTab: 1)),
+        );
+      },
+    );
+  }
+}
+
 class _PastNotices extends StatelessWidget {
   const _PastNotices();
 
