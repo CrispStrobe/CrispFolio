@@ -112,38 +112,73 @@ class _Marks {
 
 /// A commentary on [talmud], a tractate of the Babylonian Talmud, that only says the page of each
 /// comment. Finds the lines, so that it has the same places as those that [importSefaria] reads.
-ImportResult importTalmudCommentary(String source, String talmud, PackInfo info) {
+///
+/// [beside] has the files of Rashi and others, if it explains those, too.
+ImportResult importTalmudCommentary(
+  String source,
+  String talmud,
+  PackInfo info, {
+  Map<Beside, String> beside = const {},
+}) {
   final result = ImportResult(PackBuilder(info));
   List<Object?> pages(Object? json) => switch (json) {
     {'text': final List<Object?> pages} => pages,
     _ => throw const FormatException('No pages of the Talmud'),
   };
-  final tractate = TalmudLines([
-    for (final page in pages(jsonDecode(talmud)))
-      [
-        if (page is List)
-          for (final line in page) line is String ? line : '',
-      ],
-  ]);
+  final tractate = TalmudLines(
+    [
+      for (final page in pages(jsonDecode(talmud)))
+        [
+          if (page is List)
+            for (final line in page) line is String ? line : '',
+        ],
+    ],
+    beside: {
+      for (final MapEntry(:key, :value) in beside.entries)
+        key: [
+          for (final page in pages(jsonDecode(value)))
+            [
+              if (page is List)
+                for (final line in page) _strings(line).toList(),
+            ],
+        ],
+    },
+  );
+  List<Object?> placed(List<Object?> commentary) => [
+    for (final (p, page) in commentary.indexed)
+      () {
+        final comments = [
+          for (final comment in _strings(page))
+            // What is left out is counted here, and what is in the others when they are read.
+            if (wordPattern.hasMatch(_plain(comment)) || _wordsOf(comment, result) != null) comment,
+        ];
+        final lines = <List<String>>[];
+        for (final (i, (:line, :found)) in tractate.of(p, comments).indexed) {
+          if (!found) result.warn('comment whose line was not found put after the one before');
+          while (lines.length <= line) {
+            lines.add([]);
+          }
+          lines[line].add(comments[i]);
+        }
+        return lines;
+      }(),
+  ];
   final json = jsonDecode(source) as Map<String, Object?>;
-  final placed = <Object?>[];
-  for (final (p, page) in pages(json).indexed) {
-    final comments = [
-      for (final comment in _strings(page))
-        // What is left out is counted here, and what is in the others when they are read.
-        if (wordPattern.hasMatch(_plain(comment)) || _wordsOf(comment, result) != null) comment,
-    ];
-    final lines = <List<String>>[];
-    for (final (i, (:line, :found)) in tractate.of(p, comments).indexed) {
-      if (!found) result.warn('comment whose line was not found put after the one before');
-      while (lines.length <= line) {
-        lines.add([]);
-      }
-      lines[line].add(comments[i]);
-    }
-    placed.add(lines);
-  }
-  _read({...json, 'text': placed}, result, const []);
+  _read(
+    {
+      ...json,
+      'sectionNames': const ['Daf', 'Line'],
+      // A second series of comments is a part with a name.
+      'text': switch (json['text']) {
+        final Map<String, Object?> series => {
+          for (final name in series.keys) name: placed(pages({'text': series[name]})),
+        },
+        _ => placed(pages(json)),
+      },
+    },
+    result,
+    const [],
+  );
   return result;
 }
 
