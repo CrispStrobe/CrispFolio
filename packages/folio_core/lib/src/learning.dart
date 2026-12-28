@@ -64,15 +64,17 @@ class LearningExample {
     final current = anchor?.resolve(installed);
     if (current == null ||
         anchor?.reference != ref ||
-        LearningKey.at(installed, current)?.id != key.id)
+        LearningKey.at(installed, current)?.id != key.id) {
       return null;
+    }
     String value(String layer) => installed.layer(layer)?.value(current).trim() ?? '';
     if (value('text') != form ||
         value('gloss') != gloss ||
         value('pos') != pos ||
         value('morph') != morph ||
-        value('root') != root)
+        value('root') != root) {
       return null;
+    }
     return anchor;
   }
 }
