@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-2b68f6e42';
+const CACHE_VERSION = '0.2.0+2-f7b3588da';
 const PREFIX = 'crispfolio-' + self.registration.scope + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
 const PRECACHE_URLS = [
