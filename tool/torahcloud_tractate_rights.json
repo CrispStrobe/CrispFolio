@@ -1,0 +1,2106 @@
+{
+  "checked": "2026-12-28",
+  "scope": "version metadata only, not payload/coverage verification",
+  "tractates": [
+    {
+      "id": "sefaria.bavli.arakhin",
+      "title": "Arakhin",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Arakhin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Arakhin",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.avodah-zarah",
+      "title": "Avodah Zarah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Avodah%20Zarah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Avodah_Zarah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.bava-batra",
+      "title": "Bava Batra",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Batra/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Bava_Batra",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.bava-kamma",
+      "title": "Bava Kamma",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Kamma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Bava_Kamma",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.bava-metzia",
+      "title": "Bava Metzia",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Bava%20Metzia/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Bava_Metzia",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.beitzah",
+      "title": "Beitzah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Beitzah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Beitzah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.bekhorot",
+      "title": "Bekhorot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Bekhorot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Bekhorot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.berakhot",
+      "title": "Berakhot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Zeraim/Berakhot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Berakhot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://www.korenpub.com/koren_en_usd/koren/talmud/koren-talmud-bavli-no/mskt-brkvt.html"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.chagigah",
+      "title": "Chagigah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Chagigah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Chagigah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.chullin",
+      "title": "Chullin",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Chullin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Chullin",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.eruvin",
+      "title": "Eruvin",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Eruvin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Eruvin",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://www.korenpub.com/koren_en_usd/koren/talmud/koren-talmud-bavli-no/mskt-eirvbin-hlq-a.html"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.gittin",
+      "title": "Gittin",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Gittin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Gittin",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.horayot",
+      "title": "Horayot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Horayot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Horayot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.keritot",
+      "title": "Keritot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Keritot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Keritot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.ketubot",
+      "title": "Ketubot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Ketubot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Ketubot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.kiddushin",
+      "title": "Kiddushin",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Kiddushin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Kiddushin",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.makkot",
+      "title": "Makkot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Makkot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Makkot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.megillah",
+      "title": "Megillah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Megillah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Megillah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.meilah",
+      "title": "Meilah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Meilah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Meilah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.menachot",
+      "title": "Menachot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Menachot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Menachot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.arakhin",
+      "title": "Mishnah Arakhin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Arakhin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Arakhin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.avodah-zarah",
+      "title": "Mishnah Avodah Zarah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Avodah%20Zarah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Avodah_Zarah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.bava-batra",
+      "title": "Mishnah Bava Batra",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Bava%20Batra/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Bava_Batra",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.bava-kamma",
+      "title": "Mishnah Bava Kamma",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Bava%20Kamma/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Bava_Kamma",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.bava-metzia",
+      "title": "Mishnah Bava Metzia",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Bava%20Metzia/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Bava_Metzia",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.beitzah",
+      "title": "Mishnah Beitzah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Beitzah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Beitzah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.bekhorot",
+      "title": "Mishnah Bekhorot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Bekhorot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Bekhorot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "מסכת בכורות פרק א",
+          "license": "Public Domain",
+          "source": "http://mechon-mamre.org/b/h/h54.htm"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.berakhot",
+      "title": "Mishnah Berakhot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Berakhot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Berakhot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.bikkurim",
+      "title": "Mishnah Bikkurim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Bikkurim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Bikkurim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Version of the Gemara - vocalized",
+          "license": "Public Domain",
+          "source": "https://www.nli.org.il/he/books/NNL_ALEPH002036659"
+        },
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.chagigah",
+      "title": "Mishnah Chagigah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Chagigah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Chagigah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.challah",
+      "title": "Mishnah Challah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Challah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Challah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.chullin",
+      "title": "Mishnah Chullin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Chullin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Chullin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.demai",
+      "title": "Mishnah Demai",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Demai/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Demai",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.eduyot",
+      "title": "Mishnah Eduyot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Eduyot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Eduyot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.eruvin",
+      "title": "Mishnah Eruvin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Eruvin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Eruvin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.gittin",
+      "title": "Mishnah Gittin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Gittin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Gittin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.horayot",
+      "title": "Mishnah Horayot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Horayot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Horayot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.kelim",
+      "title": "Mishnah Kelim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Kelim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Kelim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.keritot",
+      "title": "Mishnah Keritot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Keritot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Keritot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.ketubot",
+      "title": "Mishnah Ketubot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Ketubot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Ketubot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.kiddushin",
+      "title": "Mishnah Kiddushin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Kiddushin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Kiddushin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.kilayim",
+      "title": "Mishnah Kilayim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Kilayim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Kilayim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.kinnim",
+      "title": "Mishnah Kinnim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Kinnim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Kinnim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.maaser-sheni",
+      "title": "Mishnah Maaser Sheni",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Maaser%20Sheni/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Maaser_Sheni",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.maasrot",
+      "title": "Mishnah Maasrot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Maasrot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Maasrot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.makhshirin",
+      "title": "Mishnah Makhshirin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Makhshirin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Makhshirin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.makkot",
+      "title": "Mishnah Makkot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Makkot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Makkot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.megillah",
+      "title": "Mishnah Megillah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Megillah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Megillah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.meilah",
+      "title": "Mishnah Meilah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Meilah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Meilah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.menachot",
+      "title": "Mishnah Menachot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Menachot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Menachot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.middot",
+      "title": "Mishnah Middot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Middot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Middot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.mikvaot",
+      "title": "Mishnah Mikvaot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Mikvaot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Mikvaot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.moed-katan",
+      "title": "Mishnah Moed Katan",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Moed%20Katan/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Moed_Katan",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.nazir",
+      "title": "Mishnah Nazir",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Nazir/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Nazir",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.nedarim",
+      "title": "Mishnah Nedarim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Nedarim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Nedarim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.negaim",
+      "title": "Mishnah Negaim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Negaim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Negaim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.niddah",
+      "title": "Mishnah Niddah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Niddah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Niddah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.oholot",
+      "title": "Mishnah Oholot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Oholot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Oholot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.oktzin",
+      "title": "Mishnah Oktzin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Oktzin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Oktzin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.orlah",
+      "title": "Mishnah Orlah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Orlah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Orlah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.parah",
+      "title": "Mishnah Parah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Parah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Parah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.peah",
+      "title": "Mishnah Peah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Peah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Peah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.pesachim",
+      "title": "Mishnah Pesachim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Pesachim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Pesachim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.rosh-hashanah",
+      "title": "Mishnah Rosh Hashanah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Rosh%20Hashanah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Rosh_Hashanah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.sanhedrin",
+      "title": "Mishnah Sanhedrin",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Sanhedrin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Sanhedrin",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.shabbat",
+      "title": "Mishnah Shabbat",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Shabbat/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Shabbat",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.shekalim",
+      "title": "Mishnah Shekalim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Shekalim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Shekalim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.sheviit",
+      "title": "Mishnah Sheviit",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Sheviit/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Sheviit",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.shevuot",
+      "title": "Mishnah Shevuot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Mishnah%20Shevuot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Shevuot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.sotah",
+      "title": "Mishnah Sotah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Sotah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Sotah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.sukkah",
+      "title": "Mishnah Sukkah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Sukkah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Sukkah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.ta-anit",
+      "title": "Mishnah Ta'anit",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Ta%27anit/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Ta%27anit",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.tahorot",
+      "title": "Mishnah Tahorot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Tahorot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Tahorot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.tamid",
+      "title": "Mishnah Tamid",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Tamid/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Tamid",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.temurah",
+      "title": "Mishnah Temurah",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Temurah/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Temurah",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.terumot",
+      "title": "Mishnah Terumot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Zeraim/Mishnah%20Terumot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Terumot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.tevul-yom",
+      "title": "Mishnah Tevul Yom",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Tevul%20Yom/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Tevul_Yom",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.yadayim",
+      "title": "Mishnah Yadayim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Yadayim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Yadayim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.yevamot",
+      "title": "Mishnah Yevamot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nashim/Mishnah%20Yevamot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Yevamot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.yoma",
+      "title": "Mishnah Yoma",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Moed/Mishnah%20Yoma/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Yoma",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.zavim",
+      "title": "Mishnah Zavim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Tahorot/Mishnah%20Zavim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Zavim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.zevachim",
+      "title": "Mishnah Zevachim",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Kodashim/Mishnah%20Zevachim/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Mishnah_Zevachim",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        },
+        {
+          "title": "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri",
+          "license": "PD",
+          "source": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.moed-katan",
+      "title": "Moed Katan",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Moed%20Katan/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Moed_Katan",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.nazir",
+      "title": "Nazir",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Nazir/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Nazir",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.nedarim",
+      "title": "Nedarim",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Nedarim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Nedarim",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.niddah",
+      "title": "Niddah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Tahorot/Niddah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Niddah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.pesachim",
+      "title": "Pesachim",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Pesachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Pesachim",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://www.korenpub.com/koren_en_usd/koren/talmud/koren-talmud-bavli-no/mskt-pshim-hlq-a.html"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.mishnah.pirkei-avot",
+      "title": "Pirkei Avot",
+      "edition": "Mishnah, ed. Romm, Vilna 1913",
+      "path": "Mishnah/Seder%20Nezikin/Pirkei%20Avot/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json",
+      "registered_licence": null,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Pirkei_Avot",
+      "current_license": "Public Domain",
+      "alternative_editions": [
+        {
+          "title": "Torat Emet 357",
+          "license": "CC-BY-NC",
+          "source": "http://www.toratemetfreeware.com/index.html?downloads"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.rosh-hashanah",
+      "title": "Rosh Hashanah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Rosh%20Hashanah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Rosh_Hashanah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.sanhedrin",
+      "title": "Sanhedrin",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Sanhedrin/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Sanhedrin",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.shabbat",
+      "title": "Shabbat",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Shabbat/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Shabbat",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://www.sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://www.korenpub.com/koren_en_usd/koren/talmud/koren-talmud-bavli-no/mskt-wbt-hlq-a.html"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.shevuot",
+      "title": "Shevuot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nezikin/Shevuot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Shevuot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.sotah",
+      "title": "Sotah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Sotah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Sotah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.sukkah",
+      "title": "Sukkah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Sukkah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Sukkah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.taanit",
+      "title": "Taanit",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Taanit/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Taanit",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "http://sefaria.org"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.tamid",
+      "title": "Tamid",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Tamid/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Tamid",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.temurah",
+      "title": "Temurah",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Temurah/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Temurah",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.yevamot",
+      "title": "Yevamot",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Nashim/Yevamot/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Yevamot",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.yoma",
+      "title": "Yoma",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Moed/Yoma/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Yoma",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    },
+    {
+      "id": "sefaria.bavli.zevachim",
+      "title": "Zevachim",
+      "edition": "Wikisource Talmud Bavli",
+      "path": "Talmud/Bavli/Seder%20Kodashim/Zevachim/Hebrew/Wikisource%20Talmud%20Bavli.json",
+      "registered_licence": "CC-BY-SA-4.0",
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Zevachim",
+      "current_license": "CC-BY-SA",
+      "alternative_editions": [
+        {
+          "title": "William Davidson Edition - Vocalized Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        },
+        {
+          "title": "William Davidson Edition - Aramaic",
+          "license": "CC-BY-NC",
+          "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+        }
+      ]
+    }
+  ]
+}
