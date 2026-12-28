@@ -61,9 +61,19 @@ def measure_page(page, url, mobile, commit, lookup_only):
     download.wait_for(state="visible")
     result = {"mobile": mobile, "cold_ms": elapsed(start)}
     start = tap(download)
-    print("Cold load", result, file=sys.stderr, flush=True)
-    word.wait_for(state="visible")
+    button(r"Details of 1\.1$").wait_for(state="visible")
     result["open_ms"] = elapsed(start)
+    # A parallel edition opens in columns on wide screens and lines on narrow
+    # screens. Individual word actions exist only in the interlinear view.
+    view = button("Reading view")
+    if "Word by word" not in view.aria_snapshot():
+        tap(view)
+        choice = page.get_by_role("menuitem", name=re.compile("Word by word")).first
+        start = tap(choice)
+        word.wait_for(state="visible")
+        result["interlinear_ms"] = elapsed(start)
+    else:
+        word.wait_for(state="visible")
     start = tap(word)
     readings = button("CAMeL Morph readings")
     readings.wait_for(state="visible")
