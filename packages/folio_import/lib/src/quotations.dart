@@ -48,6 +48,7 @@ ImportResult? importQuotations(
           final [first, ...last] = [for (final n in run.split('-')) int.parse(n)];
           for (var i = first; i <= (last.firstOrNull ?? first); i++) {
             writers[found[i]] = author;
+            if (_introduction(found[i]) case final line?) writers[line] = known.by;
           }
         }
       });
@@ -55,6 +56,15 @@ ImportResult? importQuotations(
   );
   if (!fits) result.warn('quotations that are not those whose authors are known');
   return result;
+}
+
+/// The first line of a quotation if it only says where it is from: `Ἄμφις δ’ ἐν Πλάνῳ (II 244 K)·`.
+XmlElement? _introduction(XmlElement quotation) {
+  final lines = quotation.descendantElements.where((e) => e.localName == 'l');
+  if (lines.length < 2) return null;
+  final words = lines.first.innerText.trim();
+  // A verse of Homer has its number behind it, too.
+  return words.endsWith(')·') && !words.contains(RegExp(r'\((Il|Od)\.')) ? lines.first : null;
 }
 
 bool _isBlock(XmlElement e) =>

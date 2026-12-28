@@ -7,6 +7,7 @@ import 'anthology.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
+import 'carried_speakers.dart';
 import 'catena.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
@@ -500,6 +501,42 @@ Iterable<String> _numbers(String ranges) sync* {
 }
 
 int _number(String s) => int.parse(RegExp(r'^\d+').stringMatch(s)!);
+
+const _perseusGreek = 'PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9';
+
+/// The edition in Perseus that tells who speaks in the work `0006-003` of GLAUx, which leaves the names
+/// out, or null. Narrated dialogues such as the *Republic* have no names there either. Two of Plutarch's
+/// lives and the Homeric epigrams have them only at a verse or two and are left out.
+String? _spokenIn(String place) {
+  final [author, work] = place.split('-');
+  if (!_numbers(_spoken[author] ?? '').contains('${int.parse(work)}')) return null;
+  final version = switch (place) {
+    '0008-001' => 'grc4',
+    '0059-001' => 'grc1',
+    _ => 'grc2',
+  };
+  return 'tlg$author.tlg$work.perseus-$version';
+}
+
+/// Works with speakers by the number of their author in the Thesaurus Linguae Graecae.
+const _spoken = {
+  // Thucydides for the Melian dialogue, Theocritus, Euripides, and what Plutarch wrote as dialogues.
+  '0003': '1',
+  '0005': '1',
+  '0006': '1-19',
+  '0007': '77 91 95 113 129 130 138',
+  // Athenaeus and whom he quotes, Sophocles, Aristophanes, Bion.
+  '0008': '1',
+  '0011': '1-8',
+  '0019': '1-11',
+  '0036': '2 3',
+  // Plato, Lucian, Aeschylus, Bacchylides, Philostratus.
+  '0059': '1 3-8 10-15 17 19-29 31-35',
+  '0062': '15-26 30-32 34 35 39 40 43-47 50 55 61 63 65-71',
+  '0085': '1-7',
+  '0199': '2',
+  '0638': '4 5',
+};
 
 const _perseus =
     'Perseus Digital Library, Tufts University, with funding from the National Endowment for the '
@@ -1075,7 +1112,7 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _perseus,
     source: 'https://github.com/PerseusDL/canonical-greekLit',
-    build: _cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
+    build: _cts(_perseusGreek),
   ),
   Collection(
     id: 'perseus-latin',
@@ -1104,15 +1141,34 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: 'GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0',
     source: 'https://github.com/alekkeersmaekers/glaux',
-    notes: const ['The analysis was made by a program, unless the edition names a treebank.'],
-    build: (info, work, fetch) async => importGlaux(
-      await fetch(
-        raw(
-          'alekkeersmaekers/glaux/b077d8f6ff429a5c7245954bc16bb7d1d7948823/xml/${work.place}.xml',
+    notes: const [
+      'The analysis was made by a program, unless the edition names a treebank.',
+      'Who speaks in plays and dialogues is taken from the edition of the same work in Perseus.',
+    ],
+    build: (info, work, fetch) async {
+      final result = importGlaux(
+        await fetch(
+          raw(
+            'alekkeersmaekers/glaux/b077d8f6ff429a5c7245954bc16bb7d1d7948823/xml/${work.place}.xml',
+          ),
         ),
-      ),
-      info,
-    ),
+        info,
+      );
+      if (_spokenIn(work.place) case final id?) {
+        final about = PackInfo(
+          id: id,
+          title: work.title,
+          language: work.language,
+          licence: info.licence,
+          attribution: _perseus,
+          source: 'https://github.com/$_perseusGreek',
+        );
+        final row = [id, work.language, work.kilobytes, '', work.title].join('\t');
+        final other = await _cts(_perseusGreek)(about, Work(row), fetch);
+        carrySpeakers(result, Pack.open(other.pack.build()));
+      }
+      return result;
+    },
   ),
   Collection(
     id: 'diorisis',

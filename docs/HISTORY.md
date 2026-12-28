@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Speaker searches.** When no complete name matches, `speaker:Phrynichus`
+  also finds Phrynichus Comicus. Use `speaker=` for exact names. A second review
+  supplied names for 241 previously unattributed quotations in Athenaeus.
+- **Speakers in GLAUx.** 125 plays and dialogues now carry speakers from the
+  corresponding Perseus editions. Search for `speaker:Μήδεια lemma:τέκνον`
+  to find where Medea says *child*. The importer skips attributions and warns
+  if fewer than 80% of words match in order.
 - **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
   three held-out volumes, coverage grew by one percentage point at comparable
   precision ([method](DESIGN.md#collections)).
