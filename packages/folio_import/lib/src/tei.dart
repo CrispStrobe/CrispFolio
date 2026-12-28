@@ -821,10 +821,14 @@ class _TeiWalker {
       out.write((e.getAttribute('who') ?? '').replaceAll('#', ' ').replaceAll('_', ' '));
     }
     final name = out.toString().replaceAll(_spaces, ' ').replaceAll(_aroundName, '');
-    return _inBrackets.firstMatch(name)?[1] ?? name;
+    final bare = _inBrackets.firstMatch(name)?[1] ?? name;
+    return _shortNames[bare] ?? bare;
   }
 
   static final _spaces = RegExp(r'\s+');
+
+  /// The Melian dialogue has its two sides only so.
+  static const _shortNames = {'ΑΘ.': 'Ἀθηναῖοι', 'ΜΗΛ.': 'Μήλιοι'};
   static final _aroundName = RegExp(r'^[\s,:;—-]+|[\s,:;—-]+$');
   static final _inBrackets = RegExp(r'^[(\[<]([^)\]>]*)[)\]>]\.?$');
 

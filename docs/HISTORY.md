@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Speakers in GLAUx.** 125 plays and dialogues of GLAUx, 1.47 million words with lemma, form and syntax, now also say
+  who speaks: all of Aeschylus, Sophocles, Euripides and Aristophanes, Plato except the narrated dialogues, Lucian, dialogues of
+  Plutarch, Theocritus, the Melian dialogue, and Athenaeus with those whom he quotes. `speaker:Μήδεια lemma:τέκνον` finds
+  every form in which Medea says *child*. The names come from the edition of the same work in Perseus: 99.2 % of the words
+  are found there in the same order, and the others get the speaker around them. The two sides at Melos are now
+  `Ἀθηναῖοι` and `Μήλιοι`, no longer `Αθ` and `Μηλ`, in Perseus too.
 - **Who speaks in the *Saturnalia*.** Macrobius narrates his dialogue (*Et Avienus:*, *Tunc ille:*), so no edition marks its
   speakers. All seven books were read for it, and 264 lines in `macrobius_turns.dart` now say where each of fourteen persons begins to speak:
   `speaker:Servius nux` finds the grammarian on nuts, `speaker:Horus anulus` the Egyptian on the ring finger. Vettius and

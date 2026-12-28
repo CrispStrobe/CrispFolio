@@ -33,6 +33,9 @@ numbers of other words of the text (`wordLayers`), `relation` says what a word i
 `speaker` names the author of an extract, at the words that name them in the text, and in plays and
 dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
 In Athenaeus and Gellius it names whom they quote, and `Athenaeus` or `Gellius` at everything else, quotations without a certain author included. In the narrated dialogue of Macrobius' *Saturnalia* the speakers are the guests, and `Macrobius` is at what he says himself.
+GLAUx analyses every word but leaves the speakers out. `carrySpeakers` takes them from the edition of the same work in
+Perseus (`_spoken` in `collections.dart`): `sameWords` finds the words that both have, and one that only GLAUx has
+gets the speaker around it. Under 80 % in common, it says nothing.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
