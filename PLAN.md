@@ -90,6 +90,8 @@ existing lexical packs or the classical Arabic ranker.
   Integrate a verified local source adapter with current lookup/word inspector,
   not a competing dictionary format or UI. Do not duplicate WN-LMF/Tatoeba work.
 
+AR-LEX-17 native and Dart core readers now pass real CRLEX2 packs. C++ compares 366 ChainBank + 300 WordNet queries; Dart VM matches native full result JSON for 96 queries per dataset (330 and 146 returned records). Dart 3.14.5 core analysis and JS-compiled fixture in Node passed. A bounded 512 KiB range page cache, exact native folding, store policy and strict size/range checks are included. Added package fixtures; normal pub resolution was blocked locally by TLS, so package:test/Flutter suite still needs the ordinary daily CI. No publish or UI completion claim yet.
+
 Local native generator reference parity is 67/67 queries per profile
 (2,749 analyses), not an independent scholarly accuracy measurement.
 The [combined native dictionary API and CLI](https://github.com/CrispStrobe/CrispNLP/commit/5f76758ecdd6511ace7f84f65d1f311f96d3e4f6) now passes real-data principal-form, weak verb and OOV tests.
