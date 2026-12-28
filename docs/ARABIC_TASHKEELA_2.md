@@ -35,5 +35,4 @@ were deferred.
 Local tests passed, including the archive and per-member digests, the
 licence-tier checks, byte checks on generated records and a collision-free
 merge with the existing HF catalog. All nine previously mirrored editions
-were reproduced unchanged. The publication workflow must verify the
-remote bytes before the new reader URLs are registered.
+were reproduced unchanged. The [publication workflow](https://github.com/CrispStrobe/CrispFolio/actions/runs/52235756381) passed. The six reading CSVs and six original source files were independently downloaded and matched byte for byte at HF revision `d8a3617712e58f884c149fa19067125a92e490b5`. The manifest flags all six Tier B, not store-eligible and not commercial training candidates. Reader URLs pin that revision and each CSV hash.
