@@ -92,6 +92,47 @@ Future<Json> _define(Library library, Json a) async {
   return {'entries': entries.values.expand((e) => e).toList()};
 }
 
+/// Distinct result shape from dictionary articles: source-scoped records and
+/// an explicit query field; no assumption that a root lookup denotes a sense.
+Future<Json> _compactDefine(Library library, Json a) async {
+  if (library is! CompactLexicalLibrary) {
+    throw UserError('This storage host does not support compact lexical assets');
+  }
+  final asset = reviewedCompactLexicalAssets.where((p) => p.id == a['dictionary']).firstOrNull;
+  if (asset == null) {
+    throw UserError(
+      'Unknown reviewed compact dictionary. Available: '
+      '${reviewedCompactLexicalAssets.map((p) => p.id).join(", ")}',
+    );
+  }
+  final word = (a['word'] as String).trim();
+  final field = CompactLexicalQuery.values.where((f) => f.name == a['field']).firstOrNull;
+  final exact = a['exact'];
+  final limit = a['limit'] as int;
+  if (word.isEmpty ||
+      field == null ||
+      !const {'yes', 'no'}.contains(exact) ||
+      limit < 1 ||
+      limit > 1000) {
+    throw UserError('Enter a word, field form/lemma/root, exact yes/no, and limit 1..1000');
+  }
+  final result = await (library as CompactLexicalLibrary).lookupCompact(
+    asset,
+    word,
+    field: field,
+    fold: exact == 'no',
+    offset: a['offset'] as int,
+    limit: limit,
+  );
+  return {
+    'source': result.source.toJson(),
+    'total': result.page.total,
+    'offset': result.page.offset,
+    'hasMore': result.page.hasMore,
+    'entries': result.page.entries,
+  };
+}
+
 Iterable<int> _definitionPassages(Pack pack, String word) sync* {
   final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
   if (strong != null) {
