@@ -1,4 +1,4 @@
-"""Counts the words of all volumes together, and those of proofread texts: lex.py [FOLDER of XML files …]. Makes words.json."""
+"""Counts the words of all volumes together, and those of proofread texts: lex.py FOLDER of XML files …. Makes words.json."""
 
 import re, glob, collections, json, html, sys
 from hocr import WORK
@@ -23,6 +23,8 @@ def main():
     for d in sys.argv[1:]:
         for f in glob.glob(d + '/*.xml'):
             good.update(words(re.sub('<[^>]+>', ' ', html.unescape(open(f, encoding='utf8').read()))))
+    if not good:
+        sys.exit('lex.py needs the folder of the proofread texts: without them right words are taken for misread ones')
     json.dump([read, good], open(WORK + '/words.json', 'w'), ensure_ascii=False)
     print(sum(read.values()), len(read), sum(good.values()), len(good))
 

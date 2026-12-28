@@ -36,8 +36,9 @@ sys.path.insert(0, HERE)
 from html import escape as _escape
 from chap import TOKEN, chapters, pick, readings
 from hocr import page, place  # noqa: E402
-from scan import norm, split, stream, trim
+from scan import CITE, norm, split, stream, trim
 
+ABBREVIATED = 'dergl vergl Vergl griech latein lat hebr resp bezw ausgew Matth Marc Mark Luc Luk Ephes Koloss Philipp Thess Hebr Offenb Apostelg Chron Exod Deut Levit Jerem Ezech Zach Sprüchw Pred Hohel Weish Eccl Homil Katech Kapit Epist Ausg Iphig scil'.split()
 LIST = os.path.join(HERE, '..', 'german_scans_works.json')
 
 
@@ -440,7 +441,8 @@ def speeches(v, w):
         else:
             S = [(None, T)]
         out.append((n, a, title, S))
-    return out
+    # Chrysologus is printed by subject, with the numbers of the Latin edition
+    return sorted(out, key=lambda x: x[0])
 
 
 def beside(T):
@@ -504,7 +506,37 @@ def clean(t):
     )
     t = re.sub(r'\s?[*＋◻˙%ᷣ]|(?<!\w)ů(?!\w)', '', t)
     t = re.sub(r'(Ewig\w{2,6}|Herrn)([.!,]?) \W?men\.$', r'\1\2 Amen.', t)
-    return re.sub(r'\s+', ' ', t).strip()
+    return stops(re.sub(r'\s+', ' ', t).strip())
+
+
+def stops(t):
+    """Two stops side by side: the second is a closing mark of speech, `Brod werden.. Der`, or what is left of the mark of a note."""
+
+    def two(m):
+        before = t[: m.start()]
+        a, b = m[0][0], m[0][1:]
+        if a == '.' and re.search(r'(?<!\w)(?:\w{1,3}|[Uu]?sw|dgl|Mos|Kor|Joh|Röm|Matth|Luk|Mark|Kön|Sam|Hebr|Ephes|\d+)$', before):
+            return a if b == '.' else m[0]
+        said = '“' not in before[before.rfind('„') :] and len(before) - before.rfind('„') < 600 and '„' in before
+        if a == '.' and b in ('.', '!', '?', '??') and said and not t[m.end() :].startswith('“'):
+            return '.“'
+        return ',' if m[0] == '.,' and not said else m[0] if m[0] == '.,' else a
+
+    # a comma read as a stop, `Ich denke. daß`, and a stain, `und. der`
+    def small(m):
+        w = m[1]
+        if w in ('und', 'daß', 'vom', 'zum', 'zur', 'des', 'eine', 'einer', 'eines', 'unter', 'durch'):
+            return w
+        return m[0] if w in ABBREVIATED or re.fullmatch('[IVXLC]+', w) else w + ','
+
+    t = re.sub(
+        r'\b([^\W\d_]{4,}|ist|hat|war|bin|ihn|ihm|ihr|uns|und|daß|vom|zum|zur|des|[DdWw]as|[DdWw]em|[DdWw]en|[Ii]ch|[WwMmDd]ir|[NnTt]un|[Ee]in|aus|ab|auf|vor|her|nur|man|[Ss]ie|[Dd]ie|[Dd]er|See|Tod|Weg|Tag)\.(?= [a-zäöü][a-zäöüß]+)',
+        small,
+        t,
+    )
+    t = re.sub(r'\(S (?=[^\W\d]{3,}\W)', '(= ', t)
+    t = re.sub(r'(?<!\w)d(?:, h|\. b|, b)\. ', 'd. h. ', re.sub(r'(?<=[ (])3\. B\. ', 'z. B. ', t))
+    return re.sub(r'(?<=\w)(?:\.(?:\?\?|[.!?,])(?!\.)|\?\?|,[,.]|[!?]\.(?!\.))(?=[ “]|$)', two, t)
 
 
 def joined(T):
@@ -512,6 +544,13 @@ def joined(T):
     out = []
     for t in T:
         if not re.search(r'[A-Za-zÄÖÜäöüß]{2}', t) or re.match(r'\d+ ?(?:vgl|siehe)\b.{0,40}$', t):
+            continue
+        # the number of a psalm, `LXXIII.`, or a place of Scripture that stood alone below the text
+        if re.fullmatch(r'[^a-zäöüß]{1,14}|XXX.{1,8}', t) or len(t) < 18 and CITE.match(t):
+            continue
+        # `Kap. II.` of the book that is explained begins the paragraph after it
+        if out and re.fullmatch(r'Kap\. [IVXL]+\.', out[-1]):
+            out[-1] += ' ' + t
             continue
         if out and (re.match('[a-zäöüß]', t) or re.search(r'[A-Za-zäöüß,¬-]$', out[-1])):
             p = out[-1]
