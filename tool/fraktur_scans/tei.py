@@ -327,7 +327,7 @@ def book(v, b, mark, run):
     else:
         # Only what stands above the first paragraph is a title. Below it, a line in spaced type begins a section, or it is the address of a letter.
         i = next((i for i, (_, k, _) in enumerate(P) if k == 'p'), 0)
-        C = [[None, a, '', [('p', t) for _, _, t in P[i:]]]]
+        C = [[b.get('part'), a, b.get('heading', ''), [('p', t) for _, _, t in P[i:]]]]
     if b.get('verses'):
         C = parted(C)
     if b.get('preface'):

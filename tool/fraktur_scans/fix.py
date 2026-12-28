@@ -18,11 +18,12 @@ def alike(w):
                 yield v
 
 
-bad = set(
-    subprocess.run(
-        ['hunspell', '-d', 'de_DE', '-i', 'utf-8', '-l'], input='\n'.join(w for w in c if len(w) > 2) + '\n', capture_output=True, text=True
-    ).stdout.split()
-)
+def unknown(words):
+    r = subprocess.run(['hunspell', '-d', 'de_DE', '-i', 'utf-8', '-l'], input='\n'.join(words) + '\n', capture_output=True, text=True)
+    return set(r.stdout.split())
+
+
+bad = unknown(w for w in c if len(w) > 2)
 fix = {}
 for w in bad:
     k = c[w]
@@ -48,7 +49,7 @@ for w in bad:
     if L:
         fix[w] = max(L, key=lambda v: c[v])
 NOT = set(
-    '''Hintritt hervorbrächte vermöcht Geth müthig inen Dollmetscher Gothien Blattern Märtyrers erführen Schatzung behend Beter Kon schläge cilien sien Heher vernähmen Mahn Veste haltest ächt Auktorität bekömmt daten beigibt Bischofe Neisse Niedner Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott Läßt eigner vollbrächte geheimnißvollem äusserem Tödte Vergil erbar Bekennet Befreiet Taufet Taufer Bereiter feistem hafter ausstand Rade hieben gewahre voraufgegangen voraufgegangenen Forschet Korh Leidensjahre ausfuhr Caius Korinthiern konnt'''.split()
+    '''Hintritt hervorbrächte vermöcht Geth müthig inen Dollmetscher Gothien Blattern Märtyrers erführen Schatzung behend Beter Kon schläge cilien sien Heher vernähmen Mahn Veste haltest ächt Auktorität bekömmt daten beigibt Bischofe Neisse Niedner Allelu Anbietung Bache Bede Begen Bel Büch Cebeten Dunste Dien Eras Gall Geden Haber Hande Handen Har Herrschet Händeln Helfet Besitzet Juba Jug Kom Kosen Kämpfet Lehret Leidenszeit Leset Loh Mariä Martia Medier Mägen Prediget Rei Räthe Sem Semen Sems Sen Seufzet Sic Sin Sinner Sunde Tert Theätet Tiefse Tob Trachtens Träbern Tödten Uber Ungelegenheiten Valer Vorr Weid Weisse Welte Well Wolfe Zahne aliter angedeu beifallen beigehen beikommen beikommt beistimmt beistimmten beiziehen beisset bereiter bedarfs brinnen durfen einheit erschein feindet feist feiste feisten frommet gabe gebören gewirrt gewägt glanden gien heiliget heisser heissere heisseren heiten herr het hät höch ien kömmt labet leihet lechte leiche leichen lossen mehrerem perlichen reben reichet rem saen schein schürzt schwert seihen seihet siehen siehet stärket thur verrauschen vielte vorkömmt wahret weilet weisse weisser währe währet zukömmt dauen Vergehung dringet bedenket gederen see che cher lus dici dicis eist cit rie dit ici bel bet ait ube uben por pom Gott ann inn gei Gat mil Mil Wit tief ader Golt daben Sott Läßt eigner vollbrächte geheimnißvollem äusserem Tödte Vergil erbar Bekennet Befreiet Taufet Taufer Bereiter feistem hafter ausstand Rade hieben gewahre voraufgegangen voraufgegangenen Forschet Korh Leidensjahre ausfuhr Caius Korinthiern konnt lautern lautre verliessen Auftreibung Regier vorzüglichstem eigenthümlichem eit sche schie'''.split()
 )
 fix = {w: v for w, v in fix.items() if w not in NOT and (len(w) > 3 or c[v] > 400)}
 for _ in range(3):
@@ -65,7 +66,17 @@ fix |= {
     'Rahe': 'Ruhe',
     'bedenten': 'bedeuten',
     'bingen': 'hingen',
+    'weiben': 'weihen',
+    'Schen': 'Scheu',
+    'Ahnlichleit': 'Ähnlichkeit',
 }
+# the dots of capitals are small, and often lost: Agypten, Ubel
+dots = {w: dict(zip('AOU', 'ÄÖÜ'))[w[0]] + w[1:] for w in bad if w[0] in 'AOU'}
+low = unknown(v.lower() for v in dots.values())
+new = {v for v in unknown(dots.values()) if v.lower() in low}
+OLD = r'Ä(gypt|hnl|thiop|rgern)|Ü(ber..|bel..)|Öl(baum|berg)'
+PLAIN = {'Ander', 'Ara', 'Atzung', 'Außerkirchlichen', 'Augt', 'Olass', 'Ose', 'Ubera'}
+fix |= {w: fix.get(v, v) for w, v in dots.items() if w not in PLAIN and (v not in new or re.match(OLD, v))}
 # scraps of words, `em` and `ch`, are frequent in so much text
 known = sorted(w for w in c if len(w) > 1 and (c[w] >= (25 if len(w) > 2 else 200) and w not in bad or good[w] > 1 and len(w) > 2))
 seen = sorted(w for w in c if len(w) > 3 and c[w] > 1 and w not in bad)
