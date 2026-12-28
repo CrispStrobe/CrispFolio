@@ -2,19 +2,26 @@ import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
 import 'athenaeus_quotes.dart';
+import 'gellius_quotes.dart';
 import 'report.dart';
 import 'tei.dart';
 
-/// Imports the *Deipnosophistae* of Athenaeus, who quotes some two hundred poets, most of them lost
-/// otherwise. The layer [speakerLayer] has at each word of a quotation who wrote it ([athenaeusQuotes]),
-/// and `Athenaeus` at all others, those of quotations without a certain author among them.
-ImportResult importAthenaeus(
+/// Whom an author quotes: the quotations of an edition by their number from 0, and all that there are
+/// in the file. Those that are [setOff] as blocks are counted, or everything in quotation marks. The rest is
+/// [by] the author himself.
+typedef Quotations = ({String by, bool setOff, int count, Map<String, String> authors});
+
+/// Imports a work that has much of what is lost otherwise, the *Deipnosophistae* of Athenaeus with some two
+/// hundred poets or the *Noctes Atticae* of Gellius with the early Roman historians. The layer
+/// [speakerLayer] has at each word of a quotation who wrote it, and the author of the work at all others,
+/// those of quotations without a certain author among them. Null if nobody has told whom it quotes.
+ImportResult? importQuotations(
   String source,
   PackInfo info, {
-  Map<String, ({int count, Map<String, String> authors})> quotes = athenaeusQuotes,
+  Map<String, Quotations> quotes = const {...athenaeusQuotes, ...gelliusQuotes},
 }) {
   final known = quotes[info.id];
-  if (known == null) return importTei(source, info, cited: true);
+  if (known == null) return null;
   var fits = false;
   final writers = <XmlElement, String>{};
   final result = importTei(
@@ -26,13 +33,15 @@ ImportResult importAthenaeus(
       final body = text.descendantElements.firstWhere((e) => e.localName == 'body');
       final found = [
         for (final e in body.descendantElements)
-          if (_isBlock(e) && !e.ancestorElements.any((a) => _isBlock(a) || a.localName == 'note'))
+          if (known.setOff
+              ? _isBlock(e) && !e.ancestorElements.any((a) => _isBlock(a) || a.localName == 'note')
+              : e.localName == 'q' || e.localName == 'quote')
             e,
       ];
       // In another state of the file the numbers would name the wrong ones.
       if (!(fits = found.length == known.count)) return;
       for (final e in body.childElements) {
-        if (e.localName == 'div') writers[e] = 'Athenaeus';
+        if (e.localName == 'div') writers[e] = known.by;
       }
       known.authors.forEach((author, numbers) {
         for (final run in numbers.split(' ')) {

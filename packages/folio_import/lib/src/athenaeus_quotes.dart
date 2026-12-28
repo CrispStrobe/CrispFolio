@@ -8,8 +8,12 @@
 /// of Kaibel's with the same words.
 library;
 
-const athenaeusQuotes = <String, ({int count, Map<String, String> authors})>{
+import 'quotations.dart';
+
+const athenaeusQuotes = <String, Quotations>{
   'tlg0008.tlg001.perseus-grc3': (
+    by: 'Athenaeus',
+    setOff: true,
     count: 3107,
     authors: {
       'Achaeus Eretriensis':
@@ -337,6 +341,8 @@ const athenaeusQuotes = <String, ({int count, Map<String, String> authors})>{
     },
   ),
   'tlg0008.tlg001.perseus-grc4': (
+    by: 'Athenaeus',
+    setOff: true,
     count: 3053,
     authors: {
       'Achaeus Eretriensis':

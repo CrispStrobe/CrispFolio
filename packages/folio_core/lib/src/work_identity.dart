@@ -424,6 +424,7 @@ class Corpus<T> {
         final title = switch (id.split('.').first) {
           'tlg7000' => 'Epigrammata',
           'tlg0008' => 'Apud Athenaeum',
+          'phi1254' => 'Apud Gellium',
           _ => 'Fragmenta in catenis',
         };
         final key =

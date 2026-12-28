@@ -4,8 +4,17 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
-- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
-  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
+- **Greek and Latin word links.** Training now uses 45 volumes of Migne. In
+  three held-out volumes, coverage grew by one percentage point at comparable
+  precision ([method](DESIGN.md#collections)).
+- **Who speaks in the *Saturnalia*.** A table of 264 changes of speaker
+  identifies fourteen people across seven books. Search for
+  `speaker:Servius nux` or `speaker:Horus anulus`. If the source changes
+  and a cue no longer matches, the importer warns and leaves the text unlabelled.
+- **Whom Gellius quotes.** The *Noctes Atticae* now identify the speakers of
+  1,353 quotations and speeches of six words or more. Each attribution was
+  checked in context. Search for `speaker:Cato terra*` or `speaker:Favorinus`.
+  The author index includes 53 fragmentary writers under *Apud Gellium*.
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.

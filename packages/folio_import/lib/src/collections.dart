@@ -4,7 +4,6 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'anthology.dart';
-import 'athenaeus.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
@@ -26,6 +25,7 @@ import 'migne_greek.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
+import 'quotations.dart';
 import 'report.dart';
 import 'scta.dart';
 import 'paged_tei.dart';
@@ -34,6 +34,7 @@ import 'talmud_lines.dart' show Beside;
 import 'tei.dart';
 import 'translators.dart';
 import 'treebanks.dart';
+import 'turns.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'works/arabic_vocalized.g.dart' as vocalized;
@@ -481,8 +482,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       // The Catenae Graecorum Patrum in Novum Testamentum.
       if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
       if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
-      if (work.id.startsWith('tlg0008.tlg001.')) return importAthenaeus(source, info);
-      return importTei(source, info, cited: true);
+      return importQuotations(source, info) ?? importTei(source, info, cited: true);
     };
 
 /// The numbers in `7 20-23`, which may also be `1234a`.
@@ -1424,16 +1424,20 @@ final List<Collection> collections = [
     licence: 'LicenseRef-Public-Domain',
     credit: 'LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit',
     source: 'https://penelope.uchicago.edu/Thayer/E/Roman/home.html',
-    build: (info, work, fetch) async => importLacusCurtius(
-      await _pages(
-        work.language == 'grc'
-            ? 'cltk/greek_text_lacus_curtius/40e5bf04c3697f371952a27fa86b54fc88025b73/html'
-            : 'cltk/latin_text_lacus_curtius/b00b7b44ee10398e31ed11967bf98d5725cdfd9b/html',
-        work,
-        fetch,
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async {
+      final result = importLacusCurtius(
+        await _pages(
+          work.language == 'grc'
+              ? 'cltk/greek_text_lacus_curtius/40e5bf04c3697f371952a27fa86b54fc88025b73/html'
+              : 'cltk/latin_text_lacus_curtius/b00b7b44ee10398e31ed11967bf98d5725cdfd9b/html',
+          work,
+          fetch,
+        ),
+        info,
+      );
+      nameTurns(result, info.id);
+      return result;
+    },
   ),
   Collection(
     id: 'latin-library',

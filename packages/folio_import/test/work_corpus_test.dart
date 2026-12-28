@@ -350,6 +350,7 @@ void main() {
         final title = switch (id.split('.').first) {
           'tlg7000' => 'Epigram',
           'tlg0008' => 'Apud Athenaeum',
+          'phi1254' => 'Apud Gellium',
           _ => 'Fragmenta in catenis',
         };
         expect(works!.single.title, startsWith(title), reason: name);
