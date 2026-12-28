@@ -1653,11 +1653,13 @@ const french = {
   'Resume all': 'Tout reprendre',
   'Save session': 'Enregistrer la session',
   'Session "{0}" saved': 'Session « {0} » enregistrée',
+  'Session "{0}" updated': 'Session « {0} » mise à jour',
   'Session name': 'Nom de la session',
   'Sessions': 'Sessions',
   'Sessions and downloads': 'Sessions et téléchargements',
   'Some assets in "{0}" are not on this device any more. Download them now?': 'Certains textes de « {0} » ne sont plus présents sur cet appareil. Les télécharger maintenant ?',
   'The download queue is empty. Add assets here or open a session with missing texts.': 'La file de téléchargement est vide. Ajoutez des textes ici ou ouvrez une session dont certains textes manquent.',
+  'Update active session': 'Mettre à jour la session active',
   '{0} active downloads': '{0} téléchargements actifs',
   '{0} assets are not installed on this device':
       '{0} textes ne sont pas installés sur cet appareil',

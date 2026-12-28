@@ -13,7 +13,14 @@ class _RowStyle {
     required List<Pack> extraColumns,
   }) : narrow = MediaQuery.sizeOf(context).width < 600,
        columns = view == ReadingView.columns,
-       theme = Theme.of(context) {
+       theme = Theme.of(context),
+       textScaler = MediaQuery.textScalerOf(context),
+       parentDirection = Directionality.of(context) {
+    colors = theme.colorScheme;
+    markedColor = markColor(context);
+    selectionColor =
+        DefaultSelectionStyle.of(context).selectionColor ?? colors.primary.withValues(alpha: 0.3);
+    numStyle = theme.textTheme.bodyMedium?.copyWith(color: colors.tertiary);
     gutter = !narrow
         ? 60.0
         : columns
@@ -24,23 +31,13 @@ class _RowStyle {
     small = size * 0.92;
     sourceStyle = readingStyle(context, pack.info.language, size);
     // The number stands on the first line, however high the script makes it.
-    line = MediaQuery.textScalerOf(context).scale(sourceStyle.fontSize!) * sourceStyle.height!;
-    final variant = theme.colorScheme.onSurfaceVariant;
+    line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
+    final variant = colors.onSurfaceVariant;
     sourceTitleStyle = readingStyle(
       context,
       pack.info.language,
       shelf.textSize,
     ).copyWith(color: variant);
-    final below = view != ReadingView.columns;
-    for (final p in [?beside, ...extraColumns]) {
-      final base = readingStyle(context, p.info.language, small);
-      otherStyles[p] = below ? base.copyWith(color: variant) : base;
-      otherTitleStyles[p] = readingStyle(
-        context,
-        p.info.language,
-        shelf.textSize,
-      ).copyWith(color: variant);
-    }
     bySentence = shelf.bySentence;
     showPoints = shelf.showPoints;
     showCaseEndings = shelf.showCaseEndings;
@@ -52,16 +49,40 @@ class _RowStyle {
     scoreColors = shelf.scoreColors;
     scoreLabels = shelf.scoreLabels;
     arabicMetre = shelf.arabicLetters == ArabicLetters.metre;
+    sourceHasEdition = showEdition && pack.hasLayer(editionLayer);
+    sourceDiplomatic = !showEdition && hasDiplomaticAnnotations(pack);
+    sourceIsArabic = isArabic(pack.info.language);
+    final below = view != ReadingView.columns;
+    for (final p in [?beside, ...extraColumns]) {
+      final base = readingStyle(context, p.info.language, small);
+      otherStyles[p] = below ? base.copyWith(color: variant) : base;
+      otherTitleStyles[p] = readingStyle(
+        context,
+        p.info.language,
+        shelf.textSize,
+      ).copyWith(color: variant);
+      otherHasEdition[p] = showEdition && p.hasLayer(editionLayer);
+      otherDiplomatic[p] = !showEdition && hasDiplomaticAnnotations(p);
+      otherIsArabic[p] = isArabic(p.info.language);
+    }
   }
 
   final Shelf shelf;
   final ThemeData theme;
+  final TextScaler textScaler;
+  final TextDirection parentDirection;
   final bool narrow;
   final bool columns;
+  late final ColorScheme colors;
+  late final Color markedColor, selectionColor;
+  late final TextStyle? numStyle;
   late final double gutter, size, small, line;
   late final TextStyle sourceStyle, sourceTitleStyle;
   final otherStyles = <Pack, TextStyle>{};
   final otherTitleStyles = <Pack, TextStyle>{};
+  final otherHasEdition = <Pack, bool>{};
+  final otherDiplomatic = <Pack, bool>{};
+  final otherIsArabic = <Pack, bool>{};
   late final bool bySentence,
       showPoints,
       showCaseEndings,
@@ -71,8 +92,22 @@ class _RowStyle {
       showGlosses,
       scoreColors,
       scoreLabels,
-      arabicMetre;
+      arabicMetre,
+      sourceHasEdition,
+      sourceDiplomatic,
+      sourceIsArabic;
   late final ScoreLimits scoreLimits;
+
+  bool hasEditionOf(Pack pack, bool isSource) => isSource
+      ? sourceHasEdition
+      : (otherHasEdition[pack] ?? (showEdition && pack.hasLayer(editionLayer)));
+
+  bool isDiplomaticOf(Pack pack, bool isSource) => isSource
+      ? sourceDiplomatic
+      : (otherDiplomatic[pack] ?? (!showEdition && hasDiplomaticAnnotations(pack)));
+
+  bool isArabicOf(Pack pack, bool isSource) =>
+      isSource ? sourceIsArabic : (otherIsArabic[pack] ?? isArabic(pack.info.language));
 
   TextStyle styleOf(BuildContext context, Pack pack, bool isSource, {required bool verse}) {
     if (verse) {
@@ -382,7 +417,14 @@ class _RowState extends State<_Row> {
         ),
       );
     }
-    return _words(context, pack, part, isSource: true, marked: widget.marked);
+    return _words(
+      context,
+      pack,
+      part,
+      isSource: true,
+      knownPassage: widget.passage,
+      marked: widget.marked,
+    );
   }
 
   final _lineSuggestions = <(Pack, Pack, int), List<LineProjection>>{};
@@ -410,19 +452,27 @@ class _RowState extends State<_Row> {
     Pack pack,
     Stretch part, {
     required bool isSource,
+    int? knownPassage,
     List<Span> marked = const [],
   }) {
     final rs = widget.rowStyle;
-    final passage = isSource && part.from == part.to ? widget.passage : pack.passageOf(part.from);
+    final passage =
+        knownPassage ??
+        (isSource && part.from == part.to ? widget.passage : pack.passageOf(part.from));
     final verse =
         rs.arabicMetre &&
-        isArabic(pack.info.language) &&
+        rs.isArabicOf(pack, isSource) &&
         hasVowelSigns(markedText(pack, part.from, part.to, marks: rs.showPoints));
     final style = rs.styleOf(context, pack, isSource, verse: verse);
     return PassageText(
       pack: pack,
       from: part.from,
       to: part.to,
+      passage: passage,
+      colors: rs.colors,
+      markedColor: rs.markedColor,
+      textScaler: rs.textScaler,
+      selectionColor: rs.selectionColor,
       lead: part.from == pack.start(passage) ? pack.lead(passage) : leadBefore(pack, part.from),
       style: _isHeading(pack, passage) ? style.copyWith(fontSize: style.fontSize! * 1.2) : style,
       marked: marked,
@@ -435,8 +485,8 @@ class _RowState extends State<_Row> {
       scoreLabels: rs.scoreLabels,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
       caseEndings: verse || rs.showCaseEndings,
-      edition: rs.showEdition && pack.hasLayer(editionLayer),
-      diplomatic: !rs.showEdition && hasDiplomaticAnnotations(pack),
+      edition: rs.hasEditionOf(pack, isSource),
+      diplomatic: rs.isDiplomaticOf(pack, isSource),
       places: rs.showPlaces,
       suggestedLines: rs.showPlaces ? _suggestedLines(pack, passage) : const [],
       citations: isSource ? widget.citations : const [],
@@ -460,7 +510,7 @@ class _RowState extends State<_Row> {
         part.from == otherPack.start(passage) &&
         (alone || otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
     final doubt = part.to == otherPack.end(passage) ? _doubt(theme, otherPack, passage) : null;
-    final words = _words(context, otherPack, part, isSource: false);
+    final words = _words(context, otherPack, part, isSource: false, knownPassage: passage);
     final Widget body = !showRef && doubt == null
         ? words
         : Column(
@@ -529,12 +579,15 @@ class _RowState extends State<_Row> {
     final line = rs.line;
 
     final marked = shelf.markAt(pack.info.id, ref);
+    final dot = ref.lastIndexOf('.');
+    final rawTail = dot < 0 ? ref : ref.substring(dot + 1);
+    final tail = rawTail.startsWith('head') ? rawTail.replaceFirst(_headRef, '¶') : rawTail;
     final numLabel = Text(
-      '${ref.split('.').last.replaceFirst(_headRef, '¶')}${marks ? ' †' : ''}',
+      marks ? '$tail †' : tail,
       maxLines: 1,
       overflow: TextOverflow.fade,
       softWrap: false,
-      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
+      style: rs.numStyle,
     );
     final number = SelectionContainer.disabled(
       child: Semantics(
@@ -746,12 +799,15 @@ class _RowState extends State<_Row> {
             ],
           );
 
+    final Widget aligned = direct == rs.parentDirection
+        ? body
+        : Directionality(textDirection: direct, child: body);
     return Center(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3),
-          child: Directionality(textDirection: direct, child: body),
+          child: aligned,
         ),
       ),
     );
