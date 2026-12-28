@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Arrian and Dionysius Thrax in English.** Arrian's *Indica*, chapters 1 to 17, his *Voyage round the Black Sea* and the oldest Greek grammar, from Wikisource, 13,000 words, stand beside the Greek.
+  The *Voyage* has no numbers in the print of 1805; each of its 25 chapters begins where the Greek does.
+- **Misprints in the works from Wikisource.** Some 430 mistakes in 63 works are mended, among them words that the scans divided, `there- fore`, and words that our converter had lost: “everything” and “prodigy”
+  in Cicero, the “Sing” with which *Hero and Leander* begins. See [Sources](SOURCES.md#ancient-and-medieval-works-in-english-wikisource).
 - **Marks of notes in the *Monumenta*.** The TEI of ten volumes, eight of them charters, had lost the letters of the note marks but kept what stood beside them: `nostriʹ)`, `gratia)`, `Rihdrudʹ`.
   These 23,600 brackets and strokes are gone, so that a search finds these words, and words divided at the end of a line are whole where such a mark had prevented it.
   Real brackets and the numbers of articles, `13)`, stay. All 153 volumes were imported before and after; only these and three with broken codes of letters differ.

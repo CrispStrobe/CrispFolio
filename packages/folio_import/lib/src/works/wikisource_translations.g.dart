@@ -87,7 +87,7 @@ wikisource.sophocles-trachiniae	en	81	Sophocles	Trachiniae	The Tragedies of Soph
 wikisource.sophocles-ajax	en	89	Sophocles	Ajax	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-ajax.xml
 wikisource.sophocles-philoctetes	en	98	Sophocles	Philoctetes	The Tragedies of Sophocles, second edition (London, 1878); tr. Edward Hayes Plumptre	wikisource/sophocles-philoctetes.xml
 wikisource.aeschylus-agamemnon-swanwick	en	97	Aeschylus	Agamemnon	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-agamemnon-swanwick.xml
-wikisource.aeschylus-libation-bearers-swanwick	en	68	Aeschylus	Libation Bearers	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-libation-bearers-swanwick.xml
+wikisource.aeschylus-libation-bearers-swanwick	en	67	Aeschylus	Libation Bearers	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-libation-bearers-swanwick.xml
 wikisource.aeschylus-eumenides-swanwick	en	64	Aeschylus	Eumenides	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-eumenides-swanwick.xml
 wikisource.aeschylus-persians-swanwick	en	63	Aeschylus	Persians	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-persians-swanwick.xml
 wikisource.aeschylus-seven-against-thebes-swanwick	en	66	Aeschylus	Seven Against Thebes	The Dramas of Aeschylus, fourth edition (London, 1886); tr. Anna Swanwick	wikisource/aeschylus-seven-against-thebes-swanwick.xml
@@ -118,4 +118,7 @@ wikisource.al-ghazali-confessions	en	75	Abū Ḥāmid al-Ghazālī	al-Munqidh mi
 wikisource.al-ghazali-alchemy-of-happiness-homes	en	209	Abū Ḥāmid al-Ghazālī	The Alchemy of Happiness	The Alchemy of Happiness (Albany, 1873), from the Turkish; tr. Henry Augustus Homes	wikisource/al-ghazali-alchemy-of-happiness-homes.xml
 wikisource.kalevala	en	1011	Kalevala	Kalevala	Kalevala: The Land of the Heroes (London, 1907); tr. William Forsell Kirby	wikisource/kalevala.xml
 wikisource.snorri-sturluson-heimskringla	en	2087	Snorri Sturluson	Heimskringla	The Heimskringla; or, Chronicle of the Kings of Norway (London, 1844); tr. Samuel Laing	wikisource/snorri-sturluson-heimskringla.xml
+wikisource.arrian-indica	en	46	Arrian	Indica	Ancient India as Described by Megasthenês and Arrian (Calcutta, 1877); tr. John Watson McCrindle	wikisource/arrian-indica.xml
+wikisource.arrian-periplus-ponti-euxini	en	37	Arrian	Periplus Ponti Euxini	Arrian’s Voyage Round the Euxine Sea (Oxford, 1805); tr. William Falconer	wikisource/arrian-periplus-ponti-euxini.xml
+wikisource.dionysius-thrax-ars-grammatica	en	32	Dionysius Thrax	Ars grammatica	The Grammar of Dionysios Thrax (St. Louis, 1874); tr. Thomas Davidson	wikisource/dionysius-thrax-ars-grammatica.xml
 ''';

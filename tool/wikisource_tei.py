@@ -19,6 +19,7 @@ import wikisource_german
 from wikisource_french import french
 from early_tei import HERE, Chapter, divided, escape, roman, sections, squeeze
 
+CORRECTIONS = json.load(open(f'{HERE}/wikisource_corrections.json', encoding='utf8'))
 LINE, MARK, HEAD = '\x06', '\x0e%s\x0f', '\x04%s\x05'
 # The templates of another Wikisource: a function (name, what it is given) -> text, or None for those that are as in the English one.
 LOCAL = None
@@ -32,7 +33,7 @@ running header|rvh|sidenotes begin|sidenotes end|small scan link|smaller block/s
 ts|x-larger block/s|x-larger block/e|cb/s|cb/e|note|ref|listen|peh|plainlist|section|dtpl|dotted toc page listing|dotted toc line|similar
 other versions|pagename|namespace|nopt|***|*|separator|float right|toc row 1-dot-1|toc row 2-1|toc row 1-1-1|templatestyles|versions|portal
 wikipediaref|sisterlinks|disambiguation|see also|image missing|missing image|illustration|raw image|img float|freedimg|float left|missing table
-overfloat image|left|pn|page number|loop|small ref|errata list|sidenote|float'''.replace('\n', '|').split('|')) | {'anchor'}
+overfloat image|left|pn|page number|loop|small ref|errata list|sidenote|float|refn'''.replace('\n', '|').split('|')) | {'anchor'}
 PARAGRAPH = {'nop', 'parabr', 'pbr', 'paragraph break', 'dhr', 'pb', 'ppb', 'rule', 'page break', 'padded page break', 'custom rule', '***'}
 SPACE = {'gap', 'em', 'wsp', 'fqm', 'nbsp', 'spaces', '3sp', 'phantom'}
 SAID = {"'": '’', '!': '|', "' \"": '’”', '" \'': '“‘', "\" '": '“‘', '...': '…', 'longdash': '—', 'long dash': '—', 'bar': '—', '--': '—', '---': '—', 'long s': 's',
@@ -76,7 +77,16 @@ def template(m):
         n = re.sub(r'\D+$', '', squeeze(n))
         return MARK % n if n.isdigit() else ''
     if name in ('hws', 'hyphenated word start'):
-        return given.get('2', one)
+        # A word that goes on overleaf: its first part and the whole word, or its two parts, with or without names.
+        if 's' in given and 'e' in given:
+            return given['s'] + given['e']
+        two = given.get('2', one)
+        return two if 'title' not in given or two.lower().startswith(one.lower()) else given['title']
+    if name in ('sp', 'initial'):
+        # Letters set apart, and the last one or the rest of the word.
+        return one + given.get('2', '')
+    if name == 'lang block':
+        return given.get('2', '')
     if name in ('hwe', 'hyphenated word end'):
         return ''
     if name in PARAGRAPH:
@@ -440,6 +450,19 @@ def prose(s):
     return out
 
 
+def corrected(work, s):
+    """The passages without mistakes of the transcription. The words are listed in wikisource_corrections.json."""
+    if LOCAL:
+        return s
+    # Words that the scan divides at the end of a line, and a blank before a full stop that is not one of three.
+    s = re.sub(r'¬(?!\s*combat)\s*', '', s)
+    s = re.sub(r'(?<=[^\s.]) \.(?=\s*(?:$|[<\])”"’\']))|(?<=[^\s.]) \.(?= [^\s.])', '.', s)
+    for old, new in CORRECTIONS.get(work['id'], []):
+        s, n = re.subn(rf'(?<!\w){re.escape(old)}(?!\w)', lambda m: new, s)
+        assert n, (work['id'], old)
+    return s
+
+
 def convert(work, wiki):
     """The TEI of a work, and how many passages it has."""
     tree, seen = {}, []
@@ -474,7 +497,7 @@ def convert(work, wiki):
                 out += f'<div type="textpart" subtype="section" n="{n}">\n{prose(x)}</div>\n'
         return out
 
-    return header(work) + write(tree, 0) + '</div>\n</body></text>\n</TEI>\n', len(seen)
+    return header(work) + corrected(work, write(tree, 0)) + '</div>\n</body></text>\n</TEI>\n', len(seen)
 
 
 def header(work):

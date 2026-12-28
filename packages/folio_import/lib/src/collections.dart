@@ -661,7 +661,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 const _persianCommit = '7cfe14e1a87f25040ec07ea7c34d0eb0196bd148';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
-const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
+const _wikisourceCommit = '62090baea9eb977d9df1d53d4420a87b2772fe42';
 
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '418596adaf98666472e4ffce1ecfe0dd752ce095';
@@ -1774,9 +1774,9 @@ final List<Collection> collections = [
     credit: 'The volunteers of Wikisource; divided and numbered for this program',
     source: 'https://en.wikisource.org',
     notes: const [
-      'The volunteers compared 79 of the 117 works with the printed pages, but only half of the Anabasis. The others can '
+      'The volunteers compared 82 of the 120 works with the printed pages, but only half of the Anabasis. The others can '
           'have more mistakes.',
-      'Introductions and notes of the editors are left out.',
+      'Introductions and notes of the editors are left out. McCrindle translated only chapters 1 to 17 of the Indica.',
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
           'the translation where the original is cited by other numbers.',
     ],
