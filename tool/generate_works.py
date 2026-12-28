@@ -1313,6 +1313,7 @@ def hebrew_wikisource():
 def arabic_wikisource():
     return wikisource('Arabic', 'ar', {'history': 'History', 'geography': 'Geography and travel', 'literature': 'Literature',
                                        'language': 'Language', 'thought': 'Law, theology and philosophy',
+                                       'law': 'Law and its principles', 'hadith': 'Hadith and its scholars',
                                        'science': 'Science and learning'})
 
 
