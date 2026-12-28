@@ -6,6 +6,8 @@ Completed plan items and lanes, newest first.
 
 - **Volumes 41 to 43 of the Patrologia Graeca (Epiphanius) have their Latin, too**, from scans by Google that the Internet Archive read as Greek
   and Latin. 302,386, 331,403 and 400,572 words; of the longer ones 90, 90 and 81 % are in other Latin texts. Volume 43 has French notes to Nonnus.
+- **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
+  could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
 - **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
   3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
