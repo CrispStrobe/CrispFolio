@@ -21,6 +21,7 @@ void main() {
       'distilled',
       'continued',
       'tafsir',
+      'tafsir-encoder',
     ]);
     expect(crispNlpOptions('grc').map((m) => m.variant), [null, 'expanded']);
     expect(crispNlpOptions('el'), isEmpty);
@@ -43,6 +44,23 @@ void main() {
     expect(model.sha256, '99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05');
     expect(model.address, endsWith('/arabic-tafsir/ar_v3_tafsir-mixed.gguf'));
     expect(crispNlpFor('ar'), isNot(same(model)));
+    expect(crispNlpOptions('ar'), contains(model));
+  });
+
+  test('the contextual Qurʾanic Arabic model has its own pinned download and alias', () {
+    final model = crispNlpFor('AR-TAFSIR-ENCODER')!;
+    expect(model.id, 'nlp-ar-v3-tafsir-encoder');
+    expect(model.language, 'ar');
+    expect(model.megabytes, 14);
+    expect(model.sha256, 'bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder/ar_v3_tafsir-encoder-mixed.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('ar'), isNot(same(model)));
+    expect(crispNlpFor('ar-tafsir'), isNot(same(model)));
     expect(crispNlpOptions('ar'), contains(model));
   });
 
