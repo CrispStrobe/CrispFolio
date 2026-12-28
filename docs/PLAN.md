@@ -190,7 +190,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **Philosophy and theology before 1901, next.** French originals (Descartes, Pascal, Malebranche, Montesquieu, Rousseau) from French Wikisource; English ones (Hooker, Cudworth, Berkeley,
   Butler) from Early English Books and Project Gutenberg; Latin ones (Spinoza, Leibniz, Wolff). For the German volumes, find the 158 formulas that
   [the archive left empty](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv) in the scans.
-- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; sixty-seven are in.
+- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; seventy are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).

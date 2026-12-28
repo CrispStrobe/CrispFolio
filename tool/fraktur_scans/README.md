@@ -5,6 +5,8 @@ our corrections: the folder [`fathers-de-scans-by-hand`](https://huggingface.co/
 
 1. `read_volumes.py SECONDS` takes the page images of the volumes in `order.txt` from the Internet Archive and reads them with Tesseract and the model
    [`frak2021`](https://ub-backup.bib.uni-mannheim.de/~stweil/tesstrain/frak2021/) of Mannheim University Library. 98.8 % of the words of Ambrose's *De fuga saeculi* were right.
+   Volumes that Google scanned have no JP2 images, and their TIFF images are often tiny or lack the edge of a page; `read_volumes.py` draws the pages from the PDF instead.
+   `other_copy.py VOLUME COPY FIRST LAST PAGE` fills in pages that a scan lacks from another copy of the same print.
 2. `lex.py FOLDER` (with proofread TEI) and `fix.py` collect misread words (`mebr` for `mehr`), but only if a German dictionary does not know them.
    Then `again.py` reads the worst pages a second time, and the word lists are made anew.
    `tall.py VOLUME…` repairs lines whose first word was read together with the first letter of the short line below.
@@ -17,4 +19,5 @@ our corrections: the folder [`fathers-de-scans-by-hand`](https://huggingface.co/
 4. `chap.py` finds the numbered chapters: of all rising rows of numbers the best one, so that a misread number is taken where it fits.
    In a commentary on the psalms, the running heads (`Erklärung des 24. Psalmes`) limit the numbers.
 5. `tei.py OUT [part of an id]` writes the works that [`german_scans_works.json`](../german_scans_works.json) lists, and says which chapters and sections are missing.
+   In a dialogue (`speakers`), every speech becomes a paragraph.
 6. `against.py OURS THEIRS LEVEL` compares numbers and lengths with another edition.

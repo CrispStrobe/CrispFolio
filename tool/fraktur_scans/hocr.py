@@ -83,6 +83,10 @@ def volume(d):
                 above, l['t'] = l['t'].split('\n')
                 out[n][1].insert(out[n][1].index(l), dict(l, t=above, top=l['top'] - 110, bot=l['bot'] - 110))
         out[n][1] = [l for l in out[n][1] if l['t']]
+    for _, L in out.values():
+        for l in L:
+            # a speck after the last word
+            l['t'] = re.sub(r'(?<=[.,?!:;ꝰ“]) ö$', '', l['t'])
     with open(os.path.dirname(os.path.abspath(__file__)) + '/../german_scans_works.json', encoding='utf8') as f:
         for a, b in json.load(f)['volumes'].get(vol, {}).get('twice', []):
             for n in range(a, b + 1):
