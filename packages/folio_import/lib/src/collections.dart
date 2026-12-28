@@ -655,6 +655,14 @@ Uri _catalog(String place) => Uri.parse(
 Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) async =>
     importPaged(await fetch(_catalog(work.place)), info);
 
+/// A volume of the Deutsches Textarchiv, or a book of Luther's New Testament of 1522 in verses.
+Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) async {
+  final text = await _verifiedWitness(work, fetch);
+  return work.book == null
+      ? importPaged(text, info)
+      : importTei(text, info, prepare: notesBeforeWords);
+}
+
 Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
     importGreekEdition(await fetch(_catalog(work.place)), info);
 
@@ -2296,6 +2304,26 @@ final List<Collection> collections = [
       'Only the TEI volumes are mirrored; the site’s analysis tools are not included.',
     ],
     build: _idealismEdition,
+  ),
+  Collection(
+    id: 'german-thought',
+    title: 'German philosophy and theology before 1901',
+    about:
+        'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, '
+        'Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522',
+    licence: 'CC-BY-SA-4.0',
+    licenceSummary: 'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0',
+    credit:
+        'Deutsches Textarchiv, Berlin-Brandenburgische Akademie der Wissenschaften, '
+        'https://www.deutschestextarchiv.de; each work names its page there',
+    source: 'https://www.deutschestextarchiv.de',
+    notes: const [
+      'The spelling, the letters and the errors are those of the prints.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
+      'The prints of 1522 have no verses: the Deutsches Textarchiv says where they begin.',
+      'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.',
+    ],
+    build: _germanThought,
   ),
   Collection(
     id: 'byzantine-nt',

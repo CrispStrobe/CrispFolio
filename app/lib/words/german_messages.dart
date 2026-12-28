@@ -4,10 +4,8 @@
 const germanMessages = {
   "Public domain and CC BY-SA 3.0 US, depending on the edition":
       "Je nach Ausgabe gemeinfrei oder CC BY-SA 3.0 US",
-  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
-      "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",
-  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
-      "Die historischen Hafis-Übersetzungen sind gemeinfrei. Für die Perseus-Ausgaben von Clarke und Hammer-Purgstall gilt CC BY-SA 3.0 US. In den Store-Versionen sind diese Ausgaben nicht zum Download verfügbar.",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.": "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.": "Die historischen Hafis-Übersetzungen sind gemeinfrei. Für die Perseus-Ausgaben von Clarke und Hammer-Purgstall gilt CC BY-SA 3.0 US. In den Store-Versionen sind diese Ausgaben nicht zum Download verfügbar.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, TEI, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
   'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',
@@ -409,6 +407,16 @@ const germanMessages = {
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Edition Deutscher Idealismus',
   'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes': 'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe und Schiller in der Edition Deutscher Idealismus: 305 deutsche TEI-Bände',
+  'German philosophy and theology before 1901': 'Deutsche Philosophie und Theologie vor 1901',
+  'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel und andere in den Drucken ihrer Zeit, dazu Luthers Neues Testament von 1522',
+  'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 oder 2.0, CC BY 4.0 oder CC0',
+  'The spelling, the letters and the errors are those of the prints.':
+      'Schreibung, Buchstaben und Fehler sind die der Drucke.',
+  'The prints of 1522 have no verses: the Deutsches Textarchiv says where they begin.':
+      'Die Drucke von 1522 haben keine Verse: Wo sie beginnen, sagt das Deutsche Textarchiv.',
+  'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.': 'Brüche stehen in einer Zeile, etwa m/(c + v). Formeln, die in der Quelle fehlen, sind als Lücken bezeichnet.',
+  'Formulas that the source does not have': 'Formeln, die in der Quelle fehlen',
+  'Formulas that are shown in TeX': 'Formeln, die in TeX angezeigt werden',
   'Byzantine Greek New Testament (unaccented)':
       'Byzantinisches griechisches Neues Testament (ohne Akzente)',
   'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books': 'Der byzantinische Text der Robinson-Pierpont-Ausgabe in unakzentuiertem, unbehauchtem Griechisch: alle 27 Bücher',
