@@ -13,14 +13,21 @@ const browser = await chromium.launch({
   timeout: 120000,
   args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
 });
+let page;
 try {
-  const page = await browser.newPage({locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 900}});
+  page = await browser.newPage({locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 900}});
   page.setDefaultTimeout(90000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const tree = () => page.locator('body').ariaSnapshot();
   const tap = async (name, role = 'button') => {
-    await page.getByRole(role, {name}).first().click({force: true});
+    const locator = page.getByRole(role, {name}).first();
+    // Flutter exposes some dropdowns as a labelled semantics node.
+    if (role === 'button' && !await locator.count()) {
+      await page.locator('flt-semantics').filter({hasText: name}).last().click({force: true, timeout: 15000});
+    } else {
+      await locator.click({force: true});
+    }
     await page.waitForTimeout(750);
   };
   const filter = async (name, query) => {
@@ -103,10 +110,7 @@ try {
     await page.waitForTimeout(500);
   }
   await expectText('Model catalogue');
-  const catalogue = page.getByRole('button', {name: /Model catalogue/});
-  if (await catalogue.count()) await tap(/Model catalogue/);
-  else await page.locator('flt-semantics').filter({hasText: /Model catalogue/}).last().click({force: true});
-  await page.waitForTimeout(950);
+  await tap(/Model catalogue/);
   await filter(/Search models/, 'ugarit');
   await expectText('UGARIT grc-alignment');
   // Simulate an old cached worker during startup. The page must never pass
@@ -136,6 +140,12 @@ try {
   assert.ok(oldWorkers > 0);
   assert.deepEqual(errors, []);
   console.log('Model search, stale worker fallback and downloads after restart passed');
+} catch (error) {
+  if (page && !page.isClosed()) {
+    const snapshot = await page.locator('body').ariaSnapshot({timeout: 3000}).catch(() => '');
+    console.error(snapshot.slice(-2300));
+  }
+  throw error;
 } finally {
   await browser.close();
 }

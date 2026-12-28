@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Reader and sessions.** Plain passages defer word offsets until needed.
+  Rows share their text styles. Readers can update a saved session in
+  place and see download progress. After reopening, unfinished downloads
+  wait for the user to resume them.
+
 - **Magen Avraham, Taz, Shakh, *Mishnah Berurah* and others beside the Shulchan Arukh; *Beit Yosef*, *Bach*, *Drisha* and *Prisha* beside
   the Tur.** 48 commentaries show what they say on each section. Marks in the old editions tell where each of the 184,840 comments
   belongs ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
