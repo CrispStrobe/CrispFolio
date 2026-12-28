@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Who speaks in Plato.** The 29 dialogues of the Plato Reader that name their speakers now have the
+  layer `speaker`, in Greek and in English: `speaker:Socrates virtue` finds only his own words. A short
+  table of the persons of each dialogue tells what `ΚΡ.` or `Pol.` stands for. In 26 of them at least
+  99 % of the words agree with the names in the editions of Perseus, except for the English *Laws* with
+  97.5 %, whose source lacks some names, and the *Epinomis*, where Perseus spells Clinias otherwise.
+  Where one person tells the rest, as in the *Protagoras*, the *Euthydemus* and the *Symposium*, all of
+  it is said by whoever tells it. So are exchanges that have only dashes. Texts that are installed
+  already get the layer when they are downloaded again.
 - **Paragraphs and shifted numbers.** Where a section has more paragraphs in one text than in the
   other, or where the lengths show that the numbers are off for a while, the sentences are compared
   instead of trusting the number. 98.3 % of the words stand beside their own paragraph in works that
