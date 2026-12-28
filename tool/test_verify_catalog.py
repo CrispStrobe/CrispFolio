@@ -14,6 +14,14 @@ class CatalogAudit(unittest.TestCase):
         self.assertTrue(any(key.startswith("vetera-novis.") and key.endswith(".la")
                             for _, key, *_ in rows))
 
+    def test_clarke_ocr_revisions_and_digests(self):
+        rows = {key: (rev, path, digest) for rev, key, path, digest, _ in verify_catalog.entries()}
+        works = json.loads(Path("tool/persian_translations_works.json").read_text())["works"]
+        witnesses = [work for work in works if work["id"].startswith("persian-en.hafez-divan-clarke-ocr-")]
+        self.assertEqual(len(witnesses), 2)
+        for work in witnesses:
+            self.assertEqual(rows[work["id"]], (work["revision"], work["file"], work["sha256"]))
+
     def test_medieval_witness_pins_agree_with_receipt(self):
         rows = {key: (rev, path, digest) for rev, key, path, digest, _ in verify_catalog.entries()}
         batches = json.loads(Path("tool/medieval_witness_published.json").read_text())
