@@ -38,7 +38,7 @@ def rows(collection, root=ROOT):
             seen.add(r["id"])
             provider = {"kaufmann-docx": "independent original DOCX-derived witness",
                         "wikisource-he": "revision-pinned Hebrew Wikisource witness",
-                        "sefaria-exact": "independent historical Sefaria edition"}.get(r.get("kind"), "independent Sefaria edition")
+                        "sefaria-exact": ("independent unreviewed Sefaria community translation" if r.get("quality") == "unreviewed-community-translation" else "independent Sefaria edition")}.get(r.get("kind"), "independent Sefaria edition")
             description = (r["scope"] + "; " + provider + ". "
                            f'{r["nonempty_segments"]} nonempty source segments; '
                            f'{r["empty_segments"]} empty segments.')
