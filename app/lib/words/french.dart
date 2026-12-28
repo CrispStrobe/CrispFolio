@@ -126,6 +126,8 @@ const french = {
   "Classical philology": "Philologie classique",
   "Historical texts": "Textes historiques",
   "Manuscript research": "Étude des manuscrits",
+  "Shared book and chapter; estimated position within the chapter.":
+      "Même livre et chapitre ; position estimée dans le chapitre.",
   "Same editorial address; approximate sentence match.":
       "Même référence éditoriale ; correspondance de phrases approximative.",
   "Same editorial address; estimated position within it.":

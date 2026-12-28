@@ -126,6 +126,8 @@ const german = {
   "Classical philology": "Klassische Philologie",
   "Historical texts": "Historische Texte",
   "Manuscript research": "Handschriftenkunde",
+  "Shared book and chapter; estimated position within the chapter.":
+      "Gleiches Buch und Kapitel; geschätzte Position innerhalb des Kapitels.",
   "Same editorial address; approximate sentence match.":
       "Gleiche Editionsstelle; ungefähre Satzzuordnung.",
   "Same editorial address; estimated position within it.":

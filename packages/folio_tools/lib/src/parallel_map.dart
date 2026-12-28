@@ -28,14 +28,15 @@ Digest _signature(Pack source, Pack target, Uint8List rows) => sha256.convert([
 ) {
   final index = ParallelIndex(source, target);
   final count = source.passageCount;
-  // Direct references already have an index. Bound cold sequence search
+  // Direct references and editorial chapters already have an index. Bound cold sequence search
   // on large books, particularly on web where compute runs synchronously.
   if (passage < 0 ||
       passage >= count ||
       target.tokenCount == 0 ||
       count > 4096 ||
       index._reference ||
-      index._shared) {
+      index._shared ||
+      index._editorialPair) {
     return (result: index.at(passage), replacement: null);
   }
   final size = _headerSize + count * _rowSize;

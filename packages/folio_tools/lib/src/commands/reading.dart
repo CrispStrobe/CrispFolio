@@ -49,6 +49,7 @@ Future<Json> _read(Library library, Json a) async {
       'notes_from': notesFrom,
     if (other != null) ...{
       'beside': _source(other.info),
+      if (registeredEditorialAlignment(pack, other) != null) 'beside_alignment': 'chapter-estimate',
       // Terminals do not agree on where a line from right to left begins.
       'view': pack.info.rightToLeft || other.info.rightToLeft ? 'lines' : view,
     },

@@ -767,7 +767,12 @@ class _ReaderState extends State<_Reader> {
   /// soon done: with the best model that is here, or by what the texts teach.
   Future<void> _linkAlone(Pack other) async {
     final shelf = _shelf!, pack = _pack;
-    if (!shelf.linkAlone || linked(pack, other) || FacingColumns.of(pack, other) != null) return;
+    if (!shelf.linkAlone ||
+        linked(pack, other) ||
+        FacingColumns.of(pack, other) != null ||
+        registeredEditorialAlignment(pack, other) != null) {
+      return;
+    }
     final model = linkModelsFor(
       pack,
       other,
@@ -1426,6 +1431,15 @@ class _ReaderState extends State<_Reader> {
             base: _info,
             compared: compared,
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),
+          ),
+        if (compared.any((other) => registeredEditorialAlignment(_pack, other) != null))
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Text(
+              tr('Shared book and chapter; estimated position within the chapter.'),
+              style: Theme.of(context).textTheme.bodySmall,
+              textAlign: TextAlign.center,
+            ),
           ),
         if (controller.hasLinkNotices) _linkNoticesBanner(controller),
         if (controller.citedRange case final range?) _citedRangeBar(range),

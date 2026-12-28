@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'editorial_alignment.dart';
 import 'facing_columns.dart';
 import 'interlinear.dart';
 import 'line_groups.dart';
@@ -35,6 +36,14 @@ class AlignedLine {
 /// Of the columns of Migne, those that face each other belong together, whatever the passages are.
 List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   if (other != null) {
+    if (registeredEditorialAlignment(pack, other) case final map?) {
+      // A reviewed chapter is shared; do not pretend its projected cuts are
+      // matched sentences. Reveal only the half-open range for each row.
+      return [
+        for (final span in map.spans(pack.start(passage), pack.end(passage)))
+          AlignedLine((from: span.from, to: span.to), map.beside(other, span.from, span.to)),
+      ];
+    }
     if (FacingColumns.of(pack, other) case final facing?) {
       final from = pack.start(passage), to = pack.end(passage), there = facing.beside(from, to);
       // The line of a scan is short enough.
@@ -117,6 +126,10 @@ Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<Align
 
 /// The part of [other] that renders [passage] as a whole.
 List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
+    registeredEditorialAlignment(
+      pack,
+      other,
+    )?.beside(other, pack.start(passage), pack.end(passage)) ??
     FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
     (LineGroups.of(pack, other) == null && partsBeside(pack, passage, other) == null
         ? _whole(other, alongside(pack, passage, other))
@@ -129,6 +142,12 @@ List<Stretch> _whole(Pack pack, List<int> passages) => [
 
 /// The passages of [other] that begin with [passage], for their headings.
 List<int> beginningBeside(Pack pack, int passage, Pack other) {
+  if (registeredEditorialAlignment(pack, other) case final map?) {
+    return [
+      for (final s in map.beside(other, pack.start(passage), pack.end(passage)))
+        if (other.start(other.passageOf(s.from)) == s.from) other.passageOf(s.from),
+    ];
+  }
   if (FacingColumns.of(pack, other) case final facing?) {
     return [
       for (final s in facing.beside(pack.start(passage), pack.end(passage)))
@@ -250,7 +269,9 @@ _Begins _beginning(Pack pack, Stretch s) {
 /// before it, and those that follow it. Sections that [pack] lacks as a whole
 /// are not among them.
 ({List<int> before, List<int> after}) onlyBeside(Pack pack, int passage, Pack other) {
-  if (FacingColumns.of(pack, other) != null) return const (before: [], after: []);
+  if (registeredEditorialAlignment(pack, other) != null || FacingColumns.of(pack, other) != null) {
+    return const (before: [], after: []);
+  }
   final here = alongside(pack, passage, other);
   if (here.isEmpty) return const (before: [], after: []);
   bool missing(int q) => alongside(other, q, pack).isEmpty;
