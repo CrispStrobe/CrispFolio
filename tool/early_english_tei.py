@@ -218,12 +218,15 @@ class Work:
                 s = clean(inline(c), self.words)
                 if s and self.work.get('heads') != 'out':
                     out.append(('head', s))
-            elif name in SILENT or name in self.work.get('silent', []) or name == 'epigraph' and name not in self.work.get('in', []):
+            elif name not in self.work.get('in', []) and (name in SILENT or name in self.work.get('silent', []) or name == 'epigraph'):
                 continue
             elif name == 'epigraph':
                 self.blocks(c, out)
             elif name == 'l':
                 out.append(('l', clean(inline(c), self.words)))
+            elif name == 'lg' and self.work.get('leaf') == 'stanzas' and (c.get('n') or '').isdigit():
+                out.append(('stanza', c.get('n')))
+                self.blocks(c, out)
             elif name == 'sp':
                 said = [clean(inline(x), self.words) for x in c if kind(x) == 'speaker']
                 inside = self.blocks([x for x in c if kind(x) != 'speaker'], [])
@@ -380,7 +383,9 @@ class Work:
         for ref, blocks in self.found:
             heads, body, begun = [], [], False
             for k, s in blocks:
-                if k == 'head':
+                if k == 'stanza':
+                    body.append((k, s))
+                elif k == 'head':
                     h = heading(s) if not begun else squeeze(re.sub('[\x02\x03]', '', s))
                     # The title of the book, where the whole book is the division.
                     title = not begun and (self.work.get('untitled') or self.by and 'book' in self.by[-1] and re.search(r'(?i)\bbooke?s?\b|\blib\b', s) or h.isupper() and not self.by)
@@ -394,8 +399,10 @@ class Work:
                     body.append((k, s))
             if self.work.get('marks'):
                 body = unmarked(body)
+            if self.work.get('strokes'):
+                body = [x for k, s in body for x in ([(k, t) for t in at_strokes(s)] if k == 'p' else [(k, s)])]
             way = self.work.get('leaf', 'whole')
-            for n, s in {'whole': whole, 'paragraphs': paragraphs, 'flowing': flowing, 'numbered': numbered, 'given': lambda b: given(b, self.work['starts']), 'chapters': chapters, 'roman': in_roman, 'verses': verses, 'lines': lines}[way](body):
+            for n, s in {'whole': whole, 'paragraphs': paragraphs, 'flowing': flowing, 'numbered': numbered, 'given': lambda b: given(b, self.work['starts']), 'chapters': chapters, 'roman': in_roman, 'verses': verses, 'lines': lines, 'stanzas': stanzas}[way](body):
                 name = '.'.join(x for x in ref + [n] if x).replace('.+', '')
                 if name in seen:
                     # 15b is the second chapter 15 of the print, and also the second part of a long one.
@@ -404,6 +411,16 @@ class Work:
                 seen.add(name)
                 out.append((name, s))
         return out
+
+
+def at_strokes(s, length=200):
+    """A long paragraph in parts, for the first prints: they have a stroke where later ones have a comma or a full stop."""
+    out = ['']
+    for t in re.split(r'(?<= /) (?=[\x02(]*[A-Z])', s):
+        if len(out[-1].split()) > length:
+            out.append('')
+        out[-1] += (' ' if out[-1] else '') + t
+    return out
 
 
 def unmarked(blocks):
@@ -528,6 +545,17 @@ def verses(blocks, length=30):
     out = [joined(x) for x in out]
     out = [s for s in out if re.search(r'\w', re.sub('\x04[^\x05]*\x05', '', s))]
     return [('', out[0])] if len(out) == 1 else [(f'p{i}', s) for i, s in enumerate(out, 1)]
+
+
+def stanzas(blocks):
+    """The stanzas of a poem by their numbers. What stands between or behind them is not of the poet."""
+    out = []
+    for k, s in blocks:
+        if k == 'stanza':
+            out.append((s, []))
+        elif k == 'l' and out:
+            out[-1][1].append((k, re.sub(r'^\d+\s+', '', s) if not out[-1][1] else s))
+    return [(n, joined(b)) for n, b in out if b]
 
 
 def lines(blocks):

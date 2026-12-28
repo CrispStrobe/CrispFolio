@@ -675,7 +675,7 @@ const _persianCommit = '7cfe14e1a87f25040ec07ea7c34d0eb0196bd148';
 const _wikisourceCommit = 'e44c6ef81fdf5fd3e9e8394f27f9f99262d08dee';
 
 /// Where the translations printed before 1701 are, as tool/early_english_tei.py makes them.
-const _earlyEnglishCommit = '79f7c925fb5aa5eff5500508d1549a03e4aaeac4';
+const _earlyEnglishCommit = '7e4deaf21308e4ab47d0ad98e5f48a643f8f9f1c';
 
 /// Where the French translations from Wikisource are.
 const _wikisourceFrenchCommit = '418596adaf98666472e4ffce1ecfe0dd752ce095';
@@ -1805,7 +1805,7 @@ final List<Collection> collections = [
           'A dot (•) is a letter that could not be read, […] a word or more.',
       'The old translators often shorten, add or work from a French or Latin version: read them beside the original, not in its place.',
       'Prefaces, summaries and notes of the translators are left out. Jones prints his histories between the verses of the Ibis; they are kept.',
-      'Not whole: Diodorus (books 6–10 and 21–40 are lost; their fragments are a text of their own), Statius’ Thebaid (books 1–5), Philostratus (1–2), Martial (a choice), Theodoret (extracts), Polybius (1–5 and extracts), Surrey’s Aeneid (2 and 4).',
+      'Not whole: Diodorus (books 6–10 and 21–40 are lost; their fragments are a text of their own), Statius’ Thebaid (books 1–5), Philostratus (1–2), Martial (a choice), Theodoret (extracts), Polybius (1–5 and extracts), Surrey’s Aeneid (2 and 4). Grotius and Polydore Vergil are shortened by their translators.',
       'p1, p2 are paragraphs or groups of verses, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 '
           'are chapters of the translation where the original is cited by other numbers.',
     ],

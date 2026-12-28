@@ -88,6 +88,17 @@ class EarlyEnglishTei(unittest.TestCase):
         self.assertEqual(passages(book(1, '<p>He * came to `Rome.</p>'))[0]['1'], 'He came to Rome.')
         self.assertIn('* * *', passages(book(1, '<p>He came * * * to Rome.</p>'))[0]['1'])
 
+    def test_stanzas_have_the_numbers_of_the_print(self):
+        verse = lambda n, a, b: f'<lg n="{n}"><l>{a}</l><l>{b}</l></lg>'
+        body = book(1, verse(1, '1 I sing', 'of arms.') + verse(3, 'The third', 'one.') + '<p>A moral of the translator.</p>')
+        self.assertEqual(passages(body, leaf='stanzas')[0], {'1.1': 'I sing / of arms.', '1.3': 'The third / one.'})
+
+    def test_the_first_prints_are_cut_at_their_strokes(self):
+        parts = tei.at_strokes(' / '.join(['And he wente to rome'] * 100))
+        self.assertEqual(len(parts), 3)
+        self.assertTrue(all(s.startswith('And he') for s in parts))
+        self.assertTrue(all(s.endswith('/') for s in parts[:-1]))
+
 
 if __name__ == '__main__':
     unittest.main()

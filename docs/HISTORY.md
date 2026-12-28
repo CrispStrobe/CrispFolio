@@ -352,6 +352,14 @@ Completed plan items and lanes, newest first.
   the original found where each one begins. The first Lives had been in lumps of 26 chapters. The *Placita*, Tertullian and, but for one chapter, Bede proved right as they were.
 - **Fewer stray marks.** Stars and letters that point to notes that are not there, and strokes that the typists put over the wrong letter, are gone from the first 61 works, too.
 
+### 35 medieval and early modern books in old English translations
+
+- **The collection now has 319 works and 19.3 million words.** New are More's *Utopia* by Robinson, Erasmus' *Folly* by Chaloner, Calvin's *Institutes* by Norton, Luther by Coverdale and Newton;
+  Machiavelli's *Prince*, *Discourses*, *Castruccio* and *Florentine Histories*; the *Decameron* of 1620, Tasso by Fairfax and Ariosto by Harington with their stanzas, Castiglione by Hoby,
+  Montaigne by Florio, *Don Quixote* by Shelton; Agrippa, Bodin, Lipsius, Grotius, Campanella, Vives; Descartes with Hobbes's objections, Spinoza's *Theological-Political Treatise*, Pascal, Böhme, Harvey;
+  Caxton's *Golden Legend*, Trevisa's Higden, Marco Polo, Leo Africanus, Innocent III, Polydore Vergil.
+- **Spinoza is one author.** He stood in the library twice, as Baruch and as Benedictus.
+
 ## 2026-12-27
 
 - **French manuscript pipeline, *La Coche*, *Livre des esperitz*, *Chanson de Roland*,

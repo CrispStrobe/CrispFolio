@@ -362,6 +362,7 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Benedictus de Spinoza': {
     'Ethica': ['Ethics'],
+    'Tractatus de intellectus emendatione': ['On the Improvement of the Understanding'],
   },
   'Boethius': {
     'Analytica posteriora Aristotelis Latine versa': [
@@ -913,6 +914,9 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Sententiarum Libri Tres': ['Sententiae'],
   },
+  'Jacobus de Voragine': {
+    'Legenda aurea': ['La Légende dorée'],
+  },
   'Jerome': {
     'Adversus Helvidium de Mariae virginitate perpetua': [
       'Liber de perpetua virginitate B. Mariae',
@@ -1323,6 +1327,12 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Pontius the Deacon': {
     'Vita Caecilii Cypriani': ['De vita et passione Cypriani'],
+  },
+  'Pope Innocent III': {
+    'De contemptu mundi sive de miseria conditionis humanae': [
+      'De Miseria Condicionis Humane',
+      'The Mirror of Man’s Life',
+    ],
   },
   'Primasius of Hadrumetum': {
     'Commentaria in Apocalypsim': ['Commentariorum Super Apocalypsim Beati Joannis Liber Quinque'],

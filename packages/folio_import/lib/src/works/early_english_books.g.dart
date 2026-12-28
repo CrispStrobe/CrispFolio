@@ -285,4 +285,39 @@ eebo.marcus-aurelius-meditations-casaubon	en	373	Marcus Aurelius	Ad Se Ipsum	Mar
 eebo.longus-daphnis-and-chloe-thornley	en	205	Longus	Daphnis et Chloe	Daphnis and Chloe (London, 1657); tr. George Thornley	eebo/longus-daphnis-and-chloe-thornley.xml
 eebo.petronius-satyricon-burnaby	en	363	Petronius	Satyricon	The Satyr of Titus Petronius Arbiter (London, 1694); tr. William Burnaby	eebo/petronius-satyricon-burnaby.xml
 eebo.thomas-a-kempis-imitation-worthington	en	351	Thomas à Kempis	De Imitatione Christi	The Christians Pattern (London, 1695); tr. John Worthington	eebo/thomas-a-kempis-imitation-worthington.xml
+eebo.more-utopia-robinson	en	269	Thomas More	Utopia	A Fruteful and Pleasaunt Worke of the Beste State of a Publyque Weale (London, 1551); tr. Ralph Robinson	eebo/more-utopia-robinson.xml
+eebo.agrippa-occult-philosophy	en	1120	Heinrich Cornelius Agrippa	Three Books of Occult Philosophy	Three Books of Occult Philosophy (London, 1651); tr. J. F.	eebo/agrippa-occult-philosophy.xml
+eebo.calvin-institutes-norton	en	3594	John Calvin	Institutes of the Christian Religion	The Institution of Christian Religion (London, 1561); tr. Thomas Norton	eebo/calvin-institutes-norton.xml
+eebo.machiavelli-discourses-dacres	en	818	Niccolò Machiavelli	Discourses on the First Decade of Titus Livius	Machivael’s Discourses upon the First Decade of T. Livius (London, 1663); tr. Edward Dacres	eebo/machiavelli-discourses-dacres.xml
+eebo.machiavelli-prince-dacres	en	215	Niccolò Machiavelli	The Prince	The Prince, in: Machivael’s Discourses (London, 1663); tr. Edward Dacres	eebo/machiavelli-prince-dacres.xml
+eebo.machiavelli-castruccio-dacres	en	74	Niccolò Machiavelli	Life of Castruccio Castracani	The Life of Castruccio Castracani of Lucca, in: Machivael’s Discourses (London, 1663); tr. Edward Dacres	eebo/machiavelli-castruccio-dacres.xml
+eebo.machiavelli-florentine-histories-bedingfield	en	1092	Niccolò Machiavelli	Florentine Histories	The Florentine Historie (London, 1595); tr. Thomas Bedingfield	eebo/machiavelli-florentine-histories-bedingfield.xml
+eebo.erasmus-praise-of-folly-chaloner	en	290	Erasmus	The Praise of Folly	The Praise of Folie (London, 1549); tr. Thomas Chaloner	eebo/erasmus-praise-of-folly-chaloner.xml
+eebo.boccaccio-decameron-1620	en	2172	Giovanni Boccaccio	The Decameron	The Decameron (London, 1620)	eebo/boccaccio-decameron-1620.xml
+eebo.tasso-jerusalem-delivered-fairfax	en	899	Torquato Tasso	Jerusalem Delivered	Godfrey of Bulloigne, or The Recouerie of Ierusalem (London, 1600); tr. Edward Fairfax	eebo/tasso-jerusalem-delivered-fairfax.xml
+eebo.ariosto-orlando-furioso-harington	en	1916	Ludovico Ariosto	Orlando Furioso	Orlando Furioso in English Heroical Verse (London, 1607); tr. John Harington	eebo/ariosto-orlando-furioso-harington.xml
+eebo.castiglione-courtier-hoby	en	778	Baldassare Castiglione	The Book of the Courtier	The Courtyer of Count Baldessar Castilio (London, 1561); tr. Thomas Hoby	eebo/castiglione-courtier-hoby.xml
+eebo.montaigne-essays-florio	en	3144	Michel de Montaigne	Essays	Essays Written in French by Michael Lord of Montaigne (London, 1613); tr. John Florio	eebo/montaigne-essays-florio.xml
+eebo.grotius-war-and-peace-barksdale	en	927	Hugo Grotius	On the Law of War and Peace	The Illustrious Hugo Grotius Of the Law of Warre and Peace, shortened (London, 1655); tr. Clement Barksdale	eebo/grotius-war-and-peace-barksdale.xml
+eebo.bodin-commonwealth-knolles	en	3548	Jean Bodin	Six Books of the Commonwealth	The Six Bookes of a Common-weale (London, 1606); tr. Richard Knolles	eebo/bodin-commonwealth-knolles.xml
+eebo.spinoza-theological-political-treatise-1689	en	645	Baruch Spinoza	Theological-Political Treatise	A Treatise Partly Theological, and Partly Political (London, 1689)	eebo/spinoza-theological-political-treatise-1689.xml
+eebo.descartes-discourse-on-method-1649	en	124	René Descartes	Discourse on the Method	A Discourse of a Method for the Well Guiding of Reason (London, 1649)	eebo/descartes-discourse-on-method-1649.xml
+eebo.descartes-meditations-molyneux	en	211	René Descartes	Meditationes de prima philosophia	Six Metaphysical Meditations (London, 1680); tr. William Molyneux	eebo/descartes-meditations-molyneux.xml
+eebo.descartes-hobbes-objections-molyneux	en	65	René Descartes	Hobbes’s Objections against the Meditations, with Answers	Six Metaphysical Meditations (London, 1680); tr. William Molyneux	eebo/descartes-hobbes-objections-molyneux.xml
+eebo.innocent-iii-mirror-of-mans-life-kerton	en	165	Pope Innocent III	The Mirror of Man’s Life	The Mirror of Mans Lyfe (London, 1576); tr. Humfrey Kerton	eebo/innocent-iii-mirror-of-mans-life-kerton.xml
+eebo.polydore-vergil-inventors-langley	en	389	Polydore Vergil	On the Inventors of Things	The Works of the Famous Antiquary Polidore Virgil, shortened (London, 1663); tr. Thomas Langley	eebo/polydore-vergil-inventors-langley.xml
+eebo.lipsius-constancy-stradling	en	257	Justus Lipsius	On Constancy	Two Bookes of Constancie (London, 1595); tr. John Stradling	eebo/lipsius-constancy-stradling.xml
+eebo.boehme-aurora-sparrow	en	1218	Jakob Böhme	Aurora	Aurora, that is, the Day-Spring (London, 1656); tr. John Sparrow	eebo/boehme-aurora-sparrow.xml
+eebo.boehme-signatura-rerum-ellistone	en	617	Jakob Böhme	Signatura Rerum	Signatura Rerum, or The Signature of All Things (London, 1651); tr. John Ellistone	eebo/boehme-signatura-rerum-ellistone.xml
+eebo.leo-africanus-history-of-africa-pory	en	1073	Leo Africanus	Description of Africa	A Geographical Historie of Africa (London, 1600); tr. John Pory	eebo/leo-africanus-history-of-africa-pory.xml
+eebo.harvey-generation-of-animals-1653	en	1166	William Harvey	On the Generation of Animals	Anatomical Exercitations, Concerning the Generation of Living Creatures (London, 1653); tr. Martin Llewellyn	eebo/harvey-generation-of-animals-1653.xml
+eebo.pascal-thoughts-walker	en	400	Blaise Pascal	The Thoughts of Blaise Pascal	Monsieur Pascall’s Thoughts, Meditations, and Prayers (London, 1688); tr. Joseph Walker	eebo/pascal-thoughts-walker.xml
+eebo.cervantes-don-quixote-shelton	en	2478	Miguel de Cervantes	Don Quixote	The History of the Valorous and Witty Knight-Errant, Don-Quixote (London, 1652); tr. Thomas Shelton	eebo/cervantes-don-quixote-shelton.xml
+eebo.higden-polychronicon-trevisa	en	2049	Ranulf Higden	Polychronicon	Prolicionycion, printed by William Caxton (Westminster, 1482); tr. John Trevisa	eebo/higden-polychronicon-trevisa.xml
+eebo.marco-polo-travels-frampton	en	229	Marco Polo	The Travels	The Most Noble and Famous Trauels of Marcus Paulus (London, 1579); tr. John Frampton	eebo/marco-polo-travels-frampton.xml
+eebo.voragine-golden-legend-caxton	en	3483	Jacobus de Voragine	Legenda aurea	The Golden Legend, printed by William Caxton (Westminster, 1483); tr. William Caxton	eebo/voragine-golden-legend-caxton.xml
+eebo.luther-magnificat-coverdale	en	240	Martin Luther	Exposition of the Magnificat, Salve Regina, Benedictus and Nunc dimittis	An Exposicion vpon the Songe of the Blessed Virgine Mary (Southwark, 1538); tr. Miles Coverdale	eebo/luther-magnificat-coverdale.xml
+eebo.luther-peter-and-jude-newton	en	696	Martin Luther	On the Epistles of Peter and Jude	A Commentarie or Exposition vppon the Twoo Epistles Generall of Sainct Peter, and that of Sainct Jude (London, 1581); tr. Thomas Newton	eebo/luther-peter-and-jude-newton.xml
+eebo.vives-office-of-a-husband-paynell	en	289	Juan Luis Vives	The Office and Duty of a Husband	The Office and Duetie of an Husband (London, 1555); tr. Thomas Paynell	eebo/vives-office-of-a-husband-paynell.xml
+eebo.campanella-spanish-monarchy-chilmead	en	648	Tommaso Campanella	On the Spanish Monarchy	Thomas Campanella, an Italian Friar and Second Machiavel, His Advice to the King of Spain (London, 1660); tr. Edmund Chilmead	eebo/campanella-spanish-monarchy-chilmead.xml
 ''';
