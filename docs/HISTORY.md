@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
+  number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
   3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289

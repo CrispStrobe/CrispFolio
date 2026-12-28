@@ -89,8 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
-| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `90488901` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, Clarke’s *Bustan* from scans; TEI in `cstr/crispfolio-sources` at `90488901` | 10 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
+| `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `43effa70` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, the *Bustan* of Clarke and of Rückert from scans; TEI in `cstr/crispfolio-sources` at `43effa70` | 11 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -243,10 +243,10 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 
 ### Persian Poets in English and German
 
-`tool/persian_tei.py` makes TEI of ten translations, six of which volunteers transcribed for Project Gutenberg;
+`tool/persian_tei.py` makes TEI of eleven translations, six of which volunteers transcribed for Project Gutenberg;
 `tool/persian_translations_works.json` says which couplet renders which Persian one.
 
-- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's poem in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905. We take the text
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's poem in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905, Friedrich Rückert in 1866 and Wilhelm Pertsch, who edited his *Bostan*, in 1899. We take the text
   without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
 - **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
@@ -279,6 +279,13 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bustan-clarke.tsv) names the page for each couplet, so that it can be corrected.
   Clarke follows Graf's edition of 1858, in nearly the same order as our text. A language model (LaBSE) proposed the couplets and we read the weakest pairs: 3,979 of his 4,092 have the number of
   one of the 4,015 Persian couplets, and all of 60 drawn at random were right. The other 113 are called `w1` and so on. He left out some couplets that he found indecent. His footnotes and the accents on names are not there.
+- **Saadi, *Bostan* (Rückert).** Friedrich Rückert's German alexandrines, printed from his papers in 1882. Nobody had typed them, so we read the
+  [scan](https://archive.org/details/bostanausdempers00sadiuoft) in Fraktur three times, with two models for the letters and two ways to cut the page. Where the readings differ or no dictionary knows
+  a word we looked again, often in the image. The verse helped: each line has twelve or thirteen syllables and each couplet rhymes, which showed eight lost or broken words
+  that no dictionary could have found. The [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bostan-rueckert.tsv) names the page for each couplet.
+  Rückert's editor says that he used the first printed text, Harington's of Calcutta. A language model proposed the couplets, with Clarke's English as a bridge, and we read the weakest
+  pairs: 3,664 of the 3,895 have the number of a Persian couplet, and all of 60 drawn at random were right. The other 231 are called `w1` and so on, among them whole tales.
+  For 351 Persian couplets he has none, among them the praise of the Prophet and three tales in chapter 7. The notes are left out.
 - **Khayyam, *Quatrains* (Whinfield).** Whinfield translated 500 quatrains from several manuscripts and editions, Ganjoor has the 178 of the selection of Forughi and Ghani. A language model (LaBSE) proposed
   the most similar ones, with the prose of Nicolas as a bridge, and we read every pair: 109 are the same quatrain and have its number; the other 391 follow as `w1` and
   so on, with Whinfield's own numbers. Those that only begin alike or say something similar were not joined.

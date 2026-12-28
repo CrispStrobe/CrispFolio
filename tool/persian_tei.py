@@ -462,7 +462,7 @@ def header(work):
               else 'what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.')
     source = (f"the Perseus Digital Library has it ({work['perseus']}.xml in PerseusDL/canonical-farsiLit),\n"
               'prepared by Maryam Foradi and Saeed Majidi, with some errors corrected' if 'perseus' in work
-              else f"programs read it from two scans of the printed book in the Internet Archive\n({work['scans']}), three readings that were compared word by word" if 'table' in work
+              else f"programs read it from {'two scans' if ',' in work['scans'] else 'a scan'} of the printed book in the Internet Archive\n({work['scans']}), three readings that were compared word by word" if 'table' in work
               else f"somebody typed it for the Internet Archive ({work['archive']}),\ncorrected after the printed book" if 'archive' in work
               else f"volunteers transcribed it for Project Gutenberg\n(no. {work['gutenberg']})")
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
