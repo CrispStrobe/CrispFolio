@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Persian edition credits.** The collection now distinguishes historical
+  translations from digital editions in English, German and French. The two
+  Perseus editions retain their attribution, source links and CC BY-SA 3.0 US
+  licence. Independently acquired OCR has its own references.
+- **Upgrade check.** The reader moved from `069be8e4` to `1c19f435` in Chromium.
+  A truncated reading download succeeded on retry and matched its published
+  digest. Two open tabs kept the working reader through an interrupted update.
+  The new build reopened the imported Arabic text offline.
 - **Lines of a scan can be corrected.** In the proofreading view, "Edit lines" moves baselines and outlines, divides, joins, adds, deletes and sorts lines and names
   their kind of region. Texts, notes and earlier readings move with their lines (`editPageLines` in `folio_core`), and the page index of a scanned book follows.
 - **Eynollah reads old print in Folio.** Its text line model can be the segmenter and its OCR model the recognizer, in the app and in `folio transcribe`. Lines come with outline, baseline, region

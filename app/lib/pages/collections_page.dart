@@ -44,11 +44,11 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
                     tr('Licence'),
                     const {'tafsir', 'quran-studies'}.contains(c.id)
                         ? 'Tafsir Center · CC-BY-4.0\nOpenITI · CC-BY-NC-SA-4.0'
-                        : c.licenceSummary ?? c.licence,
+                        : trMessage(c.licenceSummary ?? c.licence),
                   ),
-                  line(tr('Credit'), c.credit),
+                  line(tr('Credit'), trMessage(c.credit)),
                   line(tr('Source'), c.source),
-                  for (final n in c.notes) line(tr('Please note'), n),
+                  for (final n in c.notes) line(tr('Please note'), trMessage(n)),
                 ],
               ),
             ),

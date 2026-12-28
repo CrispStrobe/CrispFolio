@@ -2,6 +2,12 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Public domain and CC BY-SA 3.0 US, depending on the edition":
+      "Je nach Ausgabe gemeinfrei oder CC BY-SA 3.0 US",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
+      "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
+      "Die historischen Hafis-Übersetzungen sind gemeinfrei. Für die Perseus-Ausgaben von Clarke und Hammer-Purgstall gilt CC BY-SA 3.0 US. In den Store-Versionen sind diese Ausgaben nicht zum Download verfügbar.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, TEI, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
   'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',

@@ -1687,13 +1687,13 @@ final List<Collection> collections = [
         'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, '
         'Ghazali’s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
-    licenceSummary: 'Public domain (Tier A); Perseus CC BY-SA 3.0 US (Tier B)',
+    licenceSummary: 'Public domain and CC BY-SA 3.0 US, depending on the edition',
     credit:
-        'Project Gutenberg, Internet Archive and Perseus Digital Library; see each edition for its source and rights.',
+        'Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.',
     source:
         'https://github.com/CrispStrobe/CrispFolio/blob/main/docs/SOURCES.md#persian-poets-in-english-and-german',
     notes: const [
-      'The Perseus Clarke and Hammer-Purgstall editions are CC BY-SA 3.0 US, not public domain; the original historical translations are public domain. The Perseus editions are download-only, outside store builds.',
+      'The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.',
       'The numbers are those of the Persian Digital Library, not of the books. They were found by comparing the '
           'texts: some may be one couplet off.',
       'Where a translator has more couplets than the Persian text, they stand with the one before.',
