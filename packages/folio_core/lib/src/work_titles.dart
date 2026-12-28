@@ -603,6 +603,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Eunomius': {
     'Liber apologeticus': ['The First Apology'],
   },
+  'Epiphanius': {
+    'Anacephalaeosis [Sp.]': ['Anacephalaeosis'],
+  },
   'Eusebius of Caesarea': {
     'Epistola ad Carpianum and the Canones evangeliorum': ['To Carpianus, on the Gospel Canons'],
     'Generalis elementaria introductio': ['Eclogae propheticae'],
