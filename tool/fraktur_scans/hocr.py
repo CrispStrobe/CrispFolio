@@ -61,7 +61,17 @@ def volume(d):
                 if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one
                     l['w'] *= 1.3
             out[n][1] = [l for l in out[n][1] if l['t']]
-    return out
+    with open(os.path.dirname(os.path.abspath(__file__)) + '/../german_scans_works.json', encoding='utf8') as f:
+        for a, b in json.load(f)['volumes'].get(vol, {}).get('twice', []):
+            for n in range(a, b + 1):
+                out[f'{n:04}'][1] = []
+    return {n: [size, L] if size[0] > 1500 or not L else larger(size, L) for n, (size, L) in out.items()}
+
+
+def larger(size, L):
+    """A page that was scanned at about half the size of the others."""
+    k = 2440 / size[0]
+    return [2440, round(size[1] * k)], [dict(l, w=l['w'] * k, **{x: round(l[x] * k) for x in ('top', 'bot', 'left', 'right')}) for l in L]
 
 
 def page(f):

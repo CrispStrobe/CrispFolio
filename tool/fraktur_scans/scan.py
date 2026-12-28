@@ -276,6 +276,12 @@ def stream(v, a, b, sect=False, begin=None, plain=False):
             continue
         size, L = page(f)
         L = trim(L, size)
+        if not L:
+            heads.append(None)
+            continue
+        # what stands above the beginning, a summary in smaller type, would make the text a note
+        if begin and n in begin and begin[n][0] > 0.4 * size[1]:
+            L = L[:1] + [l for l in L[1:] if l['top'] >= begin[n][0]]
         head, body, notes = split(L, size, N, sect)
         heads.append(head and head['t'])
         if begin and n in begin:

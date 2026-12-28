@@ -1,6 +1,8 @@
+import json
 import os
 import re
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -204,6 +206,60 @@ class FrakturScans(unittest.TestCase):
     def test_square_brackets_read_as_letters(self):
         with mock.patch.multiple(scan, KNOWN={'und': 9, 'Vater': 9, 'leben': 9, 'eben': 9}, BAD={'lund', 'laß'}):
             self.assertEqual(scan.mend('der Sohn lund Vater! ist, leben! und laß ihn!'), 'der Sohn [und Vater] ist, leben! und laß ihn!')
+
+    def test_a_page_scanned_at_half_the_size_is_made_larger(self):
+        size, L = hocr.larger([1220, 2000], [line(100, 'Und ſo weiter', 14.0, 50, 950)])
+        self.assertEqual((size, L[0]['top'], L[0]['bot'], L[0]['right'], L[0]['w']), ([2440, 4000], 200, 300, 1900, 28.0))
+
+    def test_images_of_pages_photographed_again_are_emptied(self):
+        with tempfile.TemporaryDirectory() as work, mock.patch.object(hocr, 'WORK', work):
+            os.mkdir(work + '/pages')
+            with open(work + '/pages/v.json', 'w') as f:
+                json.dump({f'{n:04}': [SIZE, [line(300, f'Seite {n}')]] for n in range(1, 5)}, f)
+            works = {'volumes': {'v': {'twice': [[2, 3]]}}}
+            load = json.load
+            with mock.patch.object(hocr.json, 'load', lambda f: works if f.name.endswith('works.json') else load(f)):
+                out = hocr.volume.__wrapped__(work + '/v')
+        self.assertEqual([len(L) for _, L in out.values()], [1, 0, 0, 1])
+
+    def test_a_heading_over_two_chapters(self):
+        rows = [
+            (1, 'head', '1. Vom Anfang.'),
+            (1, 'p', 'Eins.'),
+            (2, 'head', '2.—3. Gaben der Hirten.'),
+            (2, 'p', '2. Zwei.'),
+            (3, 'p', '3. Drei.'),
+            (4, 'head', '4. Vom Ende.'),
+            (4, 'p', 'Vier.'),
+        ]
+        C = chap.chapters(rows, 4)
+        self.assertEqual([(c[0], c[2]) for c in C], [(1, 'Vom Anfang.'), (2, 'Gaben der Hirten.'), (3, ''), (4, 'Vom Ende.')])
+        self.assertEqual([[t for _, t in c[3]] for c in C], [['Eins.'], ['Zwei.'], ['Drei.'], ['Vier.']])
+
+    def test_a_text_that_begins_low_on_a_page_is_no_note(self):
+        L = [line(100, 'Briefe. 17')] + [line(300 + 60 * i, 'Der Papst ermahnt den Biſchof zu', 25.0) for i in range(24)]
+        L += [line(1900 + 70 * i, 'Wir haben Deinen Brief mit Freude') for i in range(12)]
+        with mock.patch.multiple(
+            scan, place=lambda v, n: __file__, page=lambda f: (SIZE, [dict(l) for l in L]), norms=lambda v, a, b: (28.0, 70, 25.0, 60)
+        ):
+            P, _ = scan.stream('v', 1, 1, begin={1: (1890, 9**9)})
+        self.assertEqual(' '.join(t for _, _, t in P).count('Wir haben Deinen Brief'), 12)
+        self.assertNotIn('Papst', str(P))
+
+    def test_texts_with_a_beginning_and_an_end_of_their_own(self):
+        asked = []
+
+        def stream(v, a, b, begin=None):
+            asked.append((a, b, begin))
+            return [(a, 'p', 'Ein Satz.')], []
+
+        w = {'volume': 'v', 'end': 90, 'starts': [[1, 10, 'An Petrus', [11, 500], [13, 900]], [4, 20, 'An Paulus', [20, 700], [22, 9**9]]]}
+        with mock.patch.object(tei, 'stream', stream):
+            out = tei.speeches('v', w)
+            books = tei.build({'volume': 'v', 'books': [{'n': 2, **w}, {'n': 5, **w}]})
+        self.assertEqual([(n, a, t) for n, a, t, _ in out], [(1, 11, 'An Petrus'), (4, 20, 'An Paulus')])
+        self.assertEqual(asked[:2], [(11, 13, {11: (500, 9**9), 13: (0, 900)}), (20, 22, {20: (700, 9**9), 22: (0, 9**9)})])
+        self.assertEqual([n for n, _ in books], [2, 5])
 
     def test_the_works_name_their_volumes(self):
         d = tei.listed()
