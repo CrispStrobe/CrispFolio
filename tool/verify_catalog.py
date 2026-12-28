@@ -10,7 +10,19 @@ from collections import defaultdict
 from pathlib import Path
 
 SRC = Path("packages/folio_import/lib/src")
-HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "alcorpus"}
+HQ = {
+    "hq_arabic",
+    "hq_hebrew",
+    "arabic_vocalized",
+    "tafsir",
+    "quran_studies",
+    "alcorpus",
+    "humarec",
+    "ayn_nazar",
+    "dcgas",
+    "judaica_etext_a",
+    "judaica_etext_b",
+}
 
 
 def entries():
@@ -31,7 +43,7 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if key.startswith(("reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-", "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "scta.",
+            if key.startswith(("reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-", "lta-annotated.", "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-", "medieval-tei-research.lta-", "scta.",
                                "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-")):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
@@ -54,7 +66,7 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            yield rev, key, path, extra[0] if extra else None, cells[7] if name in HQ or name in {"scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a", "vetera_commentaries_b", "vetera_library_a", "vetera_library_b"} else None
+            yield rev, key, path, extra[0] if extra else None, cells[7] if name in HQ or name in {"scta", "wroot_bonaventure", "reichenau_ground_truth", "lta_annotated", "vetera_commentaries_a", "vetera_commentaries_b", "vetera_library_a", "vetera_library_b"} else None
 
 
 def audit(cache):

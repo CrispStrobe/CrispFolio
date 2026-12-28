@@ -1,0 +1,19 @@
+{
+  "item": "MishnaCorrectedKaufman00WHOLE",
+  "source_url": "https://archive.org/download/MishnaCorrectedKaufman00WHOLE/MishnaCorrectedKaufman00Whole.docx",
+  "source_page": "https://archive.org/details/MishnaCorrectedKaufman00WHOLE",
+  "licence": "CC-BY-SA-3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "creator": "Rabbi Dan Be'eri",
+  "title": "Mishna Corrected Kaufman 00 WHOLE",
+  "source_date": "2017-02-20",
+  "bytes": 1651097,
+  "sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+  "archive_sha1": "f21badd0df582210f35e45a0a0a397a35aca49d0",
+  "nonempty_paragraphs": 57841,
+  "style_counts": {
+    "": 57838,
+    "a3": 3
+  },
+  "status": "source acquired and byte-checked locally; reader segmentation and attribution handling pending; do not treat as PD"
+}

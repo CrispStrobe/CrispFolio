@@ -58,6 +58,16 @@ class CatalogAudit(unittest.TestCase):
             for item in receipt["files"]
         })
 
+    def test_lta_pins_and_licences_match_publication_receipt(self):
+        receipt = json.loads(Path("tool/medieval_lta_expansion_published.json").read_text())
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()
+                if key.startswith("lta-annotated.")}
+        self.assertEqual(rows, {
+            item["id"]: (receipt["revision"], item["path"], item["sha256"], item["licence"])
+            for item in receipt["files"]
+        })
+
     def test_catalogue_rejects_mismatched_pin_data(self):
         rev, path = "a" * 40, "authors/a"
         with tempfile.TemporaryDirectory() as d:
