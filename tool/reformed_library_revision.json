@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "registry_sha256": "63bd45074fa0c827448d7d396a5ac0f4495d8744b1485b36d53796dad73647d1",
+      "hf_revision": "b9db52725ebdcfbdcf326e04d8820ea8a55b251b"
+    }
+  ]
+}

@@ -225,6 +225,8 @@ class Collection {
             'judaica-etext-b',
             'vetera-library-a',
             'vetera-library-b',
+            'reformed-library-a',
+            'reformed-library-b',
             'vn-independent-replacements',
             'otzar-etext-a',
             'otzar-etext-b',
@@ -2428,6 +2430,48 @@ final List<Collection> collections = [
       'Respect the exact per-edition licence, including share-alike or noncommercial restrictions.',
     ],
     build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'reformed-library-a',
+    title: 'Reformed & Puritan Library',
+    about:
+        'Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).',
+    licence: 'LicenseRef-Public-Domain',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit:
+        'Reformed Books Online and Early English Books Online Text Creation Partnership; '
+        'attribution is recorded for each edition',
+    source: 'https://reformedbooksonline.com',
+    notes: const [
+      'Every edition was individually rights-verified; CC BY-ND editions are excluded.',
+      'EEBO-TCP editions preserve original early-modern spelling with long s and end-of-line hyphens normalized.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
+  ),
+  Collection(
+    id: 'reformed-library-b',
+    title: 'Cotton Mather · Biblia Americana',
+    about:
+        'Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Cotton Mather (1693–1728), eds. Reiner Smolinski, Jan Stievermann, Kenneth P. Minkema, '
+        'Harry Clark Maddux and Robert E. Brown; Mohr Siebeck, CC BY-SA 4.0',
+    source: 'https://reformedbooksonline.com/exclusive-books-to-rbo/',
+    notes: const [
+      'Optional Tier B downloads under CC BY-SA 4.0 (licensed since 05/2026); omitted from store builds.',
+      'Part 2 (Mather’s commentary text and scholarly notes), segmented by publisher chapter bookmarks. '
+          'Publisher reserves text and data mining under § 44b UrhG.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
   ),
   Collection(
     id: 'vetera-commentaries-a',

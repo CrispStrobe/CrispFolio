@@ -79,6 +79,33 @@ void main() {
     expect(kinds.where((s) => s.startsWith('Provisional AI')), hasLength(18));
   });
 
+  test(
+    'Reformed library enforces Tier A/B separation, witness pins and fail-closed digests',
+    () async {
+      for (final (tier, expectedCount) in [('a', 65), ('b', 7)]) {
+        final collection = named('reformed-library-$tier');
+        final works = await worksOf(collection);
+        expect(works, hasLength(expectedCount), reason: collection.id);
+        for (final work in works) {
+          final entry = collection.entry(work);
+          final info = entry.info();
+          final [path, revision, digest] = work.place.split('|');
+          expect(info.licence.availableInCorpus(forStore: true), tier == 'a', reason: work.id);
+          expect(info.licence.availableInCorpus(forStore: false), isTrue, reason: work.id);
+          if (tier == 'b') {
+            expect(info.licence.id, 'CC-BY-SA-4.0');
+          }
+          expect(info.notes, contains(work.description));
+          expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+          expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+          final files = Files({path: 'corrupt'});
+          await expectLater(entry.build(files.call), throwsFormatException);
+          expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+        }
+      }
+    },
+  );
+
   test('Persian translation provenance and Hafis tiers follow the edition', () async {
     final collection = named('persian-translations');
     final works = await worksOf(collection);

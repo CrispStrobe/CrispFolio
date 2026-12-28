@@ -2,6 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Reformed & Puritan Library": "Bibliothèque réformée et puritaine",
+  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 48 classiques EEBO-TCP (catégorie A).",
+  "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
+  "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
   "Independent historical translations": "Traductions historiques indépendantes",
   "Historical translations sourced independently of Vetera Novis":
       "Traductions historiques provenant de sources indépendantes de Vetera Novis",
