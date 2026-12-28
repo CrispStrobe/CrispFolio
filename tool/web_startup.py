@@ -17,6 +17,9 @@ _SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "sca
 # may still have the previous release's copies.
 _SKIP_PRECACHE_FILES = {
     "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
+    # Large opt-in assets are cached at runtime on first fetch rather than
+    # eagerly precached on install.
+    "TashkeelKitab.ttf", "PoetryKitab.ttf", "arabic_words.xz",
 }
 
 

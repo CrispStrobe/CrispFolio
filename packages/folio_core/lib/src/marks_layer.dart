@@ -73,14 +73,9 @@ class AddedMarks {
   bool get unknown => share == null && edition == null && !chosen;
   bool get doubtful => share != null && share! < sureShare;
 
-  /// What [pack] says of the word [token], or null if nothing was added to it.
-  ///
-  /// When [caseEndings] is false on an Arabic text, readings that differ only
-  /// in final case and mood vowels are merged so alternatives are not repeated
-  /// and shares combine.
-  static AddedMarks? of(Pack pack, int token, {bool caseEndings = true}) {
-    final value = pack.layer(marksLayer)?.value(token) ?? '';
-    if (value.isEmpty) return null;
+  static final _parsed = Expando<List<AddedMarks?>>();
+
+  static AddedMarks _parse(String value) {
     if (value == '?') return const AddedMarks._();
     if (value.startsWith('=')) {
       final space = value.indexOf(' ');
@@ -88,27 +83,59 @@ class AddedMarks {
     }
     final byModel = value.startsWith('*'), chosen = value.startsWith('!');
     final [shareText, ...rawOthers] = (byModel || chosen ? value.substring(1) : value).split(' ');
-    var share = chosen ? 1.0 : int.parse(shareText) / 100;
-    var others = <(String, double)>[
-      for (final o in rawOthers)
-        if (o.lastIndexOf(':') case final at)
-          (o.substring(0, at), int.parse(o.substring(at + 1)) / 100),
-    ];
-    if (!caseEndings && hasCaseEndings(pack.info.language)) {
-      final primary = shownWord(pack, token, marks: true, caseEndings: true);
-      final merged = readingsWithoutArabicCaseEndings(
-        [Reading(primary, share), for (final (text, s) in others) Reading(text, s)],
-        byModel: byModel || chosen,
-        keepPrimaryFirst: true,
-      );
-      share = merged.first.share;
-      others = [for (final r in merged.skip(1)) (r.text, r.share)];
-    }
+    final share = chosen ? 1.0 : int.parse(shareText) / 100;
+    final others = rawOthers.isEmpty
+        ? const <(String, double)>[]
+        : List<(String, double)>.unmodifiable([
+            for (final o in rawOthers)
+              if (o.lastIndexOf(':') case final at)
+                (o.substring(0, at), int.parse(o.substring(at + 1)) / 100),
+          ]);
     return AddedMarks._(
       byModel: byModel,
       share: chosen ? null : share,
       others: others,
       chosen: chosen,
+    );
+  }
+
+  /// What [pack] says of the word [token], or null if nothing was added to it.
+  ///
+  /// When [caseEndings] is false on an Arabic text, readings that differ only
+  /// in final case and mood vowels are merged so alternatives are not repeated
+  /// and shares combine.
+  static AddedMarks? of(Pack pack, int token, {bool caseEndings = true}) {
+    final layer = pack.layer(marksLayer);
+    if (layer == null) return null;
+    final id = layer.id(token);
+    final cache = _parsed[layer] ??= List<AddedMarks?>.filled(layer.terms.length, null);
+    var parsed = cache[id];
+    if (parsed == null) {
+      final value = layer.terms[id];
+      if (value.isEmpty) return null;
+      parsed = cache[id] = _parse(value);
+    }
+    if (caseEndings ||
+        parsed.others.isEmpty ||
+        parsed.edition != null ||
+        parsed.unknown ||
+        !hasCaseEndings(pack.info.language)) {
+      return parsed;
+    }
+    final primary = shownWord(pack, token, marks: true, caseEndings: true);
+    final merged = readingsWithoutArabicCaseEndings(
+      [
+        Reading(primary, parsed.chosen ? 1.0 : parsed.share!),
+        for (final (text, s) in parsed.others) Reading(text, s),
+      ],
+      byModel: parsed.byModel || parsed.chosen,
+      keepPrimaryFirst: true,
+    );
+    return AddedMarks._(
+      byModel: parsed.byModel,
+      share: parsed.chosen ? null : merged.first.share,
+      others: [for (final r in merged.skip(1)) (r.text, r.share)],
+      chosen: parsed.chosen,
     );
   }
 
@@ -147,7 +174,15 @@ bool _isArabicLetter(int rune) =>
 /// and tanwīn) from each Arabic word of at least two letters in [text],
 /// keeping shadda (`ّ`) and sukūn (`ْ`).
 String withoutArabicCaseEndings(String text) {
-  if (text.isEmpty) return text;
+  var hasVowel = false;
+  for (var i = 0; i < text.length; i++) {
+    final c = text.codeUnitAt(i);
+    if (c >= 0x64B && c <= 0x650) {
+      hasVowel = true;
+      break;
+    }
+  }
+  if (!hasVowel) return text;
   return text.replaceAllMapped(_arabicWordRun, (match) => _stripWordCaseEnding(match[0]!));
 }
 
@@ -266,10 +301,22 @@ String shownWord(Pack pack, int token, {bool marks = true, bool caseEndings = tr
 
 /// The words [from] up to [to] with what stands between them, as [shownWord]
 /// gives them.
-String markedText(Pack pack, int from, int to, {bool marks = true, bool caseEndings = true}) => [
-  for (var t = from; t < to; t++)
-    '${shownWord(pack, t, marks: marks, caseEndings: caseEndings)}${pack.layer('after')!.value(t)}',
-].join();
+String markedText(Pack pack, int from, int to, {bool marks = true, bool caseEndings = true}) {
+  if (from >= to) return '';
+  final text = pack.layer('text')!;
+  final marked = marks ? pack.layer(markedLayer) : null;
+  final after = pack.layer('after')!;
+  final stripCaseEndings = !caseEndings && hasCaseEndings(pack.info.language);
+  final out = StringBuffer();
+  for (var t = from; t < to; t++) {
+    final m = marked?.value(t) ?? '';
+    final word = m.isEmpty ? text.value(t) : m;
+    out
+      ..write(stripCaseEndings ? withoutArabicCaseEndings(word) : word)
+      ..write(after.value(t));
+  }
+  return out.toString();
+}
 
 /// Whether [pack] is written without the marks that its language can have, so
 /// that adding them helps. A few words with marks do not count: they are there

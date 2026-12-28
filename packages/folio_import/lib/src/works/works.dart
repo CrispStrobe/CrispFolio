@@ -4,6 +4,7 @@ import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
+import 'author_expansion.g.dart' deferred as author_expansion;
 import 'ayn_nazar.g.dart' deferred as ayn_nazar;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
@@ -43,9 +44,12 @@ import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
+import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
+import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'latin_wikisource.g.dart' deferred as latin_wikisource;
+import 'lta_annotated.g.dart' deferred as lta_annotated;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'medieval_tei.g.dart' deferred as medieval_tei;
 import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
@@ -60,6 +64,9 @@ import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
 import 'openmgh.g.dart' deferred as openmgh;
+import 'otzar_dicta.g.dart' deferred as otzar_dicta;
+import 'otzar_etext_a.g.dart' deferred as otzar_etext_a;
+import 'otzar_etext_b.g.dart' deferred as otzar_etext_b;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -76,6 +83,9 @@ import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'ref_transcriptions.g.dart' deferred as ref_transcriptions;
+import 'reformed_library_a.g.dart' deferred as reformed_library_a;
+import 'reformed_library_b.g.dart' deferred as reformed_library_b;
 import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
@@ -92,13 +102,29 @@ import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_commentaries_a.g.dart' deferred as vetera_commentaries_a;
 import 'vetera_commentaries_b.g.dart' deferred as vetera_commentaries_b;
+import 'vetera_library_a.g.dart' deferred as vetera_library_a;
+import 'vetera_library_b.g.dart' deferred as vetera_library_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'vn_independent_replacements.g.dart' deferred as vn_independent_replacements;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
 import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
+import 'zwingli_oll.g.dart' deferred as zwingli_oll;
+
+const hasLtaExpansion = true;
+
+const hasAuthorExpansion = true;
+
+const hasVnIndependentReplacements = true;
+
+const hasVnSpanishWikisource = false;
+
+const hasRefTranscriptions = true;
+
+const hasZwingliOll = true;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -118,6 +144,21 @@ Future<String> rowsOf(String collection) async {
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'vetera-library-a':
+      await vetera_library_a.loadLibrary();
+      return vetera_library_a.rows;
+    case 'vetera-library-b':
+      await vetera_library_b.loadLibrary();
+      return vetera_library_b.rows;
+    case 'reformed-library-a':
+      await reformed_library_a.loadLibrary();
+      return reformed_library_a.rows;
+    case 'reformed-library-b':
+      await reformed_library_b.loadLibrary();
+      return reformed_library_b.rows;
+    case 'vn-independent-replacements':
+      await vn_independent_replacements.loadLibrary();
+      return vn_independent_replacements.rows;
     case 'vetera-commentaries-a':
       await vetera_commentaries_a.loadLibrary();
       return vetera_commentaries_a.rows;
@@ -136,6 +177,21 @@ Future<String> rowsOf(String collection) async {
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
+    case 'otzar-etext-a':
+      await otzar_etext_a.loadLibrary();
+      return otzar_etext_a.rows;
+    case 'otzar-etext-b':
+      await otzar_etext_b.loadLibrary();
+      return otzar_etext_b.rows;
+    case 'otzar-dicta':
+      await otzar_dicta.loadLibrary();
+      return otzar_dicta.rows;
+    case 'judaica-etext-a':
+      await judaica_etext_a.loadLibrary();
+      return judaica_etext_a.rows;
+    case 'judaica-etext-b':
+      await judaica_etext_b.loadLibrary();
+      return judaica_etext_b.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
@@ -208,6 +264,18 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-tei-research':
       await medieval_tei_research.loadLibrary();
       return medieval_tei_research.rows;
+    case 'lta-annotated':
+      await lta_annotated.loadLibrary();
+      return lta_annotated.rows;
+    case 'author-expansion':
+      await author_expansion.loadLibrary();
+      return author_expansion.rows;
+    case 'ref-transcriptions':
+      await ref_transcriptions.loadLibrary();
+      return ref_transcriptions.rows;
+    case 'zwingli-oll':
+      await zwingli_oll.loadLibrary();
+      return zwingli_oll.rows;
     case 'reichenau-ground-truth':
       await reichenau_ground_truth.loadLibrary();
       return reichenau_ground_truth.rows;

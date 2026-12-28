@@ -99,8 +99,11 @@ def record(p):
     return dict(authors=dict(id=a,name=p['author'],works_path=f'authors/{a}/works'),
         works=dict(id=f'{a}/{w}',author=a,work=w,title=p['title'],directory=f'authors/{a}/works/{w}'),sources=source,variants=variant)
 def derive(reg,cache,output):
+    from vn_legacy_holds import held
     rows=[];pairs={}
     for p in reg['works']:
+        if held(p):
+            continue
         slug,lang=safe(p['slug']),safe(p['language'])
         raw=fetch(API+slug+'/export?format=tei&languages='+lang,cache/'exports'/f'{slug}.{lang}.xml' if cache else None)
         raw=normalize(raw,reg['checked']);check(raw,p)
@@ -115,11 +118,16 @@ def derive(reg,cache,output):
         row=record(p);v=row['variants'];dest=output/v['path'];dest.parent.mkdir(parents=True,exist_ok=True)
         if dest.exists() and dest.read_bytes()!=raw:raise ValueError('immutable local collision')
         dest.write_bytes(raw);rows.append(row)
-    if len(pairs)!=20 or any(set(g)!= {'grc','en'} or g['grc']!=g['en'] for g in pairs.values()):raise ValueError('parallel section/paragraph structure mismatch')
+    expected={}
+    for p in reg['works']:
+        if not held(p):expected.setdefault(p['slug'],set()).add(p['language'])
+    if len(expected)!=20 or set(pairs)!=set(expected) or any(set(g)!=expected[k] or len(set(g.values()))!=1 for k,g in pairs.items()):
+        raise ValueError('parallel section/paragraph structure mismatch')
     return rows
 def restore(output,tables,registry=REGISTRY):
     from mirror_dcgas_arabic import merge
-    raw=registry.read_bytes();rows=[record(p) for p in json.loads(raw)['works'] if 'reuse' not in p]
+    from vn_legacy_holds import held
+    raw=registry.read_bytes();rows=[record(p) for p in json.loads(raw)['works'] if 'reuse' not in p and not held(p)]
     paths=[output/r['variants']['path'] for r in rows];audit=output/'audit'/('vetera-commentaries-'+sha(raw)+'.json')
     prev=output/'catalog/variants.jsonl';ids={r['variants']['id'] for r in rows}
     indexed=prev.is_file() and any(json.loads(line)['id'] in ids for line in prev.read_text().splitlines() if line.strip())
@@ -130,7 +138,7 @@ def restore(output,tables,registry=REGISTRY):
 def main():
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('--cache',type=Path);a.add_argument('--output',required=True,type=Path);a.add_argument('--publish',action='store_true');args=a.parse_args()
     audit=REGISTRY.read_bytes();rows=derive(json.loads(audit),args.cache,args.output)
-    print('Verified 20 Greek/English pairs;',len(rows),'new witnesses;',sum(r['variants']['bytes'] for r in rows),'new bytes; 8 previously published unchanged Greek witnesses reused.',flush=True)
+    print('Verified non-held Greek/English witnesses;',len(rows),'new witnesses;',sum(r['variants']['bytes'] for r in rows),'new bytes; 8 previously published unchanged Greek witnesses reused.',flush=True)
     if args.publish:
         from mirror_dcgas_arabic import publish
         publish(args.output,rows,audit,audit_prefix='vetera-commentaries',message='Vetera Novis Greek/English commentary pairs with language-specific rights and provenance')

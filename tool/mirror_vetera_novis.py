@@ -152,7 +152,8 @@ def main() -> int:
     args = ap.parse_args()
     with open(args.snapshot, encoding="utf-8") as f:
         snapshot = json.load(f)
-    works = snapshot["works"]
+    from vn_legacy_holds import held
+    works = [w for w in snapshot["works"] if not held(w)]
     if args.refresh:
         for w in works:
             w["sha256"] = ""

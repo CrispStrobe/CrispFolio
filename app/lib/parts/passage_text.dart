@@ -28,10 +28,12 @@ class PassageText extends StatefulWidget {
     this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
     this.scoreLabels = false,
+    this.learningProfile,
     this.points = false,
     this.caseEndings = true,
     this.edition = false,
     this.diplomatic = false,
+    this.judaeoArabicScript = false,
     this.places = false,
     this.suggestedLines = const [],
     this.citations = const [],
@@ -68,6 +70,7 @@ class PassageText extends StatefulWidget {
   final String? scoreSource;
   final ScoreLimits scoreLimits;
   final bool scoreColors, scoreLabels;
+  final LearningProfile? learningProfile;
   final bool points;
 
   /// Whether Arabic words keep their final case and mood vowels.
@@ -79,6 +82,9 @@ class PassageText extends StatefulWidget {
   /// Whether to render EpiDoc/Leiden diplomatic signs (line numbers, gaps,
   /// uncertain underdots, and supplied brackets) from passage annotations.
   final bool diplomatic;
+
+  /// Whether to render Judaeo-Arabic (`jrb`) Hebrew-script tokens in reversible Arabic script.
+  final bool judaeoArabicScript;
 
   /// Whether to show where the columns and leaves of the print begin: `823 B`, `12rb`.
   final bool places;
@@ -136,7 +142,7 @@ final _bekkerLine = RegExp(r'[ab](\d+)$');
 
 /// Bounded cache of plain-text stretch strings so scrolling back through
 /// recently visited verses skips re-concatenating tokens.
-typedef _PlainKey = (int, int, String, bool, bool, bool, int);
+typedef _PlainKey = (int, int, String, bool, bool, bool, bool, int);
 // Let the cache go with its book. A global map keyed by Pack retains all
 // of the book's text and indexes after the shelf evicts the book.
 final _plainCaches = Expando<Map<_PlainKey, String>>();
@@ -169,6 +175,7 @@ class _PassageTextState extends State<PassageText> {
   List<int>? _builtCounterparts;
   List<Span> _builtMarked = const [];
   String? _builtScoreSource;
+  LearningProfile? _builtLearningProfile;
   ScoreLimits _builtScoreLimits = const (mt: .5, al: .5);
   bool _builtScoreColors = false,
       _builtScoreLabels = false,
@@ -176,6 +183,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCaseEndings = true,
       _builtEdition = false,
       _builtDiplomatic = false,
+      _builtJudaeoArabicScript = false,
       _builtPlaces = false;
   List<LineProjection> _builtSuggestedLines = const [];
   List<ResolvedCitation> _builtCitations = const [];
@@ -184,9 +192,17 @@ class _PassageTextState extends State<PassageText> {
   List<int>? _counterpartsInStretch() {
     final set = widget.counterparts;
     if (set.isEmpty) return null;
+    final from = widget.from, to = widget.to;
     List<int>? hits;
-    for (var t = widget.from; t < widget.to; t++) {
-      if (set.contains(t)) (hits ??= []).add(t);
+    if (set.length < to - from) {
+      for (final t in set) {
+        if (t >= from && t < to) (hits ??= []).add(t);
+      }
+      if (hits != null && hits.length > 1) hits.sort();
+    } else {
+      for (var t = from; t < to; t++) {
+        if (set.contains(t)) (hits ??= []).add(t);
+      }
     }
     return hits;
   }
@@ -224,6 +240,7 @@ class _PassageTextState extends State<PassageText> {
     final editionLayerRef = widget.edition ? pack.layer(editionLayer) : null;
     final markedLayerRef = widget.points ? pack.layer(markedLayer) : null;
     final stripCaseEndings = !widget.caseEndings && hasCaseEndings(pack.info.language);
+    final toArabicScript = widget.judaeoArabicScript && isJudaeoArabic(pack.info.language);
     final from = widget.from, to = widget.to, end = _builtEnd;
     var length = widget.lead.length;
     for (var t = from; t < to; t++) {
@@ -239,6 +256,7 @@ class _PassageTextState extends State<PassageText> {
         shown = rawText.value(t);
       }
       if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+      if (toArabicScript) shown = judaeoArabicToArabic(shown).rendered;
       _offsets.add(length);
       _wordLengths.add(shown.length);
       length += shown.length;
@@ -266,9 +284,21 @@ class _PassageTextState extends State<PassageText> {
     }
     if (widget.onWord == null) return;
     _ensureOffsets();
-    for (var i = 0; i < _offsets.length; i++) {
+    if (_offsets.isEmpty) return;
+    // Binary search for the last token whose start offset <= [offset].
+    var lo = 0, hi = _offsets.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (_offsets[mid] <= offset) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    // Check matching tokens backwards in case consecutive zero-length tokens share an offset.
+    for (var i = lo - 1; i >= 0; i--) {
       final end = _offsets[i] + _wordLengths[i];
-      if (offset < _offsets[i] || offset > end) continue;
+      if (offset > end) break;
       // The end of a line answers for all the empty space behind it.
       final boxes = box.getBoxesForSelection(
         TextSelection(baseOffset: _offsets[i], extentOffset: end),
@@ -293,17 +323,19 @@ class _PassageTextState extends State<PassageText> {
     final editionLayerRef = widget.edition ? pack.layer(editionLayer) : null;
     final markedLayerRef = widget.points ? pack.layer(markedLayer) : null;
     final stripCaseEndings = !widget.caseEndings && hasCaseEndings(pack.info.language);
+    final toArabicScript = widget.judaeoArabicScript && isJudaeoArabic(pack.info.language);
     final checkScores = widget.scoreColors || widget.scoreLabels;
     final scoreReader = checkScores ? WordScoreReader.of(pack, widget.scoreSource) : null;
 
     String wordOf(int token, {int? passage, List<Annotation> annotations = const []}) {
       if (editionLayerRef != null) {
         final ed = editionLayerRef.value(token);
-        if (ed.isNotEmpty) return ed;
+        if (ed.isNotEmpty) return toArabicScript ? judaeoArabicToArabic(ed).rendered : ed;
       }
       final marked = markedLayerRef?.value(token) ?? '';
       var shown = marked.isEmpty ? rawText.value(token) : marked;
       if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+      if (toArabicScript) shown = judaeoArabicToArabic(shown).rendered;
       if (widget.diplomatic && passage != null && annotations.isNotEmpty) {
         return formatLeidenToken(pack, passage, token, shown, annotations);
       }
@@ -338,6 +370,7 @@ class _PassageTextState extends State<PassageText> {
         !hasCitations &&
         !widget.diplomatic &&
         scoreReader == null &&
+        widget.learningProfile == null &&
         !isAristotle &&
         !hasPlaces &&
         !doubted) {
@@ -355,6 +388,7 @@ class _PassageTextState extends State<PassageText> {
         widget.edition,
         widget.points,
         widget.caseEndings,
+        toArabicScript,
         end,
       );
       var plain = cache[cacheKey];
@@ -374,6 +408,7 @@ class _PassageTextState extends State<PassageText> {
             shown = rawText.value(t);
           }
           if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+          if (toArabicScript) shown = judaeoArabicToArabic(shown).rendered;
           buf.write(shown);
           var gap = after.value(t);
           if (t + 1 == to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
@@ -400,6 +435,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCounterparts = null;
       _builtMarked = const [];
       _builtScoreSource = widget.scoreSource;
+      _builtLearningProfile = widget.learningProfile;
       _builtScoreLimits = widget.scoreLimits;
       _builtScoreColors = widget.scoreColors;
       _builtScoreLabels = widget.scoreLabels;
@@ -407,6 +443,7 @@ class _PassageTextState extends State<PassageText> {
       _builtCaseEndings = widget.caseEndings;
       _builtEdition = widget.edition;
       _builtDiplomatic = widget.diplomatic;
+      _builtJudaeoArabicScript = widget.judaeoArabicScript;
       _builtPlaces = widget.places;
       _builtSuggestedLines = widget.suggestedLines.isEmpty
           ? const []
@@ -430,7 +467,17 @@ class _PassageTextState extends State<PassageText> {
       if (hasMarked && widget.marked.any((m) => token >= m.start && token < m.end)) {
         return markedColor;
       }
-      return differing.isNotEmpty && differing.contains(token) ? colors.tertiaryContainer : null;
+      if (differing.isNotEmpty && differing.contains(token)) return colors.tertiaryContainer;
+      final profile = widget.learningProfile;
+      if (profile == null) return null;
+      final status = profile.status(LearningKey.at(pack, token));
+      return switch (status) {
+        LearningStatus.mastered => Colors.green.withValues(alpha: .18),
+        LearningStatus.declared => Colors.blue.withValues(alpha: .18),
+        LearningStatus.learning => Colors.amber.withValues(alpha: .25),
+        LearningStatus.unknown => Colors.red.withValues(alpha: .15),
+        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+      };
     }
 
     for (final a in annotations) {
@@ -594,6 +641,12 @@ class _PassageTextState extends State<PassageText> {
     final hasWithout = without.isNotEmpty;
     final hasLineAt = lineAt.isNotEmpty;
     final hasPassageNotes = passageNotes.isNotEmpty;
+    Map<int, List<Annotation>>? pointNotes;
+    if (hasPassageNotes) {
+      for (final a in passageNotes) {
+        if (a.start == a.end) ((pointNotes ??= {})[a.start] ??= []).add(a);
+      }
+    }
     final fontSize = widget.style.fontSize ?? 16;
 
     for (var t = widget.from; t < widget.to; t++) {
@@ -626,9 +679,8 @@ class _PassageTextState extends State<PassageText> {
           }
         }
       }
-      if (hasPassageNotes) {
-        for (final a in passageNotes) {
-          if (a.start != t || a.end != t) continue;
+      if (pointNotes?[t] case final notesAt?) {
+        for (final a in notesAt) {
           if (a.type == 'milestone' && a.data['unit'] == 'line' && a.data['at'] == null) {
             var n = a.data['n'] ?? '';
             if (n.startsWith(refPrefix)) n = n.substring(refPrefix.length);
@@ -679,10 +731,12 @@ class _PassageTextState extends State<PassageText> {
     if (hasWithout && widget.to == end && without[end] != null) {
       writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
     }
-    if (hasPassageNotes && widget.to == end) {
-      for (final a in passageNotes) {
-        if (a.type == 'gap' && a.start == end && a.end == end) {
-          writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+    if (widget.to == end) {
+      if (pointNotes?[end] case final notesAtEnd?) {
+        for (final a in notesAtEnd) {
+          if (a.type == 'gap') {
+            writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+          }
         }
       }
     }
@@ -710,6 +764,7 @@ class _PassageTextState extends State<PassageText> {
     _builtCounterparts = effectiveCounterparts;
     _builtMarked = widget.marked.isEmpty ? const [] : List.of(widget.marked);
     _builtScoreSource = widget.scoreSource;
+    _builtLearningProfile = widget.learningProfile;
     _builtScoreLimits = widget.scoreLimits;
     _builtScoreColors = widget.scoreColors;
     _builtScoreLabels = widget.scoreLabels;
@@ -717,6 +772,7 @@ class _PassageTextState extends State<PassageText> {
     _builtCaseEndings = widget.caseEndings;
     _builtEdition = widget.edition;
     _builtDiplomatic = widget.diplomatic;
+    _builtJudaeoArabicScript = widget.judaeoArabicScript;
     _builtPlaces = widget.places;
     _builtSuggestedLines = widget.suggestedLines.isEmpty
         ? const []
@@ -745,6 +801,7 @@ class _PassageTextState extends State<PassageText> {
         listEquals(_builtCounterparts, effectiveCounterparts) &&
         listEquals(_builtMarked, widget.marked) &&
         _builtScoreSource == widget.scoreSource &&
+        identical(_builtLearningProfile, widget.learningProfile) &&
         _builtScoreLimits == widget.scoreLimits &&
         _builtScoreColors == widget.scoreColors &&
         _builtScoreLabels == widget.scoreLabels &&
@@ -752,6 +809,7 @@ class _PassageTextState extends State<PassageText> {
         _builtCaseEndings == widget.caseEndings &&
         _builtEdition == widget.edition &&
         _builtDiplomatic == widget.diplomatic &&
+        _builtJudaeoArabicScript == widget.judaeoArabicScript &&
         _builtPlaces == widget.places &&
         listEquals(_builtSuggestedLines, widget.suggestedLines) &&
         listEquals(_builtCitations, widget.citations) &&

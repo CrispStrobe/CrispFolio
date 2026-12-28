@@ -31,7 +31,10 @@ class _RowStyle {
     // Two columns on a phone need smaller letters.
     size = shelf.textSize * (narrow && columns ? 0.82 : 1);
     small = size * 0.92;
-    sourceStyle = readingStyle(context, pack.info.language, size);
+    showJudaeoArabicScript = shelf.showJudaeoArabicScript;
+    String scriptLanguage(String language) =>
+        showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
+    sourceStyle = readingStyle(context, scriptLanguage(pack.info.language), size);
     // The number stands on the first line, however high the script makes it.
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
     rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
@@ -68,6 +71,9 @@ class _RowStyle {
     sourceHasEdition = showEdition && pack.hasLayer(editionLayer);
     sourceDiplomatic = !showEdition && hasDiplomaticAnnotations(pack);
     sourceIsArabic = isArabic(pack.info.language);
+    if (arabicMetre && sourceIsArabic) {
+      sourceVerseStyle = readingStyle(context, pack.info.language, size, verse: true);
+    }
     besideLinked = beside != null && linked(pack, beside);
     if (view == ReadingView.words) {
       interlinearMutedSourceStyle = sourceStyle.copyWith(color: variant);
@@ -83,7 +89,7 @@ class _RowStyle {
     }
     final below = view != ReadingView.columns;
     for (final p in [?beside, ...extraColumns]) {
-      final base = readingStyle(context, p.info.language, small);
+      final base = readingStyle(context, scriptLanguage(p.info.language), small);
       otherStyles[p] = below ? base.copyWith(color: variant) : base;
       otherTitleStyles[p] = readingStyle(
         context,
@@ -92,7 +98,12 @@ class _RowStyle {
       ).copyWith(color: variant);
       otherHasEdition[p] = showEdition && p.hasLayer(editionLayer);
       otherDiplomatic[p] = !showEdition && hasDiplomaticAnnotations(p);
-      otherIsArabic[p] = isArabic(p.info.language);
+      final arabic = isArabic(p.info.language);
+      otherIsArabic[p] = arabic;
+      if (arabicMetre && arabic) {
+        final verseBase = readingStyle(context, p.info.language, small, verse: true);
+        otherVerseStyles[p] = below ? verseBase.copyWith(color: variant) : verseBase;
+      }
     }
   }
 
@@ -112,11 +123,13 @@ class _RowStyle {
   late final BoxDecoration activeNumberDecoration, inRangeDecoration;
   late final double gutter, size, small, line;
   late final TextStyle sourceStyle, sourceTitleStyle;
+  TextStyle? sourceVerseStyle;
   TextStyle? interlinearMutedSourceStyle,
       interlinearSmallStyle,
       interlinearBelowStyle,
       interlinearMutedBelowStyle;
   final otherStyles = <Pack, TextStyle>{};
+  final otherVerseStyles = <Pack, TextStyle>{};
   final otherTitleStyles = <Pack, TextStyle>{};
   final otherHasEdition = <Pack, bool>{};
   final otherDiplomatic = <Pack, bool>{};
@@ -127,6 +140,7 @@ class _RowStyle {
       showEdition,
       showPlaces,
       showTransliteration,
+      showJudaeoArabicScript,
       showGlosses,
       scoreColors,
       scoreLabels,
@@ -149,15 +163,20 @@ class _RowStyle {
       isSource ? sourceIsArabic : (otherIsArabic[pack] ?? isArabic(pack.info.language));
 
   TextStyle styleOf(BuildContext context, Pack pack, bool isSource, {required bool verse}) {
+    final displayLanguage = showJudaeoArabicScript && isJudaeoArabic(pack.info.language)
+        ? 'ar'
+        : pack.info.language;
     if (verse) {
-      final base = readingStyle(context, pack.info.language, isSource ? size : small, verse: true);
+      final cached = isSource ? sourceVerseStyle : otherVerseStyles[pack];
+      if (cached != null) return cached;
+      final base = readingStyle(context, displayLanguage, isSource ? size : small, verse: true);
       return !isSource && !columns
           ? base.copyWith(color: theme.colorScheme.onSurfaceVariant)
           : base;
     }
     return isSource
         ? sourceStyle
-        : (otherStyles[pack] ?? readingStyle(context, pack.info.language, small));
+        : (otherStyles[pack] ?? readingStyle(context, displayLanguage, small));
   }
 
   TextStyle titleStyleOf(BuildContext context, Pack pack, bool isSource) => isSource
@@ -176,6 +195,7 @@ typedef _RowArrangement = ({
   List<String> otherTitles,
   List<InterlinearUnit> units,
   OriginalWords? originals,
+  Map<Pack, List<Stretch>> extraParts,
 });
 
 /// Bounded cache of arranged parallel rows keyed by passage index, cleared
@@ -184,6 +204,7 @@ class _RowLayoutCache {
   static const _maxEntries = 512;
 
   (Pack, Pack?, ReadingView, bool)? _key;
+  List<Pack> _extraColumns = const [];
   final _entries = <int, _RowArrangement>{};
 
   _RowArrangement get(
@@ -193,10 +214,12 @@ class _RowLayoutCache {
     ReadingView view,
     bool bySentence, {
     required bool besideLinked,
+    List<Pack> extraColumns = const [],
   }) {
     final key = (pack, beside, view, bySentence);
-    if (key != _key) {
+    if (key != _key || !listEquals(extraColumns, _extraColumns)) {
       _key = key;
+      _extraColumns = extraColumns.isEmpty ? const [] : List.of(extraColumns);
       _entries.clear();
     }
     final existing = _entries[passage];
@@ -226,6 +249,12 @@ class _RowLayoutCache {
     final originals = view == ReadingView.words && beside != null && rendersWordsOf(pack, beside)
         ? OriginalWords(pack, passage, beside)
         : null;
+    final extraParts = extraColumns.isEmpty
+        ? const <Pack, List<Stretch>>{}
+        : <Pack, List<Stretch>>{
+            ?beside: partBeside(pack, passage, beside),
+            for (final extra in extraColumns) extra: partBeside(pack, passage, extra),
+          };
 
     if (_entries.length >= _maxEntries) {
       _entries.remove(_entries.keys.first);
@@ -236,11 +265,13 @@ class _RowLayoutCache {
       otherTitles: otherTitles,
       units: units,
       originals: originals,
+      extraParts: extraParts,
     );
   }
 
   void clear() {
     _key = null;
+    _extraColumns = const [];
     _entries.clear();
   }
 }
@@ -313,13 +344,18 @@ class _RowState extends State<_Row> {
             if (to > part.from && from < part.to) return true;
           }
         }
-        for (final q in [..._arranged.only.before, ..._arranged.only.after]) {
+        for (final q in _arranged.only.before) {
+          if (to > widget.beside!.start(q) && from < widget.beside!.end(q)) return true;
+        }
+        for (final q in _arranged.only.after) {
           if (to > widget.beside!.start(q) && from < widget.beside!.end(q)) return true;
         }
       }
       for (final extra in widget.extraColumns) {
         if (identical(p, extra)) {
-          for (final part in partBeside(widget.pack, widget.passage, extra)) {
+          final parts =
+              _arranged.extraParts[extra] ?? partBeside(widget.pack, widget.passage, extra);
+          for (final part in parts) {
             if (to > part.from && from < part.to) return true;
           }
         }
@@ -403,12 +439,14 @@ class _RowState extends State<_Row> {
   /// What stands together, worked out anew only if something else is shown.
   late _RowArrangement _arranged;
   (Pack, Pack?, ReadingView, bool)? _shown;
+  List<Pack> _shownExtra = const [];
 
   void _arrange(bool bySentence, {required bool besideLinked}) {
-    final pack = widget.pack, beside = widget.beside;
+    final pack = widget.pack, beside = widget.beside, extra = widget.extraColumns;
     final now = (pack, beside, widget.view, bySentence);
-    if (now == _shown) return;
+    if (now == _shown && listEquals(extra, _shownExtra)) return;
     _shown = now;
+    _shownExtra = extra.isEmpty ? const [] : List.of(extra);
     _lineSuggestions.clear();
     _arranged = widget.layoutCache.get(
       pack,
@@ -417,6 +455,7 @@ class _RowState extends State<_Row> {
       widget.view,
       bySentence,
       besideLinked: besideLinked,
+      extraColumns: extra,
     );
   }
 
@@ -488,6 +527,7 @@ class _RowState extends State<_Row> {
           smallStyle: rs.interlinearSmallStyle,
           belowStyle: rs.interlinearBelowStyle,
           mutedBelowStyle: rs.interlinearMutedBelowStyle,
+          learningProfile: rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
           onWord: (token) => widget.onWord(pack, token),
         ),
       );
@@ -523,6 +563,16 @@ class _RowState extends State<_Row> {
     return const [];
   }
 
+  static bool _stretchHasVowelSigns(Pack pack, int from, int to, {required bool marks}) {
+    final text = pack.layer('text')!;
+    final marked = marks ? pack.layer(markedLayer) : null;
+    for (var t = from; t < to; t++) {
+      final m = marked?.value(t);
+      if (hasVowelSigns(m != null && m.isNotEmpty ? m : text.value(t))) return true;
+    }
+    return false;
+  }
+
   Widget _words(
     BuildContext context,
     Pack pack,
@@ -539,7 +589,7 @@ class _RowState extends State<_Row> {
     final verse =
         rs.arabicMetre &&
         rs.isArabicOf(pack, isSource) &&
-        hasVowelSigns(markedText(pack, part.from, part.to, marks: rs.showPoints));
+        _stretchHasVowelSigns(pack, part.from, part.to, marks: rs.showPoints);
     final style = rs.styleOf(context, pack, isSource, verse: verse);
     return PassageText(
       pack: pack,
@@ -565,10 +615,12 @@ class _RowState extends State<_Row> {
       scoreLimits: rs.scoreLimits,
       scoreColors: rs.scoreColors,
       scoreLabels: rs.scoreLabels,
+      learningProfile: isSource && rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
       caseEndings: verse || rs.showCaseEndings,
       edition: rs.hasEditionOf(pack, isSource),
       diplomatic: rs.isDiplomaticOf(pack, isSource),
+      judaeoArabicScript: rs.showJudaeoArabicScript,
       places: rs.showPlaces,
       suggestedLines: rs.showPlaces ? _suggestedLines(pack, passage) : const [],
       citations: isSource ? widget.citations : const [],
@@ -817,7 +869,9 @@ class _RowState extends State<_Row> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final s in partBeside(pack, widget.passage, otherPack))
+                      for (final s
+                          in _arranged.extraParts[otherPack] ??
+                              partBeside(pack, widget.passage, otherPack))
                         _otherOf(context, otherPack, s, parentDirection: direct),
                     ],
                   ),

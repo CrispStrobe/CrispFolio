@@ -4,23 +4,41 @@ import json
 import os
 import re
 import time
+import sys
 
 from playwright.sync_api import sync_playwright
 
 
-def measure(browser, url, mobile):
-    page = browser.new_page(viewport=({"width": 390, "height": 844} if mobile else
-                                      {"width": 1365, "height": 1050}),
-                            is_mobile=mobile, has_touch=mobile)
+def measure(browser, url, mobile, *, commit=None, lookup_only=False):
+    context = browser.new_context(locale="en-US", service_workers="block",
+                                  viewport=({"width": 390, "height": 844} if mobile else
+                                            {"width": 1365, "height": 1050}),
+                                  is_mobile=mobile, has_touch=mobile)
+    page = context.new_page()
+    try:
+        return measure_page(page, url, mobile, commit, lookup_only)
+    except Exception:
+        if not page.is_closed():
+            print(page.locator("body").aria_snapshot()[:3500], file=sys.stderr, flush=True)
+        raise
+    finally:
+        context.close()
+
+
+def measure_page(page, url, mobile, commit, lookup_only):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.set_default_timeout(60000)
+    page.on("requestfailed", lambda r: print("Failed", r.url.split("?")[0][:160], r.failure, file=sys.stderr))
+    page.on("response", lambda r: print(r.status, r.url.split("?")[0][:160], file=sys.stderr)
+            if r.status >= 400 else None)
+    page.set_default_timeout(30000)
 
     def button(name):
         return page.get_by_role("button", name=re.compile(name)).first
 
     def tap(element):
         element.wait_for(state="visible")
+        element.scroll_into_view_if_needed()
         page.wait_for_timeout(500)
         box = element.bounding_box()
         start = time.monotonic()
@@ -31,22 +49,36 @@ def measure(browser, url, mobile):
     def elapsed(start):
         return round((time.monotonic() - start) * 1000)
 
+    # Ignore Quranic annotations and vowels, while requiring the actual word.
+    marks = r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]*"
+    word = button(marks.join("النبوة"))
+    page.add_init_script("performance.setResourceTimingBufferSize(2000)")
     start = time.monotonic()
     page.goto(url.rstrip("/") + "/#/read/munqidh,munqidh-en-machine/1.1")
-    button("Enable accessibility").evaluate("el=>el.click()")
+    page.wait_for_function("document.querySelector('flt-semantics-placeholder,flt-semantics') !== null")
+    page.evaluate("document.querySelector('flt-semantics-placeholder')?.click()")
     download = button("Download al-Munqidh")
     download.wait_for(state="visible")
     result = {"mobile": mobile, "cold_ms": elapsed(start)}
     start = tap(download)
-    button("Display").wait_for(state="visible")
+    button(r"Details of 1\.1$").wait_for(state="visible")
     result["open_ms"] = elapsed(start)
-    if not mobile:
-        page.wait_for_timeout(1200)
-        start = time.monotonic()
-        page.mouse.click(403, 194)
-        readings = button("CAMeL Morph readings")
-        readings.wait_for(state="visible")
-        result["details_ms"] = elapsed(start)
+    # A parallel edition opens in columns on wide screens and lines on narrow
+    # screens. Individual word actions exist only in the interlinear view.
+    view = button("Reading view")
+    if "Word by word" not in view.aria_snapshot():
+        tap(view)
+        choice = page.get_by_role("menuitem", name=re.compile("Word by word")).first
+        start = tap(choice)
+        word.wait_for(state="visible")
+        result["interlinear_ms"] = elapsed(start)
+    else:
+        word.wait_for(state="visible")
+    start = tap(word)
+    readings = button("CAMeL Morph readings")
+    readings.wait_for(state="visible")
+    result["details_ms"] = elapsed(start)
+    if not mobile and not lookup_only:
         start = tap(readings)
         choose = button("Choose this reading")
         choose.wait_for(state="visible")
@@ -68,9 +100,17 @@ def measure(browser, url, mobile):
         })""", polling=100)
         result["save_ms"] = elapsed(start)
     result["js_heap_bytes"] = page.evaluate("performance.memory?.usedJSHeapSize")
-    result["wasm"] = page.evaluate("""performance.getEntriesByType('resource')
-      .some(r => r.name.includes('main.dart.wasm'))""")
-    page.context.close()
+    # Do not mistake a fetched worker, renderer or failed Wasm load for the app.
+    result["entrypoints"] = page.evaluate("""performance.getEntriesByType('resource')
+      .filter(r => ['main.dart.wasm','main.dart.js'].includes(new URL(r.name).pathname.split('/').pop())
+        && r.responseStatus === 200)
+      .map(r => ({file: new URL(r.name).pathname.split('/').pop(), bytes: r.encodedBodySize}))""")
+    files = {r["file"] for r in result["entrypoints"]}
+    result["wasm"] = True if files == {"main.dart.wasm"} else False if files == {"main.dart.js"} else None
+    result["commit"] = page.evaluate("""async () =>
+      (await (await fetch('version.json', {cache:'no-store'})).json()).commit""")
+    if commit and result["commit"] != commit:
+        raise RuntimeError(f"Expected {commit}, reached {result['commit']}")
     if errors:
         raise RuntimeError(errors)
     return result
@@ -79,10 +119,19 @@ def measure(browser, url, mobile):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url")
+    parser.add_argument("--commit")
+    parser.add_argument("--lookup-only", action="store_true", help="Stop before editing a reading")
     args = parser.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH") or
                                      pw.chromium.executable_path, args=["--enable-unsafe-swiftshader"])
+        failures = []
         for mobile in (False, True):
-            print(json.dumps(measure(browser, args.url, mobile)), flush=True)
+            try:
+                result = measure(browser, args.url, mobile, commit=args.commit, lookup_only=args.lookup_only)
+                print(json.dumps(result), flush=True)
+            except Exception as error:
+                failures.append(f"mobile={mobile}: {error}")
         browser.close()
+        if failures:
+            raise SystemExit("\n".join(failures))

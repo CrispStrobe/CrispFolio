@@ -40,12 +40,20 @@ class _SearchPageState extends State<SearchPage> {
   /// Part of the text to which the results are limited.
   String? _within;
 
+  Map<String, int> _parts = const {};
+  List<Hit>? _shown;
+  int _totalSpans = 0;
+  String? _wider;
+
   @override
   void initState() {
     super.initState();
     if (widget.query != null) {
       _run();
-      if (_hits != null) _within = widget.section;
+      if (_hits != null && widget.section != null) {
+        _within = widget.section;
+        _recomputeShown();
+      }
     }
   }
 
@@ -54,11 +62,19 @@ class _SearchPageState extends State<SearchPage> {
 
   /// The other books of the work, if there are any here.
   ({String title, List<String> ids})? _books;
+  List<PackInfo>? _booksPacks;
+  String? _booksLanguage;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _books = booksHere(ShelfScope.of(context), widget.pack.info);
+    final shelf = ShelfScope.of(context);
+    final language = FolioWords.of(context).language;
+    if (!identical(_booksPacks, shelf.packs) || _booksLanguage != language) {
+      _booksPacks = shelf.packs;
+      _booksLanguage = language;
+      _books = booksHere(shelf, widget.pack.info);
+    }
   }
 
   @override
@@ -72,14 +88,46 @@ class _SearchPageState extends State<SearchPage> {
     setState(_search);
   }
 
+  void _recomputeShown() {
+    final hits = _hits;
+    if (hits == null) {
+      _shown = null;
+      _totalSpans = 0;
+      return;
+    }
+    final ordered = _byRelevance ? (_ranked ??= byRelevance(widget.pack, hits)) : hits;
+    final shown = _within == null
+        ? ordered
+        : [
+            for (final h in ordered)
+              if (_part(h.passage) == _within) h,
+          ];
+    _shown = shown;
+    var spans = 0;
+    for (final h in shown) {
+      spans += h.spans.length;
+    }
+    _totalSpans = spans;
+  }
+
   void _search() {
     _within = null;
     _error = null;
-    _hits = _ranked = null;
+    _hits = _ranked = _shown = null;
+    _parts = const {};
+    _totalSpans = 0;
+    _wider = null;
     if (_field.text.trim().isEmpty) return;
     try {
       _query = Query.parse(_field.text)..checkLayers(widget.pack);
-      _hits = _query!.run(widget.pack);
+      final hits = _hits = _query!.run(widget.pack);
+      _wider = withOtherSpellings(_field.text);
+      final parts = <String, int>{};
+      for (final h in hits) {
+        parts.update(_part(h.passage), (n) => n + 1, ifAbsent: () => 1);
+      }
+      _parts = parts;
+      _recomputeShown();
     } on FormatException catch (e) {
       _error = e.message;
     }
@@ -97,20 +145,9 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final info = widget.pack.info;
     final hits = _hits;
-    final wider = hits == null ? null : withOtherSpellings(_field.text);
-    final parts = <String, int>{};
-    for (final h in hits ?? const <Hit>[]) {
-      parts.update(_part(h.passage), (n) => n + 1, ifAbsent: () => 1);
-    }
-    final ordered = hits != null && _byRelevance
-        ? _ranked ??= byRelevance(widget.pack, hits)
-        : hits;
-    final shown = _within == null
-        ? ordered
-        : [
-            for (final h in ordered!)
-              if (_part(h.passage) == _within) h,
-          ];
+    final wider = _wider;
+    final parts = _parts;
+    final shown = _shown;
     return Scaffold(
       appBar: AppBar(title: Text(info.shownTitle, overflow: TextOverflow.ellipsis)),
       bottomNavigationBar: const StatusBar(),
@@ -222,12 +259,7 @@ class _SearchPageState extends State<SearchPage> {
                                           shown.length == 1
                                               ? 'Found in 1 passage, {1} times in all'
                                               : 'Found in {0} passages, {1} times in all',
-                                          [
-                                            grouped(shown.length),
-                                            grouped(
-                                              shown.fold<int>(0, (n, h) => n + h.spans.length),
-                                            ),
-                                          ],
+                                          [grouped(shown.length), grouped(_totalSpans)],
                                         ),
                                   style: Theme.of(context).textTheme.bodyMedium,
                                 ),
@@ -245,7 +277,10 @@ class _SearchPageState extends State<SearchPage> {
                                           label: tr('Parts of the text'),
                                           icon: Icons.filter_list,
                                           value: _within,
-                                          onChanged: (part) => setState(() => _within = part),
+                                          onChanged: (part) => setState(() {
+                                            _within = part;
+                                            _recomputeShown();
+                                          }),
                                           options: [
                                             (null, tr('The whole text')),
                                             if (_within != null && !parts.containsKey(_within))
@@ -261,7 +296,10 @@ class _SearchPageState extends State<SearchPage> {
                                       FilterChip(
                                         label: Text(tr('Most telling first')),
                                         selected: _byRelevance,
-                                        onSelected: (on) => setState(() => _byRelevance = on),
+                                        onSelected: (on) => setState(() {
+                                          _byRelevance = on;
+                                          _recomputeShown();
+                                        }),
                                       ),
                                       TextButton(
                                         onPressed: shown.isEmpty

@@ -11,6 +11,8 @@ import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
 import 'cancel.dart';
+import 'compact_lexical_assets.dart';
+import 'compact_lexical_io.dart';
 import 'crisp_nlp_io.dart';
 import 'download.dart';
 import 'font_rules/rule_marker.dart';
@@ -26,6 +28,7 @@ import 'whole_texts.dart' show Listener;
 class FolderLibrary
     implements
         WritableLibrary,
+        CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
@@ -46,6 +49,24 @@ class FolderLibrary
 
   final Directory folder;
   final PackCache<Pack> _open;
+
+  @override
+  Future<CompactLexicalResult> lookupCompact(
+    CompactLexicalAsset asset,
+    String word, {
+    required CompactLexicalQuery field,
+    required bool fold,
+    required int offset,
+    required int limit,
+  }) => lookupCompactFolder(
+    folder,
+    asset,
+    word,
+    field: field,
+    fold: fold,
+    offset: offset,
+    limit: limit,
+  );
 
   /// How often each text was stored, so that what was read before is not kept.
   final _stored = <String, int>{};

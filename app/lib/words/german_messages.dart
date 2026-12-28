@@ -2,6 +2,83 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "ReF: diplomatic German theology and mysticism excerpts":
+      "ReF · Diplomatische Auszüge zur deutschen Theologie und Mystik",
+  "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Lesarten aus Handschriften und frühen Drucken, unter anderem von Seuse, Tauler, Merswin, Bucer und Luther",
+  "Zwingli and Swiss Reformation: selected historical translations":
+      "Zwingli und die Schweizer Reformation · Ausgewählte historische Übersetzungen",
+  "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
+      "Englische Übersetzungen von 1901, darunter die 67 Artikel, Briefe und die Disputation",
+  "Plato · Spanish Wikisource": "Platon · Spanische Wikisource",
+  "Historical translations by Patricio de Azcárate, optional Tier B.":
+      "Historische Übersetzungen von Patricio de Azcárate, optional in Stufe B.",
+  "Invalid review preferences": "Ungültige Einstellungen für die Wiederholung",
+  "Compact asset is not Tier A: {0}": "Die kompakte Datei gehört nicht zu Stufe A: {0}",
+  "Incomplete reviewed file list: {0}": "Die Liste der geprüften Dateien ist unvollständig: {0}",
+  "Missing or wrong size: {0}": "Datei fehlt oder hat die falsche Größe: {0}",
+  "SHA-256 mismatch: {0}": "Die SHA-256-Prüfsumme stimmt nicht überein: {0}",
+  "Compact source metadata mismatch: {0}": "Abweichende Metadaten der kompakten Quelle: {0}",
+  "Short asset read": "Die Datei konnte nur teilweise gelesen werden",
+  "Unexpected response for {0}/{1}": "Unerwartete Antwort für {0}/{1}",
+  "Oversized lexical asset": "Die Wörterbuchdatei ist zu groß",
+  "Truncated lexical asset": "Die Wörterbuchdatei ist unvollständig",
+  "Compact lexical source was installed concurrently":
+      "Das kompakte Wörterbuch wurde gleichzeitig an anderer Stelle installiert",
+  "Unverified GLTP source: {0}": "Ungeprüfte GLTP-Quelle: {0}",
+  "Incomplete GLTP source: {0}": "Unvollständige GLTP-Quelle: {0}",
+  "Invalid GLTP ref/text row: {0}": "Ungültige GLTP-Zeile mit Stellenangabe und Text: {0}",
+  "Incomplete GLTP edition": "Unvollständige GLTP-Ausgabe",
+  "Reformed & Puritan Library": "Reformierte & Puritanische Bibliothek",
+  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 48 EEBO-TCP-Klassiker (Stufe A).",
+  "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
+  "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sieben Open-Access-Bände von Mathers Bibelkommentar bei Mohr Siebeck (CC BY-SA 4.0, Stufe B).",
+  "Independent historical translations": "Unabhängig erschlossene historische Übersetzungen",
+  "Historical translations sourced independently of Vetera Novis":
+      "Historische Übersetzungen aus von Vetera Novis unabhängigen Quellen",
+  "Unverified Judaica edition": "Ungeprüfte Judaica-Ausgabe",
+  "Scholarly correspondence and medieval Latin editions":
+      "Gelehrtenbriefe und mittelalterliche lateinische Editionen",
+  "Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers": "Briefwechsel von Hammer-Purgstall, Anselm von Canterbury, Fulbert von Chartres, Gilbert von Poitiers",
+  "Independent Judaica e-texts": "Unabhängige digitale Judaica-Ausgaben",
+  "Historical philosophy, lexicography, mystical and rabbinic works":
+      "Historische Werke der Philosophie, Lexikographie, Mystik und rabbinischen Literatur",
+  "Independent Judaica e-texts (Tier B)": "Unabhängige digitale Judaica-Ausgaben (Stufe B)",
+  "Separately downloadable editions with share-alike or non-commercial terms": "Einzeln herunterladbare Ausgaben mit Weitergabe unter gleichen Bedingungen oder für nichtkommerzielle Nutzung",
+  "Dicta rabbinic texts (OCR)": "Rabbinische Texte von Dicta (OCR)",
+  "Page-matched unpointed and automatically pointed historical Hebrew OCR": "Seitenweise zugeordnete OCR historischer hebräischer Texte ohne und mit automatischer Vokalisierung",
+  "Profile is too large": "Das Profil ist zu groß",
+  "Vocabulary list is too large": "Die Vokabelliste ist zu groß",
+  "Unsupported learning profile version": "Diese Version des Lernprofils wird nicht unterstützt",
+  "Invalid vocabulary ID": "Ungültige Vokabelkennung",
+  "Invalid mnemonic": "Ungültige Merkhilfe",
+  "Invalid review ID": "Ungültige Wiederholungskennung",
+  "Moss reader payload differs from the verified edition":
+      "Die Daten des Moss-Lesebuchs weichen von der geprüften Ausgabe ab",
+  "Unexpected Moss reading row": "Unerwartete Zeile im Moss-Lesebuch",
+  "Incomplete Moss reader": "Unvollständiges Moss-Lesebuch",
+  "Sefaria and the individual contributors named in each edition.":
+      "Sefaria und die in der jeweiligen Ausgabe genannten Mitwirkenden.",
+  "Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.": "Stufe A mit Quellen- und Rechteangaben je Ausgabe. Die Abschnitte der Quelle bleiben erhalten. Vollständigkeit und Zuordnungen wurden nicht unabhängig geprüft.",
+  "Tier B only; excluded from store builds. Respect each individual edition licence.": "Nur Stufe B, in App-Store-Versionen ausgeschlossen. Bitte beachten Sie die Lizenz jeder Ausgabe.",
+  "Provisional AI working translation (partial)": "Vorläufige KI-Arbeitsübersetzung (Auszug)",
+  "Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities":
+      "Latin Text Archive, Berlin-Brandenburgische Akademie der Wissenschaften",
+  "Noncommercial only, Tier B. The source TEI and editor credits are preserved.": "Nur für nichtkommerzielle Zwecke (Stufe B). TEI-Quelle und Herausgeberangaben bleiben erhalten.",
+  "Automatic lexical links are not manually verified. Ambiguous links remain in the source.": "Die automatisch erstellten Wortverknüpfungen sind ungeprüft. Mehrdeutige Zuordnungen bleiben in der Quelle.",
+  "PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.": "Bei Lesetexten aus der Patrologia Latina fehlen einige gedruckte Satzzeichen. Es handelt sich weder um diplomatische noch um vollständige kritische Editionen.",
+  "LTA lemma links are source-declared automatic analyses, not manually verified readings.": "Das LTA kennzeichnet die Lemmazuordnungen als automatisch erstellt. Sie sind nicht von Hand geprüft.",
+  "Vetera Novis; attribution is recorded for each witness":
+      "Vetera Novis · Quellenangaben zu jedem Textzeugen",
+  "Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.": "Vorläufige Übersetzungen dienen als Lesehilfe und sind nicht unabhängig wissenschaftlich geprüft. Genaue Abschnittsverweise ordnen keine einzelnen Wörter zu.",
+  "Respect the exact per-edition licence, including share-alike or noncommercial restrictions.": "Bitte die Lizenz jeder Ausgabe beachten, insbesondere zur Weitergabe unter gleichen Bedingungen oder zur nichtkommerziellen Nutzung.",
+  "Historical digital edition; transcription unreviewed":
+      "Historische Digitalausgabe mit ungeprüfter Transkription",
+  "Historical digital edition; transcription unreviewed (section view)":
+      "Historische Digitalausgabe mit ungeprüfter Transkription (Abschnittsansicht)",
+  "Historical translation; transcription unreviewed":
+      "Historische Übersetzung mit ungeprüfter Transkription",
+  "Historical translation; transcription unreviewed (partial)":
+      "Historische Übersetzung mit ungeprüfter Transkription (Auszug)",
   "Missing or inconsistent commentary edition label":
       "Fehlende oder widersprüchliche Angabe zur Kommentarausgabe",
   "Reichenau incunabula: corrected training excerpts":
@@ -914,6 +991,32 @@ const germanMessages = {
       'Die Tabelle sagt nicht, welcher Textzeuge welche Wörter hat',
   'No witness is called "{0}". There are: {1}': 'Kein Textzeuge heißt „{0}“. Es gibt: {1}',
   'This is not a collation. It needs a column for each witness, with its sign above, or a row with its sign in front': 'Das ist keine Kollation. Sie braucht für jeden Textzeugen eine Spalte mit seinem Sigel darüber oder eine Zeile mit seinem Sigel davor',
+  'Latin Text Archive: annotated medieval editions':
+      'Latin Text Archive: annotierte mittelalterliche Ausgaben',
+  'Scholastic, political and theological texts with LTA lexical analysis':
+      'Scholastische, politische und theologische Texte mit lexikalischer Analyse des LTA',
+  'Vetera Novis · multilingual editions': 'Vetera Novis · mehrsprachige Ausgaben',
+  'Individually licensed multilingual editions and source section views (Tier A).':
+      'Einzeln lizenzierte mehrsprachige Ausgaben und Ansichten nach Quellenabschnitten (Stufe A).',
+  'Public domain, CC0 or CC BY by edition': 'Gemeinfrei, CC0 oder CC BY je nach Ausgabe',
+  'Vetera Novis · multilingual editions (restricted open)':
+      'Vetera Novis · mehrsprachige Ausgaben (eingeschränkt offen)',
+  'Separately cleared optional witnesses, omitted from store builds (Tier B).':
+      'Gesondert geprüfte optionale Textzeugen, in Store-Builds ausgelassen (Stufe B).',
+  'Per-edition open licences with additional restrictions':
+      'Offene Lizenzen je Ausgabe mit zusätzlichen Auflagen',
+  'Unsupported VN witness kind': 'Nicht unterstützte Art eines Vetera-Novis-Textzeugen',
+  'Unknown VN language witness label': 'Unbekannte Sprachkennung eines Vetera-Novis-Textzeugen',
+  'Jewish classics: independently sourced e-texts':
+      'Jüdische Klassiker: unabhängig bezogene E-Texte',
+  'Historical Hebrew, Midrash, Jewish thought, mysticism and translations':
+      'Historisches Hebräisch, Midrasch, jüdisches Denken, Mystik und Übersetzungen',
+  'Jewish classics: optional restricted e-texts':
+      'Jüdische Klassiker: optionale eingeschränkte E-Texte',
+  'Hebrew e-texts with non-commercial or share-alike grants':
+      'Hebräische E-Texte mit nichtkommerziellen oder Share-Alike-Lizenzen',
+  'Judaica witness language mismatch': 'Sprache des Judaica-Textzeugen stimmt nicht überein',
+  'Unverified mixed Hebrew/Aramaic edition': 'Ungeprüfte gemischt hebräisch-aramäische Ausgabe',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

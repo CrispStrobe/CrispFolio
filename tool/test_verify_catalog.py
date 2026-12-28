@@ -58,6 +58,78 @@ class CatalogAudit(unittest.TestCase):
             for item in receipt["files"]
         })
 
+    def test_both_lta_collections_match_their_publication_receipts(self):
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()}
+        for name, prefix in [('medieval_priority', 'medieval-tei-research.lta-'),
+                             ('medieval_lta_expansion', 'lta-annotated.')]:
+            receipt = json.loads(Path(f'tool/{name}_published.json').read_text())
+            expected = {item['id']: (receipt['revision'], item['path'], item['sha256'], item['licence'])
+                        for item in receipt['files'] if item['id'].startswith(prefix)}
+            self.assertTrue(expected)
+            self.assertEqual({k: v for k, v in rows.items() if k.startswith(prefix)}, expected)
+
+    def test_vetera_reader_matches_all_pinned_releases(self):
+        from vetera_library_index import rows
+        for collection in ("vetera-library-a", "vetera-library-b"):
+            path = verify_catalog.SRC / "works" / (collection.replace("-", "_") + ".g.dart")
+            generated = [line.split("\t") for line in path.read_text().splitlines() if "\t" in line]
+            expected = list(rows(collection))
+            self.assertEqual(len(generated), len(expected))
+            for actual, source in zip(generated, expected):
+                self.assertEqual(actual, source, source[0])
+
+    def test_published_editions_match_their_receipts(self):
+        from otzar_index import BATCHES
+
+        rows = list(verify_catalog.entries())
+        for prefix, batches in [
+            ("ref-transcriptions.", ["ref_transcriptions"]),
+            ("zwingli-oll.", ["zwingli_oll"]),
+            ("author-expansion.", ["author_expansion", "hammer_expansion"]),
+            ("otzar-", BATCHES),
+        ]:
+            expected = []
+            for batch in batches:
+                if prefix == "otzar-":
+                    receipt = Path(f"tool/{batch}_revision.json")
+                    if not receipt.exists():  # Pending batches have no reader offers.
+                        continue
+                    revision = json.loads(receipt.read_text())["revision"]
+                    items = json.loads(Path(f"tool/{batch}_editions.json").read_text())["works"]
+                else:
+                    published = json.loads(Path(f"tool/{batch}_published.json").read_text())
+                    revision, items = published["revision"], published["files"]
+                for item in items:
+                    if existing := item.get("reader_registered"):
+                        # A separately catalogued edition must have identical bytes.
+                        name = existing.split(".", 1)[0].replace("-", "_")
+                        file = verify_catalog.SRC / "works" / f"{name}.g.dart"
+                        digests = [line.split("\t")[6].split("|")[1]
+                                   for line in file.read_text().splitlines()
+                                   if line.startswith(existing + "\t")]
+                        self.assertEqual(digests, [item["sha256"]], existing)
+                    else:
+                        expected.append((revision, item["path"], item["sha256"], item["licence"]))
+            actual = [(rev, path, digest, licence) for rev, key, path, digest, licence in rows
+                      if key.startswith(prefix)]
+            self.assertCountEqual(actual, expected)
+
+    def test_digest_first_pins_follow_the_reader(self):
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()}
+        from torahcloud_index import rows as published_rows
+        for name in ("dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"):
+            lines = (verify_catalog.SRC / "works" / f"{name}.g.dart").read_text().splitlines()
+            records = [line.split("\t") for line in lines if "\t" in line]
+            self.assertTrue(records)
+            if name.startswith("judaica_etext_"):
+                # The two tiers mix several independently pinned registries.
+                self.assertCountEqual(records, list(published_rows(name.replace("_", "-"))))
+            for record in records:
+                path, digest, rev = record[6].split("|")
+                self.assertEqual(rows[record[0]], (rev, path, digest, record[7]))
+
     def test_catalogue_rejects_mismatched_pin_data(self):
         rev, path = "a" * 40, "authors/a"
         with tempfile.TemporaryDirectory() as d:

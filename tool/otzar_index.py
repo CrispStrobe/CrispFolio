@@ -1,0 +1,38 @@
+"""Generate reader rows only after verified immutable HF readback."""
+import hashlib, json, re
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+COLLECTIONS={"otzar-etext-a","otzar-etext-b","otzar-dicta"}
+BATCHES=("otzar","otzar_followup","otzar_alternatives")
+def rows(collection,root=ROOT):
+    if collection not in COLLECTIONS:raise ValueError("unknown Otzar collection")
+    seen=set()
+    for batch in BATCHES:
+        receipt=root/(batch+"_revision.json")
+        if not receipt.exists():continue
+        reg=(root/(batch+"_editions.json")).read_bytes()
+        pin=json.loads(receipt.read_text())
+        if pin.get("registry_sha256")!=hashlib.sha256(reg).hexdigest() or not re.fullmatch(r"[a-f0-9]{40}",pin.get("revision","")):
+            raise ValueError("invalid publication receipt")
+        records=json.loads(reg)["works"]
+        if pin.get("verified_files")!=len(records)+6:raise ValueError("incomplete publication receipt")
+        for r in records:
+            if r["id"] in seen:raise ValueError("duplicate Otzar edition across published batches")
+            seen.add(r["id"])
+        yield from batch_rows(collection,records,pin)
+
+def batch_rows(collection,records,pin):
+    for r in records:
+        if r.get("reader_registered"):continue
+        typ="otzar-dicta" if r["provider"]=="dicta" else "otzar-etext-"+r["tier"].lower()
+        if typ!=collection:continue
+        point=r["pointing"];total=point["hebrew_script_words"]
+        description=f"{r['scope']} Quality: {r['quality']}; niqqud: {r['pointing_provenance']}. "
+        if total:description+=f"Vowel-marked Hebrew-script words: {point['marked_vowel_words']}/{total} ({100*point['marked_vowel_words']/total:.2f}%)."
+        if r["provider"]=="dicta":description+=f" {r['source_pages']} source pages; generated marks are not reference gold."
+        edition=r["version"]+(" · "+("pointed" if r["pointed"] else "unpointed") if r["provider"]=="dicta" else "")
+        fields=[collection+"."+r["id"],r["language"],str(max(1,round(r["bytes"]/1000))),r["author_name"],r.get("reader_title",r["title"]),edition,
+                "|".join((r["path"],pin["revision"],r["sha256"])),r["licence"],r["credit"],"plain","","",r["categories"][0],description,r["source_url"]]
+        cells=[re.sub(r"[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+"," ",str(c)).strip() for c in fields]
+        if "'''" in "\t".join(cells):raise ValueError("unsafe index content")
+        yield cells

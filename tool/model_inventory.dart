@@ -4,6 +4,8 @@ library;
 
 import 'dart:convert';
 
+// Root CLI reads the Flutter app's pure-Dart catalogue without a Flutter dep.
+// ignore: avoid_relative_lib_imports
 import '../app/lib/data/model_catalogue.dart';
 
 void main() {

@@ -226,9 +226,12 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
   late final _layout = TextEditingController(text: widget.shelf.htrLayoutPath);
   late final _compare = TextEditingController(text: widget.shelf.htrComparePath);
   late HtrRecognizerKind _htrKind = widget.shelf.htrKind;
+  Timer? _saveTimer;
+  bool _dirty = false;
 
   @override
   void dispose() {
+    if (_dirty || _saveTimer != null) _flushSave();
     _hub.dispose();
     _ocr.dispose();
     _iiif.dispose();
@@ -239,7 +242,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
     super.dispose();
   }
 
-  void _save() {
+  void _applyToShelf() {
     widget.shelf
       ..hubEndpoint = _hub.text.trim()
       ..ocrEndpoint = _ocr.text.trim()
@@ -249,6 +252,20 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
       ..htrComparePath = _compare.text.trim()
       ..htrLayoutPath = _layout.text.trim()
       ..htrKind = _htrKind;
+  }
+
+  void _scheduleSave() {
+    _applyToShelf();
+    _dirty = true;
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 300), _flushSave);
+  }
+
+  void _flushSave() {
+    _saveTimer?.cancel();
+    _saveTimer = null;
+    _dirty = false;
+    _applyToShelf();
     unawaited(widget.shelf.saveSettings(quiet: true));
   }
 
@@ -260,7 +277,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
     );
     if (file == null || file.path.isEmpty || !mounted) return;
     setState(() => target.text = file.path);
-    _save();
+    _flushSave();
   }
 
   @override
@@ -273,7 +290,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           labelText: tr('Contribution upload URL'),
           hintText: 'https://crispstro.be/api/contributions',
         ),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _flushSave(),
       ),
       const SizedBox(height: 10),
       TextField(
@@ -282,7 +300,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           labelText: tr('OCR server URL'),
           hintText: 'https://folio.crispstro.be/api/ocr',
         ),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _flushSave(),
       ),
       const SizedBox(height: 10),
       TextField(
@@ -291,7 +310,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           labelText: tr('IIIF proxy URL'),
           hintText: 'https://folio.crispstro.be/api/iiif-proxy',
         ),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _flushSave(),
       ),
       if (widget.shelf.supportsLocalOcr && !kIsWeb) ...[
         if (widget.shelf.ocrFolder case final folder?)
@@ -324,7 +344,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
                   _htrKind = weight.kind!;
                 }
               });
-              _save();
+              _flushSave();
             },
           ),
         for (final (target, label) in [
@@ -341,7 +361,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
                 onPressed: () => _pickGguf(target),
               ),
             ),
-            onChanged: (_) => _save(),
+            onChanged: (_) => _scheduleSave(),
+            onSubmitted: (_) => _flushSave(),
           ),
         const SizedBox(height: 14),
         Text(tr('On-device OCR (CrispEmbed GGUF)'), style: Theme.of(context).textTheme.titleSmall),
@@ -356,7 +377,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
               onPressed: () => unawaited(_pickGguf(_rec)),
             ),
           ),
-          onChanged: (_) => _save(),
+          onChanged: (_) => _scheduleSave(),
+          onSubmitted: (_) => _flushSave(),
         ),
         const SizedBox(height: 10),
         TextField(
@@ -369,7 +391,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
               onPressed: () => unawaited(_pickGguf(_seg)),
             ),
           ),
-          onChanged: (_) => _save(),
+          onChanged: (_) => _scheduleSave(),
+          onSubmitted: (_) => _flushSave(),
         ),
         const SizedBox(height: 10),
         DropdownButtonFormField<HtrRecognizerKind>(
@@ -416,7 +439,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           onChanged: (v) {
             if (v == null) return;
             setState(() => _htrKind = v);
-            _save();
+            _flushSave();
           },
         ),
       ],

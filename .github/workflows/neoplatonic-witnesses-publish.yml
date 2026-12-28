@@ -28,3 +28,5 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
         run: python tool/mirror_neoplatonic_witnesses.py --output "$RUNNER_TEMP/neoplatonic" --publish
+
+# One bounded publication run for the reviewed 2026-12-28 release.

@@ -1,0 +1,192 @@
+"""Publish reviewed OTZ editions atomically; verify exact HF readback."""
+from __future__ import annotations
+import argparse, json, os, re, time
+from pathlib import Path
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
+from otzar_acquire import (sha, dump, get, verified_sefaria, dicta_payload, safe_pages,
+                           pair_info, canonical, DICTA_GRANT, DICTA_MANIFEST, LICENSES)
+from otzar_wikisource import (LICENSE as WIKI_LICENCE, EVIDENCE as WIKI_EVIDENCE, PBY_BASE, PBY_LICENSE,
+    page_url, history_url, verify_rights, fetch_payload, fetch_pby)
+ROOT=Path(__file__).resolve().parent
+REG=ROOT/"otzar_editions.json"
+TABLES=("authors","works","sources","variants")
+REPO="cstr/crispfolio-sources"
+
+def read_table(raw):
+    out={}
+    for line in raw.splitlines():
+        if line.strip():
+            r=json.loads(line)
+            if r["id"] in out:raise ValueError("duplicate table ID")
+            out[r["id"]]=r
+    return out
+
+def table_bytes(data):
+    return "".join(json.dumps(data[k],ensure_ascii=False,separators=(",",":"))+"\n" for k in sorted(data)).encode()
+
+def validate(r):
+    for k in ("author","work","source_id","variant"):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*",r[k]):raise ValueError("unsafe ID")
+    extension="txt" if r["provider"]=="pby" else "json"
+    if r["path"]!=f"authors/{r['author']}/works/{r['work']}/{r['source_id']}/{r['variant']}.{extension}":raise ValueError("unsafe path")
+    if not re.fullmatch(r"[a-f0-9]{64}",r["sha256"]) or r["bytes"]<=0 or not r["credit"]:raise ValueError("missing pin or credit")
+    if r["tier"]!=("B" if "-SA" in r["licence"] or "-NC" in r["licence"] else "A"):raise ValueError("tier mismatch")
+    if r["provider"]=="dicta":
+        if (r["licence"]!="CC-BY-SA-4.0" or r["quality"]!="ocr" or r["rights_evidence"]!=DICTA_GRANT or
+            not r["edition_review"] or r["rights_manifest"]!=DICTA_MANIFEST or
+            urlsplit(r["source_url"]).hostname!="files.dicta.org.il"):raise ValueError("ineligible Dicta edition")
+    elif r["provider"]=="sefaria":
+        if LICENSES.get(r["source_license"])!=r["licence"] or not canonical(r["source_url"]):raise ValueError("unapproved Sefaria licence")
+    elif r["provider"]=="wikisource":
+        if r["licence"]!=WIKI_LICENCE or r["rights_evidence"]!=WIKI_EVIDENCE or not r["pages"] or r["quality"]!="transcription":raise ValueError("ineligible Wikisource transcription")
+        if r["source_url"]!=page_url(r["index_title"],r["index_revision"]):raise ValueError("unverified index pin")
+        if len({p["key"] for p in r["pages"]})!=len(r["pages"]):raise ValueError("duplicate reference key")
+        for p in r["pages"]:
+            if (not isinstance(p["revision"],int) or p["revision"]<1 or p["url"]!=page_url(p["title"],p["revision"]) or p["history"]!=history_url(p["title"]) or not re.fullmatch(r"[a-f0-9]{64}",p["sha256"]) or p["words"]<20 or p["blocks"]<1):raise ValueError("unverified page pin")
+    elif r["provider"]=="pby":
+        if (r["licence"]!="LicenseRef-Public-Domain" or not r["source_url"].startswith(PBY_BASE+"/txt/") or r["rights_evidence"]!=PBY_LICENSE or not r["reader_registered"] or r["edition_year"]>1930 or not r["edition_review"]):raise ValueError("unverified PBY mirror")
+    else:raise ValueError("unknown source")
+
+def verify_bytes(r,raw):
+    if len(raw)!=r["bytes"] or sha(raw)!=r["sha256"]:raise ValueError("pin mismatch "+r["path"])
+
+def download(rows,output):
+    pairs={}
+    if any(r["provider"]=="wikisource" for r in rows):verify_rights()
+    author_checks={}
+    for r in rows:
+        if r.get("author_evidence"):
+            url=r["author_evidence"];expected=r["source_author_topics"]
+            if url in author_checks and author_checks[url]!=expected:raise ValueError("conflicting author evidence")
+            author_checks[url]=expected
+    def check_author(item):
+        url,expected=item
+        data=json.loads(get(url,"www.sefaria.org"))
+        if "error" in data or data.get("authors")!=expected:raise ValueError("source author topics changed")
+    def fetch(r):
+        validate(r)
+        pages=None
+        if r["provider"]=="sefaria":
+            raw=get(r["source_url"],"storage.googleapis.com")
+            v=json.loads(get(r["api"],"www.sefaria.org"))
+            m=verified_sefaria(r,raw,v)
+            if any(r[k]!=v for k,v in m.items()):raise ValueError("Sefaria metrics drift")
+        elif r["provider"]=="wikisource":raw=fetch_payload(r)
+        elif r["provider"]=="pby":raw=fetch_pby(r)
+        else:
+            archive=get(r["source_url"],"files.dicta.org.il")
+            if len(archive)!=r["source_archive_bytes"] or sha(archive)!=r["source_archive_sha256"]:raise ValueError("Dicta archive changed")
+            raw,p= dicta_payload(r,archive)
+            if p!=r["pointing"]:raise ValueError("Dicta mark counts changed")
+            pages=safe_pages(archive,r["provider_id"],r["pointed"])
+        verify_bytes(r,raw)
+        path=output/r["path"];path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+        return r,pages
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        list(executor.map(check_author,author_checks.items()))
+        for r,pages in executor.map(fetch,rows):
+            if pages is not None:pairs.setdefault(r["provider_id"],{})[r["pointed"]]=pages
+    for r in rows:
+        if r["provider"]=="dicta":
+            p=pairs[r["provider_id"]];m=pair_info(p[False],p[True])
+            if any(r[k]!=v for k,v in m.items()):raise ValueError("Dicta pairing changed")
+
+def records(r):
+    validate(r)
+    a,w,s,v=(r[k] for k in ("author","work","source_id","variant"))
+    directory=f"authors/{a}/works/{w}"; ident=f"{a}/{w}/{s}/{v}"
+    dicta=r["provider"]=="dicta"
+    provider=r["provider"]
+    publisher={"dicta":"Dicta","sefaria":"Sefaria","wikisource":"Hebrew Wikisource","pby":"Project Ben-Yehuda"}[provider]
+    url="https://library.dicta.org.il/book/"+r["provider_id"] if dicta else r["source_url"]
+    source_credit=(f"{r['author_name']}; {r['title']}; {r['version']}; Dicta – Israel Center for Text Analysis; CC BY-SA 4.0; {url}" if dicta else r["credit"])
+    return {
+        "authors":{"id":a,"name":r["author_name"],"works_path":f"authors/{a}/works"},
+        "works":{"id":f"{a}/{w}","author":a,"work":w,"title":r["title"],"directory":directory},
+        "sources":{"id":f"{a}/{w}/{s}","author":a,"work":w,"source":s,"title":r["title"],
+            "original_title":r["heTitle"],"edition":r["version"],"publisher":publisher,
+            "licence":r["licence"],"credit":source_credit,"url":url,"notes":r["scope"],
+            "quality":r["quality"],"collection":"otzar-independent-"+provider,
+            **({"source_author_topics":r["source_author_topics"],"author_evidence":r["author_evidence"],"discovery":r["discovery"]} if r.get("author_evidence") else {}),
+            "rights":{"pass":True,"evidence":r["rights_evidence"],"label":r["licence"],"tier":r["tier"],
+                      "basis":r["edition_review"] if provider!="sefaria" else "exact export and live version licence"}},
+        "variants":{"id":ident,"author":a,"work":w,"source":s,"variant":v,"language":r["language"],"format":"txt" if provider=="pby" else "json",
+            "path":r["path"],"licence":r["licence"],"credit":r["credit"],"bytes":r["bytes"],"sha256":r["sha256"],
+            "quality":r["quality"],"notes":r["scope"],"source_url":r["source_url"],"tier":r["tier"],
+            "pointing":r["pointing"],"pointing_provenance":r["pointing_provenance"],
+            "nonempty_segments":r["nonempty_segments"],"empty_segments":r["empty_segments"],
+            **({"source_pages":r["pages"],"rights_evidence":r["rights_evidence"]} if provider=="wikisource" else {}),
+            **({"reader_registered":r["reader_registered"]} if provider=="pby" else {}),
+            **({"reader_title":r["reader_title"],"required_sections":r["required_sections"]} if r.get("required_sections") else {}),
+            **({"source_archive_sha256":r["source_archive_sha256"],"source_archive_bytes":r["source_archive_bytes"],
+                "source_pages":r["source_pages"],"pair_status":r["pair_status"]} if dicta else {})}
+    }
+
+def merge(tables,manifest,rows):
+    shas={v.get("sha256"):k for k,v in tables["variants"].items()}
+    paths={v.get("path"):k for k,v in tables["variants"].items()}
+    urls={canonical(v.get("source_url")):k for k,v in tables["variants"].items() if canonical(v.get("source_url"))}
+    for r in rows:
+        rec=records(r);k=rec["variants"]["id"]
+        for found in (shas.get(r["sha256"]),paths.get(r["path"]),urls.get(canonical(r["source_url"]))):
+            if found and found!=k:raise ValueError("existing or concurrent exact source "+found)
+        for t,item in rec.items():
+            previous=tables[t].get(item["id"])
+            if previous is not None and t in ("sources","variants") and previous!=item:raise ValueError("catalog collision "+item["id"])
+            tables[t].setdefault(item["id"],item)
+        nested=dict(id=k,author=tables["authors"][rec["authors"]["id"]],work=tables["works"][rec["works"]["id"]],
+                    source=tables["sources"][rec["sources"]["id"]],variant={x:v for x,v in rec["variants"].items() if x not in ("author","work","source")})
+        if k in manifest and nested!=manifest[k]:raise ValueError("manifest collision "+k)
+        manifest[k]=nested;shas[r["sha256"]]=k;paths[r["path"]]=k
+        if canonical(r["source_url"]):urls[canonical(r["source_url"])]=k
+
+def prepare(rows,output,remote,commit_dir,registry=REG):
+    tables={t:read_table(remote(f"catalog/{t}.jsonl")) for t in TABLES}
+    manifest=read_table(remote("manifest.jsonl"))
+    merge(tables,manifest,rows)
+    out={f"catalog/{t}.jsonl":table_bytes(tables[t]) for t in TABLES}
+    out["manifest.jsonl"]=table_bytes(manifest)
+    audit=registry.read_bytes();out["audit/otzar_independent_"+sha(audit)+".json"]=audit
+    for r in rows:
+        raw=(output/r["path"]).read_bytes();verify_bytes(r,raw);out[r["path"]]=raw
+    for path,raw in out.items():
+        p=commit_dir/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+    return out
+
+def publish(rows,output,commit_dir,registry=REG):
+    from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
+    from huggingface_hub.errors import HfHubHTTPError
+    api=HfApi(token=os.environ["HF_TOKEN"])
+    for i in range(3):
+        parent=api.repo_info(REPO,repo_type="dataset").sha
+        def remote(path,revision=parent):
+            return Path(hf_hub_download(REPO,path,repo_type="dataset",revision=revision,token=os.environ["HF_TOKEN"])).read_bytes()
+        files=set(api.list_repo_files(REPO,repo_type="dataset",revision=parent))
+        out=prepare(rows,output,remote,commit_dir,registry)
+        ops=[]
+        for path,raw in out.items():
+            if path in files:
+                if remote(path)==raw:continue
+                if path not in {"manifest.jsonl",*(f"catalog/{t}.jsonl" for t in TABLES)}:raise ValueError("immutable conflict "+path)
+            ops.append(CommitOperationAdd(path_in_repo=path,path_or_fileobj=raw))
+        try:
+            rev=api.create_commit(repo_id=REPO,repo_type="dataset",parent_commit=parent,operations=ops,commit_message="Edition-reviewed independent Hebrew Judaica and Dicta OCR").oid if ops else parent
+            break
+        except HfHubHTTPError as e:
+            if i==2 or e.response.status_code not in (409,412):raise
+            time.sleep(2**i)
+    for path,raw in out.items():
+        if remote(path,rev)!=raw:raise ValueError("readback mismatch "+path)
+    receipt={"revision":rev,"registry_sha256":sha(registry.read_bytes()),"verified_files":len(out)}
+    (output/"receipt.json").write_bytes(dump(receipt));print(json.dumps(receipt),flush=True)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);p.add_argument("--commit-dir",type=Path,required=True)
+    p.add_argument("--cached",action="store_true");p.add_argument("--publish",action="store_true");p.add_argument("--remote-dir",type=Path)
+    p.add_argument("--registry",type=Path,default=REG)
+    a=p.parse_args();rows=json.loads(a.registry.read_text())["works"]
+    if not a.cached:download(rows,a.output)
+    if a.publish:publish(rows,a.output,a.commit_dir,a.registry)
+    elif a.remote_dir:prepare(rows,a.output,lambda p:(a.remote_dir/p).read_bytes(),a.commit_dir,a.registry)

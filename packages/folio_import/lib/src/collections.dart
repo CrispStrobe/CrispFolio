@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'lta.dart';
 import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
@@ -208,6 +209,10 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'lta-annotated',
+            'author-expansion',
+            'ref-transcriptions',
+            'zwingli-oll',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -218,6 +223,17 @@ class Collection {
             'persian-translations',
             'vetera-commentaries-a',
             'vetera-commentaries-b',
+            'judaica-etext-a',
+            'judaica-etext-b',
+            'vetera-library-a',
+            'vetera-library-b',
+            'reformed-library-a',
+            'reformed-library-b',
+            'vn-independent-replacements',
+            'vn-spanish-wikisource',
+            'otzar-etext-a',
+            'otzar-etext-b',
+            'otzar-dicta',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -575,7 +591,7 @@ const _lettersNote =
     'The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.';
 
 const _oneScriptNote =
-    'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 and 42 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
+    'The program that read the scan knew the letters of only one language, mostly the Latin ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.';
 
 /// Instead of [_oneScriptNote], of a volume whose Greek `tool/read_greek.py` read from the pictures of the scan.
 const _greekReadNote =
@@ -593,7 +609,7 @@ const _bothScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/beb94642819966d3ee92074bd8f8a86a487b7a05/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d57006d73c886b170af41bedff3602e9aa481dfe/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -624,6 +640,25 @@ Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) asy
   return importVeteraCommentary(source, info);
 }
 
+Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) async {
+  final label = info.edition ?? '';
+  final kind = switch (label) {
+    'Historical digital edition; transcription unreviewed' ||
+    'Historical digital edition; transcription unreviewed (section view)' => 'edition',
+    'Provisional AI working translation' ||
+    'Provisional AI working translation (partial)' ||
+    // Download tickets from the first release used the shorter labels.
+    'Provisional working translation' ||
+    'Provisional working translation (partial)' ||
+    'Historical translation; transcription unreviewed' ||
+    'Historical translation; transcription unreviewed (partial)' => 'translation',
+    _ => throw const FormatException('Unknown VN language witness label'),
+  };
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importVeteraSections(source, info, kind: kind);
+}
+
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(
       await fetch(
@@ -651,6 +686,11 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei-research.lta-')) {
+    final source = await _verifiedWitness(work, fetch);
+    info.revision = work.place.split('|')[1];
+    return importLta(source, info);
+  }
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
@@ -696,6 +736,21 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
+
+// Original Sefaria exports and Dicta page-indexed JSON, each pinned by digest.
+Future<ImportResult> _otzarEdition(PackInfo info, Work work, Loader fetch) async {
+  final fields = work.place.split('|');
+  if (!info.licence.openCorpus ||
+      fields.length != 3 ||
+      !RegExp(
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.json$',
+      ).hasMatch(fields[0]) ||
+      !RegExp(r'^[a-f0-9]{40}$').hasMatch(fields[1]) ||
+      !RegExp(r'^[a-f0-9]{64}$').hasMatch(fields[2])) {
+    throw const FormatException('Unverified Judaica edition');
+  }
+  return importSefaria(await _verifiedWitness(work, fetch), info);
+}
 
 /// Where the Church Fathers in English are, as tool/fathers_tei.py makes them.
 const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
@@ -2246,9 +2301,90 @@ final List<Collection> collections = [
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
+      'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
     ],
     build: _medievalEtext,
   ),
+  if (index.hasLtaExpansion)
+    Collection(
+      id: 'lta-annotated',
+      title: 'Latin Text Archive: annotated medieval editions',
+      about: 'Scholastic, political and theological texts with LTA lexical analysis',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities',
+      source: 'https://lta.bbaw.de/',
+      notes: const [
+        'Noncommercial only, Tier B. The source TEI and editor credits are preserved.',
+        'Automatic lexical links are not manually verified. Ambiguous links remain in the source.',
+        'PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importLta(source, info);
+      },
+    ),
+  if (index.hasAuthorExpansion)
+    Collection(
+      id: 'author-expansion',
+      title: 'Scholarly correspondence and medieval Latin editions',
+      about:
+          'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'GAMS, University of Graz; Latin Text Archive, BBAW',
+      source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+      notes: const [
+        'Noncommercial only, Tier B. Original editorial TEI and credits are preserved.',
+        'LTA lexical links are automatic or source-declared, not independently corrected.',
+        'Patrologia Latina source readings are analytical, not modern critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return work.id.startsWith('author-expansion.lta-')
+            ? importLta(source, info)
+            : importTei(source, info, paragraphs: true);
+      },
+    ),
+  if (index.hasRefTranscriptions)
+    Collection(
+      id: 'ref-transcriptions',
+      title: 'ReF: diplomatic German theology and mysticism excerpts',
+      about:
+          'Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Referenzkorpus Frühneuhochdeutsch (ReF), v1.0.1',
+      source: 'https://linguistics.rub.de/ref/',
+      notes: const [
+        'Tier B: CC BY-SA 4.0. Diplomatic reading-text PDF exports, not OCR or complete works.',
+        'Source reference blocks retained in order; repeated references have occurrence suffixes.',
+        'PDF text-layer extraction and whitespace normalization; glyph mapping has not been manually proofread.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info);
+      },
+    ),
+  if (index.hasZwingliOll)
+    Collection(
+      id: 'zwingli-oll',
+      title: 'Zwingli and Swiss Reformation: selected historical translations',
+      about:
+          '1901 English translations, including the Sixty-Seven Articles, letters and disputation',
+      licence: 'LicenseRef-Public-Domain',
+      credit: 'Online Library of Liberty, Liberty Fund; Samuel Macauley Jackson (ed., 1901)',
+      source: 'https://oll.libertyfund.org/titles/zwingli-selected-works-of-huldrich-zwingli',
+      notes: const [
+        'Public-domain historical text and notes; the 1972 introduction and publisher materials are not included.',
+        'Collective and recorded proceedings have distinct attribution; not all are solely by Zwingli.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info);
+      },
+    ),
   Collection(
     id: 'reichenau-ground-truth',
     title: 'Reichenau incunabula: corrected training excerpts',
@@ -2293,6 +2429,109 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  if (index.hasVnIndependentReplacements)
+    Collection(
+      id: 'vn-independent-replacements',
+      title: 'Independent historical translations',
+      about: 'Historical translations sourced independently of Vetera Novis',
+      licence: 'LicenseRef-Public-Domain',
+      credit: 'Per-edition translator and digital-source credits',
+      source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+      notes: const [
+        'Historical body texts; edition and coverage limits are stated separately. Not word-alignment gold.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
+  if (index.hasVnSpanishWikisource)
+    Collection(
+      id: 'vn-spanish-wikisource',
+      title: 'Plato · Spanish Wikisource',
+      about: 'Historical translations by Patricio de Azcárate, optional Tier B.',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Patricio de Azcárate; Spanish Wikisource contributors, exact revision credits',
+      source: 'https://es.wikisource.org',
+      notes: const [
+        'Historical Spanish body, including notes and print-page locators where supplied. '
+            'Not independent translation or alignment gold. CC BY-SA digital witness.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
+  Collection(
+    id: 'vetera-library-a',
+    title: 'Vetera Novis · multilingual editions',
+    about: 'Individually licensed multilingual editions and source section views (Tier A).',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.',
+    ],
+    build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'vetera-library-b',
+    title: 'Vetera Novis · multilingual editions (restricted open)',
+    about: 'Separately cleared optional witnesses, omitted from store builds (Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    licenceSummary: 'Per-edition open licences with additional restrictions',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Respect the exact per-edition licence, including share-alike or noncommercial restrictions.',
+    ],
+    build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'reformed-library-a',
+    title: 'Reformed & Puritan Library',
+    about:
+        'Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).',
+    licence: 'LicenseRef-Public-Domain',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit:
+        'Reformed Books Online and Early English Books Online Text Creation Partnership; '
+        'attribution is recorded for each edition',
+    source: 'https://reformedbooksonline.com',
+    notes: const [
+      'Every edition was individually rights-verified; CC BY-ND editions are excluded.',
+      'EEBO-TCP editions preserve original early-modern spelling with long s and end-of-line hyphens normalized.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
+  ),
+  Collection(
+    id: 'reformed-library-b',
+    title: 'Cotton Mather · Biblia Americana',
+    about:
+        'Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Cotton Mather (1693–1728), eds. Reiner Smolinski, Jan Stievermann, Kenneth P. Minkema, '
+        'Harry Clark Maddux and Robert E. Brown; Mohr Siebeck, CC BY-SA 4.0',
+    source: 'https://reformedbooksonline.com/exclusive-books-to-rbo/',
+    notes: const [
+      'Optional Tier B downloads under CC BY-SA 4.0 (licensed since 05/2026); omitted from store builds.',
+      'Part 2 (Mather’s commentary text and scholarly notes), segmented by publisher chapter bookmarks. '
+          'Publisher reserves text and data mining under § 44b UrhG.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
   ),
   Collection(
     id: 'vetera-commentaries-a',
@@ -2957,6 +3196,62 @@ final List<Collection> collections = [
     build: _hqEdition,
   ),
   Collection(
+    id: 'otzar-etext-a',
+    title: 'Independent Judaica e-texts',
+    about: 'Historical philosophy, lexicography, mystical and rabbinic works',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria and edition contributors; individual edition rights and attribution.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Only immutable, verified edition files are listed.'],
+    build: _otzarEdition,
+  ),
+  Collection(
+    id: 'otzar-etext-b',
+    title: 'Independent Judaica e-texts (Tier B)',
+    about: 'Separately downloadable editions with share-alike or non-commercial terms',
+    licence: 'CC-BY-SA-3.0',
+    credit: 'Sefaria and edition contributors; individual edition rights and attribution.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Optional Tier B downloads; not offered in store builds.'],
+    build: _otzarEdition,
+  ),
+  Collection(
+    id: 'otzar-dicta',
+    title: 'Dicta rabbinic texts (OCR)',
+    about: 'Page-matched unpointed and automatically pointed historical Hebrew OCR',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Dicta – Israel Center for Text Analysis, CC BY-SA 4.0.',
+    source: 'https://library.dicta.org.il',
+    notes: const [
+      'Optional Tier B downloads; machine-generated marks, not independently proofread.',
+    ],
+    build: _otzarEdition,
+  ),
+  Collection(
+    id: 'judaica-etext-a',
+    title: 'Jewish classics: independently sourced e-texts',
+    about: 'Historical Hebrew, Midrash, Jewish thought, mysticism and translations',
+    licence: 'CC-BY-4.0',
+    credit: 'Sefaria, Hebrew Wikisource, Dan Be’eri and the contributors named per edition.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'judaica-etext-b',
+    title: 'Jewish classics: optional restricted e-texts',
+    about: 'Hebrew e-texts with non-commercial or share-alike grants',
+    licence: 'CC-BY-NC-4.0',
+    credit: 'Sefaria, Hebrew Wikisource, Dan Be’eri and the contributors named per edition.',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Tier B only; excluded from store builds. Respect each individual edition licence.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
     id: 'hq-hebrew',
     title: 'Medieval Hebrew and Aramaic e-texts',
     about: 'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism',
@@ -2995,18 +3290,20 @@ final List<Collection> collections = [
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [
-      'Only works that SCTA marks for offline reading are offered; works marked download:false are left out.',
+      'Live API reading is limited to offline-enabled works; separately distributed TEI is included only with a reviewed component grant and immutable source.',
       'Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against '
           'the corpus CC BY-NC-SA 4.0 notice.',
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
-    build: (info, work, fetch) async => importScta(
-      work.place.startsWith('authors/')
+    build: (info, work, fetch) async {
+      final pinned = work.place.startsWith('authors/');
+      final source = pinned
           ? await _verifiedWitness(work, fetch)
           : await fetch(
               Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
-            ),
-      info,
-    ),
+            );
+      if (pinned) info.revision = work.place.split('|')[1];
+      return importScta(source, info);
+    },
   ),
 ];

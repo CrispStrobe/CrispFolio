@@ -1,0 +1,24 @@
+{
+  "checked": "2026-12-28",
+  "hf_revision": "5b80c02da41c3074e8b9d6c62952dbba4d87b460",
+  "status": "active-exposure-confirmed; quarantine pending",
+  "records": [
+    {
+      "id": "proclus/elementatio-theologica-proclus/vetera-novis/grc-tei",
+      "path": "authors/proclus/works/elementatio-theologica-proclus/vetera-novis/grc-tei.xml",
+      "bytes": 373492,
+      "git_oid": "d27c0e469decfbe971fc2e6bb9cef938f6979620",
+      "catalogue_variant": true,
+      "manifest": true
+    },
+    {
+      "id": "proclus/proclus-in-platonis-cratylum/vetera-novis-paired-en/en-tei",
+      "path": "authors/proclus/works/proclus-in-platonis-cratylum/vetera-novis-paired-en/en-tei.xml",
+      "bytes": 285991,
+      "git_oid": "3f9b83b46529fd57277c41f72a5cc92f4f1eae2e",
+      "catalogue_variant": true,
+      "manifest": true
+    }
+  ],
+  "action": "Run python tool/vn_legacy_holds.py --publish with existing HF secret in next VN publication job; verify current raw paths and catalog/manifest absence. Preserve all history and independent replacements; no rights clearance implied."
+}

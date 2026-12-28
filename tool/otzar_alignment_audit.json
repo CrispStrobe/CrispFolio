@@ -1,0 +1,65 @@
+{
+  "scope": "exact structural reference candidates; no reviewed semantic correspondence, no copied TorahCloud alignments",
+  "pairs": [
+    {
+      "title": "Mivchar HaPeninim",
+      "left": "sefaria-otz-d828293e58c2",
+      "right": "sefaria-otz-440e2a1ebbfb",
+      "left_language": "en",
+      "right_language": "he",
+      "left_segments": 652,
+      "right_segments": 653,
+      "common_reference_paths": 652,
+      "left_only": 0,
+      "right_only": 1,
+      "same_section_names": true,
+      "structurally_identical": false,
+      "review_status": "unreviewed-structural-candidates"
+    },
+    {
+      "title": "Ben Sira",
+      "left": "sefaria-otz-6460f655d846",
+      "right": "sefaria-otz-5805e9ae964a",
+      "left_language": "en",
+      "right_language": "he",
+      "left_segments": 445,
+      "right_segments": 1016,
+      "common_reference_paths": 443,
+      "left_only": 2,
+      "right_only": 573,
+      "same_section_names": true,
+      "structurally_identical": false,
+      "review_status": "unreviewed-structural-candidates"
+    },
+    {
+      "title": "Shekel HaKodesh",
+      "left": "sefaria-otz-0884572ad4f1",
+      "right": "sefaria-otz-f4d92ba6247c",
+      "left_language": "en",
+      "right_language": "he",
+      "left_segments": 440,
+      "right_segments": 440,
+      "common_reference_paths": 440,
+      "left_only": 0,
+      "right_only": 0,
+      "same_section_names": false,
+      "structurally_identical": false,
+      "review_status": "schema-review-required"
+    },
+    {
+      "title": "Nineteen Letters",
+      "left": "sefaria-otz-a308cbc1ddb8",
+      "right": "sefaria-otz-5cd385b85ccb",
+      "left_language": "en",
+      "right_language": "he",
+      "left_segments": 640,
+      "right_segments": 641,
+      "common_reference_paths": 639,
+      "left_only": 1,
+      "right_only": 2,
+      "same_section_names": true,
+      "structurally_identical": false,
+      "review_status": "unreviewed-structural-candidates"
+    }
+  ]
+}

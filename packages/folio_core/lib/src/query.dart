@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'fold.dart';
+import 'judaeo_arabic.dart';
 import 'pack.dart';
 import 'similar.dart';
 import 'speakers.dart';
@@ -76,7 +77,7 @@ class Query {
     ];
     final others = units.any((u) => !u.negative && !u.isSpeaker);
     for (final unit in units) {
-      final here = unit.byPassage(found?.keys);
+      final here = unit.byPassage(found);
       if (unit.isSpeaker) {
         if (others) {
           if (unit.negative) continue;
@@ -155,16 +156,19 @@ class _BoundUnit {
   bool _saidAt(int token) => _phrases.any((p) => p.words.first.end(token) >= 0);
 
   /// Matches by passage. With [only], other passages may be left out.
-  Map<int, List<Span>> byPassage(Iterable<int>? only) {
+  Map<int, List<Span>> byPassage(Map<int, List<Span>>? only) {
     final out = <int, List<Span>>{};
     final word = _phrases.length == 1 ? _phrases.single.single : null;
     if (only != null && word != null) {
-      final tokens = only.fold(0, (n, p) => n + _pack.end(p) - _pack.start(p));
+      var tokens = 0;
+      for (final p in only.keys) {
+        tokens += _pack.end(p) - _pack.start(p);
+      }
       if (tokens < cost) {
-        for (final p in only) {
+        for (final p in only.keys) {
           for (var t = _pack.start(p); t < _pack.end(p); t++) {
             final end = word.end(t);
-            if (end >= 0) out.putIfAbsent(p, () => []).add((start: t, end: end));
+            if (end >= 0) (out[p] ??= []).add((start: t, end: end));
           }
         }
         return out;
@@ -173,7 +177,8 @@ class _BoundUnit {
     var passage = 0;
     for (final span in _match()) {
       if (span.start >= _pack.end(passage)) passage = _pack.passageOf(span.start);
-      out.putIfAbsent(passage, () => []).add(span);
+      if (only != null && !only.containsKey(passage)) continue;
+      (out[passage] ??= []).add(span);
     }
     return out;
   }
@@ -296,7 +301,7 @@ class _BoundWord {
   int get cost => _cheapest.cost;
 
   /// Most tokens one written word may consist of.
-  int get longest => _pack.layerNames.contains('word') ? 8 : 1;
+  late final int longest = _pack.hasLayer('word') ? 8 : 1;
 
   Uint32List candidates() => _cheapest.positions();
 
@@ -321,7 +326,9 @@ class _Test {
 
   _BoundTest bind(Pack pack) {
     if (layer == null) {
-      final folded = [for (final v in values) _fold(v, pack.info.language)];
+      final folded = {
+        for (final v in values) ...judaeoArabicSearchForms(v, targetLanguage: pack.info.language),
+      }.toList();
       return _BoundTest(
         pack,
         [
@@ -375,7 +382,7 @@ class _Test {
 
   /// Folds around the wildcards, which folding must not touch.
   static String _fold(String value, String language) =>
-      value.splitMapJoin(RegExp('[*?]'), onNonMatch: (s) => fold(s, language));
+      value.splitMapJoin(_wildcard, onNonMatch: (s) => fold(s, language));
 }
 
 class _BoundTest {
@@ -388,6 +395,8 @@ class _BoundTest {
 
   /// Matches of whole written words, at their first part.
   final _Matches? _word;
+
+  late final Layer _after = _pack.layer('after')!;
 
   late final int cost = _layers.fold(0, (sum, m) => sum + m.cost);
 
@@ -406,15 +415,17 @@ class _BoundTest {
   int end(int token) {
     // The whole written word wins over its first part.
     if (_word?.contains(token) ?? false) {
-      final after = _pack.layer('after')!;
       final limit = _pack.end(_pack.passageOf(token));
       var end = token;
-      while (end + 1 < limit && after.value(end).isEmpty) {
+      while (end + 1 < limit && _after.value(end).isEmpty) {
         end++;
       }
       return end + 1;
     }
-    return _layers.any((m) => m.contains(token)) ? token + 1 : -1;
+    for (var i = 0; i < _layers.length; i++) {
+      if (_layers[i].contains(token)) return token + 1;
+    }
+    return -1;
   }
 }
 
@@ -429,6 +440,7 @@ Uint32List _sortedUnique(Uint32List values) {
 
 /// Asks for similar spellings, with at most this many wrong letters.
 final _tilde = RegExp(r'~([12])?$');
+final _wildcard = RegExp('[*?]');
 
 /// The terms of one layer that match any of the given patterns.
 class _Matches {
@@ -465,7 +477,7 @@ class _Matches {
         }
         continue;
       }
-      final wild = pattern.indexOf(RegExp('[*?]'));
+      final wild = pattern.indexOf(_wildcard);
       if (wild < 0) {
         if (pattern.isEmpty) continue;
         if (exact) {
@@ -479,10 +491,11 @@ class _Matches {
       }
       final prefix = pattern.substring(0, wild);
       final simple = pattern.length == wild + 1 && pattern.endsWith('*');
-      final regex = RegExp('^${_wildcards(pattern)}\$', unicode: true);
+      final regex = simple ? null : RegExp('^${_wildcards(pattern)}\$', unicode: true);
       for (var i = terms.lowerBound(prefix); i < terms.length; i++) {
-        if (!terms[i].startsWith(prefix)) break;
-        if (terms[i].isNotEmpty && (simple || regex.hasMatch(terms[i]))) _ids.add(i);
+        final term = terms[i];
+        if (!term.startsWith(prefix)) break;
+        if (term.isNotEmpty && (regex == null || regex.hasMatch(term))) _ids.add(i);
       }
     }
     if (names && _ids.isEmpty) {
@@ -496,7 +509,7 @@ class _Matches {
   /// if no name is the same, so that Σωκράτης is not the younger Socrates as well.
   static Iterable<int> _partOfNames(Strings terms, String pattern, String language) sync* {
     final wanted = fold(pattern, language).trim();
-    if (wanted.isEmpty || pattern.contains(RegExp('[*?]'))) return;
+    if (wanted.isEmpty || pattern.contains(_wildcard)) return;
     for (var i = 0; i < terms.length; i++) {
       if (' ${fold(terms[i], language)} '.contains(' $wanted ')) yield i;
     }
@@ -524,7 +537,7 @@ class _Matches {
   static final _separator = RegExp('[›;|]');
 
   static String _wildcards(String pattern) => pattern.splitMapJoin(
-    RegExp('[*?]'),
+    _wildcard,
     onMatch: (m) => m[0] == '*' ? '.*' : '.',
     onNonMatch: RegExp.escape,
   );
@@ -538,10 +551,20 @@ class _Matches {
   final bool Function(int token)? _where;
   final _ids = <int>{};
 
+  late final int _onlyId = _ids.isEmpty
+      ? -1
+      : _ids.length == 1
+      ? _ids.first
+      : -2;
+
   /// At most so many places.
   late final int cost = _ids.fold(0, (sum, id) => sum + _layer.count(id));
 
-  bool contains(int token) => _ids.contains(_layer.id(token)) && (_where?.call(token) ?? true);
+  bool contains(int token) {
+    final id = _layer.id(token);
+    final matched = _onlyId >= 0 ? id == _onlyId : (_onlyId == -2 && _ids.contains(id));
+    return matched && (_where?.call(token) ?? true);
+  }
 
   Uint32List positions() {
     final out = Uint32List(cost);
@@ -630,7 +653,7 @@ class _Parser {
       if (m != null && (m[2] == '=' || !const {'lemma', 'gloss'}.contains(m[1]))) {
         _fail('~ works for words, lemma: and gloss:');
       }
-      if (text.contains(RegExp('[*?]'))) _fail('~ cannot be used with * or ?');
+      if (text.contains(_wildcard)) _fail('~ cannot be used with * or ?');
     }
     return _Test(m?[1], m?[2] == '=', values);
   }

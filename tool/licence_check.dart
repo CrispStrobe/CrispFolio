@@ -57,6 +57,47 @@ bool _clearanceLedger(File file) {
   return false;
 }
 
+/// Independent Judaica edition metadata grows with verified editions. Bound each
+/// metadata record independently so no text payloads can enter the registry.
+bool _judaicaRegistry(File file) {
+  final registry = jsonDecode(file.readAsStringSync()) as Object?;
+  if (registry is! Map<String, Object?>) return false;
+  if (registry case {'schema': 1, 'works': final List<Object?> works}) {
+    final header = {
+      for (final e in registry.entries)
+        if (e.key != 'works') e.key: e.value,
+    };
+    if (utf8.encode(jsonEncode(header)).length > 4096) return false;
+    final seen = <String>{};
+    final hex64 = RegExp(r'^[a-f0-9]{64}$');
+    for (final work in works) {
+      if (work case {
+        'id': final String id,
+        'tier': final String tier,
+        'path': final String path,
+        'sha256': final String sha256,
+        'licence': final String licence,
+        'credit': final String credit,
+      }) {
+        if (id.isEmpty ||
+            !seen.add(id) ||
+            !const {'A', 'B'}.contains(tier) ||
+            !path.startsWith('authors/') ||
+            !hex64.hasMatch(sha256) ||
+            licence.isEmpty ||
+            credit.isEmpty ||
+            utf8.encode(jsonEncode(work)).length > 4096) {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    }
+    return works.isNotEmpty;
+  }
+  return false;
+}
+
 void main(List<String> arguments) {
   final appOnly = arguments.contains('--app');
   final requireApp = appOnly || arguments.contains('--require-app');
@@ -108,6 +149,8 @@ void main(List<String> arguments) {
     }
     if (path == 'tool/hf_clearance.json') {
       if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
+    } else if (path == 'tool/torahcloud_editions.json') {
+      if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }

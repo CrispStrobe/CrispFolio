@@ -28,6 +28,7 @@ import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
 import 'columns.dart';
+import 'compact_lexical_assets.dart';
 import 'corrections.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
@@ -52,6 +53,7 @@ part 'commands/browse.dart';
 part 'commands/editorial.dart';
 part 'commands/text_commands.dart';
 part 'commands/study_commands.dart';
+part 'commands/learning_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -176,7 +178,12 @@ const _markModelParam = Param(
   fallback: 'yes',
 );
 
-final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands];
+final List<Command> commands = [
+  ..._textCommands,
+  ..._studyCommands,
+  ..._inspectionCommands,
+  ..._learningCommands,
+];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
 

@@ -2,9 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, hadithEditions;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry;
 import 'package:folio_tools/folio_tools.dart' show CancellationToken, CancelledException;
 
+import 'catalogue_cache.dart';
 import 'reading_view.dart';
 
 /// Lifecycle state of an entry in the managed download queue.
@@ -223,6 +224,7 @@ class SessionStore extends ChangeNotifier {
   final int maxConcurrent;
 
   final _sessions = <StudySession>[];
+  List<StudySession>? _sortedSessions;
   final _favoriteAssets = <String>{};
   final _queue = <DownloadTask>[];
   final _entries = <String, CatalogueEntry>{};
@@ -239,14 +241,12 @@ class SessionStore extends ChangeNotifier {
       _resolveEntry = resolver;
 
   /// All saved sessions, favorites first and newest first within each group.
-  List<StudySession> get sessions {
-    final copy = List<StudySession>.of(_sessions)
-      ..sort((a, b) {
-        if (a.favorite != b.favorite) return a.favorite ? -1 : 1;
-        return b.updatedAt.compareTo(a.updatedAt);
-      });
-    return List.unmodifiable(copy);
-  }
+  List<StudySession> get sessions => _sortedSessions ??= List.unmodifiable(
+    List<StudySession>.of(_sessions)..sort((a, b) {
+      if (a.favorite != b.favorite) return a.favorite ? -1 : 1;
+      return b.updatedAt.compareTo(a.updatedAt);
+    }),
+  );
 
   /// Asset IDs marked as favorites for quick reuse across sessions.
   Set<String> get favoriteAssets => Set.unmodifiable(_favoriteAssets);
@@ -277,6 +277,7 @@ class SessionStore extends ChangeNotifier {
   /// Restores persisted sessions, favorite assets, and download queue state.
   void restore(Map<String, Object?>? json) {
     _sessions.clear();
+    _sortedSessions = null;
     _favoriteAssets.clear();
     _queue.clear();
     _activeSessionId = null;
@@ -332,6 +333,7 @@ class SessionStore extends ChangeNotifier {
       final parsed = StudySession.fromJson(item);
       if (existingIds.add(parsed.id)) {
         _sessions.add(parsed);
+        _sortedSessions = null;
         addedSessions++;
       }
     }
@@ -383,6 +385,7 @@ class SessionStore extends ChangeNotifier {
       updatedAt: now,
     );
     _sessions.add(session);
+    _sortedSessions = null;
     _activeSessionId = session.id;
     await _save();
     return session;
@@ -396,6 +399,7 @@ class SessionStore extends ChangeNotifier {
     } else {
       _sessions.add(updated);
     }
+    _sortedSessions = null;
     await _save();
   }
 
@@ -409,7 +413,10 @@ class SessionStore extends ChangeNotifier {
     final before = _sessions.length;
     _sessions.removeWhere((s) => s.id == id);
     if (_activeSessionId == id) _activeSessionId = null;
-    if (_sessions.length != before) await _save();
+    if (_sessions.length != before) {
+      _sortedSessions = null;
+      await _save();
+    }
   }
 
   Future<void> renameSession(String id, String name) async {
@@ -418,6 +425,7 @@ class SessionStore extends ChangeNotifier {
     final idx = _sessions.indexWhere((s) => s.id == id);
     if (idx < 0) return;
     _sessions[idx] = _sessions[idx].copyWith(name: trimmed, updatedAt: DateTime.now().toUtc());
+    _sortedSessions = null;
     await _save();
   }
 
@@ -428,6 +436,7 @@ class SessionStore extends ChangeNotifier {
       favorite: !_sessions[idx].favorite,
       updatedAt: DateTime.now().toUtc(),
     );
+    _sortedSessions = null;
     await _save();
   }
 
@@ -441,6 +450,7 @@ class SessionStore extends ChangeNotifier {
       extraAssetIds: parallel ? s.extraAssetIds : [...s.extraAssetIds, assetId],
       updatedAt: DateTime.now().toUtc(),
     );
+    _sortedSessions = null;
     await _save();
   }
 
@@ -461,6 +471,7 @@ class SessionStore extends ChangeNotifier {
       comparedIds: List.unmodifiable(nextCompared),
       updatedAt: DateTime.now().toUtc(),
     );
+    _sortedSessions = null;
     await _save();
   }
 
@@ -499,6 +510,7 @@ class SessionStore extends ChangeNotifier {
         updatedAt: DateTime.now().toUtc(),
       );
     }
+    _sortedSessions = null;
     await _save();
   }
 
@@ -516,9 +528,7 @@ class SessionStore extends ChangeNotifier {
 
   Future<CatalogueEntry?> _lookupEntry(String id) async {
     if (_entries[id] case final known?) return known;
-    for (final e in catalogue.followedBy(hadithEditions)) {
-      if (e.info().id == id) return _entries[id] = e;
-    }
+    if (catalogueLookup()[id] case final hit?) return _entries[id] = hit.entry;
     if (_resolveEntry case final resolve?) {
       final found = await resolve(id);
       if (found != null) _entries[id] = found;
@@ -530,24 +540,56 @@ class SessionStore extends ChangeNotifier {
   /// Queues missing editions once. Only an explicit restart resumes a paused transfer.
   Future<int> enqueueMissing(Iterable<CatalogueEntry> entries, {String? sessionId}) async {
     final seen = <String>{};
+    final now = DateTime.now().toUtc();
     var added = 0;
     for (final entry in entries) {
-      final id = entry.info().id;
+      final info = cachedEntryInfo(entry);
+      final id = info.id;
       if (!seen.add(id) || _hasAsset(id)) continue;
       final index = _taskIndex(id);
       if (index >= 0) {
-        final status = _queue[index].status;
+        final existing = _queue[index];
+        final status = existing.status;
         if (status != DownloadStatus.failed && status != DownloadStatus.completed) continue;
+        _entries[id] = entry;
+        _pausedIds.remove(id);
+        _removedIds.remove(id);
+        final megabytes = entry.megabytes.toDouble();
+        _queue[index] = existing.copyWith(
+          title: info.title,
+          megabytes: megabytes > 0 ? megabytes : existing.megabytes,
+          status: DownloadStatus.queued,
+          bytesReceived: 0,
+          error: null,
+          sessionId: sessionId ?? existing.sessionId,
+        );
+      } else {
+        _entries[id] = entry;
+        _pausedIds.remove(id);
+        _removedIds.remove(id);
+        _queue.add(
+          DownloadTask(
+            id: id,
+            title: info.title,
+            megabytes: entry.megabytes.toDouble(),
+            status: DownloadStatus.queued,
+            addedAt: now,
+            sessionId: sessionId,
+          ),
+        );
       }
-      await enqueue(entry, sessionId: sessionId);
       added++;
+    }
+    if (added > 0) {
+      await _save();
+      _pump();
     }
     return added;
   }
 
   /// Adds [entry] to the download queue (or restarts it if paused/failed).
   Future<void> enqueue(CatalogueEntry entry, {String? sessionId, bool startNow = true}) async {
-    final info = entry.info();
+    final info = cachedEntryInfo(entry);
     _entries[info.id] = entry;
     await enqueueById(
       info.id,
@@ -699,7 +741,7 @@ class SessionStore extends ChangeNotifier {
   /// Called by [Shelf] when a download starts outside the queue (e.g. from an
   /// OfferTile), so the queue reflects every active download in the app.
   void trackDownloadStart(CatalogueEntry entry) {
-    final info = entry.info();
+    final info = cachedEntryInfo(entry);
     _entries[info.id] = entry;
     final idx = _taskIndex(info.id);
     if (idx >= 0) {
@@ -729,7 +771,6 @@ class SessionStore extends ChangeNotifier {
     if (idx < 0) return;
     if (_queue[idx].bytesReceived == bytes) return;
     _queue[idx] = _queue[idx].copyWith(bytesReceived: bytes);
-    if (!_disposed) notifyListeners();
   }
 
   void trackDownloadFinished(String id, {Object? error, bool cancelled = false}) {
@@ -750,6 +791,7 @@ class SessionStore extends ChangeNotifier {
 
   void _pump() {
     if (_disposed) return;
+    final toRun = <String>[];
     while (_running.length < maxConcurrent) {
       final nextIdx = _queue.indexWhere(
         (t) => t.status == DownloadStatus.queued && !_running.contains(t.id),
@@ -758,9 +800,14 @@ class SessionStore extends ChangeNotifier {
       final task = _queue[nextIdx];
       _running.add(task.id);
       _queue[nextIdx] = task.copyWith(status: DownloadStatus.downloading, error: null);
+      toRun.add(task.id);
+    }
+    if (toRun.isNotEmpty) {
       // Persist the start so the transfer can resume after reopening the app.
       unawaited(_save());
-      unawaited(_runTask(task.id));
+      for (final id in toRun) {
+        unawaited(_runTask(id));
+      }
     }
   }
 
@@ -774,7 +821,7 @@ class SessionStore extends ChangeNotifier {
       }
       final idx = _taskIndex(id);
       if (idx >= 0) {
-        final info = entry.info();
+        final info = cachedEntryInfo(entry);
         _queue[idx] = _queue[idx].copyWith(
           title: info.title,
           megabytes: entry.megabytes.toDouble(),

@@ -17,6 +17,8 @@ import 'cancel.dart';
 import 'crisp_nlp.dart';
 import 'crisp_nlp_io.dart';
 import 'commands.dart';
+import 'compact_lexical_assets.dart';
+import 'compact_lexical_io.dart';
 import 'corpus.dart';
 import 'download.dart';
 import 'expand.dart';
@@ -430,6 +432,11 @@ Future<int> _get(
     for (final c in collections) {
       stdout.writeln('${c.id.padRight(20)}${c.title}: ${c.about}');
     }
+    stdout.writeln('\nCompact lexical dictionaries (offline; separate notices):');
+    for (final asset in reviewedCompactLexicalAssets) {
+      final size = asset.files.values.fold<int>(0, (n, f) => n + f.bytes);
+      stdout.writeln('${asset.id} (${(size / 1000000).toStringAsFixed(1)} MB, ${asset.licence})');
+    }
     stdout.writeln('\nLocal models:');
     for (final m in allModels) {
       stdout.writeln('${m.id.padRight(20)}${m.title} (${m.megabytes} MB, ${m.licence})');
@@ -443,7 +450,7 @@ Future<int> _get(
   }
   final entries = [
     for (final id in ids)
-      if (!allModels.any((m) => m.id == id))
+      if (!allModels.any((m) => m.id == id) && !reviewedCompactLexicalAssets.any((a) => a.id == id))
         await findEntry(id) ??
             (throw UserError('Nothing called "$id" to download. Try: folio get, folio works $id')),
   ];
@@ -454,6 +461,20 @@ Future<int> _get(
     for (final entry in entries) {
       final (:bytes, :warnings) = await download(entry, httpClient, cancel: cancel);
       _store(library, await _withOwnReadings(library, bytes), warnings);
+    }
+    for (final asset in reviewedCompactLexicalAssets.where((a) => ids.contains(a.id))) {
+      var told = -1;
+      await installCompactFolder(
+        library.folder,
+        asset,
+        httpClient,
+        cancel: cancel,
+        onProgress: (done, total) {
+          final tenth = (done * 10 / total).floor();
+          if (tenth > told) stderr.writeln('${asset.id}: ${(told = tenth) * 10} %');
+        },
+      );
+      stdout.writeln('${asset.id}: ready');
     }
     for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;

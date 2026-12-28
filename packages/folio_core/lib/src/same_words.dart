@@ -95,10 +95,18 @@ void _most(
   final best = Int32List((n + 1) * width);
   // One word here that is two there counts like the two that it is.
   bool same(int i, int j) => a[aFrom + i] == b[bFrom + j];
+  bool isConcat(String whole, String first, String second) =>
+      whole.length == first.length + second.length &&
+      whole.startsWith(first) &&
+      whole.endsWith(second);
   bool twoThere(int i, int j) =>
-      j + 1 < m && a[aFrom + i].length > 2 && a[aFrom + i] == b[bFrom + j] + b[bFrom + j + 1];
+      j + 1 < m &&
+      a[aFrom + i].length > 2 &&
+      isConcat(a[aFrom + i], b[bFrom + j], b[bFrom + j + 1]);
   bool twoHere(int i, int j) =>
-      i + 1 < n && b[bFrom + j].length > 2 && b[bFrom + j] == a[aFrom + i] + a[aFrom + i + 1];
+      i + 1 < n &&
+      b[bFrom + j].length > 2 &&
+      isConcat(b[bFrom + j], a[aFrom + i], a[aFrom + i + 1]);
   for (var i = n - 1; i >= 0; i--) {
     for (var j = m - 1; j >= 0; j--) {
       final at = i * width + j;

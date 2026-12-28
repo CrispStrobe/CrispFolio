@@ -200,6 +200,26 @@ class _EntryState extends State<_Entry> {
             info,
             name: e['possibleMatch'] == true ? tr('Possible match · {0}', [info.shownTitle]) : null,
           ),
+          if (_wordnetProvenance(e) case final provenance?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                provenance,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
+          if (e['unreviewed'] == true)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                tr('Unreviewed AI-assisted definition'),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.tertiary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           // A long article begins with forms and places. This says first what the word means.
           if (long && e['gloss'] != null)
             Padding(
@@ -245,4 +265,36 @@ class _EntryState extends State<_Entry> {
 int cutAt(String text, int near) {
   final space = text.lastIndexOf(RegExp(r'\s'), near);
   return space < near ~/ 2 ? near : space;
+}
+
+/// Concise source provenance line for WN-LMF dictionary entries carrying
+/// `wordnet` annotations (`sense`, `synset`, `ili`, lexicon licence/cross-link).
+String? _wordnetProvenance(Json entry) {
+  final raw = entry['senses'];
+  if (raw is! List || raw.isEmpty) return null;
+  final senses = <String>[], synsets = <String>[], ilis = <String>[];
+  String? lexicon, licence, otherLang;
+  for (final item in raw) {
+    if (item is! Map) continue;
+    final sense = item['sense'] as String? ?? '';
+    final synset = item['synset'] as String? ?? '';
+    final ili = item['ili'] as String? ?? '';
+    if (sense.isNotEmpty && !senses.contains(sense)) senses.add(sense);
+    if (synset.isNotEmpty && !synsets.contains(synset)) synsets.add(synset);
+    if (ili.isNotEmpty && !ilis.contains(ili)) ilis.add(ili);
+    lexicon ??= (item['lexicon'] as String?)?.isNotEmpty == true ? item['lexicon'] as String : null;
+    licence ??= (item['licence'] as String?)?.isNotEmpty == true ? item['licence'] as String : null;
+    otherLang ??= (item['other_language'] as String?)?.isNotEmpty == true
+        ? item['other_language'] as String
+        : null;
+  }
+  final parts = <String>[
+    ?lexicon,
+    if (ilis.isNotEmpty) 'ILI ${ilis.take(3).join(', ')}',
+    if (synsets.isNotEmpty) synsets.take(3).join(', '),
+    if (senses.isNotEmpty) senses.take(3).join(', '),
+    if (otherLang != null) trLanguage(otherLang),
+    ?licence,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
 }

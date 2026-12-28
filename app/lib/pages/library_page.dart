@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/parsha.dart';
@@ -34,10 +36,47 @@ class LibraryPage extends StatefulWidget {
   State<LibraryPage> createState() => _LibraryPageState();
 }
 
+class _LibrarySnapshot {
+  const _LibrarySnapshot({
+    required this.allTexts,
+    required this.hasArabic,
+    required this.texts,
+    required this.recentItems,
+    required this.authors,
+    required this.otherTexts,
+    required this.matchingGroups,
+    required this.resourceGroups,
+  });
+
+  final List<ShelfItem> allTexts;
+  final bool hasArabic;
+  final List<ShelfItem> texts;
+  final List<ShelfItem> recentItems;
+  final List<AuthorGroup<ShelfItem>> authors;
+  final List<CatalogueEntry> otherTexts;
+  final List<(String, String)> matchingGroups;
+  final List<({String title, List<ShelfItem> installed, List<CatalogueEntry> offered})>
+  resourceGroups;
+}
+
 class _LibraryPageState extends State<LibraryPage> {
+  static final _sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
   final _field = TextEditingController();
   String _query = '';
   ArabicCoverageFilter? _coverage;
+
+  Shelf? _cacheShelf;
+  List<ShelfItem>? _cacheItems;
+  int _cacheItemsLength = -1;
+  List<String>? _cacheRecentTexts;
+  List<String>? _cacheReaders;
+  bool? _cacheForStore;
+  String? _cacheLocale;
+  String? _cacheActiveLanguage;
+  String? _cacheQuery;
+  ArabicCoverageFilter? _cacheCoverage;
+  _LibrarySnapshot? _cached;
 
   @override
   void dispose() {
@@ -45,9 +84,33 @@ class _LibraryPageState extends State<LibraryPage> {
     super.dispose();
   }
 
-  static bool _matches(PackInfo info, String query) {
-    if (query.trim().isEmpty) return true;
-    return _containsWords(
+  static String _plain(String s) => ' ${fold(s, 'la').replaceAll(_sign, ' ')}';
+
+  static List<String> _queryWords(String query) {
+    final q = query.trim();
+    if (q.isEmpty) return const [];
+    return [
+      for (final w in _plain(q).split(' '))
+        if (w.isNotEmpty) ' $w',
+    ];
+  }
+
+  static bool _containsQueryWords(String text, List<String> words) {
+    if (words.isEmpty) return true;
+    final hay = _plain(text);
+    return words.every(hay.contains);
+  }
+
+  static bool _matchesWords(
+    PackInfo info,
+    List<String> words,
+    Map<String, (String, List<String>)> groups, {
+    String? category,
+    bool hasCategory = false,
+  }) {
+    if (words.isEmpty) return true;
+    final cat = hasCategory ? category : _category(info);
+    return _containsQueryWords(
       [
         info.author,
         info.title,
@@ -58,61 +121,59 @@ class _LibraryPageState extends State<LibraryPage> {
         info.id,
         info.language,
         trLanguage(info.language),
-        _category(info),
-        if (_category(info) == 'hadith') _hadithLabel(info),
-        if (_category(info) case final type?) _groups[type]?.$1,
+        cat,
+        if (cat == 'hadith') _hadithLabel(info),
+        if (cat case final type?) groups[type]?.$1,
       ].nonNulls.join(' '),
-      query,
+      words,
     );
   }
 
-  static bool _containsWords(String text, String query) {
-    final q = query.trim();
-    if (q.isEmpty) return true;
-    final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-    String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
-    final words = [
-      for (final w in plain(q).split(' '))
-        if (w.isNotEmpty) ' $w',
-    ];
-    final hay = plain(text);
-    return words.every(hay.contains);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context);
+  _LibrarySnapshot _snapshot(Shelf shelf, String locale) {
+    final activeLanguage = shelf.activeLanguage;
+    if (_cached != null &&
+        identical(_cacheShelf, shelf) &&
+        identical(_cacheItems, shelf.items) &&
+        _cacheItemsLength == shelf.items.length &&
+        listEquals(_cacheRecentTexts, shelf.recentTexts) &&
+        listEquals(_cacheReaders, shelf.readers) &&
+        _cacheForStore == shelf.forStore &&
+        _cacheLocale == locale &&
+        _cacheActiveLanguage == activeLanguage &&
+        _cacheQuery == _query &&
+        _cacheCoverage == _coverage) {
+      return _cached!;
+    }
     final q = _query.trim();
+    final queryWords = _queryWords(q);
+    final groups = _groups;
     final allTexts = [
       for (final i in shelf.items)
         if (isText(i.info)) i,
     ];
+    final hasArabic = allTexts.any((i) => i.info.language == 'ar');
     final texts = [
       for (final i in allTexts)
-        if (_matches(i.info, q) &&
-            (_coverage?.matches(i.info.language, basePackId(i.info.id)) ?? true))
+        if ((_coverage?.matches(i.info.language, basePackId(i.info.id)) ?? true) &&
+            _matchesWords(i.info, queryWords, groups))
           i,
     ];
     final aids = [
       for (final i in shelf.items)
-        if (_coverage == null && !isText(i.info) && _matches(i.info, q)) i,
-    ];
-    final offered = [
-      for (final e in q.isEmpty ? catalogue : catalogue.followedBy(hadithEditions))
-        if ((_coverage?.matches(e.info().language, e.info().id) ?? true) &&
-            !shelf.has(e.info().id) &&
-            (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) &&
-            (q.isNotEmpty ||
-                {
-                  shelf.activeLanguage,
-                  'de',
-                  'en',
-                  ...shelf.readers,
-                }.contains(explainsIn(e.info()))) &&
-            _matches(e.info(), q))
-          e,
-    ];
-    final resources = <String, List<Widget>>{};
+        if (_coverage == null && !isText(i.info) && _matchesWords(i.info, queryWords, groups)) i,
+    ]..sort((a, b) => a.info.shownTitle.compareTo(b.info.shownTitle));
+    final allowedLanguages = {activeLanguage, 'de', 'en', ...shelf.readers};
+    final offered = <CatalogueEntry>[];
+    for (final e in q.isEmpty ? catalogue : catalogue.followedBy(hadithEditions)) {
+      final info = cachedEntryInfo(e);
+      if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
+      if (shelf.has(info.id)) continue;
+      if ((storeBuild || shelf.forStore) && !info.licence.storeSafe) continue;
+      if (q.isEmpty && !allowedLanguages.contains(explainsIn(info))) continue;
+      if (!_matchesWords(info, queryWords, groups)) continue;
+      offered.add(e);
+    }
+    final resourceMap = <String, ({List<ShelfItem> installed, List<CatalogueEntry> offered})>{};
     String frame(PackInfo info) => switch (info.references) {
       'lexicon' when _biblicalDictionary(info) =>
         "${tr('Bible dictionaries')} · ${trLanguage(info.language)}",
@@ -122,18 +183,81 @@ class _LibraryPageState extends State<LibraryPage> {
       _ =>
         '${trLanguage(info.language)} · ${info.references == 'forms' ? tr('Dictionary forms') : tr('Dictionaries')}',
     };
-    for (final i in aids..sort((a, b) => a.info.shownTitle.compareTo(b.info.shownTitle))) {
-      (resources[frame(i.info)] ??= []).add(_AidTile(i.info));
+    for (final i in aids) {
+      (resourceMap[frame(i.info)] ??= (installed: [], offered: [])).installed.add(i);
     }
-    final available = offered.where((e) => !isText(e.info())).toList()..sort(_compareEntries);
-    for (final e in available) {
-      (resources[frame(e.info())] ??= []).add(OfferTile(e));
+    final availableAids = <CatalogueEntry>[];
+    final otherTexts = <CatalogueEntry>[];
+    for (final e in offered) {
+      final info = cachedEntryInfo(e);
+      if (!isText(info)) {
+        availableAids.add(e);
+      } else if (q.isNotEmpty || _category(info) == null) {
+        otherTexts.add(e);
+      }
     }
-    final otherTexts = [
-      for (final e in offered)
-        if (isText(e.info()) && (q.isNotEmpty || _category(e.info()) == null)) e,
-    ]..sort(_compareEntries);
+    availableAids.sort(_compareEntries);
+    otherTexts.sort(_compareEntries);
+    for (final e in availableAids) {
+      (resourceMap[frame(cachedEntryInfo(e))] ??= (installed: [], offered: [])).offered.add(e);
+    }
+    final resourceKeys = resourceMap.keys.toList()..sort();
+    final resourceGroups = [
+      for (final key in resourceKeys)
+        (title: key, installed: resourceMap[key]!.installed, offered: resourceMap[key]!.offered),
+    ];
     final recent = q.isEmpty ? shelf.recentTexts : const <String>[];
+    final recentSet = recent.toSet();
+    final recentItems = [
+      for (final id in recent)
+        if (shelf.itemById(id) case final item?
+            when isText(item.info) &&
+                (_coverage?.matches(item.info.language, basePackId(item.info.id)) ?? true))
+          item,
+    ];
+    final authors = Corpus.of(
+      texts.where((i) => !recentSet.contains(i.info.id)),
+      (i) => factsOf(i.info),
+      once: true,
+    ).authors;
+    final matchingGroups = q.isEmpty
+        ? const <(String, String)>[]
+        : [
+            for (final group in groups.entries)
+              if (_containsQueryWords('${group.key} ${group.value.$1}', queryWords))
+                (group.key, group.value.$1),
+          ];
+    _cacheShelf = shelf;
+    _cacheItems = shelf.items;
+    _cacheItemsLength = shelf.items.length;
+    _cacheRecentTexts = List.of(shelf.recentTexts);
+    _cacheReaders = List.of(shelf.readers);
+    _cacheForStore = shelf.forStore;
+    _cacheLocale = locale;
+    _cacheActiveLanguage = activeLanguage;
+    _cacheQuery = _query;
+    _cacheCoverage = _coverage;
+    return _cached = _LibrarySnapshot(
+      allTexts: allTexts,
+      hasArabic: hasArabic,
+      texts: texts,
+      recentItems: recentItems,
+      authors: authors,
+      otherTexts: otherTexts,
+      matchingGroups: matchingGroups,
+      resourceGroups: resourceGroups,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = FolioWords.of(context).language;
+    final shelf = ShelfScope.of(context);
+    final q = _query.trim();
+    final snap = _snapshot(shelf, locale);
+    final allTexts = snap.allTexts;
+    final texts = snap.texts;
+    final otherTexts = snap.otherTexts;
     final browse = LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -238,22 +362,21 @@ class _LibraryPageState extends State<LibraryPage> {
             ),
           ),
         ),
-        if (_coverage != null || allTexts.any((i) => i.info.language == 'ar'))
+        if (_coverage != null || snap.hasArabic)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
           ),
         if (q.isNotEmpty) ...[
-          for (final group in _groups.entries)
-            if (_containsWords('${group.key} ${group.value.$1}', q))
-              ListTile(
-                title: Text(group.value.$1),
-                leading: const Icon(Icons.menu_book_outlined),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: group.key))),
-              ),
+          for (final (key, label) in snap.matchingGroups)
+            ListTile(
+              title: Text(label),
+              leading: const Icon(Icons.menu_book_outlined),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: key))),
+            ),
           if (allTexts.isNotEmpty)
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -296,9 +419,7 @@ class _LibraryPageState extends State<LibraryPage> {
           ...offers,
         ],
         if (q.isEmpty) SectionTitle(tr('Downloaded and recent')),
-        for (final id in recent)
-          if (texts.where((i) => i.info.id == id).firstOrNull case final item?)
-            _TextTile(item, _coverage),
+        for (final item in snap.recentItems) _TextTile(item, _coverage),
         if (allTexts.isEmpty && q.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -335,11 +456,7 @@ class _LibraryPageState extends State<LibraryPage> {
               ],
             ),
           ),
-        for (final group in Corpus.of(
-          texts.where((i) => !recent.contains(i.info.id)),
-          (i) => factsOf(i.info),
-          once: true,
-        ).authors) ...[
+        for (final group in snap.authors) ...[
           if (group.author.isNotEmpty && texts.length > 1) SectionTitle(shownAuthor(group.author)),
           for (final work in group.works) _WorkTiles(work, _coverage),
         ],
@@ -352,15 +469,18 @@ class _LibraryPageState extends State<LibraryPage> {
                 shelf.sessions.favoriteAssets.isNotEmpty ||
                 shelf.sessions.downloadQueue.isNotEmpty))
           const SessionsTile(),
-        if (resources.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
-        for (final group in resources.keys.toList()..sort())
+        if (snap.resourceGroups.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
+        for (final group in snap.resourceGroups)
           ExpansionTile(
-            key: ValueKey((group, q.isNotEmpty)),
+            key: ValueKey((group.title, q.isNotEmpty)),
             tilePadding: EdgeInsets.zero,
             initiallyExpanded: q.isNotEmpty,
-            title: Text(group),
-            leading: Text(grouped(resources[group]!.length)),
-            children: resources[group]!,
+            title: Text(group.title),
+            leading: Text(grouped(group.installed.length + group.offered.length)),
+            children: [
+              for (final i in group.installed) _AidTile(i.info),
+              for (final e in group.offered) OfferTile(e),
+            ],
           ),
       ],
     );
@@ -648,7 +768,7 @@ class _TextMenu extends StatelessWidget {
 }
 
 int _compareEntries(CatalogueEntry a, CatalogueEntry b) {
-  final x = a.info(), y = b.info();
+  final x = cachedEntryInfo(a), y = cachedEntryInfo(b);
   final order = trLanguage(x.language).compareTo(trLanguage(y.language));
   return order != 0 ? order : x.shownTitle.compareTo(y.shownTitle);
 }
@@ -761,24 +881,38 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final q = _query.trim();
-    final entries = {
-      for (final e in catalogue.followedBy(hadithEditions))
-        if (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) e.info().id: e,
-    };
-    final sources = <String, PackInfo>{
-      if (!_installed)
-        for (final e in entries.entries) e.key: e.value.info(),
-      for (final info in shelf.packs) info.id: info,
-    }..remove(widget.exclude);
+    final queryWords = _LibraryPageState._queryWords(q);
+    final groupsMap = _groups;
+    final entries = <String, CatalogueEntry>{};
+    final sources = <String, PackInfo>{};
+    for (final e in catalogue.followedBy(hadithEditions)) {
+      final info = cachedEntryInfo(e);
+      if ((storeBuild || shelf.forStore) && !info.licence.storeSafe) continue;
+      entries[info.id] = e;
+      if (!_installed) sources[info.id] = info;
+    }
+    for (final info in shelf.packs) {
+      sources[info.id] = info;
+    }
+    sources.remove(widget.exclude);
     final grouped = <String, List<PackInfo>>{};
     for (final info in sources.values) {
       if (!(_coverage?.matches(info.language, basePackId(info.id)) ?? true)) continue;
       final type = _category(info);
-      if (type == null || !_LibraryPageState._matches(info, q)) continue;
+      if (type == null ||
+          !_LibraryPageState._matchesWords(
+            info,
+            queryWords,
+            groupsMap,
+            category: type,
+            hasCategory: true,
+          )) {
+        continue;
+      }
       (grouped[type] ??= []).add(info);
     }
     final groups = <Widget>[];
-    for (final MapEntry(key: type, value: (title, collections)) in _groups.entries) {
+    for (final MapEntry(key: type, value: (title, collections)) in groupsMap.entries) {
       if (widget.type != null && widget.type != type) continue;
       final rows = <Widget>[];
       final matching = (grouped[type] ?? <PackInfo>[])
@@ -799,7 +933,7 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         ].join(' · ');
         if (section != last) rows.add(SectionTitle(section));
         last = section;
-        final item = shelf.items.where((i) => i.info.id == info.id).firstOrNull;
+        final item = shelf.itemById(info.id);
         if (item != null) {
           rows.add(isText(info) ? _TextTile(item, _coverage) : _AidTile(info));
         } else {
@@ -815,9 +949,9 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         for (final id in collections) {
           final c = collectionsHere.where((c) => c.id == id).firstOrNull;
           if (c == null ||
-              !_LibraryPageState._containsWords(
+              !_LibraryPageState._containsQueryWords(
                 '$type $title ${trMessage(c.title)} ${trMessage(c.about)}',
-                q,
+                queryWords,
               )) {
             continue;
           }
@@ -832,9 +966,9 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
           );
         }
         if (type == 'quran' &&
-            _LibraryPageState._containsWords(
+            _LibraryPageState._containsQueryWords(
               '$type $title ${tr('Import Quran morphology')} ${trLanguage('ar')}',
-              q,
+              queryWords,
             )) {
           rows.add(
             ListTile(
@@ -846,7 +980,7 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
             ),
           );
         }
-        if (type == 'tafsir' && _LibraryPageState._containsWords('$type $title', q)) {
+        if (type == 'tafsir' && _LibraryPageState._containsQueryWords('$type $title', queryWords)) {
           rows.add(
             ListTile(
               leading: const Icon(Icons.file_open_outlined),
@@ -875,7 +1009,7 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
       }
     }
     return PageFrame(
-      title: _groups[widget.type]?.$1 ?? tr('Religious scriptures and sources'),
+      title: groupsMap[widget.type]?.$1 ?? tr('Religious scriptures and sources'),
       children: [
         TextField(
           onChanged: (v) => setState(() => _query = v),

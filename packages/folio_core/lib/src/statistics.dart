@@ -26,18 +26,20 @@ class WordStatistics {
 
   /// How a word is written most often.
   String _written(int key) {
+    // The parts of a Hebrew word are separate tokens, its form is not.
+    if (_keys.name == 'word') return _keys.terms[key];
     final positions = _positions(key), counts = <int, int>{};
     for (final t in positions.take(200)) {
       counts.update(_shown.id(t), (n) => n + 1, ifAbsent: () => 1);
     }
     final best = counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
-    // The parts of a Hebrew word are separate tokens, its form is not.
-    return _keys.name == 'word' ? _keys.terms[key] : _shown.terms[best];
+    return _shown.terms[best];
   }
 
   List<int> _positions(int key) {
     final out = _positionLists[key];
     if (out != null) return out;
+    if (_keys.indexed) return _positionLists[key] = _keys.firstPositions(key, 200);
     final found = <int>[];
     for (var t = 0; t < pack.tokenCount && found.length < 200; t++) {
       if (_keys.id(t) == key) found.add(t);
@@ -47,11 +49,24 @@ class WordStatistics {
 
   final _positionLists = <int, List<int>>{};
 
+  late final Map<int, int> _wholeCounts = () {
+    if (!_keys.indexed) return _count(_tokens(null));
+    final out = <int, int>{};
+    final terms = _keys.terms;
+    for (var id = 0; id < terms.length; id++) {
+      if (terms[id].isEmpty) continue;
+      final n = _keys.count(id);
+      if (n > 0) out[id] = n;
+    }
+    return out;
+  }();
+
   Map<int, int> _count(Iterable<int> tokens) {
     final counts = <int, int>{};
+    final emptyId = _keys.terms.length > 0 && _keys.terms[0].isEmpty ? 0 : -1;
     for (final t in tokens) {
       final key = _keys.id(t);
-      if (_keys.terms[key].isNotEmpty) counts.update(key, (n) => n + 1, ifAbsent: () => 1);
+      if (key != emptyId) counts.update(key, (n) => n + 1, ifAbsent: () => 1);
     }
     return counts;
   }
@@ -101,7 +116,7 @@ class WordStatistics {
 
   /// The most frequent words, in [passages] or in the whole text.
   List<WordCount> frequent({Iterable<int>? passages, int limit = 100}) {
-    final counts = _count(_tokens(passages)).entries.toList()
+    final counts = (passages == null ? _wholeCounts : _count(_tokens(passages))).entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     return [
       for (final MapEntry(:key, value: n) in counts.take(limit))
@@ -111,7 +126,7 @@ class WordStatistics {
 
   /// Words that [passages] use more than the rest of the text does.
   List<WordCount> characteristicOf(Iterable<int> passages, {int limit = 50}) {
-    final here = _count(_tokens(passages)), whole = _count(_tokens(null));
+    final here = _count(_tokens(passages)), whole = _wholeCounts;
     final all = _sum(whole) - _sum(here);
     return _compare(here, (key) => whole[key]! - here[key]!, all, limit: limit);
   }
@@ -125,13 +140,13 @@ class WordStatistics {
     var all = 0;
     for (final other in others) {
       final s = WordStatistics(other, lemmas: lemmas);
-      s._count(s._tokens(null)).forEach((key, n) {
+      s._wholeCounts.forEach((key, n) {
         there.update(s._keys.terms[key], (v) => v + n, ifAbsent: () => n);
         all += n;
       });
     }
     return here._compare(
-      here._count(here._tokens(null)),
+      here._wholeCounts,
       (key) => there[here._keys.terms[key]] ?? 0,
       math.max(1, all),
       limit: limit,
@@ -155,7 +170,7 @@ class WordStatistics {
     }
     final words = {for (final t in own) _keys.id(t)};
     final here = _count(around.difference(own))..removeWhere((key, _) => words.contains(key));
-    final whole = _count(_tokens(null));
+    final whole = _wholeCounts;
     final all = _sum(whole) - _sum(here);
     return _compare(here, (key) => whole[key]! - here[key]!, all, limit: limit);
   }

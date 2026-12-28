@@ -56,13 +56,15 @@ final CatalogueEntry _tatoebaEnDe = CatalogueEntry(
     ],
   ),
   (info, fetch) async {
-    const base = 'https://downloads.tatoeba.org/exports/per_language';
+    const exports = 'https://downloads.tatoeba.org/exports';
+    const base = '$exports/per_language';
     final files = await Future.wait([
-      fetch.bytes(Uri.parse('$base/eng/eng_sentences.tsv.bz2')),
-      fetch.bytes(Uri.parse('$base/deu/deu_sentences.tsv.bz2')),
+      fetch.bytes(Uri.parse('$base/eng/eng_sentences_detailed.tsv.bz2')),
+      fetch.bytes(Uri.parse('$base/deu/deu_sentences_detailed.tsv.bz2')),
       fetch.bytes(Uri.parse('$base/deu/deu-eng_links.tsv.bz2')),
+      fetch.bytes(Uri.parse('$exports/sentences_CC0.tsv.bz2')),
     ]);
-    final [english, german, links] = [
+    final [english, german, links, cc0] = [
       for (final file in files) utf8.decode(BZip2Decoder().decodeBytes(file)),
     ];
     return importTatoeba(
@@ -72,6 +74,8 @@ final CatalogueEntry _tatoebaEnDe = CatalogueEntry(
       links: links,
       sourceLanguage: 'en',
       translationLanguage: 'de',
+      cc0SentenceIds: parseTatoebaCc0Ids(cc0),
+      requireAttribution: true,
     );
   },
 );

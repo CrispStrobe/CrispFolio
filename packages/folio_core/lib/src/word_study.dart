@@ -6,9 +6,24 @@
 /// scholars can inspect how a word behaves grammatically across a work.
 library;
 
+import 'dart:typed_data';
+
 import 'fold.dart';
 import 'pack.dart';
 import 'strongs.dart';
+
+final _foldedTermIds = Expando<Map<String, List<int>>>();
+
+Map<String, List<int>> _foldedIndex(Layer layer, String language) => _foldedTermIds[layer] ??= () {
+  final out = <String, List<int>>{};
+  final terms = layer.terms;
+  for (var i = 0; i < terms.length; i++) {
+    final raw = terms[i].trim();
+    if (raw.isEmpty) continue;
+    (out[fold(raw, language)] ??= []).add(i);
+  }
+  return out;
+}();
 
 /// One sample occurrence of the studied word.
 typedef StudySample = ({String ref, String form, String pos, String morph, int token});
@@ -72,7 +87,7 @@ WordStudy studyWord(
       ? 'strong'
       : 'lemma';
   final keyLayer = pack.layer(layerName);
-  if (keyLayer == null || trimmed.isEmpty) {
+  if (keyLayer == null || trimmed.isEmpty || pack.passageCount == 0) {
     return WordStudy(
       target: trimmed,
       byStrong: useStrong,
@@ -86,7 +101,34 @@ WordStudy studyWord(
   }
 
   final wanted = useStrong ? trimmed.toUpperCase() : fold(trimmed, pack.info.language);
-  final isWanted = strongMatcher(wanted) ?? (_) => false;
+  final List<int> ids;
+  if (useStrong) {
+    final isWanted = strongMatcher(wanted);
+    if (isWanted == null) {
+      ids = const [];
+    } else {
+      final terms = keyLayer.terms;
+      ids = [
+        for (var i = 0; i < terms.length; i++)
+          if (terms[i].trim() case final raw when raw.isNotEmpty && isWanted(raw)) i,
+      ];
+    }
+  } else {
+    ids = _foldedIndex(keyLayer, pack.info.language)[wanted] ?? const [];
+  }
+  if (ids.isEmpty) {
+    return WordStudy(
+      target: trimmed,
+      byStrong: useStrong,
+      total: 0,
+      forms: const {},
+      pos: const {},
+      features: const {},
+      sections: const {},
+      samples: const [],
+    );
+  }
+
   final textLayer = pack.layer('text');
   final posLayer = pack.layer('pos');
   final morphLayer = pack.layer('morph');
@@ -99,42 +141,78 @@ WordStudy studyWord(
   final sections = <String, int>{};
   final samples = <StudySample>[];
 
-  for (var p = 0; p < pack.passageCount; p++) {
-    final ref = pack.refs[p];
-    final section = studySection(ref);
-    for (var t = pack.start(p); t < pack.end(p); t++) {
-      final raw = keyLayer.value(t).trim();
-      if (raw.isEmpty) continue;
-      final matched = useStrong ? isWanted(raw) : fold(raw, pack.info.language) == wanted;
-      if (!matched) continue;
+  final passageCount = pack.passageCount;
+  var p = -1;
+  var pEnd = 0;
+  var ref = '';
+  var section = '';
 
-      total++;
-      canonical ??= useStrong ? wanted : raw;
-
-      final form = textLayer?.value(t).trim() ?? '';
-      if (form.isNotEmpty) forms.update(form, (n) => n + 1, ifAbsent: () => 1);
-
-      final pos = posLayer?.value(t).trim() ?? '';
-      if (pos.isNotEmpty) posCounts.update(pos, (n) => n + 1, ifAbsent: () => 1);
-
-      final morph = morphLayer?.value(t).trim() ?? '';
-      if (morph.isNotEmpty) {
-        for (final part in morph.split('|')) {
-          final eq = part.indexOf('=');
-          if (eq <= 0 || eq + 1 >= part.length) continue;
-          final k = part.substring(0, eq).trim();
-          final v = part.substring(eq + 1).trim();
-          if (k.isEmpty || v.isEmpty) continue;
-          features.putIfAbsent(k, () => {}).update(v, (n) => n + 1, ifAbsent: () => 1);
-        }
+  void visit(int t) {
+    if (t >= pEnd) {
+      if (p >= 0 && p + 1 < passageCount && pack.start(p + 1) <= t && t < pack.end(p + 1)) {
+        p++;
+      } else {
+        p = pack.passageOf(t);
       }
+      pEnd = pack.end(p);
+      ref = pack.refs[p];
+      section = studySection(ref);
+    }
 
-      if (section.isNotEmpty) sections.update(section, (n) => n + 1, ifAbsent: () => 1);
+    total++;
+    canonical ??= useStrong ? wanted : keyLayer.value(t).trim();
 
-      if (samples.length < maxSamples &&
-          (!distinctPassages || samples.isEmpty || samples.last.ref != ref)) {
-        samples.add((ref: ref, form: form, pos: pos, morph: morph, token: t));
+    final form = textLayer?.value(t).trim() ?? '';
+    if (form.isNotEmpty) forms.update(form, (n) => n + 1, ifAbsent: () => 1);
+
+    final pos = posLayer?.value(t).trim() ?? '';
+    if (pos.isNotEmpty) posCounts.update(pos, (n) => n + 1, ifAbsent: () => 1);
+
+    final morph = morphLayer?.value(t).trim() ?? '';
+    if (morph.isNotEmpty) {
+      for (final part in morph.split('|')) {
+        final eq = part.indexOf('=');
+        if (eq <= 0 || eq + 1 >= part.length) continue;
+        final k = part.substring(0, eq).trim();
+        final v = part.substring(eq + 1).trim();
+        if (k.isEmpty || v.isEmpty) continue;
+        features.putIfAbsent(k, () => {}).update(v, (n) => n + 1, ifAbsent: () => 1);
       }
+    }
+
+    if (section.isNotEmpty) sections.update(section, (n) => n + 1, ifAbsent: () => 1);
+
+    if (samples.length < maxSamples &&
+        (!distinctPassages || samples.isEmpty || samples.last.ref != ref)) {
+      samples.add((ref: ref, form: form, pos: pos, morph: morph, token: t));
+    }
+  }
+
+  if (keyLayer.indexed) {
+    var count = 0;
+    for (final id in ids) {
+      count += keyLayer.count(id);
+    }
+    if (count > 0) {
+      final buf = Uint32List(count);
+      var at = 0;
+      for (final id in ids) {
+        at = keyLayer.positions(id, buf, at);
+      }
+      if (ids.length > 1) buf.sort();
+      for (var i = 0; i < at; i++) {
+        visit(buf[i]);
+      }
+    }
+  } else if (ids.length == 1) {
+    final onlyId = ids.first;
+    for (var t = 0; t < pack.tokenCount; t++) {
+      if (keyLayer.id(t) == onlyId) visit(t);
+    }
+  } else {
+    final idSet = ids.toSet();
+    for (var t = 0; t < pack.tokenCount; t++) {
+      if (idSet.contains(keyLayer.id(t))) visit(t);
     }
   }
 

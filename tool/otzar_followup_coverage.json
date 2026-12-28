@@ -1,0 +1,181 @@
+{
+  "catalogue_articles": 2477,
+  "unique_sefaria_link_targets": 3697,
+  "matched_sefaria_titles": 3670,
+  "unmatched_link_targets": 27,
+  "category_counts": {
+    "Chasidut": 44,
+    "Halakhah": 990,
+    "Jewish Thought": 33,
+    "Kabbalah": 32,
+    "Liturgy": 6,
+    "Midrash": 44,
+    "Mishnah": 834,
+    "Musar": 34,
+    "Reference": 5,
+    "Responsa": 61,
+    "Second Temple": 3,
+    "Talmud": 1055,
+    "Tanakh": 369,
+    "Tosefta": 160
+  },
+  "version_path_counts": {
+    "matched_versions": 6915,
+    "unreconciled": 6556,
+    "exact_remote": 358,
+    "pending_tc": 1
+  },
+  "note": "Exact URL path matches, not proof of completeness or rights; catalogue metadata not mirrored.",
+  "dicta_manifest": {
+    "records": 1205,
+    "paired_urls": 1205,
+    "category_counts": {
+      "Responsa": 415,
+      "Halakha and Minhaggim": 205,
+      "Miscellaneous": 65,
+      "Derashot (Homilies)": 49,
+      "Chassidut": 64,
+      "Tanakh and Commentaries": 56,
+      "Kabbala": 18,
+      "Talmud and Commentaries": 252,
+      "Rabbinic Literature": 21,
+      "Jewish Thought and Ethics": 12,
+      "Rambam": 43,
+      "General Topics": 5
+    }
+  },
+  "held": [
+    {
+      "title": "Eight Chapters",
+      "version": "Wikisource",
+      "status": "existing remote/local/pending exact export path"
+    },
+    {
+      "title": "Kuzari",
+      "version": "Kitab al Khazari, translated by Hartwig Hirschfeld, 1905",
+      "status": "existing remote/local/pending exact export path"
+    },
+    {
+      "title": "Kuzari",
+      "version": "Sefer haKuzari - Project Ben-Yehuda",
+      "status": "existing remote/local/pending exact export path"
+    },
+    {
+      "title": "Ohr Hashem",
+      "version": "Vienna, 1859",
+      "status": "existing remote/local/pending exact export path"
+    },
+    {
+      "title": "HaEmunot veHaDeot",
+      "version": "Emunot we-Deot; Leipzig, 1864.",
+      "status": "existing remote/local/pending exact export path"
+    },
+    {
+      "title": "Radak on Genesis",
+      "version": "Sefaria Vocalized Edition",
+      "status": "existing remote/local/pending exact export path"
+    },
+    {
+      "title": "Derashot HaRan",
+      "version": "wikisource",
+      "status": "uncleared licence unknown"
+    },
+    {
+      "title": "Epistle of Rav Sherira Gaon",
+      "version": "French translation by Léo Landau, Anvers, 1904 [fr]",
+      "status": "uncleared licence unknown"
+    },
+    {
+      "title": "Kuzari",
+      "version": "Cuzary de Yehuda ha Leví [es]",
+      "status": "uncleared licence unknown"
+    },
+    {
+      "title": "HaEmunot veHaDeot",
+      "version": "Saadia For All A Creative Commons Translation of the Introduction to Emunot Vdeot by Zachary Kleiman",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Shem HaGedolim, Maarekhet Sefarim",
+      "version": "Podgorze, 1905 Wikisource edition",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Saadia Gaon on Ezra",
+      "version": "Commentary on Ezra and Nehemiah, Oxford  Clarendon Press, 1882",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Saadia Gaon on Nehemiah",
+      "version": "Commentary on Ezra and Nehemiah, Oxford  Clarendon Press, 1882",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Teshuvot HaRashbash",
+      "version": "Teshuvot HaRashbash, Livorno, 1742",
+      "status": "uncleared licence unknown"
+    },
+    {
+      "title": "Peri Etz Hadar",
+      "version": "Pri Etz Hadar, Aharon N. Varady transcription and Miles Krassen",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Gan Naul (Abulafia)",
+      "version": "Gan Naul Abulafia",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Get HaShemot",
+      "version": "Get HaShemot",
+      "status": "uncleared licence unknown"
+    },
+    {
+      "title": "Ohr HaSekhel",
+      "version": "Ohr HaSekhel",
+      "status": "uncleared licence unknown"
+    },
+    {
+      "title": "Radak on Genesis",
+      "version": "Presburg  A. Schmid, 1842",
+      "status": "missing or ambiguous exact version"
+    },
+    {
+      "title": "Sefer HaBachur",
+      "version": "Sefer ha-Bahur, Prague, 1789.",
+      "status": "Only 7 nonempty source segments; identify scope before import.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Reference/Grammar/Sefer%20HaBachur/Hebrew/Sefer%20ha-Bahur%2C%20Prague%2C%201789..json",
+      "nonempty_segments": 7
+    },
+    {
+      "title": "Teshuvot haRashba part I",
+      "version": "Teshuvot haRashba I, Wien 1812",
+      "status": "Only 3 source segments; not represented as full volume.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Rashba/Teshuvot%20haRashba%20part%20I/Hebrew/Teshuvot%20haRashba%20I%2C%20Wien%201812.json",
+      "nonempty_segments": 3
+    },
+    {
+      "title": "Rashba on Gittin",
+      "version": "Chidushei HaRashba. Warsaw 1883.",
+      "status": "Only 7 source segments; verify separate fragment identity.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Rashba/Seder%20Nashim/Rashba%20on%20Gittin/Hebrew/Chidushei%20HaRashba.%20Warsaw%201883..json",
+      "nonempty_segments": 7
+    },
+    {
+      "title": "Radak on Genesis",
+      "version": "Ha-Techiyah vol. ii, Berlin, 1857",
+      "status": "Only 38 source segments; verify precise partial witness and relation to existing Radak versions.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Torah/Radak%20on%20Genesis/Hebrew/Ha-Techiyah%20vol.%20ii%2C%20Berlin%2C%201857.json",
+      "nonempty_segments": 38
+    }
+  ],
+  "hf_parent_reviewed": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+  "staged": {
+    "editions": 91,
+    "tier_counts": {
+      "A": 48,
+      "B": 43
+    },
+    "bytes": 138240430
+  }
+}

@@ -200,6 +200,26 @@ class Layer {
     }
     return at;
   }
+
+  /// Decodes at most [maxCount] token positions of term [id].
+  List<int> firstPositions(int id, int maxCount) {
+    if (maxCount <= 0) return const [];
+    final data = _data!;
+    final end = _offsets![id + 1];
+    if (end > data.length) throw const FormatException('Truncated pack');
+    final out = <int>[];
+    var value = 0;
+    for (var i = _offsets[id]; i < end && out.length < maxCount;) {
+      var shift = 0, byte = data[i++], delta = byte & 0x7F;
+      while (byte >= 0x80) {
+        if (i >= end || shift >= 28) throw const FormatException('Truncated pack');
+        byte = data[i++];
+        delta |= (byte & 0x7F) << (shift += 7);
+      }
+      out.add(value += delta);
+    }
+    return out;
+  }
 }
 
 /// A division of a text.
@@ -382,10 +402,11 @@ class Pack {
 
   /// Those of [searchLayers] that a query can look into. Others only say something
   /// about a word at its place, such as the number of its subject.
-  List<String> get queryLayers => [
+  late final List<String> queryLayers = List.unmodifiable([
     for (final n in searchLayers)
-      if (layer(n)!.indexed || layer('$n~')?.indexed == true) n,
-  ];
+      if (_section('$n.d') != null || (_layerNameSet.contains('$n~') && _section('$n~.d') != null))
+        n,
+  ]);
 
   int start(int passage) => _starts[passage];
   int end(int passage) => _starts[passage + 1];
@@ -799,7 +820,11 @@ class Pack {
   String lead(int passage) => _leads[passage];
 
   /// The main part a passage is in, such as the biblical book.
-  String partOf(int passage) => refs[passage].split('.').first;
+  String partOf(int passage) {
+    final ref = refs[passage];
+    final dot = ref.indexOf('.');
+    return dot < 0 ? ref : ref.substring(0, dot);
+  }
 
   /// Every main part, in the order of the text.
   late final List<String> parts = {for (var p = 0; p < passageCount; p++) partOf(p)}.toList();

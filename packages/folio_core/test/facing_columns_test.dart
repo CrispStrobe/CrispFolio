@@ -234,6 +234,37 @@ void main() {
     });
   });
 
+  test('the words in half the room are the same', () {
+    // Enough words for numbers with two and with three digits.
+    final latin = [for (var n = 0; n < 9000; n++) 'v${1000 + n}'];
+    final lines = [
+      'λογ ${latin[8999]}4238 ${latin[0]}0611 ${latin[17]}9900',
+      'βιβλ ${latin[4000]}0099',
+      for (final (n, l) in latin.indexed) 'α$n ${l}5005',
+    ];
+    final plain = WordPairs.parse(lines.join('\n')),
+        small = WordPairs.compacted(WordPairs.compact(lines));
+    List<int> shares(WordPairs p, String greek, String word) {
+      final g = p.number(greek, first: true), l = p.number(word, first: false);
+      final by = p.partners(g, first: true)[l]!, of = p.partners(l, first: false)[g]!;
+      expect(of, by % 100 * 100 + by ~/ 100);
+      return [by ~/ 100, by % 100];
+    }
+
+    for (final line in lines) {
+      final [greek, ...pairs] = line.split(' ');
+      expect(
+        small.partners(small.number(greek, first: true), first: true),
+        hasLength(pairs.length),
+      );
+      for (final pair in pairs) {
+        final word = pair.substring(0, pair.length - 4);
+        final a = shares(plain, greek, word), b = shares(small, greek, word);
+        expect((a[0] - b[0]).abs() + (a[1] - b[1]).abs(), lessThan(3), reason: '$greek $word');
+      }
+    }
+  });
+
   test('the words of Greek and Latin that come with the program are there', () async {
     await WordPairs.load();
     final pairs = WordPairs.greekLatin!;

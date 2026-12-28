@@ -1,0 +1,1010 @@
+{
+  "kaufmann": {
+    "source_sha256": "5d0c23722ce7f32155772c4284615ddd6761587d743102103ca584846ae03a33",
+    "source_sha1": "f21badd0df582210f35e45a0a0a397a35aca49d0",
+    "source_bytes": 1651097,
+    "source_licence": "CC-BY-SA-3.0",
+    "paragraph_count": 64549,
+    "nonempty_paragraphs": 57841,
+    "tractates": [
+      {
+        "id": "kaufmann-2017-mishnah-berakhot",
+        "tractate": "ברכות",
+        "unit_count": 54,
+        "unique_source_refs": 54,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 673
+      },
+      {
+        "id": "kaufmann-2017-mishnah-peah",
+        "tractate": "פאה",
+        "unit_count": 66,
+        "unique_source_refs": 66,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 745
+      },
+      {
+        "id": "kaufmann-2017-mishnah-demai",
+        "tractate": "דמי",
+        "unit_count": 53,
+        "unique_source_refs": 53,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 590
+      },
+      {
+        "id": "kaufmann-2017-mishnah-kilayim",
+        "tractate": "כלאים",
+        "unit_count": 77,
+        "unique_source_refs": 77,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 894
+      },
+      {
+        "id": "kaufmann-2017-mishnah-sheviit",
+        "tractate": "שביעית",
+        "unit_count": 87,
+        "unique_source_refs": 87,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1017
+      },
+      {
+        "id": "kaufmann-2017-mishnah-terumot",
+        "tractate": "תרומות",
+        "unit_count": 100,
+        "unique_source_refs": 100,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1133
+      },
+      {
+        "id": "kaufmann-2017-mishnah-maasrot",
+        "tractate": "מעשרות",
+        "unit_count": 40,
+        "unique_source_refs": 40,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 478
+      },
+      {
+        "id": "kaufmann-2017-mishnah-maaser-sheni",
+        "tractate": "מעשר שני",
+        "unit_count": 56,
+        "unique_source_refs": 56,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 656
+      },
+      {
+        "id": "kaufmann-2017-mishnah-challah",
+        "tractate": "חלה",
+        "unit_count": 37,
+        "unique_source_refs": 37,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 430
+      },
+      {
+        "id": "kaufmann-2017-mishnah-orlah",
+        "tractate": "ערלה",
+        "unit_count": 34,
+        "unique_source_refs": 34,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 353
+      },
+      {
+        "id": "kaufmann-2017-mishnah-bikkurim",
+        "tractate": "ביכורים",
+        "unit_count": 37,
+        "unique_source_refs": 33,
+        "repeated_occurrences": 4,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 386
+      },
+      {
+        "id": "kaufmann-2017-mishnah-shabbat",
+        "tractate": "שבת",
+        "unit_count": 136,
+        "unique_source_refs": 136,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1550
+      },
+      {
+        "id": "kaufmann-2017-mishnah-eruvin",
+        "tractate": "עירובין",
+        "unit_count": 94,
+        "unique_source_refs": 94,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 1058
+      },
+      {
+        "id": "kaufmann-2017-mishnah-pesachim",
+        "tractate": "פסחים",
+        "unit_count": 86,
+        "unique_source_refs": 86,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1114
+      },
+      {
+        "id": "kaufmann-2017-mishnah-shekalim",
+        "tractate": "שקלים",
+        "unit_count": 52,
+        "unique_source_refs": 52,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 725
+      },
+      {
+        "id": "kaufmann-2017-mishnah-yoma",
+        "tractate": "יומא",
+        "unit_count": 56,
+        "unique_source_refs": 56,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 808
+      },
+      {
+        "id": "kaufmann-2017-mishnah-sukkah",
+        "tractate": "סוכה",
+        "unit_count": 49,
+        "unique_source_refs": 49,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 630
+      },
+      {
+        "id": "kaufmann-2017-mishnah-beitzah",
+        "tractate": "ביצה",
+        "unit_count": 41,
+        "unique_source_refs": 41,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 454
+      },
+      {
+        "id": "kaufmann-2017-mishnah-rosh-hashanah",
+        "tractate": "ראש השנה",
+        "unit_count": 33,
+        "unique_source_refs": 33,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 463
+      },
+      {
+        "id": "kaufmann-2017-mishnah-ta-anit",
+        "tractate": "תענית",
+        "unit_count": 31,
+        "unique_source_refs": 31,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 497
+      },
+      {
+        "id": "kaufmann-2017-mishnah-megillah",
+        "tractate": "מגילה",
+        "unit_count": 32,
+        "unique_source_refs": 32,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 417
+      },
+      {
+        "id": "kaufmann-2017-mishnah-moed-katan",
+        "tractate": "מועד קטן",
+        "unit_count": 23,
+        "unique_source_refs": 23,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 242
+      },
+      {
+        "id": "kaufmann-2017-mishnah-chagigah",
+        "tractate": "חגיגה",
+        "unit_count": 23,
+        "unique_source_refs": 23,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 265
+      },
+      {
+        "id": "kaufmann-2017-mishnah-yevamot",
+        "tractate": "יבמות",
+        "unit_count": 126,
+        "unique_source_refs": 126,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1871
+      },
+      {
+        "id": "kaufmann-2017-mishnah-ketubot",
+        "tractate": "כתובות",
+        "unit_count": 108,
+        "unique_source_refs": 108,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1443
+      },
+      {
+        "id": "kaufmann-2017-mishnah-nedarim",
+        "tractate": "נדרים",
+        "unit_count": 90,
+        "unique_source_refs": 90,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1314
+      },
+      {
+        "id": "kaufmann-2017-mishnah-nazir",
+        "tractate": "נזיר",
+        "unit_count": 59,
+        "unique_source_refs": 59,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 900
+      },
+      {
+        "id": "kaufmann-2017-mishnah-sotah",
+        "tractate": "סוטה",
+        "unit_count": 63,
+        "unique_source_refs": 63,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1105
+      },
+      {
+        "id": "kaufmann-2017-mishnah-gittin",
+        "tractate": "גיטין",
+        "unit_count": 72,
+        "unique_source_refs": 72,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1074
+      },
+      {
+        "id": "kaufmann-2017-mishnah-kiddushin",
+        "tractate": "קידושין",
+        "unit_count": 47,
+        "unique_source_refs": 47,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 693
+      },
+      {
+        "id": "kaufmann-2017-mishnah-bava-kamma",
+        "tractate": "בבא קמא",
+        "unit_count": 77,
+        "unique_source_refs": 60,
+        "repeated_occurrences": 17,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1229
+      },
+      {
+        "id": "kaufmann-2017-mishnah-bava-metzia",
+        "tractate": "בבא מציעא",
+        "unit_count": 98,
+        "unique_source_refs": 98,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1374
+      },
+      {
+        "id": "kaufmann-2017-mishnah-bava-batra",
+        "tractate": "בבא בתרא",
+        "unit_count": 86,
+        "unique_source_refs": 86,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1299
+      },
+      {
+        "id": "kaufmann-2017-mishnah-sanhedrin",
+        "tractate": "סנהדרין",
+        "unit_count": 71,
+        "unique_source_refs": 71,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1459
+      },
+      {
+        "id": "kaufmann-2017-mishnah-makkot",
+        "tractate": "מכות",
+        "unit_count": 34,
+        "unique_source_refs": 34,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 596
+      },
+      {
+        "id": "kaufmann-2017-mishnah-shevuot",
+        "tractate": "שבועות",
+        "unit_count": 61,
+        "unique_source_refs": 61,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1051
+      },
+      {
+        "id": "kaufmann-2017-mishnah-eduyot",
+        "tractate": "עדיות",
+        "unit_count": 72,
+        "unique_source_refs": 72,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1159
+      },
+      {
+        "id": "kaufmann-2017-mishnah-avodah-zarah",
+        "tractate": "עבודה זרה",
+        "unit_count": 48,
+        "unique_source_refs": 48,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 719
+      },
+      {
+        "id": "kaufmann-2017-mishnah-pirkei-avot",
+        "tractate": "אבות",
+        "unit_count": 82,
+        "unique_source_refs": 82,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1274
+      },
+      {
+        "id": "kaufmann-2017-mishnah-horayot",
+        "tractate": "הוריות",
+        "unit_count": 19,
+        "unique_source_refs": 19,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 305
+      },
+      {
+        "id": "kaufmann-2017-mishnah-zevachim",
+        "tractate": "זבחים",
+        "unit_count": 101,
+        "unique_source_refs": 101,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 1409
+      },
+      {
+        "id": "kaufmann-2017-mishnah-menachot",
+        "tractate": "מנחות",
+        "unit_count": 86,
+        "unique_source_refs": 86,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1596
+      },
+      {
+        "id": "kaufmann-2017-mishnah-chullin",
+        "tractate": "חולין",
+        "unit_count": 71,
+        "unique_source_refs": 71,
+        "repeated_occurrences": 0,
+        "qualified_headings": 2,
+        "nonempty_paragraphs": 1166
+      },
+      {
+        "id": "kaufmann-2017-mishnah-bekhorot",
+        "tractate": "בכורות",
+        "unit_count": 71,
+        "unique_source_refs": 71,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1131
+      },
+      {
+        "id": "kaufmann-2017-mishnah-arakhin",
+        "tractate": "ערכין",
+        "unit_count": 50,
+        "unique_source_refs": 50,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 787
+      },
+      {
+        "id": "kaufmann-2017-mishnah-temurah",
+        "tractate": "תמורה",
+        "unit_count": 34,
+        "unique_source_refs": 34,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 594
+      },
+      {
+        "id": "kaufmann-2017-mishnah-keritot",
+        "tractate": "כריתות",
+        "unit_count": 42,
+        "unique_source_refs": 42,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 801
+      },
+      {
+        "id": "kaufmann-2017-mishnah-meilah",
+        "tractate": "מעילה",
+        "unit_count": 37,
+        "unique_source_refs": 37,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 571
+      },
+      {
+        "id": "kaufmann-2017-mishnah-tamid",
+        "tractate": "תמיד",
+        "unit_count": 34,
+        "unique_source_refs": 34,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 553
+      },
+      {
+        "id": "kaufmann-2017-mishnah-middot",
+        "tractate": "מידות",
+        "unit_count": 33,
+        "unique_source_refs": 33,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 653
+      },
+      {
+        "id": "kaufmann-2017-mishnah-kinnim",
+        "tractate": "קינים",
+        "unit_count": 15,
+        "unique_source_refs": 15,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 266
+      },
+      {
+        "id": "kaufmann-2017-mishnah-kelim",
+        "tractate": "כלים",
+        "unit_count": 250,
+        "unique_source_refs": 250,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 3513
+      },
+      {
+        "id": "kaufmann-2017-mishnah-oholot",
+        "tractate": "אהלות",
+        "unit_count": 132,
+        "unique_source_refs": 132,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 1873
+      },
+      {
+        "id": "kaufmann-2017-mishnah-negaim",
+        "tractate": "נגעים",
+        "unit_count": 113,
+        "unique_source_refs": 113,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1652
+      },
+      {
+        "id": "kaufmann-2017-mishnah-parah",
+        "tractate": "פרה",
+        "unit_count": 96,
+        "unique_source_refs": 96,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1231
+      },
+      {
+        "id": "kaufmann-2017-mishnah-tahorot",
+        "tractate": "טהרות",
+        "unit_count": 89,
+        "unique_source_refs": 89,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 1267
+      },
+      {
+        "id": "kaufmann-2017-mishnah-mikvaot",
+        "tractate": "מקוות",
+        "unit_count": 71,
+        "unique_source_refs": 71,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 999
+      },
+      {
+        "id": "kaufmann-2017-mishnah-niddah",
+        "tractate": "נדה",
+        "unit_count": 75,
+        "unique_source_refs": 75,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 999
+      },
+      {
+        "id": "kaufmann-2017-mishnah-makhshirin",
+        "tractate": "מכשירין",
+        "unit_count": 53,
+        "unique_source_refs": 53,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 677
+      },
+      {
+        "id": "kaufmann-2017-mishnah-zavim",
+        "tractate": "זבים",
+        "unit_count": 31,
+        "unique_source_refs": 31,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 519
+      },
+      {
+        "id": "kaufmann-2017-mishnah-tevul-yom",
+        "tractate": "טבול יום",
+        "unit_count": 26,
+        "unique_source_refs": 26,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 349
+      },
+      {
+        "id": "kaufmann-2017-mishnah-yadayim",
+        "tractate": "ידים",
+        "unit_count": 22,
+        "unique_source_refs": 22,
+        "repeated_occurrences": 0,
+        "qualified_headings": 0,
+        "nonempty_paragraphs": 455
+      },
+      {
+        "id": "kaufmann-2017-mishnah-oktzin",
+        "tractate": "עקצים",
+        "unit_count": 27,
+        "unique_source_refs": 27,
+        "repeated_occurrences": 0,
+        "qualified_headings": 1,
+        "nonempty_paragraphs": 337
+      }
+    ],
+    "source_unit_count": 4069,
+    "repeated_occurrences": 21,
+    "qualified_headings": 10,
+    "scope": "Source-reference audit; no inferred canonical or semantic alignment."
+  },
+  "wikisource": {
+    "wikisource_rights": {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.he",
+      "text": "Creative Commons Attribution-Share Alike 4.0"
+    },
+    "works": [
+      {
+        "id": "wiki-he-kuntres-ha-hitpaalut",
+        "pages": [
+          {
+            "revision": 2836290,
+            "title": "קונטרס ההתפעלות/הקדמה מבעל המחבר",
+            "main_headings": [
+              "הקדמה מבעל המחבר"
+            ],
+            "blocks": 8,
+            "skipped": {
+              "hr": 2
+            }
+          },
+          {
+            "revision": 2870451,
+            "title": "קונטרס ההתפעלות/קונטרס ההתפעלות",
+            "main_headings": [
+              "א",
+              "ב",
+              "ג"
+            ],
+            "blocks": 15,
+            "skipped": {}
+          }
+        ],
+        "source_scope": "Both text pages listed by the edition index; source says typed from Zolkiew 1831 with Warsaw 1871 supplementation and expanded abbreviations. No independent collation.",
+        "source_revisions": [
+          2836290,
+          2870451
+        ],
+        "nonempty_segments": 23
+      },
+      {
+        "id": "wiki-he-netzach-yisrael",
+        "pages": [
+          {
+            "revision": 2769082,
+            "title": "נצח ישראל (מהר\"ל)/כל הספר",
+            "main_headings": [
+              "הקדמה",
+              "פרק א",
+              "פרק ב",
+              "פרק ג",
+              "פרק ד",
+              "פרק ה",
+              "פרק ו",
+              "פרק ז",
+              "פרק ח",
+              "פרק ט",
+              "פרק י",
+              "פרק יא",
+              "פרק יב",
+              "פרק יג",
+              "פרק יד",
+              "פרק טו",
+              "פרק טז",
+              "פרק יז",
+              "פרק יח",
+              "פרק יט",
+              "פרק כ",
+              "פרק כא",
+              "פרק כב",
+              "פרק כג",
+              "פרק כד",
+              "פרק כה",
+              "פרק כו",
+              "פרק כז",
+              "פרק כח",
+              "פרק כט",
+              "פרק ל",
+              "פרק לא",
+              "פרק לב",
+              "פרק לג",
+              "פרק לד",
+              "פרק לה",
+              "פרק לו",
+              "פרק לז",
+              "פרק לח",
+              "פרק לט",
+              "פרק מ",
+              "פרק מא",
+              "פרק מב",
+              "פרק מג",
+              "פרק מד",
+              "פרק מה",
+              "פרק מו",
+              "פרק מז",
+              "פרק מח",
+              "פרק מט",
+              "פרק נ",
+              "פרק נא",
+              "פרק נב",
+              "פרק נג",
+              "פרק נד",
+              "פרק נה",
+              "פרק נו",
+              "פרק נז",
+              "פרק נח",
+              "פרק נט",
+              "פרק ס",
+              "פרק סא",
+              "פרק סב",
+              "פרק סג"
+            ],
+            "blocks": 1136,
+            "skipped": {
+              "figure": 2
+            }
+          }
+        ],
+        "source_scope": "Introduction and 63 chapters are present in the source; community glosses, translations and footnotes retained as editorial material. Printed witness unspecified; not the modern Hartman edition or a collated original.",
+        "source_revisions": [
+          2769082
+        ],
+        "nonempty_segments": 1136
+      },
+      {
+        "id": "wiki-he-derech-mitzvotecha",
+        "pages": [
+          {
+            "revision": 2763473,
+            "title": "דרך מצוותיך - מצות פריה ורביה",
+            "main_headings": [],
+            "blocks": 34,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 1004026,
+            "title": "דרך מצוותיך - מצות מילה",
+            "main_headings": [
+              "חלק ראשון",
+              "חלק שני",
+              "הערות המחבר"
+            ],
+            "blocks": 66,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2960725,
+            "title": "דרך מצוותיך - איסור אכילת גיד הנשה",
+            "main_headings": [
+              "חלק ראשון",
+              "חלק שני"
+            ],
+            "blocks": 21,
+            "skipped": {
+              "navigation": 1
+            }
+          }
+        ],
+        "source_scope": "Three text chapters listed by the edition index; explicitly partial work. Original printed edition not identified; community annotation and summaries retained.",
+        "source_revisions": [
+          2763473,
+          1004026,
+          2960725
+        ],
+        "nonempty_segments": 121
+      },
+      {
+        "id": "wiki-he-shaarei-orah-chabad",
+        "pages": [
+          {
+            "revision": 526138,
+            "title": "שערי אורה (חב\"ד) הקדמה",
+            "main_headings": [],
+            "blocks": 7,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526135,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א א",
+            "main_headings": [],
+            "blocks": 4,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2958908,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ב",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526147,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ג",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526146,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ד",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526145,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ה",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526144,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ו",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526143,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ז",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526141,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ח",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 526140,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א ט",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2958910,
+            "title": "שערי אורה (חב\"ד) שער החנוכה א י",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "navigation": 1
+            }
+          }
+        ],
+        "source_scope": "Distinct Chabad work by Dovber Schneuri, not Joseph Gikatilla's homonym. Ten of forty linked Hanukkah chapter slots available plus introduction; other discourses and Purim incomplete. Printed witness unspecified; no claim of TorahCloud identity or completeness.",
+        "source_revisions": [
+          526138,
+          526135,
+          2958908,
+          526147,
+          526146,
+          526145,
+          526144,
+          526143,
+          526141,
+          526140,
+          2958910
+        ],
+        "nonempty_segments": 29
+      },
+      {
+        "id": "wiki-he-chomat-anakh",
+        "pages": [
+          {
+            "revision": 2746598,
+            "title": "חומת אנך על שמואל א כא א",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746579,
+            "title": "חומת אנך על שמואל א כא ב",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746582,
+            "title": "חומת אנך על שמואל א כא ה",
+            "main_headings": [],
+            "blocks": 3,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "alternate-display-link": 1,
+              "navigation": 1,
+              "hr": 1
+            }
+          },
+          {
+            "revision": 2746587,
+            "title": "חומת אנך על שמואל א כא ט",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746590,
+            "title": "חומת אנך על שמואל א כא י",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746593,
+            "title": "חומת אנך על שמואל א כא יא",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746596,
+            "title": "חומת אנך על שמואל א כא יד",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4,
+              "navigation": 1
+            }
+          },
+          {
+            "revision": 2746221,
+            "title": "חומת אנך על שיר השירים ה א",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746212,
+            "title": "חומת אנך על שיר השירים ה ב",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746219,
+            "title": "חומת אנך על שיר השירים ה י",
+            "main_headings": [],
+            "blocks": 2,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2746216,
+            "title": "חומת אנך על שיר השירים ה יד",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          },
+          {
+            "revision": 2758232,
+            "title": "חומת אנך על שיר השירים ו ג",
+            "main_headings": [],
+            "blocks": 1,
+            "skipped": {
+              "template-navigation-or-verse": 4
+            }
+          }
+        ],
+        "source_scope": "Twelve unique verse pages: seven in I Samuel 21, four in Song of Songs 5, one in Song of Songs 6. Exclude the redirect and transcluded chapter pages to avoid duplicates. Template-displayed Biblical verses/navigation omitted; commentary and editorial footnotes retained. Unknown print witness; no complete work or source collation claim.",
+        "source_revisions": [
+          2746598,
+          2746579,
+          2746582,
+          2746587,
+          2746590,
+          2746593,
+          2746596,
+          2746221,
+          2746212,
+          2746219,
+          2746216,
+          2758232
+        ],
+        "nonempty_segments": 16
+      }
+    ]
+  }
+}

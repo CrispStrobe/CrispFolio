@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_import/src/works/works.dart' as generated_index;
 import 'package:test/test.dart';
 
 /// Gives files by the end of their address, and keeps what was asked for.
@@ -77,6 +78,33 @@ void main() {
     expect(kinds.where((s) => s.startsWith('Historical human')), hasLength(1));
     expect(kinds.where((s) => s.startsWith('Provisional AI')), hasLength(18));
   });
+
+  test(
+    'Reformed library enforces Tier A/B separation, witness pins and fail-closed digests',
+    () async {
+      for (final (tier, expectedCount) in [('a', 65), ('b', 7)]) {
+        final collection = named('reformed-library-$tier');
+        final works = await worksOf(collection);
+        expect(works, hasLength(expectedCount), reason: collection.id);
+        for (final work in works) {
+          final entry = collection.entry(work);
+          final info = entry.info();
+          final [path, revision, digest] = work.place.split('|');
+          expect(info.licence.availableInCorpus(forStore: true), tier == 'a', reason: work.id);
+          expect(info.licence.availableInCorpus(forStore: false), isTrue, reason: work.id);
+          if (tier == 'b') {
+            expect(info.licence.id, 'CC-BY-SA-4.0');
+          }
+          expect(info.notes, contains(work.description));
+          expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+          expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+          final files = Files({path: 'corrupt'});
+          await expectLater(entry.build(files.call), throwsFormatException);
+          expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+        }
+      }
+    },
+  );
 
   test('Persian translation provenance and Hafis tiers follow the edition', () async {
     final collection = named('persian-translations');
@@ -1677,7 +1705,7 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(211));
+      expect(scta, hasLength(215));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -1869,7 +1897,7 @@ void main() {
         continue;
       }
       final [path, revision, digest] = work.place.split('|');
-      expect(path, endsWith('/la-tei.xml'));
+      expect(path, endsWith('/${work.language}-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, hasLength(64));
       expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
@@ -1878,6 +1906,103 @@ void main() {
           expect(uri.host, 'huggingface.co');
           expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
           return utf8.encode('Different TEI');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('Independent historical translations require immutable verified bytes', () async {
+    final entries = collections.where((c) => c.id == 'vn-independent-replacements').toList();
+    expect(entries.length, generated_index.hasVnIndependentReplacements ? 1 : 0);
+    if (!generated_index.hasVnIndependentReplacements) return;
+    final works = await worksOf(entries.single);
+    final davidson = works.singleWhere(
+      (w) => w.id == 'vn-independent-replacements.davidson-1887-adfontes',
+    );
+    final entry = entries.single.entry(davidson);
+    expect(entry.info().licence.storeSafe, isTrue);
+    expect(entry.info().licence.id, 'LicenseRef-Public-Domain');
+    final [path, revision, digest] = davidson.place.split('|');
+    expect(path, endsWith('/davidson-1887-adfontes/en-tei.xml'));
+    expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+    expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+    await expectLater(
+      entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return utf8.encode('not the pinned file');
+      }),
+      throwsFormatException,
+    );
+  });
+
+  test('author expansion is hidden until complete immutable publication', () async {
+    final entries = collections.where((c) => c.id == 'author-expansion').toList();
+    expect(entries.length, generated_index.hasAuthorExpansion ? 1 : 0);
+    if (!generated_index.hasAuthorExpansion) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 97);
+    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 80);
+    expect(works.where((w) => w.id.startsWith('author-expansion.lta-')).length, 17);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('ReF diplomatic collection requires verified immutable receipt', () async {
+    final entries = collections.where((c) => c.id == 'ref-transcriptions').toList();
+    expect(entries.length, generated_index.hasRefTranscriptions ? 1 : 0);
+    if (!generated_index.hasRefTranscriptions) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 17);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('Zwingli historical translation requires verified immutable receipt', () async {
+    final entries = collections.where((c) => c.id == 'zwingli-oll').toList();
+    expect(entries.length, generated_index.hasZwingliOll ? 1 : 0);
+    if (!generated_index.hasZwingliOll) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 5);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.storeSafe, isTrue);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
         }),
         throwsFormatException,
       );
@@ -1957,6 +2082,44 @@ void main() {
     expect(pack.annotationsOf(2).singleWhere((a) => a.type == 'line').data['id'], 'l-punct');
   });
 
+  test('LTA expansion catalogue appears only after verified reader pins are generated', () async {
+    final available = collections.where((c) => c.id == 'lta-annotated').toList();
+    expect(available.length, generated_index.hasLtaExpansion ? 1 : 0);
+    if (!generated_index.hasLtaExpansion) return;
+    final collection = available.single;
+    final works = await worksOf(collection);
+    expect(works, hasLength(49));
+    for (final work in works) {
+      final entry = collection.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      expect(entry.info().licence.openCorpus, isTrue);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('/la-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('Different edition');
+        }),
+        throwsFormatException,
+      );
+    }
+    expect(
+      works.map((w) => w.id),
+      isNot(
+        contains(
+          anyOf(
+            'lta-annotated.50508-al-inpol',
+            'lta-annotated.50509-aq-sente',
+            'lta-annotated.5905-aq-dereg',
+          ),
+        ),
+      ),
+    );
+  });
+
   test('priority TEI preserves the published revision and distribution tiers', () async {
     for (final id in ['medieval-tei', 'medieval-tei-research']) {
       final collection = named(id);
@@ -1975,7 +2138,12 @@ void main() {
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
           expect(path, endsWith('-tei.xml'));
-          expect(entry.info().licence.id, 'CC0-1.0');
+          if (work.id.startsWith('medieval-tei-research.lta-')) {
+            expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+            expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
+          } else {
+            expect(entry.info().licence.id, 'CC0-1.0');
+          }
           await expectLater(
             entry.build((uri, {range}) async {
               expect(uri.host, 'huggingface.co');
@@ -2036,7 +2204,8 @@ void main() {
 
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
-    expect(safe, hasLength(241));
+    expect(safe, hasLength(240));
+    expect(safe.any((w) => w.id == 'vetera-novis.elementatio-theologica-proclus'), isFalse);
     // There in English only, so that the Latin has headings and no text.
     expect(safe.any((w) => w.id == 'vetera-novis.confessions'), isFalse);
     expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);
@@ -2147,14 +2316,20 @@ void main() {
   test('authors who died by 1925: a text for each longer work, one for the shorter ones', () async {
     final collection = named('ben-yehuda-classics');
     final works = await worksOf(collection);
-    expect(works, hasLength(400));
+    expect(works, hasLength(401));
+    final mevaqqesh = works.singleWhere((w) => w.id == 'ben-yehuda-classics.pby-33347');
+    expect(
+      mevaqqesh.place,
+      'p1460/m33347|7e8747f50e8597e660264cf9083dca6576a51a4566a355d131336b0bccaeb608',
+    );
+    expect(collection.entry(mevaqqesh).info().licence.storeSafe, isTrue);
     final taken = {
       for (final id in ['ben-yehuda', 'ben-yehuda-pointed'])
         for (final w in await worksOf(named(id))) w.id.split('.').last,
     };
     final paths = [for (final w in works) ...w.place.split('|').first.split(',')];
-    expect(paths, hasLength(1281));
-    expect({...paths}, hasLength(1281));
+    expect(paths, hasLength(1282));
+    expect({...paths}, hasLength(1282));
     expect(paths.where((p) => taken.contains('pby-${p.split('/m').last}')), isEmpty);
     for (final w in works) {
       expect(w.place, matches(RegExp(r'^p\d+/m\d+(,p\d+/m\d+)*\|[0-9a-f]{64}$')), reason: w.id);

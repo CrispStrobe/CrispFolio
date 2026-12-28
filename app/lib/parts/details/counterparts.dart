@@ -93,6 +93,13 @@ class _CounterpartsState extends State<_Counterparts> {
     return '$out';
   }
 
+  static bool _anyMarked(Set<int> marked, int from, int to) {
+    for (var t = from; t < to; t++) {
+      if (marked.contains(t)) return true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context), info = _other.info;
@@ -102,6 +109,7 @@ class _CounterpartsState extends State<_Counterparts> {
         ? linkUndo(_pack, widget.from, widget.to, _other)
         : null;
     final words = marked == null ? const <(int, int)>[] : _candidates(now);
+    final chipStyle = marked == null ? null : readingStyle(context, info.language, 18);
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(
@@ -150,9 +158,9 @@ class _CounterpartsState extends State<_Counterparts> {
                       showCheckmark: false,
                       label: Text(
                         [for (var t = from; t < to; t++) shownWord(_other, t)].join(),
-                        style: readingStyle(context, info.language, 18),
+                        style: chipStyle,
                       ),
-                      selected: [for (var t = from; t < to; t++) t].any(marked.contains),
+                      selected: _anyMarked(marked, from, to),
                       onSelected: _busy
                           ? null
                           : (on) => setState(() {
@@ -246,6 +254,7 @@ class _RenderingsState extends State<_Renderings> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context), info = widget.other.info, found = _found;
+    final chipStyle = _open && found != null ? readingStyle(context, info.language, 18) : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -278,7 +287,7 @@ class _RenderingsState extends State<_Renderings> {
                     label: Text.rich(
                       TextSpan(
                         text: r.text,
-                        style: readingStyle(context, info.language, 18),
+                        style: chipStyle,
                         children: [
                           TextSpan(text: '  ${r.places.length}', style: theme.textTheme.bodySmall),
                         ],

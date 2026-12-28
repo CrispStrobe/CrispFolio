@@ -1,0 +1,55 @@
+name: Publish edition-reviewed Otzar alternatives
+on:
+  push:
+    branches: [corpus/otzar-alternatives]
+    paths:
+      - .github/workflows/otzar-alternatives-publish.yml
+      - tool/otzar_alternatives_editions.json
+      - tool/otzar_wikisource.py
+      - tool/otzar_publish.py
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-hf-hq-etext-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0' 'lxml==6.1.1'
+      - run: python -m unittest discover -s tool -p 'test_otzar*.py'
+      - run: python tool/otzar_publish.py --registry tool/otzar_alternatives_editions.json --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit"
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Verify reader packs individually
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          for i,r in enumerate(json.load(open('tool/otzar_alternatives_editions.json'))['works']):
+              p=pathlib.Path(os.environ['RUNNER_TEMP'])/f'otzar-single-{i}.json'
+              p.write_text(json.dumps({'works':[r]},ensure_ascii=False))
+          PY
+          for reg in "$RUNNER_TEMP"/otzar-single-*.json; do
+            dart run tool/verify_otzar_packs.dart "$reg" "$RUNNER_TEMP/otzar"
+          done
+          dart run tool/verify_otzar_pby.dart "$RUNNER_TEMP/otzar/authors/shem-tov-ibn-falaquera/works/sefer-ha-mevaqqesh/project-ben-yehuda-1924/he-plain.txt"
+      - run: python tool/otzar_publish.py --registry tool/otzar_alternatives_editions.json --cached --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit" --publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      - name: Pin verified reader editions
+        run: |
+          cp "$RUNNER_TEMP/otzar/receipt.json" tool/otzar_alternatives_revision.json
+          python tool/generate_works.py . otzar-etext-b
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tool/otzar_alternatives_revision.json packages/folio_import/lib/src/works/otzar_etext_b.g.dart
+          git commit -m "Pin verified independent Hebrew grammar editions [skip ci]"
+          git push origin HEAD:corpus/otzar-alternatives

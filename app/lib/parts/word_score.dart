@@ -152,8 +152,12 @@ class _ScoreHintsState extends State<ScoreHints> {
   OverlayEntry? _entry;
   Timer? _timer;
   WordScore? _active;
+  List<Rect>? _activeRects;
+  RenderParagraph? _paragraph;
 
   RenderParagraph? _findParagraph() {
+    final cached = _paragraph;
+    if (cached != null && cached.attached) return cached;
     RenderParagraph? found;
     void visit(Element e) {
       if (found != null) return;
@@ -166,7 +170,7 @@ class _ScoreHintsState extends State<ScoreHints> {
     }
 
     if (mounted) visit(context as Element);
-    return found;
+    return _paragraph = found;
   }
 
   void _hide() {
@@ -175,22 +179,46 @@ class _ScoreHintsState extends State<ScoreHints> {
     _entry?.dispose();
     _entry = null;
     _active = null;
+    _activeRects = null;
   }
 
   void _show(Offset pos, bool touch) {
     if (!touch && Scrollable.recommendDeferredLoadingForContext(context)) return;
+    if (!touch && _active != null && _activeRects != null) {
+      for (final rect in _activeRects!) {
+        if (rect.contains(pos)) return;
+      }
+    }
     final render = _findParagraph();
     if (render == null) return;
+    final ranges = widget.ranges;
+    if (ranges.isEmpty) return;
     final index = render.getPositionForOffset(pos).offset;
-    for (final (start, end, score) in widget.ranges) {
-      if (index < start || index > end) continue;
+    // Binary search sorted ranges for the last range with start <= index.
+    var lo = 0, hi = ranges.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (ranges[mid].$1 <= index) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    for (var i = lo - 1; i >= 0; i--) {
+      final (start, end, score) = ranges[i];
+      if (index > end) break;
       final boxes = render.getBoxesForSelection(
         TextSelection(baseOffset: start, extentOffset: end),
       );
-      if (!boxes.any((box) => box.toRect().contains(pos))) continue;
-      if (_active == score && !touch) return;
+      final rects = [for (final box in boxes) box.toRect()];
+      if (!rects.any((rect) => rect.contains(pos))) continue;
+      if (_active == score && !touch) {
+        _activeRects = rects;
+        return;
+      }
       _hide();
       _active = score;
+      _activeRects = rects;
       final overlay = Overlay.of(context);
       final point = render.localToGlobal(pos, ancestor: overlay.context.findRenderObject());
       _entry = OverlayEntry(
@@ -221,8 +249,15 @@ class _ScoreHintsState extends State<ScoreHints> {
   }
 
   @override
+  void didUpdateWidget(ScoreHints oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.child, widget.child)) _paragraph = null;
+  }
+
+  @override
   void dispose() {
     _hide();
+    _paragraph = null;
     super.dispose();
   }
 
