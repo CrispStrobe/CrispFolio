@@ -1282,7 +1282,8 @@ before it if there are several, and the siglum of the book as `witness`).
   96 % within sixteen.
 - `FacingColumns` (`facing_columns.dart`) sets the Latin of Migne beside his Greek, without preparation, if one text has
   the columns of one language and the other those of the other. He printed both on a page, line by line at the same
-  height: `124.501B` faces `124.502B`. Within a letter, a word is as far from its beginning as its translation is, in
+  height: `124.501B` faces `124.502B`. In Chrysostom's volumes 47 to 64 whole pages face each other and have the same numbers, `53.103` and `53.103`; the numbers
+  around tell which it is. Within a letter, a word is as far from its beginning as its translation is, in
   proportion. Words that look alike in both languages, such as names, or `ἀπόστολος` and `apostolus`, and stand once in
   each say it more exactly. Measured in six volumes with one half of those words, while the other half served as fixed points:
   half of them are within 4 to 8 words of the place, three of four within 9 to 22. By the height alone it was 5 to 12, and 10 to 26. What

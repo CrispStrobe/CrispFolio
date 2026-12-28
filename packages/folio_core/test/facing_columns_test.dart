@@ -2,8 +2,16 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 /// The columns [odd], [odd] + 2 … of a volume, each with the letters A to D of [words] words, one passage for [line]
-/// words. The words tell their place: `501B3`.
-Pack volume(String id, String language, int odd, {int pages = 4, int words = 10, int line = 5}) {
+/// words. The words tell their place: `501B3`. With [step] 1 it has every column.
+Pack volume(
+  String id,
+  String language,
+  int odd, {
+  int pages = 4,
+  int words = 10,
+  int line = 5,
+  int step = 2,
+}) {
   final pack = PackBuilder(
     PackInfo(
       id: id,
@@ -16,7 +24,7 @@ Pack volume(String id, String language, int odd, {int pages = 4, int words = 10,
   );
   var at = 0;
   for (var page = 0; page < pages; page++) {
-    final column = odd + 2 * page;
+    final column = odd + step * page;
     for (final letter in ['A', 'B', 'C', 'D']) {
       pack.annotations.add(
         Annotation('milestone', at, at, {
@@ -194,6 +202,14 @@ void main() {
       expect(pairs.partners(latin(l), first: false)[greek(g)], isNotNull, reason: '$l $g');
     }
     expect(pairs.partners(-1, first: true), isEmpty);
+  });
+
+  test('where whole pages face each other, the same columns do', () {
+    // As in most volumes of Chrysostom.
+    final a = volume('g', 'grc', 501, pages: 8, step: 1);
+    final b = volume('l', 'la', 501, pages: 8, step: 1, words: 15, line: 30);
+    expect(shown(b, partBeside(a, a.passageOf(40 + 15), b)), startsWith('502B8'));
+    expect(shown(a, partBeside(b, b.passageOf(60), a)), startsWith('502A0'));
   });
 
   test('only columns of one opening face each other', () {
