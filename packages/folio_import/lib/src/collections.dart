@@ -2585,8 +2585,8 @@ final List<Collection> collections = [
     id: 'arabic-wikisource',
     title: 'Arabic books from Wikisource',
     about:
-        'al-Ṭabarī’s History, Ibn Khaldūn’s Muqaddima, the Fihrist, Sībawayh’s Kitāb, Kalīla wa-Dimna, al-Idrīsī, al-Ghazālī, '
-        'al-Bīrūnī and others',
+        'al-Ṭabarī’s and Ibn Kathīr’s histories, Ibn Khaldūn’s Muqaddima, the Fihrist, Sībawayh’s Kitāb, Kalīla wa-Dimna, '
+        'al-Idrīsī, al-Ghazālī, al-Bīrūnī and others',
     licence: 'CC-BY-SA-4.0',
     credit: 'Arabic Wikisource contributors, CC BY-SA 4.0, https://ar.wikisource.org',
     source: 'https://huggingface.co/datasets/wikimedia/wikisource',

@@ -115,10 +115,37 @@ void main() {
     expect(result.warnings, {'note without vowel points left out': 2});
   });
 
+  test('[ص: 62] is a page of Ibn Kathīr, and sura 38 in other books', () async {
+    final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
+    final info = arabic.entry((await worksOf(arabic)).first).info();
+    const text = 'قال رسول الله[ص:401] نعم.\nما لها من فواق [ص:15] قال.\nأبو بكر الصديق';
+    List<String> read(String title) {
+      final place = '${sha256.convert(utf8.encode('$title\n$text\n'))};=3:1';
+      final result = WikisourcePages(place, language: 'ar').read([
+        jsonEncode({
+          'rows': [
+            {
+              'row_idx': 3,
+              'row': {'title': title, 'text': text},
+            },
+          ],
+        }),
+      ], info);
+      final pack = Pack.open(result.pack.build());
+      return [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)];
+    }
+
+    expect(read('البداية والنهاية/كتاب الفتن والملاحم/فصل'), [
+      'قال رسول الله نعم.',
+      'ما لها من فواق [ص:15] قال.',
+    ]);
+    expect(read('كتاب'), text.split('\n'));
+  });
+
   test('an Arabic book keeps its text without the marks of the typists', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
-    expect(works, hasLength(62));
+    expect(works, hasLength(77));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'ar');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
