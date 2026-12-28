@@ -157,6 +157,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     ];
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
+    final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -245,6 +246,29 @@ class _PassageDetailsState extends State<_PassageDetails> {
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
         if (_place case final place?) SelectableText(place, style: theme.textTheme.bodySmall),
+        if (vnLinks.isNotEmpty && task == _StudyTask.all)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(tr('Commentaries and apparatus')),
+            subtitle: Text(
+              'Vetera Novis · ${vnLinks.length} · ${tr('Source-declared references')}',
+            ),
+            children: [
+              for (final link in vnLinks)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(link.author),
+                  subtitle: Text('${link.locus} · ${link.section} · Vetera Novis'),
+                  trailing: const Icon(Icons.open_in_new),
+                  onTap: () async {
+                    if (!await launchUrl(link.url, mode: LaunchMode.externalApplication) &&
+                        mounted) {
+                      _shelf.notices.say(tr('Could not open source index. Try again'));
+                    }
+                  },
+                ),
+            ],
+          ),
         if (!_isRange && task == _StudyTask.all)
           for (final name in speakersOf(_pack, passage))
             Align(
