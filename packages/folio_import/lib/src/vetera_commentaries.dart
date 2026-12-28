@@ -13,6 +13,15 @@ ImportResult importVeteraCommentary(String source, PackInfo info) {
     'en' => 'translation',
     _ => throw const FormatException('Unsupported commentary language'),
   };
+  return importVeteraSections(source, info, kind: kind);
+}
+
+/// Import a single verified language witness while preserving upstream section IDs.
+/// The caller selects edition vs translation from verified receipt metadata.
+ImportResult importVeteraSections(String source, PackInfo info, {required String kind}) {
+  if (!const {'edition', 'translation'}.contains(kind)) {
+    throw const FormatException('Unsupported VN witness kind');
+  }
   final document = XmlDocument.parse(source);
   final body = document.rootElement.descendantElements.where((e) => e.localName == 'body').single;
   final result = ImportResult(PackBuilder(info));

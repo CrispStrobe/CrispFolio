@@ -23,7 +23,6 @@ import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
-import 'french_thought.g.dart' deferred as french_thought;
 import 'ganjoor.g.dart' deferred as ganjoor;
 import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
@@ -93,6 +92,8 @@ import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_commentaries_a.g.dart' deferred as vetera_commentaries_a;
 import 'vetera_commentaries_b.g.dart' deferred as vetera_commentaries_b;
+import 'vetera_library_a.g.dart' deferred as vetera_library_a;
+import 'vetera_library_b.g.dart' deferred as vetera_library_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
@@ -121,6 +122,12 @@ Future<String> rowsOf(String collection) async {
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'vetera-library-a':
+      await vetera_library_a.loadLibrary();
+      return vetera_library_a.rows;
+    case 'vetera-library-b':
+      await vetera_library_b.loadLibrary();
+      return vetera_library_b.rows;
     case 'vetera-commentaries-a':
       await vetera_commentaries_a.loadLibrary();
       return vetera_commentaries_a.rows;
@@ -238,9 +245,6 @@ Future<String> rowsOf(String collection) async {
     case 'german-thought':
       await german_thought.loadLibrary();
       return german_thought.rows;
-    case 'french-thought':
-      await french_thought.loadLibrary();
-      return french_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;

@@ -1588,6 +1588,8 @@ COLLECTIONS = {
     'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
+    'vetera-library-a': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-a'),
+    'vetera-library-b': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-b'),
     'vetera-commentaries-a': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-a'),
     'vetera-commentaries-b': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-b'),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),

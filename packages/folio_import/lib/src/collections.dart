@@ -220,6 +220,8 @@ class Collection {
             'persian-translations',
             'vetera-commentaries-a',
             'vetera-commentaries-b',
+            'vetera-library-a',
+            'vetera-library-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -624,6 +626,22 @@ Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) asy
   final source = await _verifiedWitness(work, fetch);
   info.revision = work.place.split('|')[1];
   return importVeteraCommentary(source, info);
+}
+
+Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) async {
+  final label = info.edition ?? '';
+  final kind = switch (label) {
+    'Historical digital edition; transcription unreviewed' ||
+    'Historical digital edition; transcription unreviewed (section view)' => 'edition',
+    'Provisional working translation' ||
+    'Provisional working translation (partial)' ||
+    'Historical translation; transcription unreviewed' ||
+    'Historical translation; transcription unreviewed (partial)' => 'translation',
+    _ => throw const FormatException('Unknown VN language witness label'),
+  };
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importVeteraSections(source, info, kind: kind);
 }
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
@@ -2320,6 +2338,32 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'vetera-library-a',
+    title: 'Vetera Novis · multilingual editions',
+    about: 'Individually licensed multilingual editions and source section views (Tier A).',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.',
+    ],
+    build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'vetera-library-b',
+    title: 'Vetera Novis · multilingual editions (restricted open)',
+    about: 'Separately cleared optional witnesses, omitted from store builds (Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    licenceSummary: 'Per-edition open licences with additional restrictions',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Respect the exact per-edition licence, including share-alike or noncommercial restrictions.',
+    ],
+    build: _veteraLibrary,
   ),
   Collection(
     id: 'vetera-commentaries-a',
