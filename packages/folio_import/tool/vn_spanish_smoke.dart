@@ -4,7 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/src/tei.dart';
 
 void main(List<String> args) {
-  final rows=(jsonDecode(File(args.single).readAsStringSync()) as List).cast<Map>();
+  final rows=(jsonDecode(File(args.single).readAsStringSync()) as List<dynamic>).cast<Map<String,Object?>>();
   var failed=0, tokens=0, passages=0;
   for(final r in rows) {
     final id=r['slug'] as String;

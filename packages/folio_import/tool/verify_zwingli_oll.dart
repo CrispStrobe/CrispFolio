@@ -28,7 +28,7 @@ Future<void> main(List<String> args) async {
       source: e['source_url'] as String,
     );
     final pack = Pack.open(importTei(utf8.decode(raw), info).pack.build());
-    if (pack.passageCount < e['paragraphs'] ||
+    if (pack.passageCount < (e['paragraphs'] as int) ||
         pack.tokenCount < 1 ||
         !pack.info.licence.storeSafe) {
       throw StateError('Invalid Zwingli pack: $id (${pack.passageCount})');
