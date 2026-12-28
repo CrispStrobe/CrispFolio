@@ -225,6 +225,7 @@ class Collection {
             'judaica-etext-b',
             'vetera-library-a',
             'vetera-library-b',
+            'vn-independent-replacements',
             'otzar-etext-a',
             'otzar-etext-b',
             'otzar-dicta',
@@ -2382,6 +2383,23 @@ final List<Collection> collections = [
     ],
     build: _medievalEtext,
   ),
+  if (index.hasVnIndependentReplacements)
+    Collection(
+      id: 'vn-independent-replacements',
+      title: 'Independent historical translations',
+      about: 'Historical translations sourced independently of Vetera Novis',
+      licence: 'LicenseRef-Public-Domain',
+      credit: 'Per-edition translator and digital-source credits',
+      source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+      notes: const [
+        'Historical body texts; edition and coverage limits are stated separately. Not word-alignment gold.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
   Collection(
     id: 'vetera-library-a',
     title: 'Vetera Novis · multilingual editions',
