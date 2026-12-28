@@ -32,6 +32,119 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
 }
 
 void main() {
+  test('private profile round-trips review settings and migrates legacy preferences', () {
+    final profile = LearningProfile();
+    profile.setPreferences(
+      const LearningPreferences(skill: LearningSkill.morphology, newLimit: 0, multipleChoice: true),
+    );
+    final restored = LearningProfile.fromJson(profile.toJson());
+    expect(restored.preferences.skill, LearningSkill.morphology);
+    expect(restored.preferences.newLimit, 0);
+    expect(restored.preferences.multipleChoice, isTrue);
+    final legacy = profile.toJson()..remove('preferences');
+    expect(LearningProfile.fromJson(legacy).preferences.newLimit, 5);
+    expect(LearningProfile.fromJson(legacy).preferences.skill, LearningSkill.recognition);
+    final invalid = profile.toJson()
+      ..['preferences'] = {'skill': 'invalid', 'new_limit': 200, 'multiple_choice': true};
+    expect(() => LearningProfile.fromJson(invalid), throwsFormatException);
+    expect(
+      () => profile.setPreferences(const LearningPreferences(newLimit: 200)),
+      throwsArgumentError,
+    );
+  });
+
+  test('reviewed namespace-qualified sense IDs separate homographs across editions', () {
+    Pack witness(String id, String sense) {
+      final b = PackBuilder(fixture(id: id).info)
+        ..passage('1')
+        ..token(
+          'λόγος',
+          layers: {'lemma': 'λόγος', 'strong': 'G3056', 'learningSense': sense, 'gloss': 'word'},
+        );
+      return Pack.open(b.build());
+    }
+
+    final a = witness('a', 'reviewed:word'),
+        b = witness('b', 'reviewed:word'),
+        c = witness('c', 'reviewed:reason'),
+        d = witness('d', 'unqualified'),
+        e = witness('e', 'unqualified');
+    final deck = LearningCollection([a, b, c, d, e]);
+    expect(deck.words.map((word) => word.count), [2, 1, 1, 1]);
+    expect(LearningKey.at(a, 0)!.id, LearningKey.at(b, 0)!.id);
+    expect(LearningKey.at(a, 0)!.id, isNot(LearningKey.at(c, 0)!.id));
+    expect(LearningKey.at(d, 0)!.id, isNot(LearningKey.at(e, 0)!.id));
+    expect(LearningKey.at(d, 0)!.lexicalId, isNot('G3056'));
+  });
+
+  test('inflection index retains late forms, exact tags and collection frequencies', () {
+    Pack witness(String id) {
+      final b = PackBuilder(fixture(id: id).info)..passage('1');
+      for (var i = 0; i < 8; i++) {
+        b.token(
+          'λόγος',
+          layers: {'lemma': 'λόγος', 'strong': 'G3056', 'pos': 'N', 'morph': 'NOM.SG'},
+        );
+      }
+      b.passage('2');
+      b.token(
+        'λόγοι',
+        layers: {'lemma': 'λόγος', 'strong': 'G3056', 'pos': 'N', 'morph': 'NOM.PL'},
+      );
+      return Pack.open(b.build());
+    }
+
+    final a = witness('a'), b = witness('b');
+    final single = LearningDeck(a), collection = LearningCollection([a, b]);
+    expect(single.words.single.examples, hasLength(6));
+    expect(collection.words.single.inflections.map((f) => f.count), [16, 2]);
+    final plural = single.words.single.inflections.last;
+    expect(plural.form, 'λόγοι');
+    expect(plural.morph, 'NOM.PL');
+    expect(plural.source.ref, '2');
+    expect(single.morphologyExercises().map((e) => e.answer), contains('N · NOM.PL'));
+  });
+
+  test('stable Anki IDs disambiguate editions and round-trip safely', () {
+    final deck = LearningCollection([fixture(id: 'a'), fixture(id: 'b')]);
+    final now = DateTime.utc(2026, 1, 1);
+    final legacy = learningDeckTsv(deck), stable = learningDeckTsv(deck, stableIdentity: true);
+    expect(enrollLearningTsv(deck, LearningProfile(), legacy, now).ambiguous, 6);
+    expect(stable, contains('CrispFolio ID'));
+    expect(stable, contains('CC0-1.0'));
+    expect(stable, contains('synthetic'));
+    final profile = LearningProfile();
+    final enrolled = enrollLearningTsv(deck, profile, stable, now);
+    expect(enrolled.enrolled, 6);
+    expect(enrolled.ambiguous, 0);
+    for (final word in deck.words) {
+      expect(profile.status(word.key), LearningStatus.learning);
+      expect(profile.review(word.key, LearningSkill.recognition)!.streak, 0);
+    }
+    final rows = stable.split('\n');
+    final fields = rows[3].split('\t');
+    fields[0] = 'cf1:invalid';
+    final altered = [...rows.take(3), fields.join('\t')].join('\n');
+    expect(enrollLearningTsv(deck, LearningProfile(), altered, now).unmatched, 1);
+    fields[0] = rows[3].split('\t').first;
+    fields[2] = 'unattested';
+    final wrongGloss = [...rows.take(3), fields.join('\t')].join('\n');
+    expect(enrollLearningTsv(deck, LearningProfile(), wrongGloss, now).unmatched, 1);
+  });
+
+  test('Anki export escapes quotes and imports the exact attested gloss', () {
+    final builder = PackBuilder(fixture().info)
+      ..passage('1')
+      ..token('λόγος', layers: {'lemma': 'λόγος', 'gloss': 'a "quoted" word'});
+    final deck = LearningDeck(Pack.open(builder.build()));
+    final tsv = learningDeckTsv(deck, stableIdentity: true);
+    expect(tsv, contains('"a ""quoted"" word"'));
+    final profile = LearningProfile();
+    expect(enrollLearningTsv(deck, profile, tsv, DateTime.utc(2026)).enrolled, 1);
+    final malformed = tsv.replaceAll('"a ""quoted"" word"', '"unterminated');
+    expect(enrollLearningTsv(deck, LearningProfile(), malformed, DateTime.utc(2026)).unmatched, 1);
+  });
+
   test('the selected gloss keeps its own edition and token past both example limits', () {
     Pack witness(String id, {String later = '', bool insert = false}) {
       final b = PackBuilder(fixture(id: id).info);

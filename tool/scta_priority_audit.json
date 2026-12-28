@@ -1,0 +1,4064 @@
+{
+  "checked": "2026-12-28",
+  "release": "https://huggingface.co/datasets/scta/scta-corpus/tree/370b483a8b3824bf7b934e87dacffa3dff50b2a0",
+  "reading": [
+    {
+      "id": "D78nca",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Andreas de Novo Castro",
+      "language": "la",
+      "kilobytes": 6215,
+      "author_id": "andreas-de-novo-castro",
+      "url": "https://scta.info/api/corpus/v1/texts/D78nca?format=xml",
+      "bytes": 6946872,
+      "sha256": "db9da36f001ee85ec65d52ff38b6e0aba303ba638fe6c70881ca2931fdf46b7e",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 70
+      },
+      "held": []
+    },
+    {
+      "id": "GHYaf3",
+      "title": "Abbreviatio",
+      "author": "Adam Wodeham",
+      "language": "la",
+      "kilobytes": 3403,
+      "author_id": "adam-wodeham",
+      "url": "https://scta.info/api/corpus/v1/texts/GHYaf3?format=xml",
+      "bytes": 4141363,
+      "sha256": "daf27d16566528bc51d1b4593aa5ae2677885e10b02225767a46014067507173",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 73
+      },
+      "held": []
+    },
+    {
+      "id": "Gi9qrR",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Giles of Rome",
+      "language": "la",
+      "kilobytes": 16253,
+      "author_id": "giles-of-rome",
+      "url": "https://scta.info/api/corpus/v1/texts/Gi9qrR?format=xml",
+      "bytes": 22288496,
+      "sha256": "9266952ee8fa6929428828e9fbeb0628ad4cef10a4d75a0f96ff34f752854d5a",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 372
+      },
+      "held": []
+    },
+    {
+      "id": "aQaa4a",
+      "title": "De grammatico",
+      "author": "Anselm",
+      "language": "la",
+      "kilobytes": 70,
+      "author_id": "anselm-of-canterbury",
+      "url": "https://scta.info/api/corpus/v1/texts/aQaa4a?format=xml",
+      "bytes": 123466,
+      "sha256": "8d5067708cb14ecfb296151a3900a6c8c5db673f231432c1a7ef73c70b926795",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 21
+      },
+      "held": []
+    },
+    {
+      "id": "anselmmonologion",
+      "title": "Monologion",
+      "author": "Anselm",
+      "language": "la",
+      "kilobytes": 223,
+      "author_id": "anselm-of-canterbury",
+      "url": "https://scta.info/api/corpus/v1/texts/anselmmonologion?format=xml",
+      "bytes": 388980,
+      "sha256": "0ac571e0b0bb4623b8a59dd6995fd20944dd1f2abdd28677165ac77c91c6725f",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 82
+      },
+      "held": []
+    },
+    {
+      "id": "aw98wa",
+      "title": "Ordinatio",
+      "author": "Adam Wodeham",
+      "language": "la",
+      "kilobytes": 6705,
+      "author_id": "adam-wodeham",
+      "url": "https://scta.info/api/corpus/v1/texts/aw98wa?format=xml",
+      "bytes": 8118249,
+      "sha256": "e584dc9614f523c9ba53896bcebb719bcd1a594b5f8e117bb54aa1c4bdc6b87a",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 71
+      },
+      "held": [
+        "Quaesetio 1"
+      ]
+    },
+    {
+      "id": "grvnZZ",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Gregory of Rimini",
+      "language": "la",
+      "kilobytes": 4328,
+      "author_id": "gregory-of-rimini",
+      "url": "https://scta.info/api/corpus/v1/texts/grvnZZ?format=xml",
+      "bytes": 4712210,
+      "sha256": "79bec7bd655afcc40a445a6f835c99db1994169b78bc7d850e21b71ebf95d84b",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 53
+      },
+      "held": []
+    },
+    {
+      "id": "jdso8u",
+      "title": "Ordinatio",
+      "author": "John Duns Scotus",
+      "language": "la",
+      "kilobytes": 6199,
+      "author_id": "john-duns-scotus",
+      "url": "https://scta.info/api/corpus/v1/texts/jdso8u?format=xml",
+      "bytes": 17244226,
+      "sha256": "e57125489a2c268d51c7cff12b29befdb7fdc6aeef1fdb05d787c4b6c5943e08",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 356
+      },
+      "held": []
+    },
+    {
+      "id": "n3av8a",
+      "title": "Quodlibeta",
+      "author": "Henry of Ghent",
+      "language": "la",
+      "kilobytes": 10192,
+      "author_id": "henry-of-ghent",
+      "url": "https://scta.info/api/corpus/v1/texts/n3av8a?format=xml",
+      "bytes": 10067122,
+      "sha256": "36558c481c69f207216e6905ada1b07417973b90e4b7266dda0bbbd7ea6102c4",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 424
+      },
+      "held": []
+    },
+    {
+      "id": "vn58an",
+      "title": "Summa quaestionum ordinariarum",
+      "author": "Henry of Ghent",
+      "language": "la",
+      "kilobytes": 9572,
+      "author_id": "henry-of-ghent",
+      "url": "https://scta.info/api/corpus/v1/texts/vn58an?format=xml",
+      "bytes": 9915217,
+      "sha256": "91383c87e5dbf0712a9a4502e8723d1b615b85b87cbd9d14eef675d7d532d5c6",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 461
+      },
+      "held": []
+    },
+    {
+      "id": "v27ab7",
+      "title": "Quodlibeta",
+      "author": "Godfrey of Fontaines",
+      "language": "la",
+      "kilobytes": 2811,
+      "author_id": "godfrey-of-fontaines",
+      "url": "https://scta.info/api/corpus/v1/texts/v27ab7?format=xml",
+      "bytes": 2915088,
+      "sha256": "8e86fc6832e7e4bcaa71337b795989e077f54ac23dd7c7c972118fb06415c9d2",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 157
+      },
+      "held": []
+    },
+    {
+      "id": "wo8uy7",
+      "title": "Scriptum in libros sententiarum",
+      "author": "William of Ockham",
+      "language": "la",
+      "kilobytes": 7057,
+      "author_id": "william-of-ockham",
+      "url": "https://scta.info/api/corpus/v1/texts/wo8uy7?format=xml",
+      "bytes": 8400025,
+      "sha256": "dfaeaf5b6d470088f792ddfbe8fa61c43c6c966573727b8642a3639f84e87740",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 175
+      },
+      "held": []
+    },
+    {
+      "id": "xAbSeN",
+      "title": "Sic et non",
+      "author": "Peter Abelard",
+      "language": "la",
+      "kilobytes": 158,
+      "author_id": "peter-abelard",
+      "url": "https://scta.info/api/corpus/v1/texts/xAbSeN?format=xml",
+      "bytes": 269931,
+      "sha256": "0b890f1b80ebf63f253904859f4ec2700a94077f8cefb9c1e0080fcf652a14a1",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 30
+      },
+      "held": []
+    }
+  ],
+  "contributed": [
+    {
+      "id": "candiasentcommentary",
+      "commit": "99bd12dd5930166b02098403dabfcd7d4d920ef0",
+      "author": "Peter of Candia",
+      "author_id": "peter-of-candia",
+      "title": "Commentary on the Sentences — Book I, questions 2 and 6",
+      "language": "la",
+      "quality": "critical-transcription-tei",
+      "edition": "Fribourg, Couvent des Cordeliers, Ms. 20; critical-edition transcription",
+      "credit": "Andreas Kringos; Chris Schabel; Jeffrey C. Witt; Severin Kitanov; William Duba",
+      "grant": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "notes": "Partial independently licensed source TEI, ordered by upstream release CSV. 2 included components; 0 held, 0 not matched to release order. Source revision statuses: {'draft': 2}. Retains original headers and paragraph IDs. Not a complete or independently proofread edition.",
+      "files": [
+        {
+          "path": "pcsc-l1q2/pcsc-l1q2.xml",
+          "sha256": "e3aff566402921e4f7df4b1c04cd7351d097900f43bb983a29f9341f9d67cf24",
+          "bytes": 234309,
+          "authors": [
+            "Peter of Candia"
+          ]
+        },
+        {
+          "path": "pcsc-l1q6/pcsc-l1q6.xml",
+          "sha256": "dc25df98e24c17a2ad9d8dc0ff8cfe88693c54f307306189943fa73bdf474813",
+          "bytes": 549769,
+          "authors": [
+            "Peter of Candia"
+          ]
+        }
+      ],
+      "held": [],
+      "unordered": []
+    },
+    {
+      "id": "da-28",
+      "commit": "2bfec7e14783129d1ef33ac9b3298ccc9459ace4",
+      "author": "John of Jandun",
+      "author_id": "john-of-jandun",
+      "title": "Quaestiones in De anima — selected questions",
+      "language": "la",
+      "quality": "critical-transcription-tei",
+      "edition": "Selected questions, critical transcription with early-print and manuscript witnesses",
+      "credit": "Michael Stenskjær Christensen",
+      "grant": "https://creativecommons.org/licenses/by-sa/4.0",
+      "notes": "Partial independently licensed source TEI, ordered by upstream release CSV. 8 included components; 0 held, 0 not matched to release order. Source revision statuses: {'draft': 8}. Retains original headers and paragraph IDs. Not a complete or independently proofread edition.",
+      "files": [
+        {
+          "path": "da-28-l1q1/da-28-l1q1.xml",
+          "sha256": "675823027e751d3dd1a5eef65d464e39e10d1a71b96ab3f898721437aa9b7417",
+          "bytes": 27615,
+          "authors": [
+            "John of Jandun"
+          ]
+        },
+        {
+          "path": "da-28-l2q37/da-28-l2q37.xml",
+          "sha256": "d19cdffeceecf40030c7e070c2ae21c41d9bd23adcf8a2c071674e0b3a185861",
+          "bytes": 49311,
+          "authors": [
+            "Jean de Jandun (Ioannes de Ianduno)"
+          ]
+        },
+        {
+          "path": "da-28-l3q5/da-28-l3q5.xml",
+          "sha256": "63f47190e194e3a44bb8c508f58f80cfb612f44ce9d731b4c68330a699c45d74",
+          "bytes": 6866,
+          "authors": [
+            "John of Jandun"
+          ]
+        },
+        {
+          "path": "da-28-l3q13/da-28-l3q13.xml",
+          "sha256": "8e3470473236f67081e5b1823e1d1a786ef5d37b3fbeba3c2347817fa8caead7",
+          "bytes": 16901,
+          "authors": [
+            "John of Jandun"
+          ]
+        },
+        {
+          "path": "da-28-l3q21/da-28-l3q21.xml",
+          "sha256": "449dee9ca858a15d7e233341c69a46c1e04a5200a5c7ef25e4b274045e40eaa3",
+          "bytes": 15566,
+          "authors": [
+            "Jean de Jandun (Ioannes de Ianduno)"
+          ]
+        },
+        {
+          "path": "da-28-l3q27/da-28-l3q27.xml",
+          "sha256": "0f4108c1cb64b81062b9d370211ccb0b0a13b6d50270f31dba80d9db6b727a04",
+          "bytes": 29373,
+          "authors": [
+            "John of Jandun"
+          ]
+        },
+        {
+          "path": "da-28-l3q30/da-28-l3q30.xml",
+          "sha256": "4276e125e1cf33e9b41d5bab0e83feddbd138c7f23e17550920cd63d2384da4b",
+          "bytes": 14024,
+          "authors": [
+            "John of Jandun"
+          ]
+        },
+        {
+          "path": "da-28-l3q32/da-28-l3q32.xml",
+          "sha256": "b47cfae9f19969a99ec092ba7f924d5eab0cebadf58334c55b2d551e81146c06",
+          "bytes": 30220,
+          "authors": [
+            "John of Jandun"
+          ]
+        }
+      ],
+      "held": [],
+      "unordered": []
+    },
+    {
+      "id": "UD1xh4",
+      "commit": "0d70c1e689c4cd9b800c2ee8f057565cb2cf7d2d",
+      "author": "Heinrich Bullinger",
+      "author_id": "heinrich-bullinger",
+      "title": "Sermonum decades — German translation",
+      "language": "de",
+      "quality": "diplomatic-transcription-tei",
+      "edition": "Zurich 1552 German print, SCTA diplomatic transcription",
+      "credit": "Jeffrey C. Witt; Ueli Zahnd",
+      "grant": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "notes": "Partial independently licensed source TEI, ordered by upstream release CSV. 50 included components; 0 held, 1 not matched to release order. Source revision statuses: {'draft': 50}. Retains original headers and paragraph IDs. Not a complete or independently proofread edition.",
+      "files": [
+        {
+          "path": "UD1xh4-XddV3R/cod-a3V3DV_UD1xh4-XddV3R.xml",
+          "sha256": "79d907ab09b523fa8612fd3a792c23814c25c02c229197fe262ab60ca6b28d74",
+          "bytes": 56761,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-IdVJ9u/cod-a3V3DV_UD1xh4-IdVJ9u.xml",
+          "sha256": "49c21bce6266863e7fef09ffb066ef3f471f38de70689af71ddb6e42b2825e8a",
+          "bytes": 29157,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-4TIzix/cod-a3V3DV_UD1xh4-4TIzix.xml",
+          "sha256": "b8ac49b0d86c865e447a409cb22d7e8d09ffe738bd8439dcf5ab9c2c69ddc74d",
+          "bytes": 42076,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-agrtvB/cod-a3V3DV_UD1xh4-agrtvB.xml",
+          "sha256": "b4e526cf7d064dae8ea7263bb3701da553ce67c707188f3823d66ffd7af92136",
+          "bytes": 21679,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-2QvvyF/cod-a3V3DV_UD1xh4-2QvvyF.xml",
+          "sha256": "71cbfe3b5f08d51aa1630218588d1e112ff783326c23affea98a1c63b5699e40",
+          "bytes": 51736,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-w0nxa5/cod-a3V3DV_UD1xh4-w0nxa5.xml",
+          "sha256": "0b815082aa9b3b4acd5a370503002b4a4c739e26080ee5bf8dccb2c9397e2a58",
+          "bytes": 52033,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-GFKe5O/cod-a3V3DV_UD1xh4-GFKe5O.xml",
+          "sha256": "0d912d673d29865f72cced7c1fafbfc89357267e0866aac931cc69774e005e5c",
+          "bytes": 48995,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-SJPiPd/cod-a3V3DV_UD1xh4-SJPiPd.xml",
+          "sha256": "29f9205d19beea9f598f1c570bbf760c1cd4d9e74e17f16a24c8ed24c2da203b",
+          "bytes": 61921,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-scHirC/cod-a3V3DV_UD1xh4-scHirC.xml",
+          "sha256": "b26f70966e5b4f7e36889466c7ae3dc07ab7b9a4d5004ad14487fe5aae48554d",
+          "bytes": 36818,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-adAwnN/cod-a3V3DV_UD1xh4-adAwnN.xml",
+          "sha256": "81c8884585ce293b321a01263d3b818c161e70c2ffad82acd3738b07a3dc93a5",
+          "bytes": 38512,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-ojVyM6/cod-a3V3DV_UD1xh4-ojVyM6.xml",
+          "sha256": "93248c21e890c62e03b84aface42ea139051c22392404d723498c79dd3270bbb",
+          "bytes": 69052,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-a45KBx/cod-a3V3DV_UD1xh4-a45KBx.xml",
+          "sha256": "84eebfea4271d182a825f2793add8d15cd6a536de88de082eab3e176a13aac43",
+          "bytes": 41340,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-z9Mbc3/cod-a3V3DV_UD1xh4-z9Mbc3.xml",
+          "sha256": "4c8dd79fda97bffb9a8f6756be2c627e78f0706ee44dd014729a77587406738e",
+          "bytes": 36962,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-mOvINz/cod-a3V3DV_UD1xh4-mOvINz.xml",
+          "sha256": "7578607e0d4e7cbc895a4628ee2f9e84da509c7ce482919f5ebb08da3febe514",
+          "bytes": 74572,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-uFjh4u/cod-a3V3DV_UD1xh4-uFjh4u.xml",
+          "sha256": "cd8c88666158072510b2d55b89cc65266eedae55de18bbbcd508e291d633e42a",
+          "bytes": 58180,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-K3frkf/cod-a3V3DV_UD1xh4-K3frkf.xml",
+          "sha256": "6dfb48d3668ba8654cd73549de9da56a40c775f937024d2b13dab5b256a71a3e",
+          "bytes": 55448,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-PZrE2G/cod-a3V3DV_UD1xh4-PZrE2G.xml",
+          "sha256": "4a2b182b3a28071005e5d04f2e89884020f79add9e6ecd8df4c4b9afc55746c7",
+          "bytes": 63728,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-y59YD7/cod-a3V3DV_UD1xh4-y59YD7.xml",
+          "sha256": "f5f3d387bf17aa48e486c7aeb5ef9bc77089aec1ef89446e58de79976639f599",
+          "bytes": 60666,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-rOc0ls/cod-a3V3DV_UD1xh4-rOc0ls.xml",
+          "sha256": "86e5bbb72049728a23e18c6ffaa2a5eeb90ac00dd5abc68b50cbd53451620525",
+          "bytes": 101353,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-D2jg3q/cod-a3V3DV_UD1xh4-D2jg3q.xml",
+          "sha256": "8d852f1519b416dcfb10915a3e525bfe4d6a412fe7acdfd4c19e3f8fdc7e6cc6",
+          "bytes": 78372,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-RyTXqp/cod-a3V3DV_UD1xh4-RyTXqp.xml",
+          "sha256": "043910143fc108e0b72128d0676196f6500ffb215d3f3f9740dfd0d22f8b65af",
+          "bytes": 42845,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-hQxV69/cod-a3V3DV_UD1xh4-hQxV69.xml",
+          "sha256": "8ea16bc5f48d6e3ad88dd6c35159256a97d28021933c12100a63052f30650667",
+          "bytes": 118795,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-0X9Sw0/cod-a3V3DV_UD1xh4-0X9Sw0.xml",
+          "sha256": "02e84ff3d1788370beea73a390829ea5a8c875dd423878cec53f29aeca4573cc",
+          "bytes": 40832,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-aPbMx8/cod-a3V3DV_UD1xh4-aPbMx8.xml",
+          "sha256": "153781b51848746eadce23fbad856d68ac7d62bd90a89d984ef5dfc70a554c34",
+          "bytes": 109945,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-I2PbKl/cod-a3V3DV_UD1xh4-I2PbKl.xml",
+          "sha256": "e22ddfef93f9b738c0381b3299a6bb8ce94e129e84709120276f49d7eb9be045",
+          "bytes": 131953,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-uPMZSV/cod-a3V3DV_UD1xh4-uPMZSV.xml",
+          "sha256": "15fb4550af0163630e22a5bcea35ddbcc44e56b5edc1d25951310e3d065b9a17",
+          "bytes": 52350,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-LH1fk2/cod-a3V3DV_UD1xh4-LH1fk2.xml",
+          "sha256": "0e0e72b39f6ad08df90bd3fe9cf54cf05102461514c3bbbba0aebacd22d401e6",
+          "bytes": 167387,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-t7SV9c/cod-a3V3DV_UD1xh4-t7SV9c.xml",
+          "sha256": "77e10fcc08ef437fb606a98677cd034faeac9dd416f415e615670b2967115c28",
+          "bytes": 154475,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-f2KuHo/cod-a3V3DV_UD1xh4-f2KuHo.xml",
+          "sha256": "97f4aef68b754d406a4354870c55331df2d46cb0864219370a17e14176de751f",
+          "bytes": 187287,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-Y2eV31/cod-a3V3DV_UD1xh4-Y2eV31.xml",
+          "sha256": "ecbbdb77292d7d9e06cfe1a82740929b0cb59f311eded79dc39be8ea81c29f52",
+          "bytes": 151680,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-bNdIjR/cod-a3V3DV_UD1xh4-bNdIjR.xml",
+          "sha256": "0b48b51bed402199040ffe25666ebdfdcbe343870111dd8f122c497bce0238bb",
+          "bytes": 157147,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-anpj9l/cod-a3V3DV_UD1xh4-anpj9l.xml",
+          "sha256": "1b400a9c1d83071018d029ba2ed899b069badca2a39215e5e89fac254acaeb7e",
+          "bytes": 131390,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-vT4nG4/cod-a3V3DV_UD1xh4-vT4nG4.xml",
+          "sha256": "abf616ba9a48f9f04a5e891ac3cee98e0fbcde05a49638c5f17c97e08b2d7b62",
+          "bytes": 59881,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-ztuSok/cod-a3V3DV_UD1xh4-ztuSok.xml",
+          "sha256": "1bae56ecb56eedf039e03da0b53353bcb5ee986052f4b8454f8154bad9a1e785",
+          "bytes": 117082,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-Cl8wSo/cod-a3V3DV_UD1xh4-Cl8wSo.xml",
+          "sha256": "a201826d60c7d938b4f1716803f04a91589feba55f80fb812cf354b4b40912a3",
+          "bytes": 91961,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-0JUNg6/cod-a3V3DV_UD1xh4-0JUNg6.xml",
+          "sha256": "f4302dedb1201bb3e79f9e39be843bd125c34d1c3f434c745bedad3f21914bb5",
+          "bytes": 72154,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-h7u61G/cod-a3V3DV_UD1xh4-h7u61G.xml",
+          "sha256": "6646a922385871a6da9a78720ae01371dbdb5b3619c35de0a19c2e94f8575e9c",
+          "bytes": 81205,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-Zgtu8Z/cod-a3V3DV_UD1xh4-Zgtu8Z.xml",
+          "sha256": "3969ac03cdbab04c13a9ca1217becd2f7487a0e2d880f1b36ecd6759f9c05f2d",
+          "bytes": 105689,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-6s7PET/cod-a3V3DV_UD1xh4-6s7PET.xml",
+          "sha256": "e1d0d453073444303fd155a059ab6ce82892bdfbcd31b536e04b175a35a2f92e",
+          "bytes": 114733,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-V7A8Vb/cod-a3V3DV_UD1xh4-V7A8Vb.xml",
+          "sha256": "0176d1481d198e6c515d364136addee1d99c2481bb2859265edb8710de443a63",
+          "bytes": 131878,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-Nw82vK/cod-a3V3DV_UD1xh4-Nw82vK.xml",
+          "sha256": "2b3f2b864cf01e17909b7d1a86ebcbad47fa8103a78739fcffe4a0e980b03fe9",
+          "bytes": 124273,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-WYWDNJ/cod-a3V3DV_UD1xh4-WYWDNJ.xml",
+          "sha256": "312abe33b1541be942ce8d4c03c34a12ff267070ea736d3da4fc8d08e5219add",
+          "bytes": 93961,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-LF8QTP/cod-a3V3DV_UD1xh4-LF8QTP.xml",
+          "sha256": "33f662c9f4c917b7a50b5a99728fd305331b92657b3a393b776726e9e0f60efd",
+          "bytes": 95345,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-HI8PJg/cod-a3V3DV_UD1xh4-HI8PJg.xml",
+          "sha256": "7c7479edd2938cb3218936fb57bc84e8c34a1b89588b7b84656945df2e95dafa",
+          "bytes": 177036,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-YyjT2e/cod-a3V3DV_UD1xh4-YyjT2e.xml",
+          "sha256": "84d418c745141fce7173f47b769d17e2ec9922f2161dbab009edcdfd3be1ff81",
+          "bytes": 8852,
+          "authors": [
+            "Henrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-YyjT2e/cod-a3V3DV_UD1xh4-YyjT2e_from_transkribus.xml",
+          "sha256": "504ad353d1dd280c60869ccc5caf5ea4507947d97b63dfa1757c9f50487d9109",
+          "bytes": 163380,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-SwfJWu/cod-a3V3DV_UD1xh4-SwfJWu.xml",
+          "sha256": "b0cd1628a5ac42e0574cf3ce7b8ebdff5a362967eef64438155c751a2a0f6a46",
+          "bytes": 155550,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-fjjIci/cod-a3V3DV_UD1xh4-fjjIci.xml",
+          "sha256": "fe044499e1b567676e72f486e6b9622342088d2ab7584a26cfeb0ced46100c4d",
+          "bytes": 130022,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-Ju3saM/cod-a3V3DV_UD1xh4-Ju3saM.xml",
+          "sha256": "3f49c7d16f77592112854d824667de30eb8553aa848de3e2f86b3690093fbf6c",
+          "bytes": 214000,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        },
+        {
+          "path": "UD1xh4-7yMcbW/cod-a3V3DV_UD1xh4-7yMcbW.xml",
+          "sha256": "4cb3a845e8f8da623a238f24991ae7c00e935ab366a28680666df85d87634058",
+          "bytes": 132340,
+          "authors": [
+            "Heinrich Bullinger"
+          ]
+        }
+      ],
+      "held": [],
+      "unordered": [
+        "UD1xh4-LCyGfj/cod-a3V3DV_UD1xh4-LCyGfj.xml"
+      ]
+    },
+    {
+      "id": "zef3dd",
+      "commit": "bbff19a994558b23008d175eb4bf28dd20c4f3a8",
+      "author": "Johann Gerhard",
+      "author_id": "johann-gerhard",
+      "title": "Loci theologici — Tomus I",
+      "language": "la",
+      "quality": "diplomatic-transcription-tei",
+      "edition": "Berlin 1863, Tomus I, SCTA diplomatic transcription",
+      "credit": "Jeffrey C. Witt",
+      "grant": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "notes": "Partial independently licensed source TEI, ordered by upstream release CSV. 64 included components; 0 held, 1 not matched to release order. Source revision statuses: {'draft': 64}. Retains original headers and paragraph IDs. Not a complete or independently proofread edition.",
+      "files": [
+        {
+          "path": "zef3dd-d1e83/cod-g8e0r7_zef3dd-d1e83.xml",
+          "sha256": "de99afddd1c990ac8d51bbd45f2148f5522419f1b20898fb70ec10cce1ebaa43",
+          "bytes": 31197,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e103/cod-g8e0r7_zef3dd-d1e103.xml",
+          "sha256": "a07a1ea03b4e1be641f00d36b4f8fa834d4d6e7b09e94bb7dd6cb7fb4b1d2fe1",
+          "bytes": 98714,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e123/cod-g8e0r7_zef3dd-d1e123.xml",
+          "sha256": "02da664d22f82eb17aae9a0640204d9564e0e8405b0d88437eb1f0f94846f427",
+          "bytes": 82168,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e144/cod-g8e0r7_zef3dd-d1e144.xml",
+          "sha256": "b3dbed249823ff394a95f8073aa3ef886f897bc8bd7565049f9827c3e41e99e5",
+          "bytes": 9119,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e163/cod-g8e0r7_zef3dd-d1e163.xml",
+          "sha256": "76e82160bcefceb4f0ee0c597d864c3bebb3ea79a19ffdb7096c6c10f8eb14e7",
+          "bytes": 17407,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e183/cod-g8e0r7_zef3dd-d1e183.xml",
+          "sha256": "7dfe496ae8231efea507cfbb1904fa9473ebf44bd1d52bb890e9d7ea590aff63",
+          "bytes": 215019,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e203/cod-g8e0r7_zef3dd-d1e203.xml",
+          "sha256": "f61257b3a8c4b754e20729b8f77d73964246113393450bdf7ed39407d4c08829",
+          "bytes": 170219,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e223/cod-g8e0r7_zef3dd-d1e223.xml",
+          "sha256": "ca57a6efd5e5936ffe4bb1b818848f14bea3c78719856e8c6c6de4e1a43294e4",
+          "bytes": 288785,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e234/cod-g8e0r7_zef3dd-d1e234.xml",
+          "sha256": "7ca5f0365d674367ee459dc572f563e36060dc11424a3dc311d54512dd0b5cbf",
+          "bytes": 123681,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e246/cod-g8e0r7_zef3dd-d1e246.xml",
+          "sha256": "dee269360030fc1a813390aec5f3077770db99c987f60f44226629ad9a714d20",
+          "bytes": 149033,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e257/cod-g8e0r7_zef3dd-d1e257.xml",
+          "sha256": "6fbf3a36919587410a2d9630572c8fcb1c6c386626dac0a7b1127880e1ed7740",
+          "bytes": 21616,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e268/cod-g8e0r7_zef3dd-d1e268.xml",
+          "sha256": "86c73f71776ec830126f46d10898dc4a4f0c0795d01ab27b58136e1cbf540e82",
+          "bytes": 20405,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e286/cod-g8e0r7_zef3dd-d1e286.xml",
+          "sha256": "5f2d0d4e463b8730a5fbc1fc089dff740564ca1888640456aa2436432d10aafc",
+          "bytes": 42637,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e304/cod-g8e0r7_zef3dd-d1e304.xml",
+          "sha256": "2f10e2c8642e3c2ae268ac934a721d9c943d9fa049c56bc9b8d6521fcb58bbd1",
+          "bytes": 64642,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e315/cod-g8e0r7_zef3dd-d1e315.xml",
+          "sha256": "6e076338fea72e88d39f250ce00e15fc03100bd6cc608bab758f849cf13e309c",
+          "bytes": 75941,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e334/cod-g8e0r7_zef3dd-d1e334.xml",
+          "sha256": "7b4c8dac623a1f8e5931b462bc5e00c52efba1d3274a48d0b621b1a057ba7c63",
+          "bytes": 37645,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e345/cod-g8e0r7_zef3dd-d1e345.xml",
+          "sha256": "2e59fe54885459338249adc73cae73f2ce2c28f701c90cdeef3773715a91faab",
+          "bytes": 22015,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e363/cod-g8e0r7_zef3dd-d1e363.xml",
+          "sha256": "5f31fecd5954e080776aa2c70b8b384ef69cf1f3b4e9f507d67449b0fcd5aff9",
+          "bytes": 146976,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e381/cod-g8e0r7_zef3dd-d1e381.xml",
+          "sha256": "32adc4df54964cd2985435f5becbdb587e663bd95844a4a208b6426278bf68b1",
+          "bytes": 112670,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e399/cod-g8e0r7_zef3dd-d1e399.xml",
+          "sha256": "84483e178dda9602e075f13d6f6c5d031cc2ddf79305ab431069a1f6987e98bb",
+          "bytes": 110236,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e417/cod-g8e0r7_zef3dd-d1e417.xml",
+          "sha256": "6ba81208f0fd15af92d7393c9eb59387495ec5eac9ccd5dd4376a1f537974a76",
+          "bytes": 84868,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e436/cod-g8e0r7_zef3dd-d1e436.xml",
+          "sha256": "1be7f0f49a9a89a2a6b4954df72f2d1619c5dc39b0e8c30bc173f5b4fb2982a4",
+          "bytes": 121362,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e454/cod-g8e0r7_zef3dd-d1e454.xml",
+          "sha256": "1801413a8427285ec96f345c959573f6917958a9aed5e1b51043102d24d4beae",
+          "bytes": 71880,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e472/cod-g8e0r7_zef3dd-d1e472.xml",
+          "sha256": "a0768a0cbd3e78fc6cc52ddac893c2efb7aa7413635a86babb512ae4efe9060d",
+          "bytes": 174309,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e502/cod-g8e0r7_zef3dd-d1e502.xml",
+          "sha256": "7479c030e55868b595bcd7303824af2e9627cd7574559a3646498f206a2054df",
+          "bytes": 4364,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e520/cod-g8e0r7_zef3dd-d1e520.xml",
+          "sha256": "9a8aca6d82c378be5d5d066fff50f20ce0fd518b704baeec4faf4a0dbcb25b0c",
+          "bytes": 3558,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e549/cod-g8e0r7_zef3dd-d1e549.xml",
+          "sha256": "2197baf15abcb312288a195721b2e0e0efea4ce93a74df7d2f28c595ca0d380d",
+          "bytes": 24254,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e566/cod-g8e0r7_zef3dd-d1e566.xml",
+          "sha256": "55aa65ccb0b58f71afb4026f29255d6186bd5c127b5a425ba22afae003441f94",
+          "bytes": 20497,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e584/cod-g8e0r7_zef3dd-d1e584.xml",
+          "sha256": "9080a6fc6619158db00525d7da657c7f0f70191add7c5ae3659c02798bce405c",
+          "bytes": 42296,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e603/cod-g8e0r7_zef3dd-d1e603.xml",
+          "sha256": "6e8825281a8616fd9d73f5473b34c15c10e78cd476c6cac7f706f78cf7c3e515",
+          "bytes": 176473,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e621/cod-g8e0r7_zef3dd-d1e621.xml",
+          "sha256": "6eefe5f135dc3b212f390e011c7c4ed13bc3a2d65f2a59830700f8c5b29d03e1",
+          "bytes": 181516,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e639/cod-g8e0r7_zef3dd-d1e639.xml",
+          "sha256": "d96b9d43146fd8842b370ef85347b3c840d69c89d499ba7fbd9bf91ad5f69e5f",
+          "bytes": 36577,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e657/cod-g8e0r7_zef3dd-d1e657.xml",
+          "sha256": "f1f80c4375bc510e6480bb3733797d23f370b5b65f348b818b5a78b3874f88b8",
+          "bytes": 81090,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e675/cod-g8e0r7_zef3dd-d1e675.xml",
+          "sha256": "3f8d8e906cc355b390ea2e58ba7f44bd2c5630ee857f7f483a4ff51e84396a60",
+          "bytes": 35390,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e693/cod-g8e0r7_zef3dd-d1e693.xml",
+          "sha256": "aa72c1804b15129f25277ac904ce856a51814d378c6bea0c0662c2282cb0ca99",
+          "bytes": 713644,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e720/cod-g8e0r7_zef3dd-d1e720.xml",
+          "sha256": "847b9786e0a6d476a5e7970b1b491306da29a17fa7146055505ae657910202cf",
+          "bytes": 149254,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e731/cod-g8e0r7_zef3dd-d1e731.xml",
+          "sha256": "6a385848eb95751caeaffe7aa033020da808828912d2995385cce55a1c2c2015",
+          "bytes": 137564,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e742/cod-g8e0r7_zef3dd-d1e742.xml",
+          "sha256": "56f29209aace78910baff2b2220d213d2fedf35365eb7971639fb4660b6197a9",
+          "bytes": 40753,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e754/cod-g8e0r7_zef3dd-d1e754.xml",
+          "sha256": "65dd3b9482d26457cfb0c49b15c91e813ee3b67d9aee3703ee3a014a8d6a65b2",
+          "bytes": 52297,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e765/cod-g8e0r7_zef3dd-d1e765.xml",
+          "sha256": "fdba0e8a72dfb4d2c20395cd89db3ca37cf822e1be8341cd53d6c8a44cf35b01",
+          "bytes": 80282,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e776/cod-g8e0r7_zef3dd-d1e776.xml",
+          "sha256": "6f7b9fc3d69b2fad5e76d7d2273b318c0d8f5fada5bacefbdf941beb0a770108",
+          "bytes": 22926,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e787/cod-g8e0r7_zef3dd-d1e787.xml",
+          "sha256": "6b7fa7edbda4cfb0fe38f95c83b335a61a0230df48431c68e2f98fdb40eee502",
+          "bytes": 4641,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e798/cod-g8e0r7_zef3dd-d1e798.xml",
+          "sha256": "79c7677959ea9e089223b2ab342165d4b85ccaa1f4e043cc558af5a58cfc63f2",
+          "bytes": 113175,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e809/cod-g8e0r7_zef3dd-d1e809.xml",
+          "sha256": "8f87822aab1f8fff4f802fadebab7b8431e288762790ac4db1efaa8d6cb10e28",
+          "bytes": 63535,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e821/cod-g8e0r7_zef3dd-d1e821.xml",
+          "sha256": "060933d580cc128cf4e9f4dd035d980f0efd573fb2dad681c45cd870cea20417",
+          "bytes": 22218,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e832/cod-g8e0r7_zef3dd-d1e832.xml",
+          "sha256": "6efac534e7b964d85861b757bf0d16b8476fe502e3339f598b3fd9229e0303df",
+          "bytes": 6466,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e843/cod-g8e0r7_zef3dd-d1e843.xml",
+          "sha256": "31e7b396c09b9d77249e9e3d85c34cbd59565e32aed3d367a5261d6ca236856d",
+          "bytes": 77706,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e854/cod-g8e0r7_zef3dd-d1e854.xml",
+          "sha256": "18958492bcf827ed3c278cf01ad6242333e422f32e8c1c7fda07bea8b336db30",
+          "bytes": 17022,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e883/cod-g8e0r7_zef3dd-d1e883.xml",
+          "sha256": "192b4d6c53c5ec2662bd24a823bcd54c5b648b2f74c20abb854d077d72e79f09",
+          "bytes": 16920,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e891/cod-g8e0r7_zef3dd-d1e891.xml",
+          "sha256": "2379ef767a7f344409e3ca4a8cd72cae7748e706f13632bea5abd90c706d18f2",
+          "bytes": 56358,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e909/cod-g8e0r7_zef3dd-d1e909.xml",
+          "sha256": "47a91906a2701b0436cb5dc5bfee34fe262749e827e8dc95fca6adf5299405ff",
+          "bytes": 27710,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e928/cod-g8e0r7_zef3dd-d1e928.xml",
+          "sha256": "ee9c155f94409a7f2f734618ceb515d6d4cc4f3e865ac60f691f9252cf300966",
+          "bytes": 50014,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e946/cod-g8e0r7_zef3dd-d1e946.xml",
+          "sha256": "d03b4a7b2d389373f902c80d82c572d71d07ba9fd6cd37d6eb48aa08851aca36",
+          "bytes": 40945,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e964/cod-g8e0r7_zef3dd-d1e964.xml",
+          "sha256": "b8b1533d4dd51fa1b5aab2be99534892ca2b2a0e1137f52fbae10f9039e9eb90",
+          "bytes": 189615,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e982/cod-g8e0r7_zef3dd-d1e982.xml",
+          "sha256": "89e226ee63b5097d74d1a205d9d6b930d08a57db2a93c14176511741f18008ce",
+          "bytes": 77459,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e993/cod-g8e0r7_zef3dd-d1e993.xml",
+          "sha256": "6b9f6d788c6030ab02fe743f6b758bd972d3d221d0d53e6ba53f3ff9cd7afb19",
+          "bytes": 255258,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1011/cod-g8e0r7_zef3dd-d1e1011.xml",
+          "sha256": "a12ac5af5de2b865905891b57b33b86aac629078051ebf10c091aed44601e5e6",
+          "bytes": 32258,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1030/cod-g8e0r7_zef3dd-d1e1030.xml",
+          "sha256": "2b2ce85cae4daf96ed94ac92cb7113825be00dac8d10be9c97048ba90a5d5d12",
+          "bytes": 88472,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1048/cod-g8e0r7_zef3dd-d1e1048.xml",
+          "sha256": "fb641bf489d62001798fee5c2f2c452533bca1f949d5c0797fa5ae1a4710938d",
+          "bytes": 49261,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1059/cod-g8e0r7_zef3dd-d1e1059.xml",
+          "sha256": "fce36dcf1b2e033bbfb56adb692c9f550032c2bc39cd2f49ce1fcbfffec8d81c",
+          "bytes": 122255,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1077/cod-g8e0r7_zef3dd-d1e1077.xml",
+          "sha256": "a3874ea04caaa6a63f1b18f818936c796cf215e281ca4336f0100a992524f557",
+          "bytes": 439586,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1095/cod-g8e0r7_zef3dd-d1e1095.xml",
+          "sha256": "50404f7eef35c7fe17ef67d591d88a815938ab521b8e60273c669ab6f7be94a8",
+          "bytes": 53278,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1113/cod-g8e0r7_zef3dd-d1e1113.xml",
+          "sha256": "d0c46f32bd5398563e365e71e69bbbcd03eaca961e4b1186befe5ca3f5ecb8c0",
+          "bytes": 103722,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        },
+        {
+          "path": "zef3dd-d1e1132/cod-g8e0r7_zef3dd-d1e1132.xml",
+          "sha256": "c6b2b95148b87923e4da605f862da6b1f69f4ba063bd249140835f0ccf6ff767",
+          "bytes": 68816,
+          "authors": [
+            "Johann Gerhard"
+          ]
+        }
+      ],
+      "held": [],
+      "unordered": [
+        "zef3dd-d1e491/cod-g8e0r7_zef3dd-d1e491.xml"
+      ]
+    }
+  ],
+  "held_reading": [
+    {
+      "id": "gilesromaquodlibeta",
+      "title": "Quodlibeta",
+      "author": "Giles of Rome",
+      "language": "la",
+      "kilobytes": 1,
+      "author_id": "giles-of-rome",
+      "url": "https://scta.info/api/corpus/v1/texts/gilesromaquodlibeta?format=xml",
+      "bytes": 2818,
+      "sha256": "836c57c33362da4214ac083bf18bee3ac8631aea1fa5c603059aaf2f84b18bca",
+      "coverage": {},
+      "held": [
+        "Quodlibet 1, Quaestio 6"
+      ]
+    },
+    {
+      "id": "wodehamlectura",
+      "title": "Lectura Secunda",
+      "author": "Adam Wodeham",
+      "language": "la",
+      "kilobytes": 77,
+      "author_id": "adam-wodeham",
+      "url": "https://scta.info/api/corpus/v1/texts/wodehamlectura?format=xml",
+      "bytes": 80267,
+      "sha256": "32a4f323d613338df9f5561e41d36cd671925b8d63e4405af7d82ab7a1102aba",
+      "coverage": {},
+      "held": [
+        "Liber I, Distinctio 3, Quaestio 5 [Gonville and Caius 281 Transcription]"
+      ]
+    }
+  ],
+  "additional_holds": [
+    {
+      "id": "da-242",
+      "reason": "ND or conflicting component grants"
+    },
+    {
+      "id": "da-49",
+      "reason": "ND or conflicting component grants"
+    },
+    {
+      "id": "da-3",
+      "reason": "mixed critical / ND diplomatic grant; defer separate witness audit"
+    },
+    {
+      "id": "da-31",
+      "reason": "no unambiguous per-component grant"
+    },
+    {
+      "id": "candiasentcommentary-drafts",
+      "reason": "draft-only alternative components not included"
+    }
+  ],
+  "hammer": {
+    "contexts": {
+      "245": [
+        "4624",
+        "5588",
+        "6423",
+        "6769",
+        "6773",
+        "6958",
+        "6978",
+        "7062",
+        "7165",
+        "7469",
+        "7579",
+        "7603",
+        "7624",
+        "7630",
+        "7779",
+        "7815",
+        "7841",
+        "7846",
+        "7848",
+        "7893",
+        "7952"
+      ],
+      "247": [
+        "6523",
+        "6902",
+        "7912",
+        "7915",
+        "7920"
+      ],
+      "268": [
+        "2960",
+        "2998",
+        "3019",
+        "3743",
+        "3961",
+        "4537",
+        "5622",
+        "5641",
+        "5796",
+        "6040",
+        "6786",
+        "7172",
+        "7731"
+      ],
+      "277": [
+        "5715",
+        "6039"
+      ],
+      "1266": [
+        "1106",
+        "1161",
+        "1172",
+        "1192",
+        "1205"
+      ],
+      "352": [
+        "1203",
+        "1967",
+        "3673",
+        "5999"
+      ],
+      "389": [
+        "263",
+        "1202",
+        "1451",
+        "2018",
+        "2435",
+        "2977",
+        "3772",
+        "3909",
+        "3957"
+      ],
+      "414": [
+        "7605",
+        "7619",
+        "7635",
+        "7647",
+        "7656",
+        "7684",
+        "7692",
+        "7703",
+        "7717",
+        "7733",
+        "7747",
+        "7764",
+        "7778",
+        "7890"
+      ],
+      "713": [
+        "6599",
+        "6668",
+        "6847",
+        "6939",
+        "6977",
+        "7749",
+        "7790",
+        "7838",
+        "7853"
+      ],
+      "256": [
+        "3286",
+        "3863",
+        "5563",
+        "5594"
+      ],
+      "1264": [
+        "1053"
+      ],
+      "1265": [
+        "1094",
+        "1268"
+      ]
+    },
+    "licence": "CC-BY-NC-4.0",
+    "documentation": "https://gams.uni-graz.at/archive/objects/context:hpe/methods/sdef:Context/get?mode=documentation",
+    "editions": [
+      {
+        "id": "263",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "Weimar, 23.10.1802",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.263",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.263/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 15039,
+        "sha256": "2b598dda2f44f0cef1a11c80cbb2fa19ba61b9273b50f21cf1ca7f3e9b1eaa8c",
+        "letter_characters": 1772,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-263",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-263/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "1053",
+        "title": "Ernst Friedrich Karl Rosenmüller an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 29.12.1809",
+        "sender": "Rosenmüller Ernst Friedrich Karl",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1053",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1053/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11196,
+        "sha256": "a0c948ad8289a2f0ebcdcce0dcfc09df6c142f57d2071804c4f5a149b8585a0d",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1094",
+        "title": "Etienne Marc Quatremere an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Paris, 13.5.1810",
+        "sender": "Quatremere Etienne Marc",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1094",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1094/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11127,
+        "sha256": "7902abaf4525a62a3fb4b19a4020c85d6f6f9cc8420f1a52c0f5f8d4f85589b8",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1106",
+        "title": "Heinrich Friedrich von Diez an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 8.6.1810",
+        "sender": "Diez Heinrich Friedrich von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1106",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1106/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11219,
+        "sha256": "ccdecc9220bff8828670e016b50edb95a82b2b972107f462a44011e9cb1c6e0d",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1161",
+        "title": "Heinrich Friedrich von Diez an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 18.11.1810",
+        "sender": "Diez Heinrich Friedrich von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1161",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1161/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11225,
+        "sha256": "1219db229803c24ba45259ca7c558466ba2f3ab2c178fc73a50a1368ec301e3a",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1172",
+        "title": "Heinrich Friedrich von Diez an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 16.12.1810",
+        "sender": "Diez Heinrich Friedrich von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1172",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1172/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11225,
+        "sha256": "2768bd474c0b87094340e767e0b40ee21b8b6468f6d7a12020399840ef54b958",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1192",
+        "title": "Heinrich Friedrich von Diez an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 12.3.1811",
+        "sender": "Diez Heinrich Friedrich von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1192",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1192/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11222,
+        "sha256": "3ac804350d636d11f3301221d29810106f66267dca364f1102d108ae7bc18bda",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1202",
+        "title": "Joseph von Hammer-Purgstall an Julius Heinrich Klaproth",
+        "date": "[Wien], 28.3.1811",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1202",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1202/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 14920,
+        "sha256": "4fc5962189fdf9d0fe8bb12ccf8ea6b272ac9a2d357b4a8bc5ff2f883c540e5a",
+        "letter_characters": 1413,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-1202",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Hartmut Walravens; Edition Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-1202/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "1203",
+        "title": "Alexander von Humboldt an Joseph von Hammer-Purgstall",
+        "date": "Paris, 2.4.1811",
+        "sender": "Humboldt Alexander von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1203",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1203/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 17229,
+        "sha256": "9646f4d87fdda924bb6830e3a80e162714e0647547bec739c5ab403d9e752bb1",
+        "letter_characters": 2804,
+        "decision": "publish-tier-b",
+        "author_id": "alexander-von-humboldt",
+        "author": "Alexander von Humboldt",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-1203",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Reinhart Bachofen von Echt; Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alexander-von-humboldt/works/hammer-purgstall-correspondence-letter-1203/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "1205",
+        "title": "Heinrich Friedrich von Diez an Wenzeslaw Seweryn Rzewuski, Weitergabe an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 4.4.1811",
+        "sender": "Diez Heinrich Friedrich von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1205",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1205/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11219,
+        "sha256": "b08e53170a64df287255175acb5f1c174b9eab5c1b43b388117e0756ca9de39f",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1268",
+        "title": "Joseph von Hammer-Purgstall an Etienne Marc Quatremere",
+        "date": "Wien, 22.11.1811",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "fr"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1268",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1268/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10872,
+        "sha256": "ca81208919c3a8a74ebb0153beba91b6845e92ddecd25e1905488024a9adad59",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "1451",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "Dresden, 27.7.1813",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1451",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1451/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 19194,
+        "sha256": "008a3a8d9d628d818eb92ed0da91c67cb37014521f2c0856fb3117eef1f08737",
+        "letter_characters": 1686,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-1451",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-1451/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "1967",
+        "title": "Alexander von Humboldt an Joseph von Hammer-Purgstall",
+        "date": "[Paris], 16.9.1817",
+        "sender": "Humboldt Alexander von",
+        "languages": [
+          "fr"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.1967",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.1967/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 19962,
+        "sha256": "a369ee9de7e3773dbb1694ec139b4d22b7bebf000b35afcb845bddf26d799c65",
+        "letter_characters": 1781,
+        "decision": "publish-tier-b",
+        "author_id": "alexander-von-humboldt",
+        "author": "Alexander von Humboldt",
+        "language": "fr",
+        "work": "hammer-purgstall-correspondence-letter-1967",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Sylvia Kowatsch; Edition Sylvia Kowatsch; Edition Walter Höflechner; Proofreading Sylvia Kowatsch; Translation Sylvia Kowatsch; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alexander-von-humboldt/works/hammer-purgstall-correspondence-letter-1967/gams-hpe/fr-tei.xml"
+      },
+      {
+        "id": "2018",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "Paris, 29.12.1817",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.2018",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.2018/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 26431,
+        "sha256": "47ca5a2d9319a7eb61f109f88ee5edbc55994adbffd635b3961b24ef273a8084",
+        "letter_characters": 5444,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-2018",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-2018/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "2435",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "Paris, 4.3.1820",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.2435",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.2435/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18578,
+        "sha256": "8fda0918d06ffaeb444b28e77a1cf66b7bfdbd606e765e227f3029a420748313",
+        "letter_characters": 2008,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-2435",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-2435/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "2960",
+        "title": "Joseph von Hammer-Purgstall an Joseph Helidore Sagesse Vertu Garcin de Tassy",
+        "date": "ohne Ort, [?].[?].1823",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "fr"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.2960",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.2960/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 17976,
+        "sha256": "11697aebfade025d7ed857d3ef15e3e4c5001f8a791275387304a6bf84838e8f",
+        "letter_characters": 2431,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "fr",
+        "work": "hammer-purgstall-correspondence-letter-2960",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Joseph Heliodore Garcin de Tassy; Edition Joseph Heliodore Garcin de Tassy; Edition Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-2960/gams-hpe/fr-tei.xml"
+      },
+      {
+        "id": "2977",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "Paris, 8.2.1824",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "fr"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.2977",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.2977/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 17425,
+        "sha256": "4f04bc4f3184473e2dcd3f6abf348e4a83aa7fdfd75940fd17b048b4fdb41523",
+        "letter_characters": 1572,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "fr",
+        "work": "hammer-purgstall-correspondence-letter-2977",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Sylvia Kowatsch; Edition Sylvia Kowatsch; Edition Walter Höflechner; Proofreading Sylvia Kowatsch; Translation Sylvia Kowatsch; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-2977/gams-hpe/fr-tei.xml"
+      },
+      {
+        "id": "2998",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 9.4.1824",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.2998",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.2998/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10817,
+        "sha256": "3ad1acaf3a6e07ec0c56cd506f2012464c477ef02c63336889778b375b0b834d",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "3019",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 4.6.1824",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3019",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3019/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10817,
+        "sha256": "966b26c3d9a0270ada17949747fa0d12dcda161efd4504d1de3eb4c85698c405",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "3286",
+        "title": "Georg Wilhelm Friedrich Freytag an Joseph von Hammer-Purgstall",
+        "date": "Bonn, 16.3.1826",
+        "sender": "Freytag Georg Wilhelm Friedrich",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3286",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3286/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10747,
+        "sha256": "3466bc4603d333176356ba9f1c6ec954cd1095dd130e2aab4c3ce82b741ebe67",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "3673",
+        "title": "Alexander von Humboldt an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 3.4.1828",
+        "sender": "Humboldt Alexander von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3673",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3673/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10874,
+        "sha256": "662a048d3ca6e33e70cb56b2ee329e30848ac944c2a571363381d3e9b7c9926d",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "3743",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 24.7.1828",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3743",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3743/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "b745e6ad0e24ebaf6b0db535d8585e5ab928006b9c909e2245949dcfb6820093",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "3772",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "ohne Ort, 12.9.1828",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3772",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3772/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18222,
+        "sha256": "065ba7785e793fdb50e81baa1cbbb090687877b738b906a0985f922b668192f6",
+        "letter_characters": 2445,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-3772",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-3772/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "3863",
+        "title": "Georg Wilhelm Friedrich Freytag an Joseph von Hammer-Purgstall",
+        "date": "Bonn, 16.1.1829",
+        "sender": "Freytag Georg Wilhelm Friedrich",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3863",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3863/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10747,
+        "sha256": "e243e8d06cd470ef9e1ba8ac10959c402538e35ba2a1e506e5341c04eefc993c",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "3909",
+        "title": "Joseph von Hammer-Purgstall an Julius Heinrich Klaproth",
+        "date": "Wien, 23.3.1829",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3909",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3909/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18510,
+        "sha256": "f702e0553b808fe276e5040b9e2cfab939aa5ab03e5f436d3eef57db8e9fb602",
+        "letter_characters": 2139,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-3909",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-3909/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "3957",
+        "title": "Julius Heinrich Klaproth an Joseph von Hammer-Purgstall",
+        "date": "Paris, 15.5.1829",
+        "sender": "Klaproth Julius Heinrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3957",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3957/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 26548,
+        "sha256": "5da90a4abda429536a678ada7be78e0c0db6c8985d68b0c61894b3ea75a1cd23",
+        "letter_characters": 3724,
+        "decision": "publish-tier-b",
+        "author_id": "julius-heinrich-klaproth",
+        "author": "Julius Heinrich Klaproth",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-3957",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-3957/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "3961",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 20.5.1829",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.3961",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.3961/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "8b2a7ac1aaa7c3468312da2ca68b753a91a08625f1bc02dee8891b171fda6aa5",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "4537",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 1.3.1832",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.4537",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.4537/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10817,
+        "sha256": "abd7eaa151aff0c926bc0eb17076b19439ce5504833a809cfd513d0c7a0e0481",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "4624",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Dresden, 27.6.1832",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.4624",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.4624/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 15840,
+        "sha256": "aae5e08dc8806434f1589d10c83ca1ba87cbcf1dc670ca1939f6c35aa3d8cb3d",
+        "letter_characters": 2561,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-4624",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-4624/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "5563",
+        "title": "Georg Wilhelm Friedrich Freytag an Joseph von Hammer-Purgstall",
+        "date": "ohne Ort, 10.1.1837",
+        "sender": "Freytag Georg Wilhelm Friedrich",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5563",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5563/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10293,
+        "sha256": "9ebeb8ebc1e0cecd993c9d1b72feadd0d756d05037460388d4c380775a6d49b2",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "5588",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 4.3.1837",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5588",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5588/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 15471,
+        "sha256": "4edd349acbf3f14fe4391b0be0d7f5fef8c49f1e5e3a6ef46cdaa75b70548ed7",
+        "letter_characters": 1699,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-5588",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-5588/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "5594",
+        "title": "Georg Wilhelm Friedrich Freytag an Joseph von Hammer-Purgstall",
+        "date": "Bonn, 7.3.1837",
+        "sender": "Freytag Georg Wilhelm Friedrich",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5594",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5594/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10744,
+        "sha256": "75ba110e188c2131df102235f76e8dc96328d0042e57532e050fa980420056de",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "5622",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 25.4.1837",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5622",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5622/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "d46011842ebd090c7d6a3585eeba2c90658093baec05699ade21af3b33f91a78",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "5641",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 30.5.1837",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5641",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5641/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "bd4555bf9ed91eb3418c58aa1367ee51f531a48059255e4b9e36b83569fcbd20",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "5715",
+        "title": "Heinrich Friedrich Wilhelm Gesenius an Joseph von Hammer-Purgstall",
+        "date": "Halle, 15.11.1837",
+        "sender": "Gesenius Heinrich Friedrich Wilhelm",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5715",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5715/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10788,
+        "sha256": "4ea4e7c0175c6240d1be5cb8e45720fe8ee556892f0d59a524230e84bd662bb0",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "5796",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 13.5.1838",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5796",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5796/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "40631e5da2f3f5713366bec8cde53c20cb16d189c26bd016852252b4225c2c2f",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "5999",
+        "title": "Alexander von Humboldt an Joseph von Hammer-Purgstall",
+        "date": "Berlin, 12.7.1839",
+        "sender": "Humboldt Alexander von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.5999",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.5999/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 14002,
+        "sha256": "c808a10fce28c0bfb19d06c65490befc69a250370b0d5bbd310e24c6617f93af",
+        "letter_characters": 888,
+        "decision": "publish-tier-b",
+        "author_id": "alexander-von-humboldt",
+        "author": "Alexander von Humboldt",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-5999",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Reinhart Bachofen von Echt; Edition Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alexander-von-humboldt/works/hammer-purgstall-correspondence-letter-5999/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6039",
+        "title": "Heinrich Friedrich Wilhelm Gesenius an Joseph von Hammer-Purgstall",
+        "date": "ohne Ort, [?].9.1839",
+        "sender": "Gesenius Heinrich Friedrich Wilhelm",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6039",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6039/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10199,
+        "sha256": "b6a42e2efb18419fb42521a487d529babb9094d746da50eb5fcea9cb74bfa0d8",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6040",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 7.10.1839",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6040",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6040/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "669bb2c9164e81d0c1b55aa79afa48e0e53eaf1fea7684384c5a24cc680cfac1",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6423",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Wien, 20.6.1842",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6423",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6423/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 11086,
+        "sha256": "c505bcbd44b9c0fcdfec1a4f386552636f1a042f88486b605891d15b65b13f63",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6523",
+        "title": "Gustav Leberecht Flügel an Joseph von Hammer-Purgstall",
+        "date": "Meißen, 26.2.1843",
+        "sender": "Flügel Gustav Leberecht",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6523",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6523/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 39673,
+        "sha256": "417e2784e792570cf0cf2f3377e62cf8cf9b16bf6cbc2b6129aa16ddaa597064",
+        "letter_characters": 7114,
+        "decision": "publish-tier-b",
+        "author_id": "gustav-leberecht-fluegel",
+        "author": "Gustav Leberecht Flügel",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6523",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/gustav-leberecht-fluegel/works/hammer-purgstall-correspondence-letter-6523/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6599",
+        "title": "Aloys Sprenger an Joseph von Hammer-Purgstall",
+        "date": "Kalkutta, 16.10.1843",
+        "sender": "Sprenger Aloys",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6599",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6599/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10443,
+        "sha256": "7b07983b983fae65cd1fc5d143728d2bf05ce690c5de3dcb93d1b40d6af06613",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6668",
+        "title": "Joseph von Hammer-Purgstall an Aloys Sprenger",
+        "date": "Wien, 14.3.1844",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6668",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6668/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18457,
+        "sha256": "6a4f009bd2f177026b6eb12e23013992e30157ef8e6a012d15ae39fb1e396419",
+        "letter_characters": 481,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6668",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Fritz Lochner; Edition Fritz Lochner; Edition Alexandra Wagner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6668/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6769",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 31.10.1844",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6769",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6769/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18339,
+        "sha256": "311197443dba75f4a125a847726324149cc7cf39e2bbedc33db2737332c15a9b",
+        "letter_characters": 3306,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6769",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6769/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6773",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 2.11.1844",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6773",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6773/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 12609,
+        "sha256": "2ecf164c97af712e6720ddcbcf5e38b6333e5beefe614445a776e07de77f2550",
+        "letter_characters": 649,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6773",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6773/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6786",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 24.11.1844",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6786",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6786/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10823,
+        "sha256": "22e62773700869409c846876bff673c0d805e6553a66429a22681b23de8a67e5",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6847",
+        "title": "Aloys Sprenger an Joseph von Hammer-Purgstall",
+        "date": "Dehli, 20.2.1845",
+        "sender": "Sprenger Aloys",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6847",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6847/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10666,
+        "sha256": "64ab7d0dd15b2e5a9454a12bd209671898d1df461361eb05d212a0fdf30442ca",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6902",
+        "title": "Gustav Leberecht Flügel an Joseph von Hammer-Purgstall",
+        "date": "Meißen, 24.5.1845",
+        "sender": "Flügel Gustav Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6902",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6902/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 23687,
+        "sha256": "048b499986d043936a62550e6eb19bba7964ee0f33b4350ba42246bb3ed95b1e",
+        "letter_characters": 6131,
+        "decision": "publish-tier-b",
+        "author_id": "gustav-leberecht-fluegel",
+        "author": "Gustav Leberecht Flügel",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6902",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/gustav-leberecht-fluegel/works/hammer-purgstall-correspondence-letter-6902/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6939",
+        "title": "Aloys Sprenger an Joseph von Hammer-Purgstall",
+        "date": "Dehli, 21.7.1845",
+        "sender": "Sprenger Aloys",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6939",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6939/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10826,
+        "sha256": "f02de370b8585719e35f846e804fc6cf4e28da8ec778ee51f0e75cf1e6e6c389",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "6958",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 22.9.1845",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6958",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6958/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 13789,
+        "sha256": "ed3ef22c8313c44aeb4ec9f0f30e78fb5ed9d71dfbffed4c308b4aae88ff193d",
+        "letter_characters": 1171,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6958",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6958/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6977",
+        "title": "Joseph von Hammer-Purgstall an Aloys Sprenger",
+        "date": "Wien, 25.11.1845",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6977",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6977/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 28452,
+        "sha256": "7d67c29e69e3137bc80fce3932b841c21e39bf01782108e5b504cf90c0df4797",
+        "letter_characters": 1714,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6977",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Fritz Lochner; Edition Fritz Lochner; Edition Alexandra Wagner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6977/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "6978",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 26.11.1845",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.6978",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.6978/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 17354,
+        "sha256": "e0dc52be2d1768cfde389cd491645164aeea3a7d1935b2c6005952de0de4024f",
+        "letter_characters": 3936,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-6978",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6978/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7062",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 6.6.1846",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7062",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7062/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 15499,
+        "sha256": "f0816ae57e75a01af08ca8d0ef93d6cd9353baa5b2267a42c04ade2d0f6bbc33",
+        "letter_characters": 1715,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7062",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7062/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7165",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 6.4.1847",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7165",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7165/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18763,
+        "sha256": "5d2bb4fd2783b63a6aa3780071911a02f2ed929a268e084bb59dc95e75cc08e7",
+        "letter_characters": 3987,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7165",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7165/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7172",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 25.4.1847",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7172",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7172/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "d8f7a8bd4d87f5e31c232d576826991d72c7e496e3ce9f7d736e428db6da214c",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "7469",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 15.7.1848",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7469",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7469/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18111,
+        "sha256": "38883f12350a029299367eb2043bbce085a8b96978aa10be27a672c97f92700e",
+        "letter_characters": 3039,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7469",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7469/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7579",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 3.5.1849",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7579",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7579/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 15986,
+        "sha256": "5a24bf9630b4f383f44dd16996090e92df701977336227695e379c6471589a5a",
+        "letter_characters": 2521,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7579",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7579/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7603",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 3.7.1849",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7603",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7603/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 19125,
+        "sha256": "077f2f7e847d78d8717d07d686d544b3552261fe16c6fef26c25e3692eef73e7",
+        "letter_characters": 4169,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7603",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7603/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7605",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Aleppo, 5.7.1849",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7605",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7605/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 21727,
+        "sha256": "0985fc53ad03d7f61650635dd51a4be6a3c8447e4f13a01b4511a91f822fca78",
+        "letter_characters": 2508,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7605",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7605/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7619",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Aleppo, 14.8.1849",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7619",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7619/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 47928,
+        "sha256": "1fbfa40bf5bc412580a729e782e3a364da54138c6190db73021c07624b039631",
+        "letter_characters": 10964,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7619",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7619/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7624",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 28.8.1849",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7624",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7624/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18688,
+        "sha256": "7fdfbabbc1b11dc04a69ad52080c8d7ae6b2c3b4b09f3da485fb22ccfac26b41",
+        "letter_characters": 2338,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7624",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7624/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7630",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 17.9.1849",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7630",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7630/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 16923,
+        "sha256": "33247fd6fd40ab211f0763e80bf4b01f4db55d24ea51eb5c336a0e106f53cdfe",
+        "letter_characters": 2938,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7630",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7630/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7635",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Beirut, 1.10.1849",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7635",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7635/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 18028,
+        "sha256": "07e447a077643978b8596ef11a33843eac29d33619d3afc3576c3892b3cc20e8",
+        "letter_characters": 2792,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7635",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7635/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7647",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 7.11.1849",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7647",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7647/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 27346,
+        "sha256": "87138bb031ceadc9b0e4495ae0a272517a0b596e95179e5cdde2cad1a595e37d",
+        "letter_characters": 5702,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7647",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7647/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7656",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 5.12.1849",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7656",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7656/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 22408,
+        "sha256": "d7aaeb1e453bff0148297d96e65c9e43e85795c93050ccd6469246a382418dd8",
+        "letter_characters": 4159,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7656",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7656/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7684",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 3.2.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7684",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7684/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 27481,
+        "sha256": "25e3673995a269fbf5db4bd8467e84c93f88d6c4f65b9bf310a38aa4d304f31d",
+        "letter_characters": 4883,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7684",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7684/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7692",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 27.2.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7692",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7692/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 26761,
+        "sha256": "3c3522d76ae67932be358b4742720a793922a3e0d83d76e445ea5c21c1521343",
+        "letter_characters": 5307,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7692",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7692/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7703",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 10.3.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7703",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7703/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 19721,
+        "sha256": "5278a854eafe6968b9082d9fa06195266e050d9f4041c593f3ba09392aa93943",
+        "letter_characters": 2540,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7703",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7703/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7717",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 11.4.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7717",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7717/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 28941,
+        "sha256": "341173c748a30d7b914e764f82ea83e3240feb3ec2e53386eae2ab6c7827e55c",
+        "letter_characters": 5645,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7717",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7717/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7731",
+        "title": "Joseph Helidore Sagesse Vertu Garcin de Tassy an Joseph von Hammer-Purgstall",
+        "date": "Paris, 17.5.1850",
+        "sender": "Garcin de Tassy Joseph Helidore Sagesse Vertu",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7731",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7731/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10820,
+        "sha256": "3868736b65f1c7c3b77e42ba3870af505a69210125a902444030318856989e99",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "7733",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 20.5.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7733",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7733/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 32745,
+        "sha256": "4cc806f81a13206e20e33ca3337c364fb0614d94af7e87fd52470948698206e4",
+        "letter_characters": 4993,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7733",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7733/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7747",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Damaskus, 4.7.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7747",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7747/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 24356,
+        "sha256": "3b3512f70c6b0d7ec8572e95efbba5ca2a71527d5426e0d8d8d78220470a7fa8",
+        "letter_characters": 5325,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7747",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7747/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7749",
+        "title": "Aloys Sprenger an Joseph von Hammer-Purgstall",
+        "date": "\"Kanum\", 6.7.1850",
+        "sender": "Sprenger Aloys",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7749",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7749/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 28843,
+        "sha256": "5edd44e3a9f95952a2f8917f9faef1c3a41226c867e1fdf6c78266e0487e31c3",
+        "letter_characters": 4711,
+        "decision": "publish-tier-b",
+        "author_id": "aloys-sprenger",
+        "author": "Aloys Sprenger",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7749",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Gerit Koitz-Arko; Edition Gerit Koitz-Arko; Proofreading Gerit Koitz-Arko; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/aloys-sprenger/works/hammer-purgstall-correspondence-letter-7749/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7764",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Beirut, 2.9.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7764",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7764/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 26264,
+        "sha256": "50d27bb2d72f82ad7436319afffc9f5f2db29e52d0b5ef1f06b814debc59388c",
+        "letter_characters": 6808,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7764",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7764/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7778",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Kairo, 2.11.1850",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7778",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7778/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 27232,
+        "sha256": "84717c82e22e12208578d755d47cd22240a321d8c6cc729ab7742c3d2cbceee9",
+        "letter_characters": 3709,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7778",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7778/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7779",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 5.11.1850",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7779",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7779/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 16242,
+        "sha256": "29e76c5762f070daf6fd566406e7f2a3566aca32ccccf88722f62aaa900f061e",
+        "letter_characters": 2463,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7779",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7779/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7790",
+        "title": "Joseph von Hammer-Purgstall an Aloys Sprenger",
+        "date": "Wien, 7.12.1850",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7790",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7790/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 20888,
+        "sha256": "f542ab53464535597c42f8c22a5d7f8a38e88fbe52e640628b14459472aee9b5",
+        "letter_characters": 1754,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7790",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Fritz Lochner; Edition Fritz Lochner; Edition Alexandra Wagner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7790/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7815",
+        "title": "Joseph von Hammer-Purgstall an Heinrich Leberecht Fleischer",
+        "date": "Wien, 25.5.1851",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7815",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7815/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10766,
+        "sha256": "ef9642c5fee1193f4e2392eb05601cf6564927fb08d09de9964af9a7f493e4c8",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "7838",
+        "title": "Aloys Sprenger an Joseph von Hammer-Purgstall",
+        "date": "Kalkutta, 8.12.1851",
+        "sender": "Sprenger Aloys",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7838",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7838/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10852,
+        "sha256": "50d73255730be558dc5e78333b3f2b4af706a6fba0054570c840c60a5f24a29c",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "7841",
+        "title": "Joseph von Hammer-Purgstall an Heinrich Leberecht Fleischer",
+        "date": "Wien, 17.12.1851",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7841",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7841/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 10758,
+        "sha256": "f87357e90204e311cb64e6e5d22cb00b02f875d7a4733ed764bdc97c735f7ad6",
+        "letter_characters": 0,
+        "decision": "metadata-only"
+      },
+      {
+        "id": "7846",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 9.1.1852",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7846",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7846/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 12647,
+        "sha256": "2a3e43450fa23b7826e91e8188fad60123ed267a788a5cf70b9ed1406783aeac",
+        "letter_characters": 611,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7846",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7846/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7848",
+        "title": "Joseph von Hammer-Purgstall an Heinrich Leberecht Fleischer",
+        "date": "ohne Ort, 16.1.1852",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7848",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7848/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 20337,
+        "sha256": "9e8241141597857e26777311da9b001f0f8ef76e40b526e7553f9e9fba2926e1",
+        "letter_characters": 4287,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7848",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Edition Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7848/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7853",
+        "title": "Joseph von Hammer-Purgstall an Aloys Sprenger",
+        "date": "Wien, 26.2.1852",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7853",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7853/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 25264,
+        "sha256": "152a2632ed9b5d47a3758d00966ee2d729cf5083b0fbd3a00c75db0e6e0b7dd5",
+        "letter_characters": 2182,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7853",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Fritz Lochner; Edition Fritz Lochner; Edition Alexandra Wagner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7853/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7890",
+        "title": "Alfred von Kremer an Joseph von Hammer-Purgstall",
+        "date": "Alexandrien, 5.6.1852",
+        "sender": "Kremer Alfred von",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7890",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7890/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 17511,
+        "sha256": "37aa33eaa6e522fb6fb09b172f88f4916aee917f874e6dceff1274125c649b00",
+        "letter_characters": 2051,
+        "decision": "publish-tier-b",
+        "author_id": "alfred-von-kremer",
+        "author": "Alfred von Kremer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7890",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Herbert König; Edition Walter Höflechner; Edition Herbert König; Proofreading Herbert König; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7890/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7893",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 9.6.1852",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7893",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7893/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 16476,
+        "sha256": "e5af5219035c077c2277f24f1a181a80d6851b19f5bc51e33b19f99ab01d6bb8",
+        "letter_characters": 1094,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7893",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7893/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7912",
+        "title": "Joseph von Hammer-Purgstall an Gustav Leberecht Flügel",
+        "date": "[Wien], 18.7.1852",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7912",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7912/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 16323,
+        "sha256": "a1bd470bd6029ff56fbe9d42364f592fcd097d22068bcc31c6d3f5e64a345356",
+        "letter_characters": 2604,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7912",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Reinhart Bachofen von Echt; Edition Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7912/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7915",
+        "title": "Gustav Leberecht Flügel an Joseph von Hammer-Purgstall",
+        "date": "Wien, 21.7.1852",
+        "sender": "Flügel Gustav Leberecht",
+        "languages": [
+          "ar",
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7915",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7915/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 20294,
+        "sha256": "02568e4e9e3b70f401a182ec40586f140826b88280b42bde8fe9470c57ba8cfe",
+        "letter_characters": 5218,
+        "decision": "publish-tier-b",
+        "author_id": "gustav-leberecht-fluegel",
+        "author": "Gustav Leberecht Flügel",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7915",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Alexandra Wagner; Edition Walter Höflechner; Edition Alexandra Wagner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/gustav-leberecht-fluegel/works/hammer-purgstall-correspondence-letter-7915/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7920",
+        "title": "Joseph von Hammer-Purgstall an Gustav Leberecht Flügel",
+        "date": "[Wien], 27.7.1852",
+        "sender": "Hammer-Purgstall Joseph von",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7920",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7920/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 15701,
+        "sha256": "4194a540488d524767bf34f09ede8db706ab7320f0c8614306e25afa558fc5b0",
+        "letter_characters": 2312,
+        "decision": "publish-tier-b",
+        "author_id": "joseph-von-hammer-purgstall",
+        "author": "Joseph von Hammer-Purgstall",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7920",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Reinhart Bachofen von Echt; Edition Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7920/gams-hpe/de-tei.xml"
+      },
+      {
+        "id": "7952",
+        "title": "Heinrich Leberecht Fleischer an Joseph von Hammer-Purgstall",
+        "date": "Leipzig, 17.1.1853",
+        "sender": "Fleischer Heinrich Leberecht",
+        "languages": [
+          "de"
+        ],
+        "source_url": "https://gams.uni-graz.at/o:hpe.letter.7952",
+        "download_url": "https://gams.uni-graz.at/o:hpe.letter.7952/TEI_SOURCE",
+        "licence": "CC-BY-NC-4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "bytes": 19330,
+        "sha256": "094a9a178ef489ad469cefa3fd0e6e05250c86107ad86b151470671968ab56d8",
+        "letter_characters": 3692,
+        "decision": "publish-tier-b",
+        "author_id": "heinrich-leberecht-fleischer",
+        "author": "Heinrich Leberecht Fleischer",
+        "language": "de",
+        "work": "hammer-purgstall-correspondence-letter-7952",
+        "source": "gams-hpe",
+        "credit": "Walter Höflechner, Martina Scholger, Alexandra Wagner, Sabrina Strutz, Elisabeth Steiner (eds.), Joseph von Hammer-Purgstall: Korrespondenz, Universität Graz / GAMS. Transcription Walter Höflechner; Edition Walter Höflechner; Proofreading Walter Höflechner; TEI Encoding Sabrina Strutz; TEI Encoding Johanna Ofenauer; TEI Encoding Alexandra Wagner; Metadata Management Elisabeth Steiner; Metadata Management Melanie Frauendorfer",
+        "tier": "B",
+        "quality": "scholarly-letter-tei",
+        "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7952/gams-hpe/de-tei.xml"
+      }
+    ]
+  },
+  "payloads": [
+    {
+      "path": "authors/andreas-de-novo-castro/works/scta-d78nca/scta-reading/la-tei.xml",
+      "sha256": "db9da36f001ee85ec65d52ff38b6e0aba303ba638fe6c70881ca2931fdf46b7e",
+      "bytes": 6946872,
+      "reader_id": "scta.d78nca",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 70
+    },
+    {
+      "path": "authors/adam-wodeham/works/scta-ghyaf3/scta-reading/la-tei.xml",
+      "sha256": "daf27d16566528bc51d1b4593aa5ae2677885e10b02225767a46014067507173",
+      "bytes": 4141363,
+      "reader_id": "scta.ghyaf3",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 73
+    },
+    {
+      "path": "authors/giles-of-rome/works/scta-gi9qrr/scta-reading/la-tei.xml",
+      "sha256": "9266952ee8fa6929428828e9fbeb0628ad4cef10a4d75a0f96ff34f752854d5a",
+      "bytes": 22288496,
+      "reader_id": "scta.gi9qrr",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 372
+    },
+    {
+      "path": "authors/anselm-of-canterbury/works/scta-aqaa4a/scta-reading/la-tei.xml",
+      "sha256": "8d5067708cb14ecfb296151a3900a6c8c5db673f231432c1a7ef73c70b926795",
+      "bytes": 123466,
+      "reader_id": "scta.aqaa4a",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 21
+    },
+    {
+      "path": "authors/anselm-of-canterbury/works/scta-anselmmonologion/scta-reading/la-tei.xml",
+      "sha256": "0ac571e0b0bb4623b8a59dd6995fd20944dd1f2abdd28677165ac77c91c6725f",
+      "bytes": 388980,
+      "reader_id": "scta.anselmmonologion",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 82
+    },
+    {
+      "path": "authors/adam-wodeham/works/scta-aw98wa/scta-reading/la-tei.xml",
+      "sha256": "666c22d7c431bb62de3f3d5e6e0c60aefb7d67e03f3379b0f4232f92a2d7980a",
+      "bytes": 7967174,
+      "reader_id": "scta.aw98wa",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 71
+    },
+    {
+      "path": "authors/gregory-of-rimini/works/scta-grvnzz/scta-reading/la-tei.xml",
+      "sha256": "79bec7bd655afcc40a445a6f835c99db1994169b78bc7d850e21b71ebf95d84b",
+      "bytes": 4712210,
+      "reader_id": "scta.grvnzz",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 53
+    },
+    {
+      "path": "authors/john-duns-scotus/works/scta-jdso8u/scta-reading/la-tei.xml",
+      "sha256": "e57125489a2c268d51c7cff12b29befdb7fdc6aeef1fdb05d787c4b6c5943e08",
+      "bytes": 17244226,
+      "reader_id": "scta.jdso8u",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 356
+    },
+    {
+      "path": "authors/henry-of-ghent/works/scta-n3av8a/scta-reading/la-tei.xml",
+      "sha256": "36558c481c69f207216e6905ada1b07417973b90e4b7266dda0bbbd7ea6102c4",
+      "bytes": 10067122,
+      "reader_id": "scta.n3av8a",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 424
+    },
+    {
+      "path": "authors/henry-of-ghent/works/scta-vn58an/scta-reading/la-tei.xml",
+      "sha256": "91383c87e5dbf0712a9a4502e8723d1b615b85b87cbd9d14eef675d7d532d5c6",
+      "bytes": 9915217,
+      "reader_id": "scta.vn58an",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 461
+    },
+    {
+      "path": "authors/godfrey-of-fontaines/works/scta-v27ab7/scta-reading/la-tei.xml",
+      "sha256": "8e86fc6832e7e4bcaa71337b795989e077f54ac23dd7c7c972118fb06415c9d2",
+      "bytes": 2915088,
+      "reader_id": "scta.v27ab7",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 157
+    },
+    {
+      "path": "authors/william-of-ockham/works/scta-wo8uy7/scta-reading/la-tei.xml",
+      "sha256": "dfaeaf5b6d470088f792ddfbe8fa61c43c6c966573727b8642a3639f84e87740",
+      "bytes": 8400025,
+      "reader_id": "scta.wo8uy7",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 175
+    },
+    {
+      "path": "authors/peter-abelard/works/scta-xabsen/scta-reading/la-tei.xml",
+      "sha256": "0b890f1b80ebf63f253904859f4ec2700a94077f8cefb9c1e0080fcf652a14a1",
+      "bytes": 269931,
+      "reader_id": "scta.xabsen",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 30
+    },
+    {
+      "path": "authors/peter-of-candia/works/scta-candiasentcommentary/scta-source-99bd12dd5930/la-tei.xml",
+      "sha256": "d43f240d6777d99cc8511b8da9c7b5550396bfdb7f9a9a5c957a23754db1c533",
+      "bytes": 794153,
+      "reader_id": "scta.candiasentcommentary",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 2
+    },
+    {
+      "path": "authors/john-of-jandun/works/scta-da-28/scta-source-2bfec7e14783/la-tei.xml",
+      "sha256": "bed3a8f727b59b54f20469c5fafb1fa9e58977a99563cfe11362c6b7a74fcca9",
+      "bytes": 196286,
+      "reader_id": "scta.da-28",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "components": 8
+    },
+    {
+      "path": "authors/heinrich-bullinger/works/scta-ud1xh4/scta-source-0d70c1e689c4/de-tei.xml",
+      "sha256": "139681eecb8b0df49c7aefabc4a2452257495462247ecffe613ee281c0802aae",
+      "bytes": 4791549,
+      "reader_id": "scta.ud1xh4",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 50
+    },
+    {
+      "path": "authors/johann-gerhard/works/scta-zef3dd/scta-source-bbff19a99455/la-tei.xml",
+      "sha256": "b35ca6b2f64850a8e51984d1ddf8d437621e387bf237769c1b130c21a4bfdf9b",
+      "bytes": 6426646,
+      "reader_id": "scta.zef3dd",
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "components": 64
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-263/gams-hpe/de-tei.xml",
+      "sha256": "2b598dda2f44f0cef1a11c80cbb2fa19ba61b9273b50f21cf1ca7f3e9b1eaa8c",
+      "bytes": 15039,
+      "reader_id": "author-expansion.letter-263",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-1202/gams-hpe/de-tei.xml",
+      "sha256": "4fc5962189fdf9d0fe8bb12ccf8ea6b272ac9a2d357b4a8bc5ff2f883c540e5a",
+      "bytes": 14920,
+      "reader_id": "author-expansion.letter-1202",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alexander-von-humboldt/works/hammer-purgstall-correspondence-letter-1203/gams-hpe/de-tei.xml",
+      "sha256": "9646f4d87fdda924bb6830e3a80e162714e0647547bec739c5ab403d9e752bb1",
+      "bytes": 17229,
+      "reader_id": "author-expansion.letter-1203",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-1451/gams-hpe/de-tei.xml",
+      "sha256": "008a3a8d9d628d818eb92ed0da91c67cb37014521f2c0856fb3117eef1f08737",
+      "bytes": 19194,
+      "reader_id": "author-expansion.letter-1451",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alexander-von-humboldt/works/hammer-purgstall-correspondence-letter-1967/gams-hpe/fr-tei.xml",
+      "sha256": "a369ee9de7e3773dbb1694ec139b4d22b7bebf000b35afcb845bddf26d799c65",
+      "bytes": 19962,
+      "reader_id": "author-expansion.letter-1967",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-2018/gams-hpe/de-tei.xml",
+      "sha256": "47ca5a2d9319a7eb61f109f88ee5edbc55994adbffd635b3961b24ef273a8084",
+      "bytes": 26431,
+      "reader_id": "author-expansion.letter-2018",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-2435/gams-hpe/de-tei.xml",
+      "sha256": "8fda0918d06ffaeb444b28e77a1cf66b7bfdbd606e765e227f3029a420748313",
+      "bytes": 18578,
+      "reader_id": "author-expansion.letter-2435",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-2960/gams-hpe/fr-tei.xml",
+      "sha256": "11697aebfade025d7ed857d3ef15e3e4c5001f8a791275387304a6bf84838e8f",
+      "bytes": 17976,
+      "reader_id": "author-expansion.letter-2960",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-2977/gams-hpe/fr-tei.xml",
+      "sha256": "4f04bc4f3184473e2dcd3f6abf348e4a83aa7fdfd75940fd17b048b4fdb41523",
+      "bytes": 17425,
+      "reader_id": "author-expansion.letter-2977",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-3772/gams-hpe/de-tei.xml",
+      "sha256": "065ba7785e793fdb50e81baa1cbbb090687877b738b906a0985f922b668192f6",
+      "bytes": 18222,
+      "reader_id": "author-expansion.letter-3772",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-3909/gams-hpe/de-tei.xml",
+      "sha256": "f702e0553b808fe276e5040b9e2cfab939aa5ab03e5f436d3eef57db8e9fb602",
+      "bytes": 18510,
+      "reader_id": "author-expansion.letter-3909",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/julius-heinrich-klaproth/works/hammer-purgstall-correspondence-letter-3957/gams-hpe/de-tei.xml",
+      "sha256": "5da90a4abda429536a678ada7be78e0c0db6c8985d68b0c61894b3ea75a1cd23",
+      "bytes": 26548,
+      "reader_id": "author-expansion.letter-3957",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-4624/gams-hpe/de-tei.xml",
+      "sha256": "aae5e08dc8806434f1589d10c83ca1ba87cbcf1dc670ca1939f6c35aa3d8cb3d",
+      "bytes": 15840,
+      "reader_id": "author-expansion.letter-4624",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-5588/gams-hpe/de-tei.xml",
+      "sha256": "4edd349acbf3f14fe4391b0be0d7f5fef8c49f1e5e3a6ef46cdaa75b70548ed7",
+      "bytes": 15471,
+      "reader_id": "author-expansion.letter-5588",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alexander-von-humboldt/works/hammer-purgstall-correspondence-letter-5999/gams-hpe/de-tei.xml",
+      "sha256": "c808a10fce28c0bfb19d06c65490befc69a250370b0d5bbd310e24c6617f93af",
+      "bytes": 14002,
+      "reader_id": "author-expansion.letter-5999",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/gustav-leberecht-fluegel/works/hammer-purgstall-correspondence-letter-6523/gams-hpe/de-tei.xml",
+      "sha256": "417e2784e792570cf0cf2f3377e62cf8cf9b16bf6cbc2b6129aa16ddaa597064",
+      "bytes": 39673,
+      "reader_id": "author-expansion.letter-6523",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6668/gams-hpe/de-tei.xml",
+      "sha256": "6a4f009bd2f177026b6eb12e23013992e30157ef8e6a012d15ae39fb1e396419",
+      "bytes": 18457,
+      "reader_id": "author-expansion.letter-6668",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6769/gams-hpe/de-tei.xml",
+      "sha256": "311197443dba75f4a125a847726324149cc7cf39e2bbedc33db2737332c15a9b",
+      "bytes": 18339,
+      "reader_id": "author-expansion.letter-6769",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6773/gams-hpe/de-tei.xml",
+      "sha256": "2ecf164c97af712e6720ddcbcf5e38b6333e5beefe614445a776e07de77f2550",
+      "bytes": 12609,
+      "reader_id": "author-expansion.letter-6773",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/gustav-leberecht-fluegel/works/hammer-purgstall-correspondence-letter-6902/gams-hpe/de-tei.xml",
+      "sha256": "048b499986d043936a62550e6eb19bba7964ee0f33b4350ba42246bb3ed95b1e",
+      "bytes": 23687,
+      "reader_id": "author-expansion.letter-6902",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6958/gams-hpe/de-tei.xml",
+      "sha256": "ed3ef22c8313c44aeb4ec9f0f30e78fb5ed9d71dfbffed4c308b4aae88ff193d",
+      "bytes": 13789,
+      "reader_id": "author-expansion.letter-6958",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6977/gams-hpe/de-tei.xml",
+      "sha256": "7d67c29e69e3137bc80fce3932b841c21e39bf01782108e5b504cf90c0df4797",
+      "bytes": 28452,
+      "reader_id": "author-expansion.letter-6977",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-6978/gams-hpe/de-tei.xml",
+      "sha256": "e0dc52be2d1768cfde389cd491645164aeea3a7d1935b2c6005952de0de4024f",
+      "bytes": 17354,
+      "reader_id": "author-expansion.letter-6978",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7062/gams-hpe/de-tei.xml",
+      "sha256": "f0816ae57e75a01af08ca8d0ef93d6cd9353baa5b2267a42c04ade2d0f6bbc33",
+      "bytes": 15499,
+      "reader_id": "author-expansion.letter-7062",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7165/gams-hpe/de-tei.xml",
+      "sha256": "5d2bb4fd2783b63a6aa3780071911a02f2ed929a268e084bb59dc95e75cc08e7",
+      "bytes": 18763,
+      "reader_id": "author-expansion.letter-7165",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7469/gams-hpe/de-tei.xml",
+      "sha256": "38883f12350a029299367eb2043bbce085a8b96978aa10be27a672c97f92700e",
+      "bytes": 18111,
+      "reader_id": "author-expansion.letter-7469",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7579/gams-hpe/de-tei.xml",
+      "sha256": "5a24bf9630b4f383f44dd16996090e92df701977336227695e379c6471589a5a",
+      "bytes": 15986,
+      "reader_id": "author-expansion.letter-7579",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7603/gams-hpe/de-tei.xml",
+      "sha256": "077f2f7e847d78d8717d07d686d544b3552261fe16c6fef26c25e3692eef73e7",
+      "bytes": 19125,
+      "reader_id": "author-expansion.letter-7603",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7605/gams-hpe/de-tei.xml",
+      "sha256": "0985fc53ad03d7f61650635dd51a4be6a3c8447e4f13a01b4511a91f822fca78",
+      "bytes": 21727,
+      "reader_id": "author-expansion.letter-7605",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7619/gams-hpe/de-tei.xml",
+      "sha256": "1fbfa40bf5bc412580a729e782e3a364da54138c6190db73021c07624b039631",
+      "bytes": 47928,
+      "reader_id": "author-expansion.letter-7619",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7624/gams-hpe/de-tei.xml",
+      "sha256": "7fdfbabbc1b11dc04a69ad52080c8d7ae6b2c3b4b09f3da485fb22ccfac26b41",
+      "bytes": 18688,
+      "reader_id": "author-expansion.letter-7624",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7630/gams-hpe/de-tei.xml",
+      "sha256": "33247fd6fd40ab211f0763e80bf4b01f4db55d24ea51eb5c336a0e106f53cdfe",
+      "bytes": 16923,
+      "reader_id": "author-expansion.letter-7630",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7635/gams-hpe/de-tei.xml",
+      "sha256": "07e447a077643978b8596ef11a33843eac29d33619d3afc3576c3892b3cc20e8",
+      "bytes": 18028,
+      "reader_id": "author-expansion.letter-7635",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7647/gams-hpe/de-tei.xml",
+      "sha256": "87138bb031ceadc9b0e4495ae0a272517a0b596e95179e5cdde2cad1a595e37d",
+      "bytes": 27346,
+      "reader_id": "author-expansion.letter-7647",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7656/gams-hpe/de-tei.xml",
+      "sha256": "d7aaeb1e453bff0148297d96e65c9e43e85795c93050ccd6469246a382418dd8",
+      "bytes": 22408,
+      "reader_id": "author-expansion.letter-7656",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7684/gams-hpe/de-tei.xml",
+      "sha256": "25e3673995a269fbf5db4bd8467e84c93f88d6c4f65b9bf310a38aa4d304f31d",
+      "bytes": 27481,
+      "reader_id": "author-expansion.letter-7684",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7692/gams-hpe/de-tei.xml",
+      "sha256": "3c3522d76ae67932be358b4742720a793922a3e0d83d76e445ea5c21c1521343",
+      "bytes": 26761,
+      "reader_id": "author-expansion.letter-7692",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7703/gams-hpe/de-tei.xml",
+      "sha256": "5278a854eafe6968b9082d9fa06195266e050d9f4041c593f3ba09392aa93943",
+      "bytes": 19721,
+      "reader_id": "author-expansion.letter-7703",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7717/gams-hpe/de-tei.xml",
+      "sha256": "341173c748a30d7b914e764f82ea83e3240feb3ec2e53386eae2ab6c7827e55c",
+      "bytes": 28941,
+      "reader_id": "author-expansion.letter-7717",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7733/gams-hpe/de-tei.xml",
+      "sha256": "4cc806f81a13206e20e33ca3337c364fb0614d94af7e87fd52470948698206e4",
+      "bytes": 32745,
+      "reader_id": "author-expansion.letter-7733",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7747/gams-hpe/de-tei.xml",
+      "sha256": "3b3512f70c6b0d7ec8572e95efbba5ca2a71527d5426e0d8d8d78220470a7fa8",
+      "bytes": 24356,
+      "reader_id": "author-expansion.letter-7747",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/aloys-sprenger/works/hammer-purgstall-correspondence-letter-7749/gams-hpe/de-tei.xml",
+      "sha256": "5edd44e3a9f95952a2f8917f9faef1c3a41226c867e1fdf6c78266e0487e31c3",
+      "bytes": 28843,
+      "reader_id": "author-expansion.letter-7749",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7764/gams-hpe/de-tei.xml",
+      "sha256": "50d27bb2d72f82ad7436319afffc9f5f2db29e52d0b5ef1f06b814debc59388c",
+      "bytes": 26264,
+      "reader_id": "author-expansion.letter-7764",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7778/gams-hpe/de-tei.xml",
+      "sha256": "84717c82e22e12208578d755d47cd22240a321d8c6cc729ab7742c3d2cbceee9",
+      "bytes": 27232,
+      "reader_id": "author-expansion.letter-7778",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7779/gams-hpe/de-tei.xml",
+      "sha256": "29e76c5762f070daf6fd566406e7f2a3566aca32ccccf88722f62aaa900f061e",
+      "bytes": 16242,
+      "reader_id": "author-expansion.letter-7779",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7790/gams-hpe/de-tei.xml",
+      "sha256": "f542ab53464535597c42f8c22a5d7f8a38e88fbe52e640628b14459472aee9b5",
+      "bytes": 20888,
+      "reader_id": "author-expansion.letter-7790",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7846/gams-hpe/de-tei.xml",
+      "sha256": "2a3e43450fa23b7826e91e8188fad60123ed267a788a5cf70b9ed1406783aeac",
+      "bytes": 12647,
+      "reader_id": "author-expansion.letter-7846",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7848/gams-hpe/de-tei.xml",
+      "sha256": "9e8241141597857e26777311da9b001f0f8ef76e40b526e7553f9e9fba2926e1",
+      "bytes": 20337,
+      "reader_id": "author-expansion.letter-7848",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7853/gams-hpe/de-tei.xml",
+      "sha256": "152a2632ed9b5d47a3758d00966ee2d729cf5083b0fbd3a00c75db0e6e0b7dd5",
+      "bytes": 25264,
+      "reader_id": "author-expansion.letter-7853",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/alfred-von-kremer/works/hammer-purgstall-correspondence-letter-7890/gams-hpe/de-tei.xml",
+      "sha256": "37aa33eaa6e522fb6fb09b172f88f4916aee917f874e6dceff1274125c649b00",
+      "bytes": 17511,
+      "reader_id": "author-expansion.letter-7890",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7893/gams-hpe/de-tei.xml",
+      "sha256": "e5af5219035c077c2277f24f1a181a80d6851b19f5bc51e33b19f99ab01d6bb8",
+      "bytes": 16476,
+      "reader_id": "author-expansion.letter-7893",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7912/gams-hpe/de-tei.xml",
+      "sha256": "a1bd470bd6029ff56fbe9d42364f592fcd097d22068bcc31c6d3f5e64a345356",
+      "bytes": 16323,
+      "reader_id": "author-expansion.letter-7912",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/gustav-leberecht-fluegel/works/hammer-purgstall-correspondence-letter-7915/gams-hpe/de-tei.xml",
+      "sha256": "02568e4e9e3b70f401a182ec40586f140826b88280b42bde8fe9470c57ba8cfe",
+      "bytes": 20294,
+      "reader_id": "author-expansion.letter-7915",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7920/gams-hpe/de-tei.xml",
+      "sha256": "4194a540488d524767bf34f09ede8db706ab7320f0c8614306e25afa558fc5b0",
+      "bytes": 15701,
+      "reader_id": "author-expansion.letter-7920",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    },
+    {
+      "path": "authors/heinrich-leberecht-fleischer/works/hammer-purgstall-correspondence-letter-7952/gams-hpe/de-tei.xml",
+      "sha256": "094a9a178ef489ad469cefa3fd0e6e05250c86107ad86b151470671968ab56d8",
+      "bytes": 19330,
+      "reader_id": "author-expansion.letter-7952",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "components": 1
+    }
+  ]
+}

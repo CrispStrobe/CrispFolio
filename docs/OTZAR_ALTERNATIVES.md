@@ -35,3 +35,14 @@ normalized bytes. `otzar_publish.py` uses the existing parent-leased additive
 catalogue and verifies every uploaded file. New receipt is independent of the
 earlier 133 variant pins. Reader tests are run one edition per process to avoid
 local memory pressure. Existing Falaquera reader is exercised independently.
+
+## Publication checkpoint
+
+[Single publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406354439)
+succeeded. HF revision `385334de6b332615478680f612e646b3e42aa78a`
+contains four payloads plus five catalogue/manifest tables and the audited
+registry (10-file receipt). A second local retrieval verified all ten files,
+all four catalogue associations and exact 3,505,130 payload bytes. In addition
+the full 106 pinned-page fetch and normalization was reproduced locally.
+Reader checks passed individually (776, 2,176, 769 new passages; PBY's 1,373
+existing passages). All ten Python acquisition tests passed.

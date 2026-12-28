@@ -35,3 +35,46 @@ One GitHub publication workflow for 42 new texts, using the existing HF secret a
 
 [Publication run 52387680650](https://github.com/CrispStrobe/CrispFolio/actions/runs/52387680650) completed successfully. All 42 source payloads independently re-downloaded and SHA-256 verified against the receipt at [HF revision 482889ba06a34e1782d85fb0f291abc10e52e8fa](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/482889ba06a34e1782d85fb0f291abc10e52e8fa); receipt `audit/medieval_cf47353e35db342451d26f28235d4e3465d5131a617850daceff762d5af7ecc9.json`. Generated 42 immutable reader entries, all remote-only Tier B. Four Python and 74 Dart collection tests passed locally after integration with current main.
 
+
+## Priority SCTA and Graz expansion (MED-37–44, staged 2026-12-28)
+
+The [SCTA corpus release](https://huggingface.co/datasets/scta/scta-corpus/tree/370b483a8b3824bf7b934e87dacffa3dff50b2a0) has 391 work records, not 391 complete editions. Its [contributor policy](https://scta.info/community/policy/cla/) and release grant are not an override for a component's conflicting or missing grant. The 214 offline-approved catalogue records were compared with the released CSVs and existing reader and HF paths. Do not fetch download-disabled works from the live corpus API. A separately distributed immutable TEI may be eligible on its own explicit licence; no draft or different witness inherits the reading text's licence.
+
+### Reviewed sources for the consolidated publication
+
+| Author / reading | Cleared TEI components | Scope |
+| --- | ---: | --- |
+| John Duns Scotus, *Ordinatio* | 356 | Existing live reader; pin, not a new work |
+| William of Ockham, *Scriptum in libros sententiarum* | 175 | Existing live reader |
+| Henry of Ghent, *Quodlibeta*; *Summa* | 424 + 461 | Existing live reader |
+| Adam Wodeham, *Abbreviatio*; *Ordinatio* | 73 + 71 | One separately held *Quaesetio 1* |
+| Giles of Rome, Sentences commentary | 372 | Existing live reader |
+| Andreas de Novo Castro, Sentences commentary | 70 | Existing live reader |
+| Gregory of Rimini, Sentences commentary | 53 | Existing live reader |
+| Godfrey of Fontaines, *Quodlibeta* | 157 | Existing live reader |
+| Anselm, *De grammatico*; *Monologion* | 21 + 82 | Existing live reader |
+| Peter Abelard, *Sic et non* | 30 | Existing live reader |
+| Peter of Candia, Sentences I q. 2 and 6 | 2 | Critical transcription, explicitly licensed original TEI; two alternative drafts excluded |
+| John of Jandun, *Quaestiones in De anima* | 8 | Selected critical questions, CC BY-SA 4.0, early print/manuscript witnesses |
+| Heinrich Bullinger, *Sermonum decades* | 50 | German Zurich 1552 print, diplomatic transcription; one unmatched source file held |
+| Johann Gerhard, *Loci theologici* | 64 | Latin Berlin 1863 Tomus I diplomatic transcription; one unmatched source file held |
+
+The first 13 readings are 2,345 independently cleared TEI components; the four additional works add 124, giving 2,469. Original sources and transformed payloads are hashed in `tool/scta_priority_audit.json`. All are Tier B (CC BY-NC-SA 4.0 except the CC BY-SA 4.0 Jandun questions). Source status and exact component order are recorded. The Bullinger and Gerhard transcriptions are not asserted to be proofread or complete. No duplicates of the previously mirrored Francis of Meyronnes *Quodlibeta* and Sentences commentary.
+
+Twelve additional GAMS contexts yielded 89 distinct letters not in the previous nine-context review. The same per-header CC BY-NC 4.0 test passes 55 letter-body TEIs, 177,890 source letter characters excluding inline editorial notes, and 34 metadata-only records. Authors include Fleischer, Flügel, Klaproth, Kremer, Sprenger, Alexander von Humboldt and Hammer-Purgstall. The unchanged letter TEI preserves source-declared secondary languages, dates, source credit and scholarly annotations. Combined with the previous published pilot, this is 80 cleared letter transcriptions. Hammer's major monographs are still separate acquisition work; uncorrected Internet Archive OCR is not presented as a high-quality text.
+
+### Holds and next sources
+
+- Giles of Rome *Quodlibeta* and Wodeham *Lectura*: no component passed the independent header rights test. Wodeham *Ordinatio*: one component held. Simon of Faversham and John Dinsdale have incompatible ND notices; William of Hedon's source mixes a critical BY-SA component with an ND diplomatic witness; Simon Magister lacks an unambiguous grant. Investigate individual witnesses rather than infer clearance.
+- [Reformed Confessions in Parallel](https://confessions.neocalvinism.org/) and its [instructions/about](https://confessions.neocalvinism.org/about) provide access and references but no general redistribution grant for the edited digital collection. Modern translation permissions, image permissions and historical original print rights are distinct; do not mirror the website's edition corpus without a source-by-source text grant. Reuse already cleared historical editions in our independent Reformed Books Online corpus; pursue the remaining original confessions (Helvetic, Scots, French, Belgic, Heidelberg, Westminster, Irish, Hungarian, Cyril Lukaris, Savoy, Helvetic Consensus) through independently licensed transcriptions.
+- Anselm and Chartres: historical Deane translations and Migne-based readings remain leads; compare against existing VN independent replacements and the prior 17 LTA witnesses before new imports. Modern critical Schmitt/SIEPM/AHDLMA text rights and Corpus Corporum redistribution remain unresolved; historical authorship alone is insufficient.
+- Tauler/Seuse: complete Vetter 1910/Bihlmeyer 1907 corrected editions are still a priority. The ReF excerpts and 1901 English Zwingli selections await their own publication verification; do not confuse diplomatic excerpts or a translation with a complete original-language work.
+- Hammer's Persian literary history, Ottoman literary and political histories, translations and Arabic literary history: prioritize reliable e-texts; record OCR candidates as OCR only. No facsimile images.
+
+### Gate
+
+One publication job, 72 payloads, with a leased central catalogue commit and independent SHA-256/size read-back at the immutable revision. The four new SCTA entries and 55 newly cleared letters stay absent from reader index until that receipt; the 13 live reader entries keep present links until then. Run reader smoke tests with actual materialized source data; then generate `scta` and `author-expansion` indexes, update count tests and merge only after successful checks. Do not rerun unrelated CI.
+
+### Verified priority release
+
+[Publication run 52405241179](https://github.com/CrispStrobe/CrispFolio/actions/runs/52405241179) completed successfully, including independent direct SHA-256 and size verification of 72 TEI payloads at [HF revision 7c6b2b889cd2d4875f7d4b0e86344f02fd663d76](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/7c6b2b889cd2d4875f7d4b0e86344f02fd663d76). Receipt `audit/medieval_6653b1180473ab002c82055073392f17dec3bedd2e5d702019c2668a17ce4016.json`. Independent local verification of the receipt checksum, exact audited registry, every local derivative hash, and all 72 remote paths and sizes at that revision also passed. All 72 payloads parsed into real reader packs: 80,144 passages, 8,613,440 reader tokens. Four new SCTA work entries and 55 newly cleared letters; 13 prior SCTA entries now use immutable reader URLs instead of live API requests. The correspondence collection now contains 80 letters, plus 17 earlier LTA witnesses. All additions are Tier B. No folio images or OCR substitutes.

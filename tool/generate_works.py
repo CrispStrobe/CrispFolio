@@ -778,7 +778,7 @@ def sefaria():
         edition, licence, credit, language, name = SEFARIA[kind]
         if kind == 'Mishnah':
             key = (b['title'], edition, b['json_url'].split('/json/')[1])
-            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unverified'
+            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unknown'
         title = re.sub(r'^(Mishnah|Jerusalem Talmud) ', '', b['title'])
         whole = {'mishnah': 'Mishnah', 'bavli': 'Babylonian Talmud', 'yerushalmi': 'Jerusalem Talmud'}[name]
         size = {'mishnah': 60_000, 'bavli': 900_000, 'yerushalmi': 500_000}[name]
@@ -1187,6 +1187,69 @@ def author_expansion():
         ident=('letter-' if is_letter else 'lta-')+e['id'].replace('_','-')
         title=v['reader_title']+(' (attributed)' if e['id']=='70585_188_4491' else '')
         yield row('author-expansion.'+ident,v['language'],v['bytes'],v['reader_author'],title,
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
+    # Additional GAMS letters are independently pinned; the original 42-entry
+    # receipt and its exact expected set remain untouched.
+    extra_path=HERE+'/tool/hammer_expansion_published.json'
+    if os.path.exists(extra_path):
+        extra=json.loads(read(extra_path))
+        audit=json.loads(read(HERE+'/tool/scta_priority_audit.json'))['hammer']
+        expected={e['path']:e for e in audit['editions'] if e['decision']=='publish-tier-b'}
+        if not re.fullmatch(r'[0-9a-f]{40}',extra['revision']) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',extra['receipt']):
+            raise ValueError('Unpinned further Graz letters')
+        if len(extra['files'])!=len(expected) or {v['path'] for v in extra['files']}!=set(expected):
+            raise ValueError('Incomplete further Graz letters')
+        for v in extra['files']:
+            e=expected[v['path']]
+            if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-NC-4.0'
+                    or v['id']!='author-expansion.letter-'+e['id'] or v['language']!=e['language']):
+                raise ValueError('Unverified further Graz letter '+v['path'])
+            yield row(v['id'],v['language'],v['bytes'],v['author'],v['title'],v['edition'],
+                      '|'.join((v['path'],extra['revision'],v['sha256'])),v['licence'],v['credit'],
+                      description=v['notes'],source_url=v['url'])
+
+
+def ref_transcriptions():
+    receipt = json.loads(read(HERE+'/tool/ref_transcriptions_published.json'))
+    audit = json.loads(read(HERE+'/tool/ref_transcriptions_audit.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned ReF publication')
+    expected = {e['path']:e for e in audit['editions']}
+    if len(receipt['files']) != len(expected) or {v['path'] for v in receipt['files']} != set(expected):
+        raise ValueError('Incomplete ReF publication')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-SA-4.0'
+                or v['tier']!='B' or v['language']!='de' or v['format']!='xml'
+                or v['source_pdf_sha256']!=e['source_pdf_sha256']
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified ReF witness '+v['path'])
+        yield row('ref-transcriptions.'+e['id'],'de',v['bytes'],v['reader_author'],v['reader_title']+' (excerpt)',
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
+def zwingli_oll():
+    receipt = json.loads(read(HERE+'/tool/zwingli_oll_published.json'))
+    audit = json.loads(read(HERE+'/tool/zwingli_oll_audit.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned Zwingli publication')
+    expected = {e['path']:e for e in audit['editions']}
+    if len(receipt['files']) != len(expected) or {v['path'] for v in receipt['files']} != set(expected):
+        raise ValueError('Incomplete Zwingli publication')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='LicenseRef-Public-Domain'
+                or v['tier']!='A' or v['language']!='en' or v['format']!='xml'
+                or v['source_epub_sha256']!=e['source_epub_sha256']
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified Zwingli witness '+v['path'])
+        yield row('zwingli-oll.'+e['id'],'en',v['bytes'],v['reader_author'],v['reader_title'],
                   v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
                   description=v['notes'],source_url=v['reader_source'])
 
@@ -1672,6 +1735,8 @@ COLLECTIONS = {
     **({'lta-annotated': lta_annotated} if os.path.exists(HERE + '/tool/medieval_lta_expansion_published.json') else {}),
 
     **({'author-expansion': author_expansion} if os.path.exists(HERE+'/tool/author_expansion_published.json') else {}),
+    **({'ref-transcriptions': ref_transcriptions} if os.path.exists(HERE+'/tool/ref_transcriptions_published.json') else {}),
+    **({'zwingli-oll': zwingli_oll} if os.path.exists(HERE+'/tool/zwingli_oll_published.json') else {}),
     'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
@@ -1775,6 +1840,9 @@ def write_library():
 
         f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
         f.write(f"\nconst hasVnIndependentReplacements = {str(bool(parts.get('vn-independent-replacements'))).lower()};\n")
+
+        f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
+        f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'

@@ -1,0 +1,591 @@
+{
+  "scope": "Follow-up for the nine unresolved and four homonymous shelves; independently sourced, not TorahCloud asset or catalogue copying.",
+  "entries": [
+    {
+      "title": "Kuntres HaHitpa'alut",
+      "status": "cleared-source-index-complete",
+      "witness_id": "wiki-he-kuntres-ha-hitpaalut"
+    },
+    {
+      "title": "Netzach Yisrael",
+      "status": "cleared-all-63-source-chapters",
+      "witness_id": "wiki-he-netzach-yisrael"
+    },
+    {
+      "title": "Derech Mitzvotecha",
+      "status": "cleared-partial-three-chapters-chabadtext-candidate",
+      "witness_id": "wiki-he-derech-mitzvotecha",
+      "evidence": "Current Wikisource witness has three chapters; ChabadText lists many more mitzvah chapters with site NC-SA rights, but direct programmatic access challenged. Authorized export required."
+    },
+    {
+      "title": "Sha'arei Orah",
+      "status": "distinct-identity-partial-chabadtext-candidate",
+      "witness_id": "wiki-he-shaarei-orah-chabad",
+      "evidence": "Dovber Schneuri, Chabad, separate from Gikatilla in HF; introduction and ten of forty linked Hanukkah chapter slots on Wikisource. ChabadText lists Hanukkah and Purim discourses, but access challenge blocks direct acquisition. TorahCloud identity not asserted."
+    },
+    {
+      "title": "Aderet Eliyahu",
+      "status": "two-distinct-historical-identities-cleared",
+      "witness_ids": [
+        "sefaria-tc-4e83c429fe1d-he",
+        "sefaria-tc-f2d068d7189f-he"
+      ],
+      "evidence": "Verified Sefaria authors: vilna-gaon and yosef-hayyim. Both exact editions cleared independently; TorahCloud identity not asserted."
+    },
+    {
+      "title": "Parashat Derakhim",
+      "status": "cleared-separate-modern-nc-edition",
+      "evidence": "Sefaria Jerusalem 2005 export and exact CC-BY-NC grant verified; 1,018 Hebrew segments, 145,362 whitespace-delimited words. 3 CC0 English community segments, 964 words. Wikisource OCR remains a distinct deferred witness.",
+      "source_revision": 944817,
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=944817"
+    },
+    {
+      "title": "Siftei Kohen on Torah",
+      "status": "clear-pd-ocr-defer-to-otzar",
+      "author": "Mordechai Kohen (Safed/Aleppo)",
+      "edition": "Warsaw, 1883",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Siftei%20Kohen%20on%20Torah/Hebrew/Warsaw%2C%201883.json",
+      "version_api": "https://www.sefaria.org/api/texts/versions/Siftei_Kohen_on_Torah",
+      "authors_api": "https://www.sefaria.org/api/v2/raw/index/Siftei_Kohen_on_Torah",
+      "source_grant": "Public Domain",
+      "source_note": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew.",
+      "bytes": 6167375,
+      "sha256": "40c9628d12bf016f4514bb90bf8769462c46514ee9db358708861193369bd325",
+      "evidence": "Exact edition and live PD grant verified. Source explicitly describes Dicta transformer OCR; hold out of HQ e-text batch, coordinate OTZ-03."
+    },
+    {
+      "title": "Chomat Anakh",
+      "status": "cleared-partial-wikisource-and-english",
+      "evidence": "12 unique Hebrew Wikisource verse-commentary pages, 16 paragraphs incl editorial notes; chapter transclusions/redirect excluded. 35 Sefaria Hebrew editions Jerusalem 1965 labelled unknown; withhold them. Six separately CC0 partial English exports (25 source segments) independently acquired."
+    },
+    {
+      "title": "Yalkut Reuveni",
+      "status": "too-sparse-hq-scan-candidate",
+      "evidence": "Wikisource remains incomplete: only one short Vayikra text. Commons has historical scan, not HQ transcription. Withhold until a usable cleared e-text or separately reviewed OCR witness.",
+      "source_revision": 3086109,
+      "source_url": "https://he.wikisource.org/w/index.php?oldid=3086109"
+    },
+    {
+      "title": "Paaneach Raza",
+      "status": "hebrew-withheld-english-fragment-cleared",
+      "evidence": "Sefaria Warsaw 1932 Hebrew version explicitly unknown; Or Breslev has online text/Word/PDF but no established redistribution grant. One 113-word CC0 community English segment independently acquired."
+    },
+    {
+      "title": "Panim Yafot",
+      "status": "no-cleared-hq-etext",
+      "evidence": "NLI historical print scans exist (example record NNL_ALEPH990018805800205171 has noncommercial depositor restriction), not a cleared high-quality e-text. No exact Sefaria title. Defer OCR/facsimile lane."
+    },
+    {
+      "title": "Torat Chaim",
+      "status": "identity-resolved-candidate-source-blocked",
+      "evidence": "Dovber Schneuri of Lubavitch candidate identified independently in ChabadText; no asserted exact TorahCloud edition. ChabadText site licence CC BY-NC-SA 4.0, historical book-copy notice, but HTTP 403 challenge for page and API; await authorized export."
+    },
+    {
+      "title": "Menorat HaMaor",
+      "status": "alnakawa-distinct-edition-cleared",
+      "evidence": "Sefaria exact author yisrael-ben-yosef-alnaqua; H.G. Enelow ed. N.Y. 1929–1934, version-level Public Domain label; 3,663 Hebrew segments, 381,915 words; 14 partial CC0 community English segments. Distinct from existing Isaac Aboab reader; no asserted TorahCloud identity."
+    }
+  ],
+  "wikisource_title_prefix_inventory": {
+    "Chomat Anakh": [
+      {
+        "pageid": 368012,
+        "ns": 0,
+        "title": "חומת אנך"
+      },
+      {
+        "pageid": 368021,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים"
+      },
+      {
+        "pageid": 368010,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים ה"
+      },
+      {
+        "pageid": 368013,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים ה א"
+      },
+      {
+        "pageid": 368014,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים ה ב"
+      },
+      {
+        "pageid": 368015,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים ה י"
+      },
+      {
+        "pageid": 368016,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים ה יד"
+      },
+      {
+        "pageid": 464295,
+        "ns": 0,
+        "title": "חומת אנך על שיר השירים ו ג"
+      },
+      {
+        "pageid": 382490,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא"
+      },
+      {
+        "pageid": 382481,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא א"
+      },
+      {
+        "pageid": 382484,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא ב"
+      },
+      {
+        "pageid": 382599,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא ה"
+      },
+      {
+        "pageid": 382486,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא ט"
+      },
+      {
+        "pageid": 382487,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא י"
+      },
+      {
+        "pageid": 382488,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא יא"
+      },
+      {
+        "pageid": 382489,
+        "ns": 0,
+        "title": "חומת אנך על שמואל א כא יד"
+      }
+    ],
+    "Parashat Derakhim": [
+      {
+        "pageid": 254979,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש א"
+      },
+      {
+        "pageid": 254981,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ב"
+      },
+      {
+        "pageid": 254982,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ג"
+      },
+      {
+        "pageid": 254983,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ד"
+      },
+      {
+        "pageid": 254989,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ה"
+      },
+      {
+        "pageid": 254990,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ו"
+      },
+      {
+        "pageid": 254991,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ז"
+      },
+      {
+        "pageid": 254997,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ח"
+      },
+      {
+        "pageid": 255026,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש ט"
+      },
+      {
+        "pageid": 255177,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש טו"
+      },
+      {
+        "pageid": 255186,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש טז"
+      },
+      {
+        "pageid": 255147,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש י"
+      },
+      {
+        "pageid": 255148,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יא"
+      },
+      {
+        "pageid": 255149,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יב"
+      },
+      {
+        "pageid": 255154,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יג"
+      },
+      {
+        "pageid": 255176,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יד"
+      },
+      {
+        "pageid": 255187,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יז"
+      },
+      {
+        "pageid": 255188,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יח"
+      },
+      {
+        "pageid": 255272,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש יט"
+      },
+      {
+        "pageid": 255273,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כ"
+      },
+      {
+        "pageid": 255274,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כא"
+      },
+      {
+        "pageid": 255324,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כב"
+      },
+      {
+        "pageid": 255361,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כג"
+      },
+      {
+        "pageid": 255362,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כד"
+      },
+      {
+        "pageid": 255363,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כה"
+      },
+      {
+        "pageid": 255364,
+        "ns": 0,
+        "title": "פרשת דרכים דרוש כו"
+      }
+    ],
+    "Paaneach Raza": [],
+    "Panim Yafot": [],
+    "Torat Chaim": [],
+    "Menorat HaMaor (Aboab)": [
+      {
+        "pageid": 331267,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)"
+      },
+      {
+        "pageid": 1574402,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר החמישי"
+      },
+      {
+        "pageid": 1709558,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר החמישי/הכלל הראשון: בדבר התשובה"
+      },
+      {
+        "pageid": 1709560,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר החמישי/הכלל השלישי: ביסורין הממרקין"
+      },
+      {
+        "pageid": 1709559,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר החמישי/הכלל השני: בימי התשובה"
+      },
+      {
+        "pageid": 1709557,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר החמישי/הקדמה"
+      },
+      {
+        "pageid": 1709561,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר החמישי/חתימה"
+      },
+      {
+        "pageid": 1525884,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הראשון"
+      },
+      {
+        "pageid": 1709563,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הראשון/הכלל הראשון: הקנאה"
+      },
+      {
+        "pageid": 1709565,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הראשון/הכלל השלישי: הכבוד"
+      },
+      {
+        "pageid": 1709564,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הראשון/הכלל השני: התאוה"
+      },
+      {
+        "pageid": 1709562,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הראשון/הקדמה לנר זה"
+      },
+      {
+        "pageid": 1709566,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הראשון/חתימת נר ראשון"
+      },
+      {
+        "pageid": 1531703,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי"
+      },
+      {
+        "pageid": 1709568,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי/הכלל הראשון: לקבע עתים לתורה"
+      },
+      {
+        "pageid": 1709571,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי/הכלל הרביעי: לכבד לומדי התורה"
+      },
+      {
+        "pageid": 1709570,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי/הכלל השלישי: בפלפול החכמה"
+      },
+      {
+        "pageid": 1709569,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי/הכלל השני: בגדל שכרה"
+      },
+      {
+        "pageid": 1709567,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי/הקדמה"
+      },
+      {
+        "pageid": 1709572,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר הרביעי/חתימה"
+      },
+      {
+        "pageid": 1525992,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השביעי"
+      },
+      {
+        "pageid": 1709574,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השביעי/הכלל הראשון: בשפלות הרוח"
+      },
+      {
+        "pageid": 1709575,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השביעי/הכלל השני: בבשת פנים"
+      },
+      {
+        "pageid": 1709573,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השביעי/הקדמה"
+      },
+      {
+        "pageid": 1527605,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השישי"
+      },
+      {
+        "pageid": 1709577,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השישי/הכלל הראשון: בדרך ארץ"
+      },
+      {
+        "pageid": 1709578,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השישי/הכלל השני: בדברי שלום"
+      },
+      {
+        "pageid": 1709576,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השישי/הקדמה"
+      },
+      {
+        "pageid": 1709579,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השישי/חתימה"
+      },
+      {
+        "pageid": 1577300,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי"
+      },
+      {
+        "pageid": 1709585,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל החמישי: בכבוד אב ואם"
+      },
+      {
+        "pageid": 1709589,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל העשירי: לרדף אחר המצוות"
+      },
+      {
+        "pageid": 1709581,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל הראשון: למול את הזכרים"
+      },
+      {
+        "pageid": 1709584,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל הרביעי: לכבד שבתות וימים טובים ומועדים"
+      },
+      {
+        "pageid": 1709586,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל השביעי: לעשות צדקה ובזמן הראוי"
+      },
+      {
+        "pageid": 1725817,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל השישי: לישא אשה"
+      },
+      {
+        "pageid": 1709583,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל השלישי"
+      },
+      {
+        "pageid": 1709587,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל השמיני: לגמל חסד"
+      },
+      {
+        "pageid": 1709582,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל השני: לגדל את הבן"
+      },
+      {
+        "pageid": 1709588,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הכלל התשיעי: לדון דין אמת"
+      },
+      {
+        "pageid": 1709580,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/הקדמה"
+      },
+      {
+        "pageid": 1709590,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השלישי/חתימה"
+      },
+      {
+        "pageid": 1529586,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני"
+      },
+      {
+        "pageid": 1709596,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל החמישי: שלא ילבין פני חברו ברבים"
+      },
+      {
+        "pageid": 1709601,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל העשירי: שלא ידבר בדברי חלול השם"
+      },
+      {
+        "pageid": 1709592,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל הראשון: שלא ישב במושב לצים"
+      },
+      {
+        "pageid": 1709595,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל הרביעי: שלא יספר לשון הרע"
+      },
+      {
+        "pageid": 1709598,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל השביעי: שלא יחזיק במחלקת"
+      },
+      {
+        "pageid": 1709594,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל השלישי: שלא יחניף"
+      },
+      {
+        "pageid": 1709599,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל השמיני: שלא ימלא שחוק פיו בעולם הזה"
+      },
+      {
+        "pageid": 1709593,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל השני: שלא ידבר שקר"
+      },
+      {
+        "pageid": 1709597,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל הששי: שלא ישיח בשיחה בטלה"
+      },
+      {
+        "pageid": 1709600,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הכלל התשיעי: שלא יזכיר שם שמים לבטלה"
+      },
+      {
+        "pageid": 1709591,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/הקדמה"
+      },
+      {
+        "pageid": 1709602,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/הנר השני/חתימה"
+      },
+      {
+        "pageid": 1526088,
+        "ns": 0,
+        "title": "מנורת המאור (אבוהב)/חתימה"
+      }
+    ]
+  },
+  "second_pass_evidence": "tool/torahcloud_residual_sources_v2.json"
+}
