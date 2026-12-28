@@ -39,9 +39,14 @@ Future<ImportResult> importHqEtext(
   if (scholarly && (!sourceId.endsWith('-$language') || language != info.language)) {
     throw const FormatException('Scholarly witness language mismatch');
   }
+  final independentJudaica = RegExp(r'^sefaria-tc-[a-f0-9]{12}$').hasMatch(sourceId);
+  if (independentJudaica &&
+      (language != info.language || !path.endsWith('-json.json'))) {
+    throw const FormatException('Judaica witness language mismatch');
+  }
   final languages = switch (path.split('.').last) {
     'xml' => const {'ar', 'la'},
-    'json' => const {'he', 'arc'},
+    'json' => independentJudaica ? const {'he', 'en', 'de', 'fr', 'ar', 'jrb'} : const {'he', 'arc'},
     _ => scholarly ? {language} : const {'ar'},
   };
   if (!languages.contains(info.language)) {

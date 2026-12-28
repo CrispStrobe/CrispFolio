@@ -218,6 +218,8 @@ class Collection {
             'persian-translations',
             'vetera-commentaries-a',
             'vetera-commentaries-b',
+            'judaica-etext-a',
+            'judaica-etext-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -2934,6 +2936,26 @@ final List<Collection> collections = [
       'Original scholarly TEI with edition-specific credits. Arabic vowel marks are partial.',
       'Philosophy, medicine, mathematics and other historical texts.',
     ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'judaica-etext-a',
+    title: 'Jewish classics: independently sourced e-texts',
+    about: 'Historical Hebrew, Midrash, Jewish thought, mysticism and translations',
+    licence: 'CC-BY-4.0',
+    credit: 'Sefaria and the individual contributors named in each edition.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'judaica-etext-b',
+    title: 'Jewish classics: optional restricted e-texts',
+    about: 'Hebrew e-texts with non-commercial or share-alike grants',
+    licence: 'CC-BY-NC-4.0',
+    credit: 'Sefaria and the individual contributors named in each edition.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Tier B only; excluded from store builds. Respect each individual edition licence.'],
     build: _hqEdition,
   ),
   Collection(

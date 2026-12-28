@@ -1,0 +1,1372 @@
+{
+  "scope": "title-level discovery; source editions individually verified in torahcloud_editions.json",
+  "checked": "2026-12-28",
+  "counts": {
+    "new_verified": 47,
+    "unresolved": 9,
+    "identity_review": 4,
+    "reader_candidate": 9,
+    "tractate_inventory": 12
+  },
+  "entries": [
+    {
+      "shelf": "Chassidut",
+      "label": "Tanya",
+      "candidate_title": "Tanya",
+      "reader_matches": [
+        {
+          "registry": "hebrew_wikisource.json",
+          "id": "tanya-likkutei-amarim",
+          "title": "Tanya, Parts 1 and 3",
+          "licence": null,
+          "edition": "pointed"
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-703190ba1df2-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Kuntres HaHitpa'alut",
+      "candidate_title": "Kuntres HaHitpaalut",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Sha'arei Orah",
+      "candidate_title": "Sha'arei Orah",
+      "status": "identity_review",
+      "note": "Homonymous works; confirm author/edition first."
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Torat Chaim",
+      "candidate_title": "Torat Chaim",
+      "status": "identity_review",
+      "note": "Homonymous works; confirm author/edition first."
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Derech Mitzvotecha",
+      "candidate_title": "Derech Mitzvotecha",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Keter Shem Tov",
+      "candidate_title": "Keter Shem Tov",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "keter-shem-tov",
+          "title": "Keter Shem Tov",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-3f0864961b9d-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Tzava'at HaRivash",
+      "candidate_title": "Tzava'at HaRivash",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "tzavaat-harivash",
+          "title": "Tzava'at HaRivash",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-f9162ae904e2-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Bnei Yissaschar",
+      "candidate_title": "Bnei Yissaschar",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "bnei-yissaschar",
+          "title": "Bnei Yissaschar",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-1578376fbf98-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Mei HaShiloach",
+      "candidate_title": "Mei HaShiloach",
+      "reader_matches": [
+        {
+          "registry": "sefaria_vocalized_works.json",
+          "id": "mei-hashiloach",
+          "title": "Mei HaShiloach",
+          "licence": "CC0-1.0",
+          "edition": "Sefaria Vocalized Edition"
+        }
+      ],
+      "hf_work_matches": [
+        "mordechai-leiner/mei-hashiloach"
+      ],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Maor Einayim",
+      "candidate_title": "Me'or Einayim",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "meor-einayim",
+          "title": "Me'or Einayim",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-b9a30edd3763-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Noam Elimelech",
+      "candidate_title": "Noam Elimelekh",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "noam-elimelekh",
+          "title": "Noam Elimelekh",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-2414c60c53df-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Chassidut",
+      "label": "Sippurei Maasiyot",
+      "candidate_title": "Sippurei Maasiyot",
+      "reader_matches": [
+        {
+          "registry": "sefaria_bible_works.json",
+          "id": "sippurei-maasiyot",
+          "title": "Sippurei Maasiyot",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-5e37a8a065ac-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Bereshit Rabbah",
+      "candidate_title": "Bereshit Rabbah",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "bereshit-rabbah",
+          "title": "Bereshit Rabbah",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Daat Bereshit Rabbah"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/bereshit-rabbah"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-2334e65626ac-en",
+        "sefaria-tc-82de9f9df26c-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Shemot Rabbah",
+      "candidate_title": "Shemot Rabbah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-080591faf16f-en",
+        "sefaria-tc-031425edae8a-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Vayikra Rabbah",
+      "candidate_title": "Vayikra Rabbah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-06b5075c2543-en",
+        "sefaria-tc-9b8b1c98df3d-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Bamidbar Rabbah",
+      "candidate_title": "Bamidbar Rabbah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-2926fcbeb837-en",
+        "sefaria-tc-7d73e5bfbb3f-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Devarim Rabbah",
+      "candidate_title": "Devarim Rabbah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-45a936600dbc-en",
+        "sefaria-tc-4b8d5d9dd88c-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Shir HaShirim Rabbah",
+      "candidate_title": "Shir HaShirim Rabbah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-29fe268c2e93-en",
+        "sefaria-tc-581b32cd990f-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Midrash Tanchuma",
+      "candidate_title": "Midrash Tanchuma",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-81bd40c75a8a-he",
+        "sefaria-tc-afb9106b4884-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Midrash Tanchuma Buber",
+      "candidate_title": "Midrash Tanchuma Buber",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "midrash-tanchuma-buber",
+          "title": "Midrash Tanchuma Buber",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Midrash Tanhuma haKadum veHaYashan, S. Buber, 1885"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/midrash-tanchuma-buber"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-2979d331acbd-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Pesikta Rabbati",
+      "candidate_title": "Pesikta Rabbati",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "pesikta-rabbati",
+          "title": "Pesikta Rabbati",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "OYW"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/pesikta-rabbati"
+      ],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Pesikta DeRav Kahana",
+      "candidate_title": "Pesikta DeRav Kahana",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "pesikta-derav-kahana",
+          "title": "Pesikta DeRav Kahana",
+          "licence": "CC-BY-4.0",
+          "edition": "Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/pesikta-derav-kahana"
+      ],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Sifrei Devarim",
+      "candidate_title": "Sifrei Devarim",
+      "reader_matches": [
+        {
+          "registry": "sefaria_vocalized_works.json",
+          "id": "sifrei-devarim",
+          "title": "Sifrei Devarim",
+          "licence": "CC0-1.0",
+          "edition": "Sefaria Vocalized Edition"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/sifrei-devarim"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-535368258a75-he",
+        "sefaria-tc-b75d2b2949fb-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Mekhilta DeRabbi Shimon",
+      "candidate_title": "Mekhilta DeRabbi Shimon Ben Yochai",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "mekhilta-derabbi-shimon-ben-yochai",
+          "title": "Mekhilta DeRabbi Shimon Ben Yochai",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Mechilta de-Rabbi Simon b. Jochai, Dr. D. Hoffman, Frankfurt 1905"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/mekhilta-derabbi-shimon-ben-yochai"
+      ],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Tanna DeBei Eliyahu Rabbah",
+      "candidate_title": "Tanna DeBei Eliyahu Rabbah",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "tanna-debei-eliyahu-rabbah",
+          "title": "Tanna DeBei Eliyahu Rabbah",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "OYW (segmentation according to Warsaw 1880)"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/tanna-debei-eliyahu-rabbah"
+      ],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Tanna DeBei Eliyahu Zuta",
+      "candidate_title": "Tanna DeBei Eliyahu Zuta",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "tanna-debei-eliyahu-zuta",
+          "title": "Tanna DeBei Eliyahu Zuta",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Tanna deBei Eliyahu Zuta"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/tanna-debei-eliyahu-zuta"
+      ],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Seder Olam Rabbah",
+      "candidate_title": "Seder Olam Rabbah",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "seder-olam-rabbah",
+          "title": "Seder Olam Rabbah",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-a2ebafc6706d-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Pirkei DeRabbi Eliezer",
+      "candidate_title": "Pirkei DeRabbi Eliezer",
+      "reader_matches": [
+        {
+          "registry": "sefaria_vocalized_works.json",
+          "id": "pirkei-derabbi-eliezer",
+          "title": "Pirkei DeRabbi Eliezer",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition"
+        }
+      ],
+      "hf_work_matches": [
+        "midrash/pirkei-derabbi-eliezer"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-986b073f78ba-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Classical Midrash",
+      "label": "Avot DeRabbi Natan",
+      "candidate_title": "Avot DeRabbi Natan",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-34d3b0229908-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Halakhah",
+      "label": "Ben Ish Hai",
+      "candidate_title": "Ben Ish Hai",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "ben-ish-hai-laws",
+          "title": "Ben Ish Hai, Laws",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-e3982953e6b9-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Halakhah",
+      "label": "Ahavat Chesed",
+      "candidate_title": "Ahavat Chesed",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-2649924ffc83-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Halakhah",
+      "label": "Chafetz Chaim",
+      "candidate_title": "Chafetz Chaim",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "chafetz-chaim",
+          "title": "Chafetz Chaim",
+          "licence": "CC-BY-SA-4.0",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-7fab1ced49c9-he",
+        "sefaria-tc-e2f60ceafa75-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Halakhah",
+      "label": "Kitzur Shulchan Aruch",
+      "candidate_title": "Kitzur Shulchan Arukh",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "kitzur-shulchan-arukh",
+          "title": "Kitzur Shulchan Arukh",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-4414be880c02-he",
+        "sefaria-tc-09de7b75d6b5-en",
+        "sefaria-tc-39c2ed68be22-de"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Moreh Nevukhim",
+      "candidate_title": "Guide for the Perplexed",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "guide-for-the-perplexed",
+          "title": "Guide for the Perplexed",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Moreh Nevuchim, translated by Ibn Tibon"
+        }
+      ],
+      "hf_work_matches": [
+        "moses-maimonides/guide-for-the-perplexed"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-b3d4934366b6-fr"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Netivot Olam",
+      "candidate_title": "Netivot Olam",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "netivot-olam",
+          "title": "Netivot Olam",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-9ef5ba9d2c43-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Tiferet Yisrael",
+      "candidate_title": "Tiferet Yisrael",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "tiferet-yisrael",
+          "title": "Tiferet Yisrael",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-3a32aeb15428-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Drashot Maharal",
+      "candidate_title": "Drashot Maharal",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "drashot-maharal",
+          "title": "Drashot Maharal",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-2fd61b4a3ec6-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Torat HaOlah",
+      "candidate_title": "Torat HaOlah",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "torat-haolah",
+          "title": "Torat HaOlah",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-3bc6232e907e-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Gevurot Hashem",
+      "candidate_title": "Gevurot Hashem",
+      "reader_matches": [
+        {
+          "registry": "hebrew_wikisource.json",
+          "id": "maharal-gevurot-hashem",
+          "title": "Gevurot Hashem",
+          "licence": null,
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Netzach Yisrael",
+      "candidate_title": "Netzach Yisrael",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Be'er HaGolah",
+      "candidate_title": "Be'er HaGolah",
+      "reader_matches": [
+        {
+          "registry": "hebrew_wikisource.json",
+          "id": "maharal-beer-hagolah",
+          "title": "Be'er HaGolah",
+          "licence": null,
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Ner Mitzvah",
+      "candidate_title": "Ner Mitzvah",
+      "reader_matches": [
+        {
+          "registry": "hebrew_wikisource.json",
+          "id": "ner-mitzvah",
+          "title": "Ner Mitzvah",
+          "licence": null,
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "reader_candidate"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Derashot HaRan",
+      "candidate_title": "Derashot HaRan",
+      "reader_matches": [
+        {
+          "registry": "hebrew_wikisource.json",
+          "id": "drashot-haran",
+          "title": "Derashot HaRan",
+          "licence": null,
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-a205c544f076-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Parashat Derakhim",
+      "candidate_title": "Parashat Derakhim",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Akeidat Yitzchak",
+      "candidate_title": "Akeidat Yitzchak",
+      "reader_matches": [
+        {
+          "registry": "sefaria_hebrew_works.json",
+          "id": "akeidat-yitzchak",
+          "title": "Akeidat Yitzchak",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": "Akeidat Yitzchak, Pressburg 1849"
+        }
+      ],
+      "hf_work_matches": [
+        "isaac-arama/akeidat-yitzchak"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-abbb3b4ba91f-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Kuzari",
+      "candidate_title": "Kuzari",
+      "reader_matches": [
+        {
+          "registry": "sefaria_bible_works.json",
+          "id": "kuzari",
+          "title": "Kuzari",
+          "licence": "CC-BY-SA-4.0",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [
+        "judah-halevi/kuzari"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-54af9f3de9d0-en",
+        "sefaria-tc-4603b8bfeec1-he",
+        "sefaria-tc-d0d9cb64303c-ar"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Jewish Thought",
+      "label": "Sefer HaIkkarim",
+      "candidate_title": "Sefer HaIkkarim",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "sefer-haikkarim",
+          "title": "Sefer HaIkkarim",
+          "licence": "CC-BY-4.0",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-40966a9e7794-he",
+        "sefaria-tc-f69671102b04-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Shenei Luchot HaBerit",
+      "candidate_title": "Shenei Luchot HaBerit",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-a10e4808c3aa-he",
+        "sefaria-tc-4091586888b4-he",
+        "sefaria-tc-f3e1f8b617b3-he",
+        "sefaria-tc-9b7ed66530b3-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Aderet Eliyahu",
+      "candidate_title": "Aderet Eliyahu",
+      "status": "identity_review",
+      "note": "Homonymous works; confirm author/edition first."
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Nachal Kedumim",
+      "candidate_title": "Nachal Kedumim on Torah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-ebf0d9aea84b-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Megaleh Amukot: 252 Ofanim",
+      "candidate_title": "Megalleh Amukkot on Parashat VaEtchanan",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "megalleh-amukkot-on-parashat-vaetchanan",
+          "title": "Megalleh Amukkot on Parashat VaEtchanan",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-f8102b1a877c-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Megaleh Amukot on Torah",
+      "candidate_title": "Megalleh Amukkot on Torah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-0af05295f615-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Siftei Kohen",
+      "candidate_title": "Siftei Kohen on Torah",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Ben Ish Hai Drashot",
+      "candidate_title": "Ben Ish Hai, Derashot",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "ben-ish-hai-sermons",
+          "title": "Ben Ish Hai, Sermons",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-a0e21e9240f1-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Chomat Anakh",
+      "candidate_title": "Chomat Anakh",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Yalkut Reuveni",
+      "candidate_title": "Yalkut Reuveni",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Paaneach Raza",
+      "candidate_title": "Paaneach Raza",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Kabbalah",
+      "label": "Panim Yafot",
+      "candidate_title": "Panim Yafot",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [],
+      "status": "unresolved"
+    },
+    {
+      "shelf": "Mishnah",
+      "label": "Seder Zeraim",
+      "candidate_title": "Zeraim",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.mishnah.berakhot",
+        "sefaria.mishnah.bikkurim",
+        "sefaria.mishnah.challah",
+        "sefaria.mishnah.demai",
+        "sefaria.mishnah.kilayim",
+        "sefaria.mishnah.maaser-sheni",
+        "sefaria.mishnah.maasrot",
+        "sefaria.mishnah.orlah",
+        "sefaria.mishnah.peah",
+        "sefaria.mishnah.sheviit",
+        "sefaria.mishnah.terumot"
+      ],
+      "reader_licences": [
+        "unresolved"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Mishnah",
+      "label": "Seder Moed",
+      "candidate_title": "Moed",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.mishnah.beitzah",
+        "sefaria.mishnah.chagigah",
+        "sefaria.mishnah.eruvin",
+        "sefaria.mishnah.megillah",
+        "sefaria.mishnah.moed-katan",
+        "sefaria.mishnah.pesachim",
+        "sefaria.mishnah.rosh-hashanah",
+        "sefaria.mishnah.shabbat",
+        "sefaria.mishnah.shekalim",
+        "sefaria.mishnah.sukkah",
+        "sefaria.mishnah.ta-anit",
+        "sefaria.mishnah.yoma"
+      ],
+      "reader_licences": [
+        "unresolved"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Mishnah",
+      "label": "Seder Nashim",
+      "candidate_title": "Nashim",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.mishnah.gittin",
+        "sefaria.mishnah.ketubot",
+        "sefaria.mishnah.kiddushin",
+        "sefaria.mishnah.nazir",
+        "sefaria.mishnah.nedarim",
+        "sefaria.mishnah.sotah",
+        "sefaria.mishnah.yevamot"
+      ],
+      "reader_licences": [
+        "unresolved"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Mishnah",
+      "label": "Seder Nezikin",
+      "candidate_title": "Nezikin",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.mishnah.avodah-zarah",
+        "sefaria.mishnah.bava-batra",
+        "sefaria.mishnah.bava-kamma",
+        "sefaria.mishnah.bava-metzia",
+        "sefaria.mishnah.eduyot",
+        "sefaria.mishnah.horayot",
+        "sefaria.mishnah.makkot",
+        "sefaria.mishnah.sanhedrin",
+        "sefaria.mishnah.shevuot",
+        "sefaria.mishnah.pirkei-avot"
+      ],
+      "reader_licences": [
+        "unresolved"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Mishnah",
+      "label": "Seder Kodashim",
+      "candidate_title": "Kodashim",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.mishnah.arakhin",
+        "sefaria.mishnah.bekhorot",
+        "sefaria.mishnah.chullin",
+        "sefaria.mishnah.keritot",
+        "sefaria.mishnah.kinnim",
+        "sefaria.mishnah.meilah",
+        "sefaria.mishnah.menachot",
+        "sefaria.mishnah.middot",
+        "sefaria.mishnah.tamid",
+        "sefaria.mishnah.temurah",
+        "sefaria.mishnah.zevachim"
+      ],
+      "reader_licences": [
+        "unresolved"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Mishnah",
+      "label": "Seder Tahorot",
+      "candidate_title": "Tahorot",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.mishnah.kelim",
+        "sefaria.mishnah.makhshirin",
+        "sefaria.mishnah.mikvaot",
+        "sefaria.mishnah.negaim",
+        "sefaria.mishnah.niddah",
+        "sefaria.mishnah.oholot",
+        "sefaria.mishnah.oktzin",
+        "sefaria.mishnah.parah",
+        "sefaria.mishnah.tahorot",
+        "sefaria.mishnah.tevul-yom",
+        "sefaria.mishnah.yadayim",
+        "sefaria.mishnah.zavim"
+      ],
+      "reader_licences": [
+        "unresolved"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Musar",
+      "label": "Chovot HaLevavot",
+      "candidate_title": "Duties of the Heart",
+      "reader_matches": [
+        {
+          "registry": "sefaria_vocalized_works.json",
+          "id": "duties-of-the-heart",
+          "title": "Duties of the Heart",
+          "licence": "CC0-1.0",
+          "edition": "Sefaria Vocalized Edition"
+        }
+      ],
+      "hf_work_matches": [
+        "bahya-ibn-paquda/duties-of-the-heart"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-57cefc2c21fe-he",
+        "sefaria-tc-dfee25a763ec-he",
+        "sefaria-tc-adf3f9d75c1b-en",
+        "sefaria-tc-8917b9fa3ad7-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Sha'arei Teshuvah",
+      "candidate_title": "Sha'arei Teshuvah",
+      "reader_matches": [
+        {
+          "registry": "sefaria_vocalized_works.json",
+          "id": "sha-arei-teshuvah",
+          "title": "Sha'arei Teshuvah",
+          "licence": "CC0-1.0",
+          "edition": "Sefaria Vocalized Edition"
+        }
+      ],
+      "hf_work_matches": [
+        "yonah-of-gerona/sha-arei-teshuvah"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-e94bf52f907f-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Ohr Yisrael",
+      "candidate_title": "Ohr Yisrael",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "ohr-yisrael",
+          "title": "Ohr Yisrael",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-912840127e4d-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Kad HaKemach",
+      "candidate_title": "Kad HaKemach",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "kad-hakemach",
+          "title": "Kad HaKemach",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-759d1fc6571f-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Shemirat HaLashon",
+      "candidate_title": "Shemirat HaLashon",
+      "reader_matches": [],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-d7d768eb7c27-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Kav HaYashar",
+      "candidate_title": "Kav HaYashar",
+      "reader_matches": [
+        {
+          "registry": "sefaria_bible_works.json",
+          "id": "kav-hayashar",
+          "title": "Kav HaYashar",
+          "licence": "CC-BY-4.0",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-49cb8fa38377-he",
+        "sefaria-tc-021516282d18-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Orchot Tzadikim",
+      "candidate_title": "Orchot Tzadikim",
+      "reader_matches": [
+        {
+          "registry": "sefaria_bible_works.json",
+          "id": "orchot-tzadikim",
+          "title": "Orchot Tzadikim",
+          "licence": "CC-BY-SA-4.0",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-4b4de9ab9d0e-he",
+        "sefaria-tc-7a2d3427dbe6-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Menorat HaMaor",
+      "candidate_title": "Menorat HaMaor",
+      "status": "identity_review",
+      "note": "Homonymous works; confirm author/edition first."
+    },
+    {
+      "shelf": "Musar",
+      "label": "Nefesh HaChaim",
+      "candidate_title": "Nefesh HaChayim",
+      "reader_matches": [
+        {
+          "registry": "hebrew_wikisource.json",
+          "id": "nefesh-hachayim",
+          "title": "Nefesh HaChayim",
+          "licence": null,
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-e31a4c69c97d-he"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Mesillat Yesharim",
+      "candidate_title": "Mesillat Yesharim",
+      "reader_matches": [
+        {
+          "registry": "sefaria_vocalized_works.json",
+          "id": "mesillat-yesharim",
+          "title": "Mesillat Yesharim",
+          "licence": "CC0-1.0",
+          "edition": "Sefaria Vocalized Edition"
+        }
+      ],
+      "hf_work_matches": [
+        "moshe-chaim-luzzatto/mesillat-yesharim"
+      ],
+      "verified_new_editions": [
+        "sefaria-tc-90d36a0b513e-he",
+        "sefaria-tc-e301bac6bb0e-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Musar",
+      "label": "Derech Hashem",
+      "candidate_title": "Derekh Hashem",
+      "reader_matches": [
+        {
+          "registry": "sefaria_library_works.json",
+          "id": "derekh-hashem",
+          "title": "Derekh Hashem",
+          "licence": "LicenseRef-Public-Domain",
+          "edition": null
+        }
+      ],
+      "hf_work_matches": [],
+      "verified_new_editions": [
+        "sefaria-tc-fbf398924ca1-he",
+        "sefaria-tc-4423477c7993-en"
+      ],
+      "status": "new_verified"
+    },
+    {
+      "shelf": "Talmud Bavli",
+      "label": "Seder Zeraim",
+      "candidate_title": "Zeraim",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.bavli.berakhot"
+      ],
+      "reader_licences": [
+        "CC-BY-SA-4.0"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Talmud Bavli",
+      "label": "Seder Moed",
+      "candidate_title": "Moed",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.bavli.beitzah",
+        "sefaria.bavli.chagigah",
+        "sefaria.bavli.eruvin",
+        "sefaria.bavli.megillah",
+        "sefaria.bavli.moed-katan",
+        "sefaria.bavli.pesachim",
+        "sefaria.bavli.rosh-hashanah",
+        "sefaria.bavli.shabbat",
+        "sefaria.bavli.sukkah",
+        "sefaria.bavli.taanit",
+        "sefaria.bavli.yoma"
+      ],
+      "reader_licences": [
+        "CC-BY-SA-4.0"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Talmud Bavli",
+      "label": "Seder Nashim",
+      "candidate_title": "Nashim",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.bavli.gittin",
+        "sefaria.bavli.ketubot",
+        "sefaria.bavli.kiddushin",
+        "sefaria.bavli.nazir",
+        "sefaria.bavli.nedarim",
+        "sefaria.bavli.sotah",
+        "sefaria.bavli.yevamot"
+      ],
+      "reader_licences": [
+        "CC-BY-SA-4.0"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Talmud Bavli",
+      "label": "Seder Nezikin",
+      "candidate_title": "Nezikin",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.bavli.avodah-zarah",
+        "sefaria.bavli.bava-batra",
+        "sefaria.bavli.bava-kamma",
+        "sefaria.bavli.bava-metzia",
+        "sefaria.bavli.horayot",
+        "sefaria.bavli.makkot",
+        "sefaria.bavli.sanhedrin",
+        "sefaria.bavli.shevuot"
+      ],
+      "reader_licences": [
+        "CC-BY-SA-4.0"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Talmud Bavli",
+      "label": "Seder Kodashim",
+      "candidate_title": "Kodashim",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.bavli.arakhin",
+        "sefaria.bavli.bekhorot",
+        "sefaria.bavli.chullin",
+        "sefaria.bavli.keritot",
+        "sefaria.bavli.meilah",
+        "sefaria.bavli.menachot",
+        "sefaria.bavli.tamid",
+        "sefaria.bavli.temurah",
+        "sefaria.bavli.zevachim"
+      ],
+      "reader_licences": [
+        "CC-BY-SA-4.0"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    },
+    {
+      "shelf": "Talmud Bavli",
+      "label": "Seder Tahorot",
+      "candidate_title": "Tahorot",
+      "status": "tractate_inventory",
+      "registered_tractates": [
+        "sefaria.bavli.niddah"
+      ],
+      "reader_licences": [
+        "CC-BY-SA-4.0"
+      ],
+      "note": "Registered rows only, not a complete or rights-verified seder claim."
+    }
+  ]
+}

@@ -91,4 +91,26 @@ void main() {
     expect(pack.refs[0], 'Preface.1');
     expect(pack.passageText(0), 'מִלָּה');
   });
+
+  test('independent Judaica preserves translated passages and checks language', () async {
+    final bytes = utf8.encode('{"text":{"Preface":["A translated text"]}}');
+    final place = 'authors/a/works/w/sefaria-tc-abcdef012345/en-json.json|${sha256.convert(bytes)}';
+    final info = PackInfo(
+      id: 'test-judaica',
+      title: 'Test',
+      language: 'en',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Test',
+      source: 'https://example.org',
+    );
+    final result = await importHqEtext(info, place, Loader((_, {range}) async => bytes), revision);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.refs[0], 'Preface.1');
+    expect(pack.passageText(0), 'A translated text');
+    await expectLater(
+      importHqEtext(info, place.replaceFirst('en-json', 'he-json'),
+          Loader((_, {range}) async => bytes), revision),
+      throwsFormatException,
+    );
+  });
 }

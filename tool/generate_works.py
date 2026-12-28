@@ -1554,6 +1554,8 @@ COLLECTIONS = {
     'humarec': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('humarec'),
     'ayn-nazar': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('ayn-nazar'),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
+    'judaica-etext-a': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-a'),
+    'judaica-etext-b': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-b'),
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
