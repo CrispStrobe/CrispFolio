@@ -112,6 +112,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `sefaria-pointed` | Sefaria-Export | 10 works | Public domain, CC BY 4.0 and CC BY-SA 4.0 | Further pointed works. Same list, see below |
 | `talmud-commentaries` | Sefaria-Export | 77 works | Public domain; Rashi and Tosafot on Sanhedrin CC BY-SA 4.0 | Rashi, Rashbam, Tosafot, Ran and Mefaresh on the Babylonian Talmud, 4.9 million words, unpointed. [Files and versions](../tool/sefaria_talmud_works.json), see below |
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
+| `talmud-acharonim` | Sefaria-Export | 227 works | Public domain | *Shita Mekubetzet*, *Chokhmat Shlomo*, Maharsha on the laws, Maharam, Maharam Schiff, *Be'er Sheva*, *Penei Yehoshua*, *Gevurat Ari*, Akiva Eiger, Chatam Sofer and Rashash, 9.7 million words, unpointed. A program found the lines. [Files and versions](../tool/sefaria_acharonim_works.json), see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
 | `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
 | `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
@@ -712,8 +713,9 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
 
 ### Commentaries on the Talmud and the Mishneh Torah from Sefaria
 
-`python3 tool/sefaria_talmud_works.py` chooses the files and writes `tool/sefaria_talmud_works.json`; then run
-`python3 tool/generate_works.py . talmud-commentaries talmud-novellae mishneh-torah`.
+`python3 tool/sefaria_talmud_works.py` chooses the files and writes `tool/sefaria_talmud_works.json` and
+`tool/sefaria_acharonim_works.json`; then run
+`python3 tool/generate_works.py . talmud-commentaries talmud-novellae talmud-acharonim mishneh-torah`.
 
 - **`talmud-commentaries`**: a text for each commentator and tractate, such as `talmud-commentaries.rashi.berakhot`. `2a.3` has
   what is said on line 3 of leaf 2a in `sefaria.bavli.berakhot`, a line for each comment. All 84,858 places exist in the
@@ -721,10 +723,16 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   comments that describe a shape, are left out, too, with a warning.
 - **`talmud-novellae`**: the same for commentaries whose files number only the comments on a page. The import reads the
   tractate, too, and finds the line that each comment quotes ([how, and how often it is right](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
-  All 43,928 places exist in the tractates. Left out are commentaries on Rashi and Tosafot (Maharsha's *Chidushei Halachot*, Maharam)
-  and on the Rif (Ran, *Nimukei Yosef*), and Meiri on Eruvin, since the program finds too few of their lines; the *Halachot* of the
+  All 43,928 places exist in the tractates. Left out are commentaries
+  on the Rif (Ran, *Nimukei Yosef*), and Meiri on Eruvin, since the program finds too few of their lines; the *Halachot* of the
   Rosh, which have chapters, not pages (they are in `hebrew-law`); and 17 tractates of Rashba in the new edition of Oraita ("Gerlitz"), which Sefaria
   gives as in the public domain without a reason.
+- **`talmud-acharonim`**: later commentaries, from prints of 1861 to 1908 and the Talmud of Vilna. They explain Rashi and the Tosafists
+  as well, so the import finds their lines there, too. All 227 were imported: 92,549 comments, no letters lost. *Shita Mekubetzet* on
+  Berakhot has the numbers of the lines itself. Chatam Sofer's second series on Chullin and Ketubot has places such as
+  `Mahadurah Tanina.2a.3`, which do not stand beside the tractate. Left out are *Haflaah* and *Chiddushei HaRim*, since too many
+  lines are wrong; Azulai (editions of 1959 and 1960) and Yosef Chaim of Baghdad (2019), which are new; and *Arukh LaNer*, Jacob
+  Emden, *Shita Mekubetzet* on Ketubot and others whose licence Sefaria does not know.
 - **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
 
