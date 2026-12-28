@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Vocabulary study in collections.** Added explicit edition selection, edition-specific identities for ambiguous analyses, skill-specific review intervals, interlinear status labels and filtering for installed Android voices. The quiz, evidence list, command line and TSV export now retain the supporting gloss occurrence even beyond the sample limit. The reader checks the original passage, token and analysis before opening a study example.
+- **[Greek reader](https://github.com/CrispStrobe/CrispFolio/actions/runs/52389799897).** Verified 2,060 lines in 145 sections of Moss at revision `f307b714`. The transcription is CC BY-NC 4.0, available only in Tier B.
+- **Compact lexical reader.** The Dart reader uses a bounded 512 KiB cache and preserves the native Arabic folding rules. The initial comparison matched full native JSON on 96 queries each for ChainBank and WordNet. The compiled JavaScript fixture passed in Node.
+- **Independent editions.** The [first Judaica publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52385030599) verified 324 reader pins at `ddcf663e`. The [next 42 editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) at `0e4e12ef` passed digest checks and yielded 37,674 passages. The [correspondence and Latin publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52387680650) verified 42 files at `482889ba` with four Python and 74 Dart collection checks.
+- **[Pages release f5ae665f](https://github.com/CrispStrobe/CrispFolio/actions/runs/52388067950).** Verified 199 deployed assets and 81 model entries. The run passed 401 Dart tests and 166 Flutter tests, with three Dart skips.
+
 - **Far more Greek words linked with their Latin.** The list of the words that render each other is learned anew, from 144 volumes of the Patrologia Graeca instead of 45, and with the
   rarer renderings. Against links made by hand in the New Testament the app now finds 85.5 % (78.5 % with the old list, 64 % before the small words were linked), and 96 % of its links are right, as before.
   In works that the list was not learned from: Theodoret on Romans 70 % of the words instead of 59, Cosmas 51 instead of 42, Agathias 34 instead of 26.
