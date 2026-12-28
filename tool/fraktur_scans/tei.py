@@ -11,7 +11,7 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     starts    of sermons: number, first page, heading; `end` the last page; `cuts` where one of them holds two; [number, page, heading, top] where one begins within a page; then [page, top] of its end where the next is left out; [page, top] in place of the first top is where its text begins
     opening   of a speech: how the text below the title begins, where it is in the same type
     before    `volume`, `starts` and `end` of an earlier volume, where the sermons run through two
-    letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading
+    letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading. With `cap` they are named, `1. Cap.`
     verses    the text of a chapter may begin with a verse in spaced type like the heading above it
     summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
     until     [page, top] where the text ends, if it ends within a page
@@ -459,23 +459,93 @@ def beside(T):
     return [x for x in S if x[1]]
 
 
+def counted(P, last):
+    """The chapters of a letter that are named, `1. Cap. Als ich`, `Cap. 1. Überschrift`, `2. Frage.`; or only counted, after such ones."""
+    C = []
+    cap, ask = r'[CEG] ?a ?[pv](?:itel)?\b\W{1,3}', r'[FSH][rv]age\b\W{1,3}'
+    named = rf'(?:\w{{1,3}}[.,]? ?{cap}|{cap}\w{{1,3}}[.,] ?|\w{{0,3}}[.,]? ?{ask})'
+    split = [
+        (pg, k if i == 0 or len(x) > 150 else 'head', x)
+        for pg, k, t in P
+        for i, x in enumerate(re.split(rf'(?<=[.!?“)])(?: [ö„—])? „?(?={named}[A-ZÄÖÜ„(])', t))
+    ]
+    for i, (pg, k, t) in enumerate(split):
+        t = re.sub(r'(?:^|(?<=[.!?“] ))\wntwort\W{0,3}$', '', t)
+        m = re.match(rf'\W{{0,3}}(\w{{1,3}})[.,]? ?{cap}|\W{{0,3}}{cap}(\w{{1,3}})[.,] ?|\W{{0,3}}(\w{{0,3}})[.,]? ?{ask}', t)
+        n = C[-1][0] + 1 if C else 1
+        if not m:
+            later = any(re.match(rf'\W{{0,2}}{n}[.,]? ?{cap}', x) for _, _, x in split[i:])
+            m = not later and re.match(rf'\W{{0,2}}{n}\. ', t) or not C and re.match(r'\W{0,2}\. (?=[A-ZÄÖÜ])', t)
+        if m and n <= last:
+            said = next((x for x in m.groups() if x), '')
+            if said.isdigit() and n < int(said) <= last and n not in readings(said):
+                n = int(said)
+            C.append([n, pg, t[m.end() :] if k == 'head' else '', [] if k == 'head' else [('p', t[m.end() :])]])
+        elif C and t:
+            C[-1][3].append((k, t))
+    # the first words of a text may be read as a heading
+    return [[n, pg, h, T] if T else [n, pg, '', [('p', h)]] for n, pg, h, T in parted(C)]
+
+
 def letters(w):
     """Letters whose sections have headings of their own, `2. Von der Demuth.`; the introductions above them are left out."""
     out = []
-    for (n, title, a, top, z, end, last), v in sorted(((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: x[0][0]):
-        P, _ = stream(v, a, z, begin={a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)})
-        # the title of the next letter
-        while P[-1][1] != 'p':
+    for (n, title, a, top, z, end, last), v in sorted(
+        ((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: (int(re.match(r'\d+', str(x[0][0]))[0]), str(x[0][0]))
+    ):
+        P, _ = stream(v, a, z, begin={a: (top, end)} if a == z else {a: (top, 9**9), z: (0, end)}, near=6 if w.get('cap') else 0)
+        # the title of the next letter, but not the names of those who signed
+        while P[-1][1] != 'p' and not re.match('Ich .*[.]$', P[-1][2]):
             P.pop()
         # a note whose first mark is misread
-        P = [x for x in P if x[1] != 'title' and not re.match(r'[2-9]\) ', x[2])]
+        P = [x for x in P if (x[1] != 'title' or w.get('cap') and re.search('[FSH][rv]age', x[2])) and not re.match(r'[2-9]\) ', x[2])]
         S = []
         if last:
-            C = parted(chapters(P, last, 1, '.'))
-            i = P.index(next(x for x in P if C[0][2][:20] in x[2] or C[0][3] and C[0][3][0][1][:20] in x[2]))
+            C = counted(P, last) if w.get('cap') else parted(chapters(P, last, 1, '.'))
+            i = P.index(next(x for x in P if C[0][2] and C[0][2][:20] in x[2] or C[0][3] and C[0][3][0][1][:20] in x[2]))
             S = [(None, [t for _, _, t in P[:i]])] + [(m, [t for _, t in T], re.sub(r'(?<=[a-zäöüß][.!?]) \d+$', '', h)) for m, _, h, T in C]
+        elif w.get('cap'):
+            S = numbered([t for _, _, t in P])
         out.append((n, a, title, [s for s in S if s[1]] or [(None, [t for _, _, t in P])]))
     return out
+
+
+def numbered(T):
+    """The sections of a letter that begin `1. Seit Langem`, `2. (1. Cap.) Ein Diakon darf nicht …`; the numbers may have headings."""
+    S = [[None, []]]
+    # the chapters of the old collection stand above the number, `Cap. II.`
+    T = [t for t in (re.sub(r'(?:^|(?<=[^\W\d])(?=\W*C)|(?<=[.!?“]) (?:ö )?)\W{0,3}C ?a ?p\. ?[IVX]+\W{0,2}$', '', t) for t in T) if t.strip()]
+    old = r'(?:\(?\W?(?:\w{1,3}\.? ?(?:u\. \w\. )?)?C ?a ?p\.?\W? ?(?:(?:\d{1,3}|[IVX]{1,4})\b\.? ?|\w{1,3}\. ?)?\)?\W{0,3} ?|\(\w{1,2}\.\) )?'
+    start = rf'\. ?{old}(?=\W{{0,2}}(?:[A-ZÄÖÜ]|über)|[ .…]{{3}})'
+    while T:
+        t = T.pop(0)
+        n = (S[-1][0] or 0) + 1
+        m = re.match(rf'\W{{0,2}}(\w{{1,3}}){start}', t) or n > 2 and re.match(rf'({n})\. ?(?=[a-zäöü]{{2}})', t)
+        k = 0
+        if m and (m[1] == str(n) or n in readings(m[1]) and not (m[1].isdigit() or n > 3 and m[1] in ('I', 'II', 'III'))):
+            k = n
+        # the number before is lost
+        elif m and m[1].isdigit() and n < int(m[1]) < n + 4 and not any(re.match(rf'\W{{0,2}}{n}{start}', x) for x in T[:20]):
+            k = int(m[1])
+        # the number is misread: it stands where only this one is missing
+        elif m and n > 1 and (set(m[1]) & set(str(n)) or (m[1], n) == ('S', 8)):
+            after = [x for x in T[:12] if re.match(rf'\W{{0,2}}{n + 1}{start}', x)]
+            k = n if after and not any(re.match(rf'\W{{0,2}}{n}{start}', x) for x in T[: T.index(after[0])]) else 0
+        if k:
+            S.append([k, [re.sub('^über', 'Über', t[m.end() :])]])
+            t = S[-1][1].pop()
+        # the number within a paragraph
+        m = re.search(rf'(?<=[.!?“)\]]) {S[-1][0] + 1}{start}', t) if len(S) > 1 else None
+        if m:
+            T.insert(0, t[m.start() + 1 :])
+            t = t[: m.start()]
+        S[-1][1].append(t)
+    if len(S) < 3:
+        return []
+    # headings, if most of the sections have one
+    short = lambda x: len(x[1]) > 1 and len(x[1][0]) < 260
+    named = sum(map(short, S[1:])) * 2 > len(S) - 1
+    return [(n, x[1:], x[0]) if n and named and short((n, x)) else (n, x) for n, x in S]
 
 
 def clean(t):
