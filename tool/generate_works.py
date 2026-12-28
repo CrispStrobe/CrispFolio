@@ -1696,6 +1696,8 @@ COLLECTIONS = {
     'reformed-library-b': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-b'),
     **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),
+    **({'vn-spanish-wikisource': lambda: runpy.run_path(HERE + '/tool/vn_spanish_index.py')['rows']()}
+       if os.path.exists(HERE + '/tool/vn_spanish_revision.json') else {}),
     'vetera-commentaries-a': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-a'),
     'vetera-commentaries-b': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-b'),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
@@ -1840,6 +1842,7 @@ def write_library():
 
         f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
         f.write(f"\nconst hasVnIndependentReplacements = {str(bool(parts.get('vn-independent-replacements'))).lower()};\n")
+        f.write(f"\nconst hasVnSpanishWikisource = {str(bool(parts.get('vn-spanish-wikisource'))).lower()};\n")
 
         f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
         f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")

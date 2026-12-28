@@ -1,0 +1,692 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "works": [
+    {
+      "slug": "plato-alcibiades-1",
+      "title": "Primer Alcibíades — Azcárate (1871)",
+      "work_title": "Alcibiades 1",
+      "volume": "I",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "117–199",
+      "main": {
+        "title": "Primer Alcibíades",
+        "revid": 1274437,
+        "timestamp": "2022-12-26T20:17:05Z",
+        "sha256": "28cfcd399b02ace44adafe0b689e0c21997f12423f7c201287339f4eb68ce9f5"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274437",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. I (1871), dialogue pp. 117–199; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274437; contributor history https://es.wikisource.org/w/index.php?title=Primer_Alcib%C3%ADades&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 882,
+        "notes": 0,
+        "tokens": 15313
+      },
+      "body_sha256": "ed7b33e241ee8664457914492d4b630353488880b56d94809ea10aad44be4a68",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc01117.htm",
+        "reference_html_sha256": "1b6b41430597163cab0c5df6922a2be1b1266c18b72dcbd1e510dfd8e4d4f1cf",
+        "reference_tokens": 15314,
+        "wikisource_tokens": 15313,
+        "sequence_matching_tokens": 15312,
+        "reference_token_coverage": 0.999869,
+        "wikisource_token_coverage": 0.999935,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 98106,
+      "sha256": "00548b06d68ae8989ede828cfac8eb5a2146175459e4190af92610f674b4f3da"
+    },
+    {
+      "slug": "plato-alcibiades-2",
+      "title": "Segundo Alcibíades — Azcárate (1872)",
+      "work_title": "Alcibiades 2",
+      "volume": "XI",
+      "volume_year": "1872",
+      "printed_dialogue_pages": "39–62",
+      "main": {
+        "title": "Segundo Alcibíades",
+        "revid": 1633125,
+        "timestamp": "2026-03-03T23:46:02Z",
+        "sha256": "218ffae02df2f52808963f1c44896aaa4da2046a6b78b357c946e627d2d7973f"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1633125",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. XI (1872), dialogue pp. 39–62; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1633125; contributor history https://es.wikisource.org/w/index.php?title=Segundo_Alcib%C3%ADades&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 364,
+        "notes": 8,
+        "tokens": 5461
+      },
+      "body_sha256": "ec6b228c0bdfca91be8514028748088cbec4639f39d9f04fe5b7eb967a7d1085",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc11039.htm",
+        "reference_html_sha256": "8e9c00a3a96ebd549e5e4d37af19b82918a851adc647c71413e71d2aae944a85",
+        "reference_tokens": 5392,
+        "wikisource_tokens": 5439,
+        "sequence_matching_tokens": 5370,
+        "reference_token_coverage": 0.99592,
+        "wikisource_token_coverage": 0.987314,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 36245,
+      "sha256": "64ecb0bb92e548713d2885298d69bd72d8e7dd41fb26cdaed9871b373da70b54"
+    },
+    {
+      "slug": "plato-cleitophon",
+      "title": "Clitofón — Azcárate (1872)",
+      "work_title": "Cleitophon",
+      "volume": "XI",
+      "volume_year": "1872",
+      "printed_dialogue_pages": "195–201",
+      "main": {
+        "title": "Clitofón",
+        "revid": 1274326,
+        "timestamp": "2022-12-25T13:51:13Z",
+        "sha256": "9d59245892ee9c191228372cdeae2b12ad288758c9c3e63fe55a56b741d836b3"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274326",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. XI (1872), dialogue pp. 195–201; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274326; contributor history https://es.wikisource.org/w/index.php?title=Clitof%C3%B3n&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 15,
+        "notes": 0,
+        "tokens": 2100
+      },
+      "body_sha256": "5533715a603d0b5ba4a9ca3b660fa8e3e367bf45520237c1cb7088871b6f7627",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc11195.htm",
+        "reference_html_sha256": "cdff2a3d0237b7f376d9fa59b0aaabf077922871ba0de0ab432fa5cea423dde4",
+        "reference_tokens": 2103,
+        "wikisource_tokens": 2100,
+        "sequence_matching_tokens": 2100,
+        "reference_token_coverage": 0.998573,
+        "wikisource_token_coverage": 1.0,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 13537,
+      "sha256": "581f72ec8cf73a6f1d611c7064c2bd2b979c0f878cdea53c1fd320601a9e7273"
+    },
+    {
+      "slug": "plato-crito",
+      "title": "Critón — Azcárate (1871)",
+      "work_title": "Crito",
+      "volume": "I",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "91–110",
+      "main": {
+        "title": "Critón",
+        "revid": 1274327,
+        "timestamp": "2022-12-25T13:51:23Z",
+        "sha256": "4415b11d389a81785f338c3bb2d83ae17f8922147d484f345adcc8bbe5b854d7"
+      },
+      "pages": [
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/139",
+          "revid": 1274064,
+          "timestamp": "2022-12-21T14:59:04Z",
+          "sha256": "da6ea97ab429125246210b12d585053d9c5508aba507583a40595a58f6c8a2a4"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/140",
+          "revid": 1274063,
+          "timestamp": "2022-12-21T14:58:28Z",
+          "sha256": "80b0926048b7658692fe15a7d7417a6f7500478a7ddb768dcf2811cac70d04fa"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/141",
+          "revid": 1274067,
+          "timestamp": "2022-12-21T15:05:04Z",
+          "sha256": "22525d1fe5c31824d0eac7fb5c4ab16fe0eca936d380e8f0617bd4b76db7b62b"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/142",
+          "revid": 1274103,
+          "timestamp": "2022-12-22T12:56:07Z",
+          "sha256": "5e6cfeb2a608b42c88ea96506fcaf7be7290d9f5d225c5ca4aeb12539ccc229c"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/143",
+          "revid": 1274101,
+          "timestamp": "2022-12-22T12:55:31Z",
+          "sha256": "eb62ccb30066cec76c229c35d8ce5db11f21f62b2e2e0e83e7439a72f5fa69ba"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/144",
+          "revid": 1274100,
+          "timestamp": "2022-12-22T12:54:46Z",
+          "sha256": "c9833650884e10810d430ef388eef6ebcc10ad8ba08c7e095b0741676a8255c0"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/145",
+          "revid": 1274104,
+          "timestamp": "2022-12-22T13:05:05Z",
+          "sha256": "dde3454d273c0d700bc85e1808977590d7dede0e57b80d5d8a3a9f665f9010a4"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/146",
+          "revid": 1274105,
+          "timestamp": "2022-12-22T13:08:08Z",
+          "sha256": "1ed1464b30e97ae68610cc836667e1f5b149a69aa31e054b1c60301da0a15b93"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/147",
+          "revid": 1274106,
+          "timestamp": "2022-12-22T13:12:50Z",
+          "sha256": "405c7e13a8098a6918f7a6dca1215cb3021be42045cab30d49c04a275fc09ba7"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/148",
+          "revid": 1274107,
+          "timestamp": "2022-12-22T13:25:01Z",
+          "sha256": "1f5d641d4c9a64877f43e06babd330698cfa6cd8c831327315e88867ac69d578"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/149",
+          "revid": 1274108,
+          "timestamp": "2022-12-22T13:35:31Z",
+          "sha256": "23f06b7b2f33fe2ab2674e4da15c338515f211b6439a4cb209852fc8b814ce83"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/150",
+          "revid": 1274109,
+          "timestamp": "2022-12-22T13:39:30Z",
+          "sha256": "b964fadef9fbb31fa16343eeb63db0436361dc8a347f7ac584b3db9c69a2fbec"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/151",
+          "revid": 1274110,
+          "timestamp": "2022-12-22T13:42:00Z",
+          "sha256": "351a8e62af0ba8e660ba8407dc67d2569171d4e37df4a5d417039a76cf99aef6"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/152",
+          "revid": 1274111,
+          "timestamp": "2022-12-22T13:45:53Z",
+          "sha256": "b6de9aad78938fa1e96fd7b80780338897cecd8c5732df188a882cf5c4f32dd0"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/153",
+          "revid": 1274112,
+          "timestamp": "2022-12-22T14:04:26Z",
+          "sha256": "ea63be1667d8bea7cf69ac639f86f0756e918ecf04d892d29b7f9e7a3b6f1a87"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/154",
+          "revid": 1274113,
+          "timestamp": "2022-12-22T14:14:54Z",
+          "sha256": "8d06838139bb3f167b8237ce38d557178035c09a6470eea527335b164fd00fb5"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/155",
+          "revid": 1274114,
+          "timestamp": "2022-12-22T14:22:18Z",
+          "sha256": "c6a5ab657a3a7a5003ff06ca58ac64d0a47f33e527dfabe7b71694b8da8940c1"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/156",
+          "revid": 1274115,
+          "timestamp": "2022-12-22T14:27:51Z",
+          "sha256": "cd6cac98b2c3803bcba795eb7cb6886348d32b8aaeceb3d8718014bdb4122646"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/157",
+          "revid": 1274116,
+          "timestamp": "2022-12-22T14:34:18Z",
+          "sha256": "d5dbce6995550916ffd8122c867f4724644f2fc88b978562adbf672d91ffb52a"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/158",
+          "revid": 1274117,
+          "timestamp": "2022-12-22T14:36:10Z",
+          "sha256": "208621ef0131e930784e54d6c41e925bfc01f69b7c8d9f17e43ec9fd6fd24795"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/159",
+          "revid": 1274118,
+          "timestamp": "2022-12-22T14:38:25Z",
+          "sha256": "c1ba52eb579287ef4391374933ffae996274402ea07e2d22141fd1c7db756007"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/160",
+          "revid": 1274119,
+          "timestamp": "2022-12-22T14:47:01Z",
+          "sha256": "73b6ae05adec5d42fc28a1ece5cd0e395736c64af595196d61889ab326c6761d"
+        }
+      ],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274327",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. I (1871), dialogue pp. 91–110; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274327; contributor history https://es.wikisource.org/w/index.php?title=Crit%C3%B3n&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 22,
+        "paragraphs": 217,
+        "notes": 3,
+        "tokens": 5669
+      },
+      "body_sha256": "3fe4df1d084bcd2b5e59aba5fee205b1889af9c41203951c9b71b33c94a14924",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc01091.htm",
+        "reference_html_sha256": "c4e83cc4a5dcfc7435c04478912e22adaf6cda8dca5f5b9ea1d0e5d56bea21b7",
+        "reference_tokens": 5195,
+        "wikisource_tokens": 5669,
+        "sequence_matching_tokens": 5174,
+        "reference_token_coverage": 0.995958,
+        "wikisource_token_coverage": 0.912683,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 39913,
+      "sha256": "80f4eaa06fd4866bb6c90eaa99960f087ff2864072fabfb48e78340c4dbd2fcd"
+    },
+    {
+      "slug": "plato-euthyphro",
+      "title": "Eutifrón — Azcárate (1871)",
+      "work_title": "Euthyphro",
+      "volume": "I",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "9–39",
+      "main": {
+        "title": "Eutifrón",
+        "revid": 1274746,
+        "timestamp": "2022-12-28T21:59:39Z",
+        "sha256": "ed53f4ae3eaead2318183cb7d37b6d2fbd4821f29292a2771606e5f7e0fe67fe"
+      },
+      "pages": [
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/55",
+          "revid": 1274306,
+          "timestamp": "2022-12-25T12:58:36Z",
+          "sha256": "06fcc3e6a5e3f53d7d421457b3253715943650f147fe8a1f5e2f00253bed5cd2"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/56",
+          "revid": 1274307,
+          "timestamp": "2022-12-25T12:59:20Z",
+          "sha256": "179a5fa615eab073f8ba40f82f68a430d26d3590270f08cc6321ae9a8a8c4601"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/57",
+          "revid": 1274308,
+          "timestamp": "2022-12-25T13:00:24Z",
+          "sha256": "bfd0cf7a9b383285f5c7c19e1a25bbfd59e0c52700d338f985380a3b56003a36"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/58",
+          "revid": 1274309,
+          "timestamp": "2022-12-25T13:01:12Z",
+          "sha256": "3020c3b5b2cd9bee7f295eb0a823546860afa70a7eb74dc393a969990f968ef9"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/59",
+          "revid": 1274311,
+          "timestamp": "2022-12-25T13:09:35Z",
+          "sha256": "893b2f23240d1635bcc0ff21e96b80dd6f01c3699efaa5f0af25902ee67d3ed7"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/60",
+          "revid": 1274312,
+          "timestamp": "2022-12-25T13:11:13Z",
+          "sha256": "dc478893ef091047fcabe329377e02ebf8270df0f5b2652034b6b0a83ead9ddd"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/61",
+          "revid": 1274313,
+          "timestamp": "2022-12-25T13:14:56Z",
+          "sha256": "f2ccc8f4d739650428f94ef9f23311b26b53ecdb3c4df745a5bc931ae223d494"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/62",
+          "revid": 1274315,
+          "timestamp": "2022-12-25T13:21:20Z",
+          "sha256": "af5cd0680ed73d7eb3d3c7c95425d64e4a035f74c544d72f1c0487a89d150e12"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/63",
+          "revid": 1274316,
+          "timestamp": "2022-12-25T13:24:37Z",
+          "sha256": "074731012c082c7467956dc2d4c6a937a1590294423af4cb2ac1f0573ab9f03d"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/64",
+          "revid": 1274317,
+          "timestamp": "2022-12-25T13:28:11Z",
+          "sha256": "2a5e5d98724a659fd753aa11d4100afad96c40f347515474747c5d8c03e1f286"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/65",
+          "revid": 1274318,
+          "timestamp": "2022-12-25T13:29:35Z",
+          "sha256": "46bc60ce7b53dbe9445eb23fb3c7f76155cd085034edef36a8ec977908548257"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/66",
+          "revid": 1274319,
+          "timestamp": "2022-12-25T13:37:27Z",
+          "sha256": "c48f3678cb3cd9c4becdf60b15cf989639c2ec392b449cd6c4dcaa91323d1d51"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/67",
+          "revid": 1274320,
+          "timestamp": "2022-12-25T13:42:55Z",
+          "sha256": "bb160e23c1a050e6ce7bd00bc21d827def51f6f7516e7623e855ecf9cb31ae69"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/68",
+          "revid": 1274321,
+          "timestamp": "2022-12-25T13:44:56Z",
+          "sha256": "6adbeaf643b8167075c102dd9c9742fa670d572f29b16adf530b9e9e41158a48"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/69",
+          "revid": 1274342,
+          "timestamp": "2022-12-25T15:55:51Z",
+          "sha256": "1967b80d729a5ba918a9d709777a94b825076ae1e08d06877fc455a5b95fb25c"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/70",
+          "revid": 1274343,
+          "timestamp": "2022-12-25T15:59:00Z",
+          "sha256": "fa4b9e93003b17e5af678dd280903dbdab5d96147ba7d5ac445ae62b751c0224"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/71",
+          "revid": 1274344,
+          "timestamp": "2022-12-25T16:01:24Z",
+          "sha256": "274b29ee34133ebc534e8ad3f63924f487587be0a4af468190296b8c1eaef74a"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/72",
+          "revid": 1274346,
+          "timestamp": "2022-12-25T16:03:52Z",
+          "sha256": "00450eb8b57eeb385339a79848c2b44484f7641e9fad2ad5841508fbbb78993d"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/73",
+          "revid": 1274347,
+          "timestamp": "2022-12-25T16:05:44Z",
+          "sha256": "8ee7837fd946b64ad4bc2826554dbf0e8392a963c25e8fa02e8ba4d007e173cf"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/74",
+          "revid": 1274348,
+          "timestamp": "2022-12-25T16:07:24Z",
+          "sha256": "50ec79db895a3824d4182f9a1da3865de0119561fea2e739fe58503eeee8fa33"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/75",
+          "revid": 1274350,
+          "timestamp": "2022-12-25T16:09:38Z",
+          "sha256": "b6a7ae067d5dd3baa59361756c89eb07e501ae808b06930b8f2da1645ce32463"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/76",
+          "revid": 1274351,
+          "timestamp": "2022-12-25T16:11:49Z",
+          "sha256": "d51c617c3daf9b3a4b1ddde0b575a06361cffef8109fc5b4ed699ba9336d2f56"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/77",
+          "revid": 1274352,
+          "timestamp": "2022-12-25T16:13:41Z",
+          "sha256": "8d656addf43539b5a5b617299c8a7be627401b29a0ac3e8d0e8ee766caa4dc20"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/78",
+          "revid": 1274353,
+          "timestamp": "2022-12-25T16:18:51Z",
+          "sha256": "261ff499faa8fb093acac90faecd0671d182d8787ad3b17625d9826142e9af64"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/79",
+          "revid": 1274607,
+          "timestamp": "2022-12-28T13:30:45Z",
+          "sha256": "8597943f24f92034fb1fc1f0ef5fe619553710179c74b5ea45ddf7257d06544e"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/80",
+          "revid": 1274608,
+          "timestamp": "2022-12-28T13:34:14Z",
+          "sha256": "3b282c4d034a265b93a2f57e52877fa583a7a4eacab8d210dd73adf6bf183737"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/81",
+          "revid": 1274609,
+          "timestamp": "2022-12-28T13:36:28Z",
+          "sha256": "95831c77fdd8f282fc1b7768670038940daa42eb5bafb50c94f0ba2de59ff815"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/82",
+          "revid": 1274610,
+          "timestamp": "2022-12-28T13:39:20Z",
+          "sha256": "dae896a1dfa6372012da77328e0d5c64ceb7270db4e48fc4f512af6a83ac0a0d"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/83",
+          "revid": 1274612,
+          "timestamp": "2022-12-28T13:41:09Z",
+          "sha256": "f2e88674348f78c51c936fe44514ece6106a1db64d6bc8b71e898eebb34ef75e"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/84",
+          "revid": 1274613,
+          "timestamp": "2022-12-28T13:42:55Z",
+          "sha256": "12421c8528e851273e03173aa3350b3fe78cdbabd5b06c3f29b40c889adf6669"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/85",
+          "revid": 1274614,
+          "timestamp": "2022-12-28T13:44:38Z",
+          "sha256": "183592cf4525099397c303d01bdbee1289fa14d6b715be0a11f066a9b08c077b"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/86",
+          "revid": 1274615,
+          "timestamp": "2022-12-28T13:46:13Z",
+          "sha256": "5fdf12be9ac53028afae6bf1bfca56020284b8671ff573245d5fdfafcd4362d0"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/87",
+          "revid": 1274616,
+          "timestamp": "2022-12-28T13:47:44Z",
+          "sha256": "7407474b3ac9967b78fcd92ef6c304318ee3f08e7e6b69a992655831e64e0a68"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/88",
+          "revid": 1274617,
+          "timestamp": "2022-12-28T13:50:29Z",
+          "sha256": "aa571f72f12031f3f2060f459ab3f7babfa79cacdf932809995d8a940066b5fe"
+        },
+        {
+          "title": "Página:Obras completas de Platón - Tomo I (1871).djvu/89",
+          "revid": 1274747,
+          "timestamp": "2022-12-28T22:00:01Z",
+          "sha256": "93f62096bc590579f1589460a37309219899e88f966b5347d8caf90303b36fcd"
+        }
+      ],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274746",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. I (1871), dialogue pp. 9–39; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274746; contributor history https://es.wikisource.org/w/index.php?title=Eutifr%C3%B3n&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 35,
+        "paragraphs": 496,
+        "notes": 5,
+        "tokens": 8162
+      },
+      "body_sha256": "b9fb37261db72cf9955f29c61691e06450a5e9f84076e574eeb9da00025a0a60",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc01009.htm",
+        "reference_html_sha256": "5f913b8e8b3c749e458db8934a663d7e2bf09358c3370af4f06e458fd4778551",
+        "reference_tokens": 6938,
+        "wikisource_tokens": 8161,
+        "sequence_matching_tokens": 6909,
+        "reference_token_coverage": 0.99582,
+        "wikisource_token_coverage": 0.846587,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 57687,
+      "sha256": "c761d7f97e41eb5909c18148a8b8d4bc4a17f72a3da68873acba304e6834769e"
+    },
+    {
+      "slug": "plato-ion",
+      "title": "Ion — Azcárate (1871)",
+      "work_title": "Ion",
+      "volume": "II",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "187–210",
+      "main": {
+        "title": "Ion",
+        "revid": 1274335,
+        "timestamp": "2022-12-25T13:52:33Z",
+        "sha256": "09b04157e950f169d4ab62b0c027c4d8e060e865bcbd7849f7888af05c4977f2"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274335",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. II (1871), dialogue pp. 187–210; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274335; contributor history https://es.wikisource.org/w/index.php?title=Ion&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 171,
+        "notes": 0,
+        "tokens": 5352
+      },
+      "body_sha256": "5f7fedf26ceef4c09a75d8f32cf94ca10e21169f742d976d44286f04fe22573f",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc02187.htm",
+        "reference_html_sha256": "a15ef2daa1a4b8c76978f1a9efe033efb5a5ea18edcba1c5059a2360c61fc788",
+        "reference_tokens": 5352,
+        "wikisource_tokens": 5352,
+        "sequence_matching_tokens": 5352,
+        "reference_token_coverage": 1.0,
+        "wikisource_token_coverage": 1.0,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 32960,
+      "sha256": "485efd55f95affe5aab7613b91d45c36ab9f0c980afd687e57d9e89d2bb8d656"
+    },
+    {
+      "slug": "plato-laches",
+      "title": "Laques — Azcárate (1871)",
+      "work_title": "Laches",
+      "volume": "I",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "259–299",
+      "main": {
+        "title": "Laques",
+        "revid": 1274336,
+        "timestamp": "2022-12-25T13:52:43Z",
+        "sha256": "abc957a02b49a23a33ca64c7d51760b963aa2939bff64df690e6523ac547ac1e"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274336",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. I (1871), dialogue pp. 259–299; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274336; contributor history https://es.wikisource.org/w/index.php?title=Laques&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 255,
+        "notes": 0,
+        "tokens": 10097
+      },
+      "body_sha256": "2e827ccf9ce6d096313a14820f15da801d7fdffae722717813f7869521e533df",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc01259.htm",
+        "reference_html_sha256": "64351bc30a67328ed29a4fcd3fd801bad3e5fa79d6b96f322583f480ee724ac0",
+        "reference_tokens": 10097,
+        "wikisource_tokens": 10097,
+        "sequence_matching_tokens": 10097,
+        "reference_token_coverage": 1.0,
+        "wikisource_token_coverage": 1.0,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 61190,
+      "sha256": "7a360f5bd80ebb02344250f1dcfda1976e205cb4afde22f2d6f7c6292934ab4a"
+    },
+    {
+      "slug": "plato-phaedrus",
+      "title": "Fedro (de Azcárate tr.) — Azcárate (1871)",
+      "work_title": "Phaedrus",
+      "volume": "II",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "261–349",
+      "main": {
+        "title": "Fedro (de Azcárate tr.)",
+        "revid": 1274333,
+        "timestamp": "2022-12-25T13:52:13Z",
+        "sha256": "8964223f0febb41ee318cc47f5a1918cb3734ac3f4806338c5ff5f11eb6520f9"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1274333",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. II (1871), dialogue pp. 261–349; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1274333; contributor history https://es.wikisource.org/w/index.php?title=Fedro_%28de_Azc%C3%A1rate_tr.%29&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 799,
+        "notes": 0,
+        "tokens": 23725
+      },
+      "body_sha256": "f46d63065480e14197caab2289c4c3ccf9a4d944b01426f279d72d38af289a49",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc02261.htm",
+        "reference_html_sha256": "2716f02c6fe6d9eb366302fad62229b34be7ba2aeb1f81b039f179ce0b7ea5b1",
+        "reference_tokens": 23600,
+        "wikisource_tokens": 23600,
+        "sequence_matching_tokens": 23600,
+        "reference_token_coverage": 1.0,
+        "wikisource_token_coverage": 1.0,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 143887,
+      "sha256": "ff8519a66bc86e10cf6c8864b3f137ee72e4ac6929083f6780f6b28b6ed158dc"
+    },
+    {
+      "slug": "plato-philebus",
+      "title": "Filebo — Azcárate (1871)",
+      "work_title": "Philebus",
+      "volume": "III",
+      "volume_year": "1871",
+      "printed_dialogue_pages": "19–141",
+      "main": {
+        "title": "Filebo",
+        "revid": 1633118,
+        "timestamp": "2026-03-03T23:44:52Z",
+        "sha256": "5b208c8c163645541cfc15e5206cc509628d30c37d6a2c84ceb615e864a0f5c9"
+      },
+      "pages": [],
+      "source_url": "https://es.wikisource.org/w/index.php?oldid=1633118",
+      "licence": "CC-BY-SA-4.0",
+      "scope": "Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "credit": "Plato; Patricio de Azcárate Corral (1800–1886), Obras completas de Platón, Madrid: Medina y Navarro, vol. III (1871), dialogue pp. 19–141; Spanish Wikisource contributors, CC BY-SA 4.0, exact revision https://es.wikisource.org/w/index.php?oldid=1633118; contributor history https://es.wikisource.org/w/index.php?title=Filebo&action=history; see TEI source references for all page revision links.",
+      "counts": {
+        "sections": 1,
+        "paragraphs": 2296,
+        "notes": 0,
+        "tokens": 25219
+      },
+      "body_sha256": "263f624b831161ae4fb56d54b7e8e0d0ddf9acd5db5e4e21eea4c3db89aa3ee9",
+      "comparison": {
+        "reference_url": "https://www.filosofia.org/cla/pla/azc03019.htm",
+        "reference_html_sha256": "bfc48f8af66a47c4066ffccadbe0499fc613ef42200a500c2516f805b1d46571",
+        "reference_tokens": 25089,
+        "wikisource_tokens": 25089,
+        "sequence_matching_tokens": 25089,
+        "reference_token_coverage": 1.0,
+        "wikisource_token_coverage": 1.0,
+        "method": "Historical printed edition digital comparator only; remove reference superscript markers, footer and note paragraphs; normalize case and diacritics; sequence match. Wiki page arguments may add tokens; not an accuracy or proofread guarantee."
+      },
+      "bytes": 164073,
+      "sha256": "6b8c6c1f2631e1a3098371d5e5712b21684d996f964e7d9e428b025051c98137"
+    }
+  ]
+}
