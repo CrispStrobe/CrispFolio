@@ -263,6 +263,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('bulk downloads honor pauses and restored hadith downloads find their edition', () async {
+    final installed = {'installed'};
+    final attempts = <String>[];
+    SessionStore makeStore() => SessionStore(
+      persist: (_) async {},
+      hasAsset: installed.contains,
+      installEntry: (entry, {cancel}) async {
+        final id = entry.info().id;
+        attempts.add(id);
+        installed.add(id);
+        return const {};
+      },
+      cancelActive: (_) {},
+    );
+    final store = makeStore();
+    addTearDown(store.dispose);
+    final edition = hadithEditions.first;
+    await store.enqueue(edition, sessionId: 'original', startNow: false);
+    final restored = makeStore()..restore(store.toJson());
+    addTearDown(restored.dispose);
+    final other = _fakeEntry('edition', 'Other');
+    final batch = [edition, _fakeEntry('installed', 'Local'), other, other];
+    expect(await restored.enqueueMissing(batch, sessionId: 'new'), 1);
+    expect(await restored.enqueueMissing(batch, sessionId: 'new'), 0);
+    await Future<void>.delayed(Duration.zero);
+    expect(attempts, ['edition']);
+    final paused = restored.downloadQueue.singleWhere((t) => t.id == edition.info().id);
+    expect(paused.status, DownloadStatus.paused);
+    expect(paused.sessionId, 'original');
+    await restored.restartDownload(paused.id);
+    await Future<void>.delayed(Duration.zero);
+    expect(attempts, ['edition', paused.id]);
+  });
+
   test('a download that is paused and started again at once goes on', () async {
     final installed = <String>{};
     final gates = <Completer<void>>[];

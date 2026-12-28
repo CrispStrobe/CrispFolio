@@ -10,8 +10,8 @@ verified item to history with its test evidence. Keep unfinished checks here.
 
 - **REL-02** For each release run `python3 tool/web_release.py SITE --check COMMIT`
   and `node tool/reader_smoke.mjs SITE COMMIT` with the full commit ID and a
-  shared Chromium. Test a genuine cached upgrade with an existing library,
-  a running second tab and an interrupted download. Reopen offline and check
+  shared Chromium. Test two consecutive production releases with an existing
+  library, a second open tab and an interrupted text download. Reopen offline and check
   which optional screens need a first online visit.
 - **PANE-02** Review the word, passage and open-text defaults with readers
   using large text and a screen reader. Keep direct access to citations,
@@ -53,7 +53,6 @@ of routine unit tests. Use the [physical tablet checklist](docs/PLAN.md#scriptur
 - **PAR-01** Pilot a named workspace for an Arabic philosophical text with Hebrew,
   Latin and modern translations. Compare saved workspaces with library sessions,
   reconcile duplicate controls and test independent positions in unequal editions.
-  Offer explicit re-alignment when the saved method has changed.
 - **PAR-02** Highlight both directions, including multiword links. Edit and
   persist links, distinguish editorial, automatic and reviewed correspondences,
   and open occurrences from frequency counts. Verify unequal divisions, stale

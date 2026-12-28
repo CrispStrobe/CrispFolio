@@ -266,12 +266,11 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
         }
         if (i >= len) break;
         var n = 0;
-        var hasDigits = false;
         while (i < len) {
           final c = raw.codeUnitAt(i);
           if (c < 0x30 || c > 0x39) break;
-          n = n * 10 + (c - 0x30);
-          hasDigits = true;
+          // A stale or malformed index must never wrap onto a real word.
+          if (n <= tokenCount) n = n * 10 + (c - 0x30);
           i++;
         }
         var sure = true;
@@ -279,7 +278,7 @@ List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
           sure = false;
           i++;
         }
-        if (hasDigits && n > 0 && n <= tokenCount) {
+        if (n > 0 && n <= tokenCount && (i == len || raw.codeUnitAt(i) == 0x20)) {
           out.add((source: tokens[n - 1], word: t, sure: sure));
         }
         while (i < len && raw.codeUnitAt(i) != 0x20) {
@@ -404,7 +403,10 @@ final _sentenceEnd = RegExp(r'[.;:?!·]');
 List<int> linkPlaces(Pack source, Pack translation, int passage) {
   final Iterable<int> passages = LineGroups.of(translation, source) == null
       ? alongside(translation, passage, source)
-      : {...besideByNumber(translation, passage, source), ...alongside(translation, passage, source)};
+      : {
+          ...besideByNumber(translation, passage, source),
+          ...alongside(translation, passage, source),
+        };
   return [
     for (final p in passages)
       for (var t = source.start(p); t < source.end(p); t++) t,

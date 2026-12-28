@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, hadithEditions;
 import 'package:folio_tools/folio_tools.dart' show CancellationToken, CancelledException;
 
 import 'reading_view.dart';
@@ -516,7 +516,7 @@ class SessionStore extends ChangeNotifier {
 
   Future<CatalogueEntry?> _lookupEntry(String id) async {
     if (_entries[id] case final known?) return known;
-    for (final e in catalogue) {
+    for (final e in catalogue.followedBy(hadithEditions)) {
       if (e.info().id == id) return _entries[id] = e;
     }
     if (_resolveEntry case final resolve?) {
@@ -525,6 +525,24 @@ class SessionStore extends ChangeNotifier {
       return found;
     }
     return null;
+  }
+
+  /// Queues missing editions once. Only an explicit restart resumes a paused transfer.
+  Future<int> enqueueMissing(Iterable<CatalogueEntry> entries, {String? sessionId}) async {
+    final seen = <String>{};
+    var added = 0;
+    for (final entry in entries) {
+      final id = entry.info().id;
+      if (!seen.add(id) || _hasAsset(id)) continue;
+      final index = _taskIndex(id);
+      if (index >= 0) {
+        final status = _queue[index].status;
+        if (status != DownloadStatus.failed && status != DownloadStatus.completed) continue;
+      }
+      await enqueue(entry, sessionId: sessionId);
+      added++;
+    }
+    return added;
   }
 
   /// Adds [entry] to the download queue (or restarts it if paused/failed).

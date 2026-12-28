@@ -1,5 +1,6 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Already downloaded or in the queue": "Déjà téléchargé ou dans la file d’attente",
   "Low recognition confidence": "Reconnaissance incertaine",
   "Readings differ": "Lectures divergentes",
   "No text recognized": "Aucun texte reconnu",

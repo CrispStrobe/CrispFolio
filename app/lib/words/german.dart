@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Already downloaded or in the queue": "Bereits heruntergeladen oder in der Warteschlange",
   "Low recognition confidence": "Unsichere Texterkennung",
   "Readings differ": "Abweichende Lesarten",
   "No text recognized": "Kein Text erkannt",

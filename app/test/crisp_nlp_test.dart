@@ -108,7 +108,6 @@ void main() {
       expect(shelf.installedModels, {selected.id});
       expect(book.passageText(0), source);
     });
-
   }
 
   testWidgets('Arabic passage prediction compares the original spelling with supplied tags', (

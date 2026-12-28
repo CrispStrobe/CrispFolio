@@ -55,7 +55,7 @@ void main(List<String> args) {
               'id': rows[i]['id'],
               'original': line,
               'alternative': other[i],
-              if (ocrPunctuationDraft(line, other[i]) case final draft?) 'punctuation': draft,
+              'punctuation': ?ocrPunctuationDraft(line, other[i]),
             },
         ],
     });
