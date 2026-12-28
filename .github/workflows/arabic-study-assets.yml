@@ -1,0 +1,31 @@
+name: Publish reviewed Arabic study data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/arabic-study-assets.yml']
+permissions:
+  contents: read
+concurrency: crispfolio-hf-compact-lexical-publish
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 18
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.5
+      - run: dart pub get
+      - run: python3 tool/arabic_tatoeba.py exports review
+      - run: dart run tool/arabic_tatoeba.dart review
+      - run: python3 tool/build_arabic_forms.py --stage review --build
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Verify the nine digests and read back the immutable HF revision
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python3 tool/publish_arabic_study.py
