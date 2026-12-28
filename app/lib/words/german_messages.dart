@@ -407,6 +407,13 @@ const germanMessages = {
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Edition Deutscher Idealismus',
   'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes': 'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe und Schiller in der Edition Deutscher Idealismus: 305 deutsche TEI-Bände',
+  'HumaReC trilingual Pauline letters': 'Paulusbriefe in drei Sprachen (HumaReC)',
+  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Lesungen aus Handschriften auf Arabisch, Griechisch und Lateinisch; vier Briefe, davon Römer und 1. Korinther nur zum Teil',
+  'ʿAyn al-Naẓar (CERES)': 'ʿAyn al-Naẓar (CERES)',
+  'Arabic dialectical logic and aligned English translation; 56 numbered segments': 'Arabische dialektische Logik mit nebenstehender englischer Übersetzung; 56 nummerierte Abschnitte',
+  'Scholarly witness language mismatch':
+      'Die Sprache des Textzeugen stimmt nicht mit den Angaben überein',
+  'Invalid scholarly passage row': 'Eine Zeile der Ausgabe ist ungültig',
   'German philosophy and theology before 1901': 'Deutsche Philosophie und Theologie vor 1901',
   'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther’s New Testament of 1522': 'Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel und andere in den Drucken ihrer Zeit, dazu Luthers Neues Testament von 1522',
   'CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0': 'CC BY-SA 4.0, 3.0 oder 2.0, CC BY 4.0 oder CC0',
