@@ -820,6 +820,22 @@ is right if all its marks are:
 | `wlc`, 57 tractates of `mishnah` | the other six tractates (14,085 words) | 87.3 % | 86.0 % |
 
   The last row hardly happens in practice: a Mishnah is recognized as a quotation of `mishnah`, which has all tractates.
+- On pointed texts from Wikisource, which came later and are of kinds not tested before. "Agreeing" also counts words where the printed text only
+  leaves marks out, such as the sukun in الْ. The Hebrew was tested after `wlc` and `mishnah`, with rules and third model, the Arabic after `vandyck` with
+  `marks-arabic`. None of the Hebrew is in what the third model learnt from; Ichkil may have seen the Arabic books:
+
+| Tested on | Right | Agreeing | Sure | of these right |
+|---|---|---|---|---|
+| Hebrew poems of the Middle Ages (6,671 words) | 73.1 % | 76.4 % | 46 % | 88.3 % |
+| Aboab, *Menorat HaMaor*, every 40th part (7,499 words) | 80.6 % | 82.9 % | 52 % | 93.6 % |
+| al-Ġazālī, *al-Mustaṣfā*, samples (8,475 words) | 88.2 % | 92.1 % | 80 % | 93.5 % |
+| Abū l-ʿArab, *al-Miḥan*, samples (7,558 words) | 83.6 % | 92.1 % | 76 % | 89.2 % |
+| al-Rāzī, *Muḫtār al-Ṣiḥāḥ*, samples (5,699 words) | 83.6 % | 84.1 % | 61 % | 97.0 % |
+| al-Fayyūmī, *al-Miṣbāḥ*, samples (5,891 words) | 80.2 % | 83.6 % | 61 % | 91.9 % |
+
+  Verse is the weak point: rare forms, and endings that only the sense decides. The poems have 63.3 % with the model alone, and 58.6 % with
+  `marks-hebrew`, so the rules matter most here. More context hardly helps: four lines read together instead of one give 65.0 % with the model alone, but 0.2 points with the rules.
+  *Kinnot* to learn from gains nothing, and the prayer book gains 1.1 points, mostly because it has some of these poems.
 - Without the rules it does so as well (`MarkModel.overrules`). Words right on samples, after `wlc` and
   `mishnah` or, for the Mishnah, `wlc` and `rashi`; in brackets with Sefer HaChinukh as well:
 

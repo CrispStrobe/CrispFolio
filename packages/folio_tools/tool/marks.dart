@@ -50,6 +50,7 @@ Future<void> main(List<String> args) async {
   watch.reset();
   var words = 0,
       right = 0,
+      agreeing = 0,
       unknown = 0,
       sure = 0,
       sureRight = 0,
@@ -101,7 +102,11 @@ Future<void> main(List<String> args) async {
         rules: rules != null,
       );
       if (withoutMarks([for (final w in done) w.text].join(), language) != bare) letters++;
-      final expected = [for (final m in wordPattern.allMatches(truth)) compose(m[0]!)];
+      // A mark without a letter, as typists leave it, is no word.
+      final expected = [
+        for (final m in wordPattern.allMatches(truth))
+          if (withoutMarks(m[0]!, language).isNotEmpty) compose(m[0]!),
+      ];
       final found = [
         for (final w in done)
           if (w.marking != null) w,
@@ -116,6 +121,7 @@ Future<void> main(List<String> args) async {
         final ok = compose(w.text) == expected[i];
         words++;
         if (ok) right++;
+        if (ok || _agrees(expected[i], compose(w.text))) agreeing++;
         if (w.marking == Marking.unknown) unknown++;
         if (w.marking == Marking.quoted) {
           quoted++;
@@ -151,6 +157,7 @@ Future<void> main(List<String> args) async {
   }
   print('tested     $words words, ${watch.elapsedMilliseconds} ms');
   print('right      ${share(right, words)}');
+  print('agreeing   ${share(agreeing, words)}, with those where the text only lacks marks');
   print('unknown    ${share(unknown, words)}');
   print('sure       ${share(sure, words)}, right ${share(sureRight, sure)}');
   if (quoted > 0) {
@@ -161,6 +168,25 @@ Future<void> main(List<String> args) async {
   }
   print('listed     ${share(listed, words)} have the right reading among those shown');
   print('passages whose letters changed: $letters; memory ${ProcessInfo.currentRss >> 20} MB');
+}
+
+/// Whether [found] has each mark of [truth] on the same letter, and perhaps more.
+bool _agrees(String truth, String found) {
+  List<(int, Set<int>)> letters(String word) {
+    final out = <(int, Set<int>)>[];
+    for (final rune in word.runes) {
+      if (!isMark(rune)) {
+        out.add((rune, {}));
+      } else if (out.isNotEmpty) {
+        out.last.$2.add(rune);
+      }
+    }
+    return out;
+  }
+
+  final a = letters(truth), b = letters(found);
+  return a.length == b.length &&
+      a.indexed.every((x) => x.$2.$1 == b[x.$1].$1 && b[x.$1].$2.containsAll(x.$2.$2));
 }
 
 /// [text] without Hebrew accents, meteg and signs of recitation, which no word
