@@ -18,12 +18,69 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
   b.token('εἰς', after: ' ', layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'});
   b.token('?', after: ' ');
   b.passage('2');
-  b.token('λόγος', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'});
-  b.token('λόγοι', after: ' ', layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'});
+  b.token(
+    'λόγος',
+    after: ' ',
+    layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'},
+  );
+  b.token(
+    'λόγοι',
+    after: ' ',
+    layers: {'lemma': 'λόγος', 'gloss': 'word', 'root': 'λεγ', if (strong) 'strong': 'G3056'},
+  );
   return Pack.open(b.build());
 }
 
 void main() {
+  test('the selected gloss keeps its own edition and token past both example limits', () {
+    Pack witness(String id, {String later = '', bool insert = false}) {
+      final b = PackBuilder(fixture(id: id).info);
+      if (insert) {
+        b.passage('JHN.1.0');
+        b.token('?', after: ' ');
+      }
+      void repeat(String gloss, int n) {
+        for (var i = 0; i < n; i++) {
+          b.token(
+            'λόγος',
+            after: ' ',
+            layers: {'lemma': 'λόγος', 'strong': 'G3056', 'gloss': gloss},
+          );
+        }
+      }
+
+      b.passage('JHN.1.1');
+      repeat('word', 6);
+      if (later.isNotEmpty) {
+        b.passage('JHN.1.3');
+        repeat(later, 13);
+      }
+      return Pack.open(b.build());
+    }
+
+    final first = witness('a'), second = witness('b', later: 'speech');
+    final deck = LearningCollection([first, second]);
+    final word = deck.words.single;
+    expect(word.examples, hasLength(12));
+    expect(word.gloss, 'speech');
+    final source = word.attestations.first;
+    expect(source.gloss, 'speech');
+    expect(source.token, 6);
+    for (final skill in [LearningSkill.recognition, LearningSkill.production]) {
+      final e = LearningExercise.vocabulary(deck, word, skill);
+      expect(e.source, same(source));
+      expect(e.edition, 'b');
+      expect(e.ref, 'JHN.1.3');
+      expect(skill == LearningSkill.production ? e.prompt : e.answer, 'speech');
+    }
+    expect(learningDeckTsv(deck), endsWith('λόγος\tspeech\tb\tJHN.1.3'));
+    final moved = witness('b', later: 'speech', insert: true);
+    expect(source.anchor(deck, word.key, moved)?.resolve(moved), 7);
+    expect(source.anchor(deck, word.key, witness('b', later: 'changed')), isNull);
+    expect(source.anchor(deck, word.key, first), isNull);
+    expect(source.anchor(deck, word.key, witness('b')), isNull);
+  });
+
   test('exact accents, scope, denominator and source references', () {
     final deck = LearningDeck(fixture());
     expect(deck.total, 6);
@@ -119,14 +176,19 @@ void main() {
     final last = exercises.last;
     profile.answer(last, LearningOutcome.incorrect, now);
     final queue = deck.contextualSession(
-      profile, now.add(const Duration(minutes: 11)), skill: LearningSkill.morphology,
-      limit: 1, newLimit: 1,
+      profile,
+      now.add(const Duration(minutes: 11)),
+      skill: LearningSkill.morphology,
+      limit: 1,
+      newLimit: 1,
     );
     expect(queue.single.contextId, last.contextId);
     expect(queue.single.edition, 'fixture');
     expect(profile.status(last.key), LearningStatus.unknown);
-    expect(deck.contextualSession(profile, now, skill: LearningSkill.morphology, newLimit: 0),
-        isEmpty);
+    expect(
+      deck.contextualSession(profile, now, skill: LearningSkill.morphology, newLimit: 0),
+      isEmpty,
+    );
   });
 
   test('WordUniverse-derived ease adapts to unaided days and lapses only', () {
@@ -146,5 +208,4 @@ void main() {
     final legacy = review.toJson()..remove('ease');
     expect(LearningReview.fromJson(legacy).easinessFactor, 2.5);
   });
-
 }

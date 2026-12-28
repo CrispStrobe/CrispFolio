@@ -12,7 +12,10 @@ Future<LearningVocabulary> _learningVocabulary(Library library, Json args) async
   if (list == null || list.trim().isEmpty) return _learningDeck(library, args);
   if (args['ref'] != null) throw UserError('Reference scope requires one edition');
   final packs = <Pack>[];
-  final ids = {args['text'] as String, ...list.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty)};
+  final ids = {
+    args['text'] as String,
+    ...list.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty),
+  };
   for (final id in ids) {
     packs.add(await openOnce(library, id));
   }
@@ -42,7 +45,12 @@ final _learningCommands = <Command>[
     'learn-deck',
     'learning_deck',
     'Rank exact edition lemmas by running-token frequency',
-    const [_text, _editions, _scope, Param('limit', 'Maximum lemmas', type: 'integer', fallback: 100)],
+    const [
+      _text,
+      _editions,
+      _scope,
+      Param('limit', 'Maximum lemmas', type: 'integer', fallback: 100),
+    ],
     (library, args) async {
       final deck = await _learningVocabulary(library, args);
       return {
@@ -57,8 +65,11 @@ final _learningCommands = <Command>[
               'lemma': w.key.lemma,
               'gloss': w.gloss,
               'count': w.count,
-              'refs': w.examples.map((e) => e.ref).toSet().toList(),
-              'attestations': [for (final e in w.examples) {'edition': e.edition, 'ref': e.ref}],
+              'refs': w.attestations.map((e) => e.ref).toSet().toList(),
+              'attestations': [
+                for (final e in w.attestations)
+                  {'edition': e.edition, 'ref': e.ref, 'gloss': e.gloss},
+              ],
               'roots': w.roots.toList(),
             },
         ],
@@ -105,7 +116,11 @@ final _learningCommands = <Command>[
         case LearningSkill.diacritics:
         case LearningSkill.morphology:
           exercises = deck.contextualSession(
-            profile, now, skill: skill, limit: limit, newLimit: args['new'] as int,
+            profile,
+            now,
+            skill: skill,
+            limit: limit,
+            newLimit: args['new'] as int,
           );
         case LearningSkill.recognition:
         case LearningSkill.production:
@@ -175,20 +190,28 @@ final _learningCommands = <Command>[
         final LearningExercise exercise;
         if (skill == LearningSkill.morphology || skill == LearningSkill.diacritics) {
           final context = args['context'] as String?;
-          final matches = deck.contextualExercises(skill).where(
-            (e) => e.key.id == word.key.id && e.contextId == context,
-          ).toList();
-          if (matches.length != 1) throw UserError('Choose one exact available contextual exercise');
+          final matches = deck
+              .contextualExercises(skill)
+              .where((e) => e.key.id == word.key.id && e.contextId == context)
+              .toList();
+          if (matches.length != 1)
+            throw UserError('Choose one exact available contextual exercise');
           exercise = matches.single;
         } else {
           if (skill != LearningSkill.recognition && skill != LearningSkill.production) {
             throw UserError('Invalid vocabulary skill');
           }
           if (word.gloss.isEmpty) throw UserError('No source gloss');
-          if (deck.words.where((w) => w.key.language == word.key.language &&
-              w.key.lemma == word.key.lemma).length != 1 ||
+          if (deck.words
+                      .where(
+                        (w) => w.key.language == word.key.language && w.key.lemma == word.key.lemma,
+                      )
+                      .length !=
+                  1 ||
               (skill == LearningSkill.production &&
-                  deck.words.where((w) => w.gloss.toLowerCase() == word.gloss.toLowerCase()).length !=
+                  deck.words
+                          .where((w) => w.gloss.toLowerCase() == word.gloss.toLowerCase())
+                          .length !=
                       1)) {
             throw UserError('Ambiguous answer; use contextual exercises');
           }
