@@ -140,4 +140,73 @@ void main() {
     final linkedText = Pack.open(withLinks(poem, before, change.links));
     expect(linkedTo(poem, line, line + 1, linkedText), {word});
   });
+
+  group('prose', () {
+    // Sentences of very different lengths, as sections have them.
+    String said(String language, int n) =>
+        '${[for (var i = 0; i < 4 + n * 7 % 23; i++) '$language${n}w$i'].join(' ')}. ';
+    Pack plato(String id, String language, List<List<String>> sections) => text(id, language, {
+      for (final (s, paragraphs) in sections.indexed)
+        for (final (p, words) in paragraphs.indexed) '${s + 1}.p${p + 1}': words,
+    });
+    List<List<String>> speeches(String language) => [
+      for (var s = 0; s < 4; s++) [for (var p = 0; p < 6; p++) said(language, s * 6 + p)],
+    ];
+    String beside(Pack pack, String ref, Pack other) => [
+      for (final s in partBeside(pack, pack.find(ref).single, other)) stretchText(other, s).trim(),
+    ].join(' ');
+
+    test('a section with a paragraph less is divided by its sentences', () {
+      final greek = plato('la', 'la', speeches('la')), sections = speeches('en');
+      sections[1] = [sections[1][0], sections[1][1] + sections[1][2], ...sections[1].skip(3)];
+      final english = plato('en', 'en', sections);
+      // The fourth paragraph is the third one there.
+      expect(besideByNumber(greek, greek.find('2.p4').single, english), english.find('2.p4'));
+      expect(beside(greek, '2.p4', english), said('en', 9).trim());
+      expect(beside(greek, '2.p6', english), said('en', 11).trim());
+      // The others stand beside their number.
+      expect(alongside(greek, greek.find('3.p4').single, english), english.find('3.p4'));
+      expect(LineGroups.of(greek, english)!.ofLines, isFalse);
+      expect(dividedAlike(greek, english), isTrue);
+      expect(LineGroups.of(greek, plato('en', 'en', speeches('en'))), isNull);
+    });
+
+    test('names of speakers in only one text do not matter', () {
+      final greek = plato('la', 'la', speeches('la'));
+      final named = text('en', 'en', {
+        for (var s = 0; s < 4; s++)
+          for (var p = 0; p < 6; p++) ...{
+            '${s + 1}.speaker${p + 1}': p.isEven ? 'Socrates' : 'Crito',
+            '${s + 1}.p${p + 1}': said('en', s * 6 + p),
+          },
+      });
+      expect(beside(greek, '3.p4', named), 'Crito ${said('en', 15).trim()}');
+    });
+
+    test('numbers that are one off for a while are not believed', () {
+      final latin = text('la', 'la', {for (var n = 1; n <= 80; n++) '$n': said('la', n)});
+      // The edition leaves out a number at 30, and has one more at 55.
+      final english = text('en', 'en', {
+        for (var n = 1; n <= 80; n++)
+          '$n': switch (n) {
+            29 => said('en', 29) + said('en', 30),
+            > 29 && < 55 => said('en', n + 1),
+            55 => '',
+            _ => said('en', n),
+          },
+      });
+      expect(beside(latin, '10', english), said('en', 10).trim());
+      expect(beside(latin, '70', english), said('en', 70).trim());
+      for (final n in [35, 40, 45, 50]) {
+        expect(besideByNumber(latin, n - 1, english), [n - 1]);
+        expect(beside(latin, '$n', english), said('en', n).trim());
+      }
+    });
+
+    test('sections that are all of the same length keep their numbers', () {
+      final latin = text('la', 'la', {for (var n = 1; n <= 40; n++) '$n': words('la', '$n')});
+      final english = text('en', 'en', {for (var n = 1; n <= 40; n++) '$n': words('en', '$n')});
+      expect(LineGroups.of(latin, english), isNull);
+    });
+  });
 }

@@ -55,7 +55,7 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
           out.addAll(_align(pack, [passage], null, const [], part: (from: done, to: a)));
         }
         // What renders a line that began in the passage before stands there.
-        final there = [if (g.from >= from) (from: g.otherFrom, to: g.otherTo)];
+        final there = g.from < from ? const <Stretch>[] : _byPassages(other, g);
         out.addAll(_align(pack, [passage], other, there, part: (from: a, to: b)));
         done = b;
       }
@@ -120,7 +120,7 @@ List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
     FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
     (LineGroups.of(pack, other) == null && partsBeside(pack, passage, other) == null
         ? _whole(other, alongside(pack, passage, other))
-        : _joined([for (final l in alignedLines(pack, passage, other)) ...l.other]));
+        : _joined(other, [for (final l in alignedLines(pack, passage, other)) ...l.other]));
 
 List<Stretch> _whole(Pack pack, List<int> passages) => [
   for (final p in passages)
@@ -153,8 +153,15 @@ List<int> beginningBeside(Pack pack, int passage, Pack other) {
 List<Stretch> _groupBeside(Pack pack, int passage, Pack other) =>
     switch (LineGroups.of(pack, other)?.within(pack.start(passage), pack.end(passage))) {
       null => _whole(other, alongside(pack, passage, other)),
-      final groups => [for (final g in groups) (from: g.otherFrom, to: g.otherTo)],
+      final groups => [for (final g in groups) ..._byPassages(other, g)],
     };
+
+/// What renders [group] in [other], each passage for itself.
+List<Stretch> _byPassages(Pack other, LineGroup group) => [
+  for (var q = other.passageOf(group.otherFrom); q <= other.passageOf(group.otherTo - 1); q++)
+    if (other.end(q) > other.start(q))
+      (from: math.max(group.otherFrom, other.start(q)), to: math.min(group.otherTo, other.end(q))),
+];
 
 /// Divides [passages], or only a [part] of them, and the [whole] of the other text that renders them.
 List<AlignedLine> _align(
@@ -218,12 +225,24 @@ List<AlignedLine> _align(
       [for (final s in b) _letters(other, s)],
       shared,
       told: isLinked && shared.isNotEmpty,
+      begins: LineGroups.of(pack, other)?.ofLines ?? true
+          ? null
+          : ([for (final s in a) _beginning(pack, s)], [for (final s in b) _beginning(other, s)]),
     ))
       AlignedLine(
         m.b == m.a ? null : (from: a[m.a].from, to: a[m.b - 1].to),
-        _joined(b.sublist(m.c, m.d)),
+        _joined(other, b.sublist(m.c, m.d)),
       ),
   ];
+}
+
+/// What begins with a sentence: nothing, a paragraph, or a heading or the name of a speaker.
+enum _Begins { nothing, paragraph, heading }
+
+_Begins _beginning(Pack pack, Stretch s) {
+  final p = pack.passageOf(s.from);
+  if (pack.start(p) != s.from) return _Begins.nothing;
+  return isHeading(pack.refs[p]) ? _Begins.heading : _Begins.paragraph;
 }
 
 /// Passages of [other] around [passage] that [pack] does not have, such as
@@ -424,10 +443,11 @@ int _letters(Pack pack, Stretch s) {
 }
 
 /// Joins neighbours, but not across passages, which need not follow each other.
-List<Stretch> _joined(List<Stretch> pieces) {
+List<Stretch> _joined(Pack pack, List<Stretch> pieces) {
   final out = <Stretch>[];
   for (final p in pieces) {
-    if (out.isNotEmpty && out.last.to == p.from) {
+    // A passage may end without a space.
+    if (out.isNotEmpty && out.last.to == p.from && pack.start(pack.passageOf(p.from)) != p.from) {
       out.last = (from: out.last.from, to: p.to);
     } else {
       out.add(p);
@@ -475,6 +495,27 @@ const _kinds = <(int, int, double)>[
   (0, 1, 5.0),
 ];
 
+/// What the paragraphs say for it that the sentences from [a] to [b] of one text render those from [c] to [d] of
+/// the other. Most begin at the same place in both. A translator joins some, but hardly divides them elsewhere.
+double _breaks((List<_Begins>, List<_Begins>) begins, int a, int b, int c, int d) {
+  final (here, there) = begins;
+  var value = 0.0;
+  if (here[a] == there[c]) {
+    if (here[a] != _Begins.nothing) value += _alike;
+  } else if (here[a] == _Begins.heading || there[c] == _Begins.heading) {
+    value -= _across;
+  }
+  for (var x = a + 1; x < b; x++) {
+    if (here[x] != _Begins.nothing) value -= _across;
+  }
+  for (var y = c + 1; y < d; y++) {
+    if (there[y] != _Begins.nothing) value -= _across;
+  }
+  return value;
+}
+
+const _alike = 2.0, _across = 3.0;
+
 /// The best way through both lists of sentences: one renders one, or one renders
 /// several, or two render two.
 List<({int a, int b, int c, int d})> _match(
@@ -484,6 +525,7 @@ List<({int a, int b, int c, int d})> _match(
   List<int> lettersB,
   Map<int, double> shared, {
   required bool told,
+  (List<_Begins>, List<_Begins>)? begins,
 }) {
   final n = a.length, m = b.length, width = m + 1;
   const kinds = _kinds;
@@ -531,6 +573,7 @@ List<({int a, int b, int c, int d})> _match(
           for (var y = j - back; y < j; y++) {
             lb += lettersB[y];
           }
+          if (begins != null) value += _breaks(begins, i - up, i, j - back, j);
           final z = (lb - la) / math.sqrt(4 * (la + lb) + 1);
           value += 1.5 - math.min(z * z / 2, 25);
         }
