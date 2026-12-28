@@ -1578,6 +1578,8 @@ const textAuthors = <String, String>{
   'tmp1272.tmp1272.opp-lat1': 'John the Deacon', // his life of Gregory the Great
   'openiti-nihaya': 'Abū Ǧaʿfar al-Ṭūsī', // not Naṣīr al-Dīn
   'tmp1040.tmp1040.opp-lat1': 'Pseudo-Boethius',
+  'syriac.490': 'Life of Rabbula',
+  'bkv-scan.life-of-rabbula': 'Life of Rabbula',
   // The Digital Syriac Corpus has each ode by itself.
   'syriac.146': 'Odes of Solomon',
   'syriac.147': 'Odes of Solomon',

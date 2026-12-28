@@ -60,6 +60,10 @@ def read(vol, page, old):
                 im = Image.open(io.BytesIO(r.read())).convert('L')
             break
         except (OSError, http.client.HTTPException) as e:
+            # some volumes have TIFF images only
+            if getattr(e, 'code', 0) == 404 and 'jp2' in url:
+                url = url.replace('jp2', 'tif')
+                continue
             if not wait:
                 return vol, page, str(e)
             time.sleep(wait)
