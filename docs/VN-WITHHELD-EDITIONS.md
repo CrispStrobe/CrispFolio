@@ -38,14 +38,14 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Christian Pesch: Compendium Theologiae Dogmaticae Tomus II: De Deo Uno, De Deo Trino, De Deo Fine Ultimo Et De Novissimis](https://veteranovis.org/works/compendium-theologiae-dogmaticae-tomus-ii) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Robert Bellarmine: De Controversiis, Tertia Controversia Generalis: De Summo Pontifice](https://veteranovis.org/works/de-controversiis-tertia-controversia-generalis-de-summo-pontifice) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Alan of Lille: De fide catholica](https://veteranovis.org/works/de-fide-catholica) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
-| [Alan of Lille: De fide catholica](https://veteranovis.org/works/de-fide-catholica) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
+| [Alan of Lille: De fide catholica](https://veteranovis.org/works/de-fide-catholica) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | permission-needed; existing-ocr-volume |
 | [Denis the Carthusian: De Auctoritate Summi Pontificis et Generalis Concilii](https://veteranovis.org/works/denis-the-carthusian-de-auctoritate-summi-pontificis-et-generalis-concilii) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
-| [Berthold of Moosburg: Expositio super Elementationem theologicam Procli](https://veteranovis.org/works/expositio-super-elementationem-theologicam-procli) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
-| [Berthold of Moosburg: Expositio super Elementationem theologicam Procli](https://veteranovis.org/works/expositio-super-elementationem-theologicam-procli) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
+| [Berthold of Moosburg: Expositio super Elementationem theologicam Procli](https://veteranovis.org/works/expositio-super-elementationem-theologicam-procli) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | excluded-nd |
+| [Berthold of Moosburg: Expositio super Elementationem theologicam Procli](https://veteranovis.org/works/expositio-super-elementationem-theologicam-procli) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | permission-needed |
 | [Johann Baptist Heinrich: Lehrbuch der katholischen Dogmatik](https://veteranovis.org/works/heinrich-lehrbuch) · `de` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Pedro Hurtado de Mendoza: Universa Philosophia](https://veteranovis.org/works/hurtado-universa-philosophia) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Pedro Hurtado de Mendoza: Universa Philosophia](https://veteranovis.org/works/hurtado-universa-philosophia) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
-| [Matthew of Aquasparta: Tomus II: Quaestiones de Christo](https://veteranovis.org/works/matthew-of-aquasparta-quaestiones-de-christo) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
+| [Matthew of Aquasparta: Tomus II: Quaestiones de Christo](https://veteranovis.org/works/matthew-of-aquasparta-quaestiones-de-christo) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | historical-scan-lead |
 | [John Duns Scotus: Ordinatio](https://veteranovis.org/works/ordinatio) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | permission-needed |
 | [John Duns Scotus: Ordinatio](https://veteranovis.org/works/ordinatio) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | existing-reader-review-edition; existing-related-witness |
 | [Plotinus: Enneads](https://veteranovis.org/works/plotinus-enneades) · `grc` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | existing-reader |
@@ -57,8 +57,8 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Cosmus Alamannus: Summa philosophiae](https://veteranovis.org/works/summa-philosophiae-alamannus) · `en` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Cosmus Alamannus: Summa philosophiae](https://veteranovis.org/works/summa-philosophiae-alamannus) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
 | [Sébastien Dupasquier: Summa Theologiae Scotisticae Vol. I](https://veteranovis.org/works/summa-theologiae-scotisticae) · `la` | incomplete | Catalogue marks this language/work incomplete; missing coverage has not been measured. | Unresolved |
-| [Proclus: Elementatio theologica](https://veteranovis.org/works/elementatio-theologica-proclus) · `grc` | legacy-reader-hold | Dodds 1933/1963 source credit specifies propositions 1–65, whereas the previously mirrored TEI has 211. Rights for 66–211 are not evidenced; withhold the entire original reader offer pending a separately verified scope-limited witness. | independent-partial-lane |
-| [Proclus: In Platonis Cratylum commentaria](https://veteranovis.org/works/proclus-in-platonis-cratylum) · `en` | legacy-reader-hold | Taylor 1804 historical translation contains modern VN bracketed supplements with no separately evidenced grant. Existing reader exclusion retained. | independent-partial-lane |
+| [Proclus: Elementatio theologica](https://veteranovis.org/works/elementatio-theologica-proclus) · `grc` | legacy-reader-hold | Dodds 1933/1963 source credit specifies propositions 1–65, whereas the previously mirrored TEI has 211. Rights for 66–211 are not evidenced; withhold the entire original reader offer pending a separately verified scope-limited witness. | independent-hf-partial-verified |
+| [Proclus: In Platonis Cratylum commentaria](https://veteranovis.org/works/proclus-in-platonis-cratylum) · `en` | legacy-reader-hold | Taylor 1804 historical translation contains modern VN bracketed supplements with no separately evidenced grant. Existing reader exclusion retained. | independent-hf-partial-verified |
 | [Antonio Castel: Athenaeum minoriticum, novum et vetus](https://veteranovis.org/works/athenaeum-minoriticum-novum-et-vetus) · `pt` | rights-hold | missing explicit attribution/source: src-form-d0cf7d7e49db0eb4; unrecognized source licence: src-form-d0cf7d7e49db0eb4 CC0-1.0 | Unresolved |
 | [Tommaso de Vio Cajetan: Commentaria in Primam Partem Summae Theologiae](https://veteranovis.org/works/caietani-commentaria-in-primam-partem) · `en` | rights-hold | mixed component licences require individual review | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae](https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae) · `en` | rights-hold | Underlying Reiser base/editorial rights need separate confirmation | Unresolved |
@@ -67,10 +67,10 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Tertia Pars Philosophiae Naturalis](https://veteranovis.org/works/cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis) · `en` | rights-hold | Underlying Reiser base/editorial rights need separate confirmation | Unresolved |
 | [John of St. Thomas: Cursus Theologicus, Tomus II](https://veteranovis.org/works/cursus-theologicus-tomus-ii) · `en` | rights-hold | missing explicit attribution/source: src-cursus-theologicus-tomus-ii-en-2026 | Unresolved |
 | [John of St. Thomas: Cursus Theologicus, Tomus II](https://veteranovis.org/works/cursus-theologicus-tomus-ii) · `la` | rights-hold | missing explicit attribution/source: src-cursus-theologicus-tomus-ii-vives-1883 | historical-edition-lead |
-| [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `en` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-en-translation | existing-reader; historical-edition-lead |
-| [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `es` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-es-translation | Unresolved |
+| [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `en` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-en-translation | existing-reader; staged-for-publication |
+| [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `es` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-es-translation | permission-needed |
 | [Claude Frassen: Scotus Academicus, Tomus primus: De Deo in se subsistente](https://veteranovis.org/works/scotus-academicus) · `es` | rights-hold | Bibliography declares English translation in six source titles/IDs but Spanish credit and requested Spanish TEI; retain separately and request unambiguous source identity/scope. | Unresolved |
-| [Francisco Suárez: Disputationes metaphysicae](https://veteranovis.org/works/suarez-disputationes-metaphysicae) · `la` | rights-hold | possible limited permission: src-suarez-dm-1597-la-2026 | permission-needed; historical-scan-lead |
+| [Francisco Suárez: Disputationes metaphysicae](https://veteranovis.org/works/suarez-disputationes-metaphysicae) · `la` | rights-hold | possible limited permission: src-suarez-dm-1597-la-2026 | permission-needed; historical-scan-lead; historical-scan-lead |
 | [Charles René Billuart: Summa summae S. Thomae sive compendium theologiae](https://veteranovis.org/works/summa-summae-s-thomae-sive-compendium-theologiae) · `en` | rights-hold | missing explicit attribution/source: src-schola-billuart-summa-summae-en; mixed component licences require individual review; public-domain basis not explicit: src-schola-billuart-summa-summae-en; review undated public-domain edition: src-schola-billuart-summa-summae-en | Unresolved |
 | [Charles René Billuart: Summa summae S. Thomae, Tomus II](https://veteranovis.org/works/summa-summae-s-thomae-tomus-ii) · `en` | rights-hold | missing explicit attribution/source: src-schola-billuart-summa-summae-t2-en; mixed component licences require individual review; public-domain basis not explicit: src-schola-billuart-summa-summae-t2-en; review undated public-domain edition: src-schola-billuart-summa-summae-t2-en | Unresolved |
 | [Pseudo-Thomas Aquinas: Summa totius Logicae Aristotelis](https://veteranovis.org/works/summa-totius-logicae-aristotelis) · `pt` | rights-hold | missing explicit attribution/source: src-form-0e4f566fb012dac8; unrecognized source licence: src-form-0e4f566fb012dac8 CC0-1.0 | Unresolved |
@@ -86,6 +86,19 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 
 ### Michael of Ephesus: In librum quintum Ethicorum Nicomacheorum commentarium (grc)
 - [existing-reader](https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg4034/tlg006); CC-BY-SA-4.0; Hayduck 1901, Greek commentary on Ethics V; original First1K witness, not VN corrections. Reader: `tlg4034.tlg006.1st1k-grc1`.
+
+### Alan of Lille: De fide catholica (la)
+- [permission-needed](https://mlat.uzh.ch/browser#/11755); rights not newly cleared; Exact Migne PL 210, 305–430 (1855), Corpus Corporum ID 11755, four books and prologue; TEI 347,866 bytes; header names Ph. Roelli 2019 encoding and Jan Ctibor 2023 corrections. Sidecar states noncommercial research use, no licence URL. Official site says its own transcriptions are noncommercial share-alike but third-party material requires separate clearance. Request exact reusable grant and digital-base provenance..
+- [existing-ocr-volume](https://archive.org/details/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1855_210); LicenseRef-Public-Domain; PL 210 already in CrispFolio as whole-volume raw OCR; precise columns 305–430 still need extraction and correction. Not HQ e-text.. Reader: `migne-latina.210`.
+
+### Berthold of Moosburg: Expositio super Elementationem theologicam Procli (en)
+- [excluded-nd](https://brill.com/display/book/9789004465480/BP000013.pdf); CC-BY-NC-ND-4.0; Evan King, 2021 translation of Prologue, Exposition of Title and Preamble, not entire commentary; explicitly ND and therefore excluded from both tiers..
+
+### Berthold of Moosburg: Expositio super Elementationem theologicam Procli (la)
+- [permission-needed](https://meiner.de/fmv_de/expositio-super-elementationem-theologicam-procli-propositiones-108a-135-18480); rights not newly cleared; Modern complete eight-volume critical edition (1974–2020); Meiner publisher catalogue, no general reuse grant. Seek edition permission or independent manuscript transcription..
+
+### Matthew of Aquasparta: Tomus II: Quaestiones de Christo (la)
+- [historical-scan-lead](https://play.google.com/store/books/details/Cardinal_Matthaeus_de_Aquasparta_Quaestiones_dispu?id=rEc_AQAAMAAJ); rights not newly cleared; Quaracchi historical printed Quaestiones disputatae selectae: Quaestiones de Christo (1914 Google Books catalogue). Verify exact edition contributors, scan terms and corrected e-text; do not treat OCR as HQ..
 
 ### John Duns Scotus: Ordinatio (en)
 - permission-needed; rights not newly cleared; Modern English translation by Peter Simpson; free online reading alone is not redistribution permission.
@@ -104,21 +117,25 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 - [existing-related-witness](https://id.salamanca.school/texts/W0025); CC-BY-4.0; Báñez De fide, spe et charitate 1584; related II–II material; compare scope, not a complete replacement. Reader: `salamanca.w0025`.
 
 ### Proclus: Elementatio theologica (grc)
-- [independent-partial-lane](https://neoplatonism.org/text/proclus-elements-creuzer-1822/); rights not newly cleared; Creuzer 1822, 13 selected propositions; separate VN-03/09 lane, wait for its own rights review and HF pin.
+- [independent-hf-partial-verified](https://neoplatonism.org/text/proclus-elements-creuzer-1822/); CC-BY-4.0; 13 selected propositions (one partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane..
 
 ### Proclus: In Platonis Cratylum commentaria (en)
-- [independent-partial-lane](https://plato-scroll.com/s/taylor-plato-notes-2/); rights not newly cleared; Taylor 1804 historical extract; separate VN-03/09 lane; not the modern VN composite or a complete translation.
+- [independent-hf-partial-verified](https://plato-scroll.com/s/taylor-plato-notes-2/); LicenseRef-Public-Domain; Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane..
 
 ### John of St. Thomas: Cursus Theologicus, Tomus II (la)
 - [historical-edition-lead](https://bibliotheque.dominicains.fr/cgi-bin/koha/opac-detail.pl?biblionumber=60903); rights not newly cleared; Vivès 1883 catalogue record; no verified export or digital witness.
 
 ### Bonaventure: Itinerarium mentis in Deum (en)
 - [existing-reader](https://bonaventure.wrootpress.com/); CC-BY-NC-4.0; Wroot working translation; separately licensed, not historical gold. Reader: `wroot-bonaventure.bon-itin-en`.
-- [historical-edition-lead](https://adfonteslibrary.org/work-bonaventure-itinerarium); rights not newly cleared; Thomas Davidson 1887, The Soul’s Progress in God, pp. 288–325; historical text described as public domain; verify complete print and separate digital additions/export terms.
+- [staged-for-publication](https://adfonteslibrary.org/work-bonaventure-itinerarium); LicenseRef-Public-Domain; Davidson 1887 historical translation body, Prologue and I–VII (69 paragraphs); print OCR agreement 97.5%, excluding website numbers; introduction/printed footnotes not included. Pending HF publication and readback..
+
+### Bonaventure: Itinerarium mentis in Deum (es)
+- [permission-needed](https://www.documentacatholicaomnia.eu/03d/1221-1274%2C_Bonaventura%2C_Itinerarium_Mentis_in_Deum%2C_ES.pdf); rights not newly cleared; Spanish digital PDF available, no identified historical translator or downstream grant confirmed; do not import merely because Latin work is PD..
 
 ### Francisco Suárez: Disputationes metaphysicae (la)
-- [permission-needed](https://homepage.ruhr-uni-bochum.de/michael.renemann/suarez/index.html); rights not newly cleared; Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant..
+- [permission-needed](https://homepage.ruhr-uni-bochum.de/michael.renemann/suarez/index.html); rights not newly cleared; Renemann digital edition 0.9.4 (2026), modern collations; same source family as VN, not independent clearance. Ask author for explicit reuse grant. Intelex Past Masters catalogue expressly credits reproduction with permission from the creators; downstream grant not established..
 - [historical-scan-lead](https://digibug.ugr.es/handle/10481/11562); rights not newly cleared; 1597 print cited by VN; verify scan terms and locate independent licensed HQ text, not the held modern transcription.
+- [historical-scan-lead](https://lyceum.institute/news-and-announcements/2024/03/10/francisco-suarez-disputationes-metaphysicae/); rights not newly cleared; Lyceum Institute reproduced Vivès print 1861 vols. 25–26 as four freely downloadable PDF volumes; verify scan terms and whether there is independently reusable corrected text..
 
 ## Published partial coverage (not full translations)
 
