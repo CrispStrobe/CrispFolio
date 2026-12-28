@@ -18,6 +18,7 @@ import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
 import 'secrets.dart';
+import 'sessions.dart';
 import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
@@ -186,6 +187,14 @@ class Shelf extends ChangeNotifier
 
   /// Scoped notifier for bookmarks and notes.
   final marksNotifier = MarksNotifier();
+
+  /// Persistent reading/study sessions, favorite assets, and managed download queue.
+  late final SessionStore sessions = SessionStore(
+    persist: (json) => _save('sessions.json', json),
+    hasAsset: has,
+    installEntry: (entry, {cancel}) => install(entry, cancel: cancel),
+    cancelActive: cancelDownload,
+  );
 
   /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
   final progress = TaskProgressNotifier();
@@ -655,13 +664,14 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> load() async {
-    final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
+    final (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
       _json('index.json'),
       _json('meaning.json'),
       _loadService(),
       _json('marks.json'),
       _json('choices.json'),
       _json('settings.json'),
+      _json('sessions.json'),
     ).wait;
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     _setPrepared(meaning);
@@ -670,6 +680,7 @@ class Shelf extends ChangeNotifier
       for (final m in (storedMarks?['marks'] as List? ?? const [])) Mark.fromJson(m as Json),
     ];
     choices = {...?storedChoices?.cast()};
+    sessions.restore(storedSessions);
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
@@ -1362,14 +1373,20 @@ class Shelf extends ChangeNotifier
     final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
     progress.setDownload(id, 0);
+    sessions.trackDownloadStart(entry);
     notifyListeners();
+    Object? failure;
+    var cancelled = false;
     try {
       final built = archive != null
           ? await verifiedLocalArchive(entry, archive, cancel: token)
           : await _download(entry.ticket, (bytes) {
               final before = downloads[id] ?? 0;
               downloads[id] = bytes;
-              if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
+              if (bytes ~/ 500000 != before ~/ 500000) {
+                progress.setDownload(id, bytes);
+                sessions.trackDownloadProgress(id, bytes);
+              }
             }, cancel: token);
       token.throwIfCancelled();
       if (archive != null) {
@@ -1395,10 +1412,17 @@ class Shelf extends ChangeNotifier
         await add(await _withOwnReadings(built.bytes));
       }
       return built.warnings;
+    } on CancelledException {
+      cancelled = true;
+      rethrow;
+    } catch (e) {
+      failure = e;
+      rethrow;
     } finally {
       _downloadCancels.remove(id);
       downloads.remove(id);
       progress.setDownload(id, null);
+      sessions.trackDownloadFinished(id, error: failure, cancelled: cancelled);
       notifyListeners();
     }
   }
@@ -2036,6 +2060,7 @@ class Shelf extends ChangeNotifier
     appearance.dispose();
     library.dispose();
     marksNotifier.dispose();
+    sessions.dispose();
     progress.dispose();
     super.dispose();
   }

@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
+  'Nobody offers the text "{0}" for download.':
+      'Personne ne propose le texte « {0} » au téléchargement.',
   'Invalid embedding batch': 'Le modèle a renvoyé des vecteurs de texte invalides.',
   'Invalid or stale passage links': 'Liens entre passages non valides ou obsolètes',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, histoire, théologie, poésie et prose de Hindawi, Thaqalayn et Graeco-Arabic Studies',

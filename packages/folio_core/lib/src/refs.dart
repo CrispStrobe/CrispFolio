@@ -479,6 +479,17 @@ String displayRef(String ref, String system, {String language = 'en'}) {
     );
   }
   final colon = language == 'de' || language == 'fr' ? ',' : ':';
+  if (!ref.contains('-')) {
+    final dot1 = ref.indexOf('.');
+    if (dot1 < 0) return bookName(ref, language: language);
+    final book = bookName(ref.substring(0, dot1), language: language);
+    final dot2 = ref.indexOf('.', dot1 + 1);
+    if (dot2 < 0) return '$book ${ref.substring(dot1 + 1)}';
+    final dot3 = ref.indexOf('.', dot2 + 1);
+    if (dot3 < 0) {
+      return '$book ${ref.substring(dot1 + 1, dot2)}$colon${ref.substring(dot2 + 1)}';
+    }
+  }
   String one(String r) {
     final parts = r.split('.');
     return [

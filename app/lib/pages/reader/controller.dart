@@ -161,13 +161,13 @@ class ReaderController extends ChangeNotifier {
     if (lo < 0 || hi >= _pack.passageCount) return;
     _citedRange = (start: lo, end: hi);
     _missingRef = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   void clearCitedRange() {
     if (_citedRange == null) return;
     _citedRange = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   void dismissLinkNotices() {
@@ -175,7 +175,7 @@ class ReaderController extends ChangeNotifier {
     _missingCompared = const [];
     _incompatibleCompared = const [];
     _missingRef = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   Detail? _detail;
@@ -183,6 +183,31 @@ class ReaderController extends ChangeNotifier {
 
   bool _following = false;
   bool get following => _following;
+
+  /// Incremented on every [detail] or [following] change so only the study pane
+  /// and affected passage rows rebuild when tapping a word or following study.
+  final detailChanges = ValueNotifier<int>(0);
+
+  /// Incremented on structural reader changes (pack, parallel texts, view,
+  /// anchor, cited range, link notices, or opening/closing the detail pane).
+  final layoutChanges = ValueNotifier<int>(0);
+
+  (Pack, Set<int>)? _cachedCounterparts;
+  Detail? _counterpartsDetail;
+  Pack? _counterpartsBeside;
+  Pack? _counterpartsPack;
+
+  void _notifyLayout() {
+    layoutChanges.value++;
+    detailChanges.value++;
+    notifyListeners();
+  }
+
+  void _notifyDetail({required bool structural}) {
+    if (structural) layoutChanges.value++;
+    detailChanges.value++;
+    notifyListeners();
+  }
 
   Detail get currentStudy => Detail.passage(
     _pack,
@@ -193,9 +218,10 @@ class ReaderController extends ChangeNotifier {
   );
 
   void followStudy() {
+    final wasNull = _detail == null;
     _following = true;
     _detail = currentStudy;
-    notifyListeners();
+    _notifyDetail(structural: wasNull);
   }
 
   /// Update after scrolling settles so that intermediate verses do not start
@@ -250,7 +276,7 @@ class ReaderController extends ChangeNotifier {
         _ => null,
       };
     }
-    notifyListeners();
+    _notifyLayout();
   }
 
   var _closed = false;
@@ -278,7 +304,7 @@ class ReaderController extends ChangeNotifier {
     if (fresh[shelf.beside[info.id]] == null && fresh.containsKey(shelf.beside[info.id])) {
       shelf.beside.remove(info.id);
     }
-    notifyListeners();
+    _notifyLayout();
   }
 
   /// Updates the tracked top visible passage without rebuilding the full reader.
@@ -316,7 +342,7 @@ class ReaderController extends ChangeNotifier {
     current.value = passage;
     if (_following) _detail = currentStudy;
     savePlace();
-    notifyListeners();
+    _notifyLayout();
   }
 
   /// Persists the current passage reference and returns it. When [persist] is
@@ -330,9 +356,10 @@ class ReaderController extends ChangeNotifier {
 
   void selectDetail(Detail? detail) {
     if (!_following && identical(_detail, detail)) return;
+    final structural = (_detail == null) != (detail == null);
     _following = false;
     _detail = detail;
-    notifyListeners();
+    _notifyDetail(structural: structural);
   }
 
   void clearDetail() => selectDetail(null);
@@ -408,10 +435,20 @@ class ReaderController extends ChangeNotifier {
 
   /// Words of the other text that correspond to the currently selected word.
   (Pack, Set<int>)? get counterparts {
+    if (identical(_counterpartsDetail, _detail) &&
+        identical(_counterpartsBeside, _beside) &&
+        identical(_counterpartsPack, _pack)) {
+      return _cachedCounterparts;
+    }
+    _counterpartsDetail = _detail;
+    _counterpartsBeside = _beside;
+    _counterpartsPack = _pack;
     final word = _detail?.word, other = _beside;
-    if (word == null || other == null || !linked(_pack, other)) return null;
+    if (word == null || other == null || !linked(_pack, other)) {
+      return _cachedCounterparts = null;
+    }
     final (sourcePack, from, to) = word;
-    return identical(sourcePack, _pack)
+    return _cachedCounterparts = identical(sourcePack, _pack)
         ? (other, linkedTo(_pack, from, to, other))
         : (_pack, linkedTo(other, from, to, _pack));
   }
@@ -420,7 +457,7 @@ class ReaderController extends ChangeNotifier {
   Future<void> setView(ReadingView view) async {
     shelf.views[info.id] = view;
     _anchor = current.value;
-    notifyListeners();
+    _notifyLayout();
     await shelf.saveSettings();
   }
 
@@ -435,7 +472,7 @@ class ReaderController extends ChangeNotifier {
       _anchor = current.value;
       _beside = null;
       _extraColumns.clear();
-      notifyListeners();
+      _notifyLayout();
       return const BesideCleared();
     }
     // Whoever chooses a text wants to see it.
@@ -449,7 +486,7 @@ class ReaderController extends ChangeNotifier {
     _anchor = current.value;
     _beside = other;
     _extraColumns.removeWhere((p) => p.info.id == other.info.id);
-    notifyListeners();
+    _notifyLayout();
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
 
@@ -508,7 +545,7 @@ class ReaderController extends ChangeNotifier {
         ..clear()
         ..addAll(others.skip(1));
     }
-    notifyListeners();
+    _notifyLayout();
     return CompareResult(
       opened: others,
       commentaries: commentaries,
@@ -535,7 +572,7 @@ class ReaderController extends ChangeNotifier {
     if (extra != null) {
       _extraColumns.removeWhere((p) => p.info.id == id);
       _anchor = current.value;
-      notifyListeners();
+      _notifyLayout();
       return _beside == null
           ? const BesideCleared()
           : BesideShown(_beside!, isMachine: Shelf.isMachine(_beside!.info.id));
@@ -547,7 +584,7 @@ class ReaderController extends ChangeNotifier {
         await shelf.saveSettings(quiet: true);
         _beside = next;
         _anchor = current.value;
-        notifyListeners();
+        _notifyLayout();
         return BesideShown(next, isMachine: Shelf.isMachine(next.info.id));
       }
       return setBeside(null, roomy: roomy);
@@ -565,7 +602,7 @@ class ReaderController extends ChangeNotifier {
     if (!compared.any((p) => p.info.id == id)) _extraColumns.add(other);
     shelf.views[info.id] = ReadingView.columns;
     _anchor = current.value;
-    notifyListeners();
+    _notifyLayout();
     await shelf.saveSettings(quiet: true);
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
@@ -585,13 +622,15 @@ class ReaderController extends ChangeNotifier {
       _detail = Detail.word(next, d.token!);
     }
     _beside = next;
-    notifyListeners();
+    _notifyLayout();
   }
 
   @override
   void dispose() {
     _closed = true;
     current.dispose();
+    detailChanges.dispose();
+    layoutChanges.dispose();
     super.dispose();
   }
 }

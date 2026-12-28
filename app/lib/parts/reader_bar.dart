@@ -56,6 +56,71 @@ class _ReaderBarState extends State<ReaderBar> {
   /// While the slider is held.
   double? _held;
 
+  // Granular leaf notifiers so scrolling updates only the text/slider leaves
+  // instead of rebuilding the whole StatusBar and all navigation buttons.
+  late final _place = ValueNotifier<String>('');
+  late final _share = ValueNotifier<int>(0);
+  late final _sliderValue = ValueNotifier<double>(0);
+  late final _canBegin = ValueNotifier<bool>(false);
+  late final _canEnd = ValueNotifier<bool>(false);
+  late final _beforeTarget = ValueNotifier<int?>(null);
+  late final _afterTarget = ValueNotifier<int?>(null);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.current.addListener(_syncFromCurrent);
+    _syncFromCurrent();
+  }
+
+  @override
+  void didUpdateWidget(ReaderBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.current != widget.current) {
+      oldWidget.current.removeListener(_syncFromCurrent);
+      widget.current.addListener(_syncFromCurrent);
+    }
+    _syncFromCurrent();
+  }
+
+  @override
+  void dispose() {
+    widget.current.removeListener(_syncFromCurrent);
+    _place.dispose();
+    _share.dispose();
+    _sliderValue.dispose();
+    _canBegin.dispose();
+    _canEnd.dispose();
+    _beforeTarget.dispose();
+    _afterTarget.dispose();
+    super.dispose();
+  }
+
+  void _syncFromCurrent() {
+    final passage = widget.current.value;
+    final info = widget.pack.info, last = widget.pack.passageCount - 1;
+    final shown = _held?.round() ?? passage;
+    final number = shownRef(widget.pack.refs[shown], info.references);
+    _place.value = isQuran(widget.pack) ? '${suraOf(widget.pack, shown).name} $number' : number;
+    _share.value = last == 0 ? 100 : (100 * shown / last).round();
+    if (_held case final held?) {
+      _sliderValue.value = held;
+    } else if (last <= 500 || passage == 0 || passage == last) {
+      _sliderValue.value = passage.toDouble();
+    } else {
+      // A 260px slider moves less than half a pixel per step beyond 500 steps;
+      // avoid rebuilding Slider + FocusableActionDetector on every single verse.
+      final step = last / 500;
+      if ((passage - _sliderValue.value).abs() >= step) {
+        _sliderValue.value = passage.toDouble();
+      }
+    }
+    _canBegin.value = passage != 0;
+    _canEnd.value = passage != last;
+    _beforeTarget.value = _before(passage);
+    _afterTarget.value = _after(passage);
+  }
+
   int? _before(int passage) {
     var low = 0, high = _starts.length;
     while (low < high) {
@@ -80,145 +145,158 @@ class _ReaderBarState extends State<ReaderBar> {
     // Large letters and the warning need room.
     final needed = 1000 + (widget.machine ? 80 : 0);
     final wide = width >= needed * MediaQuery.textScalerOf(context).scale(14) / 14;
-    return ValueListenableBuilder<int>(
-      valueListenable: widget.current,
-      builder: (context, passage, _) {
-        final theme = Theme.of(context);
-        final info = widget.pack.info, last = widget.pack.passageCount - 1;
-        final chapters = info.references == 'bible';
-        final before = _before(passage), after = _after(passage);
-        final shown = _held?.round() ?? passage;
-        final number = shownRef(widget.pack.refs[shown], info.references);
-        final place = isQuran(widget.pack) ? '${suraOf(widget.pack, shown).name} $number' : number;
-        final share = last == 0 ? 100 : (100 * shown / last).round();
-        Widget step(String tooltip, IconData icon, VoidCallback? action) =>
-            IconButton(tooltip: tooltip, icon: Icon(icon), onPressed: action);
-        final begin = step(
-          tr('To the beginning'),
-          Icons.first_page,
-          passage == 0 ? null : () => widget.onJump(0),
-        );
-        final end = step(
-          tr('To the end'),
-          Icons.last_page,
-          passage == last ? null : () => widget.onJump(last),
-        );
-        final previous = step(
-          chapters ? tr('Previous chapter') : tr('Previous part'),
-          Icons.chevron_left,
-          before == null ? null : () => widget.onJump(before),
-        );
-        final next = step(
-          chapters ? tr('Next chapter') : tr('Next part'),
-          Icons.chevron_right,
-          after == null ? null : () => widget.onJump(after),
-        );
-        final back = step(tr('Back to where you were'), Icons.undo, widget.onBack);
-        final position = TextButton(
-          onPressed: widget.onGoTo,
-          child: Semantics(
-            hint: tr('Go to another place'),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(place, maxLines: 1, overflow: TextOverflow.ellipsis),
-                if (!wide && widget.machine)
-                  Text(
-                    tr('Machine translation'),
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
-                  ),
-              ],
+    final theme = Theme.of(context);
+    final info = widget.pack.info, last = widget.pack.passageCount - 1;
+    final chapters = info.references == 'bible';
+    // Keep place text in sync if the UI language changed.
+    _syncFromCurrent();
+
+    Widget step(String tooltip, IconData icon, VoidCallback? action) =>
+        IconButton(tooltip: tooltip, icon: Icon(icon), onPressed: action);
+
+    final begin = ValueListenableBuilder<bool>(
+      valueListenable: _canBegin,
+      builder: (_, enabled, _) =>
+          step(tr('To the beginning'), Icons.first_page, enabled ? () => widget.onJump(0) : null),
+    );
+    final end = ValueListenableBuilder<bool>(
+      valueListenable: _canEnd,
+      builder: (_, enabled, _) =>
+          step(tr('To the end'), Icons.last_page, enabled ? () => widget.onJump(last) : null),
+    );
+    final previous = ValueListenableBuilder<int?>(
+      valueListenable: _beforeTarget,
+      builder: (_, target, _) => step(
+        chapters ? tr('Previous chapter') : tr('Previous part'),
+        Icons.chevron_left,
+        target == null ? null : () => widget.onJump(target),
+      ),
+    );
+    final next = ValueListenableBuilder<int?>(
+      valueListenable: _afterTarget,
+      builder: (_, target, _) => step(
+        chapters ? tr('Next chapter') : tr('Next part'),
+        Icons.chevron_right,
+        target == null ? null : () => widget.onJump(target),
+      ),
+    );
+    final back = step(tr('Back to where you were'), Icons.undo, widget.onBack);
+    final position = TextButton(
+      onPressed: widget.onGoTo,
+      child: Semantics(
+        hint: tr('Go to another place'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ValueListenableBuilder<String>(
+              valueListenable: _place,
+              builder: (_, place, _) => Text(place, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
-          ),
-        );
-        if (!wide) {
-          return StatusBar(
-            compact: true,
-            controls: [
-              back,
-              previous,
-              Expanded(child: position),
-              next,
-              PopupMenuButton<VoidCallback>(
-                tooltip: tr('More places and facts'),
-                onSelected: (action) => action(),
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: () => widget.onJump(0), child: Text(tr('To the beginning'))),
-                  PopupMenuItem(value: () => widget.onJump(last), child: Text(tr('To the end'))),
-                  if (widget.onForward case final forward?)
-                    PopupMenuItem(value: forward, child: Text(tr('Forward again'))),
-                  PopupMenuItem(value: widget.onStatistics, child: Text(tr('Statistics'))),
-                  PopupMenuItem(
-                    value: () => showNotices(context),
-                    child: Text(tr('Earlier messages')),
-                  ),
-                  PopupMenuItem(
-                    enabled: false,
-                    child: Text(
-                      tr('{0} % read, {1} words in all', [share, grouped(widget.pack.tokenCount)]),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                ],
+            if (!wide && widget.machine)
+              Text(
+                tr('Machine translation'),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (!wide) {
+      return StatusBar(
+        compact: true,
+        controls: [
+          back,
+          previous,
+          Expanded(child: position),
+          next,
+          PopupMenuButton<VoidCallback>(
+            tooltip: tr('More places and facts'),
+            onSelected: (action) => action(),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: () => widget.onJump(0), child: Text(tr('To the beginning'))),
+              PopupMenuItem(value: () => widget.onJump(last), child: Text(tr('To the end'))),
+              if (widget.onForward case final forward?)
+                PopupMenuItem(value: forward, child: Text(tr('Forward again'))),
+              PopupMenuItem(value: widget.onStatistics, child: Text(tr('Statistics'))),
+              PopupMenuItem(value: () => showNotices(context), child: Text(tr('Earlier messages'))),
+              PopupMenuItem(
+                enabled: false,
+                child: Text(
+                  tr('{0} % read, {1} words in all', [
+                    _share.value,
+                    grouped(widget.pack.tokenCount),
+                  ]),
+                  style: theme.textTheme.bodySmall,
+                ),
               ),
             ],
-          );
-        }
-        return StatusBar(
-          compact: false,
-          controls: [
-            back,
-            step(tr('Forward again'), Icons.redo, widget.onForward),
-            const SizedBox(height: 24, child: VerticalDivider(width: 17)),
-            begin,
-            previous,
-            ConstrainedBox(constraints: const BoxConstraints(minWidth: 128), child: position),
-            next,
-            end,
-            if (widget.machine)
-              TextButton.icon(
-                style: TextButton.styleFrom(foregroundColor: theme.colorScheme.tertiary),
-                onPressed: widget.onWarn,
-                icon: const Icon(Icons.warning_amber, size: 18),
-                label: Text(tr('Machine translation')),
-              ),
-          ],
-          facts: [
-            if (last > 0)
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 260),
-                  child: Slider(
-                    value: _held ?? passage.toDouble(),
-                    max: last.toDouble(),
-                    inactiveColor: theme.colorScheme.outlineVariant,
-                    semanticFormatterCallback: (v) =>
-                        shownRef(widget.pack.refs[v.round()], info.references),
-                    onChanged: (v) => setState(() => _held = v),
-                    onChangeEnd: (v) {
-                      setState(() => _held = null);
-                      widget.onJump(v.round());
-                    },
-                  ),
+          ),
+        ],
+      );
+    }
+    return StatusBar(
+      compact: false,
+      controls: [
+        back,
+        step(tr('Forward again'), Icons.redo, widget.onForward),
+        const SizedBox(height: 24, child: VerticalDivider(width: 17)),
+        begin,
+        previous,
+        ConstrainedBox(constraints: const BoxConstraints(minWidth: 128), child: position),
+        next,
+        end,
+        if (widget.machine)
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: theme.colorScheme.tertiary),
+            onPressed: widget.onWarn,
+            icon: const Icon(Icons.warning_amber, size: 18),
+            label: Text(tr('Machine translation')),
+          ),
+      ],
+      facts: [
+        if (last > 0)
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 260),
+              child: ValueListenableBuilder<double>(
+                valueListenable: _sliderValue,
+                builder: (_, sliderVal, _) => Slider(
+                  value: sliderVal,
+                  max: last.toDouble(),
+                  inactiveColor: theme.colorScheme.outlineVariant,
+                  semanticFormatterCallback: (v) =>
+                      shownRef(widget.pack.refs[v.round()], info.references),
+                  onChanged: (v) {
+                    _held = v;
+                    _syncFromCurrent();
+                  },
+                  onChangeEnd: (v) {
+                    _held = null;
+                    _syncFromCurrent();
+                    widget.onJump(v.round());
+                  },
                 ),
               ),
-            Text('$share %', style: theme.textTheme.bodySmall),
-            if (width >= 1000)
-              Flexible(
-                child: TextButton(
-                  onPressed: widget.onStatistics,
-                  child: Text(
-                    tr('{0} words', [grouped(widget.pack.tokenCount)]),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              )
-            else
-              TextButton(onPressed: widget.onStatistics, child: Text(tr('Statistics'))),
-          ],
-        );
-      },
+            ),
+          ),
+        ValueListenableBuilder<int>(
+          valueListenable: _share,
+          builder: (_, share, _) => Text('$share %', style: theme.textTheme.bodySmall),
+        ),
+        if (width >= 1000)
+          Flexible(
+            child: TextButton(
+              onPressed: widget.onStatistics,
+              child: Text(
+                tr('{0} words', [grouped(widget.pack.tokenCount)]),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          )
+        else
+          TextButton(onPressed: widget.onStatistics, child: Text(tr('Statistics'))),
+      ],
     );
   }
 }
