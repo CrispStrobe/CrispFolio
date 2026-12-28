@@ -2,6 +2,20 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Compact asset is not Tier A: {0}": "Le fichier compact ne relève pas du niveau A : {0}",
+  "Incomplete reviewed file list: {0}": "Liste des fichiers vérifiés incomplète : {0}",
+  "Missing or wrong size: {0}": "Fichier absent ou taille incorrecte : {0}",
+  "SHA-256 mismatch: {0}": "Somme de contrôle SHA-256 incorrecte : {0}",
+  "Compact source metadata mismatch: {0}": "Les métadonnées de la source compacte diffèrent : {0}",
+  "Short asset read": "Lecture partielle du fichier",
+  "Unexpected response for {0}/{1}": "Réponse inattendue pour {0}/{1}",
+  "Oversized lexical asset": "Le fichier du dictionnaire est trop volumineux",
+  "Truncated lexical asset": "Le fichier du dictionnaire est incomplet",
+  "Compact lexical source was installed concurrently": "Le dictionnaire compact a été installé simultanément par une autre opération",
+  "Unverified GLTP source: {0}": "Source GLTP non vérifiée : {0}",
+  "Incomplete GLTP source: {0}": "Source GLTP incomplète : {0}",
+  "Invalid GLTP ref/text row: {0}": "Ligne GLTP avec référence et texte non valide : {0}",
+  "Incomplete GLTP edition": "Édition GLTP incomplète",
   "Reformed & Puritan Library": "Bibliothèque réformée et puritaine",
   "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 48 classiques EEBO-TCP (catégorie A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",

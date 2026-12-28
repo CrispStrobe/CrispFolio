@@ -2,6 +2,11 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-29
+
+- **[Arabic lexical sources](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401911961).** The publisher verified all 13 files and 666 native queries. The desktop command `folio get arabic-chainbank-v1.3 arabic-wordnet-v4.1` verifies the files, notices and source identity before making them available. The paged lookup returned 19 ChainBank entries for غفر and seven WordNet senses for عقل.
+- **[Greek teaching editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/66a42196eb9a4911fad56a3f22ddbbc9df1e4715/learning/tier-b/gltp).** Registered 19 optional Tier B editions with 3,534 rows across 20 files. Added German and French titles, edition labels and import errors. Spelling exercises retain exact source forms and separate skill progress.
+
 ## 2026-12-28
 
 - **[Reformed & Puritan Library and Cotton Mather’s *Biblia Americana*](REFORMED_SOURCES.md).** Audited all 58 Reformed Books Online exclusive PDFs individually (16 unconditional public domain and 1 CC BY 4.0 admitted; 37 CC BY-ND 4.0, 3 copyrighted/unstated, and 1 conditional PD held out), acquired 48 landmark Reformed & Puritan EEBO-TCP works directly under CC0 1.0, and added all 7 Mohr Siebeck Open Access volumes of Cotton Mather’s *Biblia Americana* (Vols. 1–5, 9–10; CC BY-SA 4.0 since 05/2026 with § 44b UrhG TDM reservation, strictly Tier B / `commercial_training_candidate: false`). Published and independently SHA-256 readback-verified all 72 TEI witnesses (65 Tier A in `reformed-library-a`, 7 Tier B in `reformed-library-b`; 76,372,110 bytes, 11,837,297 words) at HF revision `b9db52725ebdcfbdcf326e04d8820ea8a55b251b` ([run #52403061706](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403061706)); Dart smoke import passed 72/72 packs (41,007 passages, 11,907,527 tokens).

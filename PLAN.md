@@ -30,7 +30,6 @@ verified item to history with its test evidence. Keep unfinished checks here.
   Test multilingual semantic search and retrieval of parallel passages.
   Follow the [desktop and memory checks](docs/PLAN.md#reader-checks).
 
-
 ### AR-LEX · Offline lexical lookup and paradigms (Arabic first)
 
 Coordinate with [CrispNLP AR-LEX](https://github.com/CrispStrobe/CrispNLP/blob/main/PLAN.md#ar-lex-offline-lexical-services-arabic-first-multilingual).
@@ -90,10 +89,10 @@ existing lexical packs or the classical Arabic ranker.
   Compare cold memory with the native dictionary on a phone. Keep the packs
   external and measure accuracy on independently reviewed words.
 
-- **AR-LEX-19** Add a registry for verified CRLEX2 assets. Require a matching
-  size, digest, source identity, manifest and notices. Test streaming reads
-  and offline pagination in the CLI before integrating downloads. Reject
-  missing notices, partial files and mismatched revisions.
+- **AR-LEX-19** Integrate explicit installation and removal in Downloads.
+  Verify the immutable browser file before serving paged results to the
+  existing word inspector. Show each source separately. Exercise missing
+  notices, interrupted installs, storage limits and offline reopening.
 
 ### P0 · Permanent reader checks
 
@@ -276,9 +275,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-03 | Seek historical English editions for the 18 provisional translations. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
 | VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Verify edition rights and secure independent publication of the historical Taylor extract before registration. |
 
-
 ### Vetera Novis full-catalogue follow-up (VN-05–11, 2026-12-28)
-
 
 | ID | Next action | Acceptance checks |
 | --- | --- | --- |
@@ -401,7 +398,6 @@ on free runners and avoid duplicate jobs for data-only changes.
 | P2 | PARITY-07 · Edition review | Check Haydock, Spurgeon and patristic reception citations against the catalogue. Record original-language coverage, editors, numbering and distribution terms separately for each proposed addition. |
 | P2 | PARITY-08 · Privacy | Audit network requests and provide an offline-only switch for web and native builds. Make reminders opt-in and device-local. |
 
-
 ## TorahCloud discovery and independently sourced Judaica (TC-01–08, 2026-12-28)
 
 Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, not a bulk text source. The live catalogue has 81 shelf entries (12 Chassidut, 17 Midrash, 4 Halakhah, 14 Jewish Thought, 11 Kabbalah, 6 Mishnah orders, 11 Musar, 6 Bavli orders); the orders are groups, not individual tractates. The [21 December 2026 licensing notice](https://torahcloud.org/license) distinguishes PD classical originals, unmodified upstream editions under their original terms, and TorahCloud's own AI-assisted translations, compiled edition, alignments, repairs and catalogues (CC BY-NC-SA 4.0). It prohibits bulk scraping of bundled assets and model training on TorahCloud content. Do not fetch or mirror those assets, import its alignments, or use its translations/catalogues for training. Treat original project material as link-only until explicit permission for the intended separate non-commercial distribution and acquisition method; never vendor it in Tier A. Do not copy its proprietary software or design.
@@ -447,12 +443,12 @@ behaviour, profile compatibility and evidence. Keep these tasks separate.
 | LEARN-08 | Verify the Moss impression and appendix. Check Souter 1916, Nunn 1920, Blass verb tables and independent bilingual readers. | Verify transcription rights, completeness, attribution and immutable publication receipts. Hold Metzger 1946 until territory-specific rights are documented. |
 | LEARN-09 | Add per-profile preferences and verify native and web persistence against the shared CLI. | Restore sessions offline, explain the next due date and keep private notes out of summaries. |
 
-- **LEARN-08 verified batch:** [HF 66a42196](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/66a42196eb9a4911fad56a3f22ddbbc9df1e4715/learning/tier-b/gltp), 19 optional Tier B reading editions, 20 text files (3,534 rows; 1,451,451 bytes), exact publisher readback and independent HF blob/size checks; pinned catalogue and locally tested all source rows. See [edition and rights register](docs/LEARNING.md). Hold Beresford/Douglas, Young/Edwards, Susanna annotations and Heyden Latin until rights and contributors are clear.
-- **LEARN-02/06/09:** #190 merged; adaptive WordUniverse-derived SRS, exact spelling cloze, skill-specific anonymous progress and CLI/MCP round-trip. Local Dart 10/10 learning tests and 2/2 edition importer tests passed; analyzer clean. Flutter and native device validation, full Anki scheduling, reviewed sense mapping, richer source-attested instructional layers, and remaining edition clearance stay open.
+- Verify independent licence and authorship evidence before including the
+  remaining historical teaching texts. Keep the 19 existing editions in Tier B.
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
-Claimed for systematic implementation; coordinate with TC-01–08, COR-02, SCH-04 and DIA-01. Use [SeferFit Otzar](https://seferfit.com/otzar) as a discovery pointer, not a bulk text/compiled-catalogue supplier. Observed snapshots list 2,275 and 2,477 shelf entries; counts are not distinct works. Source independently, preserve author/edition/volume identity and do not infer a licence from free access. [Dicta's official download manifest](https://github.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/blob/main/books.json) has 1,205 records with both pointed and unpointed text archives; its repository README offers CC BY-SA 4.0. These are OCR and automatically processed marks, not human-edited gold. Check exact underlying editions and any third-party restrictions before publication; do not vendor CC BY-SA in Tier A.
+Reconcile candidate titles with existing holdings. Verify each edition, volume, author and source licence independently.
 
 | ID | Priority / deliverable | Acceptance |
 | --- | --- | --- |
@@ -493,7 +489,3 @@ published files against their receipts before enabling new downloads.
 Use free tiers and minimal CI. Work in small locally validated batches; do not overwrite concurrent HF catalogue updates. Upload only cleared payloads with hashes/attribution, then independently read back all bytes at the resulting revision and pin reader offers. Record partial acceptance honestly; do not declare feature parity or scholarly quality without tests and independent review.
 
 - **VN-08/12 active HF exposure review:** Both already reader-withheld Proclus raw paths and their variant/manifest rows confirmed active at HF 5b80c02da41c3074e8b9d6c62952dbba4d87b460. Exact object IDs, sizes and paths recorded in tool/vn_legacy_exposure.json. Guard original and paired acquisition, catalogue rebuild and new section-view publication against held identities. Targeted atomic current-branch quarantine script python tool/vn_legacy_holds.py --publish verifies exact known byte digests, checks parent commit, removes only held raw/source/variant/manifest paths (preserving sources with other variants) and independently reads back active results. Run in next VN job using existing HF secret; no history rewrite or extra CI now. No claim that current active exposure has been removed.
-
-AR-LEX-17 publication DONE: [HF pinned release](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/0b2ad5b01ab5dd178c84e247390c7f6e3467f865/lexical/v2) contains the 13 files; one [publish run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401911961) rebuilt both packs, passed all 666 C++ query comparisons and fetched every remote file back by SHA-256. Independently checked the pinned HF file tree, sizes and both manifests. AR-LEX-19: verified asset host and immutable download URI registry implemented; file sizes, complete streamed SHA-256 and source metadata checked before lookup, companion notices mandatory. `folio compact-define <word> <dictionary> --field lemma|form|root --limit 50 --json` uses the ordinary CLI/MCP registry with source-specific paginated evidence, no implicit network. Place the published `lexical/v2` tree under `$FOLIO_HOME` (or `.crispfolio`); standalone verified CLI also available. Actual native Dart CLI queried ChainBank root غفر (19 entries) and WordNet lemma عقل (7 senses). Local restored lockfile cache verified 57 package archive SHA-256 values, no new dependencies. Full core suite 476 tests passed, including pagination; four asset/shared-command tests passed; analyzer clean. No GUI changes in this batch: install/remove UI, browser storage adapter and integration with existing lookup/reader screen remain open; keep separate sources, no duplicate articles, no implicit download.
-
-AR-LEX-19 desktop installation complete: `folio get arabic-chainbank-v1.3 arabic-wordnet-v4.1` lists/installs reviewed compact assets separately from ordinary folio dictionaries, streams pinned HF files into a temporary directory, verifies every file and source identity, then atomically publishes the immutable source directory. Existing sources are verified, never overwritten; cancelled or invalid installs are cleaned up. Three installer tests pass (complete, altered/missing notices, cancellation), four verified host/shared command tests pass. Live ChainBank install with the actual `folio get` command from verified HF revision succeeded: all four files byte-identical to local stage; reopened `استغفر` returns one matching lemma `ٱِسْتَغْفَر`. WordNet publication verified and local query passed, its fresh CLI download not separately repeated. No extra CI scheduled. App/Flutter/web storage and GUI integration still pending.
