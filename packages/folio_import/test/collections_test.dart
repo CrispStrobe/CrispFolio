@@ -1885,6 +1885,29 @@ void main() {
     }
   });
 
+  test('author expansion is hidden until complete immutable publication', () async {
+    final entries = collections.where((c) => c.id == 'author-expansion').toList();
+    expect(entries.length, generated_index.hasAuthorExpansion ? 1 : 0);
+    if (!generated_index.hasAuthorExpansion) return;
+    final works = await worksOf(entries.single);
+    expect(works.length, 42);
+    expect(works.where((w) => w.id.startsWith('author-expansion.letter-')).length, 25);
+    expect(works.where((w) => w.id.startsWith('author-expansion.lta-')).length, 17);
+    for (final work in works) {
+      final entry = entries.single.entry(work);
+      expect(entry.info().licence.id, 'CC-BY-NC-4.0');
+      expect(entry.info().licence.storeSafe, isFalse);
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-tei.xml'));
+      expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
+      expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+      await expectLater(entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return utf8.encode('wrong source');
+      }), throwsFormatException);
+    }
+  });
+
   test('Reichenau ground truth is pinned, separately labelled and Tier B only', () async {
     final collection = named('reichenau-ground-truth');
     final works = await worksOf(collection);

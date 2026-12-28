@@ -4,6 +4,7 @@ import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
+import 'author_expansion.g.dart' deferred as author_expansion;
 import 'ayn_nazar.g.dart' deferred as ayn_nazar;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
@@ -40,11 +41,11 @@ import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
-import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
-import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
+import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
+import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'latin_wikisource.g.dart' deferred as latin_wikisource;
@@ -110,6 +111,8 @@ import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 
 const hasLtaExpansion = true;
 
+const hasAuthorExpansion = true;
+
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
@@ -149,12 +152,6 @@ Future<String> rowsOf(String collection) async {
     case 'ayn-nazar':
       await ayn_nazar.loadLibrary();
       return ayn_nazar.rows;
-    case 'judaica-etext-a':
-      await judaica_etext_a.loadLibrary();
-      return judaica_etext_a.rows;
-    case 'judaica-etext-b':
-      await judaica_etext_b.loadLibrary();
-      return judaica_etext_b.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
@@ -167,6 +164,12 @@ Future<String> rowsOf(String collection) async {
     case 'otzar-dicta':
       await otzar_dicta.loadLibrary();
       return otzar_dicta.rows;
+    case 'judaica-etext-a':
+      await judaica_etext_a.loadLibrary();
+      return judaica_etext_a.rows;
+    case 'judaica-etext-b':
+      await judaica_etext_b.loadLibrary();
+      return judaica_etext_b.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
@@ -242,6 +245,9 @@ Future<String> rowsOf(String collection) async {
     case 'lta-annotated':
       await lta_annotated.loadLibrary();
       return lta_annotated.rows;
+    case 'author-expansion':
+      await author_expansion.loadLibrary();
+      return author_expansion.rows;
     case 'reichenau-ground-truth':
       await reichenau_ground_truth.loadLibrary();
       return reichenau_ground_truth.rows;

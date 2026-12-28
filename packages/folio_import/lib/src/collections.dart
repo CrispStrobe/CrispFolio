@@ -210,6 +210,7 @@ class Collection {
             'medieval-tei',
             'medieval-tei-research',
             'lta-annotated',
+            'author-expansion',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -2313,6 +2314,27 @@ final List<Collection> collections = [
         final source = await _verifiedWitness(work, fetch);
         info.revision = work.place.split('|')[1];
         return importLta(source, info);
+      },
+    ),
+  if (index.hasAuthorExpansion)
+    Collection(
+      id: 'author-expansion',
+      title: 'Scholarly correspondence and medieval Latin editions',
+      about: 'Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'GAMS, University of Graz; Latin Text Archive, BBAW',
+      source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+      notes: const [
+        'Noncommercial only, Tier B. Original editorial TEI and credits are preserved.',
+        'LTA lexical links are automatic or source-declared, not independently corrected.',
+        'Patrologia Latina source readings are analytical, not modern critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return work.id.startsWith('author-expansion.lta-')
+            ? importLta(source, info)
+            : importTei(source, info, paragraphs: true);
       },
     ),
   Collection(
