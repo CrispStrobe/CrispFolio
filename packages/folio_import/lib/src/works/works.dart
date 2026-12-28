@@ -27,6 +27,7 @@ import 'german_fathers.g.dart' deferred as german_fathers;
 import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
+import 'greek_wikisource.g.dart' deferred as greek_wikisource;
 import 'hadith.g.dart' deferred as hadith;
 import 'hebrew_law.g.dart' deferred as hebrew_law;
 import 'hebrew_mysticism.g.dart' deferred as hebrew_mysticism;
@@ -290,6 +291,9 @@ Future<String> rowsOf(String collection) async {
     case 'latin-wikisource':
       await latin_wikisource.loadLibrary();
       return latin_wikisource.rows;
+    case 'greek-wikisource':
+      await greek_wikisource.loadLibrary();
+      return greek_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

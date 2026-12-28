@@ -126,6 +126,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 52 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, Abarbanel on the Torah, *Derashot HaRan*, *Yesod Mora* and others, and eight texts of pointed poems, 8.8 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
 | `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 212 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī's *Iḥyāʾ*, al-Sarakhsī's *Mabsūṭ*, Ibn Ḥajar on the transmitters of hadith, Avicenna's *Canon*, al-Bīrūnī, 74 treatises and others, 24 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
 | `persian-wikisource` | Persian Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 3 works | CC BY-SA 4.0 | *Zinat al-Majales* (1595), Shah Waliallah's *Ezalat al-Khafaʾ* and Shah ʿAbd al-ʿAziz's *Tohfeh-ye Esna ʿAshariyyeh*, 1.09 million words. [Pages and digests](../tool/persian_wikisource.json), see below |
+| `greek-wikisource` | Greek Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 47 works | CC BY-SA 4.0 | In modern Greek: Polylas' *Iliad*, Eftaliotis' *Odyssey*, Aeschylus, the *Georgics*, the Gospels of Pallis, Shakespeare, Molière, and Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Delta, Palamas and others, 2 million words. [Pages and digests](../tool/greek_wikisource.json), see below |
 | `latin-wikisource` | Latin Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 95 works | CC BY-SA 4.0 | Servius on the *Aeneid*, Hyginus' *Fabulae*, Ockham's *Summa logicae*, Geoffrey of Monmouth, Henry of Huntingdon, Peter Comestor, sixteen works of Petrarch and Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza, Herberstein, Cantemir and others, 2.6 million words. [Pages and digests](../tool/latin_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
@@ -958,6 +959,23 @@ paragraph 12 of page 3, and `345` paragraph 345 of a book on a single page.
   and the *Nezam al-Tavarikh*; and what seem to be editions of our time, with notes, such as *Tafsir-e Qorʾan-e Pak*, the *Taqvim al-Tavarikh* and the Shah's journey to Mazandaran.
 - **Left out**, with a warning: the words "translation […]" that someone put after Arabic quotations in the *Tohfeh*. The blessings after the names of the Prophet and his companions were
   templates in the *Ezalat al-Khafaʾ* and are missing, in about 5,400 places.
+
+### Modern Greek works from Wikisource
+
+`python3 tool/greek_wikisource.py FOLDER HOMER` finds the pages of `greek-wikisource` in the same dump, in its Greek part, and writes
+`tool/greek_wikisource.json`; then run `python3 tool/generate_works.py . greek-wikisource`. HOMER is the folder `data/tlg0012` of
+[canonical-greekLit](https://github.com/PerseusDL/canonical-greekLit). `3.12` is paragraph, verse or speech 12 of page 3.
+
+- **Verses of Homer.** `4.393` of the *Iliad* and the *Odyssey* is the line that renders verse 4.393 of the Greek, so that the translation stands beside it. Wikisource does not number the lines, and in 30 of the 45 books
+  their count is not Homer's. The tool compares the words and names of both texts and finds the verse that the translator passed over, or made two lines of. Some fifteen of these places were compared by eye.
+- **12 translations**: the *Iliad* of Polylas, the *Odyssey* of Eftaliotis (books 1–21, he did not finish it), *Agamemnon* and *Eumenides* of Gryparis, *Prometheus* of Zervos, Lucian's *Alexander* of Kondylakis,
+  the *Georgics* of Theotokis, the Gospels of Pallis, *Hamlet* of Polylas, *Macbeth* and *Romeo and Juliet* of Vikelas, Molière's *Bourgeois gentilhomme* of Polemis. In plays, each word has its speaker.
+- **35 works written in modern Greek**, from the *Ellinikí Nomarchía* of 1806 to the first decades of the 20th century. All writers and translators whose names are known died by 1955.
+- **Incomplete**: Psycharis' *Το ταξίδι μου* lacks the prologue and chapters 1–8 in the dump, Anninos' *Αττικαί ημέραι* the last 6 of 25 pieces, *Το δαχτυλίδι του Γύγη* two pages of the print.
+- **Not chosen**: Pallis' *Iliad*, whose book 13 is missing; Gryparis' *Seven against Thebes* and a *Lysistrata* with many wrong signs; Aristotle's *Parva naturalia* of Gratsiatos, whose dates we did not find;
+  Venizelos' Thucydides, which came out in 1940; the *Erotokritos* and the *Chronicle of the Morea*, which follow editions of our time; the *Old and New Testament* and *Η κατάκτηση του ψωμιού*; unfinished pages of Delta, Palamas and others.
+- **Left out**, with a warning: categories, links to other languages, tables of contents, numbers of verses in Palamas and of notes in Andreadis. The names of chapters come from the tables of contents.
+  Lines of a print are put together to paragraphs, and words that were divided at their ends.
 
 ### Latin works from Wikisource
 

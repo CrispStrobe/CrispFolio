@@ -1310,11 +1310,15 @@ def on_maimonides():
 
 def wikisource(language, code, kinds):
     """The place is `digest;Name=row:number*pages|…`, by the order for reading; see wikisource.dart."""
+    def verses(absent, twice):
+        return '~' + '.'.join(map(str, absent)) + '+' * bool(twice) + '.'.join(map(str, twice))
+
     for w in json.loads(read(f'{HERE}/tool/{language.lower()}_wikisource.json'))['works']:
         parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
-                         for name, at, number, pages in w['parts'])
+                         + (verses(*lines) if any(lines) else '') for name, at, number, pages, *lines in w['parts'])
         r = row(f"{language.lower()}-wikisource.{w['id']}", code, w['bytes'], w['author'], w['title'],
-                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else ''), f"{w['sha256']};{parts}")
+                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else '')
+                + (f"; tr. {w['translator']}" if w.get('translator') else ''), f"{w['sha256']};{parts}")
         yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
                f'https://{code}.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
 
@@ -1339,6 +1343,11 @@ def persian_wikisource():
 def latin_wikisource():
     return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'history': 'History and travel',
                                       'law': 'Law', 'literature': 'Literature', 'poetry': 'Poetry and drama', 'science': 'Science'})
+
+
+def greek_wikisource():
+    return wikisource('Greek', 'el', {'translation': 'Translations', 'history': 'History, essays and travel', 'story': 'Novels and stories',
+                                      'drama': 'Drama and poetry'})
 
 
 def hadith():
@@ -1521,6 +1530,7 @@ COLLECTIONS = {
     'arabic-wikisource': arabic_wikisource,
     'persian-wikisource': persian_wikisource,
     'latin-wikisource': latin_wikisource,
+    'greek-wikisource': greek_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,
