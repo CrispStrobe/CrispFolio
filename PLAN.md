@@ -192,7 +192,11 @@ current public catalogue with our Dec 25 snapshot (`tool/vetera_novis_works.json
 and the existing [source register](docs/SOURCES.md). This is an edition-level
 delta, not a bulk reimport: a work already in First1K Greek or CAG can still
 benefit from an independently corrected edition. The advertised set of 20
-requires a complete inventory before claiming parity. Coordinate with ARI-04–07
+requires a complete inventory before claiming parity. The [2026-12-28 review](docs/VETERA_NOVIS_COMMENTARIES.md)
+now identifies 21 entries (19 explicit commentary relationships), verifies nine existing
+HF Greek witnesses, prepares three independent witnesses and records 531 source-declared
+references. New VN exports remain blocked pending authorized access; the three prepared
+witnesses require verified HF publication before catalogue registration. Coordinate with ARI-04–07
 for shared alignment, citation and parallel-reader mechanisms.
 
 | ID | Next action | Acceptance checks |

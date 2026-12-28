@@ -1,0 +1,145 @@
+{
+  "left": {
+    "id": "vetera-novis.proclus-in-platonis-cratylum",
+    "sha256": "8ef852cc806e8300f3918e536e75e0f2b165a7b55faff65b1c241b747976c1aa",
+    "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+    "refs": "CrispFolio importVeteraNovis passage references"
+  },
+  "right": {
+    "id": "greek-commentary.proclus-cratylus-taylor",
+    "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55",
+    "refs": "CrispFolio importTei(cited=true, paragraphs=true) passage references",
+    "publication": "prepared, not yet published"
+  },
+  "status": "agent-reviewed excerpt correspondence; no independent human review, no token-level alignment",
+  "pairs": [
+    {
+      "left": [
+        "1.1",
+        "2.1"
+      ],
+      "right": [
+        "2"
+      ],
+      "evidence": "Scope of dialogue and its dialectical character; English groups Greek chapters 1–2."
+    },
+    {
+      "left": [
+        "3.1"
+      ],
+      "right": [
+        "3"
+      ],
+      "evidence": "Intellect as originator of dialectic."
+    },
+    {
+      "left": [
+        "4.1"
+      ],
+      "right": [
+        "4"
+      ],
+      "evidence": "Aristotle and Plato on the two forms of rhetoric/dialectic."
+    },
+    {
+      "left": [
+        "6.1"
+      ],
+      "right": [
+        "5"
+      ],
+      "evidence": "Learning correctness of names as the starting point for dialectic."
+    },
+    {
+      "left": [
+        "7.1"
+      ],
+      "right": [
+        "6"
+      ],
+      "evidence": "Parmenides and the investigation of names and things."
+    },
+    {
+      "left": [
+        "8.1"
+      ],
+      "right": [
+        "7"
+      ],
+      "evidence": "Principles of things and dialectic."
+    },
+    {
+      "left": [
+        "9.1"
+      ],
+      "right": [
+        "8"
+      ],
+      "evidence": "Question about despising names and the example of division."
+    },
+    {
+      "left": [
+        "10.1"
+      ],
+      "right": [
+        "9"
+      ],
+      "evidence": "Cratylus, Heraclitean position and natural versus stipulated names."
+    },
+    {
+      "left": [
+        "10.2"
+      ],
+      "right": [
+        "10"
+      ],
+      "evidence": "Names as form and matter, derived from nature and convention."
+    },
+    {
+      "left": [
+        "11.1"
+      ],
+      "right": [
+        "11"
+      ],
+      "evidence": "Heaven, poles and movement of earth."
+    },
+    {
+      "left": [
+        "12.1"
+      ],
+      "right": [
+        "12"
+      ],
+      "evidence": "Each type of name participates in both convention and nature."
+    },
+    {
+      "left": [
+        "14.1"
+      ],
+      "right": [
+        "13"
+      ],
+      "evidence": "Brevity characteristic of Heracliteans."
+    },
+    {
+      "left": [
+        "15.1"
+      ],
+      "right": [
+        "14"
+      ],
+      "evidence": "Apollo’s series and rule of Jupiter."
+    }
+  ],
+  "abstentions": {
+    "left": [
+      "5.1",
+      "13.1"
+    ],
+    "right": [
+      "1"
+    ],
+    "note": "Omitted Greek chapters in this sample and English heading; all unreviewed passages remain unmatched. No claim of full equivalence or complete coverage."
+  }
+}

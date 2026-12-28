@@ -95,6 +95,7 @@ const germanMessages = {
       'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
   'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
   'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
+  'Source-declared references': 'Quellenbelegte Verweise',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
