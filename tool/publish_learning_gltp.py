@@ -35,6 +35,30 @@ def exact_get(repo, revision, path, sha, local=None):
     return data
 
 
+def reading_rows(entry, file, rows):
+    """Count importable records only after checking the exact source layout."""
+    fmt = entry.get("format", "ref-text")
+    if fmt == "vocabulary-markdown":
+        if (entry["id"] != "gltp-stoffel-epitome-vocabulary" or len(rows) < 3 or
+                file["path"] != "text/stoffel-epitome-vocabulary.md"):
+            raise ValueError("Unexpected vocabulary source")
+        cells = [[c.strip() for c in row.split("|")] for row in rows]
+        if (any(len(row) != 4 or row[0] or row[3] for row in cells) or
+                cells[0][1:3] != ["Greek", "English"] or
+                any(not re.fullmatch(r":-+", c) for c in cells[1][1:3]) or
+                any(not row[1] for row in cells[2:]) or
+                [row[1] for row in cells[2:] if not row[2]] != ["Ῥώμη, -ης, ἡ"]):
+            raise ValueError("Unexpected vocabulary table")
+        return len(rows) - 2
+    if fmt == "ref-text-spaced" and entry["id"] == "gltp-rouse-greek-boy-1909":
+        rows = [line for line in rows if line != ""]
+    elif fmt != "ref-text":
+        raise ValueError("Unknown reading layout")
+    if not rows or any(not re.fullmatch(r"[a-zA-Z0-9._-]+ +\S.*", row) for row in rows):
+        raise ValueError(f"Unexpected reference-text row in {file['path']}")
+    return len(rows)
+
+
 def prepare(records, local=None):
     out = {}
     readmes = {}
@@ -43,26 +67,36 @@ def prepare(records, local=None):
             raise ValueError("Unreviewed rights")
         if not re.fullmatch(r"[a-z0-9-]+", entry["id"]):
             raise ValueError("Invalid edition ID")
-        key = (entry["repo"], entry["source_revision"])
+        key = (entry["repo"], entry["source_revision"], entry["readme_blob"])
         if key not in readmes:
-            data = exact_get(*key, "README.md", entry["readme_blob"], local)
+            data = exact_get(key[0], key[1], "README.md", key[2], local)
             text = data.decode("utf-8")
-            if "Creative Commons Attribution-ShareAlike 4.0 International License" not in text:
+            standard = "Creative Commons Attribution-ShareAlike 4.0 International License" in text
+            rouse = (key[0] == "fhardison/rouse-a-greek-boy-at-home" and
+                     "[CC BY SA licence](https://creativecommons.org/licenses/by-sa/4.0/)" in text)
+            if not (standard or rouse):
                 raise ValueError("Missing edition-specific licence")
             readmes[key] = data
         root = f"{BASE}/{entry['id']}"
         if f"{root}/source.json" in out:
             raise ValueError("Duplicate edition ID")
+        passages = 0
         for file in entry["files"]:
-            data = exact_get(*key, file["path"], file["blob"], local)
+            name = file["filename"]
+            if (not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*", name) or
+                    name in {"source.json", "UPSTREAM-README.md"} or
+                    f"{root}/{name}" in out):
+                raise ValueError("Invalid or duplicate destination filename")
+            data = exact_get(key[0], key[1], file["path"], file["blob"], local)
             rows = data.decode("utf-8").splitlines()
             if (len(data), hashlib.sha256(data).hexdigest(), len(rows)) != (
                 file["bytes"], file["sha256"], file["rows"]
             ):
                 raise ValueError("Payload differs from independently checked edition")
-            if any(not re.fullmatch(r"[a-zA-Z0-9._-]+ +\S.*", row) for row in rows):
-                raise ValueError(f"Unexpected reference-text row in {file['path']}")
-            out[f"{root}/{file['filename']}"] = data
+            passages += reading_rows(entry, file, rows)
+            out[f"{root}/{name}"] = data
+        if not passages or passages != entry.get("passages", passages):
+            raise ValueError("Unexpected number of importable records")
         out[f"{root}/source.json"] = (json.dumps(entry, ensure_ascii=False, indent=2) + "\n").encode()
         # The source README is evidence for provenance/licence, not a reading.
         out[f"{root}/UPSTREAM-README.md"] = readmes[key]
@@ -71,10 +105,11 @@ def prepare(records, local=None):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--registry", type=Path, default=REGISTRY, help="reviewed edition manifest")
     parser.add_argument("--local", type=Path, help="directory of independently checked Git blobs")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
-    records = json.loads(REGISTRY.read_text())
+    records = json.loads(args.registry.read_text(encoding="utf-8"))
     files = prepare(records, args.local)
     print(f"Validated {len(records)} independently licensed editions; {sum(len(e['files']) for e in records)} source files")
     if not args.publish:
@@ -94,7 +129,7 @@ def main():
             operations.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
     if operations:
         commit = api.create_commit(REPO, repo_type="dataset", revision="main", parent_commit=head,
-                                   operations=operations, commit_message="Greek learning witnesses — 19 CC BY-SA Tier B editions")
+                                   operations=operations, commit_message=f"Greek learning witnesses — {len(records)} CC BY-SA Tier B editions")
         revision = commit.oid
     else:
         revision = head
