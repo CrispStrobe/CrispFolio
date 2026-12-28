@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
+  Persian quatrain that they render, after the analysis of Edward Heron-Allen
+  ([how](SOURCES.md#persian-poets-in-english)).
+- **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
+  divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
+  Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
+  Qur'an, Naser Khosrow, Nasir al-Din Tusi, Jami and others ([how](SOURCES.md#persian-classics-from-ganjoor)).
 - **Biblical Hebrew.** Added the optional CrispNLP checkpoint to the
   desktop reader and CLI. Verified the pinned 9,336,480-byte file against
   the catalogue digest. General Hebrew remains the default.
@@ -24,10 +31,12 @@ Completed plan items and lanes, newest first.
   also track changes between methods without model notes.
 
 - **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
-  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920) and 43 poems of Hafez by Gertrude
-  Bell (1897) stand beside the Persian. The translators count otherwise than our Persian texts, so each
-  couplet got the number of the one it renders: 4,111 of Redhouse for 4,013 of Rumi. The notes of the
-  translators are there too ([how](SOURCES.md#persian-poets-in-english)).
+  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920), 43 poems of Hafez by Gertrude
+  Bell (1897), Saadi's *Golestan* by James Ross (1823) and 109 of Khayyam's quatrains by Edward
+  Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
+  our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
+  4,013 of Rumi. The notes of the translators are there too
+  ([how](SOURCES.md#persian-poets-in-english)).
 - **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
   couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
   *Masnavi* had no translation beside them for that reason, now one.

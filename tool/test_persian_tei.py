@@ -62,6 +62,37 @@ class PersianTei(unittest.TestCase):
         self.assertEqual(found, {'ghazal.81': 'a / b', 'poem.2': 'c / bOn it.'})
         self.assertEqual(heads, [('I', 0), ('II', 1)])
 
+    def test_tales_have_the_numbers_of_the_persian_text(self):
+        tale = '<h4 id="x">{}</h4><p id="y">{}</p>'
+        page = ('<h2 id="a">CHAPTER II</h2><p>Of Dervishes</p>' + tale.format('I', 'One.') + tale.format('III', '<i>Three</i>.') + '<p>* * *</p>' +
+                tale.format('IV', 'Not there.') + tale.format('V', 'Five.</p><p>In it six.') +
+                '<h2>THE CONCLUSION OF THE BOOK</h2><p>Done.</p><footer>x</footer>')
+        tei = persian_tei.convert({**WORK, 'form': 'tales', 'conclusion': '9', 'within': {'In it': '5'},
+                                   'places': {'2': [[1, 1], [2, 3], ['2b', 4], [4, 5]]}}, page)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0][0]
+        self.assertEqual([(d.get('n'), [p.text for p in d]) for d in top.findall(N + 'div')],
+                         [('1', ['One.']), ('2', ['Three.']), ('2b', ['Not there.']), ('4', ['Five.']), ('5', ['In it six.']), ('9', ['Done.'])])
+        self.assertEqual(top.find(N + 'head').text, 'Chapter 2. Of Dervishes')
+
+    def test_quatrains_stand_by_the_persian_numbers_and_the_others_after_them(self):
+        one = ('<p class="center"><a id="WHIN{0}"></a>{0}.</p><div class="poem"><div class="stanza"><span class="i0">a{0}<br></span>'
+               '<span class="i0">b<br></span><span class="i2">c<br></span><span class="i0">d<br></span></div></div>{1}')
+        page = one.format(1, '') + one.format(2, '<p class="small"><a id="NOTE_WHIN2"></a>2. C. L. <i>Note</i>.</p>') + '<h2>Next</h2>'
+        tei = persian_tei.convert({**WORK, 'form': 'quatrains', 'persian': {'7': 2}}, page)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
+        self.assertEqual([(d.get('n'), d.find(N + 'head').text, [a.text for a in d.iter(N + 'ab')]) for d in top],
+                         [('7', '2', ['a2 / b', 'c / d']), ('w1', '1', ['a1 / b', 'c / d'])])
+        self.assertEqual(top.find(f'.//{N}note').text, 'C. L. Note.')
+
+    def test_stanzas_keep_the_order_of_the_translator(self):
+        one = ('<p class="center"><a id="FITZ5{0}"></a>{0}.</p><div class="poem"><div class="stanza"><span class="i0">a{0}<a id="q" class="fnanchor">[3]</a><br></span>'
+               '<span class="i0">b<br></span><span class="i0">c<br></span><span class="i0">d<br></span></div></div><p>Remark</p>')
+        page = '<a id="ANALYSIS_OF">' + one.format('I') + one.format('II') + one.format('III') + '<a id="APPENDIX">'
+        tei = persian_tei.convert({**WORK, 'form': 'stanzas', 'persian': {'1': 9, '3': 2}}, page)
+        top = ET.fromstring(tei.encode()).find(f'.//{N}body')[0]
+        self.assertEqual([(d.get('n'), d.find(N + 'head').text, [a.text for a in d.iter(N + 'ab')]) for d in top],
+                         [('9', '1', ['aI / b', 'c / d']), ('f2', '2', ['aII / b', 'c / d']), ('2', '3', ['aIII / b', 'c / d'])])
+
 
 if __name__ == '__main__':
     unittest.main()
