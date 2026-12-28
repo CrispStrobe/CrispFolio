@@ -2,6 +2,55 @@ part of '../commands.dart';
 
 final List<Command> _textCommands = [
   Command(
+    'themes',
+    'thematic_dossiers',
+    'List comparative reading topics with edition-local editorial candidate references, not claims of influence.',
+    const [Param('topic', 'Optional topic id')],
+    (library, a) async => {
+      'topics': [
+        for (final topic in thematicDossiers)
+          if (a['topic'] == null || a['topic'] == topic.id)
+            {
+              ...topic.toJson(),
+              'anchors': [
+                for (final anchor in topic.anchors)
+                  {
+                    ...anchor.toJson(),
+                    'installed': library.packs.any((p) => p.id == anchor.edition),
+                  },
+              ],
+            },
+      ],
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'usage',
+    'edition_usage',
+    'Screen usage rights from installed edition metadata, without sending or returning text.',
+    const [_text],
+    (library, a) async {
+      final provider = LocalPassageProvider(list: () => library.packs, open: library.open);
+      if (!library.packs.any((p) => p.id == a['text']))
+        throw UserError('No such installed edition');
+      return (await provider.usage(a['text'] as String)).toJson();
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'plan',
+    'reading_plan',
+    'Generate a source-order reading plan from an installed edition, with exact local references.',
+    const [_text, Param('days', 'Requested days (1–366)', type: 'integer', fallback: 30)],
+    (library, a) async {
+      final days = a['days'] as int;
+      if (days < 1 || days > 366) throw UserError('Days must be between 1 and 366');
+      final pack = await library.open(a['text'] as String);
+      return ReadingPlan.forPack(pack, days, sha256.convert(pack.bytes).toString()).toJson();
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
     'texts',
     'list_texts',
     'Lists the installed texts and dictionaries with language, edition and licence.',

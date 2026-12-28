@@ -1,5 +1,39 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Today’s reading": "Heutige Lektüre",
+  "Copy progress": "Fortschritt kopieren",
+  "Reading progress copied": "Lesefortschritt kopiert",
+  "Section position: {0}% · about {1} min left":
+      "Abschnittsposition: {0}% · ca. {1} Min. verbleibend",
+  "{0}% position in text, {1} words in all": "{0}% Textposition, insgesamt {1} Wörter",
+  "Reading plan": "Leseplan",
+  "Commercial use": "Kommerzielle Nutzung",
+  "Offline storage": "Offline-Speicherung",
+  "Redistribution": "Weiterverbreitung",
+  "AI prompts": "KI-Eingaben",
+  "AI training": "KI-Training",
+  "Licence metadata only; check edition, territory and provider terms separately.":
+      "Nur Lizenzmetadaten; Ausgabe, Gebiet und Anbieterbedingungen separat prüfen.",
+  "Could not save or load reading progress: {0}":
+      "Lesefortschritt konnte nicht gespeichert oder geladen werden: {0}",
+  "Starting a new plan replaces previous progress; changed editions cannot reuse it.":
+      "Ein neuer Plan ersetzt den bisherigen Fortschritt; geänderte Ausgaben können ihn nicht übernehmen.",
+  "Read the sections present in this edition, in source order.":
+      "Lesen Sie die vorhandenen Abschnitte dieser Ausgabe in ihrer Reihenfolge.",
+  "{0} days": "{0} Tage",
+  "Start reading plan": "Leseplan beginnen",
+  "{0} of {1} reading days completed": "{0} von {1} Lesetagen abgeschlossen",
+  "Continue reading": "Weiterlesen",
+  "Day {0}: {1}": "Tag {0}: {1}",
+  "{0} words · about {1} min": "{0} Wörter · ca. {1} Min.",
+  "Mark as read again ({0})": "Erneut als gelesen markieren ({0})",
+  "New plan": "Neuer Plan",
+  "Comparative reading topics": "Themen vergleichender Lektüre",
+  "Editorial candidates for shared topics, not claims of historical influence or equivalence.":
+      "Editorische Vorschläge zu gemeinsamen Themen, keine Behauptungen historischer Abhängigkeit oder Gleichwertigkeit.",
+  "Edition not installed": "Ausgabe nicht installiert",
+  "Reference not present in the installed edition":
+      "Stelle in der installierten Ausgabe nicht vorhanden",
   "Bilingual concordance": "Zweisprachige Konkordanz",
   "Reverse lookup direction": "Suchrichtung umkehren",
   "No stored word links for these editions.":
@@ -1082,7 +1116,6 @@ const german = {
   'Go to another place': 'Zu einer anderen Stelle gehen',
   'More places and facts': 'Weitere Stellen und Angaben',
   'Forward again': 'Wieder vorwärts',
-  '{0} % read, {1} words in all': '{0} % gelesen, insgesamt {1} Wörter',
   '{0} words': '{0} Wörter',
 
   // A passage

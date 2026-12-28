@@ -1,5 +1,38 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Today’s reading": "Lecture du jour",
+  "Copy progress": "Copier la progression",
+  "Reading progress copied": "Progression copiée",
+  "Section position: {0}% · about {1} min left":
+      "Position dans la section : {0}% · env. {1} min restantes",
+  "{0}% position in text, {1} words in all": "Position dans le texte : {0}%, {1} mots au total",
+  "Reading plan": "Plan de lecture",
+  "Commercial use": "Utilisation commerciale",
+  "Offline storage": "Stockage hors ligne",
+  "Redistribution": "Redistribution",
+  "AI prompts": "Requêtes IA",
+  "AI training": "Entraînement IA",
+  "Licence metadata only; check edition, territory and provider terms separately.":
+      "Métadonnées de licence uniquement ; vérifier séparément édition, territoire et conditions du fournisseur.",
+  "Could not save or load reading progress: {0}":
+      "Impossible de sauvegarder ou charger la progression : {0}",
+  "Starting a new plan replaces previous progress; changed editions cannot reuse it.":
+      "Un nouveau plan remplace la progression ; une édition modifiée ne peut pas la réutiliser.",
+  "Read the sections present in this edition, in source order.":
+      "Lire les sections présentes dans cette édition, dans leur ordre.",
+  "{0} days": "{0} jours",
+  "Start reading plan": "Commencer le plan de lecture",
+  "{0} of {1} reading days completed": "{0} jours de lecture sur {1} terminés",
+  "Continue reading": "Continuer la lecture",
+  "Day {0}: {1}": "Jour {0} : {1}",
+  "{0} words · about {1} min": "{0} mots · env. {1} min",
+  "Mark as read again ({0})": "Marquer comme relu ({0})",
+  "New plan": "Nouveau plan",
+  "Comparative reading topics": "Thèmes de lecture comparative",
+  "Editorial candidates for shared topics, not claims of historical influence or equivalence.":
+      "Suggestions éditoriales de thèmes communs, sans prétention d’influence historique ou d’équivalence.",
+  "Edition not installed": "Édition non installée",
+  "Reference not present in the installed edition": "Référence absente de l’édition installée",
   "Bilingual concordance": "Concordance bilingue",
   "Reverse lookup direction": "Inverser le sens de recherche",
   "No stored word links for these editions.": "Aucun lien de mots enregistré pour ces éditions.",
@@ -1085,7 +1118,6 @@ const french = {
   'Go to another place': 'Aller à un autre passage',
   'More places and facts': 'Autres passages et informations',
   'Forward again': 'Avancer à nouveau',
-  '{0} % read, {1} words in all': '{0} % lus, {1} mots au total',
   '{0} words': '{0} mots',
 
   // A passage
