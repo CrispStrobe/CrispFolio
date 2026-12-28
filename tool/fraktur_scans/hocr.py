@@ -3,6 +3,7 @@
 import re, gzip, html, json, os, glob, functools, statistics as st
 
 WORK = os.environ.get('SCANS', '.')
+HAND = WORK + '/by_hand'  # from the dataset `cstr/crispfolio-sources`, folder fathers-de-scans-by-hand
 WORD = re.compile(r"<span class='ocrx_word'[^>]*?bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)[^>]*>(.*?)</span>", re.S)
 
 
@@ -30,10 +31,19 @@ def parse(f):
     return [int(pw[1]), int(pw[2])], out
 
 
+def corrections(name):
+    """by_hand/lines.json: {volume: {page: {beginning of the line as read: right line}}}; by_hand/words.json: {misread word: right word}."""
+    f = f'{HAND}/{name}.json'
+    if not os.path.exists(f):
+        return {}
+    with open(f, encoding='utf8') as g:
+        return json.load(g)
+
+
 def by_hand(vol):
     """Pages that no program can read, copied from their pictures: by_hand/VOLUME_PAGE.tsv, first the size, then top, left, right and text of each line."""
     out = {}
-    for f in glob.glob(f'{os.path.dirname(os.path.abspath(__file__))}/by_hand/{vol}_*.tsv'):
+    for f in glob.glob(f'{HAND}/{vol}_*.tsv'):
         with open(f, encoding='utf8') as g:
             size, *L = [l.rstrip('\n').split('\t') for l in g]
         L = [(int(a), int(b), int(c), t) for a, b, c, t in L]
@@ -44,27 +54,32 @@ def by_hand(vol):
     return out
 
 
+def pages(k):
+    with open(k, encoding='utf8') as f:
+        return len(json.load(f))
+
+
 @functools.lru_cache(4)
 def volume(d):
     k = WORK + '/pages/' + os.path.basename(d.rstrip('/')) + '.json'
     F = sorted(glob.glob(d + '/*.hocr.gz'))
     os.makedirs(WORK + '/pages', exist_ok=True)
-    if not os.path.exists(k) or len(json.load(open(k))) < len(F):
+    if not os.path.exists(k) or pages(k) < len(F):
         part = f'{k}.{os.getpid()}'  # others may read the volume at the same time
         with open(part, 'w', encoding='utf8') as f:
             json.dump({os.path.basename(f)[:4]: parse(f) for f in F}, f, ensure_ascii=False)
         os.replace(part, k)
     vol = os.path.basename(d.rstrip('/'))
-    out = {**json.load(open(k)), **by_hand(vol)}
-    with open(os.path.dirname(os.path.abspath(__file__)) + '/by_hand/lines.json', encoding='utf8') as f:
-        for n, L in json.load(f).get(vol, {}).items():
-            for read, right in L.items():
-                l = next(l for l in out[n][1] if l['t'].startswith(read))
-                l['t'] = right.removeprefix('# ')  # empty: a note or a stain
-                l['conf'] = 99
-                if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one
-                    l['w'] *= 1.3
-            out[n][1] = [l for l in out[n][1] if l['t']]
+    with open(k, encoding='utf8') as f:
+        out = {**json.load(f), **by_hand(vol)}
+    for n, L in corrections('lines').get(vol, {}).items():
+        for read, right in L.items():
+            l = next(l for l in out[n][1] if l['t'].startswith(read))
+            l['t'] = right.removeprefix('# ')  # empty: a note or a stain
+            l['conf'] = 99
+            if right != l['t']:  # `# …` is a heading, but not spaced widely enough to be seen as one
+                l['w'] *= 1.3
+        out[n][1] = [l for l in out[n][1] if l['t']]
     with open(os.path.dirname(os.path.abspath(__file__)) + '/../german_scans_works.json', encoding='utf8') as f:
         for a, b in json.load(f)['volumes'].get(vol, {}).get('twice', []):
             for n in range(a, b + 1):

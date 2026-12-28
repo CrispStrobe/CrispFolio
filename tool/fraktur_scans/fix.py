@@ -1,7 +1,7 @@
 """The misread words: {word: right word}, from the words of all volumes together. And the words that are known, to part joined ones."""
 
-import os, re, subprocess, collections, json
-from hocr import WORK
+import re, subprocess, collections, json
+from hocr import WORK, corrections
 
 c, good = map(collections.Counter, json.load(open(WORK + '/words.json', encoding='utf8')))
 P = [
@@ -90,8 +90,7 @@ fix |= {
     'Ahnlichleit': 'Ähnlichkeit',
 }
 # misread once or twice only; found with the words of 320,000 proofread pages of German Wikisource
-with open(os.path.dirname(os.path.abspath(__file__)) + '/by_hand/words.json', encoding='utf8') as f:
-    fix |= {w: v for w, v in json.load(f).items() if w not in NOT}
+fix |= {w: v for w, v in corrections('words').items() if w not in NOT}
 # the dots of capitals are small, and often lost: Agypten, Ubel
 dots = {w: dict(zip('AOU', 'ÄÖÜ'))[w[0]] + w[1:] for w in bad if w[0] in 'AOU'}
 low = unknown(v.lower() for v in dots.values())
