@@ -165,6 +165,10 @@ Completed plan items and lanes, newest first.
   too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
 - **How good the added marks are on verse, law and dictionaries.** Measured on six pointed texts from Wikisource, Hebrew and Arabic: 73 to 88 % of the words right
   ([table](DESIGN.md#points-and-accents)). The measuring program no longer gets out of step at a mark without a letter, which had cost al-Ġazālī 6 points.
+- **17 more Hebrew books from Wikisource**, 2.5 million words: Abarbanel on the Torah, *Tochachat Chayim* and *Moed LeKhol Chai* by Chaim Palagi, *Chafetz Chaim on
+  Sifra*, *Tosafot Yeshanim*, *Derashot HaRan*, *Chana Ariel*, *Asarah Maamarot*, *Berit Menuchah*, *Yosher Divrei Emet*, *Ner Mitzvah*, *Mechir Yayin*, Ibn Ezra's *Yesod Mora*,
+  Ibn Gabirol on the moral qualities, *Tzori HaYagon*, *Tzurat HaOlam* and *Megillat Eivah* ([gaps, and what is not chosen](SOURCES.md#hebrew-books-from-wikisource)).
+  What was left of templates and names of categories in *Yalkut Shimoni*, *Shitah Mekubetzet*, *Chavot Yair* and *Kedushat Levi* is gone.
 - ***Shitah Mekubetzet* on Ketubot and Rabbeinu Chananel on Shabbat**, 1.2 million words, among the Hebrew books from Wikisource
   ([how to cite them](SOURCES.md#hebrew-books-from-wikisource)).
 - **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,

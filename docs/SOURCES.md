@@ -123,7 +123,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `hebrew-responsa` | Sefaria-Export | 64 works | 64 public domain | From the Geonim, Maimonides and Rashba to *Noda BiYehudah* and the Chatam Sofer, 21 million words. Same list, see below |
 | `hebrew-thought` | Sefaria-Export | 102 works | 92 public domain, 8 CC BY-SA 4.0, 1 CC BY 4.0, 1 CC0 | Philosophy, ethics, commentaries on the Midrash and the Haggadah, dictionaries, Josephus and Maccabees in Hebrew, prayers, 10.2 million words. Same list, see below |
 | `hebrew-mysticism` | Sefaria-Export | 78 works | 75 public domain, 3 CC BY-SA 4.0 | *Sefer Yetzirah*, Gikatilla, Cordovero, Vital, commentaries on the Zohar, works of Hasidism, 15.1 million words. Same list, see below |
-| `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 35 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, and eight texts of pointed poems, 6.3 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
+| `hebrew-wikisource` | Hebrew Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 52 works | CC BY-SA 4.0 | *Yalkut Shimoni*, *Menorat HaMaor* (pointed), four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah*, *Kedushat Levi*, Rashba's *Torat HaBayit*, *Chavot Yair* and others, *Shitah Mekubetzet* on Ketubot, Rabbeinu Chananel on Shabbat, Abarbanel on the Torah, *Derashot HaRan*, *Yesod Mora* and others, and eight texts of pointed poems, 8.8 million words. [Pages and digests](../tool/hebrew_wikisource.json), see below |
 | `arabic-wikisource` | Arabic Wikisource, by Wikimedia's [dump](https://huggingface.co/datasets/wikimedia/wikisource) of December 2023 | 77 works | CC BY-SA 4.0 | al-Ṭabarī's *History*, Ibn Kathīr's *al-Bidāya wa-l-nihāya*, Ibn Khaldūn's *Muqaddima*, the *Fihrist*, Sībawayh's *Kitāb*, *Kalīla wa-Dimna*, *al-ʿIqd al-farīd*, al-Idrīsī, Ibn Jubayr, al-Ghazālī, al-Bīrūnī and others, 10.8 million words. [Pages and digests](../tool/arabic_wikisource.json), see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `ben-yehuda-classics` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 400 texts with 1,281 works | Public domain | Hebrew of authors and translators who died by 1925, 9.4 million words. [Works, editions, years of death and digests](../tool/ben_yehuda_classics.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
@@ -858,16 +858,22 @@ their pages in Wikimedia's dump, which it keeps in the folder, and writes `tool/
 hundred pages at once from Hugging Face's interface to the dump, and checks the SHA-256 of the whole book. A paragraph is a
 passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
 
-- **Chosen** are books that are whole or nearly so. Their authors died by 1926; *Meshekh Chokhmah*, the latest, came out in 1927. The books say
+- **Chosen** are books that are whole or nearly so. Their authors died by 1933; *Meshekh Chokhmah*, the latest, came out in 1927, and *Chafetz Chaim on Sifra* about 1911. The books say
   nothing of another site as their source, and have no notes or brackets of an edition of our time.
 - **Not chosen**, for the time being: the Maharal's *Netzach Yisrael*, which has the brackets of a new edition; Parts 2, 4 and 5 of the *Tanya*, since the points of
   Part 2 are from Torat Emet, and the page does not say whose those of the other two are; books of Rabbi Nachman's circle from the site
   breslev.eip.co.il; *Torah Or*, without *Bo*, *Beshalach* and *Yitro*; the Rashba on the Talmud, whose edition is not known.
+  *Gur Aryeh*, *Magid Meisharim* and *Gevurot Ari* have additions of our time. In *Tur Bareket* and *Sefer Karnayim* Wikisource puts names and quotations into
+  templates, so words are missing in one place of twenty. *Parashat Derakhim* and *Yikkavu HaMayim* are full of errors from a scan. *Midrash LePerushim* has 43 of
+  70 sermons, *Ayil Meshulash* none of its 102 drawings, and the page of the Zohar does not say where its text is from.
 - **Gaps in the source**: 47 numbers of *Yalkut Shimoni* have no page (19 of 966 in the Torah, 28 of 1,085 in the Prophets and Writings). Some
   may be with the section before. *Menorat HaMaor* lacks rule 6 of lamp 3, on marriage, and *Chavot Yair* responsum 34, and *Derekh Chaim* Avot 1:7, 9 and 11 and
   5:3 and 16. About 4,600 references are lost,
   since the dump has nothing of what a template makes. The import warns of these.
-- **Left out**: names of categories, tables of contents, and indexes with the pages of a print.
+  Abarbanel lacks Genesis 50, Exodus 5, 11, 36 and 37, and Numbers 18, 30, 34 and 36; some of these he may have explained with the chapter before. *Tochachat Chayim* lacks
+  the portions from *Shemot* to *Yitro*, *Chana Ariel* six portions, and *Berit Menuchah* the ninth way. *Asarah Maamarot* has Part 1 only, *Tosafot Yeshanim*
+  Yoma, Keritot and most of Yevamot.
+- **Left out**: names of categories, tables of contents, and indexes with the pages of a print. In *Tzurat HaOlam*, what Wikisource says about its author, too.
 - **On the Talmud**: *Shitah Mekubetzet* on Ketubot (1.1 million words) and Rabbeinu Chananel on Shabbat (103,000), which our copies from Sefaria lack.
   `Chapter 3 Leaf 39.17` is paragraph 17 of leaf 39; from chapter 9 on there is a page for the chapter only, and the leaf stands in the text. Rabbeinu Chananel
   passes over some leaves with legends, such as 88b to 90a. Meiri on Eruvin, Berakhot, Shevuot and Makkot is not chosen: no page says which edition it is.

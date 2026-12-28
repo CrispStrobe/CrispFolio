@@ -57,14 +57,19 @@ class WikisourcePages {
     for (final (:row, :place) in pages) {
       final (:title, :text) = texts[row]!;
       final arabic = language == 'ar';
-      final [book, ...path] = poems ? ['', title] : title.split(arabic ? RegExp('/| - ') : '/');
+      final series = arabic || poems ? null : _series.firstMatch(title);
+      final [book, ...path] = poems
+          ? ['', title]
+          : series != null
+          ? [series[1]!, series[2]!]
+          : title.split(arabic ? RegExp('/| - ') : '/');
       final at = pack.tokenCount, heads = pack.annotations.length;
       final paragraphs = arabic
           ? _arabicParagraphs(text, title, result)
           : [
               for (final paragraph
                   in poems ? _verses(text, result) : _paragraphs(text, book, path, result))
-                (paragraph, false),
+                (paragraph, !poems && _place.hasMatch(paragraph)),
             ];
       for (final (i, (paragraph, heading)) in paragraphs.indexed) {
         final first = pack.tokenCount;
@@ -135,8 +140,10 @@ Map<int, ({String title, String text})> wikisourceTexts(Iterable<String> answers
 
 /// The paragraphs of a page, without its own name and what Wikisource has below the text.
 List<String> _paragraphs(String text, String book, List<String> path, ImportResult result) {
+  // Here the lines are those of the print.
+  if (book == 'ספר ברית מנוחה') text = text.replaceAll(_brokenLine, ' ');
   var lines = [
-    for (final line in text.replaceAll(_markup, '').split('\n'))
+    for (final line in text.replaceAll(_markup, '').replaceAll(_braces, '').split('\n'))
       if (line.trim() case final line when line.isNotEmpty) line,
   ];
   if (lines.indexWhere((line) => line == 'תוכן הספר' || line == 'תוכן עניינים') case final at
@@ -146,13 +153,28 @@ List<String> _paragraphs(String text, String book, List<String> path, ImportResu
   }
   String letters(String s) => s.replaceAll(RegExp('[^א-ת]'), '');
   final last = path.isEmpty ? '' : letters(path.last);
-  final names = {letters(book), letters(path.join()), last, 'סימן$last', 'פרק$last'};
+  final number = path.isEmpty ? '' : letters(path.last.split(' ').last);
+  final inSeries = _seriesNames.contains(book);
+  final names = {
+    letters(book),
+    letters('$book${path.join()}'),
+    letters(path.join()),
+    last,
+    'סימן$last',
+    'פרק$last',
+    'פרק$number',
+  };
   while (lines.isNotEmpty && (lines.first == '../' || names.contains(letters(lines.first)))) {
     lines.removeAt(0);
   }
   bool isBelow(String line) =>
-      _below.contains(line) || line.startsWith('$book/') || line.startsWith('$book על ');
-  var kept = lines.length;
+      _below.contains(line) ||
+      inSeries && (letters(line) == last || letters(line) == number) ||
+      line.startsWith('$book/') ||
+      line.startsWith('$book על ');
+  // Links to other sites, near the end.
+  var kept = lines.indexOf('קישורים חיצוניים', math.max(0, lines.length - 8));
+  if (kept < 0) kept = lines.length;
   while (kept > 0 && (lines[kept - 1] == book || isBelow(lines[kept - 1]))) {
     kept--;
   }
@@ -160,7 +182,11 @@ List<String> _paragraphs(String text, String book, List<String> path, ImportResu
   for (final line in lines.take(kept)) {
     if (line == book || _link.hasMatch(line)) {
       result.warn('category left out');
-    } else if (!wordPattern.hasMatch(line) || line == 'Add Hebrew for Paragraph') {
+    } else if (_todayHebrew.hasMatch(line)) {
+      result.warn('remark of today left out');
+    } else if (!wordPattern.hasMatch(line) ||
+        line == '__תוכן__' ||
+        line == 'Add Hebrew for Paragraph') {
       result.warn('part without words left out');
     } else {
       out.add(line);
@@ -290,9 +316,37 @@ final _below = {
     '|',
   ),
   ...'ספר תורה|רופאים|שבועה|י"ג מידות של רחמים|עשר ספירות|מידת החסד|ספירות הנצח וההוד'.split('|'),
+  ...'מוסר|דיינים|קללה|שבת הלבשה|משה רבנו|אדם הראשון|ארבע גלויות|קושיית הבית יוסף לחנוכה|נרות חנוכה'
+      .split('|'),
+  ...'חג חנוכה|אוטוביוגרפיה|הקדמות למקרא|יום-טוב ליפמן הלר|פירוש לוית חן|דרך אמת'.split('|'),
+  ...'הכנסת אורחים|הלבשה|רעש|שם טוב בן יוסף אבן פלקירה'.split('|'),
+  'אימרות בשם: רבי יחיאל מיכל מזלוטשוב',
   for (final one in 'הכתר|החכמה|הבינה|החסד|הגבורה|התפארת|היסוד|המלכות'.split('|')) 'ספירת $one',
 };
 final _link = RegExp(r'^/.*/$');
+
+/// The books whose pages have no path: `תוכחת חיים פרשת נח`, not `תוכחת חיים/פרשת נח`.
+final _series = RegExp('^(${_seriesNames.join('|')})(?: על)? (.+)\$');
+const _seriesNames = {
+  ...{'אברבנאל', 'תוכחת חיים', 'דרשות הר"ן', 'מועד לכל חי', 'עשרה מאמרות', 'ספר ברית מנוחה'},
+  ...{'יושר דברי אמת', 'נר מצוה'},
+};
+
+/// The end of a line within a paragraph.
+final _brokenLine = RegExp(r'(?<=\S)[ \t]*\n(?![ \t]*\n)');
+
+/// What is left of a template.
+final _braces = RegExp(r'\{\{(?:דה מפרש\||קטן|רמז בילקוט שמעוני\|\$1\|רמז \|רמז \$2\|)?|\}\}');
+
+/// A chapter, verse or leaf on a line of its own.
+final _place = RegExp(
+  '^(?:פרק|פסוק|סימן|דף) [א-ת]{1,3}(?:["\'][א-ת])?(?: עמוד [אב]| ע"[אב])?[:.]?\$',
+);
+
+/// The beginnings of what Wikisource says about the author of a book.
+final _todayHebrew = RegExp(
+  '^(?:דפוס הענא תעו, דפוס פראג|רבי +חי ופעל רוב ימיו בטולדו|שיטתו התאולוגית כוללת מושגים קבליים)',
+);
 final _markup = RegExp(r'<[a-zA-Z/][^>\n]*>|[\u200e\u200f\u202a-\u202e\ufeff]');
 final _spaces = RegExp(r'[^\S\u2003]+');
 
