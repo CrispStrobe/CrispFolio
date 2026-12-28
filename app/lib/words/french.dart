@@ -1,5 +1,13 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Compare vowel marks": "Comparer les voyelles",
+  "Input without vowel marks": "Texte sans voyelles ajoutées",
+  "Preview experimental model": "Essayer le modèle expérimental",
+  "Preview": "Aperçu",
+  "Compare predictions without changing the text or your corrections.":
+      "Comparez les propositions sans modifier le texte ni vos corrections.",
+  "The result could not be matched to the words of this passage.":
+      "Impossible de faire correspondre le résultat aux mots de ce passage.",
   // Model catalogue
   "Model catalogue": "Catalogue de modèles",
   "Search models": "Rechercher des modèles",

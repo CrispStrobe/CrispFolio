@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 
 const {chromium} = createRequire(import.meta.url)('playwright-core');
-const [, , site, commit] = process.argv;
+const [, , address, commit] = process.argv;
+const site = address?.endsWith('/') ? address : address + '/';
 assert.match(commit ?? '', /^[0-9a-f]{40}$/, 'Usage: node tool/reader_smoke.mjs URL FULL_COMMIT');
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -39,10 +40,23 @@ try {
       if ((await tree()).includes(text)) return;
       await page.waitForTimeout(400);
     }
+    console.error((await tree()).slice(-1500));
     assert.fail('Missing from the reader: ' + text);
   };
+  // The deployment API can return before edge caches have caught up.
+  let live;
+  for (let attempt = 0; attempt < 18; attempt++) {
+    const response = await page.request.get(new URL('version.json?t=' + Date.now(), site).href);
+    if (response.ok() && (await response.json()).commit === commit) {
+      live = true;
+      break;
+    }
+    await page.waitForTimeout(3000);
+  }
+  assert.ok(live, 'Revision has not reached this edge');
   await page.goto(site, {waitUntil: 'domcontentloaded'});
   await enable();
+  console.log('Reader started');
   const version = await page.evaluate(async () => (await fetch('version.json', {cache: 'no-store'})).json());
   assert.equal(version.commit, commit);
   const home = await tree();
@@ -55,6 +69,7 @@ try {
   await tap(/^Open files$/);
   const [dialog] = await Promise.all([page.waitForEvent('filechooser'), tap(/^Choose files$/)]);
   await dialog.setFiles({name: 'mercy.txt', mimeType: 'text/plain', buffer: Buffer.from('الرحمن الرحيم')});
+  await page.waitForTimeout(1100);
   await tap(/^Language As/);
   await tap(/^Arabic$/, 'menuitem');
   await tap(/^Add to my texts$/);
@@ -82,7 +97,16 @@ try {
   }
   console.log('Both worker entry points match', commit);
   await tap('Settings', 'tab');
-  await tap(/Model catalogue/);
+  await page.mouse.move(640, 625);
+  for (let i = 0; i < 6 && !(await tree()).includes('Model catalogue'); i++) {
+    await page.mouse.wheel(0, 360);
+    await page.waitForTimeout(500);
+  }
+  await expectText('Model catalogue');
+  const catalogue = page.getByRole('button', {name: /Model catalogue/});
+  if (await catalogue.count()) await tap(/Model catalogue/);
+  else await page.locator('flt-semantics').filter({hasText: /Model catalogue/}).last().click({force: true});
+  await page.waitForTimeout(950);
   await filter(/Search models/, 'ugarit');
   await expectText('UGARIT grc-alignment');
   // Simulate an old cached worker during startup. The page must never pass
@@ -98,9 +122,17 @@ try {
   });
   await page.goto(site, {waitUntil: 'domcontentloaded'});
   await enable();
-  await tap('Texts', 'tab');
+  if (!(await tree()).includes('Filter library')) await tap('Texts', 'tab');
   await filter(/Filter library/, 'lane');
   await expectText('More about Lane');
+  if (oldWorkers === 0) {
+    // Opening the imported text and selecting a word needs a dictionary job.
+    await tap(/^Clear$/);
+    await page.getByText(/mercy/i).last().click({force: true});
+    await page.waitForTimeout(1400);
+    await page.mouse.click(689, 85);
+    await expectText('Show the whole article');
+  }
   assert.ok(oldWorkers > 0);
   assert.deepEqual(errors, []);
   console.log('Model search, stale worker fallback and downloads after restart passed');

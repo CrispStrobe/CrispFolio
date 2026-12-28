@@ -2,10 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',
   'Nobody offers the text "{0}" for download.':
       'Niemand bietet den Text „{0}“ zum Herunterladen an.',
-  'Invalid alignment row': 'Ungültige Zeile der Textzuordnung',
   'Invalid embedding batch': 'Das Modell hat ungültige Textvektoren geliefert.',
   'Invalid or stale passage links': 'Ungültige oder veraltete Stellenverknüpfungen',
   'Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies': 'Philosophie, Geschichte, Theologie, Lyrik und Prosa von Hindawi, Thaqalayn und Graeco-Arabic Studies',

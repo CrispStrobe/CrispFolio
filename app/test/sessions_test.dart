@@ -154,12 +154,13 @@ void main() {
       expect(store.downloadQueue.firstWhere((t) => t.id == 'text-b').status, DownloadStatus.failed);
 
       await store.restartDownload('text-b');
+      // Wait until the async entry lookup has created a fresh attempt.
+      await Future<void>.delayed(Duration.zero);
+      expect(attempts, 3);
       expect(
         store.downloadQueue.firstWhere((t) => t.id == 'text-b').status,
         DownloadStatus.downloading,
       );
-      // The download itself, with a gate of its own, begins a moment later.
-      await Future<void>.delayed(Duration.zero);
       gates['text-b']!.complete();
       await Future<void>.delayed(Duration.zero);
       expect(
@@ -170,6 +171,7 @@ void main() {
 
       // Restart paused text-a, verify persistence restores in-flight as paused.
       await store.restartDownload('text-a');
+      await Future<void>.delayed(Duration.zero);
       expect(
         store.downloadQueue.firstWhere((t) => t.id == 'text-a').status,
         DownloadStatus.downloading,
@@ -191,7 +193,6 @@ void main() {
       );
 
       // Remove active download text-a and clear completed text-b.
-      await Future<void>.delayed(Duration.zero);
       await store.removeDownload('text-a');
       expect(store.downloadQueue.any((t) => t.id == 'text-a'), isFalse);
       await store.clearCompletedDownloads();
@@ -323,7 +324,9 @@ void main() {
     // Switch to Download queue tab.
     await tester.tap(find.textContaining('Download queue'));
     await tester.pump();
+    // Complete the tab transition while the indeterminate progress bar is active.
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
 
     expect(find.textContaining(targetId), findsOneWidget);
 
@@ -336,12 +339,13 @@ void main() {
     );
 
     // Star it as a favorite right from the download queue.
-    await tester.tap(find.byTooltip('Mark as favorite'));
+    await tester.tap(find.byTooltip('Mark as favorite').hitTestable());
     await tester.pump();
     expect(shelf.sessions.isFavoriteAsset(targetId), isTrue);
 
     // Restart the paused download and allow it to complete.
     gate.complete();
+    await tester.pump();
     await tester.tap(find.byTooltip('Restart'));
     await tester.pumpAndSettle();
     expect(

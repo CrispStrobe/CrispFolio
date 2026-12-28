@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Vowel comparison.** With two compatible models installed, passage study
+  offers a read-only comparison. Each preview takes the same unvocalized
+  input and requires an explicit request. The reader preserves punctuation,
+  refuses mismatched word sequences and leaves the source and user choices
+  untouched. Both preview tests passed at `205a4065`.
+- **Reading sessions.** Added favourites, a persistent download queue and
+  sessions for a group of texts. The session editor owns the name field
+  through its closing animation. A replacement download waits for the
+  cancelled attempt to release its slot.
+- **Release verification.** Checked all 169 deployed files at `4881b371`
+  against the release manifest. Both the reading packs and the source
+  directory retained their earlier Git tree hashes. The optional reader
+  check runs in the Pages job and uses its preinstalled Chrome.
+
 - **Study pane.** Added presets for biblical and Quranic studies, classical philology,
   historical texts and manuscripts. The automatic setting follows the selection.
   Each preset stores order, visibility and expansion separately for words,
