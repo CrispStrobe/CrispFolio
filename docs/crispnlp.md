@@ -32,9 +32,9 @@ The earlier **CrispNLP v3 (Qurʾanic Arabic)** remains available in the picker a
 
 ## Linux preview
 
-The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) includes the command line, graphical app, neural parser and Arabic verse scanner. Use an Ubuntu 24.04 x86-64 system with AVX2, GTK 3, and libsecret. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
+The [Linux x64 preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) includes the command line, graphical app, neural parser and Arabic verse scanner. Use an Ubuntu 24.04 x86-64 system with AVX2, GTK 3, and libsecret. Compare the archive with the published SHA-256 before extraction. It is unsigned. Keep the unpacked tree intact. Launch the GUI with `bin/crispfolio-desktop` and the CLI with `bin/folio`. Both launchers use the included helpers unless an administrator has configured other paths. Models are downloaded separately.
 
-This preview includes [updated Arabic name recognition](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers). Try “سافر محمد من دمشق إلى بغداد.” in the reader or run the commands below from the extracted directory. The [downloadable installation guide](https://github.com/CrispStrobe/CrispFolio/releases/download/nlp-linux-preview-4/crispnlp-linux.md) includes package verification and startup commands.
+This preview includes [updated Arabic name recognition](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers). Try “سافر محمد من دمشق إلى بغداد.” in the reader or run the commands below from the extracted directory. The [downloadable installation guide](https://github.com/CrispStrobe/CrispFolio/releases/download/nlp-linux-preview-5/crispnlp-linux.md) includes package verification and startup commands.
 
 ```sh
 bin/folio get nlp-ar-v3-continued
