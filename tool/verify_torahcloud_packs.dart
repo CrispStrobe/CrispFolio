@@ -20,12 +20,12 @@ Future<void> main(List<String> args) async {
     final path = r['path'] as String;
     try {
       final info = PackInfo(
-        id: r['id'],
-        title: r['title'],
-        language: r['language'],
-        licence: Licence.parse(r['licence']),
-        attribution: r['credit'],
-        source: r['source_url'],
+        id: r['id'] as String,
+        title: r['title'] as String,
+        language: r['language'] as String,
+        licence: Licence.parse(r['licence'] as String),
+        attribution: r['credit'] as String,
+        source: r['source_url'] as String,
       );
       final bytes = File('${args[1]}/$path').readAsBytesSync();
       final result = await importHqEtext(
