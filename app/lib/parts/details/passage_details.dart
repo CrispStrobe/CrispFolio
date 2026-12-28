@@ -622,32 +622,37 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ],
           ),
           if (historical.isNotEmpty && task == _StudyTask.all)
-            StudySection('neoplatonic-links', trMessage('Commentaries and apparatus'), [
-              for (final relation in NeoplatonicRelation.values)
-                if (historical.any((link) => link.relation == relation)) ...[
-                  Text(
-                    trMessage(switch (relation) {
-                      NeoplatonicRelation.proposition => 'Parallel proposition',
-                      NeoplatonicRelation.primary => 'Source correspondence',
-                      NeoplatonicRelation.compare => 'Compare passages',
-                      NeoplatonicRelation.excerpt =>
-                        'Historical extract · provisional correspondence',
-                      NeoplatonicRelation.commentary => 'Source-declared references',
-                    }),
-                  ),
-                  for (final link in historical.where((link) => link.relation == relation))
-                    _vnReaderButton(
-                      link.id,
-                      link.ref,
-                      [
-                        link.title,
-                        trLanguage(link.language),
-                        link.endRef == null ? link.ref : '${link.ref}–${link.endRef}',
-                      ].join(' · '),
-                      endRef: link.endRef,
+            StudySection.lazy(
+              'neoplatonic-links',
+              trMessage('Proclus and the Liber de causis'),
+              available: true,
+              builder: () => [
+                for (final relation in NeoplatonicRelation.values)
+                  if (historical.any((link) => link.relation == relation)) ...[
+                    Text(
+                      trMessage(switch (relation) {
+                        NeoplatonicRelation.proposition => 'Parallel proposition',
+                        NeoplatonicRelation.primary => 'Source correspondence',
+                        NeoplatonicRelation.compare => 'Compare passages',
+                        NeoplatonicRelation.excerpt =>
+                          'Historical extract · provisional correspondence',
+                        NeoplatonicRelation.commentary => 'Source-declared references',
+                      }),
                     ),
-                ],
-            ]),
+                    for (final link in historical.where((link) => link.relation == relation))
+                      _vnReaderButton(
+                        link.id,
+                        link.ref,
+                        [
+                          link.title,
+                          trLanguage(link.language),
+                          link.endRef == null ? link.ref : '${link.ref}–${link.endRef}',
+                        ].join(' · '),
+                        endRef: link.endRef,
+                      ),
+                  ],
+              ],
+            ),
           if (vnLinks.isNotEmpty && task == _StudyTask.all)
             StudySection.lazy(
               'vn-commentaries',

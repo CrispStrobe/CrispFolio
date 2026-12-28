@@ -9,6 +9,19 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  test('historical and classical presets group primary links with their apparatus', () {
+    for (final preset in [StudyPreset.historical, StudyPreset.classical]) {
+      final order = preset.priority('passage');
+      for (final id in ['neoplatonic-links', 'vn-primary']) {
+        expect(order, contains(id));
+        expect(order.indexOf(id), lessThan(order.indexOf('vn-commentaries')));
+      }
+      expect(order.indexOf('vn-commentaries'), lessThan(order.indexOf('notes')));
+    }
+    expect(StudyPreset.classical.priority('passage').first, 'words');
+    expect(StudyPreset.historical.priority('passage').first, 'wroot-index-source');
+  });
+
   testWidgets('a narrow RTL pane keeps edits through preset changes and can reset', (tester) async {
     tester.view.physicalSize = const Size(340, 640);
     tester.view.devicePixelRatio = 1;

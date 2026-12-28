@@ -373,7 +373,9 @@ class CrispNlpModel extends LocalModel {
             ? 'CrispStrobe, CrispNLP v3 Tafsir mixed precision'
             : variant == 'tafsir-encoder'
             ? 'CrispStrobe, CrispNLP v3 Tafsir contextual encoder mixed precision'
-            : variant == 'biblical' || variant == 'biblical-broader' || variant == 'biblical-library'
+            : variant == 'biblical' ||
+                  variant == 'biblical-broader' ||
+                  variant == 'biblical-library'
             ? 'CrispStrobe, CrispNLP v3 with MACULA Hebrew (CC BY 4.0)'
             : 'CrispStrobe, CrispNLP v3 compact Q8_0',
         address: variant == null
