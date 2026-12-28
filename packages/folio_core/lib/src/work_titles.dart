@@ -185,7 +185,7 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
   },
   'Attar of Nishapur': {
-    'Manteq al-Teyr (The Conference of the Birds)': ['Bird-Parliament'],
+    'Manteq al-Teyr': ['Bird-Parliament'],
   },
   'Augustine': {
     'Collatio Cum Maximino Arianorum Episcopum': ['Collatio cum Maximino episcopo Arianorum'],
