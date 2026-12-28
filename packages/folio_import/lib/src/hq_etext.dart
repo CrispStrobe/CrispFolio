@@ -25,8 +25,9 @@ Future<ImportResult> importHqEtext(
     throw const FormatException('Missing or invalid edition revision');
   }
   final [path, digest] = fields;
-  if (!RegExp(r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$')
-          .hasMatch(path) ||
+  if (!RegExp(
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$',
+      ).hasMatch(path) ||
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
     throw const FormatException('Invalid edition path or checksum');
   }

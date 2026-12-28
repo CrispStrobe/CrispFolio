@@ -4,10 +4,8 @@
 const frenchMessages = {
   "Public domain and CC BY-SA 3.0 US, depending on the edition":
       "Domaine public ou CC BY-SA 3.0 US selon l’édition",
-  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
-      "Project Gutenberg, Internet Archive et Perseus Digital Library. La source et la licence figurent dans chaque édition.",
-  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
-      "Les traductions historiques de Hafez sont dans le domaine public. Les éditions de Clarke et de Hammer-Purgstall publiées par Perseus sont sous licence CC BY-SA 3.0 US. Les versions distribuées par les boutiques ne proposent pas ces éditions au téléchargement.",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.": "Project Gutenberg, Internet Archive et Perseus Digital Library. La source et la licence figurent dans chaque édition.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.": "Les traductions historiques de Hafez sont dans le domaine public. Les éditions de Clarke et de Hammer-Purgstall publiées par Perseus sont sous licence CC BY-SA 3.0 US. Les versions distribuées par les boutiques ne proposent pas ces éditions au téléchargement.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Exportez les comparaisons estimées de chapitres en document, TEI, CSV ou JSONL, ou exportez chaque édition séparément.",
   'Invalid alignment row': 'Ligne d’alignement non valide',
   'Not a CrispFolio sessions document': 'Ce fichier n’est pas un document de sessions CrispFolio',
@@ -348,6 +346,13 @@ const frenchMessages = {
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'De Clément de Rome à Grégoire le Grand, dans les traductions publiées par Philip Schaff et d’autres',
   'Early Christian and Jewish Writings in English': 'Écrits chrétiens et juifs anciens en anglais',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Traductions anciennes de pseudépigraphes, d’actes apocryphes, de vies de saints, de chroniques, de règlements ecclésiastiques et de liturgies, souvent du syriaque, du copte et de l’éthiopien',
+  'HumaReC trilingual Pauline letters': 'HumaReC : épîtres de Paul en trois langues',
+  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Leçons arabes, grecques et latines du manuscrit ; quatre épîtres, dont Romains et 1 Corinthiens en partie',
+  'ʿAyn al-Naẓar (CERES)': 'ʿAyn al-Naẓar (CERES)',
+  'Arabic dialectical logic and aligned English translation; 56 numbered segments':
+      'Logique dialectique arabe avec traduction anglaise alignée ; 56 segments numérotés',
+  'Scholarly witness language mismatch': 'La langue du témoin ne correspond pas à celle indiquée',
+  'Invalid scholarly passage row': 'Ligne non valide dans le témoin',
   'English Translations Printed before 1701': 'Traductions anglaises imprimées avant 1701',
   'Pliny, Livy, Suetonius, Plutarch, Homer, Ovid, Lucretius, Lucan, Tacitus, Thucydides, Josephus, Seneca, Diodorus Siculus, Procopius, Martial, Heliodorus, the Hermetica and others, in the words and the spelling of the 14th to 17th centuries': 'Pline, Tite-Live, Suétone, Plutarque, Homère, Ovide, Lucrèce, Lucain, Tacite, Thucydide, Josèphe, Sénèque, Diodore de Sicile, Procope, Martial, Héliodore, les Hermetica et d’autres, dans la langue et l’orthographe des XIVe au XVIIe siècles',
   'Ancient and Medieval Works in English (Wikisource)':

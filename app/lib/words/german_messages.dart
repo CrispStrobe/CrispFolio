@@ -4,10 +4,8 @@
 const germanMessages = {
   "Public domain and CC BY-SA 3.0 US, depending on the edition":
       "Je nach Ausgabe gemeinfrei oder CC BY-SA 3.0 US",
-  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.":
-      "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",
-  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.":
-      "Die historischen Hafis-Übersetzungen sind gemeinfrei. Für die Perseus-Ausgaben von Clarke und Hammer-Purgstall gilt CC BY-SA 3.0 US. In den Store-Versionen sind diese Ausgaben nicht zum Download verfügbar.",
+  "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.": "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",
+  "The historical Hafez translations are in the public domain. The Perseus editions of Clarke and Hammer-Purgstall use CC BY-SA 3.0 US. Downloads of these editions are unavailable in store versions.": "Die historischen Hafis-Übersetzungen sind gemeinfrei. Für die Perseus-Ausgaben von Clarke und Hammer-Purgstall gilt CC BY-SA 3.0 US. In den Store-Versionen sind diese Ausgaben nicht zum Download verfügbar.",
   "Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.": "Geschätzte Kapitelvergleiche als Dokument, TEI, CSV oder JSONL exportieren oder jede Ausgabe einzeln exportieren.",
   'Invalid alignment row': 'Ungültige Zeile im Textabgleich',
   'Not a CrispFolio sessions document': 'Keine CrispFolio-Sitzungsdatei',
@@ -351,6 +349,13 @@ const germanMessages = {
   'Early Christian and Jewish Writings in English':
       'Frühchristliche und jüdische Schriften auf Englisch',
   'Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic': 'Ältere Übersetzungen von Pseudepigraphen, apokryphen Apostelakten, Heiligenleben, Chroniken, Kirchenordnungen und Liturgien, viele aus dem Syrischen, Koptischen und Äthiopischen',
+  'HumaReC trilingual Pauline letters': 'HumaReC: Paulusbriefe in drei Sprachen',
+  'Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians': 'Arabische, griechische und lateinische Lesungen der Handschrift; vier Briefe, davon Römer und 1. Korinther nur teilweise',
+  'ʿAyn al-Naẓar (CERES)': 'ʿAyn an-Naẓar (CERES)',
+  'Arabic dialectical logic and aligned English translation; 56 numbered segments': 'Arabische Disputationslogik mit abschnittsweise zugeordneter englischer Übersetzung; 56 gezählte Abschnitte',
+  'Scholarly witness language mismatch':
+      'Die Sprache des Textzeugen stimmt nicht mit der Angabe überein',
+  'Invalid scholarly passage row': 'Ungültige Zeile im Textzeugen',
   'English Translations Printed before 1701': 'Englische Übersetzungen, gedruckt vor 1701',
   'Pliny, Livy, Suetonius, Plutarch, Homer, Ovid, Lucretius, Lucan, Tacitus, Thucydides, Josephus, Seneca, Diodorus Siculus, Procopius, Martial, Heliodorus, the Hermetica and others, in the words and the spelling of the 14th to 17th centuries': 'Plinius, Livius, Sueton, Plutarch, Homer, Ovid, Lukrez, Lukan, Tacitus, Thukydides, Josephus, Seneca, Diodorus Siculus, Prokop, Martial, Heliodor, die Hermetica und andere, in Wortlaut und Schreibung des 14. bis 17. Jahrhunderts',
   'Ancient and Medieval Works in English (Wikisource)':
