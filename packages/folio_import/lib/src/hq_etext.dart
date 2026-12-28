@@ -46,7 +46,7 @@ Future<ImportResult> importHqEtext(
   final languages = switch (path.split('.').last) {
     'xml' => const {'ar', 'la'},
     'json' =>
-      independentJudaica ? const {'he', 'en', 'de', 'fr', 'ar', 'jrb'} : const {'he', 'arc'},
+      independentJudaica ? const {'he', 'en', 'de', 'fr', 'ar', 'jrb', 'arc'} : const {'he', 'arc'},
     _ => scholarly ? {language} : const {'ar'},
   };
   if (!languages.contains(info.language)) {
@@ -71,7 +71,22 @@ Future<ImportResult> importHqEtext(
   final source = utf8.decode(bytes);
   if (scholarly) return importScholarlyRows(source, info);
   if (path.endsWith('.xml')) return importTei(source, info, paragraphs: true);
-  if (path.endsWith('.json')) return importSefaria(source, info);
+  if (path.endsWith('.json')) {
+    if (independentJudaica && info.language == 'arc') {
+      final edition = jsonDecode(source) as Map<String, dynamic>;
+      final categories = edition['categories'];
+      if (!path.startsWith('authors/talmud/works/bavli-') ||
+          edition['language'] != 'he' ||
+          edition['versionTitle'] != 'Wikisource Talmud Bavli' ||
+          categories is! List ||
+          categories.length < 2 ||
+          categories[0] != 'Talmud' ||
+          categories[1] != 'Bavli') {
+        throw const FormatException('Unverified mixed Hebrew/Aramaic edition');
+      }
+    }
+    return importSefaria(source, info);
+  }
   if (path.endsWith('.csv')) return importHadith(source, info);
   return importPlain(source, info);
 }

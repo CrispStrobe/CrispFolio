@@ -361,8 +361,11 @@ const workTitles = <String, Map<String, List<String>>>{
     'Regula': ['Die Regel des hl. Benedikt'],
   },
   'Benedictus de Spinoza': {
-    'Ethica': ['Ethics'],
+    'Ethica': ['Ethics', 'Éthique'],
     'Tractatus de intellectus emendatione': ['On the Improvement of the Understanding'],
+  },
+  'Blaise Pascal': {
+    'Pensées': ['The Thoughts of Blaise Pascal'],
   },
   'Boethius': {
     'Analytica posteriora Aristotelis Latine versa': [
@@ -574,6 +577,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Procatechesis': ['Procatechesis, or Prologue to the Catechetical Lectures'],
     'Catecheses illuminandorum I-XVIII': ['The Catechetical Lectures'],
   },
+  'David Hume': {
+    'Dialogues Concerning Natural Religion': ['Dialogues sur la religion naturelle'],
+  },
   'Dexippus': {
     'In Aristotelis Categorias Commentarium': [
       'In Aristotelis Categorias dubitationes et solutiones',
@@ -607,6 +613,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Epistula Ad Diognetum': {
     'Epistula ad Diognetum': ['Epistle to Diognetus', 'Epistola ad Diognetum'],
+  },
+  'Erasmus': {
+    'The Praise of Folly': ['Éloge de la folie'],
   },
   'Eucherius of Lyon': {
     'De Laude Heremi': ['De laude eremi'],
@@ -655,11 +664,21 @@ const workTitles = <String, Map<String, List<String>>>{
       'Commentarium in quattuor libros Sententiarum',
     ],
   },
+  'François de La Rochefoucauld': {
+    'Réflexions ou sentences et maximes morales': [
+      'Maximes et réflexions morales',
+      'Reflections; or Sentences and Moral Maxims',
+    ],
+  },
   'Fredegarius': {
     'Chronicon': [
       'Chronicum Sive Appendix Ad Gregorii Turonensis Historiam Francorum',
       'Fredegarii et aliorum Chronica. Vitae sanctorum',
     ],
+  },
+  'Friedrich Nietzsche': {
+    'Also sprach Zarathustra': ['Ainsi parlait Zarathoustra', 'Thus Spake Zarathustra'],
+    'Beyond Good and Evil': ['Par delà le bien et le mal'],
   },
   'Frontinus': {
     'De Aquis': ['De aquaeductu urbis Romae'],
@@ -885,8 +904,12 @@ const workTitles = <String, Map<String, List<String>>>{
     'Epistulae vii genuinae': ['Epistolae genuinae'],
   },
   'Immanuel Kant': {
-    'Kritik der praktischen Vernunft': ['The Critique of Practical Reason'],
-    'Kritik der reinen Vernunft': ['The Critique of Pure Reason'],
+    'Kritik der praktischen Vernunft': [
+      'The Critique of Practical Reason',
+      'Critique de la raison pratique',
+    ],
+    'Kritik der reinen Vernunft': ['The Critique of Pure Reason', 'Critique de la raison pure'],
+    'Über Pädagogik': ['Traité de pédagogie'],
   },
   'Irenaeus, Saint, Bishop of Lyon': {
     'Libros quinque adversus haereses': [
@@ -1018,6 +1041,12 @@ const workTitles = <String, Map<String, List<String>>>{
       'Scriptum super Sententias',
     ],
   },
+  'John Locke': {
+    'Second Treatise of Government': ['Du gouvernement civil'],
+  },
+  'John Stuart Mill': {
+    'Utilitarianism': ['L’Utilitarisme'],
+  },
   'John of Damascus': {
     'Vita Barlaam et Joasaph': ['Vita SS. Barlaam et Iosaphat', 'Barlaam et Josaphat'],
     'Fons scientiae (Pege gnoseos), pars III: Expositio fidei': [
@@ -1060,8 +1089,11 @@ const workTitles = <String, Map<String, List<String>>>{
   'Juvencus': {
     'Evangeliorum libri quattuor': ['Historia evangelica'],
   },
+  'Karl Marx': {
+    'Das Kapital': ['Le Capital'],
+  },
   'Karl Marx and Friedrich Engels': {
-    'Manifest der Kommunistischen Partei': ['The Communist Manifesto'],
+    'Manifest der Kommunistischen Partei': ['The Communist Manifesto', 'Le Manifeste communiste'],
   },
   'Lactantius': {
     'Divinarum Institutionum': [
@@ -1117,6 +1149,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Lucretius': {
     'De Rerum Natura': ['On the Nature of Things'],
   },
+  'Ludwig Feuerbach': {
+    'Das Wesen des Christentums': ['Essence du christianisme'],
+  },
   'Marcus Aurelius': {
     'Ad Se Ipsum': ['Thoughts of Marcus Aurelius'],
   },
@@ -1155,6 +1190,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Martyrium Polycarpi': {
     'The Martyrdom of Polycarp': ['Ecclesiae Smyrnensis epistola de martyrio S. Polycarpi'],
   },
+  'Mary Wollstonecraft': {
+    'A Vindication of the Rights of Woman': ['Défense des droits des femmes'],
+  },
   'Maximus of Turin': {
     'Homiliae': ['Homiliae In Quatuor Classes Distributae'],
     'Sermones': ['Sermones In Tres Classes Distributi'],
@@ -1164,6 +1202,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Resurrectione': ['From the Discourse on the Resurrection'],
     'Sermo De Simeone Et Anna [Sp.]': ['Oration Concerning Simeon and Anna'],
     'Symposium Sive Convivium Decem Virginum': ['The Banquet of the Ten Virgins'],
+  },
+  'Michel de Montaigne': {
+    'Essais': ['Essays'],
   },
   'Minucius Felix': {
     'Octavius': ['The Octavius'],
@@ -1590,6 +1631,9 @@ const workTitles = <String, Map<String, List<String>>>{
       'Summa Theologica, Prima Pars',
     ],
   },
+  'Thomas More': {
+    'Utopia': ['L’Utopie'],
+  },
   'Thomas of Edessa': {
     'De nativitate Domini': ['On the Birth of the Lord Jesus Christ'],
   },
@@ -1599,6 +1643,7 @@ const workTitles = <String, Map<String, List<String>>>{
       "L'imitation de Jésus-Christ",
       'The Following of Christ, in Four Books',
       'The Imitation of Christ',
+      'L’Imitation de Jésus-Christ',
     ],
   },
   'Valerian of Cimiez': {

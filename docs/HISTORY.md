@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **[Pages release 65ba366e](https://github.com/CrispStrobe/CrispFolio/actions/runs/52382842145).** Verified 197 deployed assets and 81 model entries. The browser opened Lane on the first click, found the contextual Arabic model with its desktop requirement, recovered from an interrupted upgrade and reopened the Arabic text offline. The release ran 400 passing Dart tests and 166 passing Flutter tests. A separate offline CPU run passed 622 tests, verified all 40 commentary source files and rebuilt the 39 eligible editions into 7,861 sections with 4,604,225 tokens.
+- **French collection checks.** Checked the 254 distinct catalogue entries and read back the pinned Tocqueville, Marx and Wollstonecraft samples. Made page-marker parsing compatible with Python 3.11 and included the French volume test in the web release checks.
+
+- **French philosophy and theology before 1901.** 254 volumes, 18.7 million words, [from French Wikisource](SOURCES.md#french-philosophy-and-theology-wikisource), with the pages of the prints and all notes:
+  Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Comte, Proudhon, Renan, Guyau, Durkheim, Bergson; Mandeville, Hume, Kant, Hegel, Schopenhauer, Marx and Nietzsche in French; John of the Cross,
+  Francis de Sales, Scupoli, Darby, Solovyov and Church Fathers. Kant, Spinoza, Marx, Nietzsche, Pascal, Montaigne, More, Hume and others stand beside the original or the English translation.
 - **Commentary review.** Held back the English Proclus composite because of modern additions. The reader offers 20 Greek and 19 English witnesses. The configurable passage pane has 518 local Greek and 350 local English links with reverse navigation. The other 13 references retain external links. The independent extract publication job was retired after an upstream HTTP 503.
 - **Catalogue.** Removed the spurious Reichenau author from all three training partitions and kept the library and editors in the credits.
 
@@ -427,7 +433,7 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies in German.** 320 works, 7,910,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies in German.** 320 works, 7,929,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -37,6 +38,11 @@ def validate_row(r):
             raise ValueError("unsafe ID")
     if r["path"] != f"authors/{r['author']}/works/{r['work']}/{r['source_id']}/{r['variant']}.json":
         raise ValueError("path mismatch")
+    if "source_actual_language" in r and not (
+            r["source_actual_language"] == "he" and r["language"] == "arc"
+            and r["export_language"] == "he" and r["version"] == "Wikisource Talmud Bavli"
+            and r.get("categories", [])[:2] == ["Talmud", "Bavli"]):
+        raise ValueError("unapproved export language override")
     if not r["credit"] or not r["scope"] or not r["version"]:
         raise ValueError("missing edition attribution")
 
@@ -66,7 +72,7 @@ def checked(r, raw, versions):
     if len(matches) != 1 or matches[0].get("license") != r["source_license"]:
         raise ValueError("live rights drift")
     v = matches[0]
-    if (v.get("actualLanguage") or v["language"]) != r["language"]:
+    if (v.get("actualLanguage") or v["language"]) != r.get("source_actual_language", r["language"]):
         raise ValueError("actual language drift")
     if v.get("versionSource") != r["version_source"] or v.get("versionNotes", "") != r["version_notes"]:
         raise ValueError("edition provenance drift")
@@ -169,8 +175,10 @@ def publish(rows, output):
             if attempt == 2 or err.response.status_code not in (409, 412):
                 raise
             time.sleep(2**attempt)
-    for r in rows:
+    def verify_remote(r):
         verify(remote(r["path"], rev), r, r["path"])
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(verify_remote, rows))
     for path, table in catalogs.items():
         if load_jsonl(remote(path, rev)) != table:
             raise ValueError("remote catalog mismatch")
@@ -189,17 +197,21 @@ def main():
     rows = json.loads(REGISTRY.read_text())["works"]
     if not rows or len({r["path"] for r in rows}) != len(rows) or len({r["sha256"] for r in rows}) != len(rows):
         raise ValueError("empty or duplicated registry")
-    versions = {}
     for r in rows:
         validate_row(r)
+    urls = sorted({r["api"] for r in rows})
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        versions = dict(zip(urls, pool.map(
+            lambda url: json.loads(get(url, {"www.sefaria.org", "sefaria.org"})), urls)))
+    def verify_local(r):
         raw = (args.cache / r["path"]).read_bytes() if args.cache else get(r["source_url"], {"storage.googleapis.com"})
-        if r["api"] not in versions:
-            versions[r["api"]] = json.loads(get(r["api"], {"www.sefaria.org", "sefaria.org"}))
         checked(r, raw, versions[r["api"]])
         p = args.output / r["path"]
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(raw)
         print("Verified", r["path"], len(raw), flush=True)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(verify_local, rows))
     if args.publish:
         rev = publish(rows, args.output)
         (args.output / "receipt.json").write_text(json.dumps({"revision": rev, "registry_sha256": hashlib.sha256(REGISTRY.read_bytes()).hexdigest()}, indent=2) + "\n")

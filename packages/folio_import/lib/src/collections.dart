@@ -19,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'lta.dart';
 import 'mended.dart';
 import 'mgh.dart';
 import 'migne.dart';
@@ -208,6 +209,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'lta-annotated',
             'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
@@ -220,6 +222,8 @@ class Collection {
             'vetera-commentaries-b',
             'judaica-etext-a',
             'judaica-etext-b',
+            'vetera-library-a',
+            'vetera-library-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -626,6 +630,22 @@ Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) asy
   return importVeteraCommentary(source, info);
 }
 
+Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) async {
+  final label = info.edition ?? '';
+  final kind = switch (label) {
+    'Historical digital edition; transcription unreviewed' ||
+    'Historical digital edition; transcription unreviewed (section view)' => 'edition',
+    'Provisional working translation' ||
+    'Provisional working translation (partial)' ||
+    'Historical translation; transcription unreviewed' ||
+    'Historical translation; transcription unreviewed (partial)' => 'translation',
+    _ => throw const FormatException('Unknown VN language witness label'),
+  };
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importVeteraSections(source, info, kind: kind);
+}
+
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(
       await fetch(
@@ -653,6 +673,11 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei-research.lta-')) {
+    final source = await _verifiedWitness(work, fetch);
+    info.revision = work.place.split('|')[1];
+    return importLta(source, info);
+  }
   if (work.id.startsWith('medieval-tei.leipzig-') || work.id.startsWith('medieval-tei.berlin-')) {
     return importTei(await _verifiedWitness(work, fetch), info);
   }
@@ -689,6 +714,10 @@ Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) asyn
       : importTei(text, info, prepare: notesBeforeWords);
 }
 
+/// A printed volume from French Wikisource, as tool/french_thought.py makes it.
+Future<ImportResult> _frenchThought(PackInfo info, Work work, Loader fetch) async =>
+    importPaged(await _verifiedWitness(work, fetch), info);
+
 Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
     importGreekEdition(await fetch(_catalog(work.place)), info);
 
@@ -717,7 +746,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = 'e438e02337a12158049d72d64e626a657f250efc';
+const _germanScansCommit = '4cda81b289f9a4f4d8954a5df548acf05c67c4dc';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -2244,9 +2273,29 @@ final List<Collection> collections = [
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
+      'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
     ],
     build: _medievalEtext,
   ),
+  if (index.hasLtaExpansion)
+    Collection(
+      id: 'lta-annotated',
+      title: 'Latin Text Archive: annotated medieval editions',
+      about: 'Scholastic, political and theological texts with LTA lexical analysis',
+      licence: 'CC-BY-NC-4.0',
+      credit: 'Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities',
+      source: 'https://lta.bbaw.de/',
+      notes: const [
+        'Noncommercial only, Tier B. The source TEI and editor credits are preserved.',
+        'Automatic lexical links are not manually verified. Ambiguous links remain in the source.',
+        'PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importLta(source, info);
+      },
+    ),
   Collection(
     id: 'reichenau-ground-truth',
     title: 'Reichenau incunabula: corrected training excerpts',
@@ -2291,6 +2340,32 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'vetera-library-a',
+    title: 'Vetera Novis · multilingual editions',
+    about: 'Individually licensed multilingual editions and source section views (Tier A).',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain, CC0 or CC BY by edition',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments.',
+    ],
+    build: _veteraLibrary,
+  ),
+  Collection(
+    id: 'vetera-library-b',
+    title: 'Vetera Novis · multilingual editions (restricted open)',
+    about: 'Separately cleared optional witnesses, omitted from store builds (Tier B).',
+    licence: 'CC-BY-SA-4.0',
+    licenceSummary: 'Per-edition open licences with additional restrictions',
+    credit: 'Vetera Novis; attribution is recorded for each witness',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Respect the exact per-edition licence, including share-alike or noncommercial restrictions.',
+    ],
+    build: _veteraLibrary,
   ),
   Collection(
     id: 'vetera-commentaries-a',
@@ -2389,6 +2464,22 @@ final List<Collection> collections = [
       'Fractions stand in a line, as m/(c + v). Formulas that the source does not have are marked as gaps.',
     ],
     build: _germanThought,
+  ),
+  Collection(
+    id: 'french-thought',
+    title: 'French philosophy and theology before 1901',
+    about:
+        'Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'The volunteers of the French Wikisource; each work names its page there',
+    source: 'https://fr.wikisource.org',
+    notes: const [
+      'The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
+      'Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.',
+      'Some sets are not complete: only the volumes that the volunteers have finished are here.',
+    ],
+    build: _frenchThought,
   ),
   Collection(
     id: 'byzantine-nt',

@@ -56,6 +56,19 @@ class TorahCloudDiscoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             merge(tables, manifest, [duplicate])
 
+    def test_base_tractates_and_kaufmann_hold(self):
+        rows = json.loads(REGISTRY.read_text())["works"]
+        base = [r for r in rows if r.get("base_reader_id")]
+        self.assertEqual(len(base), 100)
+        self.assertEqual(len({r["base_reader_id"] for r in base}), 100)
+        self.assertEqual(sum(r["tier"] == "A" for r in base), 63)
+        self.assertEqual(sum(r["language"] == "arc" for r in base), 37)
+        self.assertFalse(any("Kaufmann manuscript" in r["version"] for r in rows))
+        bavli = next(r for r in base if r["language"] == "arc")
+        validate_row(bavli)
+        with self.assertRaises(ValueError):
+            validate_row(dict(bavli, version="unrelated edition"))
+
     def test_reader_rows_fail_closed(self):
         from torahcloud_index import rows
         with tempfile.TemporaryDirectory() as tmp:

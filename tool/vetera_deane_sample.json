@@ -1,0 +1,45 @@
+{
+  "vn_sha256": "e2c85c2a980899b5118898deb4f510992defd5f892fef4169b86785f80ee516c",
+  "comparator": "Catecharium, independently scan-adjudicated Deane 1903 edition, Toronto scan plus consensus from four copies",
+  "metric": "case-folded NFKC word tokens; punctuation ignored; edit distance / reference token count; not ground-truth CER/WER or translation accuracy",
+  "samples": [
+    {
+      "chapter": 0,
+      "section": "section-4152",
+      "reference": "https://lectiostudies.com/archive/works/proslogion-proemium-pl-st-anselm-of-canterbury/0",
+      "reference_sha256": "43cc7abebcfbc45cc48be1303b4a5df549f271c9390ca8fb465c73b30ac074d3",
+      "vn_words": 486,
+      "reference_words": 486,
+      "token_edit_distance": 0
+    },
+    {
+      "chapter": 2,
+      "section": "section-4154",
+      "reference": "https://lectiostudies.com/archive/works/proslogion-proemium-pl-st-anselm-of-canterbury/2",
+      "reference_sha256": "abeb916ff9863a87c330ce4d5f00ab0e98825501991986494471673b8cd9a36c",
+      "vn_words": 340,
+      "reference_words": 340,
+      "token_edit_distance": 0
+    },
+    {
+      "chapter": 15,
+      "section": "section-4167",
+      "reference": "https://lectiostudies.com/archive/works/proslogion-proemium-pl-st-anselm-of-canterbury/15",
+      "reference_sha256": "7c32a3422af016c7ceb936e35ff348921b8c97c1d2d13cc4d922e0c35310854a",
+      "vn_words": 55,
+      "reference_words": 55,
+      "token_edit_distance": 0
+    },
+    {
+      "chapter": 26,
+      "section": "section-4178",
+      "reference": "https://lectiostudies.com/archive/works/proslogion-proemium-pl-st-anselm-of-canterbury/26",
+      "reference_sha256": "de1a44c9477b3a62f37b0f5abcabb17c10a911fb978714fc0fc157ed56db57e6",
+      "vn_words": 475,
+      "reference_words": 475,
+      "token_edit_distance": 1
+    }
+  ],
+  "total_reference_words": 1356,
+  "total_edits": 1
+}

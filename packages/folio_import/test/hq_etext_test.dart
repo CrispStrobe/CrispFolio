@@ -117,4 +117,42 @@ void main() {
       throwsFormatException,
     );
   });
+
+  test('Bavli mixed Hebrew/Aramaic keeps original daf numbering', () async {
+    final bytes = utf8.encode(
+      jsonEncode({
+        'language': 'he',
+        'versionTitle': 'Wikisource Talmud Bavli',
+        'categories': ['Talmud', 'Bavli', 'Seder Moed'],
+        'sectionNames': ['Daf', 'Line'],
+        'text': [
+          [],
+          [],
+          ['מלה'],
+          ['אמר'],
+        ],
+      }),
+    );
+    final place =
+        'authors/talmud/works/bavli-sample/sefaria-tc-abcdef012345/arc-json.json|${sha256.convert(bytes)}';
+    final info = PackInfo(
+      id: 'test-bavli',
+      title: 'Sample',
+      language: 'arc',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution: 'Wikisource',
+      source: 'https://example.org',
+    );
+    final result = await importHqEtext(info, place, Loader((_, {range}) async => bytes), revision);
+    expect(Pack.open(result.pack.build()).passageCount, 2);
+    await expectLater(
+      importHqEtext(
+        info,
+        place.replaceFirst('talmud', 'other'),
+        Loader((_, {range}) async => bytes),
+        revision,
+      ),
+      throwsFormatException,
+    );
+  });
 }

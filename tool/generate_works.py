@@ -765,12 +765,20 @@ SEFARIA = {
 def sefaria():
     books = json.loads(read(SRC + 'Sefaria-Export/books.json'))
     books = books['books'] if isinstance(books, dict) else books
+    audited_mishnah = {
+        (r['title'], r['edition'], r['path'])
+        for r in json.loads(read(HERE + '/tool/torahcloud_tractate_rights.json'))['tractates']
+        if r['id'].startswith('sefaria.mishnah.') and r.get('current_license') == 'Public Domain'
+    }
     for b in books:
         c = b.get('categories', [])
         kind = c[0] if c[:1] == ['Mishnah'] and len(c) == 2 else c[1] if c[:1] == ['Talmud'] and len(c) < 4 else ''
         if kind not in SEFARIA or b['language'] != 'Hebrew' or b['versionTitle'] != SEFARIA[kind][0]:
             continue
         edition, licence, credit, language, name = SEFARIA[kind]
+        if kind == 'Mishnah':
+            key = (b['title'], edition, b['json_url'].split('/json/')[1])
+            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unverified'
         title = re.sub(r'^(Mishnah|Jerusalem Talmud) ', '', b['title'])
         whole = {'mishnah': 'Mishnah', 'bavli': 'Babylonian Talmud', 'yerushalmi': 'Jerusalem Talmud'}[name]
         size = {'mishnah': 60_000, 'bavli': 900_000, 'yerushalmi': 500_000}[name]
@@ -1127,6 +1135,31 @@ def reichenau_ground_truth():
         raise ValueError('Missing Reichenau reading partition')
 
 
+def lta_annotated():
+    receipt = json.loads(read(HERE + '/tool/medieval_lta_expansion_published.json'))
+    revision = receipt['revision']
+    if (not re.fullmatch(r'[0-9a-f]{40}', revision)
+            or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', receipt['receipt'])):
+        raise ValueError('Unpinned LTA expansion')
+    audit = json.loads(read(HERE + '/tool/medieval_lta_expansion_audit.json'))
+    approved = {'lta-annotated.' + e['id'].lower().replace('_', '-'): e
+                for e in audit['editions'] if e['decision'] == 'publish-tier-b'}
+    if len(receipt['files']) != len(approved) or {w['id'] for w in receipt['files']} != set(approved):
+        raise ValueError('Incomplete LTA expansion receipt')
+    for w in receipt['files']:
+        e = approved[w['id']]
+        if (w['bytes'] != e['bytes'] or w['sha256'] != e['sha256']
+                or w['licence'] != 'CC-BY-NC-4.0'
+                or w['tier'] != 'B' or w['language'] != 'la'
+                or w['quality'] not in ('annotated-analytical-tei', 'annotated-edition-tei')
+                or not w['path'].endswith('/la-tei.xml') or w['bytes'] <= 0
+                or not re.fullmatch(r'[0-9a-f]{64}', w['sha256'])):
+            raise ValueError('Unverified LTA reader edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  '|'.join((w['path'], revision, w['sha256'])), w['licence'], w['credit'],
+                  description=w['notes'], source_url=w['url'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1135,8 +1168,12 @@ def medieval_priority(collection):
         expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
         if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
             raise ValueError('Unverified medieval edition ' + w['id'])
+        # LTA has a separate importer for its source-declared lexical analyses.
+        # Pin its bytes in addition to the immutable revision.
+        place = ('|'.join((w['path'], receipt['revision'], w['sha256']))
+                 if w['id'].startswith('medieval-tei-research.lta-') else w['path'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
-                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+                  place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
 
@@ -1219,6 +1256,17 @@ def german_thought():
         else:
             yield row(name, 'de', w['bytes'], 'New Testament', titles[w['id']], new['edition'] + '; tr. Martin Luther',
                       place(w), *rights, 'bible', GREEK_BOOKS[w['id']])
+
+
+def french_thought():
+    data = json.loads(read(HERE + '/tool/french_thought_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        page = 'https://fr.wikisource.org/wiki/Livre:' + w['index'].replace(' ', '_')
+        yield row('french-thought.' + w['id'], 'fr', w['bytes'], w['author'], w['title'], w['edition'],
+                  f"{w['file']}|{data['revision']}|{w['sha256']}", 'LicenseRef-Public-Domain',
+                  'The volunteers of the French Wikisource, ' + page)
 
 
 def byztxt():
@@ -1548,6 +1596,8 @@ COLLECTIONS = {
     'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
+    'vetera-library-a': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-a'),
+    'vetera-library-b': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-b'),
     'vetera-commentaries-a': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-a'),
     'vetera-commentaries-b': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-b'),
     'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
@@ -1581,6 +1631,7 @@ COLLECTIONS = {
     'medieval-ocr': medieval_ocr,
     'medieval-tei': lambda: medieval_priority('medieval-tei'),
     'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
+    **({'lta-annotated': lta_annotated} if os.path.exists(HERE + '/tool/medieval_lta_expansion_published.json') else {}),
     'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
@@ -1589,6 +1640,7 @@ COLLECTIONS = {
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
     'german-thought': german_thought,
+    'french-thought': french_thought,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,
@@ -1679,6 +1731,7 @@ def write_library():
         f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
         for file in sorted(p for ps in parts.values() for p in ps):
             f.write(f"import '{file}' deferred as {alias(file)};\n")
+        f.write(f"\nconst hasLtaExpansion = {str(bool(parts.get('lta-annotated'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'
