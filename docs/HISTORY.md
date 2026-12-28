@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
   retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
 - **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for

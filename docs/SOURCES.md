@@ -90,7 +90,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
 | `ganjoor` | Ganjoor, `ganjoor/ganjoor-data` at `2cdd834`; TEI in `cstr/crispfolio-sources` at `43effa70` | 55 | CC BY-NC-SA 4.0 | What the Persian Digital Library lacks, 6.3 million words. [Works, folders and numbers](../tool/ganjoor_works.json), see [below](#persian-classics-from-ganjoor) |
-| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, the *Bustan* of Clarke and of Rückert and FitzGerald's *Bird-Parliament* from scans; TEI in `cstr/crispfolio-sources` at `17aa9e7f` | 12 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
+| `persian-translations` | Redhouse, Nicholson, Bell, Ross, Whinfield and FitzGerald from Project Gutenberg (61724, 57317, 74883, 13060, 38511) and the Internet Archive (`masnavi-i-manavi-jalaluddin-rumi`), Clarke and Hammer-Purgstall from `PerseusDL/canonical-farsiLit`, the *Bustan* of Clarke and of Rückert and FitzGerald's *Bird-Parliament* and Field's *Alchemy of Happiness* from scans; TEI in `cstr/crispfolio-sources` at `bca55be6` | 13 | Public domain; from Perseus CC BY-SA 3.0 US | English beside the Persian of `persian` and `ganjoor`, see [below](#persian-poets-in-english-and-german) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -245,10 +245,10 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
 
 ### Persian Poets in English and German
 
-`tool/persian_tei.py` makes TEI of eleven translations, six of which volunteers transcribed for Project Gutenberg;
-`tool/persian_translations_works.json` says which couplet renders which Persian one.
+`tool/persian_tei.py` makes TEI of thirteen translations, six of which volunteers transcribed for Project Gutenberg;
+`tool/persian_translations_works.json` says which couplet renders which Persian one, or names the table that does.
 
-- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922 and Edward FitzGerald in 1883; the books are from 1881, 1897, 1920, 1823, 1883 and 1898, and FitzGerald's *Rubaiyat* in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905, Friedrich Rückert in 1866 and Wilhelm Pertsch, who edited his *Bostan*, in 1899. We take the text
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926, Reynold Nicholson in 1945, James Ross in 1831, Edward Whinfield in 1922, Edward FitzGerald in 1883 and Claud Field in 1941; the books are from 1881, 1897, 1920, 1823, 1883, 1898 and 1910, and FitzGerald's *Rubaiyat* in its last form from 1879. Joseph von Hammer-Purgstall died in 1856, Henry Wilberforce Clarke in 1905, Friedrich Rückert in 1866 and Wilhelm Pertsch, who edited his *Bostan*, in 1899. We take the text
   without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
 - **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
   the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
@@ -300,6 +300,13 @@ that the Persian Digital Library lacks; `tool/ganjoor_works.json` lists them.
   gave each the number of the Persian tale (`7.2`) or couplets (`19.2.38-47`) that it retells; three have no counterpart and are `w1` to `w3`. So 1,198 of the 4,697 couplets have his
   English beside them. The passages stand in his order, and this [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/bird-parliament-fitzgerald.tsv) names the page of
   each verse. His notes are there, but for the long Latin quotation from Tholuck in the one on the valleys. The assignments are ours, and in the bird's sermon on the vanities of the world, which gathers images from many tales, others could be defended.
+- **Ghazali, *The Alchemy of Happiness* (Field).** Claud Field's book of 1910 is an abridgement of 23,000 words, made from a Hindustani version of the *Kimiya-ye Saʿadat*. We took the
+  text that programs had read from three scans of the printed book ([this one](https://archive.org/details/alchemyofhappine00algh) decides) and a modern typed one, and compared the four word by word.
+  Field divides his text otherwise than the Persian editions, so we cut his 158 paragraphs where the Persian paragraph changes: 261 passages, each with the number of the paragraph
+  (`rokn.2.67.8`) or paragraphs (`onvan.1.8.1-5`) that it renders or sums up. They cover 439 of the 3,355 paragraphs: most of the four preliminary chapters, and from the pillars the chapters on
+  music, marriage, self-examination and the love of God. We set the places by reading, a language model pointed out doubtful ones, and we read these again; all of 45 drawn at random were right. Where he condenses several pages, the
+  limits of a passage could be set otherwise. The passages stand in his order, his 25 footnotes in the text, and this
+  [table](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/main/persian/sources/alchemy-of-happiness-field.tsv) names the page of each.
 - **Left out**: the prefaces, and the anecdotes from Eflaki that Redhouse put before the poem. The notes of the translators are there.
 
 ### Church Fathers in English
