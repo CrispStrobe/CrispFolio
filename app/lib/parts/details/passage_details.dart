@@ -153,7 +153,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 if (!shelf.has(id)) {
                   // A link already identifies its collection. Avoid loading the
                   // rest of the catalogue just to offer one edition.
-                  final collectionId = id.startsWith('vetera-commentaries-')
+                  final collectionId = id.startsWith('vetera-') || id.startsWith('neoplatonic.')
                       ? id.split('.').first
                       : id.contains('.plato-')
                       ? 'plato'
@@ -228,6 +228,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final scripture = _bible || isQuran(_pack);
     final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
     final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
+    final historical = neoplatonicLinks(
+      info.id,
+      _isRange ? '' : _ref,
+      forStore: shelf.forStore || storeBuild,
+    );
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -616,6 +621,33 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 ),
             ],
           ),
+          if (historical.isNotEmpty && task == _StudyTask.all)
+            StudySection('neoplatonic-links', trMessage('Commentaries and apparatus'), [
+              for (final relation in NeoplatonicRelation.values)
+                if (historical.any((link) => link.relation == relation)) ...[
+                  Text(
+                    trMessage(switch (relation) {
+                      NeoplatonicRelation.proposition => 'Parallel proposition',
+                      NeoplatonicRelation.primary => 'Source correspondence',
+                      NeoplatonicRelation.compare => 'Compare passages',
+                      NeoplatonicRelation.excerpt =>
+                        'Historical extract · provisional correspondence',
+                      NeoplatonicRelation.commentary => 'Source-declared references',
+                    }),
+                  ),
+                  for (final link in historical.where((link) => link.relation == relation))
+                    _vnReaderButton(
+                      link.id,
+                      link.ref,
+                      [
+                        link.title,
+                        trLanguage(link.language),
+                        link.endRef == null ? link.ref : '${link.ref}–${link.endRef}',
+                      ].join(' · '),
+                      endRef: link.endRef,
+                    ),
+                ],
+            ]),
           if (vnLinks.isNotEmpty && task == _StudyTask.all)
             StudySection.lazy(
               'vn-commentaries',

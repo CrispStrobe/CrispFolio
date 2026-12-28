@@ -1,0 +1,47 @@
+{
+  "edition": "Proclus, Στοιχείωσις θεολογική, ed. Georg Friedrich Creuzer, Initia philosophiae ac theologiae ex Platonicis fontibus ducta III, Frankfurt, 1822.",
+  "licence": "LicenseRef-Public-Domain",
+  "rights_evidence": "1822 Greek print, editor died 1858. Direct reading of public-domain pages. Joined texts retain the existing Wroot Press CC BY 4.0 credit and notice for the earlier encoding.",
+  "credit": "Georg Friedrich Creuzer (ed.), 1822, pp. 22 and 92. New transcription from print images by CrispFolio (AI-assisted), 2026-12-29.",
+  "archive_id": "creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822",
+  "archive_zip": "Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_jp2.zip",
+  "method": "Visual transcription of the Greek body only from the linked 1822 print. Joined words split across printed lines, omitted note calls and apparatus, regularized letter shapes and spacing, encoded in NFC. A paragraph break marks each join. Editorial punctuation is retained where legible.",
+  "status": "page-checked AI transcription, independent human review pending",
+  "benchmark_gold": false,
+  "continuations": [
+    {
+      "proposition": 12,
+      "page": 22,
+      "leaf": 37,
+      "scan_url": "https://archive.org/details/creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822/page/n37/mode/1up",
+      "scan_member": "Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_jp2/Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_0037.jp2",
+      "scan_sha256": "370650f28ad67814d3470ba6e69aba6f98a3a82fc0796256e9b8dbc8d1baaa62",
+      "lines": "10 (second sentence)–22, before ιγʹ",
+      "base_id": "el.12",
+      "base_text_sha256": "19dc7e1049efcef195041e85f07965eb1f82a59f419d16d64e038b9b0149badf",
+      "text": "Οὐ γάρ πω, κρείσσων οὖσα καὶ ὑπὲρ τἀγαθόν, καταδεέστερόν τι δίδωσι τοῖς δευτέροις, ὧν τὸ μετ᾽ αὐτὴν δίδωσι.\n\nΚαὶ τί ἂν γένοιτο τῆς ἀγαθότητος κρεῖσσον; ἐπεὶ καὶ αὐτὸ τὸ κρεῖσσον τὸ μειζόνως ἀγαθοῦ μετειληφὸς εἶναι λέγομεν. Εἰ οὖν οὐδὲ κρεῖσσον λέγοιτο τὸ μὴ ἀγαθόν, τοῦ ἀγαθοῦ πάντως δεύτερον· εἰ δὲ καὶ τὰ ὄντα πάντα τοῦ ἀγαθοῦ ἐφίεται, πῶς ἔτι πρὸ τῆς αἰτίας ταύτης εἶναί τι δυνατόν; εἴτε γὰρ ἐφίεται κἀκείνου, πῶς τοῦ ἀγαθοῦ μάλιστα; εἴτε μὴ ἐφίεται, πῶς τῆς πάντων αἰτίας οὐκ ἐφίεται, προελθόντα ἀπ᾽ αὐτῆς; εἰ δὲ ἀγαθόν ἐστιν, ἀφ᾽ οὗ πάντα ἐξήρτηται τὰ ὄντα, ἀρχὴ καὶ αἰτία πρωτίστη τῶν πάντων ἐστὶ τἀγαθόν.",
+      "text_sha256": "07ae68d6cf86f0c4d59cd9fdca360ea8a1dcbaf0237e6d0ffde1ec73dc04b8e7",
+      "joined_text_sha256": "7ab1e667a6d78b57bf923a52c91d8988172f94b73011c1d380d23e94ff8f5355",
+      "uncertainties": [
+        "The small omega in πω on the first line and the accents deserve a second visual check. The print has no article immediately before ἀγαθόν in the closing conditional."
+      ]
+    },
+    {
+      "proposition": 57,
+      "page": 92,
+      "leaf": 107,
+      "scan_url": "https://archive.org/details/creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822/page/n107/mode/1up",
+      "scan_member": "Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_jp2/Creuzer - Initia philosophiae ac theologiae ex Platonicis fontibus ducta, [gr-lat], t.3, 1822_0107.jp2",
+      "scan_sha256": "7e79b629024469fef2336d851b24fc16dbd0d16732a336d00fc88be59a09a8d4",
+      "lines": "1–4, before νηʹ",
+      "base_id": "el.57",
+      "base_text_sha256": "bbcde8ba0456d5f9e47f8aa862feb6032c84bf845f81459c2e1e9b30dc3ad76c",
+      "text": "Καὶ δὴ καὶ ὅσων νοῦς αἴτιος, καὶ τὸ ἀγαθὸν αἴτιον· οὐκ ἔμπαλιν δέ. καὶ γὰρ αἱ στερήσεις τῶν εἰδῶν ἐκεῖθεν. Πάντα γὰρ ἐκεῖθεν· νοῦς δὲ στερήσεως ὑποστάτης οὐκ ἔστιν, εἶδος ὤν.",
+      "text_sha256": "e7337f318736298b598bb7a0222097db35377e5c52dbb9f1f4e36b40a1e7f16b",
+      "joined_text_sha256": "f459f24958e3df2ae86a752333d1109d1db52449fcfa895b7caa09198d68fe24",
+      "uncertainties": [
+        "The high points and accents have had a single visual reading. The last word split across lines 3 and 4 is joined."
+      ]
+    }
+  ]
+}
