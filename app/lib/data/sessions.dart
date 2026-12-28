@@ -721,7 +721,8 @@ class SessionStore extends ChangeNotifier {
       final task = _queue[nextIdx];
       _running.add(task.id);
       _queue[nextIdx] = task.copyWith(status: DownloadStatus.downloading, error: null);
-      if (!_disposed) notifyListeners();
+      // Written down now: after a crash it restores as paused, not as queued.
+      unawaited(_save());
       unawaited(_runTask(task.id));
     }
   }
