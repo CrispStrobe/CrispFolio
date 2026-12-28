@@ -38,6 +38,11 @@ class PassageText extends StatefulWidget {
     this.onWord,
     this.onCitation,
     this.cursor = true,
+    this.passage,
+    this.colors,
+    this.markedColor,
+    this.textScaler,
+    this.selectionColor,
   });
 
   final Pack pack;
@@ -89,6 +94,16 @@ class PassageText extends StatefulWidget {
   /// Callers that already provide a row-level [MouseRegion] can set this false.
   final bool cursor;
 
+  /// Optional pre-resolved passage index for [from], avoiding binary search.
+  final int? passage;
+
+  /// Optional precomputed theme/layout values from a shared row style so
+  /// scrolling rows do not repeat [Theme.of] / [MediaQuery.textScalerOf] lookups.
+  final ColorScheme? colors;
+  final Color? markedColor;
+  final TextScaler? textScaler;
+  final Color? selectionColor;
+
   @override
   State<PassageText> createState() => _PassageTextState();
 }
@@ -117,10 +132,20 @@ Map<int, String> _placesIn(Pack pack, int from, int to) {
 
 final _bekkerLine = RegExp(r'[ab](\d+)$');
 
+/// Bounded cache of plain-text stretch strings so scrolling back through
+/// recently visited verses skips re-concatenating tokens.
+typedef _PlainKey = (int, int, String, bool, bool, bool, int);
+// Let the cache go with its book. A global map keyed by Pack retains all
+// of the book's text and indexes after the shelf evicts the book.
+final _plainCaches = Expando<Map<_PlainKey, String>>();
+const _plainCacheMax = 128;
+
 class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and its rendered length.
   final _offsets = <int>[];
   final _wordLengths = <int>[];
+  bool _offsetsReady = true;
+  int _builtEnd = -1;
 
   /// Rendered character ranges of verified inline citations in this paragraph.
   final _citationRanges = <({int start, int end, ResolvedCitation citation})>[];
@@ -186,6 +211,41 @@ class _PassageTextState extends State<PassageText> {
     return found;
   }
 
+  void _ensureOffsets() {
+    if (_offsetsReady) return;
+    _offsetsReady = true;
+    _offsets.clear();
+    _wordLengths.clear();
+    final pack = widget.pack;
+    final rawText = pack.layer('text')!;
+    final after = pack.layer('after')!;
+    final editionLayerRef = widget.edition ? pack.layer(editionLayer) : null;
+    final markedLayerRef = widget.points ? pack.layer(markedLayer) : null;
+    final stripCaseEndings = !widget.caseEndings && hasCaseEndings(pack.info.language);
+    final from = widget.from, to = widget.to, end = _builtEnd;
+    var length = widget.lead.length;
+    for (var t = from; t < to; t++) {
+      String shown;
+      if (editionLayerRef != null) {
+        final ed = editionLayerRef.value(t);
+        shown = ed.isNotEmpty ? ed : (markedLayerRef?.value(t) ?? '');
+        if (shown.isEmpty) shown = rawText.value(t);
+      } else if (markedLayerRef != null) {
+        final m = markedLayerRef.value(t);
+        shown = m.isEmpty ? rawText.value(t) : m;
+      } else {
+        shown = rawText.value(t);
+      }
+      if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+      _offsets.add(length);
+      _wordLengths.add(shown.length);
+      length += shown.length;
+      var gap = after.value(t);
+      if (t + 1 == to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
+      length += gap == ' / ' ? 1 : gap.length;
+    }
+  }
+
   void _tap(TapUpDetails details) {
     final box = _findParagraph();
     if (box == null) return;
@@ -203,6 +263,7 @@ class _PassageTextState extends State<PassageText> {
       }
     }
     if (widget.onWord == null) return;
+    _ensureOffsets();
     for (var i = 0; i < _offsets.length; i++) {
       final end = _offsets[i] + _wordLengths[i];
       if (offset < _offsets[i] || offset > end) continue;
@@ -247,6 +308,114 @@ class _PassageTextState extends State<PassageText> {
       return shown;
     }
 
+    final passage =
+        widget.passage ?? (widget.from < widget.to ? pack.passageOf(widget.from) : null);
+    final passageEnd = passage == null ? widget.to : pack.end(passage);
+    final end = passage == null
+        ? widget.to
+        : widget.to <= passageEnd
+        ? passageEnd
+        : pack.end(pack.passageOf(widget.to - 1));
+    final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
+    final isAristotle = widget.places && hasBekkerColumns(pack);
+    final hasPlaces = widget.places && passage != null && pack.places.isNotEmpty;
+    final hasCitations = widget.citations.isNotEmpty && passage != null;
+    final doubted = widget.points && pack.hasLayer(marksLayer);
+    var hasSpecialAnnotation = false;
+    for (final a in annotations) {
+      if (a.type == stateMark || isStruckOut(a)) {
+        hasSpecialAnnotation = true;
+        break;
+      }
+    }
+
+    if (!hasSpecialAnnotation &&
+        effectiveSelected == null &&
+        effectiveCounterparts == null &&
+        widget.marked.isEmpty &&
+        !hasCitations &&
+        !widget.diplomatic &&
+        scoreReader == null &&
+        !isAristotle &&
+        !hasPlaces &&
+        !doubted) {
+      // Fast plain-text path: skip highlight/annotation maps and defer token
+      // offset arrays until this stretch is actually tapped or revealed.
+      if (_citationRanges.isNotEmpty) _citationRanges.clear();
+      _offsetsReady = false;
+      _builtEnd = end;
+      final from = widget.from, to = widget.to;
+      final cache = _plainCaches[pack] ??= <_PlainKey, String>{};
+      final cacheKey = (
+        from,
+        to,
+        widget.lead,
+        widget.edition,
+        widget.points,
+        widget.caseEndings,
+        end,
+      );
+      var plain = cache[cacheKey];
+      if (plain == null) {
+        final buf = StringBuffer();
+        if (widget.lead.isNotEmpty) buf.write(widget.lead);
+        for (var t = from; t < to; t++) {
+          String shown;
+          if (editionLayerRef != null) {
+            final ed = editionLayerRef.value(t);
+            shown = ed.isNotEmpty ? ed : (markedLayerRef?.value(t) ?? '');
+            if (shown.isEmpty) shown = rawText.value(t);
+          } else if (markedLayerRef != null) {
+            final m = markedLayerRef.value(t);
+            shown = m.isEmpty ? rawText.value(t) : m;
+          } else {
+            shown = rawText.value(t);
+          }
+          if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+          buf.write(shown);
+          var gap = after.value(t);
+          if (t + 1 == to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
+          buf.write(gap == ' / ' ? '\n' : gap);
+        }
+        plain = buf.toString();
+        if (cache.length >= _plainCacheMax) {
+          cache.remove(cache.keys.first);
+        }
+        cache[cacheKey] = plain;
+      }
+      _spans = [TextSpan(text: plain)];
+      _ranges = const [];
+      _rootSpan = null;
+      _rootStyle = null;
+      _builtPack = pack;
+      _builtFrom = from;
+      _builtTo = to;
+      _builtLead = widget.lead;
+      _builtFontSize = widget.style.fontSize;
+      _builtColors = colors;
+      _builtMarkedColor = markedColor;
+      _builtSelected = null;
+      _builtCounterparts = null;
+      _builtMarked = const [];
+      _builtScoreSource = widget.scoreSource;
+      _builtScoreLimits = widget.scoreLimits;
+      _builtScoreColors = widget.scoreColors;
+      _builtScoreLabels = widget.scoreLabels;
+      _builtPoints = widget.points;
+      _builtCaseEndings = widget.caseEndings;
+      _builtEdition = widget.edition;
+      _builtDiplomatic = widget.diplomatic;
+      _builtPlaces = widget.places;
+      _builtSuggestedLines = widget.suggestedLines.isEmpty
+          ? const []
+          : List.of(widget.suggestedLines);
+      _builtCitations = const [];
+      _builtLanguage = appLanguage;
+      return;
+    }
+
+    _offsetsReady = true;
+    _builtEnd = end;
     // In the text of a manuscript or a stage: where it is not that of the edition, and where nobody knows.
     final differing = <int>{}, unrecorded = <int>{}, without = <int, String>{};
     final hasCounterparts = effectiveCounterparts != null;
@@ -262,14 +431,6 @@ class _PassageTextState extends State<PassageText> {
       return differing.isNotEmpty && differing.contains(token) ? colors.tertiaryContainer : null;
     }
 
-    final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
-    final passageEnd = passage == null ? widget.to : pack.end(passage);
-    final end = passage == null
-        ? widget.to
-        : widget.to <= passageEnd
-        ? passageEnd
-        : pack.end(pack.passageOf(widget.to - 1));
-    final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
     for (final a in annotations) {
       // What the editor holds to be spurious stands back, too.
       if (isStruckOut(a)) {
@@ -289,7 +450,6 @@ class _PassageTextState extends State<PassageText> {
     final passageNotes = widget.diplomatic ? annotations : const <Annotation>[];
     // For ordinary prose keep the citation gutter inline rather than forcing
     // artificial source line breaks. Never suppress the stored full anchors.
-    final isAristotle = widget.places && hasBekkerColumns(pack);
     final lineAt = <int, List<String>>{};
     final storedLines = <String>{};
     bool shownLine(String n) {
@@ -332,14 +492,11 @@ class _PassageTextState extends State<PassageText> {
         }
       }
     }
-    final places = widget.places && passage != null && pack.places.isNotEmpty
-        ? _placesIn(pack, widget.from, widget.to)
-        : null;
+    final places = hasPlaces ? _placesIn(pack, widget.from, widget.to) : null;
     final refPrefix = passage == null ? '' : '${pack.refs[passage]}.';
     _offsets.clear();
     _wordLengths.clear();
     _citationRanges.clear();
-    final hasCitations = widget.citations.isNotEmpty && passage != null;
     var rawPos = 0;
     if (hasCitations) {
       final passageStart = pack.start(passage);
@@ -361,7 +518,6 @@ class _PassageTextState extends State<PassageText> {
     Color? scoreColor;
     final run = StringBuffer();
     var length = 0;
-    final doubted = widget.points && pack.hasLayer(marksLayer);
     final hasUnrecorded = unrecorded.isNotEmpty;
     bool isDoubtful(int token) =>
         (hasUnrecorded && unrecorded.contains(token)) ||
@@ -570,8 +726,8 @@ class _PassageTextState extends State<PassageText> {
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack;
-    final colors = Theme.of(context).colorScheme;
-    final markedColor = markColor(context);
+    final colors = widget.colors ?? Theme.of(context).colorScheme;
+    final markedColor = widget.markedColor ?? markColor(context);
     final effectiveSelected = _selectedInStretch();
     final effectiveCounterparts = _counterpartsInStretch();
 
@@ -614,17 +770,19 @@ class _PassageTextState extends State<PassageText> {
     final paragraph = RichText(
       text: _rootSpan!,
       textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
+      textScaler: widget.textScaler ?? MediaQuery.textScalerOf(context),
       selectionRegistrar: registrar,
       selectionColor: registrar == null
           ? null
-          : DefaultSelectionStyle.of(context).selectionColor ??
+          : widget.selectionColor ??
+                DefaultSelectionStyle.of(context).selectionColor ??
                 colors.primary.withValues(alpha: 0.3),
     );
     if (widget.reveal case final request?
         when request.pending && request.token >= widget.from && request.token < widget.to) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !identical(widget.reveal, request) || !request.pending) return;
+        _ensureOffsets();
         final box = _findParagraph();
         final index = request.token - widget.from;
         if (box == null || index < 0 || index >= _offsets.length || _wordLengths[index] == 0) {

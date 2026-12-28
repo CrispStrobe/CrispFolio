@@ -98,17 +98,17 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
 - **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each. The owner has approved
   uploading and offering those of which at least 80 % of the long words are known.
+  Better versions of packs may replace offered ones without asking (2026-12-28).
 - **GRC-OCR-4**. The Hexapla (volumes 15, 16 and 16.2) has legible scans, `migne-patrologiae-cursus-completus-series-graeca-t.-15-1857`,
   `…-16.1-1862` and `…-16.2-1863`: about 82 to 84 % of the long Greek words are known, but the tables come out of order. Write a reader
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
-- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 from the pictures, too. Their text by the Internet Archive has 83, 83 and only 69 % of
+- **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better. Their text by the Internet Archive has 83, 83 and only 69 % of
   the Greek words right as far as other texts have them.
 - **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
   again with `word_pairs.dart` when some ten more volumes are read, and compare
   with the figures there.
-- **GRC-OCR-6**. Rebuild the affected Latin packs of the Patrologia Graeca
-  with the next batch. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
-  against the scans in both languages.
+- **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
+  The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
 
 ### Next verification
 
@@ -147,10 +147,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **FD-32** Compare sentence-level context with the third Hebrew model on
   held-out works. Measure errors in choosing between known vocalizations.
-- **Sefaria** Preserve the Lemberg edition’s numbered `data-commentator`
-  markers and use them to link Shulchan Arukh passages to the corresponding
-  chapters and comments in `hebrew-law`. Verify links for *Mishnah Berurah*,
-  *Magen Avraham*, Shakh and Taz.
+- **Sefaria** The marks of *Darkhei Moshe* and of the Tur's *Choshen Mishpat*
+  do not have the numbers of the comments. Compare the quoted words
+  instead, to place these commentaries beside the Tur. Find a free text of
+  chapters 1–186 of *Mishnah Berurah*.
 - Review later Babylonian Talmud commentaries by Penei Yehoshua, Akiva Eiger
   and Chatam Sofer. Check Rashba’s edition rights and test matching quotes
   introduced by ד״ה to Rashi and Tosafot. Check for duplicate editions in
@@ -173,7 +173,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   from 2027, Procopius. Look for proofread replacements for raw OCR such as
   Terry's *Sibylline Oracles*. Verify the extent of Booth's Diodorus and
   establish the translators' death dates for Statius and Averroes.
-- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; forty-five are in.
+- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; forty-eight are in.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).

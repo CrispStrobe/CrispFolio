@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 
 const {chromium} = createRequire(import.meta.url)('playwright-core');
-const [, , site, commit] = process.argv;
+const [, , address, commit] = process.argv;
+const site = address?.endsWith('/') ? address : address + '/';
 assert.match(commit ?? '', /^[0-9a-f]{40}$/, 'Usage: node tool/reader_smoke.mjs URL FULL_COMMIT');
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -12,14 +13,24 @@ const browser = await chromium.launch({
   timeout: 120000,
   args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
 });
+let page;
 try {
-  const page = await browser.newPage({locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 900}});
-  page.setDefaultTimeout(90000);
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  const newProfile = async () => {
+    page = await browser.newPage({locale: 'en-US', serviceWorkers: 'block', viewport: {width: 1260, height: 900}});
+    page.setDefaultTimeout(90000);
+    page.on('pageerror', e => errors.push(e.message));
+  };
+  await newProfile();
   const tree = () => page.locator('body').ariaSnapshot();
   const tap = async (name, role = 'button') => {
-    await page.getByRole(role, {name}).first().click({force: true});
+    const locator = page.getByRole(role, {name}).first();
+    // Flutter exposes some dropdowns as a labelled semantics node.
+    if (role === 'button' && !await locator.count()) {
+      await page.locator('flt-semantics').filter({hasText: name}).last().click({force: true, timeout: 15000});
+    } else {
+      await locator.click({force: true});
+    }
     await page.waitForTimeout(750);
   };
   const filter = async (name, query) => {
@@ -39,22 +50,39 @@ try {
       if ((await tree()).includes(text)) return;
       await page.waitForTimeout(400);
     }
+    console.error((await tree()).slice(-1500));
     assert.fail('Missing from the reader: ' + text);
   };
+  // The deployment API can return before edge caches have caught up.
+  let live;
+  for (let attempt = 0; attempt < 18; attempt++) {
+    const response = await page.request.get(new URL('version.json?t=' + Date.now(), site).href);
+    if (response.ok() && (await response.json()).commit === commit) {
+      live = true;
+      break;
+    }
+    await page.waitForTimeout(3000);
+  }
+  assert.ok(live, 'Revision has not reached this edge');
   await page.goto(site, {waitUntil: 'domcontentloaded'});
   await enable();
+  console.log('Reader started');
   const version = await page.evaluate(async () => (await fetch('version.json', {cache: 'no-store'})).json());
   assert.equal(version.commit, commit);
   const home = await tree();
   const sections = ['Browse', 'Downloaded and recent', 'Dictionaries and notes'].map(v => home.indexOf(v));
   assert.ok(sections[0] >= 0 && sections[0] < sections[1] && sections[1] < sections[2]);
-  await filter(/Filter library/, 'lane');
-  await tap(/^Download Lane/);
-  await expectText('More about Lane', 180000);
+  const installLane = async () => {
+    await filter(/Filter library/, 'lane');
+    await tap(/^Download Lane/);
+    await expectText('More about Lane', 180000);
+  };
+  await installLane();
   await tap(/^Clear$/);
   await tap(/^Open files$/);
   const [dialog] = await Promise.all([page.waitForEvent('filechooser'), tap(/^Choose files$/)]);
   await dialog.setFiles({name: 'mercy.txt', mimeType: 'text/plain', buffer: Buffer.from('الرحمن الرحيم')});
+  await page.waitForTimeout(1100);
   await tap(/^Language As/);
   await tap(/^Arabic$/, 'menuitem');
   await tap(/^Add to my texts$/);
@@ -82,28 +110,72 @@ try {
   }
   console.log('Both worker entry points match', commit);
   await tap('Settings', 'tab');
+  await page.mouse.move(640, 625);
+  for (let i = 0; i < 6 && !(await tree()).includes('Model catalogue'); i++) {
+    await page.mouse.wheel(0, 360);
+    await page.waitForTimeout(500);
+  }
+  await expectText('Model catalogue');
   await tap(/Model catalogue/);
   await filter(/Search models/, 'ugarit');
   await expectText('UGARIT grc-alignment');
-  // Simulate an old cached worker during startup. The page must never pass
-  // text to this worker and must still open the existing local shelf.
-  let oldWorkers = 0;
-  await page.route(/\/worker(_bootstrap)?\.js(\?|$)/, route => {
-    oldWorkers++;
-    return route.fulfill({contentType: 'application/javascript',
-      body: "onmessage=()=>fetch('obsolete-job');postMessage(['ready']);"});
-  });
-  page.on('request', request => {
-    if (request.url().endsWith('obsolete-job')) errors.push('Job sent to an old worker');
+  console.log('Model search passed');
+  // Reading an installed dictionary can happen entirely on the main thread.
+  // Check persistence separately from the worker needed to download a pack.
+  await page.goto(site, {waitUntil: 'domcontentloaded'});
+  await enable();
+  if (!(await tree()).includes('Filter library')) await tap('Texts', 'tab');
+  await filter(/Filter library/, 'lane');
+  await expectText('More about Lane');
+  await tap(/^Clear$/);
+  await tap(/^الرحمن الرحيم .*mercy/i);
+  await expectText('Ichkil');
+  await page.mouse.click(689, 85);
+  await expectText('Show the whole article');
+  assert.ok((await tree()).includes('الرَّحْمٰنُ'));
+  console.log('Reopened the saved text and Lane after restart');
+
+  // Use a clean shelf so downloadPack really has to start a worker.
+  await page.close();
+  await newProfile();
+  await page.addInitScript(() => {
+    const OriginalWorker = window.Worker;
+    window.workerProbe = {greetings: 0, jobs: 0};
+    window.Worker = class extends OriginalWorker {
+      constructor(url, options) {
+        const stale = /\/worker(_bootstrap)?\.js$/.test(new URL(url, location.href).pathname);
+        if (!stale) {
+          super(url, options);
+          return;
+        }
+        const blob = new Blob(["postMessage(['ready'])"], {type: 'text/javascript'});
+        const script = URL.createObjectURL(blob);
+        super(script, options);
+        this.addEventListener('message', () => {
+          window.workerProbe.greetings++;
+          URL.revokeObjectURL(script);
+        }, {once: true});
+        this.postMessage = () => {
+          window.workerProbe.jobs++;
+          throw Error('Job sent to an old worker');
+        };
+      }
+    };
   });
   await page.goto(site, {waitUntil: 'domcontentloaded'});
   await enable();
-  await tap('Texts', 'tab');
-  await filter(/Filter library/, 'lane');
-  await expectText('More about Lane');
-  assert.ok(oldWorkers > 0);
+  await installLane();
+  const probe = await page.evaluate(() => window.workerProbe);
+  assert.ok(probe.greetings > 0, 'No stale worker started');
+  assert.equal(probe.jobs, 0, 'An obsolete worker received user data');
   assert.deepEqual(errors, []);
   console.log('Model search, stale worker fallback and downloads after restart passed');
+} catch (error) {
+  if (page && !page.isClosed()) {
+    const snapshot = await page.locator('body').ariaSnapshot({timeout: 3000}).catch(() => '');
+    console.error(snapshot.slice(-2300));
+  }
+  throw error;
 } finally {
   await browser.close();
 }

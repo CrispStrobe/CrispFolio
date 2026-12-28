@@ -10,6 +10,10 @@ on:
         description: 'Build and deploy web app to gh-pages'
         type: boolean
         default: true
+      verify_reader:
+        description: 'Check the scholarly reader before publishing and smoke-test the live site'
+        type: boolean
+        default: false
       build_cli:
         description: 'Build CLI binaries (linux, macos, windows)'
         type: boolean
@@ -54,6 +58,14 @@ jobs:
         run: |
           dart pub get
           (cd app && flutter pub get)
+      - name: Check reader and offline cache
+        if: inputs.verify_reader
+        run: |
+          node --test tool/test_reader_cache.mjs
+          python3 -B -m unittest discover -s tool -p 'test_web_*.py'
+          nice -n 10 dart test -j 1 packages/folio_core/test/{aligned,facing_columns,work_identity}_test.dart packages/folio_import/test/{collections,scanned_columns}_test.dart
+          cd app
+          nice -n 10 flutter test --no-pub -j 2 test/{sessions,words,workspaces,study_preset,vowel_comparison,parallel_navigation}_test.dart
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
@@ -78,6 +90,18 @@ jobs:
         id: deployment
         if: steps.publish.outputs.published == 'true'
         uses: actions/deploy-pages@v4
+      - name: Verify the deployed reader
+        if: inputs.verify_reader && steps.publish.outputs.published == 'true'
+        timeout-minutes: 7
+        env:
+          READER_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          # Use Chrome already on the runner. No Playwright browser installation.
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
+          npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
+          nice -n 10 node tool/reader_smoke.mjs "$READER_URL" "$GITHUB_SHA"
 
   cli:
     name: Build CLI (${{ matrix.target }})

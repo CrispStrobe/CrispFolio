@@ -1,5 +1,13 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Compare vowel marks": "Vokalzeichen vergleichen",
+  "Input without vowel marks": "Eingabe ohne Vokalzeichen",
+  "Preview experimental model": "Experimentelles Modell ausprobieren",
+  "Preview": "Vorschau",
+  "Compare predictions without changing the text or your corrections.":
+      "Vergleichen Sie die Vorschläge. Der Text und Ihre Korrekturen bleiben unverändert.",
+  "The result could not be matched to the words of this passage.":
+      "Das Ergebnis ließ sich den Wörtern dieser Stelle nicht zuordnen.",
   // Model catalogue
   "Model catalogue": "Modellkatalog",
   "Search models": "Modelle suchen",
@@ -503,6 +511,7 @@ const german = {
   'Open files': 'Dateien öffnen',
   'No texts installed yet.': 'Noch keine Texte installiert.',
   'Library': 'Bibliothek',
+  'Make primary asset': 'Als Haupttext festlegen',
   'Help': 'Hilfe',
   'Download a text or open a local TEI, TUSTEP or plain-text file. All texts stay on this device for offline reading.': 'Laden Sie einen Text herunter oder öffnen Sie eine lokale TEI-, TUSTEP- oder Textdatei. Alle Texte bleiben offline auf diesem Gerät.',
   'Technical metadata': 'Technische Metadaten',
@@ -1637,6 +1646,7 @@ const german = {
   'Open installed only': 'Nur installierte öffnen',
   'Pause all': 'Alle pausieren',
   'Paused': 'Pausiert',
+  'Primary asset': 'Haupttext',
   'Queued': 'In Warteschlange',
   'Remove asset from session': 'Text aus Sitzung entfernen',
   'Remove favorite': 'Favorit entfernen',
@@ -1646,12 +1656,14 @@ const german = {
   'Resume all': 'Alle fortsetzen',
   'Save session': 'Sitzung speichern',
   'Session "{0}" saved': 'Sitzung „{0}“ gespeichert',
+  'Session "{0}" updated': 'Sitzung „{0}“ aktualisiert',
   'Session name': 'Sitzungsname',
   'Sessions': 'Sitzungen',
   'Sessions and downloads': 'Sitzungen und Downloads',
   'Some assets in "{0}" are not on this device any more. Download them now?':
       'Einige Texte aus „{0}“ sind auf diesem Gerät nicht mehr vorhanden. Jetzt herunterladen?',
   'The download queue is empty. Add assets here or open a session with missing texts.': 'Die Download-Warteschlange ist leer. Fügen Sie hier Texte hinzu oder öffnen Sie eine Sitzung mit fehlenden Texten.',
+  'Update active session': 'Aktive Sitzung aktualisieren',
   '{0} active downloads': '{0} aktive Downloads',
   '{0} assets are not installed on this device':
       '{0} Texte sind auf diesem Gerät nicht installiert',

@@ -12,6 +12,7 @@ import '../data/reading_view.dart';
 import '../data/sessions.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/hits.dart' show isText;
 import '../parts/save_file.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
@@ -62,6 +63,18 @@ Future<_ResolvedAsset> _resolveAsset(Shelf shelf, String id) async {
     // Offline or corpus index unavailable; fall back to the raw asset ID.
   }
   return _ResolvedAsset(id: id, title: id);
+}
+
+bool _readingText(Shelf shelf, String id) {
+  for (final info in shelf.packs) {
+    if (info.id == id) return isText(info);
+  }
+  for (final entry in catalogue.followedBy(hadithEditions)) {
+    final info = entry.info();
+    if (info.id == id) return isText(info);
+  }
+  // An uninstalled text in the extended corpus can still be downloaded.
+  return true;
 }
 
 String _displayAssetTitle(Shelf shelf, String id) {
@@ -233,62 +246,83 @@ Future<StudySession?> showSaveSessionDialog(
   ReadingView? view,
 }) async {
   final shelf = ShelfScope.read(context);
-  final controller = TextEditingController(text: defaultName);
-  var favorite = false;
-  try {
-    final created = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (dialogContext, setDialogState) => AlertDialog(
-          title: Text(tr('Save session')),
-          content: SizedBox(
-            width: 400,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextField(
-                  controller: controller,
-                  autofocus: true,
-                  decoration: InputDecoration(labelText: tr('Session name')),
-                  onSubmitted: (_) => Navigator.pop(dialogContext, true),
-                ),
-                const SizedBox(height: 12),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: favorite,
-                  onChanged: (v) => setDialogState(() => favorite = v ?? false),
-                  title: Text(tr('Mark as favorite')),
-                  controlAffinity: ListTileControlAffinity.leading,
-                ),
-              ],
+  final result = await showDialog<(String, bool)>(
+    context: context,
+    builder: (_) => _SessionNameDialog(defaultName),
+  );
+  if (result == null || !context.mounted) return null;
+  final session = await shelf.sessions.createSession(
+    name: result.$1.isEmpty ? defaultName : result.$1,
+    primaryId: primaryId,
+    comparedIds: comparedIds,
+    ref: ref,
+    endRef: endRef,
+    view: view,
+    favorite: result.$2,
+  );
+  shelf.notices.say(tr('Session "{0}" saved', [session.name]));
+  return session;
+}
+
+// The field stays mounted during the route's closing animation. Its state
+// owns the controller until the field leaves the widget tree.
+class _SessionNameDialog extends StatefulWidget {
+  const _SessionNameDialog(this.name, {this.rename = false});
+
+  final String name;
+  final bool rename;
+
+  @override
+  State<_SessionNameDialog> createState() => _SessionNameDialogState();
+}
+
+class _SessionNameDialogState extends State<_SessionNameDialog> {
+  late final _name = TextEditingController(text: widget.name);
+  bool _favorite = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _save() => Navigator.pop(context, (_name.text.trim(), _favorite));
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.rename ? tr('Rename session') : tr('Save session')),
+    content: SizedBox(
+      width: 400,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _name,
+              autofocus: true,
+              decoration: InputDecoration(labelText: tr('Session name')),
+              onSubmitted: (_) => _save(),
             ),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(tr('Cancel'))),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text(tr('Save')),
-            ),
+            if (!widget.rename) ...[
+              const SizedBox(height: 12),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _favorite,
+                onChanged: (v) => setState(() => _favorite = v ?? false),
+                title: Text(tr('Mark as favorite')),
+                controlAffinity: ListTileControlAffinity.leading,
+              ),
+            ],
           ],
         ),
       ),
-    );
-    if (created != true) return null;
-    final session = await shelf.sessions.createSession(
-      name: controller.text.trim().isEmpty ? defaultName : controller.text.trim(),
-      primaryId: primaryId,
-      comparedIds: comparedIds,
-      ref: ref,
-      endRef: endRef,
-      view: view,
-      favorite: favorite,
-    );
-    shelf.notices.say(tr('Session "{0}" saved', [session.name]));
-    return session;
-  } finally {
-    controller.dispose();
-  }
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+      FilledButton(onPressed: _save, child: Text(tr('Save'))),
+    ],
+  );
 }
 
 /// AppBar button that opens [SessionsPage] and displays a badge when downloads
@@ -478,39 +512,19 @@ class _SessionsTab extends StatelessWidget {
   const _SessionsTab();
 
   Future<void> _createNewSession(BuildContext context) async {
-    final picked = await _pickAsset(context, title: tr('Choose primary asset'));
+    final picked = await _pickAsset(context, title: tr('Choose primary asset'), onlyTexts: true);
     if (picked == null || !context.mounted) return;
     await showSaveSessionDialog(context, primaryId: picked.id, defaultName: picked.title);
   }
 
   Future<void> _renameSession(BuildContext context, StudySession session) async {
     final shelf = ShelfScope.read(context);
-    final controller = TextEditingController(text: session.name);
-    try {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(tr('Rename session')),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            decoration: InputDecoration(labelText: tr('Session name')),
-            onSubmitted: (_) => Navigator.pop(dialogContext, true),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(tr('Cancel'))),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text(tr('Save')),
-            ),
-          ],
-        ),
-      );
-      if (ok == true && controller.text.trim().isNotEmpty) {
-        await shelf.sessions.renameSession(session.id, controller.text.trim());
-      }
-    } finally {
-      controller.dispose();
+    final result = await showDialog<(String, bool)>(
+      context: context,
+      builder: (_) => _SessionNameDialog(session.name, rename: true),
+    );
+    if (context.mounted && result != null && result.$1.isNotEmpty) {
+      await shelf.sessions.renameSession(session.id, result.$1);
     }
   }
 
@@ -522,7 +536,11 @@ class _SessionsTab extends StatelessWidget {
       excludeIds: session.assetIds.toSet(),
     );
     if (picked == null) return;
-    await shelf.sessions.addAssetToSession(session.id, picked.id);
+    await shelf.sessions.addAssetToSession(
+      session.id,
+      picked.id,
+      parallel: _readingText(shelf, picked.id),
+    );
   }
 
   @override
@@ -560,6 +578,7 @@ class _SessionsTab extends StatelessWidget {
             onToggleFavorite: () => unawaited(store.toggleSessionFavorite(session.id)),
             onAddAsset: () => unawaited(_addAsset(context, session)),
             onRemoveAsset: (id) => unawaited(store.removeAssetFromSession(session.id, id)),
+            onPromoteAsset: (id) => unawaited(store.setPrimaryAsset(session.id, id)),
             onRename: () => unawaited(_renameSession(context, session)),
             onDelete: () => unawaited(store.deleteSession(session.id)),
           ),
@@ -576,6 +595,7 @@ class _SessionCard extends StatelessWidget {
     required this.onToggleFavorite,
     required this.onAddAsset,
     required this.onRemoveAsset,
+    required this.onPromoteAsset,
     required this.onRename,
     required this.onDelete,
   });
@@ -586,6 +606,7 @@ class _SessionCard extends StatelessWidget {
   final VoidCallback onToggleFavorite;
   final VoidCallback onAddAsset;
   final ValueChanged<String> onRemoveAsset;
+  final ValueChanged<String> onPromoteAsset;
   final VoidCallback onRename;
   final VoidCallback onDelete;
 
@@ -595,6 +616,7 @@ class _SessionCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final missing = shelf.sessions.missingAssets(session).toSet();
+    final promotable = session.comparedIds.where((id) => _readingText(shelf, id)).toSet();
     final primaryInfo = shelf.packs.where((p) => p.id == session.primaryId).firstOrNull;
     final refText = session.ref == null
         ? null
@@ -657,14 +679,25 @@ class _SessionCard extends StatelessWidget {
               children: [
                 for (final id in session.assetIds)
                   InputChip(
+                    selected: id == session.primaryId,
+                    showCheckmark: false,
+                    tooltip: id == session.primaryId
+                        ? tr('Primary asset')
+                        : promotable.contains(id)
+                        ? tr('Make primary asset')
+                        : null,
                     avatar: Icon(
                       missing.contains(id) ? Icons.cloud_off_outlined : Icons.check_circle_outline,
                       size: 16,
                       color: missing.contains(id) ? colors.error : colors.primary,
                     ),
                     label: Text(_displayAssetTitle(shelf, id)),
+                    onPressed: promotable.contains(id) ? () => onPromoteAsset(id) : null,
                     deleteButtonTooltipMessage: tr('Remove asset from session'),
-                    onDeleted: () => onRemoveAsset(id),
+                    onDeleted:
+                        id == session.primaryId && promotable.isEmpty && session.assetIds.length > 1
+                        ? null
+                        : () => onRemoveAsset(id),
                   ),
               ],
             ),
@@ -880,7 +913,24 @@ class _DownloadTaskCard extends StatelessWidget {
                     final share = task.megabytes > 0 && bytes > 0
                         ? (bytes / 1e6 / task.megabytes).clamp(0.0, 0.98)
                         : null;
-                    return LinearProgressIndicator(value: share);
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        LinearProgressIndicator(value: share),
+                        if (task.status == DownloadStatus.downloading) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            share == null
+                                ? tr('Preparing for reading and search')
+                                : tr('{0} of {1}', [
+                                    decimal(CatalogueEntry.sizeOf(bytes / 1e6)),
+                                    decimal(CatalogueEntry.sizeOf(task.megabytes)),
+                                  ]),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ],
+                    );
                   },
                 ),
               ),
@@ -1009,7 +1059,9 @@ class _FavoritesTab extends StatelessWidget {
                   PopupMenuButton<String>(
                     tooltip: tr('Add to session'),
                     icon: const Icon(Icons.playlist_add),
-                    onSelected: (sessionId) => unawaited(store.addAssetToSession(sessionId, id)),
+                    onSelected: (sessionId) => unawaited(
+                      store.addAssetToSession(sessionId, id, parallel: _readingText(shelf, id)),
+                    ),
                     itemBuilder: (_) => [
                       for (final s in sessions) PopupMenuItem(value: s.id, child: Text(s.name)),
                     ],
@@ -1033,10 +1085,15 @@ Future<_ResolvedAsset?> _pickAsset(
   required String title,
   Set<String> excludeIds = const {},
   bool onlyDownloadable = false,
+  bool onlyTexts = false,
 }) => showDialog<_ResolvedAsset>(
   context: context,
-  builder: (_) =>
-      _AssetPickerDialog(title: title, excludeIds: excludeIds, onlyDownloadable: onlyDownloadable),
+  builder: (_) => _AssetPickerDialog(
+    title: title,
+    excludeIds: excludeIds,
+    onlyDownloadable: onlyDownloadable,
+    onlyTexts: onlyTexts,
+  ),
 );
 
 class _AssetPickerDialog extends StatefulWidget {
@@ -1044,11 +1101,13 @@ class _AssetPickerDialog extends StatefulWidget {
     required this.title,
     this.excludeIds = const {},
     this.onlyDownloadable = false,
+    this.onlyTexts = false,
   });
 
   final String title;
   final Set<String> excludeIds;
   final bool onlyDownloadable;
+  final bool onlyTexts;
 
   @override
   State<_AssetPickerDialog> createState() => _AssetPickerDialogState();
@@ -1066,7 +1125,7 @@ class _AssetPickerDialogState extends State<_AssetPickerDialog> {
 
     if (!widget.onlyDownloadable) {
       for (final info in shelf.packs) {
-        if (seen.add(info.id)) {
+        if ((!widget.onlyTexts || isText(info)) && seen.add(info.id)) {
           candidates.add(_ResolvedAsset(id: info.id, title: info.shownTitle));
         }
       }
@@ -1075,7 +1134,7 @@ class _AssetPickerDialogState extends State<_AssetPickerDialog> {
       final info = entry.info();
       if (widget.onlyDownloadable && shelf.has(info.id)) continue;
       if ((storeBuild || shelf.forStore) && !info.licence.storeSafe) continue;
-      if (seen.add(info.id)) {
+      if ((!widget.onlyTexts || isText(info)) && seen.add(info.id)) {
         candidates.add(
           _ResolvedAsset(
             id: info.id,

@@ -295,6 +295,9 @@ class SessionStore extends ChangeNotifier {
         final task = DownloadTask.fromJson(raw);
         if (_hasAsset(task.id) && task.status != DownloadStatus.completed) {
           _queue.add(task.copyWith(status: DownloadStatus.completed, error: null));
+        } else if (task.status == DownloadStatus.queued) {
+          // Nothing starts by itself with the app, so it would wait for ever.
+          _queue.add(task.copyWith(status: DownloadStatus.paused));
         } else {
           _queue.add(task);
         }
@@ -441,6 +444,26 @@ class SessionStore extends ChangeNotifier {
     await _save();
   }
 
+  /// Promotes [assetId] to be the primary asset of [sessionId], keeping the
+  /// previous primary asset in `comparedIds`.
+  Future<void> setPrimaryAsset(String sessionId, String assetId) async {
+    final idx = _sessions.indexWhere((s) => s.id == sessionId);
+    if (idx < 0 || assetId.isEmpty) return;
+    final s = _sessions[idx];
+    if (s.primaryId == assetId || !s.comparedIds.contains(assetId)) return;
+    final nextCompared = <String>[
+      s.primaryId,
+      for (final id in s.comparedIds)
+        if (id != assetId) id,
+    ];
+    _sessions[idx] = s.copyWith(
+      primaryId: assetId,
+      comparedIds: List.unmodifiable(nextCompared),
+      updatedAt: DateTime.now().toUtc(),
+    );
+    await _save();
+  }
+
   Future<void> removeAssetFromSession(String sessionId, String assetId) async {
     final idx = _sessions.indexWhere((s) => s.id == sessionId);
     if (idx < 0) return;
@@ -456,12 +479,8 @@ class SessionStore extends ChangeNotifier {
           updatedAt: DateTime.now().toUtc(),
         );
       } else if (remainingExtra.isNotEmpty) {
-        final nextPrimary = remainingExtra.removeAt(0);
-        _sessions[idx] = s.copyWith(
-          primaryId: nextPrimary,
-          extraAssetIds: remainingExtra,
-          updatedAt: DateTime.now().toUtc(),
-        );
+        // A dictionary or notes file cannot stand in for the last reading text.
+        return;
       } else {
         // Cannot leave a session with zero assets; remove the session itself.
         _sessions.removeAt(idx);
@@ -613,7 +632,8 @@ class SessionStore extends ChangeNotifier {
     if (task.status == DownloadStatus.downloading) {
       _tokens.remove(id)?.cancel();
       _cancelActive(id);
-      _running.remove(id);
+      // Keep this slot occupied until the old attempt releases its resources.
+      // Its finally block will pick up the replacement from the queue.
     }
     _queue[idx] = task.copyWith(status: DownloadStatus.queued, bytesReceived: 0, error: null);
     await _save();
@@ -697,7 +717,7 @@ class SessionStore extends ChangeNotifier {
   void trackDownloadFinished(String id, {Object? error, bool cancelled = false}) {
     final idx = _taskIndex(id);
     if (idx < 0) return;
-    if (_removedIds.remove(id)) return;
+    if (_removedIds.remove(id) || _queue[idx].status == DownloadStatus.queued) return;
     if (_pausedIds.remove(id) || cancelled) {
       if (_queue[idx].status != DownloadStatus.paused) {
         _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.paused, error: null);
@@ -720,7 +740,8 @@ class SessionStore extends ChangeNotifier {
       final task = _queue[nextIdx];
       _running.add(task.id);
       _queue[nextIdx] = task.copyWith(status: DownloadStatus.downloading, error: null);
-      if (!_disposed) notifyListeners();
+      // Persist the start so the transfer can resume after reopening the app.
+      unawaited(_save());
       unawaited(_runTask(task.id));
     }
   }
@@ -742,7 +763,7 @@ class SessionStore extends ChangeNotifier {
         );
       }
       await _installEntry(entry, cancel: token);
-      if (!_disposed) {
+      if (!_disposed && !token.isCancelled) {
         final doneIdx = _taskIndex(id);
         if (doneIdx >= 0 && !_removedIds.contains(id)) {
           _queue[doneIdx] = _queue[doneIdx].copyWith(status: DownloadStatus.completed, error: null);
@@ -750,7 +771,7 @@ class SessionStore extends ChangeNotifier {
         }
       }
     } on CancelledException {
-      if (!_disposed && !_removedIds.contains(id)) {
+      if (!_disposed && identical(_tokens[id], token) && !_removedIds.contains(id)) {
         final idx = _taskIndex(id);
         if (idx >= 0 && _queue[idx].status != DownloadStatus.paused) {
           _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.paused, error: null);
@@ -758,7 +779,7 @@ class SessionStore extends ChangeNotifier {
         }
       }
     } catch (e) {
-      if (!_disposed && !_removedIds.contains(id)) {
+      if (!_disposed && identical(_tokens[id], token) && !_removedIds.contains(id)) {
         final idx = _taskIndex(id);
         if (idx >= 0) {
           _queue[idx] = _queue[idx].copyWith(status: DownloadStatus.failed, error: '$e');

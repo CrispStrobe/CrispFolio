@@ -986,10 +986,21 @@ bool isSameWork(PackInfo a, PackInfo b) {
 
 /// Whether [commentary] explains [text] and counts as it does. What a commentary on a tractate
 /// of the Babylonian Talmud says on a line has the number of the line, and what one on the Mishnah
-/// or the Jerusalem Talmud says on a paragraph has the number of that. (A commentary on the Bible has [PackInfo.references]
+/// or the Jerusalem Talmud says on a paragraph has the number of that. A comment on the Shulchan
+/// Arukh or the Tur has the number of the section before its own. (A commentary on the Bible has [PackInfo.references]
 /// of its own, and explains every Bible.)
 bool explains(PackInfo commentary, PackInfo text) {
   if (basePackId(text.id) == 'mishnah') return _onMishnah.hasMatch(basePackId(commentary.id));
+  if (_onShulchanArukh.firstMatch(basePackId(commentary.id)) case final m?) {
+    final part = [
+      for (final (i, part) in _shulchanArukh.indexed)
+        if (m[i + 1] != null) part,
+    ].single;
+    return basePackId(text.id) == 'sefaria-classics.$part';
+  }
+  if (_onTur.firstMatch(basePackId(commentary.id)) case final m?) {
+    return basePackId(text.id) == 'hebrew-law.tur-${m[1]}';
+  }
   final other = _onJerusalem.firstMatch(basePackId(commentary.id))?[1];
   if (other != null) return basePackId(text.id) == 'sefaria.yerushalmi.$other';
   final tractate = _onTalmud.firstMatch(basePackId(commentary.id))?[1];
@@ -998,6 +1009,26 @@ bool explains(PackInfo commentary, PackInfo text) {
 
 // Yachin and Boaz have numbers of their own.
 final _onMishnah = RegExp(r'^mishnah-commentaries\.(?!yachin$|boaz$)');
+
+const _shulchanArukh = ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mishpat'];
+
+// Those whose places are known. Others only count their comments on a chapter.
+final _onShulchanArukh = RegExp(
+  '^hebrew-law\\.(?:'
+  '(biur-halacha|magen-avraham|mishnah-berurah|(?:ateret-zekenim|beer-hagolah|beur-hagra|chok-yaakov|'
+  'eshel-avraham|shaarei-teshuvah|turei-zahav)-on-shulchan-arukh-orach-chayim)|'
+  '((?:beer-hagolah|beur-hagra|chiddushei-hilkhot-niddah|kereti|peleti|pitchei-teshuva|'
+  'siftei-kohen|torat-hashlamim|turei-zahav)-on-shulchan-arukh-yoreh-deah)|'
+  '(beit-shmuel|chelkat-mechokek|(?:beer-hagolah|beur-hagra|pitchei-teshuva|turei-zahav)'
+  '-on-shulchan-arukh-even-haezer)|'
+  '(urim-vetumim-.+|(?:beer-hagolah|beur-hagra|ketzot-hachoshen|meirat-einayim|'
+  'netivot-hamishpat-beurim|netivot-hamishpat-hidushim|pitchei-teshuva|siftei-kohen)'
+  '-on-shulchan-arukh-choshen-mishpat))\$',
+);
+
+final _onTur = RegExp(
+  r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-(orach-chayim|yoreh-deah|even-haezer)$',
+);
 
 final _onJerusalem = RegExp(r'^yerushalmi-commentaries\.[a-z-]+\.(.+)$');
 

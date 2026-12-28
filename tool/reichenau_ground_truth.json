@@ -1,0 +1,13 @@
+{
+  "record": "https://zenodo.org/records/11046062",
+  "doi": "10.5281/zenodo.11046062",
+  "licence": "CC-BY-SA-4.0",
+  "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Badische Landesbibliothek; Katharina Ost; Annika Stello; Gerrit Heim (2024). Training Data Incunabula Reichenau, version v1. DOI 10.5281/zenodo.11046062. CC BY-SA 4.0.",
+  "quality": "ground-truth excerpts; not complete editions and not independent evaluation data for models trained on this corpus",
+  "archives": [
+    {"name":"Reichenauer_Inkunabeln_Deutsch.zip","language":"de","md5":"20b3bebc0ceafd0ee5cfa9dd7e72a1f2"},
+    {"name":"Reichenauer_Inkunabeln_Lateinisch-Deutsch.zip","language":"mul","md5":"b3bc247a3aa53be4899114e6954d8210"},
+    {"name":"Reichenauer_Inkunabeln_Lateinisch.zip","language":"la","md5":"a29f3a8501e5885a69ddbfae050beb70"}
+  ]
+}

@@ -10,6 +10,37 @@ Completed plan items and lanes, newest first.
   were not used for tuning, 51.3 % before. In stretches with shifted numbers it is 94.4 %, 5.4 % before.
   In TEI files whose speakers are named above the paragraph, as in the English Plato of Perseus, the
   name now begins the paragraph.
+- **Session texts and favourites.** Readers can make a parallel text
+  primary and mark catalogue entries as favourites before downloading.
+  Dictionaries stay separate from the texts. Each book now has a bounded
+  cache of plain passages that can be reclaimed with the book.
+- **Pages checks at `bd2d8677`.** Verified the release files, the first
+  Lane lookup for الرحمن, both worker revisions and model search. The
+  restart test needed a more specific target for the imported text.
+
+- **Reader and sessions.** Plain passages defer word offsets until needed.
+  Rows share their text styles. Readers can update a saved session in
+  place and see download progress. After reopening, unfinished downloads
+  wait for the user to resume them.
+
+- **Magen Avraham, Taz, Shakh, *Mishnah Berurah* and others beside the Shulchan Arukh; *Beit Yosef*, *Bach*, *Drisha* and *Prisha* beside
+  the Tur.** 48 commentaries show what they say on each section. Marks in the old editions tell where each of the 184,840 comments
+  belongs ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
+- **A download that the app was closed in comes back paused.** Its state was not saved when it began.
+- **Vowel comparison.** With two compatible models installed, passage study
+  offers a read-only comparison. Each preview takes the same unvocalized
+  input and requires an explicit request. The reader preserves punctuation,
+  refuses mismatched word sequences and leaves the source and user choices
+  untouched. Both preview tests passed at `205a4065`.
+- **Reading sessions.** Added favourites, a persistent download queue and
+  sessions for a group of texts. The session editor owns the name field
+  through its closing animation. A replacement download waits for the
+  cancelled attempt to release its slot.
+- **Release verification.** Checked all 169 deployed files at `4881b371`
+  against the release manifest. Both the reading packs and the source
+  directory retained their earlier Git tree hashes. The optional reader
+  check runs in the Pages job and uses its preinstalled Chrome.
+
 - **Study pane.** Added presets for biblical and Quranic studies, classical philology,
   historical texts and manuscripts. The automatic setting follows the selection.
   Each preset stores order, visibility and expansion separately for words,
@@ -91,10 +122,11 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Leo, Gregory the Great, Ephrem and other Syrian poets in German.** 254 works, 5,498,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Irenaeus, Clement, Tertullian, Cyprian, Hilary, Eusebius, Epiphanius, Athanasius, Cyril, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Augustine, Leo, Gregory the Great, Ephrem and other Syrian poets in German.** 261 works, 5,831,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
+  The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
 - **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
   17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
 - **Greek of more volumes of Migne.** 18, 24, 34, 65, 105, 106, 108, 127, 128, 132, 133, 135, 140, 144, 145, 147, 149, 150, 154, 156, 159, 161 of the Patrologia Graeca are read from the pictures, checked and offered:

@@ -101,6 +101,21 @@ void main() {
     expect(places[1].rows.first, startsWith('xal thy rov'));
   });
 
+  test('where the program knew Greek, the lines of the Greek are found', () {
+    final xml = [
+      for (var i = 0; i < 4; i++)
+        page([
+          for (var k = 0; k < 16; k++)
+            line(150, 300 + k * 60, 'εἰ ρτἱπιο αυαθ Ὀοπιΐπυ8 ΙοοιΓιι5 681 πορ18'),
+          for (var k = 0; k < 16; k++)
+            line(1050, 300 + k * 60, 'καὶ τὴν τοῦ θεοῦ ἀλήθειαν λέγει πρὸς αὐτόν'),
+        ]),
+    ].join();
+    for (final p in illegibleLines(xml)) {
+      expect([for (final l in p.lines) l.left], List.filled(16, 1050));
+    }
+  });
+
   test('a few lines in columns are found below a page of other text', () {
     String numbers(int i) => line(150, 100, '${201 + 2 * i}') + line(1700, 100, '${202 + 2 * i}');
     // The program that read the scan took what stands side by side for one line.

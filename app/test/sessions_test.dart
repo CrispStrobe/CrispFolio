@@ -59,8 +59,22 @@ void main() {
     expect(shelf.sessions.sessionById(s1.id)!.assetIds, ['gnt', 'vulgate', 'lex']);
     expect(shelf.sessions.missingAssets(shelf.sessions.sessionById(s1.id)!), ['lex']);
 
+    // Promote a secondary asset to primary without losing the previous primary.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.comparedIds, ['gnt']);
+    await shelf.sessions.setPrimaryAsset(s1.id, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.comparedIds, ['vulgate']);
+
     // Removing primary promotes the next asset rather than leaving an empty primary.
     await shelf.sessions.removeAssetFromSession(s1.id, 'gnt');
+    expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
+    expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
+
+    // A companion dictionary cannot take the place of the last reading text.
+    await shelf.sessions.setPrimaryAsset(s1.id, 'lex');
+    await shelf.sessions.removeAssetFromSession(s1.id, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.primaryId, 'vulgate');
     expect(shelf.sessions.sessionById(s1.id)!.extraAssetIds, ['lex']);
 
@@ -154,6 +168,9 @@ void main() {
       expect(store.downloadQueue.firstWhere((t) => t.id == 'text-b').status, DownloadStatus.failed);
 
       await store.restartDownload('text-b');
+      // Wait until the async entry lookup has created a fresh attempt.
+      await Future<void>.delayed(Duration.zero);
+      expect(attempts, 3);
       expect(
         store.downloadQueue.firstWhere((t) => t.id == 'text-b').status,
         DownloadStatus.downloading,
@@ -168,6 +185,7 @@ void main() {
 
       // Restart paused text-a, verify persistence restores in-flight as paused.
       await store.restartDownload('text-a');
+      await Future<void>.delayed(Duration.zero);
       expect(
         store.downloadQueue.firstWhere((t) => t.id == 'text-a').status,
         DownloadStatus.downloading,
@@ -244,6 +262,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('a download that is paused and started again at once goes on', () async {
+    final installed = <String>{};
+    final gates = <Completer<void>>[];
+    final store = SessionStore(
+      persist: (_) async {},
+      hasAsset: installed.contains,
+      installEntry: (entry, {cancel}) async {
+        final gate = Completer<void>();
+        gates.add(gate);
+        await gate.future;
+        cancel?.throwIfCancelled();
+        installed.add(entry.info().id);
+        return const {};
+      },
+      // A cancelled download takes a while to end.
+      cancelActive: (_) {},
+      maxConcurrent: 1,
+    );
+    addTearDown(store.dispose);
+    await store.enqueue(_fakeEntry('text-a', 'Text A'));
+    await Future<void>.delayed(Duration.zero);
+    await store.pauseDownload('text-a');
+    await store.restartDownload('text-a');
+    await store.restartDownload('text-a');
+    gates.first.complete();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(store.downloadQueue.single.status, DownloadStatus.downloading);
+    expect(gates, hasLength(2));
+    gates.last.complete();
+    await Future<void>.delayed(Duration.zero);
+    expect(store.downloadQueue.single.status, DownloadStatus.completed);
+  });
+
   testWidgets('SessionsPage download queue supports pause, restart, remove, and favorites', (
     tester,
   ) async {
@@ -286,7 +338,9 @@ void main() {
     // Switch to Download queue tab.
     await tester.tap(find.textContaining('Download queue'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    // Complete the tab transition while the indeterminate progress bar is active.
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
 
     expect(find.textContaining(targetId), findsOneWidget);
 
@@ -299,12 +353,13 @@ void main() {
     );
 
     // Star it as a favorite right from the download queue.
-    await tester.tap(find.byTooltip('Mark as favorite'));
+    await tester.tap(find.byTooltip('Mark as favorite').hitTestable());
     await tester.pump();
     expect(shelf.sessions.isFavoriteAsset(targetId), isTrue);
 
     // Restart the paused download and allow it to complete.
     gate.complete();
+    await tester.pump();
     await tester.tap(find.byTooltip('Restart'));
     await tester.pumpAndSettle();
     expect(
@@ -348,6 +403,35 @@ void main() {
     expect(saved.primaryId, 'gnt');
     expect(saved.ref, 'JHN.1.1');
     expect(saved.favorite, isTrue);
+
+    // Move to another passage and update the active session in place.
+    await tester.pumpWidget(
+      FolioApp(
+        key: const ValueKey('update-active'),
+        shelf: shelf,
+        initialRoute: '/read/gnt/JHN.2.1',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Update active session');
+    expect(shelf.sessions.sessions.length, 1);
+    expect(shelf.sessions.sessionById(saved.id)!.ref, 'JHN.2.1');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('plain-text PassageText fast path resolves tapped words accurately', (tester) async {
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final shelf = await shelfWith([greek()]);
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/gnt/JHN.1.1'));
+    await tester.pumpAndSettle();
+
+    // Hit the glyphs of the second word, not the midpoint of a wide row.
+    await tapWord(tester, 'ἀρχῇ');
+    expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -342,6 +342,36 @@ void main() {
     expect(explains(moshe, _info('sefaria.yerushalmi.demai', 'Jerusalem Talmud, Demai')), isFalse);
   });
 
+  test('a commentary on the Tur goes with its part', () {
+    final tur = _info('hebrew-law.tur-yoreh-deah', 'Tur');
+    expect(
+      [
+        for (final id in ['bach-yoreh-deah', 'bach-orach-chayim', 'darkhei-moshe-yoreh-deah'])
+          explains(_info('hebrew-law.$id', 'On it'), tur),
+      ],
+      [true, false, false],
+    );
+  });
+
+  test('a commentary on the Shulchan Arukh goes with its part, if its places are known', () {
+    PackInfo part(String name) => _info('sefaria-classics.$name', 'Shulchan Arukh');
+    bool on(String id, String name) => explains(_info('hebrew-law.$id', 'On it'), part(name));
+    expect([
+      on('magen-avraham', 'orach-chayim'),
+      on('biur-halacha', 'orach-chayim'),
+      on('turei-zahav-on-shulchan-arukh-yoreh-deah', 'yoreh-deah'),
+      on('beit-shmuel', 'even-haezer'),
+      on('urim-vetumim-tumim-volume-2', 'choshen-mishpat'),
+    ], everyElement(isTrue));
+    expect([
+      on('magen-avraham', 'yoreh-deah'),
+      on('turei-zahav-on-shulchan-arukh-yoreh-deah', 'orach-chayim'),
+      // Its comments have no marks.
+      on('turei-zahav-on-shulchan-arukh-choshen-mishpat', 'choshen-mishpat'),
+      on('tur-orach-chayim', 'orach-chayim'),
+    ], everyElement(isFalse));
+  });
+
   test('anonymous works and ambiguous unnumbered titles stay distinct', () {
     final a = _info('a', 'Sermones', author: 'Anonymous');
     final b = _info('b', 'Sermones', author: 'Anonymous');
