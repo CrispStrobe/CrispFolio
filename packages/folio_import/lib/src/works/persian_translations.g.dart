@@ -1,0 +1,7 @@
+// Made by tool/generate_works.py. Do not change by hand.
+
+const rows = r'''
+persian-en.rumi-mesnevi-redhouse	en	551	Jalāl al-Dīn Rūmī	The Mesnevī, book 1 (Redhouse)	The Mesnevī of Mevlānā Jelālu’d-dīn Muhammed er-Rūmī, Book the First (London, 1881); tr. James William Redhouse	persian/rumi-mesnevi-redhouse.xml
+persian-en.iqbal-secrets-of-the-self-nicholson	en	104	Muhammad Iqbal	The Secrets of the Self (Nicholson)	The Secrets of the Self (Asrár-i Khudí) (London, 1920); tr. Reynold Alleyne Nicholson	persian/iqbal-secrets-of-the-self-nicholson.xml
+persian-en.hafez-poems-bell	en	125	Hafez	Poems from the Divan of Hafiz (Bell)	Poems from the Divan of Hafiz (London, 1897); tr. Gertrude Lowthian Bell	persian/hafez-poems-bell.xml
+''';

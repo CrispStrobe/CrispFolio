@@ -89,6 +89,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `latin-library` | The Latin Library, through the Classical Language Toolkit | 1,025 | Public domain, as the site states | Modern authors and translators are left out, and so is the Vulgate, which is in the catalogue. The numbers of chapters are found by a program |
 | `papyri` | papyri.info, papyri/idp.data | 1,050 volumes | CC BY 3.0 | Documentary (`ddb.`) and literary papyri (`dclp.`). Place, date and title come from the Heidelberg index, in German |
 | `persian` | Persian Digital Library, `PersDigUMD/PDL` at `1d9ec24` | 110 | CC BY-SA 4.0 | Poetry and prose from Rudaki to Iqbal, 8.8 million words. [Works, files and chapters](../tool/persian_works.json), see below |
+| `persian-translations` | Redhouse, Nicholson and Bell from Project Gutenberg (61724, 57317, 74883); TEI in `cstr/crispfolio-sources` at `13c4f378` | 3 | Public domain | English beside the Persian of `persian`, see [below](#persian-poets-in-english) |
 | `church-fathers` | Schaff's *Ante-Nicene* and *Nicene and Post-Nicene Fathers*, ThML of the Christian Classics Ethereal Library in `kyle-mirich/church-fathers-schaff-set` at `7297825` | 372 | Public domain | English, 13.5 million words, 32 volumes made into one TEI file for each work. [Works, volumes and numbers](../tool/fathers_works.json), see [below](#church-fathers-in-english) |
 | `early-writings` | Older English translations, from the volumes of SermonIndex's *Early Church Fathers*, Roger Pearse's collection, Project Gutenberg; TEI in `cstr/crispfolio-sources` at `0413d676` | 127 | Public domain | [below](#early-christian-and-jewish-writings-in-english) |
 | `wikisource-translations` | Older English translations from en.wikisource.org, dump of 2026-12-01; TEI in `cstr/crispfolio-sources` at `796a786` | 118 | Public domain | [below](#ancient-and-medieval-works-in-english-wikisource) |
@@ -196,7 +197,7 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 | The *Halachot* of the Rosh and the commentaries on the Rif, from Sefaria | To be checked for each file | Texts to read by themselves |
 | Medieval Hebrew poets, Project Ben-Yehuda | The poems are free, the modern editions perhaps not | To be checked for each edition |
 | *Croatiae auctores Latini*, `nevenjovanovic/croatiae-auctores-latini-textus` | CC BY | Latin from Croatia, TEI. Not looked at closely |
-| Old translations of the Persian poets (Whinfield, Arnold, Bell, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched |
+| More old translations of the Persian poets (Whinfield, Arnold, Ross, Edwards, FitzGerald) | Public domain by date, to be checked for each | On Project Gutenberg and in the Internet Archive; numbers of the couplets to be matched, as for [those we have](#persian-poets-in-english) |
 | Digital Library of late-antique Latin, digiliblt.uniupo.it | Not read yet | Late Latin prose |
 
 | Source | Licence | What it would bring |
@@ -223,6 +224,23 @@ its README puts it under CC BY-SA 4.0. Neither says which printed editions the t
   Ganjoor stand for them here: `ghazal.22.3` is the third couplet of ghazal 22. Where a divan has two groups of ghazals, the second is
   `ghazal-g2`. The *Masnavi* is cited by book and couplet, as in `masnavi-1`: its first book has 4,013 couplets in both,
   so they stand side by side.
+
+### Persian Poets in English
+
+`tool/persian_tei.py` makes TEI of three translations that volunteers transcribed for Project Gutenberg;
+`tool/persian_translations_works.json` says which couplet renders which Persian one.
+
+- **Terms.** James William Redhouse died in 1892, Gertrude Bell in 1926 and Reynold Nicholson in 1945; the books are from 1881, 1897 and 1920. We take the text
+  without the licence and the name of Project Gutenberg, as that licence allows for texts in the public domain.
+- **Rumi, *Masnavi*, book 1 (Redhouse).** 4,111 rhymed couplets for 4,013 Persian ones. A program compared them by a list of words and by
+  the beginnings of the stories. We then read all 84 places where the counts drift apart, and those where a neighbour
+  seemed to fit better. What Redhouse has beyond a Persian couplet stands with the one before; for
+  nine Persian couplets he has none of his own. Now and then he changes the order of two couplets, and the numbers follow the English order.
+- **Iqbal, *Secrets of the Self* (Nicholson).** Line by line. The prologue is section 2 of the Persian text, whose section 1 is a motto from Rumi. 18 couplets
+  on time (19.26 to 19.43) are not in the edition of 1920.
+- **Hafez (Bell).** 43 poems, 39 of them beside their ghazal. She translates freely, so the couplets are found by their sense when the app divides a poem.
+  Four are not in our Persian text, or we did not recognise them: they are called `poem.10`, `poem.27`, `poem.36` and `poem.41`.
+- **Left out**: the prefaces, and the anecdotes from Eflaki that Redhouse put before the poem. The notes of the translators are there.
 
 ### Church Fathers in English
 

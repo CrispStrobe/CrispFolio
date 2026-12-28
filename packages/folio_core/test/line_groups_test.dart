@@ -203,6 +203,23 @@ void main() {
       }
     });
 
+    test('couplets keep their numbers where only one of the books is translated', () {
+      // Every third is a little longer, but in the translation the one after it.
+      String couplet(String language, String n, bool long) =>
+          words(language, n) * 2 + (long ? '$language$n more' : '');
+      final persian = text('fa', 'fa', {
+        for (final book in ['1', '2', '3'])
+          for (var n = 1; n <= 600; n++) '$book.$n': couplet('fa', '$book$n', n % 3 == 0),
+      });
+      final english = text('en', 'en', {
+        for (var n = 1; n <= 600; n++) '1.$n': couplet('en', '1$n', n % 3 == 1),
+      });
+      for (final n in [30, 300, 599]) {
+        expect(alongside(persian, n - 1, english), [n - 1]);
+        expect(beside(persian, '1.$n', english), startsWith('en1$n '));
+      }
+    });
+
     test('sections that are all of the same length keep their numbers', () {
       final latin = text('la', 'la', {for (var n = 1; n <= 40; n++) '$n': words('la', '$n')});
       final english = text('en', 'en', {for (var n = 1; n <= 40; n++) '$n': words('en', '$n')});

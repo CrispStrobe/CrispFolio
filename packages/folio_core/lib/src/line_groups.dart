@@ -175,7 +175,16 @@ class LineGroups {
       return math.min(4.5, off * off / (0.08 + 4 / length));
     }
 
-    final doubtful = _shifted(n, (i, far) => misfit(groups[i], groups[i + far]));
+    // Of couplets nearly any would fit any other.
+    var strange = 0.0;
+    for (final far in _apart) {
+      for (var i = 0; i < n; i++) {
+        strange += misfit(groups[i], groups[(i + far) % n]);
+      }
+    }
+    final doubtful = strange < n * _apart.length * _telling
+        ? List.filled(n, false)
+        : _shifted(n, (i, far) => misfit(groups[i], groups[i + far]));
     for (var from = 0; from + _row <= n; from++) {
       var own = 0.0, others = 0.0;
       for (var i = 0; i < _row; i++) {
@@ -184,7 +193,9 @@ class LineGroups {
           others += misfit(groups[from + i], groups[from + (i + far) % _row]) / _apart.length;
         }
       }
-      if (others > _row * 1.2 && own > others * 0.8) doubtful.fillRange(from, from + _row, true);
+      if (others > _row * _telling && own > others * 0.8) {
+        doubtful.fillRange(from, from + _row, true);
+      }
     }
     final out = <LineGroup>[];
     for (var i = 0; i < n;) {
@@ -240,6 +251,9 @@ class LineGroups {
 
   /// How much better the neighbours must fit in all before their numbers are thought to be shifted.
   static const _change = 5.0;
+
+  /// How badly texts that do not belong together must fit for lengths to tell anything.
+  static const _telling = 1.2;
 
   /// How many are looked at together, and how far apart those are that surely do not belong together.
   static const _row = 12, _apart = [2, 3, 5, 7];

@@ -74,6 +74,7 @@ void main() {
     ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
     ('wikisource-french', 'wikisource_french_works.json', 'wikisource-fr.'),
     ('wikisource-german', 'wikisource_german_works.json', 'wikisource-de.'),
+    ('persian-translations', 'persian_translations_works.json', 'persian-en.'),
     ('german-fathers', 'german_fathers_works.json', 'bkv.'),
     ('german-fathers-scans', 'german_scans_works.json', 'bkv-scan.'),
   ]) {

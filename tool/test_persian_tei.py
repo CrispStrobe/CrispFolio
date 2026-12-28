@@ -1,0 +1,67 @@
+import unittest
+import xml.etree.ElementTree as ET
+
+import persian_tei
+
+N = '{http://www.tei-c.org/ns/1.0}'
+WORK = {'id': 'x', 'title': 'T', 'author': 'A', 'translators': ['B'], 'source': 'S', 'gutenberg': 1}
+
+
+def places(tei):
+    """What stands at each place, and the headings above it."""
+    found, heads = {}, []
+
+    def walk(e, path):
+        for c in e:
+            n = c.get('n')
+            if c.tag == N + 'head':
+                heads.append((''.join(c.itertext()), len(found)))
+            elif c.tag == N + 'l':
+                found['.'.join((*path, n))] = ' '.join(''.join(c.itertext()).split())
+            elif c.tag == N + 'ab':
+                found['.'.join(path)] = ' '.join(''.join(c.itertext()).split())
+            else:
+                walk(c, (*path, n))
+
+    walk(ET.fromstring(tei.encode()).find(f'.//{N}body')[0], ())
+    return found, heads
+
+
+def verse(*lines):
+    return ''.join(f'<div class="verse">{v}<!--verse--></div>\n' for v in lines)
+
+
+class PersianTei(unittest.TestCase):
+    def test_what_the_translator_has_beyond_a_couplet_belongs_to_the_one_before(self):
+        self.assertEqual(persian_tei.persian_places([[1, 1], [3, 5]], 6), [1, 2, 2, 2, 3, 4])
+
+    def test_a_couplet_without_a_translation_has_no_place(self):
+        self.assertEqual(persian_tei.persian_places([[2, 1], [5, 3]], 4), [2, 3, 5, 6])
+
+    def test_a_story_has_the_numbers_of_the_book(self):
+        page = ('<h3>Proem.</h3>\n' + verse('From reed-flute hear;<a class="fnanchor" href="#Footnote_1_1">1</a>', 'What plaint<span class="linenum">1</span>',
+                                            'a', 'b', 'c', 'd') + '<h3>I.<br></h3><p>The Prince.</p>' + verse('e', 'f') +
+                '<h2>THE END</h2><div class="footnotes"><div class="footnote"><p><a class="label" href="#x" id="Footnote_1_1">1</a>\nA note.</p></div></div>')
+        tei = persian_tei.convert({**WORK, 'form': 'story', 'places': {'1': [[1, 1], [3, 4]]}}, page)
+        found, heads = places(tei)
+        self.assertEqual(found, {'1.1': 'From reed-flute hear;A note. / What plaint', '1.2': 'a / b c / d', '1.3': 'e / f'})
+        self.assertEqual(heads, [('Proem.', 0), ('I. The Prince.', 2)])
+        self.assertIn('<note>A note.</note>', tei)
+
+    def test_headings_that_the_persian_text_counts_as_halves_of_couplets(self):
+        page = '<h2><a id="PROLOGUE"></a>PROLOGUE</h2>' + verse('a', 'b', 'c', 'd') + '<h4>2. Next</h4>' + verse('e', 'f') + 'THE END'
+        found, heads = places(persian_tei.convert(
+            {**WORK, 'form': 'chapters', 'places': {}, 'broken': [], 'captions': {'2': [5]}}, page))
+        self.assertEqual(found, {'2.1': 'a / b', '2.2': 'c / d', '2.3': 'e', '2.4': 'f'})
+        self.assertEqual(heads, [('PROLOGUE', 0), ('2. Next', 2)])
+
+    def test_poems_have_the_number_of_the_ghazal(self):
+        poem = '<h3 class="c011">{}</h3><div class="linegroup"><div class="group"><div class="line">{}</div><div class="line in6">b</div></div></div>'
+        page = poem.format('I', 'a') + poem.format('II', 'c') + '<h2>NOTES</h2><h3 class="c012" id="II">II</h3><p>On it.</p><h2>End</h2>'
+        found, heads = places(persian_tei.convert({**WORK, 'form': 'poems', 'ghazals': [81, None]}, page))
+        self.assertEqual(found, {'ghazal.81': 'a / b', 'poem.2': 'c / bOn it.'})
+        self.assertEqual(heads, [('I', 0), ('II', 1)])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Makes TEI of old English translations of Persian poets, with the numbers of the Persian couplets.
+
+The input is a folder with the HTML files of Project Gutenberg (<number>.html); the works are listed in
+persian_translations_works.json. The translators number their own couplets, if any, and divide the text otherwise
+than the Persian editions; `places` says which couplet of the translation renders which Persian one. It was found
+with a list of words and then read through.
+
+    python3 tool/persian_tei.py <folder of HTML files> <folder for the TEI files> [id…]
+"""
+import html
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from html import escape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BLOCK = re.compile(r'<h[1-6][^>]*>(.*?)</h[1-6]>|<div class="verse[^"]*">(.*?)</div>|<p([^>]*)>(.*?)</p>', re.S)
+
+
+def plain(s):
+    """The text of a piece of HTML without the numbers of pages and lines and the marks of notes."""
+    s = re.sub(r'<span class="(?:linenum|pagenum|pageno)".*?</span>|<a class="(?:fnanchor|label).*?</a>', '', s, flags=re.S)
+    s = re.sub(r'<span class="label">.*?</span>|<!--.*?-->', '', s, flags=re.S)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+
+
+def footnotes(page):
+    """The notes by their names."""
+    known = {}
+    for note in re.split(r'<div class="footnote"[^>]*>', page)[1:]:
+        note = note.split('</div>')[0]
+        if name := re.search(r'id="(Footnote_\d+_\d+)"', note):
+            known[name[1]] = plain(note)
+    return known
+
+
+def verses(piece, notes):
+    """Headings, verses and paragraphs of a piece in order: their kind, their text and their notes."""
+    for m in BLOCK.finditer(piece):
+        kind, s = ('head', m[1]) if m[1] is not None else ('verse', m[2]) if m[2] is not None else ('p', m[4])
+        found = [notes[n] for n in re.findall(r'href="#(Footnote_\d+_\d+)"', s) if n in notes]
+        if text := plain(s):
+            yield kind, text, found
+
+
+def persian_places(runs, count):
+    """The number of the Persian couplet for each of [count] couplets of a translation.
+
+    A run [p, e] says that couplet e and those after it render p and those after that. What the translator has
+    beyond that before the next run belongs to the last couplet before it."""
+    places = []
+    for i, (p, e) in enumerate(runs):
+        last = runs[i + 1] if i + 1 < len(runs) else [10 ** 9, count + 1]
+        places += [min(p + k, last[0] - 1) for k in range(last[1] - e)]
+    assert len(places) == count, (len(places), count)
+    return places
+
+
+def marked(verse, notes):
+    return escape(verse, False) + ''.join(f'<note>{escape(n, False)}</note>' for n in notes)
+
+
+def passages(couplets, places, heads=()):
+    """TEI of couplets, those of one place together. A couplet is its verses, each with its notes. [heads] are the
+    headings, each with the number of verses before it."""
+    out, last, verse, heads = [], None, 0, list(heads)
+    for couplet, place in zip(couplets, places):
+        s = ' / '.join(marked(*v) for v in couplet)
+        above = []
+        while heads and heads[0][0] <= verse:
+            above.append(f'<head>{heads.pop(0)[1]}</head>\n')
+        if place == last:
+            assert not above, above
+            out[-1] = out[-1][:-len('</l>\n')] + f'\n<lb/>{s}</l>\n'
+        else:
+            out += [*above, f'<l n="{place}">{s}</l>\n']
+        last = place
+        verse += len(couplet)
+    return out
+
+
+def paired(found):
+    assert len(found) % 2 == 0, found[-1]
+    return [found[i:i + 2] for i in range(0, len(found), 2)]
+
+
+def story(work, page):
+    """One book whose couplets are counted through, with stories that have headings."""
+    notes = footnotes(page)
+    start = [m.start() for m in re.finditer('From reed-flute', page)][-1]
+    body = page[page.index('<h3', start - 700):page.index('THE END', start)]
+    (book, runs), = work['places'].items()
+    stories, found = [], []
+    for kind, text, own in verses(body, notes):
+        if kind == 'verse':
+            found.append((text, own))
+        elif kind == 'head':
+            stories.append([len(found), marked(text, own)])
+        else:
+            # The title is in a paragraph below the number of the story.
+            stories[-1][1] += ' ' + marked(text, own)
+    couplets = paired(found)
+    places = persian_places(runs, len(couplets))
+    return [f'<div type="textpart" subtype="book" n="{book}">\n', *passages(couplets, places, stories), '</div>\n']
+
+
+def chapters(work, page):
+    """Chapters whose couplets are counted anew; the first of the Persian text is a motto."""
+    notes, out = footnotes(page), []
+    page = page[page.index('<h2><a id="PROLOGUE">'):page.index('THE END')]
+    pieces = re.split(r'(?=<h2><a id="(?:PROLOGUE|[IVX]+)">)', page)[1:]
+    for n, piece in enumerate(pieces, 2):
+        found, heads = [], []
+        for kind, text, own in verses(piece, notes):
+            if text == 'FOOTNOTES:':
+                break
+            if kind == 'verse':
+                found.append((text, own))
+            else:
+                heads.append((len(found), marked(text, own)))
+        for before, after in work['broken']:
+            for i in range(len(found) - 1):
+                if (found[i][0], found[i + 1][0]) == (before, after):
+                    found[i:i + 2] = [(f'{before} {after}', found[i][1] + found[i + 1][1])]
+                    break
+        # In this chapter the Persian edition counts the headings within it as halves of couplets.
+        inside = work['captions'].get(str(n))
+        if inside:
+            half, halves = 0, []
+            for _ in found:
+                half += 1
+                while half in inside:
+                    half += 1
+                halves.append((half + 1) // 2)
+            couplets, places = [], []
+            for v, place in zip(found, halves):
+                if places and places[-1] == place:
+                    couplets[-1].append(v)
+                else:
+                    couplets.append([v])
+                    places.append(place)
+        else:
+            couplets = paired(found)
+            places = persian_places(work['places'].get(str(n), [[1, 1]]), len(couplets))
+        title = re.sub(r'^([IVX]+) ', r'\1. ', ' '.join(h for at, h in heads if not at))
+        within = [(at, h) for at, h in heads if at]
+        out += [f'<div type="textpart" subtype="chapter" n="{n}">\n', *passages(couplets, places, [(0, title), *within]),
+                '</div>\n']
+    return out
+
+
+def poems(work, page):
+    """Poems that render a whole ghazal each, more freely than couplet by couplet, with the notes on them."""
+    first = page.index('<h3 class="c011">I</h3>')
+    end = page.index('NOTES</h2>', first)
+    comments = {}
+    for piece in re.split(r'(?=<h3 class="c\d+" id="[IVXL]+">)', page[end:])[1:]:
+        name = re.match(r'<h3 class="c\d+" id="([IVXL]+)">', piece)[1]
+        piece = re.split(r'<h2|<div class="footnote|<section', piece)[0]
+        comments[name] = ' '.join(filter(None, (plain(p) for p in re.findall(r'<p[^>]*>(.*?)</p>|<div class="line[^"]*">([^<].*?)</div>', piece, re.S)
+                                               for p in p)))
+    out = []
+    found = re.findall(r'<h3 class="c\d+">([IVXL]+)</h3>(.*?)(?=<h[23]|$)', page[first:end], re.S)
+    assert len(found) == len(work['ghazals']), len(found)
+    for i, ((name, piece), ghazal) in enumerate(zip(found, work['ghazals']), 1):
+        stanzas = [[plain(v) for v in re.findall(r'<div class="line(?: [^"]*)?">(.*?)</div>', s, re.S)]
+                   for s in piece.split('<div class="group">')[1:]]
+        kind, n = ('ghazal', ghazal) if ghazal else ('poem', i)
+        text = '\n<lb/>'.join(' / '.join(escape(v, False) for v in s) for s in stanzas if s)
+        note = f'<note>{escape(comments[name], False)}</note>' if comments.get(name) else ''
+        out.append(f'<div type="textpart" subtype="{kind}" n="{kind}">\n<div type="textpart" subtype="poem" n="{n}">\n'
+                   f'<head>{name}</head>\n<ab>{text}{note}</ab>\n</div>\n</div>\n')
+    return out
+
+
+def header(work):
+    people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work['translators'])
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader><fileDesc>
+<titleStmt><title>{escape(work['title'])}</title><author>{escape(work['author'])}</author>{people}</titleStmt>
+<publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
+<sourceDesc><bibl>{escape(work['source'])}</bibl></sourceDesc>
+</fileDesc>
+<encodingDesc><p>Made by tool/persian_tei.py of CrispFolio from the text as volunteers transcribed it for Project Gutenberg
+(no. {work['gutenberg']}). The numbers are those of the Persian text in the Persian Digital Library, not of the book:
+what the translator has beyond the Persian couplet stands with the one before. Prefaces are left out.</p></encodingDesc>
+</teiHeader>
+<text xml:lang="eng"><body>
+<div type="translation" xml:lang="eng">
+'''
+
+
+def convert(work, page):
+    body = {'story': story, 'chapters': chapters, 'poems': poems}[work['form']](work, page)
+    return header(work) + ''.join(body) + '</div>\n</body></text>\n</TEI>\n'
+
+
+def main():
+    folder, target, *only = sys.argv[1:]
+    with open(os.path.join(HERE, 'persian_translations_works.json')) as f:
+        works = json.load(f)['works']
+    for work in works:
+        if only and work['id'] not in only:
+            continue
+        with open(os.path.join(folder, f"{work['gutenberg']}.html"), encoding='utf-8') as f:
+            tei = convert(work, f.read())
+        ET.fromstring(tei.encode())
+        path = os.path.join(target, work['file'])
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(tei)
+        print(work['id'], len(tei), tei.count('<l n='), tei.count('<note>'), sep='\t')
+
+
+if __name__ == '__main__':
+    main()
