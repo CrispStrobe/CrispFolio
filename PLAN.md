@@ -395,3 +395,21 @@ Tertius (https://latinperdiem.com/tertius/) is a feature reference, not a softwa
 | LEARN-09 | P1: Cohesive Flutter Learn workspace plus shared Dart CLI/MCP API, per-profile settings and share/export progress summaries, localized accessible UI. | Offline-only by default; restart, native/web persistence, transparent scheduling, no sensitive data in shared summaries; tests and documentation. |
 
 Scope is independent of ongoing corpus acquisition, alignment and reader-parity lanes. Claim before implementation to avoid duplicated work. Keep CI minimal: focused local tests where SDK available, one consolidated implementation change/CI run, and at most one bounded source publication job using the existing HF secret after rights verification. No unverified remote URL or claims of publication. Document incomplete lanes rather than declaring parity prematurely.
+
+
+## SeferFit Otzar discovery and independent Judaica acquisition (OTZ-01–08, 2026-12-28)
+
+Claimed for systematic implementation; coordinate with TC-01–08, COR-02, SCH-04 and DIA-01. Use [SeferFit Otzar](https://seferfit.com/otzar) as a discovery pointer, not a bulk text/compiled-catalogue supplier. Observed snapshots list 2,275 and 2,477 shelf entries; counts are not distinct works. Source independently, preserve author/edition/volume identity and do not infer a licence from free access. [Dicta's official download manifest](https://github.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/blob/main/books.json) has 1,205 records with both pointed and unpointed text archives; its repository README offers CC BY-SA 4.0. These are OCR and automatically processed marks, not human-edited gold. Check exact underlying editions and any third-party restrictions before publication; do not vendor CC BY-SA in Tier A.
+
+| ID | Priority / deliverable | Acceptance |
+| --- | --- | --- |
+| OTZ-01 | P0: reconcile discovered titles with current Sefaria, Wikisource, TC, HQ Hebrew and HF inventories, including exact versions and volumes. | Distinguish confirmed, partial, missing, ambiguous and rights-held; record evidence and stable source identifiers. |
+| OTZ-02 | P0: independently acquire missing edited Sefaria PD/CC0/CC BY versions and eligible Tier B versions. | Verify per-version licence, language, section completeness, provenance, source and payload digest; deduplicate exact editions before upload. |
+| OTZ-03 | P0: review Dicta manifest by edition, acquire cleared unpointed/pointed pairs from its authorized download URLs. | Explicit edition clearance; Tier B only with attribution, SA and OCR/generated-nikud labels; reject unsafe archives, empty payloads and mismatched pairs; no bulk approval by year alone. |
+| OTZ-04 | P0: philosophy, grammar and lexicography. | Start with Sha'ar HaGemul, Maimonides' resurrection treatise, Mivchar HaPeninim, Gershon ben Solomon, Falaquera, Abraham bar Hiyya, Abba Mari, Rashba, Abravanel; Radak, Ibn Janah, Menachem, Dunash, Joseph Kimchi, Arukh, Masoretic works and Messer Leon. Distinguish works/attributions; prioritize edited texts. |
+| OTZ-05 | P1: rabbinic legal literature, responsa, Kabbalah, Hasidism, Musar and historical bibliography. | Prioritize Geonim, Rishonim, Sephardic responsa, Cordovero, Vital, Luzzatto and early Hasidism; retain local section/reference structures. |
+| OTZ-06 | P1: independent historical multilingual witnesses and passage alignment. | Verify each translation/editorship separately, retain structural candidates apart from reviewed alignments; reuse TC/EVD tooling. |
+| OTZ-07 | P1: Hebrew vocalization and quality index. | Record niqqud percentage and denominator, distinguish meteg/cantillation and Hebrew/Aramaic, generated vs editorial versus reviewed marks; preserve raw text and exclude machine marks from gold. |
+| OTZ-08 | P2: register exceptionally valuable historical editions; defer bulky scan downloads. | Item-level reuse rights, stable direct holding-library link and edition identity; facsimile-only records must not count as text. |
+
+Keep free-tier CI minimal; run local tests and use at most one consolidated publication job if direct HF writes cannot be verified. Publish only verified source bytes and receipts, pin immutable reader URLs only after readback and real reader validation. Do not copy SeferFit's interface or catalogue as a whole.
