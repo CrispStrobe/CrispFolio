@@ -1,8 +1,98 @@
 # Historical texts and scholarly reading
 
-See [reader tasks](docs/PLAN.md) and [completed work](docs/HISTORY.md).
+## Scholarly reader sprint
 
-## First sprint
+Work in the order below. Use this file for priorities, the [field checklists](docs/PLAN.md)
+for detailed procedures and [history](docs/HISTORY.md) for completed work. Move each
+verified item to history with its test evidence. Keep unfinished checks here.
+
+### P0 · Integration and publication
+
+- **REL-01** Compare local changes, untracked sources, branches and PR heads with
+  current main. Preserve unique work, identify duplicate patches and generated
+  platform files, and reconcile concurrent edits in an isolated checkout.
+  Verify new corpus entries against editions, licences, download pins and hashes.
+- **REL-02** Check the release commit against the running app and worker, the
+  catalogue and model revisions. Reject missing or stale assets, preserve existing
+  downloads, and test a cached browser upgrading as well as a fresh profile.
+  Check load, memory and disk before builds. Run focused tests locally at low
+  priority, combine CI checks and use one web release per verified revision.
+
+### P0 · Study pane
+
+- **PANE-01** Offer editable presets for biblical studies, Quranic studies,
+  classical philology, historical texts and manuscript research. Make changes
+  reversible and preserve individual choices across selections and restarts.
+  Test absent sections, hidden sections, reset, RTL and a narrow screen.
+- **PANE-02** Respond to a word, passage or open text. Start with form, lemma
+  and morphology, installed dictionary articles, then translations and linked
+  words. Keep occurrences, concordance, commentary, variants, witnesses and
+  facsimiles compact. Collapse guessed roots and experiments. Distinguish
+  editorial evidence, manual corrections and predictions. Put benchmarks,
+  licence, model revision, URL and technical details behind an information
+  button. Check chapter notes before a verse is selected.
+
+### P0 · CrispEmbed and CrispNLP
+
+- **CAP-01** Compare the backends with the actual reader commands and selectors.
+  Generate a machine-readable inventory by task, platform, model and language
+  pair. Test that supported choices remain reachable and unsupported engines
+  explain their requirements. Cover statistical, neural and supervised alignment.
+- **CAP-02** Offer one searchable model catalogue with task, language pair,
+  download size, memory requirements where known, availability, installation,
+  removal, licence and source links. Show evaluation evidence with its scope.
+  Exercise missing helpers, offline use and removal on desktop and web.
+- **CAP-03** Compare vocalizers on one passage and retain manual corrections.
+  Distinguish dictionary morphology, scholarly annotation and model output.
+  Test multilingual semantic search and retrieval of parallel passages.
+  Follow the [desktop and memory checks](docs/PLAN.md#reader-checks).
+
+### P0 · Permanent reader checks
+
+Automate these journeys with small fixtures and repeat them against the published
+app and local builds. Cover empty caches, restart, offline use after download,
+German labels, large type, phone and tablet widths. Keep remote downloads out
+of routine unit tests. Use the [physical tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet).
+
+| ID | Passage or source | Verify |
+| --- | --- | --- |
+| QA-01 | Quran 1:3 · الرحمن | Open Lane on the first click, check headword and text, inspect Lisān, morphology, translation and aligned words. |
+| QA-02 | Quran 2:255 | Compare editions, search a translation and return to the same ayah. |
+| QA-03 | Genesis 1:1 | Inspect Hebrew morphology and parallel Greek and Latin readings. |
+| QA-04 | John 1:1 · λόγος | Follow lexica, occurrences and translation equivalents back to the word. |
+| QA-05 | Vulgate | Find Glossa ordinaria with other commentaries and distinguish chapter and verse notes. |
+| QA-06 | Maimonides | Check Judaeo-Arabic, Hebrew and Latin passage correspondence and gaps. |
+| QA-07 | Patrologia Graeca | Follow Greek–Latin word links to the scanned page. |
+| QA-08 | Manuscript witnesses | Inspect variants and relationships, edit a reading and round-trip the apparatus. |
+
+### P1 · Parallel reading, facsimiles and lexicography
+
+- **PAR-01** Save named research workspaces with independently selected texts,
+  translations, positions and alignment methods. Restore synchronized columns,
+  tolerate a missing edition and retain citation anchors through layout changes.
+  Pilot an Arabic philosophical text with Hebrew, Latin and modern translations.
+- **PAR-02** Highlight both directions, including multiword links. Edit and
+  persist links, distinguish editorial, automatic and reviewed correspondences,
+  and open occurrences from frequency counts. Verify unequal divisions, stale
+  alignments and reinstallation with EVD-01, EVD-02 and EVD-06.
+- **FAC-01** Synchronize facsimile and transcription by folio, side, printed page
+  and region. Switch diplomatic and normalized text without losing position.
+  Review OCR overlays and persist corrections separately from the source.
+- **FAC-02** Compare witnesses side by side with linked zoom and pan. Navigate
+  directly from a variant to its image region and back. Handle absent scans,
+  rotated images, different resolutions and offline files.
+- **LEX-01** Review ambiguous roots and clitic segmentation on held-out Arabic
+  prose and scripture. Verify headwords and full article boundaries. Measure
+  long Lisān translations on a phone and verify redistribution rights before
+  offering any published translation.
+
+### P2 · Expansion and evaluation
+
+Prioritize gaps found by the reader journeys below. Follow COR-01–03, SCH-01–10,
+DIA-01 and the edition-specific checks. Publish independently verified texts,
+record unresolved gaps and repeat the journeys with real editions.
+
+## Corpus and evidence priorities
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
@@ -98,7 +188,7 @@ Tier A is store-safe. Tier B is opt-in and respects NC, SA and applicable copyle
 Tier A remains store-safe, Tier B opt-in (NC/SA/GPL eligible subject to obligations);
 ND, research-only and unclear grants excluded. Publish only verified source packs,
 compare HF parent and verify resulting digests before pinning. Reuse existing CI,
-no duplicate jobs. Defer shared reader changes until coordination with #90.
+no duplicate jobs.
 
 ## Aristotle editions and citation evidence
 
