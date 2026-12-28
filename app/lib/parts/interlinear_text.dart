@@ -32,6 +32,7 @@ class InterlinearText extends StatelessWidget {
     this.cursor = true,
     this.colors,
     this.markedColor,
+    this.textScaler,
     this.sourceStyle,
     this.mutedSourceStyle,
     this.smallStyle,
@@ -74,6 +75,7 @@ class InterlinearText extends StatelessWidget {
   /// interlinear rows do not repeat [Theme.of] or [readingStyle] lookups.
   final ColorScheme? colors;
   final Color? markedColor;
+  final TextScaler? textScaler;
   final TextStyle? sourceStyle, mutedSourceStyle, smallStyle, belowStyle, mutedBelowStyle;
 
   static const _unitPadding = EdgeInsets.symmetric(horizontal: 5, vertical: 2);
@@ -83,6 +85,7 @@ class InterlinearText extends StatelessWidget {
   Widget build(BuildContext context) {
     final other = translation;
     final colors = this.colors ?? Theme.of(context).colorScheme;
+    final scaler = textScaler ?? MediaQuery.textScalerOf(context);
     final source = sourceStyle ?? readingStyle(context, pack.info.language, size);
     final mutedSource = mutedSourceStyle ?? source.copyWith(color: colors.onSurfaceVariant);
     final small =
@@ -107,7 +110,11 @@ class InterlinearText extends StatelessWidget {
     final otherScoreReader = other != null && checkScores
         ? WordScoreReader.of(other, pack.info.id)
         : null;
+    final sourceText = pack.layer('text')!;
+    final sourceAfter = pack.layer('after')!;
+    final otherText = other?.layer('text');
     final otherAfter = other?.layer('after');
+    final otherStripCase = other != null && !caseEndings && hasCaseEndings(other.info.language);
     final hasMarksLayer = points && pack.hasLayer(marksLayer);
     final hasCounterparts = counterparts.isNotEmpty;
     final hasMarked = marked.isNotEmpty;
@@ -119,10 +126,18 @@ class InterlinearText extends StatelessWidget {
           ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
           : null;
       final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
-      final rendered = other == null
-          ? ''
-          : originals?.text(u, caseEndings: caseEndings) ??
-                u.translationText(other, caseEndings: caseEndings);
+      final String rendered;
+      if (other == null) {
+        rendered = '';
+      } else if (originals != null) {
+        rendered = originals!.text(u, caseEndings: caseEndings);
+      } else if (u.words.isEmpty) {
+        rendered = '';
+      } else if (u.words.length == 1 && !otherStripCase) {
+        rendered = otherText!.value(u.words.first);
+      } else {
+        rendered = u.translationText(other, caseEndings: caseEndings);
+      }
       final sounds = transliteration
           ? originals?.line(u, OriginalLine.transliteration, caseEndings: caseEndings) ?? ''
           : '';
@@ -153,6 +168,17 @@ class InterlinearText extends StatelessWidget {
           }
         }
       }
+      String sourceWord() {
+        if (points || !caseEndings) {
+          return markedText(pack, u.from, u.to, marks: points, caseEndings: caseEndings).trim();
+        }
+        if (u.to == u.from + 1) {
+          final w = sourceText.value(u.from), g = sourceAfter.value(u.from).trimRight();
+          return (g.isEmpty ? w : '$w$g').trim();
+        }
+        return u.text(pack).trim();
+      }
+
       final Widget column = Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,6 +189,7 @@ class InterlinearText extends StatelessWidget {
               from: u.from,
               to: u.to,
               style: source,
+              textScaler: scaler,
               points: points,
               caseEndings: caseEndings,
               scoreSource: other?.info.id,
@@ -173,14 +200,15 @@ class InterlinearText extends StatelessWidget {
             )
           else
             Text(
-              points || !caseEndings
-                  ? markedText(pack, u.from, u.to, marks: points, caseEndings: caseEndings).trim()
-                  : u.text(pack).trim(),
+              sourceWord(),
               style: doubtfulMarks ? mutedSource : source,
               textDirection: direction,
+              textScaler: scaler,
             ),
-          if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),
-          if (gloss != null) Text(gloss, style: small, textDirection: TextDirection.ltr),
+          if (latin != null)
+            Text(latin, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
+          if (gloss != null)
+            Text(gloss, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
           if (other != null)
             _translation(
               other,
@@ -192,8 +220,10 @@ class InterlinearText extends StatelessWidget {
               otherScoreReader,
               otherAfter,
               colors,
+              scaler,
             ),
-          if (sounds.isNotEmpty) Text(sounds, style: small, textDirection: TextDirection.ltr),
+          if (sounds.isNotEmpty)
+            Text(sounds, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
         ],
       );
       final Widget padded = Padding(padding: _unitPadding, child: column);
@@ -251,6 +281,7 @@ class InterlinearText extends StatelessWidget {
     WordScoreReader? scoreReader,
     Layer? after,
     ColorScheme colors,
+    TextScaler scaler,
   ) {
     // Fast path: no word scores and link is certain — reuse [rendered] directly.
     if (scoreReader == null && (rendered.isEmpty || unit.sure)) {
@@ -258,6 +289,7 @@ class InterlinearText extends StatelessWidget {
         rendered.isEmpty ? '–' : rendered,
         style: rendered.isEmpty ? mutedBelow : below,
         textDirection: otherDirection,
+        textScaler: scaler,
       );
     }
     final spans = <TextSpan>[];
@@ -313,6 +345,7 @@ class InterlinearText extends StatelessWidget {
       TextSpan(children: spans),
       style: rendered.isEmpty ? mutedBelow : below,
       textDirection: otherDirection,
+      textScaler: scaler,
     );
     return ranges.isEmpty ? text : ScoreHints(ranges: ranges, child: text);
   }

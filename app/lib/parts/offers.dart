@@ -391,6 +391,22 @@ Future<void> showAbout(
               if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
               line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
               line(tr('Credit'), info.attribution),
+              for (final e in UsageReport(info).decisions.entries)
+                line(
+                  tr(switch (e.key) {
+                    UsagePurpose.commercial => 'Commercial use',
+                    UsagePurpose.offline => 'Offline storage',
+                    UsagePurpose.redistribution => 'Redistribution',
+                    UsagePurpose.aiPrompt => 'AI prompts',
+                    UsagePurpose.aiTraining => 'AI training',
+                  }),
+                  '${trMessage(e.value.status.name)} · ${trMessage(e.value.reason)}',
+                ),
+              Text(
+                tr(
+                  'Licence metadata only; check edition, territory and provider terms separately.',
+                ),
+              ),
               if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
               line(tr('Source'), info.source),
               if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
@@ -482,7 +498,7 @@ class _ReadingAidsState extends State<ReadingAids> {
     }
     if (kinds == null || kinds.any(_modelKinds.contains)) {
       final shelf = ShelfScope.of(context);
-      WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
+      WidgetsBinding.instance.addPostFrameCallback((_) => shelf.ensureModelsLoaded().ignore());
     }
   }
 

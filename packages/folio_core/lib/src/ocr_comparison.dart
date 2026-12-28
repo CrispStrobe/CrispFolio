@@ -88,7 +88,7 @@ List<String>? projectOcrPage(List<String> lines, String page) {
 /// A reflowed comparison may suggest punctuation only when every other
 /// character agrees, including spaces, case, combining marks and hyphens.
 String? ocrPunctuationDraft(String original, String other) {
-  if (original == other) return null;
+  if (original == other || original.contains('�') || other.contains('�')) return null;
   // A decimal separator or verse reference belongs to the number. Likewise
   // a punctuation mark must not move inside a letter with combining marks.
   final numbers = RegExp(r'\p{Nd}+(?:[,.;:!?،؛؟]+\p{Nd}+)*', unicode: true);
@@ -108,4 +108,17 @@ String? ocrPunctuationDraft(String original, String other) {
     return String.fromCharCode(letters.current);
   });
   return result == original ? null : result;
+}
+
+/// A later line wholly above its predecessor in the same horizontal band
+/// merits inspection. Never reorder the evidence, especially across columns.
+bool ocrOrderWarning(List<num> previous, List<num> current) {
+  bool valid(List<num> box) =>
+      box.length == 4 &&
+      box.every((n) => n.isFinite && n >= 0) &&
+      box[2] > box[0] &&
+      box[3] > box[1];
+  if (!valid(previous) || !valid(current) || current[3] >= previous[1]) return false;
+  final overlap = min(previous[2], current[2]) - max(previous[0], current[0]);
+  return overlap * 2 >= max(previous[2] - previous[0], current[2] - current[0]);
 }

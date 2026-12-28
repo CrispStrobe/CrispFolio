@@ -515,16 +515,33 @@ performed full SHA-256 read-back. The 50 priority TEI entries resolve via
 the reader's fixed revision constant; the subsequent witness entries carry
 individual revision and digest fields.
 
-The next higher-quality acquisition is the BLB's separate
-[training ground truth v1](https://zenodo.org/records/11046062), credited to
-the Badische Landesbibliothek, Katharina Ost, Annika Stello and Gerrit Heim.
-The deposit's explicit CC BY-SA 4.0 licence is eligible for Tier B, not the
-store-safe Tier A. The three Latin, German and mixed-language ZIPs have
-published MD5s; the corpus consists of corrected training excerpts, not
-complete editions. The archive access returned HTTP 403 in the current
-execution environment, so no ground-truth text or image was acquired in
-this audit. Use a single bounded publication job for the text-only
-extraction and independent immutable read-back once acquisition is possible.
+The BLB's separate [training ground truth v1](https://zenodo.org/records/11046062),
+credited to the Badische Landesbibliothek, Katharina Ost, Annika Stello and
+Gerrit Heim, is now available in [HF revision 3337cd0](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/3337cd0b839c113415574d74e00b3faf8e927a68).
+The three versioned ZIP MD5s and CC BY-SA 4.0 were checked during publication.
+Only original PAGE XML (with member hashes and metadata) and derived TEI were
+published: no image payloads. The [publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52241931178)
+independently read back all six payloads from the immutable revision.
+
+| Training partition | Page excerpts | Nonempty lines |
+| --- | ---: | ---: |
+| Latin | 1,609 | 97,047 |
+| German | 205 | 9,671 |
+| Latin–German | 393 | 18,610 |
+| Total | 2,207 | 125,328 |
+
+A separate direct download of all six files matched the SHA-256 receipt and
+every PAGE member, page ID, line ID and line reading matched the derivative.
+Repeat using `python tool/verify_reichenau_ground_truth.py <download-directory>` and
+`dart run packages/folio_import/tool/verify_reichenau.dart <download-directory>`
+for a reader-pack comparison (including original token gaps).
+The reader's separate `reichenau-ground-truth` collection pins the three TEI
+payloads and verifies SHA-256 before import. Page and line passage references
+are ordinal within the immutable partitions; original IDs and page filenames
+are retained in annotations. The partition languages are not per-line labels.
+This is Tier B only, not store-safe; the excerpts are not complete works or
+independent evaluation data for models trained on the corpus. PAGE document
+order is preserved, not inferred reading order.
 
 ## Works in the volumes of the MGH
 

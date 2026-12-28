@@ -75,6 +75,7 @@ import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
@@ -88,6 +89,8 @@ import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'talmud_novellae.g.dart' deferred as talmud_novellae;
 import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
+import 'vetera_commentaries_a.g.dart' deferred as vetera_commentaries_a;
+import 'vetera_commentaries_b.g.dart' deferred as vetera_commentaries_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
@@ -114,6 +117,12 @@ Future<String> rowsOf(String collection) async {
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'vetera-commentaries-a':
+      await vetera_commentaries_a.loadLibrary();
+      return vetera_commentaries_a.rows;
+    case 'vetera-commentaries-b':
+      await vetera_commentaries_b.loadLibrary();
+      return vetera_commentaries_b.rows;
     case 'dcgas':
       await dcgas.loadLibrary();
       return dcgas.rows;
@@ -198,6 +207,9 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-tei-research':
       await medieval_tei_research.loadLibrary();
       return medieval_tei_research.rows;
+    case 'reichenau-ground-truth':
+      await reichenau_ground_truth.loadLibrary();
+      return reichenau_ground_truth.rows;
     case 'historical-arabic-judaica':
       await historical_arabic_judaica.loadLibrary();
       return historical_arabic_judaica.rows;

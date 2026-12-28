@@ -73,6 +73,22 @@ The app speaks English, French and German, as the device does or as chosen in th
 Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
 installed, since keys for services are kept in the keyring.
 
+## Reading plans and comparative topics
+
+Open the reader menu to create a private reading plan in the installed
+edition's source order or browse comparative reading topics. Mark each day
+complete yourself. Repeat readings count separately. The section progress
+indicator estimates time remaining from the current passage. Edition information now includes usage screening for commercial,
+offline, redistribution and AI uses, and flags conditional or unresolved permissions.
+
+```sh
+./folio usage sblgnt
+./folio plan sblgnt --days=30
+./folio themes creation
+```
+
+See the [guide to reading plans and topics](docs/SCRIPTURE_PARITY.md).
+
 ## From a passage to its evidence
 
 Open **Texts → Browse → Religious scriptures and sources**. Expand a source
@@ -686,6 +702,8 @@ indices start at one. Only the local `crisp-ar` process receives the passage. Th
 and distilled Hebrew, Persian and Latin. Use `CRISPNLP_REFINED=0` for the original models.
 The models have different training coverage. Verify predictions on historical texts
 against the edition or a lexicon, particularly Hebrew outside parliamentary language.
+
+For Qurʾanic Arabic, choose the optional **CrispNLP v3 (Qurʾanic Arabic, contextual)** in the model picker or use `folio get nlp-ar-v3-tafsir-encoder` followed by `folio nlp ar-tafsir-encoder`. See the [contextual model setup and evaluation](docs/crispnlp.md#qurʾanic-arabic).
 
 ## Points and accents
 

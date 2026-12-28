@@ -119,7 +119,11 @@ try {
   await tap(/Model catalogue/);
   await filter(/Search models/, 'ugarit');
   await expectText('UGARIT grc-alignment');
-  console.log('Model search passed');
+  await page.keyboard.press('Control+a');
+  await page.keyboard.type('nlp-ar-v3-tafsir-encoder', {delay: 75});
+  await expectText('CrispNLP v3 (Qurʾanic Arabic, contextual)');
+  await expectText('Requires the CrispNLP helper');
+  console.log('Model search and contextual Arabic helper requirement passed');
   // Reading an installed dictionary can happen entirely on the main thread.
   // Check persistence separately from the worker needed to download a pack.
   await page.goto(site, {waitUntil: 'domcontentloaded'});

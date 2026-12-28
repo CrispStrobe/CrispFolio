@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-28
 
+- **Contextual Quranic Arabic.** Added the optional CrispNLP contextual model alongside the existing models. Checked the 13,985,472-byte file against the release SHA-256. Analysis needs the desktop helper. Reduced repeated shelf updates and interlinear layout work.
+- **Reading plans and topics.** Added explicit progress import and confirmation with schedule, revision and completion checks. Missing editions can be downloaded from a topic. The reader checks the requested passage before opening it.
+- **[Greek and English commentary pairs](VETERA-COMMENTARIES.md).** Added 20 pairs with shared source section IDs. Verified the registry, catalogue, manifest and checksums for 32 files at `d251dcac5ef948d13eeb98cd08a8b87f946ce2c0` and eight Greek files at earlier pins. Edition labels distinguish two historical English translations from 18 provisional AI translations.
+
+- **Comparative study.** Added [reading plans and thematic passages](SCRIPTURE_PARITY.md), edition-specific usage reports, a local passage provider, recording cue validation and section progress. The CLI exposes plans, topics and usage metadata.
+- **Reader and proofreading.** Reduced repeated interlinear processing. Damaged OCR stays available for inspection and line-order problems are flagged. Added a 50-page Drey validation report and a scoring tool.
+- **Web verification.** Checked 185 published assets and 80 model records for release `8545a1d3`.
+- Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
+- [DCGAS Arabic scholarly witnesses](DCGAS-ARABIC.md): 15 individually licensed CC BY-SA TEI editions, published and independently byte-verified at HF revision `7780b56659e0eac7a17d02d2bcab84089e188b96`. Dedicated optional reader collection, exact digest/revision pins, coverage counts and catalog rebuild verification. Not training or app-store material.
+- Nine dense-supplement Hallberg/Hindawi books, exact source colophons and contributor attribution; HF revision `8346d7ae9212e6d7517a0836b02aa7cea7e69278` independently reopened, catalog/manifest/audit verified. 140 HQ reader titles, including newly indexed coverage and six explicitly labelled modern translations.
+- [HumaReC and CERES scholarly e-texts](SCHOLARLY-TEI.md): 14 non-OCR witnesses (300,483 bytes), HF `28c0237b6077a7f6321ed44fddd5b1fbfd0e802a`; all payloads, catalogue/manifest/audit verified. Reader pins and five Arabic pointing counts; Tier A/B separation, source verse/segment references, partial-witness labelling and catalogue rebuild preservation.
+
 - **German philosophy and theology before 1901.** 217 volumes and Luther's New Testament of 1522, 19.6 million words, [from the Deutsches Textarchiv](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv):
   Luther, Arndt, Spener, Thomasius, Wolff, Kant's three *Critiques*, Lambert, Tetens, Mendelssohn, Feuerbach, *Das Kapital*, Nietzsche, Dilthey, Simmel and others. The New Testament has its verses and
   stands beside the Greek; Kant, the *Manifest* and the 95 Theses stand beside their translations. A comparison of every line with the sources found no lost text.

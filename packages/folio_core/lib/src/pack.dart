@@ -365,7 +365,7 @@ class Pack {
   }
 
   /// Layers a query can name.
-  List<String> get searchLayers => [
+  late final List<String> searchLayers = List.unmodifiable([
     for (final n in layerNames)
       if (n != 'camelCandidates' &&
           n != 'after' &&
@@ -378,7 +378,7 @@ class Pack {
           !n.startsWith('alignment-score:') &&
           !n.startsWith('link:'))
         n,
-  ];
+  ]);
 
   /// Those of [searchLayers] that a query can look into. Others only say something
   /// about a word at its place, such as the number of its subject.

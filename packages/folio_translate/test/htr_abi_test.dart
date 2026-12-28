@@ -161,6 +161,12 @@ void main() {
         expect(region.bbox, [1, 2, 3, 4]);
         expect(region.type, 'footnote');
         expect(pages.last.segmenter, 'heron.gguf');
+        if (kind == HtrRecognizerKind.qwen2vl) {
+          final damaged = await worker.transcribeImage(Uint8List.fromList([42]));
+          expect(damaged.lines.single.text, 'a�z');
+          final next = await worker.transcribeImage(Uint8List.fromList([42]));
+          expect(next.lines.single.text, 'two');
+        }
       } finally {
         await worker.close();
       }
@@ -197,6 +203,7 @@ void *qwen2vl_ocr_init(const char *s, int n) { return minicpm_ocr_init(s,n); }
 void qwen2vl_ocr_free(void *p) { free(p); }
 float qwen2vl_ocr_mean_confidence(void *p) { return .75f; }
 const char *qwen2vl_ocr_recognize_raw(void *p, void *b, int w, int h, int c, int *n) {
+  if (*(int *)p == 2) { (*(int *)p)++; *n = 3; return "a\x9e" "z"; }
   return minicpm_ocr_recognize_raw(p,b,w,h,c,n);
 }
 void *crispembed_layout_init(const char *s, int n) { return malloc(1); }

@@ -28,6 +28,7 @@ import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
 import 'quotations.dart';
+import 'reichenau_ground_truth.dart';
 import 'report.dart';
 import 'scta.dart';
 import 'paged_tei.dart';
@@ -37,6 +38,7 @@ import 'tei.dart';
 import 'translators.dart';
 import 'treebanks.dart';
 import 'turns.dart';
+import 'vetera_commentaries.dart';
 import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'wikisource.dart';
@@ -206,6 +208,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'reichenau-ground-truth',
             'wroot-bonaventure',
             'scta',
             'arabic-vocalized',
@@ -213,6 +216,8 @@ class Collection {
             'tafsir',
             'quran-studies',
             'persian-translations',
+            'vetera-commentaries-a',
+            'vetera-commentaries-b',
           }.contains(id)
           ? [...notes, ?work.description]
           : [...notes, if (_isMended(work)) _mendedNote],
@@ -599,6 +604,12 @@ Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
 );
+
+Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) async {
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importVeteraCommentary(source, info);
+}
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(
@@ -2222,6 +2233,24 @@ final List<Collection> collections = [
     build: _medievalEtext,
   ),
   Collection(
+    id: 'reichenau-ground-truth',
+    title: 'Reichenau incunabula: corrected training excerpts',
+    about: 'BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Badische Landesbibliothek; Katharina Ost; Annika Stello; Gerrit Heim (2024)',
+    source: 'https://zenodo.org/records/11046062',
+    notes: const [
+      'Training excerpts, not complete works or continuous editions. Not independent evaluation data.',
+      'Page and line references follow the source archive order, not a reconstruction of reading order.',
+      'CC BY-SA 4.0 (Tier B); omitted from store-safe distribution. Original PAGE XML is kept separately.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importReichenauGroundTruth(source, info);
+    },
+  ),
+  Collection(
     id: 'openmgh',
     title: 'openMGH: medieval edition texts',
     about: 'Medieval theological, political and historical texts in scholarly TEI editions',
@@ -2247,6 +2276,27 @@ final List<Collection> collections = [
           'Original TEI remains in the source dataset.',
     ],
     build: _medievalEtext,
+  ),
+  Collection(
+    id: 'vetera-commentaries-a',
+    title: 'Vetera Novis · Greek philosophy in English',
+    about:
+        '20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain or CC BY 4.0 by edition',
+    credit: 'Vetera Novis',
+    source: 'https://veteranovis.org',
+    build: _commentaryPair,
+  ),
+  Collection(
+    id: 'vetera-commentaries-b',
+    title: 'Vetera Novis · Greek commentaries',
+    about:
+        '19 Greek editions with matching English section references. Optional downloads outside store builds.',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Vetera Novis',
+    source: 'https://veteranovis.org',
+    build: _commentaryPair,
   ),
   Collection(
     id: 'vetera-novis',

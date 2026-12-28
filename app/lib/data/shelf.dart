@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show compute, kIsWeb;
+import 'package:flutter/foundation.dart' show compute, kIsWeb, mapEquals, setEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -960,6 +960,12 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
+  /// Reading progress belongs to the exact installed edition and stays local.
+  Future<Json?> readReadingProgress(String id) => _json('reading-plan-$id.json');
+
+  Future<void> writeReadingProgress(String id, Json progress) =>
+      _save('reading-plan-$id.json', progress);
+
   Future<Json?> _json(String name) async {
     final bytes = await _storage.read(name);
     return bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
@@ -981,6 +987,10 @@ class Shelf extends ChangeNotifier
   /// Finds out which models there are. Opening the folder can wait until
   /// somebody wants to translate.
   Future<void> loadModels() async {
+    final wasKnown = _modelsKnown;
+    final prevModels = installedModels;
+    final prevStored = storedModels;
+    final prevPrepared = prepared;
     installedModels = await _models.installed();
     storedModels = switch (_models) {
       build.StoredModelFiles(:final storedFiles) => storedFiles,
@@ -988,8 +998,13 @@ class Shelf extends ChangeNotifier
     };
     _modelsKnown = true;
     await _loadPrepared();
-    library.notify();
-    notifyListeners();
+    if (!wasKnown ||
+        !setEquals(prevModels, installedModels) ||
+        !setEquals(prevStored, storedModels) ||
+        !mapEquals(prevPrepared, prepared)) {
+      library.notify();
+      notifyListeners();
+    }
   }
 
   Future<void> _loadPrepared() async => _setPrepared(await _json('meaning.json'));

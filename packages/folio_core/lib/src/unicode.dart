@@ -59,9 +59,25 @@ void _decompose(int rune, List<int> out) {
 /// CJK compatibility ideographs are left as they are.
 List<int> decompose(String text) {
   final out = <int>[];
-  for (final rune in text.runes) {
-    _decompose(rune, out);
+  var mayHaveMarks = false;
+  final len = text.length;
+  for (var i = 0; i < len; i++) {
+    var rune = text.codeUnitAt(i);
+    if (rune >= 0xD800 && rune <= 0xDBFF && i + 1 < len) {
+      final low = text.codeUnitAt(i + 1);
+      if (low >= 0xDC00 && low <= 0xDFFF) {
+        rune = 0x10000 + ((rune - 0xD800) << 10) + (low - 0xDC00);
+        i++;
+      }
+    }
+    if (rune < 0xC0) {
+      out.add(rune);
+    } else {
+      mayHaveMarks = true;
+      _decompose(rune, out);
+    }
   }
+  if (!mayHaveMarks || out.length <= 1) return out;
   // Insertion sort inside each run of marks: runs are a handful long.
   for (var i = 1; i < out.length; i++) {
     final c = combiningClass(out[i]);
@@ -79,6 +95,14 @@ List<int> decompose(String text) {
 
 /// Canonical composition (NFC), with the same exceptions as [decompose].
 String compose(String text) {
+  var ascii = true;
+  for (var i = 0; i < text.length; i++) {
+    if (text.codeUnitAt(i) >= 0x80) {
+      ascii = false;
+      break;
+    }
+  }
+  if (ascii) return text;
   final runes = decompose(text);
   final out = <int>[];
   var starter = -1;

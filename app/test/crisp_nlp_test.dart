@@ -75,6 +75,7 @@ void main() {
   for (final (lang, alias, source) in [
     ('he', 'he-biblical', 'וַיְהִי'),
     ('ar', 'ar-tafsir', 'نَصْرُ'),
+    ('ar', 'ar-tafsir-encoder', 'نَصْرُ'),
   ]) {
     testWidgets('$alias can be selected and downloaded in the reader', (tester) async {
       final builder = PackBuilder(info('book', lang, 'probe'))

@@ -66,11 +66,13 @@ import 'family_page.dart';
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'proofread_page.dart';
 import 'reader/controller.dart';
+import 'reading_plan_dialog.dart';
 import 'screen_page.dart';
 import 'search_page.dart';
 import 'sessions_page.dart';
 import 'settings_page.dart';
 import 'statistics_page.dart';
+import 'thematic_dossier_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';

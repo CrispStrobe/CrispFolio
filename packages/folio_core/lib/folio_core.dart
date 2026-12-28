@@ -80,3 +80,8 @@ export 'src/wroot_evidence.dart';
 
 export 'src/edition_citation.dart';
 export 'src/aristotle_chapters.dart';
+export 'src/reading_plan.dart';
+export 'src/usage_rights.dart';
+export 'src/thematic_dossier.dart';
+export 'src/passage_provider.dart';
+export 'src/read_along.dart';

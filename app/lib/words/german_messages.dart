@@ -2,6 +2,68 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'CrispNLP v3 (Qurʾanic Arabic, contextual)': 'CrispNLP v3 (Koranarabisch, kontextbezogen)',
+  "Vetera Novis · Greek philosophy in English": "Vetera Novis · Griechische Philosophie auf Englisch",
+  "20 commentaries in English and one Greek text. Two historical translations and 18 provisional AI translations.": "20 englische Kommentare und ein griechischer Text. Zwei historische Übersetzungen und 18 vorläufige KI-Übersetzungen.",
+  "Public domain or CC BY 4.0 by edition": "Je nach Ausgabe gemeinfrei oder CC BY 4.0",
+  "Vetera Novis · Greek commentaries": "Vetera Novis · Griechische Kommentare",
+  "19 Greek editions with matching English section references. Optional downloads outside store builds.": "19 griechische Ausgaben mit entsprechenden englischen Abschnittsnummern. Optionaler Download außerhalb der Store-Versionen.",
+  "Unsupported commentary language": "Nicht unterstützte Kommentarsprache",
+  "Wrong commentary witness language": "Falsche Sprache der Kommentarausgabe",
+  "Missing or repeated commentary section ID": "Fehlende oder doppelte Abschnittskennung im Kommentar",
+  "Empty commentary section": "Leerer Kommentarabschnitt",
+  "No commentary sections": "Keine Kommentarabschnitte",
+  "Provisional AI working translation": "Vorläufige KI-Arbeitsübersetzung",
+  "Historical human translation": "Historische Übersetzung von Menschenhand",
+  "Corrected digital Greek edition": "Korrigierte digitale griechische Ausgabe",
+  "Greek edition; digitization review required": "Griechische Ausgabe, Digitalisierung zu prüfen",
+  "Creation": "Schöpfung",
+  "Mercy": "Barmherzigkeit",
+  "Justice": "Gerechtigkeit",
+  "Hospitality": "Gastfreundschaft",
+  "Flood": "Sintflut",
+  "Hebrew Bible": "Hebräische Bibel",
+  "New Testament": "Neues Testament",
+  "Quran": "Koran",
+  "allowed": "zulässig",
+  "conditional": "unter Bedingungen",
+  "prohibited": "nicht zulässig",
+  "unknown": "ungeklärt",
+  "Source, credit or applicable licence is unresolved.":
+      "Quelle, Urheberangabe oder Lizenz ungeklärt.",
+  "The recorded licence excludes commercial use.":
+      "Die erfasste Lizenz schließt kommerzielle Nutzung aus.",
+  "Check the exact unchanged-text grant and provider terms; no adaptation is implied.":
+      "Unveränderte Textnutzung und Anbieterbedingungen genau prüfen; keine Bearbeitungserlaubnis vorausgesetzt.",
+  "AI use requires separate review of text, annotation, provider and data terms.":
+      "KI-Nutzung erfordert eine gesonderte Prüfung von Text-, Annotations-, Anbieter- und Datenbedingungen.",
+  "Recorded public-domain or CC0 status; retain provenance and verify territory and provider terms.":
+      "Gemeinfreiheit oder CC0 erfasst; Herkunft dokumentieren und Gebiet sowie Anbieterbedingungen prüfen.",
+  "Only qualifying noncommercial use; retain notices and meet any share-alike obligations.":
+      "Nur zulässige nichtkommerzielle Nutzung; Hinweise erhalten und etwaige Share-Alike-Pflichten erfüllen.",
+  "Retain credit and licence; meet applicable share-alike or copyleft obligations.":
+      "Urheberangabe und Lizenz erhalten; geltende Share-Alike- oder Copyleft-Pflichten erfüllen.",
+  "Retain required credit, notices and licence; verify edition and provider terms.":
+      "Erforderliche Urheberangaben, Hinweise und Lizenz erhalten; Ausgabe und Anbieterbedingungen prüfen.",
+  "Opening of the creation narrative.": "Beginn der Schöpfungserzählung.",
+  "Creation in the Johannine prologue.": "Schöpfung im Johannesprolog.",
+  "Heaven and earth in a discourse about divine signs.":
+      "Himmel und Erde im Zusammenhang göttlicher Zeichen.",
+  "Divine self-description and compassion.": "Göttliche Selbstbeschreibung und Erbarmen.",
+  "An injunction to be merciful.": "Aufforderung zur Barmherzigkeit.",
+  "Moses narrative and the scope of mercy.": "Mose-Erzählung und Reichweite der Barmherzigkeit.",
+  "Justice in the appointment of judges.": "Gerechtigkeit bei der Einsetzung von Richtern.",
+  "Justice, mercy and faith in a critique of conduct.":
+      "Gerechtigkeit, Barmherzigkeit und Glaube in einer Verhaltenskritik.",
+  "Witnessing justly even against personal interests.":
+      "Gerechtes Zeugnis auch gegen eigene Interessen.",
+  "Abraham encounters three visitors.": "Abraham begegnet drei Besuchern.",
+  "Hospitality and the reception of strangers.": "Gastfreundschaft und Aufnahme Fremder.",
+  "Opening of the account of Abraham’s honoured guests.":
+      "Beginn der Erzählung von Abrahams geehrten Gästen.",
+  "Announcement of the flood to Noah.": "Ankündigung der Flut an Noach.",
+  "Noah’s days in an eschatological comparison.": "Die Tage Noachs im eschatologischen Vergleich.",
+  "Noah instructed to build the ark.": "Noach erhält den Auftrag zum Bau der Arche.",
   "Public domain and CC BY-SA 3.0 US, depending on the edition":
       "Je nach Ausgabe gemeinfrei oder CC BY-SA 3.0 US",
   "Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.": "Project Gutenberg, Internet Archive und Perseus Digital Library. Quelle und Lizenz stehen bei der jeweiligen Ausgabe.",

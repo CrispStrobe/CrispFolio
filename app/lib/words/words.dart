@@ -203,7 +203,11 @@ String trTitle(String title) => FolioWords(appLanguage).title(title);
 
 extension ShownInfo on core.PackInfo {
   String get shownTitle => trTitle(title);
-  String? get shownEdition => edition == null ? null : trTitle(edition!);
+  String? get shownEdition => edition == null
+      ? null
+      : id.startsWith('vetera-commentaries-')
+      ? trMessage(edition!)
+      : trTitle(edition!);
 }
 
 /// The names of grammar in [english], as `folio_core` gives them.

@@ -1238,3 +1238,10 @@ Names in Latin, German, English and French come from the pipelines that analyse 
 ### Scholarly medieval e-texts (MED-17–23)
 
 See [MEDIEVAL_ETEXTS.md](MEDIEVAL_ETEXTS.md) for per-edition admission, high-quality TEI download inventory, publication verification and remaining discovery-only sources. The new catalogues use the reviewed openMGH and School of Salamanca edition headers, not raw OCR.
+
+## Greek and English commentary editions
+
+The [Vetera Novis register](VETERA-COMMENTARIES.md) covers 20 paired works.
+The [source records](../tool/vetera_commentaries.json) identify the source,
+credit, terms, language and translation status of each witness. Greek and
+English sections share identifiers. Word links require separate review.
