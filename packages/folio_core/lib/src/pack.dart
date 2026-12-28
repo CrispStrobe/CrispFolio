@@ -300,16 +300,21 @@ class Pack {
   late final Strings refs = _table('refs');
   late final Strings _leads = _table('leads');
   late final Uint32List _starts = _words('starts');
+  static int _dots(String ref) {
+    var count = 0;
+    for (var i = 0; i < ref.length; i++) {
+      if (ref.codeUnitAt(i) == 0x2E) count++;
+    }
+    return count;
+  }
+
   late final ({Map<String, int> exact, int maxDots}) _refsMeta = () {
     final map = <String, int>{};
     var maxDots = 0;
     for (var i = 0; i < refs.length; i++) {
       final r = refs[i];
       map[r] = i;
-      var dots = 0;
-      for (var j = 0; j < r.length; j++) {
-        if (r.codeUnitAt(j) == 0x2E) dots++;
-      }
+      final dots = _dots(r);
       if (dots > maxDots) maxDots = dots;
     }
     return (exact: map, maxDots: maxDots);
@@ -415,11 +420,7 @@ class Pack {
     // A proper prefix of any ref in this pack must have fewer dots than the
     // deepest ref. Skip building [_prefixIndex] when [ref] cannot be a prefix
     // (e.g. a verse omitted by one Bible edition during parallel scrolling).
-    var dots = 0;
-    for (var i = 0; i < ref.length; i++) {
-      if (ref.codeUnitAt(i) == 0x2E) dots++;
-    }
-    if (dots >= meta.maxDots) return const [];
+    if (_dots(ref) >= meta.maxDots) return const [];
     return _prefixIndex[ref] ?? const [];
   }
 
@@ -444,8 +445,11 @@ class Pack {
       ];
     }
     // Both ends are there, but the wrong way round.
-    if (ref.split(RegExp('[-–]')) case [final a, final b]
-        when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
+    final ends = ref.split(RegExp('[-–]'));
+    if (ends case [
+      final a,
+      final b,
+    ] when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
       return found;
     }
     final numbers = ref.replaceAll(_quarter, '');
