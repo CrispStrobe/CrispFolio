@@ -116,7 +116,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `talmud-novellae` | Sefaria-Export | 140 works | Public domain | Rabbeinu Chananel, Rabbeinu Gershom, Ramban, Ritva, Tosafot Rid, Rosh, Ri Migash, Yad Ramah, Maharsha on the legends, and two tractates of Rashba, 5.3 million words, unpointed. A program found the lines. Same list, see below |
 | `talmud-acharonim` | Sefaria-Export | 227 works | Public domain | *Shita Mekubetzet*, *Chokhmat Shlomo*, Maharsha on the laws, Maharam, Maharam Schiff, *Be'er Sheva*, *Penei Yehoshua*, *Gevurat Ari*, Akiva Eiger, Chatam Sofer and Rashash, 9.7 million words, unpointed. A program found the lines. [Files and versions](../tool/sefaria_acharonim_works.json), see below |
 | `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
-| `mishneh-torah-commentaries` | Sefaria-Export and Hebrew Wikisource | 305 works | 291 public domain, *Kessef Mishneh* CC BY-SA 4.0 | Joseph Karo's *Kessef Mishneh* and forty other commentaries on Maimonides' code from *Migdal Oz* to *Ohr Sameach*, a text for each book, 11.9 million words, unpointed. [Files and versions](../tool/sefaria_maimonides_works.json), see below |
+| `mishneh-torah-commentaries` | Sefaria-Export and Hebrew Wikisource | 308 works | 291 public domain, 17 CC BY-SA 4.0 | Joseph Karo's *Kessef Mishneh*, some chapters of *Maggid Mishneh*, and forty other commentaries on Maimonides' code from *Migdal Oz* to *Ohr Sameach*, a text for each book, 12 million words, unpointed. [Files and versions](../tool/sefaria_maimonides_works.json), see below |
 | `mishnah-commentaries` | Sefaria-Export | 20 works | 20 public domain | Maimonides, Rash, Bartenura, *Melekhet Shelomoh*, *Tosafot Yom Tov*, *Yachin* and *Boaz*, and others, 7.3 million words, unpointed. [Files and versions](../tool/sefaria_library_works.json), see below |
 | `yerushalmi-commentaries` | Sefaria-Export | 308 works | Public domain | Thirteen commentaries from the edition of Piotrków 1898–1900, a text for each tractate, 5.7 million words. [Files and versions](../tool/sefaria_yerushalmi_works.json), see below |
 | `hebrew-law` | Sefaria-Export | 184 works | 177 public domain, 7 CC BY-SA 4.0 | The Rif and the Rosh with their commentaries, the Tur with *Beit Yosef*, *Bach* and others, more than 50 commentaries on the Shulchan Arukh, *Ohr Zarua*, *Mishnah Berurah*, *Arukh HaShulchan* and more, 48.7 million words. Same list, see below |
@@ -798,10 +798,14 @@ reason for the difference. Nobody says who pointed the files called “Sefaria V
   tell; and Steinsaltz (CC BY-NC).
 
   *Kessef Mishneh* (14 texts, 1.1 million words) is from Hebrew Wikisource, which has all 83 treatises, by Wikimedia's dump of December
-  2023. The app gets each page from Hugging Face's interface to that dump, and checks its SHA-256. `python3 tool/kessef_mishneh.py`
+  2023. The app gets each page from Hugging Face's interface to that dump, and checks its SHA-256. `python3 tool/wikisource_maimonides.py`
   finds the pages. They have only the chapters, so the import finds the halakhah by the words that a comment quotes
-  ([how, and how often it is right](DESIGN.md#kessef-mishneh)). The dump lacks what Wikisource makes with templates: about 1,450 references, mostly pages
+  ([how, and how often it is right](DESIGN.md#kessef-mishneh-and-maggid-mishneh)). The dump lacks what Wikisource makes with templates: about 1,450 references, mostly pages
   of the Talmud, 609 of them in *Shoftim*. The import warns of these.
+
+  *Maggid Mishneh* (3 texts, 90,000 words) is from there too, but only some chapters: *Shabbat* 1–10, the whole of *Rest on the Tenth of
+  Tishrei*, *Fasts*, *Megillah and Hanukkah*, *Plaintiff and Defendant* and *Inheritances*, *Leavened Bread* 1–5, 7 and 8, *Creditor and Debtor* 1–9,
+  and single chapters of others. Four lines on *Forbidden Intercourse* are left out.
 - **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
 
 ### Hebrew books from Wikisource

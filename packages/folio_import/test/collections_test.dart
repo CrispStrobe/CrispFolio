@@ -594,6 +594,31 @@ void main() {
     ]);
     expect(problems.warnings, {'reference that the source lacks': 1, 'category left out': 1});
 
+    // Maggid Mishneh has the numbers of some of the halakhot.
+    const chapter = '''
+פרק 1
+הלכות ב-ג
+- זה פשוט:
+ג'- שם בגמרא:
+"הלכה א - ב
+שם:
+''';
+    expect((jsonDecode(commentsByWords(chapter, jsonEncode(code), problems)) as Map)['text'], [
+      [
+        ['שם:'],
+        ['- זה פשוט:'],
+        ["ג'- שם בגמרא:"],
+      ],
+      <Object?>[],
+    ]);
+    final maggid = (await worksOf(
+      named('mishneh-torah-commentaries'),
+    )).singleWhere((w) => w.id == 'mishneh-torah-commentaries.maggid-mishneh.nashim');
+    expect(
+      maggid.place,
+      matches(RegExp(r'^Marriage=\d+\*1:[0-9a-f]{64}:.*\|Divorce=\d+\*1\+\d+\*13:')),
+    );
+
     final karo = (await worksOf(
       named('mishneh-torah-commentaries'),
     )).singleWhere((w) => w.id == 'mishneh-torah-commentaries.kessef-mishneh.haflaah');
@@ -607,7 +632,8 @@ void main() {
                 ? {
                     'rows': [
                       {
-                        'row': {'text': page},
+                        'row_idx': 55840,
+                        'row': {'title': '', 'text': page},
                       },
                     ],
                   }
@@ -617,7 +643,8 @@ void main() {
       }),
       throwsFormatException,
     );
-    expect(asked, hasLength(8));
+    // One request for the four pages, and one for each treatise.
+    expect(asked, hasLength(5));
   });
 
   test('sections that the Mishneh Torah of Sefaria lacks are from Wikisource', () async {
