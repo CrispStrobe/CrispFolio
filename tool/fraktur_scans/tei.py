@@ -13,6 +13,7 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     before    `volume`, `starts` and `end` of an earlier volume, where the sermons run through two
     letters   by volume: number, title, first page and top of the text, last page and its end, how many sections; each section has a heading. With `cap` they are named, `1. Cap.`; a book of such pieces has them too
     summed    what a letter says stands in spaced type below its title and becomes part of it
+    speakers  the letters before the speeches of a dialogue, `AB`; every speech is a paragraph
     rites     of `letters`: an order of service; every rubric, answer and prayer is a paragraph, and the numbered headings begin sections
     verses    the text of a chapter may begin with a verse in spaced type like the heading above it
     summary   the same as `summaries` for a book that has neither chapters nor speeches; [page, top] says where the text begins
@@ -516,7 +517,7 @@ def letters(w):
     """Letters whose sections have headings of their own, `2. Von der Demuth.`; the introductions above them are left out."""
     out = []
     for (n, title, a, top, z, end, last), v in sorted(
-        ((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: (int(re.match(r'\d+', str(x[0][0]))[0]), str(x[0][0]))
+        ((x, v) for v, L in w['letters'].items() for x in L), key=lambda x: (int(re.match(r'\d*', str(x[0][0]))[0] or 0), str(x[0][0]))
     ):
         if 'rites' in w:
             S = [(None, [])]
@@ -724,6 +725,23 @@ def shorter(T):
         yield ' '.join(part)
 
 
+def spoken(T, who):
+    """In a dialogue every speech is a paragraph of its own; `who` are the letters of the speakers, `A. … B. …`."""
+    out, now = [], ''
+    for t in T:
+        at = 0
+        for m in re.finditer(rf'(?:^|(?<= )(?<!z\. ))([{who}])\. (?=[„(\[.…]*[A-ZÄÖÜ])', t):
+            # only the other one can take the word
+            if m.start() and m[1] == now:
+                continue
+            now = m[1]
+            if m.start():
+                out.append(t[at : m.start()].strip())
+                at = m.start()
+        out.append(t[at:])
+    return out
+
+
 def divided(T):
     """Passages of more than 600 words are divided at their paragraphs."""
     out, size = [[]], 0
@@ -757,6 +775,8 @@ def tei(w, books):
                 )
             for k, T, *title in S:
                 T = [t for t in map(clean, shorter(joined(T))) if t]
+                if 'speakers' in w:
+                    T = spoken(T, w['speakers'])
                 for i, t in enumerate(T):
                     T[i], deep = unopened(t, deep)
                 parts = [T]
