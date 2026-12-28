@@ -483,6 +483,34 @@ void main() {
     expect((sisyphus.original, sisyphus.translators.single.translator), (false, null));
   });
 
+  test('works in volumes by nobody known are told apart by their titles', () {
+    final works = Corpus.of(
+      [
+        for (final id in ['a', 'b'])
+          _info(id, 'Passiones', author: 'Various authors', language: 'la'),
+      ],
+      factsOf,
+      within: {
+        'a': const [
+          WorkWithin(author: 'Anonymous', title: 'Vita S. Lupi', place: '7', language: 'la'),
+          WorkWithin(author: 'Anonymous', title: 'Vita S. Afrae', place: '9', language: 'la'),
+        ],
+        'b': const [
+          WorkWithin(author: 'Anonymous', title: 'Vita S. Lupi', place: '3', language: 'la'),
+        ],
+      },
+    ).authors.singleWhere((a) => a.author == 'Anonymous').works;
+    expect(
+      {
+        for (final w in works) w.title: [for (final t in w.variants) '${t.id} ${w.placeIn(t.id)}'],
+      },
+      {
+        'Vita S. Lupi': ['a 7', 'b 3'],
+        'Vita S. Afrae': ['a 9'],
+      },
+    );
+  });
+
   test('one work has different numbers, spellings and titles in the collections', () {
     final all = corpus([
       _info('tlg0059.tlg001.perseus-grc1', 'Euthyphro', author: 'Plato'),
