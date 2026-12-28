@@ -79,9 +79,11 @@ class CatalogAudit(unittest.TestCase):
             for actual, source in zip(generated, expected):
                 self.assertEqual(actual, source, source[0])
 
-    def test_author_and_otzar_editions_match_their_receipts(self):
+    def test_published_editions_match_their_receipts(self):
         rows = list(verify_catalog.entries())
         for prefix, batches in [
+            ("ref-transcriptions.", [("ref_transcriptions_published", "ref_transcriptions_published")]),
+            ("zwingli-oll.", [("zwingli_oll_published", "zwingli_oll_published")]),
             ("author-expansion.", [("author_expansion_published", "author_expansion_published")]),
             ("otzar-", [("otzar_revision", "otzar_editions"),
                         ("otzar_followup_revision", "otzar_followup_editions")]),
