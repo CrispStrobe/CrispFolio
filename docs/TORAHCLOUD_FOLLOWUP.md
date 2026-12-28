@@ -22,3 +22,19 @@ The [Wikisource discovery report](../tool/torahcloud_wikisource_candidates.json)
 - Menorat HaMaor, Sha'arei Orah and Aderet Eliyahu: multiple authors/works share titles. Identify the TorahCloud entry's author before claiming parity. Menorat HaMaor of Isaac Aboab already appears in local Hebrew Wikisource registry; Alnakawa is distinct.
 
 No clearance from TorahCloud itself has been assumed. Treat Wikimedia transcription layers as Tier B SA unless independent public-domain evidence establishes a different source. Record old printed edition, revision IDs and source attribution; defer poor OCR.
+
+## TC-05/06 update: exact tractate payloads
+
+The second acquisition pass verified 253 unchanged, independently sourced Sefaria exports (26,985,959 bytes; 100,888 nonempty source segments): 63/63 Romm Mishnah originals (PD), 37/37 Wikisource Bavli originals (SA), 63 Joshua Kulp *Mishnah Yomit* entries (CC BY), 83 CC0 Sefaria Community Translation entries, six English Wikisource Talmud entries (SA), and A. Cohen's 1921 *Tractate Berakot* (PD). English versions include partial translations and commentary/explanation; no comprehensive translation claim. 18 sparse alternatives and a missing Gorfinkle export were rejected. The chapter/daf audit retains original slots and gaps rather than renumbering. The actual Dart importer opens all 253 files, yielding 100,864 reader passages. The Hebrew/Aramaic Bavli is recorded as mixed but indexed as `arc`, with the upstream `he` export code explicitly preserved and checked.
+
+See `tool/prepare_torahcloud_tractates.py` and `tool/torahcloud_tractate_payload_audit.json`. The 63 existing direct Mishnah reader IDs now carry an explicit exact-edition PD label; unmatched future versions are not inferred PD. The separate HF snapshot retains the existing legacy reader IDs/links and supports integrity-checked downloads. The 253 additions plus original 71 form one 324-file registry (129,203,167 bytes, 271 Tier A / 53 Tier B). A dry-run catalogue merge against HF revision `6a0e6c7bdb36030f42cd098a82f91a151082cdf1` found no duplicate hashes or paths, with 324 new variants and 138 new work IDs. This is not a publication receipt.
+
+The new structural candidate report `tool/torahcloud_tractate_alignment_audit.json` distinguishes common paths from equal section schemas, never semantic translation links.
+
+### Kaufmann manuscript: rights discrepancy
+
+The [2017 source edition by Rabbi Dan Be'eri](https://archive.org/details/MishnaCorrectedKaufman00WHOLE) explicitly lists CC BY-SA 3.0 at the source-item level, despite many Sefaria versions being tagged PD. The modern editor also added vocalization, corrections and explanatory material. Do not copy those PD-labelled Sefaria derivatives into Tier A. The original source DOCX was retrieved and checked against Internet Archive's SHA-1 and our SHA-256; see `tool/torahcloud_kaufmann_rights.json`. It is an editable text (not OCR), with 57,841 nonempty XML paragraphs, not 57,841 Mishnah units. Canonical segmentation and attribution are still required before publishing this separate Tier B source. No source DOCX or derivative claimed published here.
+
+### Publication
+
+Reuse the queued branch-scoped publisher rather than create more free-tier CI jobs. Its checkout targets the current branch; publication verifies version API data and source checksums, updates catalogue tables against the current HF parent, verifies remote bytes and tables, then creates the receipt and pins. The publisher now uses bounded six-worker verification to reduce runner time. No receipt is generated for local dry runs.
