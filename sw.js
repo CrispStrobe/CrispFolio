@@ -1,9 +1,10 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-45950819';
+const CACHE_VERSION = '0.2.0+2-bf50a5bce';
 const PREFIX = 'crispfolio-' + self.registration.scope + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
 const PRECACHE_URLS = [
   "./",
+  "./.github/workflows/pages.yml",
   "./assets/AssetManifest.bin",
   "./assets/AssetManifest.bin.json",
   "./assets/FontManifest.json",
@@ -67,8 +68,10 @@ const PRECACHE_URLS = [
   "./main.dart.mjs",
   "./main.dart.wasm",
   "./manifest.json",
+  "./model-inventory.json",
   "./ocr_browser.mjs",
   "./privacy.html",
+  "./reader-release.json",
   "./scan_document.mjs",
   "./version.json",
   "./worker.js",
