@@ -60,4 +60,4 @@ The result is one `<volume>.rows.jsonl.gz` for each volume, about 3.5 MB: per pa
 5. Ask the owner, then upload the packs to `cstr/crispfolio-sources`, where they stay for good, and only then land steps 2 and 3: the app
    offers what the catalogue lists. Name the model and its licence (CC BY 4.0) in the notes of the collection and in SOURCES.md.
 
-Later: the Latin column as the translation of the Greek one (GRC-OCR-5), and the model in the app through CrispEmbed.
+Later: the model in the app through CrispEmbed.

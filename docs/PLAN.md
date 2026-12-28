@@ -104,9 +104,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   for the tables: verse, Hebrew, Aquila, Symmachus, Septuagint, Theodotion.
 - **GRC-OCR-7**. Read the Greek of volumes 41 to 43 and of 16 part 3 from the pictures, too, and replace the packs if better. Their text by the Internet Archive has 83, 83 and only 69 % of
   the Greek words right as far as other texts have them.
-- **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
-  again with `word_pairs.dart` when some ten more volumes are read, and compare
-  with the figures there.
 - **GRC-OCR-6**. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it) against the scans in both languages.
   The Latin packs need no new edition for the newer column detection: volumes 65 and 149 gained 0.07 % known words (2026-12-28).
 
