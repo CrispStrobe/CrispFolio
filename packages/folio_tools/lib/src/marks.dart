@@ -466,6 +466,16 @@ bool isUncalibratedMark(PackInfo text, AddedMarks mark) =>
       text.language,
     ).any((m) => m.uncalibrated && !isMarkedWithout(text, m) && hasAddedMarks(text));
 
+final Map<String, CatalogueEntry> _marksCatalogueById = () {
+  final wanted = _advice.values.toSet();
+  final out = <String, CatalogueEntry>{};
+  for (final e in catalogue) {
+    final id = e.info().id;
+    if (wanted.contains(id)) out.putIfAbsent(id, () => e);
+  }
+  return out;
+}();
+
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {
   var id = hasOptionalMarks(text.language) ? _advised(text.language) : null;
@@ -477,7 +487,7 @@ CatalogueEntry? marksFor(PackInfo text) {
     }
     id = _advice['hbo'];
   }
-  return id == null ? null : catalogue.where((e) => e.info().id == id).firstOrNull;
+  return id == null ? null : _marksCatalogueById[id];
 }
 
 /// Further texts for [text], from which more words are learnt than from that of

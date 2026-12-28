@@ -12,16 +12,31 @@ const lemmaNote = 'A program assigned the dictionary forms. Expect one word in t
 bool _sameLanguage(PackInfo a, PackInfo b) =>
     a.language.split('-').first == b.language.split('-').first;
 
+final Map<String, CatalogueEntry> _formsByLanguage = () {
+  final out = <String, CatalogueEntry>{};
+  for (final e in catalogue) {
+    final i = e.info();
+    if (Lemmatizer.isFormList(i)) out.putIfAbsent(i.language.split('-').first, () => e);
+  }
+  return out;
+}();
+
+final Map<String, CatalogueEntry> _inflectionById = () {
+  final out = <String, CatalogueEntry>{};
+  for (final e in catalogue) {
+    final id = e.info().id;
+    if (id.startsWith('inflection-')) out.putIfAbsent(id, () => e);
+  }
+  return out;
+}();
+
 /// The list of word forms that can be downloaded for the language of [text].
-CatalogueEntry? formsFor(PackInfo text) => catalogue
-    .where((e) => Lemmatizer.isFormList(e.info()) && _sameLanguage(e.info(), text))
-    .firstOrNull;
+CatalogueEntry? formsFor(PackInfo text) => _formsByLanguage[text.language.split('-').first];
 
 /// The inflection tables for the language of [text], which know many more
 /// forms. They are of use together with what [formsFor] gives.
-CatalogueEntry? inflectionFor(PackInfo text) => catalogue
-    .where((e) => e.info().id == 'inflection-${text.language.split('-').first}')
-    .firstOrNull;
+CatalogueEntry? inflectionFor(PackInfo text) =>
+    _inflectionById['inflection-${text.language.split('-').first}'];
 
 /// What is installed to learn dictionary forms from: lists of word forms, and
 /// texts that people have analysed. Lists come first.

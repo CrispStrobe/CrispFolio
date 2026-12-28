@@ -482,7 +482,7 @@ class _ReadingAidsState extends State<ReadingAids> {
     }
     if (kinds == null || kinds.any(_modelKinds.contains)) {
       final shelf = ShelfScope.of(context);
-      WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
+      WidgetsBinding.instance.addPostFrameCallback((_) => shelf.ensureModelsLoaded().ignore());
     }
   }
 
