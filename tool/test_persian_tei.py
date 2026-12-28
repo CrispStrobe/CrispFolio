@@ -154,13 +154,23 @@ class PersianTei(unittest.TestCase):
 
     def test_a_retelling_has_the_verses_of_a_place_in_one_passage(self):
         page = 'place\tpage\tline\tnote\n7.2\t1\ta\t\n7.2\t1\tb\tA note.\nw1\t2\tc\t\n5.1.3-8\t2\td\t\n'
-        work = {**WORK, 'form': 'retelling', 'table': 't.tsv', 'scans': 'a, b'}
+        work = {**WORK, 'form': 'retelling', 'table': 't.tsv', 'scans': 'a, b', 'compared': 'the texts of two printings'}
         tei = persian_tei.convert(work, page)
         self.assertEqual(places(tei)[0], {'7.2': 'a / bA note.', 'w1': 'c', '5.1.3-8': 'd'})
         self.assertIn('<ab>a /\nb<note>A note.</note></ab>', tei)
         self.assertIn('the texts of two printings that were compared', tei)
         with self.assertRaises(AssertionError):
             persian_tei.convert(work, page + '7.2\t3\te\t\n')
+
+    def test_the_pieces_of_prose_have_the_numbers_of_one_or_several_paragraphs(self):
+        page = 'place\tpage\tkind\ttext\n4.1.2-3\t1\ttitle\tOf & Fire\n4.1.2-3\t1\t\tFire{A note.}, then.\n4.1.2-3\t1\t\tNext.\n1.5\t2\t+\tMore.\n'
+        work = {**WORK, 'form': 'prose', 'table': 't.tsv', 'scans': 'a, b'}
+        tei = persian_tei.convert(work, page)
+        self.assertIn('n="2-3">\n<head>Of &amp; Fire</head>\n<p>Fire<note>A note.</note>, then.</p>\n<p>Next.</p>\n</div>', tei)
+        self.assertIn('<div type="textpart" n="1">\n<div type="textpart" n="5">\n<p>More.</p>', tei)
+        self.assertIn('an abridgement in an order of its own', tei)
+        with self.assertRaises(AssertionError):
+            persian_tei.convert(work, page + '4.1.2-3\t3\t\tAgain.\n')
 
 
 if __name__ == '__main__':

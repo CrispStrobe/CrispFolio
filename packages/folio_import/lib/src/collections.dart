@@ -583,7 +583,7 @@ const _bothScriptsNote =
 /// The same for later ones: Migne read column by column, with the letters A to D (of the Patrologia Graeca the legible
 /// columns of the volumes that `clement315` does not have), and Cusanus with abbreviations written out.
 const _scannedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/83d9e8dd9e7160e29cfb6af094f31ca04664323a/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/2d4df18182a6ebc88852f31105a7aac3dc2a23b3/packs';
 
 Uri _additionalSource(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -664,7 +664,7 @@ const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
 /// Where the Persian works from Ganjoor and the translations of Persian poets are, as tool/ganjoor_tei.py
 /// and tool/persian_tei.py make them.
-const _persianCommit = '17aa9e7faf5922d8b6c1d62e6fae68f01efa99c2';
+const _persianCommit = 'bca55be6e517432251f35267e712a3df83f52ebc';
 
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
@@ -1675,8 +1675,8 @@ final List<Collection> collections = [
     title: 'Persian Poets in English and German',
     about:
         'Older translations that stand beside the Persian text: Rumi’s Masnavi, the first book and selections from '
-        'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, and Hafez; '
-        'the Bustan and Hafez also in German',
+        'all six, Khayyam’s quatrains, Attar’s Conference of the Birds, Saadi’s Golestan and Bustan, Iqbal, '
+        'Ghazali’s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Project Gutenberg and the Internet Archive, with the numbers of the Persian couplets that were found for this program',
@@ -1698,6 +1698,8 @@ final List<Collection> collections = [
       'FitzGerald rendered Khayyam very freely; 41 of his 101 stanzas stand beside a Persian quatrain.',
       'His Bird-Parliament retells about a quarter of Attar’s poem in an order of its own. Each passage has the '
           'number of the tale or of the couplets that it retells, such as 7.2 or 19.2.38-47.',
+      'Field’s Alchemy of Happiness, made from a Hindustani version, has something for one in eight of Ghazali’s '
+          'paragraphs. Each passage has the number of the Persian paragraphs that it renders or sums up.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(

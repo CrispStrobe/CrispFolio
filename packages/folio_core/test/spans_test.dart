@@ -33,6 +33,19 @@ void main() {
     expect(alongside(free, free.find('w1').single, poem), isEmpty);
   });
 
+  test('a passage may have several sections', () {
+    final digest = text('en', 'en', {'1.3': words('en', '13'), '1-2': words('en', '1')});
+    List<String> beside(String ref) => [
+      for (final p in alongside(poem, poem.find(ref).single, digest)) digest.refs[p],
+    ];
+    // What stands beside the place alone goes before.
+    expect(beside('1.3'), ['1.3']);
+    expect(beside('1.4'), ['1-2']);
+    expect(beside('2.12'), ['1-2']);
+    expect(alongside(digest, digest.find('1-2').single, poem), hasLength(24));
+    expect(partsBeside(poem, poem.find('2.5').single, digest), hasLength(24));
+  });
+
   test('the numbers that a passage has are read together', () {
     expect(partsBeside(poem, poem.find('1.3').single, free), [1, 2, 3, 4]);
     expect(partsBeside(poem, poem.find('1.7').single, free), isNull);

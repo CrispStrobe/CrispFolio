@@ -4156,6 +4156,16 @@
    "legible": "grc",
    "read": "tool/read_greek.py"
   },
+  "migne-graeca.141.grc": {
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_141",
+   "from": "https://archive.org/download/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_141/bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_141_djvu.xml",
+   "columns": [
+    "141"
+   ],
+   "bytes": 2489525,
+   "legible": "grc",
+   "read": "tool/read_greek.py"
+  },
   "migne-graeca.41.la": {
    "scan": "patrologiaecurs126migngoog",
    "from": "https://archive.org/download/patrologiaecurs126migngoog/patrologiaecurs126migngoog_djvu.xml",
