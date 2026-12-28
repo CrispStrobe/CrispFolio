@@ -63,12 +63,31 @@ class InterlinearText extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final source = readingStyle(context, pack.info.language, size);
+    final mutedSource = source.copyWith(color: colors.onSurfaceVariant);
     final small = theme.textTheme.bodySmall!.copyWith(fontSize: size * 0.72, height: 1.35);
     final other = translation;
     final below = other == null
         ? null
         : readingStyle(context, other.info.language, size * 0.84).copyWith(height: 1.35);
+    final mutedBelow = below?.copyWith(color: colors.onSurfaceVariant);
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+    final otherDirection = other != null && other.info.rightToLeft
+        ? TextDirection.rtl
+        : TextDirection.ltr;
+    final checkScores = scoreColors || scoreLabels;
+    final hasSourceScores =
+        checkScores &&
+        (pack.hasLayer('mt-score') ||
+            (originals != null && other != null && pack.hasLayer(linkLayer(other.info.id))));
+    final otherScoreReader = other != null && checkScores
+        ? WordScoreReader.of(other, pack.info.id)
+        : null;
+    final otherAfter = other?.layer('after');
+    final hasMarksLayer = points && pack.hasLayer(marksLayer);
+    final hasCounterparts = counterparts.isNotEmpty;
+    final hasMarked = marked.isNotEmpty;
+    final markedBg = hasMarked ? markColor(context) : null;
+    final sel = selected;
 
     Widget unit(InterlinearUnit u) {
       final latin = transliteration
@@ -82,74 +101,95 @@ class InterlinearText extends StatelessWidget {
       final sounds = transliteration
           ? originals?.line(u, OriginalLine.transliteration, caseEndings: caseEndings) ?? ''
           : '';
-      bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;
-      final chosen =
-          (selected != null && within(selected!)) ||
-          [for (var t = u.from; t < u.to; t++) t].any(counterparts.contains);
-      final found = marked.any((m) => within((m.start, m.end)));
+      var chosen = sel != null && u.from < sel.$2 && u.to > sel.$1;
+      if (!chosen && hasCounterparts) {
+        for (var t = u.from; t < u.to; t++) {
+          if (counterparts.contains(t)) {
+            chosen = true;
+            break;
+          }
+        }
+      }
+      var found = false;
+      if (hasMarked) {
+        for (final m in marked) {
+          if (u.from < m.end && u.to > m.start) {
+            found = true;
+            break;
+          }
+        }
+      }
+      var doubtfulMarks = false;
+      if (hasMarksLayer && !hasSourceScores) {
+        for (var t = u.from; t < u.to; t++) {
+          if (AddedMarks.of(pack, t, caseEndings: caseEndings)?.doubtful ?? false) {
+            doubtfulMarks = true;
+            break;
+          }
+        }
+      }
+      final Widget column = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (hasSourceScores)
+            PassageText(
+              pack: pack,
+              from: u.from,
+              to: u.to,
+              style: source,
+              points: points,
+              caseEndings: caseEndings,
+              scoreSource: other?.info.id,
+              scoreLimits: scoreLimits,
+              scoreColors: scoreColors,
+              scoreLabels: scoreLabels,
+              cursor: false,
+            )
+          else
+            Text(
+              points || !caseEndings
+                  ? markedText(pack, u.from, u.to, marks: points, caseEndings: caseEndings).trim()
+                  : u.text(pack).trim(),
+              style: doubtfulMarks ? mutedSource : source,
+              textDirection: direction,
+            ),
+          if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),
+          if (gloss != null) Text(gloss, style: small, textDirection: TextDirection.ltr),
+          if (other != null)
+            _translation(
+              other,
+              u,
+              rendered,
+              below!,
+              mutedBelow!,
+              otherDirection,
+              otherScoreReader,
+              otherAfter,
+              colors,
+            ),
+          if (sounds.isNotEmpty) Text(sounds, style: small, textDirection: TextDirection.ltr),
+        ],
+      );
+      final Widget padded = Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+        child: column,
+      );
+      final Widget box = chosen || found
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                color: chosen ? colors.primaryContainer : markedBg,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: padded,
+            )
+          : padded;
       final child = Semantics(
         button: true,
-        child: InkWell(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: () => onWord(u.from),
-          borderRadius: BorderRadius.circular(6),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-            decoration: BoxDecoration(
-              color: chosen
-                  ? colors.primaryContainer
-                  : found
-                  ? markColor(context)
-                  : null,
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (pack.layerNames.contains('mt-score') ||
-                    originals != null &&
-                        other != null &&
-                        pack.layerNames.contains(linkLayer(other.info.id)))
-                  PassageText(
-                    pack: pack,
-                    from: u.from,
-                    to: u.to,
-                    style: source,
-                    points: points,
-                    caseEndings: caseEndings,
-                    scoreSource: other?.info.id,
-                    scoreLimits: scoreLimits,
-                    scoreColors: scoreColors,
-                    scoreLabels: scoreLabels,
-                  )
-                else
-                  Text(
-                    points || !caseEndings
-                        ? markedText(
-                            pack,
-                            u.from,
-                            u.to,
-                            marks: points,
-                            caseEndings: caseEndings,
-                          ).trim()
-                        : u.text(pack).trim(),
-                    style:
-                        points &&
-                            [
-                              for (var t = u.from; t < u.to; t++)
-                                AddedMarks.of(pack, t, caseEndings: caseEndings),
-                            ].any((m) => m?.doubtful ?? false)
-                        ? source.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)
-                        : source,
-                    textDirection: direction,
-                  ),
-                if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),
-                if (gloss != null) Text(gloss, style: small, textDirection: TextDirection.ltr),
-                if (other != null) _translation(other, u, rendered, below!, colors),
-                if (sounds.isNotEmpty) Text(sounds, style: small, textDirection: TextDirection.ltr),
-              ],
-            ),
-          ),
+          child: box,
         ),
       );
       final request = reveal;
@@ -170,11 +210,14 @@ class InterlinearText extends StatelessWidget {
       );
     }
 
-    return Wrap(
-      textDirection: direction,
-      spacing: 6,
-      runSpacing: 10,
-      children: [for (final u in units) unit(u)],
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: Wrap(
+        textDirection: direction,
+        spacing: 6,
+        runSpacing: 10,
+        children: [for (final u in units) unit(u)],
+      ),
     );
   }
 
@@ -183,8 +226,20 @@ class InterlinearText extends StatelessWidget {
     InterlinearUnit unit,
     String rendered,
     TextStyle below,
+    TextStyle mutedBelow,
+    TextDirection otherDirection,
+    WordScoreReader? scoreReader,
+    Layer? after,
     ColorScheme colors,
   ) {
+    // Fast path: no word scores and link is certain — reuse [rendered] directly.
+    if (scoreReader == null && (rendered.isEmpty || unit.sure)) {
+      return Text(
+        rendered.isEmpty ? '–' : rendered,
+        style: rendered.isEmpty ? mutedBelow : below,
+        textDirection: otherDirection,
+      );
+    }
     final spans = <TextSpan>[];
     final ranges = <(int, int, WordScore)>[];
     var length = 0;
@@ -196,10 +251,6 @@ class InterlinearText extends StatelessWidget {
     if (originals != null || rendered.isEmpty) {
       append(TextSpan(text: rendered.isEmpty ? '–' : rendered));
     } else {
-      final after = other.layer('after')!;
-      final scoreReader = (scoreColors || scoreLabels)
-          ? WordScoreReader.of(other, pack.info.id)
-          : null;
       for (final (i, token) in unit.words.indexed) {
         if (i > 0) {
           final prev = unit.words[i - 1];
@@ -207,7 +258,7 @@ class InterlinearText extends StatelessWidget {
             TextSpan(
               text: token != prev + 1
                   ? ' … '
-                  : after.value(prev).isEmpty
+                  : after!.value(prev).isEmpty
                   ? ''
                   : ' ',
             ),
@@ -240,8 +291,8 @@ class InterlinearText extends StatelessWidget {
     }
     final text = Text.rich(
       TextSpan(children: spans),
-      style: rendered.isEmpty ? below.copyWith(color: colors.onSurfaceVariant) : below,
-      textDirection: other.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      style: rendered.isEmpty ? mutedBelow : below,
+      textDirection: otherDirection,
     );
     return ranges.isEmpty ? text : ScoreHints(ranges: ranges, child: text);
   }
