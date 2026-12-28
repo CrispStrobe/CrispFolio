@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse, json, os, re, time
 from pathlib import Path
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from otzar_acquire import (sha, dump, get, verified_sefaria, dicta_payload, safe_pages,
                            pair_info, canonical, DICTA_GRANT, DICTA_MANIFEST, LICENSES)
@@ -42,8 +43,19 @@ def verify_bytes(r,raw):
 
 def download(rows,output):
     pairs={}
+    author_checks={}
     for r in rows:
+        if r.get("author_evidence"):
+            url=r["author_evidence"];expected=r["source_author_topics"]
+            if url in author_checks and author_checks[url]!=expected:raise ValueError("conflicting author evidence")
+            author_checks[url]=expected
+    def check_author(item):
+        url,expected=item
+        data=json.loads(get(url,"www.sefaria.org"))
+        if "error" in data or data.get("authors")!=expected:raise ValueError("source author topics changed")
+    def fetch(r):
         validate(r)
+        pages=None
         if r["provider"]=="sefaria":
             raw=get(r["source_url"],"storage.googleapis.com")
             v=json.loads(get(r["api"],"www.sefaria.org"))
@@ -54,9 +66,14 @@ def download(rows,output):
             if len(archive)!=r["source_archive_bytes"] or sha(archive)!=r["source_archive_sha256"]:raise ValueError("Dicta archive changed")
             raw,p= dicta_payload(r,archive)
             if p!=r["pointing"]:raise ValueError("Dicta mark counts changed")
-            pairs.setdefault(r["provider_id"],{})[r["pointed"]]=safe_pages(archive,r["provider_id"],r["pointed"])
+            pages=safe_pages(archive,r["provider_id"],r["pointed"])
         verify_bytes(r,raw)
         path=output/r["path"];path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+        return r,pages
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        list(executor.map(check_author,author_checks.items()))
+        for r,pages in executor.map(fetch,rows):
+            if pages is not None:pairs.setdefault(r["provider_id"],{})[r["pointed"]]=pages
     for r in rows:
         if r["provider"]=="dicta":
             p=pairs[r["provider_id"]];m=pair_info(p[False],p[True])
@@ -76,6 +93,7 @@ def records(r):
             "original_title":r["heTitle"],"edition":r["version"],"publisher":"Dicta" if dicta else "Sefaria",
             "licence":r["licence"],"credit":source_credit,"url":url,"notes":r["scope"],
             "quality":r["quality"],"collection":"otzar-independent-dicta" if dicta else "otzar-independent-sefaria",
+            **({"source_author_topics":r["source_author_topics"],"author_evidence":r["author_evidence"],"discovery":r["discovery"]} if r.get("author_evidence") else {}),
             "rights":{"pass":True,"evidence":r["rights_evidence"],"label":r["licence"],"tier":r["tier"],
                       "basis":r["edition_review"] if dicta else "exact export and live version licence"}},
         "variants":{"id":ident,"author":a,"work":w,"source":s,"variant":v,"language":r["language"],"format":"json",
@@ -83,6 +101,7 @@ def records(r):
             "quality":r["quality"],"notes":r["scope"],"source_url":r["source_url"],"tier":r["tier"],
             "pointing":r["pointing"],"pointing_provenance":r["pointing_provenance"],
             "nonempty_segments":r["nonempty_segments"],"empty_segments":r["empty_segments"],
+            **({"reader_title":r["reader_title"],"required_sections":r["required_sections"]} if r.get("required_sections") else {}),
             **({"source_archive_sha256":r["source_archive_sha256"],"source_archive_bytes":r["source_archive_bytes"],
                 "source_pages":r["source_pages"],"pair_status":r["pair_status"]} if dicta else {})}
     }
@@ -105,20 +124,20 @@ def merge(tables,manifest,rows):
         manifest[k]=nested;shas[r["sha256"]]=k;paths[r["path"]]=k
         if canonical(r["source_url"]):urls[canonical(r["source_url"])]=k
 
-def prepare(rows,output,remote,commit_dir):
+def prepare(rows,output,remote,commit_dir,registry=REG):
     tables={t:read_table(remote(f"catalog/{t}.jsonl")) for t in TABLES}
     manifest=read_table(remote("manifest.jsonl"))
     merge(tables,manifest,rows)
     out={f"catalog/{t}.jsonl":table_bytes(tables[t]) for t in TABLES}
     out["manifest.jsonl"]=table_bytes(manifest)
-    audit=REG.read_bytes();out["audit/otzar_independent_"+sha(audit)+".json"]=audit
+    audit=registry.read_bytes();out["audit/otzar_independent_"+sha(audit)+".json"]=audit
     for r in rows:
         raw=(output/r["path"]).read_bytes();verify_bytes(r,raw);out[r["path"]]=raw
     for path,raw in out.items():
         p=commit_dir/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
     return out
 
-def publish(rows,output,commit_dir):
+def publish(rows,output,commit_dir,registry=REG):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError
     api=HfApi(token=os.environ["HF_TOKEN"])
@@ -127,7 +146,7 @@ def publish(rows,output,commit_dir):
         def remote(path,revision=parent):
             return Path(hf_hub_download(REPO,path,repo_type="dataset",revision=revision,token=os.environ["HF_TOKEN"])).read_bytes()
         files=set(api.list_repo_files(REPO,repo_type="dataset",revision=parent))
-        out=prepare(rows,output,remote,commit_dir)
+        out=prepare(rows,output,remote,commit_dir,registry)
         ops=[]
         for path,raw in out.items():
             if path in files:
@@ -142,13 +161,14 @@ def publish(rows,output,commit_dir):
             time.sleep(2**i)
     for path,raw in out.items():
         if remote(path,rev)!=raw:raise ValueError("readback mismatch "+path)
-    receipt={"revision":rev,"registry_sha256":sha(REG.read_bytes()),"verified_files":len(out)}
+    receipt={"revision":rev,"registry_sha256":sha(registry.read_bytes()),"verified_files":len(out)}
     (output/"receipt.json").write_bytes(dump(receipt));print(json.dumps(receipt),flush=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);p.add_argument("--commit-dir",type=Path,required=True)
     p.add_argument("--cached",action="store_true");p.add_argument("--publish",action="store_true");p.add_argument("--remote-dir",type=Path)
-    a=p.parse_args();rows=json.loads(REG.read_text())["works"]
+    p.add_argument("--registry",type=Path,default=REG)
+    a=p.parse_args();rows=json.loads(a.registry.read_text())["works"]
     if not a.cached:download(rows,a.output)
-    if a.publish:publish(rows,a.output,a.commit_dir)
-    elif a.remote_dir:prepare(rows,a.output,lambda p:(a.remote_dir/p).read_bytes(),a.commit_dir)
+    if a.publish:publish(rows,a.output,a.commit_dir,a.registry)
+    elif a.remote_dir:prepare(rows,a.output,lambda p:(a.remote_dir/p).read_bytes(),a.commit_dir,a.registry)

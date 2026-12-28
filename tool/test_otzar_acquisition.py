@@ -3,6 +3,7 @@ from pathlib import Path
 from otzar_acquire import safe_pages, pair_info, marks, dicta_payload, sha
 from otzar_publish import validate, records, merge, TABLES
 from otzar_index import rows as index_rows
+from otzar_alignment import reference_paths,schema_sig
 
 class OtzarTest(unittest.TestCase):
     def archive(self, files):
@@ -57,5 +58,36 @@ class OtzarTest(unittest.TestCase):
         with self.assertRaises(ValueError):validate(dict(r,tier="A"))
         with self.assertRaises(ValueError):validate(dict(r,path="../bad"))
         with self.assertRaises(ValueError):merge(tables,manifest,[dict(r,sha256="0"*64)])
+
+    def test_incremental_receipts_preserve_first_pin(self):
+        primary=Path(__file__).with_name("otzar_editions.json").read_bytes()
+        data=json.loads(primary)
+        first=data["works"][0]
+        second=dict(first,id=first["id"]+"-alternate",path=first["path"].replace(".json","-alternate.json"))
+        raw=json.dumps({"schema":1,"works":[second]}).encode()
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for name,registry in [("otzar",primary),("otzar_followup",raw)]:
+                (root/(name+"_editions.json")).write_bytes(registry)
+            def pin(name,registry,rev):
+                (root/(name+"_revision.json")).write_text(json.dumps({
+                    "revision":rev,"registry_sha256":sha(registry),
+                    "verified_files":len(json.loads(registry)["works"])+6}))
+            pin("otzar",primary,"a"*40)
+            before=list(index_rows("otzar-etext-a",root))
+            self.assertTrue(before)
+            pin("otzar_followup",raw,"b"*40)
+            after=list(index_rows("otzar-etext-a",root))
+            self.assertEqual(after[:-1],before)
+            self.assertEqual(after[-1][6].split("|")[1],"b"*40)
+            (root/"otzar_followup_editions.json").write_bytes(primary)
+            pin("otzar_followup",primary,"b"*40)
+            with self.assertRaises(ValueError):list(index_rows("otzar-etext-a",root))
+
+    def test_reference_audit_preserves_empty_slots_and_node_keys(self):
+        self.assertEqual(list(reference_paths({"Intro":["", "text"],"Body":[["<i></i>","x"],["y"]]})),
+                         [("Intro",2),("Body",1,2),("Body",2,1)])
+        self.assertNotEqual(schema_sig({"sectionNames":["Chapter","Verse"]}),
+                            schema_sig({"sectionNames":["Chapter","Comment"]}))
 
 if __name__=="__main__":unittest.main()
