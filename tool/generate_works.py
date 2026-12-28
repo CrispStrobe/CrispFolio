@@ -1437,6 +1437,7 @@ COLLECTIONS = {
     'latin-library': latin_library,
     'papyri': papyri,
     'persian': persian,
+    'persian-translations': lambda: wikisource_translations('persian_translations_works.json'),
     'church-fathers': church_fathers,
     'early-writings': early_writings,
     'wikisource-translations': wikisource_translations,

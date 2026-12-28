@@ -331,6 +331,8 @@ const germanMessages = {
   'Persian Digital Library': 'Persische Digitale Bibliothek',
   'Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal':
       'Persische Dichtung und Prosa von Rudaki und Firdausi bis Hafis, Dschami und Iqbal',
+  'Persian Poets in English': 'Persische Dichter auf Englisch',
+  'Older translations that stand beside the Persian text: the first book of Rumi’s Masnavi, poems of Hafez, and Iqbal': 'Ältere Übersetzungen neben dem persischen Text: das erste Buch von Rumis Masnavi, Gedichte von Hafis und Iqbal',
   'Church Fathers in English': 'Kirchenväter auf Englisch',
   'From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited': 'Von Clemens von Rom bis zu Gregor dem Großen, in den Übersetzungen, die Philip Schaff und andere herausgaben',
   'Early Christian and Jewish Writings in English':

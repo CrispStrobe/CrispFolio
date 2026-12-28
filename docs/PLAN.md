@@ -168,9 +168,9 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 ### Persian texts
 
-- Put translations beside the works of the [Persian Digital Library](SOURCES.md#persian-digital-library): Whinfield for the
-  *Masnavi*, Arnold for the *Golestan*, Bell for Hafez. Their numbers of the couplets
-  can differ from ours.
+- More translations beside the works of the [Persian Digital Library](SOURCES.md#persian-poets-in-english): Whinfield's
+  selections from all six books of the *Masnavi*, of which Redhouse has the first, Arnold and Ross for the *Golestan*, Edwards for
+  the *Bustan*, and more of Hafez than the 43 poems of Bell. For Edwards the year of death is to be found first.
 - The *Conference of the Birds*, Khayyam, Saadi's divan and the prose of the *Golestan* are not in that library. Look for them elsewhere.
 
 ### Translations of the Church Fathers
