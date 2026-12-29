@@ -3994,8 +3994,6 @@ var wasmImports = {
   /** @export */
   invoke_vi,
   /** @export */
-  invoke_vid,
-  /** @export */
   invoke_vii,
   /** @export */
   invoke_viii,
@@ -4268,10 +4266,10 @@ function invoke_jii(index,a1,a2) {
   }
 }
 
-function invoke_viijj(index,a1,a2,a3,a4) {
+function invoke_fij(index,a1,a2) {
   var sp = stackSave();
   try {
-    getWasmTableEntry(index)(a1,a2,a3,a4);
+    return getWasmTableEntry(index)(a1,a2);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -4279,10 +4277,10 @@ function invoke_viijj(index,a1,a2,a3,a4) {
   }
 }
 
-function invoke_fij(index,a1,a2) {
+function invoke_viijj(index,a1,a2,a3,a4) {
   var sp = stackSave();
   try {
-    return getWasmTableEntry(index)(a1,a2);
+    getWasmTableEntry(index)(a1,a2,a3,a4);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -4305,17 +4303,6 @@ function invoke_iiiiiiii(index,a1,a2,a3,a4,a5,a6,a7) {
   var sp = stackSave();
   try {
     return getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_vid(index,a1,a2) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(index)(a1,a2);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;

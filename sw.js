@@ -1,10 +1,10 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-d6f82819';
+const CACHE_VERSION = '0.3.0+3-59e0f4cf';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
-const INTEGRITY = {"./index.html": "sha256-Se02MhoOE1c69Fai0fkrrSWQRsWPVr7ICvwFXZn3oSQ=", "./version.json": "sha256-NbhUyvWZsNPxaTxoDdjcWtnas+KJJUOyOa3Fmelv3EI=", "./flutter_bootstrap.js": "sha256-MaLCEXWmeTfsD9FuWHUsoQo9NzXDQRGsCR2qHzl3uzc=", "./main.dart.mjs": "sha256-YxXkL31UkFE8mWvct2wJlpybwSsjGnUYHnSrmklIhH0=", "./assets/ui-de.json": "sha256-YdfDvI1wD9OJCJjv/KXADD6xnLWK6sbyIfYpjmS0GJg=", "./assets/ui-fr.json": "sha256-WnPoSiBUAuMALVkq3tqxDfrmmUiMCkDrmcugJzHkY4c=", "./": "sha256-Se02MhoOE1c69Fai0fkrrSWQRsWPVr7ICvwFXZn3oSQ="};
+const INTEGRITY = {"./index.html": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA=", "./version.json": "sha256-uD8CVSXbj831k3ZCjZLQR1kVipNJvS3PDZKplwoqI/M=", "./flutter_bootstrap.js": "sha256-qcMmhleHRXdMCCH+G11Jl8PpLi/gTqM02I04nsCV2/E=", "./main.dart.mjs": "sha256-LS9PdIMKlilFV+XaD4dEsX8LY/es4/P/3dKvT1pHMQA=", "./assets/ui-de.json": "sha256-B4ikFOcJ9ILEF+2QgxnaaEu/f7Zw/bb64Bg1DrpdlS0=", "./assets/ui-fr.json": "sha256-+BIPuvjkCBs+tkwxFqn/tZpHDCtkTKGsiUPENAnFvXk=", "./": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -56,6 +56,7 @@ const PRECACHE_URLS = [
   "./canvaskit/skwasm.wasm",
   "./canvaskit/skwasm_heavy.js",
   "./canvaskit/skwasm_heavy.wasm",
+  "./crisp_nlp_worker.mjs",
   "./favicon.png",
   "./flutter.js",
   "./flutter_bootstrap.js",
@@ -64,7 +65,6 @@ const PRECACHE_URLS = [
   "./icons/Icon-maskable-192.png",
   "./icons/Icon-maskable-512.png",
   "./index.html",
-  "./latin_worker.mjs",
   "./main.dart.js",
   "./main.dart.mjs",
   "./main.dart.wasm",

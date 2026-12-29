@@ -23,8 +23,7 @@
           "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
         },
         "web": {
-          "supported": false,
-          "requirement": "nativeHelper"
+          "supported": true
         }
       },
       "storeSafe": true,
@@ -394,8 +393,7 @@
           "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
         },
         "web": {
-          "supported": false,
-          "requirement": "nativeHelper"
+          "supported": true
         }
       },
       "storeSafe": true,
@@ -431,8 +429,7 @@
           "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
         },
         "web": {
-          "supported": false,
-          "requirement": "nativeHelper"
+          "supported": true
         }
       },
       "storeSafe": true,
