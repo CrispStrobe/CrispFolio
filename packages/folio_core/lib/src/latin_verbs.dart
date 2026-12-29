@@ -145,6 +145,80 @@ void _contractedPerfect(String text, Map<LatinReading, int> readings) {
   }
 }
 
+// WORDS supplies no ordinary present stem for PERFDEF entries. Apply
+// the common perfect-system endings only, keeping morphological tense
+// distinct from the present meaning of memini and odi.
+final _irregularVerbs = _irregularIndex();
+
+Map<String, Set<LatinReading>> _irregularIndex() {
+  final index = <String, Set<LatinReading>>{};
+  void add(String form, String lemma, String features) {
+    (index[fold(form, 'la')] ??= {}).add((
+      form: form,
+      lemma: lemma,
+      pos: 'verb',
+      features: features,
+    ));
+  }
+
+  void finite(
+    String form,
+    String lemma,
+    int person, {
+    String tense = 'Pres',
+    String mood = 'Ind',
+    bool plural = false,
+  }) {
+    add(
+      form,
+      lemma,
+      'Tense=$tense|Mood=$mood|Voice=Act|Person=$person|Number=${plural ? 'Plur' : 'Sing'}',
+    );
+  }
+
+  for (final (prefix, lemma) in const [('', 'volo'), ('ma', 'malo')]) {
+    finite('${prefix}vis', lemma, 2);
+    for (final stem in ['vult', 'volt']) {
+      finite('$prefix$stem', lemma, 3);
+      finite('$prefix${stem}is', lemma, 2, plural: true);
+    }
+  }
+  finite('memento', 'memini', 2, tense: 'Fut', mood: 'Imp');
+  finite('mementote', 'memini', 2, tense: 'Fut', mood: 'Imp', plural: true);
+
+  // The generated table indices vary as vocabulary is added. Reuse the
+  // shared endings without depending on a particular generated index.
+  final perfect = _tables.firstWhere(
+    (t) => t.containsKey('erunt') && t.containsKey('isti') && t.containsKey('issem'),
+  );
+  for (final stem in ['memin', 'commemin', 'conmemin', 'od', 'perod', 'coep']) {
+    for (final variants in perfect.values) {
+      for (final (ending, id) in variants) {
+        final label = _labels[id];
+        if (label.pos == 'verb' && _perfectTenses.contains(label.features.split('|').first)) {
+          add('$stem$ending', '${stem}i', label.features);
+        }
+      }
+    }
+  }
+
+  // Common impersonal second-conjugation verbs take a third-person
+  // singular citation form. Keep any personal or nonverbal homographs.
+  for (final stem in ['lib', 'lic', 'oport', 'pig', 'pud', 'paenit', 'poenit', 'taed', 'miser']) {
+    final lemma = '${stem}et';
+    finite(lemma, lemma, 3);
+    finite('${stem}ebat', lemma, 3, tense: 'Imp');
+    finite('${stem}ebit', lemma, 3, tense: 'Fut');
+    finite('${stem}eat', lemma, 3, mood: 'Sub');
+    finite('${stem}eret', lemma, 3, mood: 'Sub', tense: 'Imp');
+    add('${stem}ere', lemma, 'Tense=Pres|VerbForm=Inf|Voice=Act');
+    if (stem != 'pig' && stem != 'pud') {
+      finite('${stem}uit', lemma, 3, tense: 'Perf');
+    }
+  }
+  return index;
+}
+
 /// Query only stem/ending splits licensed by Whitaker's WORDS. Keep
 /// ambiguity, ordered by dictionary frequency, and prefer direct readings
 /// over analyses obtained by splitting off an enclitic.
@@ -154,6 +228,9 @@ List<LatinReading> latinReadings(String word) {
   final readings = <LatinReading, int>{};
   void match(String text, Map<LatinReading, int> target) {
     if (text.isEmpty) return;
+    for (final reading in _irregularVerbs[text] ?? const <LatinReading>{}) {
+      target[reading] = 65;
+    }
     final bucket = _buckets[text[0]];
     for (var split = text.length; split >= 0; split--) {
       final stems = split == 0 ? _buckets[' '] : bucket;
