@@ -1,4 +1,4 @@
-name: Publish MTP independent Ambuda Sanskrit editions
+name: Publish MTP independent Ambuda stotras
 on:
   push:
     branches: [mtp-sarit-20261228]
@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/mtp-receipts"
-          for batch in ambuda shankara venkatesha; do
+          for batch in hymns; do
             script="tool/mirror_mtp_${batch}.py"
             python "$script" --output "$RUNNER_TEMP/mtp-$batch" --publish | tee "$RUNNER_TEMP/mtp-publish.log"
             rev=$(sed -n 's/^Verified HF revision: //p' "$RUNNER_TEMP/mtp-publish.log")
