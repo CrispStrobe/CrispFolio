@@ -534,8 +534,9 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
   See the [next multilingual batch](docs/OTZAR_NEXT.md): 149 independent
   Sefaria editions and two Tier B Open Siddur witnesses, with 17 exact HF
   rights markers. Activate only after the immutable publication receipt.
-  Acquire Radak on Nach through separately verified live API versions (21
-  stale exports); retain unknown Benayahu grants as holds (12 editions).
+  The [Radak follow-up](docs/OTZAR_RADAK.md) stages 21 separately verified
+  whole-work live API witnesses (14,650 passages); publish only after the
+  preceding batch. The stale exports and 12 unknown Benayahu grants stay held.
 
 Keep CI small. Consolidate publication into one job per batch and check the
 published files against their receipts before enabling new downloads.
