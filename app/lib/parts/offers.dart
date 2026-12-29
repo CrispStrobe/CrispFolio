@@ -16,6 +16,7 @@ import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'model_offer.dart';
+import 'paderborn_reading.dart';
 import 'study_sections.dart';
 
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
@@ -419,6 +420,34 @@ Future<void> showAbout(
               ),
               if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
               line(tr('Source'), info.source),
+              if (paderbornReading[info.id] case final links?) ...[
+                Text(
+                  'Paderborn · Encyclopedia of Concise Concepts by Women Philosophers',
+                  style: theme.bodySmall,
+                ),
+                for (final link in links.entries)
+                  TextButton(
+                    onPressed: () async {
+                      if (!await launchUrl(Uri.parse(link.value)).catchError((_) => false) &&
+                          context.mounted) {
+                        await showDialog<void>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text(link.key),
+                            content: SelectableText(link.value),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text(tr('Close')),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                    },
+                    child: Text(link.key),
+                  ),
+              ],
               if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
               for (final n in info.notes) line(tr('Please note'), n),
             ],
