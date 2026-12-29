@@ -145,7 +145,7 @@ are listed in `tool/works_without_text.txt` and left out.
 
 The Israel National Digital Agency and the Academy of the Hebrew Language publish a tagged corpus of modern government writing. Version 7 contains about 350,000 words and has document-level source metadata. Data.gov.il lists the corpus as Other (Open). Its dataset terms allow adaptation and commercial use with attribution and exclude third-party rights. [Dataset](https://data.gov.il/datasets/cio/corpus) · [Data license](https://data.gov.il/he/terms-of-use)
 
-CrispEmbed’s first-party source pilot projects 1,226 written-word POS targets and 540 labelled literal splits from seven Bank of Israel documents. This is a separate modern Hebrew research source. The projection preserves ambiguity by leaving multiword forms unlabelled when the annotations give no unique lexical representative. [Pinned resources, converter and pilot](https://github.com/CrispStrobe/CrispEmbed/pull/412)
+CrispEmbed’s full source snapshot projects 94,011 written-word POS targets and 37,024 labelled literal splits from 667 first-party documents. The projection leaves multiword forms unlabelled when the annotations give no unique lexical representative. The modern Hebrew evaluation reserves complete documents and uses separate Knesset and historical Hebrew checks. [Pinned resources, projection and benchmarks](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/hebrew-government/README.md)
 
 ## Historical Hebrew POS research
 
