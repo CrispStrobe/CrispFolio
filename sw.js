@@ -1,9 +1,10 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-9c1721fe';
+const CACHE_VERSION = '0.2.0+2-b929fc11';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
+const INTEGRITY = {"./index.html": "sha256-vTJzUDFiW+L6gpIMVWkW0SXV6zzy3VNtAyeiVu25wB8=", "./version.json": "sha256-KYPEnqgw9/Cu1exzvS7x29RT4/Qpq86ucr+JI3vIhWI=", "./flutter_bootstrap.js": "sha256-znIYq7Rggmqu6a1xryQHbysmZS0HPCprNLnXCUP3+rA=", "./main.dart.mjs": "sha256-l8mdjcYepXL655zAw2qF9VIGFz51viQ8Wbn5VFkG6uc=", "./": "sha256-vTJzUDFiW+L6gpIMVWkW0SXV6zzy3VNtAyeiVu25wB8="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -99,9 +100,13 @@ self.addEventListener('install', event => {
       while (queue.length && !failure) {
         const path = queue.shift();
         try {
-          // Revalidate the HTTP cache, including assets the page just loaded.
-          // An unchanged response can reuse its body after a 304.
-          await cache.add(new Request(path, {cache: 'no-cache'}));
+          // Fetch the small entry points afresh. A mixed deployment must
+          // fail installation even when the stale response has status 200.
+          // Larger assets can still reuse their HTTP cache body after a 304.
+          const integrity = INTEGRITY[path];
+          await cache.add(new Request(path, integrity
+            ? {cache: 'reload', integrity}
+            : {cache: 'no-cache'}));
         } catch (error) {
           failure = error;
         }
