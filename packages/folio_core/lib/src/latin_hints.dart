@@ -4,6 +4,170 @@ import 'latin_verbs.dart';
 /// Independently written hints with optional Georges article identifiers.
 typedef LatinHint = ({String lemma, String gloss, String? article});
 
+// Keep proper names separate from common words with the same spelling
+// (notably Maria and the plural of mare). A name is not a person ID.
+const _names = <String, (String, String, String, String?)>{
+  'Israël': (
+    'Israel, Jacob or his people',
+    'Israel, Jakob oder sein Volk',
+    'Israël, Jacob ou son peuple',
+    '027794',
+  ),
+  'David': ('David, king of Israel', 'David, König von Israel', 'David, roi d’Israël', '014106'),
+  'Jesus': ('Jesus or Joshua', 'Jesus oder Josua', 'Jésus ou Josué', '024032'),
+  'Juda': (
+    'Judah, a person, tribe or kingdom',
+    'Juda, Person, Stamm oder Reich',
+    'Juda, personne, tribu ou royaume',
+    null,
+  ),
+  'Judas': ('Judah or Judas', 'Juda oder Judas', 'Juda ou Judas', null),
+  'Jerusalem': ('Jerusalem, the city', 'Jerusalem, die Stadt', 'Jérusalem, la ville', '024031'),
+  'Jerosolyma': ('Jerusalem, the city', 'Jerusalem, die Stadt', 'Jérusalem, la ville', '023200'),
+  'Moyses': ('Moses, leader of Israel', 'Mose, Anführer Israels', 'Moïse, chef d’Israël', '032239'),
+  'Judæus': ('Jewish, a Jew or Judean', 'jüdisch, Jude oder Judäer', 'juif, Juif ou Judéen', null),
+  'Saul': ('Saul, a personal name', 'Saul, Personenname', 'Saül, nom de personne', '045042'),
+  'Jacob': (
+    'Jacob, also called Israel',
+    'Jakob, auch Israel genannt',
+    'Jacob, aussi appelé Israël',
+    '023815',
+  ),
+  'Aaron': ('Aaron, brother of Moses', 'Aaron, Bruder des Mose', 'Aaron, frère de Moïse', null),
+  'Babylon': ('Babylon, a city', 'Babylon, eine Stadt', 'Babylone, une ville', '005777'),
+  'Salomon': (
+    'Solomon, king of Israel',
+    'Salomo, König von Israel',
+    'Salomon, roi d’Israël',
+    '044605',
+  ),
+  'Abraham': (
+    'Abraham, the patriarch',
+    'Abraham, der Stammvater',
+    'Abraham, le patriarche',
+    '000190',
+  ),
+  'Pharao': (
+    'Pharaoh, ruler of Egypt',
+    'Pharao, Herrscher Ägyptens',
+    'Pharaon, souverain d’Égypte',
+    null,
+  ),
+  'Jordanis': ('Jordan River', 'Jordan, der Fluss', 'le Jourdain', null),
+  'Joseph': ('Joseph, a personal name', 'Josef, Personenname', 'Joseph, nom de personne', '027565'),
+  'Josue': ('Joshua, a personal name', 'Josua, Personenname', 'Josué, nom de personne', null),
+  'Sion': (
+    'Zion, a hill or Jerusalem',
+    'Zion, ein Hügel oder Jerusalem',
+    'Sion, colline ou Jérusalem',
+    null,
+  ),
+  'Ephraim': (
+    'Ephraim, a person, tribe or region',
+    'Efraim, Person, Stamm oder Gebiet',
+    'Éphraïm, personne, tribu ou région',
+    null,
+  ),
+  'Jonathas': (
+    'Jonathan, a personal name',
+    'Jonatan, Personenname',
+    'Jonathan, nom de personne',
+    null,
+  ),
+  'Benjamin': (
+    'Benjamin, a person or tribe',
+    'Benjamin, Person oder Stamm',
+    'Benjamin, personne ou tribu',
+    '006226',
+  ),
+  'Jeremias': (
+    'Jeremiah, a personal name',
+    'Jeremia, Personenname',
+    'Jérémie, nom de personne',
+    '024027',
+  ),
+  'Moab': (
+    'Moab, a person, people or land',
+    'Moab, Person, Volk oder Land',
+    'Moab, personne, peuple ou pays',
+    null,
+  ),
+  'Simon': ('Simon, a personal name', 'Simon, Personenname', 'Simon, nom de personne', '046783'),
+  'Joannes': ('John, a personal name', 'Johannes, Personenname', 'Jean, nom de personne', '027527'),
+  'Samaria': (
+    'Samaria, a city or region',
+    'Samaria, Stadt oder Gebiet',
+    'Samarie, ville ou région',
+    '044693',
+  ),
+  'Samuel': (
+    'Samuel, a personal name',
+    'Samuel, Personenname',
+    'Samuel, nom de personne',
+    '044726',
+  ),
+  'Isaac': ('Isaac, son of Abraham', 'Isaak, Sohn Abrahams', 'Isaac, fils d’Abraham', '027751'),
+  'Judæa': ('Judea, a region', 'Judäa, eine Region', 'Judée, une région', '027877'),
+  'Daniel': (
+    'Daniel, a personal name',
+    'Daniel, Personenname',
+    'Daniel, nom de personne',
+    '014054',
+  ),
+  'Galilæa': ('Galilee, a region', 'Galiläa, eine Region', 'Galilée, une région', '021634'),
+  'Maria': ('Mary or Miriam', 'Maria oder Mirjam', 'Marie ou Myriam', '030602'),
+  'Raphaël': (
+    'Raphael, a personal name',
+    'Rafael, Personenname',
+    'Raphaël, nom de personne',
+    '042482',
+  ),
+  'Lia': ('Leah, sister of Rachel', 'Lea, Schwester Rahels', 'Léa, sœur de Rachel', null),
+  'Rachel': ('Rachel, sister of Leah', 'Rahel, Schwester Leas', 'Rachel, sœur de Léa', null),
+  'Ismaël': (
+    'Ishmael, a personal name',
+    'Ismael, Personenname',
+    'Ismaël, nom de personne',
+    '027780',
+  ),
+};
+final _nameIndex = {for (final entry in _names.entries) fold(entry.key, 'la'): entry};
+
+LatinHint? _nameHint(String lemma, String language) {
+  final key = switch (fold(lemma, 'la')) {
+    'ismahel' => 'ismael',
+    'ionathan' => 'ionathas',
+    final other => other,
+  };
+  final entry = _nameIndex[key];
+  if (entry == null) return null;
+  final (en, de, fr, article) = entry.value;
+  return (
+    lemma: entry.key,
+    gloss: switch (language) {
+      'de' => de,
+      'fr' => fr,
+      _ => en,
+    },
+    article: article,
+  );
+}
+
+/// An edition's lemma and word class take precedence. Without them, show
+/// both Judah and Judas for Judæ, even if the case readings overlap.
+List<LatinHint> latinNameHints(
+  List<LatinReading> readings,
+  String language, {
+  String? pos,
+  String? lemma,
+}) {
+  if ((pos ?? readings.firstOrNull?.pos) != 'name') return const [];
+  final names = lemma == null
+      ? readings.where((r) => r.pos == 'name').map((r) => r.lemma)
+      : [lemma];
+  return {for (final name in names) ?_nameHint(name, language)}.toList();
+}
+
 const _glosses = <String, (String, String, String, String?)>{
   'haereo': ('cling, be stuck', 'haften, feststecken', 'adhérer, rester fixé', '022637'),
   'heres': ('heir, heiress', 'Erbe, Erbin', 'héritier, héritière', '023041'),
@@ -418,9 +582,12 @@ List<LatinHint> latinWordHints(
   List<LatinReading> readings, {
   String? lemma,
   String? predictedLemma,
+  String? pos,
   String? morphology,
 }) {
   final surface = fold(word, 'la');
+  final names = latinNameHints(readings, language, pos: pos, lemma: lemma);
+  if (names.isNotEmpty) return names;
   // Zelo can itself be an oblique noun. Preserve both verbal entries
   // for zelatus, where the deponent can have active meaning.
   if (lemma == null && (surface.startsWith('zel') || surface == 'haeres')) {

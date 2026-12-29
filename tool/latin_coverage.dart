@@ -25,7 +25,7 @@ Future<void> main(List<String> args) async {
             'whitaker-la',
           ).build((uri, {range}) => File(source).readAsBytes())).pack.build(),
         );
-  var local = 0, wordsGlosses = 0;
+  var local = 0, wordsGlosses = 0, names = 0;
   final counts = <String, int>{};
   final words = book.layer('text')!;
   final setim = <String, int>{};
@@ -49,6 +49,7 @@ Future<void> main(List<String> args) async {
         wordsGlosses += count;
       } else {
         local += count;
+        if (latinNameHints(readings, 'en').isNotEmpty) names += count;
       }
     }
     final matches = latinWordHints(word, 'de', readings);
@@ -66,6 +67,7 @@ Future<void> main(List<String> args) async {
   stdout.writeln(
     'First-reading glosses: $local built-in + $wordsGlosses WORDS = ${local + wordsGlosses}/${book.tokenCount}',
   );
+  stdout.writeln('Biblical name glosses included in built-in count: $names');
   missing.sort((a, b) => counts[b]!.compareTo(counts[a]!));
   stdout.writeln(
     'Tokens with candidates $hit/${book.tokenCount} · distinct forms $forms/${counts.length} · multiple candidates $multiple',
@@ -81,6 +83,8 @@ Future<void> main(List<String> args) async {
 void evaluate(File file) {
   const keys = {'Case', 'Gender', 'Number', 'Person', 'Mood', 'Voice', 'Tense'};
   var tokens = 0, any = 0, lemma = 0, first = 0, tagged = 0, correct = 0;
+  var nameHints = 0, proper = 0, matching = 0;
+  final other = <String, int>{};
   for (final line in file.readAsLinesSync()) {
     if (line.isEmpty || line.startsWith('#')) continue;
     final row = line.split('\t');
@@ -90,6 +94,16 @@ void evaluate(File file) {
     final readings = latinReadings(row[1]);
     final expected = fold(row[2], 'la');
     bool matches(LatinReading r) => fold(r.lemma, 'la') == expected;
+    final names = latinNameHints(readings, 'en');
+    if (names.isNotEmpty) {
+      nameHints++;
+      if (row[3] == 'PROPN') {
+        proper++;
+        if (readings.any((r) => r.pos == 'name' && matches(r))) matching++;
+      } else {
+        other.update('${row[1]} (${row[3]})', (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
     if (readings.isNotEmpty) {
       any++;
       if (matches(readings.first)) first++;
@@ -105,6 +119,11 @@ void evaluate(File file) {
       correct++;
     }
   }
+  final conflicts = other.keys.toList()..sort((a, b) => other[b]!.compareTo(other[a]!));
+  stdout.writeln(
+    'Biblical name hints $nameHints · tagged PROPN $proper · matching name lemma $matching',
+  );
+  stdout.writeln('Other tags: ${conflicts.take(10).map((w) => "$w × ${other[w]}").join(", ")}');
   stdout.writeln(
     'UD tokens $tokens · covered $any · first lemma $first · any lemma $lemma · lemma and all selected features $correct/$tagged',
   );

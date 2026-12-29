@@ -191,6 +191,10 @@ Future<Json> _define(Library library, Json a) async {
 }) {
   final first = readings.firstOrNull;
   final key = lemma ?? first?.lemma ?? word;
+  final names = latinNameHints(readings, language, pos: pos, lemma: lemma);
+  if (names.isNotEmpty) {
+    return (lemma: key, text: names.map((h) => h.gloss).join(' / '), words: false);
+  }
   if (lemma == null && first != null) {
     final sense = latinSenseForReading(word, first, language);
     if (sense != null) return (lemma: key, text: sense, words: false);
