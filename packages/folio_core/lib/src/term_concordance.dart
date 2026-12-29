@@ -10,6 +10,8 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'dart:typed_data';
+
 import 'fold.dart';
 import 'judaeo_arabic.dart';
 import 'pack.dart';
@@ -623,6 +625,33 @@ class TerminologyConcordance {
   final List<TermConcept> concepts;
   final List<TermAttestation> _attestations;
 
+  late final ({Map<String, Map<String, List<int>>> byLangFold, Map<String, List<int>> byJaKey})
+  _lookupIndex = () {
+    final byLangFold = <String, Map<String, List<int>>>{};
+    final byJaKey = <String, List<int>>{};
+    for (var i = 0; i < concepts.length; i++) {
+      for (final expr in concepts[i].expressions) {
+        final lang = _normLang(expr.language);
+        final langMap = byLangFold[lang] ??= <String, List<int>>{};
+        final isJaLang = lang == 'ar' || lang == 'he';
+        for (final form in expr.allForms) {
+          final f = fold(form, lang);
+          if (f.isNotEmpty) {
+            final list = langMap[f] ??= <int>[];
+            if (list.isEmpty || list.last != i) list.add(i);
+          }
+          if (isJaLang) {
+            for (final key in judaeoArabicSearchKeys(form)) {
+              final list = byJaKey[key] ??= <int>[];
+              if (list.isEmpty || list.last != i) list.add(i);
+            }
+          }
+        }
+      }
+    }
+    return (byLangFold: byLangFold, byJaKey: byJaKey);
+  }();
+
   List<TermAttestation> get attestations => List<TermAttestation>.unmodifiable(_attestations);
 
   /// Records a verified or candidate attestation.
@@ -633,31 +662,25 @@ class TerminologyConcordance {
   List<TermConcept> lookup(String query) {
     final trimmed = query.trim();
     if (trimmed.isEmpty) return const [];
-    final jaKeys = judaeoArabicSearchKeys(trimmed);
-    final out = <TermConcept>[];
-    for (final c in concepts) {
-      var matched = false;
-      for (final expr in c.expressions) {
-        final lang = _normLang(expr.language);
-        final qFold = fold(trimmed, lang);
-        for (final form in expr.allForms) {
-          if (qFold.isNotEmpty && fold(form, lang) == qFold) {
-            matched = true;
-            break;
-          }
-          if (lang == 'ar' || lang == 'he') {
-            final exprKeys = judaeoArabicSearchKeys(form);
-            if (exprKeys.any(jaKeys.contains)) {
-              matched = true;
-              break;
-            }
-          }
-        }
-        if (matched) break;
+    final index = _lookupIndex;
+    final hitIndices = <int>{};
+    for (final MapEntry(key: lang, value: foldedMap) in index.byLangFold.entries) {
+      final qFold = fold(trimmed, lang);
+      if (qFold.isNotEmpty) {
+        final ids = foldedMap[qFold];
+        if (ids != null) hitIndices.addAll(ids);
       }
-      if (matched) out.add(c);
     }
-    return out;
+    if (index.byJaKey.isNotEmpty) {
+      for (final key in judaeoArabicSearchKeys(trimmed)) {
+        final ids = index.byJaKey[key];
+        if (ids != null) hitIndices.addAll(ids);
+      }
+    }
+    if (hitIndices.isEmpty) return const [];
+    if (hitIndices.length == 1) return [concepts[hitIndices.first]];
+    final sorted = hitIndices.toList()..sort();
+    return [for (final i in sorted) concepts[i]];
   }
 
   /// Scans actual installed [packs] for real passage attestations of [concept],
@@ -666,35 +689,54 @@ class TerminologyConcordance {
   List<TermAttestation> extractAttestations(List<Pack> packs, TermConcept concept) {
     final found = <TermAttestation>[];
     for (final pack in packs) {
+      if (pack.passageCount == 0) continue;
       final packLang = _normLang(pack.info.language);
       final exprs = concept.forLanguage(packLang);
       if (exprs.isEmpty) continue;
       final matcher = _TermMatcher(exprs, packLang);
-      for (var p = 0; p < pack.passageCount; p++) {
-        final text = pack.passageText(p);
-        final match = matcher.find(text);
-        if (match == null) continue;
-        final (start, end, crossScript) = match;
-        found.add(
-          TermAttestation(
-            conceptId: concept.id,
-            language: pack.info.language,
-            matchedForm: text.substring(start, end),
-            editionId: pack.info.id,
-            editionTitle: pack.info.title,
-            ref: pack.refs[p],
-            passageExcerpt: _excerpt(text, start, end),
-            attribution: pack.info.attribution,
-            licence: pack.info.licence.id,
-            confidence: crossScript ? 0.75 : 0.9,
-            status: TermReviewStatus.candidate,
-            sense: concept.sense,
-            note: crossScript ? 'Matched via reversible Judaeo-Arabic script key' : '',
-          ),
-        );
+      if (matcher.isEmpty) continue;
+      final candidates = _candidatePassages(pack, matcher);
+      if (candidates != null) {
+        for (final p in candidates) {
+          _recordIfMatched(pack, p, concept, matcher, found);
+        }
+      } else {
+        for (var p = 0; p < pack.passageCount; p++) {
+          _recordIfMatched(pack, p, concept, matcher, found);
+        }
       }
     }
     return found;
+  }
+
+  static void _recordIfMatched(
+    Pack pack,
+    int p,
+    TermConcept concept,
+    _TermMatcher matcher,
+    List<TermAttestation> out,
+  ) {
+    final text = pack.passageText(p);
+    final match = matcher.find(text);
+    if (match == null) return;
+    final (start, end, crossScript) = match;
+    out.add(
+      TermAttestation(
+        conceptId: concept.id,
+        language: pack.info.language,
+        matchedForm: text.substring(start, end),
+        editionId: pack.info.id,
+        editionTitle: pack.info.title,
+        ref: pack.refs[p],
+        passageExcerpt: _excerpt(text, start, end),
+        attribution: pack.info.attribution,
+        licence: pack.info.licence.id,
+        confidence: crossScript ? 0.75 : 0.9,
+        status: TermReviewStatus.candidate,
+        sense: concept.sense,
+        note: crossScript ? 'Matched via reversible Judaeo-Arabic script key' : '',
+      ),
+    );
   }
 
   /// Returns all recorded attestations for [conceptId], optionally filtered by
@@ -731,8 +773,76 @@ class TerminologyConcordance {
   );
 }
 
+final _langSep = RegExp(r'[-_]');
+
+// A non-empty `after` gap can alter or bridge `_TermMatcher._words` matches
+// only if it contains a letter/mark/digit or consists purely of word-internal
+// joiners (`'`, `’`, `\u05be`) that connect directly to the next token.
+final _afterCanJoin = RegExp(r"[\p{L}\p{M}\p{N}]|^['’\u05be]+$", unicode: true);
+
+/// Returns sorted, deduplicated candidate passages in [pack] that could match
+/// [matcher] using the indexed `text` (and `word`, if split clitics exist)
+/// vocabulary, or `null` if a safe fallback to scanning every passage is needed.
+List<int>? _candidatePassages(Pack pack, _TermMatcher matcher) {
+  final textLayer = pack.layer('text');
+  final afterLayer = pack.layer('after');
+  if (textLayer == null || !textLayer.indexed || afterLayer == null) return null;
+
+  final afterTerms = afterLayer.terms;
+  for (var i = 0; i < afterTerms.length; i++) {
+    final gap = afterTerms[i];
+    if (gap.isNotEmpty && _afterCanJoin.hasMatch(gap)) return null;
+  }
+
+  Layer? wordLayer;
+  if (pack.hasLayer('word')) {
+    if (pack.info.references == 'lexicon' ||
+        familyOf(pack.info.language) != familyOf(matcher.language)) {
+      return null;
+    }
+    wordLayer = pack.layer('word');
+    if (wordLayer == null || !wordLayer.indexed) return null;
+  }
+
+  final candidates = <int>{};
+  void collectFrom(Layer layer) {
+    final terms = layer.terms;
+    final matchedIds = <int>[];
+    var maxCount = 0;
+    for (var id = 0; id < terms.length; id++) {
+      if (!matcher.termMatchesFirstWord(terms[id])) continue;
+      final c = layer.count(id);
+      if (c <= 0) continue;
+      matchedIds.add(id);
+      if (c > maxCount) maxCount = c;
+    }
+    if (matchedIds.isEmpty) return;
+    final buf = Uint32List(maxCount);
+    for (final id in matchedIds) {
+      final written = layer.positions(id, buf, 0);
+      var lastEnd = -1;
+      for (var i = 0; i < written; i++) {
+        final tok = buf[i];
+        if (tok < lastEnd) continue;
+        final p = pack.passageOf(tok);
+        lastEnd = pack.end(p);
+        candidates.add(p);
+      }
+      if (candidates.length == pack.passageCount) return;
+    }
+  }
+
+  collectFrom(textLayer);
+  if (wordLayer != null && candidates.length < pack.passageCount) {
+    collectFrom(wordLayer);
+  }
+  if (candidates.isEmpty) return const [];
+  if (candidates.length == 1) return [candidates.first];
+  return candidates.toList()..sort();
+}
+
 String _normLang(String raw) {
-  final base = raw.trim().toLowerCase().split(RegExp(r'[-_]')).first;
+  final base = raw.trim().toLowerCase().split(_langSep).first;
   return switch (base) {
     'arb' || 'ara' => 'ar',
     'hbo' || 'heb' => 'he',
@@ -775,6 +885,26 @@ class _TermMatcher {
     r"[\p{L}\p{M}\p{N}]+(?:['’\u05be][\p{L}\p{M}\p{N}]+)*",
     unicode: true,
   );
+
+  bool get isEmpty => _lengths.isEmpty;
+
+  /// Whether [term] contains any word matching a possible phrase start.
+  bool termMatchesFirstWord(String term) {
+    if (term.isEmpty) return false;
+    var asciiAlnum = true;
+    for (var i = 0; i < term.length; i++) {
+      final c = term.codeUnitAt(i);
+      if (!((c >= 0x61 && c <= 0x7A) || (c >= 0x41 && c <= 0x5A) || (c >= 0x30 && c <= 0x39))) {
+        asciiAlnum = false;
+        break;
+      }
+    }
+    if (asciiAlnum) return _lengths.containsKey(fold(term, language));
+    for (final m in _words.allMatches(term)) {
+      if (_lengths.containsKey(fold(m[0]!, language))) return true;
+    }
+    return false;
+  }
 
   (int, int, bool)? find(String text) {
     (int, int, bool)? alternative;

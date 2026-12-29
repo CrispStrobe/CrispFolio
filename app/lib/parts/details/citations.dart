@@ -17,15 +17,34 @@ class _PassageCitationsState extends State<_PassageCitations> {
   /// the other texts of the library to be read once.
   Future<List<ResolvedCitation>>? _outgoing;
   Future<List<CitationEdge>>? _incoming;
+  int? _packCount;
   bool _showAllIncoming = false;
+
+  void _refresh(Shelf shelf) {
+    _packCount = shelf.packs.length;
+    if (!hasCitationPeers(shelf, widget.pack.info)) {
+      _outgoing = null;
+      _incoming = null;
+      return;
+    }
+    _outgoing = resolvePassageCitations(shelf, widget.pack, widget.passage);
+    _incoming = incomingCitationsForPassage(shelf, widget.pack, widget.passage);
+  }
+
+  @override
+  void didUpdateWidget(_PassageCitations oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.passage != widget.passage) {
+      _showAllIncoming = false;
+      _refresh(ShelfScope.read(context));
+    }
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_outgoing != null) return;
     final shelf = ShelfScope.of(context);
-    _outgoing = resolvePassageCitations(shelf, widget.pack, widget.passage);
-    _incoming = incomingCitationsForPassage(shelf, widget.pack, widget.passage);
+    if (shelf.packs.length != _packCount) _refresh(shelf);
   }
 
   @override

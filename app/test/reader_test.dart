@@ -185,8 +185,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Word by word'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('النبوة'));
-    await tester.pumpAndSettle();
+    await tapInterlinear(tester, 'النبوة');
 
     expect(find.text('نُبُوَّة'), findsOneWidget);
     expect(find.text('ن ب أ'), findsOneWidget);

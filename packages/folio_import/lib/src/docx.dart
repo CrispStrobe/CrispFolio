@@ -339,6 +339,7 @@ class _Filling {
   final _letters = StringBuffer();
   final _looks = <_Look>[];
   final _things = <_Thing>[];
+  bool _lastSpace = true;
 
   void run() {
     _read(paragraph, null);
@@ -376,11 +377,27 @@ class _Filling {
   }
 
   void _add(String text, _Look look) {
-    for (final c in text.split('')) {
-      final space = ' \t\r\n\u00A0'.contains(c);
-      if (space && (_letters.isEmpty || '$_letters'.endsWith(' '))) continue;
-      _letters.write(space ? ' ' : c);
-      _looks.add(look);
+    final len = text.length;
+    var runStart = -1;
+    for (var i = 0; i < len; i++) {
+      final cu = text.codeUnitAt(i);
+      if (cu == 0x20 || cu == 0x09 || cu == 0x0D || cu == 0x0A || cu == 0xA0) {
+        if (runStart >= 0) {
+          _letters.write(text.substring(runStart, i));
+          runStart = -1;
+        }
+        if (_lastSpace) continue;
+        _letters.write(' ');
+        _looks.add(look);
+        _lastSpace = true;
+      } else {
+        if (runStart < 0) runStart = i;
+        _looks.add(look);
+        _lastSpace = false;
+      }
+    }
+    if (runStart >= 0) {
+      _letters.write(runStart == 0 ? text : text.substring(runStart));
     }
   }
 
@@ -445,17 +462,24 @@ class _Filling {
   (Map<int, ({int from, int to})>, String) _translated() {
     final words = <int, ({int from, int to})>{}, whole = StringBuffer();
     final forms = translation.layer('text')!, after = translation.layer('after')!;
+    var endsWithSpace = false;
+    void write(String s) {
+      if (s.isEmpty) return;
+      whole.write(s);
+      endsWithSpace = s.codeUnitAt(s.length - 1) == 0x20;
+    }
+
     for (final p in there) {
-      if (whole.isNotEmpty && !'$whole'.endsWith(' ')) whole.write(' ');
+      if (whole.isNotEmpty && !endsWithSpace) write(' ');
       final lead = leadBefore(translation, p.from);
-      whole.write(whole.isEmpty ? lead.trimLeft() : lead);
+      write(whole.isEmpty ? lead.trimLeft() : lead);
       for (var t = p.from; t < p.to; t++) {
         final from = whole.length;
-        whole.write(forms.value(t));
+        write(forms.value(t));
         words[t] = (from: from, to: whole.length);
         final gap = after.value(t);
         final cut = t + 1 == p.to && p.to < translation.end(translation.passageOf(t));
-        whole.write(cut ? closing(gap) : gap);
+        write(cut ? closing(gap) : gap);
       }
     }
     return (words, '$whole'.trimRight());

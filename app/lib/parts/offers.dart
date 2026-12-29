@@ -508,6 +508,12 @@ class ReadingAids extends StatefulWidget {
   State<ReadingAids> createState() => _ReadingAidsState();
 }
 
+/// Per-shelf bounded cache of [aidsFor] results so switching between packs
+/// (e.g. Greek ↔ German in side-by-side mode) or remounting [ReadingAids]
+/// avoids recomputing catalogue filters.
+final _shelfAidsCache = Expando<Map<Object, List<Aid>>>();
+const _shelfAidsCacheMax = 64;
+
 class _ReadingAidsState extends State<ReadingAids> {
   final _all = <AidKind>{};
 
@@ -515,6 +521,7 @@ class _ReadingAidsState extends State<ReadingAids> {
   String? _analyser;
   bool _asked = false;
   CatalogueEntry? _edition;
+  String? _editionForId;
 
   Pack? _aidsPack;
   List<String>? _aidsReaders;
@@ -541,6 +548,15 @@ class _ReadingAidsState extends State<ReadingAids> {
     return true;
   }
 
+  static int _kindsMask(Set<AidKind>? kinds) {
+    if (kinds == null) return -1;
+    var mask = 0;
+    for (final k in kinds) {
+      mask |= 1 << k.index;
+    }
+    return mask;
+  }
+
   List<Aid> _aidsFor(Shelf shelf) {
     final pack = widget.pack;
     final readers = shelf.readers;
@@ -554,18 +570,38 @@ class _ReadingAidsState extends State<ReadingAids> {
         _sameKinds(_aidsKinds, kinds)) {
       return _cachedAids;
     }
+    final info = pack.info;
+    final shelfCache = _shelfAidsCache[shelf] ??= <Object, List<Aid>>{};
+    final key = (
+      info.id,
+      info.language,
+      info.references,
+      info.edition,
+      readers.join('\x00'),
+      forStore,
+      edition,
+      _kindsMask(kinds),
+    );
+    var resolved = shelfCache[key];
+    if (resolved == null) {
+      resolved = aidsFor(
+        info,
+        readers: readers,
+        canHold: shelf.canHold,
+        edition: edition,
+        kinds: kinds,
+      );
+      if (shelfCache.length >= _shelfAidsCacheMax) {
+        shelfCache.remove(shelfCache.keys.first);
+      }
+      shelfCache[key] = resolved;
+    }
     _aidsPack = pack;
     _aidsReaders = List<String>.of(readers);
     _aidsForStore = forStore;
     _aidsEdition = edition;
     _aidsKinds = kinds == null ? null : Set<AidKind>.of(kinds);
-    return _cachedAids = aidsFor(
-      pack.info,
-      readers: readers,
-      canHold: shelf.canHold,
-      edition: edition,
-      kinds: kinds,
-    );
+    return _cachedAids = resolved;
   }
 
   static const _modelKinds = {
@@ -576,17 +612,37 @@ class _ReadingAidsState extends State<ReadingAids> {
     AidKind.search,
   };
 
+  void _checkAnalysedEdition() {
+    final kinds = widget.kinds;
+    final id = widget.pack.info.id;
+    if (kinds != null && !kinds.contains(AidKind.edition)) return;
+    if (_editionForId == id) return;
+    _editionForId = id;
+    _edition = null;
+    analysedEdition(widget.pack.info).then((found) {
+      if (mounted && _editionForId == id && found != null) {
+        setState(() => _edition = found);
+      }
+    }).ignore();
+  }
+
+  @override
+  void didUpdateWidget(ReadingAids oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || !_sameKinds(oldWidget.kinds, widget.kinds)) {
+      _all.clear();
+      _analyser = null;
+      _checkAnalysedEdition();
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_asked) return;
     _asked = true;
+    _checkAnalysedEdition();
     final kinds = widget.kinds;
-    if (kinds == null || kinds.contains(AidKind.edition)) {
-      analysedEdition(widget.pack.info).then((found) {
-        if (mounted && found != null) setState(() => _edition = found);
-      }).ignore();
-    }
     if (kinds == null || kinds.any(_modelKinds.contains)) {
       final shelf = ShelfScope.of(context);
       WidgetsBinding.instance.addPostFrameCallback((_) => shelf.ensureModelsLoaded().ignore());

@@ -2,50 +2,55 @@ part of '../details.dart';
 
 /// Bible commentaries require the source edition's verse numbering. Tafsir
 /// entries use sura and ayah boundaries, independent of the translation.
-Future<List<Json>> _studyNotes(
-  Shelf shelf,
-  Pack pack,
-  int start,
-  int end, [
-  List<String>? only,
-]) async {
+Future<List<Json>> _studyNotes(Shelf shelf, Pack pack, int start, int end, [List<String>? only]) {
   final from = pack.refs[start], to = pack.refs[end];
   if (isQuran(pack)) {
-    final rows = <Json>[];
-    for (final info in shelf.packs) {
-      if (!isTafsirInfo(info) || (only != null && only.isNotEmpty && !only.contains(info.id))) {
-        continue;
-      }
-      final source = await shelf.openTransient(info.id);
-      for (final place in tafsirPlaces(source, from, to)) {
-        rows.add({
-          'id': info.id,
-          'ref': source.refs[place],
-          'language': info.language,
-          'text': source.passageText(place),
-        });
-      }
+    if (!shelf.packs.any(
+      (info) => isTafsirInfo(info) && (only == null || only.isEmpty || only.contains(info.id)),
+    )) {
+      return SynchronousFuture(const <Json>[]);
     }
-    return rows;
+    return () async {
+      final rows = <Json>[];
+      for (final info in shelf.packs) {
+        if (!isTafsirInfo(info) || (only != null && only.isNotEmpty && !only.contains(info.id))) {
+          continue;
+        }
+        final source = await shelf.openTransient(info.id);
+        for (final place in tafsirPlaces(source, from, to)) {
+          rows.add({
+            'id': info.id,
+            'ref': source.refs[place],
+            'language': info.language,
+            'text': source.passageText(place),
+          });
+        }
+      }
+      return rows;
+    }();
   }
   if (pack.info.references != 'bible') {
-    if (!shelf.packs.any((p) => explains(p, pack.info))) return const [];
+    if (!shelf.packs.any((p) => explains(p, pack.info))) return SynchronousFuture(const <Json>[]);
+    return () async {
+      final result = await runCommand(shelf, 'notes', {
+        'ref': start == end ? from : '$from-$to',
+        'text': pack.info.id,
+        if (only != null && only.isNotEmpty) 'sources': only.join(','),
+      });
+      return (result['notes'] as List).cast<Json>();
+    }();
+  }
+  if (verseCode(from) == null || verseCode(to) == null || !shelf.packs.any(hasBibleNotes)) {
+    return SynchronousFuture(const <Json>[]);
+  }
+  return () async {
     final result = await runCommand(shelf, 'notes', {
       'ref': start == end ? from : '$from-$to',
-      'text': pack.info.id,
+      'numbering': pack.info.numbering ?? 'original',
       if (only != null && only.isNotEmpty) 'sources': only.join(','),
     });
     return (result['notes'] as List).cast<Json>();
-  }
-  if (verseCode(from) == null || verseCode(to) == null || !shelf.packs.any(hasBibleNotes)) {
-    return const [];
-  }
-  final result = await runCommand(shelf, 'notes', {
-    'ref': start == end ? from : '$from-$to',
-    'numbering': pack.info.numbering ?? 'original',
-    if (only != null && only.isNotEmpty) 'sources': only.join(','),
-  });
-  return (result['notes'] as List).cast<Json>();
+  }();
 }
 
 /// Sort sources once, retaining the order of the passages within each one.

@@ -31,13 +31,16 @@ class VeteraCommentaryLink {
   );
 }
 
+final _columnLineSuffix = RegExp(r'(?<=[a-e])\d+$');
+final _columnPattern = RegExp(r'^(\d+)([a-e])\d*$');
+
 // A column, never an approximate token offset. Bekker a/b and Stephanus a–e
 // have distinct work IDs. Source line suffixes are deliberately ignored
 // for column intersection, but retained verbatim in the displayed locus.
-String _columnRef(String value) => value.replaceFirst(RegExp(r'(?<=[a-e])\d+$'), '');
+String _columnRef(String value) => value.replaceFirst(_columnLineSuffix, '');
 
 int? _column(String value) {
-  final m = RegExp(r'^(\d+)([a-e])\d*$').firstMatch(value);
+  final m = _columnPattern.firstMatch(value);
   return m == null ? null : int.parse(m[1]!) * 5 + m[2]!.codeUnitAt(0) - 97;
 }
 
@@ -125,6 +128,11 @@ Map<(String, String), List<EthicsLemmaLink>> _indexEthics() {
 
 /// Both directions involve First1K (CC BY-SA). Never offer it in the store build.
 List<EthicsLemmaLink> ethicsLemmaLinks(String id, String ref, {required bool forStore}) {
-  if (forStore) return const [];
-  return List.unmodifiable(_ethics[(id, ref)] ?? const <EthicsLemmaLink>[]);
+  if (forStore ||
+      (id != EthicsLemmaLink.michael &&
+          id != EthicsLemmaLink.greek &&
+          id != EthicsLemmaLink.english)) {
+    return const [];
+  }
+  return List<EthicsLemmaLink>.unmodifiable(_ethics[(id, ref)] ?? const <EthicsLemmaLink>[]);
 }
