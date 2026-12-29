@@ -78,6 +78,14 @@ const german = {
   "Past and present use he, imperative uses you (masculine singular). Plurals are indefinite nominatives. A dash means no supported form.": "Perfekt und Imperfekt in der 3. Person, Imperativ in der 2. Person, jeweils maskulin Singular. Plurale stehen im unbestimmten Nominativ. Ein Strich bedeutet, dass keine Form belegt ist.",
   "No example found in the texts searched. Download Tatoeba for linked sentences.":
       "Kein Beispiel in den durchsuchten Texten. Laden Sie Tatoeba für Satzpaare herunter.",
+  "Switch edition at this passage": "An dieser Stelle die Ausgabe wechseln",
+  "No unique corresponding passage in this edition.":
+      "Diese Stelle lässt sich in der gewählten Ausgabe nicht eindeutig zuordnen.",
+  "About {0} min at 180 words per minute": "Etwa {0} Min. bei 180 Wörtern pro Minute",
+  "Edition note {0}": "Anmerkung der Ausgabe {0}",
+  "Same reference \u00b7 unreviewed": "Gleiche Stellenangabe · ungeprüft",
+  "Same chapter \u00b7 unreviewed": "Gleiches Kapitel · ungeprüft",
+  "Open at {0}": "Bei {0} öffnen",
   "Due reviews only": "Nur fällige Wiederholungen",
   "Export Anki TSV with stable identity and rights":
       "Anki-TSV mit dauerhafter Kennung und Rechteangaben exportieren",

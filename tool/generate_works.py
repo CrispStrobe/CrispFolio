@@ -1688,7 +1688,24 @@ def hq_editions(name):
     return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
 
 
+def mtp_editions(*modules):
+    # Load audited imports with their sibling dependencies under python -I.
+    sys.path.insert(0, HERE + '/tool')
+    try:
+        for module in modules:
+            yield from runpy.run_path(HERE + '/tool/' + module + '.py')['rows']()
+    finally:
+        sys.path.pop(0)
+
+
 COLLECTIONS = {
+    **({'mtp-classics-a': lambda: mtp_editions('publish_mtp_macaulay')}
+       if os.path.exists(HERE + '/tool/mtp_macaulay_revision.json') else {}),
+    **({'mtp-sanskrit-a': lambda: mtp_editions('mirror_mtp_ambuda', 'mirror_mtp_shankara', 'mirror_mtp_venkatesha', 'mirror_mtp_hymns')}
+       if any(os.path.exists(HERE + '/tool/mtp_' + batch + '_revision.json')
+              for batch in ('ambuda_a01', 'shankara_a01', 'venkatesha_a01', 'hymns_a01')) else {}),
+    **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit')}
+       if os.path.exists(HERE + '/tool/mtp_sarit_b01_revision.json') else {}),
     'arabic-vocalized': arabic_vocalized,
     'tafsir': lambda: tafsir_rows('tafsir'),
     'quran-studies': lambda: tafsir_rows('quran-studies'),
@@ -1843,6 +1860,9 @@ def write_library():
         f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
         for file in sorted(p for ps in parts.values() for p in ps):
             f.write(f"import '{file}' deferred as {alias(file)};\n")
+        for name in ('mtp-classics-a', 'mtp-sanskrit-a', 'mtp-sanskrit-b'):
+            flag = ''.join(word.title() for word in name.split('-'))
+            f.write(f"\nconst has{flag} = {str(bool(parts.get(name))).lower()};\n")
         f.write(f"\nconst hasLtaExpansion = {str(bool(parts.get('lta-annotated'))).lower()};\n")
 
         f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")

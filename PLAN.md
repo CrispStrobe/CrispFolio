@@ -536,11 +536,8 @@ published files against their receipts before enabling new downloads.
 
 Use free tiers and minimal CI. Work in small locally validated batches; do not overwrite concurrent HF catalogue updates. Upload only cleared payloads with hashes/attribution, then independently read back all bytes at the resulting revision and pin reader offers. Record partial acceptance honestly; do not declare feature parity or scholarly quality without tests and independent review.
 
-- **MTP-01/02/04** Verify the immutable SARIT and Macaulay receipts in
-  [PR #195](https://github.com/CrispStrobe/CrispFolio/pull/195). Review the
-  175 structural candidates before alignment. Preserve the missing 7.35
-  anchor. Reuse existing Perseus editions and check new titles in the reader
-  and SDK before enabling them.
+- **MTP-01–08 · 29 December 2026** [PR #195](https://github.com/CrispStrobe/CrispFolio/pull/195) adds 93 HF-pinned reader editions. All 93 reader URLs returned matching SHA-256 digests. Tier A includes Macaulay’s Herodotus and 89 Ambuda texts. Three SARIT editions are optional Tier B. See [acquisition evidence](docs/MTP-SOURCE-REVIEW.md) and [discovery register](docs/MTP_DISCOVERY.md).
+- Edition switching uses unique explicit addresses and labels chapter-level comparisons. Herodotus 7.35 lacks a separate Macaulay anchor and Greek 6.122 is absent. The 183 Yoga correspondences remain unreviewed. Continue scholarly review and assess model quality with two independently licensed models. Protected MTP material stays external.
 
 ### Follow-up on historical editions
 

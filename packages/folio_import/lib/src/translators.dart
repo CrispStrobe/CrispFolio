@@ -286,6 +286,7 @@ const _byPrefix = {
 
 /// What the catalogues do not say, or not so that a program finds it.
 const _byId = {
+  'tlg0016.tlg001.macaulay-eng1': 'George Campbell Macaulay',
   // Bibles
   'asv': 'Philip Schaff and others',
   'bbe': 'Samuel Henry Hooke',

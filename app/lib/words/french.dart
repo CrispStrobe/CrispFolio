@@ -76,6 +76,14 @@ const french = {
   "Source evidence": "Justificatifs de la source",
   "Past and present use he, imperative uses you (masculine singular). Plurals are indefinite nominatives. A dash means no supported form.": "Accompli et inaccompli à la troisième personne, impératif à la deuxième, au masculin singulier. Pluriels au nominatif indéfini. Un tiret indique l’absence de forme étayée.",
   "No example found in the texts searched. Download Tatoeba for linked sentences.": "Aucun exemple dans les textes consultés. Téléchargez Tatoeba pour obtenir des phrases bilingues.",
+  "Switch edition at this passage": "Changer d’édition à ce passage",
+  "No unique corresponding passage in this edition.":
+      "Aucun passage correspondant sans ambiguïté dans cette édition.",
+  "About {0} min at 180 words per minute": "Environ {0} min à 180 mots par minute",
+  "Edition note {0}": "Note de l’édition {0}",
+  "Same reference \u00b7 unreviewed": "Même référence · à vérifier",
+  "Same chapter \u00b7 unreviewed": "Même chapitre · à vérifier",
+  "Open at {0}": "Ouvrir au passage {0}",
   "Due reviews only": "Révisions dues uniquement",
   "Export Anki TSV with stable identity and rights":
       "Exporter un TSV Anki avec identifiant stable et droits",

@@ -63,6 +63,9 @@ import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
+import 'mtp_classics_a.g.dart' deferred as mtp_classics_a;
+import 'mtp_sanskrit_a.g.dart' deferred as mtp_sanskrit_a;
+import 'mtp_sanskrit_b.g.dart' deferred as mtp_sanskrit_b;
 import 'neoplatonic.g.dart' deferred as neoplatonic;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'otzar_dicta.g.dart' deferred as otzar_dicta;
@@ -116,6 +119,12 @@ import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 import 'zwingli_oll.g.dart' deferred as zwingli_oll;
 
+const hasMtpClassicsA = true;
+
+const hasMtpSanskritA = true;
+
+const hasMtpSanskritB = true;
+
 const hasLtaExpansion = true;
 
 const hasAuthorExpansion = true;
@@ -131,6 +140,15 @@ const hasZwingliOll = true;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'mtp-classics-a':
+      await mtp_classics_a.loadLibrary();
+      return mtp_classics_a.rows;
+    case 'mtp-sanskrit-a':
+      await mtp_sanskrit_a.loadLibrary();
+      return mtp_sanskrit_a.rows;
+    case 'mtp-sanskrit-b':
+      await mtp_sanskrit_b.loadLibrary();
+      return mtp_sanskrit_b.rows;
     case 'arabic-vocalized':
       await arabic_vocalized.loadLibrary();
       return arabic_vocalized.rows;

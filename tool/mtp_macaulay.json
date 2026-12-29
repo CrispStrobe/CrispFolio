@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "source": "Standard Ebooks",
+  "repository": "standardebooks/herodotus_histories_g-c-macaulay",
+  "revision": "ace49670eda4360bc5b5fb0d4646a9c3830ed341",
+  "edition": "G. C. Macaulay, The History of Herodotus, 2 vols., London: Macmillan, 1890",
+  "translator": "George Campbell Macaulay (1852–1915)",
+  "rights": "Underlying historical translation public domain; Standard Ebooks contributions CC0 1.0; exact LICENSE.md and OPF pinned",
+  "licence": "CC0-1.0",
+  "tier": "A",
+  "source_url": "https://standardebooks.org/ebooks/herodotus/histories/g-c-macaulay",
+  "files": [
+    {
+      "path": "src/epub/text/book-1.xhtml",
+      "bytes": 268855,
+      "git_blob": "6cac7686ca936f4bb178fd6a808ace92a9f37f14",
+      "sha256": "e356cf96a096b10db01b0843ca928eb31927a0f00c8f334d2f892bf52b9ba2a7"
+    },
+    {
+      "path": "src/epub/text/book-2.xhtml",
+      "bytes": 220539,
+      "git_blob": "4c94f26b2753abcb085ae01f5b2c5bac00464100",
+      "sha256": "96977041dfa7cbcc97f8ab3ebe8077ad2aa9b3a7e872ab0fc51190828d5fe7c1"
+    },
+    {
+      "path": "src/epub/text/book-3.xhtml",
+      "bytes": 196549,
+      "git_blob": "b4f39ef41e59a60bc2639696e1602b3280508826",
+      "sha256": "5d2986fe20be66db4034305539e67dcc06575d35a7c4064ce155c4f7e5e89f5e"
+    },
+    {
+      "path": "src/epub/text/book-4.xhtml",
+      "bytes": 207246,
+      "git_blob": "bbc8e171bc2be4a01ec3db4d30851dd6f5790f52",
+      "sha256": "89f0a311bbb80ddf8bcdee553dafd0f3a9ac36da4f84ed61f265466439bc26c4"
+    },
+    {
+      "path": "src/epub/text/book-5.xhtml",
+      "bytes": 142788,
+      "git_blob": "ff9608fd0578f912435524a7a2804eee11c88a9d",
+      "sha256": "f9276f0e57a64b5a44c03905dd1df369503a31f2308fd118b5d518a64fbac53e"
+    },
+    {
+      "path": "src/epub/text/book-6.xhtml",
+      "bytes": 150932,
+      "git_blob": "85bee33b727901555fe46547a83b9a911f894931",
+      "sha256": "11715f1baf5dbf5f649e7b28d827ba4af94282fa8047f55e40f0e5cbabdc16fc"
+    },
+    {
+      "path": "src/epub/text/book-7.xhtml",
+      "bytes": 261277,
+      "git_blob": "4cb7d27e24a55a811b3ffd0e8f5b4b1a5ca61fb3",
+      "sha256": "6f2abf30adcac1721624b674ba4ee95ce6acb87c20fdf49a9aa73eb1ce51f895"
+    },
+    {
+      "path": "src/epub/text/book-8.xhtml",
+      "bytes": 152176,
+      "git_blob": "d99d0c1e5fad390d222d17617a5fea91a063d1df",
+      "sha256": "383ba09146dfe27351d9ff24b989db640d7f97e66104809149a0399318d2aa75"
+    },
+    {
+      "path": "src/epub/text/book-9.xhtml",
+      "bytes": 143443,
+      "git_blob": "065988e79f957df681c7768745bacbb990848f43",
+      "sha256": "528a0f53482f1959d4030ce747bf579dae52e70b85e566e08abb6f8669bf2521"
+    },
+    {
+      "path": "src/epub/text/endnotes.xhtml",
+      "bytes": 382724,
+      "git_blob": "cf2777a621165c4eb575c2b6b937817c2217aff9",
+      "sha256": "9a164c1f060c3ec03ddbe3d74b43f2d741d94bf608e377d01607ee1322df0079"
+    },
+    {
+      "path": "src/epub/text/preface.xhtml",
+      "bytes": 6587,
+      "git_blob": "dce1281cc94d9447fc2215c6459a2872cb28df08",
+      "sha256": "e7f53e4778b589ae5adafcbcc83eed653bd4b48b0ec668a1d4c5a5c62ab5a317"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 560,
+      "git_blob": "87aa7d003e74ba350bcce690938ced732f96e06e",
+      "sha256": "d43a48ec63e94be9703699b5725bf301d8890c72f3b2038142a55b834837fb19"
+    },
+    {
+      "path": "src/epub/content.opf",
+      "bytes": 12745,
+      "git_blob": "2442e8829eb79eea03b2ab99893c4cb28979dd22",
+      "sha256": "d8cb763c81ead691e1b53e2f96320fb9e5d1e8bff683a12c6bbbc61efac419e8"
+    },
+    {
+      "path": "src/epub/text/uncopyright.xhtml",
+      "bytes": 2913,
+      "git_blob": "fdde73b43549194faeac89a38adee574ab378511",
+      "sha256": "ac42c6c238a057e35db7f2fd4c14423440a1c5ea438f856b44d88ec662b09b9a"
+    }
+  ],
+  "expected_refs": [
+    216,
+    182,
+    160,
+    205,
+    126,
+    140,
+    238,
+    144,
+    122
+  ],
+  "missing_refs": [
+    "7.35"
+  ],
+  "expected_notes": 1454,
+  "expected_output": {
+    "canonical_sections": 1533,
+    "notes": 1454,
+    "missing_refs": [
+      "7.35"
+    ],
+    "tei_bytes": 1837393,
+    "tei_sha256": "ef8792319299d5f220b7146a9735b519350d83b886b9768d18b9d0d8c3078542",
+    "original_bytes": 2149334,
+    "archive_bytes": 2151120,
+    "archive_sha256": "e306677878818f269e5ddecf5343c4a0359614bd5b2cd59409f5e8824391f195"
+  }
+}

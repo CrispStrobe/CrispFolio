@@ -26,6 +26,7 @@ import 'migne.dart';
 import 'migne_greek.dart';
 import 'mishneh_torah_gaps.g.dart';
 import 'neoplatonic.dart';
+import 'mtp.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
@@ -231,6 +232,9 @@ class Collection {
             'reformed-library-a',
             'reformed-library-b',
             'neoplatonic',
+            'mtp-classics-a',
+            'mtp-sanskrit-a',
+            'mtp-sanskrit-b',
             'vn-independent-replacements',
             'vn-spanish-wikisource',
             'otzar-etext-a',
@@ -780,6 +784,12 @@ const _germanScansCommit = 'e571fac5fbf465462367e78c22221da1a7b3fd60';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
+
+Future<ImportResult> _mtpWitness(PackInfo info, Work work, Loader fetch) async {
+  final source = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importMtp(source, info);
+}
 
 Future<String> _verifiedWitness(Work work, Loader fetch) {
   final [path, revision, digest] = work.place.split('|');
@@ -2447,6 +2457,36 @@ final List<Collection> collections = [
       return importNeoplatonic(source, info);
     },
   ),
+  if (index.hasMtpClassicsA)
+    Collection(
+      id: 'mtp-classics-a',
+      title: 'Herodotus · Macaulay',
+      about: 'Historical English translation with section references and translator’s notes.',
+      licence: 'CC0-1.0',
+      credit: 'G. C. Macaulay and Standard Ebooks contributors',
+      source: 'https://standardebooks.org',
+      build: _mtpWitness,
+    ),
+  if (index.hasMtpSanskritA)
+    Collection(
+      id: 'mtp-sanskrit-a',
+      title: 'Sanskrit philosophy · Ambuda',
+      about: 'Devanagari texts from historical editions. First proofing pass.',
+      licence: 'CC0-1.0',
+      credit: 'Ambuda contributors and credited print editors',
+      source: 'https://ambuda.org/texts/downloads/',
+      build: _mtpWitness,
+    ),
+  if (index.hasMtpSanskritB && !storeBuild)
+    Collection(
+      id: 'mtp-sanskrit-b',
+      title: 'Sanskrit philosophy · SARIT',
+      about: 'IAST editions with original commentary. Optional Tier B downloads.',
+      licence: 'CC-BY-SA-3.0',
+      credit: 'SARIT and per-edition editors',
+      source: 'https://github.com/sarit/SARIT-corpus',
+      build: _mtpWitness,
+    ),
   if (index.hasVnIndependentReplacements)
     Collection(
       id: 'vn-independent-replacements',

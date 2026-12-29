@@ -1326,8 +1326,9 @@ class _ReaderState extends State<_Reader> {
             Icons.school_outlined,
             tr('Learn vocabulary'),
             () => unawaited(
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
             ),
           ),
           (
@@ -1370,8 +1371,9 @@ class _ReaderState extends State<_Reader> {
           Icons.topic_outlined,
           tr('Comparative reading topics'),
           () => unawaited(
-            Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
+            Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
           ),
         ),
         if (_info.id.startsWith('sefaria.bavli.'))
@@ -1443,6 +1445,12 @@ class _ReaderState extends State<_Reader> {
           tr('Translations and other editions'),
           () => unawaited(openWork(context, _info)),
         ),
+        if (shelf.packs.any((p) => canSwitchEdition(_info, p)))
+          (
+            Icons.compare_arrows,
+            tr('Switch edition at this passage'),
+            () => unawaited(_switchEdition(context, shelf, _pack, controller.current.value)),
+          ),
         if (counterpartEdition(_pack) case final id? when shelf.has(id))
           (
             Icons.compare_arrows,
@@ -1761,8 +1769,9 @@ class _ReaderState extends State<_Reader> {
               Expanded(
                 child: Text(
                   tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
               IconButton(
