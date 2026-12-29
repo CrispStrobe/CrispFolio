@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 reciprocal semantic retrieval and omissions](ALIGNMENT_BENCHMARKS.md#reciprocal-semantic-retrieval-with-missing-candidates-dec-29).**
+  Audited 1,000 shared PUD Arabic/German/English segment IDs and
+  397 source document groups (CC BY-SA 3.0). Document-disjoint 60/120
+  samples, CSLS and unique reciprocal top-one, explicit absent-target
+  stress tests and digest-bound split-process vector cache. Fixed
+  reciprocal CSLS on controlled omissions recovered 95–96/96 available
+  PUD matches with no false absent-target acceptance; Latin prose
+  recovered 92/96 and 89/96 with one and two false missing-target
+  proposals. Closed-set gates accepted all missing targets in both
+  datasets. No production default, reader asset or publisher change;
+  new validation on untouched documents and works still needed.
+
 - **[Pages release a364da26](https://github.com/CrispStrobe/CrispFolio/actions/runs/52503299156).**
   Passed 591 Dart and 270 Flutter tests with six skips. The interlinear
   tests exercise both canvas and accessible word taps, including a change
