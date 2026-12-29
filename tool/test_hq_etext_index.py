@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 
 import hq_etext_index as index
+from judaica_rights_holds import holds, pinned_held
 
 
 class HQReaderIndexTests(unittest.TestCase):
@@ -19,7 +20,7 @@ class HQReaderIndexTests(unittest.TestCase):
         plain=json.loads((index.ROOT/"tool/arabic_plain_index.json").read_text())
         for name, sources, expected in (
             ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain,140),
-            ("hq-hebrew",he["works"],14),
+            ("hq-hebrew",[x for x in he["works"] if not pinned_held(holds(index.ROOT/"tool"),"hq-hebrew."+x["id"],x)],13),
         ):
             rows=list(index.rows(name))
             self.assertEqual(len(rows),expected)

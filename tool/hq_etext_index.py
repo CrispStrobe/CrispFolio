@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import runpy
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -34,6 +35,9 @@ def rows(collection, root=ROOT):
         source = r["books"] + [x for x in r["tei"] if x["format"] == "txt"] + extra["books"] + classical + dense
     else:
         source = json.loads((root / "tool/hq_hebrew_works.json").read_text())["works"]
+        rights = runpy.run_path(str(ROOT / "tool" / "judaica_rights_holds.py"))
+        held = rights["holds"](root / "tool")
+        source = [x for x in source if not rights["pinned_held"](held, "hq-hebrew." + x["id"], x)]
     for x in source:
         if ar:
             if "booknr" in x:
