@@ -85,8 +85,8 @@ class CoverageTest(unittest.TestCase):
         import tempfile
         receipt = Path(__file__).resolve().parent / 'eiw_reviewed_editions.json'
         review = json.loads(receipt.read_text())
-        self.assertEqual(len(review['editions']), 11)
-        self.assertEqual(len({x['file'] for x in review['editions']}), 11)
+        self.assertEqual(len(review['editions']), 66)
+        self.assertEqual(len({x['file'] for x in review['editions']}), 66)
         self.assertTrue(all(x['work'] not in review['withheld'] for x in review['editions']))
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, 'changed'):
@@ -96,6 +96,15 @@ class CoverageTest(unittest.TestCase):
             bad.write_text(json.dumps(review))
             with self.assertRaisesRegex(ValueError, 'not cleared'):
                 prepare_reviewed(bad, tmp, fetcher=lambda _: self.fail('unexpected download'))
+
+    def test_generated_catalogue(self):
+        from generate_eiw_catalogue import generate, RECEIPT, PINS, DEST
+        review = json.loads(RECEIPT.read_text())
+        pins = json.loads(PINS.read_text())
+        self.assertEqual(DEST.read_text(), generate(review, pins))
+        pins["revision"] = "main"
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            generate(review, pins)
 
     def test_actual_snapshot_if_present(self):
         folder=Path('eiw')

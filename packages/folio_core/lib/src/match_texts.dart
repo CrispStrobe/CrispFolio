@@ -10,12 +10,19 @@ import 'pack.dart';
 import 'transliterate.dart';
 import 'unicode.dart';
 import 'vetera_sections.dart';
+import 'source_recensions.dart';
 import 'word_numbers.dart';
 
 /// Whether the passages of the two texts correspond, so that they can stand
 /// side by side. One may hold only a part of the other, such as one gospel. If
 /// not, a [TextMatcher] can divide the translation anew.
 bool dividedAlike(Pack a, Pack b) {
+  if (isSourceRecensionPair(a.info, b.info)) {
+    for (var p = 0; p < a.passageCount; p++) {
+      if (sourceRecensionAt(a, p, b) != null) return true;
+    }
+    return false;
+  }
   if (isVeteraSectionPair(a.info, b.info)) {
     // Even a short excerpt may stand alongside its original. Only the exact
     // intersection is shown, regardless of section lengths or order.
@@ -520,7 +527,12 @@ class TextMatcher {
 
   /// Kinds of matches, and what the rarer ones cost.
   static const _kinds = [
-    (1, 1, 0.0), (1, 2, 2.0), (2, 1, 2.0), (1, 3, 4.0), (3, 1, 4.0), (2, 2, 4.0), //
+    (1, 1, 0.0),
+    (1, 2, 2.0),
+    (2, 1, 2.0),
+    (1, 3, 4.0),
+    (3, 1, 4.0),
+    (2, 2, 4.0), //
     (1, 4, 6.0), (4, 1, 6.0), (1, 0, 5.0), (0, 1, 5.0),
   ];
 

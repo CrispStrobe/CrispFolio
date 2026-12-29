@@ -61,6 +61,7 @@ export 'src/scansion.dart';
 export 'src/senses.dart';
 export 'src/similar.dart' show similar;
 export 'src/source_graph.dart';
+export 'src/source_recensions.dart';
 export 'src/source_pack.dart';
 export 'src/speakers.dart';
 export 'src/speakers_within.dart';

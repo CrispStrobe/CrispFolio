@@ -16,15 +16,21 @@ Check permissions for each edition, translation and image separately.
 - [ ] **EIW-03** Collate independent Arabic witnesses and review further
   editions before adding offers. Second review: 11 cleaned primary Arabic
   texts (185,564 OpenITI tokens), six leads withheld with reasons; review
-  further leads. All 15 Arabic EIW source offers are now pinned to the
-  verified HF revision `124ccde4`.
+  further leads. Third review: 55 additional cleaned primary texts (287,523
+  source tokens), 32 al-Hādī, 22 al-Qāsim al-Rassī and one al-Ǧāḥiẓ; two
+  ambiguous work identities withheld. The 15 previous Arabic offers remain
+  HF-pinned; the 55 additions use exact upstream pins pending HF verification.
+  Independent print collation remains open.
 - [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
   collation to works beyond the Quran.
 - [ ] **EIW-05** Exercise the coverage page on a phone and in the published
   reader. Check large type, screen readers, Eastern digits, offline access,
   overlapping citations and filtered navigation to the first covered verse.
 - [ ] **EIW-06** Connect Bānat Suʿād to parallel reading. Show both unmatched
-  items and distinguish abridgements from exact pairs. Check additional
+  items and distinguish abridgements from exact pairs. Implemented sparse
+  source-recension navigation: 57 verified pairs, two explicit gaps, no
+  positional or inferred fallback; bidirectional tests against actual texts.
+  Check Flutter UI and additional
   translations. The four historical variants and poem alignment have
   verified HF payloads at `124ccde4`; facsimile downloads are independent.
 - [ ] **EIW-07** Defer the 435 MB Leiden Or. 298 mirror to separate
@@ -39,7 +45,9 @@ Check permissions for each edition, translation and image separately.
   for uncertain dates and preservation.
 - [ ] **EIW-11** Supplement, Arabic witnesses and full catalogue verified (83 payloads
   in publication job, 48 independently rechecked); all reader pins updated.
-  Test incremental update with existing downloads.
+  Generated edition offers from the reviewed manifest and verified-prefix
+  receipt; pending third publication and immutable HF pins. Test incremental
+  update with existing downloads.
 
 ## Scholarly reader sprint
 
@@ -514,7 +522,7 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
 **OTZ-04/05 fifth acquisition recovery (2026-12-29):** 104 titles / 140 version records audited against HF `53879f98fbbf37d88e2d05e9874eb2b66d1fc68d`; 67 exact existing, 3 pending OTZ, 28 candidate, 42 unknown/conflicting. Six related Sefer Yetzirah titles checked separately. Abba Mari Pressburg 1838 payload independently hashed. 13 variants locally staged (5 A, 8 B; 811,890 Hebrew-script words, 8,404 source segments, 88 Wikisource pages) before the executor went offline. [Recovery evidence](tool/otzar_thought_recovery.json) records the exact eight live Munk Judaeo-Arabic Guide sections, digest and source metrics, plus the 12 remaining reviewed candidate editions; recover or revalidate their exact full registries before publication. [Recovery script](tool/otzar_sefaria_live_recovery.py) refuses drift and missing-text fallback; its remote copy still needs a fresh recovery run. [Reusable audit](tool/otzar_edition_audit.py) and held-URL deduplication regression tests committed. Hold dubious modern annotations, tiny Kav HaYashar excerpt and conflicting PD/Wikisource labels; investigate the existing Iggeret HaGra store classification. Do not start a parallel HF write while PR #200's [fourth publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52408417087) is pending. No new reader URL until actual readback receipt.
 
 
-**OTZ-04/05/06 update (2026-12-29):** recovered the full fifth registry, all original 13 exact payloads and 88 revision-pinned pages; subsequently folded in 5 independently licensed CC BY-SA 4.0 replacement witnesses (Sefat Yeter partial 1–90, Ritva Haggadah commentary, Noam Elimelekh, Yahel Ohr, Mateh Efrayim partial). The expanded single batch is 18 variants (5 A, 13 B), 1,320,455 Hebrew-script words, 12,161,987 bytes, 19,775 locally verified reader passages and 201 revision-pinned Wikisource text pages; 17 acquisition unit tests passed. Four punctuation-only blocks omitted from the reader but retained in source; explicit unproofread OCR appendix withheld. [Draft PR #206](https://github.com/CrispStrobe/CrispFolio/pull/206) contains the full review, strict live-version importer, and receipt-gated single publisher. All 50 fourth-batch payloads also passed local packing (73,396 reader passages), plus a sequential catalogue merge dry run through the third, fourth and fifth batches (no collisions; no data lost). PR #200's publisher remains queued; complete that readback/pin first, merge with current main and regenerate the rights-filtered index, then integrate its receipt in #206 and launch the fifth publisher. Neither batch is advertised as HF-published before actual immutable readback.
+**OTZ-04/05/06 update (2026-12-29):** recovered the full fifth registry, all original 13 exact payloads and 88 revision-pinned pages; subsequently folded in 5 independently licensed CC BY-SA 4.0 replacement witnesses (Sefat Yeter partial 1–90, Ritva Haggadah commentary, Noam Elimelekh, Yahel Ohr, Mateh Efrayim partial). The expanded single batch is 18 variants (5 A, 13 B), 1,320,455 Hebrew-script words, 12,161,987 bytes, 19,775 locally verified reader passages and 201 revision-pinned Wikisource text pages; 17 acquisition unit tests passed. Four punctuation-only blocks omitted from the reader but retained in source; explicit unproofread OCR appendix withheld. [Draft PR #206](https://github.com/CrispStrobe/CrispFolio/pull/206) contains the full review, strict live-version importer, and receipt-gated single publisher. All 50 fourth-batch payloads also passed local packing (73,396 reader passages), plus a sequential catalogue merge dry run through the third, fourth and fifth batches (no collisions; no data lost). PR #200's publisher completed reader verification but failed safely at the HF merge on a concurrent exact TC source. Reconciled two identical editions (Degel Machaneh Ephraim, Shivchei HaBesht) by exact metadata and independent immutable HF byte readback; existing reader pins retained. Consolidate the remaining 48 rabbinic and 18 thought editions (66 new, 17,566,818 Hebrew-script words, 91,954 reader passages previously verified) into one leased job on #206. The preflight checks the live catalogue before staged download and under the publication lease; separate receipts follow whole-bundle readback. The old #200 job is superseded. Apply the six exact catalog rights-hold annotations without altering original payload hashes or historical licence claims. Neither batch is advertised as HF-published before actual immutable readback.
 
 **OTZ-02/04/05, TC rights reconciliation:** [19 exact reader offers](tool/judaica_rights_holds.json) (13 direct, 6 HF-pinned) had PD labels and Wikisource source URLs. Withhold these offers from the generated reader pending edition-level reconciliation; this is a precaution, not a finding of infringement. Preserve original registries and historical HF receipt digests. The six old HF catalogue variants require a separate rights-status correction/independent replacement in the next leased catalogue publication, and prior immutable revisions remain historical. Obtain explicit edition-specific grants or exact independently sourced historical transcriptions; the new Tier B Iggeret HaGra alternative is ready pending verified publication. Five additional Tier B replacements are now staged in #206, not yet published. Remaining replacement discovery: Ben Ish Hai and Shev Shmateta need recursive chapter extraction (index pages are not text); Torat HaOlah (165 links), Biur Halacha (526), Par Echad (54) require page-level review; Beur HaGra explicitly cites Grimoar text, so retain rights hold; Tobit’s 2012 paratext needs edition-specific review. Keep Sefat Yeter and Mateh Efrayim partial. Do not silently restore held IDs or change prior digests.
 
@@ -547,5 +555,7 @@ Use free tiers and minimal CI. Work in small locally validated batches; do not o
 
 - Keep the three partial Latin witnesses explicitly labelled in the reader.
 - Compare the [nine pinned Spanish dialogues](docs/VN-SPANISH-WIKISOURCE.md) with print, starting with the two scan-page dialogues.
+
+- **OTZ-04/05:** Consolidated PR #206 contains 66 nonduplicate editions after reconciling two already-published TorahCloud paths. Combined run 52462489780 stopped on a transient Wikisource fetch before upload; rate-limit and retry transport with immutable-revision verification. Keep pending, not reader-active, until verified receipt.
 
 - **OTZ-04/07 recursive alternatives:** Four further independently licensed Hebrew Wikisource editions (Ben Ish Hai, Shev Shmateta, Par Echad and Torat HaOlah), 464 pinned leaves, 689,478 Hebrew-script words, 8,956 actual reader passages, staged Tier B. See [recursive review](docs/OTZAR_RECURSIVE.md). Publish only after the concurrent 66-edition Otzar bundle has completed; require full immutable readback and receiver pins. Do not reactivate held Sefaria witnesses.

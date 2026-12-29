@@ -225,7 +225,13 @@ Future<void> _chooseParallelText(
   if (!context.mounted) return;
   final saved = history.saved(source, passage, target);
   if (result.choices.isEmpty && saved.isEmpty) {
-    shelf.notices.say(tr('No automatic match for this passage.'));
+    shelf.notices.say(
+      tr(
+        isSourceRecensionPair(source.info, target.info)
+            ? 'No source-paired line in this recension.'
+            : 'No automatic match for this passage.',
+      ),
+    );
   }
   history.remember(source.info.id, id);
   await persist();
@@ -309,6 +315,7 @@ Future<void> _chooseParallelText(
                   'sequence' => tr('Unverified suggestions from nearby passage lengths.'),
                   'reference' => tr('Matched by verse numbering.'),
                   'source-ref' => tr('Same source reference. The wording may differ.'),
+                  'recension-ref' => tr('Source-paired lines from different recensions.'),
                   'lexical-ref' => tr(
                     'Same reference and similar Hebrew wording. Please check the passage.',
                   ),
@@ -376,10 +383,14 @@ Future<void> _chooseParallelText(
                   ],
                 ),
               ),
-              if (result.method != 'commentary-quote' && result.method != 'lexical-group')
+              if (!isSourceRecensionPair(source.info, target.info) &&
+                  result.method != 'commentary-quote' &&
+                  result.method != 'lexical-group')
                 ListTile(
                   title: Text(tr('Refine sentence suggestions')),
-                  subtitle: Text(model == null ? tr('Statistical matching') : trMessage(model.title)),
+                  subtitle: Text(
+                    model == null ? tr('Statistical matching') : trMessage(model.title),
+                  ),
                   onTap: busy || triedRefinement ? null : () => unawaited(refine()),
                 ),
               if (triedRefinement)

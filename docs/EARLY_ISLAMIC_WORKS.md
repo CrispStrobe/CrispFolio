@@ -84,3 +84,30 @@ offers now use the verified HF revision, including the catalogue index, with
 unchanged byte and SHA guards. No PDF was included. Six offline Python tests
 passed; the live-source-only test was skipped because no fresh crawl was needed.
 Dart catalogue files were formatted, not tested in a complete Flutter build.
+
+
+## Third reviewed Arabic e-text batch and reader integration
+
+Fifty-five further cleaned primary Arabic witnesses (287,523 source-reported
+tokens, 2,973,576 bytes, 1,397 page markers) were checked against the pinned
+OpenITI RELEASE: 32 by al-Hādī ilā l-Ḥaqq Yaḥyā, 22 by al-Qāsim al-Rassī,
+and one surviving fragment by al-Ǧāḥiẓ. Two leads with ambiguous identities
+were withheld. No exact digest or source URI duplication was found against the
+previously checked HF catalogue. Electronic collection editions, fragments,
+extracts and individual chapters remain explicitly labelled; independent
+print collation has not been performed. All are optional CC BY-NC-SA 4.0
+Tier B, not app-store vendored. The reviewed registry records the source
+edition, text and metadata checksums and extent caveats for every witness.
+
+The catalogue generator (`python tool/generate_eiw_catalogue.py --check`)
+checks its reviewed manifest against an immutable HF revision and the verified
+prefix hashes; unverified mirrors are never substituted. The 55 new offers
+initially use checked upstream release URLs.
+
+The Bānat Suʿād reader now recognizes the two explicitly identified source
+recensions and navigates the 57 source-paired verse addresses in both
+directions. The Arabic extra-3 and English 43 are explicit gaps, not positional
+matches. Duplicate addresses, missing addresses or changed source editions
+disable the mapping; automatic redivision and sentence refinement are not
+used for this pair. Tests import the actual historical TSVs. Full Flutter
+device and accessibility checks remain outstanding.

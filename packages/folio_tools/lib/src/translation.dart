@@ -136,6 +136,7 @@ String _workOf(String id) =>
 /// Whether the same references name the same places in both texts.
 bool sameWork(PackInfo a, PackInfo b) {
   // The generic CTS heuristic strips the entire slug of IDs ending in -grc.
+  if (isSourceRecensionPair(a, b)) return sharesSourceRecension(a, b);
   if (isVeteraSectionPair(a, b)) return sharesVeteraSections(a, b);
   return a.references == b.references &&
       (a.references == 'bible' ||
@@ -186,7 +187,9 @@ class TranslationLinks {
   // Keep the upstream boundaries. If there are no shared VN sections,
   // TextAligner will report that instead of manufacturing a redivision.
   late TextMatcher? _matcher =
-      isVeteraSectionPair(_source.info, _translation.info) || dividedAlike(_source, _translation)
+      isSourceRecensionPair(_source.info, _translation.info) ||
+          isVeteraSectionPair(_source.info, _translation.info) ||
+          dividedAlike(_source, _translation)
       ? null
       : TextMatcher(_source, _translation, helpers: _helpers);
 

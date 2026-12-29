@@ -78,6 +78,22 @@ def source_paths(paths):
             if c:out.add(c)
     return out
 
+def edition_source_paths(row):
+    """Deduplicate a pinned live witness against an explicitly compared export.
+
+    A stale export is a discovery alias, never authority to redistribute its
+    bytes. Require positive complete text comparison and an exact old digest.
+    """
+    out=set()
+    source=canonical(row.get("source_url"))
+    if source:out.add(source)
+    comparison=row.get("source_text_comparison") or {}
+    alias=canonical(comparison.get("stale_export_url"))
+    if (alias and comparison.get("all_sections_equal") is True
+            and re.fullmatch(r"[a-f0-9]{64}",comparison.get("stale_export_sha256") or "")):
+        out.add(alias)
+    return out
+
 def registered_source_paths(paths):
     """Only accepted, hash-pinned registry rows reserve an edition path.
 
@@ -95,8 +111,7 @@ def registered_source_paths(paths):
                     and row["path"].startswith("authors/")
                     and re.fullmatch(r"[a-f0-9]{64}",row.get("sha256") or "")
                     and isinstance(row.get("bytes"),int) and row["bytes"]>0):
-                source=canonical(row.get("source_url"))
-                if source:out.add(source)
+                out.update(edition_source_paths(row))
     return out
 
 def catalog_coverage(page, books, local, remote, pending):
@@ -212,7 +227,7 @@ def stage(inputs,output,repo,batch=None):
             if not lic:raise ValueError("uncleared licence "+str(v.get("license")))
             if v.get("unreleased"):raise ValueError("unreleased version")
             language=v.get("actualLanguage") or v["language"]
-            if language not in {"he","en","arc","de","fr","la","ar","es"}:raise ValueError("unsupported language")
+            if language not in {"he","en","arc","de","fr","la","ar","es","jrb"}:raise ValueError("unsupported language")
             raw=get(b["json_url"],"storage.googleapis.com");data=json.loads(raw)
             if sha(raw) in existing_shas:raise ValueError("existing exact HF bytes")
             wid=slug(title); sid="sefaria-otz-"+sha(b["json_url"].encode())[:12]
@@ -223,9 +238,12 @@ def stage(inputs,output,repo,batch=None):
                      credit=f"{name}; {title}; {v['versionTitle']}; Sefaria and edition contributors; {lic}; {v.get('versionSource')}; {b['json_url']}",
                      rights_evidence=LICENSE_MAP,scope="Edition as supplied; no independent proofreading or completeness claim.")
             row.update(verified_sefaria(row,raw,vv))
+            if re.search(r"\bOCR\b",row["version_notes"],re.I):
+                row["quality"]="ocr"
+                row["pointing_provenance"]="source supplied OCR; not independent reference gold"
+                row["scope"]="Source version notes identify OCR; edition-specific Sefaria licence, not the general Dicta download licence. No independent proofreading."
             return row,raw
         except Exception as e:return {"title":title,"version":b["versionTitle"],"status":str(e)[:250]},None
-    with ThreadPoolExecutor(max_workers=5) as executor:results=list(executor.map(acquire,jobs))
     rows=[]
     seen_hashes=set(existing_shas)
     seen_paths=set()
@@ -250,9 +268,10 @@ def stage(inputs,output,repo,batch=None):
         seen_hashes.add(row["sha256"]);seen_paths.add(row["path"])
         p=output/row["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
         rows.append(row)
-    for r,raw in results:
-        if raw is not None:add(r,raw)
-        else:held.append(r)
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        for r,raw in executor.map(acquire,jobs):
+            if raw is not None:add(r,raw)
+            else:held.append(r)
     def acquire_dicta(drow):
         book=drow["fileName"]
         author,name,wid,year=dicta_targets[book]
@@ -294,12 +313,12 @@ def stage(inputs,output,repo,batch=None):
     coverage["held"]=held
     coverage["hf_parent_reviewed"]=(inputs/"hf-rev").read_text().strip()
     coverage["staged"]={"editions":len(rows),"tier_counts":dict(Counter(r["tier"] for r in rows)),"bytes":sum(r["bytes"] for r in rows)}
-    (repo/(stem+"editions.json")).write_bytes(dump({"schema":1,"works":rows}))
+    (repo/(stem+"editions.json")).write_bytes(dump({"schema":1,"works":rows,**({"quality_corrections":review["quality_corrections"]} if review.get("quality_corrections") else {})}))
     (repo/(stem+"coverage.json")).write_bytes(dump(coverage))
     print(json.dumps({k:v for k,v in coverage.items() if k!="held"},ensure_ascii=False,indent=2))
     print("held",len(held),flush=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--inputs",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--repo",type=Path,default=ROOT)
-    p.add_argument("--batch",choices=["followup"])
+    p.add_argument("--batch",choices=["followup","rabbinic","thought"])
     a=p.parse_args();stage(a.inputs,a.output,a.repo,a.batch)
