@@ -1420,8 +1420,12 @@ def greek_nt_editions():
 
 def sefaria_hebrew(collection):
     data = json.loads(read(HERE + '/tool/sefaria_hebrew_works.json'))
+    rights = runpy.run_path(f'{HERE}/tool/judaica_rights_holds.py')
+    holds = rights['holds'](f'{HERE}/tool')
     for w in data['works']:
         if w['collection'] != collection:
+            continue
+        if rights['pinned_held'](holds, collection + '.' + w['work_id'], dict(w, path=w['file'])):
             continue
         edition = ' · '.join(x for x in (w.get('source_title'), w.get('edition_title')) if x)
         yield row(collection + '.' + w['work_id'], w['language'], w['bytes'], w['author'],

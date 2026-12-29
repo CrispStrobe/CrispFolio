@@ -10,8 +10,9 @@ WORKS=ROOT.parent/'packages/folio_import/lib/src/works'
 class SourceRightsHoldTest(unittest.TestCase):
     def test_exact_identity_and_no_generated_exposure(self):
         held=holds(ROOT)
-        self.assertEqual(len(held),19)
+        self.assertEqual(len(held),20)
         direct=json.loads((ROOT/'sefaria_library_works.json').read_text())['works']
+        legacy=[dict(r,id=r['work_id'],path=r['file']) for r in json.loads((ROOT/'sefaria_hebrew_works.json').read_text())['works']]
         pins=[r for name in ('otzar_editions','otzar_followup_editions','torahcloud_editions')
               for r in json.loads((ROOT/(name+'.json')).read_text())['works']]
         for rid,h in held.items():
@@ -21,7 +22,7 @@ class SourceRightsHoldTest(unittest.TestCase):
                 self.assertTrue(direct_held(held,rid,r))
                 with self.assertRaises(ValueError):direct_held(held,rid,dict(r,files={'':{'path':'changed'}}))
             else:
-                r=next(r for r in pins if r['id']==key)
+                r=next(r for r in (legacy if collection=='sefaria-classics' else pins) if r['id']==key)
                 self.assertTrue(pinned_held(held,rid,r))
                 with self.assertRaises(ValueError):pinned_held(held,rid,dict(r,sha256='0'*64))
             path=WORKS/(collection.replace('-','_')+'.g.dart')

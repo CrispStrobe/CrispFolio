@@ -45,8 +45,17 @@ def apply_rights_holds(tables,manifest,holds):
     for h in holds["items"]:
         if h["kind"]!="pinned":continue
         k=by_path[h["path"]];v=variants[k];sid=k.rsplit("/",1)[0];s=tables["sources"][sid]
+        # Legacy readers may cite only the edition name in their historic
+        # credit. Require the exact export URL, credit and edition as well as
+        # separately recorded live API provenance; never infer from author age.
+        legacy = h.get("legacy_catalog_source")
+        provenance = (h["source"] in v["credit"] if not legacy else
+            v.get("source_url")==s.get("url")==legacy and
+            v.get("credit")==s.get("credit")==h.get("legacy_credit") and
+            s.get("edition")==h["version"] and
+            bool(h.get("provenance_evidence")) and bool(h.get("additional_source")))
         if (v["sha256"]!=h["sha256"] or v["licence"]!=h["claimed_licence"] or
-            s["licence"]!=h["claimed_licence"] or h["source"] not in v["credit"] or
+            s["licence"]!=h["claimed_licence"] or not provenance or
             sum(x.rsplit("/",1)[0]==sid for x in variants)!=1):
             raise ValueError("held source identity changed: "+k)
         if any(manifest[k]["variant"].get(f)!=v[f] for f in ("path","sha256","licence")):
