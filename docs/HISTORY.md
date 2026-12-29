@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages update 1f317a12](https://github.com/CrispStrobe/CrispFolio/actions/runs/52606290520).**
+  Published the expanded source indexes, Latin biblical names, alignment exchange,
+  dictionary provenance and exact author aliases. Verified 249 asset digests and
+  86 catalogue models. The runner passed 657 Dart and 349 Flutter tests with six
+  optional fixture or model tests skipped. Browser checks opened both edition
+  menus at Genesis 1.1 and Lane on the first click, restored study preferences
+  after restart and recovered from interrupted downloads and updates.
+  The [earlier update](https://github.com/CrispStrobe/CrispFolio/actions/runs/52601975684)
+  and this one both passed offline upgrades from their immediate predecessors.
+- Pages refresh now compares the live artifact marker with the exact branch
+  revision. A queued job no longer counts as a successful deployment. The
+  publication test covers an older build arriving after a reading-only update.
+
 - **EVD-02 · Alignment-exchange UI, Shelf conflict/reinstall persistence, and main CI fixes.**
   Added [`AlignmentExchangeDocument.toLinkChanges`](../packages/folio_core/lib/src/alignment_exchange.dart)
   for stale-safe `withLinks` updates, wired [`Shelf.exportAlignmentExchange`](../app/lib/data/shelf.dart)
