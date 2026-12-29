@@ -2,6 +2,24 @@ import 'package:folio_core/folio_core.dart';
 
 const _macaulay = 'tlg0016.tlg001.macaulay-eng1';
 const _histories = {_macaulay, 'tlg0016.tlg001.perseus-eng2', 'tlg0016.tlg001.perseus-grc2'};
+// The proem has its own address in each edition. Only the pinned
+// Macaulay file is known to use the generated paragraph label 1.p1.
+const _proems = {
+  _macaulay: '1.p1',
+  'tlg0016.tlg001.perseus-eng2': '1.1.pr',
+  'tlg0016.tlg001.perseus-grc2': '1.1.0',
+};
+const _greekToEnglish = {
+  '6.11.3': '6.11.4',
+  '6.49.2': '6.49.3',
+  '6.58.3': '6.58.6',
+  '7.19.2': '7.19.3',
+  '7.37.3': '7.37.4',
+  '7.41.2': '7.41.3',
+  '7.67.2': '7.67.3',
+  '7.83.2': '7.83.3',
+};
+final _englishToGreek = {for (final e in _greekToEnglish.entries) e.value: e.key};
 const _buddha = 'mtp-sanskrit-b.asvaghosa.buddhacarita';
 const _cowell = '$_buddha-cowell';
 const _cowellSa = '$_cowell-sa';
@@ -57,7 +75,11 @@ class _Addresses {
       }
       if (_yoga.contains(id) && !_sutra.hasMatch(ref)) continue;
       if (_histories.contains(id)) {
-        if (id == _macaulay) {
+        if (ref == _proems[id]) {
+          if (id == _macaulay && pack.info.revision != '53879f98fbbf37d88e2d05e9874eb2b66d1fc68d') {
+            continue;
+          }
+        } else if (id == _macaulay) {
           if (!_chapter.hasMatch(ref)) continue;
         } else {
           final chapter = _section.firstMatch(ref)?.group(1);
@@ -136,6 +158,25 @@ _Addresses _addresses(Pack pack) => _index[pack] ??= _Addresses(pack);
   final ref = source.refs[passage];
   final here = _addresses(source), other = _addresses(target);
   if (here.unique[ref] != passage) return null;
+  if (_histories.contains(source.info.id)) {
+    final proem = ref == _proems[source.info.id];
+    final key = proem
+        ? _proems[target.info.id]
+        : source.info.id == _macaulay || target.info.id == _macaulay
+        ? null
+        : source.info.id.endsWith('-grc2')
+        ? _greekToEnglish[ref]
+        : _englishToGreek[ref];
+    if (key != null) {
+      final hit = other.unique[key];
+      if (hit == null ||
+          hit < 0 ||
+          (!proem && (other.unique.containsKey(ref) || here.unique.containsKey(key)))) {
+        return null;
+      }
+      return (reference: key, passages: [hit], exact: false);
+    }
+  }
   if (source.info.id == _macaulay || here.oneLevelAbove(other)) {
     final group = other.group(target, ref);
     if (group == null) return null;
