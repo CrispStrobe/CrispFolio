@@ -10,10 +10,8 @@ import 'package:folio_translate/src/meaning.dart';
 
 import 'semantic_vector_cache.dart';
 
-const smallModelSha =
-    '0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8';
-const baseModelSha =
-    '30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf';
+const smallModelSha = '0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8';
+const baseModelSha = '30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf';
 void main(List<String> args) {
   final flags = args.skip(3).toList();
   if (args.length < 3 ||

@@ -1,5 +1,7 @@
 /// Offline dense-equivalence verification. The local matrix file contains
 /// numerical similarities only, not text or reference labels.
+library;
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -50,7 +52,7 @@ List<CslsLink> dense(List<List<double>> raw, int k, double margin) {
 }
 
 void main(List<String> args) {
-  final inputs = jsonDecode(File(args.single).readAsStringSync()) as Map;
+  final inputs = (jsonDecode(File(args.single).readAsStringSync()) as Map).cast<String, Object?>();
   final results = <String, Object>{};
   for (final entry in inputs.entries) {
     final raw = (entry.value as List)
