@@ -25,6 +25,8 @@ LICENCE = 'CC-BY-NC-4.0'
 REGISTRY = Path(__file__).with_name('hammer_correspondence_audit.json')
 CONTEXTS = (121, 353, 366, 655, 661, 677, 860, 1160, 1227)
 SENDERS = {
+    'Mohl Julius': ('julius-mohl', 'Julius Mohl'),
+    'Frähn Christian Martin': ('christian-martin-fraehn', 'Christian Martin Frähn'),
     'Hammer-Purgstall Joseph von': ('joseph-von-hammer-purgstall', 'Joseph von Hammer-Purgstall'),
     'Jenisch Bernhard von Freiherr': ('bernhard-von-jenisch', 'Bernhard von Jenisch'),
     'Humboldt Wilhelm von': ('wilhelm-von-humboldt', 'Wilhelm von Humboldt'),
