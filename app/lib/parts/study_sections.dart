@@ -50,19 +50,25 @@ class _SectionBody extends StatefulWidget {
 }
 
 class _SectionBodyState extends State<_SectionBody> {
-  final _expansion = ExpansibleController();
+  Key _tileKey = UniqueKey();
+  bool _expanded = false;
   final _focus = FocusNode(skipTraversal: true);
 
   @override
   void dispose() {
-    _expansion.dispose();
     _focus.dispose();
     super.dispose();
   }
 
   void reveal() {
-    // The user's default remains collapsed on the next visit.
-    if (widget.collapsed) _expansion.expand();
+    if (widget.collapsed && !_expanded) {
+      // Lay out the open tile before scrolling. An expansion animation would
+      // clamp the scroll extent to the closed header at the end of the pane.
+      setState(() {
+        _tileKey = UniqueKey();
+        _expanded = true;
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _focus.requestFocus();
@@ -85,7 +91,9 @@ class _SectionBodyState extends State<_SectionBody> {
     focusNode: _focus,
     child: widget.collapsed
         ? ExpansionTile(
-            controller: _expansion,
+            key: _tileKey,
+            initiallyExpanded: _expanded,
+            onExpansionChanged: (open) => _expanded = open,
             tilePadding: EdgeInsets.zero,
             title: Text(widget.section.title),
             // ExpansionTile mounts this builder only when the body opens.

@@ -3,6 +3,7 @@ import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/study_preset.dart';
 import 'package:crispfolio/parts/study_sections.dart';
 import 'package:crispfolio/words/words.dart' show appLanguage;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -202,7 +203,10 @@ void main() {
       findsOneWidget,
     );
     expect(builds, 0);
-    await tapVisible(tester, items.last);
+    Focus.of(tester.element(find.text('Suggested analyses').last)).requestFocus();
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
     expect(find.text('Possible root').hitTestable(), findsOneWidget);
     expect(FocusManager.instance.primaryFocus?.context, isNotNull);
     expect(
