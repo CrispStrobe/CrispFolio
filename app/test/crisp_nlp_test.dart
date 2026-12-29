@@ -101,6 +101,91 @@ void main() {
     expect(book.passageText(0), 'الحق الحق');
   });
 
+  testWidgets('Arabic sentences open at the selected occurrence without installing a model', (
+    tester,
+  ) async {
+    final builder = PackBuilder(info('context', 'ar', 'plain'))..passage('1.8');
+    for (var i = 0; i < 15; i++) {
+      builder.token(
+        'الحق',
+        after: i == 12
+            ? '؟ '
+            : i == 14
+            ? '.'
+            : ' ',
+      );
+    }
+    final book = Pack.open(builder.build());
+    final shelf = await shelfWith([], models: _ArabicBrowserModels());
+    int? chosen;
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: PassageNlp(book, 0, selectedToken: 14, onWord: (i) => chosen = i),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Study this sentence'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sentence 2 of 2 · 14–15'), findsOneWidget);
+    expect(find.text('الحق'), findsNWidgets(2));
+    await tapVisible(tester, find.text('الحق').last);
+    expect(chosen, 14);
+    await tapVisible(tester, find.byTooltip('Previous'));
+    expect(find.text('Sentence 1 of 2 · 13–13'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Previous'));
+    expect(find.text('الحق'), findsNWidgets(12));
+    expect(shelf.installedModels, isEmpty);
+  });
+
+  testWidgets(
+    'Arabic passage results follow word focus but never another edition or hidden analysis',
+    (tester) async {
+      Pack book() => Pack.open(
+        (PackBuilder(info('context', 'ar', 'plain'))
+              ..passage('1.8')
+              ..token('الحق', after: ' ')
+              ..token('الحق', after: ''))
+            .build(),
+      );
+      final original = book();
+      final shelf = await shelfWith([], models: _ArabicBrowserModels());
+      Future<void> show(Pack pack, int selected) async {
+        await tester.pumpWidget(
+          ShelfScope(
+            shelf: shelf,
+            child: MaterialApp(
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  child: PassageNlp(pack, 0, key: UniqueKey(), selectedToken: selected),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await show(original, 0);
+      await tester.tap(find.textContaining('Download CrispNLP v3'));
+      await tester.pumpAndSettle();
+      await show(original, 1);
+      expect(find.textContaining('→ 1. الحق'), findsOneWidget);
+      await show(book(), 1);
+      expect(find.text('Predict sentence syntax with CrispNLP'), findsOneWidget);
+      await show(original, 0);
+      await tapVisible(tester, find.text('Hide predicted syntax'));
+      await show(original, 1);
+      expect(find.text('Predict sentence syntax with CrispNLP'), findsOneWidget);
+    },
+  );
+
   testWidgets('a passage prediction needs consent and preserves the edition', (tester) async {
     final shelf = await shelfWith([latin()]);
     final book = await shelf.open('vulgate');

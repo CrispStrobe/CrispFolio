@@ -8,6 +8,10 @@ Open [al-Munqidh 1.8](https://crispstrobe.github.io/CrispFolio/#/read/munqidh,mu
 
 Choose **Download CrispNLP v3 continued training (Arabic) (13 MB) and predict syntax** once. Subsequent visits offer **Predict sentence syntax with CrispNLP**. The browser checks the model digest and analyzes the passage locally. The selected word is identified by its UTF-8 byte range. Expand **Syntax** to compare it with the rest of the passage. Arrows point to predicted governors. If the word boundaries differ, the reader shows the passage without assigning a prediction to the wrong word. **Study current passage → Words** also opens the passage analysis.
 
+**Study this sentence** works before downloading a model. It uses punctuation in the edition, including the Arabic question mark, and shows up to twelve words at a time. Select a word to inspect that occurrence. Where spelling-compatible CAMeL readings agree, the reader suggests a lemma or root. After prediction, the same view adds word classes and dependency links for exactly matched words.
+
+The reader remembers the latest Arabic passage prediction in memory while you move between words in that edition. Hiding the result, changing the model or restarting the app clears it. Pasted text is excluded.
+
 The original, distilled and continued Arabic Q8 models work in the browser. The specialized tafsīr models still need the desktop helper. The predictions can be wrong, especially on classical prose.
 
 For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
