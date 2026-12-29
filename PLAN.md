@@ -40,7 +40,6 @@ Active, scoped work ahead for CrispFolio.
 
 ### Study Pane, Workspaces & Facsimiles
 
-- [ ] **PANE-01** Add direct navigation to available study sections in saved order. Open collapsed targets on demand, skip hidden sections and preserve the saved layout. Check keyboard access, large type and persistence after reload.
 - [ ] **PANE-02** Accessibility & preset review: audit word, passage, and open-text defaults with large text and screen readers across all five presets, keeping direct access to citations, variants, and chapter commentary while clearly distinguishing manual corrections, editorial readings, and predictions.
 - [ ] **PAR-01** Named workspaces: pilot a named workspace for an Arabic philosophical text with Hebrew, Latin, and modern translations; reconcile workspace controls with library sessions and test independent scroll positions in unequal editions.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
