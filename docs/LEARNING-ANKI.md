@@ -95,3 +95,13 @@ passed all ten tests separately with the official Python backends 25.9.2 and 26.
 These checks exercise scheduler and package APIs in scratch collections. Desktop
 GUI behavior and real device synchronization remain unverified. The backend
 stays outside the app and the source dataset.
+
+### Calendar boundaries
+
+The [calendar regression run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472527254)
+passed 11 tests on each of 25.9.2 and 26.11. The tests cover the Berlin and New York
+23-hour and 25-hour review days. If a local rollover falls in a missing hour, the
+bridge uses the first valid minute. For a repeated hour it uses the first occurrence
+and compares absolute instants, keeping due cards due through the second occurrence.
+An unchanged review day preserves the original exact timestamp. Intraday learning
+steps continue to use absolute times. Delayed recall counters survive schedule exchange.

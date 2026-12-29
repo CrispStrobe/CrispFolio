@@ -1,4 +1,4 @@
-"""Reproduce the five reviewed noncommercial reading witnesses without credentials."""
+"""Reproduce the reviewed noncommercial reading witnesses without credentials."""
 import argparse
 import hashlib
 import html
@@ -21,7 +21,9 @@ def extract(meta, raw):
     if "<dd>CC BY-NC 4.0</dd>" not in page or meta["scan_reference"] not in page:
         raise ValueError("Changed rights or scan reference")
     sections = re.findall(r'<section class="blk" id="s(\d+)">(.*?)</section>', page, re.S)
+    local = meta.get("numbering", "global") == "section-local"
     last, rows, heads = 0, [], []
+    seen = set()
     for section, block in sections:
         if int(section) != len(heads) + 1:
             raise ValueError(f"Unexpected section {section}")
@@ -31,15 +33,21 @@ def extract(meta, raw):
             raise ValueError("Unexpected markup in heading")
         heads.append({"section": section, "heading": heading})
         for n, value in re.findall(
-            r'<div class="ln(?: hyph)?" id="l(\d+)"><a class="num(?: ghost)?" href="#l\1">\1</a>'
+            r'<div class="ln(?: hyph)?" id="l(\d+(?:\.\d+)?)"><a class="num(?: ghost)?" href="#l\1">\1</a>'
             r'<span class="t">(.*?)</span></div>', block, re.S
         ):
             text = html.unescape(value.replace('<span class="hy">-</span>', '-'))
-            if int(n) <= last or not text.strip() or any(c in text for c in "<\t\r\n"):
+            # Line labels are strings. For example, 62.10 must not become 62.1.
+            identity = (section, n)
+            if identity in seen or (not local and (not n.isdecimal() or int(n) <= last)):
+                raise ValueError(f"Bad reference {identity}")
+            seen.add(identity)
+            if not text.strip() or any(c in text for c in "<\t\r\n"):
                 raise ValueError(f"Invalid source line {n}: {text[:50]}")
-            last = int(n)
+            if not local:
+                last = int(n)
             rows.append(f"{section}.{n}\t{text}\n")
-    if len(rows) != meta["lines"] or len(rows) != len(re.findall(r'id="l\d+"', page)):
+    if len(rows) != meta["lines"] or len(rows) != page.count('<span class="t">'):
         raise ValueError("Incomplete witness")
     return "".join(rows).encode(), heads
 
@@ -64,7 +72,7 @@ def main():
         payload, heads = extract(meta, raw)
         if (len(payload), hashlib.sha256(payload).hexdigest(), len(heads)) != (
             meta["tsv_bytes"], meta["tsv_sha256"], meta["sections"]
-        ):
+        ) or hashlib.sha256(encoded(heads)).hexdigest() != meta["headings_sha256"]:
             raise ValueError("Extraction differs from reviewed data")
         folder = args.out / meta["id"]
         folder.mkdir(parents=True, exist_ok=True)

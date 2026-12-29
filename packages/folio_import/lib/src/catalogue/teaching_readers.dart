@@ -1,9 +1,10 @@
 part of '../catalogue.dart';
 
 const _readersRevision = '6ddf0c138650867e0f6bc6dcecba6fe0a94c5f9e';
-const _readersBase =
+const _moreReaders = '5105033aac2295a3fb24b79516295a1d3d70c324';
+String _readerRoot(String revision) =>
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    '$_readersRevision/learning/tier-b';
+    '$revision/learning/tier-b';
 
 final _teachingReaders = [
   _teachingReader(
@@ -61,6 +62,55 @@ final _teachingReaders = [
     265909,
     '29fe88cc68dcba0e0d86aaa2b14b1e2a9b844128e5d60253aaa2d0df2ca1e0db',
   ),
+  _teachingReader(
+    'edwards-salamis-exocortex',
+    'Salamis in Easy Attic Greek',
+    'Gerald Maclean Edwards',
+    1913,
+    'https://archive.org/details/salamisineasyatt00edwa',
+    'https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/readers/edwards-salamis/index.html',
+    782,
+    70384,
+    'd99340df11a713b3b8d1910b6acc910a79fa85c531e78e8e0670a0b0523848df',
+    revision: _moreReaders,
+  ),
+  _teachingReader(
+    'farnell-tales-from-herodotus-exocortex',
+    'Tales from Herodotus',
+    'George Stanley Farnell',
+    1892,
+    'https://archive.org/details/talesfromherodot00hero',
+    'https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/readers/farnell-tales-from-herodotus/index.html',
+    1390,
+    142002,
+    '141c9595fcbc5156589cd10724424ca988175494a08b98f8970a9fac4ad47bda',
+    revision: _moreReaders,
+  ),
+  _teachingReader(
+    'first-greek-course-exocortex',
+    'A First Greek Course',
+    'Karl Schenkl',
+    1877,
+    'https://archive.org/details/afirstgreekcour00schegoog',
+    'https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/readers/first-greek-course/index.html',
+    940,
+    126283,
+    '45e6da67ece52ae68a6fce3f65cc99d1b0fc0d4eb0faf884822fb78a579fbf9e',
+    revision: _moreReaders,
+  ),
+  _teachingReader(
+    'morice-stories-in-attic-greek-exocortex',
+    'Stories in Attic Greek',
+    'Francis David Morice',
+    1883,
+    'https://archive.org/details/storiesinatticg00unkngoog',
+    'https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/readers/morice-stories-in-attic-greek/index.html',
+    3178,
+    337215,
+    '52ddf3188d936213ced59562ac1506f49c674174cad0de6b5cc875f420e7368a',
+    revision: _moreReaders,
+    sectionLocal: true,
+  ),
 ];
 
 CatalogueEntry _teachingReader(
@@ -72,8 +122,10 @@ CatalogueEntry _teachingReader(
   String original,
   int lines,
   int size,
-  String digest,
-) => CatalogueEntry(
+  String digest, {
+  String revision = _readersRevision,
+  bool sectionLocal = false,
+}) => CatalogueEntry(
   size / 1000000,
   () => PackInfo(
     id: id,
@@ -84,11 +136,13 @@ CatalogueEntry _teachingReader(
     licence: Licence.parse('CC-BY-NC-4.0'),
     attribution:
         '$editor. Transcription and collation by exocortex-ancientgreek, CC BY-NC 4.0. CrispFolio extracts numbered reading lines, decodes HTML and retains visible hyphens.',
-    source: '$_readersBase/$id/source.json',
-    revision: _readersRevision,
+    source: '${_readerRoot(revision)}/$id/source.json',
+    revision: revision,
     notes: [
       'Noncommercial teaching adaptation. Optional Tier B, excluded from store builds.',
       '$lines digital lines. Section.line follows the transcription, including gaps.',
+      if (sectionLocal)
+        'Line labels may repeat across sections. Retain all components including decimal sublabels.',
       'Readings only. Double OCR and manual collation may retain errors. No lemma or gloss layer.',
       'Source: $original',
       'Scan reference: $scan',
@@ -96,23 +150,27 @@ CatalogueEntry _teachingReader(
     ],
   ),
   (info, fetch) async {
-    final bytes = await fetch.bytes(Uri.parse('$_readersBase/$id/readings.tsv'));
+    final bytes = await fetch.bytes(Uri.parse('${_readerRoot(revision)}/$id/readings.tsv'));
     if (bytes.length != size || sha256.convert(bytes).toString() != digest) {
       throw FormatException('Unverified teaching reader: $id');
     }
     final pack = PackBuilder(info);
-    var last = 0;
+    var last = 0, lastSection = 0;
+    final seen = <String>{};
+    final pattern = RegExp(r'^([1-9]\d*)\.([1-9]\d*)(?:\.([1-9]\d*))?$');
     for (final row in const LineSplitter().convert(utf8.decode(bytes))) {
       final fields = row.split('\t');
-      final parts = fields.first.split('.');
+      final ref = pattern.firstMatch(fields.first);
       if (fields.length != 2 ||
           fields.last.isEmpty ||
-          parts.length != 2 ||
-          int.parse(parts.first) < 1 ||
-          int.parse(parts.last) <= last) {
+          ref == null ||
+          int.parse(ref[1]!) < lastSection ||
+          !seen.add(fields.first) ||
+          (!sectionLocal && (ref[3] != null || int.parse(ref[2]!) <= last))) {
         throw FormatException('Invalid reader reference in $id');
       }
-      last = int.parse(parts.last);
+      lastSection = int.parse(ref[1]!);
+      last = int.parse(ref[2]!);
       addPassage(pack, fields.first, fields.last);
     }
     if (pack.passageCount != lines) throw FormatException('Incomplete reader: $id');

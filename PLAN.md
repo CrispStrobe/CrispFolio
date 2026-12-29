@@ -483,13 +483,13 @@ licence checks and reproducible measurements. Keep private progress local.
 | ID | Next verification |
 | --- | --- |
 | LEARN-01 | Extend the authority register before grouping further homonyms. |
-| LEARN-02 | Leave FSRS state and review histories in Anki. Verify schedule transfer with desktop GUIs and changes in local day boundaries. |
+| LEARN-02 | Berlin and New York day boundaries tested with Anki 25.9.2 and 26.11. Verify desktop GUI exchange and physical sync. Leave FSRS and review histories in Anki. |
 | LEARN-03 | Measure sustained review latency and retention on low-memory devices. |
 | LEARN-04 | Validate selection, word details and parallel overlays with VoiceOver and TalkBack. |
 | LEARN-05 | Review further sense-specific evidence and keep spelling-only matches separate. |
 | LEARN-06 | Evaluate teaching outcomes on independent learners. |
 | LEARN-07 | Test Apple builds, backgrounding and audible playback on handsets. |
-| LEARN-08 | Hold the conflicting Exocortex Morice and Colson copies. Verify the Moss appendix, Souter 1916 and Blass tables. Hold Nunn and Metzger pending rights evidence. |
+| LEARN-08 | Nine Exocortex readers plus Moss pinned. Morice section IDs resolved. Review the 6,491 cross-edition candidates. Hold Colson pending edition identification, Nunn and Metzger pending rights. Check Moss appendix, Souter 1916 and Blass tables. |
 | LEARN-09 | Measure end-to-end saves and OS eviction on hardware. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
