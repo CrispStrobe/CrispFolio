@@ -324,6 +324,6 @@ Future<void> selectStudyTask(WidgetTester tester, String label) async {
   await tester.tap(menu);
   await tester.pumpAndSettle();
   await tester.tap(
-    find.descendant(of: find.bySubtype<CheckedPopupMenuItem>(), matching: find.text(label)),
+    find.ancestor(of: find.text(label), matching: find.bySubtype<CheckedPopupMenuItem<Object?>>()),
   );
 }

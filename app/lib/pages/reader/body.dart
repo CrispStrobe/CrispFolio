@@ -536,6 +536,97 @@ class _ReaderState extends State<_Reader> {
     await _handleBesideOutcome(outcome);
   }
 
+  Future<void> _chooseColumn(String column, String choice) async {
+    final shelf = _shelf!, controller = _controller!;
+    var id = choice;
+    if (choice.startsWith(_installPrefix)) {
+      id = choice.substring(_installPrefix.length);
+      final entry = controller.suggestedBibles.where((e) => e.info().id == id).firstOrNull;
+      if (entry != null) await getEntry(shelf, entry);
+    } else if (choice.startsWith(_downloadPrefix)) {
+      id = choice.substring(_downloadPrefix.length);
+      final found = await knownText(shelf, id);
+      if (found?.$2 case final text? when mounted) await getEntry(shelf, text.entry);
+    }
+    if (!mounted || id == column || !shelf.has(id)) return;
+    final next = await shelf.open(id);
+    if (!mounted || _view != ReadingView.columns) return;
+    final columns = [_pack, ...controller.compared];
+    final index = columns.indexWhere((p) => p.info.id == column);
+    if (index < 0) return;
+    final existing = columns.indexWhere((p) => p.info.id == id);
+    if (existing >= 0) columns[existing] = columns[index];
+    columns[index] = next;
+    final base = columns.first;
+    final others = columns.skip(1);
+    final incompatible = others
+        .where(
+          (p) =>
+              !standTogether(base, p) &&
+              !explains(base.info, p.info) &&
+              !explains(p.info, base.info),
+        )
+        .firstOrNull;
+    if (incompatible != null) {
+      if (_info.references != 'bible' &&
+          existing < 0 &&
+          !standTogether(_pack, next) &&
+          !id.endsWith('-as-${_info.id}')) {
+        await _offerMatching(next.info, column: column);
+      } else {
+        shelf.notices.say(
+          tr('{0} contains none of these passages', [incompatible.info.shownTitle]),
+        );
+      }
+      return;
+    }
+    final ids = [
+      for (final p in others) p.info.id,
+      for (final c in controller.requestedCommentaries) c.id,
+    ];
+    if (base.info.id != _info.id) {
+      // Use the same versification and section mappings as the visible rows.
+      int? mapped(int passage) {
+        final part = partBeside(_pack, passage, base).firstOrNull;
+        return part == null
+            ? alongside(_pack, passage, base).firstOrNull
+            : base.passageOf(part.from);
+      }
+
+      final current = controller.current.value;
+      final range = controller.isInCitedRange(current) ? controller.citedRange : null;
+      final start = mapped(range?.start ?? current);
+      final end = range == null ? null : mapped(range.end);
+      if (start == null || range != null && (end == null || end < start)) {
+        shelf.notices.say(tr('{0} contains none of these passages', [base.info.shownTitle]));
+        return;
+      }
+      final ref = base.refs[start], endRef = end != null && end > start ? base.refs[end] : null;
+      shelf.views[base.info.id] = ReadingView.columns;
+      shelf.beside[base.info.id] = ids.first;
+      _saveTimer?.cancel();
+      unawaited(
+        Navigator.of(context).pushReplacement<void, void>(
+          MaterialPageRoute(
+            settings: RouteSettings(
+              name: readerRouteName(base.info.id, compared: ids, ref: ref, endRef: endRef),
+            ),
+            builder: (_) => ReaderPage(id: base.info.id, compared: ids, ref: ref, endRef: endRef),
+          ),
+        ),
+      );
+      return;
+    }
+    await controller.compareWith(ids, roomy: _roomy, replace: true);
+    if (!mounted) return;
+    if (controller.detail case final detail? when detail.pack.info.id == column && existing < 0) {
+      controller.clearDetail();
+    }
+    shelf.beside[_info.id] = ids.first;
+    await shelf.saveSettings(quiet: true);
+    if (mounted) await _handleBesideOutcome(BesideShown(next, isMachine: Shelf.isMachine(id)));
+  }
+
   Future<void> _installAndCompareBible(CatalogueEntry entry) async {
     final shelf = _shelf!;
     await getEntry(shelf, entry);
@@ -665,9 +756,10 @@ class _ReaderState extends State<_Reader> {
   }
 
   /// Two editions of one work can be divided in different ways.
-  Future<void> _offerMatching(PackInfo other) async {
+  Future<void> _offerMatching(PackInfo other, {String? column}) async {
+    Future<void> show(String id) => column == null ? _showBeside(id) : _chooseColumn(column, id);
     final shelf = _shelf!, id = matchedId(_info.id, other.id);
-    if (shelf.has(id)) return _showBeside(id);
+    if (shelf.has(id)) return show(id);
     final candidate = await shelf.openTransient(other.id);
     final choices = [
       for (final m in meaningModels)
@@ -775,7 +867,7 @@ class _ReaderState extends State<_Reader> {
         progress: () => shelf.linking[(_info.id, other.id)],
         onCancel: () => shelf.cancelLinking(_info.id, other.id),
       );
-      if (mounted) await _showBeside(made);
+      if (mounted) await show(made);
       if (shelf.packs.any((p) => p.id == made && p.notes.any((n) => n.startsWith(matchDoubt)))) {
         shelf.notices.say(
           tr('Not all sentences of {0} could be matched with certainty.', [other.shownTitle]),
@@ -1407,7 +1499,7 @@ class _ReaderState extends State<_Reader> {
       view: view,
       compared: compared,
       others: _others,
-      suggestedBibles: controller.suggestedBibles,
+      suggestedBibles: () => controller.suggestedBibles,
       progress: linkingProgress,
       initialProgress: initialLinkingProgress,
       onNextReview: () async {
@@ -1659,6 +1751,9 @@ class _ReaderState extends State<_Reader> {
           _BibleColumnsHeader(
             base: _info,
             compared: compared,
+            others: _others,
+            downloads: () => controller.suggestedBibles,
+            onChoose: _chooseColumn,
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
         if (compared.any((other) => registeredEditorialAlignment(_pack, other) != null))

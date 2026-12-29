@@ -52,9 +52,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   bool get _bible => _pack.info.references == 'bible';
 
-  /// Verse numbers depend on the edition.
-  Json get _counted => {'numbering': _pack.info.numbering ?? 'original'};
-
   static bool _sameDetail(Detail a, Detail b) =>
       identical(a.pack, b.pack) &&
       a.passage == b.passage &&
@@ -147,21 +144,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
       }();
     }
     if (!_bible) return SynchronousFuture(const <Json>[]);
-    final hasOtherBible = shelf.packs.any(
+    final candidates = shelf.packs.where(
       (p) => p.references == 'bible' && p.id != pack.info.id && !Shelf.isMachine(p.id),
     );
-    if (!hasOtherBible) return SynchronousFuture(const <Json>[]);
-    final rangeRef = _rangeRef;
-    final counted = _counted;
+    if (candidates.isEmpty) return SynchronousFuture(const <Json>[]);
     return () async {
-      final all =
-          ((await runCommand(shelf, 'compare', {'ref': rangeRef, ...counted}))['editions'] as List)
-              .cast<Json>();
-      return [
-        for (final e in all)
-          // A machine translation has its own place on the page.
-          if (e['id'] != pack.info.id && !Shelf.isMachine(e['id'] as String)) e,
-      ];
+      final rows = <Json>[];
+      for (final info in candidates) {
+        final other = await openOnce(shelf, info.id);
+        // Use the reader's mapping, including split verses and psalm headings.
+        final found = {
+          for (var p = detail.passage; p <= detail.lastPassage; p++) ...alongside(pack, p, other),
+        };
+        if (found.isNotEmpty) rows.add(bibleComparisonRow(other, found));
+      }
+      return rows;
     }();
   }
 
@@ -703,6 +700,19 @@ class _PassageDetailsState extends State<_PassageDetails> {
             tr('Compare'),
             available: show(_StudyTask.compare) || task == _StudyTask.compare,
             builder: () => [
+              if (_bible && show(_StudyTask.compare))
+                if (bibleDownloads(shelf, info, _ref) case final entries when entries.isNotEmpty)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.download_outlined, size: 18),
+                      label: Text('${tr('Texts to download')} (${entries.length})'),
+                      onPressed: () async {
+                        final entry = await findBibleEdition(context, entries);
+                        if (entry != null && mounted) await getEntry(shelf, entry);
+                      },
+                    ),
+                  ),
               if (show(_StudyTask.compare))
                 Later<List<Json>>(
                   _editions,
@@ -796,6 +806,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                                     _shelf.textSize * 0.88,
                                   ),
                                 ),
+                                QuickTranslation.note(source, n['text'] as String),
                                 const SizedBox(height: 14),
                               ],
                               SourceCredit(source),
@@ -1230,6 +1241,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
               label: Text(tr('Change this reading')),
               onPressed: () => editReading(context, _pack, reading: a),
             ),
+          if (a.type == 'note' && a.data['text'] != null)
+            QuickTranslation.note(_pack.info, a.data['text']!),
           if (a.type == 'note')
             FutureBuilder(
               future: _translated,
