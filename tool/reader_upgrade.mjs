@@ -256,6 +256,13 @@ try {
     const servedCommit = await offline.evaluate(async () =>
       (await (await fetch('version.json')).json()).commit);
     assert.equal(servedCommit, newBuild.commit);
+    // The italic face is loaded on demand, even on a first visit to tafsir
+    // after an offline restart. Verify the browser can decode the cached font.
+    assert.equal(await offline.evaluate(async () => {
+      const file = await fetch('assets/assets/fonts/GentiumPlus-Italic.ttf');
+      const face = new FontFace('Gentium Plus', await file.arrayBuffer(), {style: 'italic'});
+      return (await face.load()).status;
+    }), 'loaded');
     await tap(offline, saved);
     await checkArabic(offline);
     assert.deepEqual(errors, []);
