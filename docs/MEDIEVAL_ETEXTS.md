@@ -825,7 +825,7 @@ Staging creates checksummed compressed TEI with original reading tracks and
 referenced entity definitions, excluding translations and separate AI-assisted
 analytical claims; inline annotations remain source-supplied. Neither reading
 accuracy nor entity labels have been independently collated/validated.
-Activate new offers only after HF read-back at an immutable revision.
+All 18 approved witnesses were published at HF revision `f8b561983712ce52f11e0f7c4c0444aaeae9e581`. Independent read-back verified the receipt and all 18 compressed and uncompressed SHA-256 digests (1,731,629 compressed bytes). The 18 new pinned reader offers bring Textor to 30 research-only witnesses; the Tier A originals remain separate.
 
 The [catalogue inventory](../tool/medieval_textor_catalogue_inventory.json)
 captures 8,301 unique source identifiers in 8,304 parsed cards, classified by

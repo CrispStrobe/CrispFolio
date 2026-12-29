@@ -4,7 +4,7 @@
   "source_audit": "medieval_textor_audit.json",
   "source_receipt_revision": "b301fcce3887a985ce3d57c1ee50253cd07c84cd",
   "source_receipt": "audit/medieval_c5582e91f68b7984686b0ba5062809149220fac1567f68b69a90fb73d9e42df9.json",
-  "scope": "All 49 initially withheld Textor witnesses, re-reviewed using the exact 60 archived TEI exports whose SHA-256 values match the immutable initial audit. Original textor_decision and hashes retained. Source alternatives are now identified from the Textor introductions as the same edited openMGH bases, not independent editions or independently aligned passages. Remote paths and byte counts rechecked; SHA-256 values from the existing MGH registry. Staged approval is not a reader offer or proof of publication.",
+  "scope": "All 49 initially withheld Textor witnesses, re-reviewed using the exact 60 archived TEI exports whose SHA-256 values match the immutable initial audit. Original textor_decision and hashes retained. Source alternatives are now identified from the Textor introductions as the same edited openMGH bases, not independent editions or independently aligned passages. Remote paths and byte counts rechecked; SHA-256 values from the existing MGH registry. Staged approval is not a reader offer or proof of publication. Subsequent expanded publication status added; the original lead classification is retained.",
   "summary": {
     "hold-ocr-review": 29,
     "proofread-ocr-rights-review": 7,
@@ -34,7 +34,7 @@
       "id": "alberto-de-bezanis-cronica",
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "012fd3287f2dba036e4accf64281c5e92a2e7b5aa8c972f510eff08590a88401",
-      "textor_status": "withheld",
+      "textor_status": "published-tier-b-annotated",
       "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000757",
@@ -52,7 +52,8 @@
       "notes": "The exact archived Textor introduction identifies the 1908 openMGH CC BY 4.0 TEI as its base. Historical coverage before Honorius II and Henry V is fragmentary; Textor adds markup, not an independent base edition. Retain the original Tier A source and withhold the Textor derivative for now.",
       "evidence_urls": [
         "https://geschichtsquellen.de/werk/651"
-      ]
+      ],
+      "textor_revision": "f8b561983712ce52f11e0f7c4c0444aaeae9e581"
     },
     {
       "id": "albertus-stadensis-annales-lappenberg",
@@ -153,7 +154,7 @@
       "id": "benzone-alba-ad-heinricum",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "9b6dc1391a50a60b2dfb246f0b00b100897cd8a284690eb280f9c3edfedac1d1",
-      "textor_status": "withheld",
+      "textor_status": "published-tier-b-annotated",
       "priority": "existing-tier-a-source",
       "notes": "The exact archived introduction identifies Seyffert's 1996 MGH SS rer. Germ. 65 openMGH TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now.",
       "alternative": {
@@ -168,7 +169,8 @@
         "sha256": "4c7b6815fd5703ecdb99b315f50f22eccbd26e9d3561c93863b94c9bcf7a45ad",
         "remote_path_and_size_verified": true,
         "relation": "same-base-edition-derivative"
-      }
+      },
+      "textor_revision": "f8b561983712ce52f11e0f7c4c0444aaeae9e581"
     },
     {
       "id": "borselli-cronica-civitatis-bononie",
@@ -252,7 +254,7 @@
       "id": "codagnello-annales-placentini",
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "e52d8c433b2873d3333b542dba75d08f115e5b9cca3189175180e1ee572c4b33",
-      "textor_status": "withheld",
+      "textor_status": "published-tier-b-annotated",
       "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000726",
@@ -267,7 +269,8 @@
         "remote_path_and_size_verified": true,
         "relation": "same-base-edition-derivative"
       },
-      "notes": "The exact archived introduction identifies the 1901 openMGH CC BY 4.0 TEI as its base. Textor markup is a derivative, not an independent edition. Retain the original Tier A source and withhold the Textor derivative for now."
+      "notes": "The exact archived introduction identifies the 1901 openMGH CC BY 4.0 TEI as its base. Textor markup is a derivative, not an independent edition. Retain the original Tier A source and withhold the Textor derivative for now.",
+      "textor_revision": "f8b561983712ce52f11e0f7c4c0444aaeae9e581"
     },
     {
       "id": "collenuccio-compendio",
@@ -420,7 +423,7 @@
       "id": "ottone-frisinga-chronica",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "af244a4d92236b41b7239061c9cc7e76762ba4a1f49d3e65aa32d8c18d6ad49d",
-      "textor_status": "withheld",
+      "textor_status": "published-tier-b-annotated",
       "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000746",
@@ -435,13 +438,14 @@
         "remote_path_and_size_verified": true,
         "relation": "same-base-edition-derivative"
       },
-      "notes": "The exact archived introduction identifies the 1912 openMGH CC BY 4.0 TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now."
+      "notes": "The exact archived introduction identifies the 1912 openMGH CC BY 4.0 TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now.",
+      "textor_revision": "f8b561983712ce52f11e0f7c4c0444aaeae9e581"
     },
     {
       "id": "ottone-san-biagio-chronica",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "daae191516b899b6d809bb526853c740f3816c2ed9215452caf7efd695cf3f64",
-      "textor_status": "withheld",
+      "textor_status": "published-tier-b-annotated",
       "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000702",
@@ -456,7 +460,8 @@
         "remote_path_and_size_verified": true,
         "relation": "same-base-edition-derivative"
       },
-      "notes": "The exact archived introduction identifies the 1912 openMGH CC BY 4.0 TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now."
+      "notes": "The exact archived introduction identifies the 1912 openMGH CC BY 4.0 TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now.",
+      "textor_revision": "f8b561983712ce52f11e0f7c4c0444aaeae9e581"
     },
     {
       "id": "palmieri-annales",

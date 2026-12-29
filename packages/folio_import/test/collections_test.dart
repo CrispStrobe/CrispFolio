@@ -2195,8 +2195,8 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, store ? 0 : 12);
-      expect(works, hasLength(store ? 13 : 61));
+      expect(textorCount, store ? 0 : 30);
+      expect(works, hasLength(store ? 13 : 79));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2216,9 +2216,30 @@ void main() {
           if (textor) {
             expect(
               revision,
-              work.id == 'medieval-tei-research.textor-castellano-venetiane-pacis'
-                  ? 'a9875db4059a596cf291aedd8eb2df94b96674ed'
-                  : 'b301fcce3887a985ce3d57c1ee50253cd07c84cd',
+              const {
+                'medieval-tei-research.textor-alberto-de-bezanis-cronica',
+                'medieval-tei-research.textor-annales-fuldenses',
+                'medieval-tei-research.textor-annales-regni-francorum',
+                'medieval-tei-research.textor-benzone-alba-ad-heinricum',
+                'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-i-basso',
+                'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-iv-piavento',
+                'medieval-tei-research.textor-boncompagno-da-signa-liber-x-tabularum',
+                'medieval-tei-research.textor-boncompagno-da-signa-notule-auree',
+                'medieval-tei-research.textor-boncompagno-da-signa-palma',
+                'medieval-tei-research.textor-boncompagno-da-signa-tractatus-virtutum-siena',
+                'medieval-tei-research.textor-codagnello-annales-placentini',
+                'medieval-tei-research.textor-cronache-bavaresi-del-xiv-secolo',
+                'medieval-tei-research.textor-erchemperto-historia-langobardorum-beneventanorum',
+                'medieval-tei-research.textor-grassis-oratio',
+                'medieval-tei-research.textor-mattia-di-neuenburg-chronica',
+                'medieval-tei-research.textor-ottone-frisinga-chronica',
+                'medieval-tei-research.textor-ottone-san-biagio-chronica',
+                'medieval-tei-research.textor-patrizi-de-gerendo-magistratu',
+              }.contains(work.id)
+                  ? 'f8b561983712ce52f11e0f7c4c0444aaeae9e581'
+                  : work.id == 'medieval-tei-research.textor-castellano-venetiane-pacis'
+                      ? 'a9875db4059a596cf291aedd8eb2df94b96674ed'
+                      : 'b301fcce3887a985ce3d57c1ee50253cd07c84cd',
             );
             expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
             expect(entry.info().licence.id, 'CC-BY-NC-SA-4.0');
