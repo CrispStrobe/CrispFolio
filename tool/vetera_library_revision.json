@@ -32,6 +32,11 @@
       "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
     },
     {
+      "registry_sha256": "ec9fa1cb9fe81375496f3841919c63e16306a5ce238fa32aaa679ef63272bb75",
+      "hf_revision": "800ba93f083d80331f5d9401a5564868d6851867",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
+    },
+    {
       "registry_sha256": "fcb984f1aeddc74efe2fbf2e0fa17e43b34dffb1dddeb183dcc0f404ba049903",
       "hf_revision": "813e514de9a15d12e426a5393eaf49ff55d06f38",
       "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"

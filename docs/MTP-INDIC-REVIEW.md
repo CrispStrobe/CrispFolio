@@ -40,3 +40,9 @@ For additional SARIT witnesses, retrieve the linked pinned XML and compare the h
 ## Additional hymns
 
 Four Śrīveṅkaṭeśa hymns from the 1943 Tirupati edition and 35 hymns traditionally attributed to Śaṅkara from volumes 17 and 18 of the 1910 Sri Vani Vilas edition extend the initial 50. All selected files are first-pass proofing exports with matching CC0 declarations. The latter selection keeps 35 of 62 candidates after checking proof status, script, colophon, edition metadata and markup. It retains explicit original and corrected reading pairs. Other candidates remain outside the reader. Consult `tool/mtp_hymns_a01.json` and `tool/mtp_venkatesha_a01.json` for the individual witnesses.
+
+## Additional Upaniṣads · 29 December 2026
+
+The [second CC0 batch](../tool/mtp_ambuda_a02.json) adds six texts from the 1938 Adyar edition and three from the 1948 Nirṇaya Sāgar edition. The nine transcriptions are Advaita, Allā, Kālikā, Śrīvidyātāraka, Vajrasūcikā, Tripurā, Nārāyaṇātharvaśira, Vaṭuka and Nīlarudra. Allā follows the title in this digital edition. The catalogue category implies no judgment about a work’s date or traditional authority.
+
+All nine are first-pass proofing exports. Together they retain nine editorial correction pairs. The reader fetches the original files unchanged from [HF revision 3141b87](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/3141b87a16f4ced4cb097ee2f481775aef0644a3). The [remaining 39 candidates](../tool/mtp_ambuda_holds.json) need collation or further review. No held file is offered. Run `python tool/mirror_mtp_ambuda.py --batch a02 --verify-revision 3141b87a16f4ced4cb097ee2f481775aef0644a3` to verify the complete batch again.

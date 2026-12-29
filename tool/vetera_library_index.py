@@ -67,6 +67,28 @@ def verify(raw,read):
     return len(seen)
 
 
+def library_original(row, root=ROOT):
+    """Reuse the actual pinned edition when it already has a section reader."""
+    h = row['original_registry_sha256']
+    revision = pins(root).get(h)
+    if not revision:
+        raise ValueError('unpublished VN companion')
+    for _, raw, reg in releases(root):
+        if digest(raw) != h:
+            continue
+        for work in reg['works']:
+            if (work['slug'] != row['slug'] or work['language'] != row['original_language']
+                    or work['language'] != work['original_language']):
+                continue
+            v = record(work)['variants']
+            expected = dict(licence=v['licence'], credit=v['credit'], path=v['path'],
+                            hf_revision=revision, sha256=v['sha256'])
+            if row.get('parallel_original_evidence') != expected:
+                raise ValueError('VN companion evidence differs')
+            return dict(v, slug=work['slug'], file=v['path'])
+    raise ValueError('missing VN companion edition')
+
+
 def parallel_origins(path,reg,root=ROOT):
     """Use old edition receipts for section-view companions, never relicense them."""
     alignment_file=root/'vetera_library_alignment.json' if path.name=='vetera_library_release.json' else path.with_name(path.stem+'-alignment.json')
@@ -76,7 +98,13 @@ def parallel_origins(path,reg,root=ROOT):
     old={o['slug']:o for o in json.loads((root/'vetera_novis_works.json').read_bytes())['works']}
     for r in reg['works']:
         if r['language']==r['original_language']:continue
-        a=by[(r['slug'],r['language'])];o=old[r['slug']];coverage=r['coverage']
+        a=by[(r['slug'],r['language'])];coverage=r['coverage']
+        if 'original_registry_sha256' in r:
+            o=library_original(r,root)
+            if a['old_revision'] != r['parallel_original_evidence']['hf_revision']:
+                raise ValueError('wrong VN companion revision')
+        else:
+            o=old[r['slug']]
         from vn_legacy_holds import held
         if held(o):raise ValueError('held legacy original cannot be a parallel companion')
         if (a['old_file'],a['old_sha256'],a['original_language'],a['new_sha256'])!=(o['file'],o['sha256'],o['language'],r['metadata']['sha256']) or not REV.fullmatch(a['old_revision']):raise ValueError('invalid original alignment pin')
@@ -106,6 +134,7 @@ def rows(collection,root=ROOT):
                    s['notes']+' VN witness kind: '+kind+'. '+str(v['sections'])+' source sections.',v['source_url']]
             yield clean_cells(cells)
         for r,o,a in parallel_origins(path,reg,root):
+            if 'original_registry_sha256' in r:continue
             coll='vetera-library-'+str(tier(o['licence'])).lower()
             if coll!=collection:continue
             ident=(o['slug'],o['language'])

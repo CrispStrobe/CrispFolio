@@ -109,6 +109,10 @@ def validate(r, raw, prefix=PREFIX):
                 raise ValueError("Orphaned correction")
     if body is None or any(el.tag not in allowed for el in body.iter()):
         raise ValueError("Unreviewed editorial material or missing body")
+    if prefix == SECOND_PREFIX:
+        counts = {tag: len(list(body.iter(Q(tag)))) for tag in ("add", "choice", "ref", "quote")}
+        if counts != r["editorial"]:
+            raise ValueError("Editorial extent changed")
     words = "".join(body.itertext())
     counts = {tag:len(list(body.iter(Q(tag)))) for tag in ("p","lg","trailer")}
     if (counts != r["structure"] or counts["p"]+counts["lg"] < 1 or not counts["trailer"]
@@ -157,7 +161,9 @@ def prepare(registry, output, cache=None):
     return records
 
 
-def restore(output, tables, registry=REGISTRY):
+def restore(output, tables, registry=None):
+    if registry is None:
+        return sum(restore(output, tables, batch) for batch in (REGISTRY, SECOND))
     raw = registry.read_bytes()
     entries = json.loads(raw)["works"]
     prefix = json.loads(raw)["batch"]
@@ -224,8 +230,9 @@ def batch_rows(registry):
     if (receipt.get("registry_sha256") != sha(raw) or not REV.fullmatch(rev)
             or receipt.get("witnesses") != len(json.loads(raw)["works"])):
         raise ValueError("Missing immutable Ambuda receipt")
-    for r in json.loads(raw)["works"]:
-        v = record(r, json.loads(raw)["batch"])["variants"]
+    data = json.loads(raw)
+    for r in data["works"]:
+        v = record(r, data["batch"])["variants"]
         cells = ["mtp-sanskrit-a."+r["author_id"]+"."+r["work_id"], "sa",
                  max(1, round(r["bytes"]/1000)), r["author"], r["title"], r["edition"],
                  "|".join((v["path"],rev,v["sha256"])), v["licence"], v["credit"],

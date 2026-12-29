@@ -1,21 +1,28 @@
 # VN Scripture coverage, 29 December 2026
 
-**Defer bulk import of the 73 English candidates.** All 73 books already
-have a Latin VN entry and an English edition available in the biblical
-reader. The identity of each VN English edition remains unverified.
-Prioritize a separate release if the translator, revision, annotations or
-verse structure add material that readers cannot already access.
+**All 73 English TEIs were inspected.** Each identifies the 1899 Challoner
+Douay-Rheims edition from eBible engDRA. All 35,809 VN milestones across
+1,334 sections match the Latin latVUC address set. Keep the existing English
+reader and defer VN publication while editorial changes are reviewed.
+
+The [comparison report](../tool/review_vn_scripture.json) records per-book
+digests and every difference by address. After removing USFM Strong tags
+and normalizing whitespace, 34,788 of 35,803 shared addresses agree exactly.
+The other 1,015 include editorial changes and shifted verse boundaries.
+For example, Isaiah 1:22 reads “dress” in the USFM and “dross” in VN.
+Differences need checking against print. Preserve the two witnesses separately.
+
+Six VN milestones lack text, at SIR 29:16, 1TH 4:11, 2TH 2:10, ISA 46:11,
+JDT 4:5 and PSA 19:9. The report lists 54 candidate boundary changes
+where a VN reading equals the preceding English verse or two consecutive
+English verses joined by a space. Six are exact joins, including GEN 5:31–32.
+No reading was moved or supplied. Each of the 73 books preserves shared
+address order. Key equality alone cannot establish correspondence.
 
 ## What is already available
 
-The [VN inventory](../tool/vetera_library_inventory.json) lists 73
-uninspected English *Sacred Scripture* candidates. Each slug matches a
-[Latin VN entry](../packages/folio_import/lib/src/works/vetera_novis.g.dart)
-with a unique biblical book code and Vulgate numbering. The Latin credits
-identify Michael Tweedale's Clementine Vulgate Project. All candidates
-have work-level public-domain and parallel-paragraph flags. English
-source credits, the edition of the underlying text and permission for
-any separate editorial additions still need language-specific review.
+The [reader](../packages/folio_import/lib/src/works/vetera_novis.g.dart)
+assigns unique book codes and Vulgate numbering to all 73 Latin originals.
 
 The [biblical catalogue](../packages/folio_import/lib/src/catalogue/biblical.dart)
 already offers two whole Bibles using the `vul` numbering scheme. The
@@ -54,7 +61,7 @@ verse milestones in addition to VN section IDs. The
 currently creates one passage per VN section and loses verse boundaries.
 The [original-language importer](../packages/folio_import/lib/src/vetera_novis.dart)
 handles verse milestones but treats a translation division differently
-from an edition division. Check actual English chapter and verse keys
+from an edition division. Review the differences recorded above
 before offering a parallel text. Keep splits, mergers and unresolved
 passages visible and separate from any word alignment.
 
@@ -74,3 +81,13 @@ The `--check` option enforces the recorded SHA-256 digests and coverage
 totals. Omit it to inspect a later eBible snapshot. The script prints
 the hashes and all unmatched keys. The live inventory determines the
 number of English candidates still awaiting inspection.
+
+
+To reproduce the VN comparison, place the reviewed English exports named
+`<slug>.en.xml` in CACHE. The [verifier](../tool/review_vn_scripture.py)
+checks both archive digests, VN identity, edition declarations, milestone
+uniqueness, exact Latin address coverage and all recorded differences.
+
+```sh
+python3 tool/review_vn_scripture.py engDRA_usfm.zip latVUC_usfm.zip CACHE --check
+```
