@@ -75,7 +75,7 @@ if [ "$platform" = nlp ]; then
     windows) helper=crisp-ar.exe ;;
     *) echo "Unsupported desktop: $desktop" >&2; exit 1 ;;
   esac
-  source=$(source_of CrispEmbed e4d4205805302f407fbb9934565a8049c0978a13 "${CRISPNLP_SOURCE:-}")
+  source=$(source_of CrispEmbed 7b2febb5ba716a91116e9480ad480642bbfd7784 "${CRISPNLP_SOURCE:-}")
   out=${FOLIO_NLP_BUILD:-$work/$desktop-nlp}
   cmake -G Ninja -S "$source/tools/arabic_nlp" -B "$out" -DCMAKE_BUILD_TYPE=Release \
     -DGGML_METAL=OFF -DGGML_BLAS=OFF -DGGML_OPENMP=OFF -DBUILD_TESTING=OFF "$@"

@@ -4,6 +4,15 @@ Open a passage and select **Predict word classes with CrispNLP** or use **Dictio
 
 For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
 
+## General Hebrew with vowel points
+
+Select **Hebrew** in **Analyse text without a book**. The updated helper uses bare spelling internally and returns the original spelling, including niqqud and cantillation. The CLI and desktop use the same model file. [Linux NLP preview 11](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-11) · [Benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/hebrew-clitics/README.md#pointed-input-in-general-hebrew)
+
+```sh
+bin/folio get nlp-he-v3-distilled
+printf '%s\n' 'הַשַּׁעַר הָרִאשׁוֹן בְּבֵאוּר הַתְּשׁוּבָה' | bin/folio nlp he
+```
+
 ## Biblical Hebrew
 
 In a Hebrew passage or in **Analyse text without a book**, open **Choose prediction model** and select **CrispNLP v3 (Biblical Hebrew)**. Approve its separate 9 MB download. The reader keeps the edition's original spelling and reports suggested word classes alongside the text. Standard Hebrew remains available in the same menu.
