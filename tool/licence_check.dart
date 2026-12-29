@@ -98,6 +98,103 @@ bool _judaicaRegistry(File file) {
   return false;
 }
 
+/// The Vetera inventory contains one metadata row per work and language.
+/// Bound each record and reject unrecognised fields, including text payloads.
+bool _veteraInventory(File file) {
+  final registry = jsonDecode(file.readAsStringSync()) as Object?;
+  if (registry is! Map<String, Object?> || registry.length != 3) return false;
+  if (registry case {
+    'catalogue_sha256': final String digest,
+    'checked': final String checked,
+    'rows': final List<Object?> rows,
+  }) {
+    if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(digest) ||
+        !RegExp(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$').hasMatch(checked)) {
+      return false;
+    }
+    const fields = {
+      'slug',
+      'language',
+      'original_language',
+      'author',
+      'author_id',
+      'author_death',
+      'title',
+      'complete',
+      'work_rights',
+      'work_contribution',
+      'parallel_paragraphs',
+      'language_added',
+      'status',
+      'work_url',
+      'inspection',
+    };
+    const inspectionFields = {
+      'bytes',
+      'coverage',
+      'evidence',
+      'hf_revision',
+      'licence',
+      'reason',
+      'sections',
+      'sha256',
+      'sources',
+      'state',
+    };
+    const sourceFields = {'id', 'basis', 'url', 'licence_url', 'credit', 'title', 'licence_code'};
+    const coverageFields = {
+      'scope',
+      'ordered',
+      'shared',
+      'heading_only',
+      'original_only',
+      'translation_only',
+    };
+    final section = RegExp(r'^section-[0-9]+$');
+    bool record(Object? value, Set<String> allowed, Set<String> nested) =>
+        value is Map<String, Object?> &&
+        value.entries.every(
+          (e) =>
+              allowed.contains(e.key) &&
+              (nested.contains(e.key) ||
+                  switch (e.value) {
+                    null || bool() || num() => true,
+                    final String s => s.length <= 1024,
+                    final List<Object?> ids when e.key == 'heading_only' => ids.every(
+                      (id) => id is String && section.hasMatch(id),
+                    ),
+                    _ => false,
+                  }),
+        );
+    final seen = <(String, String)>{};
+    for (final row in rows) {
+      if (row is! Map<String, Object?> || !record(row, fields, const {'inspection'})) return false;
+      final slug = row['slug'], language = row['language'], inspection = row['inspection'];
+      if (slug is! String ||
+          slug.isEmpty ||
+          language is! String ||
+          language.isEmpty ||
+          !seen.add((slug, language)) ||
+          utf8.encode(jsonEncode(row)).length > 8192) {
+        return false;
+      }
+      if (inspection == null) continue;
+      if (inspection is! Map<String, Object?> ||
+          !record(inspection, inspectionFields, const {'coverage', 'sources'})) {
+        return false;
+      }
+      final coverage = inspection['coverage'], sources = inspection['sources'];
+      if (coverage != null && !record(coverage, coverageFields, const {})) return false;
+      if (sources != null &&
+          (sources is! List<Object?> || !sources.every((s) => record(s, sourceFields, const {})))) {
+        return false;
+      }
+    }
+    return rows.isNotEmpty;
+  }
+  return false;
+}
+
 void main(List<String> arguments) {
   final appOnly = arguments.contains('--app');
   final requireApp = appOnly || arguments.contains('--require-app');
@@ -149,6 +246,8 @@ void main(List<String> arguments) {
     }
     if (path == 'tool/hf_clearance.json') {
       if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
+    } else if (path == 'tool/vetera_library_inventory.json') {
+      if (!_veteraInventory(file)) problems.add('$path: invalid Vetera edition metadata');
     } else if (path == 'tool/torahcloud_editions.json') {
       if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {

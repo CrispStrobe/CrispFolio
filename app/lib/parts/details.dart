@@ -220,7 +220,14 @@ class _DetailViewState extends State<DetailView> {
           _detail.passage > _origin!.lastPassage) {
         _origin = null;
       }
-      if (changed) _resetScroll();
+      if (changed) {
+        // jumpTo dispatches notifications to the enclosing AppBar. Wait until
+        // the new detail has been laid out so the bar can rebuild safely.
+        final target = _detailKey(_detail);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && target == _detailKey(_detail)) _resetScroll();
+        });
+      }
     }
   }
 
