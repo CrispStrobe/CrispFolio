@@ -204,7 +204,7 @@ class _PredictionState extends State<_Prediction> {
         ),
         if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
         if (tokens != null) ...[
-          SelectableText('${trMessage(model.title)} · ${model.id}'),
+          _resultText('${trMessage(model.title)} · ${model.id}'),
           if (tokens.any((word) => word['pos'] == 'X'))
             Text(tr('X marks a word without a specific predicted class.')),
           Text(
@@ -220,7 +220,7 @@ class _PredictionState extends State<_Prediction> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           if (selected != null) ...[
-            SelectableText(_describe(selected, tokens[selected], tokens)),
+            _resultText(_describe(selected, tokens[selected], tokens)),
             if (model.language == 'ar' && tokens.length > 1)
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
@@ -238,7 +238,7 @@ class _PredictionState extends State<_Prediction> {
               children: [
                 if (isGuessed(widget.source.pack!.info))
                   Text(tr('Found by a program, not checked')),
-                SelectableText(
+                _resultText(
                   [
                     for (final MapEntry(key: i, value: labels) in _tags.entries)
                       [
@@ -257,9 +257,13 @@ class _PredictionState extends State<_Prediction> {
     );
   }
 
-  Widget _allTokens(List<Json> tokens) => SelectableText(
+  Widget _allTokens(List<Json> tokens) => _resultText(
     [for (final (i, token) in tokens.indexed) _describe(i, token, tokens)].join('\n'),
   );
+
+  // Flutter web otherwise exposes a disabled, empty textarea to assistive
+  // technology. Keep the text selectable and expose the actual reading.
+  Widget _resultText(String value) => SelectableText(value, semanticsLabel: value);
 
   // Match by source byte range, even if a spelling occurs twice. Keep
   // the full passage prediction when the two tokenizations disagree.

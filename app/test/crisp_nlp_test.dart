@@ -92,10 +92,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('2. الحق', findRichText: true), findsOneWidget);
     expect(find.textContaining('→ 1. الحق', findRichText: true), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('→ 1. الحق')), findsWidgets);
     await tester.ensureVisible(find.text('Syntax'));
     await tester.tap(find.text('Syntax'));
     await tester.pumpAndSettle();
     expect(find.textContaining('2. الحق', findRichText: true), findsNWidgets(2));
+    expect(find.bySemanticsLabel(RegExp(r'1\. الحق.*\n2\. الحق')), findsWidgets);
     expect(book.passageText(0), 'الحق الحق');
   });
 
