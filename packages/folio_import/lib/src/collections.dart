@@ -457,8 +457,12 @@ List<CatalogueEntry> commentariesOn(PackInfo text) {
 /// The entry that [CatalogueEntry.ticket] stands for.
 CatalogueEntry entryOf(String ticket) {
   final tab = ticket.indexOf('\t');
-  if (tab < 0) return _catalogueById[ticket] ?? (throw StateError('No element'));
-  final collection = _collectionsById[ticket.substring(0, tab)] ?? (throw StateError('No element'));
+  if (tab < 0)
+    return _catalogueById[ticket] ??
+        (throw StateError('This edition is missing from the catalogue.'));
+  final collection =
+      _collectionsById[ticket.substring(0, tab)] ??
+      (throw StateError('This edition is missing from the catalogue.'));
   return collection.entry(Work(ticket.substring(tab + 1)));
 }
 

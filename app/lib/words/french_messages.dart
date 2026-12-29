@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'This edition is missing from the catalogue.': 'Cette édition ne figure pas dans le catalogue.',
   "Herodotus · Macaulay": "Hérodote · Macaulay",
   "Historical English translation with section references and translator’s notes.":
       "Traduction anglaise historique avec références aux sections et notes du traducteur.",

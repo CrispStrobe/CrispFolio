@@ -233,7 +233,7 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          if (widget.at != null)
+          if (widget.at != null || _places.isNotEmpty)
             SelectableText.rich(
               key: _article,
               _linked(long && !_open ? cutAt(text, 380) : text.length, style),
