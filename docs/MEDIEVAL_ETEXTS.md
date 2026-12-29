@@ -873,3 +873,17 @@ pending edition-specific upstream grants and/or OCR review (including four
 Cotta-Schönberg Piccolomini texts and two critical doctoral editions).
 The 13 approved witnesses are locally staged, not reader-active; publication
 and immutable HF read-back are required for reader activation.
+
+The [further audit](../tool/medieval_textor_further_audit.json) reviews another
+16 exact exports (11 compared with openMGH, five direct OCR polemical texts).
+Only two pass: Einhard's complete Vita with its prefaces/verses (but not the
+reference volume's appended unrelated texts), and the Prüfening Vita of Otto
+of Bamberg. Together, 20,076 of 20,114 reference tokens match across 134
+pages (99.81%); Textor adds 99 paragraphs. The two are locally staged for
+the next consolidated publication, not activated. The other nine compared
+witnesses remain held, including Gregory of Tours (a missing page anchor),
+Eugippius, Ennodius and Gunther (lower agreement and/or direct OCR).
+Humbert of Silva Candida, Honorius of Autun, Gerhoch of Reichersberg, Manegold
+of Lautenbach and the York tracts are not cleared on the strength of the
+Textor licence alone: they explicitly derive from OCR of dMGH print images
+with automatically reconstructed critical apparatus.
