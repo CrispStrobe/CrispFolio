@@ -12,6 +12,7 @@ import 'package:folio_translate/folio_translate.dart';
 import 'alignment_model_eval.dart';
 import 'benchmark_xlwa.dart' as xlwa;
 import 'semantic_span_eval.dart';
+import 'semantic_vector_cache.dart';
 import '../packages/folio_tools/tool/align_passages.dart' show readEdition;
 
 typedef Side = ({Pack pack, Map<int, Interval> references});
@@ -69,12 +70,31 @@ class CachedEncoder implements Encoder {
   }
 }
 
+/// Replays raw embedding vectors in reader order; centering is performed by
+/// the production alignmentSemantics function for each reconstructed side.
+class RecordedEncoder implements Encoder {
+  RecordedEncoder(this.vectors);
+  final Map<String, Float32List> vectors;
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    for (final t in texts) {
+      final v = vectors[t];
+      if (v == null) throw StateError('Missing recorded vector');
+      yield v;
+    }
+  }
+}
+
 Future<void> main(List<String> args) async {
-  if (args.length != 4 ||
+  if (args.length < 4 ||
+      args.length > 5 ||
+      (args.length == 5 &&
+          (args[1] == '-' || (args[4] != '--vectors' && !args[4].startsWith('--encode-out=')))) ||
       !['development', 'test'].contains(args[2]) ||
       !['intact', 'gaps'].contains(args[3])) {
     stderr.writeln(
-      'Usage: benchmark_balex_spans.dart <verified local references JSON> <E5 GGUF or - for statistics only> <development|test> <intact|gaps>',
+      'Usage: benchmark_balex_spans.dart <verified local references JSON> <E5 GGUF or - for statistics only> <development|test> <intact|gaps> [--encode-out=path|--vectors]',
     );
     exitCode = 64;
     return;
@@ -91,9 +111,14 @@ Future<void> main(List<String> args) async {
   }
   verifyDisjointAlignmentSplits(dev, test);
   const model = BenchmarkEncoder.e5Small;
-  final encoder = args[1] == '-'
-      ? null
-      : CachedEncoder(MeaningModel(GgufFile(xlwa.checked(args[1], model.bytes, model.sha))));
+  final cached = args.length == 5 && args[4] == '--vectors';
+  final encodePath = args.length == 5 && args[4].startsWith('--encode-out=')
+      ? args[4].substring('--encode-out='.length)
+      : null;
+  Encoder? encoder;
+  int encoded = 0, truncated = 0;
+  String? vectorDigest;
+  CachedEncoder? direct;
   final config = meaningModels.firstWhere((m) => m.id == 'meaning');
   final results = <Map<String, Object>>[];
   final split = args[2], gaps = args[3] == 'gaps';
@@ -127,12 +152,53 @@ Future<void> main(List<String> args) async {
       unmatchedTarget: missingB,
     );
     final plain = TextMatcher(a.pack, b.pack);
+    if (args[1] != '-') {
+      final texts = {
+        for (final p in [...plain.sourcePieces, ...plain.translationPieces]) forModel(config, p),
+      }.toList();
+      final identity = vectorIdentity(
+        texts,
+        inputSha: inputSha,
+        modelSha: model.sha,
+        prompt: config.prompt,
+      );
+      if (encodePath != null) {
+        final m = MeaningModel(GgufFile(xlwa.checked(args[1], model.bytes, model.sha)));
+        var count = 0;
+        writeDiagnosticVectors(File(encodePath), texts, identity, (text) {
+          final isTruncated = m.encode(text, longest: 257).length > 256;
+          final v = m.vector(text);
+          count++;
+          if (count % 8 == 0 || count == texts.length) {
+            stderr.writeln('span vectors $count/${texts.length}');
+          }
+          return (vector: v, truncated: isTruncated);
+        });
+        return;
+      }
+      if (cached) {
+        final read = readDiagnosticVectors(File(args[1]), texts, identity);
+        encoder = RecordedEncoder(read.vectors);
+        encoded = read.vectors.length;
+        truncated = read.truncated;
+        vectorDigest = read.digest;
+      } else {
+        direct = CachedEncoder(
+          MeaningModel(GgufFile(xlwa.checked(args[1], model.bytes, model.sha))),
+        );
+        encoder = direct;
+      }
+    }
     plain.run().forEach((_) {});
     TextMatcher? semantic;
     if (encoder != null) {
       semantic = TextMatcher(a.pack, b.pack);
       semantic.similarity = await alignmentSemantics(encoder, config, semantic);
       semantic.run().forEach((_) {});
+      if (direct != null) {
+        encoded = direct.cache.length;
+        truncated = direct.truncated;
+      }
     }
     results.add({
       'split': split,
@@ -165,8 +231,9 @@ Future<void> main(List<String> args) async {
       if (encoder != null) 'modelLicence': model.licence,
       if (encoder != null) 'modelRevision': model.revision,
       if (encoder != null) 'prompt': config.prompt,
-      if (encoder != null) 'uniqueTextsEncoded': encoder.cache.length,
-      if (encoder != null) 'textsTruncatedAt256': encoder.truncated,
+      if (encoder != null) 'uniqueTextsEncoded': encoded,
+      if (encoder != null) 'textsTruncatedAt256': truncated,
+      'vectorCacheSha256': ?vectorDigest,
       'mode': encoder == null ? 'statistical-only' : 'statistical-and-semantic',
       'design':
           'Central contiguous 32-row window per chapter-disjoint split, separate process per scenario. Original text punctuation retained; arbitrary 3 vs 4 editorial-segment paragraph groups, reference IDs hidden. Omit row residues 3/7 modulo 11 on source/target respectively in gap scenario. Fixed existing TextMatcher; no parameter selection. Region area scores are not word-link gold.',
