@@ -1,6 +1,6 @@
 part of '../catalogue.dart';
 
-const _readersRevision = 'PENDING_HF_REVISION';
+const _readersRevision = '6ddf0c138650867e0f6bc6dcecba6fe0a94c5f9e';
 const _readersBase =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
     '$_readersRevision/learning/tier-b';

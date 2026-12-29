@@ -410,7 +410,8 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _practice(Shelf shelf, LearningVocabulary deck, LearningProfile profile) async {
     final skill = profile.preferences.skill;
-    final boxes = profile.boxCounts(skill);
+    final progress = profile.skillProgress(skill);
+    final boxes = progress.boxes;
     final now = DateTime.now();
     final routes = [
       for (final route in practiceRoutes)
@@ -428,6 +429,14 @@ class _LearnPageState extends State<LearnPage> {
               '${tr('Review boxes')} · ${[for (final (i, n) in boxes.indexed) "${i + 1}: $n"].join(" · ")}',
             ),
           ),
+          if (progress.delayedAttempts > 0)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                '${tr('Unaided recall after at least 24 hours')} · '
+                '${progress.delayedCorrect}/${progress.delayedAttempts}',
+              ),
+            ),
           for (final (i, steps) in routes.indexed) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 6),
@@ -950,6 +959,7 @@ class _LearnPageState extends State<LearnPage> {
             ),
           if (profile != null)
             PopupMenuButton<String>(
+              key: const ValueKey('learning-menu'),
               enabled: !_saving && !_loading,
               onSelected: (action) {
                 switch (action) {
@@ -1350,8 +1360,9 @@ class _LearnPageState extends State<LearnPage> {
                               ),
                               trailing: const Icon(Icons.open_in_new),
                               onTap: () async {
-                                if (!await launchUrl(Uri.parse(link.source))
-                                        .catchError((_) => false) &&
+                                if (!await launchUrl(
+                                      Uri.parse(link.source),
+                                    ).catchError((_) => false) &&
                                     mounted) {
                                   _message(link.source);
                                 }

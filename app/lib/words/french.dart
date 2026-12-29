@@ -1920,6 +1920,7 @@ const french = {
   "Discard review": "Abandonner la révision",
   "Review unavailable. Check the installed editions or start a new session.":
       "Révision indisponible. Vérifiez les éditions installées ou commencez une nouvelle session.",
+  "Unaided recall after at least 24 hours": "Rappel sans aide après au moins 24 heures",
   "Guided practice": "Entraînement guidé",
   "All editions": "Toutes les éditions",
   "Review boxes": "Boîtes de révision",

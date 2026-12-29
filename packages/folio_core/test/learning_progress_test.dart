@@ -63,4 +63,30 @@ void main() {
     p.enroll(d.words.first.key, now);
     expect(d.playableSteps(practiceRoutes.first, p, now), [LearningSkill.recognition]);
   });
+  test('delayed recall excludes early reviews, first encounters, retries and self-grades', () {
+    const key = LearningKey('grc', 'λόγος', 'G3056');
+    const card = LearningExercise(key, LearningSkill.recognition, 'λόγος', 'word', '1', []);
+    final p = LearningProfile();
+    void answer(int hours, LearningOutcome outcome) =>
+        p.answer(card, outcome, now.add(Duration(hours: hours)));
+    answer(0, LearningOutcome.correct);
+    answer(24, LearningOutcome.correct);
+    answer(48, LearningOutcome.correct); // Still early for the three-day interval.
+    answer(240, LearningOutcome.assisted);
+    answer(241, LearningOutcome.correct);
+    answer(288, LearningOutcome.selfAssessed);
+    answer(336, LearningOutcome.incorrect);
+    final copy = LearningProfile.fromJson(p.copyForEdit().toJson());
+    final progress = copy.skillProgress(card.skill);
+    expect((progress.delayedCorrect, progress.delayedAttempts), (1, 3));
+    final skills = copy.summary(now)['skills'] as Map;
+    expect(skills['recognition']['delayed_correct'], 1);
+    expect(skills['recognition']['delayed_attempts'], 3);
+    final raw = copy.review(key, card.skill)!.toJson();
+    expect(() => LearningReview.fromJson({...raw, 'delayed_correct': 4}), throwsFormatException);
+    raw
+      ..remove('delayed_attempts')
+      ..remove('delayed_correct');
+    expect(LearningReview.fromJson(raw).delayedAttempts, 0);
+  });
 }

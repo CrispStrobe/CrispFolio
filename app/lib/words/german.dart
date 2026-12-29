@@ -1927,6 +1927,7 @@ const german = {
   "Discard review": "Lerneinheit verwerfen",
   "Review unavailable. Check the installed editions or start a new session.":
       "Lerneinheit nicht verfügbar. Installierte Ausgaben prüfen oder eine neue Einheit starten.",
+  "Unaided recall after at least 24 hours": "Ohne Hilfe nach mindestens 24 Stunden",
   "Guided practice": "Geführtes Üben",
   "All editions": "Alle Ausgaben",
   "Review boxes": "Lernkästen",

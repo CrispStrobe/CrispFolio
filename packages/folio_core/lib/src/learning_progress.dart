@@ -32,13 +32,19 @@ extension LearningBoxes on LearningReview {
 }
 
 extension LearningProgress on LearningProfile {
-  List<int> boxCounts(LearningSkill skill) {
+  List<int> boxCounts(LearningSkill skill) => skillProgress(skill).boxes;
+
+  ({List<int> boxes, int delayedCorrect, int delayedAttempts}) skillProgress(LearningSkill skill) {
+    var correct = 0, attempts = 0;
     final counts = List.filled(5, 0);
     for (final entry in _reviews.entries) {
       final identity = jsonDecode(entry.key) as List;
-      if (identity[1] == skill.name) counts[entry.value.box - 1]++;
+      if (identity[1] != skill.name) continue;
+      counts[entry.value.box - 1]++;
+      correct += entry.value.delayedCorrect;
+      attempts += entry.value.delayedAttempts;
     }
-    return counts;
+    return (boxes: counts, delayedCorrect: correct, delayedAttempts: attempts);
   }
 }
 

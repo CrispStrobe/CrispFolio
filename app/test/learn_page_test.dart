@@ -48,7 +48,8 @@ void main() {
   ) async {
     final shelf = await shelfWith([greek()]);
     await openStudy(tester, shelf, initial: await shelf.open('gnt'));
-    await tester.tap(find.byType(PopupMenuButton<String>).first);
+    final semantics = tester.ensureSemantics();
+    await tester.tap(find.byKey(const ValueKey('learning-menu')));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Guided practice'));
     expect(find.textContaining('Review boxes'), findsOneWidget);
@@ -57,7 +58,10 @@ void main() {
       find.descendant(of: find.byType(SimpleDialog), matching: find.text('Word → meaning')),
     );
     expect(shelf.study.pendingSession!.skill, LearningSkill.recognition);
+    await tester.ensureVisible(find.byKey(const ValueKey('learning-answer')));
+    await tester.pumpAndSettle();
     expect(find.bySemanticsLabel(RegExp('Word → meaning · 1/4')), findsWidgets);
+    semantics.dispose();
   });
 
   testWidgets('restart resumes the second question without losing revealed state', (tester) async {
