@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **REL-03 · [CrispFolio v0.3.0](https://github.com/CrispStrobe/CrispFolio/releases/tag/v0.3.0).**
+  Published 12 downloads from tag `59e0f4cf` and [SHA256SUMS.txt](https://github.com/CrispStrobe/CrispFolio/releases/download/v0.3.0/SHA256SUMS.txt).
+  Downloaded each archive independently, verified its contents and compared all digests with GitHub.
+  The [tag workflow](https://github.com/CrispStrobe/CrispFolio/actions/runs/52555801347) completed web, Android, Linux and Windows before the Apple job exhausted its runner retries.
+  An [Intel Mac](https://github.com/CrispStrobe/CrispFolio/actions/runs/52575857303) built both universal macOS editions, the unsigned iOS package and the Intel CLI.
+  An [Apple Silicon Mac](https://github.com/CrispStrobe/CrispFolio/actions/runs/52582794193) built the native ARM64 CLI. Both reported the tagged version.
+  Future releases can build the universal apps independently of the ARM64 CLI. Android uses a development key and the macOS downloads lack notarization.
+- **[Pages update 866fc46e](https://github.com/CrispStrobe/CrispFolio/actions/runs/52577632757).** Published the Castellano edition and checked the Vulgate and Luther selectors, dictionary lookup, persistence and offline upgrade. Passed 639 Dart tests and 339 Flutter tests with six skipped Dart tests. Verified all 247 web assets and the 86-model catalogue.
+
 - **[Pages update ab2e9cfc](https://github.com/CrispStrobe/CrispFolio/actions/runs/52568329947).** Added screen reader labels to Arabic word and passage predictions and published the Latin analysis changes. The expanded checks passed 639 Dart tests and 339 Flutter tests, with six skipped Dart tests. Both Genesis menus, Lane, interrupted downloads and an offline upgrade from v0.3.0 passed in Chromium. Verified the deployed catalogue and 247 assets.
 - **Linux release verification.** Checked the two published archive digests on a clean CPU VM. The desktop process launched under Xvfb. The CLI ran the Hebrew model with the bundled helper and returned both Latin and German readings for Genesis 1:1.
 
