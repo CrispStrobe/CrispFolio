@@ -15,7 +15,7 @@ Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN /path/to/INFLECT
 The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
 a small supplement of biblical forms. The supplement includes 17 reviewed
-class F headwords and the assimilated stems of *adsumo*. The generated index has 42,805
+class F headwords and the assimilated stems of *adsumo*. The generated index has 42,807
 stem records, 157 inflection tables and 480 grammatical labels. The
 reader loads stem groups by initial letter on demand.
 
@@ -51,6 +51,36 @@ If token boundaries disagree, the full passage prediction stays visible.
 The MIT models registered in the app supply contextual word classes and
 dependencies. The optional [Latin charter layers](https://github.com/CrispStrobe/CrispNLP#use-corpus-specific-pos-lemma-and-morphology)
 use share-alike data and are outside the store build.
+
+## Reading hints and German articles
+
+Word study and **All dictionaries** offer 166 short reading hints in
+English, German and French. The interface language determines the gloss.
+A supplied gloss takes precedence. If the edition identifies a lemma,
+the reader restricts the hint to that lemma. For an unannotated word it
+tries the spelling and then the candidate lemmas in order. A match can
+be ambiguous. For example, *dico* alone does not distinguish *dīcere*
+from *dicāre*.
+
+For 154 hints the **Georges (de)** button opens an external German
+dictionary article. Opening the link loads the dictionary site, including
+its four data files. No request goes to the site during word analysis.
+The URL carries a numeric fragment, with no passage or reader state.
+The [online edition](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_013203)
+and its [article index](https://github.com/Poliorcetes/Georges-Lateinisch-Deutsch/tree/12133d2db3984d951fa40942a836130cb64469fe)
+were checked for the headwords. CrispFolio includes independently written
+glosses and link identifiers only. The site can change its identifiers.
+
+All nine missed German Wiktionary lookups in the sample below have
+reading hints and Georges links. For instance, *assumpsit* has the WORDS
+lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_004963).
+These links do not change the German Wiktionary pack or its score.
+
+On the Vulgate archive below the previous 47 hints matched 167,918
+tokens (27.4%). The expanded set matched 366,587 (59.9%), including
+321,352 (52.5%) with a Georges link. Both counts used the same updated
+morphology and the unannotated lookup order. These are availability
+counts, with no assessment of contextual senses.
 
 ## Checking dictionary articles
 
@@ -187,14 +217,16 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 600,136 of 612,221 tokens (98.0%) and 41,543 of
-46,396 distinct forms. Of all tokens, 302,861 had multiple candidates.
+yielded candidates for 600,202 of 612,221 tokens (98.0%) and 41,548 of
+46,396 distinct forms. Of all tokens, 302,903 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
 The new entries for *afflictio*, *habitaculum* and other class F words,
 together with *assumpsit* and related forms, added another 562 tokens
-across 103 forms. Remaining misses include proper names,
+across 103 forms. *Hujusmodi* and the paradigm of *gazophylacium*
+added 66 more occurrences across five forms. The latter can find the
+WORDS spelling *gazophylachium*. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)

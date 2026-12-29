@@ -13,6 +13,7 @@ void main() {
     line('De', 'N 2 1 M N', 'A', 'God'),
     line('cael', 'N 2 2 N T', 'C', 'chisel'),
     line('cael', 'N 2 2 N T', 'A', 'sky'),
+    line('gazophylachi', 'N 2 2 N T', 'E', 'treasury'),
     line('terr', 'N 1 1 F T', 'A', 'earth'),
   ].join('\n');
   final dictionary = entryOf('whitaker-la').info();
@@ -32,6 +33,9 @@ void main() {
     expect(verb['possibleMatch'], true);
     expect(verb['text'], 'create; produce; elect;');
     expect(verb['gloss'], verb['text']);
+    final treasury = (await define('gazophylacia')).single;
+    expect(treasury['headword'], 'gazophylachium');
+    expect(treasury['possibleMatch'], true);
     expect((await define('Deus')).single['possibleMatch'], isNull);
     expect((await define('creavit', fallbacks: 'Deus')).single['text'], 'God');
   });

@@ -21211,6 +21211,7 @@ gaz B11a
 gazel E11a
 gazofilaci E18um
 gazophylachi E18um
+gazophylaci E18um
 gehenn D11a
 gehennal E16is
 gel D6o
@@ -22302,6 +22303,7 @@ hucusque C20
 hue D20
 hui D1
 hujuscemodi D65
+huiusmodi D65
 hum D6o
 hum A48us
 human E6o

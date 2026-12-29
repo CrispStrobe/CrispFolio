@@ -43,6 +43,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
     await tapWord(tester, 'creavit');
     expect(find.text('creāvit · from creo'), findsOneWidget);
+    expect(find.text('Georges (de)'), findsOneWidget);
     expect(find.textContaining('erschaffen', findRichText: true), findsWidgets);
     expect((await shelf.open('vulgata')).passageText(0), 'In principio creavit Deus.');
   });
