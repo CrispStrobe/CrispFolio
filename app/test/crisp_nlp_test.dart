@@ -16,21 +16,24 @@ class _CliticModels extends FakeModels {
   @override
   Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) async {
     cancel.throwIfCancelled();
-    return parseCrispNlp(text, jsonEncode({
-      'text': text,
-      'tokens': [
-        {
-          'start': 0,
-          'end': utf8.encode(text).length,
-          'text': text,
-          'pos': 'VERB',
-          'dep': 'root',
-          'head': 0,
-          'segments': ['וַ', text.substring(2)],
-          'segment_pos': ['CCONJ', 'VERB'],
-        },
-      ],
-    }));
+    return parseCrispNlp(
+      text,
+      jsonEncode({
+        'text': text,
+        'tokens': [
+          {
+            'start': 0,
+            'end': utf8.encode(text).length,
+            'text': text,
+            'pos': 'VERB',
+            'dep': 'root',
+            'head': 0,
+            'segments': ['וַ', text.substring(2)],
+            'segment_pos': ['CCONJ', 'VERB'],
+          },
+        ],
+      }),
+    );
   }
 }
 

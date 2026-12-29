@@ -119,14 +119,14 @@ Map<String, List<LatinNameReading>> _index() {
   ]) {
     final lemma = '${stem}as';
     add(lemma, lemma, 'Nom');
-    add('${stem}æ', lemma, 'Gen Dat');
+    add('$stemæ', lemma, 'Gen Dat');
     add('${stem}a', lemma, 'Abl Voc');
     if (stem != 'Jonath') add('${stem}am', lemma, 'Acc');
   }
   for (final stem in const ['Samari', 'Judæ', 'Galilæ', 'Antiochi']) {
     final lemma = '${stem}a';
     add(lemma, lemma, 'Nom Abl Voc');
-    add('${stem}æ', lemma, 'Gen Dat');
+    add('$stemæ', lemma, 'Gen Dat');
     add('${stem}am', lemma, 'Acc');
   }
   // The text uses both the singular and plural forms of Jerusalem.
