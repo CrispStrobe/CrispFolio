@@ -348,7 +348,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Language of the app'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Deutsch'));
+    await tester.tap(find.widgetWithText(CheckedPopupMenuItem<String>, 'Deutsch'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Menü'), findsOneWidget);
     expect(shelf.language, 'de');

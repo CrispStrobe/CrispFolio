@@ -11,10 +11,15 @@ class _Counts {
       after = 0,
       pos = 0,
       heads = 0,
+      other = 0,
+      hinted = 0,
+      correctHints = 0,
+      correctLinks = 0,
       labeled = 0;
   @override
   String toString() =>
-      'lemma $first → $ranked / $n, lemma + features $before → $after / $tagged, POS $pos, UAS $heads, LAS $labeled / $n';
+      'lemma $first → $ranked / $n, lemma + features $before → $after / $tagged, POS $pos, UAS $heads, LAS $labeled / $n'
+      ' · unspecified $other, suggested $hinted, correct roles $correctHints, correct role and head $correctLinks';
 }
 
 /// Compare identical candidates on exactly token-aligned sentences. No gold
@@ -50,6 +55,7 @@ void main(List<String> args) {
       const keys = {'Case', 'Gender', 'Number', 'Person', 'Mood', 'Voice', 'Tense'};
       final features = row[5].split('|').where((v) => keys.contains(v.split('=').first)).toSet();
       final t = tokens[i];
+      final hint = latinRelationHint(tokens, i);
       final head = t['head'] == i ? 0 : (t['head'] as int) + 1;
       bool lemma(List<LatinReading> r) =>
           r.isNotEmpty && fold(r.first.lemma, 'la') == fold(row[2], 'la');
@@ -65,6 +71,14 @@ void main(List<String> args) {
           if (exact(ranked)) count.after++;
         }
         if (row[3] == t['pos']) count.pos++;
+        if (t['dep'] == 'other') count.other++;
+        if (hint != null) {
+          count.hinted++;
+          if (hint == row[7]) {
+            count.correctHints++;
+            if (int.parse(row[6]) == head) count.correctLinks++;
+          }
+        }
         if (int.parse(row[6]) == head) {
           count.heads++;
           if (row[7] == t['dep']) count.labeled++;

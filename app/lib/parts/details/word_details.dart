@@ -240,14 +240,16 @@ class _WordDetailsState extends State<_WordDetails> {
                 e['tokenPart'] == i && e['dictionary'] == 'lisan-ar' && e['possibleMatch'] != true,
           )) {
         final roots = {
-          ?part['root'],
+          if (!_guessed(part)) ?part['root'],
           ?_lexemes[i]?.root,
           for (final entry in found)
             if (entry['tokenPart'] == i && entry['possibleMatch'] != true)
               if (entry['root'] case final String root) root,
         };
         final tentative = roots.isEmpty;
-        if (tentative && _evidence[i]?.root != null) roots.add(_evidence[i]!.root!);
+        if (tentative) {
+          if (_evidence[i]?.root ?? part['root'] case final root?) roots.add(root);
+        }
         for (final root in roots) {
           final result = await runCommand(_shelf, 'define', {
             'word': root,
@@ -271,6 +273,49 @@ class _WordDetailsState extends State<_WordDetails> {
     return found;
   }
 
+  // The lookup is shared with the word study dialog. Register a separate
+  // section only when the lookup actually found tentative Arabic articles.
+  Widget _wordSections(List<StudySection> sections, {required String? first}) {
+    if (!_served) return StudySections('word', sections, first: first);
+    return FutureBuilder<List<Json>>(
+      key: ObjectKey(_entries),
+      future: _entries,
+      builder: (context, result) {
+        final direct = <Json>[], other = <Json>[], tentative = <Json>[];
+        for (final entry in result.data ?? const <Json>[]) {
+          if (_arabic && entry['possibleMatch'] == true) {
+            tentative.add(entry);
+          } else if (_arabic && entry['dictionary'] != 'lane-ar') {
+            other.add(entry);
+          } else {
+            direct.add(entry);
+          }
+        }
+        return StudySections('word', [
+          if (direct.isNotEmpty || other.isNotEmpty || tentative.isEmpty)
+            StudySection('articles', tr('Dictionary articles'), [
+              if (result.hasError)
+                Message(explain(result.error!), icon: Icons.error_outline)
+              else if (!result.hasData)
+                const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (result.data!.isEmpty)
+                Message(tr('No dictionary article found for this form.'))
+              else
+                Entries([...direct, ...other]),
+            ]),
+          ...sections,
+          if (tentative.isNotEmpty)
+            StudySection('possible-articles', tr('Possible dictionary matches'), [
+              Entries(tentative),
+            ], collapsed: true),
+        ], first: first);
+      },
+    );
+  }
+
   List<Widget> _arabicDictionaries() {
     final stem = _parts.indexWhere((p) => p['root'] != null);
     final index = stem >= 0 ? stem : 0;
@@ -280,10 +325,15 @@ class _WordDetailsState extends State<_WordDetails> {
     final word =
         entry?.laneHeadword ??
         (morph == null ? part['lemma'] : null) ??
-        _evidence.firstOrNull?.lemma ??
+        _evidence[index]?.lemma ??
         morph?.stem ??
         part['text']!;
-    final root = part['root'] ?? entry?.root ?? _evidence.firstOrNull?.root ?? morph?.root;
+    final root =
+        (_guessed(part) ? null : part['root']) ??
+        entry?.root ??
+        _evidence[index]?.root ??
+        part['root'] ??
+        morph?.root;
     return [
       _dictionaryLink(
         "Lane’s Arabic–English Lexicon",
@@ -468,23 +518,8 @@ class _WordDetailsState extends State<_WordDetails> {
                 style: theme.textTheme.bodySmall,
               ),
             ),
-        StudySections(
-          'word',
+        _wordSections(
           [
-            if (_served)
-              StudySection('articles', tr('Dictionary articles'), [
-                Later<List<Json>>(
-                  _entries,
-                  key: ObjectKey(_entries),
-                  explain: explain,
-                  (entries) => entries.isNotEmpty
-                      ? Entries([
-                          if (_arabic) ...entries.where((e) => e['dictionary'] == 'lane-ar'),
-                          ...entries.where((e) => !_arabic || e['dictionary'] != 'lane-ar'),
-                        ])
-                      : Message(tr('No dictionary article found for this form.')),
-                ),
-              ]),
             StudySection('word', tr('Word study'), [
               ?_points(context, word.$2),
               if (dafReading case (final language, final root))
@@ -591,7 +626,10 @@ class _WordDetailsState extends State<_WordDetails> {
                   ),
                 ),
             ]),
-            if (_arabic && (_morphs.any((m) => m != null) || _evidence.any((e) => e != null)))
+            if (_arabic &&
+                (_morphs.any((m) => m != null) ||
+                    _evidence.any((e) => e != null) ||
+                    _parts.any((p) => _guessed(p) && (p['root'] != null || p['lemma'] != null))))
               StudySection('guesses', tr('Suggested analyses'), [
                 for (final (i, part) in _parts.indexed)
                   _part(
@@ -606,9 +644,7 @@ class _WordDetailsState extends State<_WordDetails> {
           ],
           first:
               _latin.isNotEmpty ||
-                  _parts.any(
-                    (p) => p['guess'] == null && (p['lemma'] != null || p['morph'] != null),
-                  )
+                  _parts.any((p) => !_guessed(p) && (p['lemma'] != null || p['morph'] != null))
               ? 'word'
               : null,
         ),
@@ -967,8 +1003,9 @@ class _WordDetailsState extends State<_WordDetails> {
     final theme = Theme.of(context);
     final info = _pack.info;
     final entry = _lexemes[index], arabicMorph = _morphs[index];
-    final possibleRoot = _evidence[index]?.root ?? arabicMorph?.root;
     final guessed = _guessed(part);
+    final possibleRoot =
+        _evidence[index]?.root ?? (guessed ? part['root'] : null) ?? arabicMorph?.root;
     final byForm = _arabic && (guessed || part['lemma'] == null);
     final annotated = part.containsKey('segment');
     final silent = part['text']!.isEmpty;
@@ -1018,21 +1055,25 @@ class _WordDetailsState extends State<_WordDetails> {
                   ...arabicMorph.enclitics,
                 ].join(' + '),
               ),
-            if (entry == null &&
-                !isQuran(_pack) &&
-                possibleRoot != null &&
-                possibleRoot.length >= 3)
-              Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [Text(tr('Possible root')), arabic(possibleRoot.split('').join(' '))],
-              ),
           ],
+          if (entry == null &&
+              (!isQuran(_pack) || guessed) &&
+              possibleRoot != null &&
+              possibleRoot.length >= 3)
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [Text(tr('Possible root')), arabic(possibleRoot.split('').join(' '))],
+            ),
+          if (isQuran(_pack) && guessed)
+            for (final key in [ArabicKey.root, ArabicKey.lemma])
+              if (part[key.layer] != null)
+                if (key.at(_pack, token) case final value?) _arabicLink(token, key, value, true),
           if (isQuran(_pack) && _pack.layer('root') == null)
             if (ArabicKey.possibleRoot.at(_pack, token) case final value?)
               _arabicLink(token, ArabicKey.possibleRoot, value, true),
           if (possibleRoot case final root?
-              when part['root'] == null &&
+              when (guessed || part['root'] == null) &&
                   entry == null &&
                   root.length >= 3 &&
                   _shelf.has('arabic-verb-tables'))
@@ -1185,14 +1226,14 @@ class _WordDetailsState extends State<_WordDetails> {
               children: [
                 for (final key in [
                   if (!silent && !annotated) ArabicKey.spelling,
-                  if (_pack.layer('root') != null) ArabicKey.root,
-                  if (part['lemma']?.isNotEmpty ?? false) ArabicKey.lemma else ArabicKey.headword,
+                  if (!guessed && _pack.layer('root') != null) ArabicKey.root,
+                  if (!guessed && part['lemma'] != null) ArabicKey.lemma else ArabicKey.headword,
                 ])
                   if (key.at(_pack, token) case final value?)
                     _arabicLink(token, key, value, guessed),
               ],
             ),
-          if (part['root'] ?? entry?.root case final root?
+          if ((_arabic && guessed ? null : part['root']) ?? entry?.root case final root?
               when root.length >= 3 && _shelf.has('arabic-verb-tables'))
             TextButton.icon(
               icon: const Icon(Icons.menu_book_outlined, size: 20),

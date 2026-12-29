@@ -38,4 +38,31 @@ void main() {
       original,
     );
   });
+
+  test('tentative roles require contextual evidence and never overwrite model labels', () {
+    for (final (word, pos, governor, expected) in [
+      ('haec', 'DET', 'NOUN', 'det'),
+      ('duo', 'NUM', 'NOUN', 'nummod'),
+      ('est', 'AUX', 'ADJ', 'cop'),
+      ('enim', 'PART', 'VERB', 'discourse'),
+      ('cum', 'SCONJ', 'VERB', 'mark'),
+      ('cum', 'ADP', 'NOUN', null),
+      ('est', 'AUX', 'VERB', null),
+      ('ne', 'SCONJ', 'VERB', null),
+      ('quod', 'SCONJ', 'VERB', null),
+      ('haec', 'DET', 'VERB', null),
+    ]) {
+      final tokens = [
+        {'text': word, 'pos': pos, 'dep': 'other', 'head': 1},
+        {'text': 'x', 'pos': governor, 'dep': 'root', 'head': 1},
+      ];
+      expect(latinRelationHint(tokens, 0), expected, reason: word);
+      expect(tokens[0]['dep'], 'other');
+      tokens[0]['dep'] = 'nmod';
+      expect(latinRelationHint(tokens, 0), isNull);
+      tokens[0]['dep'] = 'other';
+      tokens[0]['head'] = 2;
+      expect(latinRelationHint(tokens, 0), isNull);
+    }
+  });
 }

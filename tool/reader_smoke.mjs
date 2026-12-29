@@ -100,7 +100,10 @@ try {
   assert.ok(!article.includes('In a test,'));
   await tap(/^Customize study pane/);
   await expectText('Collapsed');
-  await tap(/^Cancel$/);
+  // On a fresh shelf the Lane article precedes Word study. Move it down
+  // once and check that the new order survives a real page reload.
+  await tap(/Move down/);
+  await tap(/^Save$/);
   await tap(/^Back$/);
   console.log('Lane opened with its headword on the first click');
   for (const script of ['worker_bootstrap.js', 'worker.js']) {
@@ -152,9 +155,15 @@ try {
   await tap(/^الرحمن الرحيم .*mercy/i);
   await expectText('Ichkil');
   await page.mouse.click(689, 85);
+  await expectText('Go to study section');
+  await tap(/^Go to study section/);
+  const studyItems = page.getByRole('menuitem', {name: /Word study|Dictionary articles/});
+  await studyItems.nth(1).waitFor({state: 'attached'});
+  assert.match(await studyItems.first().ariaSnapshot(), /Word study/);
+  await tap(/Dictionary articles/, 'menuitem');
   await expectText('Show the whole article');
   assert.ok((await tree()).includes('الرَّحْمٰنُ'));
-  console.log('Reopened the saved text and Lane after restart');
+  console.log('Reopened the saved text, customized study order and Lane after restart');
 
   // Use a clean shelf so downloadPack really has to start a worker.
   await page.close();

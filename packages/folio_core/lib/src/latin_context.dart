@@ -78,3 +78,50 @@ List<LatinReading> rankLatinReadings(
   ranked.sort((a, b) => a.$1 == b.$1 ? a.$2.compareTo(b.$2) : b.$1.compareTo(a.$1));
   return [for (final item in ranked) item.$3];
 }
+
+/// Optional reading aid for the compact model's catch-all class. Never
+/// replace a model label or write a guessed relation into edition data.
+String? latinRelationHint(List<Map<String, Object?>> tokens, int index) {
+  if (index < 0 || index >= tokens.length) return null;
+  final token = tokens[index];
+  final head = token['head'];
+  if (token['dep'] != 'other' ||
+      head is! int ||
+      head < 0 ||
+      head >= tokens.length ||
+      head == index) {
+    return null;
+  }
+  final governor = tokens[head]['pos'];
+  final word = fold(token['text'] as String? ?? '', 'la');
+  final nominal = governor == 'NOUN' || governor == 'PROPN';
+  return switch (token['pos']) {
+    'DET' when nominal => 'det',
+    'NUM' when nominal => 'nummod',
+    'AUX'
+        when (nominal || governor == 'ADJ' || governor == 'PRON') &&
+            latinReadings(word).any((r) => r.lemma == 'sum') =>
+      'cop',
+    'PART' when const {'autem', 'enim', 'ergo', 'igitur', 'quidem', 'uero', 'nam'}.contains(word) =>
+      'discourse',
+    'SCONJ'
+        when (governor == 'VERB' || governor == 'AUX') &&
+            const {
+              'ut',
+              'si',
+              'nisi',
+              'cum',
+              'quia',
+              'quoniam',
+              'dum',
+              'donec',
+              'postquam',
+              'antequam',
+              'quamquam',
+              'etsi',
+              'quamuis',
+            }.contains(word) =>
+      'mark',
+    _ => null,
+  };
+}

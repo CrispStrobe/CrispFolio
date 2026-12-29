@@ -6,6 +6,30 @@ typedef _LatinSpan = ({int from, int to, String text, int leadBytes});
 // and line breaks. Preserve quotes on their own side of a sentence boundary.
 final _sentenceStop = RegExp(r'''[.!?…]+[”’»"')\]]*''');
 
+// Keep a citation such as "Ioan. 14:6" or "cap. IV" with its clause.
+// A bare abbreviation at the end of a sentence remains a possible stop.
+const _citationWords = {
+  'cap',
+  'lib',
+  'art',
+  'q',
+  'quaest',
+  'ethic',
+  'metaph',
+  'ioan',
+  'eccli',
+  'sap',
+  'rom',
+  'cor',
+  'matth',
+  'marc',
+  'luc',
+  'gen',
+  'ps',
+  'exod',
+};
+final _citationNumber = RegExp(r'^(?:[0-9]|[ivxlcdm]+(?![a-z]))', caseSensitive: false);
+
 List<_LatinSpan> _latinSentences(Pack pack, int passage) {
   final spans = <_LatinSpan>[];
   final words = pack.layer('text')!, after = pack.layer('after')!;
@@ -16,7 +40,16 @@ List<_LatinSpan> _latinSentences(Pack pack, int passage) {
   for (var t = from; t < end; t++) {
     text.write(words.value(t));
     final gap = after.value(t);
-    final stop = _sentenceStop.firstMatch(gap);
+    var stop = _sentenceStop.firstMatch(gap);
+    if (t + 1 < end &&
+        stop?.group(0) == '.' &&
+        _citationWords.contains(fold(words.value(t), 'la'))) {
+      final rest = gap.substring(stop!.end);
+      if (_citationNumber.hasMatch((rest + words.value(t + 1)).trimLeft())) {
+        // A second period in the same gap closes the sentence.
+        stop = _sentenceStop.allMatches(gap, stop.end).firstOrNull;
+      }
+    }
     if (stop == null && t + 1 != end) {
       text.write(gap);
       continue;

@@ -19,7 +19,17 @@ void main() {
   });
 
   test('Hebrew names preserve bare forms and ambiguous Latin alternatives', () {
-    for (final name in ['Joab', 'Ammon', 'Achab', 'Josaphat', 'Absalom', 'Philisthiim']) {
+    for (final name in [
+      'Phinees',
+      'Baruch',
+      'Ismahel',
+      'Joab',
+      'Ammon',
+      'Achab',
+      'Josaphat',
+      'Absalom',
+      'Philisthiim',
+    ]) {
       expect(latinReadings(name).any((r) => r.lemma == name && r.features.isEmpty), isTrue);
     }
     expect(
@@ -44,11 +54,31 @@ void main() {
       ('Jeremiam', 'Jeremias', 'Case=Acc|Number=Sing'),
       ('Ioannem', 'Joannes', 'Case=Acc|Number=Sing'),
       ('Israëli', 'Israël', 'Case=Dat|Number=Sing'),
+      ('Herodis', 'Herodes', 'Case=Gen|Number=Sing'),
+      ('Mardochaeum', 'Mardochæus', 'Case=Acc|Number=Sing'),
+      ('Demetrii', 'Demetrius', 'Case=Gen|Number=Sing'),
+      ('Eliseus', 'Eliseus', 'Case=Nom|Number=Sing'),
+      ('Antiochum', 'Antiochus', 'Case=Acc|Number=Sing'),
       ('Simonis', 'Simon', 'Case=Gen|Number=Sing'),
     ]) {
       expect(
         latinReadings(word).any((r) => r.lemma == lemma && r.features == features),
         isTrue,
+        reason: word,
+      );
+    }
+  });
+
+  test('oblique forms keep all plausible singular cases', () {
+    for (final (word, lemma, cases) in [
+      ('Libano', 'Libanus', ['Dat', 'Abl']),
+      ('Jojadæ', 'Jojada', ['Gen', 'Dat']),
+      ('Sarviae', 'Sarvia', ['Gen', 'Dat']),
+    ]) {
+      final names = latinReadings(word).where((r) => r.lemma == lemma);
+      expect(
+        names.map((r) => r.features),
+        unorderedEquals(cases.map((c) => 'Case=$c|Number=Sing')),
         reason: word,
       );
     }

@@ -219,6 +219,73 @@ Map<String, Set<LatinReading>> _irregularIndex() {
   return index;
 }
 
+// Borrow complete paradigms by dictionary key rather than depending on
+// generated table numbers. Both genders of byssus/byssum occur in WORDS.
+final _additionalNominals = _nominalIndex();
+
+Map<String, Set<LatinReading>> _nominalIndex() {
+  final out = <String, Set<LatinReading>>{};
+  void add(String form, String lemma, String pos, String features) {
+    (out[fold(form, 'la')] ??= {}).add((form: form, lemma: lemma, pos: pos, features: features));
+  }
+
+  for (final (base, model, stem, lemma) in const [
+    ('vicesim', 'vicesimus', 'vigesim', 'vicesimus'),
+    ('principi', 'principium', 'daemoni', 'daemonium'),
+    ('verb', 'verbum', 'byss', 'byssum'),
+    ('hum', 'humus', 'byss', 'byssus'),
+  ]) {
+    final key = fold(base, 'la');
+    for (final entry in _buckets[key[0]]?.index[key] ?? const <_Stem>[]) {
+      if (entry.lemma != model) continue;
+      for (final variants in _tables[entry.table].values) {
+        for (final (suffix, id) in variants) {
+          final label = _labels[id];
+          add(stem + suffix, lemma, label.pos, label.features);
+        }
+      }
+    }
+  }
+  add('boum', 'bos', 'noun', 'Case=Gen|Number=Plur|Gender=Com');
+  for (final form in ['bobus', 'bubus']) {
+    for (final c in ['Dat', 'Abl']) {
+      add(form, 'bos', 'noun', 'Case=$c|Number=Plur|Gender=Com');
+    }
+  }
+  void pron(String form, String lemma, String cases, [String? gender]) {
+    for (final c in cases.split(' ')) {
+      add(
+        form,
+        lemma,
+        'pron',
+        ['Case=$c', 'Number=Sing', if (gender != null) 'Gender=$gender'].join('|'),
+      );
+    }
+  }
+
+  pron('unusquisque', 'unusquisque', 'Nom', 'Masc');
+  pron('unaquaeque', 'unusquisque', 'Nom', 'Fem');
+  pron('unumquodque', 'unusquisque', 'Nom Acc', 'Neut');
+  pron('uniuscuiusque', 'unusquisque', 'Gen');
+  pron('unicuique', 'unusquisque', 'Dat');
+  pron('unumquemque', 'unusquisque', 'Acc', 'Masc');
+  pron('unamquamque', 'unusquisque', 'Acc', 'Fem');
+  pron('unaquaque', 'unusquisque', 'Abl', 'Fem');
+  for (final gender in ['Masc', 'Neut']) {
+    pron('unoquoque', 'unusquisque', 'Abl', gender);
+  }
+  pron('idem', 'idem', 'Nom', 'Masc');
+  pron('idem', 'idem', 'Nom Acc', 'Neut');
+  for (final (base, lemma) in const [('me', 'ego'), ('te', 'tu')]) {
+    for (final (ending, gender) in const [('um', 'Masc'), ('am', 'Fem')]) {
+      pron('${base}ips$ending', lemma, 'Acc', gender);
+    }
+    pron('${base}ipso', lemma, 'Abl', 'Masc');
+    pron('${base}ipsa', lemma, 'Abl', 'Fem');
+  }
+  return out;
+}
+
 /// Query only stem/ending splits licensed by Whitaker's WORDS. Keep
 /// ambiguity, ordered by dictionary frequency, and prefer direct readings
 /// over analyses obtained by splitting off an enclitic.
@@ -228,6 +295,9 @@ List<LatinReading> latinReadings(String word) {
   final readings = <LatinReading, int>{};
   void match(String text, Map<LatinReading, int> target) {
     if (text.isEmpty) return;
+    for (final reading in _additionalNominals[text] ?? const <LatinReading>{}) {
+      target[reading] = 65;
+    }
     for (final reading in _irregularVerbs[text] ?? const <LatinReading>{}) {
       target[reading] = 65;
     }
@@ -274,14 +344,16 @@ List<LatinReading> latinReadings(String word) {
       readings[(form: surface, lemma: lemma, pos: 'pron', features: r.features)] = 65;
     }
   }
-  if (surface == 'unusquisque') {
-    readings[(
-          form: surface,
-          lemma: 'unusquisque',
-          pos: 'pron',
-          features: 'Case=Nom|Number=Sing|Gender=Masc',
-        )] =
-        65;
+  // The same cases as is/ea/id, with final m assimilated before -dem.
+  if (surface.endsWith('dem') &&
+      (surface.startsWith('e') || surface.startsWith('ii') || surface.startsWith('is'))) {
+    final base = surface.substring(0, surface.length - 3).replaceFirst(RegExp(r'n$'), 'm');
+    final candidates = <LatinReading, int>{};
+    match(base, candidates);
+    for (final r in candidates.keys) {
+      if (r.pos != 'pron' || r.lemma != 'is') continue;
+      readings[(form: surface, lemma: 'idem', pos: 'pron', features: r.features)] = 65;
+    }
   }
   if (readings.isEmpty) _contractedPerfect(surface, readings);
   if (readings.isEmpty) {

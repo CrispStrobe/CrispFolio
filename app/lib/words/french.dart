@@ -491,6 +491,8 @@ const french = {
   "Best match for each translated word": "Meilleur résultat par mot cible",
   "Unsupported language pair": "Paire de langues non prise en charge",
   "Experimental for this language pair": "Expérimental pour cette paire de langues",
+  "Possible dictionary matches": "Correspondances possibles dans les dictionnaires",
+  "Go to study section": "Aller à une rubrique du volet d’étude",
   "Customize study pane": "Personnaliser le volet d’étude",
   "Expanded": "Déplié",
   "Collapsed": "Replié",
@@ -1410,6 +1412,8 @@ const french = {
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
+  'Possible role · {0}': 'Rôle possible · {0}',
+  'Role unspecified': 'Rôle indéterminé',
   'Suggestions ranked by CrispNLP syntax':
       'Suggestions classées selon la syntaxe prédite par CrispNLP',
   'Study this sentence': 'Étudier cette phrase',

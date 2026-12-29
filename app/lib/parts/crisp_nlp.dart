@@ -264,6 +264,8 @@ class _PredictionState extends State<_Prediction> {
     final parts = (token['segments']! as List<Object?>).cast<String>();
     final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
+    final unknown = token['dep'] == 'other' && familyOf(widget.source.language) == 'latin';
+    final hint = unknown ? latinRelationHint(tokens, index) : null;
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
@@ -273,7 +275,11 @@ class _PredictionState extends State<_Prediction> {
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
-      if (widget.sentence)
+      if (hint != null)
+        tr('Possible role · {0}', [trGrammar(explainRelation(hint))])
+      else if (unknown)
+        tr('Role unspecified')
+      else if (widget.sentence)
         trGrammar(explainRelation(token['dep']! as String))
       else
         '${token['dep']}',

@@ -78,6 +78,16 @@ Map<String, List<LatinNameReading>> _index() {
     'Esther', 'Johanan', 'Rachel', 'Sehon', 'Heli', 'Bersabee', 'Laban',
     'Abiathar', 'Sellum', 'Judith', 'Balac', 'Ramoth', 'Samson', 'Jezrahel',
     'Philisthiim', 'Simeon', 'Gedeon',
+    'Ismahel', 'Ismaël', 'Phinees', 'Baasa', 'Hai', 'Baruch', 'Saphan', 'Jabes',
+    'Amnon', 'Zorobabel', 'Nabat', 'Benadad', 'Booz', 'Abisai', 'Ælam', 'Arnon',
+    'Joachaz', 'Saba', 'Lachis', 'Mosollam', 'Cades', 'Maacha', 'Thamar', 'Machir',
+    'Og', 'Maspha', 'Accaron', 'Cis', 'Achis', 'Jezabel', 'Amos', 'Heber', 'Phares',
+    'Ithamar', 'Nabal', 'Adarezer', 'Naboth', 'Raguel', 'Nadab', 'Nathanaël',
+    'Achitophel', 'Ahicam', 'Nachor', 'Eliab', 'Joatham', 'Obededom', 'Amri',
+    'Hazaël', 'Sennacherib', 'Cain', 'Tharsis', 'Gerson', 'Horeb', 'Asor', 'Jephte',
+    'Joël', 'Baltassar', 'Henoch', 'Eliezer', 'Aminadab', 'Obed', 'Michol', 'Ner',
+    'Abigail', 'Bel', 'Noëmi', 'Achitob', 'Achimelech', 'Micha', 'Amon', 'Eliasib',
+    'Capharnaum', 'Sarai', 'Naaman',
   ]) {
     add(name, name);
   }
@@ -88,6 +98,12 @@ Map<String, List<LatinNameReading>> _index() {
   add('Israëli', 'Israël', 'Dat');
   add('Israëlem', 'Israël', 'Acc');
   add('Israëlis', 'Israël', 'Gen');
+  add('Ismahelis', 'Ismahel', 'Gen');
+  add('Ismaëlis', 'Ismaël', 'Gen');
+  add('Ismaëlem', 'Ismaël', 'Acc');
+  add('Samuelem', 'Samuel', 'Acc');
+  add('Danielem', 'Daniel', 'Acc');
+  add('Sarviæ', 'Sarvia', 'Gen Dat');
   add('Davidi', 'David', 'Dat');
   add('Abrahæ', 'Abraham', 'Gen Dat');
   add('Ninive', 'Ninive');
@@ -123,12 +139,43 @@ Map<String, List<LatinNameReading>> _index() {
     add('${stem}a', lemma, 'Abl Voc');
     if (stem != 'Jonath') add('${stem}am', lemma, 'Acc');
   }
-  for (final stem in const ['Samari', 'Judæ', 'Galilæ', 'Antiochi']) {
+  for (final stem in const [
+    'Samari',
+    'Judæ',
+    'Galilæ',
+    'Antiochi',
+    'Sar',
+    'Jojad',
+    'Idumæ',
+    'Mari',
+    'Syri',
+  ]) {
     final lemma = '${stem}a';
     add(lemma, lemma, 'Nom Abl Voc');
     add('$stemæ', lemma, 'Gen Dat');
     add('${stem}am', lemma, 'Acc');
   }
+  for (final stem in const [
+    'Elise',
+    'Liban',
+    'Antioch',
+    'Mardochæ',
+    'Demetri',
+    'Damasc',
+    'Machabæ',
+    'Pilat',
+    'Timothe',
+    'Philipp',
+    'Lazar',
+  ]) {
+    final lemma = '${stem}us';
+    add(lemma, lemma, 'Nom');
+    add('${stem}i', lemma, 'Gen');
+    add('${stem}um', lemma, 'Acc');
+    add('${stem}o', lemma, 'Dat Abl');
+  }
+  add('Libane', 'Libanus', 'Voc');
+  add('Lazare', 'Lazarus', 'Voc');
   // The text uses both the singular and plural forms of Jerusalem.
   add('Jerosolyma', 'Jerosolyma');
   add('Jerosolymam', 'Jerosolyma', 'Acc');
@@ -158,6 +205,8 @@ Map<String, List<LatinNameReading>> _index() {
   add('Moyse', 'Moyses', 'Abl');
   add('Moysis', 'Moyses', 'Gen');
   for (final (lemma, stem) in const [
+    ('Herodes', 'Herod'),
+    ('Holofernes', 'Holofern'),
     ('Simon', 'Simon'),
     ('Joannes', 'Joann'),
     ('Babylon', 'Babylon'),

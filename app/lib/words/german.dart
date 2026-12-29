@@ -497,6 +497,8 @@ const german = {
   "Best match for each translated word": "Bester Treffer je Zielwort",
   "Unsupported language pair": "Sprachpaar nicht unterstützt",
   "Experimental for this language pair": "Für dieses Sprachpaar experimentell",
+  "Possible dictionary matches": "Mögliche Wörterbuchtreffer",
+  "Go to study section": "Zum Studienabschnitt",
   "Customize study pane": "Studienbereich anpassen",
   "Expanded": "Aufgeklappt",
   "Collapsed": "Eingeklappt",
@@ -1412,6 +1414,8 @@ const german = {
 
   // A word
   'Hide the sentence': 'Satz ausblenden',
+  'Possible role · {0}': 'Mögliche Funktion · {0}',
+  'Role unspecified': 'Funktion unbestimmt',
   'Suggestions ranked by CrispNLP syntax': 'Nach CrispNLP-Syntax geordnete Vorschläge',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',

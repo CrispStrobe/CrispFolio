@@ -32,15 +32,14 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
-- [ ] Investigate incorrect dependency labels and tokenization mismatches. Evaluate on biblical, classical and medieval material with documented training exclusions.
-- [ ] Cover additional proper names, variant ordinals (*vigesimus*) and irregular plurals (*boum*). Measure article selection across dictionaries and target languages.
+- [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
+- [ ] Measure article selection across dictionaries and target languages. Review remaining Vulgate forms such as *assumpsit*, *afflictionem* and *habitaculum*.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Test contextual vowel length on independent prose and verse before adding a Latin display layer.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
 
 ### Study Pane, Workspaces & Facsimiles
 
-- [ ] **PANE-01** Add direct navigation to available study sections in saved order. Open collapsed targets on demand, skip hidden sections and preserve the saved layout. Check keyboard access, large type and persistence after reload.
 - [ ] **PANE-02** Accessibility & preset review: audit word, passage, and open-text defaults with large text and screen readers across all five presets, keeping direct access to citations, variants, and chapter commentary while clearly distinguishing manual corrections, editorial readings, and predictions.
 - [ ] **PAR-01** Named workspaces: pilot a named workspace for an Arabic philosophical text with Hebrew, Latin, and modern translations; reconcile workspace controls with library sessions and test independent scroll positions in unequal editions.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
