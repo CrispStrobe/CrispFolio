@@ -16,6 +16,8 @@ const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'mod
 const SKIP_PATH = /^(sources|readings|models|packs|meaning)\//;
 const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
 
+const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
+
 let cachePromise;
 function openCache() {
   return cachePromise || (cachePromise = caches.open(CACHE_NAME).catch(error => {
@@ -94,8 +96,12 @@ self.addEventListener('fetch', event => {
         return (await cache.match(request, {ignoreSearch: true})) || Response.error();
       }
     }
-    const worker = WORKER_PATH.test(path);
-    const cached = await cache.match(request, {ignoreSearch: worker});
+    // Dart imports these two shell files with ?v=<git hash>. Resolve only
+    // those requests to the installed URL. Codec and model keys stay exact.
+    const loader = DOCUMENT_LOADERS.has(path) && /^\?v=[0-9a-f]+$/.test(url.search);
+    const cached = await cache.match(loader ? './' + path : request, {
+      ignoreSearch: WORKER_PATH.test(path),
+    });
     if (cached) return cached;
     const response = await fetch(request);
     if (response.status === 200 && response.type === 'basic') {

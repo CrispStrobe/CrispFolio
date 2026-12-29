@@ -256,6 +256,26 @@ try {
     const servedCommit = await offline.evaluate(async () =>
       (await (await fetch('version.json')).json()).commit);
     assert.equal(servedCommit, newBuild.commit);
+    // Older releases excluded the Arabic input list and metre font. Test
+    // the new shell before any of these features has been used online.
+    if (newBuild.worker.includes('./assets/packages/folio_tools/arabic_words.xz')) {
+      const result = await offline.evaluate(async () => {
+        const {gitHash} = await (await fetch('version.json')).json();
+        const words = await fetch('assets/packages/folio_tools/arabic_words.xz');
+        const magic = Array.from(new Uint8Array(await words.arrayBuffer(), 0, 6));
+        const font = await fetch('assets/assets/fonts/PoetryKitab.ttf');
+        const face = await new FontFace('Poetry Kitab', await font.arrayBuffer()).load();
+        // The small entry modules ship with the shell. Decoder libraries
+        // and OCR languages still require a separate online first use.
+        const scan = await fetch('scan_document.mjs?v=' + gitHash);
+        const ocr = await fetch('ocr_browser.mjs?v=' + gitHash);
+        return {magic, font: face.status, scan: (await scan.text()).includes('openScan'),
+          ocr: (await ocr.text()).includes('ocrImage')};
+      });
+      assert.deepEqual(result, {
+        magic: [0xfd, 0x37, 0x7a, 0x58, 0x5a, 0], font: 'loaded', scan: true, ocr: true,
+      });
+    }
     // The app must restore mixed-script fallbacks even after an offline restart.
     await offline.waitForFunction(() => {
       const loaded = performance.getEntriesByType('resource').map(r => new URL(r.name).pathname);

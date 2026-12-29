@@ -135,6 +135,28 @@ class StartupTest(unittest.TestCase):
                               [f"./canvaskit/{stem}.{ext}" for stem in required
                                for ext in ("js", "wasm")])
 
+    def test_arabic_input_metre_and_document_loaders_work_on_first_offline_visit(self):
+        template = Path(__file__).resolve().parents[1] / "app" / "web"
+        (self.site / "sw.js").write_bytes((template / "sw.js").read_bytes())
+        installed = (
+            "assets/assets/fonts/PoetryKitab.ttf",
+            "assets/packages/folio_tools/arabic_words.xz",
+            "scan_document.mjs", "ocr_browser.mjs",
+        )
+        optional = (
+            "assets/assets/fonts/TashkeelKitab.ttf",
+            "scan-codecs/pdf/pdf.min.mjs", "ocr-codecs/tesseract.esm.min.js",
+        )
+        for name in installed + optional:
+            path = self.site / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        urls = write_service_worker(self.site, "0.3.0-abc123")
+        for name in installed:
+            self.assertIn("./" + name, urls)
+        for name in optional:
+            self.assertNotIn("./" + name, urls)
+
     def test_service_worker_stamps_version_and_skips_optional_corpora(self):
         sw = self.site / "sw.js"
         sw.write_text(

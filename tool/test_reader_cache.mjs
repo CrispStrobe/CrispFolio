@@ -16,7 +16,14 @@ function setup(missing, existing = false, integrity = {}) {
       assert.equal(request.integrity, integrity[request.url]);
       added.push(request.url);
     },
-    match: async request => request === './index.html' ? 'offline' : undefined,
+    match: async (request, {ignoreSearch = false} = {}) => {
+      const url = new URL(request.url ?? request, scope);
+      if (url.search && !ignoreSearch) return undefined;
+      const path = url.href.slice(scope.length).split('?')[0];
+      if (path === 'index.html') return 'offline';
+      if (['worker.js', 'scan_document.mjs', 'ocr_browser.mjs', 'scan-codecs/scan_document.mjs',
+           'ocr-codecs/ocr_browser.mjs', 'other.mjs'].includes(path)) return path;
+    },
     put: async () => {}
   };
   const self = {
@@ -75,6 +82,21 @@ test('offline navigation and updates stay within the deployment path', async () 
   assert.equal(dispatch('fetch', 'version.json', {cache:'no-store'}), undefined);
   await dispatch('fetch', 'version.json');
   assert.deepEqual(fetched, [scope + 'version.json']);
+});
+
+test('only versioned shell loaders reuse the installed document modules', async () => {
+  const {dispatch, fetched} = setup();
+  for (const path of ['scan_document.mjs', 'ocr_browser.mjs', 'worker.js']) {
+    assert.equal(await dispatch('fetch', path + '?v=3a638b03'), path);
+  }
+  assert.deepEqual(fetched, []);
+  const network = [
+    'scan_document.mjs?v=3a638b03&variant=2', 'ocr_browser.mjs?variant=2',
+    'scan-codecs/scan_document.mjs?v=abc', 'ocr-codecs/ocr_browser.mjs?v=abc',
+    'other.mjs?v=abc',
+  ];
+  for (const path of network) await dispatch('fetch', path);
+  assert.deepEqual(fetched, network.map(path => scope + path));
 });
 
 test('entry points are integrity checked, other files use conditional requests', async () => {

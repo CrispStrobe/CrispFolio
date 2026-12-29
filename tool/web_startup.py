@@ -32,9 +32,9 @@ _OPTIONAL_RENDERERS = {
 _SKIP_PRECACHE_FILES = {
     # These manifests are written after the worker, so stale copies can exist.
     "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
-    # Large opt-in assets are cached at runtime on first fetch rather than
-    # eagerly precached on install.
-    "TashkeelKitab.ttf", "PoetryKitab.ttf", "arabic_words.xz",
+    # Precache the small Arabic metre font and Latin-input word list. The
+    # large vowel font remains a first-use download.
+    "TashkeelKitab.ttf",
 }
 
 
