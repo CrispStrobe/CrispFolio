@@ -49,18 +49,10 @@ void main() {
     final selected = index.select(byYear: 650);
     expect(selected.map((m) => m.id), ['one']);
     expect(index.coverage(selected).take(5), [1, 1, 1, 1, 0]);
-    expect(index.coverage(index.select(byYear: 650, earliest: true)).take(5), [
-      1,
-      1,
-      1,
-      2,
-      1,
+    expect(index.coverage(index.select(byYear: 650, earliest: true)).take(5), [1, 1, 1, 2, 1]);
+    expect(index.forVerse('1:1', index.select(includeUncertain: true)).map((m) => m.id), [
+      'one',
+      'two',
     ]);
-    expect(
-      index
-          .forVerse('1:1', index.select(includeUncertain: true))
-          .map((m) => m.id),
-      ['one', 'two'],
-    );
   });
 }

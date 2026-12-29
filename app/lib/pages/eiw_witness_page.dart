@@ -20,6 +20,9 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
   late final Future<QuranWitnessIndex> data = _load();
   late final TextEditingController reference = TextEditingController(text: widget.reference);
   final year = TextEditingController();
+  late final Future<List<QuranMaterialParallel>> evidence = rootBundle
+      .loadString('assets/eiw_evidence_links.json')
+      .then(QuranMaterialParallel.parse);
   String script = '', material = '', region = '';
   bool earliest = false, showCoverage = false;
 
@@ -180,6 +183,30 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
               Text(
                 tr('Manuscripts covering {0} · {1}', [reference.text, grouped(rows.length)]),
                 style: Theme.of(context).textTheme.titleMedium,
+              ),
+              FutureBuilder<List<QuranMaterialParallel>>(
+                future: evidence,
+                builder: (context, snap) {
+                  final matches = (snap.data ?? const <QuranMaterialParallel>[])
+                      .where((m) => m.covers(index, reference.text.trim()))
+                      .toList();
+                  if (matches.isEmpty) return const SizedBox.shrink();
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        tr('Inscriptions and other parallels · excluded from the manuscript count'),
+                      ),
+                      for (final m in matches)
+                        ListTile(
+                          title: Text(m.title),
+                          subtitle: Text('${m.target} · ${m.date} · ${m.region}'),
+                          trailing: const Icon(Icons.open_in_new),
+                          onTap: () => launchUrl(m.source, mode: LaunchMode.externalApplication),
+                        ),
+                    ],
+                  );
+                },
               ),
               for (final m in rows)
                 ListTile(

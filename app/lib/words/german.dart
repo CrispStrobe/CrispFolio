@@ -1,6 +1,5 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
-  "Quran manuscript witnesses": "Koranhandschriften",
   "Catalogue unavailable.": "Katalog nicht verfügbar.",
   "Coverage follows the catalogue. It does not establish a reading. Radiocarbon can date the material. The writing may be later. Counts include partial and conservative ranges and exclude outer bounds and writing exercises.": "Die Abdeckung folgt dem Katalog. Sie belegt keine Lesart. Eine Radiokarbondatierung kann das Material betreffen. Die Schrift kann jünger sein. Teilbereiche und vorsichtig eingegrenzte Bereiche zählen mit, bloße Rahmendaten und Schreibübungen bleiben unberücksichtigt.",
   "Sūra and verse": "Sure und Vers",
@@ -13,6 +12,8 @@ const german = {
   "All holding regions": "Alle Aufbewahrungsregionen",
   "Show coverage by sūra": "Abdeckung nach Sure anzeigen",
   "Verses covered · {0} / {1} · Manuscripts in filter · {2}": "Abgedeckte Verse · {0} / {1} · Handschriften im Filter · {2}",
+  "Inscriptions and other parallels · excluded from the manuscript count":
+      "Inschriften und weitere Parallelen · nicht als Handschriften gezählt",
   "Manuscripts covering {0} · {1}": "Handschriften zu {0} · {1}",
   "Exact range": "Genauer Bereich",
   "Partial range": "Teilbereich",
@@ -26,12 +27,14 @@ const german = {
   "Third level": "Dritte Ebene",
   "Study next": "Als Nächstes lernen",
   "Next review": "Nächste Wiederholung",
-  "Give the dependency label for the marked word and its head.": "Geben Sie die Abhängigkeitsrelation des markierten Wortes zu seinem Kopf an.",
+  "Give the dependency label for the marked word and its head.":
+      "Geben Sie die Abhängigkeitsrelation des markierten Wortes zu seinem Kopf an.",
   "Give the attested form for this slot.": "Geben Sie die für diese Position belegte Form an.",
   "Learner": "Lernprofil",
   "References or ranges": "Stellen oder Bereiche",
   "Separate selections with a semicolon.": "Trennen Sie die Angaben mit einem Semikolon.",
-  "Check the references. Selection unchanged.": "Prüfen Sie die Stellenangaben. Die Auswahl bleibt unverändert.",
+  "Check the references. Selection unchanged.":
+      "Prüfen Sie die Stellenangaben. Die Auswahl bleibt unverändert.",
   "selected passages": "ausgewählte Stellen",
   "Inflected forms": "Flexionsformen",
   "Principal parts": "Stammformen",
@@ -45,7 +48,8 @@ const german = {
   "Derived from": "Abgeleitet von",
   "Compound element": "Bestandteil des Kompositums",
   "Cognate": "Verwandtes Wort",
-  "Which word is the subject of the marked form?": "Welches Wort ist das Subjekt der markierten Form?",
+  "Which word is the subject of the marked form?":
+      "Welches Wort ist das Subjekt der markierten Form?",
   "Search as root": "Als Wurzel suchen",
   "Manage Arabic downloads": "Arabische Downloads verwalten",
   "Arabic dictionaries and examples": "Arabische Wörterbücher und Beispiele",
@@ -54,6 +58,8 @@ const german = {
   "Download ChainBank for roots and verb forms.":
       "Laden Sie ChainBank für Wurzeln und Verbformen herunter.",
   "No matching entries.": "Keine passenden Einträge.",
+  "Possible match without the article · {0}": "Möglicher Treffer ohne Artikel · {0}",
+  "More examples": "Weitere Beispiele",
   "Edition lemma · {0}": "Lemma der Ausgabe · {0}",
   "Unreviewed glosses. Generated forms and maṣdars are candidates.":
       "Ungeprüfte Glossen. Generierte Formen und Maṣdar-Angaben sind Vorschläge.",
@@ -301,6 +307,7 @@ const german = {
   "Follow the text": "Dem Text folgen",
   "Study preset": "Studienprofil",
   "Biblical studies": "Bibelwissenschaft",
+  "Quran manuscript witnesses": "Handschriftliche Textzeugen des Korans",
   "Quranic studies": "Koranwissenschaft",
   "Classical philology": "Klassische Philologie",
   "Historical texts": "Historische Texte",
