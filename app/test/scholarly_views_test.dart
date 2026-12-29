@@ -1,8 +1,11 @@
+import 'package:crispfolio/data/secrets.dart';
 import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
+import 'package:crispfolio/pages/settings_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
@@ -12,6 +15,7 @@ import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -584,6 +588,117 @@ void main() {
       expect(find.text('Candidate'), findsOneWidget);
       expect(find.textContaining('omnis doctrina vel rerum est vel signorum'), findsOneWidget);
       expect(find.textContaining('res autem per signa discuntur'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('PARITY-03: PassageDetails links shared topics distinct from quotation/reception', (
+    tester,
+  ) async {
+    final genesis = PackBuilder(
+      PackInfo(
+        id: 'kjv-demo',
+        title: 'King James Version',
+        language: 'en',
+        references: 'bible',
+        attribution: 'Public domain',
+        source: 'test',
+        licence: Licence.parse('CC0-1.0'),
+      ),
+    );
+    addPassage(genesis, 'GEN.1.1', 'In the beginning God created the heaven and the earth.');
+
+    final shelf = await shelfWith([ImportResult(genesis)]);
+    addTearDown(shelf.dispose);
+    final pack = await shelf.open('kjv-demo');
+
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final relatedHeader = find.text('Related passages');
+    if (relatedHeader.evaluate().isNotEmpty) {
+      await tester.ensureVisible(relatedHeader.first);
+      await tester.tap(relatedHeader.first);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Comparative reading topics'), findsOneWidget);
+    expect(find.text('Creation'), findsOneWidget);
+    expect(find.text('Shared topic'), findsOneWidget);
+    expect(find.textContaining('New Testament · JHN.1.3'), findsOneWidget);
+    expect(find.textContaining('Quran · 21.30'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'PARITY-08: Offline-only switch in SettingsPage persists and blocks remote downloads',
+    (tester) async {
+      var downloadCalls = 0;
+      final storage = MemoryStorage();
+      final shelf = Shelf(
+        storage,
+        secrets: MemorySecretStore(),
+        openModels: (_) => FakeModels(),
+        downloader: (ticket, onProgress, {cancel}) async {
+          downloadCalls++;
+          throw StateError('Network download must not run in offline-only mode');
+        },
+      );
+      await shelf.load();
+      addTearDown(shelf.dispose);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: SettingsPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final toggle = find.byKey(const ValueKey('offline-only-switch'));
+      await tester.scrollUntilVisible(toggle, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(shelf.offlineOnly, isTrue);
+
+      // Remote pack install is blocked with zero downloader invocations.
+      final dummyEntry = CatalogueEntry(
+        0.1,
+        () => PackInfo(
+          id: 'remote-demo',
+          title: 'Remote Demo',
+          language: 'en',
+          references: 'plain',
+          attribution: 'Test',
+          source: 'test',
+          licence: Licence.parse('CC0-1.0'),
+        ),
+        (_, _) async => throw UnimplementedError(),
+      );
+      await expectLater(shelf.install(dummyEntry), throwsA(isA<UserError>()));
+      expect(downloadCalls, 0);
+
+      // Remote semantic index fetch returns null without opening a network client.
+      expect(await shelf.finishedDirections(Uri.https('example.org', '/index.meaning')), isNull);
+
+      // Preference persists across a fresh Shelf reload on the same storage.
+      final reloaded = Shelf(
+        storage,
+        secrets: MemorySecretStore(),
+        openModels: (_) => FakeModels(),
+      );
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.offlineOnly, isTrue);
       expect(tester.takeException(), isNull);
     },
   );

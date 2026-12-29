@@ -58,7 +58,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **SCH-05 (P1)** Run held-out precision/recall evaluation on real commentary pairs (reviewed vs. candidate quotation badges are surfaced in `PassageDetails` and `folio quotations`).
 - [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
 - [ ] **SCH-07 (P1)** Verify page-synchronized diplomatic/normalized offsets (`DiplomaticPageSync`, `folio diplomatic`) and reviewed expansion tables against full archival ALTO/early-print editions.
-- [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
+- [ ] **SCH-08 (P1)** Expand reviewed entries and primary-source citations across installed historical dictionaries (`HistoricalDictionaryEntry`, `historicalDictionaryRegister`, and `folio historical-dict` CLI/MCP shipped).
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
 - [ ] **SCH-10 (P2)** Expand reviewed reception registers across additional traditions and editions.
 
@@ -86,11 +86,11 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
 - [x] **PARITY-02 (P0)** Plan continuity: hardened `ReadingPlanDialog` with `AlertDialog(scrollable: true)`, expanded duration dropdown, and `PopScope(canPop: !_loading)` mid-save cancellation guard, and verified narrow-phone large-type (1.8×) ↔ desktop round trips, interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation safety in `app/test/reading_plan_test.dart`.
-- [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review; link reviewed topics from related passages distinguishing quotation, reception, and shared topic.
+- [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review (related-passage topic links distinguishing shared topic, quotation, and reception are surfaced in `PassageDetails` and `folio topics`).
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Privacy: audit network requests, add an offline-only switch for web/native builds, and keep reminders opt-in and device-local.
+- [ ] **PARITY-08 (P2)** Privacy: audit live web/native network traces under `Offline-only mode` (persisted `Shelf.offlineOnly` toggle in `SettingsPage` blocking outbound downloads, models, fonts, semantic index fetches, and remote Münster lookups is shipped) and keep reminders opt-in and device-local.
 
 ---
 

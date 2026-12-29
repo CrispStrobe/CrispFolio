@@ -174,6 +174,17 @@ class SettingsPage extends StatelessWidget {
             ],
           ),
         ),
+        SectionTitle(tr('Privacy')),
+        SwitchListTile(
+          key: const ValueKey('offline-only-switch'),
+          contentPadding: EdgeInsets.zero,
+          value: shelf.offlineOnly,
+          title: Text(tr('Offline-only mode')),
+          subtitle: Text(
+            tr('Block all outbound downloads and network requests; keep reading local'),
+          ),
+          onChanged: (on) => unawaited(shelf.setOfflineOnly(on)),
+        ),
         SectionTitle(tr('Backup and restore')),
         ListTile(
           contentPadding: EdgeInsets.zero,

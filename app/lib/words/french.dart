@@ -2086,4 +2086,9 @@ const french = {
   'Candidate': 'Candidat',
   'Line magnifier': 'Loupe de ligne',
   'Quotation candidates': 'Citations candidates',
+  'Shared topic': 'Thème partagé',
+  'Offline-only mode': 'Mode hors ligne strict',
+  'Offline-only mode is enabled': 'Le mode hors ligne strict est activé',
+  'Block all outbound downloads and network requests; keep reading local':
+      'Bloquer tous les téléchargements et requêtes réseau ; lecture locale uniquement',
 };

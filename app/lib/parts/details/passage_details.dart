@@ -952,6 +952,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 _CrossReferences(_pack, passage),
                 _PassageCitations(_pack, passage),
                 _QuotationCandidates(_pack, passage),
+                _TopicLinks(_pack, passage),
                 _CitingArticles(_pack, passage),
               ],
               if (show(_StudyTask.related) && from < _pack.end(lastPassage))
@@ -1030,14 +1031,20 @@ class _PassageDetailsState extends State<_PassageDetails> {
           alignment: Alignment.centerLeft,
           child: TextButton(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            onPressed: () => setState(() {
-              _manuscripts = runCommand(_shelf, 'manuscripts', {
-                'ref': _ref,
-                'witnesses': 1000,
-                'whole': 'yes',
-              });
-            }),
-            child: Text(tr('Ask Münster for the readings of the manuscripts')),
+            onPressed: _shelf.offlineOnly
+                ? null
+                : () => setState(() {
+                    _manuscripts = runCommand(_shelf, 'manuscripts', {
+                      'ref': _ref,
+                      'witnesses': 1000,
+                      'whole': 'yes',
+                    });
+                  }),
+            child: Text(
+              _shelf.offlineOnly
+                  ? tr('Offline-only mode is enabled')
+                  : tr('Ask Münster for the readings of the manuscripts'),
+            ),
           ),
         ),
       ),

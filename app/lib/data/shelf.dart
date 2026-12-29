@@ -644,7 +644,7 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
-          fetch: fetch,
+          fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
@@ -687,7 +687,7 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
-          fetch: fetch,
+          fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
@@ -703,6 +703,22 @@ class Shelf extends ChangeNotifier
 
   /// Whether Latin letters become Arabic in fields for words of any language.
   bool typesArabic = false;
+
+  /// Whether all outbound network downloads and remote requests are blocked
+  /// (`PARITY-08`). Locally installed packs, cached fonts, and local imports
+  /// remain fully usable.
+  bool offlineOnly = false;
+
+  Future<Uint8List> Function(String url)? get _offlineFontGuard => offlineOnly
+      ? (_) => Future<Uint8List>.error(UserError(tr('Offline-only mode is enabled')))
+      : null;
+
+  /// Enables or disables offline-only mode and persists the preference.
+  Future<void> setOfflineOnly(bool value) async {
+    if (offlineOnly == value) return;
+    offlineOnly = value;
+    await saveSettings();
+  }
 
   Future<LatinToArabic>? _arabicReader;
 
@@ -958,6 +974,7 @@ class Shelf extends ChangeNotifier
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
       greekBareOnly = s['greekBareOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
+      offlineOnly = s['offlineOnly'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showPlaces = s['placeMarks'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
@@ -988,6 +1005,7 @@ class Shelf extends ChangeNotifier
           fileName: hebrewLetters.fileName!,
           downloadUrl: hebrewLetters.downloadUrl!,
           storage: _storage,
+          fetch: _offlineFontGuard,
         ).catchError((Object _) {}),
       );
     }
@@ -999,6 +1017,7 @@ class Shelf extends ChangeNotifier
           fileName: greekLetters.fileName!,
           downloadUrl: greekLetters.downloadUrl!,
           storage: _storage,
+          fetch: _offlineFontGuard,
         ).catchError((Object _) {}),
       );
     }
@@ -1117,8 +1136,10 @@ class Shelf extends ChangeNotifier
   final _modelsComing = <String, Future<void>>{};
 
   /// Downloads [model]. If that is under way, waits for it.
-  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) =>
-      _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) {
+    if (offlineOnly) return Future<void>.error(UserError(tr('Offline-only mode is enabled')));
+    return _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+  }
 
   /// Does [work], unless it is among those [underWay] already. Then waits for
   /// that, and [cancel] ends only the waiting.
@@ -1196,6 +1217,7 @@ class Shelf extends ChangeNotifier
 
   @override
   Future<Uint8List?> finishedDirections(Uri address) async {
+    if (offlineOnly) return null;
     final client = http.Client();
     try {
       return await fetchFile(address, client);
@@ -1479,6 +1501,7 @@ class Shelf extends ChangeNotifier
       'greekAcuteOnly': greekAcuteOnly,
       'greekBareOnly': greekBareOnly,
       'typesArabic': typesArabic,
+      'offlineOnly': offlineOnly,
       'edition': showEdition,
       'placeMarks': showPlaces,
       'sentence': showSentence,
@@ -1591,6 +1614,9 @@ class Shelf extends ChangeNotifier
     final info = entry.info();
     if (!_allowed(entry)) {
       throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
+    }
+    if (archive == null && offlineOnly) {
+      throw UserError(tr('Offline-only mode is enabled'));
     }
     if (archive != null && has(info.id)) return const <String, int>{};
     return _once(_coming, info.id, () => _install(entry, info.id, cancel, archive), cancel);

@@ -96,6 +96,7 @@ export 'src/thematic_dossier.dart';
 export 'src/passage_provider.dart';
 export 'src/read_along.dart';
 export 'src/diplomatic_sync.dart';
+export 'src/historical_dictionary.dart';
 export 'src/manuscript_apparatus.dart';
 export 'src/quotation_candidates.dart';
 export 'src/reception_links.dart';

@@ -372,3 +372,111 @@ class _QuotationCandidatesState extends State<_QuotationCandidates> {
     );
   }
 }
+
+/// Surfaces comparative topic links for a passage inside `Related passages`
+/// (`PARITY-03`), explicitly distinguishing **Shared topic** from **Quotation**
+/// and **Reception** and linking to sibling anchors or [ThematicDossierPage].
+class _TopicLinks extends StatelessWidget {
+  const _TopicLinks(this.pack, this.passage);
+
+  final Pack pack;
+  final int passage;
+
+  @override
+  Widget build(BuildContext context) {
+    final matches = topicsForPassage(pack, passage);
+    if (matches.isEmpty) return const SizedBox.shrink();
+    final shelf = ShelfScope.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(tr('Comparative reading topics')),
+        for (final match in matches)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        trMessage(match.dossier.title),
+                        style: theme.textTheme.titleSmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    _badge(
+                      theme,
+                      switch (match.matchedAnchor.relation) {
+                        ThemeRelationKind.sharedTopic => tr('Shared topic'),
+                        ThemeRelationKind.quotation => tr('Quotation'),
+                        ThemeRelationKind.reception => tr('Reception'),
+                      },
+                      colors.surfaceContainerHighest,
+                      colors.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 6),
+                    _badge(
+                      theme,
+                      match.matchedAnchor.review == ThemeReviewStatus.reviewed
+                          ? tr('Reviewed')
+                          : tr('Candidate'),
+                      match.matchedAnchor.review == ThemeReviewStatus.reviewed
+                          ? colors.primaryContainer
+                          : colors.tertiaryContainer,
+                      match.matchedAnchor.review == ThemeReviewStatus.reviewed
+                          ? colors.onPrimaryContainer
+                          : colors.onTertiaryContainer,
+                    ),
+                  ],
+                ),
+                for (final anchor in match.relatedAnchors)
+                  InkWell(
+                    onTap: () {
+                      if (shelf.has(anchor.edition)) {
+                        openReader(context, anchor.edition, ref: anchor.ref);
+                      } else {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage()),
+                        );
+                      }
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            '${trMessage(anchor.context)} · ${anchor.ref}',
+                            style: theme.textTheme.bodySmall?.copyWith(color: colors.primary),
+                          ),
+                          Text(
+                            trMessage(anchor.rationale),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _badge(ThemeData theme, String label, Color bg, Color fg) => DecoratedBox(
+    decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10)),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      child: Text(label, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+    ),
+  );
+}

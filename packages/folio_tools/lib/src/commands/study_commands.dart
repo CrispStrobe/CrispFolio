@@ -1122,6 +1122,65 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'historical-dict',
+    'historical_dictionary',
+    'Queries historical dictionary metadata and installed lexicon entries carrying edition, lemma, '
+        'sense, primary citation, attribution, and licence metadata (SCH-08).',
+    const [
+      Param('query', 'Lemma or dictionary name/ID; without it, lists the dictionary register'),
+      Param('text', 'Optional installed lexicon pack ID to search'),
+      Param('limit', 'Maximum entries to return', type: 'integer', fallback: 20),
+    ],
+    _historicalDict,
+    (r) {
+      final entries = _list(r, 'entries');
+      final dicts = _list(r, 'dictionaries');
+      final lines = <String>[
+        for (final e in entries) ...[
+          '${e['lemma']} (${e['dictionaryId']} · ${e['edition']}) [${e['licence']}]',
+          for (final s in _list(e, 'senses'))
+            '  ${s['id']}. ${s['definition']}${s['status'] != null ? ' (${s['status']})' : ''}',
+        ],
+        if (entries.isEmpty)
+          for (final d in dicts) '${d['id']} — ${d['title']} (${d['edition']}) [${d['licence']}]',
+      ];
+      return lines.isEmpty ? 'No matching historical dictionary entries.' : lines.join('\n');
+    },
+  ),
+  Command(
+    'topics',
+    'list_topics',
+    'Lists comparative reading topics and resolves shared-topic links for a passage while '
+        'distinguishing shared topic from quotation and historical reception (PARITY-03).',
+    const [
+      Param('text', 'Optional installed edition ID to resolve topics for a passage'),
+      Param('ref', 'Optional passage reference within text'),
+      Param('query', 'Optional topic name/ID filter'),
+    ],
+    _topics,
+    (r) {
+      final matches = _list(r, 'matches');
+      if (matches.isNotEmpty) {
+        return [
+          for (final m in matches) ...[
+            '${m['topicTitle']} [${m['relation']}, ${m['review']}]',
+            for (final a in _list(m, 'relatedAnchors'))
+              '  ${a['context']} · ${a['edition']} ${a['ref']}: ${a['rationale']}',
+          ],
+        ].join('\n');
+      }
+      final topics = _list(r, 'topics');
+      if (topics.isEmpty) return 'No matching topics.';
+      return [
+        for (final t in topics) ...[
+          '${t['title']} (${t['id']})',
+          for (final a in _list(t, 'anchors'))
+            '  ${a['context']} · ${a['edition']} ${a['ref']} [${a['relation']}]',
+        ],
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1302,5 +1361,62 @@ Future<Json> _diplomaticSync(Library library, Json a) async {
   return {
     'editionId': pack.info.id,
     'pages': [for (final p in pages) p.toJson()],
+  };
+}
+
+Future<Json> _historicalDict(Library library, Json a) async {
+  final query = (a['query'] as String? ?? '').trim();
+  final textId = (a['text'] as String? ?? '').trim();
+  final limit = (a['limit'] as int? ?? 20).clamp(1, 100);
+  final entries = <Json>[];
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    for (final e in extractHistoricalDictionaryEntries(pack, query, limit: limit)) {
+      entries.add(e.toJson());
+    }
+  } else if (query.isNotEmpty) {
+    for (final info in library.packs) {
+      if (info.references != 'lexicon' || entries.length >= limit) continue;
+      final pack = await library.open(info.id);
+      for (final e in extractHistoricalDictionaryEntries(
+        pack,
+        query,
+        limit: limit - entries.length,
+      )) {
+        entries.add(e.toJson());
+      }
+    }
+  }
+  final matchedDict = query.isEmpty ? null : lookupHistoricalDictionary(query);
+  final dicts = matchedDict != null
+      ? [matchedDict.toJson()]
+      : [for (final d in historicalDictionaryRegister) d.toJson()];
+  return {if (query.isNotEmpty) 'query': query, 'entries': entries, 'dictionaries': dicts};
+}
+
+Future<Json> _topics(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  final ref = (a['ref'] as String? ?? '').trim();
+  final query = (a['query'] as String? ?? '').trim().toLowerCase();
+  if (textId.isNotEmpty && ref.isNotEmpty) {
+    final pack = await library.open(textId);
+    final resolved = pack.resolve(ref);
+    final matches = resolved.isEmpty
+        ? const <PassageTopicMatch>[]
+        : topicsForPassage(pack, resolved.first);
+    return {
+      'editionId': pack.info.id,
+      'ref': ref,
+      'matches': [for (final m in matches) m.toJson()],
+    };
+  }
+  final filtered = query.isEmpty
+      ? thematicDossiers
+      : [
+          for (final d in thematicDossiers)
+            if (d.id.toLowerCase().contains(query) || d.title.toLowerCase().contains(query)) d,
+        ];
+  return {
+    'topics': [for (final d in filtered) d.toJson()],
   };
 }
