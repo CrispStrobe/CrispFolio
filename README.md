@@ -23,12 +23,21 @@ An offline-first toolkit for classical, biblical, Islamic, Judaic, and historica
 
 ## Quick Start
 
+### Study a passage
+
+1. Open [the reader](https://crispstrobe.github.io/CrispFolio/) and use **Texts** to install an edition. For Arabic, install Lane as well. Tap a word such as **الرحمن** and choose **Show the whole article** for the entry in context.
+2. Open **Customize study pane**. Move the sections you use most to the top. Set **Suggested analyses** to **Collapsed** or **Hidden** to keep predictions out of the way.
+3. Switch to **Word by word**. Open **Translation** or the current edition name and select a translation. **Glosses** identifies the edition supplying its own glosses. Use **Choose word aligner** to change how the two texts are linked. The information button beside the statistical method opens [evaluation results](docs/ALIGNMENT_BENCHMARKS.md) for supported directions.
+4. In **Independent parallel panes**, turn on synchronization and open **Scroll options**. Choose whether the second text follows visible words during a drag or waits until scrolling stops. Estimated paragraph matches are optional.
+
 ### Web App & Releases
 
-- Install [the web reader](https://crispstrobe.github.io/CrispFolio/) for offline use. The Release workflow can publish a verified web build on its own. Set the repository variable `SCHEDULED_PAGES=true` to check for changes every eight hours.
-- [Tagged releases](https://github.com/CrispStrobe/CrispFolio/releases) build the CLI and apps. Set `NIGHTLY_BINARIES=true` to build them overnight when the code changes. Both schedules are opt-in.
+- Install the web reader for offline use. The Release workflow can publish a verified web build on its own.
+- [Tagged releases](https://github.com/CrispStrobe/CrispFolio/releases) build the CLI and apps.
   - **Full open builds** offer optional Tier B downloads (`CC BY-SA`, `CC BY-NC-SA`, etc.) alongside Tier A.
   - **App Store builds** (`--dart-define=FOLIO_STORE_BUILD=true`) restrict the catalogue to `Licence.storeSafe` (Tier A) entries only.
+
+Both scheduled workflows are opt-in. Set the repository variable `SCHEDULED_PAGES=true` to check for changes every eight hours or `NIGHTLY_BINARIES=true` to build binaries overnight when the code changes.
 
 ### Run from Source
 
@@ -40,11 +49,10 @@ dart pub get
 dart compile exe packages/folio_tools/bin/folio.dart -o folio
 
 # 2. Run the Flutter app locally (EN / FR / DE interface)
-cd app && flutter run
+(cd app && flutter run)
 
-# 3. Build the web app (Wasm + worker) or deploy to GitHub Pages
+# 3. Build the web app (Wasm + worker) locally
 ./tool/build_web.sh
-./tool/deploy_web.sh
 ```
 
 ### CLI Quick Start (`folio`)

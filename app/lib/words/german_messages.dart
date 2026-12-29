@@ -5,6 +5,8 @@ const germanMessages = {
   "Theology, letters and spiritual writings": "Theologie, Briefe und geistliche Schriften",
   "Latin and French editions, historical English translations and selections.":
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
+  "Missing or ambiguous Ambuda verse number":
+      "Versnummer in der Ambuda-Ausgabe fehlt oder ist nicht eindeutig",
   "Unexpected Gutenberg identifier": "Unerwartete Gutenberg-Kennung",
   "Gold passage boundaries must not be rematched":
       "Die geprüften Abschnittsgrenzen müssen erhalten bleiben.",
