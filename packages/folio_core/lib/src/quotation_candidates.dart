@@ -302,6 +302,113 @@ List<QuotationCandidate> extractQuotationCandidates(
   return results;
 }
 
+/// Fast single-passage quotation candidate search (`SCH-05`), indexing only the
+/// selected [citingPassage] tokens so interactive reader lookups scan [source]
+/// without building a full-corpus n-gram index.
+List<QuotationCandidate> extractPassageQuotationCandidates(
+  Pack citing,
+  int citingPassage,
+  Pack source, {
+  int minSharedTokens = 4,
+  int maxCandidates = 20,
+}) {
+  if (minSharedTokens < 2 ||
+      citingPassage < 0 ||
+      citingPassage >= citing.passageCount ||
+      source.passageCount == 0 ||
+      maxCandidates <= 0) {
+    return const [];
+  }
+  final lang = source.info.language;
+  final citingText = citing.layer('text')!;
+  final sourceText = source.layer('text')!;
+  final cStart = citing.start(citingPassage), cEnd = citing.end(citingPassage);
+  final cTokens = [for (var t = cStart; t < cEnd; t++) _normToken(citingText.value(t), lang)];
+  if (cTokens.length < minSharedTokens) return const [];
+
+  final seedIndex = <String, List<int>>{};
+  for (var i = 0; i <= cTokens.length - minSharedTokens; i++) {
+    var valid = true;
+    for (var k = 0; k < minSharedTokens; k++) {
+      if (cTokens[i + k].isEmpty) {
+        valid = false;
+        break;
+      }
+    }
+    if (!valid) continue;
+    (seedIndex[cTokens[i]] ??= []).add(i);
+  }
+  if (seedIndex.isEmpty) return const [];
+
+  final results = <QuotationCandidate>[];
+  for (var sp = 0; sp < source.passageCount; sp++) {
+    if (citing.info.id == source.info.id && citingPassage == sp) continue;
+    final sStart = source.start(sp), sEnd = source.end(sp);
+    if (sEnd - sStart < minSharedTokens) continue;
+
+    var hasSeed = false;
+    for (var t = sStart; t <= sEnd - minSharedTokens; t++) {
+      if (seedIndex.containsKey(_normToken(sourceText.value(t), lang))) {
+        hasSeed = true;
+        break;
+      }
+    }
+    if (!hasSeed) continue;
+
+    final sTokens = [for (var t = sStart; t < sEnd; t++) _normToken(sourceText.value(t), lang)];
+    ({int cOff, int sOff, int len})? best;
+    for (var sOff = 0; sOff <= sTokens.length - minSharedTokens; sOff++) {
+      final starts = seedIndex[sTokens[sOff]];
+      if (starts == null) continue;
+      for (final cOff in starts) {
+        var len = 0;
+        while (cOff + len < cTokens.length &&
+            sOff + len < sTokens.length &&
+            cTokens[cOff + len].isNotEmpty &&
+            cTokens[cOff + len] == sTokens[sOff + len]) {
+          len++;
+        }
+        if (len >= minSharedTokens && (best == null || len > best.len)) {
+          best = (cOff: cOff, sOff: sOff, len: len);
+        }
+      }
+    }
+    if (best == null) continue;
+
+    final cSpanStart = cStart + best.cOff;
+    final cSpanEnd = cSpanStart + best.len;
+    final sSpanStart = sStart + best.sOff;
+    final sSpanEnd = sSpanStart + best.len;
+    final ratio = best.len / sTokens.length.clamp(1, 1000000);
+    final confidence = (0.55 + 0.06 * (best.len - minSharedTokens) + 0.15 * ratio).clamp(
+      0.55,
+      0.95,
+    );
+    results.add(
+      QuotationCandidate(
+        citingEditionId: citing.info.id,
+        citingRef: citing.refs[citingPassage],
+        citingStart: best.cOff,
+        citingEnd: best.cOff + best.len,
+        citingExcerpt: citing.text(cSpanStart, cSpanEnd).trim(),
+        sourceEditionId: source.info.id,
+        sourceRef: source.refs[sp],
+        sourceStart: best.sOff,
+        sourceEnd: best.sOff + best.len,
+        sourceExcerpt: source.text(sSpanStart, sSpanEnd).trim(),
+        sharedTokens: best.len,
+        confidence: double.parse(confidence.toStringAsFixed(3)),
+        citingAttribution: citing.info.attribution,
+        sourceAttribution: source.info.attribution,
+        sourceLicence: source.info.licence.id,
+      ),
+    );
+  }
+
+  results.sort((a, b) => b.sharedTokens.compareTo(a.sharedTokens));
+  return results.length > maxCandidates ? results.sublist(0, maxCandidates) : results;
+}
+
 /// Evaluates predicted quotation/citation candidates against a held-out [gold]
 /// set, excluding rejected candidates from positive predictions (`SCH-05`).
 QuotationEvaluation evaluateQuotationCandidates(

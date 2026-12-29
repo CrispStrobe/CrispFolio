@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **PARITY-02 & SCH-05 · Reading-plan continuity and reader quotation candidate badges.**
+  Hardened [`ReadingPlanDialog`](../app/lib/pages/reading_plan_dialog.dart) with `AlertDialog(scrollable: true)`,
+  expanded duration picker, and `PopScope(canPop: !_loading)` mid-save cancellation protection,
+  and verified narrow-phone large-type (1.8×, EN/DE) ↔ desktop export/import round trips,
+  interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation
+  safety in [`reading_plan_test.dart`](../app/test/reading_plan_test.dart). Added fast single-passage
+  [`extractPassageQuotationCandidates`](../packages/folio_core/lib/src/quotation_candidates.dart)
+  and the lazy `Quotation candidates` study section in
+  [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) surfacing `Candidate`,
+  `Reviewed`, and `Editorial` badges, excerpts, attribution/licence, in-session review toggles,
+  and source jump links (EN/DE/FR), verified in [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
+
 - **[Latin vowel preview](LATIN_WORDS.md#checking-the-preview).** Added 628 D’Ooge vocabulary prefixes, separated genitive endings from stems and measured precision and recall on independent verse and prose samples.
 
 - **Manuscript citations and reception.** Linked apparatus citations to regions of IIIF scans, added 14 reviewed work relationships to the reception panel, and exposed quotations, shelfmarks and reception through the command line and MCP.

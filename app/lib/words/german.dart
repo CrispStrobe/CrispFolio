@@ -2093,4 +2093,5 @@ const german = {
   'Reviewed': 'Geprüft',
   'Editorial': 'Editionsangabe',
   'Candidate': 'Kandidat',
+  'Quotation candidates': 'Zitationskandidaten',
 };

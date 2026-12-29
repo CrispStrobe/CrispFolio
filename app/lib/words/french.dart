@@ -2084,4 +2084,5 @@ const french = {
   'Reviewed': 'Vérifié',
   'Editorial': 'Éditorial',
   'Candidate': 'Candidat',
+  'Quotation candidates': 'Candidats de citation',
 };

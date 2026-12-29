@@ -111,5 +111,15 @@ void main() {
     expect(after.recall, closeTo(1.0, 1e-6));
     expect(after.f1, closeTo(1.0, 1e-6));
     expect(after.unreviewedCount, 0);
+
+    // Single-passage interactive lookup matches full-pack extraction for passage 0.
+    final single = extractPassageQuotationCandidates(citing, 0, source, minSharedTokens: 4);
+    expect(single.length, 1);
+    expect(single.first.pairKey, raw.first.pairKey);
+    expect(single.first.citingStart, raw.first.citingStart);
+    expect(single.first.citingEnd, raw.first.citingEnd);
+    expect(single.first.sourceStart, raw.first.sourceStart);
+    expect(single.first.sourceEnd, raw.first.sourceEnd);
+    expect(single.first.status, QuotationReviewStatus.candidate);
   });
 }

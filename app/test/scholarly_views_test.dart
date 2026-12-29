@@ -486,4 +486,55 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'SCH-05: PassageDetails surfaces Quotation candidates with Candidate vs Reviewed badges and attribution',
+    (tester) async {
+      final shelf = await shelfWith([
+        _packText(
+          'commentary-la',
+          'Sentences Commentary',
+          'la',
+          '1',
+          'Ut dicit Ioannes: In principio erat verbum et verbum erat apud Deum.',
+        ),
+        _packText(
+          'vulgate-la',
+          'Vulgata',
+          'la',
+          'JHN.1.1',
+          'In principio erat verbum et verbum erat apud Deum.',
+        ),
+      ]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1200, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/commentary-la/1'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Details of 1').first);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Quotation candidates'), findsOneWidget);
+      expect(find.text('Candidate'), findsOneWidget);
+      expect(find.text('Vulgata · JHN.1.1'), findsOneWidget);
+      expect(find.textContaining('Editorial fixture (vulgate-la) · CC-BY-4.0'), findsOneWidget);
+
+      // Mark as reviewed -> badge switches from Candidate to Reviewed.
+      await tapVisible(tester, find.text('Mark reviewed'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reviewed'), findsOneWidget);
+      expect(find.text('Reset to suggestion'), findsOneWidget);
+
+      // Reset back to automatic candidate.
+      await tapVisible(tester, find.text('Reset to suggestion'));
+      await tester.pumpAndSettle();
+      expect(find.text('Candidate'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

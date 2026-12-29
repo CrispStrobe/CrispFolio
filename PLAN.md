@@ -53,7 +53,7 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants: `ScholarlyIdentity` (`author:`/`work:`/`translation:`/`edition:`), 18 reviewed cross-tradition authors and 29 works with multilingual script/title variants, bare shared short-name guards + automated `authors.dart` alias audit, `folio identity` CLI/MCP, and `AuthorPage`/`WorkPage` authority strips with cross-script search are shipped. Remaining: assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
-- [ ] **SCH-05 (P1)** Run held-out precision/recall evaluation on real commentary pairs and surface reviewed vs. candidate badges in the reader.
+- [ ] **SCH-05 (P1)** Reader `Quotation candidates` study section (`extractPassageQuotationCandidates`) with `Candidate` / `Reviewed` / `Editorial` badges, attribution/licence, and in-session review toggles is shipped. Remaining: run held-out precision/recall evaluation on real commentary pairs.
 - [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
 - [ ] **SCH-07 (P1)** Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions, plus reviewed expansion layers for early prints linked to sources.
 - [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
@@ -83,7 +83,7 @@ Active, scoped work ahead for CrispFolio.
 ### Scripture & Comparative Reading (`PARITY-01`–`08`)
 
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
-- [ ] **PARITY-02 (P0)** Plan continuity: verify reading-plan round trips between phone and desktop (large type, interrupted saves, replacement editions, cancellation safety).
+- [x] **PARITY-02 (P0)** Plan continuity: hardened `ReadingPlanDialog` with `AlertDialog(scrollable: true)`, expanded duration dropdown, and `PopScope(canPop: !_loading)` mid-save cancellation guard, and verified narrow-phone large-type (1.8×) ↔ desktop round trips, interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation safety in `app/test/reading_plan_test.dart`.
 - [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review; link reviewed topics from related passages distinguishing quotation, reception, and shared topic.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
