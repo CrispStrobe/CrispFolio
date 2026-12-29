@@ -16,7 +16,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/learning-dodson-20261229'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
