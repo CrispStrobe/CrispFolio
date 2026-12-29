@@ -36,6 +36,50 @@ CatalogueEntry _openItiReading({
 }
 
 final _openItiReadings = [
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-asl',
+      author: 'Muḥammad ibn al-Ḥasan al-Šaybānī',
+      title: 'كتاب الأصل · Kitāb al-Aṣl',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
+      digest: 'bb0f57311ee26a7dca2559c63da632176ad43e8a08cbd446d1f9d4d2f1cb4773',
+      size: 13241456,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-umm',
+      author: 'Muḥammad ibn Idrīs al-Šāfiʿī',
+      title: 'الأم · al-Umm',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0204Shafici.Umm.JK000147-ara1',
+      digest: '9e5e2a1c82a59d0c05f3b3bd697e94bce968571e7cf720a3de3c3667786948ff',
+      size: 10828604,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-gharib-hadith',
+      author: 'Abū ʿUbayd al-Qāsim ibn Sallām',
+      title: 'غريب الحديث · Ġarīb al-ḥadīṯ',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0224QasimIbnSallam.GharibHadith.JK000718-ara1',
+      digest: '3d3ddc5fdfd36be3681fa95bb1d75e44e0c752b774b49fc55eae327e3e263637',
+      size: 1505848,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-rassi-nasara',
+      author: 'al-Qāsim al-Rassī',
+      title: 'الرد على النصارى · al-Radd ʿalā l-Naṣārā',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
+      digest: '7deb8c71540ee41e65d90c82207dfa1a20171863eaa5f7ebdaf72ba23eb1eab0',
+      size: 93145,
+    ),
   _openItiReading(
     id: 'fihrist',
     author: 'Ibn al-Nadīm',
