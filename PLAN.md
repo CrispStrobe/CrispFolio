@@ -17,7 +17,7 @@ Active, scoped work ahead for CrispFolio.
 
 ## 1. Releases, Web & Platform Packaging
 
-- [ ] **REL-03** Verify the v0.3.0 desktop, mobile and CLI downloads against the published checksums. Verify the Pages refresh with the subsequent Vulgate changes.
+- [ ] **REL-03** Verify the v0.3.0 desktop, mobile and CLI downloads against the published checksums.
 
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; verify which optional screens need an initial online visit; test retrying interrupted installs on low-storage phones so only complete editions appear on the shelf.
 - [ ] **REL-04** Profile migration checks: verify Hebrew grammar, Kaufmann, and early German editions in an existing reader profile, including saved review preferences and offline reopening.

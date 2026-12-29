@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages update ab2e9cfc](https://github.com/CrispStrobe/CrispFolio/actions/runs/52568329947).** Added screen reader labels to Arabic word and passage predictions and published the Latin analysis changes. The expanded checks passed 639 Dart tests and 339 Flutter tests, with six skipped Dart tests. Both Genesis menus, Lane, interrupted downloads and an offline upgrade from v0.3.0 passed in Chromium. Verified the deployed catalogue and 247 assets.
+- **Linux release verification.** Checked the two published archive digests on a clean CPU VM. The desktop process launched under Xvfb. The CLI ran the Hebrew model with the bundled helper and returned both Latin and German readings for Genesis 1:1.
+
 - **[v0.3.0 Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52555801347/job/162609781935).** The release checks passed 602 Dart tests and 319 Flutter tests, with six skipped Dart tests. Chromium installed both editions from the [Genesis link](https://crispstrobe.github.io/CrispFolio/#/read/vulgata,luther/GEN.1.1), opened each heading menu and restored the comparison after reload. The upgrade from d6f82819 retained the saved study layout and reopened the Arabic reading offline. Verified all 247 web assets and the 86-model catalogue for 59e0f4cf.
 - **Latin after v0.3.0.** Checked [ambiguous verbs](LATIN_WORDS.md#clause-markers-and-ambiguous-verbs) across PROIEL, Index Thomisticus and Perseus, including *procurare vis* and *Legesne?*. Expanded impersonal verb and name lookup, corrected *stercora* and linked *mistum* to *misceo*. Recognized joined ordinals in both orders and kept competing readings for *hæres*, *reperit* and *zelatus*. [Vulgate coverage](LATIN_WORDS.md#measuring-coverage) reached 604,100 of 612,221 tokens.
 
