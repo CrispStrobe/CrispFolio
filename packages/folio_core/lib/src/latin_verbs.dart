@@ -58,6 +58,93 @@ Map<String, List<(String, int)>> _table(String row) {
 
 final _tables = latinEndings.trim().split('\n').map(_table).toList();
 
+// Determine the dictionary pronoun from an attested compound pattern.
+// Restrict -que especially: e.g. quoque has an independent adverb reading.
+(String, String)? _pronounCompound(String text) {
+  if (!text.startsWith('qu') && !text.startsWith('cu')) return null;
+  switch (text) {
+    case 'quidquid' || 'quicquid':
+      return ('quid', 'quisquis');
+    case 'quisquis':
+      return ('quis', 'quisquis');
+    case 'quicquam':
+      return ('quid', 'quisquam');
+    case 'quippiam':
+      return ('quid', 'quispiam');
+  }
+  for (final (ending, lemma) in const [
+    ('cumque', 'quicumque'),
+    ('cunque', 'quicumque'),
+    ('quam', 'quisquam'),
+    ('dam', 'quidam'),
+    ('libet', 'quilibet'),
+    ('piam', 'quispiam'),
+    ('que', 'quisque'),
+  ]) {
+    if (!text.endsWith(ending)) continue;
+    var base = text.substring(0, text.length - ending.length);
+    if (ending == 'dam' && base.endsWith('n')) {
+      base = '${base.substring(0, base.length - 1)}m';
+    }
+    if (ending == 'quam' && !const {'quis', 'quid', 'cuius', 'cui', 'quem', 'quo'}.contains(base)) {
+      return null;
+    }
+    if (ending == 'que' &&
+        !const {
+          'quis',
+          'quid',
+          'quod',
+          'cuius',
+          'cui',
+          'quem',
+          'quam',
+          'qua',
+          'quae',
+        }.contains(base)) {
+      return null;
+    }
+    if (lemma == 'quicumque' && (base == 'quis' || base == 'quid')) return null;
+    return (base, lemma);
+  }
+  return null;
+}
+
+const _perfectTenses = {'Tense=Perf', 'Tense=Pqp', 'Tense=FutPerf'};
+
+/// Restore only contractions licensed by a real perfect stem and one of
+/// its recorded active endings. The shorter spelling remains visible.
+void _contractedPerfect(String text, Map<LatinReading, int> readings) {
+  final bucket = _buckets[text[0]];
+  if (bucket == null) return;
+  for (var split = text.length - 1; split >= 2; split--) {
+    final vowel = text[split - 1];
+    if (!'aeio'.contains(vowel)) continue;
+    final rest = text.substring(split);
+    // audīverunt → audierunt, audīvit → audiit, audīvisset → audisset,
+    // amāvērunt → amārunt, amāvisse → amāsse.
+    final ending = switch (rest) {
+      _ when rest.startsWith('ss') || rest.startsWith('st') => 'i$rest',
+      _ when vowel != 'i' && rest.startsWith('r') => 'e$rest',
+      _ when vowel == 'i' && (rest.startsWith('er') || rest == 'it' || rest == 'i') => rest,
+      _ => null,
+    };
+    if (ending == null) continue;
+    final key = '${text.substring(0, split)}u';
+    for (final entry in bucket.index[key] ?? const <_Stem>[]) {
+      if (!entry.stem.endsWith('v')) continue;
+      for (final (_, index) in _tables[entry.table][ending] ?? const <(String, int)>[]) {
+        final label = _labels[index];
+        if (label.pos != 'verb' || !_perfectTenses.contains(label.features.split('|').first)) {
+          continue;
+        }
+        final form = entry.stem.substring(0, entry.stem.length - 2) + text.substring(split - 1);
+        final reading = (form: form, lemma: entry.lemma, features: label.features, pos: 'verb');
+        readings[reading] = entry.frequency;
+      }
+    }
+  }
+}
+
 /// Query only stem/ending splits licensed by Whitaker's WORDS. Keep
 /// ambiguity, ordered by dictionary frequency, and prefer direct readings
 /// over analyses obtained by splitting off an enclitic.
@@ -65,7 +152,7 @@ List<LatinReading> latinReadings(String word) {
   final surface = fold(word, 'la');
   if (surface.isEmpty || surface.length > 48) return const [];
   final readings = <LatinReading, int>{};
-  void match(String text) {
+  void match(String text, Map<LatinReading, int> target) {
     if (text.isEmpty) return;
     final bucket = _buckets[text[0]];
     for (var split = text.length; split >= 0; split--) {
@@ -84,32 +171,30 @@ List<LatinReading> latinReadings(String word) {
             pos: label.pos,
             features: label.features,
           );
-          if ((readings[reading] ?? 100) > entry.frequency) readings[reading] = entry.frequency;
+          if ((target[reading] ?? 100) > entry.frequency) target[reading] = entry.frequency;
         }
       }
     }
   }
 
-  match(surface);
+  match(surface, readings);
   for (final name in latinNames(surface)) {
     readings[name] = 65;
   }
   if (readings.isEmpty && surface.endsWith('cum')) {
     final pronoun = surface.substring(0, surface.length - 3);
     if (const {'me', 'te', 'se', 'nobis', 'uobis', 'quo', 'qua', 'quibus'}.contains(pronoun)) {
-      match(pronoun);
+      match(pronoun, readings);
       readings.removeWhere((r, _) => r.pos != 'pron' || !r.features.contains('Case=Abl'));
     }
   }
-  if (readings.isEmpty && surface.endsWith('dam')) {
-    final base = surface.substring(0, surface.length - 3).replaceFirst(RegExp(r'n$'), 'm');
-    match(base);
-    final candidates = readings.keys
-        .where((r) => r.pos == 'pron' && (r.lemma == 'qui' || r.lemma == 'quis'))
-        .toList();
-    readings.clear();
-    for (final r in candidates) {
-      readings[(form: surface, lemma: 'quidam', pos: 'pron', features: r.features)] = 65;
+  if (_pronounCompound(surface) case (final base, final lemma)) {
+    final candidates = <LatinReading, int>{};
+    match(base, candidates);
+    for (final r in candidates.keys) {
+      if (r.pos != 'pron' || (r.lemma != 'qui' && r.lemma != 'quis')) continue;
+      if (base == 'quis' && !r.features.contains('Number=Sing')) continue;
+      readings[(form: surface, lemma: lemma, pos: 'pron', features: r.features)] = 65;
     }
   }
   if (surface == 'unusquisque') {
@@ -121,10 +206,13 @@ List<LatinReading> latinReadings(String word) {
         )] =
         65;
   }
+  if (readings.isEmpty) _contractedPerfect(surface, readings);
   if (readings.isEmpty) {
     for (final ending in ['que', 'ue', 'ne']) {
       if (surface.endsWith(ending) && surface.length > ending.length + 1) {
-        match(surface.substring(0, surface.length - ending.length));
+        final base = surface.substring(0, surface.length - ending.length);
+        match(base, readings);
+        if (readings.isEmpty) _contractedPerfect(base, readings);
         break;
       }
     }
