@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **Manuscript citations and reception.** Linked apparatus citations to regions of IIIF scans, added 14 reviewed work relationships to the reception panel, and exposed quotations, shelfmarks and reception through the command line and MCP.
+
 - **[ARI-06 completed Cicero local windows](ALIGNMENT_BENCHMARKS.md#completed-cicero-late-interaction-retrieval-dec-29).** Completed all 18 real E5 batches, with exact prior baseline and mean-pooling metric reproduction; local-window retrieval 67/104 forward and 88/104 reverse, no truncation, with slight reciprocal coverage loss. No default changes.
 
 - **[ARI-06 single-pass evidence](ALIGNMENT_BENCHMARKS.md#exact-single-pass-global-evidence-dec-29).** Exact one-pass whole-bead and reciprocal-anchor scoring reproduced all four previous region metrics. 16,168 comparisons versus 24,409 for the previous whole-bead check alone; added linear auxiliary storage and explicit fail-closed comparison budget.
