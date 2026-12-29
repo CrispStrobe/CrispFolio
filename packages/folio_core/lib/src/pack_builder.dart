@@ -22,6 +22,17 @@ class PackBuilder {
     _layerOrder.addAll(const ['text', 'after']);
   }
 
+  /// Layers derived automatically during [build] from base columns.
+  static const _derivedLayers = {
+    'form',
+    'word',
+    'lemma~',
+    '$editionLayer~',
+    'gloss~',
+    'sense~',
+    'domain~',
+  };
+
   /// A copy of [pack], to add something to it.
   PackBuilder.from(Pack pack, {PackInfo? info})
     : info = info ?? pack.info,
@@ -36,7 +47,7 @@ class PackBuilder {
     }
     _layerOrder.addAll(const ['text', 'after']);
     for (final name in pack.layerNames) {
-      if (name == 'form' || name == 'word' || name.endsWith('~')) continue;
+      if (_derivedLayers.contains(name)) continue;
       if (name == 'camelCandidates') {
         copyArabicReadings(pack);
         continue;
@@ -244,7 +255,7 @@ class PackBuilder {
       if (!_hasBaseLayer(name)) continue;
       if (_encodedReadings != null && name == 'camelCandidates') continue;
       // Derived layers are written below if a caller somehow overwrote one.
-      if (name == 'form' || name == 'word' || name.endsWith('~')) continue;
+      if (_derivedLayers.contains(name)) continue;
       addName(name);
       final indexed = _isIndexed(name);
       if (src != null &&
