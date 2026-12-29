@@ -76,6 +76,7 @@ class _WordDetailsState extends State<_WordDetails> {
   bool get _served => _dictionaries!.isNotEmpty;
 
   void _loadWord() {
+    _decoded.clear();
     final (_, from, to) = widget.detail.word!;
     _parts = [for (var t = from; t < to; t++) _readWordToken(_pack, t)];
     _lexemes = [for (final part in _parts) _arabic ? arabicLexeme(part['text']!) : null];
@@ -1012,6 +1013,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 ),
             ],
             FutureBuilder<List<Json>>(
+              key: ObjectKey(_entries),
               future: _entries,
               builder: (context, snapshot) {
                 final roots = {
@@ -1264,7 +1266,9 @@ class _WordDetailsState extends State<_WordDetails> {
                 if (_arabic) ...[
                   if (entry != null)
                     _studyRoot(context, entry.root, tr('Root in Lane'), vocalized: entry.rootWord),
-                  Later<List<Json>>(_entries, explain: explain, (entries) {
+                  Later<List<Json>>(_entries, key: ObjectKey(_entries), explain: explain, (
+                    entries,
+                  ) {
                     final words = entries.where((e) => e['tokenPart'] == index).toList();
                     return _studyLexicon(context, words);
                   }),
