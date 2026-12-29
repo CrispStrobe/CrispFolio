@@ -425,7 +425,11 @@ class _CommentaryIndex {
       var low = 0x7fffffff, high = 0;
       final end = math.min(pack.passageCount, base + _size);
       for (var p = base; p < end; p++) {
-        final range = pack.refs[p].split('~').first.split('-');
+        final address = pack.info.references == 'commentary'
+            ? pack.refs[p].split('~').first
+            : judaicaVerse(pack.info, pack.refs[p]);
+        if (address == null) continue;
+        final range = address.split('-');
         final from = verseCode(range.first), to = verseCode(range.last);
         if (from == null || to == null || from <= 0 || from > to || to > 0x7fffffff) continue;
         _bounds[2 * p] = from;
@@ -490,7 +494,7 @@ Future<Json> _notes(Library library, Json a) async {
   final ends = _bibleRangeEnds(a['ref'] as String);
   if (ends == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
   final (start, end) = ends;
-  final commentaries = library.packs.where((p) => p.references == 'commentary');
+  final commentaries = library.packs.where(hasBibleNotes);
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {

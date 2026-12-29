@@ -728,6 +728,10 @@ const french = {
   'Unverified suggestions from nearby passage lengths.':
       'Suggestions non vérifiées selon la longueur des passages voisins.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
+  'Same source reference. The wording may differ.': 'Même référence dans les sources. Le texte peut différer.',
+  'Same reference and similar Hebrew wording. Please check the passage.': 'Même référence et formulation hébraïque proche. Vérifiez le passage.',
+  'Possible parallel passage from a limited review.': 'Passage parallèle possible, repéré lors d’un examen partiel.',
+  'Similar Hebrew wording across different paragraph divisions.': 'Formulation hébraïque proche malgré un découpage différent des paragraphes.',
   'Saved passage links': 'Passages parallèles enregistrés',
   'Remove saved passage link': 'Supprimer le lien enregistré',
   'Save passage link': 'Enregistrer le lien entre les passages',

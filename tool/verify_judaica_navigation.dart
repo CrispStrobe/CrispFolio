@@ -1,0 +1,159 @@
+// Exercise the generated catalogue, importer and both directions of the
+// reader with locally mirrored files. No downloads or text output.
+import 'dart:convert';
+import 'dart:io';
+import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/src/parallel_navigation.dart';
+
+typedef _Row = Map<String, dynamic>;
+
+_Row _read(String name) => jsonDecode(File('tool/$name.json').readAsStringSync()) as _Row;
+
+Future<void> main(List<String> roots) async {
+  if (roots.isEmpty) throw ArgumentError('Supply one or more local payload roots.');
+  final entries = <String, CatalogueEntry>{};
+  for (final c in collections.where(
+    (c) => const {'otzar-dicta', 'judaica-etext-a', 'judaica-etext-b'}.contains(c.id),
+  )) {
+    for (final w in await worksOf(c)) {
+      final id = w.id.substring(c.id.length + 1);
+      if (entries.containsKey(id)) throw StateError('Duplicate ID: $id');
+      entries[id] = c.entry(w);
+    }
+  }
+  final withheld = <String>{
+    for (final item in (_read('judaica_rights_holds')['items'] as List).cast<_Row>())
+      if (item['kind'] == 'pinned' && (item['reader_id'] as String).startsWith('judaica-etext-'))
+        (item['reader_id'] as String).split('.').skip(1).join('.'),
+  };
+  if (withheld.any(entries.containsKey)) throw StateError('A held work is still in the catalogue');
+  final rows = <String, _Row>{};
+  final revisions = <String, String>{};
+  final batches = <String, List<String>>{};
+  for (final (name, pin) in const [
+    ('torahcloud_editions', 'torahcloud_revision'),
+    ('judaica_witnesses', 'judaica_witnesses_revision'),
+    ('chabadtext_witnesses', 'chabadtext_witnesses_revision'),
+    ('tc_dicta_ocr_editions', 'tc_dicta_ocr_revision'),
+    ('tc_supplement', 'tc_supplement_revision'),
+  ]) {
+    if (name == 'tc_supplement' && !File('tool/$pin.json').existsSync()) {
+      if ((_read(name)['works'] as List).any((r) => entries.containsKey(r['id']))) {
+        throw StateError('Unverified supplement activated');
+      }
+      print('Supplement pending. Checking only published editions.');
+      continue;
+    }
+    final receipt = _read(pin);
+    if (sha256.convert(File('tool/$name.json').readAsBytesSync()).toString() !=
+        receipt['registry_sha256']) {
+      throw StateError('Stale receipt: $name');
+    }
+    for (final row in (_read(name)['works'] as List).cast<_Row>()) {
+      final id = row['id'] as String;
+      if (withheld.contains(id)) continue;
+      if (rows.containsKey(id) || !entries.containsKey(id)) {
+        throw StateError('Invalid registry ID: $id');
+      }
+      rows[id] = row;
+      revisions[id] = receipt['revision'] as String;
+      (batches[name] ??= []).add(id);
+    }
+  }
+  final packs = <String, Pack>{};
+  Future<Pack> load(String id) async {
+    if (packs[id] case final pack?) return pack;
+    final row = rows[id]!;
+    final entry = entries[id]!;
+    final path = row['path'] as String;
+    if (entry.info().licence.storeSafe != (row['tier'] == 'A')) throw StateError('Wrong tier: $id');
+    final file = roots
+        .map((root) => File('$root/$path'))
+        .firstWhere((f) => f.existsSync(), orElse: () => throw StateError('Missing $path'));
+    final bytes = file.readAsBytesSync();
+    if (sha256.convert(bytes).toString() != row['sha256']) throw StateError('Changed bytes: $id');
+    final result = await entry.build((uri, {range}) async {
+      if (uri.host != 'huggingface.co' ||
+          uri.path != '/datasets/cstr/crispfolio-sources/resolve/${revisions[id]}/$path') {
+        throw StateError('Unexpected URL: $uri');
+      }
+      return bytes;
+    });
+    final pack = Pack.open(result.pack.build());
+    if (pack.passageCount < 1 || pack.info.id != entry.info().id) {
+      throw StateError('Invalid pack: $id');
+    }
+    return packs[id] = pack;
+  }
+
+  for (final name in ['tc_supplement', 'chabadtext_witnesses', 'tc_dicta_ocr_editions']) {
+    if (!batches.containsKey(name)) continue;
+    var count = 0;
+    for (final id in batches[name]!) {
+      final pack = await load(id);
+      count += pack.passageCount;
+      if (id == 'wiki-he-yalkut-reuveni') {
+        final addresses = [
+          for (var i = 0; i < pack.passageCount; i++)
+            if (judaicaVerse(pack.info, pack.refs[i]) == 'LEV.1.1') i,
+        ];
+        if (addresses.length != 4) throw StateError('Yalkut commentary anchors changed');
+      }
+    }
+    const expected = {
+      'tc_supplement': 20093,
+      'chabadtext_witnesses': 43251,
+      'tc_dicta_ocr_editions': 1992,
+    };
+    if (count != expected[name]) throw StateError('Changed passage count for $name: $count');
+    print('$name: ${batches[name]!.length} editions, $count passages');
+  }
+
+  Future<void> check(String a, String b, int expected, {bool grouped = false}) async {
+    final left = await load(a), right = await load(b);
+    final forward = ParallelIndex(left, right), reverse = ParallelIndex(right, left);
+    Set<(int, int)> edges(ParallelIndex index, bool back) => {
+      for (var i = 0; i < index.source.passageCount; i++)
+        for (final choice in index.at(i).choices) back ? (choice.passage, i) : (i, choice.passage),
+    };
+    final x = edges(forward, false), y = edges(reverse, true);
+    if (x.length != expected ||
+        y.length != expected ||
+        !x.containsAll(y) ||
+        !grouped && x.any((e) => left.refs[e.$1] != right.refs[e.$2])) {
+      throw StateError('$a / $b: expected $expected, found ${x.length} / ${y.length}');
+    }
+  }
+
+  if (batches.containsKey('tc_supplement')) {
+    var candidates = 0;
+    for (final p in (_read('tc_supplement_paths')['pairs'] as List).cast<_Row>()) {
+      if (withheld.contains(p['left']) || withheld.contains(p['right'])) continue;
+      candidates += p['candidate_paths'] as int;
+      await check(p['left'] as String, p['right'] as String, p['candidate_paths'] as int);
+    }
+    if (candidates != 9017) throw StateError('Review changed supplement coverage');
+  }
+  for (final p in (_read('judaica_passage_review')['pairs'] as List).cast<_Row>()) {
+    await check(
+      p['editions']['he']['id'] as String,
+      p['editions']['en']['id'] as String,
+      (p['passages'] as List).where((r) => r['decision'] == 'candidate').length,
+    );
+  }
+  for (final id in batches['tc_dicta_ocr_editions']!) {
+    final r = rows[id]!;
+    if (r['pointed'] == false) {
+      await check(id, 'dicta-${r["provider_id"]}-pointed', r['source_pages'] as int);
+    }
+  }
+  await check('sefaria-tc-703190ba1df2-he', 'sefaria-tc-5cd57512ac01-en', 1623);
+  await check('sefaria-tc-703190ba1df2-he', 'sefaria-tc-6feec47b9393-en', 40);
+  await check('sefaria-tc-544f70072486-he', 'sefaria-tc-ff64123df486-en', 6);
+  await check('sefaria-tc-f2cf82c8728e-he', 'sefaria-tc-c5ba1dec6a3e-en', 3);
+  await check('sefaria-tc-7ae771c3e65b-he', 'sefaria-tc-d9780abbe707-en', 46);
+  await check('sefaria-tc-544f70072486-he', 'wiki-he-derech-mitzvotecha', 101, grouped: true);
+  print('All audited pairs round-trip with the expected number of links.');
+}
