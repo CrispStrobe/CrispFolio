@@ -31,6 +31,7 @@ RELEASE_FILES = (
     'reformed_library_release.json',
     'reformed_library_wave2_release.json',
     'reformed_library_wave3_release.json',
+    'reformed_library_wave4_release.json',
 )
 
 KIND_GROUP = {
