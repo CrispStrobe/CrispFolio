@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 cached E5 spans](ALIGNMENT_BENCHMARKS.md#reader-span-evaluation-with-cached-e5-vectors-dec-29).** Completed all four intact/omission region trials, without retaining the model while matching. Held-out omission region F1 rose from 63.8% to 72.4%; supported-only links are highly precise but low recall, and development omissions still expose false links.
+
+- **[ARI-06 Cicero window pooling](ALIGNMENT_BENCHMARKS.md#nontruncating-cicero-window-pooling-dec-29).** Tested 104 editorial reference pairs in disjoint panels, eliminating 26 truncated inputs without a retrieval improvement. Kept the original production policy.
+
 - **[Pages release 2342dc36](https://github.com/CrispStrobe/CrispFolio/actions/runs/52508869521).**
   Passed 591 Dart and 299 Flutter tests with six skips. The release checks
   now include Bible editions, Quran study, Latin word lookup and navigation.
