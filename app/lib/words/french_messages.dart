@@ -372,8 +372,8 @@ const frenchMessages = {
       'Proice omnia ista et transcriptions partielles de manuscrits de Berlin et de Leipzig',
   'Medieval Latin editions and manuscript transcriptions':
       'Éditions latines médiévales et transcriptions de manuscrits',
-  'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
-      'Éditions du Latin Text Archive et textes critiques et diplomatiques de Pierre Gracilis',
+  'Latin Text Archive, Peter Gracilis and CESURA Textor critical editions':
+      'Éditions critiques du Latin Text Archive, de Pierre Gracilis et de CESURA Textor',
   // Languages of texts that the app does not speak itself
   'Greek': 'Grec',
   'Hebrew': 'Hébreu',
