@@ -1,0 +1,654 @@
+{
+  "status": "withheld",
+  "source": "https://drive.google.com/file/d/1ZHMofhyfnODrSRanXHfDns7syW0ZJmMU/view",
+  "source_page": "https://text.chabadpedia.com/index.php?title=חב%22דטקסט:אופליין&oldid=27352",
+  "sha256": "aa6809c2102347ecff9870166b92c97985619eda1912f033826fcc4bc6058eb2",
+  "date": "2026-03-07",
+  "bytes": 16420315,
+  "archive_footer": "GFDL-1.3-or-later",
+  "archive_footer_url": "https://www.gnu.org/copyleft/fdl.html",
+  "live_contribution_notice": "CC-BY-NC-SA-4.0",
+  "scope": "All requested body pages only. Same revision ID does not imply identical rendered bytes or a grant for imported material. Archive and live notices differ. Review contributor history, titles, embedded material, rights and obligations before any release. No archived text or images included.",
+  "matched_revision_count": 71,
+  "different_by_work": {
+    "derech-mitzvotecha": 1,
+    "torat-chaim": 7
+  },
+  "unrequested_related_titles": [
+    "שערי אורה/קיצורי הספר שערי אורה מאדמו\"ר הריי\"צ"
+  ],
+  "pages": [
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/בראשית ברא כו' יהי רקיע בתוך המים",
+      "archive_oldid": 25665,
+      "requested_oldid": 30584,
+      "same_revision": false,
+      "html_sha256": "0f6a759307b845ccc62dd8b685147f6b594c6c10a423e5a21fd69c18cf45118d"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/בראשית ברא אלקים",
+      "archive_oldid": 25672,
+      "requested_oldid": 30563,
+      "same_revision": false,
+      "html_sha256": "1eca01f62e4851061803b751ec15f71fa7ab602e5cd0b2efcf1e1dc2d9b5e9b8"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/וייצר ה' אלקים",
+      "archive_oldid": 25692,
+      "requested_oldid": 30577,
+      "same_revision": false,
+      "html_sha256": "c6aa0edd1f9b037c8179f813fd532e432573bea7614a89e790d040f77706c6b0"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/והנחש היה ערום",
+      "archive_oldid": 25697,
+      "requested_oldid": 30547,
+      "same_revision": false,
+      "html_sha256": "6801b7d649b4265563c871c22bd71bb3b85ec275d7e6d16c6f807539bccf7e5b"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/ותלד עדה את יבל",
+      "archive_oldid": 25702,
+      "requested_oldid": 29036,
+      "same_revision": false,
+      "html_sha256": "e2f166de15b6e691fdaa9425320828716ae6358d1f3031a1f009ae767d8e2d98"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/אלה תולדות נח (א)",
+      "archive_oldid": 25716,
+      "requested_oldid": 30541,
+      "same_revision": false,
+      "html_sha256": "f19924bd83ea76cc311e2647ac3c1ce4f62d167a70c58e3df5c3d09ee396613f"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/אלה תולדות נח (ב)",
+      "archive_oldid": 25718,
+      "requested_oldid": 30460,
+      "same_revision": false,
+      "html_sha256": "dd8a055ddc22f6511c0e996dc0c4a8c3cc1d724f193465d330f3f0e81abd9930"
+    },
+    {
+      "work": "torat-chaim",
+      "title": "תורת חיים/ויהי כל הארץ שפה אחת",
+      "archive_oldid": 25720,
+      "requested_oldid": 25720,
+      "same_revision": true,
+      "html_sha256": "ad76688497a62ce3e0537d1dddf912831828f7982c8e0d8508c0db9d35919c06"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/הקדמה",
+      "archive_oldid": 22784,
+      "requested_oldid": 22784,
+      "same_revision": true,
+      "html_sha256": "f6ba4f3a20a0ff443b2f240efaef852bfac398cd12d880f59a3e74338281ebfe"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/בכ\"ה כסלו",
+      "archive_oldid": 24561,
+      "requested_oldid": 24561,
+      "same_revision": true,
+      "html_sha256": "f09f84179d2c747d0cba03a6acaa4bbda4433ee4344ca2db767bbe4363f49643"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/רני ושמחי",
+      "archive_oldid": 24563,
+      "requested_oldid": 24563,
+      "same_revision": true,
+      "html_sha256": "a4a2a398bf1621b8ea934cf5b7fb4850316be7666d4d87f9769bcef15fa12c9b"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/כתיב כי אתה נרי",
+      "archive_oldid": 24572,
+      "requested_oldid": 24572,
+      "same_revision": true,
+      "html_sha256": "b90d061ade03be990b6ca41903bd8f2520780c04249020e0f9d9d7da82b15418"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/כי עמך מקור חיים",
+      "archive_oldid": 24571,
+      "requested_oldid": 24571,
+      "same_revision": true,
+      "html_sha256": "de9dbfa9c3bea16235f34614078cefc6fdbe4325e9bf2368308ffeb4e35d76af"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/יביאו לבוש מלכות",
+      "archive_oldid": 24580,
+      "requested_oldid": 24580,
+      "same_revision": true,
+      "html_sha256": "e6419ef46ca52dbaf2fd3c15043b5a49b759fdb3cfbcdadf1b6601cc2d184d27"
+    },
+    {
+      "work": "shaarei-orah",
+      "title": "שערי אורה/וקבל היהודים",
+      "archive_oldid": 24578,
+      "requested_oldid": 24578,
+      "same_revision": true,
+      "html_sha256": "76f4f27f2b5cb9629f1c799c08e7cb06f765cafbf02e51025c0ddb46a934b946"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות פריה ורביה",
+      "archive_oldid": 26395,
+      "requested_oldid": 30226,
+      "same_revision": false,
+      "html_sha256": "37e8681f9e1c75f21777fed57f653050caf6923c7ae03c8e87a4f48ee4d25e55"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות מילה",
+      "archive_oldid": 26927,
+      "requested_oldid": 26927,
+      "same_revision": true,
+      "html_sha256": "7620e50b98826a5f041a11e6f383afdd75220d4a959c78f50d2fad4449cfc470"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור אכילת גיד הנשה",
+      "archive_oldid": 26928,
+      "requested_oldid": 26928,
+      "same_revision": true,
+      "html_sha256": "8fdc9e138e45dec72a0fcf54e4dae243e933506d43370f87abbe21a368fc6793"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות ציצית",
+      "archive_oldid": 27044,
+      "requested_oldid": 27044,
+      "same_revision": true,
+      "html_sha256": "8fd768c1653862d5ce91d3c95b1e93518338420b1b79ea437865d94a9863a298"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות תפילין",
+      "archive_oldid": 27045,
+      "requested_oldid": 27045,
+      "same_revision": true,
+      "html_sha256": "eb0a28a2ec2630096972b26bb4cc7547f77f4a5916b27d6196f45784818de928"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות השבתת חמץ ואכילת מצה",
+      "archive_oldid": 27046,
+      "requested_oldid": 27046,
+      "same_revision": true,
+      "html_sha256": "2f9399f07d7c41abd3f69a09f319b3cdfab24aba0d82cb81725cb4f87b6a72cf"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור אכילת חמץ",
+      "archive_oldid": 27047,
+      "requested_oldid": 27047,
+      "same_revision": true,
+      "html_sha256": "3c60329e07305411b60e0839738115df2ede7d435a90b2254a00050c3e8645a1"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור תערובת חמץ",
+      "archive_oldid": 26937,
+      "requested_oldid": 26937,
+      "same_revision": true,
+      "html_sha256": "8a19bb8bdd7fb0aa6de3256bb03312e4d792d73ef111998b99948c8b1ca6e4be"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות הקרבת וספירת העומר",
+      "archive_oldid": 27048,
+      "requested_oldid": 27048,
+      "same_revision": true,
+      "html_sha256": "4475bd314da445953ec83fc34c4db481cf97003c2055aff18cee918aa916826d"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור שנאת ישראל ומצות אהבת ישראל",
+      "archive_oldid": 27049,
+      "requested_oldid": 27049,
+      "same_revision": true,
+      "html_sha256": "ddba53639d3ceb2cb8da0db3bf6f8ded9e0952430803543da285a6cf20262cdd"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור ערות אחות אשתו",
+      "archive_oldid": 27051,
+      "requested_oldid": 27051,
+      "same_revision": true,
+      "html_sha256": "84bb7aa30e9a07b3be25ce85cff172b7b42d0e4a6f9275a281161467e8538b1b"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור ערות אמו ובתו",
+      "archive_oldid": 27016,
+      "requested_oldid": 27016,
+      "same_revision": true,
+      "html_sha256": "ea8f1f6414f1c2e6836749be08e0a996e9db426026d33e74c99fe8124b9e5fe8"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור ערות אחותו",
+      "archive_oldid": 27043,
+      "requested_oldid": 27043,
+      "same_revision": true,
+      "html_sha256": "530cbd0b0d4359a59660e1d01d6a2f3c73a5b06128793062d6ea6d7d99981d23"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור עבודת כהן בעל מום וכניסתו להיכל",
+      "archive_oldid": 27052,
+      "requested_oldid": 27052,
+      "same_revision": true,
+      "html_sha256": "2f02e43269faf156a8f139a857b722baf6d4a7f31f76d36d7b53c56d78d16541"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות קידוש השם",
+      "archive_oldid": 27053,
+      "requested_oldid": 27053,
+      "same_revision": true,
+      "html_sha256": "56b4f408ae452738ef2f1781dc81491532fb243fe7124266e395a4c44347f528"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור חילול השם",
+      "archive_oldid": 27054,
+      "requested_oldid": 27054,
+      "same_revision": true,
+      "html_sha256": "84a4081dd4d09ee37b3285a314d85054494530505c4b3657b6f583b8b51bc289"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות אמירת קדושה בכל יום",
+      "archive_oldid": 27055,
+      "requested_oldid": 27055,
+      "same_revision": true,
+      "html_sha256": "781eecbbfef4041d0686a5d022d598c14fcb6f99fbdebbfb5ed1d31b077c714d"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור עבודת האדמה והאילנות בשביעית",
+      "archive_oldid": 27056,
+      "requested_oldid": 27056,
+      "same_revision": true,
+      "html_sha256": "947059a9097389b859b7883cdf4e0fb81b651bcb8085b5835c4a36e81b89e381"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצוה לדון במקח וממכר",
+      "archive_oldid": 27057,
+      "requested_oldid": 27057,
+      "same_revision": true,
+      "html_sha256": "3530eb131d3804a65d680082744158d8fa78aa648e5b81f15074063b5396343e"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור אונאה",
+      "archive_oldid": 26946,
+      "requested_oldid": 26946,
+      "same_revision": true,
+      "html_sha256": "1aca7f24a15383959d2bf011f0e6c897e5bf259bb42233720b6e9956d04b0bff"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות וידוי ותשובה",
+      "archive_oldid": 27058,
+      "requested_oldid": 27058,
+      "same_revision": true,
+      "html_sha256": "ab9c0f82ed89b9ced20c4a69f5c657ac3ac6b6c63b4edce3767a3833b171bacb"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות משא הארון בכתף",
+      "archive_oldid": 27059,
+      "requested_oldid": 27059,
+      "same_revision": true,
+      "html_sha256": "aef7284a35063e77baedc0045593484bdaa375c32dc094f32aed8d6498815a35"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות נדרים",
+      "archive_oldid": 27060,
+      "requested_oldid": 27060,
+      "same_revision": true,
+      "html_sha256": "816ae3bccb31d366a691ea1c375dd3cb300f3e633eb416b5ab094536750d2cd9"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות האמנת אלקות",
+      "archive_oldid": 27075,
+      "requested_oldid": 27075,
+      "same_revision": true,
+      "html_sha256": "88df1e36f582c09745d19945f03dad2530e6afe9a7a7cf1d8b259c9276043149"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות אחדות ה'",
+      "archive_oldid": 27076,
+      "requested_oldid": 27076,
+      "same_revision": true,
+      "html_sha256": "efafb3ab67b85d76a4bbe24a493aa3ef2be7e9c341edd369da2bff90ab1ef0d6"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות קידוש ידים ורגלים לעבודה",
+      "archive_oldid": 26944,
+      "requested_oldid": 26944,
+      "same_revision": true,
+      "html_sha256": "0e16bf1150ae2e6ec20902ab9bff9a667591a5e753c0d4f3190edca7fdf65991"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות נטילת ידים לסעודה",
+      "archive_oldid": 27077,
+      "requested_oldid": 27077,
+      "same_revision": true,
+      "html_sha256": "2b0446d61e9971bcf0c5f801dce574670f1a36f406f8dc12a81eb8fd6636cfa1"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות קריאת שמע ותפלה",
+      "archive_oldid": 26943,
+      "requested_oldid": 26943,
+      "same_revision": true,
+      "html_sha256": "f0813c169589e18b5dbc228b24b9bda89ca9753ca2d810a09073585a57b53b3d"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות מחצית השקל",
+      "archive_oldid": 27078,
+      "requested_oldid": 27078,
+      "same_revision": true,
+      "html_sha256": "7c18864f3087fafcaa0b576b46525c787b231d1bc444388b624e54c19823e71d"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות קידוש החודש",
+      "archive_oldid": 27079,
+      "requested_oldid": 27079,
+      "same_revision": true,
+      "html_sha256": "10a8fef1966d7266d9087208a62423001f1e75fd212457f5e5c11e36267ecc7d"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות נר חנוכה",
+      "archive_oldid": 27080,
+      "requested_oldid": 27080,
+      "same_revision": true,
+      "html_sha256": "ec5c4e08650b6dc89e232ab478412853964b43416c44e87155df77693e802183"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות קרבן פסח",
+      "archive_oldid": 27081,
+      "requested_oldid": 27081,
+      "same_revision": true,
+      "html_sha256": "2a72af58dc2be45a0d67bfd93c0d3f7e70479131b20fbc50f82ae91fceb68a72"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות דין עבר עברי",
+      "archive_oldid": 27082,
+      "requested_oldid": 27082,
+      "same_revision": true,
+      "html_sha256": "fd95429c2447f2af8565d53e96843d0b257852b9cc2e434eab3a7d7678c11556"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות יעוד ופדיון אמה העבריה",
+      "archive_oldid": 27083,
+      "requested_oldid": 27083,
+      "same_revision": true,
+      "html_sha256": "1a3a1159d42942877c8a026a6c968f4f96d5ef196f68a2eadf3c8d72ff546503"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות בנין מקדש",
+      "archive_oldid": 27084,
+      "requested_oldid": 27084,
+      "same_revision": true,
+      "html_sha256": "c9d14658cf85c9a04ad0078c91f4108f0bf17a101cd5c9619c272a9ef45fd850"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור לא תבערו אש",
+      "archive_oldid": 27085,
+      "requested_oldid": 27085,
+      "same_revision": true,
+      "html_sha256": "18ef0f3f2115185ae1ea976fa57d04aae45b0fa211f749357c1a1a1171315eb1"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות אכילת קדשי קדשים ושיירי מנחות",
+      "archive_oldid": 27086,
+      "requested_oldid": 27086,
+      "same_revision": true,
+      "html_sha256": "f059b34ebbe3871e9fbbc59e48e22628336e6934607cc38c70896d4a5709e5e7"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות הקרבת עולה ומנחה",
+      "archive_oldid": 26942,
+      "requested_oldid": 26942,
+      "same_revision": true,
+      "html_sha256": "1a270037b08b6391301debe4feddb5558759a9c5a180938ce6bf408d660b92ea"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/איסור הקטרת שאור ודבש ואפיית שיירי מנחות חמץ",
+      "archive_oldid": 26941,
+      "requested_oldid": 26941,
+      "same_revision": true,
+      "html_sha256": "f2a7b868c3f1d2dd2170e56f1810b5c6fec8c7add185bb552634c039c9c5b9c1"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות זכירת ומחיית עמלק",
+      "archive_oldid": 27087,
+      "requested_oldid": 27087,
+      "same_revision": true,
+      "html_sha256": "1748bda9b57c0abd63d70f9ffcb3bf51d094ea615003b40aa1e2ad3df400f2e0"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות שריפת פרה אדומה",
+      "archive_oldid": 26939,
+      "requested_oldid": 26939,
+      "same_revision": true,
+      "html_sha256": "1a4fcb7ba4a436f409dd6d30e4d0cc933f76bef6bb843ab826c5691c714f8512"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות הזאת מי חטאת",
+      "archive_oldid": 26940,
+      "requested_oldid": 26940,
+      "same_revision": true,
+      "html_sha256": "9f8f3755201d067a6b356869e296b2819f17ff26c25ab8c03ef873142c20ff7a"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות טומאת המצורע",
+      "archive_oldid": 27088,
+      "requested_oldid": 27088,
+      "same_revision": true,
+      "html_sha256": "f8640a1a6afd1cb4f1238514b1e8a6a996e1483eb628c755cb371df99b8f3945"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/הוספה למצות טומאת המצורע",
+      "archive_oldid": 27089,
+      "requested_oldid": 27089,
+      "same_revision": true,
+      "html_sha256": "29147235ce782054cd8dab8ac0e8979f6f220daed3d87ed07d55fbfb0218b3f4"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות טהרת המצורע",
+      "archive_oldid": 26938,
+      "requested_oldid": 26938,
+      "same_revision": true,
+      "html_sha256": "af1a688acf7dca56ddbdb43f59a4afad6ef6ace93f0225cc8f64476333f0454d"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות תגלחת המצורע",
+      "archive_oldid": 27090,
+      "requested_oldid": 27090,
+      "same_revision": true,
+      "html_sha256": "0e19e0a3fc5102f819c3b25dfe9b69ceffe80aff455fcdf7295fd730e518cf9f"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות מינוי מלך",
+      "archive_oldid": 27091,
+      "requested_oldid": 27091,
+      "same_revision": true,
+      "html_sha256": "88fa42dc52c429221c7ea7bbfdfcb593ffef00346a786f584d6aa7cbfa1300e7"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות עגלה ערופה",
+      "archive_oldid": 27092,
+      "requested_oldid": 27092,
+      "same_revision": true,
+      "html_sha256": "ff3ad6e280ea2d8c498ff87d12ff6c6f1bbfae01252fa709426cbb1bac0b3a52"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות ברכת כהנים",
+      "archive_oldid": 27093,
+      "requested_oldid": 27093,
+      "same_revision": true,
+      "html_sha256": "1a5e2971fb54489223c3b853ea6d51de4928dbea9d6638bfd66cb1825a8a1f92"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מצות נזירות",
+      "archive_oldid": 27094,
+      "requested_oldid": 27094,
+      "same_revision": true,
+      "html_sha256": "e2c87967ffbe1b367d603c3a5e24a6691387a2a5c7cdf96ec7df946a6a7efa4c"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/שורש מצות התפלה",
+      "archive_oldid": 27096,
+      "requested_oldid": 27096,
+      "same_revision": true,
+      "html_sha256": "3c493b377d7ac0163e3f549db104777b01c0e6c81f22861028b663f33812afeb"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/להבין ענין הלל",
+      "archive_oldid": 27100,
+      "requested_oldid": 27100,
+      "same_revision": true,
+      "html_sha256": "d1faf719c50d403fd457b1d8c38d274a9e0907cdf4018f3af2878ad88affc82c"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/קדושים - תקס\"ב",
+      "archive_oldid": 27101,
+      "requested_oldid": 27101,
+      "same_revision": true,
+      "html_sha256": "183e76dcf8d4d79fe970cf5c726a235d8d1de8f9302d37392ad43987cae66dac"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/ביאור למאמר קדושים - תקס\"ב",
+      "archive_oldid": 27102,
+      "requested_oldid": 27102,
+      "same_revision": true,
+      "html_sha256": "fa40d61e3f6d8dd5d161ed68b0a529fd200754be4cef9d3cf4fb430b3b5af754"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/תוספת ביאור למאמר קדושים - תקס\"ב",
+      "archive_oldid": 27103,
+      "requested_oldid": 27103,
+      "same_revision": true,
+      "html_sha256": "ede4003c33b180dce90cc37474a55f3841cebfdb9d5d01e5517ba04c1a0bcc8f"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/לרוקע - תקס\"ב",
+      "archive_oldid": 27106,
+      "requested_oldid": 27106,
+      "same_revision": true,
+      "html_sha256": "84b8d8b2d7eaf5a42ef4a9c6f005abe77fd31c9952c8c47d3679f8d864025d36"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/ושבתה - תקס\"ב",
+      "archive_oldid": 27107,
+      "requested_oldid": 27107,
+      "same_revision": true,
+      "html_sha256": "7e98abfeaf1bfb684938b8c1d180cf62cb29c6dadfcf474b0f17154ad5623ea1"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/ביאור למאמר ושבתה - תקס\"ב",
+      "archive_oldid": 27108,
+      "requested_oldid": 27108,
+      "same_revision": true,
+      "html_sha256": "0e1c75b9d6c0c1e697ed74af11bf935db18158decb2c9348d854febf7445b814"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/להבין ענין פסח ומצה",
+      "archive_oldid": 27109,
+      "requested_oldid": 27109,
+      "same_revision": true,
+      "html_sha256": "a7f154171f7667db0a939fa25896b7e6a193604ba60d12eb9b53c8e9fc2ceabb"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/מה יפו",
+      "archive_oldid": 27110,
+      "requested_oldid": 27110,
+      "same_revision": true,
+      "html_sha256": "60906d979c5c6af1b4e4bbf73e4370d4ba7e134d892b2c6bc165d62bd587821c"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/ואולם חי אני",
+      "archive_oldid": 27111,
+      "requested_oldid": 27111,
+      "same_revision": true,
+      "html_sha256": "ddae5c7c921af1d47b35f03258af81ca7deb98768c499b32ddbc8fc5edc202cd"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/ביאור למאמר ואולם חי אני",
+      "archive_oldid": 27112,
+      "requested_oldid": 27112,
+      "same_revision": true,
+      "html_sha256": "8ebaa9948d5f69645b3a1f1544fc53497ca32c09b8c1b80c005fa603f559f448"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/אחרי הוי' אלקיכם",
+      "archive_oldid": 27113,
+      "requested_oldid": 27113,
+      "same_revision": true,
+      "html_sha256": "02ff5101657d8cd08d653c11106fcaa81c71fc9c76a98aa433f6bb7690faf58a"
+    },
+    {
+      "work": "derech-mitzvotecha",
+      "title": "דרך מצותיך/ביאור למאמר אחרי הוי' אלקיכם",
+      "archive_oldid": 27114,
+      "requested_oldid": 27114,
+      "same_revision": true,
+      "html_sha256": "6939093fa889bbc7b9a08b3ff25f95ad396f68c1c286a37ae136382f0864568f"
+    }
+  ]
+}

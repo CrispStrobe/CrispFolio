@@ -30,6 +30,22 @@ RefinementWindow? refinementWindow(Pack source, int passage, Pack target) {
       target.tokenCount == 0) {
     return null;
   }
+  // Even a small book can have only one supported passage. Keep the
+  // matcher inside that address in both directions.
+  if (sharesJudaicaWork(source.info, target.info)) {
+    final suggestion = suggestParallel(source, passage, target);
+    if (suggestion.method == 'lexical-group') return null;
+    final choices = suggestion.choices;
+    if (choices.length != 1) return null;
+    final p = choices.single.passage;
+    final w = (
+      from: source.start(passage),
+      to: source.end(passage),
+      start: target.start(p),
+      end: target.end(p),
+    );
+    return _boundedWindow(source, target, w) ? w : null;
+  }
   final token = (source.start(passage) + source.end(passage)) ~/ 2;
   final map = registeredEditorialAlignment(source, target);
   if (map != null) {
@@ -101,7 +117,12 @@ String? refinementModelKey(MeaningSearchModel? model) => model == null
     : '${model.id}:${model.sha256}:${model.prompt}';
 
 List<int> _window(RefinementWindow w) => [w.from, w.to, w.start, w.end];
+// Check direct requests and old cached windows against current evidence too.
 bool _validWindow(Pack a, Pack b, RefinementWindow w) =>
+    _boundedWindow(a, b, w) &&
+    (!sharesJudaicaWork(a.info, b.info) || w == refinementWindow(a, a.passageOf(w.from), b));
+
+bool _boundedWindow(Pack a, Pack b, RefinementWindow w) =>
     w.from >= 0 &&
     w.from < w.to &&
     w.to <= a.tokenCount &&

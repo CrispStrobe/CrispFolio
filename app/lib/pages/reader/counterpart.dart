@@ -133,7 +133,8 @@ Future<void> _chooseParallelText(
           ? -1
           : i.compareTo(j);
     }
-    final x = sameWork(source.info, a), y = sameWork(source.info, b);
+    final x = sharesJudaicaWork(source.info, a) || sameWork(source.info, a);
+    final y = sharesJudaicaWork(source.info, b) || sameWork(source.info, b);
     return x == y
         ? a.shownTitle.compareTo(b.shownTitle)
         : x
@@ -307,6 +308,14 @@ Future<void> _chooseParallelText(
                   'anchors' => tr('Unverified suggestions between two saved passage links.'),
                   'sequence' => tr('Unverified suggestions from nearby passage lengths.'),
                   'reference' => tr('Matched by verse numbering.'),
+                  'source-ref' => tr('Same source reference. The wording may differ.'),
+                  'lexical-ref' => tr(
+                    'Same reference and similar Hebrew wording. Please check the passage.',
+                  ),
+                  'review-candidate' => tr('Possible parallel passage from a limited review.'),
+                  'lexical-group' => tr(
+                    'Similar Hebrew wording across different paragraph divisions.',
+                  ),
                   'none' => tr('Saved passage links'),
                   'lexical' => tr(
                     'Unverified suggestions from division lengths and recurring words.',
