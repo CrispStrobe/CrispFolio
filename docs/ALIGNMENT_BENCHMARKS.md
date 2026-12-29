@@ -893,3 +893,88 @@ remain pending. No source text or vectors are committed.
 # After every batch has completed:
 /tmp/cicero-pooling /tmp/cicero-local.json - pilot --local-cache=/tmp/cicero-cache
 ```
+
+### Independent Greek prose and unequal section boundaries (Dec 29)
+
+The Perseus [Xenophon Anabasis editions](https://github.com/PerseusDL/canonical-greekLit/tree/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg006)
+provide Marchant's Greek text (Oxford 1904) and Brownson's English
+translation (1921–1922). Both TEI headers grant CC BY-SA 4.0 (Tier B).
+The [source audit](benchmarks/xenophon-section-source-audit.json)
+records exact payload and metadata byte counts and SHA-256 digests, the
+shared 1,469-section census, and all 205 book-one section references.
+Both editions order 6.3.16–18 before 6.3.14–15; this exception is preserved
+and not scored, rather than silently normalizing the source order.
+The converter excludes notes, milestones, heads, deleted readings and
+bibliographic annotations, selects the correction in a sic/corr choice,
+and retains additions and standalone printed sic. It rejects unreviewed
+tags in scored readings and mismatched or empty addresses.
+
+The complete book-one mode is retained. The first attempted full-census
+encoder was killed by the shared executor before any retrieval scores;
+a resource-bounded panel was fixed before scoring: all 47 sections of
+the first, lower-middle and last chapters (1, 5 and 10). These are new
+editorial reference proxies, not independent word/sentence annotations.
+
+Frozen comparison: whole-input E5 vs. overlapping windows of 24
+whitespace words, stride 12. Local similarity is the symmetric arithmetic
+mean of each side's best window matches. No address information enters
+the similarity. Compare raw similarity and CSLS (k=10), strict reciprocal
+top-one and top-two sets; ties at the cutoff abstain. In the unequal
+scenario combine adjacent English units within a chapter (leave a final
+odd unit single); score every true membership edge rather than claiming
+one top choice recovers both original sections. Independently omit
+every fifth source or target unit, retaining the opposite queries.
+Fully missing units and partially surviving grouped units are counted
+separately. This simulates unequal section boundaries; it does not
+establish natural omission detection.
+
+Reproduce with verified source files as named in the converter:
+
+```sh
+python tool/prepare_xenophon_retrieval.py /tmp/xenophon-source /tmp/xenophon-local.json
+dart compile exe tool/benchmark_xenophon_windows.dart -o /tmp/xenophon-windows
+/tmp/xenophon-windows /tmp/xenophon-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/xenophon-vectors.jsonl panel
+# If interrupted, validate and resume the same identity and scope:
+/tmp/xenophon-windows /tmp/xenophon-local.json /path/to/e5-small-q8_0.gguf --resume-out=/tmp/xenophon-vectors.jsonl panel
+/tmp/xenophon-windows /tmp/xenophon-local.json /tmp/xenophon-vectors.jsonl --vectors panel
+```
+
+Use a new cache with `full` instead of `panel` for the whole book.
+Resume verifies ordered text-sequence/model/input digests, the full
+completed vector prefix, dimensions and finite nonzero values; only a
+final unterminated record may be discarded, not a malformed complete
+line. Untruncated local windows are enforced on encoding and replay.
+Keep local converted text and embeddings out of Git and HF.
+
+[Panel receipt](benchmarks/xenophon-window-retrieval.json): 682 distinct
+real E5 vectors, including 116 whole inputs and 572 unique local windows
+(overlap between these sets is deduplicated). Seven whole inputs were
+truncated and no local window was truncated. The 47 English units were
+combined into 25 unequal-boundary units.
+
+| Scenario | Available gold edges | Whole CSLS reciprocal top-one correct/accepted | Local CSLS reciprocal top-one correct/accepted | Whole CSLS reciprocal top-two correct/accepted | Local CSLS reciprocal top-two correct/accepted |
+|---|---:|---:|---:|---:|---:|
+| Equal, intact | 47 | 28/31 | 30/32 | 34/53 | 32/48 |
+| Equal, target omissions | 37 | 22/25 | 23/27 | 25/44 | 26/43 |
+| Equal, source omissions | 37 | 21/25 | 24/27 | 25/46 | 25/43 |
+| Unequal, intact | 47 | 16/17 | 16/17 | 28/39 | 26/36 |
+| Unequal, target omissions | 38 | 14/14 | 12/13 | 21/31 | 20/31 |
+| Unequal, source omissions | 37 | 12/15 | 13/15 | 21/32 | 21/31 |
+
+Equal-boundary local reciprocal top-one improves correct edge counts
+in all three panels but accepts three completely absent source units
+in the target-omission case, versus one for whole E5. In the opposite
+case local accepts one completely absent target versus two. In the
+unequal intact pool top-two recovers more valid membership edges
+but adds eleven wrong whole-E5 or ten wrong local-window edges.
+Nine grouped target units partially survive the source omissions;
+partial units remain genuine queries, not missing targets. The
+unequal target-omission panel recovers 14 correct links with whole
+top-one and 12 with local top-one. The broader cosine/CSLS, edge and
+directional metrics are retained in the receipt, not selected after
+looking at results. The fixed local method helps some classical
+retrieval cases but does not support a new default or establish
+natural omission handling. Next: test non-overlapping/overlapping
+local alignment paths with explicit gap operations, on disjoint
+chapters or a different work; calibrate on separate references,
+not these examined panels.

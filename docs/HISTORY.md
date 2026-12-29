@@ -6,6 +6,17 @@ Completed plan items and lanes, newest first.
 
 - **[ARI-06 global reciprocal anchors](ALIGNMENT_BENCHMARKS.md#global-alternatives-and-reciprocal-anchors-dec-29).** Replayed four prior Balex vector caches; recovered supported fragments in otherwise rejected beads, reducing 12 wrongly linked omitted tokens to zero with comparable or higher recall. Added a unit-tested local-window scorer with restartable cache prototype; real Cicero re-encoding remains blocked by memory. No production default changes.
 
+- **[ARI-06 Greek prose and unequal boundaries](ALIGNMENT_BENCHMARKS.md#independent-greek-prose-and-unequal-section-boundaries-dec-29).**
+  Verified 1,469 paired Xenophon Anabasis editorial addresses and 205
+  book-one reading pairs (Marchant/Brownson; CC BY-SA 4.0). Scored a
+  predeclared resource-bounded panel of 47 sections, 682 actual E5
+  vectors. Local windows eliminate seven whole-input truncations and
+  improve equal intact reciprocal CSLS from 28/31 to 30/32 correct/accepted;
+  merged intact remains 16/17 with either. Reciprocal top-two recovers
+  28 or 26 of 47 merged reference edges but adds false proposals.
+  Guarded vector-cache resume, gap/partial-unit diagnostics and source
+  audit; no default, upload, or reader asset change.
+
 - **SCH-04 · Four-level scholarly identity, script/title variants, and short-name guards.**
   Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
   [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
