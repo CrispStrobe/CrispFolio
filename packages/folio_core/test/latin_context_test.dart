@@ -2,6 +2,54 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('an attached conjunction ranks a competing mood without dropping readings', () {
+    List<LatinReading> ranked(
+      String word,
+      List<String> markers, {
+      String pos = 'SCONJ',
+      bool attached = true,
+    }) {
+      final tokens = [
+        for (final (i, m) in markers.indexed)
+          {
+            'text': m,
+            'pos': i == 0 ? pos : 'PART',
+            'dep': 'other',
+            'head': attached ? markers.length : 0,
+          },
+        {'text': word, 'pos': 'VERB', 'dep': 'root', 'head': markers.length},
+      ];
+      final original = latinReadings(word);
+      final result = rankLatinReadings(original, tokens, markers.length);
+      expect(result, unorderedEquals(original));
+      return result;
+    }
+
+    for (final conjunction in ['si', 'nisi', 'Cum']) {
+      final candidate = ranked('vellet', [conjunction]).first;
+      expect(candidate.lemma, 'volo');
+      expect(candidate.features, contains('Tense=Imp|Mood=Sub'));
+    }
+    final flight = ranked('volent', ['ne']).first;
+    expect(latinSenseForReading('volent', flight, 'en'), 'volāre · fly');
+    for (final suffix in ['c', 'que']) {
+      expect(ranked('volent', ['ne', suffix]), latinReadings('volent'));
+    }
+    expect(ranked('vellet', ['cum'], pos: 'ADP'), latinReadings('vellet'));
+    expect(ranked('volent', ['ne'], attached: false), latinReadings('volent'));
+    expect(ranked('volent', ['si']), latinReadings('volent'));
+  });
+
+  test('vis needs an infinitive governor to override a predicted subject noun', () {
+    LatinReading first(String governor) => rankLatinReadings(latinReadings('vis'), [
+      {'text': 'vis', 'pos': 'NOUN', 'dep': 'nsubj', 'head': 1},
+      {'text': governor, 'pos': 'VERB', 'dep': 'root', 'head': 1},
+    ], 0).first;
+    expect(first('progredi').lemma, 'volo');
+    expect(first('accessit').lemma, 'vis');
+    expect(first('ignotumxyz').lemma, 'vis');
+  });
+
   test('Magdalene agrees with Maria or Mariæ without discarding other readings', () {
     final builder =
         PackBuilder(

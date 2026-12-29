@@ -410,7 +410,7 @@ excluded 78 of 2,101 sentences (872 rows) for tokenization differences.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 20,780 / 24,919 (83.4%) | 22,582 / 24,919 (90.6%) |
+| Lemma | 20,780 / 24,919 (83.4%) | 22,583 / 24,919 (90.6%) |
 | Lemma and selected features | 8,863 / 16,177 (54.8%) | 9,885 / 16,177 (61.1%) |
 
 Of 24,919 scored words, the model matched 23,833 part-of-speech tags,
@@ -450,17 +450,38 @@ whether the underlying model saw the texts during training.
 For [Latin Perseus r2.14](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-test.conllu)
 (SHA-256 `f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2`),
 all 939 sentences aligned. Of 9,120 scored words, the lexical order
-gave the right first lemma for 7,741 and the contextual order for 7,820.
+gave the right first lemma for 7,741 and the contextual order for 7,824.
 The corresponding counts for lemma plus selected features were 2,933
-and 3,315 out of 6,889. The model matched 7,710 part-of-speech tags,
+and 3,316 out of 6,889. The model matched 7,710 part-of-speech tags,
 5,252 heads and 2,960 head–relation pairs before any suggestions.
 
-Compared with 25fb26d1, the additional readings improved contextual
+Between 25fb26d1 and 642a954d, additional readings improved contextual
 first-lemma matches by thirteen on PROIEL and 20 on Index Thomisticus.
 Perseus lost one contextual lemma match and four matches requiring
 all selected features. The corpora also disagree on lemma conventions.
 For instance, PROIEL labels adverbial *prius* as *prius* and Perseus
 uses *prior*. These runs reuse the same parser predictions.
+
+### Clause markers and ambiguous verbs
+
+When the model attaches one preceding subordinating conjunction to a verb,
+the reader can break a tie between two finite readings. *Ne* favors a
+subjunctive, except when the tokenizer splits *nec* or *neque* after
+*ne*. In *ne volent* this favors *volāre* over *velle*. For *cum*, *si*
+and *nisi*, the preference is restricted to an imperfect subjunctive
+competing with a future indicative, as in *si vellet*. A *cum* marked
+as a preposition supplies no mood evidence.
+
+The compact model can also attach *vis* to an infinitive as its subject
+noun. If the governor has an infinitive reading and no finite reading,
+the reader favors *vis* from *velle* (you want). The original noun
+(force) remains available. These adjustments change the display order
+only while predictions are visible.
+
+With the stored predictions, these changes preserved the PROIEL lemma
+and feature totals from 642a954d. They added one contextual lemma match
+on Index Thomisticus and four on Latin Perseus, where one additional
+reading matched both lemma and selected features.
 
 ### Checking homographs in Perseus
 
@@ -480,7 +501,14 @@ dart tool/latin_ranking.dart la_perseus-ud-test.conllu predictions.jsonl --perse
 |---|---:|---:|---:|---:|
 | All readings | 74 | 17 | 0 | 0 |
 | First in lexical order | 79 | 7 | 1 | 4 |
-| First with syntax | 78 | 7 | 1 | 5 |
+| First with syntax at 642a954d | 78 | 7 | 1 | 5 |
+| First with syntax and clause markers | 83 | 7 | 0 | 1 |
+
+The five newly resolved cases were one *volent* and four *vellet*.
+We also ran the same comparison on the training file as a diagnostic.
+There, lexical order yielded 143 unique matches out of 149 and syntax
+yielded 137, including one recovered by the *vis* rule. This is not a
+held-out evaluation.
 
 This measures the distinction between dictionary entries. It cannot
 determine which meaning within one entry is intended. The sample is

@@ -101,6 +101,63 @@ Set<LatinReading> _modifierAgreement(List<LatinReading> readings, List<_Token> t
   return supported.length == nouns.length ? const {} : supported;
 }
 
+// Restrict the comparison to competing finite readings. Cum and si can
+// also introduce indicatives, so only use them to break the specific
+// imperfect-subjunctive / future-indicative tie.
+Set<LatinReading> _clauseMood(List<LatinReading> readings, List<_Token> tokens, int index) {
+  if (tokens[index]['pos'] != 'VERB') return const {};
+  final finite = readings.where((r) => r.pos == 'verb' && r.features.contains('Mood=')).toList();
+  if (!finite.any((r) => r.features.contains('Mood=Sub')) ||
+      !finite.any((r) => r.features.contains('Mood=Ind'))) {
+    return const {};
+  }
+  final markers = [
+    for (final (i, t) in tokens.indexed)
+      if (i < index &&
+          t['head'] == index &&
+          t['pos'] == 'SCONJ' &&
+          const {'mark', 'other'}.contains(_relation(t)))
+        i,
+  ];
+  if (markers.length != 1) return const {};
+  final at = markers.single;
+  final marker = fold(tokens[at]['text'] as String? ?? '', 'la');
+  if (marker == 'ne') {
+    // UD can split nec and neque into ne + c or ne + que. Neither
+    // conjunction is evidence for the subjunctive.
+    final next = fold(tokens[at + 1]['text'] as String? ?? '', 'la');
+    if (next == 'c' || next == 'que') return const {};
+    return finite.where((r) => r.features.contains('Mood=Sub')).toSet();
+  }
+  if (!const {'cum', 'si', 'nisi'}.contains(marker) ||
+      !finite.any((r) => r.features.contains('Tense=Fut|Mood=Ind'))) {
+    return const {};
+  }
+  return finite.where((r) => r.features.contains('Tense=Imp|Mood=Sub')).toSet();
+}
+
+// The compact model sometimes reverses the modal and its infinitive,
+// treating vis (you want) as the subject noun vis (force). Avoid demoting
+// the lexical verb if the predicted governor cannot be finite.
+bool _modalVis(List<LatinReading> readings, List<_Token> tokens, int index) {
+  final token = tokens[index];
+  final head = token['head'];
+  if (token['pos'] != 'NOUN' ||
+      _relation(token) != 'nsubj' ||
+      fold(token['text'] as String? ?? '', 'la') != 'uis' ||
+      head is! int ||
+      head < 0 ||
+      head >= tokens.length ||
+      head == index ||
+      tokens[head]['pos'] != 'VERB' ||
+      !readings.any((r) => r.pos == 'verb' && r.lemma == 'volo')) {
+    return false;
+  }
+  final governor = latinReadings(tokens[head]['text'] as String? ?? '');
+  return governor.any((r) => r.features.contains('VerbForm=Inf')) &&
+      !governor.any((r) => r.features.contains('Mood='));
+}
+
 /// Soft evidence only. Keep all candidates, preserving lexical order on ties.
 /// The caller matches the occurrence to a complete model token by byte range.
 List<LatinReading> rankLatinReadings(
@@ -110,7 +167,7 @@ List<LatinReading> rankLatinReadings(
 ) {
   if (readings.length < 2 || index < 0 || index >= tokens.length) return readings;
   final token = tokens[index];
-  final pos = token['pos'] as String? ?? '';
+  final pos = _modalVis(readings, tokens, index) ? 'VERB' : token['pos'] as String? ?? '';
   final relation = _relation(token);
   final expected = _case(tokens, index);
   final head = token['head'];
@@ -137,12 +194,14 @@ List<LatinReading> rankLatinReadings(
     }
   }
   final modified = _modifierAgreement(readings, tokens, index);
+  final mood = _clauseMood(readings, tokens, index);
   int score(LatinReading r) {
     final features = r.features.split('|');
     return (_compatible(r, pos) ? 16 : 0) +
         (expected != null && features.contains('Case=$expected') ? 8 : 0) +
         (pos == 'AUX' && r.lemma == 'sum' ? 4 : 0) +
         (modified.contains(r) ? 2 : 0) +
+        (mood.contains(r) ? 2 : 0) +
         features.where(agreement.contains).length;
   }
 

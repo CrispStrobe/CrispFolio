@@ -34,6 +34,12 @@ class _Syntax extends FakeModels {
                       ('movet', 8, 13, 'VERB', 'root'),
                       ('terra.»', 14, 22, 'NOUN', 'obl'),
                     ]
+                  : text == 'Ne volent.'
+                  ? [
+                      ('Ne', 0, 2, 'SCONJ', 'mark'),
+                      ('volent', 3, 9, 'VERB', 'root'),
+                      ('.', 9, 10, 'PUNCT', 'punct'),
+                    ]
                   : text == 'Terra bona est.'
                   ? [
                       ('Terra', 0, 5, 'NOUN', 'nsubj'),
@@ -101,6 +107,20 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('a predicted ne clause changes only the order of the two volent readings', (
+    tester,
+  ) async {
+    await _open(tester, _Syntax(), 'Ne volent.', 1);
+    String senses() => tester.widget<Text>(find.textContaining('volāre · fly')).data!;
+    final original = senses();
+    expect(original.indexOf('velle · want'), lessThan(original.indexOf('volāre · fly')));
+    await tapVisible(tester, find.textContaining('and predict syntax'));
+    final ranked = senses();
+    expect(ranked.indexOf('volāre · fly'), lessThan(ranked.indexOf('velle · want')));
+    await tapVisible(tester, find.text('Hide predicted syntax'));
+    expect(senses(), original);
+  });
+
   testWidgets('sentence readings keep the sense of each volent analysis', (tester) async {
     await _open(tester, _Offline(), 'Volent.', 0);
     expect(find.textContaining('velle · want, be willing'), findsOneWidget);

@@ -35,6 +35,7 @@ Active, scoped work ahead for CrispFolio.
 ### Parallel reading and Latin analysis
 
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
+- [x] Check [clause markers and ambiguous verbs](docs/LATIN_WORDS.md#clause-markers-and-ambiguous-verbs) across PROIEL, Index Thomisticus and Perseus. Preserve lexical alternatives and guard against split *nec* and *neque*.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Review inflected proper names and common words that share a dictionary headword.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
