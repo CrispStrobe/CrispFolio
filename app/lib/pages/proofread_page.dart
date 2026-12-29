@@ -363,6 +363,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     if (_selected case final span?) {
       if (_localImages[span.page] case final bytes?) return bytes;
       if (_proof!.localId != null) return shelf.scans.read(_proof!, span.page);
+      if (shelf.offlineOnly) return null;
       final response = await client.get(_proof!.image(span.page));
       return response.statusCode == 200 ? response.bodyBytes : null;
     }
@@ -372,6 +373,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
           .firstOrNull;
       if (page == null) return null;
       if (_localImages[page.folio] case final bytes?) return bytes;
+      if (shelf.offlineOnly) return null;
       if (page.imageUrl case final uri?) {
         final proxy = shelf.iiifProxyEndpoint.trim();
         final target = proxy.isNotEmpty

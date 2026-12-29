@@ -2095,4 +2095,15 @@ const french = {
   'Offline-only mode is enabled': 'Le mode hors ligne strict est activé',
   'Block all outbound downloads and network requests; keep reading local':
       'Bloquer tous les téléchargements et requêtes réseau ; lecture locale uniquement',
+  'Complete': 'Complet',
+  'Substantial': 'Substantiel',
+  'Fragment': 'Fragment',
+  'Writing exercise': 'Exercice d’écriture',
+  'Dated by year AH (optional)': 'Daté selon l’année AH (optionnel)',
+  'Exclude uncertain dates': 'Exclure les datations incertaines',
+  'All preservation': 'Tous les états de conservation',
+  'Show timeline and regions': 'Afficher la chronologie et les régions',
+  'Timeline (CE / AH)': 'Chronologie (CE / AH)',
+  'No matching witnesses': 'Aucun témoin correspondant',
+  'Holding regions': 'Régions de conservation',
 };

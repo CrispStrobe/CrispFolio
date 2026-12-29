@@ -2,6 +2,23 @@ import 'dart:convert';
 
 import 'fold.dart';
 
+/// Converts a CE year to the approximate Islamic Hijri (AH) year (`EIW-10`).
+int ceToAhYear(int ceYear) => ((ceYear - 621.5) * 1.0306888).round();
+
+/// Converts an Islamic Hijri (AH) year to the approximate CE year (`EIW-10`).
+int ahToCeYear(int ahYear) => (621.5 + ahYear / 1.0306888).round();
+
+/// Formats a CE date or range together with its approximate AH equivalent.
+String formatAhCeRange(int earlyCe, int lateCe) {
+  final earlyAh = ceToAhYear(earlyCe);
+  final lateAh = ceToAhYear(lateCe);
+  if (earlyCe == lateCe) return '$earlyCe CE ($earlyAh AH)';
+  return '$earlyCe–$lateCe CE ($earlyAh–$lateAh AH)';
+}
+
+/// One time-slice bin for the Early Islamic Works witness timeline (`EIW-10`).
+typedef WitnessTimelineBin = ({int startCe, int endCe, int startAh, int endAh, int count});
+
 /// A catalogue assertion of passage coverage, with an independently visible
 /// precision and dating basis. It is not a transcription or variant reading.
 class QuranWitness {
@@ -30,6 +47,35 @@ class QuranWitness {
   Uri get source => Uri.https('islamicworks.vercel.app', '/works/$id');
   bool get counted => !exercise && const {'exact', 'partial', 'conservative'}.contains(precision);
   bool covers(int ordinal) => ranges.any((r) => r.$1 <= ordinal && ordinal <= r.$2);
+
+  /// Total distinct verses covered by this witness's sorted intervals.
+  int get coveredVerseCount {
+    var total = 0;
+    var next = 0;
+    for (final (a, b) in ranges) {
+      if (b < next) continue;
+      final start = a < next ? next : a;
+      total += b - start + 1;
+      next = b + 1;
+    }
+    return total;
+  }
+
+  /// Coarse preservation tier for catalogue filtering (`EIW-10`):
+  /// `complete` (≥90%), `substantial` (10–90%), `fragment` (<10%), or `exercise`.
+  String get preservation {
+    if (exercise) return 'exercise';
+    final n = coveredVerseCount;
+    if (n >= 5600) return 'complete';
+    if (n >= 600) return 'substantial';
+    return 'fragment';
+  }
+
+  /// Whether dating spans more than a century or precision is uncounted.
+  bool get isDateUncertain => !counted || (late - early) > 100;
+
+  /// Compact CE/AH display string derived from [early] and [late].
+  String get ahCeLabel => formatAhCeRange(early, late);
 }
 
 class QuranWitnessIndex {
@@ -109,16 +155,20 @@ class QuranWitnessIndex {
     String script = '',
     String material = '',
     String region = '',
+    String preservation = '',
+    bool excludeUncertainDates = false,
     bool includeUncertain = false,
   }) {
     final result = witnesses
         .where(
           (m) =>
-              (includeUncertain || m.counted) &&
+              (includeUncertain || m.counted || preservation == 'exercise') &&
+              (!excludeUncertainDates || !m.isDateUncertain) &&
               (byYear == null || (earliest ? m.early : m.late) <= byYear) &&
               (script.isEmpty || m.script.contains(script)) &&
               (material.isEmpty || m.material == material) &&
-              (region.isEmpty || m.region == region),
+              (region.isEmpty || m.region == region) &&
+              (preservation.isEmpty || m.preservation == preservation),
         )
         .toList();
     result.sort((a, b) {
@@ -126,6 +176,49 @@ class QuranWitnessIndex {
       return date != 0 ? date : a.id.compareTo(b.id);
     });
     return result;
+  }
+
+  /// Groups [selected] witnesses into chronological bins of [stepYears] CE
+  /// years with paired AH boundaries (`EIW-10`).
+  List<WitnessTimelineBin> timeline(
+    Iterable<QuranWitness> selected, {
+    int stepYears = 50,
+    bool earliest = false,
+  }) {
+    if (stepYears <= 0) return const [];
+    final counts = <int, int>{};
+    for (final m in selected) {
+      final y = earliest ? m.early : m.late;
+      final bucket = (y ~/ stepYears) * stepYears;
+      counts[bucket] = (counts[bucket] ?? 0) + 1;
+    }
+    final keys = counts.keys.toList()..sort();
+    return [
+      for (final startCe in keys)
+        (
+          startCe: startCe,
+          endCe: startCe + stepYears - 1,
+          startAh: ceToAhYear(startCe),
+          endAh: ceToAhYear(startCe + stepYears - 1),
+          count: counts[startCe]!,
+        ),
+    ];
+  }
+
+  /// Counts [selected] witnesses per holding region, most populated first
+  /// (`EIW-10`).
+  List<({String region, int count})> regionCounts(Iterable<QuranWitness> selected) {
+    final counts = <String, int>{};
+    for (final m in selected) {
+      final label = m.region.trim().isEmpty ? 'Unknown' : m.region.trim();
+      counts[label] = (counts[label] ?? 0) + 1;
+    }
+    final out = [for (final e in counts.entries) (region: e.key, count: e.value)];
+    out.sort((a, b) {
+      final c = b.count.compareTo(a.count);
+      return c != 0 ? c : a.region.compareTo(b.region);
+    });
+    return out;
   }
 
   List<QuranWitness> forVerse(String ref, Iterable<QuranWitness> selected) {

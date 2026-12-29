@@ -2104,4 +2104,15 @@ const german = {
   'Offline-only mode is enabled': 'Der Nur-Offline-Modus ist aktiviert',
   'Block all outbound downloads and network requests; keep reading local':
       'Alle ausgehenden Downloads und Netzwerkanfragen sperren; nur lokal lesen',
+  'Complete': 'Vollständig',
+  'Substantial': 'Umfangreich',
+  'Fragment': 'Fragment',
+  'Writing exercise': 'Schreibübung',
+  'Dated by year AH (optional)': 'Datiert nach Jahr AH (optional)',
+  'Exclude uncertain dates': 'Unsichere Datierungen ausschließen',
+  'All preservation': 'Alle Erhaltungsstufen',
+  'Show timeline and regions': 'Zeitleiste und Regionen anzeigen',
+  'Timeline (CE / AH)': 'Zeitleiste (CE / AH)',
+  'No matching witnesses': 'Keine passenden Zeugen',
+  'Holding regions': 'Aufbewahrungsregionen',
 };
