@@ -1,0 +1,115 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: id,
+      language: lang,
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Ed. $id',
+      source: 'test',
+      references: 'numbers',
+    ),
+  );
+  for (final (ref, text) in passages) {
+    b.passage(ref);
+    final words = text.split(' ');
+    for (var i = 0; i < words.length; i++) {
+      b.token(words[i], after: i + 1 < words.length ? ' ' : '');
+    }
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  test(
+    'extractQuotationCandidates detects verbatim & folded spans with candidate review status',
+    () {
+      final source = _pack('vulgate-la', 'la', [
+        ('JHN.1.1', 'In principio erat verbum et verbum erat apud Deum.'),
+        ('GEN.1.1', 'In principio creavit Deus caelum et terram.'),
+      ]);
+      final citing = _pack('aquinas-la', 'la', [
+        ('1.1', 'Ut dicit Ioannes in principio erat verbum et verbum erat apud Deum in hoc loco.'),
+        ('1.2', 'Hic non est citatio sed quaestio de ente et essentia.'),
+        ('1.3', 'Nam in principio creavit Deus caelum et terram ut patet.'),
+      ]);
+
+      final candidates = extractQuotationCandidates(citing, source, minSharedTokens: 4);
+      expect(candidates, hasLength(2));
+
+      final john = candidates.firstWhere((c) => c.sourceRef == 'JHN.1.1');
+      expect(john.citingRef, '1.1');
+      expect(john.citingStart, 3);
+      expect(john.citingEnd, 12);
+      expect(john.sourceStart, 0);
+      expect(john.sourceEnd, 9);
+      expect(john.sharedTokens, 9);
+      expect(john.status, QuotationReviewStatus.candidate);
+      expect(john.evidenceKind, ParallelEvidenceKind.candidateParallel);
+      expect(john.sourceLicence, 'CC-BY-4.0');
+      expect(john.sourceAttribution, 'Ed. vulgate-la');
+
+      final gen = candidates.firstWhere((c) => c.sourceRef == 'GEN.1.1');
+      expect(gen.citingRef, '1.3');
+      expect(gen.sharedTokens, 7);
+      expect(gen.toJson()['status'], 'candidate');
+    },
+  );
+
+  test('evaluateQuotationCandidates computes precision, recall, F1 and honours rejected status', () {
+    final source = _pack('src-ar', 'ar', [
+      ('1', 'الْعَقْلُ الْفَعَّالُ يُخْرِجُ الْمَعْقُولَاتِ مِنَ الْقُوَّةِ إِلَى الْفِعْلِ'),
+    ]);
+    final citing = _pack('cit-ar', 'ar', [
+      ('1', 'قال الفيلسوف العقل الفعال يخرج المعقولات من القوة الى الفعل حقا'),
+      ('2', 'وهذا العقل الفعال يخرج المعقولات صدفة'),
+    ]);
+
+    final raw = extractQuotationCandidates(citing, source, minSharedTokens: 4);
+    expect(raw, hasLength(2));
+
+    final gold = [
+      const QuotationGold(
+        citingEditionId: 'cit-ar',
+        citingRef: '1',
+        sourceEditionId: 'src-ar',
+        sourceRef: '1',
+        citingStart: 2,
+        citingEnd: 10,
+        sourceStart: 0,
+        sourceEnd: 8,
+      ),
+    ];
+
+    // Before review: 1 TP, 1 FP -> precision 0.5, recall 1.0, spanAccuracy 1.0.
+    final before = evaluateQuotationCandidates(raw, gold);
+    expect(before.truePositives, 1);
+    expect(before.falsePositives, 1);
+    expect(before.falseNegatives, 0);
+    expect(before.precision, closeTo(0.5, 1e-6));
+    expect(before.recall, closeTo(1.0, 1e-6));
+    expect(before.spanAccuracy, closeTo(1.0, 1e-6));
+    expect(before.unreviewedCount, 2);
+
+    // After marking the true hit verified and the coincidence rejected: precision 1.0, unreviewed 0.
+    final reviewed = [
+      for (final c in raw)
+        c.citingRef == '1'
+            ? c.copyWith(
+                status: QuotationReviewStatus.verified,
+                evidenceKind: ParallelEvidenceKind.documentedDependence,
+              )
+            : c.copyWith(status: QuotationReviewStatus.rejected),
+    ];
+    final after = evaluateQuotationCandidates(reviewed, gold);
+    expect(after.truePositives, 1);
+    expect(after.falsePositives, 0);
+    expect(after.precision, closeTo(1.0, 1e-6));
+    expect(after.recall, closeTo(1.0, 1e-6));
+    expect(after.f1, closeTo(1.0, 1e-6));
+    expect(after.unreviewedCount, 0);
+  });
+}

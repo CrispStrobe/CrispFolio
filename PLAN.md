@@ -45,7 +45,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PAR-01** Named workspaces: pilot a named workspace for an Arabic philosophical text with Hebrew, Latin, and modern translations; reconcile workspace controls with library sessions and test independent scroll positions in unequal editions.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
-- [ ] **MED-32** Extend the witness apparatus to more than two witnesses and link citations to IIIF regions.
+- [ ] **MED-32** Multi-witness (>2) selection (`Additional witnesses`) and `IIIF` canvas badges are now wired in `CollationPage` `Witness apparatus` mode; link citations directly to IIIF scan regions inside `FolioScanView`.
 - [ ] **MED-33** Combine lemma concordances with quotation and paraphrase search across editions. Review proposed parallels in scholastic corpora for evidence of dependence.
 - [ ] **QA-01–QA-08 (live & physical tablet):** Repeat the eight core scholarly journeys against live published releases and physical tablets ([tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet)); offline fixtures are already automated in `app/test/qa_journeys_test.dart`.
 
@@ -53,8 +53,8 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants; review authors with shared short names before adding aliases, and assess replacing fixed app URLs with `catalog/variants.jsonl`.
-- [ ] **SCH-05 (P1)** Citation and quotation candidates with source spans, review status, and held-out precision reporting.
-- [ ] **SCH-06 (P1)** Reconcile manuscript shelfmarks and printed references while preserving conflicting identifications.
+- [ ] **SCH-05 (P1)** Core quotation/citation candidate detector with exact token spans, `QuotationReviewStatus`, and held-out precision/recall/span-accuracy evaluator implemented in `packages/folio_core/lib/src/quotation_candidates.dart`; evaluate on real held-out commentary pairs and surface reviewed vs. candidate badges in the reader.
+- [ ] **SCH-06 (P1)** Pure-Dart manuscript shelfmark and print-reference normalizer plus conflict-preserving reconciliation engine implemented in `packages/folio_core/lib/src/shelfmark_reconcile.dart`; wire against SCTA/DRCS/PiK/Steinschneider catalogue exports.
 - [ ] **SCH-07 (P1)** Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions, plus reviewed expansion layers for early prints linked to sources.
 - [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
