@@ -8,12 +8,13 @@ import 'layers.dart';
 /// tells what the piece means where it stands.
 class BertEncoder {
   BertEncoder(GgufFile file) {
-    if (file.values['general.architecture'] != 'bert') {
-      throw const FormatException('This model is not of the kind "bert"');
+    final architecture = file.values['general.architecture'];
+    if (architecture != 'bert' && architecture != 'xlmr') {
+      throw const FormatException('This model is not a BERT or XLM-R encoder');
     }
     // CrispEmbed's converted BERTs use the encoder tensor names. Bind
     // aliases without copying a second set of weights into browser memory.
-    if (file.values.containsKey('bert.num_hidden_layers')) {
+    if (architecture == 'bert' && file.values.containsKey('bert.num_hidden_layers')) {
       for (final pair in const {
         'embedding_length': 'hidden_size',
         'attention.head_count': 'num_attention_heads',
@@ -46,14 +47,20 @@ class BertEncoder {
         }
       }
     }
-    int number(String key) => file.values['bert.$key'] as int;
+    int number(String key) => file.values['$architecture.$key'] as int;
     size = number('embedding_length');
     _heads = number('attention.head_count');
-    final least = (file.values['bert.attention.layer_norm_epsilon'] as num).toDouble();
+    final least = (file.values['$architecture.attention.layer_norm_epsilon'] as num).toDouble();
     LayerNorm norm(String name) => layerNorm(file, name, least: least);
     Linear linear(String name) => layer(file, name, columns: size, kernel: kernel);
     _words = matrixOf(file, 'token_embd.weight', columns: size);
     _positions = matrixOf(file, 'position_embd.weight', columns: size);
+    final offset =
+        file.values['$architecture.position_offset'] ?? (architecture == 'bert' ? 0 : null);
+    if (offset is! int || offset < 0 || offset >= _positions.rows) {
+      throw const FormatException('Invalid encoder position offset');
+    }
+    _positionOffset = offset;
     _kind = Float32List(size);
     file.matrices['token_types.weight']?.read(0, _kind);
     _first = norm('token_embd_norm');
@@ -95,9 +102,9 @@ class BertEncoder {
   late final int size;
 
   /// How many pieces a text may have.
-  int get longest => _positions.rows;
+  int get longest => _positions.rows - _positionOffset;
   final kernel = Kernel();
-  late final int _heads;
+  late final int _heads, _positionOffset;
   late final Matrix _words, _positions;
   late final Float32List _kind;
   late final LayerNorm _first;
@@ -119,11 +126,12 @@ class BertEncoder {
   /// last step; the others give null, so that a page can stay responsive.
   Iterable<Float32List?> steps(List<int> ids) sync* {
     final n = ids.length;
+    if (n > longest) throw ArgumentError('Too many encoder tokens');
     var x = Float32List(n * size);
     final word = Float32List(size), place = Float32List(size);
     for (final (i, id) in ids.indexed) {
       _words.read(id, word);
-      _positions.read(i, place);
+      _positions.read(i + _positionOffset, place);
       for (var j = 0; j < size; j++) {
         x[i * size + j] = word[j] + place[j] + _kind[j];
       }

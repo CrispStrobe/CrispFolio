@@ -16,7 +16,7 @@ SPECS = {
     "tatoeba.ara-eng.ara": (43582, "e67a0ae072b79cd9e8eb09f166c3bc0b23488d39f5720f2ee0a8350ae17b719f"),
     "tatoeba.ara-eng.eng": (29068, "3c11838c963f598a52dcf2f452b666353538257001db5c59c3a5f54a999b336b"),
 }
-SIZES = {"development": 48, "qualification": 96, "confirmation": 64}
+SIZES = {"development": 48, "qualification": 96, "confirmation": 64, "encoder-qualification": 48}
 
 
 def digest(raw):

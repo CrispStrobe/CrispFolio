@@ -1699,3 +1699,107 @@ python tool/benchmark_tatoeba_consensus.py development /tmp/tatoeba/development.
 python tool/benchmark_tatoeba_consensus.py confirmation /tmp/tatoeba/confirmation.json /tmp/confirm-query.jsonl /tmp/confirm-passage.jsonl --development-receipt /tmp/consensus-dev.json
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_streaming_csls.py /tmp/tatoeba/qualification.json /tmp/qual-query.jsonl
 ```
+
+### Two different E5 encoders: fresh Latin and Arabic qualification
+
+The registered MIT [multilingual E5-base GGUF](https://huggingface.co/cstr/multilingual-e5-base-GGUF) (revision
+`da4250447f282af221d862c22984cfdcab15c637`, 301,746,048 bytes, SHA-256
+`30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf`)
+previously failed to load in the Dart BERT encoder because its
+architecture is `xlmr`. The encoder now uses the architecture-specific
+metadata and required explicit position offset (2 for this model). Its capacity
+subtracts the reserved position rows. Mean pooling, normalized output
+and 768-dimensional vectors were exercised by real local encoding.
+The offset fixture compares with physically sliced position rows.
+This does not independently establish numerical equivalence with the
+original unquantized model or native/browser backends.
+
+On the original development set, the shared policy was selected from
+445 predeclared residual and fusion candidates: preserve small-model
+reciprocal CSLS, use both encoders' residual reciprocal evidence, raw
+cosine floor .72, strict scaled margin .04 and original rank cap 3.
+It gave 250 vs 249 correct and 53 vs 53 wrong-reference edges.
+A fourth completely disjoint sample (48 Latin–English and 48 Arabic–English
+paired references) was frozen before evaluation.
+
+| Fresh qualification (304 positive edges across repeated omission scenarios) | Correct | Wrong reference | Recall |
+|---|---:|---:|---:|
+| E5-small reciprocal CSLS | 263 | 50 | 86.51% |
+| E5-base reciprocal CSLS | 273 | 46 | 89.80% |
+| Frozen two-encoder residual | 267 | 50 | 87.83% |
+
+The residual policy passes the **relative** qualification gate in all
+12 scenarios: +4 correct, all Latin, no additional wrong-reference or
+absent-direction edges. Arabic is unchanged. Base alone increases the
+wrong-reference count in Arabic both-staggered (0 to 2) despite good
+aggregate totals. The baseline still accepts disjoint false edges; the
+residual policy neither repairs nor legitimizes that. Do not promote
+either to a reader default. These are positive reference retrieval
+proxies, not exhaustive human judgments, and scenario denominators reuse
+the same sentences. Independent historical passage and natural omission
+qualification remain open; the additional encoding cost is material.
+
+Receipts: [development](benchmarks/tatoeba-encoder-development.json),
+[fresh qualification](benchmarks/tatoeba-encoder-qualification.json).
+Run `tool/benchmark_tatoeba_encoders.py` with the development small and
+base caches (same query prompt, encode base using `--base`), then its
+`encoder-qualification` mode with the matching frozen development receipt.
+
+### Bounded-memory Dart CSLS primitive
+
+The pure-Dart `reciprocalCsls` is exposed in folio_core for future
+worker/isolate integration. Rather than allocate score tiles, it streams
+individual pairwise scores twice and retains typed top-k / best-two
+summaries. It preflights both score calls and typed-array summary cells
+using exact integer arithmetic, and rejects nonfinite scores. It is
+synchronous and exhaustive; do not call it on the UI thread for large
+inputs. It is not integrated into a reader default.
+
+[Local receipt](benchmarks/tatoeba-dart-csls.json): identical edge sets,
+scores and directional margins in 144 dense-reference comparisons
+(12 real qualification matrices, four neighborhood sizes, three margin
+floors). A 2,048 x 3,072 synthetic 16-dimensional scale fixture completed
+12,582,912 score calls with a conservative 71,680 summary-cell budget.
+This is not a measured peak memory figure, mobile latency measurement,
+or quality improvement. The standalone `tool/verify_dart_csls.dart`
+also checks strict ties, both no-partial-result budgets and nonfinite scores.
+
+### Independent natural chapter-boundary source: Liber de causis
+
+[Source audit](benchmarks/causis-source-audit.json): exact edition hashes
+from the Arabic and Latin Corpus v0.4.0, [DOI](https://doi.org/10.5281/zenodo.21065898).
+Arabic Badawi 1955 and Latin Pattin 1966 / Gerard of Cremona each declare
+CC BY-SA 4.0 in their TEI headers. This material is **Tier B, local benchmark
+only**: no TEI text, text windows or vectors added to the app or Git.
+There are 31 Arabic and 32 Latin chapters; the unnumbered Latin chapter
+following IV represents a natural division of Arabic IV (two target
+reference edges). The reference label is editorial chapter membership,
+not reviewed sentence/word alignment or a verified natural omission.
+`tool/prepare_causis_benchmark.py` verifies source bytes and licences,
+extracts heading-free text and fixed 32-word windows; the local
+encoding inputs contain no reference IDs.
+
+[Historical run](benchmarks/causis-receipt.json): 436 unique local E5-small
+windows, none truncated. Apply the previously frozen gap/window parameters
+without refitting. On the intact historical book, reciprocal CSLS finds
+24/32 reference edges with zero wrong edges, the gap path 20/32 with zero
+wrong, and the contrast-filtered path only 1/32 with zero wrong. **None
+recovers either edge of the natural Arabic IV split.** Across three
+overlapping probes and one disjoint probe (82 repeated reference edges),
+the reciprocal/path/filtered variants return respectively 63/6, 53/2,
+and 3/0 correct/wrong edges. The contrast filter is much too conservative
+for this work, even though it removes the disjoint errors.
+
+This is a failed historical transfer qualification, worth retaining:
+develop a size-aware split candidate and a less brittle contrast guard on
+a separate development work, then test on a further untouched work.
+Do not tune on this receipt or infer true translation omissions.
+
+Reproduction (local files only):
+```sh
+python tool/prepare_causis_benchmark.py /path/to/arabic.xml /path/to/latin.xml /tmp/causis
+/tmp/tatoeba-encode /tmp/causis/encoding.json /path/to/e5-small.gguf /tmp/causis-vectors.jsonl
+dart run tool/benchmark_causis.dart /tmp/causis/encoding.json /tmp/causis/chapters.json /tmp/causis-vectors.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_streaming_csls.py /tmp/tatoeba/qualification.json /tmp/qual-query.jsonl --dart-matrices /tmp/csls-matrices.json
+dart run tool/verify_dart_csls.dart /tmp/csls-matrices.json
+```

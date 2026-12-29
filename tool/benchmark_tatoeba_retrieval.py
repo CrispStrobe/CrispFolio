@@ -14,7 +14,8 @@ from scipy.optimize import linear_sum_assignment
 MODEL = "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8"
 INPUTS = {"development": "0f197368b38114fb6f94ec4e50b7c5c949829855e07d7664fa355a4d3ac1ba31",
           "qualification": "6c12b651bd6afee590b1fcadb708d8a754779607627e45769e3fd0abf3de4412",
-          "confirmation": "c6e4f1a32e58b01a1b22d8c7f198b3359868d9fe77847f7693457cde44df7619"}
+          "confirmation": "c6e4f1a32e58b01a1b22d8c7f198b3359868d9fe77847f7693457cde44df7619",
+          "encoder-qualification": "d65cfffe6f4ead5ee37c73ba203f07379335144119782dbbb2a4b945fe66bd5e"}
 RULE = ("Same fixed policy in both languages; each development scenario must have no more wrong-reference "
         "edges or absent-direction edges than reciprocal CSLS k10, and at least 90% precision when "
         "overlap exists. Maximize total correct edges, then minimize false edges, stable grid ties. "
@@ -30,7 +31,7 @@ def json_bytes(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode()
 
 
-def load(split, data_path, vector_path, *, prompt="query: ", embeddings=False):
+def load(split, data_path, vector_path, *, prompt="query: ", embeddings=False, model=MODEL, dimension=384):
     raw = Path(data_path).read_bytes()
     if digest(raw) != INPUTS[split]:
         raise ValueError("Wrong prepared input")
@@ -41,14 +42,14 @@ def load(split, data_path, vector_path, *, prompt="query: ", embeddings=False):
     raw_vectors = Path(vector_path).read_bytes()
     records = [json.loads(line) for line in raw_vectors.splitlines()]
     identity = {"format": "crispfolio-semantic-diagnostic-v1", "inputSha256": INPUTS[split],
-                "modelSha256": MODEL, "prompt": prompt, "count": len(texts),
+                "modelSha256": model, "prompt": prompt, "count": len(texts),
                 "sequenceSha256": digest(json_bytes(texts))}
     if not records or records[0] != identity or len(records) != len(texts)+1:
         raise ValueError("Wrong vector identity or count")
     vectors = {}
     for i, row in enumerate(records[1:]):
         v = np.asarray(row["vector"], dtype=np.float64)
-        if row["index"] != i or row["truncated"] is not False or v.shape != (384,) or not np.isfinite(v).all() or abs(np.linalg.norm(v)-1) > 1e-4:
+        if row["index"] != i or row["truncated"] is not False or v.shape != (dimension,) or not np.isfinite(v).all() or abs(np.linalg.norm(v)-1) > 1e-4:
             raise ValueError("Invalid, truncated, or non-unit vector")
         vectors[texts[i]] = v
     tables = {}

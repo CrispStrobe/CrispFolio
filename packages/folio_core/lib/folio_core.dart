@@ -63,6 +63,7 @@ export 'src/rights.dart';
 export 'src/same_words.dart';
 export 'src/scansion.dart';
 export 'src/senses.dart';
+export 'src/semantic_csls.dart';
 export 'src/similar.dart' show similar;
 export 'src/source_graph.dart';
 export 'src/source_recensions.dart';
