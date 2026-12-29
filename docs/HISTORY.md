@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **SCH-04 · Four-level scholarly identity, script/title variants, and short-name guards.**
+  Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
+  [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
+  reviewed cross-tradition authors and 29 works across Arabic, Judaeo-Arabic, Hebrew, Greek, Latin,
+  Sanskrit, Persian, German, and French; added `ambiguousShortAuthorNames` guards and automated
+  `authors.dart` alias auditing against bare shared short names; added `folio identity` CLI/MCP
+  command; and integrated canonical IDs, script/title variant strips, and cross-script title search
+  into [`AuthorPage`](../app/lib/pages/authors_page.dart) and `WorkPage` (with DE/FR localization).
+
 - **[Latin sentence roles](LATIN_WORDS.md#reading-uncertain-dependencies).** Measured tentative roles against three treebanks, kept numbered references together in sentence study and expanded proper names, ordinal variants, pronouns and irregular plurals.
 
 - **Study navigation.** Added a menu for the visible word, passage or
@@ -117,6 +126,7 @@ Completed plan items and lanes, newest first.
   Bellum Alexandrinum retrieval selected 41/48 and 44/48 held-out targets,
   vs 10/48 length-only in each direction. No production default changes,
   text/link uploads, or new reader pins; references are not sentence gold.
+>>>>>>> origin/main
 
 - **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
   Shared encoder passes for seven extraction methods; local AOT completed

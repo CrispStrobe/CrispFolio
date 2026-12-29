@@ -669,21 +669,26 @@ and receipt from the [pin manifest](../tool/medieval_scta_sentences_published.js
 It verifies the receipt, downloads each file, checks its digest and component grants,
 and collects contributor names from the retained headers.
 
-## 29 December 2026 · remaining SCTA live catalogue audit
+## 29 December 2026 · remaining SCTA publication
 
 The [component-level review](../tool/medieval_scta_remaining_audit.json) covers all 142
 previously unpinned reader records, comprising 11,891 source components. It identifies
 134 eligible selections (11,641 components): 13 Tier A and 121 Tier B. The review
 records 235 components carrying NoDerivatives notices, 13 with contradictory licence
 labels/links and two without a usable grant or text. Eight works are entirely withheld;
-three have eligible portions only. The original live downloads for those eleven are
-disabled before the new selections are published. All other reviewed live entries are
-to be replaced by immutable verified witnesses, not a second live fallback.
+three have eligible portions only. The mixed selections include 1/3 components of Gratian
+(gd13aa), 45/215 of Peter of Spain’s De anima and 49/99 of Rothwell’s commentary.
+The 210 SCTA reader entries use immutable downloads with SHA-256 checks.
+
+The [publication receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/765ef5789e4c38d8638c8d403a0e922d051cee13/audit/medieval_d1aadc5ed4bad08ad3851e5663d28bf2d90cdb5392d8bb6e75d39dfc6db9bce9.json)
+at HF revision `765ef5789e4c38d8638c8d403a0e922d051cee13` records the reviewed
+selections. The [reader pins](../tool/medieval_scta_remaining_published.json)
+preserve each selection’s language, credit, licence, path and digest.
 
 Explicit component grants prevail over the general SCTA contributor policy.
 Retained components preserve their original header and sequence, separated by licence
 where necessary. Three already-mirrored Scotist witnesses have identical payload
-hashes and will reuse the existing catalogue records. Two Las Casas works were
+hashes and reuse the existing catalogue records. Two Las Casas works were
 incorrectly labelled Latin in the upstream inventory; their reading language is
 Spanish. The three Spanish and 131 Latin selections are reading texts, not a guarantee
 of complete historical editions or corrected critical transcriptions.

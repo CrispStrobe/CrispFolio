@@ -1,13 +1,15 @@
 """Verify exact SCTA publication receipt, catalogue, manifest and payloads."""
 import argparse
+import hashlib
+import io
+import xml.etree.ElementTree as ET
 import json
 import re
 
 from audit_scta_remaining import grant
-from integrate_doctrina import credit_selection
 from integrate_lta_expansion import remote
 from mirror_doctrina import GRANTS
-from mirror_medieval_priority import xml, NS
+from mirror_medieval_priority import NS
 from mirror_medieval_texts import snapshot
 from mirror_scta_remaining import REGISTRY
 
@@ -49,14 +51,38 @@ def pins(revision, receipt, raw, audit):
 
 
 def verify(row, data):
-    credit_selection(row, data)
+    if len(data) != row['bytes'] or hashlib.sha256(data).hexdigest() != row['sha256']:
+        raise ValueError('SCTA payload mismatch: ' + row['id'])
+    if re.search(rb'<!\s*(?:DOCTYPE|ENTITY)\b', data, re.I):
+        raise ValueError('Unsafe XML declaration')
     raw_licence = 'public_domain' if row['licence']=='LicenseRef-Public-Domain' else row['licence']
     permitted = next(k for k,(licence,tier,_) in GRANTS.items()
                      if (licence,tier)==(raw_licence,row['tier']))
-    root = xml(data)
-    if (root.tag != NS+'teiCorpus' or len(root)!=row['components']
-            or any(d.tag!=NS+'TEI' or grant(d)!=permitted for d in root)):
-        raise ValueError('Restricted component or wrong coverage '+row['id'])
+    # Bound memory by one component, even for the 842-document Suárez corpus.
+    names = set()
+    depth = count = 0
+    for event, node in ET.iterparse(io.BytesIO(data), events=('start', 'end')):
+        if event == 'start':
+            depth += 1
+            if depth == 1 and node.tag != NS+'teiCorpus':
+                raise ValueError('Expected SCTA corpus ' + row['id'])
+            continue
+        if node.tag == NS+'titleStmt':
+            for target in (NS+'editor', NS+'respStmt/'+NS+'name'):
+                for editor in node.findall(target):
+                    name = ' '.join(''.join(editor.itertext()).split())
+                    if name:
+                        names.add(name)
+        if depth == 2:
+            if node.tag != NS+'TEI' or grant(node) != permitted:
+                raise ValueError('Restricted component ' + row['id'])
+            count += 1
+            node.clear()
+        depth -= 1
+    if not count or count != row['components']:
+        raise ValueError('Wrong coverage ' + row['id'])
+    if names:
+        row['credit'] += ' Contributors: ' + ', '.join(sorted(names)) + '.'
 
 
 def check_index(revision, receipt):

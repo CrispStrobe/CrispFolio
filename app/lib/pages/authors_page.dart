@@ -127,6 +127,8 @@ class _AuthorPageState extends State<AuthorPage> {
           work: w,
           names: [
             plainName(w.shownTitle),
+            ...allWorkSearchVariants(author.author, w.title),
+            ...allWorkSearchVariants(author.author, w.shownTitle),
             for (final t in w.translators) plainName(t),
             for (final t in w.variants) plainName(t.facts.title),
           ],
@@ -139,13 +141,23 @@ class _AuthorPageState extends State<AuthorPage> {
   @override
   Widget build(BuildContext context) {
     final words = FolioWords.of(context), works = widget.author.works;
-    final query = plainName(_query);
-    final found = query.isEmpty
+    final trimmedQuery = _query.trim();
+    final queryKeys = trimmedQuery.isEmpty
+        ? const <String>[]
+        : {
+            plainName(trimmedQuery),
+            fold(trimmedQuery, 'grc'),
+            fold(trimmedQuery, 'ar'),
+            fold(trimmedQuery, 'he'),
+            ...judaeoArabicSearchKeys(trimmedQuery),
+          }.where((k) => k.isNotEmpty).toList(growable: false);
+    final found = queryKeys.isEmpty
         ? works
         : [
             for (final entry in _indexedWorks())
-              if (entry.names.any((n) => n.contains(query))) entry.work,
+              if (entry.names.any((n) => queryKeys.any(n.contains))) entry.work,
           ];
+    final authorRecord = lookupScholarlyAuthor(widget.author.author);
     return Scaffold(
       appBar: AppBar(title: Text(shownAuthor(widget.author.author))),
       bottomNavigationBar: const StatusBar(),
@@ -161,6 +173,16 @@ class _AuthorPageState extends State<AuthorPage> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (authorRecord != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _ScholarlyAuthorityStrip(
+                            canonicalId: authorRecord.id,
+                            floruit: authorRecord.floruit,
+                            variantsLabel: tr('Script variants'),
+                            variants: authorRecord.scriptVariants,
+                          ),
+                        ),
                       if (works.length > 12)
                         TextField(
                           onChanged: (text) => setState(() => _query = text),
@@ -223,12 +245,24 @@ class _WorkPageState extends State<WorkPage> {
     final shelf = ShelfScope.of(context);
     final work = widget.work;
     _syncFutures(shelf);
+    final workRecord = lookupScholarlyWork(work.title, author: work.author);
+    final authorRecord = work.author.isEmpty ? null : lookupScholarlyAuthor(work.author);
     return PageFrame(
       title: work.shownTitle,
       children: [
         // The title of a Bible is its author already.
         if (work.author != work.title && work.author.isNotEmpty)
           Text(shownAuthor(work.author), style: Theme.of(context).textTheme.titleMedium),
+        if (workRecord != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 4),
+            child: _ScholarlyAuthorityStrip(
+              canonicalId: workRecord.id,
+              floruit: authorRecord?.floruit ?? '',
+              variantsLabel: tr('Title variants'),
+              variants: workRecord.titleVariants,
+            ),
+          ),
         WorkTexts(work),
         if (_related case final related?)
           FutureBuilder<List<(CorpusWork, CorpusText?)?>>(
@@ -262,6 +296,82 @@ class _WorkPageState extends State<WorkPage> {
                 },
           ),
       ],
+    );
+  }
+}
+
+/// Compact canonical authority metadata and multilingual script/title variants (`SCH-04`).
+class _ScholarlyAuthorityStrip extends StatelessWidget {
+  const _ScholarlyAuthorityStrip({
+    required this.canonicalId,
+    required this.variantsLabel,
+    required this.variants,
+    this.floruit = '',
+  });
+
+  final String canonicalId;
+  final String floruit;
+  final String variantsLabel;
+  final Map<String, List<String>> variants;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                '${tr('Canonical ID')}: $canonicalId',
+                style: textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  fontFamily: 'monospace',
+                ),
+              ),
+              if (floruit.isNotEmpty)
+                Text(floruit, style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            ],
+          ),
+          if (variants.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              variantsLabel,
+              style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final entry in variants.entries)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHighest.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      '${entry.key}: ${entry.value.join(', ')}',
+                      style: textTheme.bodySmall,
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

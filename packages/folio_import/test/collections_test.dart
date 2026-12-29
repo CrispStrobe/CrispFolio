@@ -1712,13 +1712,31 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(
-        scta,
-        hasLength(207),
-      ); // Unfiltered mixed/restricted downloads withheld until publication.
-      expect(scta.any((w) => w.id == 'scta.wodehamlectura'), isFalse);
-      expect(scta.any((w) => w.id == 'scta.qda'), isFalse);
-      expect(scta.any((w) => w.id == 'scta.hispanusdeanima'), isFalse);
+      expect(scta, hasLength(210));
+      final ids = scta.map((w) => w.id).toSet();
+      expect(ids, hasLength(scta.length));
+      for (final held in const [
+        'scta.wodehamlectura',
+        'scta.qda',
+        'scta.anconacommentary',
+        'scta.turrettinusinstitutio',
+        'scta.gilesromaquodlibeta',
+        'scta.mirecourtcommentary',
+        'scta.picoapologia',
+        'scta.melanderdeanima',
+      ]) {
+        expect(ids, isNot(contains(held)));
+      }
+      for (final pair in const {
+        'scta.gd13aa': '1/3',
+        'scta.hispanusdeanima': '45/215',
+        'scta.rothwellcommentary': '49/99',
+      }.entries) {
+        expect(
+          scta.singleWhere((w) => w.id == pair.key).edition,
+          contains('(${pair.value} components,'),
+        );
+      }
       expect(scta.any((w) => w.id == 'scta.dinkelsbuhllectura'), isFalse);
       final partial = scta.singleWhere((w) => w.id == 'scta.hiltalingencommentary');
       expect(partial.edition, contains('27/35'));
@@ -1733,7 +1751,7 @@ void main() {
         }),
         throwsFormatException,
       );
-      expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
+      expect(ids, isNot(contains('scta.summahalensis')));
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
         named('bonaventure').entry(bonaventure.first).info().licence.id,
@@ -1915,19 +1933,31 @@ void main() {
   test('SCTA verified reading texts preserve grants and pinned URLs', () async {
     final collection = named('scta');
     final works = await worksOf(collection);
+    const storeIds = {
+      'scta.ans3av',
+      'scta.augustinedecivitatedei',
+      'scta.augustinedetrinitate',
+      'scta.ctd99a',
+      'scta.dionysiusangelica',
+      'scta.dionysiusecclesiastica',
+      'scta.faw3vv',
+      'scta.gd13aa',
+      'scta.gratiandecretum',
+      'scta.hispanusangelica',
+      'scta.hispanusecclesiastica',
+      'scta.liberextra',
+      'scta.lombardsententia-by',
+      'scta.lombardsententia-pd',
+      'scta.olivicommentary-pd',
+      'scta.vargasdeanima',
+    };
+    expect(works.map((w) => w.id), containsAll(storeIds));
     for (final work in works) {
       final entry = collection.entry(work);
       expect(entry.info().licence.openCorpus, isTrue);
-      final permissive = const {
-        'scta.lombardsententia-by',
-        'scta.lombardsententia-pd',
-        'scta.olivicommentary-pd',
-      }.contains(work.id);
+      final permissive = storeIds.contains(work.id);
       expect(entry.info().licence.storeSafe, permissive);
-      if (!work.place.startsWith('authors/')) {
-        expect(work.id, isNot(anyOf('scta.plaoulcommentary', 'scta.plaoulreportatio')));
-        continue;
-      }
+      expect(work.place, startsWith('authors/'));
       final [path, revision, digest] = work.place.split('|');
       expect(path, endsWith('/${work.language}-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
@@ -2165,7 +2195,10 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, anyOf(0, 11)); // Staged metadata is not exposed until verified publication.
+      expect(
+        textorCount,
+        anyOf(0, 11),
+      ); // Staged metadata is not exposed until verified publication.
       expect(works, hasLength(store ? 13 : 49 + textorCount));
       for (final work in works) {
         final entry = collection.entry(work);

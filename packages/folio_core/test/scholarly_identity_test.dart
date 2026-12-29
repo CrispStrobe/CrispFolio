@@ -1,0 +1,152 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+PackInfo _pack(
+  String id,
+  String title, {
+  String? author,
+  String language = 'en',
+  String? translator,
+  String references = 'plain',
+}) => PackInfo(
+  id: id,
+  title: title,
+  author: author,
+  language: language,
+  translator: translator,
+  licence: Licence.parse('CC0-1.0'),
+  attribution: 'Test',
+  source: 'test',
+  references: references,
+);
+
+void main() {
+  test('SCH-04 computes stable four-level IDs across languages, scripts, and translators', () {
+    final jrbGuide = ScholarlyIdentity.fromPackInfo(
+      _pack('guide-jrb-munk', 'דלאלה אלחאירין', author: 'מוסי בן מימון', language: 'jrb'),
+    );
+    final heGuide = ScholarlyIdentity.fromPackInfo(
+      _pack(
+        'guide-he-tibbon',
+        'מורה נבוכים',
+        author: 'רמב״ם',
+        language: 'he',
+        translator: 'Samuel ibn Tibbon',
+      ),
+    );
+    final enGuide = ScholarlyIdentity.fromPackInfo(
+      _pack(
+        'guide-en-friedlander',
+        'The Guide for the Perplexed',
+        author: 'Moses Maimonides',
+        language: 'en',
+        translator: 'Michael Friedländer',
+      ),
+    );
+
+    // Author ID and Work ID are identical across Judaeo-Arabic, Hebrew, and English!
+    expect(jrbGuide.authorId, 'author:maimonides');
+    expect(heGuide.authorId, 'author:maimonides');
+    expect(enGuide.authorId, 'author:maimonides');
+    expect(jrbGuide.workId, 'work:maimonides/guide-for-the-perplexed');
+    expect(heGuide.workId, 'work:maimonides/guide-for-the-perplexed');
+    expect(enGuide.workId, 'work:maimonides/guide-for-the-perplexed');
+
+    // Translation IDs distinguish original Judaeo-Arabic from named Hebrew and English translations.
+    expect(jrbGuide.translationId, 'translation:maimonides/guide-for-the-perplexed:jrb:original');
+    expect(
+      heGuide.translationId,
+      'translation:maimonides/guide-for-the-perplexed:he:samuel-ibn-tibbon',
+    );
+    expect(
+      enGuide.translationId,
+      'translation:maimonides/guide-for-the-perplexed:en:michael-friedlander',
+    );
+
+    // Edition IDs stay exact and distinct.
+    expect(jrbGuide.editionId, 'guide-jrb-munk');
+    expect(heGuide.editionId, 'guide-he-tibbon');
+    expect(enGuide.editionId, 'guide-en-friedlander');
+
+    final json = heGuide.toJson();
+    expect(json['authorId'], 'author:maimonides');
+    expect(json['workId'], 'work:maimonides/guide-for-the-perplexed');
+    expect(json['translator'], 'Samuel ibn Tibbon');
+  });
+
+  test(
+    'SCH-04 cross-script lookup resolves Arabic, Judaeo-Arabic, Hebrew, Greek, Latin, and Sanskrit',
+    () {
+      expect(lookupScholarlyAuthor('أرسطو')?.id, 'author:aristotle');
+      expect(lookupScholarlyAuthor('Ἀριστοτέλης')?.id, 'author:aristotle');
+      expect(lookupScholarlyAuthor('אריסטו')?.id, 'author:aristotle');
+      expect(lookupScholarlyAuthor('ابن سينا')?.id, 'author:ibn-sina');
+      expect(lookupScholarlyAuthor('Avicenna')?.id, 'author:ibn-sina');
+      expect(lookupScholarlyAuthor('אבן רשד')?.id, 'author:ibn-rushd');
+      expect(lookupScholarlyAuthor('शङ्कर')?.id, 'author:shankara');
+      expect(lookupScholarlyAuthor('अश्वघोष')?.id, 'author:asvaghosa');
+
+      expect(lookupScholarlyWork('دلالة الحائرين')?.id, 'work:maimonides/guide-for-the-perplexed');
+      expect(lookupScholarlyWork('דלאלה אלחאירין')?.id, 'work:maimonides/guide-for-the-perplexed');
+      expect(lookupScholarlyWork('מורה נבוכים')?.id, 'work:maimonides/guide-for-the-perplexed');
+      expect(lookupScholarlyWork('Πολιτεία')?.id, 'work:plato/republic');
+      expect(lookupScholarlyWork('كتاب الشفاء')?.id, 'work:ibn-sina/kitab-al-shifa');
+      expect(lookupScholarlyWork('योगसूत्र')?.id, 'work:patanjali/yogasutra');
+      expect(lookupScholarlyWork('बुद्धचरित')?.id, 'work:asvaghosa/buddhacarita');
+
+      expect(
+        allWorkSearchVariants('Maimonides', 'Guide for the Perplexed'),
+        containsAll(['guide for the perplexed', 'מורה נבוכים', 'دلالة الحائرين']),
+      );
+    },
+  );
+
+  test('SCH-04 refuses to auto-merge bare shared short author names', () {
+    for (final bare in [
+      'Gregory',
+      'John',
+      'Dionysius',
+      'Hilary',
+      'Fulgentius',
+      'Victor',
+      'Paulinus',
+      'Remigius',
+      'Ibn Ezra',
+      'Ibn Tibbon',
+      'Thomas',
+      'William',
+    ]) {
+      expect(isAmbiguousShortAuthorName(bare), isTrue, reason: bare);
+      expect(lookupScholarlyAuthor(bare), isNull, reason: bare);
+    }
+
+    final bareThomas = ScholarlyIdentity.fromPackInfo(
+      _pack('unknown-thomas', 'Sermones', author: 'Thomas', language: 'la'),
+    );
+    expect(bareThomas.ambiguousAuthor, isTrue);
+    expect(bareThomas.authorRecord, isNull);
+    expect(bareThomas.authorId, isNot('author:thomas-aquinas'));
+
+    final aquinas = ScholarlyIdentity.fromPackInfo(
+      _pack('st-1', 'Summa theologiae', author: 'Thomas Aquinas', language: 'la'),
+    );
+    expect(aquinas.ambiguousAuthor, isFalse);
+    expect(aquinas.authorId, 'author:thomas-aquinas');
+  });
+
+  test('SCH-04 audits authors.dart and canonical registry for shared short-name collisions', () {
+    // 1. Curated canonicalScholarlyAuthors itself contains zero ambiguous short aliases.
+    final canonicalAliasMap = {
+      for (final a in canonicalScholarlyAuthors) a.preferredName: a.aliases,
+    };
+    expect(auditAuthorAliasesForSharedShortNames(canonicalAliasMap), isEmpty);
+
+    // 2. Real production alias table in authors.dart contains zero bare ambiguous short names.
+    final prodViolations = auditAuthorAliasesForSharedShortNames(knownAuthorAliasTable);
+    expect(
+      prodViolations,
+      isEmpty,
+      reason: 'Bare ambiguous short author aliases found in authors.dart: $prodViolations',
+    );
+  });
+}
