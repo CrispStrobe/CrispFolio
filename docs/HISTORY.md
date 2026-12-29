@@ -13,6 +13,16 @@ Completed plan items and lanes, newest first.
   editions can open without loading all the collection indexes. The index
   test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
   as the pinned Plaoul selections and Bonaventure transcription.
+- **[ARI-06 encoder agreement and semantic retrieval](ALIGNMENT_BENCHMARKS.md).**
+  Verified existing MIT E5-small model; evaluated the same 139 word-reference
+  segments and two prespecified cross-encoder intersections. Greek–Latin
+  fixed mutual-best achieved 80.9% precision and 26.9% recall on held-out
+  references; Propertius's development-selected intersection achieved 87.6%
+  and 24.8%. Added bidirectional semantic retrieval and the CC BY-SA 4.0
+  LDLT Latin prose reference audit (320 paired editorial addresses).
+  Bellum Alexandrinum retrieval selected 41/48 and 44/48 held-out targets,
+  vs 10/48 length-only in each direction. No production default changes,
+  text/link uploads, or new reader pins; references are not sentence gold.
 
 - **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
   Shared encoder passes for seven extraction methods; local AOT completed
