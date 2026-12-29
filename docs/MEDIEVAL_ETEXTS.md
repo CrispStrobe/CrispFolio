@@ -760,8 +760,7 @@ verses; 35 page markers) passed structural checks; local reader import
 produced 1,298 passages and 8,561 tokens. Independent print collation has
 not been performed. The [separate publisher](../tool/mirror_textor_second.py)
 checks the source hash, complete numbering, grant and manifest/receipt
-consistency. The reader offer must stay inactive until the exact published
-HF revision and payload are read back and verified.
+consistency. Publication succeeded at HF revision `a9875db4059a596cf291aedd8eb2df94b96674ed`. The receipt and compressed/uncompressed SHA-256 digests were independently read back. The pinned reader offer is now active (12 Textor research witnesses).
 
 Five named editions remain withheld because underlying modern-base rights
 are unresolved: Dandolo, Cronica Sicilie (editor-authorized digital edition,
@@ -796,6 +795,44 @@ Retain eligible source annotations (e.g. entities and textual divisions)
 separately where useful; record AI-assisted analytical layers as such, never
 as independently verified reference data. Do not copy the full catalogue on
 the strength of the application's licence or an individual edition's grant.
+
+### Comparative reading quality and expanded Textor acquisition
+
+A page-anchored TEI comparison uses the actual pinned openMGH bytes and exact
+live Textor exports, preserving editorial reading branches, excluding apparatus
+and normalizing line-end hyphenation. Across ten pairs, there are 2,141 compared
+pages and 417,903 matching openMGH/Textor reading tokens out of 418,709 openMGH
+tokens on those pages. Nine volume comparisons cover the same page set; the
+Erchempert comparison covers the corresponding 32-page component in a collected
+volume. This agreement does not measure accuracy against the printed edition.
+Differences include page-boundary joins, headings, tokenization and potentially
+changed readings. At least some probable OCR errors are shared. Textor provides
+3,184 paragraph elements across these reading tracks, compared with zero in the
+corresponding openMGH TEI (which has other structural elements).
+The Tier A openMGH originals remain available and are not superseded.
+Textor's richer structure and entity markup justify separately marked Tier B
+annotated reading offers, not a claim of systematically corrected critical text.
+
+The [expanded audit](../tool/medieval_textor_expanded_audit.json) contains 47
+review records (including one unavailable export and the existing Panormita).
+It approves 18 witnesses: ten annotated openMGH derivatives and eight independent
+critical readings (Grassis, Patrizi and six Boncompagno works or book-level
+editions). Boncompagno's Liber X is explicitly a partial edition, prologue and
+tables I–III; Basso/Piavento cover books I and IV separately. Other modern print
+reproductions, OCR-derived editions and uncertain upstream rights remain held.
+Each grant is based on the exact edition, not the catalogue-wide licence.
+Staging creates checksummed compressed TEI with original reading tracks and
+referenced entity definitions, excluding translations and separate AI-assisted
+analytical claims; inline annotations remain source-supplied. Neither reading
+accuracy nor entity labels have been independently collated/validated.
+Activate new offers only after HF read-back at an immutable revision.
+
+The [catalogue inventory](../tool/medieval_textor_catalogue_inventory.json)
+captures 8,301 unique source identifiers in 8,304 parsed cards, classified by
+the provider's source labels (520 Textor, 186 MGH, and other collections).
+The provider reports 8,328 records; discrepancies and duplicate cards are
+recorded. Prioritize the 520 Textor candidates and the exact per-edition
+rights and textual-quality gates before acquiring external derivatives.
 
 ### Independent candidates for previously withheld SCTA works
 

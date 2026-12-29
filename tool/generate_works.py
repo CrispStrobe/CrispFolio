@@ -11,6 +11,7 @@ packages/folio_import/tool/check_works.dart makes.
 """
 import collections
 import glob
+import hashlib
 import html
 import json
 import os
@@ -1344,8 +1345,44 @@ def medieval_priority(collection):
             yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
                       '|'.join((w['path'], batch['revision'], w['sha256'])), w['licence'], w['credit'],
                       description=w['notes'], source_url=w['url'])
+    if collection == 'medieval-tei-research':
+        yield from verified_textor_batches()
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
+
+
+def verified_textor_batches():
+    """Only import immutable publication receipts and their matching reader pins."""
+    seen = set()
+    for pins_path in sorted(glob.glob(HERE + '/tool/medieval_textor_*_published.json')):
+        base = pins_path.removesuffix('_published.json')
+        with open(base + '_receipt.json', 'rb') as f:
+            raw = f.read()
+        receipt = json.loads(raw)
+        batch = json.loads(read(pins_path))
+        review = json.loads(read(base + '_audit.json'))
+        expected = {w['reader_id']: w for w in receipt['published']}
+        if (receipt['registry'] != review
+                or batch['receipt'] != 'audit/medieval_' + hashlib.sha256(raw).hexdigest() + '.json'
+                or not re.fullmatch(r'[0-9a-f]{40}', batch['revision'])
+                or len(expected) != len(receipt['published'])
+                or len(batch['files']) != len(expected)
+                or {w['id'] for w in batch['files']} != set(expected)):
+            raise ValueError('Unverified Textor batch: ' + pins_path)
+        for w in batch['files']:
+            e = expected[w['id']]
+            if (w['id'] in seen or not w['id'].startswith('medieval-tei-research.textor-')
+                    or w['licence'] not in ('CC-BY-NC-SA-4.0','CC-BY-SA-4.0')
+                    or w['tier'] != 'B' or w['language'] != 'la'
+                    or any(w[k] != e[k] for k in ('path','sha256','bytes','licence','tier','language',
+                                                  'uncompressed_bytes','uncompressed_sha256','source_sha256',
+                                                  'credit','notes'))
+                    or not w['path'].endswith('/la-tei.xml.gz') or w['bytes'] <= 0):
+                raise ValueError('Unverified Textor witness ' + w['id'])
+            seen.add(w['id'])
+            yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                      '|'.join((w['path'], batch['revision'], w['sha256'])), w['licence'], w['credit'],
+                      description=w['notes'], source_url=w['url'])
 
 
 def medieval_ocr():

@@ -10,8 +10,8 @@
     "proofread-ocr-rights-review": 7,
     "existing-tier-a-source": 5,
     "hold-modern-base-rights": 5,
-    "approved-pending-publication": 1,
-    "hold-upstream-provenance": 2
+    "hold-upstream-provenance": 2,
+    "published-tier-b": 1
   },
   "editions": [
     {
@@ -190,14 +190,15 @@
       "id": "castellano-venetiane-pacis",
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "e6847648f7e6b92cc0effce126e32f808d9d81dabf10c29c4a8e51527f82cc82",
-      "textor_status": "approved-pending-publication",
-      "priority": "approved-pending-publication",
-      "notes": "Exact archived introduction identifies Monticolo 1900–1901, pp. 485–519; Vescovo's corrected digital edition is explicitly CC BY-NC-SA 4.0. Both books, 1,233 numbered verses. See separate second audit; no reader activation before verified HF publication.",
+      "textor_status": "published-tier-b",
+      "priority": "published-tier-b",
+      "notes": "Exact archived introduction identifies Monticolo 1900–1901, pp. 485–519; Vescovo's corrected digital edition is explicitly CC BY-NC-SA 4.0. Both books, 1,233 numbered verses. See separate second audit; Verified HF publication and reader pin.",
       "evidence_urls": [
         "https://www.detail-aracne.it/exist/apps/aracne/sites/ara81/index.html",
         "https://www.poetiditalia.it/testo/testo/ordinata/pf150301"
       ],
-      "second_audit": "medieval_textor_second_audit.json"
+      "second_audit": "medieval_textor_second_audit.json",
+      "publication_revision": "a9875db4059a596cf291aedd8eb2df94b96674ed"
     },
     {
       "id": "chronica-monasterii-casinensis",
