@@ -4,6 +4,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **SCH-03 · Multilingual terminology concordance browser.** Added
+  [`TerminologyConcordancePage`](../app/lib/pages/term_concordance_page.dart)
+  reachable from `SearchAllPage`, letting readers browse multilingual
+  philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, Greek and Latin,
+  inspect attributed passage matches extracted from installed editions, filter
+  by review status and language, distinguish automatic suggestions from
+  reviewed/editorial equivalents, and jump directly back to the exact passage
+  in the reader. Localized in German and French and verified in
+  [`term_concordance_page_test.dart`](../app/test/term_concordance_page_test.dart)
+  including narrow-phone (`360×740`) rendering.
+- **SCH-09 · Transposition detection and manuscript apparatus filters.** Added
+  `VariantKind.transposition`, explicit TEI `cert`/`certainty` handling,
+  overlapping-span detection (`apparatusEntriesOverlap`,
+  `overlappingApparatusIndices`), and `filterApparatus` to
+  [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart),
+  plus the interactive [`ManuscriptApparatusPanel`](../app/lib/parts/details/apparatus.dart)
+  under Passage Details → Readings with `VariantKind` filter chips, uncertain
+  and overlapping toggles, and non-destructive abbreviation expansion preview.
+  Verified in [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
+  and [`manuscript_apparatus_ui_test.dart`](../app/test/manuscript_apparatus_ui_test.dart).
 - **[Pages release 9c1721fe](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472847903).**
   Passed 544 Dart and 200 Flutter tests with six skips. Verified all 237
   tracked files and 84 model entries on Pages. Live Chromium opened Lane

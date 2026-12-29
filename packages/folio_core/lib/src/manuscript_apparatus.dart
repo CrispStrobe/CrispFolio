@@ -20,6 +20,9 @@ enum VariantKind {
   /// Witness substitutes a different reading (different words).
   substitution,
 
+  /// Witness reorders the same words (word-order transposition).
+  transposition,
+
   /// Reading differs only in spelling, case, punctuation, or diacritics.
   orthography,
 
@@ -246,11 +249,15 @@ List<ApparatusEntry> extractApparatus(Pack pack, int passage) {
     final reading = (a.data['text'] ?? '').trim();
     final witnesses = _parseWitnesses(a.data['wit'] ?? a.data['source'] ?? '');
     final kind = _classifyVariant(a, lemma, reading, lang);
-    final certainty = switch (kind) {
-      VariantKind.unclear || VariantKind.lacuna => 'uncertain',
-      VariantKind.expansion || VariantKind.correction => 'editorial',
-      _ => 'attested',
-    };
+    final rawCert = (a.data['cert'] ?? a.data['certainty'] ?? '').trim().toLowerCase();
+    final certainty =
+        rawCert == 'low' || rawCert == 'medium' || rawCert == 'unknown' || rawCert == 'uncertain'
+        ? 'uncertain'
+        : switch (kind) {
+            VariantKind.unclear || VariantKind.lacuna => 'uncertain',
+            VariantKind.expansion || VariantKind.correction => 'editorial',
+            _ => 'attested',
+          };
     out.add(
       ApparatusEntry(
         type: a.type,
@@ -267,6 +274,53 @@ List<ApparatusEntry> extractApparatus(Pack pack, int passage) {
     );
   }
   return out;
+}
+
+/// Whether two [ApparatusEntry] spans overlap on at least one token (or occupy
+/// the same zero-width insertion point, or insert strictly inside the other span).
+bool apparatusEntriesOverlap(ApparatusEntry a, ApparatusEntry b) {
+  final aEmpty = a.end <= a.start;
+  final bEmpty = b.end <= b.start;
+  if (aEmpty && bEmpty) return a.start == b.start;
+  if (aEmpty) return b.start < a.start && a.start < b.end;
+  if (bEmpty) return a.start < b.start && b.start < a.end;
+  return a.start < b.end && b.start < a.end;
+}
+
+/// Returns the indices of all entries in [entries] that overlap at least one
+/// other apparatus entry (`SCH-09`).
+Set<int> overlappingApparatusIndices(List<ApparatusEntry> entries) {
+  final overlapping = <int>{};
+  for (var i = 0; i < entries.length; i++) {
+    for (var j = i + 1; j < entries.length; j++) {
+      if (apparatusEntriesOverlap(entries[i], entries[j])) {
+        overlapping.add(i);
+        overlapping.add(j);
+      }
+    }
+  }
+  return overlapping;
+}
+
+/// Filters [entries] by [kinds], certainty ([includeUncertain]), and overlap
+/// status ([onlyOverlapping]) for reader apparatus controls (`SCH-09`).
+List<ApparatusEntry> filterApparatus(
+  List<ApparatusEntry> entries, {
+  Set<VariantKind>? kinds,
+  bool includeUncertain = true,
+  bool onlyOverlapping = false,
+}) {
+  final overlapping = onlyOverlapping ? overlappingApparatusIndices(entries) : null;
+  return [
+    for (var i = 0; i < entries.length; i++)
+      if ((kinds == null || kinds.isEmpty || kinds.contains(entries[i].kind)) &&
+          (includeUncertain ||
+              (entries[i].certainty != 'uncertain' &&
+                  entries[i].kind != VariantKind.unclear &&
+                  entries[i].kind != VariantKind.lacuna)) &&
+          (overlapping == null || overlapping.contains(i)))
+        entries[i],
+  ];
 }
 
 /// Renders [passage] in [pack] either strictly diplomatically (default, exact
@@ -357,6 +411,8 @@ WitnessParallelView compareWitnessPassages(List<Pack> witnesses, String ref) {
         kind = VariantKind.omission;
       } else if (otherFold == baseFold) {
         kind = VariantKind.orthography;
+      } else if (_isTransposition(base.diplomaticText, other.diplomaticText, base.language)) {
+        kind = VariantKind.transposition;
       } else {
         final otherWords = _words(other.diplomaticText);
         if (otherWords.length < baseWords.length && _isSubsequence(otherWords, baseWords)) {
@@ -404,8 +460,29 @@ VariantKind _classifyVariant(Annotation a, String lemma, String reading, String 
       if (reading.isEmpty && lemma.isNotEmpty) return VariantKind.omission;
       if (lemma.isEmpty && reading.isNotEmpty) return VariantKind.addition;
       if (_orthKey(lemma, language) == _orthKey(reading, language)) return VariantKind.orthography;
+      if (_isTransposition(lemma, reading, language)) return VariantKind.transposition;
       return VariantKind.substitution;
   }
+}
+
+bool _isTransposition(String a, String b, String language) {
+  final wa = _words(_orthKey(a, language));
+  final wb = _words(_orthKey(b, language));
+  if (wa.length < 2 || wa.length != wb.length) return false;
+  var sameOrder = true;
+  for (var i = 0; i < wa.length; i++) {
+    if (wa[i] != wb[i]) {
+      sameOrder = false;
+      break;
+    }
+  }
+  if (sameOrder) return false;
+  final sa = [...wa]..sort();
+  final sb = [...wb]..sort();
+  for (var i = 0; i < sa.length; i++) {
+    if (sa[i] != sb[i]) return false;
+  }
+  return true;
 }
 
 String _orthKey(String text, String language) => fold(

@@ -468,11 +468,14 @@ class _PassageDetailsState extends State<_PassageDetails> {
                       (a) =>
                           a.type != 'note' && (a.data[ownMark] == null || a.data['shown'] == null),
                     ) ||
+                    [for (var p = passage; p <= lastPassage; p++) ...extractApparatus(_pack, p)]
+                        .isNotEmpty ||
                     _versions.length > 1 ||
                     _hasOrder ||
                     _hasManuscripts),
             builder: () => [
               if (show(_StudyTask.readings)) ...[
+                ManuscriptApparatusPanel(pack: _pack, passage: passage, lastPassage: lastPassage),
                 for (final a in annotations)
                   if (a.type != 'note' &&
                       a.data['kind'] != damaged &&
