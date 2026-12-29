@@ -58,14 +58,15 @@
   ],
   "hf_parent_reviewed": "53879f98fbbf37d88e2d05e9874eb2b66d1fc68d",
   "staged": {
-    "variants": 13,
+    "variants": 18,
     "tier_counts": {
       "A": 5,
-      "B": 8
+      "B": 13
     },
-    "bytes": 7505536,
-    "nonempty_segments": 8404,
-    "hebrew_script_words": 811890,
-    "wiki_pages": 88
+    "bytes": 12161987,
+    "nonempty_segments": 19779,
+    "reader_passages": 19775,
+    "hebrew_script_words": 1320455,
+    "wiki_pages": 201
   }
 }

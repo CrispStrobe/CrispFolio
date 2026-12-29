@@ -15,7 +15,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Require completed fourth batch before fifth publication
@@ -38,7 +38,24 @@ jobs:
         with:
           sdk: stable
       - run: dart pub get
-      - run: dart --packages=.dart_tool/package_config.json tool/verify_otzar_packs.dart tool/otzar_thought_editions.json "$RUNNER_TEMP/otzar"
+      - name: Verify the full reader batch in memory-bounded groups
+        run: |
+          python - <<'PYCODE'
+          import json,os,pathlib
+          dest=pathlib.Path(os.environ['RUNNER_TEMP'])
+          rows=json.load(open('tool/otzar_thought_editions.json'))['works']
+          groups=[];group=[];size=0
+          for row in rows:
+              if group and size+row['bytes']>2_500_000:
+                  groups.append(group);group=[];size=0
+              group.append(row);size+=row['bytes']
+          if group:groups.append(group)
+          for i,rs in enumerate(groups):
+              (dest/f'otzar-group-{i:03}.json').write_text(json.dumps({'works':rs},ensure_ascii=False))
+          PYCODE
+          for reg in "$RUNNER_TEMP"/otzar-group-*.json; do
+            dart --packages=.dart_tool/package_config.json tool/verify_otzar_packs.dart "$reg" "$RUNNER_TEMP/otzar"
+          done
       - run: python tool/otzar_publish.py --registry tool/otzar_thought_editions.json --cached --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit" --publish
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

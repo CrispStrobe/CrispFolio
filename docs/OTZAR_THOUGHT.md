@@ -29,3 +29,9 @@ This branch is stacked on the fourth, 50-edition rabbinic batch. That batch's ru
 ## Remaining holds
 
 The partial 800-word Kav HaYashar, modern annotated Maharal editions, unclear modern editorial texts, stale exports and conflicting PD/share-alike source labels are not upgraded into Tier A. The existing direct Iggeret HaGra PD label, the Beur HaGra Wikisource acquisition and Torat HaOlah rights still require separate reconciliation; the pin-reviewed Iggeret alternate here is Tier B.
+
+## Independent replacements folded into the same publication
+
+Five additional Tier B page-revision witnesses were locally staged and reader-verified: Sefat Yeter (partial 1–90), Ritva Haggadah commentary, Noam Elimelekh, Yahel Ohr, and Mateh Efrayim (partial). Together: 508,565 Hebrew-script words, 4,656,451 bytes, 11,371 actual reader passages, 113 source pages. Four punctuation-only source blocks in Yahel Ohr are omitted by the reader; every Hebrew-bearing block survives. Noam Elimelekh's explicitly unproofread OCR letters appendix is withheld.
+
+The expanded fifth batch now totals 18 variants (5 A, 13 B), 1,320,455 Hebrew-script words, 12,161,987 bytes, 19,775 reader passages, 201 pinned Wikisource text pages. These are additions to the same draft, not another CI job. See [replacement audit](../tool/otzar_replacement_audit.json). The original 13 edition pins remain unchanged; the combined registry requires a new readback receipt. No new HF revision or reader URLs claimed yet.

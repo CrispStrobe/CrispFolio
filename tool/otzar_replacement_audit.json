@@ -1,0 +1,974 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "pages": [
+    {
+      "title": "שב שמעתתא/הקדמה",
+      "revision": 2896569,
+      "hebrew_script_words": 10751,
+      "blocks": 53,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא א",
+      "revision": 707592,
+      "hebrew_script_words": 75,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא ב",
+      "revision": 707622,
+      "hebrew_script_words": 60,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא ג",
+      "revision": 707623,
+      "hebrew_script_words": 57,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא ד",
+      "revision": 707624,
+      "hebrew_script_words": 73,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא ה",
+      "revision": 707625,
+      "hebrew_script_words": 61,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא ו",
+      "revision": 707626,
+      "hebrew_script_words": 68,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "שב שמעתתא/שמעתא ז",
+      "revision": 707627,
+      "hebrew_script_words": 74,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "ספר שפת יתר",
+      "revision": 2870535,
+      "hebrew_script_words": 182,
+      "blocks": 6,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "ספר שפת יתר א-לז",
+      "revision": 935693,
+      "hebrew_script_words": 2719,
+      "blocks": 38,
+      "status": "accepted"
+    },
+    {
+      "title": "ספר שפת יתר לח-עה",
+      "revision": 2830024,
+      "hebrew_script_words": 1950,
+      "blocks": 38,
+      "status": "accepted"
+    },
+    {
+      "title": "ספר שפת יתר עו-קיב",
+      "revision": 370995,
+      "hebrew_script_words": 570,
+      "blocks": 16,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/הסכמות",
+      "revision": 1050950,
+      "hebrew_script_words": 1917,
+      "blocks": 57,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/התנצלות בן המחבר",
+      "revision": 2762041,
+      "hebrew_script_words": 747,
+      "blocks": 19,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/הצעטיל הקטן",
+      "revision": 3021008,
+      "hebrew_script_words": 1530,
+      "blocks": 49,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בראשית",
+      "revision": 1019005,
+      "hebrew_script_words": 3018,
+      "blocks": 41,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת נח",
+      "revision": 682769,
+      "hebrew_script_words": 2786,
+      "blocks": 36,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת לך לך",
+      "revision": 677602,
+      "hebrew_script_words": 4683,
+      "blocks": 59,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת וירא",
+      "revision": 676206,
+      "hebrew_script_words": 3928,
+      "blocks": 40,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת חיי שרה",
+      "revision": 660332,
+      "hebrew_script_words": 3288,
+      "blocks": 31,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת תולדות",
+      "revision": 672655,
+      "hebrew_script_words": 2979,
+      "blocks": 33,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת ויצא",
+      "revision": 660334,
+      "hebrew_script_words": 2606,
+      "blocks": 28,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת וישלח",
+      "revision": 663458,
+      "hebrew_script_words": 4894,
+      "blocks": 50,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת וישב",
+      "revision": 672833,
+      "hebrew_script_words": 6387,
+      "blocks": 56,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת מקץ",
+      "revision": 663729,
+      "hebrew_script_words": 3365,
+      "blocks": 38,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת ויגש",
+      "revision": 675614,
+      "hebrew_script_words": 3211,
+      "blocks": 36,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת ויחי",
+      "revision": 676044,
+      "hebrew_script_words": 4506,
+      "blocks": 55,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת שמות",
+      "revision": 857746,
+      "hebrew_script_words": 5449,
+      "blocks": 58,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת וארא",
+      "revision": 671766,
+      "hebrew_script_words": 3287,
+      "blocks": 37,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בא",
+      "revision": 672343,
+      "hebrew_script_words": 5304,
+      "blocks": 51,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בשלח",
+      "revision": 672196,
+      "hebrew_script_words": 3313,
+      "blocks": 32,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת יתרו",
+      "revision": 671876,
+      "hebrew_script_words": 4880,
+      "blocks": 53,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת משפטים",
+      "revision": 672632,
+      "hebrew_script_words": 5543,
+      "blocks": 59,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת תרומה",
+      "revision": 673839,
+      "hebrew_script_words": 4566,
+      "blocks": 52,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת תצוה",
+      "revision": 2705256,
+      "hebrew_script_words": 2779,
+      "blocks": 30,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת כי תשא",
+      "revision": 675546,
+      "hebrew_script_words": 2695,
+      "blocks": 30,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת פקודי",
+      "revision": 613510,
+      "hebrew_script_words": 1072,
+      "blocks": 14,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת ויקרא",
+      "revision": 889464,
+      "hebrew_script_words": 1708,
+      "blocks": 17,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת צו",
+      "revision": 2847496,
+      "hebrew_script_words": 1622,
+      "blocks": 20,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת שמיני",
+      "revision": 893069,
+      "hebrew_script_words": 1080,
+      "blocks": 16,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת תזריע",
+      "revision": 613522,
+      "hebrew_script_words": 3513,
+      "blocks": 33,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת מצורע",
+      "revision": 613538,
+      "hebrew_script_words": 1537,
+      "blocks": 15,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת אחרי מות",
+      "revision": 613518,
+      "hebrew_script_words": 811,
+      "blocks": 8,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת קדושים",
+      "revision": 614014,
+      "hebrew_script_words": 4198,
+      "blocks": 32,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת אמור",
+      "revision": 614015,
+      "hebrew_script_words": 2655,
+      "blocks": 26,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בהר",
+      "revision": 2843860,
+      "hebrew_script_words": 2330,
+      "blocks": 19,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בחוקתי",
+      "revision": 614246,
+      "hebrew_script_words": 1217,
+      "blocks": 12,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת במדבר",
+      "revision": 618751,
+      "hebrew_script_words": 2101,
+      "blocks": 21,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת נשא",
+      "revision": 620407,
+      "hebrew_script_words": 2553,
+      "blocks": 19,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בהעלותך",
+      "revision": 623405,
+      "hebrew_script_words": 4205,
+      "blocks": 32,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת שלח",
+      "revision": 2764172,
+      "hebrew_script_words": 7562,
+      "blocks": 60,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת קרח",
+      "revision": 633431,
+      "hebrew_script_words": 4897,
+      "blocks": 37,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת חקת",
+      "revision": 635435,
+      "hebrew_script_words": 4502,
+      "blocks": 44,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת בלק",
+      "revision": 640540,
+      "hebrew_script_words": 2525,
+      "blocks": 26,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת פנחס",
+      "revision": 2949293,
+      "hebrew_script_words": 1648,
+      "blocks": 21,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת מטות",
+      "revision": 642560,
+      "hebrew_script_words": 1251,
+      "blocks": 15,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת מסעי",
+      "revision": 642583,
+      "hebrew_script_words": 489,
+      "blocks": 8,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת דברים",
+      "revision": 645117,
+      "hebrew_script_words": 4001,
+      "blocks": 38,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת ואתחנן",
+      "revision": 645186,
+      "hebrew_script_words": 1164,
+      "blocks": 15,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת עקב",
+      "revision": 646612,
+      "hebrew_script_words": 2377,
+      "blocks": 22,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת ראה",
+      "revision": 647314,
+      "hebrew_script_words": 2200,
+      "blocks": 24,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת שופטים",
+      "revision": 649641,
+      "hebrew_script_words": 1293,
+      "blocks": 14,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת כי תצא",
+      "revision": 982148,
+      "hebrew_script_words": 3196,
+      "blocks": 31,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת כי תבא",
+      "revision": 653665,
+      "hebrew_script_words": 809,
+      "blocks": 11,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/פרשת האזינו",
+      "revision": 653674,
+      "hebrew_script_words": 1154,
+      "blocks": 16,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/ליקוטי שושנה",
+      "revision": 2837816,
+      "hebrew_script_words": 21519,
+      "blocks": 533,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/אגרת הקודש",
+      "revision": 2918209,
+      "hebrew_script_words": 5067,
+      "blocks": 58,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/אגרות",
+      "revision": 961959,
+      "hebrew_script_words": 870,
+      "blocks": 26,
+      "status": "held: explicitly unproofread OCR appendix"
+    },
+    {
+      "title": "נועם אלימלך/הנהגות האדם",
+      "revision": 2961905,
+      "hebrew_script_words": 833,
+      "blocks": 32,
+      "status": "accepted"
+    },
+    {
+      "title": "נועם אלימלך/להורדה",
+      "revision": 677546,
+      "hebrew_script_words": 0,
+      "blocks": 0,
+      "status": "excluded: download navigation"
+    },
+    {
+      "title": "יהל אור/דפי פתיחה",
+      "revision": 1059334,
+      "hebrew_script_words": 430,
+      "blocks": 23,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/הקדמת הזהר",
+      "revision": 2694047,
+      "hebrew_script_words": 12089,
+      "blocks": 285,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/ספר בראשית",
+      "revision": 1043982,
+      "hebrew_script_words": 48882,
+      "blocks": 914,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/ספר בראשית - השמטות",
+      "revision": 1005584,
+      "hebrew_script_words": 5383,
+      "blocks": 162,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/שמות/חלק א",
+      "revision": 1035523,
+      "hebrew_script_words": 27395,
+      "blocks": 998,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/שמות/חלק ב",
+      "revision": 2938021,
+      "hebrew_script_words": 8998,
+      "blocks": 243,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/שמות/חלק ג",
+      "revision": 1125599,
+      "hebrew_script_words": 44811,
+      "blocks": 651,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/ליקוטים",
+      "revision": 1059331,
+      "hebrew_script_words": 13645,
+      "blocks": 390,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/ספר ויקרא",
+      "revision": 3106440,
+      "hebrew_script_words": 18117,
+      "blocks": 946,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/במדבר/חלק א",
+      "revision": 3025927,
+      "hebrew_script_words": 30958,
+      "blocks": 957,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/במדבר/חלק ב",
+      "revision": 2964959,
+      "hebrew_script_words": 21948,
+      "blocks": 1155,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/ספר דברים",
+      "revision": 2960604,
+      "hebrew_script_words": 6475,
+      "blocks": 425,
+      "status": "accepted"
+    },
+    {
+      "title": "יהל אור/זהר חדש",
+      "revision": 1036905,
+      "hebrew_script_words": 7824,
+      "blocks": 242,
+      "status": "accepted"
+    },
+    {
+      "title": "בן איש חי הקדמה",
+      "revision": 2873643,
+      "hebrew_script_words": 1560,
+      "blocks": 21,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה ראשונה ספר בראשית",
+      "revision": 1004877,
+      "hebrew_script_words": 83,
+      "blocks": 15,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה ראשונה ספר שמות",
+      "revision": 479709,
+      "hebrew_script_words": 85,
+      "blocks": 13,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה ראשונה ספר ויקרא",
+      "revision": 479711,
+      "hebrew_script_words": 72,
+      "blocks": 9,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה ראשונה ספר במדבר",
+      "revision": 2869122,
+      "hebrew_script_words": 81,
+      "blocks": 12,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה ראשונה ספר דברים",
+      "revision": 461840,
+      "hebrew_script_words": 81,
+      "blocks": 13,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה שנייה ספר בראשית",
+      "revision": 2825212,
+      "hebrew_script_words": 140,
+      "blocks": 14,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה שנייה ספר שמות",
+      "revision": 1076048,
+      "hebrew_script_words": 124,
+      "blocks": 13,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה שנייה ספר ויקרא",
+      "revision": 1076054,
+      "hebrew_script_words": 109,
+      "blocks": 11,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה שנייה ספר במדבר",
+      "revision": 642644,
+      "hebrew_script_words": 75,
+      "blocks": 12,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "בן איש חי שנה שנייה ספר דברים",
+      "revision": 554170,
+      "hebrew_script_words": 66,
+      "blocks": 10,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפא",
+      "revision": 858175,
+      "hebrew_script_words": 6611,
+      "blocks": 120,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפב",
+      "revision": 2887619,
+      "hebrew_script_words": 2492,
+      "blocks": 57,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפג",
+      "revision": 858173,
+      "hebrew_script_words": 885,
+      "blocks": 11,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפד",
+      "revision": 921874,
+      "hebrew_script_words": 3046,
+      "blocks": 63,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפה",
+      "revision": 881603,
+      "hebrew_script_words": 1566,
+      "blocks": 34,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפו",
+      "revision": 858168,
+      "hebrew_script_words": 2586,
+      "blocks": 80,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפז",
+      "revision": 858164,
+      "hebrew_script_words": 368,
+      "blocks": 10,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפח",
+      "revision": 858643,
+      "hebrew_script_words": 859,
+      "blocks": 23,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקפט",
+      "revision": 920444,
+      "hebrew_script_words": 577,
+      "blocks": 24,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקץ",
+      "revision": 920443,
+      "hebrew_script_words": 0,
+      "blocks": 0,
+      "status": "redirect: actual chapter page pinned instead"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצא",
+      "revision": 920446,
+      "hebrew_script_words": 1037,
+      "blocks": 27,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצב",
+      "revision": 919884,
+      "hebrew_script_words": 1193,
+      "blocks": 27,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצג",
+      "revision": 920441,
+      "hebrew_script_words": 312,
+      "blocks": 13,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצד",
+      "revision": 920452,
+      "hebrew_script_words": 94,
+      "blocks": 3,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצה",
+      "revision": 921492,
+      "hebrew_script_words": 398,
+      "blocks": 8,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצו",
+      "revision": 986825,
+      "hebrew_script_words": 1071,
+      "blocks": 33,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצז",
+      "revision": 1160951,
+      "hebrew_script_words": 1331,
+      "blocks": 40,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצח",
+      "revision": 1168696,
+      "hebrew_script_words": 797,
+      "blocks": 17,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצט",
+      "revision": 1170319,
+      "hebrew_script_words": 1037,
+      "blocks": 29,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תר",
+      "revision": 1423287,
+      "hebrew_script_words": 1639,
+      "blocks": 44,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרא",
+      "revision": 2797932,
+      "hebrew_script_words": 946,
+      "blocks": 27,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרב",
+      "revision": 1430147,
+      "hebrew_script_words": 4400,
+      "blocks": 96,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרג",
+      "revision": 786937,
+      "hebrew_script_words": 1429,
+      "blocks": 21,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרד-תרה",
+      "revision": 731075,
+      "hebrew_script_words": 1990,
+      "blocks": 39,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרו",
+      "revision": 651851,
+      "hebrew_script_words": 1274,
+      "blocks": 35,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרז",
+      "revision": 788304,
+      "hebrew_script_words": 1139,
+      "blocks": 30,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרח",
+      "revision": 731238,
+      "hebrew_script_words": 924,
+      "blocks": 17,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרט-תרי",
+      "revision": 787235,
+      "hebrew_script_words": 683,
+      "blocks": 25,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריא",
+      "revision": 891214,
+      "hebrew_script_words": 553,
+      "blocks": 15,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריב",
+      "revision": 787904,
+      "hebrew_script_words": 551,
+      "blocks": 21,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריג",
+      "revision": 863809,
+      "hebrew_script_words": 1175,
+      "blocks": 39,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריד",
+      "revision": 923275,
+      "hebrew_script_words": 403,
+      "blocks": 9,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרטו",
+      "revision": 988657,
+      "hebrew_script_words": 184,
+      "blocks": 7,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרטז",
+      "revision": 988945,
+      "hebrew_script_words": 647,
+      "blocks": 15,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריז",
+      "revision": 1177927,
+      "hebrew_script_words": 330,
+      "blocks": 9,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריח",
+      "revision": 1430149,
+      "hebrew_script_words": 198,
+      "blocks": 5,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תריט",
+      "revision": 3083619,
+      "hebrew_script_words": 4667,
+      "blocks": 89,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרכג",
+      "revision": 864401,
+      "hebrew_script_words": 1187,
+      "blocks": 24,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרכד",
+      "revision": 864402,
+      "hebrew_script_words": 455,
+      "blocks": 12,
+      "status": "accepted"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תרכה",
+      "revision": 2807027,
+      "hebrew_script_words": 6223,
+      "blocks": 140,
+      "status": "accepted"
+    },
+    {
+      "title": "הגדה של פסח ריטב\"א",
+      "revision": 956330,
+      "hebrew_script_words": 11928,
+      "blocks": 155,
+      "status": "accepted"
+    },
+    {
+      "title": "ספר טובי",
+      "revision": 1130690,
+      "hebrew_script_words": 4515,
+      "blocks": 47,
+      "status": "held: text/navigation/coverage review required"
+    },
+    {
+      "title": "מטה אפרים אורח חיים תקצ",
+      "revision": 920445,
+      "hebrew_script_words": 2436,
+      "status": "accepted"
+    }
+  ],
+  "holds": [
+    "Beur HaGra: Wikisource index explicitly credits grimoar import; establish source grant first.",
+    "Shev Shmateta: seven treatise index pages only, recurse all chapter links.",
+    "Ben Ish Hai: two years / ten book indexes only, fetch actual weekly readings; never count index pages as full text.",
+    "Tobit: 2012 Hebrew Wikisource edition with modern paratext; review precise section and edition source before acquisition.",
+    "Biur Halacha: 526 linked chapters, stage separately.",
+    "Torat HaOlah: 165 linked index/chapter pages, stage separately.",
+    "Par Echad: 54 linked text chapters, separately review.",
+    "Sefat Yeter: only entries 1–90 present; author introduction and 91–162 withheld."
+  ]
+}
