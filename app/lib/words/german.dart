@@ -731,6 +731,10 @@ const german = {
   'Unverified suggestions from nearby passage lengths.':
       'Ungeprüfte Vorschläge nach Länge der benachbarten Textstellen.',
   'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
+  'Same source reference. The wording may differ.': 'Gleiche Stellenangabe. Der Wortlaut kann abweichen.',
+  'Same reference and similar Hebrew wording. Please check the passage.': 'Gleiche Stellenangabe und ähnlicher hebräischer Wortlaut. Bitte die Stelle prüfen.',
+  'Possible parallel passage from a limited review.': 'Mögliche Parallelstelle aus einer stichprobenartigen Prüfung.',
+  'Similar Hebrew wording across different paragraph divisions.': 'Ähnlicher hebräischer Wortlaut bei unterschiedlicher Absatzeinteilung.',
   'Saved passage links': 'Gespeicherte Parallelstellen',
   'Remove saved passage link': 'Gespeicherte Verknüpfung entfernen',
   'Save passage link': 'Parallelstelle speichern',
