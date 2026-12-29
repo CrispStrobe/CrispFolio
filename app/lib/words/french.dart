@@ -1920,6 +1920,12 @@ const french = {
   "Discard review": "Abandonner la révision",
   "Review unavailable. Check the installed editions or start a new session.":
       "Révision indisponible. Vérifiez les éditions installées ou commencez une nouvelle session.",
+  "Guided practice": "Entraînement guidé",
+  "All editions": "Toutes les éditions",
+  "Review boxes": "Boîtes de révision",
+  "Vocabulary practice": "Exercices de vocabulaire",
+  "Grammar practice": "Exercices de grammaire",
+  "Synthetic device speech": "Voix de synthèse de l’appareil",
   "Start review session": "Commencer la révision",
   "No playable reviews due in this scope.": "Aucune révision disponible dans cette sélection.",
   "Measured vocabulary coverage": "Couverture lexicale mesurée",

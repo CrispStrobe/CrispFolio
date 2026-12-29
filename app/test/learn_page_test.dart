@@ -43,6 +43,23 @@ Future<void> openStudy(WidgetTester tester, Shelf shelf, {Pack? initial}) async 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  testWidgets('guided practice starts a supported drill without changing preferences', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([greek()]);
+    await openStudy(tester, shelf, initial: await shelf.open('gnt'));
+    await tester.tap(find.byType(PopupMenuButton<String>).first);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Guided practice'));
+    expect(find.textContaining('Review boxes'), findsOneWidget);
+    await tapVisible(
+      tester,
+      find.descendant(of: find.byType(SimpleDialog), matching: find.text('Word → meaning')),
+    );
+    expect(shelf.study.pendingSession!.skill, LearningSkill.recognition);
+    expect(find.bySemanticsLabel(RegExp('Word → meaning · 1/4')), findsWidgets);
+  });
+
   testWidgets('restart resumes the second question without losing revealed state', (tester) async {
     final files = MemoryStorage();
     final first = await shelfWith([greek()], storage: files);

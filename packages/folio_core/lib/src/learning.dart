@@ -11,6 +11,7 @@ import 'passage_token_anchor.dart';
 import 'unicode.dart';
 
 part 'learning_practice.dart';
+part 'learning_progress.dart';
 part 'learning_relations.dart';
 
 enum LearningSkill {
@@ -968,6 +969,29 @@ class LearningProfile {
     }
     return profile;
   }
+
+  /// Isolated copy for local edits. External input must still use fromJson.
+  /// Avoid sorting and reparsing every lexical ID and date on each grade.
+  LearningProfile copyForEdit() {
+    final copy = LearningProfile().._preferences = _preferences;
+    copy._declared.addAll(_declared);
+    copy._saved.addAll(_saved);
+    copy._mnemonics.addAll(_mnemonics);
+    for (final entry in _reviews.entries) {
+      final r = entry.value;
+      copy._reviews[entry.key] = LearningReview(due: r.due)
+        ..successes = r.successes
+        ..failures = r.failures
+        ..assisted = r.assisted
+        ..selfAssessed = r.selfAssessed
+        ..streak = r.streak
+        ..easinessFactor = r.easinessFactor
+        ..lastDay = r.lastDay
+        ..lastAttempt = r.lastAttempt;
+    }
+    return copy;
+  }
+
   LearningProfile();
 
   static bool _validKey(String raw) {
