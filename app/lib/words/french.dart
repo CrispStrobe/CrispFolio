@@ -2112,4 +2112,10 @@ const french = {
   'Timeline (CE / AH)': 'Chronologie (CE / AH)',
   'No matching witnesses': 'Aucun témoin correspondant',
   'Holding regions': 'Régions de conservation',
+  'Alignment exchange': 'Échange d’alignements',
+  'Keep local reader edits on conflict': 'Conserver les corrections locales en cas de conflit',
+  'Export alignment (JSON)': 'Exporter l’alignement (JSON)',
+  'Import alignment (JSON)': 'Importer l’alignement (JSON)',
+  'Imported {0} alignment units ({1} conflicts)':
+      '{0} unités d’alignement importées ({1} conflits)',
 };

@@ -2121,4 +2121,10 @@ const german = {
   'Timeline (CE / AH)': 'Zeitleiste (CE / AH)',
   'No matching witnesses': 'Keine passenden Zeugen',
   'Holding regions': 'Aufbewahrungsregionen',
+  'Alignment exchange': 'Ausrichtungsaustausch',
+  'Keep local reader edits on conflict': 'Lokale Leserbearbeitungen bei Konflikten behalten',
+  'Export alignment (JSON)': 'Ausrichtung exportieren (JSON)',
+  'Import alignment (JSON)': 'Ausrichtung importieren (JSON)',
+  'Imported {0} alignment units ({1} conflicts)':
+      '{0} Ausrichtungseinheiten importiert ({1} Konflikte)',
 };

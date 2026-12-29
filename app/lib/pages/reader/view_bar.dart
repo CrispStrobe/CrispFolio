@@ -959,9 +959,8 @@ class _EditionSelectors extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(narrow ? 4 : 20, 4, narrow ? 14 : 20, 4),
             child: LayoutBuilder(
               builder: (context, room) {
-                final labelSize = MediaQuery.textScalerOf(
-                  context,
-                ).scale(theme.textTheme.labelLarge?.fontSize ?? 14);
+                final labelSize = MediaQuery.textScalerOf(context)
+                    .scale(theme.textTheme.labelLarge?.fontSize ?? 14);
                 final inset = columns ? gutter : 0.0;
                 final slot = (room.maxWidth - inset - gap * (all.length - 1)) / all.length;
                 // Leave room for the arrow and several letters even at large
@@ -1172,10 +1171,8 @@ class _BesideChoiceState extends State<_BesideChoice> {
     _facing ??= () async {
       return [
         for (final id in sameVolume(info.id))
-          if (await knownText(shelf, id) case (
-            _,
-            final text?,
-          ) when text.language != info.language && text.hasColumns)
+          if (await knownText(shelf, id) case (_, final text?)
+              when text.language != info.language && text.hasColumns)
             text,
       ];
     }();

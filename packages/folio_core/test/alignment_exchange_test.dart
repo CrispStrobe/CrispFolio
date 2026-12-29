@@ -172,6 +172,23 @@ void main() {
       );
       final restored = merged.document.buildCorrectedLinkLayer(source, reinstalledTarget);
       expect(restored, ['1 2', '', '0', '']);
+
+      // Verify toLinkChanges + withLinks round-trip produces the identical corrected link layer.
+      final linkMap = merged.document.toLinkChanges(
+        source,
+        reinstalledTarget,
+        onlyReaderEdits: true,
+      );
+      expect(linkMap, {
+        0: [0, 1],
+        2: <int>[],
+      });
+      final rebuilt = Pack.open(withLinks(source, reinstalledTarget, linkMap));
+      final rebuiltLayer = rebuilt.layer(correctedLinkLayer('src-grc'))!;
+      expect(
+        [for (var t = 0; t < rebuilt.tokenCount; t++) rebuiltLayer.value(t)],
+        ['1 2', '', '0', ''],
+      );
     },
   );
 }

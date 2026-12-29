@@ -124,7 +124,8 @@ const germanMessages = {
   "Individually cleared Reformed Books Online exclusives and 331 EEBO/Evans/ECCO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 331 EEBO-/Evans-/ECCO-TCP-Klassiker (Stufe A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sieben Open-Access-Bände von Mathers Bibelkommentar bei Mohr Siebeck (CC BY-SA 4.0, Stufe B).",
-  "Early Modern Philosophy & Natural Philosophy": "Philosophie und Naturphilosophie der Frühen Neuzeit",
+  "Early Modern Philosophy & Natural Philosophy":
+      "Philosophie und Naturphilosophie der Frühen Neuzeit",
   "72 CC0 EEBO/ECCO-TCP classics: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newton’s Principia and more (Tier A).": "72 CC0-Klassiker aus EEBO/ECCO-TCP: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newtons Principia und weitere (Stufe A).",
   "Independent historical translations": "Unabhängig erschlossene historische Übersetzungen",
   "Historical translations sourced independently of Vetera Novis":
