@@ -4,6 +4,29 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
   if (!storeBuild)
+    "Salamis in Easy Attic Greek (readings only)":
+        "Salamine en attique facile (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Tales from Herodotus (readings only)":
+        "Récits tirés d’Hérodote (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A First Greek Course (readings only)": "Premier cours de grec (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Stories in Attic Greek (readings only)":
+        "Récits en grec attique (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1877":
+        "Transcription Exocortex avec lien vers le fac-similé de 1877",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1883":
+        "Transcription Exocortex avec lien vers le fac-similé de 1883",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1892":
+        "Transcription Exocortex avec lien vers le fac-similé de 1892",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1913":
+        "Transcription Exocortex avec lien vers le fac-similé de 1913",
+  if (!storeBuild)
     "First Greek Reader: easy selections adapted from Xenophon and Thucydides (readings only)": "Premier livre de lecture grecque, extraits faciles adaptés de Xénophon et de Thucydide (textes de lecture uniquement)",
   if (!storeBuild)
     "First Greek Reader, with Notes and Vocabulary (readings only)":
