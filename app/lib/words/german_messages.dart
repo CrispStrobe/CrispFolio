@@ -2,6 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Theology, letters and spiritual writings": "Theologie, Briefe und geistliche Schriften",
+  "Latin and French editions, historical English translations and selections.":
+      "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
+  "Unexpected Gutenberg identifier": "Unerwartete Gutenberg-Kennung",
   "Gold passage boundaries must not be rematched":
       "Die geprüften Abschnittsgrenzen müssen erhalten bleiben.",
   "Passage count changed": "Die Anzahl der Abschnitte hat sich geändert.",

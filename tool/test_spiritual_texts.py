@@ -1,5 +1,10 @@
+from pathlib import Path
+import sys
 import unittest
 from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import spiritual_texts as s
 from verify_spiritual_texts import verify_release
 from mirror_dcgas_arabic import merge, jsonl
