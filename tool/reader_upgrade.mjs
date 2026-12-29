@@ -116,7 +116,18 @@ try {
     const p = await context.newPage();
     const response = await p.goto(site, {waitUntil: 'domcontentloaded'});
     if (offlineOnly) assert.equal(response.fromServiceWorker(), true);
-    assert.equal(await response.headerValue('x-test-shell'), offlineOnly ? 'second' : 'first');
+    const served = await response.headerValue('x-test-shell');
+    if (offlineOnly && served !== 'second') {
+      console.error('Unexpected offline response', served, response.url());
+      for (const worker of context.serviceWorkers()) {
+        console.error('Running worker', await worker.evaluate(async () => {
+          const cache = await openCache();
+          const index = await cache.match('./index.html');
+          return [CACHE_NAME, index?.headers.get('x-test-shell'), await caches.keys()];
+        }).catch(error => error.message));
+      }
+    }
+    assert.equal(served, offlineOnly ? 'second' : 'first');
     await p.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
     await p.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
     await p.getByRole('textbox', {name: /Filter library/}).waitFor({state: 'attached'});
