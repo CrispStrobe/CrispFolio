@@ -563,6 +563,44 @@
       "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
     },
     {
+      "id": "nlp-he-v3-biblical-library-names",
+      "title": "CrispNLP v3 (Biblical Hebrew, 31 books, names)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 11,
+      "storedMegabytes": 11,
+      "credit": "CrispStrobe, MACULA Hebrew and STEPBible.org (CC BY 4.0)",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "411f3f9bb15480503872024e84037224106a1ba0",
+      "sha256": "234ccea5b9310ad0e1586ceaf9eb9a051f216ef88385178b80c37ffab8e56baa",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
       "id": "nlp-ar-v3-tafsir",
       "title": "CrispNLP v3 (Qurʾanic Arabic)",
       "tasks": [
