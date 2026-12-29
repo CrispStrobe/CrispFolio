@@ -65,6 +65,20 @@ class CatalogAudit(unittest.TestCase):
                 with self.subTest(work=file["id"]):
                     self.assertEqual(rows[file["id"]], (batch["revision"], file["path"], file["sha256"]))
 
+    def test_scta_selections_and_bonaventure_alias(self):
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()}
+        self.assertEqual(rows["bonaventure.sentences-scta"], rows["scta.bonaventurecommentary"])
+        self.assertEqual(rows["bonaventure.sentences-scta"][3], "CC-BY-NC-SA-4.0")
+        for withheld in ("scta.hiltalingencommentary", "scta.dinkelsbuhllectura"):
+            self.assertNotIn(withheld, rows)
+        batch = json.loads(Path("tool/medieval_scta_doctrina_published.json").read_text())
+        self.assertTrue(batch["files"])
+        for item in batch["files"]:
+            with self.subTest(work=item["id"]):
+                self.assertEqual(rows[item["id"]], (
+                    batch["revision"], item["path"], item["sha256"], item["licence"]))
+
     def test_wroot_pins_and_licences_match_publication_receipt(self):
         receipt = json.loads(Path("tool/wroot_bonaventure_published.json").read_text())
         rows = {key: (rev, path, digest, licence)
@@ -80,7 +94,7 @@ class CatalogAudit(unittest.TestCase):
                 for rev, key, path, digest, licence in verify_catalog.entries()}
         for prefix, batches in [
             ('medieval-tei-research.lta-', ['medieval_priority']),
-            ('lta-annotated.', ['medieval_lta_expansion', 'medieval_lta_monastic']),
+            ('lta-annotated.', ['medieval_lta_expansion', 'medieval_lta_monastic', 'medieval_lta_doctrina']),
         ]:
             expected = {}
             for name in batches:
