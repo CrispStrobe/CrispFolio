@@ -140,23 +140,40 @@ Future<Json> _compactDefine(Library library, Json a) async {
   };
 }
 
+final _strongDefRe = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false);
+final _strongDefIndex = Expando<Map<String, List<int>>>();
+
+Map<String, List<int>> _strongPassagesOf(Pack pack) => _strongDefIndex[pack] ??= () {
+  final out = <String, List<int>>{};
+  final layer = pack.layer('strong');
+  void add(String key, int passage) {
+    final list = out[key] ??= <int>[];
+    if (list.isEmpty || list.last != passage) list.add(passage);
+  }
+
+  for (var p = 0; p < pack.passageCount; p++) {
+    final listed = layer?.value(pack.start(p)) ?? '';
+    for (final n in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
+      if (n.length == 5) {
+        add(n.toUpperCase(), p);
+      } else if (n.length == 6) {
+        add(n.toLowerCase(), p);
+        // G2424 also finds its divisions G2424G, G2424H and so on.
+        add(n.substring(0, 5), p);
+      }
+    }
+  }
+  return out;
+}();
+
 Iterable<int> _definitionPassages(Pack pack, String word) sync* {
-  final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
+  final strong = _strongDefRe.firstMatch(word);
   if (strong != null) {
     final number =
         '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
-    // G2424 also finds its divisions G2424G, G2424H and so on.
-    final layer = pack.layer('strong');
-    for (var p = 0; p < pack.passageCount; p++) {
-      final listed = layer?.value(pack.start(p)) ?? '';
-      for (final n in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
-        if (n.toLowerCase() == number.toLowerCase() ||
-            (n.length == 6 && number.length == 5 && n.startsWith(number))) {
-          yield p;
-          break;
-        }
-      }
-    }
+    final key = number.length == 5 ? number : number.toLowerCase();
+    final hits = _strongPassagesOf(pack)[key];
+    if (hits != null) yield* hits;
     return;
   }
 

@@ -288,7 +288,7 @@ class _DetailViewState extends State<DetailView> {
         else
           _WordDetails(
             _detail,
-            key: ValueKey((_detail.pack, _detail.token)),
+            key: ObjectKey(_detail.pack),
             beside: widget.beside,
             onLinked: widget.onLinked,
             onSearch: widget.onSearch,

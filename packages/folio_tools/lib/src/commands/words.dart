@@ -549,11 +549,27 @@ Future<Json> _renderings(Library library, Json a) async {
   }
   final wanted = fold(word, pack.info.language);
   int? token;
-  for (final name in const ['form', 'lemma~']) {
-    final layer = pack.layer(name);
-    if (layer == null || wanted.isEmpty) continue;
-    for (var t = 0; t < pack.tokenCount && token == null; t++) {
-      if (layer.value(t) == wanted) token = t;
+  if (wanted.isNotEmpty) {
+    for (final name in const ['form', 'lemma~']) {
+      final layer = pack.layer(name);
+      if (layer == null) continue;
+      final at = layer.terms.lowerBound(wanted);
+      if (at == layer.terms.length || layer.terms[at] != wanted) continue;
+      if (layer.indexed) {
+        final first = layer.firstPositions(at, 1);
+        if (first.isNotEmpty) {
+          token = first.first;
+          break;
+        }
+      } else {
+        for (var t = 0; t < pack.tokenCount; t++) {
+          if (layer.id(t) == at) {
+            token = t;
+            break;
+          }
+        }
+        if (token != null) break;
+      }
     }
   }
   if (token == null) throw UserError('"$word" does not stand in "${pack.info.id}"');

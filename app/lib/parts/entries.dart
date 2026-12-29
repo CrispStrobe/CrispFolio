@@ -107,20 +107,21 @@ class _EntryState extends State<_Entry> {
     _article.currentContext?.visitChildElements(look);
   }
 
-  /// One for each place that the article cites.
-  late final _taps = [
-    for (final p in _places)
-      TapGestureRecognizer()
-        ..onTap = () => showCitedPlace(
-          context,
-          work: p['work'] as String,
-          ref: p['ref'] as String,
-          printed: _text.substring(p['start'] as int, p['end'] as int),
-          language: ShelfScope.of(context).packs
-              .firstWhere((d) => d.id == widget.entry['dictionary'])
-              .language,
-        ),
-  ];
+  /// One for each rendered citation in the article, allocated lazily so
+  /// collapsed previews do not instantiate hundreds of recognizers.
+  final _taps = <int, TapGestureRecognizer>{};
+
+  TapGestureRecognizer _tapFor(int index, Json p) => _taps.putIfAbsent(
+    index,
+    () => TapGestureRecognizer()
+      ..onTap = () => showCitedPlace(
+        context,
+        work: p['work'] as String,
+        ref: p['ref'] as String,
+        printed: _text.substring(p['start'] as int, p['end'] as int),
+        language: ShelfScope.read(context).packById(widget.entry['dictionary'] as String)!.language,
+      ),
+  );
 
   // The importer stores the opening form separately. Keep citation offsets
   // relative to the body and isolate the Arabic form in Lane's English prose.
@@ -136,7 +137,7 @@ class _EntryState extends State<_Entry> {
 
   @override
   void dispose() {
-    for (final t in _taps) {
+    for (final t in _taps.values) {
       t.dispose();
     }
     super.dispose();
@@ -167,7 +168,7 @@ class _EntryState extends State<_Entry> {
                   ? Theme.of(context).colorScheme.secondaryContainer
                   : null,
             ),
-            recognizer: _taps[i],
+            recognizer: _tapFor(i, p),
           ),
         );
       at = to;
@@ -181,7 +182,7 @@ class _EntryState extends State<_Entry> {
     final shelf = ShelfScope.of(context);
     final e = widget.entry;
     final id = e['dictionary'] as String;
-    final info = shelf.packs.firstWhere((p) => p.id == id);
+    final info = shelf.packById(id)!;
     final text = _text;
     final long = text.length > 420;
     final arabicBody = id == 'lisan-ar';
@@ -224,21 +225,35 @@ class _EntryState extends State<_Entry> {
           if (long && e['gloss'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: SelectableText(
-                e['gloss'] as String,
-                style: style.copyWith(fontWeight: FontWeight.w600),
+              child: SelectionArea(
+                child: Text(
+                  e['gloss'] as String,
+                  style: style.copyWith(fontWeight: FontWeight.w600),
+                ),
               ),
             ),
           const SizedBox(height: 6),
-          SelectableText.rich(
-            key: _article,
-            _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-            textDirection: arabicBody
-                ? TextDirection.rtl
-                : id == 'lane-ar'
-                ? TextDirection.ltr
-                : null,
-          ),
+          if (widget.at != null)
+            SelectableText.rich(
+              key: _article,
+              _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+              textDirection: arabicBody
+                  ? TextDirection.rtl
+                  : id == 'lane-ar'
+                  ? TextDirection.ltr
+                  : null,
+            )
+          else
+            SelectionArea(
+              child: Text.rich(
+                _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+                textDirection: arabicBody
+                    ? TextDirection.rtl
+                    : id == 'lane-ar'
+                    ? TextDirection.ltr
+                    : null,
+              ),
+            ),
           if (arabicBody)
             FutureBuilder(
               future: shelf.open(id),
@@ -261,9 +276,11 @@ class _EntryState extends State<_Entry> {
   }
 }
 
+final _spacePattern = RegExp(r'\s');
+
 /// The end of the last whole word before [near].
 int cutAt(String text, int near) {
-  final space = text.lastIndexOf(RegExp(r'\s'), near);
+  final space = text.lastIndexOf(_spacePattern, near);
   return space < near ~/ 2 ? near : space;
 }
 

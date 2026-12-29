@@ -204,8 +204,7 @@ class ReaderController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _notifyDetail({required bool structural}) {
-    if (structural) layoutChanges.value++;
+  void _notifyDetail() {
     detailChanges.value++;
     notifyListeners();
   }
@@ -219,10 +218,9 @@ class ReaderController extends ChangeNotifier {
   );
 
   void followStudy() {
-    final wasNull = _detail == null;
     _following = true;
     _detail = currentStudy;
-    _notifyDetail(structural: wasNull);
+    _notifyDetail();
   }
 
   /// Update after scrolling settles so that intermediate verses do not start
@@ -359,10 +357,9 @@ class ReaderController extends ChangeNotifier {
 
   void selectDetail(Detail? detail) {
     if (!_following && identical(_detail, detail)) return;
-    final structural = (_detail == null) != (detail == null);
     _following = false;
     _detail = detail;
-    _notifyDetail(structural: structural);
+    _notifyDetail();
   }
 
   void clearDetail() => selectDetail(null);

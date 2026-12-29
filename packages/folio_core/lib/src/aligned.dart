@@ -102,24 +102,60 @@ final _divided = Expando<({Pack pack, int first, Map<int, List<AlignedLine>> lin
 /// most of it gets the translation.
 Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<AlignedLine> lines) {
   final out = {for (final p in passages) p: <AlignedLine>[]};
+  var sorted = true;
+  for (var k = 1; k < passages.length; k++) {
+    if (pack.start(passages[k]) < pack.start(passages[k - 1])) {
+      sorted = false;
+      break;
+    }
+  }
   var last = passages.first;
+  var pi = 0;
+  var prevFrom = -1;
   for (final line in lines) {
     final source = line.source;
     if (source == null) {
       out[last]!.add(line);
       continue;
     }
-    final pieces = [
-      for (final p in passages)
-        if (math.max(source.from, pack.start(p)) < math.min(source.to, pack.end(p)))
-          (
-            p: p,
-            s: (from: math.max(source.from, pack.start(p)), to: math.min(source.to, pack.end(p))),
-          ),
-    ];
-    final most = pieces.reduce((a, b) => _letters(pack, b.s) > _letters(pack, a.s) ? b : a);
-    for (final piece in pieces) {
-      out[piece.p]!.add(AlignedLine(piece.s, piece == most ? line.other : const []));
+    if (sorted && source.from < prevFrom) sorted = false;
+    prevFrom = source.from;
+    final pieces = <({int p, Stretch s})>[];
+    if (sorted) {
+      while (pi < passages.length && pack.end(passages[pi]) <= source.from) {
+        pi++;
+      }
+      for (var pj = pi; pj < passages.length && pack.start(passages[pj]) < source.to; pj++) {
+        final p = passages[pj];
+        final from = math.max(source.from, pack.start(p));
+        final to = math.min(source.to, pack.end(p));
+        if (from < to) pieces.add((p: p, s: (from: from, to: to)));
+      }
+    } else {
+      for (final p in passages) {
+        final from = math.max(source.from, pack.start(p));
+        final to = math.min(source.to, pack.end(p));
+        if (from < to) pieces.add((p: p, s: (from: from, to: to)));
+      }
+    }
+    if (pieces.length == 1) {
+      final piece = pieces.first;
+      out[piece.p]!.add(AlignedLine(piece.s, line.other));
+      last = piece.p;
+      continue;
+    }
+    var mostIdx = 0;
+    var bestLetters = _letters(pack, pieces.first.s);
+    for (var k = 1; k < pieces.length; k++) {
+      final letters = _letters(pack, pieces[k].s);
+      if (letters > bestLetters) {
+        bestLetters = letters;
+        mostIdx = k;
+      }
+    }
+    for (var k = 0; k < pieces.length; k++) {
+      final piece = pieces[k];
+      out[piece.p]!.add(AlignedLine(piece.s, k == mostIdx ? line.other : const []));
     }
     last = pieces.last.p;
   }
@@ -217,7 +253,7 @@ List<AlignedLine> _align(
   // much that says. Use a compact flat grid for typical verses to avoid map
   // allocations and hash lookups.
   final cells = a.length * b.length;
-  final Float64List? dense = cells <= 256 ? Float64List(cells) : null;
+  final Float64List? dense = cells <= 4096 ? Float64List(cells) : null;
   final Map<int, double>? sparse = dense == null ? <int, double>{} : null;
   var anyShared = false;
   void share(int i, int j, double much) {
@@ -292,7 +328,7 @@ _Begins _beginning(Pack pack, Stretch s) {
   }
   final here = alongside(pack, passage, other);
   if (here.isEmpty) return const (before: [], after: []);
-  bool missing(int q) => alongside(other, q, pack).isEmpty;
+  bool missing(int q) => !hasAlongside(other, q, pack);
   bool near(int q, int to) => _sameSection(other.refs[q], other.refs[to]);
   var first = here.first, last = first;
   for (var i = 1; i < here.length; i++) {
@@ -659,7 +695,8 @@ List<({int a, int b, int c, int d})> _match(
   final choice = Int32List((n + 1) * width);
   for (var i = 0; i <= n; i++) {
     for (var j = i == 0 ? 1 : 0; j <= m; j++) {
-      for (final (k, (up, back, cost)) in kinds.indexed) {
+      for (var k = 0; k < kinds.length; k++) {
+        final (up, back, cost) = kinds[k];
         if (up > i || back > j) continue;
         var value = best[(i - up) * width + j - back] - cost;
         if (up == 0) {

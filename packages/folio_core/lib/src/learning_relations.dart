@@ -26,12 +26,20 @@ class LearningLink {
   };
 }
 
+final Map<(String, String), List<LearningLink>> _learningLinksIndex = () {
+  final index = <(String, String), List<LearningLink>>{};
+  for (final link in learningLinks) {
+    final left = (link.language, compose(link.lemma));
+    final right = (link.relatedLanguage, compose(link.related));
+    (index[left] ??= []).add(link);
+    if (right != left) (index[right] ??= []).add(link);
+  }
+  return {for (final entry in index.entries) entry.key: List.unmodifiable(entry.value)};
+}();
+
 extension LearningLinks on LearningKey {
-  Iterable<LearningLink> get lexicalLinks => learningLinks.where(
-    (link) =>
-        (language == link.language && compose(lemma) == link.lemma) ||
-        (language == link.relatedLanguage && compose(lemma) == link.related),
-  );
+  Iterable<LearningLink> get lexicalLinks =>
+      _learningLinksIndex[(language, compose(lemma))] ?? const [];
 }
 
 // Independently selected facts only. See the exact entry for the analysis.

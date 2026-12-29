@@ -1091,7 +1091,6 @@ class _ReaderState extends State<_Reader> {
     final view = _view;
     final beside = view == ReadingView.text ? null : controller.beside;
     final extraColumns = view == ReadingView.columns ? controller.extraColumns : const <Pack>[];
-    final detail = controller.detail;
     final anchor = controller.anchor;
     final packs = shelf.packs;
     if (!identical(packs, _citationsPacks)) {
@@ -1140,7 +1139,9 @@ class _ReaderState extends State<_Reader> {
                   key: _listKey,
                   controller: _scroll,
                   center: _anchorKey,
-                  scrollCacheExtent: const ScrollCacheExtent.pixels(350),
+                  scrollCacheExtent: ScrollCacheExtent.pixels(
+                    view == ReadingView.words ? 160 : 350,
+                  ),
                   slivers: [
                     SliverList.builder(
                       addAutomaticKeepAlives: false,
@@ -1318,200 +1319,206 @@ class _ReaderState extends State<_Reader> {
     final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
     void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
     final languageInBar = _wideFor(600);
-    final menu = _ReaderMenu([
-      [
-        (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
-        if (_pack.hasLayer('lemma')) ...[
-          (
-            Icons.school_outlined,
-            tr('Learn vocabulary'),
-            () => unawaited(
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
+    final menu = _ReaderMenu(
+      () => [
+        [
+          (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
+          if (_pack.hasLayer('lemma')) ...[
+            (
+              Icons.school_outlined,
+              tr('Learn vocabulary'),
+              () => unawaited(
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
+              ),
             ),
-          ),
-          (
-            Icons.color_lens_outlined,
-            shelf.learningOverlay ? tr('Hide vocabulary mastery') : tr('Show vocabulary mastery'),
-            () async {
-              final messenger = ScaffoldMessenger.of(context);
-              try {
-                await shelf.toggleLearningOverlay();
-                if (mounted && shelf.learningOverlay) {
-                  messenger.showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        tr(
-                          'Vocabulary: green mastered, blue declared, amber learning, red unknown, grey unanalysed. Tap for status.',
+            (
+              Icons.color_lens_outlined,
+              shelf.learningOverlay ? tr('Hide vocabulary mastery') : tr('Show vocabulary mastery'),
+              () async {
+                final messenger = ScaffoldMessenger.of(context);
+                try {
+                  await shelf.toggleLearningOverlay();
+                  if (mounted && shelf.learningOverlay) {
+                    messenger.showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          tr(
+                            'Vocabulary: green mastered, blue declared, amber learning, red unknown, grey unanalysed. Tap for status.',
+                          ),
                         ),
                       ),
-                    ),
-                  );
+                    );
+                  }
+                } catch (e) {
+                  if (mounted) messenger.showSnackBar(SnackBar(content: Text(explain(e))));
                 }
-              } catch (e) {
-                if (mounted) messenger.showSnackBar(SnackBar(content: Text(explain(e))));
-              }
-            },
-          ),
-        ],
-        if (const {'bible', 'plain'}.contains(_info.references) && _pack.passageCount > 0)
-          (
-            Icons.calendar_today,
-            tr('Reading plan'),
-            () async {
-              final pack = _pack;
-              final ref = await showReadingPlan(context, shelf, pack);
-              if (!mounted || ref == null || !identical(pack, _pack)) return;
-              final target = pack.find(ref).where((p) => pack.refs[p] == ref).firstOrNull;
-              if (target != null) _jump(target);
-            },
-          ),
-        (
-          Icons.topic_outlined,
-          tr('Comparative reading topics'),
-          () => unawaited(
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
-          ),
-        ),
-        if (_info.id.startsWith('sefaria.bavli.'))
-          (
-            Icons.link,
-            tr('Copy daf link'),
-            () {
-              final daf = _currentDaf;
-              if (daf != null) {
-                unawaited(copyDafLink(context, daf));
-              }
-            },
-          ),
-        if (_info.id == 'wlc')
-          for (final israel in [false, true])
+              },
+            ),
+          ],
+          if (const {'bible', 'plain'}.contains(_info.references) && _pack.passageCount > 0)
             (
               Icons.calendar_today,
-              israel ? tr('Weekly portion · Israel') : tr('Weekly portion · Diaspora'),
-              () {
-                final target = _pack
-                    .find(weeklyPortion(DateTime.now(), israel: israel))
-                    .firstOrNull;
+              tr('Reading plan'),
+              () async {
+                final pack = _pack;
+                final ref = await showReadingPlan(context, shelf, pack);
+                if (!mounted || ref == null || !identical(pack, _pack)) return;
+                final target = pack.find(ref).where((p) => pack.refs[p] == ref).firstOrNull;
                 if (target != null) _jump(target);
               },
             ),
-        if (isQuran(_pack) || isTafsir(_pack))
           (
-            Icons.history_edu,
-            tr('Quran manuscript witnesses'),
-            () {
-              final keys = verseKeys(_pack.refs[controller.current.value]);
-              if (keys.isEmpty) return;
-              unawaited(
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => EiwWitnessPage(reference: keys.first),
+            Icons.topic_outlined,
+            tr('Comparative reading topics'),
+            () => unawaited(
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
+            ),
+          ),
+          if (_info.id.startsWith('sefaria.bavli.'))
+            (
+              Icons.link,
+              tr('Copy daf link'),
+              () {
+                final daf = _currentDaf;
+                if (daf != null) {
+                  unawaited(copyDafLink(context, daf));
+                }
+              },
+            ),
+          if (_info.id == 'wlc')
+            for (final israel in [false, true])
+              (
+                Icons.calendar_today,
+                israel ? tr('Weekly portion · Israel') : tr('Weekly portion · Diaspora'),
+                () {
+                  final target = _pack
+                      .find(weeklyPortion(DateTime.now(), israel: israel))
+                      .firstOrNull;
+                  if (target != null) _jump(target);
+                },
+              ),
+          if (isQuran(_pack) || isTafsir(_pack))
+            (
+              Icons.history_edu,
+              tr('Quran manuscript witnesses'),
+              () {
+                final keys = verseKeys(_pack.refs[controller.current.value]);
+                if (keys.isEmpty) return;
+                unawaited(
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(builder: (_) => EiwWitnessPage(reference: keys.first)),
                   ),
-                ),
-              );
-            },
-          ),
-        if (isTafsir(_pack) || isQuran(_pack))
+                );
+              },
+            ),
+          if (isTafsir(_pack) || isQuran(_pack))
+            (
+              Icons.menu_book,
+              tr('Compare tafsīr'),
+              () {
+                final keys = verseKeys(_pack.refs[controller.current.value]);
+                if (keys.isEmpty) return;
+                unawaited(
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(builder: (_) => _TafsirPage(keys, _pack)),
+                  ),
+                );
+              },
+            ),
+          if (!Shelf.isMachine(_info.id))
+            (Icons.translate, tr('Machine translation'), () => unawaited(_translate())),
+          // Beside the text they are there already, unless something hides them.
+          if (!asideShown || controller.detail != null)
+            (
+              Icons.auto_fix_high_outlined,
+              tr('Reading aids & models…'),
+              asideShown ? controller.clearDetail : _showAids,
+            ),
           (
-            Icons.menu_book,
-            tr('Compare tafsīr'),
-            () {
-              final keys = verseKeys(_pack.refs[controller.current.value]);
-              if (keys.isEmpty) return;
-              unawaited(
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(builder: (_) => _TafsirPage(keys, _pack)),
-                ),
-              );
-            },
+            Icons.library_books_outlined,
+            tr('Translations and other editions'),
+            () => unawaited(openWork(context, _info)),
           ),
-        if (!Shelf.isMachine(_info.id))
-          (Icons.translate, tr('Machine translation'), () => unawaited(_translate())),
-        // Beside the text they are there already, unless something hides them.
-        if (!asideShown || detail != null)
+          if (shelf.packs.any((p) => canSwitchEdition(_info, p)))
+            (
+              Icons.compare_arrows,
+              tr('Switch edition at this passage'),
+              () => unawaited(_switchEdition(context, shelf, _pack, controller.current.value)),
+            ),
+          if (counterpartEdition(_pack) case final id? when shelf.has(id))
+            (
+              Icons.compare_arrows,
+              tr('Find a parallel passage'),
+              () =>
+                  unawaited(_showCounterpart(context, shelf, _pack, controller.current.value, id)),
+            ),
+          if (shelf.packs.any((p) => p.id != _info.id))
+            (
+              Icons.compare_outlined,
+              tr('Compare with an installed text'),
+              () => unawaited(_chooseParallelText(context, shelf, _pack, controller.current.value)),
+            ),
+          for (final f in _facsimiles)
+            (
+              Icons.photo_library_outlined,
+              '${tr('Open facsimile')}: ${f.info.edition}',
+              () => f.open(context),
+            ),
+        ],
+        [
+          (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
+          (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
+          if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
+          if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
+        ],
+        [
+          (Icons.bookmark_add_outlined, tr('Save session'), () => unawaited(saveSession())),
+          if (activeSession != null)
+            (
+              Icons.sync,
+              tr('Update active session'),
+              () => unawaited(updateActiveSession(activeSession)),
+            ),
           (
-            Icons.auto_fix_high_outlined,
-            tr('Reading aids & models…'),
-            asideShown ? controller.clearDetail : _showAids,
+            Icons.layers_outlined,
+            tr('Sessions and downloads'),
+            () => unawaited(openSessionsPage(context)),
           ),
-        (
-          Icons.library_books_outlined,
-          tr('Translations and other editions'),
-          () => unawaited(openWork(context, _info)),
-        ),
-        if (shelf.packs.any((p) => canSwitchEdition(_info, p)))
           (
-            Icons.compare_arrows,
-            tr('Switch edition at this passage'),
-            () => unawaited(_switchEdition(context, shelf, _pack, controller.current.value)),
+            shelf.sessions.isFavoriteAsset(_info.id) ? Icons.star : Icons.star_border,
+            shelf.sessions.isFavoriteAsset(_info.id)
+                ? tr('Remove favorite')
+                : tr('Mark as favorite'),
+            () => unawaited(shelf.sessions.toggleFavoriteAsset(_info.id)),
           ),
-        if (counterpartEdition(_pack) case final id? when shelf.has(id))
+        ],
+        [
+          (Icons.edit_document, tr('Proofread & OCR correction…'), openProofread),
+          (Icons.cloud_upload_outlined, tr('Upload translation or OCR…'), openContribute),
+          (Icons.save_alt, tr('Save as a file…'), openExport),
+        ],
+        [
+          if (!languageInBar)
+            (Icons.language, tr('Language of the app'), () => unawaited(chooseLanguage(context))),
           (
-            Icons.compare_arrows,
-            tr('Find a parallel passage'),
-            () => unawaited(_showCounterpart(context, shelf, _pack, controller.current.value, id)),
+            Icons.settings_outlined,
+            tr('Settings'),
+            () => unawaited(
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
+              ),
+            ),
           ),
-        if (shelf.packs.any((p) => p.id != _info.id))
-          (
-            Icons.compare_outlined,
-            tr('Compare with an installed text'),
-            () => unawaited(_chooseParallelText(context, shelf, _pack, controller.current.value)),
-          ),
-        for (final f in _facsimiles)
-          (
-            Icons.photo_library_outlined,
-            '${tr('Open facsimile')}: ${f.info.edition}',
-            () => f.open(context),
-          ),
+        ],
       ],
-      [
-        (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
-        (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
-        if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
-        if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
-      ],
-      [
-        (Icons.bookmark_add_outlined, tr('Save session'), () => unawaited(saveSession())),
-        if (activeSession != null)
-          (
-            Icons.sync,
-            tr('Update active session'),
-            () => unawaited(updateActiveSession(activeSession)),
-          ),
-        (
-          Icons.layers_outlined,
-          tr('Sessions and downloads'),
-          () => unawaited(openSessionsPage(context)),
-        ),
-        (
-          shelf.sessions.isFavoriteAsset(_info.id) ? Icons.star : Icons.star_border,
-          shelf.sessions.isFavoriteAsset(_info.id) ? tr('Remove favorite') : tr('Mark as favorite'),
-          () => unawaited(shelf.sessions.toggleFavoriteAsset(_info.id)),
-        ),
-      ],
-      [
-        (Icons.edit_document, tr('Proofread & OCR correction…'), openProofread),
-        (Icons.cloud_upload_outlined, tr('Upload translation or OCR…'), openContribute),
-        (Icons.save_alt, tr('Save as a file…'), openExport),
-      ],
-      [
-        if (!languageInBar)
-          (Icons.language, tr('Language of the app'), () => unawaited(chooseLanguage(context))),
-        (
-          Icons.settings_outlined,
-          tr('Settings'),
-          () => unawaited(
-            Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
-          ),
-        ),
-      ],
-    ]);
+    );
     final page = Column(
       children: [
         if (!_viewsInTitle) views,
@@ -1675,51 +1682,61 @@ class _ReaderState extends State<_Reader> {
                   : null;
               if (scan != null && _scanOnly) return scan;
               if (_wide) {
-                final showRight =
-                    !scanOpen || detail != null || MediaQuery.sizeOf(context).width >= 1200;
+                final alwaysRight = !scanOpen || MediaQuery.sizeOf(context).width >= 1200;
+                Widget detailPane(Detail? currentDetail) => currentDetail == null
+                    ? _aids()
+                    : DetailView(
+                        key: ObjectKey(currentDetail.pack),
+                        rememberTask: _scripture,
+                        following: controller.following,
+                        onFollow:
+                            _scripture && currentDetail.token == null && !currentDetail.isRange
+                            ? controller.following
+                                  ? () => controller.selectDetail(currentDetail)
+                                  : controller.followStudy
+                            : null,
+                        onClose: _scripture ? controller.clearDetail : null,
+                        detail: currentDetail,
+                        onSearch: _search,
+                        onWord: (token) => _show(Detail.word(currentDetail.pack, token)),
+                        onPassage: _show,
+                        onCopyLink: _copyStudyLink,
+                        onVisit: _reveal,
+                        beside: _besideOf,
+                        onLinked: () => unawaited(_controller!.renewBeside()),
+                      );
                 return Row(
                   children: [
                     if (scan != null) ...[Expanded(flex: 5, child: scan), const VerticalDivider()],
                     Expanded(flex: 5, child: page),
-                    if (showRight) ...[
+                    if (alwaysRight) ...[
                       const VerticalDivider(),
                       RepaintBoundary(
                         child: SizedBox(
                           width: _aside,
                           child: ValueListenableBuilder<int>(
                             valueListenable: controller.detailChanges,
-                            builder: (_, _, _) {
-                              final currentDetail = controller.detail;
-                              return currentDetail == null
-                                  ? _aids()
-                                  : DetailView(
-                                      key: ObjectKey(currentDetail.pack),
-                                      rememberTask: _scripture,
-                                      following: controller.following,
-                                      onFollow:
-                                          _scripture &&
-                                              currentDetail.token == null &&
-                                              !currentDetail.isRange
-                                          ? controller.following
-                                                ? () => controller.selectDetail(currentDetail)
-                                                : controller.followStudy
-                                          : null,
-                                      onClose: _scripture ? controller.clearDetail : null,
-                                      detail: currentDetail,
-                                      onSearch: _search,
-                                      onWord: (token) =>
-                                          _show(Detail.word(currentDetail.pack, token)),
-                                      onPassage: _show,
-                                      onCopyLink: _copyStudyLink,
-                                      onVisit: _reveal,
-                                      beside: _besideOf,
-                                      onLinked: () => unawaited(_controller!.renewBeside()),
-                                    );
-                            },
+                            builder: (_, _, _) => detailPane(controller.detail),
                           ),
                         ),
                       ),
-                    ],
+                    ] else
+                      ValueListenableBuilder<int>(
+                        valueListenable: controller.detailChanges,
+                        builder: (_, _, _) {
+                          final currentDetail = controller.detail;
+                          if (currentDetail == null) return const SizedBox.shrink();
+                          return Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const VerticalDivider(),
+                              RepaintBoundary(
+                                child: SizedBox(width: _aside, child: detailPane(currentDetail)),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                   ],
                 );
               }
@@ -1769,9 +1786,8 @@ class _ReaderState extends State<_Reader> {
               Expanded(
                 child: Text(
                   tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
               IconButton(
@@ -2138,6 +2154,9 @@ class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
 
   @override
   SelectionResult dispatchSelectionEvent(SelectionEvent event) {
+    if (event is ClearSelectionEvent && selectables.isEmpty) {
+      return SelectionResult.none;
+    }
     _flushTimer?.cancel();
     _flushTimer = null;
     _scrolling = false;

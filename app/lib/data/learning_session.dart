@@ -159,9 +159,15 @@ class LearningSession {
   List<int>? passages(Pack pack) {
     final refs = references;
     if (refs == null) return null;
-    final index = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
-    if (!refs.every(index.containsKey)) throw StateError('Missing review passage');
-    return [for (final ref in refs) index[ref]!];
+    final out = <int>[];
+    for (final ref in refs) {
+      final found = pack.find(ref);
+      if (found.length != 1 || pack.refs[found.first] != ref) {
+        throw StateError('Missing review passage');
+      }
+      out.add(found.first);
+    }
+    return out;
   }
 
   /// Replay the original order even after due dates and study settings change.

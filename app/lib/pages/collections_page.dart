@@ -4,6 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/arabic_filter.dart';
@@ -296,28 +297,49 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
-  Widget _body(BuildContext context, _Listed all) {
+  bool? _cachedRestricted;
+  _Listed? _cachedAll;
+  List<CatalogueEntry> _cachedCatEntries = const [];
+  List<MapEntry<String, int>> _cachedLanguages = const [];
+
+  (List<CatalogueEntry>, List<MapEntry<String, int>>) _scopeData(_Listed all) {
+    if (_cachedRestricted == _restricted && identical(_cachedAll, all)) {
+      return (_cachedCatEntries, _cachedLanguages);
+    }
     final catEntries = widget.collection != null
         ? const <CatalogueEntry>[]
         : [
             // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if (e.info().licence.availableInCorpus(forStore: _restricted != false)) e,
+              if (cachedEntryInfo(e).licence.availableInCorpus(forStore: _restricted != false)) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.
     final langCounts = <String, int>{};
     for (final e in catEntries) {
-      final code = e.info().language.split('-').first;
+      final lang = cachedEntryInfo(e).language;
+      final dash = lang.indexOf('-');
+      final code = dash < 0 ? lang : lang.substring(0, dash);
       langCounts[code] = (langCounts[code] ?? 0) + 1;
     }
     for (final (_, works) in all) {
       for (final w in works) {
-        final code = w.language.split('-').first;
+        final lang = w.language;
+        final dash = lang.indexOf('-');
+        final code = dash < 0 ? lang : lang.substring(0, dash);
         langCounts[code] = (langCounts[code] ?? 0) + 1;
       }
     }
     final languages = langCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    _cachedRestricted = _restricted;
+    _cachedAll = all;
+    _cachedCatEntries = catEntries;
+    _cachedLanguages = languages;
+    return (catEntries, languages);
+  }
+
+  Widget _body(BuildContext context, _Listed all) {
+    final (catEntries, languages) = _scopeData(all);
 
     final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
         ? null

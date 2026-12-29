@@ -29,15 +29,93 @@ class _WordDetails extends StatefulWidget {
 }
 
 class _WordDetailsState extends State<_WordDetails> {
+  /// Layers rendered or queried by [_WordDetailsState]; reading only these
+  /// avoids eagerly initializing unrelated large layers (such as `form` or
+  /// `head`) on the first word tap.
+  static const _wordLayers = [
+    'lemma',
+    'strong',
+    'morph',
+    'pos',
+    'gloss',
+    'sense',
+    'domain',
+    'lang',
+    'segment',
+    'location',
+    'tag',
+    'analysis',
+    'guess',
+    'supplied',
+    misreadLayer,
+    nameLayer,
+    'root',
+    'camelCandidates',
+  ];
+
+  static Map<String, String> _readWordToken(Pack pack, int t) {
+    final out = <String, String>{'text': pack.layer('text')!.value(t)};
+    for (final name in _wordLayers) {
+      final layer = pack.layer(name);
+      if (layer == null) continue;
+      final value = layer.value(t);
+      if (value.isNotEmpty) out[name] = value;
+    }
+    return out;
+  }
+
   late final Shelf _shelf = ShelfScope.of(context);
   late final Pack _pack = widget.detail.pack;
-  late final List<Map<String, String>> _parts = [
-    for (var t = widget.detail.word!.$2; t < widget.detail.word!.$3; t++) _pack.token(t),
-  ];
+  late List<Map<String, String>> _parts;
+  late List<ArabicLexeme?> _lexemes;
+  late List<ArabicCandidateEvidence?> _evidence;
+  late List<ArabicWordAnalysis?> _morphs;
   late Future<List<Json>> _entries;
   List<PackInfo>? _dictionaries;
 
   bool get _served => _dictionaries!.isNotEmpty;
+
+  void _loadWord() {
+    final (_, from, to) = widget.detail.word!;
+    _parts = [for (var t = from; t < to; t++) _readWordToken(_pack, t)];
+    _lexemes = [for (final part in _parts) _arabic ? arabicLexeme(part['text']!) : null];
+    _evidence = [
+      for (final part in _parts)
+        if (part['camelCandidates'] case final String raw when _arabic)
+          arabicCandidateEvidence(
+            part['text']!,
+            _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw)),
+          )
+        else
+          null,
+    ];
+    _morphs = [
+      for (final part in _parts)
+        _arabic && part['segment'] == null && (_guessed(part) || part['lemma'] == null)
+            ? analyzeArabicWord(part['text']!)
+            : null,
+    ];
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadWord();
+  }
+
+  @override
+  void didUpdateWidget(_WordDetails old) {
+    super.didUpdateWidget(old);
+    if (old.detail.token != widget.detail.token || old.detail.word != widget.detail.word) {
+      _loadWord();
+      _choosing = false;
+      _cachedAlike = null;
+      _doubts.clear();
+      _classical = true;
+      _contextual = false;
+      if (_dictionaries != null) _entries = _lookUp();
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -56,23 +134,6 @@ class _WordDetailsState extends State<_WordDetails> {
 
   bool get _arabic => isArabic(_pack.info.language);
   bool _guessed(Map<String, String> part) => part['guess'] != null || isGuessed(_pack.info);
-  late final _lexemes = [for (final part in _parts) _arabic ? arabicLexeme(part['text']!) : null];
-  late final _evidence = [
-    for (final part in _parts)
-      if (part['camelCandidates'] case final String raw when _arabic)
-        arabicCandidateEvidence(
-          part['text']!,
-          _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw)),
-        )
-      else
-        null,
-  ];
-  late final _morphs = [
-    for (final part in _parts)
-      _arabic && part['segment'] == null && (_guessed(part) || part['lemma'] == null)
-          ? analyzeArabicWord(part['text']!)
-          : null,
-  ];
 
   Future<List<Json>> _lookUp() async {
     if (!_served) return [];
@@ -388,7 +449,12 @@ class _WordDetailsState extends State<_WordDetails> {
                 _Renderings(_pack, word.$2, other, key: ValueKey(('all', word.$2, other.info.id))),
               ],
               _Sentence(_pack, word.$2, onWord: widget.onWord),
-              if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
+              if (!_arabic)
+                QuickTranslation(
+                  _pack,
+                  widget.detail.passage,
+                  key: ValueKey(widget.detail.passage),
+                ),
             ]),
             StudySection('sources', tr('More dictionaries'), [
               if (!kIsWeb && daf != null && dafReading == null)
@@ -456,7 +522,9 @@ class _WordDetailsState extends State<_WordDetails> {
   bool _choosing = false;
 
   /// Where else the word was read as it was here before a reader chose.
-  late final _alike = placesLikeChosen(_pack, widget.detail.word!.$2);
+  ({List<int> doubtful, List<int> chosen})? _cachedAlike;
+  ({List<int> doubtful, List<int> chosen}) get _alike =>
+      _cachedAlike ??= placesLikeChosen(_pack, widget.detail.word!.$2);
 
   Future<void> _choose(List<int> tokens, String reading) async {
     setState(() => _choosing = true);

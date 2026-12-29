@@ -432,6 +432,13 @@ class Pack {
     return out;
   }();
 
+  /// The passage with exact reference [ref], or null if there is none.
+  int? findExact(String ref) => _refsMeta.exact[ref];
+
+  /// Passages whose reference starts with `[ref].`, in pack order.
+  List<int> childrenOf(String ref) =>
+      _dots(ref) >= _refsMeta.maxDots ? const [] : (_prefixIndex[ref] ?? const []);
+
   /// Passages named by [ref]: itself, or everything below it, so `MRK.1`
   /// gives a chapter. Empty if there is none.
   List<int> find(String ref) {
@@ -503,7 +510,7 @@ class Pack {
       ];
     }
     // Both ends are there, but the wrong way round.
-    if (ref.split(RegExp('[-–]')) case [
+    if (ref.split(_dash) case [
       final a,
       final b,
     ] when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
@@ -511,7 +518,7 @@ class Pack {
     }
     final numbers = ref.replaceAll(_quarter, '');
     // Where the parts of a page are marked, `514a` and `514b`, there is no `514c`.
-    final (marks, first) = _marks;
+    final (marks, first, _, _, _) = _marks;
     if (first[numbers.trim()] case final at? when marks[at].data['n'] != numbers.trim()) {
       return found;
     }
@@ -529,6 +536,11 @@ class Pack {
   };
 
   static final _between = RegExp(r'[\s_,:.§]+');
+  static final _dash = RegExp('[-–]');
+  static final _placeHead = RegExp(r'^(.*\.)?(\d+)([rv])?');
+  static final _placeLeafSuffix = RegExp(r'^(?:[A-D]|[rv][a-e]?)$');
+  static final _placeColSuffix = RegExp(r'^[a-e]$');
+  static final _nonDigit = RegExp(r'\D');
 
   static String _plain(String ref) =>
       ref.toLowerCase().split(_between).where((p) => p.isNotEmpty).join('.');
@@ -544,7 +556,7 @@ class Pack {
     final written = normaliseRef(ref, info.references), single = find(written);
     if (single.isNotEmpty) return single;
     if (spanning(written) case final passage?) return [passage];
-    final parts = ref.split(RegExp('[-–]'));
+    final parts = ref.split(_dash);
     if (parts.length != 2) {
       final found = _markedAs(ref);
       return found.isNotEmpty ? found : _findNamed(ref);
@@ -584,13 +596,13 @@ class Pack {
   List<int> _markedAs(String ref, {String? after}) {
     if (after != null) {
       final from = writtenPlace(after);
-      final whole = from == null ? null : RegExp(r'^(.*\.)?(\d+)([rv])?').firstMatch(from);
+      final whole = from == null ? null : _placeHead.firstMatch(from);
       final end = ref.replaceAll(' ', '');
       if (whole != null) {
         final volume = whole[1] ?? '', leaf = '$volume${whole[2]}', side = whole[3];
         for (final n in [
-          if (RegExp(r'^(?:[A-D]|[rv][a-e]?)$').hasMatch(end)) '$leaf$end',
-          if (side != null && RegExp(r'^[a-e]$').hasMatch(end)) '$leaf$side$end',
+          if (_placeLeafSuffix.hasMatch(end)) '$leaf$end',
+          if (side != null && _placeColSuffix.hasMatch(end)) '$leaf$side$end',
           if (volume.isNotEmpty && !end.contains('.')) '$volume${writtenPlace(end) ?? end}',
         ]) {
           final found = marked(n);
@@ -664,12 +676,16 @@ class Pack {
   late final List<Section> outline = () {
     final out = <Section>[];
     for (var i = 0; i < refs.length; i++) {
-      final levels = refs[i].split('.');
-      if (levels.length < 2) continue;
-      if (out.isEmpty || out.last.name != levels[0]) out.add(Section(levels[0], i));
-      final below = out.last.sections;
-      if (levels.length > 2 && (below.isEmpty || below.last.name != levels[1])) {
-        below.add(Section(levels[1], i));
+      final r = refs[i];
+      final dot1 = r.indexOf('.');
+      if (dot1 < 0) continue;
+      final first = r.substring(0, dot1);
+      if (out.isEmpty || out.last.name != first) out.add(Section(first, i));
+      final dot2 = r.indexOf('.', dot1 + 1);
+      if (dot2 >= 0) {
+        final below = out.last.sections;
+        final second = r.substring(dot1 + 1, dot2);
+        if (below.isEmpty || below.last.name != second) below.add(Section(second, i));
       }
     }
     return out;
@@ -677,15 +693,52 @@ class Pack {
 
   /// The milestones and pages, and which is the first with each number. A
   /// dictionary may ask for thousands of them.
-  late final (List<Annotation>, Map<String, int>) _marks = () {
-    final marks = [
+  late final (
+    List<Annotation>,
+    Map<String, int>,
+    Map<(String?, String?), ({List<Annotation> items, List<int> indices, bool sorted})>,
+    Map<String?, List<Annotation>>,
+    bool,
+  )
+  _marks = () {
+    final marks = <Annotation>[
       for (final a in annotations)
         if (a.type == 'milestone' || a.type == 'page') a,
-      ..._leaves,
     ];
+    final prefixCount = marks.length;
+    var prefixSorted = true;
+    for (var i = 1; i < prefixCount; i++) {
+      if (marks[i].start < marks[i - 1].start) {
+        prefixSorted = false;
+        break;
+      }
+    }
+    marks.addAll(_leaves);
     final first = <String, int>{};
+    final byGroupRaw = <(String?, String?), ({List<Annotation> items, List<int> indices})>{};
+    final byColumnUnit = <String?, List<Annotation>>{};
     for (final (i, a) in marks.indexed) {
       if (a.data['n'] case final n?) first.putIfAbsent(n, () => i);
+      final key = (a.data['unit'], a.data['witness']);
+      final entry = byGroupRaw[key] ??= (items: <Annotation>[], indices: <int>[]);
+      entry.items.add(a);
+      entry.indices.add(i);
+      if (i < prefixCount && isColumn(a)) {
+        (byColumnUnit[a.data['unit']] ??= []).add(a);
+      }
+    }
+    final byGroup =
+        <(String?, String?), ({List<Annotation> items, List<int> indices, bool sorted})>{};
+    for (final MapEntry(:key, :value) in byGroupRaw.entries) {
+      final items = value.items;
+      var sorted = true;
+      for (var i = 1; i < items.length; i++) {
+        if (items[i].start < items[i - 1].start) {
+          sorted = false;
+          break;
+        }
+      }
+      byGroup[key] = (items: items, indices: value.indices, sorted: sorted);
     }
     // `12r` finds the leaf whose columns are marked, `S 12r` that of one of several books, and
     // `823B` a part of a column without its volume.
@@ -703,10 +756,10 @@ class Pack {
       }
       if (n.contains('.') && (isPlace(a) || isColumn(a))) {
         final short = n.substring(n.indexOf('.') + 1);
-        if (short.contains(RegExp(r'\D'))) first.putIfAbsent(short, () => i);
+        if (short.contains(_nonDigit)) first.putIfAbsent(short, () => i);
       }
     }
-    return (marks, first);
+    return (marks, first, byGroup, byColumnUnit, prefixSorted);
   }();
 
   /// Passages from a milestone up to the next of its kind. Plato and Aristotle
@@ -715,7 +768,7 @@ class Pack {
   /// A mark may lie in another: `12r` goes on to the end of `12rb`, and `199.823` over the
   /// letters of the column. Where a letter was not found, the part before it has its text.
   List<int> marked(String n) {
-    final (marks, first) = _marks;
+    final (marks, first, byGroup, byColumnUnit, prefixSorted) = _marks;
     var at = first[n], whole = n;
     if (at == null) {
       final m = _lettered.firstMatch(n);
@@ -729,37 +782,79 @@ class Pack {
       at ??= first[m[1]!];
       if (at == null || !isColumn(marks[at])) return const [];
     }
-    final unit = marks[at].data['unit'], start = marks[at].start;
-    final book = marks[at].data['witness'];
+    final mark = marks[at];
+    final unit = mark.data['unit'], start = mark.start;
+    final book = mark.data['witness'];
     if (book != null && whole.startsWith('$book ')) whole = whole.substring(book.length + 1);
     // Without its volume, a part is taken as the mark has it.
-    if (isColumn(marks[at]) && marks[at].data['n']!.endsWith('.$whole')) {
-      whole = marks[at].data['n']!;
+    if (isColumn(mark) && mark.data['n']!.endsWith('.$whole')) {
+      whole = mark.data['n']!;
     }
-    final next = marks
-        .skip(at + 1)
-        .where(
-          (a) =>
-              a.data['unit'] == unit &&
-              a.data['witness'] == book &&
-              a.start > start &&
-              !isPlaceWithin(a.data['n'] ?? '', whole),
-        );
-    final end = next.isEmpty ? tokenCount : next.first.start;
+    var end = tokenCount;
+    final group = byGroup[(unit, book)]!;
+    final items = group.items;
+    var pos = 0;
+    if (group.sorted) {
+      // Binary search for the first mark in the group with `start > start`.
+      var lo = 0, hi = items.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        items[mid].start <= start ? lo = mid + 1 : hi = mid;
+      }
+      pos = lo;
+    } else {
+      // Binary search for the first mark in the group after index `at`.
+      final indices = group.indices;
+      var lo = 0, hi = indices.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        indices[mid] <= at ? lo = mid + 1 : hi = mid;
+      }
+      pos = lo;
+    }
+    for (var i = pos; i < items.length; i++) {
+      final a = items[i];
+      if (a.start > start && !isPlaceWithin(a.data['n'] ?? '', whole)) {
+        end = a.start;
+        break;
+      }
+    }
     if (start >= end) return const [];
     final found = [for (var p = passageOf(start); p <= passageOf(end - 1); p++) p];
-    if (!isColumn(marks[at])) return found;
+    if (!isColumn(mark)) return found;
     // A column may go on below a heading or notes that run across both.
     int? from;
-    for (final a in marks.skip(at + 1).takeWhile((a) => a.start < end + _nextColumn)) {
-      if (a.start < end || a.data['unit'] != unit) continue;
-      if (isPlaceWithin(a.data['n'] ?? '', whole)) {
-        from ??= a.start;
-      } else if (from != null && a.start > from) {
-        for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
-          found.add(p);
+    final limit = end + _nextColumn;
+    if (prefixSorted) {
+      final colMarks = byColumnUnit[unit] ?? const <Annotation>[];
+      var lo = 0, hi = colMarks.length;
+      while (lo < hi) {
+        final mid = (lo + hi) >> 1;
+        colMarks[mid].start < end ? lo = mid + 1 : hi = mid;
+      }
+      for (var i = lo; i < colMarks.length; i++) {
+        final a = colMarks[i];
+        if (a.start >= limit) break;
+        if (isPlaceWithin(a.data['n'] ?? '', whole)) {
+          from ??= a.start;
+        } else if (from != null && a.start > from) {
+          for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
+            found.add(p);
+          }
+          from = null;
         }
-        from = null;
+      }
+    } else {
+      for (final a in marks.skip(at + 1).takeWhile((a) => a.start < limit)) {
+        if (a.start < end || a.data['unit'] != unit) continue;
+        if (isPlaceWithin(a.data['n'] ?? '', whole)) {
+          from ??= a.start;
+        } else if (from != null && a.start > from) {
+          for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
+            found.add(p);
+          }
+          from = null;
+        }
       }
     }
     return found;

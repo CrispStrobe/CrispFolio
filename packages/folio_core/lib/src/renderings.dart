@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'interlinear.dart';
 import 'links.dart';
 import 'pack.dart';
@@ -36,7 +38,9 @@ class Renderings {
     Pack translation, {
     int most = 400,
   }) sync* {
-    final here = _Words(source), there = _Words(translation), common = commonWords(translation);
+    final here = _wordsCache[source] ??= _Words(source);
+    final there = _wordsCache[translation] ??= _Words(translation);
+    final common = commonWords(translation);
     final forms = translation.layer('form')!;
     var places = here.like(token);
     final all = places.length <= most;
@@ -46,10 +50,11 @@ class Renderings {
     Map<int, List<int>> links = const {};
     int? passage;
     for (final (i, t) in places.indexed) {
-      if (source.passageOf(t) != passage) {
+      final p = source.passageOf(t);
+      if (p != passage) {
         out.looked = i;
         if (i > 0) yield out;
-        passage = source.passageOf(t);
+        passage = p;
         links = {};
         for (final l in linksOf(source, passage, translation)) {
           if (l.sure) (links[l.source] ??= []).add(l.word);
@@ -89,6 +94,8 @@ class Renderings {
   }
 }
 
+final _wordsCache = Expando<_Words>();
+
 /// The words of a text, with the forms of one word under the same key.
 class _Words {
   _Words(this._pack) : _forms = _pack.layer('form')!, _lemmas = _pack.layer('lemma~');
@@ -99,6 +106,13 @@ class _Words {
   late final List<String> _stems = [
     for (var i = 0; i < _forms.terms.length; i++) _stem(_forms.terms[i], _pack.info.language),
   ];
+  late final Map<String, List<int>> _formIdsByStem = () {
+    final out = <String, List<int>>{};
+    for (var i = 0; i < _stems.length; i++) {
+      (out[_stems[i]] ??= []).add(i);
+    }
+    return out;
+  }();
 
   static String _stem(String form, String language) =>
       language == 'la' || language == 'grc' ? pairStem(form, language) : wordStem(form, language);
@@ -110,10 +124,52 @@ class _Words {
 
   /// All tokens of the word that [token] is a form of.
   List<int> like(int token) {
-    final wanted = key(token);
+    final lemmas = _lemmas;
+    if (lemmas != null && lemmas.value(token).isNotEmpty) {
+      final termId = lemmas.id(token);
+      if (lemmas.indexed) {
+        final out = Uint32List(lemmas.count(termId));
+        lemmas.positions(termId, out, 0);
+        return out;
+      }
+      return [
+        for (var t = 0; t < _pack.tokenCount; t++)
+          if (lemmas.id(t) == termId) t,
+      ];
+    }
+    final wantedStem = _stems[_forms.id(token)];
+    final formIds = _formIdsByStem[wantedStem] ?? const <int>[];
+    if (formIds.isEmpty) return const [];
+    final emptyLemma = lemmas?.id(token);
+    if (_forms.indexed && formIds.every((id) => _forms.terms[id].isNotEmpty)) {
+      var total = 0;
+      for (final id in formIds) {
+        total += _forms.count(id);
+      }
+      final buf = Uint32List(total);
+      var at = 0;
+      for (final id in formIds) {
+        at = _forms.positions(id, buf, at);
+      }
+      if (formIds.length > 1) buf.sort();
+      if (emptyLemma == null) return buf;
+      return [
+        for (var i = 0; i < at; i++)
+          if (lemmas!.id(buf[i]) == emptyLemma) buf[i],
+      ];
+    }
+    if (formIds.length == 1) {
+      final only = formIds.first;
+      return [
+        for (var t = 0; t < _pack.tokenCount; t++)
+          if (_forms.id(t) == only && (emptyLemma == null || lemmas!.id(t) == emptyLemma)) t,
+      ];
+    }
+    final formIdSet = formIds.toSet();
     return [
       for (var t = 0; t < _pack.tokenCount; t++)
-        if (key(t) == wanted) t,
+        if (formIdSet.contains(_forms.id(t)) && (emptyLemma == null || lemmas!.id(t) == emptyLemma))
+          t,
     ];
   }
 }

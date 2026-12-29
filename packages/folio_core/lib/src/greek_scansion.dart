@@ -11,10 +11,12 @@ class _Vowel {
 
   bool get position => following.length >= 2;
 
-  bool get flexible =>
-      position && (initialCluster || RegExp(r'^[πβφτδθκγχ][λρμν]$').hasMatch(following));
+  bool get flexible => position && (initialCluster || _mutaCumLiquida.hasMatch(following));
 }
 
+final _mutaCumLiquida = RegExp(r'^[πβφτδθκγχ][λρμν]$');
+final _greekLetter = RegExp(r'^[α-ωϝ]$');
+final _lineBreak = RegExp(r'[\r\n]');
 final _pair = RegExp(r'^(αι|ει|οι|υι|αυ|ευ|ου|ηυ|ωυ)$');
 final _accent = RegExp(r'[\u0300\u0301\u0313\u0314\u0342\u0345]');
 final _longMark = RegExp(r'[ηω\u0304\u0342\u0345]');
@@ -27,7 +29,7 @@ List<_Vowel> _nuclei(List<String> words, bool contract) {
       final c = String.fromCharCode(rune);
       if (rune >= 0x300 && rune <= 0x36f && letters.isNotEmpty) {
         letters[letters.length - 1] += c;
-      } else if (RegExp(r'^[α-ωϝ]$').hasMatch(c)) {
+      } else if (_greekLetter.hasMatch(c)) {
         letters.add(c);
       } else {
         throw const FormatException('Expected ancient Greek letters');
@@ -125,7 +127,7 @@ HexameterLineScan scanGreekHexameter(
   var centralBreak = false;
   var layout = '';
   var chosen = <_Vowel>[];
-  if (line.length <= 300 && !line.contains(RegExp(r'[\r\n]'))) {
+  if (line.length <= 300 && !line.contains(_lineBreak)) {
     final input = line.replaceAll('ʼ', '’');
     final words = [for (final m in _wordSplitRe.allMatches(input)) m[0]!];
     for (final contract in [false, true]) {
