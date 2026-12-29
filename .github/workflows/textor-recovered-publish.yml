@@ -1,0 +1,30 @@
+name: Publish consolidated reviewed Textor recovery
+on:
+  push:
+    branches: [textor-recovered-publish-20261229]
+    paths:
+      - '.github/workflows/textor-recovered-publish.yml'
+      - '.textor-further-stage/**'
+      - '.textor-recovered-stage/**'
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-textor
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.36.0
+      - run: python tool/mirror_textor_expanded.py --batch further --publish-stage .textor-further-stage --receipt audit/medieval_36efd6581c8bc8cbcf128c7b97a63f16cf1fa395cb022d19182fed20ddce84a2.json
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      - run: python tool/mirror_textor_expanded.py --batch recovered --publish-stage .textor-recovered-stage --receipt audit/medieval_715a3bada7c2743ac049fc56c2e6c62c9ece7d8f7ca2ad7e03b860a5b9fb760e.json
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
