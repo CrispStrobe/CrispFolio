@@ -248,6 +248,7 @@ void main() {
     // On to the next doubt, and from the last one back to the first.
     await tester.tap(find.text('Next doubtful word (2 more in this section)'));
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
     await tester.tap(find.text('Next doubtful word (one more in this section)'));
     await tester.pumpAndSettle();

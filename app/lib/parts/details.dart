@@ -220,7 +220,14 @@ class _DetailViewState extends State<DetailView> {
           _detail.passage > _origin!.lastPassage) {
         _origin = null;
       }
-      if (changed) _resetScroll();
+      if (changed) {
+        // A jump during build synchronously notifies the surrounding scroll
+        // observers. Wait until the updated selection has been laid out.
+        final selected = _detailKey(_detail);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _detailKey(_detail) == selected) _resetScroll();
+        });
+      }
     }
   }
 
