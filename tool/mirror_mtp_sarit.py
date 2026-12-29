@@ -143,7 +143,16 @@ def fetch(url, limit):
     return raw
 
 
+def checked_batch(registry):
+    works = registry["works"]
+    prefixes = {batch(r) for r in works}
+    if len(prefixes) != 1 or registry.get("batch", batch(works[0])) not in prefixes:
+        raise ValueError("Empty, mixed or mislabelled SARIT batch")
+    return prefixes.pop()
+
+
 def prepare(registry, output, cache=None):
+    checked_batch(registry)
     rows = []
     for r in registry["works"]:
         raw = ((cache/r["file"]).read_bytes() if cache else fetch(
@@ -166,7 +175,7 @@ def restore(output, tables, registry=None):
         return sum(restore(output, tables, item) for item in (REGISTRY, SECOND))
     raw = registry.read_bytes()
     entries = json.loads(raw)["works"]
-    prefix = batch(entries[0])
+    prefix = checked_batch(json.loads(raw))
     rows = [record(r) for r in entries]
     paths = [output/r["variants"]["path"] for r in rows]
     audits = list((output/"audit").glob(prefix+"-*.json"))
@@ -186,9 +195,13 @@ def restore(output, tables, registry=None):
 
 
 def verify(registry, read):
+    prefix = checked_batch(json.loads(registry.read_bytes()))
+    return verify_records(registry, read, prefix, record, validate)
+
+
+def verify_records(registry, read, prefix, record, validate):
     raw = registry.read_bytes()
     entries = json.loads(raw)["works"]
-    prefix = batch(entries[0])
     if read("audit/"+prefix+"-"+sha(raw)+".json") != raw:
         raise ValueError("Registry mismatch")
     tables = {}
@@ -229,7 +242,11 @@ def batch_rows(registry):
     rev = receipt.get("hf_revision", "")
     if receipt.get("registry_sha256") != sha(raw) or not REV.fullmatch(rev):
         raise ValueError("Missing immutable SARIT receipt")
-    for r in json.loads(raw)["works"]:
+    data = json.loads(raw)
+    checked_batch(data)
+    if receipt.get("witnesses", len(data["works"])) != len(data["works"]):
+        raise ValueError("Incorrect witness count")
+    for r in data["works"]:
         v = record(r)["variants"]
         cells = ["mtp-sanskrit-b."+r["author_id"]+"."+r["work_id"], "sa",
                  max(1, round(r["bytes"]/1000)), r["author"], r["title"], r["edition"],
@@ -266,7 +283,7 @@ def main():
     records = prepare(json.loads(raw), a.output, a.cache)
     print("Validated", len(records), "Sanskrit TEI witnesses", flush=True)
     if a.publish:
-        publish(a.output, records, raw, audit_prefix=batch(json.loads(raw)["works"][0]),
+        publish(a.output, records, raw, audit_prefix=checked_batch(json.loads(raw)),
                 message="SARIT Sanskrit texts, verified Tier B")
 
 
