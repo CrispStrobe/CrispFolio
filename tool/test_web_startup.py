@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from compare_cold import BOOTSTRAP, MODULE, with_hint
 from web_startup import MARKER, SW_INTEGRITY, SW_PRECACHE_MARKER, SW_VERSION_TOKEN, optimize, write_service_worker
 
 
@@ -19,6 +20,16 @@ class StartupTest(unittest.TestCase):
         (self.site / "assets/FontManifest.json").write_text(json.dumps([
             {"fonts": [{"asset": "face A.ttf"}, {"asset": "face A.ttf"}]},
         ]))
+
+    def test_alternating_cold_profiles_change_only_the_module_hint(self):
+        for live in (BOOTSTRAP, BOOTSTRAP + MODULE):
+            control = with_hint(live, False)
+            early = with_hint(live, True)
+            self.assertNotIn(MODULE, control)
+            self.assertEqual(early.count(MODULE), 1)
+            self.assertEqual(early.replace('\n  ' + MODULE, ''), control)
+        with self.assertRaises(ValueError):
+            with_hint(BOOTSTRAP + MODULE * 2, False)
 
     def test_preloads_each_required_asset_once_without_a_renderer_assumption(self):
         (self.site / "assets/face A.ttf").touch()
