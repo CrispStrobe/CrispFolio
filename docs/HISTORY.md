@@ -4,6 +4,29 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release 9c1721fe](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472847903).**
+  Passed 544 Dart and 200 Flutter tests with six skips. Verified all 237
+  tracked files and 84 model entries on Pages. Live Chromium opened Lane
+  on the first click and after restart, checked downloads with a stale
+  worker and searched all three new Biblical Hebrew models. They require
+  the native helper for inference. The first offline upgrade test saw the
+  old page after activation. A [read-only replay](https://github.com/CrispStrobe/CrispFolio/actions/runs/52474825048)
+  of 7a3d6ea0 to 9c1721fe checked the cached version and HTML separately,
+  recovered an interrupted download, rejected an incomplete update and
+  reopened the saved Arabic text offline. The original failure remains
+  unexplained. One desktop and one mobile Chromium run opened word details
+  in 60 ms and 101 ms respectively.
+- **Edition and learning checks.** Pinned the provisional Proclus *Elements
+  of Physics* translation. The [independent quotation check](../tool/check_chabad_quotes.py)
+  found all 13,876 Hebrew commentary quotations in their linked paragraphs,
+  including the 579 added in #227. Later work on main added bidirectional
+  [Bible navigation](TORAHCLOUD_WITNESSES.md#bible-links) with separate
+  labels for addresses, explicit quotations and inferred links. Four further
+  Greek readers brought the set to nine alongside Moss. Morice references
+  preserve section-local numbering. German and French catalogue checks
+  and bilingual concordance passed all 14 targeted tests. Anki day boundaries
+  were checked in Berlin and New York with versions 25.9.2 and 26.11.
+
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237
   deployed files and 83 model entries. Chromium opened Lane with the
