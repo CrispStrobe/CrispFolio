@@ -3,7 +3,7 @@ import hashlib, json, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 COLLECTIONS={"otzar-etext-a","otzar-etext-b","otzar-dicta"}
-BATCHES=("otzar","otzar_followup","otzar_alternatives","otzar_rabbinic")
+BATCHES=("otzar","otzar_followup","otzar_alternatives","otzar_rabbinic","otzar_thought")
 def rows(collection,root=ROOT):
     if collection not in COLLECTIONS:raise ValueError("unknown Otzar collection")
     seen=set()

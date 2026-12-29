@@ -1,0 +1,102 @@
+{
+  "source": "live Sefaria title and version metadata, 2026-12-29",
+  "authors": [
+    {
+      "title": "Guide for the Perplexed",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Guide_for_the_Perplexed",
+      "authors": [
+        "rambam"
+      ],
+      "claimed": "Moses Maimonides",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Kav HaYashar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Kav_HaYashar",
+      "authors": [
+        "tzvi-hirsch-kaidanover"
+      ],
+      "claimed": "Tzvi Hirsch Kaidanover",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Ma'amar Mezakeh HaRabim",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Mezakeh_HaRabim",
+      "authors": [
+        "yosef-yozel-horowitz"
+      ],
+      "claimed": "Joseph Yozel Horowitz",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Ma'amar Torat HaBayit",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Torat_HaBayit",
+      "authors": [
+        "israel-meir-kagan"
+      ],
+      "claimed": "Israel Meir Kagan (Chofetz Chaim)",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Pele Yoetz",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Pele_Yoetz",
+      "authors": [
+        "eliezer-papo"
+      ],
+      "claimed": "Eliezer Papo",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Sefer Yetzirah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Sefer_Yetzirah",
+      "authors": [],
+      "claimed": "Anonymous",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Sha'arei Teshuvah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Sha%27arei_Teshuvah",
+      "authors": [
+        "rabbeinu-yonah-gerondi"
+      ],
+      "claimed": "Jonah of Gerona",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Tikkunei Zohar",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Tikkunei_Zohar",
+      "authors": [],
+      "claimed": "Anonymous (traditionally attributed to Shimon bar Yochai)",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Tomer Devorah",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Tomer_Devorah",
+      "authors": [
+        "moses-cordovero"
+      ],
+      "claimed": "Moses Cordovero",
+      "status": "reviewed",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "title": "Pri Yitzhak on Sefer Yetzirah Gra Version",
+      "source": "https://www.sefaria.org/api/v2/raw/index/Pri_Yitzhak_on_Sefer_Yetzirah_Gra_Version",
+      "authors": [
+        "yitzchak-bar-yekutiel-zalman"
+      ],
+      "claimed": "Yitzhak bar Yekutiel Zalman",
+      "status": "reviewed",
+      "discovery": "related commentary in Warsaw 1884 Sefer Yetzirah edition"
+    }
+  ],
+  "hold": []
+}

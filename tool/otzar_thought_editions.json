@@ -1,0 +1,1621 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-d4977594b1c6",
+      "title": "Ma'amar Mezakeh HaRabim",
+      "heTitle": "מאמר מזכה הרבים",
+      "author": "joseph-yozel-horowitz",
+      "author_name": "Joseph Yozel Horowitz",
+      "work": "ma-amar-mezakeh-harabim",
+      "source_id": "sefaria-otz-d4977594b1c6",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Piotrków, 1924",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Modern/Ma%27amar%20Mezakeh%20HaRabim/Hebrew/Piotrk%C3%B3w%2C%201924.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27amar_Mezakeh_HaRabim",
+      "source_license": "Public Domain",
+      "version_source": "https://www.nli.org.il/he/books/NNL01",
+      "version_notes": "",
+      "categories": [
+        "Musar",
+        "Modern"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Joseph Yozel Horowitz; Ma'amar Mezakeh HaRabim; Piotrków, 1924; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL01; https://storage.googleapis.com/sefaria-export/json/Musar/Modern/Ma%27amar%20Mezakeh%20HaRabim/Hebrew/Piotrk%C3%B3w%2C%201924.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim. Source identifies Piotrków 1924 and all 11 chapters; versionSource is generic NLI catalogue URL, not a verified exact shelfmark.",
+      "nonempty_segments": 59,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 6300,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/joseph-yozel-horowitz/works/ma-amar-mezakeh-harabim/sefaria-otz-d4977594b1c6/he-json.json",
+      "bytes": 58477,
+      "sha256": "3beb994cded7d0f2bbf24dedb94a8f4ddaf68b629758d20163649566eee54533",
+      "source_author_topics": [
+        "yosef-yozel-horowitz"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Mezakeh_HaRabim",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-5271c06e52a7",
+      "title": "Ma'amar Torat HaBayit",
+      "heTitle": "מאמר תורת הבית",
+      "author": "israel-meir-kagan",
+      "author_name": "Israel Meir Kagan (Chofetz Chaim)",
+      "work": "ma-amar-torat-habayit",
+      "source_id": "sefaria-otz-5271c06e52a7",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Piotrkow, 1907",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ma%27amar%20Torat%20HaBayit/Hebrew/Piotrkow%2C%201907.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Ma%27amar_Torat_HaBayit",
+      "source_license": "Public Domain",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001291361/NLI",
+      "version_notes": "",
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Israel Meir Kagan (Chofetz Chaim); Ma'amar Torat HaBayit; Piotrkow, 1907; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001291361/NLI; https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Ma%27amar%20Torat%20HaBayit/Hebrew/Piotrkow%2C%201907.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+      "nonempty_segments": 65,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 23676,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/israel-meir-kagan/works/ma-amar-torat-habayit/sefaria-otz-5271c06e52a7/he-json.json",
+      "bytes": 219277,
+      "sha256": "d455684db32df59256bd8c614455f8800b2559c389a071b1d1c91f88d7c71d64",
+      "source_author_topics": [
+        "israel-meir-kagan"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Ma%27amar_Torat_HaBayit",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-b94bf6171df1",
+      "title": "Pele Yoetz",
+      "heTitle": "פלא יועץ",
+      "author": "eliezer-papo",
+      "author_name": "Eliezer Papo",
+      "work": "pele-yoetz",
+      "source_id": "sefaria-otz-b94bf6171df1",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "version": "Torat Emet",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Pele%20Yoetz/Hebrew/Torat%20Emet.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Pele_Yoetz",
+      "source_license": "CC-BY-NC",
+      "version_source": "http://www.ateret4u.com/online/f_01643.html#HtmpReportNum0016_L2",
+      "version_notes": "",
+      "categories": [
+        "Musar",
+        "Acharonim"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Eliezer Papo; Pele Yoetz; Torat Emet; Sefaria and edition contributors; CC-BY-NC-4.0; http://www.ateret4u.com/online/f_01643.html#HtmpReportNum0016_L2; https://storage.googleapis.com/sefaria-export/json/Musar/Acharonim/Pele%20Yoetz/Hebrew/Torat%20Emet.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+      "nonempty_segments": 1777,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 234622,
+        "marked_vowel_words": 79,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/eliezer-papo/works/pele-yoetz/sefaria-otz-b94bf6171df1/he-json.json",
+      "bytes": 2157495,
+      "sha256": "16d3ef47d8bbab9319c9453e5b4c7ec25f49773497f568b484c70335aaad92b1",
+      "source_author_topics": [
+        "eliezer-papo"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Pele_Yoetz",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-ccfdbda2468e",
+      "title": "Sefer Yetzirah",
+      "heTitle": "ספר יצירה",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "work": "sefer-yetzirah",
+      "source_id": "sefaria-otz-ccfdbda2468e",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Sefer Yetzirah, Warsaw 1884",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Sefer_Yetzirah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+      "version_notes": "",
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Anonymous; Sefer Yetzirah; Sefer Yetzirah, Warsaw 1884; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001310968; https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+      "nonempty_segments": 48,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 1786,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/anonymous/works/sefer-yetzirah/sefaria-otz-ccfdbda2468e/he-json.json",
+      "bytes": 17310,
+      "sha256": "aa79471a8877b471364ab206e87a3f24523c7ff083e2af8f109bd998580e8866",
+      "source_author_topics": [],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Sefer_Yetzirah",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-d2c30b2063e0",
+      "title": "Sha'arei Teshuvah",
+      "heTitle": "שערי תשובה",
+      "author": "jonah-of-gerona",
+      "author_name": "Jonah of Gerona",
+      "work": "sha-arei-teshuvah",
+      "source_id": "sefaria-otz-d2c30b2063e0",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "version": "Torat Emet",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27arei%20Teshuvah/Hebrew/Torat%20Emet.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Sha%27arei_Teshuvah",
+      "source_license": "CC-BY-NC",
+      "version_source": "http://www.toratemetfreeware.com/online/f_01645.html",
+      "version_notes": "",
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Jonah of Gerona; Sha'arei Teshuvah; Torat Emet; Sefaria and edition contributors; CC-BY-NC-4.0; http://www.toratemetfreeware.com/online/f_01645.html; https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Sha%27arei%20Teshuvah/Hebrew/Torat%20Emet.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+      "nonempty_segments": 339,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 39546,
+        "marked_vowel_words": 2,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/jonah-of-gerona/works/sha-arei-teshuvah/sefaria-otz-d2c30b2063e0/he-json.json",
+      "bytes": 360163,
+      "sha256": "e8911d8b8282368cfbf046f4cd48a44e94adff1e3bcf0dbddd0b9bc5aa297cdd",
+      "source_author_topics": [
+        "rabbeinu-yonah-gerondi"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Sha%27arei_Teshuvah",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-2c34f2105251",
+      "title": "Tikkunei Zohar",
+      "heTitle": "תקוני הזהר",
+      "author": "anonymous",
+      "author_name": "Anonymous (traditionally attributed to Shimon bar Yochai)",
+      "work": "tikkunei-zohar",
+      "source_id": "sefaria-otz-2c34f2105251",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "version": "Constantinople, 1740",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Tikkunei%20Zohar/Hebrew/Constantinople%2C%201740.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Tikkunei_Zohar",
+      "source_license": "CC-BY-NC",
+      "version_source": "https://margalya.com/pages/tz",
+      "version_notes": "",
+      "categories": [
+        "Kabbalah",
+        "Zohar"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Anonymous (traditionally attributed to Shimon bar Yochai); Tikkunei Zohar; Constantinople, 1740; Sefaria and edition contributors; CC-BY-NC-4.0; https://margalya.com/pages/tz; https://storage.googleapis.com/sefaria-export/json/Kabbalah/Zohar/Tikkunei%20Zohar/Hebrew/Constantinople%2C%201740.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim. Partial witness: 93 of 125 supplied top-level folio-side slots have text. Sefaria explicitly marks the Margalya 1740 digital edition CC BY-NC; not the existing vocalized edition.",
+      "nonempty_segments": 1991,
+      "empty_segments": 2,
+      "pointing": {
+        "hebrew_script_words": 44749,
+        "marked_vowel_words": 35,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/anonymous/works/tikkunei-zohar/sefaria-otz-2c34f2105251/he-json.json",
+      "bytes": 482956,
+      "sha256": "bca355d2897d22430dae83b3e3d833d83a86a60333cfb98e403638306da760d8",
+      "source_author_topics": [],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Tikkunei_Zohar",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-2c1bc611a6e6",
+      "title": "Tomer Devorah",
+      "heTitle": "תומר דבורה",
+      "author": "moses-cordovero",
+      "author_name": "Moses Cordovero",
+      "work": "tomer-devorah",
+      "source_id": "sefaria-otz-2c1bc611a6e6",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "version": "Torat Emet",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Tomer%20Devorah/Hebrew/Torat%20Emet.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Tomer_Devorah",
+      "source_license": "CC-BY-NC",
+      "version_source": "http://www.ateret4u.com/online/f_01658.html#HtmpReportNum0000_L2",
+      "version_notes": "",
+      "categories": [
+        "Musar",
+        "Rishonim"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Moses Cordovero; Tomer Devorah; Torat Emet; Sefaria and edition contributors; CC-BY-NC-4.0; http://www.ateret4u.com/online/f_01658.html#HtmpReportNum0000_L2; https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Tomer%20Devorah/Hebrew/Torat%20Emet.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+      "nonempty_segments": 133,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 9323,
+        "marked_vowel_words": 8768,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/moses-cordovero/works/tomer-devorah/sefaria-otz-2c1bc611a6e6/he-json.json",
+      "bytes": 150990,
+      "sha256": "e8a6c6c1685c6942d308ae6488e27da96ece582dcedfcb4938ae216c276470ed",
+      "source_author_topics": [
+        "moses-cordovero"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Tomer_Devorah",
+      "discovery": "direct Otzar Sefaria link"
+    },
+    {
+      "provider": "sefaria",
+      "id": "sefaria-otz-8c16c7526f8f",
+      "title": "Pri Yitzhak on Sefer Yetzirah Gra Version",
+      "heTitle": "פרי יצחק על ספר יצירה",
+      "author": "yitzhak-bar-yekutiel-zalman",
+      "author_name": "Yitzhak bar Yekutiel Zalman",
+      "work": "pri-yitzhak-on-sefer-yetzirah-gra-version",
+      "source_id": "sefaria-otz-8c16c7526f8f",
+      "variant": "he-json",
+      "language": "he",
+      "export_language": "he",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Sefer Yetzirah, Warsaw 1884",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Pri%20Yitzhak%20on%20Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+      "api": "https://www.sefaria.org/api/texts/versions/Pri_Yitzhak_on_Sefer_Yetzirah_Gra_Version",
+      "source_license": "Public Domain",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+      "version_notes": "",
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "credit": "Yitzhak bar Yekutiel Zalman; Pri Yitzhak on Sefer Yetzirah Gra Version; Sefer Yetzirah, Warsaw 1884; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001310968; https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Pri%20Yitzhak%20on%20Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+      "nonempty_segments": 122,
+      "empty_segments": 2,
+      "pointing": {
+        "hebrew_script_words": 14313,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/yitzhak-bar-yekutiel-zalman/works/pri-yitzhak-on-sefer-yetzirah-gra-version/sefaria-otz-8c16c7526f8f/he-json.json",
+      "bytes": 123345,
+      "sha256": "f446aaae50bce74f10cafef74929df39b1138586bdd10e5456bb74807586a3e5",
+      "source_author_topics": [
+        "yitzchak-bar-yekutiel-zalman"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Pri_Yitzhak_on_Sefer_Yetzirah_Gra_Version",
+      "discovery": "related commentary in Warsaw 1884 Sefer Yetzirah edition"
+    },
+    {
+      "id": "shevet-musar-wikisource",
+      "author": "elijah-ben-solomon-ha-kohen",
+      "author_name": "Elijah ben Solomon Abraham ha-Kohen of Smyrna",
+      "work": "shevet-musar",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Shevet Musar",
+      "heTitle": "שבט מוסר",
+      "version": "Shevet Musar; Hebrew Wikisource, base print not established",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Musar"
+      ],
+      "scope": "All 52 chapters and source author preface; publisher prefaces and approbations absent from source, subject index not imported. The index lists several historical editions but does not establish a base print. Not independently proofread.",
+      "edition_review": "All 52 chapters and source author preface; publisher prefaces and approbations absent from source, subject index not imported. The index lists several historical editions but does not establish a base print. Not independently proofread. Direct CC BY-SA 4.0 source, individually pinned pages.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8&oldid=954633",
+      "index_title": "שבט מוסר",
+      "index_revision": 954633,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Elijah ben Solomon Abraham ha-Kohen of Smyrna; Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8&oldid=954633. Individual revision and contributor history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "שבט מוסר/הקדמה",
+          "revision": 980799,
+          "key": "הקדמה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94&oldid=980799",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history",
+          "blocks": 6,
+          "words": 232,
+          "sha256": "03f25e79967b7c18b132b4d7d0face3fb145927c2cea168e3ad0a8214ddedcc1"
+        },
+        {
+          "title": "שבט מוסר/א",
+          "revision": 981456,
+          "key": "א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%90&oldid=981456",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%90&action=history",
+          "blocks": 34,
+          "words": 4494,
+          "sha256": "b62377cf2663e878c498bd1e8107f4b7e2eb905bc48ac575bf955e5171745e2d"
+        },
+        {
+          "title": "שבט מוסר/ב",
+          "revision": 653753,
+          "key": "ב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%91&oldid=653753",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%91&action=history",
+          "blocks": 22,
+          "words": 3964,
+          "sha256": "3ec66f53a419f5f26d545067acec3e97dca3122f123ffb232f0c8990c13a9543"
+        },
+        {
+          "title": "שבט מוסר/ג",
+          "revision": 762100,
+          "key": "ג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%92&oldid=762100",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%92&action=history",
+          "blocks": 7,
+          "words": 1767,
+          "sha256": "7e8ab5328ba12245a524b60139c6d6750274a2b4d3df7418d49ad0c0825b17be"
+        },
+        {
+          "title": "שבט מוסר/ד",
+          "revision": 653755,
+          "key": "ד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%93&oldid=653755",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%93&action=history",
+          "blocks": 12,
+          "words": 3017,
+          "sha256": "a7b716aacaa21a5d6631961fe27a55b1a4a812c2883dad6109963e671e769691"
+        },
+        {
+          "title": "שבט מוסר/ה",
+          "revision": 868151,
+          "key": "ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%94&oldid=868151",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%94&action=history",
+          "blocks": 3,
+          "words": 3789,
+          "sha256": "a6e693d2bef3a17cfc85cf94fe0e15836d0f2120c4071e1de083a993d9b7680e"
+        },
+        {
+          "title": "שבט מוסר/ו",
+          "revision": 2835196,
+          "key": "ו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%95&oldid=2835196",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%95&action=history",
+          "blocks": 18,
+          "words": 4324,
+          "sha256": "d1014aa8eda7359cbf93e80952b89037022a3aa76f39568ad5005b19dd611f44"
+        },
+        {
+          "title": "שבט מוסר/ז",
+          "revision": 930588,
+          "key": "ז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%96&oldid=930588",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%96&action=history",
+          "blocks": 22,
+          "words": 4198,
+          "sha256": "9b5f7bda7500fedf9d4f1666587db222b01c7f6d960977469af89448f160ae26"
+        },
+        {
+          "title": "שבט מוסר/ח",
+          "revision": 653759,
+          "key": "ח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%97&oldid=653759",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%97&action=history",
+          "blocks": 49,
+          "words": 4213,
+          "sha256": "eaab0851812ba73ded99a2110746c1b6eb122c00ba1ddd39470929a438a6e980"
+        },
+        {
+          "title": "שבט מוסר/ט",
+          "revision": 653760,
+          "key": "ט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%98&oldid=653760",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%98&action=history",
+          "blocks": 12,
+          "words": 5012,
+          "sha256": "3ce6175b1f59309f36fd6dbdd3b90f78cc8929b626874697ea4da51dba9f7abb"
+        },
+        {
+          "title": "שבט מוסר/י",
+          "revision": 887236,
+          "key": "י",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99&oldid=887236",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99&action=history",
+          "blocks": 44,
+          "words": 3214,
+          "sha256": "61104a1accf32807e8232308b47bbaf437f1aa3f74b965366edfe6e61ce9e352"
+        },
+        {
+          "title": "שבט מוסר/יא",
+          "revision": 870571,
+          "key": "יא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%90&oldid=870571",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%90&action=history",
+          "blocks": 6,
+          "words": 4021,
+          "sha256": "7ff099767b7c3b8695e868b16d981febd85a6f6924ae284724b63a544fa43895"
+        },
+        {
+          "title": "שבט מוסר/יב",
+          "revision": 653763,
+          "key": "יב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%91&oldid=653763",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%91&action=history",
+          "blocks": 4,
+          "words": 2612,
+          "sha256": "987305e1c13a80edb4cb367d2fb2c1caf13718371ed516bf27f9e5e3b75a67f8"
+        },
+        {
+          "title": "שבט מוסר/יג",
+          "revision": 653764,
+          "key": "יג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%92&oldid=653764",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%92&action=history",
+          "blocks": 5,
+          "words": 2678,
+          "sha256": "058078ad10e9fafed7660d07bde796d82abebca179c9001447cc9f4fdee66d59"
+        },
+        {
+          "title": "שבט מוסר/יד",
+          "revision": 901532,
+          "key": "יד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%93&oldid=901532",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%93&action=history",
+          "blocks": 4,
+          "words": 4400,
+          "sha256": "f6bedfca972bbeadf749cfe28915f354545035996aad174552439ad3bab753f4"
+        },
+        {
+          "title": "שבט מוסר/טו",
+          "revision": 869458,
+          "key": "טו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%98%D7%95&oldid=869458",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%98%D7%95&action=history",
+          "blocks": 10,
+          "words": 2101,
+          "sha256": "adde16eb98d39b9a4b173d3609341a03b7bc958caebc9ed7fe918206245fc358"
+        },
+        {
+          "title": "שבט מוסר/טז",
+          "revision": 999365,
+          "key": "טז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%98%D7%96&oldid=999365",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%98%D7%96&action=history",
+          "blocks": 11,
+          "words": 5259,
+          "sha256": "9bd6a9b182f83de37043e8bf64b3c6b33e6d8ef8375a98be373e10e0b8d0e5a9"
+        },
+        {
+          "title": "שבט מוסר/יז",
+          "revision": 938497,
+          "key": "יז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%96&oldid=938497",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%96&action=history",
+          "blocks": 15,
+          "words": 3940,
+          "sha256": "cdf2a3c40c0749db49a81926cfcf2f7551e35bd24802915257b14c4485a316b7"
+        },
+        {
+          "title": "שבט מוסר/יח",
+          "revision": 938500,
+          "key": "יח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%97&oldid=938500",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%97&action=history",
+          "blocks": 8,
+          "words": 2265,
+          "sha256": "68d4da8c1652a8bc9d4ba3f4ac1175f809936afb1ba75a9eb3e2430ea5b46da6"
+        },
+        {
+          "title": "שבט מוסר/יט",
+          "revision": 653774,
+          "key": "יט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%98&oldid=653774",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%99%D7%98&action=history",
+          "blocks": 44,
+          "words": 4134,
+          "sha256": "a6b7ef5365c04e5d41cf1ae0d8a9a7165fc1bb0e1f08063ddaf84bbb4f571007"
+        },
+        {
+          "title": "שבט מוסר/כ",
+          "revision": 2954480,
+          "key": "כ",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B&oldid=2954480",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B&action=history",
+          "blocks": 43,
+          "words": 3870,
+          "sha256": "e1ce4ad2fee1da7b0bef60416e5998c21074479f6e5f412fa2c4c0dd8ea636fc"
+        },
+        {
+          "title": "שבט מוסר/כא",
+          "revision": 2837865,
+          "key": "כא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%90&oldid=2837865",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%90&action=history",
+          "blocks": 9,
+          "words": 3142,
+          "sha256": "bcc963c73f6198012eb1c367799964b9c2d5abeff78184e2db96b7851bcda2f2"
+        },
+        {
+          "title": "שבט מוסר/כב",
+          "revision": 2838005,
+          "key": "כב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%91&oldid=2838005",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%91&action=history",
+          "blocks": 6,
+          "words": 3861,
+          "sha256": "2db5e09fa5f47dc254bf93555b4b1a86d0c4932454b8792c5450832e88d25395"
+        },
+        {
+          "title": "שבט מוסר/כג",
+          "revision": 807915,
+          "key": "כג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%92&oldid=807915",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%92&action=history",
+          "blocks": 10,
+          "words": 3229,
+          "sha256": "8fd302e22bea19cb600fff39a14eb9d302b17e58ac55751a4a8e8a02d464d47f"
+        },
+        {
+          "title": "שבט מוסר/כד",
+          "revision": 807919,
+          "key": "כד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%93&oldid=807919",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%93&action=history",
+          "blocks": 7,
+          "words": 4531,
+          "sha256": "f1aaf18c315a4d33ee303d8c05605f059a1d05317b45ac818a0aac93d98a5482"
+        },
+        {
+          "title": "שבט מוסר/כה",
+          "revision": 811070,
+          "key": "כה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%94&oldid=811070",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%94&action=history",
+          "blocks": 6,
+          "words": 2653,
+          "sha256": "22b3fb464b6f814d81832b53dcf6bea696e3d8722ba4b8e9564a6ed6d812580a"
+        },
+        {
+          "title": "שבט מוסר/כו",
+          "revision": 807921,
+          "key": "כו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%95&oldid=807921",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%95&action=history",
+          "blocks": 10,
+          "words": 3069,
+          "sha256": "cad8e736bdbfb46c5c709a9df4b363cc7127bdcf76c0e98fe8912457dcb52a6f"
+        },
+        {
+          "title": "שבט מוסר/כז",
+          "revision": 742448,
+          "key": "כז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%96&oldid=742448",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%96&action=history",
+          "blocks": 33,
+          "words": 6402,
+          "sha256": "3e58813e38df88e326add43ea2137cb082cb60df9a75c27e84ba0f521e6b082e"
+        },
+        {
+          "title": "שבט מוסר/כח",
+          "revision": 807922,
+          "key": "כח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%97&oldid=807922",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%97&action=history",
+          "blocks": 10,
+          "words": 3101,
+          "sha256": "78e7bc1e3bce88a1ab7c8ed732546ff465b75901b188d3d6983842caa52ddd0c"
+        },
+        {
+          "title": "שבט מוסר/כט",
+          "revision": 811421,
+          "key": "כט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%98&oldid=811421",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9B%D7%98&action=history",
+          "blocks": 11,
+          "words": 3209,
+          "sha256": "f90bb78d44b8c4616412b84844e6d98fb34c9c356a1ab33ff45c9f74eb882c65"
+        },
+        {
+          "title": "שבט מוסר/ל",
+          "revision": 808966,
+          "key": "ל",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C&oldid=808966",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C&action=history",
+          "blocks": 4,
+          "words": 3681,
+          "sha256": "6c8dc67224c422ff20afb305e1c4b41c11d8843a97dad404d6c4e8bf6b8c5e38"
+        },
+        {
+          "title": "שבט מוסר/לא",
+          "revision": 808312,
+          "key": "לא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%90&oldid=808312",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%90&action=history",
+          "blocks": 38,
+          "words": 4508,
+          "sha256": "89501905cd202614f836ad9e623e69c4fc6877968cad4071a56a77232f89b8f9"
+        },
+        {
+          "title": "שבט מוסר/לב",
+          "revision": 811441,
+          "key": "לב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%91&oldid=811441",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%91&action=history",
+          "blocks": 7,
+          "words": 5335,
+          "sha256": "cbb6db882cc9b1ba85cd678964d5603c0ffcaa6a97e57976740c79d79b362e22"
+        },
+        {
+          "title": "שבט מוסר/לג",
+          "revision": 808507,
+          "key": "לג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%92&oldid=808507",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%92&action=history",
+          "blocks": 4,
+          "words": 1492,
+          "sha256": "caeb1b64c9f6ea04a55775457e7ead142412776d4869d3ab361a3c6fb2f448f2"
+        },
+        {
+          "title": "שבט מוסר/לד",
+          "revision": 653818,
+          "key": "לד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%93&oldid=653818",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%93&action=history",
+          "blocks": 11,
+          "words": 4293,
+          "sha256": "dd80452d1dd99df4c84fa756966c2b598bf64868a9d1bf8b98f863683cf9e3d1"
+        },
+        {
+          "title": "שבט מוסר/לה",
+          "revision": 980514,
+          "key": "לה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%94&oldid=980514",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%94&action=history",
+          "blocks": 16,
+          "words": 6325,
+          "sha256": "465a8a01280b230c0070b322ac1e9dca876efe538411a9854ee1af54e93959ae"
+        },
+        {
+          "title": "שבט מוסר/לו",
+          "revision": 980631,
+          "key": "לו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%95&oldid=980631",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%95&action=history",
+          "blocks": 14,
+          "words": 4846,
+          "sha256": "805182ed01b7714afa4526b65ba0aa3ccbce747bb43b78761b76ae11e3f5b329"
+        },
+        {
+          "title": "שבט מוסר/לז",
+          "revision": 807949,
+          "key": "לז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%96&oldid=807949",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%96&action=history",
+          "blocks": 10,
+          "words": 5329,
+          "sha256": "69ea4fcbaac739f70af9da5db6ddec736ff0a83ca01ace3ae9eab0ca5fa01061"
+        },
+        {
+          "title": "שבט מוסר/לח",
+          "revision": 2862408,
+          "key": "לח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%97&oldid=2862408",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%97&action=history",
+          "blocks": 10,
+          "words": 2985,
+          "sha256": "adab65035f67b84b18906aa99fdf68d1bf9248c9f1feb6f9fad25a0118829c1a"
+        },
+        {
+          "title": "שבט מוסר/לט",
+          "revision": 952637,
+          "key": "לט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%98&oldid=952637",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9C%D7%98&action=history",
+          "blocks": 45,
+          "words": 3882,
+          "sha256": "1933dd68bf69c4de06fb8aca99ee6f9bb2798bf335ae3f825d3628a345c10c7c"
+        },
+        {
+          "title": "שבט מוסר/מ",
+          "revision": 952677,
+          "key": "מ",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E&oldid=952677",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E&action=history",
+          "blocks": 28,
+          "words": 4982,
+          "sha256": "53eedd2e37f8ab91a6f99791706390531683e9cd01a4751a0e735b8ecc4bc6b6"
+        },
+        {
+          "title": "שבט מוסר/מא",
+          "revision": 842390,
+          "key": "מא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%90&oldid=842390",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%90&action=history",
+          "blocks": 10,
+          "words": 4957,
+          "sha256": "5363be41be0905027dcb1e99fed856a1d70565f199d0f637e2f23f2d59e0a6fc"
+        },
+        {
+          "title": "שבט מוסר/מב",
+          "revision": 3099159,
+          "key": "מב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%91&oldid=3099159",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%91&action=history",
+          "blocks": 13,
+          "words": 4250,
+          "sha256": "c92ca30f0eea05cfdfca1ae086d907d2527537e8b1aa60621ba27b553d3f6599"
+        },
+        {
+          "title": "שבט מוסר/מג",
+          "revision": 952860,
+          "key": "מג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%92&oldid=952860",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%92&action=history",
+          "blocks": 7,
+          "words": 1716,
+          "sha256": "1d94bf4c3ac39043ac0e126796a88bbab65061a4672395a5e661732d002cc463"
+        },
+        {
+          "title": "שבט מוסר/מד",
+          "revision": 952872,
+          "key": "מד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%93&oldid=952872",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%93&action=history",
+          "blocks": 13,
+          "words": 2359,
+          "sha256": "d38fddb82a2fe78fe2108340c0c771982438104319472b812996a9fd7fa5583c"
+        },
+        {
+          "title": "שבט מוסר/מה",
+          "revision": 952882,
+          "key": "מה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%94&oldid=952882",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%94&action=history",
+          "blocks": 5,
+          "words": 1823,
+          "sha256": "477a9e79c40cd3b619a26023e0d697f61fb8415c85adbc7dd722c4e41f361c6d"
+        },
+        {
+          "title": "שבט מוסר/מו",
+          "revision": 952897,
+          "key": "מו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%95&oldid=952897",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%95&action=history",
+          "blocks": 6,
+          "words": 2000,
+          "sha256": "a6228b6fdc043d34dd8f6b549dce94d31d202755c77fe3604edcc82c10c51c2a"
+        },
+        {
+          "title": "שבט מוסר/מז",
+          "revision": 953094,
+          "key": "מז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%96&oldid=953094",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%96&action=history",
+          "blocks": 4,
+          "words": 740,
+          "sha256": "8a7203231ec55a7aa960f3206f7e5f9c0ec841159ca72bad4c004da5641fd7e8"
+        },
+        {
+          "title": "שבט מוסר/מח",
+          "revision": 953096,
+          "key": "מח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%97&oldid=953096",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%97&action=history",
+          "blocks": 8,
+          "words": 690,
+          "sha256": "55e6f4d16e9126929c986254ee891b0aad8f8c607226f08d6d8ead633061758d"
+        },
+        {
+          "title": "שבט מוסר/מט",
+          "revision": 953116,
+          "key": "מט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%98&oldid=953116",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%9E%D7%98&action=history",
+          "blocks": 6,
+          "words": 754,
+          "sha256": "4487d1bc103c4ab0c0ec2d67ce44c9efc7c055247aa54fe4469d02d3b91b7924"
+        },
+        {
+          "title": "שבט מוסר/נ",
+          "revision": 664864,
+          "key": "נ",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%A0&oldid=664864",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%A0&action=history",
+          "blocks": 11,
+          "words": 909,
+          "sha256": "d1f6a56bc31bf29709808df04cd440cb87c71b79dcffc8e8cf60bb80cd5fd3bb"
+        },
+        {
+          "title": "שבט מוסר/נא",
+          "revision": 664869,
+          "key": "נא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%A0%D7%90&oldid=664869",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%A0%D7%90&action=history",
+          "blocks": 9,
+          "words": 1362,
+          "sha256": "63577c6d58196e0745c56590d51f19be1e331ee611c5300b424e83318953e5e4"
+        },
+        {
+          "title": "שבט מוסר/נב",
+          "revision": 953188,
+          "key": "נב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%A0%D7%91&oldid=953188",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A9%D7%91%D7%98+%D7%9E%D7%95%D7%A1%D7%A8%2F%D7%A0%D7%91&action=history",
+          "blocks": 40,
+          "words": 8521,
+          "sha256": "80b99b62c0d7609d14fa6386bc046b1553771e424a923bdfc2d98e6f1ba5e1b3"
+        }
+      ],
+      "pointing": {
+        "hebrew_script_words": 184440,
+        "marked_vowel_words": 54,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "nonempty_segments": 800,
+      "empty_segments": 0,
+      "path": "authors/elijah-ben-solomon-ha-kohen/works/shevet-musar/hewikisource-otz/he-json.json",
+      "sha256": "8217e33ad3dd122e71f3cedb7d2c7a00603ff5217674258a36b0564f380a2931",
+      "bytes": 1733174
+    },
+    {
+      "id": "sefer-habahir-wikisource",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "work": "sefer-habahir",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Sefer HaBahir",
+      "heTitle": "ספר הבהיר",
+      "version": "Amsterdam 1651; Hebrew Wikisource unvocalized text",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Kabbalah"
+      ],
+      "scope": "The index identifies Amsterdam 1651 and five unvocalized parts. Retain the source division; alternate pointed/aggregate views excluded. No independent proofread or critical edition claim.",
+      "edition_review": "The index identifies Amsterdam 1651 and five unvocalized parts. Retain the source division; alternate pointed/aggregate views excluded. No independent proofread or critical edition claim. Direct CC BY-SA 4.0 source, individually pinned pages.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8&oldid=1409145",
+      "index_title": "ספר הבהיר",
+      "index_revision": 1409145,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Anonymous; Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8&oldid=1409145. Individual revision and contributor history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "ספר הבהיר/חלק א",
+          "revision": 1409147,
+          "key": "חלק א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%90&oldid=1409147",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%90&action=history",
+          "blocks": 17,
+          "words": 1051,
+          "sha256": "2a416303f693972ded6bf00ecd2c1299f08f9560d22f3087ef1e719595383dc1"
+        },
+        {
+          "title": "ספר הבהיר/חלק ב",
+          "revision": 1072522,
+          "key": "חלק ב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%91&oldid=1072522",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%91&action=history",
+          "blocks": 29,
+          "words": 1395,
+          "sha256": "530f0c8822d12f1bd5167e4d0e49a793dcbddd755281fd1ca66756d3febb3a61"
+        },
+        {
+          "title": "ספר הבהיר/חלק ג",
+          "revision": 1411204,
+          "key": "חלק ג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%92&oldid=1411204",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%92&action=history",
+          "blocks": 76,
+          "words": 5892,
+          "sha256": "795a9f4ff0cd935c503adaecdd2a86ce2a707ef21d1e3e65d8d69a7b51e87beb"
+        },
+        {
+          "title": "ספר הבהיר/חלק ד",
+          "revision": 1072533,
+          "key": "חלק ד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%93&oldid=1072533",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%93&action=history",
+          "blocks": 72,
+          "words": 6215,
+          "sha256": "3d30c56e7292dced7da540d3b6c5df8648bec920e538ee00b0155c9262dd14a3"
+        },
+        {
+          "title": "ספר הבהיר/חלק ה",
+          "revision": 1072536,
+          "key": "חלק ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%94&oldid=1072536",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%94%D7%91%D7%94%D7%99%D7%A8%2F%D7%97%D7%9C%D7%A7+%D7%94&action=history",
+          "blocks": 8,
+          "words": 1207,
+          "sha256": "102a577e823a4366ba377a1a2abee628cf191cd6777519b731979748a854b7d2"
+        }
+      ],
+      "pointing": {
+        "hebrew_script_words": 15760,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "nonempty_segments": 202,
+      "empty_segments": 0,
+      "path": "authors/anonymous/works/sefer-habahir/hewikisource-otz/he-json.json",
+      "sha256": "50d79d30f0a2fc8398f319d9fcb88e10dd6fcf4beda33e456027dbec34137866",
+      "bytes": 140061
+    },
+    {
+      "id": "orchot-tzadikim-wikisource",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "work": "orchot-tzadikim",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Orchot Tzadikim",
+      "heTitle": "אורחות צדיקים",
+      "version": "Hebrew Wikisource, manuscript-corrected community edition",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Musar"
+      ],
+      "scope": "The preface and all 28 topical gates of the printed-order table. Source explicitly says not fully proofread and includes documented manuscript corrections. Alternative reconstructed order not imported.",
+      "edition_review": "The preface and all 28 topical gates of the printed-order table. Source explicitly says not fully proofread and includes documented manuscript corrections. Alternative reconstructed order not imported. Direct CC BY-SA 4.0 source, individually pinned pages.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D&oldid=3017606",
+      "index_title": "אורחות צדיקים",
+      "index_revision": 3017606,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Anonymous; Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D&oldid=3017606. Individual revision and contributor history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "אורחות צדיקים הקדמה",
+          "revision": 2979873,
+          "key": "הקדמה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%94%D7%A7%D7%93%D7%9E%D7%94&oldid=2979873",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%94%D7%A7%D7%93%D7%9E%D7%94&action=history",
+          "blocks": 41,
+          "words": 2473,
+          "sha256": "0aeac6feeb532cbd2b0fbe1306fccbebc43484290790462cf6fc8f45fcaec3b1"
+        },
+        {
+          "title": "אורחות צדיקים שער הגאוה",
+          "revision": 2937118,
+          "key": "שער הגאוה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%92%D7%90%D7%95%D7%94&oldid=2937118",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%92%D7%90%D7%95%D7%94&action=history",
+          "blocks": 60,
+          "words": 3111,
+          "sha256": "a8d5e25f25e6f0a4cff483882fb1d6141437790f5c9ddf31a6850e0bac686e1f"
+        },
+        {
+          "title": "אורחות צדיקים שער הענוה",
+          "revision": 1343849,
+          "key": "שער הענוה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A2%D7%A0%D7%95%D7%94&oldid=1343849",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A2%D7%A0%D7%95%D7%94&action=history",
+          "blocks": 48,
+          "words": 2469,
+          "sha256": "c1b0a3755c6b51a33858873f11e2cbf75e80390dba74cb708e454fe892dbc642"
+        },
+        {
+          "title": "אורחות צדיקים שער הבושה",
+          "revision": 1178482,
+          "key": "שער הבושה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%91%D7%95%D7%A9%D7%94&oldid=1178482",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%91%D7%95%D7%A9%D7%94&action=history",
+          "blocks": 42,
+          "words": 1714,
+          "sha256": "4713f9eb3f4cd1b2d0599f807bc256247409fb8e526ae1e3f454c96b60baad14"
+        },
+        {
+          "title": "אורחות צדיקים שער העזות",
+          "revision": 1178483,
+          "key": "שער העזות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A2%D7%96%D7%95%D7%AA&oldid=1178483",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A2%D7%96%D7%95%D7%AA&action=history",
+          "blocks": 18,
+          "words": 543,
+          "sha256": "e9ea67a1e522f6b7051a7529350f41cab3fd93514251d62fbfe89a1b9968b7c8"
+        },
+        {
+          "title": "אורחות צדיקים שער האהבה",
+          "revision": 2936636,
+          "key": "שער האהבה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%90%D7%94%D7%91%D7%94&oldid=2936636",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%90%D7%94%D7%91%D7%94&action=history",
+          "blocks": 53,
+          "words": 3305,
+          "sha256": "72cf2f9239a406681bbfa4836b77a004c36751b1cc30858fedec3bdf686cfa62"
+        },
+        {
+          "title": "אורחות צדיקים שער השנאה",
+          "revision": 1178485,
+          "key": "שער השנאה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%A0%D7%90%D7%94&oldid=1178485",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%A0%D7%90%D7%94&action=history",
+          "blocks": 22,
+          "words": 804,
+          "sha256": "1f788420e1a2ece08c16293f0b92f984862a6af48a12b72d432f94558863ea61"
+        },
+        {
+          "title": "אורחות צדיקים שער הרחמים",
+          "revision": 3007803,
+          "key": "שער הרחמים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A8%D7%97%D7%9E%D7%99%D7%9D&oldid=3007803",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A8%D7%97%D7%9E%D7%99%D7%9D&action=history",
+          "blocks": 23,
+          "words": 706,
+          "sha256": "78bb9c86369557d1a5106a4de3d51df936800471a14af2fd3802813b9d03dabe"
+        },
+        {
+          "title": "אורחות צדיקים שער האכזריות",
+          "revision": 1178487,
+          "key": "שער האכזריות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%90%D7%9B%D7%96%D7%A8%D7%99%D7%95%D7%AA&oldid=1178487",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%90%D7%9B%D7%96%D7%A8%D7%99%D7%95%D7%AA&action=history",
+          "blocks": 35,
+          "words": 1813,
+          "sha256": "13cc7087582b61ee6a9e026b73aea8df83b74d18cc250d489d50d82d2138995d"
+        },
+        {
+          "title": "אורחות צדיקים שער השמחה",
+          "revision": 3003561,
+          "key": "שער השמחה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%9E%D7%97%D7%94&oldid=3003561",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%9E%D7%97%D7%94&action=history",
+          "blocks": 108,
+          "words": 5715,
+          "sha256": "3662551d5f37e4d65273a918f193cd623798650803aeaf58269b342c3ee6a159"
+        },
+        {
+          "title": "אורחות צדיקים שער הדאגה",
+          "revision": 2879881,
+          "key": "שער הדאגה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%93%D7%90%D7%92%D7%94&oldid=2879881",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%93%D7%90%D7%92%D7%94&action=history",
+          "blocks": 21,
+          "words": 1036,
+          "sha256": "2e154eac30573a249312c0750c6a19a1bcb22671f62030495360122cda31c2e5"
+        },
+        {
+          "title": "אורחות צדיקים שער החרטה",
+          "revision": 2936334,
+          "key": "שער החרטה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A8%D7%98%D7%94&oldid=2936334",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A8%D7%98%D7%94&action=history",
+          "blocks": 17,
+          "words": 552,
+          "sha256": "4860781aef426ee0c255dbdd367df55c16e54448412a13cab0ff2d736b2898f1"
+        },
+        {
+          "title": "אורחות צדיקים שער הכעס",
+          "revision": 2916147,
+          "key": "שער הכעס",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%9B%D7%A2%D7%A1&oldid=2916147",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%9B%D7%A2%D7%A1&action=history",
+          "blocks": 39,
+          "words": 1689,
+          "sha256": "70ed6f9b7d5af1841d1f7d24601cd4f0b7184351f468d9c17710d03cbd407c3c"
+        },
+        {
+          "title": "אורחות צדיקים שער הרצון",
+          "revision": 1178492,
+          "key": "שער הרצון",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A8%D7%A6%D7%95%D7%9F&oldid=1178492",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A8%D7%A6%D7%95%D7%9F&action=history",
+          "blocks": 30,
+          "words": 1401,
+          "sha256": "389c0a7a0e150949cf009d98cf6de4dd73e14345f09726be8725b0f8de631be3"
+        },
+        {
+          "title": "אורחות צדיקים שער הקנאה",
+          "revision": 3081083,
+          "key": "שער הקנאה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A7%D7%A0%D7%90%D7%94&oldid=3081083",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A7%D7%A0%D7%90%D7%94&action=history",
+          "blocks": 30,
+          "words": 1907,
+          "sha256": "cb8f8702cfd7c8f73521f834f195a4eb4767d37c32114bb8b17d7b319ad315f4"
+        },
+        {
+          "title": "אורחות צדיקים שער הזריזות",
+          "revision": 3098669,
+          "key": "שער הזריזות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%96%D7%A8%D7%99%D7%96%D7%95%D7%AA&oldid=3098669",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%96%D7%A8%D7%99%D7%96%D7%95%D7%AA&action=history",
+          "blocks": 24,
+          "words": 1311,
+          "sha256": "181588adce9d5da63335826e1f468b634b56607e8e23f6fbbe637a45dfb0a3e4"
+        },
+        {
+          "title": "אורחות צדיקים שער העצלות",
+          "revision": 2912521,
+          "key": "שער העצלות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A2%D7%A6%D7%9C%D7%95%D7%AA&oldid=2912521",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A2%D7%A6%D7%9C%D7%95%D7%AA&action=history",
+          "blocks": 41,
+          "words": 1186,
+          "sha256": "b8f025711299371e5971b5dd45c62e08eb924d1c79426975092f72ee1ed7a8e6"
+        },
+        {
+          "title": "אורחות צדיקים שער הנדיבות",
+          "revision": 1178496,
+          "key": "שער הנדיבות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A0%D7%93%D7%99%D7%91%D7%95%D7%AA&oldid=1178496",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A0%D7%93%D7%99%D7%91%D7%95%D7%AA&action=history",
+          "blocks": 46,
+          "words": 1330,
+          "sha256": "631b4e31cff1a6258815cb0810fd715478f195e51f2352a73b849286c55f1f5c"
+        },
+        {
+          "title": "אורחות צדיקים שער הציקנות",
+          "revision": 3092705,
+          "key": "שער הציקנות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A6%D7%99%D7%A7%D7%A0%D7%95%D7%AA&oldid=3092705",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A6%D7%99%D7%A7%D7%A0%D7%95%D7%AA&action=history",
+          "blocks": 16,
+          "words": 462,
+          "sha256": "562f45333be65dfcfbf7b7f88b218d0f90fd3c7392df62f467a1a12c3a704c18"
+        },
+        {
+          "title": "אורחות צדיקים שער הזכירה",
+          "revision": 2880294,
+          "key": "שער הזכירה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%96%D7%9B%D7%99%D7%A8%D7%94&oldid=2880294",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%96%D7%9B%D7%99%D7%A8%D7%94&action=history",
+          "blocks": 54,
+          "words": 3159,
+          "sha256": "5efb6dfa389ba57253ff81d75125447114e540a5bac799d99937fc4f1f437e02"
+        },
+        {
+          "title": "אורחות צדיקים שער השכחה",
+          "revision": 1178499,
+          "key": "שער השכחה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%9B%D7%97%D7%94&oldid=1178499",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%9B%D7%97%D7%94&action=history",
+          "blocks": 17,
+          "words": 403,
+          "sha256": "8e37d9f0e26242ef0cbf51a5a4e3cca57b79bbba62e0d428bba6f6c5d8aa35df"
+        },
+        {
+          "title": "אורחות צדיקים שער השתיקה",
+          "revision": 2757071,
+          "key": "שער השתיקה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%AA%D7%99%D7%A7%D7%94&oldid=2757071",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%AA%D7%99%D7%A7%D7%94&action=history",
+          "blocks": 92,
+          "words": 2272,
+          "sha256": "81dd38bfc066c93d60424ca49f91a22ffa1b001192fa0062e7fc1557e18866af"
+        },
+        {
+          "title": "אורחות צדיקים שער השקר",
+          "revision": 1441877,
+          "key": "שער השקר",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%A7%D7%A8&oldid=1441877",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%A9%D7%A7%D7%A8&action=history",
+          "blocks": 34,
+          "words": 1421,
+          "sha256": "c8dfddecb3807d1d6deffe38658804e27141b38e29144d3dfa6c22ed3cb90079"
+        },
+        {
+          "title": "אורחות צדיקים שער האמת",
+          "revision": 1178502,
+          "key": "שער האמת",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%90%D7%9E%D7%AA&oldid=1178502",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%90%D7%9E%D7%AA&action=history",
+          "blocks": 29,
+          "words": 1293,
+          "sha256": "26bd8935f0623a20e56d7ad1b45d286d355fcb034ebb87f671fb6b80a3da9217"
+        },
+        {
+          "title": "אורחות צדיקים שער החניפות",
+          "revision": 2917011,
+          "key": "שער החניפות",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%99%D7%A4%D7%95%D7%AA&oldid=2917011",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%97%D7%A0%D7%99%D7%A4%D7%95%D7%AA&action=history",
+          "blocks": 45,
+          "words": 2591,
+          "sha256": "850c26d0bdcd656957880767378b10747985cfaf6eb3c0481eab9826f229f2c8"
+        },
+        {
+          "title": "אורחות צדיקים שער לשון הרע",
+          "revision": 1178506,
+          "key": "שער לשון הרע",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%9C%D7%A9%D7%95%D7%9F+%D7%94%D7%A8%D7%A2&oldid=1178506",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%9C%D7%A9%D7%95%D7%9F+%D7%94%D7%A8%D7%A2&action=history",
+          "blocks": 56,
+          "words": 3077,
+          "sha256": "5d0481ce8e2ca783d4f04d1c057e300e531f44118fffb47356aac86bd9119ba1"
+        },
+        {
+          "title": "אורחות צדיקים שער התשובה",
+          "revision": 1408783,
+          "key": "שער התשובה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%AA%D7%A9%D7%95%D7%91%D7%94&oldid=1408783",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%AA%D7%A9%D7%95%D7%91%D7%94&action=history",
+          "blocks": 192,
+          "words": 10795,
+          "sha256": "bdc1593b8290af4f4bf68b0c5ae095adbfc205c2df220cba1fcbee41adddf82b"
+        },
+        {
+          "title": "אורחות צדיקים שער התורה",
+          "revision": 1178509,
+          "key": "שער התורה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%AA%D7%95%D7%A8%D7%94&oldid=1178509",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%94%D7%AA%D7%95%D7%A8%D7%94&action=history",
+          "blocks": 73,
+          "words": 3857,
+          "sha256": "df64b06b0f86d3a061de71740f7ad3b9103677ee97f141f4981acd1d1425c0fa"
+        },
+        {
+          "title": "אורחות צדיקים שער יראת שמים",
+          "revision": 2898787,
+          "key": "שער יראת שמים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%99%D7%A8%D7%90%D7%AA+%D7%A9%D7%9E%D7%99%D7%9D&oldid=2898787",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%95%D7%A8%D7%97%D7%95%D7%AA+%D7%A6%D7%93%D7%99%D7%A7%D7%99%D7%9D+%D7%A9%D7%A2%D7%A8+%D7%99%D7%A8%D7%90%D7%AA+%D7%A9%D7%9E%D7%99%D7%9D&action=history",
+          "blocks": 82,
+          "words": 4746,
+          "sha256": "424b888adf5f68889c53293579bc621a5274ceb249421dbe57279e30dbdc2e12"
+        }
+      ],
+      "pointing": {
+        "hebrew_script_words": 67141,
+        "marked_vowel_words": 396,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "nonempty_segments": 1388,
+      "empty_segments": 0,
+      "path": "authors/anonymous/works/orchot-tzadikim/hewikisource-otz/he-json.json",
+      "sha256": "57fcdf018c7b91f51ccfda60ab3fb54949da7ee2a3558c7d253a0c63080b5428",
+      "bytes": 674108
+    },
+    {
+      "id": "iggeret-hagra-wikisource",
+      "author": "vilna-gaon",
+      "author_name": "Vilna Gaon",
+      "work": "iggeret-hagra",
+      "source_id": "hewikisource-otz",
+      "variant": "he-json",
+      "title": "Iggeret HaGra",
+      "heTitle": "אגרת הגר\"א",
+      "version": "Hebrew Wikisource; direct community text",
+      "provider": "wikisource",
+      "language": "he",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Musar"
+      ],
+      "scope": "Single source letter with textual variants and editorial punctuation. The Sefaria PD label conflicts with the Hebrew Wikisource source; retain the independently checked CC BY-SA 4.0 edition and history instead.",
+      "edition_review": "Single source letter with textual variants and editorial punctuation. The Sefaria PD label conflicts with the Hebrew Wikisource source; retain the independently checked CC BY-SA 4.0 edition and history instead. Direct CC BY-SA 4.0 source, individually pinned pages.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%92%D7%A8%D7%AA+%D7%94%D7%92%D7%A8%22%D7%90&oldid=2872950",
+      "index_title": "אגרת הגר\"א",
+      "index_revision": 2872950,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Vilna Gaon; Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%90%D7%92%D7%A8%D7%AA+%D7%94%D7%92%D7%A8%22%D7%90&oldid=2872950. Individual revision and contributor history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "אגרת הגר\"א",
+          "revision": 2872950,
+          "key": "אגרת",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%92%D7%A8%D7%AA+%D7%94%D7%92%D7%A8%22%D7%90&oldid=2872950",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%90%D7%92%D7%A8%D7%AA+%D7%94%D7%92%D7%A8%22%D7%90&action=history",
+          "blocks": 26,
+          "words": 1871,
+          "sha256": "208ba939787ed34358f410bd6fe6df44bb0b11b2dbba136417197af1624d3d43"
+        }
+      ],
+      "pointing": {
+        "hebrew_script_words": 1871,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "source editorial/partial marking, not machine generated or independently verified",
+      "nonempty_segments": 26,
+      "empty_segments": 0,
+      "path": "authors/vilna-gaon/works/iggeret-hagra/hewikisource-otz/he-json.json",
+      "sha256": "260f33d9788da2ccd94e5cf287c699b0f3c3b07283cefe795e943d58cd1b9cc7",
+      "bytes": 18711
+    },
+    {
+      "provider": "sefaria-live",
+      "id": "guide-munk-1856-jrb",
+      "title": "Guide for the Perplexed",
+      "reader_title": "Guide for the Perplexed (Judaeo-Arabic)",
+      "heTitle": "מורה נבוכים",
+      "author": "moses-maimonides",
+      "author_name": "Moses Maimonides",
+      "work": "guide-for-the-perplexed",
+      "source_id": "sefaria-live-munk-1856",
+      "variant": "jrb-json",
+      "language": "jrb",
+      "export_language": "he",
+      "language_family": "arabic",
+      "version": "Judeo Arabic, Paris, 1856 [jrb]",
+      "source_license": "Public Domain",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001771769/NLI",
+      "version_notes": "",
+      "api": "https://www.sefaria.org/api/texts/versions/Guide_for_the_Perplexed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "quality": "transcription",
+      "categories": [
+        "Jewish Thought",
+        "Rishonim"
+      ],
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Guide_for_the_Perplexed",
+      "source_author_topics": [
+        "rambam"
+      ],
+      "discovery": "direct Otzar Sefaria link",
+      "scope": "Munk's historical Judeo-Arabic edition, begun Paris 1856. Eight original-language sections retrieved from current explicit public-domain API, including letter, preface, three introductions and three parts. Ibn Tibbon's translator introduction is absent, as expected. No fallback or independent proofreading.",
+      "edition_review": "The stale bulk JSON labels this version unknown; live version-specific API explicitly labels each of eight sections Public Domain and all text arrays match the stale export. New payload constructed only from live licensed responses; no language fallback.",
+      "path": "authors/moses-maimonides/works/guide-for-the-perplexed/sefaria-live-munk-1856/jrb-json.json",
+      "schema": {
+        "enTitle": "Guide for the Perplexed",
+        "heTitle": "מורה נבוכים",
+        "nodes": [
+          {
+            "enTitle": "Introduction of Ibn Tibon",
+            "heTitle": "פתיחת אבן תיבון"
+          },
+          {
+            "enTitle": "Letter to R Joseph son of Judah",
+            "heTitle": "איגרת אל ר' יוסף ש\"ץ ב\"ר יהודה"
+          },
+          {
+            "enTitle": "Prefatory Remarks",
+            "heTitle": "פתיחת הרמב\"ם"
+          },
+          {
+            "enTitle": "Part 1",
+            "heTitle": "חלק א'",
+            "nodes": [
+              {
+                "enTitle": "Introduction",
+                "heTitle": "הקדמה"
+              },
+              {
+                "enTitle": "",
+                "heTitle": ""
+              }
+            ]
+          },
+          {
+            "enTitle": "Part 2",
+            "heTitle": "חלק ב'",
+            "nodes": [
+              {
+                "enTitle": "Introduction",
+                "heTitle": "הקדמה"
+              },
+              {
+                "enTitle": "",
+                "heTitle": ""
+              }
+            ]
+          },
+          {
+            "enTitle": "Part 3",
+            "heTitle": "חלק ג'",
+            "nodes": [
+              {
+                "enTitle": "Introduction",
+                "heTitle": "הקדמה"
+              },
+              {
+                "enTitle": "",
+                "heTitle": ""
+              }
+            ]
+          }
+        ]
+      },
+      "parts": [
+        {
+          "path": [
+            "Letter to R Joseph son of Judah"
+          ],
+          "ref": "Guide for the Perplexed, Letter to R Joseph son of Judah",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Letter_to_R_Joseph_son_of_Judah?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "60b124a5f7762a3bdd383ee7f85722dc0ce06949f499882c36d66a8f129eee4d",
+          "segments": 4
+        },
+        {
+          "path": [
+            "Prefatory Remarks"
+          ],
+          "ref": "Guide for the Perplexed, Prefatory Remarks",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Prefatory_Remarks?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "e221b26dd791debf5e5ac52b65401ff1fe32ff3e55901639e2a0268fd5b462fc",
+          "segments": 28
+        },
+        {
+          "path": [
+            "Part 1",
+            "Introduction"
+          ],
+          "ref": "Guide for the Perplexed, Part 1, Introduction",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_1%2C_Introduction?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "4b1748233b6e24b884a29a777c177190c03ed13fc34e7ff5557c2490f4bee38a",
+          "segments": 15
+        },
+        {
+          "path": [
+            "Part 1",
+            ""
+          ],
+          "ref": "Guide for the Perplexed, Part 1",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_1?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "92eb1eea0b3062c7d380362dc597dddd53860d33d8f377464514cbdc93f819db",
+          "segments": 534
+        },
+        {
+          "path": [
+            "Part 2",
+            "Introduction"
+          ],
+          "ref": "Guide for the Perplexed, Part 2, Introduction",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_2%2C_Introduction?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "6db7c00f5910176b7ec6dec371c0c910a9ed39af1745c261c176fe852725bdbb",
+          "segments": 37
+        },
+        {
+          "path": [
+            "Part 2",
+            ""
+          ],
+          "ref": "Guide for the Perplexed, Part 2",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_2?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "060038094650a9aea2059021b72af93b741c2f537084007130fda001405cd73c",
+          "segments": 379
+        },
+        {
+          "path": [
+            "Part 3",
+            "Introduction"
+          ],
+          "ref": "Guide for the Perplexed, Part 3, Introduction",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_3%2C_Introduction?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "11a628cbfb5db2e78e4cc4756ffb7c92fe46f01dc53a5d6e3f2a1686e3b40fcb",
+          "segments": 6
+        },
+        {
+          "path": [
+            "Part 3",
+            ""
+          ],
+          "ref": "Guide for the Perplexed, Part 3",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Part_3?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "bc2d71d1f9c2828abb67844f2fe18695b1a28a6d8ce4abf40e599359de7da397",
+          "segments": 451
+        }
+      ],
+      "absent_parts": [
+        {
+          "path": [
+            "Introduction of Ibn Tibon"
+          ],
+          "ref": "Guide for the Perplexed, Introduction of Ibn Tibon",
+          "url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Introduction_of_Ibn_Tibon?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default"
+        }
+      ],
+      "source_url": "https://www.sefaria.org/api/v3/texts/Guide_for_the_Perplexed%2C_Letter_to_R_Joseph_son_of_Judah?version=arabic%7CJudeo+Arabic%2C+Paris%2C+1856+%5Bjrb%5D&fill_in_missing_segments=0&return_format=default",
+      "credit": "Moses Maimonides; Judeo-Arabic text, Salomon Munk, historical Paris 1856 edition; Sefaria and edition contributors; Public Domain; https://www.nli.org.il/he/books/NNL_ALEPH001771769/NLI; exact section references and hashes in sourceParts.",
+      "required_sections": {
+        "Letter to R Joseph son of Judah": 4,
+        "Prefatory Remarks": 28,
+        "Part 1": 549,
+        "Part 2": 416,
+        "Part 3": 457
+      },
+      "source_text_comparison": {
+        "stale_export_sha256": "601847e4aff5525db16e3199b245efc12d64d3a886231f9134754bf535858762",
+        "stale_export_licence": "unknown",
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Guide%20for%20the%20Perplexed/Hebrew/Judeo%20Arabic%2C%20Paris%2C%201856%20%5Bjrb%5D.json",
+        "all_sections_equal": true
+      },
+      "nonempty_segments": 1454,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 168363,
+        "marked_vowel_words": 2063,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "bytes": 1369469,
+      "sha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7"
+    }
+  ]
+}

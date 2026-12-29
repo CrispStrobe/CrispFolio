@@ -6,9 +6,10 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from otzar_acquire import (sha, dump, get, verified_sefaria, dicta_payload, safe_pages,
-                           pair_info, canonical, DICTA_GRANT, DICTA_MANIFEST, LICENSES)
+                           pair_info, canonical, edition_source_paths, DICTA_GRANT, DICTA_MANIFEST, LICENSES)
 from otzar_wikisource import (LICENSE as WIKI_LICENCE, EVIDENCE as WIKI_EVIDENCE, PBY_BASE, PBY_LICENSE,
     page_url, history_url, verify_rights, fetch_payload, fetch_pby)
+from otzar_sefaria_live import validate_live, fetch_live
 ROOT=Path(__file__).resolve().parent
 REG=ROOT/"otzar_editions.json"
 TABLES=("authors","works","sources","variants")
@@ -39,6 +40,8 @@ def validate(r):
             urlsplit(r["source_url"]).hostname!="files.dicta.org.il"):raise ValueError("ineligible Dicta edition")
     elif r["provider"]=="sefaria":
         if LICENSES.get(r["source_license"])!=r["licence"] or not canonical(r["source_url"]):raise ValueError("unapproved Sefaria licence")
+    elif r["provider"]=="sefaria-live":
+        validate_live(r)
     elif r["provider"]=="wikisource":
         if r["licence"]!=WIKI_LICENCE or r["rights_evidence"]!=WIKI_EVIDENCE or not r["pages"] or r["quality"]!="transcription":raise ValueError("ineligible Wikisource transcription")
         if r["source_url"]!=page_url(r["index_title"],r["index_revision"]):raise ValueError("unverified index pin")
@@ -64,7 +67,7 @@ def download(rows,output):
     def check_author(item):
         url,expected=item
         data=json.loads(get(url,"www.sefaria.org"))
-        if "error" in data or data.get("authors")!=expected:raise ValueError("source author topics changed")
+        if "error" in data or (data.get("authors") or [])!=expected:raise ValueError("source author topics changed")
     def fetch(r):
         validate(r)
         pages=None
@@ -73,6 +76,7 @@ def download(rows,output):
             v=json.loads(get(r["api"],"www.sefaria.org"))
             m=verified_sefaria(r,raw,v)
             if any(r[k]!=v for k,v in m.items()):raise ValueError("Sefaria metrics drift")
+        elif r["provider"]=="sefaria-live":raw=fetch_live(r)
         elif r["provider"]=="wikisource":raw=fetch_payload(r)
         elif r["provider"]=="pby":raw=fetch_pby(r)
         else:
@@ -99,7 +103,7 @@ def records(r):
     directory=f"authors/{a}/works/{w}"; ident=f"{a}/{w}/{s}/{v}"
     dicta=r["provider"]=="dicta"
     provider=r["provider"]
-    publisher={"dicta":"Dicta","sefaria":"Sefaria","wikisource":"Hebrew Wikisource","pby":"Project Ben-Yehuda"}[provider]
+    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":"Hebrew Wikisource","pby":"Project Ben-Yehuda"}[provider]
     url="https://library.dicta.org.il/book/"+r["provider_id"] if dicta else r["source_url"]
     source_credit=(f"{r['author_name']}; {r['title']}; {r['version']}; Dicta – Israel Center for Text Analysis; CC BY-SA 4.0; {url}" if dicta else r["credit"])
     return {
@@ -120,6 +124,7 @@ def records(r):
             "pointing":r["pointing"],"pointing_provenance":r["pointing_provenance"],
             "nonempty_segments":r["nonempty_segments"],"empty_segments":r["empty_segments"],
             **({"source_pages":r["pages"],"rights_evidence":r["rights_evidence"]} if provider=="wikisource" else {}),
+            **({"source_parts":r["parts"],"absent_parts":r.get("absent_parts",[]),"rights_evidence":r["rights_evidence"],"source_text_comparison":r["source_text_comparison"]} if provider=="sefaria-live" else {}),
             **({"reader_registered":r["reader_registered"]} if provider=="pby" else {}),
             **({"reader_title":r["reader_title"],"required_sections":r["required_sections"]} if r.get("required_sections") else {}),
             **({"source_archive_sha256":r["source_archive_sha256"],"source_archive_bytes":r["source_archive_bytes"],
@@ -129,10 +134,10 @@ def records(r):
 def merge(tables,manifest,rows):
     shas={v.get("sha256"):k for k,v in tables["variants"].items()}
     paths={v.get("path"):k for k,v in tables["variants"].items()}
-    urls={canonical(v.get("source_url")):k for k,v in tables["variants"].items() if canonical(v.get("source_url"))}
+    urls={url:k for k,v in tables["variants"].items() for url in edition_source_paths(v)}
     for r in rows:
         rec=records(r);k=rec["variants"]["id"]
-        for found in (shas.get(r["sha256"]),paths.get(r["path"]),urls.get(canonical(r["source_url"]))):
+        for found in (shas.get(r["sha256"]),paths.get(r["path"]),*(urls.get(url) for url in edition_source_paths(r))):
             if found and found!=k:raise ValueError("existing or concurrent exact source "+found)
         for t,item in rec.items():
             previous=tables[t].get(item["id"])
@@ -142,7 +147,7 @@ def merge(tables,manifest,rows):
                     source=tables["sources"][rec["sources"]["id"]],variant={x:v for x,v in rec["variants"].items() if x not in ("author","work","source")})
         if k in manifest and nested!=manifest[k]:raise ValueError("manifest collision "+k)
         manifest[k]=nested;shas[r["sha256"]]=k;paths[r["path"]]=k
-        if canonical(r["source_url"]):urls[canonical(r["source_url"])]=k
+        for url in edition_source_paths(r):urls[url]=k
 
 def apply_quality_corrections(tables,manifest,corrections):
     """Update only catalogue quality labels, never earlier immutable bytes/pins.

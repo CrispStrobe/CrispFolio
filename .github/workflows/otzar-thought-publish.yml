@@ -1,0 +1,54 @@
+name: Publish edition-reviewed Otzar thought and Judaeo-Arabic
+on:
+  workflow_dispatch:
+  push:
+    branches: [corpus/otzar-thought]
+    paths:
+      - .github/workflows/otzar-thought-publish.yml
+      - tool/otzar_thought_editions.json
+      - tool/otzar_sefaria_live.py
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-hf-hq-etext-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require completed fourth batch before fifth publication
+        run: |
+          test -f tool/otzar_rabbinic_revision.json
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('tool/otzar_rabbinic_editions.json')
+          receipt=json.loads(p.with_name('otzar_rabbinic_revision.json').read_text())
+          assert receipt['registry_sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+          assert receipt['verified_files']==len(json.loads(p.read_bytes())['works'])+6
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0' 'lxml==6.1.1'
+      - run: python -m unittest discover -s tool -p 'test_otzar*.py'
+      - run: python tool/otzar_publish.py --registry tool/otzar_thought_editions.json --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit"
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart --packages=.dart_tool/package_config.json tool/verify_otzar_packs.dart tool/otzar_thought_editions.json "$RUNNER_TEMP/otzar"
+      - run: python tool/otzar_publish.py --registry tool/otzar_thought_editions.json --cached --output "$RUNNER_TEMP/otzar" --commit-dir "$RUNNER_TEMP/otzar-commit" --publish
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      - name: Pin verified reader editions
+        run: |
+          cp "$RUNNER_TEMP/otzar/receipt.json" tool/otzar_thought_revision.json
+          python tool/generate_works.py . otzar-etext-a otzar-etext-b
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tool/otzar_thought_revision.json packages/folio_import/lib/src/works/otzar_etext_{a,b}.g.dart
+          git commit -m "Pin verified independent thought and Judaeo-Arabic editions [skip ci]"
+          git push origin HEAD:corpus/otzar-thought

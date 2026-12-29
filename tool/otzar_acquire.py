@@ -78,6 +78,42 @@ def source_paths(paths):
             if c:out.add(c)
     return out
 
+def edition_source_paths(row):
+    """Deduplicate a pinned live witness against an explicitly compared export.
+
+    A stale export is a discovery alias, never authority to redistribute its
+    bytes. Require positive complete text comparison and an exact old digest.
+    """
+    out=set()
+    source=canonical(row.get("source_url"))
+    if source:out.add(source)
+    comparison=row.get("source_text_comparison") or {}
+    alias=canonical(comparison.get("stale_export_url"))
+    if (alias and comparison.get("all_sections_equal") is True
+            and re.fullmatch(r"[a-f0-9]{64}",comparison.get("stale_export_sha256") or "")):
+        out.add(alias)
+    return out
+
+def registered_source_paths(paths):
+    """Only accepted, hash-pinned registry rows reserve an edition path.
+
+    A source URL in an audit, held/unacquired list, or rights citation is not
+    evidence that an edition has been acquired. The exact payload path and
+    digest are mandatory, even for an unpublished pending registry.
+    """
+    out=set()
+    for path in paths:
+        if not path.exists(): continue
+        data=json.loads(path.read_text())
+        if not isinstance(data,dict): continue
+        for row in data.get("works",[]):
+            if (isinstance(row,dict) and isinstance(row.get("path"),str)
+                    and row["path"].startswith("authors/")
+                    and re.fullmatch(r"[a-f0-9]{64}",row.get("sha256") or "")
+                    and isinstance(row.get("bytes"),int) and row["bytes"]>0):
+                out.update(edition_source_paths(row))
+    return out
+
 def catalog_coverage(page, books, local, remote, pending):
     links={unquote(urlsplit(html.unescape(u)).path[1:]).replace("_"," ")
            for u in re.findall(r'href="(https://www.sefaria.org/[^"]+)"',page)}
@@ -162,8 +198,8 @@ def stage(inputs,output,repo,batch=None):
     exclusions={(r["title"],r["version"]):r["reason"] for r in review["hold"]}
     books=json.loads((inputs/"sefaria-books.json").read_text())["books"]
     remote=source_paths([inputs/"sources.jsonl",inputs/"variants.jsonl"])
-    local=source_paths(p for p in repo.glob("*.json") if p.name not in {stem+"editions.json",stem+"coverage.json",stem+"version_audit.json"})
-    pending=source_paths([inputs/"tc.json"])
+    local=registered_source_paths(p for p in repo.glob("*editions.json") if p.name not in {stem+"editions.json","torahcloud_editions.json"})
+    pending=registered_source_paths([inputs/"tc.json"])
     coverage=catalog_coverage((inputs/"otzar.html").read_text(),books,local,remote,pending)
     d=json.loads((inputs/"dicta.json").read_text())
     coverage["dicta_manifest"]={"records":len(d),"paired_urls":sum(bool(x.get("textFileURL") and x.get("nikudMetegFileURL")) for x in d),"category_counts":dict(Counter(x["categoryEnglish"] for x in d))}
@@ -191,7 +227,7 @@ def stage(inputs,output,repo,batch=None):
             if not lic:raise ValueError("uncleared licence "+str(v.get("license")))
             if v.get("unreleased"):raise ValueError("unreleased version")
             language=v.get("actualLanguage") or v["language"]
-            if language not in {"he","en","arc","de","fr","la","ar","es"}:raise ValueError("unsupported language")
+            if language not in {"he","en","arc","de","fr","la","ar","es","jrb"}:raise ValueError("unsupported language")
             raw=get(b["json_url"],"storage.googleapis.com");data=json.loads(raw)
             if sha(raw) in existing_shas:raise ValueError("existing exact HF bytes")
             wid=slug(title); sid="sefaria-otz-"+sha(b["json_url"].encode())[:12]
@@ -202,13 +238,12 @@ def stage(inputs,output,repo,batch=None):
                      credit=f"{name}; {title}; {v['versionTitle']}; Sefaria and edition contributors; {lic}; {v.get('versionSource')}; {b['json_url']}",
                      rights_evidence=LICENSE_MAP,scope="Edition as supplied; no independent proofreading or completeness claim.")
             row.update(verified_sefaria(row,raw,vv))
-            if batch=="rabbinic" and re.search(r"\bOCR\b",row["version_notes"],re.I):
+            if re.search(r"\bOCR\b",row["version_notes"],re.I):
                 row["quality"]="ocr"
                 row["pointing_provenance"]="source supplied OCR; not independent reference gold"
-                row["scope"]="Source version notes identify OCR; explicit PD release for this edition, not the general Dicta download licence. No independent proofreading."
+                row["scope"]="Source version notes identify OCR; edition-specific Sefaria licence, not the general Dicta download licence. No independent proofreading."
             return row,raw
         except Exception as e:return {"title":title,"version":b["versionTitle"],"status":str(e)[:250]},None
-    with ThreadPoolExecutor(max_workers=5) as executor:results=list(executor.map(acquire,jobs))
     rows=[]
     seen_hashes=set(existing_shas)
     seen_paths=set()
@@ -233,9 +268,10 @@ def stage(inputs,output,repo,batch=None):
         seen_hashes.add(row["sha256"]);seen_paths.add(row["path"])
         p=output/row["path"];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
         rows.append(row)
-    for r,raw in results:
-        if raw is not None:add(r,raw)
-        else:held.append(r)
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        for r,raw in executor.map(acquire,jobs):
+            if raw is not None:add(r,raw)
+            else:held.append(r)
     def acquire_dicta(drow):
         book=drow["fileName"]
         author,name,wid,year=dicta_targets[book]
@@ -284,5 +320,5 @@ def stage(inputs,output,repo,batch=None):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--inputs",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--repo",type=Path,default=ROOT)
-    p.add_argument("--batch",choices=["followup","rabbinic"])
+    p.add_argument("--batch",choices=["followup","rabbinic","thought"])
     a=p.parse_args();stage(a.inputs,a.output,a.repo,a.batch)
