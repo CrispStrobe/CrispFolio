@@ -4,6 +4,7 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Reformed & Puritan Library Wave 2](REFORMED_SOURCES.md#wave-2-tier-a-expansion-reformed-library-a-119-works---184-tier-a-total).** Audited the remaining 416 RBO media-library PDFs (clearing two additional public-domain works by Thomas Boston and Robert L. Dabney while excluding unlicensed Discord/AI translations) and acquired 117 additional CC0 1.0 classics directly from Text Creation Partnership (Evans-TCP, ECCO-TCP, and EEBO-TCP: 9 Jonathan Edwards works, Samuel Willard, Thomas Boston, Stephen Charnock, John Owen, Samuel Rutherford, James Durham, David Dickson, George Hutcheson, Thomas Brooks, Jeremiah Burroughs, Thomas Goodwin, Richard Sibbes, Thomas Watson, John Flavel, Zacharias Ursinus, Peter Martyr Vermigli, John Calvin, Savoy Declaration 1659, Second London Confession 1677, and more). Published and independently SHA-256 readback-verified all 119 Tier A TEI witnesses (133,184,101 bytes, 21,631,694 words) at HF revision `01a9f4e44941073eed2380199bf452d826b9dac3` ([run #52479108583](https://github.com/CrispStrobe/CrispFolio/actions/runs/52479108583)); Dart smoke import passed 119/119 packs (41,428 passages, 21,663,398 tokens), bringing `reformed-library-a` to 184 Tier A works (31.1M words) alongside 7 Tier B *Biblia Americana* volumes (191 works, 33.5M words total).
 - **[Parallel reading](ARISTOTLE_EDITIONS.md).** Moved the choice of
   continuous or end-of-scroll updates and the opt-in paragraph estimates
   into Scroll options. A drag test checks both directions before pointer
