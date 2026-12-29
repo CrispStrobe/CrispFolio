@@ -44,6 +44,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
   Pack get _pack => widget.source.pack!;
   late final _spans = _latinSentences(_pack, widget.source.passage!);
   final _readings = <String, List<LatinReading>>{};
+  final _expanded = <int>{};
   bool _open = false;
   int? _page;
 
@@ -154,6 +155,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
         ].join(' · '),
     };
     final onWord = widget.source.onWord;
+    final all = _expanded.contains(token);
     return Semantics(
       selected: selected,
       child: InkWell(
@@ -173,7 +175,20 @@ class _LatinSentenceState extends State<_LatinSentence> {
               if (lines.isNotEmpty) ...[
                 if (supplied.isNotEmpty)
                   Text(tr('Suggested analyses'), style: theme.textTheme.labelSmall),
-                Text(lines.join('\n'), style: theme.textTheme.bodyMedium),
+                Text((all ? lines : lines.take(2)).join('\n'), style: theme.textTheme.bodyMedium),
+                if (lines.length > 2)
+                  TextButton(
+                    onPressed: () => setState(() {
+                      if (all) {
+                        _expanded.remove(token);
+                      } else {
+                        _expanded.add(token);
+                      }
+                    }),
+                    child: Text(
+                      all ? tr('Show less') : "${tr('More readings')} (${lines.length - 2})",
+                    ),
+                  ),
               ] else if (supplied.isEmpty)
                 Text(tr('No analysis available.'), style: theme.textTheme.bodySmall),
             ],

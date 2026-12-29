@@ -100,6 +100,12 @@ void main() {
     await tapVisible(tester, find.byTooltip('Next sentence'));
     await tapVisible(tester, find.byTooltip('Next sentence'));
     expect(find.text('Et facta est lux.'), findsOneWidget);
+    final more = find.textContaining('More readings (').first;
+    await tapVisible(tester, more);
+    expect(find.text('Show less'), findsOneWidget);
+    await tapVisible(tester, find.text('Show less'));
+    expect(find.text('Show less'), findsNothing);
+    expect(selected, 5);
     expect((await shelf.open('book')).passageText(0), source);
     expect(shelf.installedModels, isEmpty);
   });
