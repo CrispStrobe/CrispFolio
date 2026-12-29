@@ -5,8 +5,9 @@
 Follow the [acquisition and verification commands](docs/EARLY_ISLAMIC_WORKS.md).
 Check permissions for each edition, translation and image separately.
 
-- [ ] **EIW-01** Publish the reviewed snapshot with receipt prefix
-  `6af21622af23d773`. Compare its public files with the bundled index.
+- [ ] **EIW-01** The reviewed 4,053-record snapshot with receipt prefix
+  `6af21622af23d773` is published and byte-verified at HF `124ccde4`;
+  reader pinned to identical bytes.
   Resolve the Schøyen MS 2980 discrepancy and review ten changed records
   before the next refresh. Recheck the advertised JSONL manifest.
 - [ ] **EIW-02** Review 17 proposed work matches, 30 author matches and 1,199
@@ -15,7 +16,8 @@ Check permissions for each edition, translation and image separately.
 - [ ] **EIW-03** Collate independent Arabic witnesses and review further
   editions before adding offers. Second review: 11 cleaned primary Arabic
   texts (185,564 OpenITI tokens), six leads withheld with reasons; review
-  further leads and pin these offers after public HF verification.
+  further leads. All 15 Arabic EIW source offers are now pinned to the
+  verified HF revision `124ccde4`.
 - [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
   collation to works beyond the Quran.
 - [ ] **EIW-05** Exercise the coverage page on a phone and in the published
@@ -23,8 +25,8 @@ Check permissions for each edition, translation and image separately.
   overlapping citations and filtered navigation to the first covered verse.
 - [ ] **EIW-06** Connect Bānat Suʿād to parallel reading. Show both unmatched
   items and distinguish abridgements from exact pairs. Check additional
-  translations and verify the mirror revisions. Publish these independently
-  of blocked facsimile downloads.
+  translations. The four historical variants and poem alignment have
+  verified HF payloads at `124ccde4`; facsimile downloads are independent.
 - [ ] **EIW-07** Defer the 435 MB Leiden Or. 298 mirror to separate
   facsimile storage; keep the verified source link. The prior upload job
   failed before publication (HTTP 403 on Wikimedia). Check line anchors for PERF 731, PERF 665 and Raqqāda before
@@ -35,8 +37,9 @@ Check permissions for each edition, translation and image separately.
   and al-Ǧāḥiẓ. Resolve bibliographic references separately from fragments.
 - [ ] **EIW-10** Add a catalogue timeline, map, AH and CE dates, and filters
   for uncertain dates and preservation.
-- [ ] **EIW-11** Check the supplement hashes, pin verified revisions and test
-  an incremental update with existing downloads.
+- [ ] **EIW-11** Supplement, Arabic witnesses and full catalogue verified (83 payloads
+  in publication job, 48 independently rechecked); all reader pins updated.
+  Test incremental update with existing downloads.
 
 ## Scholarly reader sprint
 
