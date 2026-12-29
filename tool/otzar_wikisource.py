@@ -5,7 +5,7 @@ history links with each text. An oldid alone does not freeze transcluded
 templates: publication fails on any changed normalized content.
 """
 from __future__ import annotations
-import argparse, html as escaping, json, re, time
+import argparse, html as escaping, json, re, time, subprocess, threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode, quote
@@ -144,13 +144,54 @@ TERMS="https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
 PBY_BASE="https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8"
 PBY_LICENSE=PBY_BASE+"/LICENSE"
 
+# Multiple editions are downloaded in parallel by the outer publisher. A
+# process-wide gate avoids multiplying that concurrency by the page pools.
+# A global cooldown on transient responses prevents a retry stampede.
+_WIKI_SLOTS=threading.BoundedSemaphore(2)
+_WIKI_CLOCK=threading.Lock()
+_WIKI_NEXT=0.0
+_WIKI_INTERVAL=0.6
+_WIKI_RETRIES=6
+
+def _wiki_request(url):
+    global _WIKI_NEXT
+    with _WIKI_SLOTS:
+        with _WIKI_CLOCK:
+            delay=max(0.0,_WIKI_NEXT-time.monotonic())
+            if delay:time.sleep(delay)
+            _WIKI_NEXT=time.monotonic()+_WIKI_INTERVAL
+        return json.loads(get(url,HOST,user_agent="CrispFolio/1.0 (https://github.com/CrispStrobe/CrispFolio)"))
+
+def _transient_wiki_error(error):
+    # curl -f uses exit 22 for HTTP errors. Retry only transient status codes,
+    # never authentication/access denials or absent revisions.
+    if not isinstance(error,subprocess.CalledProcessError):return False
+    if error.returncode in {5,6,7,18,28,35,52,55,56}:return True
+    if error.returncode==22:
+        diagnostic=(error.stderr or b"")
+        if isinstance(diagnostic,bytes):diagnostic=diagnostic.decode(errors="replace")
+        return bool(re.search(r"\b(?:429|500|502|503|504)\b",diagnostic))
+    return False
+
+def _wiki_cooldown(seconds):
+    global _WIKI_NEXT
+    with _WIKI_CLOCK:_WIKI_NEXT=max(_WIKI_NEXT,time.monotonic()+seconds)
+
 def api(params):
     url=BASE+urlencode(dict(params,format="json",formatversion=2))
-    for i in range(3):
-        try:return json.loads(get(url,HOST,user_agent="CrispFolio/1.0 (https://github.com/CrispStrobe/CrispFolio)"))
-        except Exception:
-            if i==2:raise
-            time.sleep(2**i)
+    for i in range(_WIKI_RETRIES):
+        try:
+            data=_wiki_request(url)
+        except subprocess.CalledProcessError as e:
+            if i==_WIKI_RETRIES-1 or not _transient_wiki_error(e):
+                diagnostic=e.stderr.decode(errors="replace") if isinstance(e.stderr,bytes) else str(e.stderr or "")
+                raise RuntimeError("Wikisource request failed: "+diagnostic[:300]+"; "+url) from e
+        else:
+            error=data.get("error",{})
+            if error.get("code") not in {"maxlag","ratelimited","readonly"}:return data
+            if i==_WIKI_RETRIES-1:raise RuntimeError("Wikisource transient API error persisted: "+str(error.get("code")))
+        _wiki_cooldown(min(60,4*2**i))
+
 
 def page_url(title,rev):
     return f"https://{HOST}/w/index.php?"+urlencode({"title":title,"oldid":rev})
@@ -241,7 +282,7 @@ def verify_rights():
     if not v["url"].startswith(EVIDENCE) or "4.0" not in v["text"]:raise ValueError("Wikisource licence changed")
 
 def fetch_payload(row):
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         pages=list(ex.map(lambda p:source_page(p["title"],p["revision"]),row["pages"]))
     return payload(row,pages)
 

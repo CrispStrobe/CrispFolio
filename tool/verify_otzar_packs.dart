@@ -61,10 +61,26 @@ Future<void> main(List<String> args) async {
     }
     if (r['provider'] == 'wikisource') {
       final keys = (r['pages'] as List).map((page) => page['key'] as String).toSet();
-      final refs = List.generate(pack.refs.length, (i) => pack.refs[i]);
-      if (keys.any((key) => !refs.any((ref) => ref.startsWith('$key.'))) ||
-          refs.any((ref) => !keys.any((key) => ref.startsWith('$key.'))) ||
-          pack.passageCount != r['reader_passages']) {
+      final source = jsonDecode(utf8.decode(raw)) as Map;
+      final text = source['text'] as Map;
+      final refs = List.generate(pack.refs.length, (i) => pack.refs[i]).toSet();
+      final allowed = <String>{};
+      final required = <String>{};
+      final letters = RegExp(r'[\u05d0-\u05ea]');
+      for (final key in keys) {
+        final blocks = text[key] as List;
+        for (final (i, block) in blocks.indexed) {
+          final ref = '$key.${i + 1}';
+          allowed.add(ref);
+          // Punctuation-only blocks may be omitted by the pack builder;
+          // every Hebrew text-bearing source block must survive.
+          if (letters.hasMatch(block as String)) required.add(ref);
+        }
+      }
+      if (!allowed.containsAll(refs) ||
+          !refs.containsAll(required) ||
+          keys.any((key) => !refs.any((ref) => ref.startsWith('$key.'))) ||
+          (r['reader_passages'] != null && pack.passageCount != r['reader_passages'])) {
         throw StateError('Wikisource section coverage or passage count changed');
       }
     }
