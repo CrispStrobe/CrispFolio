@@ -51,25 +51,66 @@ class ArabicMorph {
   String get segmentation => [...proclitics, stem, ...enclitics].join('+');
 }
 
-final _arabicLetters = RegExp(r'[\u0621-\u064A\u0671]');
-final _diacritics = RegExp(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
+bool _isArabicDiacritic(int c) =>
+    c >= 0x0610 &&
+    c <= 0x06ED &&
+    (c <= 0x061A || (c >= 0x064B && c <= 0x065F) || c == 0x0640 || c == 0x0670 || c >= 0x06D6);
+
+String _stripArabicDiacritics(String word) {
+  final out = StringBuffer();
+  var changed = false;
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if (_isArabicDiacritic(c)) {
+      changed = true;
+      continue;
+    }
+    out.writeCharCode(c);
+  }
+  return changed ? out.toString() : word;
+}
 
 /// Whether [word] contains Arabic script letters.
-bool isArabicWord(String word) => _arabicLetters.hasMatch(word);
+bool isArabicWord(String word) {
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if ((c >= 0x0621 && c <= 0x064A) || c == 0x0671) return true;
+  }
+  return false;
+}
 
 /// Strips Arabic diacritics, Quranic annotation marks, and tatweel, and
 /// normalises alif/hamza carriers and alif maqsura for morphological lookup.
 String normalizeArabic(String word) {
-  final bare = word.replaceAll(_diacritics, '').trim();
   final out = StringBuffer();
-  for (final code in bare.runes) {
-    out.write(switch (code) {
-      0x0622 || 0x0623 || 0x0625 || 0x0671 => 'ا', // آ أ إ ٱ -> ا
-      0x0649 => 'ي', // ى -> ي
-      0x0624 => 'و', // ؤ -> و
-      0x0626 => 'ي', // ئ -> ي
-      _ => String.fromCharCode(code),
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if (_isArabicDiacritic(c)) continue;
+    out.writeCharCode(switch (c) {
+      0x0622 || 0x0623 || 0x0625 || 0x0671 => 0x0627, // آ أ إ ٱ -> ا
+      0x0649 || 0x0626 => 0x064A, // ى ئ -> ي
+      0x0624 => 0x0648, // ؤ -> و
+      _ => c,
     });
+  }
+  return out.toString().trim();
+}
+
+/// Single-pass equivalent of `normalizeArabic(word).replaceAll(_arabicNonLetters, '')`.
+String _normalizeArabicLetters(String word) {
+  final out = StringBuffer();
+  for (var i = 0; i < word.length; i++) {
+    final c = word.codeUnitAt(i);
+    if (c == 0x0671) {
+      out.writeCharCode(0x0627);
+    } else if (c >= 0x0621 && c <= 0x064A && c != 0x0640) {
+      out.writeCharCode(switch (c) {
+        0x0622 || 0x0623 || 0x0625 => 0x0627, // آ أ إ -> ا
+        0x0649 || 0x0626 => 0x064A, // ى ئ -> ي
+        0x0624 => 0x0648, // ؤ -> و
+        _ => c,
+      });
+    }
   }
   return out.toString();
 }
@@ -213,16 +254,14 @@ ArabicLexeme? _lexeme(String normalized) =>
     _lexemes[normalized] ?? _lexemes[normalized.replaceFirst(_nounPrefix, '')];
 
 /// Looks up forms of entries whose vocalized headwords and roots are attested.
-ArabicLexeme? arabicLexeme(String word) =>
-    _lexeme(normalizeArabic(word).replaceAll(_arabicNonLetters, ''));
+ArabicLexeme? arabicLexeme(String word) => _lexeme(_normalizeArabicLetters(word));
 
 /// Analyses a single Classical or Quranic Arabic [word] into proclitics, stem,
 /// enclitics, inferred coarse POS/features, and estimated consonantal root.
 ///
 /// Returns null if [word] contains no Arabic letters.
 ArabicMorph? analyzeArabicWord(String word) {
-  if (!isArabicWord(word)) return null;
-  final norm = normalizeArabic(word).replaceAll(_arabicNonLetters, '');
+  final norm = _normalizeArabicLetters(word);
   if (norm.isEmpty) return null;
 
   if (_closedClass[norm] case final closed?) {
@@ -526,7 +565,7 @@ String? camelRoot(Object? raw) =>
     if (form is! String || !sameArabicLetters(surface, form)) continue;
     roots.add(camelRoot(candidate['root']));
     final lex = candidate['lex'];
-    final bare = lex is String ? lex.replaceAll(_diacritics, '') : '';
+    final bare = lex is String ? _stripArabicDiacritics(lex) : '';
     lemmas.add(_headword.hasMatch(bare) ? bare : null);
     if (roots.length > 1 && lemmas.length > 1) break;
   }

@@ -4,7 +4,7 @@
 const frenchMessages = {
   "Theology, letters and spiritual writings": "Théologie, lettres et écrits spirituels",
   "Latin and French editions, historical English translations and selections.":
-      "Éditions latines et françaises, traductions anglaises historiques et sélections.",
+      "Éditions latines et françaises, traductions anglaises historiques et extraits.",
   "Unexpected Gutenberg identifier": "Identifiant Gutenberg inattendu",
   "Gold passage boundaries must not be rematched":
       "Les limites des passages de référence doivent être conservées.",
@@ -89,7 +89,7 @@ const frenchMessages = {
   "Invalid GLTP ref/text row: {0}": "Ligne GLTP avec référence et texte non valide : {0}",
   "Incomplete GLTP edition": "Édition GLTP incomplète",
   "Reformed & Puritan Library": "Bibliothèque réformée et puritaine",
-  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 48 classiques EEBO-TCP (catégorie A).",
+  "Individually cleared Reformed Books Online exclusives and 165 EEBO/Evans/ECCO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 165 classiques EEBO/Evans/ECCO-TCP (catégorie A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
   "Independent historical translations": "Traductions historiques indépendantes",
@@ -297,6 +297,7 @@ const frenchMessages = {
   'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (hébreu biblique, 31 livres)',
   'CrispNLP v3 (Biblical Hebrew, 31 books, names)':
       'CrispNLP v3 (hébreu biblique, 31 livres, noms propres)',
+  'CrispNLP v3 (Biblical Hebrew, expanded POS)': 'CrispNLP v3 (hébreu biblique, classes étendues)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (arabe coranique)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',

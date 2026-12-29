@@ -2725,16 +2725,16 @@ final List<Collection> collections = [
     id: 'reformed-library-a',
     title: 'Reformed & Puritan Library',
     about:
-        'Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).',
+        'Individually cleared Reformed Books Online exclusives and 165 EEBO/Evans/ECCO-TCP classics (Tier A).',
     licence: 'LicenseRef-Public-Domain',
     licenceSummary: 'Public domain, CC0 or CC BY by edition',
     credit:
-        'Reformed Books Online and Early English Books Online Text Creation Partnership; '
+        'Reformed Books Online and Early English Books Online / Evans / ECCO Text Creation Partnership; '
         'attribution is recorded for each edition',
     source: 'https://reformedbooksonline.com',
     notes: const [
       'Every edition was individually rights-verified; CC BY-ND editions are excluded.',
-      'EEBO-TCP editions preserve original early-modern spelling with long s and end-of-line hyphens normalized.',
+      'TCP editions preserve original historical spelling with long s and end-of-line hyphens normalized.',
     ],
     build: (info, work, fetch) async {
       final source = await _verifiedWitness(work, fetch);

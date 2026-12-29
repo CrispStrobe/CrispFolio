@@ -18,6 +18,32 @@ Completed plan items and lanes, newest first.
   reader controls. Verified in
   [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
   and [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
+- **[Offline upgrade and restart](https://github.com/CrispStrobe/CrispFolio/actions/runs/52480532644).**
+  The [b929fc11 release](https://github.com/CrispStrobe/CrispFolio/actions/runs/52478182940)
+  passed 546 Dart and 203 Flutter tests with six skips. Verified 237 files,
+  84 models and the first Lane lookup on Pages. The last browser check
+  opened a tab before the waiting worker had taken control. Its asynchronous
+  predicate returned a promise that the runner accepted immediately.
+  The replay waited for the resolved activation and cache list, rejected
+  stale HTML and recovered from an interrupted download. It verified the
+  served revision and reopened the saved Arabic text offline both before
+  and after restarting Chromium with the same profile.
+- **Reading and analysis.** Word and search highlights can repaint without
+  reshaping plain text. The reader shares tap handling across rows and
+  delays settling between mouse-wheel events. The terminology concordance
+  and `folio terms` link reviewed and suggested equivalents to passages.
+  Manuscript filters cover transpositions and overlapping readings.
+- **[Expanded Hebrew tagging](crispnlp.md#expanded-biblical-hebrew-pos).**
+  Added a separate optional checkpoint to the model picker and CLI. Verified
+  all 11,009,984 downloaded bytes against the pinned SHA-256 digest.
+
+- **[Reformed & Puritan Library Wave 2](REFORMED_SOURCES.md#wave-2-tier-a-expansion-reformed-library-a-119-works---184-tier-a-total).** Audited the remaining 416 RBO media-library PDFs (clearing two additional public-domain works by Thomas Boston and Robert L. Dabney while excluding unlicensed Discord/AI translations) and acquired 117 additional CC0 1.0 classics directly from Text Creation Partnership (Evans-TCP, ECCO-TCP, and EEBO-TCP: 9 Jonathan Edwards works, Samuel Willard, Thomas Boston, Stephen Charnock, John Owen, Samuel Rutherford, James Durham, David Dickson, George Hutcheson, Thomas Brooks, Jeremiah Burroughs, Thomas Goodwin, Richard Sibbes, Thomas Watson, John Flavel, Zacharias Ursinus, Peter Martyr Vermigli, John Calvin, Savoy Declaration 1659, Second London Confession 1677, and more). Published and independently SHA-256 readback-verified all 119 Tier A TEI witnesses (133,184,101 bytes, 21,631,694 words) at HF revision `01a9f4e44941073eed2380199bf452d826b9dac3` ([run #52479108583](https://github.com/CrispStrobe/CrispFolio/actions/runs/52479108583)); Dart smoke import passed 119/119 packs (41,428 passages, 21,663,398 tokens), bringing `reformed-library-a` to 184 Tier A works (31.1M words) alongside 7 Tier B *Biblia Americana* volumes (191 works, 33.5M words total).
+- **Documentation reorganization & archived plan status.** Rewrote `README.md` into a concise overview, quick start, package map, and documentation index; moved historical dev notes, snapshot pins, reproduction scripts, and deep reference walkthroughs into the archive section below. Consolidated active roadmap items into root `PLAN.md` and focused `docs/PLAN.md` on manual device and field verification checklists. Archived completed/historical status notes from the prior plan files:
+  - **MED-32 core apparatus:** Parallel manuscript/print/critical apparatus extraction, IIIF folio/column anchor resolution, non-destructive abbreviation expansion, and side-by-side witness divergence comparison implemented in `packages/folio_core/lib/src/manuscript_apparatus.dart` (preserving diplomatic base text without injecting variants; interactive multi-witness UI pane integration remains in `PLAN.md`).
+  - **QA-01–QA-08 offline fixtures:** Automated in `app/test/qa_journeys_test.dart` covering German labels, large text, phone/tablet widths, offline restart, and TEI apparatus round-trip (live release and physical tablet checks remain in `docs/PLAN.md`).
+  - **GRC-OCR-6 Latin column check (2026-12-28):** Confirmed Latin Patrologia Graeca packs need no new edition for the newer column detection (volumes 65 and 149 gained 0.07% known words).
+  - **HAFEZ-PD-01 Harvard/IDI metadata check (2026-12-28):** Queried [Harvard/IDI public metadata](https://huggingface.co/datasets/institutional/institutional-books-hl-metadata) by exact uppercase barcodes `HXKEQK` and `HXJHS9`, corroborating Harvard Hammer-Purgstall 1812–13 v1 (`hvd.hxkeqk`, 522 pages, OCR score 89) and v2 (`hvd.hxjhs9`, 786 pages, OCR score 21) with HathiTrust rights code `pd` (`bib`, checked 2025-05-13). Live item records and guest download terms could not be inspected (HTTP 403 / security verification), so contribution dates (against HathiTrust’s 2025-03-24 policy) remain unverified; the separately restricted `institutional-books-hl` OCR dataset stays excluded.
+  - **AR-LEX-20 corpus statistics snapshot:** Of 11,320 generated Arabic verbs, 9,010 had three generated inflections, 5,668 a possible maṣdar, and 5,050 both; linguistic review of the 47 lexical preferences and weak-verb/plural candidates remains in `PLAN.md`.
 - **[Parallel reading](ARISTOTLE_EDITIONS.md).** Moved the choice of
   continuous or end-of-scroll updates and the opt-in paragraph estimates
   into Scroll options. A drag test checks both directions before pointer
@@ -1035,7 +1061,7 @@ Completed plan items and lanes, newest first.
 - **Export from Words.** The Markdown study can include one row per token
   with lemma, root, parsing, source tags, segment addresses and uncertainty
   markers where available. Personal annotations stay out of both exports.
-- **Quran morphology.** The [local importer](../README.md#local-quran-morphology)
+- **Quran morphology.** The [local importer](#local-quran-morphology)
   checks both source notices, verse and segment sequences and totals. The
   separate edition retains raw analysis, silent suffixes and original
   addresses for 128,219 segments in 77,429 words across 6,236 ayahs. A
@@ -1062,7 +1088,7 @@ Completed plan items and lanes, newest first.
   A chapter browser combines installed sources and edition notes, retains
   source numbering, filters by text or reference and opens the cited text.
   Bible commentary lookups reuse reference bounds for the lifetime of a pack.
-- **Local tafsir.** The [file importer](../README.md#local-quran-commentary)
+- **Local tafsir.** The [file importer](#local-quran-commentary)
   validates single ayahs and inclusive ranges within a sura. Overlapping
   entries appear once per passage. Shared links can name a commentary.
   Markdown study exports cover both scriptures and credit embedded notes
@@ -1880,7 +1906,7 @@ Completed plan items and lanes, newest first.
   installed texts report coverage. Dictionary articles share two columns when space permits.
 - **Parallel search evaluation (DID-01)**. A local benchmark runs the four modes on
   Greek and Latin references, scores distinct passages and reports control hits. See
-  [README](../README.md#checking-parallel-search) for scope and interpretation.
+  [the archived parallel search guide](#checking-parallel-search) for scope and interpretation.
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The
@@ -2618,3 +2644,236 @@ Completed plan items and lanes, newest first.
   proofreading with protected bulk changes, contribution archives, the companion
   service and [OCR model integration](LECTOR_CRISPEMBED.md) are detailed in
   the dated entries above.
+
+---
+
+## Archived development notes and reference walkthroughs (moved from README.md and PLAN.md)
+
+The detailed snapshots, command recipes, and feature walkthroughs below were moved out of `README.md` on 2026-12-29 to keep the top-level README focused and scannable while preserving every historical detail and reproducible check.
+
+### Dataset snapshots and historical collection notes
+
+- The library includes [140 Arabic reading texts](hq-arabic-etexts.md) and [14 Hebrew and Aramaic editions](hq-hebrew-etexts.md) (e.g. search for إخوان الصفا for all four volumes or Narboni for his commentary on Maimonides).
+- Edition-specific pins on `cstr/crispfolio-sources`:
+  - [Source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/76acb123673ed714576ae4ca84b9eb70591af9f9) (also preserves Galen’s original scholarly TEI and twelve vocalized Arabic CSV editions, including the three [Thaqalayn texts](ARABIC_THAQALAYN.md)).
+  - [Classical supplement](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/660d2884fd8702ae64c0862a62ff211a5e475a20).
+  - [Dense supplement](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/8346d7ae9212e6d7517a0836b02aa7cea7e69278): nine independently byte-verified CC BY 4.0 e-texts (131,964 Arabic words), including six modern Arabic translations with named translators/reviewers and 91–98% marked words (not classical prose gold).
+  - [Graeco-Arabic Studies collection](DCGAS-ARABIC.md): 15 original scholarly TEI editions (255,645 reader-counted Arabic words) at a separately verified HF revision, optional Tier B downloads only.
+  - [Scholarly TEI collection](SCHOLARLY-TEI.md): twelve HumaReC trilingual manuscript witnesses (CC BY 4.0) and two paired CERES dialectical-logic editions (CC BY-SA 4.0), independently byte-verified at HF revision `28c0237b6077a7f6321ed44fddd5b1fbfd0e802a`; reader rows retain supplied passage references and source rights.
+  - [Verified historical snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364): 37 pointed Hebrew editions from Sefaria, 35 historical Arabic and Judaica OCR witnesses, seven PDF facsimiles under “Medieval manuscripts and early prints”, and 68 Arabic source variants (including scripture and speech transcriptions); rights and provenance in [historical sources guide](historical-arabic-hebrew-sources.md).
+- `folio works` searches Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers (Ambrose, Jerome, Augustine, Leo, Boethius, Gregory the Great, Isidore, Bede, Eriugena, Alcuin, Hincmar and others by book, chapter and paragraph, councils, the Mozarabic liturgy, 1,985 Greek works by the columns of Migne), fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac, Coptic, the Mishnah, and both Talmuds.
+- Transferring GLAUx morphology/syntax onto Perseus texts:
+  ```sh
+  ./folio get glaux.0059-027
+  ./folio analyse tlg0059.tlg027.perseus-grc2 --from=glaux.0059-027
+  ./folio syntax tlg0059.tlg027.perseus-grc2 530
+  ```
+- Bible aids include the SBLGNT apparatus, the Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in four languages, and dictionaries of meanings, people, places, animals, plants, and things (`folio aids sblgnt`).
+
+### Reading plans, comparative topics, and passage evidence walkthrough
+
+- Reading plans & comparative topics ([guide](SCRIPTURE_PARITY.md)):
+  ```sh
+  ./folio usage sblgnt
+  ./folio plan sblgnt --days=30
+  ./folio themes creation
+  ```
+- **From a passage to its evidence:** Open **Texts → Browse → Religious scriptures and sources** (filter by source type, language, title, or **Downloaded only**; under **Hadith** choose **Vocalized** or **Unvocalized**, e.g. `vocalized Bukhari`). The home shelf keeps the last five texts at hand.
+- In a Bible or Quran, **Study current passage** follows reading position on wide screens (**Pin passage** holds it) and stays anchored on phones, remembering the last study task per edition:
+  - **Words:** Analysis in the current edition, lexical lookup with **Back to passage**, single-verse stepping within ranges, **Inspect words in another edition**, and **Bible dictionaries** (single dictionary or **All dictionaries**).
+  - **Compare:** Matching passages, **Inspect words** using the parallel edition’s verse numbers, **Side by side**, and **Find editions**.
+  - **Notes:** Separates personal notes, installed commentaries, and embedded edition material; starring sets group priority; **Browse chapter notes** filters by reference (source or reader numbering) or text and follows one source across chapters.
+  - **Readings:** Textual evidence (some Greek manuscript readings require an explicit online request).
+  - **Related passages:** **Find similar passages** (shared words) or **Search by meaning** (excludes selected verses from the same edition).
+- **Build word search** & **Word study → Full concordance:** Match lemma, Strong’s number, root, or parsing with **Match on one token** on/off; Arabic possible root matches stay separate from lexical entries; exact morphology ranks first, then exact spelling (or text order). JSON export preserves query, filters, source, zero-based token indices, one-based positions, and up to five context tokens per side:
+  ```sh
+  ./folio study sblgnt G3056 --section=JHN --samples=25 --offset=0
+  ```
+  Use a bracketed token index as `--anchor`, plus `--form` and `--morph` (same parameters in MCP `word_study`). **Export passage study (Markdown)** collects matching editions, commentary, readings, credits, single-verse cross-references, and (from **Words**) token analysis tables, keeping private bookmarks and personal notes out.
+
+### Local Quran morphology
+
+Choose **Import Quran morphology** from the Quran section of Texts or from a word in a translation or plain Arabic edition. Select the original [Quranic Arabic Corpus morphology 0.4 file](https://corpus.quran.com/download/) with both source notices. The reader indexes the file on-device for private study and excludes both file and index from the catalogue.
+
+From a word, **Study this ayah** opens the indexed edition alongside the one being read (only the ayah reference carries over). Selecting a word displays prefixes, stems, suffixes, and original analysis. Addresses such as `112:1:1:1` identify 1-based sura, ayah, written word, and segment; concordance preserves addresses (e.g. `root:قول&morph:Mood=Imp`). Where an edition lacks supplied roots, see the [root benchmark](READING_BENCHMARKS.md#quran-root-estimates).
+
+### Local Quran commentary
+
+Choose **Notes → Find commentaries → Import tafsir** or open a UTF-8 file named `*.tafsir.json` in Texts, supplying title, language, and credit. Each entry covers one ayah or an inclusive range in one sura:
+
+```json
+[
+  {"ref":"2:1-3","text":"Compare the opening of this sura with 3:1–3."},
+  {"ref":"2:2","text":"Check the translation of the demonstrative."}
+]
+```
+
+Entries can overlap; duplicate identical ranges, blank entries, or invalid ayah numbers abort import and name the row. The reader displays each matching entry once with its full reference; the file stays local on-device, and excerpts can appear in passage exports.
+
+### Biblical dictionaries, church history, and cross-edition concordance
+
+- Six optional historical English biblical reference works (CC BY 4.0; see [coverage audit](BIBLICAL_COVERAGE.md)):
+  ```sh
+  ./folio get bible-easton bible-smith bible-hitchcock bible-hastings bible-schaff bible-nave
+  ./folio define Aaron --dictionary=bible-smith
+  ./folio define Aaron --dictionary=bible-nave
+  ```
+  Smith’s 73 empty records are counted and skipped; shared verse lists for Easton and Smith cannot reliably attribute citations, so the reader keeps citations found inside individual definitions.
+- Church history, councils, and canon law ([Church sources](CHURCH_SOURCES.md)): e.g. `./folio get church.friedberg-ii && ./folio read church.friedberg-ii X.3.5.12`.
+- Cross-edition concordance (`folio kwic` / MCP `corpus_concordance`): compares installed texts offline without downloading; supports `all` or comma-separated IDs, default folded spelling or `--mode=exact|lemma|strong`, `--morph`, `--language`, `--section`, `--offset`, and `--limit` (`--limit=0` for counts alone). Rates per 10,000 use tokens having the requested layers before tag filtering; missing layers are reported as skipped and apparatus alternatives are excluded.
+
+### Historical editions, TAGNT apparatus, and biblical evidence reproduction
+
+- Example John 1,18 / Matthew 13,4 comparison, witness states, Münster manuscripts, custom TEI apparatus, witness genealogy, and Talmud commentaries:
+  ```sh
+  ./folio get tagnt tagnt-notes tr byz tischendorf tcgnt geneva1599 geneva-notes gill-mat
+  ./folio compare JHN.1.18
+  ./folio notes JHN.1.18 --sources=gill-mat,geneva-notes
+  ./folio variants tagnt-notes --within=JHN.1.18 --witness=TR --strong=G5207
+  ./folio variants tagnt-notes --within=MAT.13.4 --witness=Treg --morph=V-2AAI-3P
+  ./folio variants tagnt-notes --within=JHN.1.18 --kind=spelling --limit=25 --offset=0
+  ./folio states sblgnt --state=RP --ref=ROM.5.6
+  ./folio manuscripts MRK.2.5 --whole=yes
+  ./folio reading sblgnt MRK.2.5 --words=πίστιν --reading=ἀπιστίαν --witnesses="M P" --note="f. 12r"
+  ./folio witness sblgnt --sign=Byz --transcript=byzantine-nt.matthew
+  ./folio export sblgnt --format=tei --out=sblgnt.xml
+  ./folio family sblgnt --original=yes --ref=ROM.5.6
+  ./folio arose sblgnt ROM.5.1 --reading=ἔχωμεν --from=ἔχομεν
+  ./folio get sefaria.bavli.berakhot talmud-commentaries.rashi.berakhot talmud-commentaries.tosafot.berakhot
+  ./folio notes 2a.1 --text sefaria.bavli.berakhot
+  ```
+- [STEPBible TAGNT](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c) notes: only `N`/`n` rows count towards word frequencies; original STEP word IDs retain alternate numbering; apparatus includes readings at 40 references absent from the base text, recording 3,932 meaning variants, 2,535 spelling variants, and 4,450 additional word rows (individual readings). `TR` and `Treg` are distinct; MCP `find_variant_readings` accepts `kind`, `within`, `strong`, `morph`, `offset`, and `limit` (use `tagnt-notes` for full coverage); a `base` object records the reading on the exact same STEP word row; only explicit support is searchable.
+- Historical commentary pack counts (`*` = `gen`, `jos`, `job`, `isa`, `lam`, `mat`, `rom`):
+  | Historical commentary | Pack IDs | Imported entries |
+  | --- | --- | ---: |
+  | Matthew Henry, complete | `mhc-*` | 5,360 |
+  | Matthew Henry, concise | `mhcc` | 4,059 |
+  | John Gill | `gill-*` | 31,102 |
+  | John Calvin | `calvin-*` | 11,063 |
+  | Geneva Bible notes | `geneva-notes` | 14,847 |
+  | Jamieson–Fausset–Brown | `jfb` | 16,945 |
+  | Scofield | `scofield` | 3,214 |
+  | Lightfoot | `lightfoot` | 847 |
+- Catalogue tier notes (`packages/folio_import/lib/src/catalogue/critical.dart`): Tier A covers PD CrossWire/SermonIndex modules, 36 PD eBible editions, and CC BY 4.0 TCENT & STEPBible; Tier B adds `fbv` and `ulb` (CC BY-SA 4.0) outside store builds; Turkish YTC (ND) and the Burmese archive with conflicting territorial terms are excluded; browser users blocked from direct requests can use **Publisher ZIP** + **Verify and install ZIP**.
+- Reproducing TAGNT and publisher-ZIP coverage checks locally:
+  ```sh
+  cd packages/folio_tools
+  dart run tool/check_tagnt.dart Mat-Jhn.txt Act-Rev.txt
+  dart run tool/biblical_coverage.dart gill-mat sigill.zip
+  ```
+
+### Search, import, translate, align, export, and analysis recipes
+
+- Search & comparison examples:
+  ```sh
+  ./folio search sblgnt '"εν αρχη"'
+  ./folio search wlc 'strong:H7225'
+  ./folio search all 'iustitia~'
+  ./folio search all 'Vernunft~1'
+  ./folio quote 'Ἐν ἀρχῇ ἦν ὁ λόγος'
+  ./folio woerterbuch Vernunft
+  ./folio get lxx-brenton && ./folio parallels sblgnt --with=lxx-brenton --mode=spelling
+  ./folio words sblgnt --within=Heb
+  ./folio get meaning && ./folio prepare sblgnt
+  ./folio meaning sblgnt 'Vertrauen auf das, was man nicht sieht'
+  ```
+  Semantic search (`--model=meaning-hebrew` uses MiqraBERT for Hebrew) gives hints, never mixed with exact search results.
+- Corpus import options:
+  ```sh
+  ./folio import republic.xml
+  ./folio import corpus/ --language=la --licence=CC-BY-4.0 --prefix=thomas-
+  ./folio import corpus.zip --manifest=titles.csv
+  ./folio import pairs.csv
+  ./folio import collation.xlsx --base=M
+  ```
+  Manifest column `file` plus optional `id`, `title`, `author`, `edition`, `language`, `licence`, `attribution`, `source`; TEI supports `--entities=table.ent`; TUSTEP supports exchange format (`#UMWANDLE, …, MODUS=TX`), UTF-8 exports, `--codes=table.txt`, `@F+ … @F-`, and `--footnotes=notes.tf`; SWORD supports `.zip` or `~/.sword` (excluding locked modules); PDF files should be converted to Word or text first.
+- Translation, alignment, and layout-preserving Word export:
+  ```sh
+  ./folio get munqidh quran arabic-german
+  ./folio translate quran 1 --to=de
+  ./folio translate-text munqidh --to=de --model=claude,arabic-german \
+    --glossary=@words.txt --wishes='Technical terms in brackets'
+  ./folio translate-text munqidh --to=de --model=claude --redo=doubtful
+  ./folio check munqidh munqidh-de-machine
+  ./folio get links links-ugarit
+  ./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links
+  ./folio align tlg0059.tlg012.plato-grc philosophy-translations.schleiermacher-1-1
+  ./folio export munqidh --with=munqidh-de-machine --into=essay.docx --out=essay-de.docx
+  ./folio export munqidh --with=munqidh-de-machine --by=sentences --out=munqidh.tmx
+  ```
+  Providers with own keys: OpenAI, Anthropic, Google, Mistral, Groq, Cerebras, OpenRouter, Together, Nebius, Scaleway, Poe, DeepL, LibreTranslate, and OpenAI-compatible servers; keyless options: MyMemory and Lingva. Doubts flag missing numbers, untranslated source words, repetition, length outliers, wrong script, glossary misses, and semantic drift.
+- Analysis, NER, local inspection, Crisp Arud, and CrispNLP setup:
+  ```sh
+  ./folio get vulgata words-la && ./folio analyse vulgata
+  ./folio get ubs-greek && ./folio meanings sblgnt && ./folio search sblgnt 'domain:trust'
+  ./folio get names-grc && ./folio analyse republic --model=names-grc && ./folio names republic --kind=place
+  ./folio inspect ar 'وَالْكِتَابُ' --json
+  ./folio inspect grc 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος'
+  ./folio inspect la 'Arma virumque cano Troiae qui primus ab oris' --mixed=yes
+  ./folio metre BOOK REF --mixed=yes
+  ./folio word BOOK REF --readings=classical
+  ```
+  - **Crisp Arud:** Build `arud/scan.cpp` in [`crisp-diacritics`](https://github.com/CrispStrobe/crisp-diacritics) with `bash arud/build.sh`, export `CRISP_ARUD_EXECUTABLE="$PWD/build/arud/crisp-arud"`, and pipe `#`- or triple-space-separated vowelled verses (up to 64 KiB) to `./folio arud` (returns JSONL with `exact`, `matches`, `review`, `needs_vowels`, `separator`).
+  - **CrispNLP:** Bundle with `JOBS=1 nice -n 19 sh native/build.sh nlp macos` (append `'-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0` for universal macOS; reuse checkout via `CRISPNLP_SOURCE`), or build standalone `crisp-ar` from [CrispEmbed `tools/arabic_nlp`](https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic/tools/nlp) and set `CRISPNLP_EXECUTABLE`. CLI usage: `folio get nlp-ar-v3-continued nlp-grc-v3-expanded nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled`, pipe ≤ 64 KiB UTF-8 text to `folio nlp <ar|grc|he|fa|la>` (add `--without-vowels` for vocalized Arabic, `CRISPNLP_REFINED=0` for original models, or `nlp-ar-v3-tafsir-encoder` / `folio nlp ar-tafsir-encoder` for Qurʾanic Arabic).
+
+### Points, accents, and Arabic CAMeL Morph / Pages staging
+
+- Vocalization & mark-transfer recipes:
+  ```sh
+  ./folio get wlc && ./folio marks 'בראשית ברא אלהים'
+  ./folio get marks-older-hebrew-rules && ./folio marks --model=mishnah 'רבי אינו הלל'
+  ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'
+  ./folio marks --case-endings=no 'ذهب الرجل إلى السوق'
+  ./folio add-marks <text> && ./folio export <text> --marks=yes --out=marked.docx
+  ./folio correct <scan> --from=<text>,<text>
+  ./folio expand <old Latin print> --from=all
+  ./folio get marks-arabic marks-hebrew marks-older-hebrew-rules marks-rabbinic-hebrew marks-greek marks-tashkeel
+  ./folio marks --model=marks-tashkeel --json 'ذهب الرجل إلى السوق'
+  ```
+  - **CrispTashkeel:** Experimental Q8_0 model (3,081,536 bytes, CC BY 4.0, trained on al-Mawardi ClArTTS and al-Kulayni Thaqalayn); opt-in per run; outputs `uncalibrated: true` without `share`.
+  - Recommended Hebrew reference packs for rabbinic pointing: `mishnah`, `sefaria-vocalized.sefer-hachinukh`, `bible-commentaries.or-hachaim`, *Sefer HaAggadah* (`ben-yehuda-pointed.pby-19690`, `pby-20104`, `pby-21166`, `pby-20266`, `pby-23825`, `pby-22661`), and Bible commentaries (`rashi`, `ramban`, `sforno`, `kli-yakar`, `or-hachaim`, `bahya-genesis`).
+  - Zero-download Arabic shaping fonts by ieasybooks: [Tashkeel Kitab](https://github.com/ieasybooks/tashkeel-kitab) and [Poetry Kitab](https://github.com/ieasybooks/poetry-kitab).
+- Offline CAMeL Morph pre-ranking and noncommercial Pages staging:
+  ```sh
+  dart run packages/folio_tools/tool/arabic_camel.dart \
+    /path/to/crispembed-ar-morph /path/to/database/manifest.json \
+    /path/to/model/manifest.json munqidh.folio munqidh-with-candidates.folio --classical
+  dart run packages/folio_tools/tool/munqidh_readings.dart \
+    munqidh-with-candidates.folio build/arabic/munqidh.folio
+  python3 tool/stage_arabic.py
+  ```
+  Requires CrispEmbed commit `488a42a4` or later for `--classical`; `stage_arabic.py` checks the six IDs, credits, and licences and writes SHA-256 digests to `readings/v1/manifest.json` before `tool/deploy_web.sh`.
+
+### Checking parallel search
+
+Reproducible comparison across `sblgnt`, `lxx-brenton`, and `vulgata` (see [reading benchmarks](READING_BENCHMARKS.md)):
+
+```sh
+cd packages/folio_tools
+dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv > results.jsonl
+python3 ../../tool/review_parallels.py < results.jsonl > review.json
+```
+
+- Modes (`folio parallels --mode=…` / MCP `find_parallel_passages`): `auto` (lemmas when available, fallback to ≥5-token continuous phrases with an uncommon word, 6–16-token reordered quotations at ≥80% agreement and ≥5 distinct keys, and possible single-ending Latin inflection near an uncommon word), `exact`, `spelling`, `lemma`.
+- Starter cases (`parallel_cases.tsv`, 10 pairs), transfer cases (`parallel_transfer.tsv`, 16 pairs), Latin cases (`parallel_latin.tsv` and `parallel_letters.tsv`, 12 Vulgate checks each), and optional Augustine check (`parallel_augustine.tsv`, *Confessions* 8.12.29–30). Precision divides known hits by 10 (max 0.1 for one known target); use recall and reciprocal rank alongside control-hit flags.
+- Word-usage profiling: from `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or `dart run tool/profile_usage.dart sblgnt 0 lxx-brenton` (JSON reports first-call + seven warm timings in μs, neighbour counts, per-book lookup time, OS/Dart version, edition metadata, and peak RSS).
+
+### Hexameter benchmark archive and references
+
+Reproducible fixtures (no downloaded packs required; 21 Latin hexameters + 6 prose controls; 17 manually divided Greek lines from *Iliad*, *Odyssey*, and *Hymn to Hermes*):
+
+```sh
+cd packages/folio_tools
+dart test test/benchmark_metre_test.dart
+dart run tool/benchmark_metre.dart
+```
+
+Archived evaluation milestones summarized in [HEXAMETER.md](HEXAMETER.md):
+- Additional 2,895 Latin verses: 2,731 exact foot patterns (2,669 mixed); 4,020 Greek verses: 3,933 exact (3,886 mixed); revised filter raised Greek exact recall from 94.23% to 96.67% and cut suggestions in 84,015 narrative windows from 3.39% to 1.46%.
+- Earlier audit on 3,454 Latin and 713 Greek lines: 3,285 and 699 exact foot patterns; full pause found on 578/593 marked Latin lines and 10/11 printed examples.
+- 32,827 annotated Latin lines: 31,254 exact scans (up from 31,247); 18,037 prose windows from 1–2 Kings: 384 accepted (2.13%, down from 406 / 2.25%).
+- Six-author passage experiment: offline model recovered 24 correct scans and added 7 wrong suggestions when supplementing mixed mode (defaults unchanged).
+- 4,361-verse frequency tie-break trial: lost 7 exact Latin readings and gained 1 Greek reading (original ranking retained).
+- Updated Latin quantity hints across 38,305 verses: +27 ordinary and +29 mixed exact scans with zero regressions.
+- Optional learned dictionary on 10,459 verses: raised mixed exact scans from 9,903 to 10,029; experimental mixed screen removed 98/3,320 prose matches across 155,761 windows with zero new false positives; guarded dictionary on 4,560 verses gained 55 exact mixed readings with zero losses.
+- External references: [Michigan Homer exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer), [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf), [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).

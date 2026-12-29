@@ -108,7 +108,10 @@ class _ReaderBarState extends State<ReaderBar> {
     _place.value = isQuran(widget.pack) ? '${suraOf(widget.pack, shown).name} $number' : number;
     _share.value = last == 0 ? 100 : (100 * shown / last).round();
     final section = _sectionIndex.at(shown);
-    _section.value = (fraction: section.fraction, minutes: section.estimatedMinutesLeft);
+    // Quantize to 1% steps (matching the tooltip percentage and 90px bar width)
+    // so Tooltip + LinearProgressIndicator do not rebuild on every verse.
+    final quantized = (section.fraction * 100).round() / 100.0;
+    _section.value = (fraction: quantized, minutes: section.estimatedMinutesLeft);
     if (_held case final held?) {
       _sliderValue.value = held;
     } else if (last <= 500 || passage == 0 || passage == last) {

@@ -89,7 +89,7 @@ const germanMessages = {
   "Invalid GLTP ref/text row: {0}": "Ungültige GLTP-Zeile mit Stellenangabe und Text: {0}",
   "Incomplete GLTP edition": "Unvollständige GLTP-Ausgabe",
   "Reformed & Puritan Library": "Reformierte & Puritanische Bibliothek",
-  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 48 EEBO-TCP-Klassiker (Stufe A).",
+  "Individually cleared Reformed Books Online exclusives and 165 EEBO/Evans/ECCO-TCP classics (Tier A).": "Einzeln lizenzgeprüfte Ausgaben von Reformed Books Online und 165 EEBO-/Evans-/ECCO-TCP-Klassiker (Stufe A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sieben Open-Access-Bände von Mathers Bibelkommentar bei Mohr Siebeck (CC BY-SA 4.0, Stufe B).",
   "Independent historical translations": "Unabhängig erschlossene historische Übersetzungen",
@@ -295,6 +295,8 @@ const germanMessages = {
   'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher)',
   'CrispNLP v3 (Biblical Hebrew, 31 books, names)':
       'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher, Eigennamen)',
+  'CrispNLP v3 (Biblical Hebrew, expanded POS)':
+      'CrispNLP v3 (Biblisches Hebräisch, erweiterte Wortklassen)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',

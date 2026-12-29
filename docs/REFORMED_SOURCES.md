@@ -74,20 +74,37 @@ Seven published volumes of Cotton Mather's *Biblia Americana* (1693–1728), edi
 - **AI translations** linked on RBO without open redistribution licences (Monergism *"All rights reserved"* e-books, *The Faith Received* at Mere Orthodoxy, and unlicensed Discord/Substack translations).
 - **Internet Archive Controlled Digital Lending** links and US-only non-renewal Loeb volumes.
 
-## Publication receipt
+## Wave 2 Tier A expansion (`reformed-library-a` +119 works -> **184 Tier A total**)
 
-- **Hugging Face dataset**: `cstr/crispfolio-sources` at immutable commit `b9db52725ebdcfbdcf326e04d8820ea8a55b251b`
-- **Publication workflow run**: [reformed-library-publish.yml #52403061706](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403061706)
-- **Verified totals**: 72 works (65 Tier A in `reformed-library-a`, 7 Tier B in `reformed-library-b`), 7,401 sections, 126,381 paragraphs, 11,837,297 words, 76,372,110 TEI bytes; Dart smoke import verified 72/72 packs (`41,007` passages, `11,907,527` tokens).
-- **Pinned release & revision files**: [`tool/reformed_library_release.json`](../tool/reformed_library_release.json) and [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json).
+Auditing the remaining 416 PDFs in Reformed Books Online's media library cleared two additional born-digital public-domain editions (while confirming that the 2024/2026 Discord/AI Latin-to-English translations lack open redistribution grants and remain excluded), and Text Creation Partnership's `CC0-1.0` Evans-TCP (`N...`), ECCO-TCP (`K...`), and EEBO-TCP (`A...`/`B...`) repositories supplied 117 additional landmark Reformed & Puritan classics:
+
+- **2 newly audited RBO public-domain PDFs (`LicenseRef-Public-Domain`)**: Thomas Boston, *A Discourse on the Experimental Knowledge of Christ* (c. 1712–1715; RBO 2025) and Robert L. Dabney, *Vindicatory Justice Essential to God* (1881; RBO 2018).
+- **24 Colonial American & 18th-Century Reformed classics (Evans-TCP & ECCO-TCP, `CC0-1.0`)**: **Jonathan Edwards** (9 works: *Freedom of Will* `N05663`, *Religious Affections* `N04635`, *Original Sin Defended* `N06399`, *Two Dissertations: End of Creation & True Virtue* `N07809`, *History of the Work of Redemption* `N13864`, *Thoughts on the Revival* `N04004`, *Discourses / Justification by Faith Alone* `N03467`, *Life of David Brainerd* `N05034`, *Sinners in the Hands of an Angry God* `N03833`), Thomas Boston (*Human Nature in Its Fourfold State* `N34404`), Samuel Willard (*Compleat Body of Divinity* `N02384`, *The Truly Blessed Man* `N00802`), Joseph Bellamy (*True Religion Delineated* `N05136`), Jonathan Dickinson (*Familiar Letters* `N04493`), Solomon Stoddard (*Safety of Appearing* `N00357`), Increase Mather (*Illustrious Providences* `N00296`), Cotton Mather (*Psalterium Americanum* `N01640`), George Whitefield (*Sermons* `N03789`), Gilbert Tennent (*Chief End of Man* `N04442`), John Gill (*Free Grace Displayed* `N06193`), John Brown of Haddington (*Compendious History of the British Churches* Vols. 1–2 `K102523.001`/`.002`), Philip Doddridge (*Hymns* `K077667.000`), and Isaac Watts (*Horæ Lyricæ* `K067329.000`).
+- **93 additional Early Modern Reformed & Puritan classics (EEBO-TCP, `CC0-1.0`)**: Savoy Declaration (1659, `A52591`), Second London Baptist Confession (1677, `A34255`), Zacharias Ursinus (*Summe of Christian Religion* `A64611`), Peter Martyr Vermigli (*The Common Places* `A14350`), John Calvin (5 English editions: *Job*, *Deuteronomie*, *Galatians*, *Harmonie of the Three Evangelists*, *Acts*), Hugh Latimer (*27 Sermons*), John Knox (*Historie of the Reformation of Scotland*), John Owen (7 more: *Display of Arminianism*, *Of the Death of Christ*, *Saints Perseverance*, *Of Temptation*, *Psalm 130*, *Trinity*, *Exercitations on Hebrews*), Stephen Charnock (*Existence and Attributes of God*), William Gurnall (*Christian in Compleat Armour*), Thomas Manton (*Jude*), Thomas Brooks (3), Thomas Goodwin (2), Jeremiah Burroughs (5), Richard Sibbes (3), Thomas Watson (4), John Flavel (4), Samuel Rutherford (4), William Guthrie (*Christian's Great Interest*), Hugh Binning (2), David Calderwood (2), Robert Rollock (*Thessalonians*), James Durham (4: *Revelation*, *Isaiah 53*, *Clavis Cantici*, *Scandal*), David Dickson (4: *Psalms* Vols. 1–3, *Matthew*), George Hutcheson (3: *John*, *XII Minor Prophets*, *Job*), John Bunyan (3), Richard Baxter (3), William Perkins (3), John Preston (4), John Ball (2), William Bridge (2), Thomas Hooker (3), John Cotton (2), Thomas Shepard (2), Joseph Alleine (*Alarme*), Matthew Mead (*Almost Christian*), John Howe (2), William Bates (*Harmony of the Divine Attributes*), and William Gouge (*Commentary on Hebrews*).
+
+## Publication receipts
+
+- **Wave 1 (72 works — 65 Tier A, 7 Tier B)**:
+  - HF dataset `cstr/crispfolio-sources` at immutable commit `b9db52725ebdcfbdcf326e04d8820ea8a55b251b`
+  - Workflow run: [reformed-library-publish.yml #52403061706](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403061706)
+  - Totals: 7,401 sections, 126,381 paragraphs, 11,837,297 words, 76,372,110 TEI bytes; Dart smoke 72/72 packs (41,007 passages, 11,907,527 tokens).
+- **Wave 2 (119 Tier A works)**:
+  - HF dataset `cstr/crispfolio-sources` at immutable commit `01a9f4e44941073eed2380199bf452d826b9dac3`
+  - Workflow run: [reformed-library-wave2-publish.yml #52479108583](https://github.com/CrispStrobe/CrispFolio/actions/runs/52479108583)
+  - Totals: 11,531 sections, 128,148 paragraphs, 21,631,694 words, 133,184,101 TEI bytes; Dart smoke 119/119 packs (41,428 passages, 21,663,398 tokens).
+- **Combined totals**: **191 works** (**184 Tier A** in `reformed-library-a`, **7 Tier B** in `reformed-library-b`), **33,468,991 words**, **209,556,211 TEI bytes**.
+- **Pinned release & revision files**: [`tool/reformed_library_release.json`](../tool/reformed_library_release.json), [`tool/reformed_library_wave2_release.json`](../tool/reformed_library_wave2_release.json), and [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json).
 
 ## Verification and reproduction
 
 ```sh
 python3 -m unittest discover -s tool -p test_reformed_library.py -v
 python3 tool/reformed_library.py --cache /path/to/cache --output /path/to/out
+python3 tool/reformed_library_wave2.py --cache /path/to/cache --output /path/to/out2
 dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_release.json /path/to/out
+dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_wave2_release.json /path/to/out2
 python3 tool/reformed_library_index.py --registry tool/reformed_library_release.json --revision b9db52725ebdcfbdcf326e04d8820ea8a55b251b
+python3 tool/reformed_library_index.py --registry tool/reformed_library_wave2_release.json --revision 01a9f4e44941073eed2380199bf452d826b9dac3
 python3 -I tool/generate_works.py SOURCES reformed-library-a reformed-library-b
 python3 tool/verify_catalog.py
 ```
