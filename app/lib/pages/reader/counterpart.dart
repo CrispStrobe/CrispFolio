@@ -541,13 +541,7 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
   }
   final parts = match.passages;
   final renumbered =
-      !match.exact &&
-      (match.reference.startsWith('ys.') ||
-          (source.info.id.startsWith('tlg0016.tlg001.') &&
-              (const {'1.p1', '1.1.pr', '1.1.0'}.contains(match.reference) ||
-                  (source.info.id.contains('.perseus-') &&
-                      target.info.id.contains('.perseus-')))) ||
-          source.info.id.startsWith('mtp-sanskrit-b.asvaghosa.buddhacarita'));
+      !match.exact && editionRenumbered(source.info, source.refs[passage], target.info);
   final first = target.refs[parts.first];
   final last = parts.length > 1 ? target.refs[parts.last] : null;
   final original = match.exact

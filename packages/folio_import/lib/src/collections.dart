@@ -834,6 +834,27 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei-research.textor-')) {
+    final [path, revision, digest] = work.place.split('|');
+    final uri = Uri.https(
+      'huggingface.co',
+      '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+    );
+    final bytes = await fetch.bytes(uri);
+    if (sha256.convert(bytes).toString() != digest) {
+      throw FormatException('Edition differs from the verified copy of ${work.title}');
+    }
+    info.revision = revision;
+    var document = 0;
+    return importTei(
+      utf8.decode(unpacked(bytes)),
+      info,
+      paragraphs: true,
+      // Original letters are distinct TEI documents; their local numbering
+      // starts at one, so prefix it with the original component order.
+      prepare: (text) => text.setAttribute('n', '${++document}'),
+    );
+  }
   if (work.id.startsWith('medieval-tei-research.lta-')) {
     final source = await _verifiedWitness(work, fetch);
     info.revision = work.place.split('|')[1];
@@ -2445,7 +2466,7 @@ final List<Collection> collections = [
   Collection(
     id: 'medieval-tei-research',
     title: 'Medieval Latin editions and manuscript transcriptions',
-    about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
+    about: 'Latin Text Archive, Peter Gracilis and CESURA Textor critical editions',
     licence: 'CC-BY-NC-SA-4.0',
     credit: 'Latin Text Archive and Digital Latin Library',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
@@ -2453,6 +2474,7 @@ final List<Collection> collections = [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
       'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
+      'Textor includes only original Latin reading tracks, with source inline editorial notes and apparatus.',
     ],
     build: _medievalEtext,
   ),

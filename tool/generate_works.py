@@ -1338,6 +1338,24 @@ def medieval_priority(collection):
                  if w['id'].startswith('medieval-tei-research.lta-') else w['path'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
                   place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+    if collection == 'medieval-tei-research' and os.path.exists(HERE + '/tool/medieval_textor_published.json'):
+        batch = json.loads(read(HERE + '/tool/medieval_textor_published.json'))
+        review = json.loads(read(HERE + '/tool/medieval_textor_audit.json'))
+        expected = {w['reader_id']: w for w in review['editions'] if w['decision']=='publish-tier-b'}
+        if (not re.fullmatch(r'[0-9a-f]{40}', batch['revision'])
+                or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', batch['receipt'])
+                or len(batch['files']) != len(expected)
+                or {w['id'] for w in batch['files']} != set(expected)):
+            raise ValueError('Incomplete Textor publication')
+        for w in batch['files']:
+            e = expected[w['id']]
+            if (w['licence'] != 'CC-BY-NC-SA-4.0' or w['tier'] != 'B' or w['language'] != 'la'
+                    or any(w[k] != e[k] for k in ('path','sha256','bytes','uncompressed_bytes','uncompressed_sha256'))
+                    or not w['path'].endswith('/la-tei.xml.gz') or w['bytes'] <= 0):
+                raise ValueError('Unverified Textor witness ' + w['id'])
+            yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                      '|'.join((w['path'], batch['revision'], w['sha256'])), w['licence'], w['credit'],
+                      description=w['notes'], source_url=w['url'])
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
 
