@@ -438,5 +438,77 @@
       "checked": "2026-12-29",
       "action": "Obtain an authorized export, verify attribution, page locators, input bytes and modifications before release. Direct access returned HTTP 403."
     }
+  ],
+  "sententia-libri-de-anima:en": [
+    {
+      "status": "historical-print-ocr-only",
+      "language": "la",
+      "coverage": "Independent Latin base for De anima, Parma, Opera omnia 20, pp. 1–144. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file",
+      "url": "https://archive.org/details/sanctithomaeaqui20thom/page/1/mode/1up",
+      "checked": "2026-12-29",
+      "role": "historical-latin-base-only",
+      "volume": 20,
+      "printed_pages": [
+        1,
+        144
+      ],
+      "scan_leaves": [
+        15,
+        158
+      ],
+      "ocr_url": "https://archive.org/download/sanctithomaeaqui20thom/sanctithomaeaqui20thom_djvu.txt",
+      "ocr_sha256": "50af12d01fefd96d8893e611b63c49b2f4f04af0eeeb383bc76550b88b4b5c30",
+      "scan_metadata_sha256": "2be3ca03392a9efee776d31a241b3be9cee934dbbccacfa28fbb324f41601bb2",
+      "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+      "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+    }
+  ],
+  "sententia-libri-de-sensu-et-sensato:en": [
+    {
+      "status": "historical-print-ocr-only",
+      "language": "la",
+      "coverage": "Independent Latin base for De sensu et sensato, Parma, Opera omnia 20, pp. 145–196. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file. De memoria starts separately at p. 197",
+      "url": "https://archive.org/details/sanctithomaeaqui20thom/page/145/mode/1up",
+      "checked": "2026-12-29",
+      "role": "historical-latin-base-only",
+      "volume": 20,
+      "printed_pages": [
+        145,
+        196
+      ],
+      "scan_leaves": [
+        159,
+        210
+      ],
+      "ocr_url": "https://archive.org/download/sanctithomaeaqui20thom/sanctithomaeaqui20thom_djvu.txt",
+      "ocr_sha256": "50af12d01fefd96d8893e611b63c49b2f4f04af0eeeb383bc76550b88b4b5c30",
+      "scan_metadata_sha256": "2be3ca03392a9efee776d31a241b3be9cee934dbbccacfa28fbb324f41601bb2",
+      "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+      "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+    }
+  ],
+  "sententia-libri-ethicorum:en": [
+    {
+      "status": "historical-print-ocr-only",
+      "language": "la",
+      "coverage": "Independent Latin base for Ethica Nicomachea, Parma, Opera omnia 21, pp. 1–363. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file",
+      "url": "https://archive.org/details/sanctithomaeaqu21thom/page/1/mode/1up",
+      "checked": "2026-12-29",
+      "role": "historical-latin-base-only",
+      "volume": 21,
+      "printed_pages": [
+        1,
+        363
+      ],
+      "scan_leaves": [
+        17,
+        391
+      ],
+      "ocr_url": "https://archive.org/download/sanctithomaeaqu21thom/sanctithomaeaqu21thom_djvu.txt",
+      "ocr_sha256": "e20d6e810f9ecf5c29727949d87cde6a0fbdaca2f08b38d67541d5a15b23170b",
+      "scan_metadata_sha256": "86ac94c2be66f95447f8ecfeab58be96f6610d40d6d0dde541519d4048a7e828",
+      "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+      "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+    }
   ]
 }
