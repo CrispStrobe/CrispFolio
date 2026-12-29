@@ -172,6 +172,12 @@ const german = {
   "No supported counterpart at this position.":
       "Keine hinreichend belegte Entsprechung an dieser Stelle.",
   "Each pane can scroll independently.": "Jeder Lesebereich lässt sich unabhängig scrollen.",
+  "Statistical alignment details": "Details zur statistischen Zuordnung",
+  "No independent evaluation is available for this language direction.":
+      "Für diese Sprachrichtung liegt keine unabhängige Auswertung vor.",
+  "The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.": "Das Verfahren lernte aus {0} Satzpaaren. Die manuell erstellten Zuordnungen dienten nur der Auswertung. Daraus lässt sich die Genauigkeit für diese Stelle nicht ableiten.",
+  "Proposed links accepted by annotators": "Vorschläge mit Entsprechung in den Annotationen",
+  "Definite reference links recovered": "Wiedergefundene eindeutige Zuordnungen",
   "Scroll options": "Scrolloptionen",
   "Allow estimated paragraph alignment": "Geschätzte Absatzzuordnung zulassen",
   "Estimated position from paragraph alignment. Not independently verified.":

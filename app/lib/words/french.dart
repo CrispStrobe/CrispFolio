@@ -169,6 +169,12 @@ const french = {
   "No supported counterpart at this position.":
       "Aucun passage correspondant suffisamment étayé à cet endroit.",
   "Each pane can scroll independently.": "Chaque volet peut défiler indépendamment.",
+  "Statistical alignment details": "Détails de l’alignement statistique",
+  "No independent evaluation is available for this language direction.":
+      "Aucune évaluation indépendante n’est disponible dans ce sens de traduction.",
+  "The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.": "L’outil a appris sur {0} paires de phrases. Les annotations humaines ont servi uniquement à l’évaluation. Ces résultats ne prédisent pas la précision pour ce passage.",
+  "Proposed links accepted by annotators": "Liens proposés admis par les annotations",
+  "Definite reference links recovered": "Liens de référence certains retrouvés",
   "Scroll options": "Options de défilement",
   "Allow estimated paragraph alignment": "Autoriser l’alignement estimé des paragraphes",
   "Estimated position from paragraph alignment. Not independently verified.":

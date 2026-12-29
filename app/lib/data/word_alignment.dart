@@ -79,3 +79,15 @@ AlignerSupport alignerSupport(WordLinkModel model, PackInfo a, PackInfo b, {requ
   if (model.supportsPair(a, b)) return AlignerSupport.supported;
   return model.id == 'links-awesome' ? AlignerSupport.experimental : AlignerSupport.unsupported;
 }
+
+/// Directional counts for the built-in statistical option only. The reader
+/// ships aggregate results, never the paired texts or individual annotations.
+const statisticalEvidence =
+    <(String, String), ({int pairs, int accepted, int proposed, int found, int requiredLinks})>{
+      ('grc', 'en'): (pairs: 274, accepted: 2629, proposed: 7434, found: 2359, requiredLinks: 6036),
+      ('en', 'grc'): (pairs: 274, accepted: 2115, proposed: 5761, found: 1925, requiredLinks: 6036),
+      ('grc', 'la'): (pairs: 100, accepted: 830, proposed: 1855, found: 779, requiredLinks: 1380),
+      ('la', 'grc'): (pairs: 100, accepted: 827, proposed: 1980, found: 779, requiredLinks: 1380),
+      ('grc', 'pt'): (pairs: 183, accepted: 1376, proposed: 4145, found: 1188, requiredLinks: 3028),
+      ('pt', 'grc'): (pairs: 183, accepted: 1176, proposed: 3595, found: 1034, requiredLinks: 3028),
+    };
