@@ -7,6 +7,10 @@ void main() {
   String line(String stem, String codes, String frequency, String gloss) =>
       '${stem.padRight(76)}${codes.padRight(24)}X X X $frequency O $gloss';
   final data = [
+    line('silva', 'ADV POS', 'A', 'wrong class'),
+    line('silv', 'N 1 1 F T', 'D', 'woodland;'),
+    line('silv', 'N 1 1 F T', 'A', 'forest; woods;'),
+    line('silv', 'N 1 1 F T', 'A', '|additional material;'),
     line('cre', 'V 1 1 TRANS', 'B', 'create;'),
     line('cre', 'V 1 1 TRANS', 'B', '|produce;'),
     line('cre', 'V 1 1 TRANS', 'B', '||elect;'),
@@ -28,6 +32,23 @@ void main() {
     });
     return (result['entries'] as List).cast<Json>();
   }
+
+  test('sentence glosses match ranked lemmas, word class and frequency', () async {
+    final pack = await lib.open('whitaker-la');
+    final readings = latinReadings('silvam');
+    expect(latinSentenceGloss('silvam', 'en', readings), isNull);
+    final hit = latinSentenceGloss('silvam', 'en', readings, dictionary: pack);
+    expect(hit, (lemma: 'silva', text: 'forest', words: true));
+    expect(
+      latinSentenceGloss('silvam', 'en', readings, dictionary: pack, lemma: 'unknown'),
+      isNull,
+    );
+    expect(latinSentenceGloss('silvam', 'en', readings, dictionary: pack, pos: 'name'), isNull);
+    expect(
+      latinSentenceGloss('creavit', 'de', latinReadings('creavit'), dictionary: pack)?.words,
+      isFalse,
+    );
+  });
 
   test('Latin form lookup keeps exact hits separate from inferred lemmas', () async {
     final verb = (await define('creāvit')).single;

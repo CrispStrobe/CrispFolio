@@ -88,6 +88,9 @@ class _LatinSentenceState extends State<_LatinSentence> {
   final _expanded = <int>{};
   bool _open = false;
   bool _quantities = false;
+  bool _glosses = false;
+  PackInfo? _dictionaryInfo;
+  Future<Pack>? _dictionary;
   int? _page;
 
   int get _current {
@@ -145,13 +148,28 @@ class _LatinSentenceState extends State<_LatinSentence> {
               ],
             ),
           SelectableText(span.text, style: theme.titleMedium),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            dense: true,
-            title: Text(tr('Show long vowels')),
-            value: _quantities,
-            onChanged: (value) => setState(() => _quantities = value),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilterChip(
+                label: Text(tr('Show long vowels')),
+                selected: _quantities,
+                onSelected: (value) => setState(() => _quantities = value),
+              ),
+              FilterChip(
+                label: Text(tr('Glosses')),
+                selected: _glosses,
+                onSelected: (value) => setState(() => _glosses = value),
+              ),
+            ],
           ),
+          if (_glosses && !ShelfScope.of(context).has('whitaker-la')) ...[
+            Text(
+              tr('For more English glosses, download Whitaker’s WORDS.'),
+              style: theme.bodySmall,
+            ),
+            const LatinDictionaryDownloads(),
+          ],
           if (_quantities) ...[
             Text(
               tr(
@@ -164,7 +182,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
           const SizedBox(height: 8),
           Text(
             tr(
-              'Offline suggestions use word forms alone. Several readings may fit. Sentence boundaries follow punctuation within this passage.',
+              'Offline suggestions may have several readings. Glosses suggest one meaning. Punctuation separates sentences within this passage.',
             ),
             style: theme.bodySmall,
           ),
@@ -207,9 +225,35 @@ class _LatinSentenceState extends State<_LatinSentence> {
     return preview.toString();
   }
 
+  // Only open an installed dictionary on demand. A replacement gets a
+  // fresh future even when the catalogue identifier remains unchanged.
+  List<Widget> _words(BuildContext context, _LatinSpan span, List<Json>? tokens) {
+    final shelf = ShelfScope.of(context);
+    final info = _glosses ? shelf.packById('whitaker-la') : null;
+    if (info != _dictionaryInfo) {
+      _dictionaryInfo = info;
+      _dictionary = info == null ? null : shelf.openTransient(info.id);
+    }
+    if (_dictionary == null) return _rows(context, span, tokens, null);
+    return [
+      FutureBuilder<Pack>(
+        key: ObjectKey(_dictionary),
+        future: _dictionary,
+        builder: (context, snapshot) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (snapshot.hasError)
+              Text(tr('Could not open Whitaker’s WORDS. Built-in glosses are still available.')),
+            ..._rows(context, span, tokens, snapshot.data),
+          ],
+        ),
+      ),
+    ];
+  }
+
   // The prediction has sentence-local UTF-8 offsets. Never attach a
   // neighbouring occurrence's prediction or reuse one for a split token.
-  List<Widget> _words(BuildContext context, _LatinSpan span, List<Json>? tokens) {
+  List<Widget> _rows(BuildContext context, _LatinSpan span, List<Json>? tokens, Pack? dictionary) {
     final byRange = {
       if (tokens != null)
         for (final (i, t) in tokens.indexed) (t['start'], t['end']): i,
@@ -230,6 +274,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
           token,
           ranked ? rankLatinReadings([...readings], tokens, i) : readings,
           ranked,
+          dictionary,
         ),
       );
       byte = end + utf8.encode(after.value(token)).length;
@@ -237,7 +282,13 @@ class _LatinSentenceState extends State<_LatinSentence> {
     return rows;
   }
 
-  Widget _word(BuildContext context, int token, List<LatinReading> readings, bool ranked) {
+  Widget _word(
+    BuildContext context,
+    int token,
+    List<LatinReading> readings,
+    bool ranked,
+    Pack? dictionary,
+  ) {
     final theme = Theme.of(context);
     final selected = token == widget.source.selectedToken;
     String layer(String name) => _pack.layer(name)?.value(token) ?? '';
@@ -250,6 +301,17 @@ class _LatinSentenceState extends State<_LatinSentence> {
     ];
     final guessed =
         layer('guess').isNotEmpty || isGuessed(_pack.info) || isAnalysisTakenOver(_pack.info);
+    final suppliedGloss = layer('gloss');
+    final gloss = _glosses && suppliedGloss.isEmpty
+        ? latinSentenceGloss(
+            word,
+            appLanguage,
+            readings,
+            dictionary: dictionary,
+            lemma: !guessed && lemma.isNotEmpty ? lemma : null,
+            pos: !guessed && pos.isNotEmpty ? wordClassOf(pos) : null,
+          )
+        : null;
     final lines = <String>{
       for (final reading in readings)
         [
@@ -273,6 +335,15 @@ class _LatinSentenceState extends State<_LatinSentence> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(word, style: theme.textTheme.titleSmall),
+              if (_glosses && suppliedGloss.isNotEmpty)
+                Text(suppliedGloss, style: theme.textTheme.bodyMedium)
+              else if (gloss != null && !lines.any((line) => line.endsWith(' · ${gloss.text}')))
+                Text(
+                  [if (gloss.words) 'WORDS (EN)', gloss.lemma, gloss.text].join(' · '),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
+                ),
               if (supplied.isNotEmpty)
                 Text(
                   [guessed ? tr('Prediction') : tr('Edition'), ...supplied].join(' · '),

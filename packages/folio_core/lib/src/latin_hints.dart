@@ -39,6 +39,9 @@ const _glosses = <String, (String, String, String, String?)>{
   ),
   'rugio': ('roar, bellow', 'brüllen, dröhnen', 'rugir, mugir', '044184'),
   'pertranseo': ('pass through, go by', 'durchqueren, vorübergehen', 'traverser, passer', '037756'),
+  'Cæsarea': ('Caesarea, a city', 'Caesarea, eine Stadt', 'Césarée, ville', '007241'),
+  'Sidon': ('Sidon, a coastal city', 'Sidon, eine Küstenstadt', 'Sidon, ville côtière', '046640'),
+  'Ptolemaida': ('Ptolemais, a city', 'Ptolemais, eine Stadt', 'Ptolémaïs, ville', null),
   'Magdalena': ('Magdalene, of Magdala', 'Magdalena, aus Magdala', 'Madeleine, de Magdala', null),
   'Nathinæi': ('temple servants', 'Tempeldiener', 'serviteurs du Temple', null),
   'ephi': (

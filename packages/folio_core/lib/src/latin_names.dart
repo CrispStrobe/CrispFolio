@@ -106,6 +106,10 @@ Map<String, List<LatinNameReading>> _index() {
     'Ela', 'Sur', 'Zara', 'Jemini', 'Salmana', 'Joachin', 'Mambre', 'Cenez',
     'Her', 'Jazer', 'Dabir', 'Zebee', 'Baana', 'Siba', 'Cedron', 'Chusai',
     'Hanani', 'Rasin', 'Samma', 'Zambri', 'Salmanasar', 'Galgal',
+    'Segor', 'Melchisedech', 'Theman', 'Gessen', 'Elisabeth', 'Eliel',
+    'Ammiud', 'Dathan', 'Abiron', 'Agag', 'Cariath', 'Ennom', 'Ziph',
+    'Jesse', 'Thabor', 'Elioënai', 'Jeroham', 'Eliu', 'Naas', 'Machmas',
+    'Sanaballat',
   ]) {
     add(name, name);
   }
@@ -199,6 +203,7 @@ Map<String, List<LatinNameReading>> _index() {
     'Anani',
     'Michæ',
     'Satan',
+    'Oni',
   ]) {
     final lemma = '${stem}as';
     add(lemma, lemma, 'Nom');
@@ -221,6 +226,9 @@ Map<String, List<LatinNameReading>> _index() {
     'Mesopotami',
     'Rebecc',
     'Susann',
+    'Marth',
+    'Cæsare',
+    'Ptolemaid',
   ]) {
     final lemma = '${stem}a';
     add(lemma, lemma, 'Nom Abl Voc');
@@ -244,6 +252,8 @@ Map<String, List<LatinNameReading>> _index() {
     'Ptolemæ',
     'Dari',
     'Assuer',
+    'Alcim',
+    'Zebedæ',
   ]) {
     final lemma = '${stem}us';
     add(lemma, lemma, 'Nom');
@@ -251,6 +261,11 @@ Map<String, List<LatinNameReading>> _index() {
     add('${stem}um', lemma, 'Acc');
     add('${stem}o', lemma, 'Dat Abl');
   }
+  // 1 Maccabees uses both Ptolemaida and the genitive Ptolemaidis.
+  // Ptolemaidæ in 1 Maccabees 10:58 specifies the place of the wedding.
+  add('Ptolemaidæ', 'Ptolemaida', 'Loc');
+  add('Ptolemaidis', 'Ptolemaida', 'Gen');
+  add('Ptolemaide', 'Ptolemaida', 'Abl');
   add('Libane', 'Libanus', 'Voc');
   add('Lazare', 'Lazarus', 'Voc');
   // The text uses both the singular and plural forms of Jerusalem.
@@ -272,6 +287,8 @@ Map<String, List<LatinNameReading>> _index() {
     'Hethæ',
     'Hevæ',
     'Med',
+    'Pherezæ',
+    'Sidoni',
   ]) {
     final lemma = '${stem}us';
     add(lemma, lemma, 'Nom');
@@ -283,6 +300,9 @@ Map<String, List<LatinNameReading>> _index() {
     add('${stem}is', lemma, 'Dat Abl', 'Plur');
     add('${stem}orum', lemma, 'Gen', 'Plur');
   }
+  add('Ziphæi', 'Ziphæus', 'Nom', 'Plur');
+  add('Themanites', 'Themanites', 'Nom');
+  add('Themanitem', 'Themanites', 'Acc');
   add('Philisthinorum', 'Philisthini', 'Gen', 'Plur');
   add('Jesus', 'Jesus', 'Nom');
   add('Jesu', 'Jesus', 'Gen Dat Abl Voc');
@@ -303,6 +323,8 @@ Map<String, List<LatinNameReading>> _index() {
     ('Babylon', 'Babylon'),
     ('Pharao', 'Pharaon'),
     ('Jordanis', 'Jordan'),
+    ('Sidon', 'Sidon'),
+    ('Bacchides', 'Bacchid'),
   ]) {
     add(lemma, lemma, 'Nom Voc');
     add('${stem}is', lemma, 'Gen');

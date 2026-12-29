@@ -67,10 +67,18 @@ Future<Shelf> _open(
   String text,
   int token, {
   ValueChanged<int>? onWord,
+  ImportResult? dictionary,
+  String? editionGloss,
 }) async {
   final builder = PackBuilder(info('book', 'la', 'bible'));
-  addPassage(builder, 'GEN.1.1', text);
-  final shelf = await shelfWith([ImportResult(builder)], models: models);
+  if (editionGloss == null) {
+    addPassage(builder, 'GEN.1.1', text);
+  } else {
+    builder
+      ..passage('GEN.1.1')
+      ..token(text, layers: {'gloss': editionGloss});
+  }
+  final shelf = await shelfWith([ImportResult(builder), ?dictionary], models: models);
   final pack = await shelf.open('book');
   await tester.pumpWidget(
     ShelfScope(
@@ -93,6 +101,35 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('sentence glosses use the installed dictionary only on request', (tester) async {
+    final dictionary = importWordsLexicon(
+      "${'silv'.padRight(76)}${'N 1 1 F T'.padRight(24)}X X X A O forest; wood;",
+      entryOf('whitaker-la').info(),
+    );
+    final models = _Syntax();
+    await _open(tester, models, 'Creavit silvam. Deus est.', 1, dictionary: dictionary);
+    final toggle = find.text('Glosses');
+    final forest = find.text('WORDS (EN) · silva · forest');
+    expect(forest, findsNothing);
+    await tapVisible(tester, toggle);
+    expect(forest, findsOneWidget);
+    expect(find.text('creo · create, bring into being'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Next sentence'));
+    expect(forest, findsNothing);
+    expect(find.text('deus · god, deity'), findsOneWidget);
+    await tapVisible(tester, toggle);
+    expect(find.text('deus · god, deity'), findsNothing);
+    expect(models.inputs, isEmpty);
+  });
+
+  testWidgets('an edition gloss takes precedence even without a dictionary', (tester) async {
+    await _open(tester, _Offline(), 'Deus', 0, editionGloss: 'edition meaning');
+    await tapVisible(tester, find.text('Glosses'));
+    expect(find.text('edition meaning'), findsOneWidget);
+    expect(find.textContaining('For more English glosses'), findsOneWidget);
+    expect(find.text('deus · god, deity'), findsNothing);
+  });
+
   testWidgets('Latin sentences follow punctuation and token selection without native support', (
     tester,
   ) async {
