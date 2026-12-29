@@ -34,6 +34,7 @@ part 'catalogue/dodson.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
+part 'catalogue/eiw.dart';
 part 'catalogue/transmission.dart';
 part 'catalogue/ocp.dart';
 part 'catalogue/ocp.g.dart';
@@ -161,6 +162,8 @@ final List<CatalogueEntry> catalogue = [
   _masnavi1,
   _munqidh,
   ..._openItiReadings,
+  _eiwCatalogueIndex,
+  ..._eiwHistoricalTranslations,
   ..._transmission,
   _edh,
   _bsb,
