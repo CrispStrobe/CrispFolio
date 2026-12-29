@@ -268,7 +268,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
                       explain(error),
                       icon: Icons.error_outline,
                     ),
-                    AsyncSnapshot(:final data?) => _body(context, data, s.connectionState != ConnectionState.done),
+                    AsyncSnapshot(:final data?) => _body(
+                      context,
+                      data,
+                      s.connectionState != ConnectionState.done,
+                    ),
                     _ => const Center(child: CircularProgressIndicator()),
                   },
                 ),
@@ -328,13 +332,17 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final incomplete = indexes.missing.isNotEmpty;
     final warning = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(children: [
-        Expanded(child: Text(tr('Unavailable source lists: {0}', [grouped(indexes.missing.length)]))),
-        TextButton(
-          onPressed: loading ? null : () => setState(() => _all = indexes.retry()),
-          child: Text(tr('Retry')),
-        ),
-      ]),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(tr('Unavailable source lists: {0}', [grouped(indexes.missing.length)])),
+          ),
+          TextButton(
+            onPressed: loading ? null : () => setState(() => _all = indexes.retry()),
+            child: Text(tr('Retry')),
+          ),
+        ],
+      ),
     );
     if (incomplete && widget.collection != null) return Center(child: warning);
     final (catEntries, languages, langCounts) = _scopeData(all);

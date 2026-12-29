@@ -28,7 +28,10 @@ class SourceIndexes {
     for (final entry in _entries.entries)
       if (entry.value case final works? when works.isNotEmpty) (entry.key, works),
   ];
-  late final missing = [for (final e in _entries.entries) if (e.value == null) e.key];
+  late final missing = [
+    for (final e in _entries.entries)
+      if (e.value == null) e.key,
+  ];
 
   static Future<SourceIndexes> load(
     Iterable<Collection> sources, {
@@ -38,19 +41,21 @@ class SourceIndexes {
 
   Future<SourceIndexes> retry() async {
     final entries = Map.of(_entries);
-    await Future.wait(missing.map((c) async {
-      final List<Work> works;
-      try {
-        works = await _read(c);
-      } on Object {
-        // Deferred libraries on the web may throw an Error while offline.
-        return;
-      }
-      entries[c] = [
-        for (final w in works)
-          if (c.entry(w).info().licence.availableInCorpus(forStore: _forStore)) w,
-      ];
-    }));
+    await Future.wait(
+      missing.map((c) async {
+        final List<Work> works;
+        try {
+          works = await _read(c);
+        } on Object {
+          // Deferred libraries on the web may throw an Error while offline.
+          return;
+        }
+        entries[c] = [
+          for (final w in works)
+            if (c.entry(w).info().licence.availableInCorpus(forStore: _forStore)) w,
+        ];
+      }),
+    );
     return SourceIndexes._(entries, _forStore, _read);
   }
 
