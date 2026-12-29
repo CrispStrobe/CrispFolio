@@ -60,8 +60,8 @@ Future<void> main(List<String> args) async {
       final tags = RegExp(r'<[^>]*>');
       bool hebrew(Object? node) => switch (node) {
         final String s => letters.hasMatch(s.replaceAll(tags, '')),
-        final List xs => xs.any(hebrew),
-        final Map xs => xs.values.any(hebrew),
+        final List<Object?> xs => xs.any(hebrew),
+        final Map<Object?, Object?> xs => xs.values.any(hebrew),
         _ => false,
       };
       void record(List<String> path, Object? node) {
@@ -69,16 +69,17 @@ Future<void> main(List<String> args) async {
         if (!allowed.add(ref)) throw StateError('Ambiguous source reference: $ref');
         if (hebrew(node)) required.add(ref);
       }
+
       void visit(Object? node, List<String> path, int depth) {
         switch (node) {
-          case final List xs when daf && depth == 2:
+          case final List<Object?> xs when daf && depth == 2:
             record(path, xs);
-          case final List xs:
+          case final List<Object?> xs:
             for (final (i, part) in xs.indexed) {
               final slot = daf && depth == 0 ? '${i ~/ 2 + 1}${i.isEven ? 'a' : 'b'}' : '${i + 1}';
               visit(part, [...path, slot], depth + 1);
             }
-          case final Map xs:
+          case final Map<Object?, Object?> xs:
             for (final entry in xs.entries) {
               final name = '${entry.key}'.trim();
               visit(entry.value, [...path, if (name.isNotEmpty) name], 0);
@@ -87,12 +88,17 @@ Future<void> main(List<String> args) async {
             record(path, text);
         }
       }
+
       visit(source['text'], [], 0);
       final refs = List.generate(pack.refs.length, (i) => pack.refs[i]);
       final actual = refs.toSet();
-      if (refs.length != actual.length || !allowed.containsAll(actual) || !actual.containsAll(required)) {
-        throw StateError('Source passage references shifted or lost: ${r['id']} '
-          'missing=${required.difference(actual).take(5)} unexpected=${actual.difference(allowed).take(5)}');
+      if (refs.length != actual.length ||
+          !allowed.containsAll(actual) ||
+          !actual.containsAll(required)) {
+        throw StateError(
+          'Source passage references shifted or lost: ${r['id']} '
+          'missing=${required.difference(actual).take(5)} unexpected=${actual.difference(allowed).take(5)}',
+        );
       }
     }
     if (r['provider'] == 'dicta') {
@@ -112,9 +118,7 @@ Future<void> main(List<String> args) async {
       final refs = List.generate(pack.refs.length, (i) => pack.refs[i]).toSet();
       final allowed = <String>{};
       final required = <String>{};
-      final letters = r['language'] == 'en'
-          ? RegExp(r'[A-Za-z]')
-          : RegExp(r'[\u05d0-\u05ea]');
+      final letters = r['language'] == 'en' ? RegExp(r'[A-Za-z]') : RegExp(r'[\u05d0-\u05ea]');
       for (final key in keys) {
         final blocks = text[key] as List;
         for (final (i, block) in blocks.indexed) {

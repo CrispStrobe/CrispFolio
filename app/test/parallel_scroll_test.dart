@@ -57,7 +57,9 @@ void main() {
     await tester.pumpAndSettle();
     final before = pixels(right);
     final drag = await tester.startGesture(tester.getCenter(left));
-    await drag.moveBy(const Offset(0, -240));
+    await drag.moveBy(const Offset(0, -40));
+    await tester.pump();
+    await drag.moveBy(const Offset(0, -200));
     // The throttle runs while the pointer is still down.
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));
@@ -71,6 +73,8 @@ void main() {
     await tester.pumpAndSettle();
     final beforeLeft = pixels(left);
     final reverse = await tester.startGesture(tester.getCenter(right));
+    await reverse.moveBy(const Offset(0, 40));
+    await tester.pump();
     await reverse.moveBy(const Offset(0, 180));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));

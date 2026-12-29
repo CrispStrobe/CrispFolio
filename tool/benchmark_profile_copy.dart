@@ -19,8 +19,9 @@ void main() {
       final timer = Stopwatch()..start();
       final copy = entry.value();
       timer.stop();
-      if (!copy.saved(const LearningKey('grc', 'λόγος', 'G10000')))
+      if (!copy.saved(const LearningKey('grc', 'λόγος', 'G10000'))) {
         throw StateError('Missing word');
+      }
       times.add(timer.elapsedMicroseconds);
     }
     times.sort();
