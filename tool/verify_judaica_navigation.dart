@@ -12,6 +12,8 @@ typedef _Row = Map<String, dynamic>;
 _Row _read(String name) => jsonDecode(File('tool/$name.json').readAsStringSync()) as _Row;
 
 Future<void> main(List<String> roots) async {
+  final commentaryOnly = roots.contains('--commentary-only');
+  roots = roots.where((x) => x != '--commentary-only').toList();
   if (roots.isEmpty) throw ArgumentError('Supply one or more local payload roots.');
   final entries = <String, CatalogueEntry>{};
   for (final c in collections.where(
@@ -87,6 +89,38 @@ Future<void> main(List<String> roots) async {
     }
     return packs[id] = pack;
   }
+
+  for (final (baseId, notesId, count, paragraphs) in const [
+    ('sefaria-tc-f2cf82c8728e-he', 'sefaria-tc-7c85740e436b-he', 9437, 3141),
+    ('sefaria-tc-7ae771c3e65b-he', 'sefaria-tc-f0a0186c470e-he', 3514, 1607),
+  ]) {
+    final base = await load(baseId), notes = await load(notesId);
+    final forward = ParallelIndex(base, notes), reverse = ParallelIndex(notes, base);
+    final seen = <int, int>{};
+    for (var i = 0; i < base.passageCount; i++) {
+      final suggestions = forward.at(i);
+      if (suggestions.choices.isNotEmpty && suggestions.method != 'commentary-quote') {
+        throw StateError('Unexpected commentary fallback');
+      }
+      for (final hit in suggestions.choices) {
+        if (seen.containsKey(hit.passage)) throw StateError('Duplicate target');
+        seen[hit.passage] = i;
+      }
+    }
+    for (var i = 0; i < notes.passageCount; i++) {
+      final matches = reverse.at(i).choices;
+      if (seen.containsKey(i)
+          ? matches.length != 1 || matches.single.passage != seen[i]
+          : matches.isNotEmpty) {
+        throw StateError('Asymmetric commentary link at ${notes.refs[i]}');
+      }
+    }
+    print('$baseId: ${seen.length} reversible notes on ${seen.values.toSet().length} paragraphs');
+    if (seen.length != count || seen.values.toSet().length != paragraphs) {
+      throw StateError('Commentary coverage changed');
+    }
+  }
+  if (commentaryOnly) return;
 
   for (final name in ['tc_supplement', 'chabadtext_witnesses', 'tc_dicta_ocr_editions']) {
     if (!batches.containsKey(name)) continue;

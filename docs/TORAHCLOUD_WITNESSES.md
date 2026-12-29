@@ -91,3 +91,23 @@ python tool/audit_chabad_passages.py EARLIER CHABAD
 python tool/generate_judaica_navigation.py --check --chabad-payloads EARLIER CHABAD
 dart run tool/verify_judaica_navigation.dart EARLIER CHABAD DICTA SUPPLEMENT
 ```
+
+### Kehot Hebrew commentary links
+
+Open the Hebrew base text and select the corresponding *Sources and References* volume in the parallel reader, or start from a note. The reader offers multiple matching notes in edition order. These links rely on the four independent Sefaria editions at [bdd41bee](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/bdd41bee91d99e293513756e0c30d2c066986d3b). No ChabadText archive material enters the index.
+
+| Hebrew text | Notes linked | Distinct paragraphs | Notes left unlinked |
+| --- | ---: | ---: | ---: |
+| Likkutei Torah | 9,437 | 3,141 | 13,032 |
+| Torah Ohr | 3,514 | 1,607 | 4,125 |
+
+The base text groups paragraphs by discourse, while the reference volumes group notes by page. Matching numbers can point to unrelated material. The [auditor](../tool/audit_chabad_notes.py) instead looks for a note’s full bold opening quotation within the named section. It requires at least three words and ten Hebrew letters after normalization. The quotation must occur in a single paragraph. A different nearby quotation on the same source page must support the order. The auditor rejects conflicting nearby matches. Two explicitly listed heading variants cover Shemini Atzeret and Megillat Esther.
+
+The [report](../tool/chabad_notes_review.json) counts abstentions by reason. The index contains address pairs only. The reader requires the registered Hebrew editions and unambiguous populated addresses. Reversibility verifies the lookup mechanics. Scholarly validation of these candidate links is pending. Sentence refinement and automatic scrolling remain disabled for commentary links.
+
+Run from the repository root with the four files under their original dataset paths.
+
+```sh
+python tool/audit_chabad_notes.py PAYLOAD_ROOT
+dart run tool/verify_judaica_navigation.dart --commentary-only PAYLOAD_ROOT
+```

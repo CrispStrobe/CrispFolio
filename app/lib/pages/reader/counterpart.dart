@@ -313,6 +313,9 @@ Future<void> _chooseParallelText(
                     'Same reference and similar Hebrew wording. Please check the passage.',
                   ),
                   'review-candidate' => tr('Possible parallel passage from a limited review.'),
+                  'commentary-quote' => tr(
+                    'Possible commentary link from a matching Hebrew quotation.',
+                  ),
                   'lexical-group' => tr(
                     'Similar Hebrew wording across different paragraph divisions.',
                   ),
@@ -373,11 +376,12 @@ Future<void> _chooseParallelText(
                   ],
                 ),
               ),
-              ListTile(
-                title: Text(tr('Refine sentence suggestions')),
-                subtitle: Text(model == null ? tr('Statistical matching') : trMessage(model.title)),
-                onTap: busy || triedRefinement ? null : () => unawaited(refine()),
-              ),
+              if (result.method != 'commentary-quote' && result.method != 'lexical-group')
+                ListTile(
+                  title: Text(tr('Refine sentence suggestions')),
+                  subtitle: Text(model == null ? tr('Statistical matching') : trMessage(model.title)),
+                  onTap: busy || triedRefinement ? null : () => unawaited(refine()),
+                ),
               if (triedRefinement)
                 if (refined case final proposal?)
                   ListTile(
