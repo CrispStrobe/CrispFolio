@@ -52,8 +52,9 @@ class PassageNlp extends StatelessWidget {
 }
 
 class _Prediction extends StatefulWidget {
-  const _Prediction(this.source, this.model, {super.key, this.sentence = false});
-  final bool sentence;
+  const _Prediction(this.source, this.model, {super.key, this.sentenceWords});
+  final List<Widget> Function(List<Json>? tokens)? sentenceWords;
+  bool get sentence => sentenceWords != null;
   final PassageNlp source;
   final CrispNlpModel model;
 
@@ -239,6 +240,7 @@ class _PredictionState extends State<_Prediction> {
             ),
           _AnalysisJson(_document!),
         ],
+        ...?widget.sentenceWords?.call(_document?['text'] == widget.source.read() ? tokens : null),
       ],
     );
   }

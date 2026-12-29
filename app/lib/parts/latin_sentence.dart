@@ -1,6 +1,6 @@
 part of 'crisp_nlp.dart';
 
-typedef _LatinSpan = ({int from, int to, String text});
+typedef _LatinSpan = ({int from, int to, String text, int leadBytes});
 
 // Unlike translation batches, keep clauses together across colons, semicolons
 // and line breaks. Preserve quotes on their own side of a sentence boundary.
@@ -11,7 +11,8 @@ List<_LatinSpan> _latinSentences(Pack pack, int passage) {
   final words = pack.layer('text')!, after = pack.layer('after')!;
   final end = pack.end(passage);
   var from = pack.start(passage);
-  var text = StringBuffer(pack.lead(passage));
+  var lead = pack.lead(passage);
+  var text = StringBuffer(lead);
   for (var t = from; t < end; t++) {
     text.write(words.value(t));
     final gap = after.value(t);
@@ -22,8 +23,14 @@ List<_LatinSpan> _latinSentences(Pack pack, int passage) {
     }
     final cut = t + 1 == end ? gap.length : stop!.end;
     text.write(gap.substring(0, cut));
-    spans.add((from: from, to: t + 1, text: text.toString().trimRight()));
-    text = StringBuffer(gap.substring(cut).trimLeft());
+    spans.add((
+      from: from,
+      to: t + 1,
+      text: text.toString().trimRight(),
+      leadBytes: utf8.encode(lead).length,
+    ));
+    lead = gap.substring(cut).trimLeft();
+    text = StringBuffer(lead);
     from = t + 1;
   }
   return spans;
@@ -121,18 +128,48 @@ class _LatinSentenceState extends State<_LatinSentence> {
             _Prediction(
               PassageNlp.text(widget.source.language, () => span.text),
               model,
-              sentence: true,
+              sentenceWords: (tokens) => _words(context, span, tokens),
               key: ValueKey((model.id, index)),
             ),
-          ],
-          for (var token = span.from; token < span.to; token++) _word(context, token),
+          ] else
+            ..._words(context, span, null),
         ] else if (model != null)
           _Prediction(widget.source, model, key: ValueKey(model.id)),
       ],
     );
   }
 
-  Widget _word(BuildContext context, int token) {
+  // The prediction has sentence-local UTF-8 offsets. Never attach a
+  // neighbouring occurrence's prediction or reuse one for a split token.
+  List<Widget> _words(BuildContext context, _LatinSpan span, List<Json>? tokens) {
+    final byRange = {
+      if (tokens != null)
+        for (final (i, t) in tokens.indexed) (t['start'], t['end']): i,
+    };
+    final words = _pack.layer('text')!, after = _pack.layer('after')!;
+    var byte = span.leadBytes;
+    final rows = <Widget>[];
+    for (var token = span.from; token < span.to; token++) {
+      final word = words.value(token);
+      final end = byte + utf8.encode(word).length;
+      final i = byRange[(byte, end)];
+      final readings = _readings.putIfAbsent(word, () => latinReadings(word));
+      final ranked =
+          i != null && tokens != null && tokens[i]['text'] == word && readings.length > 1;
+      rows.add(
+        _word(
+          context,
+          token,
+          ranked ? rankLatinReadings([...readings], tokens, i) : readings,
+          ranked,
+        ),
+      );
+      byte = end + utf8.encode(after.value(token)).length;
+    }
+    return rows;
+  }
+
+  Widget _word(BuildContext context, int token, List<LatinReading> readings, bool ranked) {
     final theme = Theme.of(context);
     final selected = token == widget.source.selectedToken;
     String layer(String name) => _pack.layer(name)?.value(token) ?? '';
@@ -145,7 +182,6 @@ class _LatinSentenceState extends State<_LatinSentence> {
     ];
     final guessed =
         layer('guess').isNotEmpty || isGuessed(_pack.info) || isAnalysisTakenOver(_pack.info);
-    final readings = _readings.putIfAbsent(word, () => latinReadings(word));
     final lines = <String>{
       for (final reading in readings)
         [
@@ -173,7 +209,12 @@ class _LatinSentenceState extends State<_LatinSentence> {
                   style: theme.textTheme.bodySmall,
                 ),
               if (lines.isNotEmpty) ...[
-                if (supplied.isNotEmpty)
+                if (ranked)
+                  Text(
+                    tr('Suggestions ranked by CrispNLP syntax'),
+                    style: theme.textTheme.labelSmall,
+                  )
+                else if (supplied.isNotEmpty)
                   Text(tr('Suggested analyses'), style: theme.textTheme.labelSmall),
                 Text((all ? lines : lines.take(2)).join('\n'), style: theme.textTheme.bodyMedium),
                 if (lines.length > 2)

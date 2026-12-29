@@ -1409,6 +1409,8 @@ const french = {
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
+  'Suggestions ranked by CrispNLP syntax':
+      'Suggestions classées selon la syntaxe prédite par CrispNLP',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',
   'Next sentence': 'Phrase suivante',

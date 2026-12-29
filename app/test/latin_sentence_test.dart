@@ -26,18 +26,26 @@ class _Syntax extends FakeModels {
       jsonEncode({
         'text': text,
         'tokens': [
-          for (final (word, start, end, pos, dep) in [
-            ('Deus', 0, 4, 'NOUN', 'nsubj'),
-            ('creavit', 5, 12, 'VERB', 'root'),
-            ('.', 12, 13, 'PUNCT', 'punct'),
-          ])
+          for (final (word, start, end, pos, dep)
+              in text.startsWith('«')
+                  ? [
+                      ('«', 0, 2, 'PUNCT', 'punct'),
+                      ('terra', 2, 7, 'NOUN', 'nsubj'),
+                      ('movet', 8, 13, 'VERB', 'root'),
+                      ('terra.»', 14, 22, 'NOUN', 'obl'),
+                    ]
+                  : [
+                      ('Deus', 0, 4, 'NOUN', 'nsubj'),
+                      ('creavit', 5, 12, 'VERB', 'root'),
+                      ('.', 12, 13, 'PUNCT', 'punct'),
+                    ])
             {
               'text': word,
               'start': start,
               'end': end,
               'pos': pos,
               'dep': dep,
-              'head': 1,
+              'head': text.startsWith('«') ? 2 : 1,
               'segments': <String>[],
             },
         ],
@@ -108,6 +116,20 @@ void main() {
     expect(selected, 5);
     expect((await shelf.open('book')).passageText(0), source);
     expect(shelf.installedModels, isEmpty);
+  });
+
+  testWidgets('Latin ranking requires exact sentence UTF-8 ranges and clears when hidden', (
+    tester,
+  ) async {
+    await _open(tester, _Syntax(), 'Fiat lux. «terra movet terra.»', 2);
+    final label = find.text('Suggestions ranked by CrispNLP syntax');
+    expect(label, findsNothing);
+    await tapVisible(tester, find.textContaining('and predict syntax'));
+    // The second occurrence shares its model token with punctuation.
+    expect(label, findsOneWidget);
+    expect(find.textContaining('More readings ('), findsAtLeastNWidgets(2));
+    await tapVisible(tester, find.text('Hide predicted syntax'));
+    expect(label, findsNothing);
   });
 
   testWidgets('CrispNLP predicts dependencies only for the chosen Latin sentence', (tester) async {
