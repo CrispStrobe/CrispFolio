@@ -48,6 +48,26 @@ void main() {
     expect((await shelf.open('vulgata')).passageText(0), 'In principio creavit Deus.');
   });
 
+  testWidgets('word study switches senses and keeps both when evidence is insufficient', (
+    tester,
+  ) async {
+    const source = 'Dixit et dicavit. Populus.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'GEN 1:1', info('vulgata', 'la', 'bible')),
+    ]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'Dixit');
+    expect(find.text('dīcere · say, speak'), findsOneWidget);
+    expect(find.text('dicāre · dedicate, consecrate'), findsNothing);
+    await tapWord(tester, 'dicavit');
+    expect(find.text('dicāre · dedicate, consecrate'), findsOneWidget);
+    expect(find.text('dīcere · say, speak'), findsNothing);
+    await tapWord(tester, 'Populus');
+    expect(find.text('populus · people, nation'), findsOneWidget);
+    expect(find.text('pōpulus · poplar tree'), findsOneWidget);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('a previous WORDS download can be updated in place once', (tester) async {
     final old = entryOf('whitaker-la').info();
     old.revision = old.source.split('/').last;

@@ -54,15 +54,31 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer 166 short reading hints in
+Word study and **All dictionaries** offer hints for 166 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
 tries the spelling and then the candidate lemmas in order. A match can
 be ambiguous. For example, *dico* alone does not distinguish *dīcere*
-from *dicāre*.
+from *dicāre*. The reader shows both when it cannot decide.
 
-For 154 hints the **Georges (de)** button opens an external German
+The generator retains 319 links between stems and inflection tables
+for 58 lemmas with more than one active infinitive. It uses the same
+WORDS rules for full forms, enclitics and contracted perfects. For
+example, *dixitque* leads to *dīcere* (say) and *dicavit* to *dicāre*
+(dedicate). In *dicat*, an edition’s indicative or subjunctive tag can
+distinguish the two. The two tenses of *legimus* both lead to *legere*
+(read, gather), while *legaverunt* leads to *lēgāre* (bequeath, entrust).
+*Appellāre* and *appellere* also have separate hints. Matching German
+infinitives and WORDS articles use these distinctions. WORDS keeps
+other articles accessible.
+
+For *populus*, the reader uses an explicit gender or marked first vowel
+to distinguish people from a poplar tree. In sentence study each gloss
+stays with the corresponding grammatical reading. Unmarked words can
+still have several interpretations.
+
+The **Georges (de)** button offers 162 links to the external German
 dictionary article. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -78,7 +94,7 @@ These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
 tokens (27.4%). The expanded set matched 366,587 (59.9%), including
-321,352 (52.5%) with a Georges link. Both counts used the same updated
+330,772 (54.0%) with a Georges link. Both counts used the same updated
 morphology and the unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -113,7 +129,9 @@ German Wiktionary found 11 with the expanded morphology index.
 Place the verified `DICTLINE.GEN` and the three original compressed
 catalogue downloads in one local directory. Run
 `dart tool/latin_articles.dart /path/to/directory`. The tool verifies
-the inputs and prints unexpected headwords. These optional downloads
+the inputs and prints unexpected headwords. It separately checks which
+WORDS article comes first for six inflections of *dico*, *lego* and
+*appello*, and checks that the alternative remains accessible. These optional downloads
 are separate from the store build.
 
 - [Lewis and Short](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs/lewis-short.folio.gz)
@@ -259,6 +277,18 @@ direct object moves the accusative above the nominative. All choices remain
 available. Hiding predictions restores the original order. Edition
 annotations and dictionary entries remain unchanged.
 
+A noun can also receive evidence from a predicted adjective modifier.
+The case, number and gender must occur together in one reading of that
+adjective. For example, *populus alta* favors the feminine tree reading
+and *populus altus* the masculine people reading. Conflicting modifiers
+leave the previous order intact. No predicted relation forces a macron.
+
+With the same stored model predictions and lexical index, adding this
+rule changed first-lemma matches by +5 on PROIEL, +3 on Index Thomisticus
+and +1 on Latin Perseus. First-lemma matches including all selected
+features changed by +3, +1 and +2 respectively. These small differences
+measure grammatical ranking. The corpora do not label dictionary senses.
+
 To reproduce the comparison with the distilled Latin v3 model, supply the
 same PROIEL file as above and the downloaded GGUF model. Run from the
 repository root with Node 20 or later. Keep the temporary predictions local
@@ -278,10 +308,10 @@ for the rest of the sentence.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 12,458 / 13,992 (89.0%) | 12,725 / 13,992 (90.9%) |
-| Lemma and selected features | 4,334 / 9,775 (44.3%) | 4,796 / 9,775 (49.1%) |
-| Vulgate lemma | 6,402 / 6,922 | 6,488 / 6,922 |
-| Other PROIEL lemma | 6,056 / 7,070 | 6,237 / 7,070 |
+| Lemma | 12,460 / 13,992 (89.1%) | 12,732 / 13,992 (91.0%) |
+| Lemma and selected features | 4,336 / 9,775 (44.4%) | 4,801 / 9,775 (49.1%) |
+| Vulgate lemma | 6,404 / 6,922 | 6,490 / 6,922 |
+| Other PROIEL lemma | 6,056 / 7,070 | 6,242 / 7,070 |
 
 The model matched 11,397 part-of-speech tags, 8,585 heads and 4,909
 head–relation pairs out of 13,992 tokens. This uses exact UD labels,
@@ -298,8 +328,8 @@ excluded 78 of 2,101 sentences (872 rows) for tokenization differences.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 20,726 / 24,919 (83.2%) | 22,512 / 24,919 (90.3%) |
-| Lemma and selected features | 8,860 / 16,177 (54.8%) | 9,874 / 16,177 (61.0%) |
+| Lemma | 20,773 / 24,919 (83.4%) | 22,562 / 24,919 (90.5%) |
+| Lemma and selected features | 8,860 / 16,177 (54.8%) | 9,875 / 16,177 (61.0%) |
 
 Of 24,919 scored words, the model matched 23,833 part-of-speech tags,
 16,390 heads and 8,369 head–relation pairs. The low agreement on exact
@@ -338,9 +368,9 @@ whether the underlying model saw the texts during training.
 For [Latin Perseus r2.14](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-test.conllu)
 (SHA-256 `f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2`),
 all 939 sentences aligned. Of 9,120 scored words, the lexical order
-gave the right first lemma for 7,741 and the contextual order for 7,820.
+gave the right first lemma for 7,741 and the contextual order for 7,821.
 The corresponding counts for lemma plus selected features were 2,934
-and 3,317 out of 6,889. The model matched 7,710 part-of-speech tags,
+and 3,319 out of 6,889. The model matched 7,710 part-of-speech tags,
 5,252 heads and 2,960 head–relation pairs before any suggestions.
 
 ### Sentence boundaries

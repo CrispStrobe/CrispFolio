@@ -31,6 +31,42 @@ String? _case(List<_Token> tokens, int i) {
   };
 }
 
+// A dependent adjective can also disambiguate its noun. Match a complete
+// bundle from one reading, never a case and gender from different readings.
+// Ignore conflicting attachments instead of eliminating lexical alternatives.
+Set<LatinReading> _modifierAgreement(List<LatinReading> readings, List<_Token> tokens, int index) {
+  if (tokens[index]['pos'] != 'NOUN') return const {};
+  final nouns = readings.where((r) => r.pos == 'noun').toSet();
+  if (nouns.length < 2) return const {};
+  final supported = {...nouns};
+  for (final child in tokens) {
+    if (child['head'] != index || child['pos'] != 'ADJ' || _relation(child) != 'amod') continue;
+    final modifiers = latinReadings(
+      child['text'] as String? ?? '',
+    ).where((r) => _compatible(r, 'ADJ'));
+    final bundles = <Set<String>>[];
+    for (final r in modifiers) {
+      final bundle = r.features
+          .split('|')
+          .where(
+            (feature) =>
+                feature.startsWith('Case=') ||
+                feature.startsWith('Number=') ||
+                const {'Gender=Masc', 'Gender=Fem', 'Gender=Neut'}.contains(feature),
+          )
+          .toSet();
+      if (bundle.length != 3) {
+        bundles.clear();
+        break;
+      }
+      bundles.add(bundle);
+    }
+    if (bundles.isEmpty) continue;
+    supported.retainWhere((r) => bundles.any(r.features.split('|').toSet().containsAll));
+  }
+  return supported.length == nouns.length ? const {} : supported;
+}
+
 /// Soft evidence only. Keep all candidates, preserving lexical order on ties.
 /// The caller matches the occurrence to a complete model token by byte range.
 List<LatinReading> rankLatinReadings(
@@ -66,11 +102,13 @@ List<LatinReading> rankLatinReadings(
       }
     }
   }
+  final modified = _modifierAgreement(readings, tokens, index);
   int score(LatinReading r) {
     final features = r.features.split('|');
     return (_compatible(r, pos) ? 16 : 0) +
         (expected != null && features.contains('Case=$expected') ? 8 : 0) +
         (pos == 'AUX' && r.lemma == 'sum' ? 4 : 0) +
+        (modified.contains(r) ? 2 : 0) +
         features.where(agreement.contains).length;
   }
 

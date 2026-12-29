@@ -127,7 +127,11 @@ const _perfectTenses = {'Tense=Perf', 'Tense=Pqp', 'Tense=FutPerf'};
 
 /// Restore only contractions licensed by a real perfect stem and one of
 /// its recorded active endings. The shorter spelling remains visible.
-void _contractedPerfect(String text, Map<LatinReading, int> readings) {
+void _contractedPerfect(
+  String text,
+  Map<LatinReading, int> readings, [
+  void Function(LatinReading, _Stem)? onMatch,
+]) {
   final bucket = _buckets[text[0]];
   if (bucket == null) return;
   for (var split = text.length - 1; split >= 2; split--) {
@@ -154,6 +158,7 @@ void _contractedPerfect(String text, Map<LatinReading, int> readings) {
         final form = entry.stem.substring(0, entry.stem.length - 2) + text.substring(split - 1);
         final reading = (form: form, lemma: entry.lemma, features: label.features, pos: 'verb');
         readings[reading] = entry.frequency;
+        onMatch?.call(reading, entry);
       }
     }
   }
@@ -303,7 +308,9 @@ Map<String, Set<LatinReading>> _nominalIndex() {
 /// Query only stem/ending splits licensed by Whitaker's WORDS. Keep
 /// ambiguity, ordered by dictionary frequency, and prefer direct readings
 /// over analyses obtained by splitting off an enclitic.
-List<LatinReading> latinReadings(String word) {
+List<LatinReading> latinReadings(String word) => _readings(word);
+
+List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? onMatch]) {
   final surface = fold(word, 'la');
   if (surface.isEmpty || surface.length > 48) return const [];
   final readings = <LatinReading, int>{};
@@ -345,6 +352,7 @@ List<LatinReading> latinReadings(String word) {
             pos: label.pos,
             features: label.features,
           );
+          onMatch?.call(reading, entry);
           if ((target[reading] ?? 100) > entry.frequency) target[reading] = entry.frequency;
         }
       }
@@ -382,13 +390,13 @@ List<LatinReading> latinReadings(String word) {
       readings[(form: surface, lemma: 'idem', pos: 'pron', features: r.features)] = 65;
     }
   }
-  if (readings.isEmpty) _contractedPerfect(surface, readings);
+  if (readings.isEmpty) _contractedPerfect(surface, readings, onMatch);
   if (readings.isEmpty) {
     for (final ending in ['que', 'ue', 'ne']) {
       if (surface.endsWith(ending) && surface.length > ending.length + 1) {
         final base = surface.substring(0, surface.length - ending.length);
         match(base, readings);
-        if (readings.isEmpty) _contractedPerfect(base, readings);
+        if (readings.isEmpty) _contractedPerfect(base, readings, onMatch);
         break;
       }
     }
@@ -410,10 +418,72 @@ List<LatinReading> latinReadings(String word) {
   return readings.keys.toList()..sort((a, b) => priority(a).compareTo(priority(b)));
 }
 
+// Only lemmas with multiple active infinitives need this secondary index.
+// Preserve all possible links when two principal parts coincide.
+final _citations = _parseCitations();
+
+Map<String, Map<(String, int), List<String>>> _parseCitations() {
+  final index = <String, Map<(String, int), List<String>>>{};
+  for (final row in latinVerbCitations.trim().split('\n')) {
+    final parts = row.split(' ');
+    (index[parts[0]] ??= {})[(parts[1], int.parse(parts[2]))] = parts.sublist(3);
+  }
+  return index;
+}
+
+/// Match an actual occurrence, including enclitics and contracted perfects.
+/// An empty result means that the paradigm supplies no distinction.
+Set<String> latinVerbAlternatives(String word, String lemma, {String? features}) {
+  final index = _citations[lemma];
+  final forms = <String>{};
+  if (index == null) return forms;
+  final constraints = features
+      ?.split('|')
+      .where(
+        (f) =>
+            const {
+              'Tense',
+              'Mood',
+              'Person',
+              'Voice',
+              'Number',
+              'Gender',
+              'Case',
+              'VerbForm',
+            }.contains(f.split('=').first) &&
+            f != 'VerbForm=Fin',
+      )
+      .toSet();
+  _readings(word, (reading, stem) {
+    if (reading.lemma != lemma ||
+        reading.pos != 'verb' ||
+        (constraints != null && !reading.features.split('|').toSet().containsAll(constraints))) {
+      return;
+    }
+    final matches = index[(stem.stem, stem.table)];
+    if (matches != null) forms.addAll(matches);
+  });
+  // Only an explicit quantity can break a remaining tie. Lēgī and
+  // lēgimus belong to the perfect of legere, so restrict the long-e
+  // contrast to the present citation form.
+  if (forms.length > 1) {
+    final marked = word.toLowerCase();
+    if (lemma == 'dico') {
+      if (marked.startsWith('dīc') || marked.startsWith('di\u0304c')) forms.remove('dicare');
+      if (marked.startsWith('dĭc') || marked.startsWith('di\u0306c')) forms.remove('dicere');
+    } else if (lemma == 'lego' && fold(word, 'la') == 'lego') {
+      if (marked.startsWith('lēg') || marked.startsWith('le\u0304g')) forms.remove('legere');
+      if (marked.startsWith('lĕg') || marked.startsWith('le\u0306g')) forms.remove('legare');
+    }
+  }
+  return forms;
+}
+
 /// Possible citation forms for a dictionary that indexes Latin verbs
 /// by present infinitive. Prefer the active, or passive for deponents.
 /// Only use stems and endings from the same WORDS paradigm.
-Iterable<String> latinInfinitives(String lemma) sync* {
+Iterable<String> latinInfinitives(String lemma, {String? word}) sync* {
+  final alternatives = word == null ? null : latinVerbAlternatives(word, lemma);
   final key = fold(lemma, 'la');
   if (key.isEmpty || key.length > 48) return;
   final candidates = <String, int>{};
@@ -427,6 +497,9 @@ Iterable<String> latinInfinitives(String lemma) sync* {
           }
           if (label.features.endsWith('Voice=Pass') && !key.endsWith('or')) continue;
           final form = entry.stem + suffix;
+          if (alternatives != null && alternatives.isNotEmpty && !alternatives.contains(form)) {
+            continue;
+          }
           candidates.update(
             form,
             (n) => n < entry.frequency ? n : entry.frequency,

@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'latin_verbs.dart';
 
 /// Independently written hints with optional Georges article identifiers.
 typedef LatinHint = ({String lemma, String gloss, String? article});
@@ -224,4 +225,100 @@ LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
     return (lemma: entry.key, gloss: gloss, article: article);
   }
   return null;
+}
+
+// The folded WORDS lemma alone cannot distinguish these entries.
+// Keep the full set when a surface form belongs to both paradigms.
+const _senses = {
+  'dicere': ('dīcere', 'say, speak', 'sagen, sprechen', 'dire, parler', '015693'),
+  'dicare': ('dicāre', 'dedicate, consecrate', 'widmen, weihen', 'dédier, consacrer', '015692'),
+  'legere': ('legere', 'read, gather', 'lesen, sammeln', 'lire, recueillir', '028822'),
+  'legare': ('lēgāre', 'bequeath, entrust', 'vermachen, anvertrauen', 'léguer, confier', '028821'),
+  'appellare': ('appellāre', 'call, name', 'nennen, anreden', 'appeler, nommer', '003799'),
+  'appellere': (
+    'appellere',
+    'drive towards, bring ashore',
+    'herantreiben, anlanden',
+    'pousser vers, aborder',
+    '003800',
+  ),
+  'Masc': ('populus', 'people, nation', 'Volk, Bevölkerung', 'peuple, nation', '039161'),
+  'Fem': ('pōpulus', 'poplar tree', 'Pappel', 'peuplier', '039162'),
+};
+
+/// Keep morphological explanations and their senses together even when
+/// syntax reorders the readings. No article is chosen on frequency alone.
+String? latinSenseForReading(String word, LatinReading reading, String language) {
+  final lemma = reading.lemma;
+  if (lemma == 'populus' && reading.pos == 'noun') {
+    return _localizedSenses([
+      reading.features.contains('Gender=Fem') ? 'Fem' : 'Masc',
+    ], language).single.gloss;
+  }
+  if (reading.pos != 'verb' || !const {'dico', 'lego', 'appello'}.contains(lemma)) return null;
+  final choices = latinVerbAlternatives(word, lemma, features: reading.features);
+  if (choices.isEmpty) return null;
+  return _localizedSenses(
+    choices,
+    language,
+  ).map((hint) => '${hint.lemma} · ${hint.gloss}').join(' / ');
+}
+
+List<LatinHint> latinWordHints(
+  String word,
+  String language,
+  List<LatinReading> readings, {
+  String? lemma,
+  String? predictedLemma,
+  String? morphology,
+}) {
+  if (lemma != null && _senses.containsKey(fold(lemma, 'la'))) {
+    return _localizedSenses([fold(lemma, 'la')], language);
+  }
+  final hint = latinReadingHint(
+    lemma != null ? [lemma] : [word, for (final r in readings) r.lemma, ?predictedLemma],
+    language,
+  );
+  if (hint == null) return const [];
+  final key = hint.lemma;
+  final choices = <String>{};
+  if (key == 'populus') {
+    final features = morphology?.split('|') ?? const <String>[];
+    final marked = word.toLowerCase();
+    if (features.contains('Gender=Fem') || features.contains('Gender=Masc')) {
+      choices.add(features.contains('Gender=Fem') ? 'Fem' : 'Masc');
+    } else if (marked.startsWith('pōp') || marked.startsWith('po\u0304p')) {
+      choices.add('Fem');
+    } else if (marked.startsWith('pŏp') || marked.startsWith('po\u0306p')) {
+      choices.add('Masc');
+    } else {
+      for (final r in readings.where((r) => r.lemma == key && r.pos == 'noun')) {
+        if (r.features.contains('Gender=Fem')) choices.add('Fem');
+        if (r.features.contains('Gender=Masc')) choices.add('Masc');
+      }
+      if (choices.isEmpty) choices.addAll(['Masc', 'Fem']);
+    }
+  } else if (key == 'dico' || key == 'lego' || key == 'appello') {
+    choices.addAll(latinVerbAlternatives(word, key, features: morphology));
+    if (choices.isEmpty) choices.addAll(latinInfinitives(key, word: word));
+  } else {
+    return [hint];
+  }
+  return _localizedSenses(choices, language);
+}
+
+List<LatinHint> _localizedSenses(Iterable<String> choices, String language) {
+  return [
+    for (final choice in choices)
+      if (_senses[choice] case (final title, final en, final de, final fr, final article))
+        (
+          lemma: title,
+          gloss: switch (language) {
+            'de' => de,
+            'fr' => fr,
+            _ => en,
+          },
+          article: article,
+        ),
+  ];
 }

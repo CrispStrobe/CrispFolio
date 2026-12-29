@@ -1,4 +1,5 @@
-import 'package:folio_core/folio_core.dart' show isArabicWord, latinReadingHint, latinReadings;
+import 'package:folio_core/folio_core.dart'
+    show isArabicWord, LatinHint, latinWordHints, latinReadings;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -102,9 +103,9 @@ class _LookupPageState extends State<LookupPage> {
     }
     final arabic = !_isOnline && _local.isEmpty && _asked != null && isArabicWord(_asked!);
     final showLatin = !_isOnline && _local.isEmpty && !arabic;
-    final hint = showLatin && _asked != null
-        ? latinReadingHint([_asked!, for (final r in latinReadings(_asked!)) r.lemma], appLanguage)
-        : null;
+    final hints = showLatin && _asked != null
+        ? latinWordHints(_asked!, appLanguage, latinReadings(_asked!))
+        : const <LatinHint>[];
     final languages = <String>{for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
     return PageFrame(
       title: tr('Dictionaries'),
@@ -200,10 +201,10 @@ class _LookupPageState extends State<LookupPage> {
           ),
         ),
         if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
-        if (hint != null) LatinHintLine(hint, standalone: true),
+        for (final hint in hints) LatinHintLine(hint, standalone: true),
         if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),
         if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
-        if (!_isOnline && installed.isEmpty && !arabic && _asked != null && hint == null)
+        if (!_isOnline && installed.isEmpty && !arabic && _asked != null && hints.isEmpty)
           Message(
             tr(
               'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries '
@@ -216,7 +217,7 @@ class _LookupPageState extends State<LookupPage> {
             result,
             explain: explain,
             (entries) => entries.isEmpty
-                ? arabic || hint != null
+                ? arabic || hints.isNotEmpty
                       ? const SizedBox.shrink()
                       : Message(tr('Nothing found. Try the basic form of the word.'))
                 : _isOnline

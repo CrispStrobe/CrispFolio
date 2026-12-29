@@ -2,6 +2,61 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('principal parts narrow dictionary senses without guessing from a folded lemma', () {
+    for (final (word, infinitive, article) in [
+      ('dixitque', 'dicere', '015693'),
+      ('dīcō', 'dicere', '015693'),
+      ('dicavit', 'dicare', '015692'),
+      ('dicārunt', 'dicare', '015692'),
+      ('dictum', 'dicere', '015693'),
+      ('legimus', 'legere', '028822'),
+      ('lēgimus', 'legere', '028822'),
+      ('legaverunt', 'legare', '028821'),
+      ('lēgō', 'legare', '028821'),
+      ('appellavit', 'appellare', '003799'),
+      ('appulit', 'appellere', '003800'),
+    ]) {
+      final readings = latinReadings(word);
+      final hints = latinWordHints(word, 'en', readings);
+      expect(hints.map((h) => h.article), [article], reason: word);
+      expect(fold(hints.single.lemma, 'la'), infinitive, reason: word);
+    }
+    for (final word in ['dico', 'dicat', 'lego', 'legat', 'appello', 'populus']) {
+      final readings = latinReadings(word);
+      final hints = latinWordHints(word, 'de', readings);
+      expect(hints.map((h) => h.article).toSet(), hasLength(2), reason: word);
+      expect(latinWordHints(word, 'fr', readings).map((h) => h.gloss).toSet(), hasLength(2));
+    }
+    expect(latinInfinitives('volo', word: 'volavit'), ['volare']);
+    expect(latinInfinitives('volo', word: 'voluit'), ['velle']);
+  });
+
+  test('edition morphology can disambiguate dicat without reordering feature tags', () {
+    final readings = latinReadings('dicat');
+    for (final (mood, expected) in [('Sub', 'dīcere'), ('Ind', 'dicāre')]) {
+      final result = latinWordHints(
+        'dicat',
+        'en',
+        readings,
+        lemma: 'dico',
+        morphology: 'Person=3|Mood=$mood|VerbForm=Fin',
+      );
+      expect(result.single.lemma, expected);
+    }
+    expect(latinWordHints('dicat', 'de', readings, lemma: 'dicāre').single.article, '015692');
+  });
+
+  test('noun hints respect editorial quantity, gender and spelling', () {
+    final readings = latinReadings('populus');
+    expect(latinWordHints('pōpulus', 'de', readings).single.gloss, 'Pappel');
+    expect(latinWordHints('pŏpulus', 'en', readings).single.gloss, 'people, nation');
+    expect(
+      latinWordHints('populus', 'fr', readings, morphology: 'Case=Nom|Gender=Fem').single.gloss,
+      'peuplier',
+    );
+    expect(latinWordHints('populus', 'en', readings, lemma: 'unknown'), isEmpty);
+  });
+
   test('unannotated forms lead to localized hints and external article identifiers', () {
     for (final (word, lemma, article) in [
       ('dæmonia', 'daemonium', '014012'),
@@ -32,6 +87,11 @@ void main() {
     expect(latinReadingHint(['adflictio'], 'fr')?.gloss, 'souffrance, affliction');
     expect(latinReadingHint(['lūx', 'creo'], 'en')?.gloss, 'light');
     expect(latinReadingHint(['notaword'], 'de'), isNull);
+    expect(latinWordHints('unknown', 'en', [], predictedLemma: 'lux').single.gloss, 'light');
+    expect(
+      latinWordHints('creavit', 'en', latinReadings('creavit'), predictedLemma: 'lux').single.lemma,
+      'creo',
+    );
     expect(latinReadingHint(['dico'], 'de')?.article, isNull);
     expect(
       latinReadings(

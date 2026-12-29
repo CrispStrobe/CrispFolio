@@ -45,6 +45,27 @@ Future<void> main(List<String> args) async {
   final define = commands.singleWhere((c) => c.name == 'define');
   Future<void> check(Pack pack) async {
     final library = MemoryLibrary([pack]);
+    if (pack.info.id == 'whitaker-la') {
+      // A lemma match alone cannot distinguish the two articles.
+      for (final (word, expected) in [
+        ('dixitque', 'dico#V3'),
+        ('dicavit', 'dico#V1'),
+        ('legimus', 'lego#V3'),
+        ('legaverunt', 'lego#V1'),
+        ('appellavit', 'appello#V1'),
+        ('appulit', 'appello#V3'),
+      ]) {
+        final result = await define(library, {'word': word, 'language': 'la'});
+        final refs = (result['entries'] as List)
+            .cast<Json>()
+            .map((e) => (e['ref'] as String).split('~').first)
+            .where((ref) => ref.startsWith("${expected.split('#').first}#V"));
+        if (refs.firstOrNull != expected || refs.toSet().length < 2) {
+          throw StateError('$word expected $expected first, found ${refs.toList()}');
+        }
+      }
+      stdout.writeln('WORDS: all six conjugation checks passed');
+    }
     var first = 0, any = 0;
     for (final MapEntry(key: word, value: expected) in _sample.entries) {
       final result = await define(library, {'word': word, 'language': 'la'});

@@ -2,6 +2,19 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('dependent adjective agrees in one case, gender and number bundle', () {
+    final readings = latinReadings('populus');
+    List<LatinReading> ranked(List<String> modifiers) => rankLatinReadings(readings, [
+      {'text': 'populus', 'pos': 'NOUN', 'dep': 'nsubj', 'head': 0},
+      for (final text in modifiers) {'text': text, 'pos': 'ADJ', 'dep': 'amod', 'head': 0},
+    ], 0);
+    expect(ranked(['alta']).first.features, contains('Gender=Fem'));
+    expect(ranked(['altus']).first.features, contains('Gender=Masc'));
+    expect(ranked(['alta', 'altus']), readings);
+    expect(ranked(['alta']), unorderedEquals(readings));
+    expect(latinSenseForReading('populus', ranked(['alta']).first, 'en'), 'poplar tree');
+  });
+
   test('an object prefers accusative without changing the lexical candidates', () {
     final words = [
       {'text': 'creavit', 'pos': 'VERB', 'dep': 'root', 'head': 0},

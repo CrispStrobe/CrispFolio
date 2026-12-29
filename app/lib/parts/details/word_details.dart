@@ -427,17 +427,16 @@ class _WordDetailsState extends State<_WordDetails> {
     final hasDiff = editionText != null && editionText.isNotEmpty && editionText != diplomatic;
     final shownHeadline = hasDiff && _shelf.showEdition ? editionText : diplomatic;
     final isLatin = familyOf(info.language) == 'latin';
-    final hint = isLatin && _parts.length == 1 && _parts.single['gloss'] == null
-        ? latinReadingHint([
-            if (!_guessed(_parts.single) && _parts.single['lemma'] != null)
-              _parts.single['lemma']!
-            else ...[
-              _parts.single['text']!,
-              for (final reading in _latin) reading.lemma,
-              ?_parts.single['lemma'],
-            ],
-          ], appLanguage)
-        : null;
+    final hints = isLatin && _parts.length == 1 && _parts.single['gloss'] == null
+        ? latinWordHints(
+            _parts.single['text']!,
+            appLanguage,
+            _latin,
+            lemma: _guessed(_parts.single) ? null : _parts.single['lemma'],
+            predictedLemma: _guessed(_parts.single) ? _parts.single['lemma'] : null,
+            morphology: _guessed(_parts.single) ? null : _parts.single['morph'],
+          )
+        : const <LatinHint>[];
     const bavli = 'sefaria.bavli.';
     final daf = info.id.startsWith(bavli)
         ? Daf.parse(
@@ -454,7 +453,7 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
-        if (hint != null) LatinHintLine(hint),
+        for (final hint in hints) LatinHintLine(hint),
         if (isLatin) const LatinDictionaryDownloads(),
         if (hasDiff)
           Padding(

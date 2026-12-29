@@ -98,7 +98,7 @@ Future<Json> _define(Library library, Json a) async {
       }
       if (info.id == 'wikt-la-de') {
         for (final lemma in readings.where((r) => r.pos == 'verb').map((r) => r.lemma).toSet()) {
-          for (final form in latinInfinitives(lemma)) {
+          for (final form in latinInfinitives(lemma, word: words.first)) {
             suggest(form);
           }
         }
@@ -146,7 +146,19 @@ Future<Json> _define(Library library, Json a) async {
         });
       }
       if (info.id == 'whitaker-la') {
-        rows.sort((a, b) => (a['frequency'] as String).compareTo(b['frequency'] as String));
+        // These folded headwords have both a first and a third
+        // conjugation. Keep all articles, but prefer a compatible one.
+        final citations = infer && const {'dico', 'lego', 'appello'}.contains(word)
+            ? latinVerbAlternatives(words.first, word)
+            : const <String>{};
+        final preferred = citations.length == 1
+            ? (citations.single.endsWith('are') ? '#V1' : '#V3')
+            : null;
+        bool fits(Json row) => (row['ref'] as String).split('~').first.endsWith(preferred!);
+        rows.sort((a, b) {
+          if (preferred != null && fits(a) != fits(b)) return fits(a) ? -1 : 1;
+          return (a['frequency'] as String).compareTo(b['frequency'] as String);
+        });
       }
       (entries[word] ??= []).addAll(rows);
       if (!infer) break;

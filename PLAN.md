@@ -35,7 +35,8 @@ Active, scoped work ahead for CrispFolio.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [x] Check [article selection across four Latin dictionaries](docs/LATIN_WORDS.md#checking-dictionary-articles) and add Vulgate analyses for *assumpsit*, *afflictionem* and *habitaculum*.
 - [x] Check the nine German Wiktionary misses against Georges, add [multilingual hints and article links](docs/LATIN_WORDS.md#reading-hints-and-german-articles) and cover *hujusmodi* and *gazophylacia*.
-- [ ] Evaluate hint selection on contextual homographs, especially *dico*, *lego* and *populus*. Review remaining place names and measures such as *Setim* and *ephi*.
+- [x] Separate the readings of *dico*, *lego*, *appello* and *populus*. Check article order on six verb forms and [measure adjective agreement](docs/LATIN_WORDS.md#contextual-ranking-in-sentence-study) on three corpora.
+- [ ] Evaluate meaning in context on independently sense-tagged passages. Review remaining place names and measures such as *Setim* and *ephi*.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.

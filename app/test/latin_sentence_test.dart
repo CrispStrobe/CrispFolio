@@ -138,6 +138,8 @@ void main() {
     expect(find.text('«Creavit,  legimus!»'), findsOneWidget);
     expect(find.textContaining('legimus · lego · verb · present'), findsOneWidget);
     expect(find.textContaining('lēgimus · lego · verb · perfect'), findsOneWidget);
+    expect(find.textContaining('legere · read, gather'), findsWidgets);
+    expect(find.textContaining('bequeath'), findsNothing);
     await tapVisible(tester, toggle);
     expect(preview, findsNothing);
     expect(find.textContaining('lēgimus'), findsNothing);

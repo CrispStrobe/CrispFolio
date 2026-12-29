@@ -14,6 +14,8 @@ void main() {
     line('cael', 'N 2 2 N T', 'C', 'chisel'),
     line('cael', 'N 2 2 N T', 'A', 'sky'),
     line('gazophylachi', 'N 2 2 N T', 'E', 'treasury'),
+    line('dic', 'V 1 1 TRANS', 'B', 'dedicate'),
+    line('dic', 'V 3 1 X', 'A', 'say'),
     line('terr', 'N 1 1 F T', 'A', 'earth'),
   ].join('\n');
   final dictionary = entryOf('whitaker-la').info();
@@ -40,6 +42,16 @@ void main() {
     expect((await define('creavit', fallbacks: 'Deus')).single['text'], 'God');
   });
 
+  test('a compatible conjugation comes first without hiding other articles', () async {
+    for (final (word, order) in [
+      ('dixit', ['say', 'dedicate']),
+      ('dicavit', ['dedicate', 'say']),
+      ('dico', ['say', 'dedicate']),
+    ]) {
+      expect((await define(word)).map((r) => r['text']), order);
+    }
+  });
+
   test('each Latin dictionary can use its own citation spelling', () async {
     Pack articles(String id, List<String> heads) {
       final pack = PackBuilder(entryOf(id).info());
@@ -52,7 +64,7 @@ void main() {
     }
 
     final shelf = MemoryLibrary([
-      articles('wikt-la-de', ['creare', 'dicere', 'ferre', 'facere', 'loqui']),
+      articles('wikt-la-de', ['creare', 'dicere', 'dicare', 'ferre', 'facere', 'loqui']),
       articles('wikt-la', ['assumo', 'creo']),
       articles('whitaker-la', ['adsumo', 'creo']),
     ]);
@@ -68,6 +80,7 @@ void main() {
     for (final (word, head) in [
       ('creavit', 'creare'),
       ('dixitque', 'dicere'),
+      ('dicavit', 'dicare'),
       ('ferebatur', 'ferre'),
       ('fecerunt', 'facere'),
       ('loquitur', 'loqui'),

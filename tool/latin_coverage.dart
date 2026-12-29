@@ -26,9 +26,9 @@ Future<void> main(List<String> args) async {
   final missing = <String>[];
   for (final MapEntry(key: word, value: count) in counts.entries) {
     final readings = latinReadings(word);
-    final hint = latinReadingHint([word, for (final r in readings) r.lemma], 'de');
-    if (hint != null) hints += count;
-    if (hint?.article != null) links += count;
+    final matches = latinWordHints(word, 'de', readings);
+    if (matches.isNotEmpty) hints += count;
+    if (matches.any((hint) => hint.article != null)) links += count;
     if (readings.isEmpty) {
       missing.add(word);
     } else {

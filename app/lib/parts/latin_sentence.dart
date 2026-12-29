@@ -257,6 +257,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
           reading.lemma,
           trGrammar(explainWordClass(reading.pos)),
           if (reading.features.isNotEmpty) trGrammar(explainFeatures(reading.features)),
+          ?latinSenseForReading(word, reading, appLanguage),
         ].join(' · '),
     };
     final onWord = widget.source.onWord;
