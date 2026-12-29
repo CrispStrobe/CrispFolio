@@ -2,8 +2,9 @@
 // loopback server and a disposable Chromium profile are used for this test.
 import assert from 'node:assert/strict';
 import {createReadStream} from 'node:fs';
-import {readFile, realpath, stat} from 'node:fs/promises';
+import {mkdtemp, readFile, realpath, rm, stat} from 'node:fs/promises';
 import {createServer} from 'node:http';
+import {tmpdir} from 'node:os';
 import {extname, resolve, sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {once} from 'node:events';
@@ -100,16 +101,20 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const origin = 'http://127.0.0.1:' + server.address().port;
 const site = origin + scope;
-let browser;
-try {
-  browser = await chromium.launch({
+const profile = await mkdtemp(resolve(tmpdir(), 'folio-upgrade-'));
+const errors = [];
+let context;
+async function launchReader() {
+  context = await chromium.launchPersistentContext(profile, {
+    locale: 'en-US', viewport: {width: 1260, height: 900}, offline: offlineOnly,
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
   });
-  const context = await browser.newContext({locale: 'en-US', viewport: {width: 1260, height: 900}});
   context.setDefaultTimeout(45000);
-  const errors = [];
   context.on('page', p => p.on('pageerror', e => errors.push(e.message)));
+}
+try {
+  await launchReader();
   const monitor = await context.newPage();
   await monitor.goto(origin + '/monitor');
   async function openReader() {
@@ -255,14 +260,26 @@ try {
   console.log('Activated cache contains the new version and index.html');
   offlineOnly = true;
   await context.setOffline(true);
-  const offline = await openReader();
-  assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
-  await tap(offline, saved);
-  await checkArabic(offline);
-  assert.deepEqual(errors, []);
+  async function checkOfflineReader() {
+    const offline = await openReader();
+    assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
+    assert.equal(await cachedVersion(offline, firstKey), null);
+    await tap(offline, saved);
+    await checkArabic(offline);
+    assert.deepEqual(errors, []);
+  }
+  await checkOfflineReader();
   console.log('Updated shell reopened the imported Arabic text offline');
+
+  // Closing a persistent context exits Chromium. Keep the loopback origin
+  // unreachable throughout the restart, including service worker startup.
+  await context.close();
+  await launchReader();
+  await checkOfflineReader();
+  console.log('New browser process reopened the updated reader and saved text offline');
 } finally {
-  await browser?.close();
   server.close();
   server.closeAllConnections();
+  await context?.close();
+  await rm(profile, {recursive: true, force: true, maxRetries: 3});
 }
