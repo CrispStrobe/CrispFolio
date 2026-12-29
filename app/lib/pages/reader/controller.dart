@@ -541,7 +541,7 @@ class ReaderController extends ChangeNotifier {
     final commentaries = <PackInfo>[];
     final missing = <String>[];
     final incompatible = <PackInfo>[];
-    for (final id in ids) {
+    for (final id in ids.toSet()) {
       if (id == info.id) continue;
       final Pack other;
       if (shelf.has(id)) {
@@ -582,7 +582,9 @@ class ReaderController extends ChangeNotifier {
     if (others.isNotEmpty) {
       if (others.length > 1) {
         shelf.views[info.id] = ReadingView.columns;
-      } else if (viewFor(roomy: roomy) == ReadingView.text) {
+      } else if (shelf.views[info.id] == ReadingView.text) {
+        // Before attaching the second text, viewFor falls back to text even
+        // for an explicit lines or columns preference. Preserve that choice.
         shelf.views.remove(info.id);
       }
       _anchor = current.value;

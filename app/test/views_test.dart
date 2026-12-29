@@ -65,6 +65,47 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
+  for (final (size, view) in [
+    (desktop, ReadingView.columns),
+    (phone, ReadingView.columns),
+    (phone, ReadingView.lines),
+    (desktop, ReadingView.words),
+  ]) {
+    testWidgets('paired link keeps both edition selectors and the layout ($view, $size)', (
+      tester,
+    ) async {
+      final shelf = await shelfWith([
+        importVerseLines('In principio', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+        importVerseLines('Am Anfang', 'GEN 1:1', info('luther', 'de', 'bible')),
+        importVerseLines('In the beginning', 'GEN 1:1', info('kjv', 'en', 'bible')),
+      ]);
+      shelf.views['vulgata'] = view;
+      await show(tester, shelf, size, route: '/read/vulgata,luther/GEN.1.1');
+
+      Finder selector(int n) => find.byTooltip('Choose edition for column $n');
+      Finder choice(String id) =>
+          find.byWidgetPredicate((w) => w is CheckedPopupMenuItem<String> && w.value == id);
+      double left(String id) => tester.getTopLeft(find.byKey(ValueKey('column-$id'))).dx;
+
+      expect(left('vulgata'), lessThan(left('luther')));
+      expect(selector(1), findsOneWidget);
+      expect(selector(2), findsOneWidget);
+      await tapVisible(tester, selector(1));
+      await tapVisible(tester, choice('luther'));
+      expect(left('luther'), lessThan(left('vulgata')));
+      expect(shelf.beside['luther'], 'vulgata');
+      expect(shelf.views['luther'], view);
+
+      await tapVisible(tester, selector(2));
+      await tapVisible(tester, choice('kjv'));
+      expect(left('luther'), lessThan(left('kjv')));
+      expect(find.byKey(const ValueKey('column-vulgata')), findsNothing);
+      expect(shelf.beside['luther'], 'kjv');
+      expect(shelf.views['luther'], view);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final size in [const Size(390, 1600), const Size(320, 1600), desktop]) {
     testWidgets('every view shows what belongs together ($size)', (tester) async {
       final shelf = await open(tester, size);
