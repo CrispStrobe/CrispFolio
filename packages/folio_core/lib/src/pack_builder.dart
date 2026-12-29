@@ -22,15 +22,16 @@ class PackBuilder {
     _layerOrder.addAll(const ['text', 'after']);
   }
 
-  /// Layers derived automatically during [build] from base columns.
-  static const _derivedLayers = {
-    'form',
-    'word',
-    'lemma~',
-    '$editionLayer~',
-    'gloss~',
-    'sense~',
-    'domain~',
+  // Legacy editions may supply a folded index without its original column.
+  // Regenerate it only when the corresponding base values are available.
+  static bool _derived(String name, bool Function(String) has) => switch (name) {
+    'form' || 'word' => true,
+    'lemma~' ||
+    '$editionLayer~' ||
+    'gloss~' ||
+    'sense~' ||
+    'domain~' => has(name.substring(0, name.length - 1)),
+    _ => false,
   };
 
   /// A copy of [pack], to add something to it.
@@ -47,7 +48,7 @@ class PackBuilder {
     }
     _layerOrder.addAll(const ['text', 'after']);
     for (final name in pack.layerNames) {
-      if (_derivedLayers.contains(name)) continue;
+      if (_derived(name, pack.hasLayer)) continue;
       if (name == 'camelCandidates') {
         copyArabicReadings(pack);
         continue;
@@ -255,7 +256,7 @@ class PackBuilder {
       if (!_hasBaseLayer(name)) continue;
       if (_encodedReadings != null && name == 'camelCandidates') continue;
       // Derived layers are written below if a caller somehow overwrote one.
-      if (_derivedLayers.contains(name)) continue;
+      if (_derived(name, _hasBaseLayer)) continue;
       addName(name);
       final indexed = _isIndexed(name);
       if (src != null &&

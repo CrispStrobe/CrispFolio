@@ -25,6 +25,18 @@ Pack _pack(String id, String language, List<(String, String, String)> words, {St
 }
 
 void main() {
+  test('editing preserves standalone indexes until the edition supplies lemmas', () {
+    final original = _pack('l', 'la', [('Dei', 'deus', '')]);
+    final edited = Pack.open(
+      (PackBuilder.from(original)..layer('tatoeba-credit~', ['translator'])).build(),
+    );
+    final copy = Pack.open(PackBuilder.from(edited).build());
+    expect(copy.layer('lemma~')!.value(0), 'deus');
+    expect(copy.layer('tatoeba-credit~')!.value(0), 'translator');
+    final revised = Pack.open((PackBuilder.from(copy)..layer('lemma', ['Amor'])).build());
+    expect(revised.layer('lemma~')!.value(0), 'amor');
+  });
+
   test('bilingual evidence groups lemmas, excludes doubt, and preserves token positions', () {
     final a = _pack('g', 'grc', [('λόγος', 'λόγος', ''), ('λόγου', 'λόγος', '')]);
     final b = _pack('l', 'la', [
