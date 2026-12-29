@@ -1430,3 +1430,117 @@ Next: obtain independently reviewed natural-omission span annotations
 for held-out Latin and Arabic texts (not new artificial chapter deletions),
 rights-audit each witness, and run frozen model predictions on their exact
 segmentation. No historical qualification is claimed by this addition.
+
+### Exact-input prediction bridge and independently annotated literary controls
+
+`tool/predict_semantic_spans.dart` consumes strictly label-free `span-input-v1`
+JSON: two editions with `edition`, `language`, `licence`, `revision` and an
+ordered `units` list of `{id,text}` only. IDs are not encoded; unexpected
+fields (including links, refs and review statuses) fail closed. The separate
+Python helper `tool/span_prediction_input.py` writes the two exact segmentation
+identities and, optionally, checks their edition provenance and ordered IDs
+against gold before prediction. The interoperable segmentation digest is
+SHA-256 over UTF-8 `crispfolio-span-segmentation-v1\n` followed by each ID and
+exact text, in order, each preceded by a four-byte unsigned big-endian byte
+length (no text normalization before hashing). The model uses the existing
+whitespace-token window implementation; changing even raw whitespace changes
+input, segmentation and vector-cache identities.
+
+The fixed [policy](../tool/span_prediction_policy.json) reuses the earlier
+Caesar-selected diagnostic's 24/12 overlapping word windows, balanced
+window scores, CSLS k=10, free gaps and forced-omission evidence, followed
+by absolute and outside-window support. It is not a new selected policy.
+E5-small Q8_0 weights are checked against the exact earlier 131,624,960-byte
+model and SHA-256. Replay checks exact input/model/prompt/window cache identity,
+complete ordered vectors, no truncation, 384 dimensions and unit norm; the
+cache producer is still not an independent attestation of model inference.
+Bounded to 256 units/side, 250,000 window pairs, 4,096 unique windows, 8 MiB
+input and 64 MiB cache. Too few competitors, ties or an ambiguous path do not
+invent links. The predictor returns half-open rectangles and input/model/cache
+hashes, never gold links or passage text. No app defaults change.
+
+A local actual-model synthetic Latin–English smoke recovered both intended
+pairs and left the intentionally unmatched source sentence unlinked (2/2 sure
+edges, zero false or absent edges). This is only an end-to-end software check.
+
+A more direct source of natural sentence-level null annotations is Xu/Yvon's
+[TransRead corpus](https://github.com/fyvo/TransReadAlignments/tree/12efc3bab7667da6a2757bf14d4025452a1bc31f/dat/novels)
+([LREC 2016](https://aclanthology.org/L16-1099/)). It has 13 language-pair
+witnesses, 7,620 links and 9,021/8,705 sentence units as reported upstream.
+Use the **specific novels README and LICENCE_EN**, which state CC BY-SA 4.0
+for annotations/database rights, rather than the less specific root CC-BY
+statement. The Voyage alignment refines the initial André Farkas alignment
+(© 2014 FarkasTranslations.com, per the novels README). Text rights are
+separate. No underlying texts, label files, or
+vectors are committed or placed in store assets/HF. The following two
+witnesses have historical original/translation identities checked against
+actual Project Gutenberg edition text (normalized alphanumeric sentence
+fingerprints across the complete cut files, not a byte-identical transcription
+claim; edition labels name the identified Gutenberg witness and original
+work/translation date, not a purported match to a particular printed copy):
+
+| Corpus / split | English witness | French witness | Complete cut sentence fingerprint matches | Reviewed CES groups |
+| --- | --- | --- | --- | ---: |
+| Jane Eyre / development | [PG1260](https://www.gutenberg.org/ebooks/1260), Brontë (d. 1855) | [PG16235](https://www.gutenberg.org/ebooks/16235), Lesbazeilles-Souvestre 1854 translation ([d. 1902](https://classiques.ecoledesloisirs.fr/passeur/Noemi-Lesbazeilles-Souvestre)) | 188/190 EN; 217/217 FR | 174 |
+| Voyage au centre de la Terre / qualification | [PG3748](https://www.gutenberg.org/ebooks/3748), Malleson 1877 translation (d. 1897) | [PG4791](https://www.gutenberg.org/ebooks/4791), Verne (d. 1905) | 765/767 EN; 712/715 FR | 714 |
+
+`tool/prepare_transread_span_gold.py` pins all six exact local CES XML files
+by SHA-256 and size. The full selected cut files cover every sentence ID
+exactly once in the review: Jane 205 EN/229 FR, Voyage 821 EN/754 FR.
+The adapter independently clips each language to its fixed first 32 or 64
+units, preserving original token boundaries. Prefix sizes target a small
+null-containing diagnostic, not a random representative sample. An explicit
+one-sided CES group is absent; a counterpart clipped out is unknown, not
+absent; partially clipped positive groups are partial. Only singleton-to-
+singleton links are sure; Cartesian edges of larger annotated groups are
+possible-only because the annotation is at group level. Positive possible
+hits are therefore upper-bound group support, not independently validated
+individual sentence equivalence. There are 18 sure and 15 possible edges,
+4 EN/1 FR explicit absent units and one FR unknown in Jane; 52 sure and 15
+possible edges, one EN absent and one FR unknown in Voyage. Gold is independent
+of our policy selection, but boundaries are corpus-supplied and model-training
+independence is not established. The English→French direction
+is translation→original for Voyage. These are literary controls, not Latin or
+Arabic historical qualification. The other usable candidate, [Alibi hierarchical
+word alignments](https://github.com/fyvo/AlibiWordAlignments/tree/4cb0097dfa1217623223382eb8de8bc716c507b7),
+provides explicit null subspans (CC BY-SA 4.0 annotation/database); hold for
+edition-by-edition source checks and distinguish word/subsentence omissions
+from omitted passages. The Daudet English translator remains unidentified.
+
+Local replay pattern (use independently downloaded exact source files and
+separate scratch directories; keep the two labels outside model commands):
+
+```sh
+python tool/prepare_transread_span_gold.py development /tmp/ces-jane /tmp/dev
+python tool/span_prediction_input.py /tmp/dev/input.json --gold /tmp/dev/gold.json
+dart run tool/predict_semantic_spans.dart encode /tmp/dev/input.json /tmp/e5.gguf /tmp/dev/vectors.jsonl
+dart run tool/predict_semantic_spans.dart predict /tmp/dev/input.json /tmp/dev/vectors.jsonl > /tmp/dev/predictions.json
+python tool/semantic_span_gold_eval.py /tmp/dev/gold.json /tmp/dev/predictions.json --policy tool/span_prediction_policy.json > /tmp/dev/receipt.json
+```
+
+Only after saving that receipt, prepare and score the fixed qualification
+panel with the same model/policy, supplying the development inputs and receipt
+as described above. No fitting on either panel. Natural independently reviewed
+Latin/Arabic passage omissions and device calibration remain open.
+
+Actual local model results, no refitting, 156 development and 240 qualification
+unique verified/untruncated windows. Aggregate [development receipt](benchmarks/transread-span-development.json),
+[qualification receipt](benchmarks/transread-span-qualification.json), and
+[provenance](benchmarks/transread-span-provenance.json) (preserve the exact
+prior receipt bytes because qualification binds their digest):
+
+| Panel | Sure hits / gold | Possible-only hits / gold | Supported / accepted edges | Explicit absent edges | Sure recall | Group-support precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Jane Eyre | 17/18 | 13/15 | 30/31 | 1 | 94.4% | 96.8% |
+| Voyage | 43/52 | 7/15 | 50/50 | 0 | 82.7% | 100.0% |
+
+All accepted edges are judged under the corpus-group protocol, and 5/6
+explicit null units across both panels stay unlinked. One false edge involves
+an explicit development omission, so the prior zero-absent criterion is **not
+met across both panels**. The qualification excerpt has only one known null;
+its zero false edges are encouraging but not reliable omission calibration.
+Seven of its accepted links are possible-only group edges, not independently
+verified singleton correspondences. No default, word-link certainty or
+classical parity promotion. Next: use additional disjoint independent works
+for hard-negative/omission calibration and specific Latin/Arabic gold, without
+refitting the held-out Voyage panel.

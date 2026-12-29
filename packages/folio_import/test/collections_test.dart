@@ -2214,9 +2214,12 @@ void main() {
           expect(digest, hasLength(64));
           expect(path, endsWith(textor ? '-tei.xml.gz' : '-tei.xml'));
           if (textor) {
-            expect(revision, work.id == 'medieval-tei-research.textor-castellano-venetiane-pacis'
-                ? 'a9875db4059a596cf291aedd8eb2df94b96674ed'
-                : 'b301fcce3887a985ce3d57c1ee50253cd07c84cd');
+            expect(
+              revision,
+              work.id == 'medieval-tei-research.textor-castellano-venetiane-pacis'
+                  ? 'a9875db4059a596cf291aedd8eb2df94b96674ed'
+                  : 'b301fcce3887a985ce3d57c1ee50253cd07c84cd',
+            );
             expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
             expect(entry.info().licence.id, 'CC-BY-NC-SA-4.0');
             expect(work.language, 'la');
