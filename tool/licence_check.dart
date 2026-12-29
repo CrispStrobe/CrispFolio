@@ -165,16 +165,27 @@ bool validVeteraInventory(Object? value) {
     }, 1024)) {
       return false;
     }
-    if (coverage != null &&
-        !fields(coverage, const {
-          'ordered',
-          'translation_only',
-          'heading_only',
-          'shared',
-          'scope',
-          'original_only',
-        }, 256)) {
-      return false;
+    if (coverage != null) {
+      if (coverage is! Map<String, Object?>) return false;
+      final counts = {...coverage};
+      final headings = counts.remove('heading_only');
+      if (headings != null &&
+          (headings is! List<Object?> ||
+              headings.length > 64 ||
+              headings.any(
+                (id) => id is! String || !RegExp(r'^section-[0-9]{1,12}$').hasMatch(id),
+              ))) {
+        return false;
+      }
+      if (!fields(counts, const {
+        'ordered',
+        'translation_only',
+        'shared',
+        'scope',
+        'original_only',
+      }, 256)) {
+        return false;
+      }
     }
     if (sources is! List<Object?> || sources.length > 16) return false;
     for (final source in sources) {

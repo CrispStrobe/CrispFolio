@@ -28,6 +28,17 @@ void main() {
       ]),
       isFalse,
     );
+    bool headings(List<String> ids) => valid([
+      {
+        ...row,
+        'inspection': {
+          'coverage': {'heading_only': ids},
+        },
+      },
+    ]);
+    expect(headings(['section-7127']), isTrue);
+    expect(headings(['A passage']), isFalse);
+    expect(headings(List.filled(65, 'section-1')), isFalse);
     for (final invalid in [
       {'text': 'A passage'},
       {'credit': 'x' * 1600},
