@@ -1141,3 +1141,55 @@ cd packages/folio_tools
 dart run tool/evaluate_plato.dart "$work"
 dart run tool/evaluate_pauses.dart
 ```
+
+## Latin dictionary and frequency audit
+
+The six evaluation splits above contain 22,990 lines. These are repeat
+measurements. The optional frequency tie-break trained on the original
+`la` split reduced exact ordinary readings from 21,963 to 21,915
+(29 gained, 77 lost) and mixed readings from 21,743 to 21,698
+(29 gained, 74 lost). The reader keeps the default order.
+
+On the lost lines, using quantity votes alone preserved every correct
+pattern. Combining votes with frequency preserved only 56 of 77 ordinary
+and 52 of 74 mixed. The seven earlier losses on `latin_quantity` show why.
+References are source row numbers. The final column gives the combined
+result in both modes unless they differ.
+
+| Row | Gold and votes alone | Frequency alone | Combined |
+| --- | --- | --- | --- |
+| silius2.455 | SDSDD | SDDSD | SDDSD |
+| thebaid2.457 | SDDDD | DSDDD | SDDDD |
+| thebaid2.555 | SDDDD | DDSDD | SDDDD ordinary, mixed abstains |
+| thebaid2.721 | DSDSD | DDSSD | DSDSD |
+| juvenal2.160 | DSSDD | DSDSD | DSDSD |
+| vflaccus2.525 | SDSSD | DSSSD | SDSSD |
+| vflaccus2.644 | SSDSD | DSSSD | SSDSD |
+
+The compact export retains identical values for all 9,077 spellings,
+the Hypotactic credit and any author exclusion. Keep the full export
+for evidence audits. On Linux with Dart 3.14.5 AOT, eleven alternating
+fresh process runs per format gave the following medians.
+
+| Measure | Full | Compact |
+| --- | ---: | ---: |
+| JSON bytes | 1,389,214 | 194,993 |
+| Read and decode | 151.8 ms | 11.1 ms |
+| Process RSS increase | 22.1 MiB | 2.1 MiB |
+
+RSS includes temporary allocations and runtime overhead. These figures
+do not establish retained heap size or mobile performance. To reproduce
+from the repository root after preparing the six splits and full hints,
+run the following. The audit emits extra results only for lines changed
+by frequency. Each output row includes both votes alone and combined.
+
+```sh
+python3 tool/latin_evidence.py "$work" --compact > "$work/compact.json"
+dart compile exe packages/folio_tools/tool/benchmark_latin_guard.dart -o "$work/guard-bench"
+for i in $(seq 11); do
+  for f in hints compact; do
+    "$work/guard-bench" "$work/$f.json" --load-only
+  done
+done
+dart run packages/folio_tools/tool/evaluate_ranking.dart la "$work" --audit 2>"$work/changed.jsonl"
+```
