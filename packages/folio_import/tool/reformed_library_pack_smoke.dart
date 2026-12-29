@@ -19,9 +19,10 @@ void main(List<String> args) {
   for (final row in works) {
     final slug = row['slug'] as String;
     final tier = row['tier'] as String;
+    final lang = (row['language'] as String?) ?? 'en';
     final licence = Licence.parse(row['licence'] as String);
     final path =
-        '$outDir/authors/${row['author_id']}/works/${row['work_id']}/${row['source_id']}/en-tei.xml';
+        '$outDir/authors/${row['author_id']}/works/${row['work_id']}/${row['source_id']}/$lang-tei.xml';
     try {
       if (tier == 'A' && !licence.storeSafe) {
         throw FormatException('Tier A work is not storeSafe: ${licence.id}');
@@ -34,7 +35,7 @@ void main(List<String> args) {
         title: row['title'] as String,
         author: row['author'] as String,
         edition: row['edition'] as String,
-        language: 'en',
+        language: lang,
         licence: licence,
         attribution: row['credit'] as String,
         source: row['source_page'] as String,

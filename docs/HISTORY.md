@@ -4,6 +4,25 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release d6f82819](https://github.com/CrispStrobe/CrispFolio/actions/runs/52538416006).**
+  Passed 601 Dart tests and 309 Flutter tests with six skips. Chromium opened
+  Lane at the headword on the first click and restored the saved section
+  order after reloading. The upgrade from a5581b06 recovered an interrupted
+  download, rejected stale HTML and reopened the Arabic text offline after
+  restarting Chromium. Word details opened in 75 ms on desktop and 88 ms
+  in mobile emulation in one run per viewport.
+- **[Latin dictionaries and Vulgate analysis](LATIN_WORDS.md#checking-dictionary-articles).**
+  Checked four dictionaries and the nine German lookup misses against
+  Georges. Added article links and multilingual hints, tested homographs
+  and adjective agreement, and checked all 30 Clementine uses of *Setim*.
+  Expanded names, measures, intensive pronouns, degrees and spelling variants.
+  Reviewed 30 frequent outstanding forms, including *superhumeralis*,
+  *rugiet* and *pertransit*. Added optional [sentence glosses](LATIN_WORDS.md#sentence-glosses)
+  from the installed WORDS pack and measured first-reading coverage.
+- **Study sources and offline controls.** Added reviewed and candidate
+  quotation labels, historical dictionary metadata, topic links and a saved
+  offline-only preference. The latter blocks remote downloads and lookups.
+
 - **[ARI-06 forced-unit omission margins](ALIGNMENT_BENCHMARKS.md#forced-unit-omission-margins-on-independent-works-dec-29).** Exact prefix/suffix omission counterfactuals share block scoring with the consolidated path solver. New Plutarch development and Lysias qualification panels (775 untruncated real E5 windows) include 33 scenarios each. Frozen margin .01 avoids all false links on qualification (64/64), but recall 15.8% and 15/27 empty overlapping scenarios fail coverage. No reader defaults changed.
 
 - **[ARI-06 gap-aware ordered blocks](ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29).** Exact bounded DP supports skips and 1:1, 1:2, 2:1, 2:2 links; tested against exhaustive paths and three disjoint Xenophon panels. Frozen development policy yields 62/65 correct qualification edges versus 51/54 reciprocal, but two absent-unit errors fail omission safety. No reader defaults changed.

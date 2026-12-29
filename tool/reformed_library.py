@@ -504,7 +504,7 @@ def format_tei_inline(text: str) -> str:
 
 def make_tei(title: str, author: str, licence_id: str, licence_uri: str, source_bibl: str,
              encoding_note: str, sections: list[tuple[str, str, list[str]]],
-             editor: str | None = None) -> bytes:
+             editor: str | None = None, xml_lang: str = 'eng') -> bytes:
     """Build deterministic TEI P5 XML with verified non-empty textpart sections."""
     if not sections:
         raise ValueError(f'No sections produced for {title}')
@@ -519,8 +519,8 @@ def make_tei(title: str, author: str, licence_id: str, licence_uri: str, source_
         '</fileDesc>',
         f'<encodingDesc><p>{escape(xml_clean(encoding_note))}</p></encodingDesc>',
         '</teiHeader>',
-        '<text xml:lang="eng"><body>',
-        '<div type="edition" xml:lang="eng">',
+        f'<text xml:lang="{escape(xml_lang)}"><body>',
+        f'<div type="edition" xml:lang="{escape(xml_lang)}">',
     ]
     seen_ids = set()
     for sec_id, heading, paras in sections:
@@ -688,7 +688,8 @@ EEBO_SKIP_DIVS = {
 }
 
 
-def convert_eebo_xml(tcp: str, title: str, author: str, edition: str, raw_xml: bytes) -> tuple[bytes, dict]:
+def convert_eebo_xml(tcp: str, title: str, author: str, edition: str, raw_xml: bytes,
+                     lang: str = 'en') -> tuple[bytes, dict]:
     raw_str = raw_xml.decode('utf-8', 'replace')
     words_src = re.sub(r'<g ref="char:EOL(?:un)?hyphen"/>', '', raw_str)
     words_src = re.sub(r'\w*<g ref="char:cmb[^>]*>[^<]*</g>\w*|<[^>]*>', ' ', words_src)
@@ -788,6 +789,7 @@ def convert_eebo_xml(tcp: str, title: str, author: str, edition: str, raw_xml: b
             'standard abbreviations expanded. Marginal notes and title pages are omitted.'
         ),
         sections=sections,
+        xml_lang='lat' if lang == 'la' else 'eng',
     )
     paras_count = sum(len(s[2]) for s in sections)
     words_count = sum(len(p.split()) for s in sections for p in s[2])
@@ -899,7 +901,8 @@ def convert_biblia_americana(spec: dict, raw_pdf: bytes) -> tuple[bytes, dict]:
 
 def catalog_record(row: dict) -> dict:
     a, w, sid = row['author_id'], row['work_id'], row['source_id']
-    vid = 'en-tei'
+    lang = row.get('language', 'en')
+    vid = f'{lang}-tei'
     lic = row['licence']
     t = tier(lic)
     if t not in ('A', 'B'):
@@ -936,7 +939,7 @@ def catalog_record(row: dict) -> dict:
         source=sid,
         variant=vid,
         path=path,
-        language='en',
+        language=lang,
         format='xml',
         source_url=row['source_url'],
         sections=row['sections'],
