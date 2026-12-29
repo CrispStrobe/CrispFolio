@@ -82,7 +82,7 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            check_licence = bonaventure_scta or name in CHECK_LICENCE or key.startswith("medieval-tei-research.lta-")
+            check_licence = bonaventure_scta or name in CHECK_LICENCE or key.startswith(("medieval-tei-research.lta-", "otzar-"))
             if check_licence and (len(cells) < 8 or not cells[7].strip()):
                 raise ValueError(f"missing licence {key}")
             licence = cells[7] if check_licence else None
