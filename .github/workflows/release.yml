@@ -9,6 +9,16 @@ on:
     - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
+      apple_tag:
+        description: 'Optional existing release tag for an Apple-only artifact build. Overrides web and other platforms.'
+        type: string
+        default: ''
+      apple_runner:
+        description: 'Host for Apple-only recovery'
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-26
       deploy_web:
         description: 'Build and deploy web app to gh-pages'
         type: boolean
@@ -35,7 +45,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: release-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
+  group: release-${{ inputs.apple_tag || github.event_name == 'schedule' && 'nightly' || github.ref }}
   cancel-in-progress: false
 
 env:
@@ -105,7 +115,7 @@ jobs:
 
   measure:
     name: Measure deployed reader without publishing
-    if: github.event_name == 'workflow_dispatch' && inputs.verify_reader && !inputs.deploy_web
+    if: github.event_name == 'workflow_dispatch' && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -160,7 +170,7 @@ jobs:
 
   web:
     name: Deploy Web App
-    if: github.event_name == 'push' || inputs.deploy_web
+    if: github.event_name == 'push' || (!inputs.apple_tag && inputs.deploy_web)
     permissions:
       contents: write
       pages: write
@@ -270,28 +280,38 @@ jobs:
     needs: check
     if: >-
       !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
-      inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
+      inputs.apple_tag || inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            target: linux-x64
-            ext: ''
-          - os: macos-15
-            target: macos-arm64
-            ext: ''
-          - os: windows-latest
-            target: windows-x64
-            ext: .exe
+        # A manual repair uses a single host. It checks out the original tag
+        # and produces artifacts for review without changing the release.
+        include: >-
+          ${{ fromJSON(inputs.apple_tag &&
+            (inputs.apple_runner == 'macos-15-intel' &&
+              '[{"os":"macos-15-intel","target":"macos-x64","ext":""}]' ||
+              '[{"os":"macos-26","target":"macos-arm64","ext":""}]') ||
+            '[{"os":"ubuntu-latest","target":"linux-x64","ext":""},
+              {"os":"macos-15","target":"macos-arm64","ext":""},
+              {"os":"windows-latest","target":"windows-x64","ext":".exe"}]') }}
     runs-on: ${{ matrix.os }}
     env:
-      CLI: ${{ github.event_name == 'push' || inputs.build_cli || needs.check.outputs.changed == 'true' }}
-      APPS: ${{ github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true' }}
+      CLI: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true' }}
+      APPS: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_apps || needs.check.outputs.changed == 'true' }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ inputs.apple_tag && format('refs/tags/{0}', inputs.apple_tag) || github.sha }}
+      - name: Verify the Apple recovery checkout
+        if: inputs.apple_tag
+        env:
+          TAG: ${{ inputs.apple_tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")"
+          echo "Building $TAG at $(git rev-parse HEAD)"
+          uname -m
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -312,6 +332,9 @@ jobs:
           dart pub get
           dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}" -DGIT_HASH="$(git rev-parse --short HEAD)"
           "./folio${{ matrix.ext }}" --version
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            lipo folio -verify_arch "$(uname -m)"
+          fi
       - name: Package CLI (Unix)
         if: env.CLI == 'true' && runner.os != 'Windows'
         run: |
@@ -356,6 +379,9 @@ jobs:
           flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
           lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64
+          if [[ "$(uname -m)" == x86_64 ]]; then
+            lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch x86_64
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-arm64.zip
       - name: Build macOS (App Store edition)
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
@@ -366,6 +392,9 @@ jobs:
             --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
           lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64
+          if [[ "$(uname -m)" == x86_64 ]]; then
+            lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch x86_64
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-arm64-appstore.zip
       - name: Build iOS unsigned (App Store edition)
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
@@ -396,7 +425,7 @@ jobs:
     name: Build App (Android)
     needs: check
     if: >-
-      !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      !cancelled() && !inputs.apple_tag && ((github.event_name == 'push' && needs.check.result == 'success') ||
       inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
