@@ -151,13 +151,13 @@ Plan? _chaptersPlan(Pack a, Pack b) {
     for (final (start, end) in blocks) p.end(end - 1) - p.start(start),
   ];
   final left = sizes(a, x), right = sizes(b, y);
-  var plan = divisionPlan(left, right);
+  var plan = divisionPlan(left, right, chapterRuns: true);
   var skipA = 0, skipB = 0;
   // A translation may omit an introductory chapter. Require a close fit.
   if (plan == null && (x.length - y.length).abs() == 1) {
     skipA = x.length > y.length ? 1 : 0;
     skipB = 1 - skipA;
-    plan = divisionPlan(left.sublist(skipA), right.sublist(skipB));
+    plan = divisionPlan(left.sublist(skipA), right.sublist(skipB), chapterRuns: true);
     if (plan == null || plan.distance > .03) return null;
   }
   if (plan == null) return null;

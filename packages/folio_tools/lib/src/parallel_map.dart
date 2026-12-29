@@ -12,7 +12,7 @@ String parallelMapName(String a, String b) =>
     '${sha256.convert(utf8.encode(jsonEncode([a, b])))}.parallel';
 
 Digest _signature(Pack source, Pack target, Uint8List rows) => sha256.convert([
-  1,
+  2,
   ...sha256.convert(source.bytes).bytes,
   ...sha256.convert(target.bytes).bytes,
   ...sha256.convert(rows).bytes,

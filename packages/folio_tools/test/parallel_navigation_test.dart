@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/division_alignment.dart';
 import 'package:folio_tools/src/translation.dart';
 import 'package:folio_tools/src/models.dart';
 import 'package:folio_tools/src/parallel_navigation.dart';
@@ -25,6 +26,50 @@ class _Encoder implements Encoder {
 }
 
 void main() {
+  test('equally good chapter moves are rejected', () {
+    expect(divisionPlan([1, 1, 1, 1, 2, 2], [1, 1, 2, 2, 1, 1], chapterRuns: true), isNull);
+  });
+  test('moved chapter runs survive different paragraph breaks in both directions', () {
+    Pack book(String lang, List<int> sizes, int parts) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          source: 'test',
+          attribution: 'test',
+          licence: Licence.parse('CC0-1.0'),
+        ),
+      );
+      for (final (i, size) in sizes.indexed) {
+        builder.passage('$i.head1');
+        builder.token(lang);
+        for (var p = 0; p < parts; p++) {
+          builder.passage('$i.p$p');
+          for (var j = p; j < size - 1; j += parts) {
+            builder.token(lang == 'ar' ? 'نور' : 'light');
+          }
+        }
+      }
+      return Pack.open(builder.build());
+    }
+
+    final x = book('ar', [23, 90, 42, 155, 65, 120], 2);
+    final y = book('en', [46, 310, 130, 180, 84, 240], 5);
+    for (final (a, b) in [(x, y), (y, x)]) {
+      final stride = a == x ? 3 : 6;
+      final map = compareWithMap(a, 1, b, null).replacement!;
+      for (final (i, j) in [0, 3, 4, 1, 2, 5].indexed) {
+        for (var k = 1; k < stride; k++) {
+          final hit = compareWithMap(a, i * stride + k, b, map);
+          expect(hit.replacement, isNull);
+          expect(hit.result.choices, isNotEmpty);
+          expect(hit.result.choices.every((p) => b.refs[p.passage].startsWith('$j.')), isTrue);
+        }
+      }
+    }
+  });
+
   final model = meaningModels.firstWhere((m) => m.id == 'meaning');
   final a = readEdition('a.txt', 'de', utf8.encode('Die Sonne scheint.'));
   final b = readEdition('b.txt', 'fr', utf8.encode('La lune brille.\n\nLe soleil brille.'));

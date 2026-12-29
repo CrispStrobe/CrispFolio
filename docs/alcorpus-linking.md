@@ -172,3 +172,7 @@ dart test packages/folio_tools/test/parallel_history_test.dart
 ### Using saved links as bounds
 
 When the only suggestion is based on whole-text position, two saved links can narrow the search. The reader estimates the corresponding token by relative length inside the nearest surrounding links. It excludes both endpoints and never extrapolates. A crossing or ambiguous link disables interpolation wherever it conflicts with either boundary. Reordering entirely before or after both bounds in both editions leaves the interval usable. Changed endpoints are ignored. These estimates remain unverified and are recalculated after cache lookup, so removing a link takes effect on the next comparison.
+
+### Moved groups of chapters
+
+For 6–40 corresponding leaf headings the reader also checks whether a contiguous group of chapters moved past another group. It compares normalized chapter token totals, so the two editions can divide the prose into different numbers of paragraphs. Printed order retains priority. A group move must have total variation distance at most 0.025 and beat competing accepted moves by at least 0.005. This is a structural suggestion only.
