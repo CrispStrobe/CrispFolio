@@ -109,11 +109,11 @@ void main() {
     final model = crispNlpFor('HE-BIBLICAL-CLITICS')!;
     expect(model.id, 'nlp-he-v3-biblical-clitics');
     expect(model.language, 'he');
-    expect(model.sha256, '37dad7f30ef56d09d04f735c70ef135d5c1edd20f1211ace27aa95e548f04832');
+    expect(model.sha256, '8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b');
     expect(
       model.address,
       'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-      'bc7173d3941a5092a55b76ef952a9758c78e43b0/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf',
+      '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf',
     );
     expect(allModels.singleWhere((other) => model.id == other.id), same(model));
     expect(crispNlpFor('he'), isNot(same(model)));
