@@ -34,6 +34,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
   bool _words = false;
   late int _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
   VariantKind? _variantFilter;
+  bool _onlyOverlapping = false;
+  bool _expandAbbreviations = false;
 
   /// Asked for only when the reader wants them, since it goes to the internet.
   Future<Json>? _manuscripts;
@@ -485,46 +487,99 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
                   ...extractApparatus(_pack, p),
               ];
-              VariantKind? kindOf(Annotation a) {
+              final overlappingEntries = overlappingApparatus(apparatus);
+              ApparatusEntry? entryOf(Annotation a) {
+                final text = (a.data['text'] ?? '').trim();
+                for (final e in apparatus) {
+                  if (e.type == a.type &&
+                      e.start == a.start &&
+                      e.end == a.end &&
+                      e.reading == text) {
+                    return e;
+                  }
+                }
                 for (final e in apparatus) {
                   if (e.type == a.type && e.start == a.start && e.end == a.end) {
-                    return e.kind;
+                    return e;
                   }
                 }
                 return null;
               }
 
-              final presentKinds = <VariantKind>{for (final a in visibleReadings) ?kindOf(a)};
-              final shownReadings = _variantFilter == null || !presentKinds.contains(_variantFilter)
-                  ? visibleReadings
-                  : [
-                      for (final a in visibleReadings)
-                        if (kindOf(a) == _variantFilter) a,
-                    ];
+              final presentKinds = <VariantKind>{
+                for (final a in visibleReadings) ?entryOf(a)?.kind,
+              };
+              final hasOverlapping = overlappingEntries.isNotEmpty;
+              final hasExpansions = apparatus.any((e) => e.kind == VariantKind.expansion);
+              final activeFilter = _variantFilter != null && presentKinds.contains(_variantFilter)
+                  ? _variantFilter
+                  : null;
+              final onlyOverlapping = _onlyOverlapping && hasOverlapping;
+              final shownReadings = [
+                for (final a in visibleReadings)
+                  if ((activeFilter == null || entryOf(a)?.kind == activeFilter) &&
+                      (!onlyOverlapping || overlappingEntries.contains(entryOf(a))))
+                    a,
+              ];
               return [
                 if (show(_StudyTask.readings)) ...[
-                  if (presentKinds.length > 1)
+                  if (presentKinds.length > 1 || hasOverlapping || hasExpansions)
                     Padding(
                       padding: const EdgeInsets.only(top: 4, bottom: 4),
                       child: Wrap(
                         spacing: 6,
                         runSpacing: 6,
                         children: [
-                          FilterChip(
-                            label: Text(tr('All variants')),
-                            selected:
-                                _variantFilter == null || !presentKinds.contains(_variantFilter),
-                            onSelected: (_) => setState(() => _variantFilter = null),
-                          ),
-                          for (final kind in VariantKind.values)
-                            if (presentKinds.contains(kind))
-                              FilterChip(
-                                label: Text(_variantKindLabel(kind)),
-                                selected: _variantFilter == kind,
-                                onSelected: (selected) =>
-                                    setState(() => _variantFilter = selected ? kind : null),
-                              ),
+                          if (presentKinds.length > 1) ...[
+                            FilterChip(
+                              label: Text(tr('All variants')),
+                              selected: activeFilter == null,
+                              onSelected: (_) => setState(() => _variantFilter = null),
+                            ),
+                            for (final kind in VariantKind.values)
+                              if (presentKinds.contains(kind))
+                                FilterChip(
+                                  label: Text(_variantKindLabel(kind)),
+                                  selected: activeFilter == kind,
+                                  onSelected: (selected) =>
+                                      setState(() => _variantFilter = selected ? kind : null),
+                                ),
+                          ],
+                          if (hasOverlapping)
+                            FilterChip(
+                              label: Text(tr('Overlapping only')),
+                              selected: onlyOverlapping,
+                              onSelected: (selected) => setState(() => _onlyOverlapping = selected),
+                            ),
+                          if (hasExpansions)
+                            FilterChip(
+                              label: Text(tr('Show expanded abbreviations')),
+                              selected: _expandAbbreviations,
+                              onSelected: (selected) =>
+                                  setState(() => _expandAbbreviations = selected),
+                            ),
                         ],
+                      ),
+                    ),
+                  if (_expandAbbreviations && hasExpansions)
+                    Container(
+                      margin: const EdgeInsets.only(top: 4, bottom: 8),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Directionality(
+                        textDirection: _pack.info.rightToLeft
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
+                        child: SelectableText(
+                          [
+                            for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
+                              renderDiplomaticView(_pack, p, expandAbbreviations: true),
+                          ].join('\n'),
+                          style: readingStyle(context, _pack.info.language, _shelf.textSize),
+                        ),
                       ),
                     ),
                   for (final a in shownReadings) _annotation(context, a),

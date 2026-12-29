@@ -25,6 +25,15 @@ class CatalogAudit(unittest.TestCase):
                   if key in expected or key.startswith('mtp-sanskrit-')}
         self.assertEqual(actual, expected)
 
+    def test_spiritual_texts_use_their_own_pins_and_complete_file_terms(self):
+        import spiritual_texts as s
+        expected = {r[0]: (*r[6].split('|'), s.LIC) for r in s.rows()}
+        actual = {key: (path, rev, digest, licence)
+                  for rev, key, path, digest, licence in verify_catalog.entries()
+                  if key.startswith("spiritual-texts.")}
+        self.assertIn("spiritual-texts.pg2526", expected)
+        self.assertEqual(actual, expected)
+
     def test_entries_resolve_to_pins(self):
         rows = list(verify_catalog.entries())
         self.assertTrue(rows)

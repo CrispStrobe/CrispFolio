@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **SCH-03 & SCH-09 · Terminology concordance and manuscript apparatus.** Unified
+  [`TerminologyPage`](../app/lib/pages/terminology_page.dart) (reachable from both
+  Reader and `SearchAllPage`) and `folio terms` CLI with transient pack reads, full
+  RTL handling including Judaeo-Arabic (`jrb`), review-status filter chips, in-session
+  `Mark reviewed` toggling, and narrow-phone German/French layout safety. Extended
+  [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart)
+  with `VariantKind.transposition`, explicit TEI `cert`/`certainty` handling,
+  overlapping-span helpers (`overlappingApparatus`, `apparatusEntriesOverlap`,
+  `overlappingApparatusIndices`, `filterApparatus`), fixed same-span multi-witness
+  classification in [`passage_details.dart`](../app/lib/parts/details/passage_details.dart),
+  and added `Overlapping only` and non-destructive `Show expanded abbreviations`
+  reader controls. Verified in
+  [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
+  and [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
 - **[Offline upgrade and restart](https://github.com/CrispStrobe/CrispFolio/actions/runs/52480532644).**
   The [b929fc11 release](https://github.com/CrispStrobe/CrispFolio/actions/runs/52478182940)
   passed 546 Dart and 203 Flutter tests with six skips. Verified 237 files,
@@ -30,7 +44,6 @@ Completed plan items and lanes, newest first.
   - **GRC-OCR-6 Latin column check (2026-12-28):** Confirmed Latin Patrologia Graeca packs need no new edition for the newer column detection (volumes 65 and 149 gained 0.07% known words).
   - **HAFEZ-PD-01 Harvard/IDI metadata check (2026-12-28):** Queried [Harvard/IDI public metadata](https://huggingface.co/datasets/institutional/institutional-books-hl-metadata) by exact uppercase barcodes `HXKEQK` and `HXJHS9`, corroborating Harvard Hammer-Purgstall 1812–13 v1 (`hvd.hxkeqk`, 522 pages, OCR score 89) and v2 (`hvd.hxjhs9`, 786 pages, OCR score 21) with HathiTrust rights code `pd` (`bib`, checked 2025-05-13). Live item records and guest download terms could not be inspected (HTTP 403 / security verification), so contribution dates (against HathiTrust’s 2025-03-24 policy) remain unverified; the separately restricted `institutional-books-hl` OCR dataset stays excluded.
   - **AR-LEX-20 corpus statistics snapshot:** Of 11,320 generated Arabic verbs, 9,010 had three generated inflections, 5,668 a possible maṣdar, and 5,050 both; linguistic review of the 47 lexical preferences and weak-verb/plural candidates remains in `PLAN.md`.
-
 - **[Parallel reading](ARISTOTLE_EDITIONS.md).** Moved the choice of
   continuous or end-of-scroll updates and the opt-in paragraph estimates
   into Scroll options. A drag test checks both directions before pointer
@@ -47,7 +60,6 @@ Completed plan items and lanes, newest first.
 - **Catalogue validation.** Added record-level limits for the Otzar audit
   and commentary supplement. The held Hebrew edition remains excluded from
   parallel reading, including when estimated alignment is allowed.
-
 - **[Pages release 9c1721fe](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472847903).**
   Passed 544 Dart and 200 Flutter tests with six skips. Verified all 237
   tracked files and 84 model entries on Pages. Live Chromium opened Lane
@@ -70,18 +82,15 @@ Completed plan items and lanes, newest first.
   preserve section-local numbering. German and French catalogue checks
   and bilingual concordance passed all 14 targeted tests. Anki day boundaries
   were checked in Berlin and New York with versions 25.9.2 and 26.11.
-
 - **[ARI-04 · Independent pane synchronization](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).**
   Linked panes follow the visible word using stored links and saved
   or editorial references. Estimated paragraph matching is optional.
   Omitted chapters stay unlinked. Position checks cover Arabic text,
   UTF-16 offsets and changes of scroll direction.
-
 - **[ARI-06 external gold](ALIGNMENT_BENCHMARKS.md).** Verified 557 Ugarit
   paired rows with 10,444 sure and 2,465 possible links. Tested six directions,
   a proportional baseline and bidirectional agreement. Published aggregate
   scores only. The confidence flags still need calibration.
-
 
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237

@@ -249,11 +249,15 @@ List<ApparatusEntry> extractApparatus(Pack pack, int passage) {
     final reading = (a.data['text'] ?? '').trim();
     final witnesses = _parseWitnesses(a.data['wit'] ?? a.data['source'] ?? '');
     final kind = _classifyVariant(a, lemma, reading, lang);
-    final certainty = switch (kind) {
-      VariantKind.unclear || VariantKind.lacuna => 'uncertain',
-      VariantKind.expansion || VariantKind.correction => 'editorial',
-      _ => 'attested',
-    };
+    final rawCert = (a.data['cert'] ?? a.data['certainty'] ?? '').trim().toLowerCase();
+    final certainty =
+        rawCert == 'low' || rawCert == 'medium' || rawCert == 'unknown' || rawCert == 'uncertain'
+        ? 'uncertain'
+        : switch (kind) {
+            VariantKind.unclear || VariantKind.lacuna => 'uncertain',
+            VariantKind.expansion || VariantKind.correction => 'editorial',
+            _ => 'attested',
+          };
     out.add(
       ApparatusEntry(
         type: a.type,
@@ -270,6 +274,66 @@ List<ApparatusEntry> extractApparatus(Pack pack, int passage) {
     );
   }
   return out;
+}
+
+/// Whether two [ApparatusEntry] spans overlap on at least one token (or occupy
+/// the same zero-width insertion point, or insert strictly inside the other span).
+bool apparatusEntriesOverlap(ApparatusEntry a, ApparatusEntry b) {
+  final aEmpty = a.end <= a.start;
+  final bEmpty = b.end <= b.start;
+  if (aEmpty && bEmpty) return a.start == b.start;
+  if (aEmpty) return b.start < a.start && a.start < b.end;
+  if (bEmpty) return a.start < b.start && b.start < a.end;
+  return a.start < b.end && b.start < a.end;
+}
+
+/// Returns the indices of all entries in [entries] that overlap at least one
+/// other apparatus entry (`SCH-09`).
+Set<int> overlappingApparatusIndices(List<ApparatusEntry> entries) {
+  final overlapping = <int>{};
+  for (var i = 0; i < entries.length; i++) {
+    for (var j = i + 1; j < entries.length; j++) {
+      if (apparatusEntriesOverlap(entries[i], entries[j])) {
+        overlapping.add(i);
+        overlapping.add(j);
+      }
+    }
+  }
+  return overlapping;
+}
+
+/// Returns every entry in [entries] whose token span overlaps at least one
+/// other entry (including two insertions at the same token boundary or an
+/// insertion strictly inside a multi-token reading).
+List<ApparatusEntry> overlappingApparatus(List<ApparatusEntry> entries) {
+  final indices = overlappingApparatusIndices(entries);
+  return [
+    for (var i = 0; i < entries.length; i++)
+      if (indices.contains(i)) entries[i],
+  ];
+}
+
+/// Filters [entries] by manuscript variant [kinds], certainty
+/// ([includeUncertain] / [onlyUncertain]), and overlap status
+/// ([onlyOverlapping]) for reader apparatus controls (`SCH-09`).
+List<ApparatusEntry> filterApparatus(
+  List<ApparatusEntry> entries, {
+  Set<VariantKind>? kinds,
+  bool includeUncertain = true,
+  bool onlyUncertain = false,
+  bool onlyOverlapping = false,
+}) {
+  final overlapping = onlyOverlapping ? overlappingApparatusIndices(entries) : null;
+  bool isUncertain(ApparatusEntry e) =>
+      e.certainty == 'uncertain' || e.kind == VariantKind.unclear || e.kind == VariantKind.lacuna;
+  return [
+    for (var i = 0; i < entries.length; i++)
+      if ((kinds == null || kinds.isEmpty || kinds.contains(entries[i].kind)) &&
+          (!onlyUncertain || isUncertain(entries[i])) &&
+          (includeUncertain || !isUncertain(entries[i])) &&
+          (overlapping == null || overlapping.contains(i)))
+        entries[i],
+  ];
 }
 
 /// Renders [passage] in [pack] either strictly diplomatically (default, exact
@@ -360,11 +424,11 @@ WitnessParallelView compareWitnessPassages(List<Pack> witnesses, String ref) {
         kind = VariantKind.omission;
       } else if (otherFold == baseFold) {
         kind = VariantKind.orthography;
+      } else if (_isTransposition(base.diplomaticText, other.diplomaticText, base.language)) {
+        kind = VariantKind.transposition;
       } else {
         final otherWords = _words(other.diplomaticText);
-        if (_isTransposition(base.diplomaticText, other.diplomaticText, base.language)) {
-          kind = VariantKind.transposition;
-        } else if (otherWords.length < baseWords.length && _isSubsequence(otherWords, baseWords)) {
+        if (otherWords.length < baseWords.length && _isSubsequence(otherWords, baseWords)) {
           kind = VariantKind.omission;
         } else if (otherWords.length > baseWords.length && _isSubsequence(baseWords, otherWords)) {
           kind = VariantKind.addition;
@@ -383,47 +447,6 @@ WitnessParallelView compareWitnessPassages(List<Pack> witnesses, String ref) {
     }
   }
   return WitnessParallelView(ref: ref, witnesses: snapshots, divergences: divergences);
-}
-
-/// Returns every entry in [entries] whose token span overlaps at least one
-/// other entry (including two insertions at the same token boundary or an
-/// insertion strictly inside a multi-token reading).
-List<ApparatusEntry> overlappingApparatus(List<ApparatusEntry> entries) {
-  bool overlaps(ApparatusEntry a, ApparatusEntry b) {
-    if (a.start == a.end && b.start == b.end) return a.start == b.start;
-    if (a.start == a.end) return a.start >= b.start && a.start < b.end;
-    if (b.start == b.end) return b.start >= a.start && b.start < a.end;
-    return a.start < b.end && b.start < a.end;
-  }
-
-  final out = <ApparatusEntry>[];
-  for (var i = 0; i < entries.length; i++) {
-    for (var j = 0; j < entries.length; j++) {
-      if (i != j && overlaps(entries[i], entries[j])) {
-        out.add(entries[i]);
-        break;
-      }
-    }
-  }
-  return out;
-}
-
-/// Filters [entries] by manuscript variant [kinds], [onlyUncertain] certainty,
-/// and/or [onlyOverlapping] spans (`SCH-09`).
-List<ApparatusEntry> filterApparatus(
-  List<ApparatusEntry> entries, {
-  Set<VariantKind>? kinds,
-  bool onlyUncertain = false,
-  bool onlyOverlapping = false,
-}) {
-  final overlapSet = onlyOverlapping ? overlappingApparatus(entries).toSet() : null;
-  return [
-    for (final e in entries)
-      if ((kinds == null || kinds.isEmpty || kinds.contains(e.kind)) &&
-          (!onlyUncertain || e.certainty == 'uncertain') &&
-          (overlapSet == null || overlapSet.contains(e)))
-        e,
-  ];
 }
 
 List<String> _parseWitnesses(String raw) {

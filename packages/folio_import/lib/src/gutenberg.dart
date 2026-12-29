@@ -10,6 +10,7 @@ import 'vetera_novis.dart' show headingNumber, nameParts;
 /// paragraph is cited as `2.4.1`: the first of the fourth chapter of the second
 /// book. Verses keep their lines.
 ImportResult importGutenberg(String source, PackInfo info) {
+  if (info.id == 'spiritual-texts.pg2526') return _johnston(_blocks(source), info);
   final blocks = _withoutContents(_blocks(source));
   // A numeral alone is a chapter only where nothing else is called one.
   final chapters = blocks.indexWhere(
@@ -333,4 +334,42 @@ List<String> _withoutContents(List<String> blocks) {
     return _withoutContents([...blocks.take(at), ...blocks.skip(from)]);
   }
   return blocks;
+}
+
+// Johnston interleaves his commentary with the numbered interpretations.
+// Only the opening paragraph is a switch target. Preserve all surrounding prose.
+ImportResult _johnston(List<String> blocks, PackInfo info) {
+  const books = ['I', 'II', 'III', 'IV'];
+  const lengths = [51, 55, 55, 34];
+  final marker = RegExp(r'^([1-9]\d*)\. ');
+  final pack = PackBuilder(info);
+  var book = 0, number = 0, prose = 0;
+  var introduction = false;
+  for (final block in blocks) {
+    final text = _line(block);
+    if (text.startsWith('INTRODUCTION TO BOOK ')) introduction = true;
+    if (text.startsWith('BOOK ')) {
+      if (book >= 4 || text != 'BOOK ${books[book]}' || (book > 0 && number != lengths[book - 1])) {
+        throw const FormatException('Unexpected Yoga book boundary');
+      }
+      book++;
+      number = 0;
+      introduction = false;
+    }
+    // Two numbers in this transcription lack the usual full stop.
+    final n = switch (book) {
+      2 when text.startsWith('5 The darkness of ignorance') => 5,
+      3 when text.startsWith('34 By perfectly concentrated Meditation') => 34,
+      _ => int.tryParse(marker.firstMatch(text)?[1] ?? ''),
+    };
+    if (book > 0 && !introduction && n != null) {
+      if (n != number + 1) throw const FormatException('Unexpected Yoga sūtra sequence');
+      number = n;
+      addPassage(pack, 'ys.$book.$number', text);
+    } else {
+      addPassage(pack, 'prose.${++prose}', text);
+    }
+  }
+  if (book != 4 || number != lengths.last) throw const FormatException('Incomplete Yoga edition');
+  return ImportResult(pack);
 }

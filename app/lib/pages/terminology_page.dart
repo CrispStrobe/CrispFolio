@@ -28,11 +28,32 @@ class TerminologyPage extends StatefulWidget {
 class _TerminologyPageState extends State<TerminologyPage> {
   late final TerminologyConcordance _concordance = widget.concordance ?? TerminologyConcordance();
   late final TextEditingController _controller = TextEditingController(text: widget.initialQuery);
+  final Map<String, TermReviewStatus> _overrides = {};
   String _query = '';
   String? _selectedId;
+  TermReviewStatus? _statusFilter;
   bool _loading = false;
   List<TermAttestation> _extracted = const [];
   String? _loadedForId;
+
+  static bool _isRtl(String language, [String script = '']) {
+    final base = language.toLowerCase().split(RegExp(r'[-_]')).first;
+    return script == 'Hebr' ||
+        script == 'Arab' ||
+        const {'ar', 'arb', 'ara', 'he', 'hbo', 'heb', 'jrb', 'fa', 'syc', 'arc'}.contains(base);
+  }
+
+  static String _attestationKey(TermAttestation a) =>
+      '${a.conceptId}|${a.editionId}|${a.ref}|${a.matchedForm}';
+
+  TermReviewStatus _effectiveStatus(TermAttestation a) =>
+      _overrides[_attestationKey(a)] ?? a.status;
+
+  String _statusLabel(TermReviewStatus status) => switch (status) {
+    TermReviewStatus.reviewed => tr('Reviewed equivalent'),
+    TermReviewStatus.editorial => tr('Editorial glossary'),
+    TermReviewStatus.candidate => tr('Automatic suggestion'),
+  };
 
   @override
   void initState() {
@@ -76,13 +97,13 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final langs = {for (final e in concept.expressions) e.language};
     final packs = <Pack>[];
     for (final info in shelf.packs) {
-      if (info.references == 'lexicon') continue;
+      if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
       final matches =
           langs.any((l) => servesLanguage(info.language, l)) ||
           (info.language == 'jrb' && (langs.contains('ar') || langs.contains('he')));
       if (!matches) continue;
       try {
-        packs.add(await shelf.open(info.id));
+        packs.add(await shelf.openTransient(info.id));
       } catch (_) {
         // Ignore packs that fail to open locally.
       }
@@ -107,11 +128,17 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final recorded = selected == null
         ? const <TermAttestation>[]
         : _concordance.attestationsFor(selected.id);
-    final attestations = <TermAttestation>[
+    final allAttestations = <TermAttestation>[
       ...recorded,
       for (final cand in _extracted)
         if (!recorded.any((r) => r.editionId == cand.editionId && r.ref == cand.ref)) cand,
     ];
+    final attestations = _statusFilter == null
+        ? allAttestations
+        : [
+            for (final a in allAttestations)
+              if (_effectiveStatus(a) == _statusFilter) a,
+          ];
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Terminology concordance'))),
@@ -153,6 +180,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                   selected: selected?.id == c.id,
                   onSelected: (_) => setState(() {
                     _selectedId = c.id;
+                    _statusFilter = null;
                     _loadedForId = null;
                   }),
                 ),
@@ -182,18 +210,42 @@ class _TerminologyPageState extends State<TerminologyPage> {
               runSpacing: 8,
               children: [
                 for (final e in selected.expressions)
-                  Chip(
-                    label: Text(
-                      [
-                        '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
-                        if (e.transliteration.isNotEmpty) e.transliteration,
-                      ].join(' · '),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 320),
+                    child: Chip(
+                      label: Text(
+                        [
+                          '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
+                          if (e.transliteration.isNotEmpty) e.transliteration,
+                        ].join(' · '),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
               ],
             ),
             const SizedBox(height: 16),
             Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
+            if (allAttestations.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  FilterChip(
+                    label: Text(tr('All')),
+                    selected: _statusFilter == null,
+                    onSelected: (_) => setState(() => _statusFilter = null),
+                  ),
+                  for (final status in TermReviewStatus.values)
+                    FilterChip(
+                      label: Text(_statusLabel(status)),
+                      selected: _statusFilter == status,
+                      onSelected: (on) => setState(() => _statusFilter = on ? status : null),
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: 6),
             if (_loading)
               const Padding(
@@ -207,41 +259,57 @@ class _TerminologyPageState extends State<TerminologyPage> {
               )
             else
               for (final a in attestations)
-                Card(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  child: ListTile(
-                    title: Text('${a.editionTitle} · ${a.ref}'),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 4),
-                        Text(
-                          a.passageExcerpt,
-                          style: readingStyle(context, a.language, 15),
-                          textDirection:
-                              a.language == 'ar' || a.language == 'he' || a.language == 'hbo'
-                              ? TextDirection.rtl
-                              : TextDirection.ltr,
+                Builder(
+                  builder: (context) {
+                    final status = _effectiveStatus(a);
+                    final key = _attestationKey(a);
+                    return Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: ListTile(
+                        title: Text('${a.editionTitle} · ${a.ref}'),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: 4),
+                            Text(
+                              a.passageExcerpt,
+                              style: readingStyle(context, a.language, 15),
+                              textDirection: _isRtl(a.language)
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              [
+                                _statusLabel(status),
+                                '${(a.confidence * 100).round()} %',
+                                a.attribution,
+                                a.licence,
+                              ].where((s) => s.isNotEmpty).join(' · '),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            if (status == TermReviewStatus.candidate)
+                              TextButton.icon(
+                                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                                icon: const Icon(Icons.check_circle_outline, size: 16),
+                                label: Text(tr('Mark reviewed')),
+                                onPressed: () =>
+                                    setState(() => _overrides[key] = TermReviewStatus.reviewed),
+                              )
+                            else if (_overrides.containsKey(key))
+                              TextButton.icon(
+                                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                                icon: const Icon(Icons.undo, size: 16),
+                                label: Text(tr('Reset to suggestion')),
+                                onPressed: () => setState(() => _overrides.remove(key)),
+                              ),
+                          ],
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          [
-                            switch (a.status) {
-                              TermReviewStatus.reviewed => tr('Reviewed equivalent'),
-                              TermReviewStatus.editorial => tr('Editorial glossary'),
-                              TermReviewStatus.candidate => tr('Automatic suggestion'),
-                            },
-                            '${(a.confidence * 100).round()} %',
-                            a.attribution,
-                            a.licence,
-                          ].where((s) => s.isNotEmpty).join(' · '),
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => unawaited(openReader(context, a.editionId, ref: a.ref)),
-                  ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => unawaited(openReader(context, a.editionId, ref: a.ref)),
+                      ),
+                    );
+                  },
                 ),
           ],
         ],

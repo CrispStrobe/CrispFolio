@@ -2095,7 +2095,7 @@ void main() {
     if (!generated_index.hasLtaExpansion) return;
     final collection = available.single;
     final works = await worksOf(collection);
-    expect(works, hasLength(49));
+    expect(works, hasLength(98));
     for (final work in works) {
       final entry = collection.entry(work);
       expect(entry.info().licence.id, 'CC-BY-NC-4.0');

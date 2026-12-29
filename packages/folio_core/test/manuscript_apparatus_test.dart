@@ -91,6 +91,95 @@ void main() {
     ]);
   });
 
+  test('SCH-09 detects transpositions, overlapping spans, and uncertain classifications', () {
+    final b = PackBuilder(_info('ms-sch09', 'Codex Q'));
+    b.passage('1');
+    final t0 = b.tokenCount;
+    b.token('causa', after: ' ');
+    final t1 = b.tokenCount;
+    b.token('prima', after: ' ');
+    final t2 = b.tokenCount;
+    b.token('est', after: ' ');
+    final t3 = b.tokenCount;
+    b.token('bona', after: '.');
+
+    b.annotations.addAll([
+      // Transposition spanning [t0, t2) ("causa prima" -> "prima causa")
+      Annotation('reading', t0, t2, {'wit': '#A', 'text': 'prima causa'}),
+      // Overlapping uncertain substitution on [t1, t2) ("prima" -> "summa", cert=low)
+      Annotation('reading', t1, t2, {'wit': '#B', 'text': 'summa', 'cert': 'low'}),
+      // Non-overlapping adjacent omission on [t2, t3) ("est" -> "")
+      Annotation('reading', t2, t3, {'wit': '#C', 'text': ''}),
+      // Paleographically uncertain reading on [t3, t3 + 1)
+      Annotation('unclear', t3, t3 + 1, {'reason': 'damaged margin'}),
+    ]);
+
+    final pack = Pack.open(b.build());
+    final entries = extractApparatus(pack, 0);
+    expect(entries.map((e) => e.kind), [
+      VariantKind.transposition,
+      VariantKind.substitution,
+      VariantKind.omission,
+      VariantKind.unclear,
+    ]);
+    expect(entries.map((e) => e.certainty), ['attested', 'uncertain', 'attested', 'uncertain']);
+
+    // Overlapping spans: [0, 2) and [1, 2) overlap; [2, 3) and [3, 4) are adjacent, not overlapping.
+    expect(overlappingApparatusIndices(entries), {0, 1});
+    expect(apparatusEntriesOverlap(entries[0], entries[1]), isTrue);
+    expect(apparatusEntriesOverlap(entries[1], entries[2]), isFalse);
+    expect(apparatusEntriesOverlap(entries[2], entries[3]), isFalse);
+
+    // Filtering by kind, certainty, and overlap.
+    expect(filterApparatus(entries, kinds: {VariantKind.transposition}).map((e) => e.reading), [
+      'prima causa',
+    ]);
+    expect(filterApparatus(entries, includeUncertain: false).map((e) => e.kind), [
+      VariantKind.transposition,
+      VariantKind.omission,
+    ]);
+    expect(filterApparatus(entries, onlyOverlapping: true).map((e) => e.kind), [
+      VariantKind.transposition,
+      VariantKind.substitution,
+    ]);
+    expect(
+      filterApparatus(entries, onlyOverlapping: true, includeUncertain: false).map((e) => e.kind),
+      [VariantKind.transposition],
+    );
+  });
+
+  test('SCH-09 detects Arabic diacritic-insensitive transposition without false positives', () {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'ar-ms',
+        title: 'Arabic MS',
+        language: 'ar',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+        references: 'plain',
+      ),
+    );
+    b.passage('1');
+    final t0 = b.tokenCount;
+    b.token('العقل', after: ' ');
+    b.token('الفعّال', after: ' ');
+    final t2 = b.tokenCount;
+    b.annotations.addAll([
+      Annotation('reading', t0, t2, {'wit': '#M', 'text': 'الفعال العقل'}),
+      Annotation('reading', t0, t2, {'wit': '#N', 'text': 'العقل الفعال'}),
+      Annotation('reading', t0, t2, {'wit': '#P', 'text': 'العقل الهيولاني'}),
+    ]);
+
+    final pack = Pack.open(b.build());
+    final entries = extractApparatus(pack, 0);
+    expect(entries.map((e) => e.kind), [
+      VariantKind.transposition,
+      VariantKind.orthography,
+      VariantKind.substitution,
+    ]);
+  });
+
   test('SCH-09: detects transpositions, overlapping spans, uncertain readings and filters', () {
     final b = PackBuilder(_info('ms-tr', 'Codex T'));
     b.passage('1');

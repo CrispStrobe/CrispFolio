@@ -5242,5 +5242,123 @@
         "sha256": "b35ca6b2f64850a8e51984d1ddf8d437621e387bf237769c1b130c21a4bfdf9b"
       }
     ]
+  },
+  {
+    "revision": "d2af73696c54cd405a13fda3a75be3f97a2aeb51",
+    "receipt": "audit/medieval_ed28e45fade1a57dcd729f3faa72ac350141edc962d97060d9fd9745ccb1f2f5.json",
+    "files": [
+      {
+        "id": "scta.buzcv2",
+        "language": "la",
+        "author": "Jean Buridan",
+        "title": "Quaestiones in analytica posteriora",
+        "edition": "SCTA reading text (44/44 components)",
+        "url": "https://scta.info/resource/Buzcv2",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 44/44 TEI documents. Revision status: {'draft': 44}.",
+        "path": "authors/jean-buridan/works/scta-buzcv2/scta-reading/la-tei.xml",
+        "bytes": 588727,
+        "sha256": "575c111c5d132590690df8c6c2bd66aac4329d2b7fda02da4aad92adadd307f7"
+      },
+      {
+        "id": "scta.alalal",
+        "language": "la",
+        "author": "Albert the Great",
+        "title": "Commentarius in Libros Sententiarum",
+        "edition": "SCTA reading text (2556/2556 components)",
+        "url": "https://scta.info/resource/alalal",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 2556/2556 TEI documents. Revision status: {'draft': 2556}.",
+        "path": "authors/albert-the-great/works/scta-alalal/scta-reading/la-tei.xml",
+        "bytes": 25410381,
+        "sha256": "0c4897f6f1e33d131d4bdf43ea87b7c4b3bde308563f50b65e971b9b7bf68144"
+      },
+      {
+        "id": "scta.albertusdeanima",
+        "language": "la",
+        "author": "Albert the Great",
+        "title": "De Anima",
+        "edition": "SCTA reading text (147/147 components)",
+        "url": "https://scta.info/resource/albertusdeanima",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 147/147 TEI documents. Revision status: {'draft': 147}.",
+        "path": "authors/albert-the-great/works/scta-albertusdeanima/scta-reading/la-tei.xml",
+        "bytes": 1533041,
+        "sha256": "08d0a1a2c2d2bc73bbd6b106654619b5faf2d891d02dab92108f4ed8c95e336f"
+      },
+      {
+        "id": "scta.bonaventurecommentary",
+        "language": "la",
+        "author": "Bonaventure",
+        "title": "Bonaventure Commentary",
+        "edition": "SCTA reading text (2202/2202 components)",
+        "url": "https://scta.info/resource/bonaventurecommentary",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 2202/2202 TEI documents. Revision status: {'draft': 2202}.",
+        "path": "authors/bonaventure/works/scta-bonaventurecommentary/scta-reading/la-tei.xml",
+        "bytes": 19108905,
+        "sha256": "c759b75d5087211470e2e456837e8c9edb9eb5404adbd83b7ed9b7f8bf2da192"
+      },
+      {
+        "id": "scta.gbs333",
+        "language": "la",
+        "author": "Gabriel Biel",
+        "title": "Commentarius in Libros Sententiarum",
+        "edition": "SCTA reading text (445/445 components)",
+        "url": "https://scta.info/resource/gbs333",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 445/445 TEI documents. Revision status: {'draft': 445}.",
+        "path": "authors/gabriel-biel/works/scta-gbs333/scta-reading/la-tei.xml",
+        "bytes": 14951569,
+        "sha256": "3bafa7c64b4dba472f6820ffcf69d204375da5ea15814d0221cdf6cf1e6ed45a"
+      },
+      {
+        "id": "scta.hx2hx3",
+        "language": "la",
+        "author": "Herveus Natalis",
+        "title": "Commentarius in libros Sententiarum",
+        "edition": "SCTA reading text (175/175 components)",
+        "url": "https://scta.info/resource/hx2hx3",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 175/175 TEI documents. Revision status: {'draft': 175}.",
+        "path": "authors/herveus-natalis/works/scta-hx2hx3/scta-reading/la-tei.xml",
+        "bytes": 4594359,
+        "sha256": "e53b156533dfe6e55848156760c6a5ec169ddf72586982269948927752d93833"
+      },
+      {
+        "id": "scta.kzz7yh",
+        "language": "la",
+        "author": "Ricardus de Mediavilla",
+        "title": "Commentarius in Libros Sententiarum",
+        "edition": "SCTA reading text (939/939 components)",
+        "url": "https://scta.info/resource/kzz7yh",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0",
+        "notes": "SCTA canonical reading text; 939/939 TEI documents. Revision status: {'draft': 939}.",
+        "path": "authors/richard-of-middleton/works/scta-kzz7yh/scta-reading/la-tei.xml",
+        "bytes": 21826268,
+        "sha256": "122af7a0d1be5fc254435db9166d8c2d886baf18b44232c0f4499063f5f7f4c4"
+      },
+      {
+        "id": "scta.mhy5ty",
+        "language": "la",
+        "author": "Petrus Hispanus",
+        "title": "Expositio in Librum De Mystica Theologia",
+        "edition": "SCTA reading text (6/6 components)",
+        "url": "https://scta.info/resource/mhy5ty",
+        "licence": "CC-BY-NC-SA-4.0",
+        "credit": "Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Alonso",
+        "notes": "SCTA canonical reading text; 6/6 TEI documents. Revision status: {'draft': 6}.",
+        "path": "authors/petrus-hispanus/works/scta-mhy5ty/scta-reading/la-tei.xml",
+        "bytes": 42905,
+        "sha256": "ab05f546f4f0f64cdfb674055ea1302654e0215a230e3a53912caa4834ff79d8"
+      }
+    ]
   }
 ]

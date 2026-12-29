@@ -967,18 +967,25 @@ class _TeiWalker {
         _children(e);
         // The space before a word belongs to the text, not to the word.
         var from = start;
-        final written = _text.toString();
-        while (from < written.length && written[from] == ' ') {
-          from++;
+        // Plain TEI words need no copy of the entire paragraph to find their start.
+        final child = e.children.length == 1 ? e.children.first : null;
+        if (child is! XmlText || child.value.isEmpty || _blank.hasMatch(child.value[0])) {
+          final written = _text.toString();
+          while (from < written.length && written[from] == ' ') {
+            from++;
+          }
         }
         if (_goesOn(e) && _fixed.lastOrNull?.end == from) from = _fixed.last.start;
         final pos = e.getAttribute('pos'), morph = e.getAttribute('msd') ?? e.getAttribute('ana');
-        if (written.length > from) {
+        if (_text.length > from) {
           // The parts of a word can be marked as words again.
-          _fixed.removeWhere((f) => f.end > from);
+          // Only the ordered suffix can overlap this word.
+          while (_fixed.isNotEmpty && _fixed.last.end > from) {
+            _fixed.removeLast();
+          }
           _fixed.add((
             start: from,
-            end: written.length,
+            end: _text.length,
             layers: {'lemma': ?e.getAttribute('lemma'), 'pos': ?pos, 'morph': ?morph},
           ));
         }

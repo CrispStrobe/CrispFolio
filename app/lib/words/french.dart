@@ -87,6 +87,7 @@ const french = {
   "About {0} min at 180 words per minute": "Environ {0} min à 180 mots par minute",
   "Edition note {0}": "Note de l’édition {0}",
   "Same reference \u00b7 unreviewed": "Même référence · à vérifier",
+  "Different numbering \u00b7 unreviewed": "Numérotation différente · à vérifier",
   "Same chapter \u00b7 unreviewed": "Même chapitre · à vérifier",
   "Open at {0}": "Ouvrir au passage {0}",
   "Due reviews only": "Révisions dues uniquement",
@@ -2016,6 +2017,8 @@ const french = {
   'links #{0}': 'liens #{0}',
   'by {0}': 'par {0}',
   'Terminology concordance': 'Concordance terminologique',
+  'Browse multilingual concepts and attributed passage matches.':
+      'Parcourir les concepts multilingues et les passages attestés.',
   'Search Arabic, Hebrew, Greek or Latin term…':
       'Rechercher un terme arabe, hébreu, grec ou latin…',
   'No matching terminology concept.': 'Aucun concept terminologique correspondant.',
@@ -2026,10 +2029,14 @@ const french = {
   'Reviewed equivalent': 'Équivalent vérifié',
   'Editorial glossary': 'Glossaire éditorial',
   'Automatic suggestion': 'Suggestion automatique',
+  'Mark reviewed': 'Marquer comme vérifié',
+  'Reset to suggestion': 'Rétablir en suggestion',
   'All variants': 'Toutes les variantes',
   'Addition': 'Addition',
   'Transposition': 'Transposition',
   'Orthography': 'Orthographe',
   'Lacuna': 'Lacune',
   'Uncertain': 'Incertain',
+  'Overlapping only': 'Chevauchements seuls',
+  'Show expanded abbreviations': 'Afficher les abréviations développées',
 };

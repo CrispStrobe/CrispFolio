@@ -589,9 +589,17 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
             children: [
               ListTile(
                 title: Text(
-                  match.exact ? tr('Same reference · unreviewed') : tr('Same chapter · unreviewed'),
+                  match.exact
+                      ? tr('Same reference · unreviewed')
+                      : match.reference.startsWith('ys.')
+                      ? tr('Different numbering · unreviewed')
+                      : tr('Same chapter · unreviewed'),
                 ),
-                subtitle: Text(match.reference),
+                subtitle: Text(
+                  !match.exact && match.reference.startsWith('ys.')
+                      ? '${source.refs[passage]} → $first'
+                      : match.reference,
+                ),
               ),
               Expanded(
                 child: LayoutBuilder(

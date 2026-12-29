@@ -2,10 +2,8 @@ import 'package:folio_core/folio_core.dart';
 
 const _macaulay = 'tlg0016.tlg001.macaulay-eng1';
 const _histories = {_macaulay, 'tlg0016.tlg001.perseus-eng2', 'tlg0016.tlg001.perseus-grc2'};
-const _yoga = {
-  'mtp-sanskrit-b.patanjali.yogasutra-with-bhasya',
-  'mtp-sanskrit-b.bhoja.rajamartanda',
-};
+const _bhoja = 'mtp-sanskrit-b.bhoja.rajamartanda';
+const _yoga = {'spiritual-texts.pg2526', 'mtp-sanskrit-b.patanjali.yogasutra-with-bhasya', _bhoja};
 
 final _cts = RegExp(r'^((?:phi\d+\.phi\d+|tlg\d+\.tlg\d+))\.perseus-[a-z]{3}\d+$');
 final _numbered = RegExp(r'^\d+[A-Za-z]?(?:\.\d+[A-Za-z]?)*$');
@@ -105,6 +103,22 @@ _Addresses _addresses(Pack pack) => _index[pack] ??= _Addresses(pack);
     return (reference: ref, passages: List<int>.unmodifiable(group), exact: false);
   }
   var key = ref;
+  // Bhoja omits the independent 4.16 of the Bhāṣya and Johnston.
+  // Keep the native addresses and translate only at the edition boundary.
+  if (_yoga.contains(source.info.id) &&
+      ref.startsWith('ys.4.') &&
+      (source.info.id == _bhoja || target.info.id == _bhoja)) {
+    final n = int.parse(ref.substring(5));
+    if (n >= 16) {
+      if (source.info.id == _bhoja) {
+        if (n > 33) return null;
+        key = 'ys.4.${n + 1}';
+      } else {
+        if (n == 16 || n > 34) return null;
+        key = 'ys.4.${n - 1}';
+      }
+    }
+  }
   if (target.info.id == _macaulay || other.oneLevelAbove(here)) {
     key = target.info.id == _macaulay
         ? _section.firstMatch(ref)!.group(1)!

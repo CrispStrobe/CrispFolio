@@ -24,7 +24,7 @@ WITNESS_PREFIXES = (
     "lta-annotated.", "medieval-tei-research.lta-", "author-expansion.", "otzar-",
 )
 DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"}
-REVISION_FIRST = {"mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
+REVISION_FIRST = {"spiritual_texts", "mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
 CHECK_LICENCE = HQ | DIGEST_FIRST | REVISION_FIRST | {
     "author_expansion", "otzar_etext_a", "otzar_etext_b", "otzar_dicta",
     "reformed_library_a", "reformed_library_b", "ref_transcriptions", "zwingli_oll",
@@ -84,7 +84,15 @@ def entries():
             check_licence = name in CHECK_LICENCE or key.startswith("medieval-tei-research.lta-")
             if check_licence and (len(cells) < 8 or not cells[7].strip()):
                 raise ValueError(f"missing licence {key}")
-            yield rev, key, path, extra[0] if extra else None, cells[7] if check_licence else None
+            licence = cells[7] if check_licence else None
+            if name == "spiritual_texts":
+                # Reader metadata describes the historical work. HF stores
+                # the complete digital file, including its distribution terms.
+                from spiritual_texts import LIC
+                if licence != "LicenseRef-Public-Domain":
+                    raise ValueError(f"unexpected underlying licence {key}")
+                licence = LIC
+            yield rev, key, path, extra[0] if extra else None, licence
 
 
 def audit(cache):

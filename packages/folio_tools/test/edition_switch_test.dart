@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:folio_import/src/collections.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/src/edition_switch.dart' show canSwitchEdition, editionPassages;
 import 'package:test/test.dart';
@@ -71,6 +73,21 @@ void main() {
     expect(canSwitchEdition(ma.info, ma.info), isFalse);
     expect(editionPassages(ma, 2, _pack('tlg0016.tlg001.other-eng1', ['1.1'])), isNull);
   });
+  test('Johnston and Bhāṣya have a separate 4.16 absent in Bhoja', () {
+    final bh = _pack(_bh, ['ys.4.15', 'ys.4.16', 'ys.4.33']);
+    for (final id in [_pa, 'spiritual-texts.pg2526']) {
+      final full = _pack(id, ['ys.4.15', 'ys.4.16', 'ys.4.17', 'ys.4.34', 'prose.5']);
+      expect(editionPassages(full, 0, bh)!.exact, isTrue);
+      expect(editionPassages(full, 1, bh), isNull);
+      expect(editionPassages(full, 4, bh), isNull);
+      for (final i in [1, 2]) {
+        final hit = editionPassages(bh, i, full)!;
+        expect(hit.exact, isFalse);
+        expect(hit.passages, [i + 1]);
+        expect(editionPassages(full, hit.passages.single, bh)!.passages, [i]);
+      }
+    }
+  });
   test('Wroot addresses require the same pinned revision', () {
     final a = _pack('wroot-bonaventure.bon-a-la', ['bon-a-1'], revision: 'one');
     Pack b(String rev) => _pack('wroot-bonaventure.bon-a-en', ['bon-a-1'], revision: rev);
@@ -102,6 +119,41 @@ void main() {
     expect(editionPassages(duplicate, 2, a), isNull);
     expect(editionPassages(a, 0, duplicate), isNull);
   });
+
+  final stage = Platform.environment['FOLIO_YOGA_STAGE'];
+  if (stage != null) {
+    test('all three pinned Yoga editions switch bidirectionally at verified addresses', () async {
+      const en = 'spiritual-texts.pg2526';
+      final packs = <String, Pack>{};
+      for (final c in collections.where(
+        (c) => {'spiritual-texts', 'mtp-sanskrit-b'}.contains(c.id),
+      )) {
+        for (final w in await worksOf(c)) {
+          if (!{_pa, _bh, en}.contains(w.id)) continue;
+          final [path, revision, _] = w.place.split('|');
+          final result = await c.entry(w).build((uri, {range}) async {
+            expect(uri.path, endsWith('/resolve/$revision/$path'));
+            return Uint8List.fromList(await File('$stage/$path').readAsBytes());
+          });
+          packs[w.id] = Pack.open(result.pack.build());
+        }
+      }
+      final english = packs[en]!;
+      expect(english.passageText(english.findExact('ys.4.16')!), contains('single mind'));
+      expect(english.passageText(english.findExact('ys.3.34')!), contains('heart'));
+      for (final (a, b, count) in [(en, _pa, 195), (en, _bh, 194), (_pa, _bh, 194)]) {
+        final source = packs[a]!, target = packs[b]!;
+        var matches = 0;
+        for (var i = 0; i < source.passageCount; i++) {
+          final hit = editionPassages(source, i, target);
+          if (hit == null) continue;
+          matches++;
+          expect(editionPassages(target, hit.passages.single, source)!.passages, [i]);
+        }
+        expect(matches, count);
+      }
+    });
+  }
 
   // Optional local audit. Supply one pack reference per line, in reading order.
   final dir = Platform.environment['FOLIO_HERODOTUS_REFS'];

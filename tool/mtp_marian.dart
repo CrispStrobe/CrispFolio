@@ -2,14 +2,13 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../packages/folio_translate/lib/src/gguf.dart';
-import '../packages/folio_translate/lib/src/marian.dart';
+import 'package:folio_translate/src/gguf.dart';
+import 'package:folio_translate/src/marian.dart';
 
 Future<void> main(List<String> args) async {
   final model = MarianModel(GgufFile(await File(args.single).readAsBytes()));
   final targets = model.tokenizer.targets;
-  await for (final line
-      in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
+  await for (final line in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
     final request = jsonDecode(line) as Map<String, dynamic>;
     final target = targets.isEmpty ? null : request['target'] as String;
     if (target != null && !targets.contains(target)) {
@@ -24,8 +23,7 @@ Future<void> main(List<String> args) async {
       jsonEncode({
         'id': request['id'],
         'text': output.text,
-        if (links is ScoredLinks<({int source, double weight})>)
-          'scores': links.scores,
+        if (links is ScoredLinks<({int source, double weight})>) 'scores': links.scores,
       }),
     );
   }
