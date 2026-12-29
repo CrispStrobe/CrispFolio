@@ -64,16 +64,39 @@ class _WordDetailsState extends State<_WordDetails> {
     return out;
   }
 
+  static const _dictKinds = {AidKind.dictionary};
+  static const _wordsKinds = {AidKind.words};
+  static const _dictAndWordsKinds = {AidKind.dictionary, AidKind.words};
+
   late final Shelf _shelf = ShelfScope.of(context);
-  late final Pack _pack = widget.detail.pack;
+  late Pack _pack = widget.detail.pack;
   late List<Map<String, String>> _parts;
   late List<ArabicLexeme?> _lexemes;
   late List<({String? lemma, String? root})?> _evidence;
   late List<ArabicMorph?> _morphs;
   late Future<List<Json>> _entries;
   List<PackInfo>? _dictionaries;
+  Widget? _cachedReadingAids;
+  Set<AidKind>? _cachedReadingAidsKinds;
+  Widget? _cachedMoreDictAids;
 
   bool get _served => _dictionaries!.isNotEmpty;
+
+  Widget _readingAids(Set<AidKind> kinds) {
+    if (_cachedReadingAids != null && identical(_cachedReadingAidsKinds, kinds)) {
+      return _cachedReadingAids!;
+    }
+    _cachedReadingAidsKinds = kinds;
+    return _cachedReadingAids = RepaintBoundary(child: ReadingAids(_pack, kinds: kinds));
+  }
+
+  Widget _moreDictAids() =>
+      _cachedMoreDictAids ??= RepaintBoundary(child: ReadingAids(_pack, kinds: _dictKinds));
+
+  List<PackInfo> _findDictionaries(Shelf shelf) => [
+    for (final p in shelf.packs)
+      if (p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language)) p,
+  ];
 
   void _loadWord() {
     _decoded.clear();
@@ -107,7 +130,17 @@ class _WordDetailsState extends State<_WordDetails> {
   @override
   void didUpdateWidget(_WordDetails old) {
     super.didUpdateWidget(old);
-    if (old.detail.token != widget.detail.token || old.detail.word != widget.detail.word) {
+    final packChanged = !identical(old.detail.pack, widget.detail.pack);
+    if (packChanged) {
+      _pack = widget.detail.pack;
+      _dictionaries = _findDictionaries(ShelfScope.read(context));
+      _cachedReadingAids = null;
+      _cachedReadingAidsKinds = null;
+      _cachedMoreDictAids = null;
+    }
+    if (packChanged ||
+        old.detail.token != widget.detail.token ||
+        old.detail.word != widget.detail.word) {
       _loadWord();
       _choosing = false;
       _cachedAlike = null;
@@ -121,10 +154,7 @@ class _WordDetailsState extends State<_WordDetails> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final now = [
-      for (final p in ShelfScope.of(context).packs)
-        if (p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language)) p,
-    ];
+    final now = _findDictionaries(ShelfScope.of(context));
     // Replacing a dictionary must refresh an open word even if its ID stays
     // the same. Saving a translation should leave the rest of the pane alone.
     if (!listEquals(_dictionaries, now)) {
@@ -439,23 +469,11 @@ class _WordDetailsState extends State<_WordDetails> {
               ),
             StudySection('sentence', tr('Translation'), [
               if (widget.beside?.call(_pack) case final other? when linked(_pack, other)) ...[
-                _Counterparts(
-                  _pack,
-                  word.$2,
-                  word.$3,
-                  other,
-                  key: ValueKey((word.$2, other.info.id)),
-                  onChanged: widget.onLinked,
-                ),
-                _Renderings(_pack, word.$2, other, key: ValueKey(('all', word.$2, other.info.id))),
+                _Counterparts(_pack, word.$2, word.$3, other, onChanged: widget.onLinked),
+                _Renderings(_pack, word.$2, other),
               ],
               _Sentence(_pack, word.$2, onWord: widget.onWord),
-              if (!_arabic)
-                QuickTranslation(
-                  _pack,
-                  widget.detail.passage,
-                  key: ValueKey(widget.detail.passage),
-                ),
+              if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
             ]),
             StudySection('sources', tr('More dictionaries'), [
               if (!kIsWeb && daf != null && dafReading == null)
@@ -464,21 +482,18 @@ class _WordDetailsState extends State<_WordDetails> {
                   child: Text(tr('Send word to talmud.dev · Language and root')),
                 ),
               if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
-                ReadingAids(
-                  _pack,
-                  kinds: {
-                    if (!_served && !_arabic) AidKind.dictionary,
-                    if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
-                  },
+                _readingAids(
+                  !_served && !_arabic
+                      ? (!_parts.any((p) => p.containsKey('lemma'))
+                            ? _dictAndWordsKinds
+                            : _dictKinds)
+                      : _wordsKinds,
                 ),
               if (_served || _arabic)
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
                   title: Text(tr('More dictionaries'), style: theme.textTheme.bodyMedium),
-                  children: [
-                    if (_arabic) ..._arabicDictionaries(),
-                    ReadingAids(_pack, kinds: const {AidKind.dictionary}),
-                  ],
+                  children: [if (_arabic) ..._arabicDictionaries(), _moreDictAids()],
                 ),
               if (info.language.startsWith('de'))
                 Align(
@@ -1101,8 +1116,7 @@ class _WordDetailsState extends State<_WordDetails> {
                       .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
             ),
           ?_camelCandidates(context, token, part['camelCandidates']),
-          if (!silent)
-            _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
+          if (!silent) _Usage(pack: _pack, token: token, byForm: byForm),
           ..._named(context, token),
           if (part[nameLayer] case final kind?) ...[
             Text(
@@ -1540,13 +1554,31 @@ class _Usage extends StatefulWidget {
 class _UsageState extends State<_Usage> {
   bool _open = false;
   bool _distinctive = false;
-  late final _generated = isGuessed(widget.pack.info);
-  late final _usage = WordUsage(widget.pack, widget.token, generated: _generated);
+  WordUsage? _cachedUsage;
+  WordUsage get _usage =>
+      _cachedUsage ??= WordUsage(widget.pack, widget.token, generated: isGuessed(widget.pack.info));
   int _run = 0;
   bool _busy = false;
   String? _summary;
   String? _collectionId;
   Map<String, Collection>? _collections;
+
+  @override
+  void didUpdateWidget(_Usage old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.pack, widget.pack) ||
+        old.token != widget.token ||
+        old.byForm != widget.byForm) {
+      _open = false;
+      _distinctive = false;
+      _cachedUsage = null;
+      _stop();
+      if (old.pack.info.language.split('-').first != widget.pack.info.language.split('-').first) {
+        _collections = null;
+        _collectionId = null;
+      }
+    }
+  }
 
   void _stop() {
     _run++;

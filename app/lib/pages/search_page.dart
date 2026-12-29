@@ -430,6 +430,8 @@ String _sectionName(Pack pack, String part) {
   return shownRef(part, pack.info.references);
 }
 
+final _wordSearchDisallowed = RegExp(r'[\s&|*"~?]');
+
 /// A reproducible search built from the layers on a selected word or segment.
 /// Conditions joined by & must describe one token, even in a mixed passage.
 class WordSearchPage extends StatefulWidget {
@@ -453,7 +455,7 @@ class _WordSearchPageState extends State<WordSearchPage> {
       final value = part[layer];
       if (value == null || value.isEmpty || !pack.queryLayers.contains(layer)) return;
       for (final v in layer == 'morph' ? value.split('|') : [value]) {
-        if (v.isEmpty || v.contains(RegExp(r'[\s&|*"~?]'))) continue;
+        if (v.isEmpty || v.contains(_wordSearchDisallowed)) continue;
         final described = layer == 'morph' ? explainMorphology(v, pack.info.language) : null;
         final display = described == null || described.isEmpty ? v : '${trGrammar(described)} ($v)';
         options['$layer${exact ? '=' : ':'}$v'] = '$title · $display';

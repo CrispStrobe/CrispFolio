@@ -1,6 +1,7 @@
 # Notes for agents
 
-- Plans are in [docs/PLAN.md](docs/PLAN.md), finished work in [docs/HISTORY.md](docs/HISTORY.md), texts and licences in
+- Active roadmap is in [PLAN.md](PLAN.md), manual field/device verification checklists in [docs/PLAN.md](docs/PLAN.md),
+  finished work and archived development notes in [docs/HISTORY.md](docs/HISTORY.md), texts and licences in
   [docs/SOURCES.md](docs/SOURCES.md), decisions and measurements in [docs/DESIGN.md](docs/DESIGN.md).
 - **Additions of texts and data never need GitHub CI.** Run the checks on your own machine, open the pull request and merge
   it at once with `[skip ci]` in the title of the merge commit. Merge only the commit that you checked, and say in the

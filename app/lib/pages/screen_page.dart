@@ -77,12 +77,37 @@ class _ScreenPageState extends State<ScreenPage> {
 
   final _reports = <String, ScreenReport>{};
   final _variants = <String, List<SpellingCandidate>>{};
+  (Pack, String, ScreenKind?, ScreenKind?, List<ScreenFinding>, List<ScreenKind>)? _viewCache;
 
   ScreenReport _reportFor(String layer) =>
       _reports.putIfAbsent(layer, () => screenPack(_pack, layer: layer));
 
   List<SpellingCandidate> _variantsFor(String layer) =>
       _variants.putIfAbsent(layer, () => spellingCandidates(_pack, layer: layer));
+
+  ({ScreenKind? activeKind, List<ScreenFinding> shownFindings, List<ScreenKind> activeKinds})
+  _viewFor(ScreenReport report) {
+    final cached = _viewCache;
+    if (cached != null &&
+        identical(cached.$1, _pack) &&
+        cached.$2 == _layer &&
+        cached.$3 == _kind) {
+      return (activeKind: cached.$4, shownFindings: cached.$5, activeKinds: cached.$6);
+    }
+    final activeKind = _kind != null && (report.counts[_kind] ?? 0) > 0 ? _kind : null;
+    final shownFindings = activeKind == null
+        ? report.findings
+        : [
+            for (final f in report.findings)
+              if (f.kind == activeKind) f,
+          ];
+    final activeKinds = [
+      for (final k in ScreenKind.values)
+        if ((report.counts[k] ?? 0) > 0) k,
+    ];
+    _viewCache = (_pack, _layer, _kind, activeKind, shownFindings, activeKinds);
+    return (activeKind: activeKind, shownFindings: shownFindings, activeKinds: activeKinds);
+  }
 
   String _kindLabel(ScreenKind kind) => switch (kind) {
     ScreenKind.abbrevMark => tr('Abbreviation marks'),
@@ -140,6 +165,7 @@ class _ScreenPageState extends State<ScreenPage> {
         _pack = updated;
         _reports.clear();
         _variants.clear();
+        _viewCache = null;
         _layer = editionLayer;
         _kind = null;
       });
@@ -164,16 +190,7 @@ class _ScreenPageState extends State<ScreenPage> {
     }
     final report = _reportFor(_layer);
     final variants = _variantsFor(_layer);
-
-    final activeKind = _kind != null && (report.counts[_kind] ?? 0) > 0 ? _kind : null;
-    final shownFindings = [
-      for (final f in report.findings)
-        if (activeKind == null || f.kind == activeKind) f,
-    ];
-    final activeKinds = [
-      for (final k in ScreenKind.values)
-        if ((report.counts[k] ?? 0) > 0) k,
-    ];
+    final (:activeKind, :shownFindings, :activeKinds) = _viewFor(report);
 
     final hasLayers = _hasEdition && _tab != _ScreenTab.doubts;
     final hasKinds = _tab == _ScreenTab.issues && activeKinds.length > 1;

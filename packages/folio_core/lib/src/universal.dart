@@ -1,9 +1,20 @@
 /// The names of Universal Dependencies in words.
 library;
 
+const _featuresCacheLimit = 1024;
+final _featuresCache = <String, String>{};
+
 /// Explains features such as `Case=Nom|Number=Sing`. What has no name here is
 /// shown as it is.
 String explainFeatures(String features) {
+  final cached = _featuresCache[features];
+  if (cached != null) return cached;
+  final result = _explainFeatures(features);
+  if (_featuresCache.length >= _featuresCacheLimit) _featuresCache.clear();
+  return _featuresCache[features] = result;
+}
+
+String _explainFeatures(String features) {
   // Such as `Person[suffix]=3`, for a pronoun at the end of a Hebrew word.
   if (features.contains('[suffix]')) {
     final (own, suffix) = (<String>[], <String>[]);
@@ -103,8 +114,14 @@ String explainWordClass(String pos) =>
 
 /// What a word is to the one it depends on, such as `nsubj`.
 String explainRelation(String relation) {
-  final parts = relation.split(':');
-  return _relations[relation] ?? _relations[parts.first] ?? relation;
+  final exact = _relations[relation];
+  if (exact != null) return exact;
+  final colon = relation.indexOf(':');
+  if (colon >= 0) {
+    final base = _relations[relation.substring(0, colon)];
+    if (base != null) return base;
+  }
+  return relation;
 }
 
 const _relations = {

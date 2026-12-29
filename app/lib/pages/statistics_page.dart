@@ -38,6 +38,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   Object? _error;
   late List<WordCount> _telling, _frequent;
   late final _spread = spread(_pack, widget.hits!);
+  (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
 
   @override
   void initState() {
@@ -45,19 +46,49 @@ class _StatisticsPageState extends State<StatisticsPage> {
     _count();
   }
 
+  List<int> _passagesOf(String part) {
+    final exact = _pack.findExact(part);
+    final children = _pack.childrenOf(part);
+    if (exact == null) return children;
+    if (children.isEmpty) return [exact];
+    // Rare: a pack has both an exact ref `part` and sub-refs `part.*`.
+    final out = <int>[];
+    var inserted = false;
+    for (final p in children) {
+      if (!inserted && exact < p) {
+        out.add(exact);
+        inserted = true;
+      }
+      out.add(p);
+    }
+    if (!inserted) out.add(exact);
+    return out;
+  }
+
   void _count() {
     if (widget.hits case final hits?) {
       _telling = _statistics.near(hits);
       return;
     }
-    final passages = _part == null
-        ? null
-        : [
-            for (var p = 0; p < _pack.passageCount; p++)
-              if (_pack.partOf(p) == _part) p,
-          ];
+    final passages = _part == null ? null : _passagesOf(_part!);
     _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40);
     _frequent = _statistics.frequent(passages: passages, limit: 40);
+  }
+
+  List<PackInfo> _othersFor(List<ShelfItem> items) {
+    final info = _pack.info;
+    if (_othersCache case (final cachedItems, final cachedId, final others)
+        when identical(cachedItems, items) && cachedId == info.id) {
+      return others;
+    }
+    final lang = info.language.split('-').first;
+    final others = [
+      for (final i in items)
+        if (i.info.id != info.id && isText(i.info) && i.info.language.split('-').first == lang)
+          i.info,
+    ];
+    _othersCache = (items, info.id, others);
+    return others;
   }
 
   Future<void> _compare(String? id) async {
@@ -82,13 +113,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   @override
   Widget build(BuildContext context) {
     final info = _pack.info, hits = widget.hits;
-    final others = [
-      for (final i in ShelfScope.of(context).items)
-        if (i.info.id != info.id &&
-            isText(i.info) &&
-            i.info.language.split('-').first == info.language.split('-').first)
-          i.info,
-    ];
+    final others = _othersFor(ShelfScope.of(context).items);
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     return Scaffold(
       appBar: AppBar(

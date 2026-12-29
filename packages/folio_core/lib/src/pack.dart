@@ -120,23 +120,42 @@ void _layer(
 class Strings {
   Strings._(this._offsets, this._data);
 
+  static const _pageShift = 8;
+  static const _pageSize = 1 << _pageShift;
+  static const _pageMask = _pageSize - 1;
+  static const _flatLimit = 4096;
+
   final Uint32List _offsets;
   final Uint8List _data;
-  late final List<String?> _cache = List.filled(length, null);
+  List<String?>? _flatCache;
+  List<List<String?>?>? _pagedCache;
 
   int get length => _offsets.length - 1;
 
-  String operator [](int i) {
-    final cached = _cache[i];
-    if (cached != null) return cached;
+  String _decode(int i) {
     final start = _offsets[i], end = _offsets[i + 1];
-    if (start == end) return _cache[i] = '';
+    if (start == end) return '';
     for (var j = start; j < end; j++) {
       if (_data[j] >= 0x80) {
-        return _cache[i] = utf8.decode(Uint8List.sublistView(_data, start, end));
+        return utf8.decode(Uint8List.sublistView(_data, start, end));
       }
     }
-    return _cache[i] = String.fromCharCodes(_data, start, end);
+    return String.fromCharCodes(_data, start, end);
+  }
+
+  String operator [](int i) {
+    final len = length;
+    if (len <= _flatLimit) {
+      final cache = _flatCache ??= List<String?>.filled(len, null);
+      return cache[i] ??= _decode(i);
+    }
+    final pages = _pagedCache ??= List<List<String?>?>.filled(
+      (len + _pageSize - 1) >> _pageShift,
+      null,
+    );
+    final pageIndex = i >> _pageShift;
+    final page = pages[pageIndex] ??= List<String?>.filled(_pageSize, null);
+    return page[i & _pageMask] ??= _decode(i);
   }
 
   /// Index of the first entry not before [value]; entries must be sorted.
@@ -296,6 +315,8 @@ class Pack {
   final Uint8List? Function(String) _section;
   final _layers = <String, Layer>{};
   late final Set<String> _layerNameSet = layerNames.toSet();
+  late final Layer? _textLayer = layer('text');
+  late final Layer? _afterLayer = layer('after');
 
   Uint8List _require(String name) =>
       _section(name) ?? (throw const FormatException('Truncated pack'));
@@ -619,7 +640,7 @@ class Pack {
 
   /// The first and the end token of the written word that [token] is part of.
   (int, int) writtenWord(int token) {
-    final after = layer('after')!;
+    final after = _afterLayer!;
     final passage = passageOf(token);
     var from = token, to = token + 1;
     while (from > start(passage) && after.value(from - 1).isEmpty) {
@@ -888,7 +909,7 @@ class Pack {
   /// The source text of tokens [from] up to [to], without trailing space.
   String text(int from, int to) {
     if (from >= to) return '';
-    final text = layer('text')!, after = layer('after')!;
+    final text = _textLayer!, after = _afterLayer!;
     if (from + 1 == to) {
       final word = text.value(from), gap = after.value(from).trimRight();
       return gap.isEmpty ? word.trimRight() : '$word$gap';

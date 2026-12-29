@@ -633,6 +633,7 @@ class _RowState extends State<_Row> {
       onWord: (token) => widget.onWord(pack, token),
       onCitation: isSource ? widget.onCitation : null,
       cursor: false,
+      handleTap: false,
     );
   }
 
@@ -782,11 +783,7 @@ class _RowState extends State<_Row> {
             : tr('Details of {0}, marked', [shownRef(ref, pack.info.references)]),
         excludeSemantics: true,
         onTap: widget.onPassage,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onPassage,
-          child: ConstrainedBox(constraints: rs.numberConstraints, child: numberBox),
-        ),
+        child: ConstrainedBox(constraints: rs.numberConstraints, child: numberBox),
       ),
     );
 
@@ -892,17 +889,14 @@ class _RowState extends State<_Row> {
             children: [for (final l in lines) lineRow(l), ?sourceDoubt],
           );
 
-    final Widget verseRow = MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          number,
-          const SizedBox(width: 8),
-          Expanded(child: content),
-          if (narrow) const SizedBox(width: 10),
-        ],
-      ),
+    final Widget verseRow = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        number,
+        const SizedBox(width: 8),
+        Expanded(child: content),
+        if (narrow) const SizedBox(width: 10),
+      ],
     );
     final Widget mainRow = widget.inRange
         ? DecoratedBox(

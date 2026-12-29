@@ -4,6 +4,9 @@ on:
   push:
     tags:
       - 'v*'
+  schedule:
+    # Build binaries nightly (at most once per 24h) only when code changed.
+    - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
       deploy_web:
@@ -29,11 +32,47 @@ on:
 
 permissions:
   contents: write
+  actions: read
+
+concurrency:
+  group: release-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
+  cancel-in-progress: false
 
 env:
   FLUTTER_VERSION: '3.50.4'
 
 jobs:
+  check:
+    name: Check for binary changes
+    if: github.event_name == 'schedule' && vars.NIGHTLY_BINARIES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      changed: ${{ steps.decide.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: tree:0
+      - name: Compare with the last successful nightly build
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changed=false
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          paths=(app packages pubspec.yaml pubspec.lock .github/workflows/release.yml)
+          if [ -n "$last" ] && git cat-file -e "$last^{commit}"; then
+            git diff --quiet "$last" HEAD -- "${paths[@]}" || changed=true
+          elif [ -n "$(git log -1 --since='24 hours ago' --format=%H -- "${paths[@]}")" ]; then
+            changed=true
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
   measure:
     name: Measure deployed reader without publishing
     if: github.event_name == 'workflow_dispatch' && inputs.verify_reader && !inputs.deploy_web
@@ -126,13 +165,13 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 python3 -B -m unittest discover -s tool -p 'test_verify_catalog.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
+            packages/folio_core/test/{manuscript_apparatus,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
             packages/folio_import/test/{alto,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,hq_etext,learning_gltp,lta,moss_learning_reader,neoplatonic,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,vn_links,work_corpus}_test.dart \
             packages/folio_translate/test/htr_abi_test.dart \
             packages/folio_tools/test/{aids,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,learning_commands,ocr_export,parallel_navigation,reading_parity_commands,tools,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
-            test/{views,arabic_dictionary,compact_dictionaries,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation,parallel_scroll}_test.dart \
+            test/{scholarly_views,views,arabic_dictionary,compact_dictionaries,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation,parallel_scroll}_test.dart \
             test/{crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
       - name: Configure git
         run: |
@@ -142,7 +181,7 @@ jobs:
         id: publish
         run: |
           before=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
-          ./tool/deploy_web.sh
+          nice -n 10 ./tool/deploy_web.sh
           after=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
           if [ "$before" != "$after" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
@@ -196,7 +235,9 @@ jobs:
 
   cli:
     name: Build CLI (${{ matrix.target }})
-    if: github.event_name == 'push' || inputs.build_cli
+    needs: check
+    if: >-
+      !cancelled() && (github.event_name == 'push' || inputs.build_cli || needs.check.outputs.changed == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -242,7 +283,9 @@ jobs:
 
   app-android:
     name: Build App (Android)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: >-
+      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -275,7 +318,9 @@ jobs:
 
   app-linux:
     name: Build App (Linux x64)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: >-
+      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -304,7 +349,9 @@ jobs:
 
   app-windows:
     name: Build App (Windows x64)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: >-
+      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -332,7 +379,9 @@ jobs:
 
   app-macos:
     name: Build App (macOS arm64, and for the App Store)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: >-
+      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -366,7 +415,9 @@ jobs:
 
   app-ios:
     name: Build App (iOS for the App Store, unsigned)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: >-
+      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4

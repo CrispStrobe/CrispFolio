@@ -20,7 +20,7 @@ part 'line_editor.dart';
 
 /// One transcribed manuscript line with its pixel geometry on a folio scan.
 class FolioLine {
-  const FolioLine({
+  FolioLine({
     required this.passage,
     required this.ref,
     required this.region,
@@ -30,7 +30,7 @@ class FolioLine {
     this.confidence,
     this.doubtful = false,
     this.doubtReason,
-  });
+  }) : bounds = bbox ?? _boundsOf(polygon) ?? _boundsOf(baseline);
 
   final int passage;
   final String ref;
@@ -43,7 +43,7 @@ class FolioLine {
   final String? doubtReason;
 
   /// Bounding rectangle derived from [bbox], [polygon], or [baseline].
-  Rect? get bounds => bbox ?? _boundsOf(polygon) ?? _boundsOf(baseline);
+  final Rect? bounds;
 
   /// Whether pixel point [point] falls inside this line's polygon or box.
   bool contains(Offset point) {
@@ -70,7 +70,7 @@ class FolioMargin {
 
 /// One manuscript folio with its scan dimensions, image reference, lines, and marginalia.
 class FolioPage {
-  const FolioPage({
+  FolioPage({
     required this.folio,
     required this.image,
     required this.width,
@@ -80,7 +80,7 @@ class FolioPage {
     required this.lines,
     required this.margins,
     this.hasDimensions = true,
-  });
+  }) : doubtCount = _countDoubts(lines);
 
   final String folio;
   final String image;
@@ -91,8 +91,15 @@ class FolioPage {
   final List<FolioLine> lines;
   final List<FolioMargin> margins;
   final bool hasDimensions;
+  final int doubtCount;
 
-  int get doubtCount => lines.where((l) => l.doubtful).length;
+  static int _countDoubts(List<FolioLine> lines) {
+    var count = 0;
+    for (final l in lines) {
+      if (l.doubtful) count++;
+    }
+    return count;
+  }
 
   /// Network URL if [image] is an HTTP(S) URI (such as an IIIF image request).
   Uri? get imageUrl {
@@ -102,12 +109,37 @@ class FolioPage {
   }
 }
 
+final _folioPagesCache = Expando<List<FolioPage>>();
+final _whitespace = RegExp(r'\s+');
+
 /// Whether [pack] contains manuscript line coordinates suitable for [FolioScanView].
-bool hasFolioGeometry(Pack pack) => folioPagesOf(pack).isNotEmpty;
+bool hasFolioGeometry(Pack pack) {
+  if (_folioPagesCache[pack] case final cached?) return cached.isNotEmpty;
+  if (pack.passageCount == 0) return false;
+  for (final a in pack.annotations) {
+    if (a.start >= pack.tokenCount) continue;
+    if (a.type == 'line') {
+      if (_parseRect(a.data['bbox']) != null ||
+          _parseOffsets(a.data['polygon']).isNotEmpty ||
+          _parseOffsets(a.data['baseline']).isNotEmpty) {
+        return true;
+      }
+    } else if (a.type == 'page') {
+      if ((a.data['image'] ?? '').isNotEmpty ||
+          (_positiveDimension(a.data['width']) != null &&
+              _positiveDimension(a.data['height']) != null)) {
+        return true;
+      }
+    }
+  }
+  _folioPagesCache[pack] = const <FolioPage>[];
+  return false;
+}
 
 /// Extracts folio geometry from [pack]'s `page`, `line`, `doubt`, and marginal `note` annotations.
 List<FolioPage> folioPagesOf(Pack pack) {
-  if (pack.passageCount == 0) return const [];
+  if (_folioPagesCache[pack] case final cached?) return cached;
+  if (pack.passageCount == 0) return _folioPagesCache[pack] = const <FolioPage>[];
   final pageAnns = [
     for (final a in pack.annotations)
       if (a.type == 'page') a,
@@ -221,7 +253,7 @@ List<FolioPage> folioPagesOf(Pack pack) {
       ),
     );
   }
-  return pages;
+  return _folioPagesCache[pack] = List<FolioPage>.unmodifiable(pages);
 }
 
 double? _positiveDimension(String? value) {
@@ -231,15 +263,19 @@ double? _positiveDimension(String? value) {
 
 /// Returns the index in [pages] containing [passage], or the nearest preceding folio.
 int folioIndexForPassage(List<FolioPage> pages, int passage) {
-  if (pages.isEmpty) return 0;
-  for (var i = 0; i < pages.length; i++) {
-    if (passage >= pages[i].firstPassage && passage <= pages[i].lastPassage) return i;
+  if (pages.isEmpty || passage < pages.first.firstPassage) return 0;
+  var low = 0, high = pages.length - 1;
+  while (low < high) {
+    final mid = (low + high + 1) >> 1;
+    pages[mid].firstPassage <= passage ? low = mid : high = mid - 1;
   }
-  var best = 0;
-  for (var i = 0; i < pages.length; i++) {
-    if (pages[i].firstPassage <= passage) best = i;
+  if (passage <= pages[low].lastPassage) {
+    // When consecutive folios share a boundary passage, return the earliest matching folio.
+    while (low > 0 && pages[low - 1].lastPassage >= passage) {
+      low--;
+    }
   }
-  return best;
+  return low;
 }
 
 /// Interactive folio scan viewer with line-polygon/baseline overlays and doubt inspection.
@@ -970,6 +1006,43 @@ class _FolioOverlayPainter extends CustomPainter {
       }
     }
 
+    final activeFillPaint = Paint()
+      ..color = colors.primary.withValues(alpha: 0.22)
+      ..style = PaintingStyle.fill;
+    final activeStrokePaint = Paint()
+      ..color = colors.primary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0;
+    final doubtFillPaint = showDoubts
+        ? (Paint()
+            ..color = colors.errorContainer.withValues(alpha: 0.45)
+            ..style = PaintingStyle.fill)
+        : null;
+    final doubtStrokePaint = showDoubts
+        ? (Paint()
+            ..color = colors.error.withValues(alpha: 0.85)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5)
+        : null;
+    final doubtBaselinePaint = showDoubts
+        ? (Paint()
+            ..color = colors.error.withValues(alpha: 0.8)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0)
+        : null;
+    final lineStrokePaint = showLines
+        ? (Paint()
+            ..color = colors.outline.withValues(alpha: 0.4)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0)
+        : null;
+    final lineBaselinePaint = showLines
+        ? (Paint()
+            ..color = colors.tertiary.withValues(alpha: 0.45)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0)
+        : null;
+
     for (final line in page.lines) {
       final isActive = line.passage == activePassage;
       final isDoubt = showDoubts && line.doubtful;
@@ -977,41 +1050,15 @@ class _FolioOverlayPainter extends CustomPainter {
       final path = pathFor(line);
       if (path != null) {
         if (isActive) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.primary.withValues(alpha: 0.22)
-              ..style = PaintingStyle.fill,
-          );
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.primary
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 2.0,
-          );
+          canvas
+            ..drawPath(path, activeFillPaint)
+            ..drawPath(path, activeStrokePaint);
         } else if (isDoubt) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.errorContainer.withValues(alpha: 0.45)
-              ..style = PaintingStyle.fill,
-          );
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.error.withValues(alpha: 0.85)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.5,
-          );
+          canvas
+            ..drawPath(path, doubtFillPaint!)
+            ..drawPath(path, doubtStrokePaint!);
         } else if (showLines) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = colors.outline.withValues(alpha: 0.4)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.0,
-          );
+          canvas.drawPath(path, lineStrokePaint!);
         }
       }
       if (line.baseline.length >= 2 && (isActive || showLines)) {
@@ -1022,14 +1069,11 @@ class _FolioOverlayPainter extends CustomPainter {
         }
         canvas.drawPath(
           bp,
-          Paint()
-            ..color = isActive
-                ? colors.primary
-                : isDoubt
-                ? colors.error.withValues(alpha: 0.8)
-                : colors.tertiary.withValues(alpha: 0.45)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = isActive ? 2.0 : 1.0,
+          isActive
+              ? activeStrokePaint
+              : isDoubt
+              ? doubtBaselinePaint!
+              : lineBaselinePaint!,
         );
       }
     }
@@ -1070,7 +1114,7 @@ Rect? _parseRect(String? raw) {
 List<Offset> _parseOffsets(String? raw) {
   if (raw == null || raw.trim().isEmpty) return const [];
   final out = <Offset>[];
-  for (final pair in raw.trim().split(RegExp(r'\s+'))) {
+  for (final pair in raw.trim().split(_whitespace)) {
     final parts = pair.split(',');
     if (parts.length != 2) continue;
     final x = double.tryParse(parts[0]), y = double.tryParse(parts[1]);
