@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'fold.dart';
+
 /// A catalogue assertion of passage coverage, with an independently visible
 /// precision and dating basis. It is not a transcription or variant reading.
 class QuranWitness {
@@ -65,6 +67,7 @@ class QuranWitnessIndex {
         }
         ranges.add((a, b));
       }
+      ranges.sort((a, b) => a.$1.compareTo(b.$1));
       witnesses.add(
         QuranWitness(
           id: id,
@@ -84,10 +87,16 @@ class QuranWitnessIndex {
     return QuranWitnessIndex._(List.unmodifiable(lengths), List.unmodifiable(witnesses));
   }
 
+  static final _digits = RegExp(r'^[0-9٠-٩۰-۹]+$');
+  static int? parseNumber(String text) {
+    final digits = text.trim();
+    return _digits.hasMatch(digits) ? int.tryParse(fold(digits, 'ar'), radix: 10) : null;
+  }
+
   int ordinal(String ref) {
     final parts = ref.split(RegExp(r'[:.]'));
     if (parts.length != 2) throw const FormatException('Use sūra:āya');
-    final s = int.tryParse(parts[0]), a = int.tryParse(parts[1]);
+    final s = parseNumber(parts[0]), a = parseNumber(parts[1]);
     if (s == null || a == null || s < 1 || s > lengths.length || a < 1 || a > lengths[s - 1]) {
       throw const FormatException('Reference out of range');
     }
@@ -127,12 +136,18 @@ class QuranWitnessIndex {
   List<int> coverage(Iterable<QuranWitness> selected) {
     final counts = List<int>.filled(6236, 0);
     for (final m in selected.where((m) => m.counted)) {
-      final seen = <int>{};
+      // Sorted intervals let us skip overlaps without allocating a set of
+      // thousands of verse numbers for every complete manuscript.
+      var next = 0;
       for (final (a, b) in m.ranges) {
-        for (var i = a; i <= b; i++) {
-          if (seen.add(i)) counts[i]++;
-        }
+        if (b < next) continue;
+        counts[a < next ? next : a]++;
+        next = b + 1;
+        if (next < counts.length) counts[next]--;
       }
+    }
+    for (var i = 1; i < counts.length; i++) {
+      counts[i] += counts[i - 1];
     }
     return counts;
   }
@@ -151,8 +166,11 @@ class QuranMaterialParallel {
       final uri = Uri.parse(r['source_url'] as String);
       if (uri.scheme != 'https' ||
           uri.host != 'islamicworks.vercel.app' ||
-          r['licence'] != 'CC-BY-4.0')
+          !uri.path.startsWith('/evidence/') ||
+          r['credit'] != 'Early Islamic Works' ||
+          r['licence'] != 'CC-BY-4.0') {
         throw const FormatException('Unknown evidence source');
+      }
       results.add(
         QuranMaterialParallel(
           r['title'] as String,
@@ -166,10 +184,36 @@ class QuranMaterialParallel {
     return List.unmodifiable(results);
   }
 
+  /// Keep all cited ranges together when a single object cites a verse
+  /// both on its own and as part of a longer passage.
+  static List<List<QuranMaterialParallel>> forVerse(
+    QuranWitnessIndex index,
+    String ref,
+    Iterable<QuranMaterialParallel> parallels,
+  ) {
+    final ordinal = index.ordinal(ref);
+    final groups = <Uri, List<QuranMaterialParallel>>{};
+    for (final parallel in parallels) {
+      if (parallel._covers(index, ordinal)) {
+        (groups[parallel.source] ??= []).add(parallel);
+      }
+    }
+    return groups.values.toList(growable: false);
+  }
+
   bool covers(QuranWitnessIndex index, String ref) {
-    final split = target.split('-');
     try {
-      final n = index.ordinal(ref), a = index.ordinal(split.first);
+      return _covers(index, index.ordinal(ref));
+    } on FormatException {
+      return false;
+    }
+  }
+
+  bool _covers(QuranWitnessIndex index, int n) {
+    final split = target.split('-');
+    if (split.length > 2) return false;
+    try {
+      final a = index.ordinal(split.first);
       final b = split.length == 1
           ? a
           : index.ordinal('${split.first.split(':').first}:${split.last}');

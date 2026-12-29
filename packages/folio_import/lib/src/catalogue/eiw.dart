@@ -56,8 +56,9 @@ CatalogueEntry _eiwHistoricalTranslation({
         }
         addPassage(pack, fields[0], fields[1]);
       }
-      if (pack.passageCount != passages)
+      if (pack.passageCount != passages) {
         throw const FormatException('Incomplete Early Islamic Works reading');
+      }
       return ImportResult(pack);
     },
   );

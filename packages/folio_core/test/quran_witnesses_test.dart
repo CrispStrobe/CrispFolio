@@ -55,4 +55,85 @@ void main() {
       'two',
     ]);
   });
+
+  test('coverage handles unsorted, nested and disjoint intervals and the final verse', () {
+    final index = QuranWitnessIndex.parse(
+      jsonEncode({
+        'licence': 'CC-BY-4.0',
+        'credit': 'Early Islamic Works',
+        'v': [for (final s in suras) s.verses],
+        'mss': [
+          for (final id in ['a', 'b'])
+            {
+              'id': id,
+              'name': id,
+              'date': '',
+              'early': 600,
+              'late': 700,
+              'script': [],
+              'material': '',
+              'region': '',
+              'p': 'exact',
+              'r': [
+                [6235, 6235],
+                [9, 17],
+                [0, 2],
+                [4, 5],
+                [4, 4],
+                [12, 18],
+                [1, 1],
+              ],
+            },
+        ],
+      }),
+    );
+    final counts = index.coverage(index.select());
+    expect(counts.take(10), [2, 2, 2, 0, 2, 2, 0, 0, 0, 2]);
+    expect(counts.last, 2);
+    expect(counts.where((c) => c == 2), hasLength(16));
+    expect(index.ordinal('١١٤ : ٦'), 6235);
+    expect(index.ordinal('۱۱۴.۶'), 6235);
+    expect(QuranWitnessIndex.parseNumber('۷۵۰'), 750);
+    expect(() => index.ordinal('0x1:2'), throwsFormatException);
+  });
+
+  test('one material object can cite overlapping ranges, separate from manuscripts', () {
+    final index = QuranWitnessIndex.parse(
+      jsonEncode({
+        'licence': 'CC-BY-4.0',
+        'credit': 'Early Islamic Works',
+        'v': [for (final s in suras) s.verses],
+        'mss': [],
+      }),
+    );
+    Map<String, String> row(String id, String target) => {
+      'licence': 'CC-BY-4.0',
+      'credit': 'Early Islamic Works',
+      'source_url': 'https://islamicworks.vercel.app/evidence/$id',
+      'target': target,
+      'title': id,
+      'date': '',
+      'region': '',
+    };
+    final evidence = QuranMaterialParallel.parse(
+      jsonEncode([row('coin', '112:1'), row('coin', '112:1-4'), row('wall', '112:1')]),
+    );
+    final groups = QuranMaterialParallel.forVerse(index, '١١٢:١', evidence);
+    expect(groups.map((group) => group.first.title), ['coin', 'wall']);
+    expect(groups.first.map((m) => m.target), ['112:1', '112:1-4']);
+    expect(
+      QuranMaterialParallel.forVerse(index, '112:4', evidence).single.single.target,
+      '112:1-4',
+    );
+    expect(QuranMaterialParallel.forVerse(index, '113:1', evidence), isEmpty);
+    expect(index.forVerse('112:1', index.select()), isEmpty);
+    expect(
+      () => QuranMaterialParallel.parse(
+        jsonEncode([
+          {...row('coin', '112:1'), 'credit': 'Unknown'},
+        ]),
+      ),
+      throwsFormatException,
+    );
+  });
 }

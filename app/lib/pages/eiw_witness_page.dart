@@ -78,7 +78,7 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
           return const Center(child: CircularProgressIndicator());
         }
         final index = snapshot.data!;
-        final by = int.tryParse(year.text.trim());
+        final by = QuranWitnessIndex.parseNumber(year.text);
         final selected = index.select(
           byYear: by,
           earliest: earliest,
@@ -173,7 +173,8 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
                       title: Text('${s.number}. ${s.name} — $covered/${s.verses}'),
                       subtitle: LinearProgressIndicator(value: covered / s.verses),
                       onTap: () => setState(() {
-                        reference.text = '${s.number}:1';
+                        final first = group.indexWhere((value) => value > 0);
+                        reference.text = '${s.number}:${first < 0 ? 1 : first + 1}';
                         showCoverage = false;
                       }),
                     );
@@ -187,9 +188,11 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
               FutureBuilder<List<QuranMaterialParallel>>(
                 future: evidence,
                 builder: (context, snap) {
-                  final matches = (snap.data ?? const <QuranMaterialParallel>[])
-                      .where((m) => m.covers(index, reference.text.trim()))
-                      .toList();
+                  final matches = QuranMaterialParallel.forVerse(
+                    index,
+                    reference.text.trim(),
+                    snap.data ?? const <QuranMaterialParallel>[],
+                  );
                   if (matches.isEmpty) return const SizedBox.shrink();
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,12 +200,21 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
                       Text(
                         tr('Inscriptions and other parallels · excluded from the manuscript count'),
                       ),
-                      for (final m in matches)
+                      for (final citations in matches)
                         ListTile(
-                          title: Text(m.title),
-                          subtitle: Text('${m.target} · ${m.date} · ${m.region}'),
+                          title: Text(citations.first.title),
+                          subtitle: Text(
+                            [
+                              citations.map((m) => m.target).toSet().join(', '),
+                              citations.first.date,
+                              citations.first.region,
+                            ].where((value) => value.isNotEmpty).join(' · '),
+                          ),
                           trailing: const Icon(Icons.open_in_new),
-                          onTap: () => launchUrl(m.source, mode: LaunchMode.externalApplication),
+                          onTap: () => launchUrl(
+                            citations.first.source,
+                            mode: LaunchMode.externalApplication,
+                          ),
                         ),
                     ],
                   );

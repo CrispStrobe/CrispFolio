@@ -1,4 +1,6 @@
 import gzip
+import hashlib
+from eiw_evidence_links import derive
 import json
 import unittest
 from pathlib import Path
@@ -19,6 +21,44 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(coverage(cov,650,earliest=True)[0][:5],[1,1,1,2,1])
         self.assertEqual(coverage(cov,script='Hijazi')[0][:5],[1,1,1,1,0])
         self.assertEqual(coverage(cov,region='FR')[0][:5],[0,0,0,1,1])
+
+    def test_catalogue_receipt_and_evidence(self):
+        folder = Path(__file__).resolve().parent / "eiw_catalogue_snapshot"
+        assets = folder.parents[1] / "app/assets"
+        receipt = json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
+        for name, metadata in receipt["files"].items():
+            with self.subTest(name=name):
+                data = (folder / name).read_bytes()
+                self.assertEqual(len(data), metadata["bytes"])
+                self.assertEqual(hashlib.sha256(data).hexdigest(), metadata["sha256"])
+        for kind, count in receipt["counts"].items():
+            with gzip.open(folder / f"{kind}.jsonl.gz", "rt", encoding="utf-8") as source:
+                ids = [json.loads(line)["id"] for line in source]
+                self.assertEqual(len(ids), count)
+                self.assertEqual(len(set(ids)), count)
+        self.assertEqual((assets / "eiw_quran_coverage.json.gz").read_bytes(),
+                         (folder / "quran-coverage.json.gz").read_bytes())
+        links = json.loads((assets / "eiw_evidence_links.json").read_text(encoding="utf-8"))
+        self.assertEqual(links, derive(folder))
+        self.assertTrue(all(link["source_url"].startswith("https://islamicworks.vercel.app/evidence/")
+                            for link in links))
+
+    def test_offline_reader_snapshot(self):
+        path = Path(__file__).resolve().parents[1] / "app/assets/eiw_quran_coverage.json.gz"
+        with gzip.open(path, "rt", encoding="utf-8") as source:
+            data = json.load(source)
+        self.assertEqual((data["credit"], data["licence"]), ("Early Islamic Works", "CC-BY-4.0"))
+        self.assertEqual((len(data["v"]), sum(data["v"])), (114, 6236))
+        self.assertEqual(len(data["mss"]), len({m["id"] for m in data["mss"]}))
+        for witness in data["mss"]:
+            self.assertRegex(witness["id"], r"^[a-z0-9][a-z0-9-]*$")
+            self.assertLessEqual(witness["early"], witness["late"])
+            for first, last in witness["r"]:
+                self.assertTrue(0 <= first <= last < 6236)
+        counts, selected = coverage(data)
+        self.assertEqual(sum(n > 0 for n in counts), 6236)
+        self.assertEqual(counts[2], sum(any(a <= 2 <= b for a, b in m["r"]) for m in selected))
+        self.assertTrue(all(not m.get("pen") and m["p"] in COUNTED for m in selected))
 
     def test_link_is_not_edition(self):
         rows=[{"id":i,"title":i,"links":[{"label":"Fihrist","url":"https://raw.githubusercontent.com/OpenITI/0400AH/master/data/0385IbnNadim/0385IbnNadim.Fihrist/0385IbnNadim.Fihrist.JK000001-ara1"}]} for i in ("lost-a","lost-b")]
