@@ -52,6 +52,19 @@ void main() {
     expect(editionPassages(en, 2, gr), isNull);
     expect(editionPassages(en, 4, gr), isNull);
   });
+  test('Herodotus proems and divergent Godley section numbers are bidirectional', () {
+    final m = _pack(_ma, ['1.p1'], revision: '53879f98fbbf37d88e2d05e9874eb2b66d1fc68d');
+    expect(editionPassages(en, 0, m)!.reference, '1.p1');
+    expect(editionPassages(m, 0, gr)!.reference, '1.1.0');
+    expect(editionPassages(gr, 0, en)!.reference, '1.1.pr');
+    final g = _pack(_gr, ['6.58.3', '7.37.3']);
+    final e = _pack(_en, ['7.37.4', '6.58.6']);
+    expect(editionPassages(g, 0, e)!.passages, [1]);
+    expect(editionPassages(e, 0, g)!.reference, '7.37.3');
+    expect(editionPassages(e, 0, g)!.exact, isFalse);
+    expect(editionPassages(g, 0, _pack(_en, ['6.58.3', '6.58.6'])), isNull);
+    expect(editionPassages(g, 0, _pack(_en, ['6.58.6', '6.58.6'])), isNull);
+  });
   test('never substitute nearby chapters or introductory matter', () {
     for (final p in [-1, 0, 1, 5, 6]) {
       expect(editionPassages(ma, p, en), isNull);
@@ -252,16 +265,19 @@ void main() {
   final dir = Platform.environment['FOLIO_HERODOTUS_REFS'];
   if (dir != null) {
     test('complete Herodotus reference lists round-trip across all three editions', () {
-      Pack load(String id, String filename) =>
-          _pack(id, File('$dir/$filename.refs').readAsLinesSync());
+      Pack load(String id, String filename) => _pack(
+        id,
+        File('$dir/$filename.refs').readAsLinesSync(),
+        revision: id == _ma ? '53879f98fbbf37d88e2d05e9874eb2b66d1fc68d' : null,
+      );
       final m = load(_ma, 'en-tei'), e = load(_en, 'eng2'), g = load(_gr, 'grc2');
       for (final (source, target, count) in [
-        (m, e, 1533),
-        (m, g, 1532),
-        (e, m, 4334),
-        (g, m, 4331),
-        (e, g, 4326),
-        (g, e, 4326),
+        (m, e, 1535),
+        (m, g, 1534),
+        (e, m, 4338),
+        (g, m, 4335),
+        (e, g, 4335),
+        (g, e, 4335),
       ]) {
         var matched = 0;
         for (var i = 0; i < source.passageCount; i++) {

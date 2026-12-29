@@ -840,6 +840,25 @@ class _TeiWalker {
   static final _inBrackets = RegExp(r'^[(\[<]([^)\]>]*)[)\]>]\.?$');
 
   void _read(XmlElement e, String name) {
+    // A TGN or Perseus label precedes the printed place in some Perseus texts.
+    // It is gazetteer metadata, not a second part of the place name.
+    if (name == 'name' &&
+        e.getAttribute('type') == 'place' &&
+        _result.pack.info.id.contains('.perseus-')) {
+      final key = e.getAttribute('key');
+      final labels = e.findElements('reg').toList();
+      if (key != null &&
+          (key.startsWith('tgn,') || key.startsWith('perseus,')) &&
+          labels.length == 1) {
+        final reading = e.children.where((n) => n != labels.single);
+        if (reading.any((n) => (n is XmlText ? n.value : n.innerText).trim().isNotEmpty)) {
+          final start = _text.length;
+          reading.forEach(_node);
+          _mark('place', start, {'key': key, 'text': _plain(labels.single)});
+          return;
+        }
+      }
+    }
     // Perseus writes "tr" for lines that only the translation has, and "#Χάρων"
     // for a speaker.
     final n = switch (e.getAttribute('n')) {

@@ -119,7 +119,8 @@ def rows(root=REGISTRY.parent):
     v=next(r["variants"] for r in records(reg) if r["variants"]["format"]=="xml")
     cells=["tlg0016.tlg001.macaulay-eng1","en",max(1,round(v["bytes"]/1000)),
         "Herodotus","Histories",reg["edition"],"|".join((v["path"],rev,v["sha256"])),
-        v["licence"],v["credit"],"plain","","","",v["notes"],reg["source_url"]]
+        v["licence"],v["credit"],"plain","","","",v["notes"].replace("Explicit source anchors only.",
+            "The reader separates 7.35 at Xerxes’ reaction using both Godley editions."),reg["source_url"]]
     yield [re.sub(r"\s+"," ",str(cell)).strip() for cell in cells]
 
 

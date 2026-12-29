@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/src/collections.dart';
 import 'package:folio_import/src/mtp.dart';
+import 'package:folio_import/src/tei.dart';
 import 'package:test/test.dart';
 
 Pack _read(String id, String body) {
@@ -25,6 +26,30 @@ Pack _read(String id, String body) {
 }
 
 void main() {
+  test('Godley place labels stay available outside the printed text', () {
+    final pack = Pack.open(
+      importTei(
+        '''<TEI><text><body><p>
+      <name type="place" key="tgn,1"><reg>Bodrum</reg><placeName>Halicarnassus</placeName></name>
+      and <name type="place" key="perseus,Tyrrhenia"><reg>Etruria</reg>Tyrrhenia</name>
+      and <name type="place" key="tgn,3"><reg>Memphis</reg></name>
+      </p></body></text></TEI>''',
+        PackInfo(
+          id: 'tlg0016.tlg001.perseus-eng2',
+          title: 'Test',
+          language: 'en',
+          licence: Licence.parse('CC0-1.0'),
+          source: 'fixture',
+          attribution: 'fixture',
+        ),
+      ).pack.build(),
+    );
+    expect(pack.passageText(0), 'Halicarnassus and Tyrrhenia and Memphis');
+    expect(pack.annotations.where((a) => a.type == 'place').map((a) => a.data['text']), [
+      'Bodrum',
+      'Etruria',
+    ]);
+  });
   test('Macaulay preserves the preface and notes without inventing sections', () {
     final pack = _read('tlg0016.tlg001.macaulay-eng1', '''
       <div type="preface"><p>Preface.</p></div>
@@ -180,7 +205,9 @@ void main() {
           }
           if (c.id == 'mtp-classics-a') {
             expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1454));
-            expect(pack.find('7.35'), isEmpty);
+            expect(pack.passageText(pack.findExact('7.34')!), endsWith('and broke it up.'));
+            expect(pack.passageText(pack.findExact('7.35')!), startsWith('Then when Xerxes heard'));
+            expect(pack.passageText(pack.findExact('7.35')!), endsWith('of the Hellespont.'));
             expect(pack.find('9.122'), hasLength(1));
           }
           if (expected.remove(w.id) case final n?) {

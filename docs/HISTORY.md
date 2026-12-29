@@ -4,6 +4,24 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release a364da26](https://github.com/CrispStrobe/CrispFolio/actions/runs/52503299156).**
+  Passed 591 Dart and 270 Flutter tests with six skips. The interlinear
+  tests exercise both canvas and accessible word taps, including a change
+  in accessibility mode during reading. Chromium opened Lane on the first
+  tap and reopened a saved Arabic text offline after restarting. Checked
+  the Hebrew clitic model digest and 52 Latin and scholastic catalogue
+  records against their published snapshots.
+- **[Parallel reader integration](https://github.com/CrispStrobe/CrispFolio/commit/326994ab29dfeecfbc0ae57f2c0010fae701d104).**
+  The local Chromium check opened Genesis 1:1 with Vulgata and Luther.
+  The toolbar, column headings and passage study offered 46 downloadable
+  editions, including searchable Elberfelder. Column swaps retain mapped
+  passages. Study filters share the bookmark row. Passage and note translation
+  allow a compatible local model or a selected service. Tests used a recording
+  service. The [offline Latin analyzer](LATIN_WORDS.md) traced *creāvit* to
+  *creo*. CLI checks used fixtures. Integrated the development work from
+  #203, #230, #233 and #247 and recorded the [Otzar receipt](OTZAR_NEXT.md).
+  The Thaqalayn staging archive and published output remain separate.
+
 - **[Pages release b347ec2c](https://github.com/CrispStrobe/CrispFolio/actions/runs/52486871187).**
   Passed 581 Dart and 210 Flutter tests with six skips. Verified all 239
   tracked assets and 85 model entries. The reader opened Lane on the first

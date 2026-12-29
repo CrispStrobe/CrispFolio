@@ -15,18 +15,6 @@ Active, scoped work ahead for CrispFolio.
 
 ---
 
-## Parallel reader integration · 29 December 2026
-
-Three contributors worked in parallel with one integration owner. A fresh
-Chromium profile opened `#/read/vulgata,luther/GEN.1.1` from the local web
-build using the Pages archives for both editions.
-
-- [x] **Editions** The toolbar, column headings and passage study share downloadable Bibles by book and licence. Genesis offered 46 downloads with Vulgata and Luther installed. Search includes Elberfelder. The reader checks exact passage mappings in installed editions.
-- [x] **Translation** The study pane identifies the passage or note, target language and result location. Choose Lingva, MyMemory, a configured provider or a compatible local model. Tests use a recording service.
-- [x] **Latin** The [offline analyzer](docs/LATIN_WORDS.md) identified *creāvit* from *creo* in Chromium. Native CrispNLP can inspect the selected token. Its CLI integration was tested with fixtures.
-- [x] **Reader and integration** Study filters share the bookmark row. Column changes retain the mapped passage and support swapping editions. Integrated the development branches and PRs #203, #230, #233 and #247. The Pages output and the staging-only Thaqalayn archive stay separate.
-- [ ] **Follow-up** Verify the native model on a release build. Evaluate contextual vowel length on independent prose and verse before offering a Latin display layer. Verify reader pins separately for the [Radak witnesses](docs/OTZAR_RADAK.md) and historical author batch. The [multilingual Otzar batch](docs/OTZAR_NEXT.md) has a verified receipt.
-
 ## 1. Releases, Web & Platform Packaging
 
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; verify which optional screens need an initial online visit; test retrying interrupted installs on low-storage phones so only complete editions appear on the shelf.
@@ -41,6 +29,12 @@ build using the Pages archives for both editions.
 ---
 
 ## 2. Reader, Study & Parallel Alignment
+
+### Parallel reading and Latin analysis
+
+- [ ] Verify token-level Latin analysis with the native CrispNLP helper in a release build.
+- [ ] Test contextual vowel length on independent prose and verse before adding a Latin display layer.
+- [ ] Check the reader pins for the [Radak witnesses](docs/OTZAR_RADAK.md) and historical author batch separately.
 
 ### Study Pane, Workspaces & Facsimiles
 
@@ -73,8 +67,10 @@ build using the Pages archives for both editions.
 - [ ] **ARI-03** Obtain independent human reviews of projected Bekker positions across Aristotle works (exact, ±5/±10 words, omissions, abstentions).
 - [ ] **ARI-04** Test continuous pane synchronization on physical devices, reconcile *Isagoge*, and extend independently reviewed pairs ([chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics)).
 - [ ] **ARI-05** Benchmark bilingual concordance latency and peak memory in a large installed library.
-- [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets. Local seven-method mBERT comparison completed on 108 Greek gold rows and 31 Alpheios Latin–English reference segments; no method met the 80% development precision target. The two Propertius examples are Tier B and reciprocal links are a proxy, not adjudicated gold. E5-small word extraction was weaker overall on the same samples; its narrowly precise Propertius entmax result and two-encoder agreement remain experimental. Pooled bidirectional E5 retrieval on split reference segments avoids positional clues and calibrates abstention on development only. LDLT Bellum Alexandrinum Latin/English TEI (both CC BY-SA 4.0, Tier B) supplies 320 paired editorial references after holds, not word gold; a 24/48-row E5 retrieval pilot achieved 41/48 and 44/48 held-out correct versus 10/48 each for length alone, with 41/42 forward accepted at a development-selected margin; consider the independently licensed English reader witness at its immutable revision via the normal verified publication route. Still need adjudicated Arabic–English and Latin prose word links, other requested language pairs, and physical-device benchmarks.
-  - Prose reference candidate (2026-12-29): [Valeria Irene Boano’s manually aligned *De Bello Alexandrino*](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818) is independent of the Propertius poetry sample. The [Latin–English annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf) reports 559 sentences/10,464 words and explicit many-to-many and unaligned cases; [individual passage 63](https://ugarit.ialigner.com/text.php?id=37892) exposes 25 translation pairs. Ugarit’s page footer is CC BY-SA 4.0; the corresponding [DLL edition/translation repository](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) is also CC BY-SA 4.0. Confirm the exact translation edition and alignment-export rights/format before acquisition (the [Scaife ATLAS set](https://atlas.perseus.tufts.edu/text-alignments/) has separate segment correspondences, not verified word gold). Freeze a work/translator-disjoint prose panel and development thresholds; retain one-to-many/null alignments, report precision, recall and coverage, and do not vendor benchmark text in store assets. No Ugarit annotation payload acquired or trained on.
+- [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets.
+  - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
+  - Separate works and translators across evaluation splits. Freeze development thresholds, preserve one-to-many and unaligned cases and report precision, recall and coverage on physical devices.
+  - Review the English *Bellum Alexandrinum* edition at its pinned revision for publication. Keep the [Scaife segment links](https://atlas.perseus.tufts.edu/text-alignments/) separate from independently reviewed word alignments.
 - [ ] **ARI-07** Validate comparative TEI exports against TEI schema, extend correction review, and keep estimated rows out of verified TMX units.
 - [ ] **Translation & semantic search benchmarks:** Run `packages/folio_tools/tool/compare_translations.dart` (doubt checks + chrF) on texts with printed translations; generate and publish semantic search indexes for additional Bible editions via `tool/publish_assets.py`.
 
