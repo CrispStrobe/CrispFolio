@@ -43,6 +43,51 @@ void main() {
     expect(statisticalEvidence[('ar', 'en')], isNull);
   });
 
+  test('experimental model evidence matches exact raw score receipt and direction', () {
+    final report = jsonDecode(
+      File('../docs/benchmarks/xlwa-model-operating-points.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final model = linkModels.singleWhere((m) => m.id == 'links-awesome');
+    expect(report['modelSha256'], model.sha256);
+    for (final row in (report['results'] as List).cast<Map<String, dynamic>>()) {
+      final pair = (row['pair'] as String).split('-');
+      final values = (row['test'] as List).cast<Map<String, dynamic>>().singleWhere(
+        (r) => r['threshold'] == .001,
+      );
+      final a = info('a', pair.first, 'bible'), b = info('b', pair.last, 'bible');
+      final evidence = neuralEvidenceFor(model, a, b, WordMatching.softmax)!;
+      expect(
+        [
+          evidence.pairs,
+          evidence.accepted,
+          evidence.proposed,
+          evidence.found,
+          evidence.requiredLinks,
+        ],
+        [
+          values['sentences'],
+          values['possibleHit'],
+          values['predicted'],
+          values['sureHit'],
+          values['sureTotal'],
+        ],
+      );
+      expect(neuralEvidenceFor(model, b, a, WordMatching.softmax), isNull);
+      expect(neuralEvidenceFor(model, a, b, WordMatching.inter), isNull);
+      expect(alignerSupport(model, a, b, canRun: true), AlignerSupport.experimental);
+    }
+    expect(rawNeuralEvidence.length, 3);
+    expect(
+      neuralEvidenceFor(
+        model,
+        info('a', 'grc', 'bible'),
+        info('b', 'en', 'bible'),
+        WordMatching.softmax,
+      ),
+      isNull,
+    );
+  });
+
   testWidgets('alignment evidence is only shown on request and does not change links', (
     tester,
   ) async {
@@ -63,6 +108,40 @@ void main() {
     await tapVisible(tester, find.text('Cancel'));
     expect(
       ActiveAlignment.of(await shelf.open('gr'), await shelf.open('en')).source,
+      AlignmentSource.none,
+    );
+  });
+
+  testWidgets('raw neural evidence is visible only in the experimental model details', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      verse('en', 'en', 'God truly made'),
+      verse('es', 'es', 'Dios realmente hizo'),
+    ]);
+    shelf
+      ..linkAlone = false
+      ..beside['en'] = 'es';
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of en'));
+    await tapVisible(tester, find.byTooltip('Reading view'));
+    await tapVisible(tester, find.text('Word by word').last);
+    await tapVisible(tester, find.byTooltip('Choose word aligner'));
+    expect(find.textContaining('391/424'), findsNothing);
+    final tile = find.ancestor(
+      of: find.text('awesome-align-co (mBERT)'),
+      matching: find.byType(ListTile),
+    );
+    await tapVisible(
+      tester,
+      find.descendant(of: tile, matching: find.byTooltip('Technical metadata')),
+    );
+    expect(find.textContaining('391/424 accepted links'), findsOneWidget);
+    expect(find.textContaining('391/483 reference links recovered'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    await tapVisible(tester, find.text('Cancel'));
+    expect(
+      ActiveAlignment.of(await shelf.open('en'), await shelf.open('es')).source,
       AlignmentSource.none,
     );
   });

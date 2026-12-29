@@ -165,10 +165,10 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 python3 -B -m unittest discover -s tool -p 'test_verify_catalog.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{manuscript_apparatus,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
-            packages/folio_import/test/{alto,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,hq_etext,learning_gltp,lta,moss_learning_reader,neoplatonic,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,vn_links,work_corpus}_test.dart \
+            packages/folio_core/test/{manuscript_apparatus,scholastic_refs,term_concordance,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,spans,translation,work_identity}_test.dart \
+            packages/folio_import/test/{alto,gutenberg,mtp,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,hq_etext,learning_gltp,lta,moss_learning_reader,neoplatonic,plato,quotations,scanned_columns,speakers,turns,vetera_commentaries,vn_links,work_corpus}_test.dart \
             packages/folio_translate/test/htr_abi_test.dart \
-            packages/folio_tools/test/{aids,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,learning_commands,ocr_export,parallel_navigation,reading_parity_commands,tools,who_speaks}_test.dart
+            packages/folio_tools/test/{aids,alignment_calibration,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,learning_commands,ocr_export,parallel_navigation,reading_parity_commands,tools,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
             test/{scholarly_views,views,arabic_dictionary,compact_dictionaries,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation,parallel_scroll}_test.dart \

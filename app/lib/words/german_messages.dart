@@ -7,6 +7,10 @@ const germanMessages = {
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
   "Missing or ambiguous Ambuda verse number":
       "Versnummer in der Ambuda-Ausgabe fehlt oder ist nicht eindeutig",
+  "Empty dataset": "Leerer Datensatz",
+  "Unexpected Yoga book boundary": "Unerwartete Buchgrenze in der Yoga-Ausgabe",
+  "Unexpected Yoga sūtra sequence": "Unerwartete Folge von Yoga-Sūtras",
+  "Incomplete Yoga edition": "Unvollständige Yoga-Ausgabe",
   "Unexpected Gutenberg identifier": "Unerwartete Gutenberg-Kennung",
   "Gold passage boundaries must not be rematched":
       "Die geprüften Abschnittsgrenzen müssen erhalten bleiben.",
