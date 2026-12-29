@@ -155,3 +155,51 @@ class QuranWitnessIndex {
     return counts;
   }
 }
+
+/// A source-identified inscription/document parallel. Keep this separate
+/// from the manuscript count and from evidence for variant readings.
+class QuranMaterialParallel {
+  const QuranMaterialParallel(
+    this.title,
+    this.date,
+    this.region,
+    this.target,
+    this.source,
+  );
+  final String title, date, region, target;
+  final Uri source;
+
+  static List<QuranMaterialParallel> parse(String json) {
+    final results = <QuranMaterialParallel>[];
+    for (final r in jsonDecode(json) as List) {
+      final uri = Uri.parse(r['source_url'] as String);
+      if (uri.scheme != 'https' ||
+          uri.host != 'islamicworks.vercel.app' ||
+          r['licence'] != 'CC-BY-4.0')
+        throw const FormatException('Unknown evidence source');
+      results.add(
+        QuranMaterialParallel(
+          r['title'] as String,
+          r['date'] as String,
+          r['region'] as String,
+          r['target'] as String,
+          uri,
+        ),
+      );
+    }
+    return List.unmodifiable(results);
+  }
+
+  bool covers(QuranWitnessIndex index, String ref) {
+    final split = target.split('-');
+    try {
+      final n = index.ordinal(ref), a = index.ordinal(split.first);
+      final b = split.length == 1
+          ? a
+          : index.ordinal('${split.first.split(':').first}:${split.last}');
+      return a <= n && n <= b;
+    } on FormatException {
+      return false;
+    }
+  }
+}

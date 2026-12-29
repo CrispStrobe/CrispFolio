@@ -52,6 +52,7 @@ flutter:
     - assets/engines.txt
     - assets/medieval_sources.json
     - assets/eiw_quran_coverage.json.gz
+    - assets/eiw_evidence_links.json
     - assets/drey_proof.json
     - assets/historical_arabic_judaica_facsimiles.json
     - assets/fonts/OFL-alegreyasans.txt
