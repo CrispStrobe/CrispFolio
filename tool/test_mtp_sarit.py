@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from mirror_mtp_sarit import REGISTRY, PIN, PREFIX, prepare, record, rows, sha, validate, verify, restore
+from mirror_mtp_sarit import SECOND, SECOND_PREFIX, checked_batch
 from mirror_dcgas_arabic import merge
 
 
@@ -17,6 +18,23 @@ def fixture():
 
 
 class TestMtpSarit(unittest.TestCase):
+    def test_buddhacarita_is_separately_licensed(self):
+        data = json.loads(SECOND.read_bytes())
+        self.assertEqual(checked_batch(data), SECOND_PREFIX)
+        r, = data["works"]
+        row = record(r)
+        self.assertEqual(row["variants"]["licence"], "CC-BY-SA-4.0")
+        self.assertEqual(row["sources"]["rights"]["uri"], "https://creativecommons.org/licenses/by-sa/4.0/")
+        self.assertIn("Peter Schreiner", row["sources"]["credit"])
+        with self.assertRaises(ValueError):
+            record(dict(r, licence="CC-BY-SA-3.0"))
+        with self.assertRaises(ValueError):
+            checked_batch(dict(data, works=[r,fixture()[0]]))
+        with self.assertRaises(ValueError):
+            checked_batch(dict(data, batch=PREFIX))
+        with self.assertRaises(ValueError):
+            checked_batch(dict(works=[]))
+
     def test_pins_and_bytes(self):
         r, raw = fixture()
         validate(r, raw)

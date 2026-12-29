@@ -1714,7 +1714,7 @@ COLLECTIONS = {
     **({'mtp-sanskrit-a': lambda: mtp_editions('mirror_mtp_ambuda', 'mirror_mtp_shankara', 'mirror_mtp_venkatesha', 'mirror_mtp_hymns')}
        if any(os.path.exists(HERE + '/tool/mtp_' + batch + '_revision.json')
               for batch in ('ambuda_a01', 'shankara_a01', 'venkatesha_a01', 'hymns_a01')) else {}),
-    **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit')}
+    **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit', 'mirror_mtp_cowell')}
        if os.path.exists(HERE + '/tool/mtp_sarit_b01_revision.json') else {}),
     'arabic-vocalized': arabic_vocalized,
     'tafsir': lambda: tafsir_rows('tafsir'),

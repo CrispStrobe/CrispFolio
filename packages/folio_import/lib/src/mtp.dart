@@ -29,11 +29,47 @@ void _groupVerses(XmlElement text) {
     }
     // A TEI line group is one addressable stanza here. Leave the line
     // elements inside it so the TEI importer retains all editorial markup.
-    group.replace(
-      XmlElement(XmlName.parts('ab'), [
-        XmlAttribute(XmlName.parts('n'), n),
-      ], group.children.map((node) => node.copy())),
-    );
+    _asStanza(group, n);
+  }
+}
+
+void _asStanza(XmlElement group, String n) {
+  group.replace(
+    XmlElement(XmlName.parts('ab'), [
+      XmlAttribute(XmlName.parts('n'), n),
+    ], group.children.map((node) => node.copy())),
+  );
+}
+
+// The double-bar references belong to the base edition. Some Cowell-only
+// groups share these numbers. Do not count lines or fill the gap after 1.24.
+void _buddhacarita(XmlElement text) {
+  final base = RegExp(r'\|\|([1-9]\d*)\.([1-9]\d*)\|$');
+  final cowell = RegExp(r'\|(1\.\d+)\| C\)$');
+  final seen = <String>{};
+  for (final canto in text.findAllElements('div').toList()) {
+    final n = canto.getAttribute('n');
+    canto.removeAttribute('n');
+    for (final group in canto.findElements('lg').toList()) {
+      final last = group.findElements('l').last;
+      final line = last.children.whereType<XmlText>().map((t) => t.value).join().trim();
+      final hit = base.firstMatch(line);
+      final supplement = cowell.firstMatch(line);
+      final String ref;
+      if (hit != null && hit[1] == n) {
+        ref = '$n.${hit[2]}';
+      } else if (n == '1' && supplement != null) {
+        ref = 'cowell.${supplement[1]}';
+      } else if (n == '13' && line.endsWith('| C)')) {
+        ref = 'cowell.13.supplement';
+      } else if (n == '14' && line == '[[xxxxxx]]') {
+        ref = 'endnote';
+      } else {
+        throw const FormatException('Unknown Buddhacarita verse boundary');
+      }
+      if (!seen.add(ref)) throw FormatException('Repeated Buddhacarita address $ref');
+      _asStanza(group, ref);
+    }
   }
 }
 
@@ -71,11 +107,58 @@ void _splitBhoja(XmlElement text) {
   }
 }
 
+// Index only explicit cross-references in the pinned English projection.
+// The two editions have gaps, duplicate labels and different verse orders.
+ImportResult _cowell(String source, PackInfo info) {
+  const prefix = 'urn:crispfolio:sarit:';
+  final pairs = <String, String>{};
+  final targets = <String>{};
+  final addresses = <String>{};
+  final local = RegExp(r'^[1-9]\d*\.[1-9]\d*[ab]?$');
+  final target = RegExp(r'^(?:[1-9]\d*\.[1-9]\d*|cowell\.(?:1\.[1-9]\d*|13\.supplement))$');
+  final result = importTei(
+    source,
+    info,
+    cited: true,
+    prepare: (text) {
+      for (final p in text.findAllElements('p')) {
+        final n = p.getAttribute('n');
+        if (n == null || !local.hasMatch(n) || !addresses.add(n)) {
+          throw const FormatException('Missing or repeated Cowell address');
+        }
+        final link = p.getAttribute('corresp');
+        if (link == null) continue;
+        if (!link.startsWith(prefix) ||
+            !target.hasMatch(link.substring(prefix.length)) ||
+            !targets.add(link)) {
+          throw const FormatException('Invalid Cowell correspondence');
+        }
+        pairs[n] = link.substring(prefix.length);
+      }
+    },
+  );
+  for (final entry in pairs.entries) {
+    final place = result.pack.places[entry.key];
+    if (place == null) throw const FormatException('Empty Cowell passage');
+    final (start, end) = place;
+    result.pack.annotations.add(
+      Annotation('sarit-verse', start, end, {'reference': entry.value, 'status': 'unreviewed'}),
+    );
+  }
+  return result;
+}
+
 /// Retain translator notes and canonical divisions. The preface and other
 /// unnumbered prose must never acquire a fabricated book or section number.
 ImportResult importMtp(String source, PackInfo info) {
   if (info.id == 'tlg0016.tlg001.macaulay-eng1') {
     return importTei(source, info, cited: true);
+  }
+  if (info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell') {
+    return _cowell(source, info);
+  }
+  if (info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita') {
+    return importTei(source, info, cited: true, prepare: _buddhacarita);
   }
   if (_numberedAmbuda.contains(info.id)) {
     return importTei(source, info, cited: true, prepare: _groupVerses);

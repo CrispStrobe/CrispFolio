@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 
 const _macaulay = 'tlg0016.tlg001.macaulay-eng1';
 const _histories = {_macaulay, 'tlg0016.tlg001.perseus-eng2', 'tlg0016.tlg001.perseus-grc2'};
+const _buddha = 'mtp-sanskrit-b.asvaghosa.buddhacarita';
+const _cowell = '$_buddha-cowell';
 const _bhoja = 'mtp-sanskrit-b.bhoja.rajamartanda';
 const _yoga = {'spiritual-texts.pg2526', 'mtp-sanskrit-b.patanjali.yogasutra-with-bhasya', _bhoja};
 
@@ -19,6 +21,8 @@ bool _sameCts(PackInfo a, PackInfo b) {
 bool canSwitchEdition(PackInfo a, PackInfo b) =>
     a.id != b.id &&
     (_histories.contains(a.id) && _histories.contains(b.id) ||
+        a.id == _cowell && b.id == _buddha ||
+        b.id == _cowell && a.id == _buddha ||
         _yoga.contains(a.id) && _yoga.contains(b.id) ||
         sharesWrootChunks(a, b) ||
         _sameCts(a, b));
@@ -60,8 +64,23 @@ class _Addresses {
       // A repeated address cannot select a unique passage in either direction.
       unique[ref] = unique.containsKey(ref) ? -1 : i;
     }
+    if (id == _cowell) {
+      for (final a in pack.annotations.where((a) => a.type == 'sarit-verse')) {
+        final local = pack.refs[pack.passageOf(a.start)];
+        final other = a.data['reference'];
+        if (other is! String || toSanskrit.containsKey(local) || toEnglish.containsKey(other)) {
+          toSanskrit.clear();
+          toEnglish.clear();
+          return;
+        }
+        toSanskrit[local] = other;
+        toEnglish[other] = local;
+      }
+    }
   }
 
+  final toSanskrit = <String, String>{};
+  final toEnglish = <String, String>{};
   final levels = <int>{};
 
   /// Do not project a missing section to a parent in a mixed-depth edition.
@@ -103,6 +122,11 @@ _Addresses _addresses(Pack pack) => _index[pack] ??= _Addresses(pack);
     return (reference: ref, passages: List<int>.unmodifiable(group), exact: false);
   }
   var key = ref;
+  if (source.info.id == _cowell || target.info.id == _cowell) {
+    final mapped = source.info.id == _cowell ? here.toSanskrit[ref] : other.toEnglish[ref];
+    if (mapped == null) return null;
+    key = mapped;
+  }
   // Bhoja omits the independent 4.16 of the Bhāṣya and Johnston.
   // Keep the native addresses and translate only at the edition boundary.
   if (_yoga.contains(source.info.id) &&
