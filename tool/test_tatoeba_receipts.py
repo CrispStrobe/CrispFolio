@@ -49,6 +49,39 @@ class TatoebaReceiptsTest(unittest.TestCase):
                 self.assertLessEqual(row["selected"]["absentSourceEdges"],row["baseline"]["absentSourceEdges"])
                 self.assertLessEqual(row["selected"]["absentTargetEdges"],row["baseline"]["absentTargetEdges"])
 
+    def test_two_encoder_frozen_relative_gain(self):
+        raw,d=read("encoder-development");_,q=read("encoder-qualification")
+        self.assertEqual(q["developmentReceiptSha256"],hashlib.sha256(raw).hexdigest())
+        self.assertEqual(d["selected"],q["selected"])
+        self.assertTrue(q["qualifies"])
+        self.assertFalse(q["readerPromotion"])
+        self.assertEqual((q["baseline"]["correct"],q["selectedSummary"]["correct"]),(263,267))
+        self.assertEqual((q["baseline"]["false"],q["selectedSummary"]["false"]),(50,50))
+        for lang in ("lat","ara"):
+            ids=set(q["sampleIds"][lang])
+            self.assertEqual(len(ids),48)
+            for prior in ("development-receipt","qualification-receipt","consensus-confirmation"):
+                self.assertFalse(ids.intersection(read(prior)[1]["sampleIds"][lang]))
+        for row in q["scenarios"].values():
+            for field in ("false","absentSourceEdges","absentTargetEdges"):
+                self.assertLessEqual(row["selected"][field],row["baseline"][field])
+
+    def test_dart_and_historical_receipts(self):
+        _,r=read("dart-csls")
+        self.assertEqual(sum(r["denseEquivalenceCases"].values()),144)
+        self.assertTrue(r["tiesAndBudgetAndNonfinite"])
+        self.assertEqual(r["scale"]["scoreCalls"],12582912)
+        a=json.loads((ROOT/"causis-source-audit.json").read_bytes())
+        h=json.loads((ROOT/"causis-receipt.json").read_bytes())
+        self.assertEqual(a["manifestSha256"],h["manifestSha256"])
+        self.assertEqual(a["chaptersSha256"],h["chaptersSha256"])
+        self.assertEqual((a["chapterCounts"],a["goldEdges"]),({"ar":31,"la":32},32))
+        self.assertEqual(h["uniqueVectors"],436)
+        self.assertFalse(h["qualifies"])
+        for method,correct in (("reciprocal",24),("path",20),("filteredPath",1)):
+            self.assertEqual(h["cases"]["intact"][method]["correct"],correct)
+            self.assertEqual(h["cases"]["intact"][method]["chapter4Targets"],[])
+
     def test_tiling_equivalence(self):
         _,r=read("streaming-receipt")
         self.assertEqual(len(r["realScenarios"]),12)

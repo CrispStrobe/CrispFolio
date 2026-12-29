@@ -2,6 +2,7 @@
 import argparse
 import json
 import time
+from pathlib import Path
 import numpy as np
 from benchmark_tatoeba_retrieval import load, csls, mutual, scenarios
 from streaming_csls import streaming_reciprocal_csls
@@ -22,12 +23,18 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("qualification_input")
     p.add_argument("qualification_vectors")
+    p.add_argument("--dart-matrices", type=Path, help="Local numerical matrices for Dart verification; do not publish")
     args=p.parse_args()
     pairs,audit=load("qualification",args.qualification_input,args.qualification_vectors,embeddings=True)
     results={}
+    matrices={}
     for lang,(a,b) in pairs.items():
         for name,ii,jj in scenarios(len(a)):
             results[f"{lang}/{name}"]=[compare(a[ii],b[jj],tile) for tile in (7,32,128)]
+            if args.dart_matrices:
+                matrices[f"{lang}/{name}"]=(a@b.T)[np.ix_(ii,jj)].tolist()
+    if args.dart_matrices:
+        args.dart_matrices.write_text(json.dumps(matrices))
     rng=np.random.default_rng(20261229)
     a,b=rng.normal(size=(2048,384)),rng.normal(size=(3072,384))
     a/=np.linalg.norm(a,axis=1)[:,None];b/=np.linalg.norm(b,axis=1)[:,None]

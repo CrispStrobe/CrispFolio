@@ -1,0 +1,29 @@
+{
+  "denseEquivalenceCases": {
+    "lat/intact": 12,
+    "lat/targetOmissions": 12,
+    "lat/sourceOmissions": 12,
+    "lat/bothStaggered": 12,
+    "lat/disjointForward": 12,
+    "lat/disjointReverse": 12,
+    "ara/intact": 12,
+    "ara/targetOmissions": 12,
+    "ara/sourceOmissions": 12,
+    "ara/bothStaggered": 12,
+    "ara/disjointForward": 12,
+    "ara/disjointReverse": 12
+  },
+  "tiesAndBudgetAndNonfinite": true,
+  "scale": {
+    "sourceUnits": 2048,
+    "targetUnits": 3072,
+    "dimension": 16,
+    "scoreCalls": 12582912,
+    "summaryCellsUpperBound": 71680,
+    "accepted": 924,
+    "seconds": 1.838938,
+    "note": "Synthetic dot-product scale fixture; not dense-equivalence or mobile latency."
+  },
+  "modelVectorSha256": "c6a02fc704847b1bec023d69c44a27c3d25a6c316649c7f15d119179caf04a34",
+  "qualifiesRecallGain": false
+}

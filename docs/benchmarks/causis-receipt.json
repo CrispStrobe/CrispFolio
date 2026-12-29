@@ -1,0 +1,142 @@
+{
+  "manifestSha256": "5f8c8a8e96ca6866bc5811ee95f6dd26ec035736e9e15bc7abd5ab927cdc6b3a",
+  "chaptersSha256": "3bd727a9fb9bb812bb65f77cb69a779ba4e84824064b607207d724680b0380ce",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "vectorSha256": "77fad3e7f8662a5f2e28bf396860580c2310aae742864fce1e2c029f843cc9d3",
+  "uniqueVectors": 436,
+  "truncatedVectors": 0,
+  "policy": {
+    "cslsNeighbors": 10,
+    "groupSize": 2,
+    "scoreFloor": 0.01,
+    "mergePenalty": 0.0025,
+    "cosineFloor": 0.72,
+    "coverage": 0.25,
+    "minimumContrast": 0.01,
+    "omissionMargin": 0
+  },
+  "referenceType": "Editorial chapter labels, including natural 1:2 split; omission scenarios are simulated.",
+  "cases": {
+    "intact": {
+      "reciprocal": {
+        "gold": 32,
+        "accepted": 24,
+        "correct": 24,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "path": {
+        "gold": 32,
+        "accepted": 20,
+        "correct": 20,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "filteredPath": {
+        "gold": 32,
+        "accepted": 1,
+        "correct": 1,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "pathAmbiguous": false
+    },
+    "targetOmissions": {
+      "reciprocal": {
+        "gold": 25,
+        "accepted": 20,
+        "correct": 20,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "path": {
+        "gold": 25,
+        "accepted": 16,
+        "correct": 16,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "filteredPath": {
+        "gold": 25,
+        "accepted": 1,
+        "correct": 1,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "pathAmbiguous": false
+    },
+    "sourceOmissions": {
+      "reciprocal": {
+        "gold": 25,
+        "accepted": 20,
+        "correct": 19,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "chapter4Targets": []
+      },
+      "path": {
+        "gold": 25,
+        "accepted": 17,
+        "correct": 17,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "filteredPath": {
+        "gold": 25,
+        "accepted": 1,
+        "correct": 1,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "pathAmbiguous": false
+    },
+    "disjoint": {
+      "reciprocal": {
+        "gold": 0,
+        "accepted": 5,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "chapter4Targets": []
+      },
+      "path": {
+        "gold": 0,
+        "accepted": 2,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "chapter4Targets": []
+      },
+      "filteredPath": {
+        "gold": 0,
+        "accepted": 0,
+        "correct": 0,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "chapter4Targets": []
+      },
+      "pathAmbiguous": false
+    }
+  },
+  "qualifies": false
+}
