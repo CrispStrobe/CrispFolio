@@ -43,11 +43,27 @@ class NoteLinks(unittest.TestCase):
         notes[2] = (('Book', 5, 1), notes[2][1])
         self.assertFalse(links(' '.join((a,b,c))))
 
+    def test_bounded_run_requires_contiguous_ordered_source_and_notes(self):
+        a, b = 'אחד שנים שלושה', 'ארבע חמש שישה'
+        x, y = 'הראשונים האחרונים', 'החמישי השביעי'
+        def run(left, right, refs=(1, 2, 3, 4), last=2):
+            texts = [(('Book', 1, 1), left), (('Book', 1, last), right)]
+            notes = [(('Book', 7, n), f'<b>{q}:</b> text')
+                     for n, q in zip(refs, (a, x, y, b))]
+            return audit.match(texts, notes)[0]
+        left, right = a+' '+x, y+' '+b
+        self.assertEqual(run(left, right)[1:3],
+                         [('Book.1.1', 'Book.7.2'), ('Book.1.2', 'Book.7.3')])
+        self.assertEqual(len(run(left, right, last=3)), 2)
+        self.assertEqual(len(run(left, right, (1, 2, 4, 5))), 2)
+        self.assertEqual(len(run(left, x+' '+right)), 2)
+        self.assertEqual(len(run(a+' '+y, x+' '+b)), 2)
+
     def test_review_pins(self):
         data = re.findall("r'''(.*?)'''", audit.OUTPUT.read_text(), re.S)
         report = json.loads(audit.REPORT.read_text())['pairs']
         self.assertEqual(len(data), 2)
-        for group, row, count in zip(data, report, [9726, 3571], strict=True):
+        for group, row, count in zip(data, report, [10144, 3732], strict=True):
             self.assertEqual(hashlib.sha256(group.encode()).hexdigest(), row['sha256'])
             self.assertEqual(len(group.splitlines()), count)
             self.assertEqual(len(set(x.split('|')[1] for x in group.splitlines())), count)

@@ -35,7 +35,7 @@ def match(texts, notes):
             index[tokens[j:j+3]].append((i, j, tokens))
     counts = Counter()
     hits = {}
-    repeated = {}
+    pending = {}
     for n, (path, s) in enumerate(notes):
         m = re.match(r'^\s*<b>([^<>]+):\s*</b>', s)
         if not m or re.search(r'\.\s*\.|…|—|\d', m[1]):
@@ -43,12 +43,14 @@ def match(texts, notes):
             continue
         w = words(m[1])
         if len(w) < 3 or sum(map(len, w)) < 10:
+            if len(w) == 2 and sum(map(len, w)) >= 10:
+                pending[n] = ('short', w)
             counts['short'] += 1
             continue
         candidates = {i for i, j, tokens in index.get(w[:3], ()) if tokens[j:j+len(w)] == w}
         if len(candidates) != 1:
             if candidates:
-                repeated[n] = (candidates, w)
+                pending[n] = ('ambiguous', w)
             counts['ambiguous' if candidates else 'unmatched'] += 1
             continue
         hits[n] = (candidates.pop(), w)
@@ -60,27 +62,41 @@ def match(texts, notes):
             counts['order_or_isolation'] += 1
             continue
         accepted[n] = i
-    # A full repeated quote can be localized if the two immediately
-    # adjacent notes independently point to the very same paragraph.
-    # Freeze anchors first so a recovered link never supports another.
+    # Freeze independently accepted anchors. Short or repeated complete
+    # quotations never corroborate one another. Only resolve whole runs.
     resolved = {}
-    for n, (candidates, w) in repeated.items():
-        i = accepted.get(n-1)
-        if i not in candidates or accepted.get(n+1) != i:
+    for start, first in accepted.items():
+        end = start + 1
+        while end in pending and end <= start + 3:
+            end += 1
+        last = accepted.get(end)
+        if end == start + 1 or last not in (first, first + 1):
             continue
-        if any(notes[k][0][:-1] != notes[n][0][:-1] for k in (n-1, n+1)):
+        if any(notes[k][0][:-1] != notes[start][0][:-1]
+               or notes[k][0][-1] != notes[start][0][-1] + k - start
+               for k in range(start+1, end+1)):
             continue
-        a, b = hits[n-1][1], hits[n+1][1]
-        if len({a, w, b}) != 3:
+        if first != last and (texts[first][0][:-1] != texts[last][0][:-1]
+                              or texts[last][0][-1] != texts[first][0][-1]+1):
             continue
-        tokens = words(texts[i][1])
-        def offsets(q):
-            return [j for j in range(len(tokens)) if tokens[j:j+len(q)] == q]
-        left, middle, right = map(offsets, (a, w, b))
-        if (len(left) == len(middle) == len(right) == 1
-                and left[0]+len(a) <= middle[0] and middle[0]+len(w) <= right[0]):
+        quotes = [hits[start][1], *(pending[k][1] for k in range(start+1, end)), hits[end][1]]
+        if len(set(quotes)) != len(quotes):
+            continue
+        window = [(i, words(texts[i][1])) for i in range(first, last+1)]
+        positions = []
+        for quote in quotes:
+            matches = [(i, j) for i, tokens in window for j in range(len(tokens))
+                       if tokens[j:j+len(quote)] == quote]
+            if len(matches) != 1:
+                break
+            positions.append(matches[0])
+        if len(positions) != len(quotes):
+            continue
+        if any((i, j+len(q)) > nxt for (i,j), q, nxt in zip(positions, quotes, positions[1:])):
+            continue
+        for n, (i, _) in enumerate(positions[1:-1], start+1):
             resolved[n] = i
-    counts['ambiguous'] -= len(resolved)
+            counts[pending[n][0]] -= 1
     links = [(address(texts[i][0]), address(notes[n][0]))
              for n, i in sorted((accepted | resolved).items())]
     counts['linked'] = len(links)
