@@ -7,6 +7,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  archive: ^4.0.0
   crypto: ^3.0.0
   file_selector: ^1.0.0
   flutter:
@@ -50,6 +51,7 @@ flutter:
     - assets/icon.png
     - assets/engines.txt
     - assets/medieval_sources.json
+    - assets/eiw_quran_coverage.json.gz
     - assets/drey_proof.json
     - assets/historical_arabic_judaica_facsimiles.json
     - assets/fonts/OFL-alegreyasans.txt
