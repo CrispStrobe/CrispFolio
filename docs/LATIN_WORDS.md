@@ -55,7 +55,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 199 headwords in
+Word study and **All dictionaries** offer hints for 200 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -73,6 +73,13 @@ distinguish the two. The two tenses of *legimus* both lead to *legere*
 *Appellāre* and *appellere* also have separate hints. Matching German
 infinitives and WORDS articles use these distinctions. WORDS keeps
 other articles accessible.
+
+*Voluit* and *vult* lead to [*velle*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_054510)
+(want), while *volavit* leads to [*volāre*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_054509)
+(fly). The spelling *volent* fits both the future indicative of *velle*
+and the present subjunctive of *volāre*. An edition mood tag distinguishes
+them. Without it, word study offers both and sentence study pairs each
+meaning with its grammatical reading.
 
 For *populus*, the reader uses an explicit gender or marked first vowel
 to distinguish people from a poplar tree. In sentence study each gloss
@@ -114,7 +121,7 @@ and the [Georges entry with h](https://poliorcetes.github.io/Georges-Lateinisch-
 The index also recognizes *rugiet* as future indicative of *rugio* and
 both *pertransivit* and *pertransiit* as perfect forms of *pertranseo*.
 
-The **Georges (de)** button offers 178 links to the external German
+The **Georges (de)** button offers 180 links to the external German
 dictionary article. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -129,8 +136,8 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 368,412 (60.2%), including
-331,906 (54.2%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 368,997 (60.3%), including
+332,491 (54.3%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -159,8 +166,8 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 357,063 | 58.3% |
-| Additional WORDS glosses | 221,264 | 36.1% |
+| Built-in, first reading | 357,629 | 58.4% |
+| Additional WORDS glosses | 220,698 | 36.0% |
 | Combined | 578,327 | 94.5% |
 
 This measures availability using unannotated lexical order, before
@@ -199,8 +206,8 @@ Place the verified `DICTLINE.GEN` and the three original compressed
 catalogue downloads in one local directory. Run
 `dart tool/latin_articles.dart /path/to/directory`. The tool verifies
 the inputs and prints unexpected headwords. It separately checks which
-WORDS article comes first for six inflections of *dico*, *lego* and
-*appello*, and checks that the alternative remains accessible. These optional downloads
+WORDS article comes first for nine inflections of *dico*, *lego*,
+*appello* and *volo*, and checks that the alternative remains accessible. These optional downloads
 are separate from the store build.
 
 - [Lewis and Short](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs/lewis-short.folio.gz)
@@ -454,6 +461,32 @@ Perseus lost one contextual lemma match and four matches requiring
 all selected features. The corpora also disagree on lemma conventions.
 For instance, PROIEL labels adverbial *prius* as *prius* and Perseus
 uses *prior*. These runs reuse the same parser predictions.
+
+### Checking homographs in Perseus
+
+The [Latin Perseus r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-test.conllu)
+contains 91 aligned verb occurrences with a numbered lexical identifier
+for *dico*, *lego*, *appello* or *volo*. We mapped these identifiers to
+infinitives, checking forms against the [training file](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-train.conllu).
+The tool uses the identifiers only for scoring. The syntax model and
+lexical lookup receive no treebank tags. To repeat the check with the
+same predictions as above, run
+
+```sh
+dart tool/latin_ranking.dart la_perseus-ud-test.conllu predictions.jsonl --perseus-homographs
+```
+
+| Readings examined | Target alone | Target and alternatives | Other infinitive only | No infinitive |
+|---|---:|---:|---:|---:|
+| All readings | 74 | 17 | 0 | 0 |
+| First in lexical order | 79 | 7 | 1 | 4 |
+| First with syntax | 78 | 7 | 1 | 5 |
+
+This measures the distinction between dictionary entries. It cannot
+determine which meaning within one entry is intended. The sample is
+small and uneven, with 61 occurrences of *dico*. We inspected examples
+during development, and training overlap is unknown. Keeping the full
+set of readings matters even when one reading ranks first.
 
 ### Sentence boundaries
 
