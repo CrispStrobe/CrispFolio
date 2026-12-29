@@ -6,7 +6,7 @@ Per-language exclusions. Incomplete and unreviewed are not a finding of copyrigh
 
 Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, research-only, unknown, permission-limited or unverified component rights.
 
-**694 language rows; 104 exclusion records, 5 additional partial published witnesses, 130 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
+**694 language rows; 110 exclusion records, 5 additional partial published witnesses, 85 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
 
 | Category | Rows |
 |---|---:|
@@ -14,7 +14,7 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | export-invalid | 16 |
 | incomplete | 24 |
 | legacy-reader-hold | 2 |
-| rights-hold | 49 |
+| rights-hold | 55 |
 | rights-review | 5 |
 
 ## Edition-level register
@@ -97,13 +97,19 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Augustine of Hippo: On the Catechising of the Uninstructed](https://veteranovis.org/works/on-the-catechising-of-the-uninstructed) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Augustine of Hippo: On the Trinity](https://veteranovis.org/works/on-the-trinity) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Peter Lombard: Sentences, Books I–II](https://veteranovis.org/works/peter-lombard-sententiae-books-i-ii) · `en` | rights-hold | The CC0 translation expressly uses the 1971 Grottaferrata edition. English TEI also contains critical readings. Resolve modern editorial rights or obtain a translation based on a historical print. | Unresolved |
+| [Plato: Alcibiades 1](https://veteranovis.org/works/plato-alcibiades-1) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-alcibiades-1 / review undated public-domain edition: src-jowett-1892-alcibiades-1 / Review source identity and individual digital rights before release | Unresolved |
 | [Plato: Alcibiades 1](https://veteranovis.org/works/plato-alcibiades-1) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-1 | independent-etext-lead; independent-hf-verified |
+| [Plato: Alcibiades 2](https://veteranovis.org/works/plato-alcibiades-2) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-alcibiades-2 / review undated public-domain edition: src-jowett-1892-alcibiades-2 / Review source identity and individual digital rights before release | Unresolved |
 | [Plato: Alcibiades 2](https://veteranovis.org/works/plato-alcibiades-2) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-2 | independent-etext-lead; independent-hf-verified |
 | [Plato: Cleitophon](https://veteranovis.org/works/plato-cleitophon) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-cleitophon | independent-etext-lead; independent-hf-verified |
 | [Plato: Crito](https://veteranovis.org/works/plato-crito) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-crito | independent-etext-lead; independent-hf-verified |
 | [Plato: Euthyphro](https://veteranovis.org/works/plato-euthyphro) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-euthyphro | independent-etext-lead; independent-hf-verified |
+| [Plato: Gorgias](https://veteranovis.org/works/plato-gorgias) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-gorgias / review undated public-domain edition: src-jowett-1892-gorgias / Review source identity and individual digital rights before release | Unresolved |
+| [Plato: Ion](https://veteranovis.org/works/plato-ion) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-ion / review undated public-domain edition: src-jowett-1892-ion / Review source identity and individual digital rights before release | Unresolved |
 | [Plato: Ion](https://veteranovis.org/works/plato-ion) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-ion | independent-etext-lead; independent-hf-verified |
+| [Plato: Laches](https://veteranovis.org/works/plato-laches) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-laches / review undated public-domain edition: src-jowett-1892-laches / Review source identity and individual digital rights before release | Unresolved |
 | [Plato: Laches](https://veteranovis.org/works/plato-laches) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-laches | independent-etext-lead; independent-hf-verified |
+| [Plato: Meno](https://veteranovis.org/works/plato-meno) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-meno / review undated public-domain edition: src-jowett-1892-meno / Review source identity and individual digital rights before release | Unresolved |
 | [Plato: Phaedrus](https://veteranovis.org/works/plato-phaedrus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-phaedrus | independent-etext-lead; independent-hf-verified |
 | [Plato: Philebus](https://veteranovis.org/works/plato-philebus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-philebus | independent-etext-lead; independent-hf-verified |
 | [Alan of Lille: Quod non est celebrandum bis in die](https://veteranovis.org/works/quod-non-est-celebrandum-bis-in-die) · `en` | rights-hold | VN contribution CC0, but old companion is d’Alverny 1965 Textes inédits pp. 290–294; modern editorial rights and translation dependence not established. | Unresolved |

@@ -652,6 +652,8 @@ Future<ImportResult> _veteraLibrary(PackInfo info, Work work, Loader fetch) asyn
     // Download tickets from the first release used the shorter labels.
     'Provisional working translation' ||
     'Provisional working translation (partial)' ||
+    'Historical translation with separately credited additions' ||
+    'Historical translation with separately credited additions (partial)' ||
     'Historical translation; transcription unreviewed' ||
     'Historical translation; transcription unreviewed (partial)' => 'translation',
     _ => throw const FormatException('Unknown VN language witness label'),

@@ -48,6 +48,25 @@ class TestVeteraCatalogue(unittest.TestCase):
         for s in src['rights']['sources']:
             self.assertIn(s['credit'],src['credit'])
 
+    def test_historical_translation_with_credited_additions(self):
+        raw,row=mixed_translation()
+        raw=raw.replace(b'CC0-1.0',b'public_domain').replace(
+            b'own_contribution"><licence>public_domain',b'public_domain_life_70"><licence>public_domain')
+        raw=raw.replace(b'Second part by another contributor.',b'Historical edition of 1890.')
+        review=row['component_review']
+        review['components']['src-b'][0]='public_domain'
+        review['scope']['public_domain']=review['scope'].pop('CC0-1.0')
+        review['sha256']=digest(raw)
+        self.assertTrue(parse_export(ROW,raw)['holds'])
+        row['metadata']=parse_export(row,raw)
+        self.assertEqual(validated(row,raw),raw)
+        src=record(row)['sources']
+        self.assertEqual(src['licence'],'CC-BY-4.0')
+        self.assertEqual(src['quality'],'mixed-translation-review-required')
+        self.assertIn('Part II (public_domain)',src['credit'])
+        with self.assertRaises(ValueError):
+            parse_export(row,raw.replace(b'1890',b'1891'))
+
     def test_mixed_review_rejects_drift_other_licences_and_unreferenced_components(self):
         raw,row=mixed_translation()
         review=row['component_review']

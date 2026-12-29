@@ -192,7 +192,7 @@ def parse_export(row, raw):
     review = row.get('component_review')
     if review is not None:
         actual = {sid: [src['licence_code'], usage[sid]] for sid, src in sources.items()}
-        if (holds or codes != {'CC0-1.0', 'CC-BY-4.0'} or
+        if (holds or codes not in ({'CC0-1.0', 'CC-BY-4.0'}, {'public_domain', 'CC-BY-4.0'}) or
                 row['language'] == row['original_language'] or
                 set(usage) != set(sources) or sum(usage.values()) != len(sections) or
                 review.get('sha256') != digest(raw) or review.get('components') != actual or
@@ -213,6 +213,8 @@ def parse_export(row, raw):
     quality = ('provisional-ai-translation' if row['language']!=row['original_language'] and working else
                'historical-translation-review-required' if row['language']!=row['original_language'] else
                'digital-edition-review-required')
+    if review and 'public_domain' in codes:
+        quality = 'mixed-translation-review-required'
     return dict(bytes=len(raw), sha256=digest(raw), language=row['language'], sources=list(sources.values()),
                 publication_date=pub.find(NS+'date').get('when') if pub.find(NS+'date') is not None else None,
                 contribution_notice=text(pub.find(NS+"availability/"+NS+"licence[@n='contributions']")),

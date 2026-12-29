@@ -5,22 +5,23 @@
   "inventory_rows": 694,
   "inventory_states": {
     "access-denied": 8,
-    "candidate": 130,
+    "candidate": 85,
     "existing-original": 309,
     "existing-paired": 40,
     "export-error": 16,
-    "hold": 49,
+    "hold": 55,
     "incomplete": 24,
     "published-verified": 113,
+    "reviewed-for-publication": 39,
     "rights-review": 5
   },
-  "uninspected_candidates": 130,
+  "uninspected_candidates": 85,
   "counts": {
     "access-blocked": 8,
     "export-invalid": 16,
     "incomplete": 24,
     "legacy-reader-hold": 2,
-    "rights-hold": 49,
+    "rights-hold": 55,
     "rights-review": 5
   },
   "records": [
@@ -1884,6 +1885,38 @@
     },
     {
       "slug": "plato-alcibiades-1",
+      "language": "en",
+      "author": "Plato",
+      "title": "Alcibiades 1",
+      "work_url": "https://veteranovis.org/works/plato-alcibiades-1",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-alcibiades-1 / review undated public-domain edition: src-jowett-1892-alcibiades-1 / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-alcibiades-1",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-alcibiades-1/vetera-novis/grc-tei.xml",
+        "sha256": "a3f04854a329343e1566883a4f78c5c945f1ed01ce6cb363aff8938b55b3d5a2",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "plato-alcibiades-1",
       "language": "es",
       "author": "Plato",
       "title": "Alcibiades 1",
@@ -1934,6 +1967,38 @@
         }
       ],
       "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-alcibiades-2",
+      "language": "en",
+      "author": "Plato",
+      "title": "Alcibiades 2",
+      "work_url": "https://veteranovis.org/works/plato-alcibiades-2",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-alcibiades-2 / review undated public-domain edition: src-jowett-1892-alcibiades-2 / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-alcibiades-2",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-alcibiades-2/vetera-novis/grc-tei.xml",
+        "sha256": "a07b02a5f28d8e846f2fee305c10d227add091c1073492653bd1c3d0133e8411",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
     },
     {
       "slug": "plato-alcibiades-2",
@@ -2148,6 +2213,70 @@
       "alternative_status": "leads-recorded"
     },
     {
+      "slug": "plato-gorgias",
+      "language": "en",
+      "author": "Plato",
+      "title": "Gorgias",
+      "work_url": "https://veteranovis.org/works/plato-gorgias",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-gorgias / review undated public-domain edition: src-jowett-1892-gorgias / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-gorgias",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-gorgias/vetera-novis/grc-tei.xml",
+        "sha256": "4e697728ffd1c9e6587dab6aab53637466aaccb9ce4c010ed093038579259337",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "plato-ion",
+      "language": "en",
+      "author": "Plato",
+      "title": "Ion",
+      "work_url": "https://veteranovis.org/works/plato-ion",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-ion / review undated public-domain edition: src-jowett-1892-ion / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-ion",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-ion/vetera-novis/grc-tei.xml",
+        "sha256": "8412ea507d457a71d20d8df60b51fc385f5c8addeec0703c5060580a5a6cb5e6",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "plato-ion",
       "language": "es",
       "author": "Plato",
@@ -2202,6 +2331,38 @@
     },
     {
       "slug": "plato-laches",
+      "language": "en",
+      "author": "Plato",
+      "title": "Laches",
+      "work_url": "https://veteranovis.org/works/plato-laches",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-laches / review undated public-domain edition: src-jowett-1892-laches / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-laches",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-laches/vetera-novis/grc-tei.xml",
+        "sha256": "693420a6ae7b7c84808b6f2bdc3f94a7f1dc7b9f622717ee9945b96b19890ad5",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "plato-laches",
       "language": "es",
       "author": "Plato",
       "title": "Laches",
@@ -2252,6 +2413,38 @@
         }
       ],
       "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "plato-meno",
+      "language": "en",
+      "author": "Plato",
+      "title": "Meno",
+      "work_url": "https://veteranovis.org/works/plato-meno",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "missing explicit attribution/source: src-jowett-1892-meno / review undated public-domain edition: src-jowett-1892-meno / Review source identity and individual digital rights before release",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-jowett-1892-meno",
+          "title": "The Dialogues of Plato in Five Volumes, translated by Benjamin Jowett",
+          "url": "https://www.gutenberg.org/ebooks/76464",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "public_domain_life_70",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-SA-4.0",
+        "file": "authors/plato/works/plato-meno/vetera-novis/grc-tei.xml",
+        "sha256": "fcdb23dd466215ea290f62bd592298f51bb4afeedecac16bbc59ac7ec0f7f13f",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
     },
     {
       "slug": "plato-phaedrus",
