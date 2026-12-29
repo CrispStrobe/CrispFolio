@@ -48,7 +48,7 @@ class _Study extends ArabicStudy {
         ? 4
         : 1;
     return (
-      term: word,
+      term: !root && !exact && lemmas.isNotEmpty ? lemmas.first : word,
       total: count,
       readings: [
         for (var i = 0; i < (count - offset).clamp(0, 4); i++)
@@ -93,6 +93,31 @@ void main() {
     expect(arabicStudyTerm('«كِتاب؟»'), 'كِتاب');
     expect(arabicStudyTerm('كتاب،'), 'كتاب');
     expect(arabicStudyTerm('قرأ كتابا'), 'قرأ كتابا');
+  });
+  testWidgets('CAMeL fallback is labelled separately and respects exact spelling', (tester) async {
+    final shelf = _Shelf(_Study());
+    addTearDown(shelf.dispose);
+    Widget show(List<String> lemmas) => ShelfScope(
+      shelf: shelf,
+      child: MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ArabicDictionary('تلقينات', camelLemma: 'تلقين', lemmas: lemmas),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(show(const []));
+    await tester.pumpAndSettle();
+    expect(find.text('Possible lemma (CAMeL Morph) · تلقين'), findsOneWidget);
+    await tester.pumpWidget(show(const ['تلقين']));
+    await tester.pumpAndSettle();
+    expect(find.text('Edition lemma · تلقين'), findsOneWidget);
+    await tester.pumpWidget(show(const []));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Exact spelling'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('· تلقين'), findsNothing);
   });
   testWidgets('a slow previous request cannot replace the selected word or root page', (
     tester,

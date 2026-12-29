@@ -581,6 +581,8 @@ class _WordDetailsState extends State<_WordDetails> {
                   ArabicDictionary(
                     arabicStudyTerm(shownHeadline),
                     preferredId: info.id,
+                    // Use consensus across spelling-compatible readings only.
+                    camelLemma: _evidence.singleOrNull?.lemma,
                     lemmas: [
                       for (final part in _parts)
                         if (!_guessed(part) && part['lemma'] != null) part['lemma']!,

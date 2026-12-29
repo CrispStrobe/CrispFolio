@@ -95,7 +95,14 @@ class ArabicDictionaryDownloads extends StatelessWidget {
 /// One local query across two distinct dictionaries and installed citations.
 /// The revision of the installed library is independent of download progress.
 class ArabicDictionary extends StatefulWidget {
-  const ArabicDictionary(this.word, {super.key, this.preferredId, this.lemmas = const []});
+  const ArabicDictionary(
+    this.word, {
+    super.key,
+    this.preferredId,
+    this.lemmas = const [],
+    this.camelLemma,
+  });
+  final String? camelLemma;
   final String word;
   final String? preferredId;
   final List<String> lemmas;
@@ -129,13 +136,22 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
         final root = roots ? _root : null;
         final word = root ?? widget.word;
         Widget results(CompactLexicalAsset a) => _SourceResults(
-          key: ValueKey((study, a.id, word, root, _exact, widget.lemmas.join('|'))),
+          key: ValueKey((
+            study,
+            a.id,
+            word,
+            root,
+            _exact,
+            widget.lemmas.join('|'),
+            widget.camelLemma,
+          )),
           study: study,
           asset: a,
           word: word,
           root: root != null,
           exact: _exact,
           lemmas: widget.lemmas,
+          camelLemma: widget.camelLemma,
           onRoot: (root) => setState(() {
             _root = root;
             _exact = false;
@@ -200,12 +216,14 @@ class _SourceResults extends StatefulWidget {
     required this.root,
     required this.exact,
     required this.lemmas,
+    required this.camelLemma,
     required this.onRoot,
   });
   final ArabicStudy study;
   final CompactLexicalAsset asset;
   final String word;
   final bool root, exact;
+  final String? camelLemma;
   final List<String> lemmas;
   final ValueChanged<String> onRoot;
   @override
@@ -222,7 +240,11 @@ class _SourceResultsState extends State<_SourceResults> {
     root: widget.root,
     exact: widget.exact,
     offset: _offset,
-    lemmas: widget.lemmas,
+    lemmas: [
+      ...widget.lemmas,
+      if (!widget.root && !widget.exact && !widget.lemmas.contains(widget.camelLemma))
+        ?widget.camelLemma,
+    ],
   );
   String _label(ArabicReading reading, int number, int total) {
     final e = reading.entry;
@@ -252,6 +274,10 @@ class _SourceResultsState extends State<_SourceResults> {
           children: [
             if (page.readings.first.entry['articleSuggestion'] == true)
               Text(tr('Possible match without the article · {0}', [page.term]))
+            else if (page.term != widget.word &&
+                page.term == widget.camelLemma &&
+                !widget.lemmas.contains(page.term))
+              Text('${tr('Possible lemma (CAMeL Morph)')} · ${page.term}')
             else if (page.term != widget.word)
               Text(tr('Edition lemma · {0}', [page.term])),
             Credit(
