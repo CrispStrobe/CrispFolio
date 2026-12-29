@@ -6,14 +6,14 @@
       "skipped": [],
       "counts": {
         "short": 3738,
-        "ambiguous": 3099,
+        "ambiguous": 2810,
         "unmatched": 3387,
         "missing_or_abridged": 1890,
         "order_or_isolation": 918,
-        "linked": 9437
+        "linked": 9726
       },
       "paragraphs": 3141,
-      "sha256": "3cba02dbac2c0110b1d6571dc5155b712efbb4d1b9379ea0c5d58084c0455178"
+      "sha256": "4f74a4a7ba3fb6daf277b2d1197206c432c7652b9ca939cec73fa3a1550fea7b"
     },
     {
       "title": "Torah Ohr",
@@ -22,12 +22,12 @@
         "short": 1184,
         "missing_or_abridged": 1097,
         "unmatched": 716,
-        "ambiguous": 821,
+        "ambiguous": 764,
         "order_or_isolation": 307,
-        "linked": 3514
+        "linked": 3571
       },
       "paragraphs": 1607,
-      "sha256": "693b29ae1e45df8da549e057d18d7084bd3486f5a11475f310909badf6322f31"
+      "sha256": "1af3044f47ce85be0179e38b33546ad3c1a137068c7b321fc846bb2bbf51ed79"
     }
   ]
 }

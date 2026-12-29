@@ -91,8 +91,8 @@ Future<void> main(List<String> roots) async {
   }
 
   for (final (baseId, notesId, count, paragraphs) in const [
-    ('sefaria-tc-f2cf82c8728e-he', 'sefaria-tc-7c85740e436b-he', 9437, 3141),
-    ('sefaria-tc-7ae771c3e65b-he', 'sefaria-tc-f0a0186c470e-he', 3514, 1607),
+    ('sefaria-tc-f2cf82c8728e-he', 'sefaria-tc-7c85740e436b-he', 9726, 3141),
+    ('sefaria-tc-7ae771c3e65b-he', 'sefaria-tc-f0a0186c470e-he', 3571, 1607),
   ]) {
     final base = await load(baseId), notes = await load(notesId);
     final forward = ParallelIndex(base, notes), reverse = ParallelIndex(notes, base);
