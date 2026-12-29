@@ -978,3 +978,67 @@ natural omission handling. Next: test non-overlapping/overlapping
 local alignment paths with explicit gap operations, on disjoint
 chapters or a different work; calibrate on separate references,
 not these examined panels.
+
+### Exact single-pass global evidence (Dec 29)
+
+[Receipt](benchmarks/balex-span-onepass-evidence.json) replays the same
+four cached scenarios and compares the new global whole-bead and anchor
+regions with the previous receipt. All five region metrics in each panel
+(statistical, semantic, local supported, global supported and global
+anchors), as well as vector cache hashes, are unchanged. The scorer also
+checks exact equality of the whole-bead region sets against the original
+implementation and verifies that a budget one below the required count
+abstains without evaluating any similarity.
+
+| Scenario | Legacy whole-bead-only score calls | New combined evidence score calls |
+|---|---:|---:|
+| Development intact | 4,982 | 2,961 |
+| Development omissions | 3,748 | 2,347 |
+| Test intact | 8,658 | 5,920 |
+| Test omissions | 7,021 | 4,940 |
+| Total | 24,409 | 16,168 |
+
+The 33.8% reduction is against the **whole-bead check alone**, not the
+previous total including anchor recovery. No wall-clock speed claim is
+made. Both directions accumulate inside/outside maxima and the first two
+global choices in the same pass; each eligible pair with at least one
+matched piece is scored once. Omitted pieces remain competitors for all
+matched pieces. A pair of unmatched pieces cannot affect a proposed
+region and is skipped. Prefix/suffix extrema detect crossed anchors in
+linear time rather than checking each anchor against every other one.
+Memory is O(source pieces + target pieces), not a full pair matrix;
+worst-case comparison work remains quadratic. The optional caller-supplied
+`maxComparisons` is a strict, preflight budget with explicit required and
+actual counts. On exceeding it the method returns empty confidence
+regions, leaving existing navigation unchanged. No production confidence
+policy or threshold changes; for large works a separately validated
+candidate index or partition strategy remains necessary.
+
+### Completed Cicero late-interaction retrieval (Dec 29)
+
+[Receipt](benchmarks/cicero-local-window-retrieval.json) completes the
+previously blocked local-window prototype. Real E5 inference succeeded in
+18 restartable batches, 208 unique inputs across the disjoint 48/56
+reference pools. The hashes of each local vector batch are recorded; no
+source texts or vectors are committed. Every prior baseline and pooled
+metric reproduces exactly. Late interaction is word-weighted bidirectional
+best window similarity, not a fitted classifier.
+
+| Panel / direction | Original top-1 | Mean pooling top-1 | Local-window top-1 | Original → local reciprocal correct/accepted | Original → local missing targets accepted |
+|---|---:|---:|---:|---:|---:|
+| 48 Latin → English | 29 | 25 | 30 | 35/36 → 35/36 | 2/10 → 2/10 |
+| 48 English → Latin | 39 | 39 | 39 | 35/36 → 35/36 | 1/10 → 1/10 |
+| 56 Latin → English | 37 | 30 | 37 | 42/43 → 41/42 | 1/12 → 1/12 |
+| 56 English → Latin | 49 | 47 | 49 | 42/43 → 41/42 | 1/12 → 1/12 |
+
+Across the separate pools, top-1 improves by one forward reference (66→67
+of 104) and is unchanged in reverse (88/104); all 26 long inputs are
+covered without truncation. Reciprocal CSLS yields two fewer correct
+accepts across the complement directions and no omission benefit compared
+to the original. Frozen Balex margins also lose two correct forward
+accepts on the complement. This recovers most of the mean-pooling
+regression, but results do not support promoting a new default. These are
+previously examined editorial reference proxies, not independent word gold.
+Evaluate untouched works and naturally omitted material next. The earlier
+prototype section describes the first failed inference attempt; this receipt
+supersedes that pending status.

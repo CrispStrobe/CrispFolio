@@ -203,6 +203,34 @@ Future<void> main(List<String> args) async {
         truncated = direct.truncated;
       }
     }
+    GlobalSemanticEvidence? evidence;
+    int? legacyWholeComparisons;
+    if (global && semantic != null) {
+      final compare = semantic.similarity!;
+      var calls = 0;
+      semantic.similarity = (i, j) {
+        calls++;
+        return compare(i, j);
+      };
+      final legacy = semantic.semanticMatchesWithAlternatives(radius: null).toList();
+      legacyWholeComparisons = calls;
+      semantic.similarity = compare;
+      evidence = semantic.globalSemanticEvidence();
+      if (jsonEncode(metrics(legacy)) != jsonEncode(metrics(evidence.supported)) ||
+          legacy.length != evidence.supported.length ||
+          !legacy.toSet().containsAll(evidence.supported)) {
+        throw StateError('Global evidence changed whole-bead regions');
+      }
+      final limited = semantic.globalSemanticEvidence(
+        maxComparisons: evidence.requiredComparisons - 1,
+      );
+      if (!limited.budgetExceeded ||
+          limited.comparisons != 0 ||
+          limited.anchors.isNotEmpty ||
+          limited.supported.isNotEmpty) {
+        throw StateError('Budget did not abstain');
+      }
+    }
     results.add({
       'split': split,
       'scenario': gaps ? 'asymmetric-omissions' : 'intact-regrouped',
@@ -219,9 +247,14 @@ Future<void> main(List<String> args) async {
         'semantic': metrics(semantic.sentences),
         'semanticTrust': semantic.trust.name,
         'semanticSupported': metrics(semantic.semanticMatches),
-        if (global)
-          'globalSupported': metrics(semantic.semanticMatchesWithAlternatives(radius: null)),
-        if (global) 'globalAnchors': metrics(semantic.semanticGlobalAnchors),
+        if (evidence != null) ...{
+          'globalSupported': metrics(evidence.supported),
+          'globalAnchors': metrics(evidence.anchors),
+          'globalEvidenceComparisons': evidence.comparisons,
+          'globalEvidenceRequiredComparisons': evidence.requiredComparisons,
+          'legacyWholeOnlyComparisons': legacyWholeComparisons!,
+          'budgetAbstentionVerified': true,
+        },
       },
     });
     stderr.writeln('complete $split gaps=$gaps');
