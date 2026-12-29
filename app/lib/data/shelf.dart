@@ -147,7 +147,9 @@ class Shelf extends ChangeNotifier
   final bool forStore;
 
   final Storage _storage;
-  late final arabicStudy = ArabicStudy(CompactDictionaries(_storage));
+  late final arabicStudy = ArabicStudy(
+    CompactDictionaries(_storage, isOfflineOnly: () => offlineOnly),
+  );
   late final scans = LocalScans(_storage);
 
   late final _study = LearningProfiles(_storage, notifyListeners);

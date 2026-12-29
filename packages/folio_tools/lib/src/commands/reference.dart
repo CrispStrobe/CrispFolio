@@ -188,8 +188,9 @@ Future<Json> _define(Library library, Json a) async {
   if (local != null) return (lemma: local.lemma, text: local.gloss, words: false);
   if (dictionary == null ||
       dictionary.info.id != 'whitaker-la' ||
-      dictionary.layer('lemma~')?.indexed != true)
+      dictionary.layer('lemma~')?.indexed != true) {
     return null;
+  }
   final gloss = dictionary.layer('gloss');
   if (gloss == null) return null;
   final expected = pos ?? (lemma == null ? first?.pos : null);

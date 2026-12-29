@@ -17,6 +17,8 @@ Active, scoped work ahead for CrispFolio.
 
 ## 1. Releases, Web & Platform Packaging
 
+- [ ] **REL-03** Cut v0.3.0 from the integrated main revision. Verify both column selectors on the Vulgate and Luther Genesis link, publish the supported desktop and mobile packages and CLI archives, then verify the release checksums and Pages revision.
+
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; verify which optional screens need an initial online visit; test retrying interrupted installs on low-storage phones so only complete editions appear on the shelf.
 - [ ] **REL-04** Profile migration checks: verify Hebrew grammar, Kaufmann, and early German editions in an existing reader profile, including saved review preferences and offline reopening.
 - [ ] **App signing & store distribution:** Obtain signing certificates, test on physical iOS, Android, macOS, and Windows devices, prepare store metadata, and decide whether Apple builds may offer opt-in Tier B downloads from `cstr/crispfolio-sources` via Settings.
@@ -70,7 +72,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **ARI-04** Test continuous pane synchronization on physical devices, reconcile *Isagoge*, and extend independently reviewed pairs ([chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics)).
 - [ ] **ARI-05** Benchmark bilingual concordance latency and peak memory in a large installed library.
 - [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets.
-  - Review word and sentence links across disjoint historical chapters and naturally abridged texts. Measure alignment across gaps and unequal boundaries.
+  - Test overlap detection and block-size-aware evidence on new historical editions with natural omissions. Preserve separate qualification data for unseen translators and Latin and Arabic texts.
   - Test indexing and partitioning against exact global comparisons on unseen works. Measure memory and latency at reader scale before enabling the method by default.
   - Validate the frozen omission rule on independent historical editions and unseen translators. Measure incorrect links across gaps as well as accepted matches. Compare local window scoring with the whole passage for long inputs.
   - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
@@ -86,7 +88,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Audit browser and native network traffic in offline-only mode. Check downloads, model and font requests, semantic indexes and external lookups. Keep reminders opt-in and device-local.
+- [ ] **PARITY-08 (P2)** Audit live browser and native network traces under `Offline-only mode` (app-wide `Shelf.offlineOnly` guards are enforced across downloads, models, fonts, semantic indexes, compact dictionaries, `FolioScanView` remote images, IIIF/OCR, Daf, Münster lookups, and contribution uploads) and keep reminders opt-in and device-local.
 
 ---
 
@@ -150,7 +152,7 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
 ### Core Inventory & Cross-Tradition (`COR`, `SCH-01`, `STEIN-01`)
 
-- [ ] **COR-01** Automate inventory drift checks across registries, docs, reader pins, and HF (changed digests, stale pins, missing volumes, duplicate IDs, wrong rights labels; retain the first 21 of 37 pointed Hebrew records).
+- [ ] **COR-01** Wire live HF readback into the automated inventory drift checker (`tool/check_inventory_drift.py` + `tool/test_inventory_drift.py` shipped, verifying 120 registries / 25,578 rows, Tier A store-safe licence rules, rights holds, SHA-256 digests, pinned HF revisions, and retention of the pointed Hebrew baseline).
 - [ ] **COR-02** Acquire edited Judaeo-Arabic originals and medieval Hebrew translations (Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi, Ibn Tibbon family, Ibn Falaquera, Gersonides, Narboni, cleared Geniza transcriptions).
 - [ ] **COR-03** Acquire structured fiqh across five schools (Ḥanafī, Mālikī, Šāfiʿī, Ḥanbalī, Ǧaʿfarī) and philosophical/kalām/mystical prose (Ibn Sīnā, Ibn Rušd, al-Ġazālī, al-Suhrawardī, Ibn ʿArabī, Mullā Ṣadrā); seek edition grants for Maqraah primers & Perowne Āǧurrūmiyya and verify Sanadset rights/mark provenance.
 - [ ] **SCH-01** Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for Maimonides’ *Guide* and its five commentaries in both directions, showing gaps and labelling unreviewed links.
@@ -169,7 +171,7 @@ Follow [`docs/EARLY_ISLAMIC_WORKS.md`](docs/EARLY_ISLAMIC_WORKS.md). Check permi
 - [ ] **EIW-07** Store the 435 MB Leiden Or. 298 mirror in separate facsimile storage; check line anchors for PERF 731, PERF 665, and Raqqāda before promoting passage candidates and record image rights.
 - [ ] **EIW-08** Review 154 proposed verse links to physical objects and extend to hadith and other passages.
 - [ ] **EIW-09** Check quotation spans and recensions for al-Warrāq, al-Rassī, and al-Ǧāḥiẓ; separate bibliographic references from fragments.
-- [ ] **EIW-10** Add a catalogue timeline, map, AH/CE dates, and filters for uncertain dates and preservation.
+- [ ] **EIW-10** Add a geographic coordinate map once catalogue records carry holding coordinates (AH/CE conversion, uncertain-date & preservation filters, half-century timeline, and holding-region distribution are shipped in `QuranWitnessIndex` and `EiwWitnessPage`).
 - [ ] **EIW-11** Test incremental catalogue updates with existing downloads so installed editions and source pins stay intact.
 
 ### Arabic–Latin, Classical Arabic & Persian

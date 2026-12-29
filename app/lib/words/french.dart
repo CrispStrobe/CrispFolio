@@ -1422,8 +1422,10 @@ const french = {
   'Previous sentence': 'Phrase précédente',
   'Next sentence': 'Phrase suivante',
   'Sentence {0} of {1}': 'Phrase {0} sur {1}',
-  'For more English glosses, download Whitaker’s WORDS.': 'Pour plus de gloses en anglais, téléchargez Whitaker’s WORDS.',
-  'Could not open Whitaker’s WORDS. Built-in glosses are still available.': 'Impossible d’ouvrir Whitaker’s WORDS. Les gloses intégrées restent disponibles.',
+  'For more English glosses, download Whitaker’s WORDS.':
+      'Pour plus de gloses en anglais, téléchargez Whitaker’s WORDS.',
+  'Could not open Whitaker’s WORDS. Built-in glosses are still available.':
+      'Impossible d’ouvrir Whitaker’s WORDS. Les gloses intégrées restent disponibles.',
   'Offline suggestions may have several readings. Glosses suggest one meaning. Punctuation separates sentences within this passage.': 'Plusieurs analyses hors ligne sont possibles. Les gloses suggèrent un sens. La ponctuation délimite les phrases du passage.',
   'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP prédit la syntaxe selon le contexte. Les flèches indiquent le mot régissant. Ces liens peuvent être erronés.',
   'Hide predicted syntax': 'Masquer la syntaxe prédite',
@@ -2093,4 +2095,15 @@ const french = {
   'Offline-only mode is enabled': 'Le mode hors ligne strict est activé',
   'Block all outbound downloads and network requests; keep reading local':
       'Bloquer tous les téléchargements et requêtes réseau ; lecture locale uniquement',
+  'Complete': 'Complet',
+  'Substantial': 'Substantiel',
+  'Fragment': 'Fragment',
+  'Writing exercise': 'Exercice d’écriture',
+  'Dated by year AH (optional)': 'Daté selon l’année AH (optionnel)',
+  'Exclude uncertain dates': 'Exclure les datations incertaines',
+  'All preservation': 'Tous les états de conservation',
+  'Show timeline and regions': 'Afficher la chronologie et les régions',
+  'Timeline (CE / AH)': 'Chronologie (CE / AH)',
+  'No matching witnesses': 'Aucun témoin correspondant',
+  'Holding regions': 'Régions de conservation',
 };

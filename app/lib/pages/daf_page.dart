@@ -7,9 +7,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/daf.dart';
+import '../data/shelf.dart';
 import '../words/words.dart';
 
 Future<void> openDaf(BuildContext context, Daf daf, List<String> local) async {
+  if (ShelfScope.maybeOf(context)?.offlineOnly ?? false) {
+    ShelfScope.maybeOf(context)?.notices.say(tr('Offline-only mode is enabled'));
+    return;
+  }
   // The upstream API does not grant browser cross-origin access.
   if (kIsWeb) {
     await launchUrl(Uri.parse('https://talmud.dev${daf.route}'));
@@ -39,6 +44,10 @@ Future<void> dafWord(
   String before = '',
   String after = '',
 }) async {
+  if (ShelfScope.maybeOf(context)?.offlineOnly ?? false) {
+    ShelfScope.maybeOf(context)?.notices.say(tr('Offline-only mode is enabled'));
+    return;
+  }
   final client = http.Client();
   try {
     final info = DafClient(client, daf).word(word, before, after);

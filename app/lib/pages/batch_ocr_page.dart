@@ -202,6 +202,10 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
     final shelf = ShelfScope.of(context);
     final service = shelf.service;
     if (service == null || !service.supportsLlmOcr) return;
+    if (shelf.offlineOnly) {
+      setState(() => _error = tr('Offline-only mode is enabled'));
+      return;
+    }
     final ocr = shelf.llmOcrModel, review = shelf.llmReviewModel;
     final first = _map != null ? 1 : int.tryParse(_first.text.trim());
     if (_title.text.trim().isEmpty || _language.text.trim().isEmpty || first == null || first < 1) {

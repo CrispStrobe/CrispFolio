@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 contrastive member-window support](ALIGNMENT_BENCHMARKS.md#absolute-and-contrastive-member-window-support-dec-29).** Preserved the rich exact gap solver and added block-size-aware raw cosine and outside-competitor evidence. 351 Caesar development and 307 Tacitus qualification windows verified; six expanded development policies qualify, frozen qualification 103/103 correct, no absent-unit links or disjoint false edges, versus prior 94/94. One empty overlap still disqualifies; no new default or publisher.
+
 - **[Pages release d6f82819](https://github.com/CrispStrobe/CrispFolio/actions/runs/52538416006).**
   Passed 601 Dart tests and 309 Flutter tests with six skips. Chromium opened
   Lane at the headword on the first click and restored the saved section
@@ -23,6 +25,19 @@ Completed plan items and lanes, newest first.
   quotation labels, historical dictionary metadata, topic links and a saved
   offline-only preference. The latter blocks remote downloads and lookups.
 
+- **[ARI-06 forced-unit omission margins](ALIGNMENT_BENCHMARKS.md#forced-unit-omission-margins-on-independent-works-dec-29).** Exact prefix/suffix omission counterfactuals share block scoring with the consolidated path solver. New Plutarch development and Lysias qualification panels (775 untruncated real E5 windows) include 33 scenarios each. Frozen margin .01 avoids all false links on qualification (64/64), but recall 15.8% and 15/27 empty overlapping scenarios fail coverage. No reader defaults changed.
+
+- **[ARI-06 gap-aware ordered blocks](ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29).** Exact bounded DP supports skips and 1:1, 1:2, 2:1, 2:2 links; tested against exhaustive paths and three disjoint Xenophon panels. Frozen development policy yields 62/65 correct qualification edges versus 51/54 reciprocal, but two absent-unit errors fail omission safety. No reader defaults changed.
+
+- **[ARI-06 gap-aware Xenophon paths](ALIGNMENT_BENCHMARKS.md#monotone-gap-aware-section-paths-on-held-out-xenophon-dec-29).**
+  Reused 47 examined development sections, encoded 575 real E5 inputs
+  on 39 new sections (chapters 4 and 7). Explicit gaps, 1:1/1:2/2:1
+  moves, exact optimal-path intersection and forbidden-move score loss
+  via diagonal cuts. Local zero-floor intact merged recovery 31/39
+  correct, zero false edges, versus reciprocal 18/39. Omission false
+  links remain; none of 1,344 development policies met all safety and
+  coverage limits. Exact previous and new aggregate receipts reproduce;
+  no reader default or publication change.
 
 - **PARITY-02 · Reading-plan continuity, large-type layout, and cancellation safety.**
   Hardened [`ReadingPlanDialog`](../app/lib/pages/reading_plan_dialog.dart) with `AlertDialog(scrollable: true)`,

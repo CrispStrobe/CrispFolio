@@ -117,6 +117,10 @@ class _ContributePageState extends State<ContributePage> {
       );
       return;
     }
+    if (shelf.offlineOnly) {
+      setState(() => _error = tr('Offline-only mode is enabled'));
+      return;
+    }
     setState(() {
       _working = true;
       _error = null;
