@@ -4,26 +4,36 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
-- **SCH-03 · Multilingual terminology concordance browser.** Added
-  [`TerminologyConcordancePage`](../app/lib/pages/term_concordance_page.dart)
-  reachable from `SearchAllPage`, letting readers browse multilingual
-  philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, Greek and Latin,
-  inspect attributed passage matches extracted from installed editions, filter
-  by review status and language, distinguish automatic suggestions from
-  reviewed/editorial equivalents, and jump directly back to the exact passage
-  in the reader. Localized in German and French and verified in
-  [`term_concordance_page_test.dart`](../app/test/term_concordance_page_test.dart)
-  including narrow-phone (`360×740`) rendering.
-- **SCH-09 · Transposition detection and manuscript apparatus filters.** Added
-  `VariantKind.transposition`, explicit TEI `cert`/`certainty` handling,
-  overlapping-span detection (`apparatusEntriesOverlap`,
-  `overlappingApparatusIndices`), and `filterApparatus` to
-  [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart),
-  plus the interactive [`ManuscriptApparatusPanel`](../app/lib/parts/details/apparatus.dart)
-  under Passage Details → Readings with `VariantKind` filter chips, uncertain
-  and overlapping toggles, and non-destructive abbreviation expansion preview.
-  Verified in [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
-  and [`manuscript_apparatus_ui_test.dart`](../app/test/manuscript_apparatus_ui_test.dart).
+- **SCH-03 & SCH-09 · Terminology concordance and manuscript apparatus.** Unified
+  [`TerminologyPage`](../app/lib/pages/terminology_page.dart) (reachable from both
+  Reader and `SearchAllPage`) and `folio terms` CLI with transient pack reads, full
+  RTL handling including Judaeo-Arabic (`jrb`), review-status filter chips, in-session
+  `Mark reviewed` toggling, and narrow-phone German/French layout safety. Extended
+  [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart)
+  with `VariantKind.transposition`, explicit TEI `cert`/`certainty` handling,
+  overlapping-span helpers (`overlappingApparatus`, `apparatusEntriesOverlap`,
+  `overlappingApparatusIndices`, `filterApparatus`), fixed same-span multi-witness
+  classification in [`passage_details.dart`](../app/lib/parts/details/passage_details.dart),
+  and added `Overlapping only` and non-destructive `Show expanded abbreviations`
+  reader controls. Verified in
+  [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
+  and [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
+- **[Parallel reading](ARISTOTLE_EDITIONS.md).** Moved the choice of
+  continuous or end-of-scroll updates and the opt-in paragraph estimates
+  into Scroll options. A drag test checks both directions before pointer
+  release with Arabic and English wrapped at different widths. The hosted
+  reader run passed 32 tests. The package run passed 716 with three skips.
+- **[Alignment details](ALIGNMENT_BENCHMARKS.md).** The built-in statistical
+  method has an information button with counts for the selected direction,
+  a linked source, evaluation method and attribution. Unsupported pairs
+  have no borrowed scores. The matching method and active links stay intact.
+- **[Verse analysis](HEXAMETER.md#homeric-lines-embedded-in-plato).** Added
+  checks for 36 Homeric quotations and 61 shifted spans in Plato. Added a
+  compact Latin quantity export and a frequency-loss audit. Kept the standard
+  ordering after the comparison. The miniature Python fixtures passed.
+- **Catalogue validation.** Added record-level limits for the Otzar audit
+  and commentary supplement. The held Hebrew edition remains excluded from
+  parallel reading, including when estimated alignment is allowed.
 - **[Pages release 9c1721fe](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472847903).**
   Passed 544 Dart and 200 Flutter tests with six skips. Verified all 237
   tracked files and 84 model entries on Pages. Live Chromium opened Lane
@@ -47,11 +57,14 @@ Completed plan items and lanes, newest first.
   and bilingual concordance passed all 14 targeted tests. Anki day boundaries
   were checked in Berlin and New York with versions 25.9.2 and 26.11.
 - **[ARI-04 · Independent pane synchronization](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).**
-  Follow actual rendered reading positions during scrolling, not passage
-  midpoints; choose stored word links or saved/reference locations, mark chapter
-  and sentence estimates, and optionally follow structural alignment. Preserve
-  omitted/moved chapter groups, UTF-16/RTL token boundaries and guard against
-  programmatic feedback. Added local regressions and a hosted drag test.
+  Linked panes follow the visible word using stored links and saved
+  or editorial references. Estimated paragraph matching is optional.
+  Omitted chapters stay unlinked. Position checks cover Arabic text,
+  UTF-16 offsets and changes of scroll direction.
+- **[ARI-06 external gold](ALIGNMENT_BENCHMARKS.md).** Verified 557 Ugarit
+  paired rows with 10,444 sure and 2,465 possible links. Tested six directions,
+  a proportional baseline and bidirectional agreement. Published aggregate
+  scores only. The confidence flags still need calibration.
 
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237

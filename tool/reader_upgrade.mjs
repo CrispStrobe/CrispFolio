@@ -2,11 +2,13 @@
 // loopback server and a disposable Chromium profile are used for this test.
 import assert from 'node:assert/strict';
 import {createReadStream} from 'node:fs';
-import {readFile, realpath, stat} from 'node:fs/promises';
+import {mkdtemp, readFile, realpath, rm, stat} from 'node:fs/promises';
 import {createServer} from 'node:http';
+import {tmpdir} from 'node:os';
 import {extname, resolve, sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {once} from 'node:events';
+import {waitForReaderActivation} from './reader_activation.mjs';
 
 const {chromium} = createRequire(import.meta.url)('playwright-core');
 const root = await realpath(process.argv[2] ?? 'app/build/web');
@@ -47,6 +49,7 @@ let truncate = true;
 console.log('Reader upgrade', oldBuild.commit, 'to', newBuild.commit);
 let revision = 'first';
 let interrupted = false;
+let mixed = false;
 let offlineOnly = false;
 const server = createServer(async (req, res) => {
   if (offlineOnly) return req.socket.destroy();
@@ -66,7 +69,7 @@ const server = createServer(async (req, res) => {
     res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream');
     if (name === 'sw.js') {
       const build = revision === 'first' ? oldBuild : newBuild;
-      if (distinct && revision !== 'interrupted') return res.end(build.worker);
+      if (distinct && (revision === 'first' || revision === 'second')) return res.end(build.worker);
       return res.end(build.worker.replace(versionPattern,
         "const CACHE_VERSION = '" + revision + "';"));
     }
@@ -77,9 +80,11 @@ const server = createServer(async (req, res) => {
       res.setHeader('Connection', 'close');
       return res.end((await readFile(file)).subarray(0, 8192));
     }
-    if (name === 'index.html') {
-      const html = await readFile(file, 'utf8');
-      return res.end(html.replace('<head>', '<head><meta name="test-shell" content="' + revision + '">'));
+    // Mark the response without modifying the integrity-checked HTML.
+    if (name === 'index.html') res.setHeader('X-Test-Shell', revision);
+    if (name === 'index.html' && revision === 'mixed') {
+      mixed = true;
+      return res.end('<html><title>Stale reader</title></html>');
     }
     if (name === 'version.json' && revision === 'interrupted') {
       interrupted = true;
@@ -97,23 +102,32 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const origin = 'http://127.0.0.1:' + server.address().port;
 const site = origin + scope;
-let browser;
-try {
-  browser = await chromium.launch({
+const profile = await mkdtemp(resolve(tmpdir(), 'folio-upgrade-'));
+const errors = [];
+let context;
+async function launchReader() {
+  context = await chromium.launchPersistentContext(profile, {
+    locale: 'en-US', viewport: {width: 1260, height: 900}, offline: offlineOnly,
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
   });
-  const context = await browser.newContext({locale: 'en-US', viewport: {width: 1260, height: 900}});
   context.setDefaultTimeout(45000);
-  const errors = [];
   context.on('page', p => p.on('pageerror', e => errors.push(e.message)));
+}
+try {
+  await launchReader();
   const monitor = await context.newPage();
   await monitor.goto(origin + '/monitor');
-  const shell = p => p.locator('meta[name=test-shell]').getAttribute('content');
   async function openReader() {
     const p = await context.newPage();
     const response = await p.goto(site, {waitUntil: 'domcontentloaded'});
     if (offlineOnly) assert.equal(response.fromServiceWorker(), true);
+    const served = await response.headerValue('x-test-shell');
+    if (offlineOnly && served !== 'second') {
+      console.error('Unexpected offline response', served, response.url());
+      console.error('Remaining caches', await p.evaluate(() => caches.keys()));
+    }
+    assert.equal(served, offlineOnly ? 'second' : 'first');
     await p.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
     await p.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
     await p.getByRole('textbox', {name: /Filter library/}).waitFor({state: 'attached'});
@@ -135,7 +149,6 @@ try {
   }
   const first = await openReader();
   await first.waitForFunction(() => !!navigator.serviceWorker.controller);
-  assert.equal(await shell(first), 'first');
   await tap(first, /^Open files$/);
   const [dialog] = await Promise.all([first.waitForEvent('filechooser'), tap(first, /^Choose files$/)]);
   await dialog.setFiles({name: 'mercy.txt', mimeType: 'text/plain', buffer: Buffer.from('الرحمن الرحيم')});
@@ -203,22 +216,26 @@ try {
   assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
   assert.equal(await first.evaluate(async site =>
     caches.has('crispfolio-' + site + '|interrupted'), site), false);
+  // Earlier published workers did not pin the shell bytes.
+  if (newBuild.worker.includes('const INTEGRITY = {')) {
+    revision = 'mixed';
+    assert.equal(await update(), 'redundant');
+    assert.ok(mixed);
+    assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
+    assert.equal(await first.evaluate(async site =>
+      caches.has('crispfolio-' + site + '|mixed'), site), false);
+    console.log('Stale HTML with HTTP 200 rejected, working shell retained');
+  }
   revision = 'second';
   assert.equal(await update(), 'installed');
-  await second.reload({waitUntil: 'domcontentloaded'});
-  assert.equal(await shell(second), 'first');
+  const reloaded = await second.reload({waitUntil: 'domcontentloaded'});
+  assert.equal(await reloaded.headerValue('x-test-shell'), 'first');
   await first.close();
-  await second.waitForFunction(async () => !!(await navigator.serviceWorker.ready).waiting);
+  assert.equal(await second.evaluate(async () =>
+    (await navigator.serviceWorker.getRegistration())?.waiting?.state), 'installed');
   console.log('Interrupted update rejected, working shell retained while a tab was open');
   await second.close();
-  await monitor.waitForFunction(async ({scope, firstKey, secondKey}) => {
-    const registration = await navigator.serviceWorker.getRegistration(scope);
-    const keys = await caches.keys();
-    const prefix = 'crispfolio-' + new URL(scope, location.href).href + '|';
-    return registration?.active?.state === 'activated' && !registration.waiting &&
-      keys.includes(prefix + secondKey) && !keys.includes(prefix + firstKey) &&
-      !keys.includes(prefix + 'interrupted');
-  }, {scope, firstKey, secondKey});
+  await waitForReaderActivation(monitor, {site, secondKey});
   // Check the installed bytes independently of navigation. The monitor
   // lives outside the worker scope, so inspecting Cache Storage here does
   // not create a controlled tab or interfere with activation.
@@ -226,23 +243,35 @@ try {
   const marker = await monitor.evaluate(async ({site, key}) => {
     const cache = await caches.open('crispfolio-' + site + '|' + key);
     const response = await cache.match(new URL('index.html', site));
-    if (!response) return null;
-    const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-    return html.querySelector('meta[name=test-shell]')?.content;
+    return response?.headers.get('x-test-shell');
   }, {site, key: secondKey});
   assert.equal(marker, 'second', 'Activated cache contains the wrong index.html');
   console.log('Activated cache contains the new version and index.html');
   offlineOnly = true;
   await context.setOffline(true);
-  const offline = await openReader();
-  assert.equal(await shell(offline), 'second');
-  assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
-  await tap(offline, saved);
-  await checkArabic(offline);
-  assert.deepEqual(errors, []);
+  async function checkOfflineReader() {
+    const offline = await openReader();
+    assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
+    assert.equal(await cachedVersion(offline, firstKey), null);
+    const servedCommit = await offline.evaluate(async () =>
+      (await (await fetch('version.json')).json()).commit);
+    assert.equal(servedCommit, newBuild.commit);
+    await tap(offline, saved);
+    await checkArabic(offline);
+    assert.deepEqual(errors, []);
+  }
+  await checkOfflineReader();
   console.log('Updated shell reopened the imported Arabic text offline');
+
+  // Closing a persistent context exits Chromium. Keep the loopback origin
+  // unreachable throughout the restart, including service worker startup.
+  await context.close();
+  await launchReader();
+  await checkOfflineReader();
+  console.log('New browser process reopened the updated reader and saved text offline');
 } finally {
-  await browser?.close();
   server.close();
   server.closeAllConnections();
+  await context?.close();
+  await rm(profile, {recursive: true, force: true, maxRetries: 3});
 }

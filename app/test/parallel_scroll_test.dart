@@ -53,13 +53,19 @@ void main() {
 
     await tester.tap(find.text('Synchronize after scrolling'));
     await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Scroll options'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Follow visible words while scrolling'));
     await tester.pumpAndSettle();
     final before = pixels(right);
     final drag = await tester.startGesture(tester.getCenter(left));
-    await drag.moveBy(const Offset(0, -40));
+    // Cross touch slop before measuring a real scroll update. The first
+    // pointer move alone only lets the scrollable win the gesture arena.
+    final driverStart = pixels(left);
+    await drag.moveBy(const Offset(0, -30));
     await tester.pump();
-    await drag.moveBy(const Offset(0, -200));
+    await drag.moveBy(const Offset(0, -180));
+    expect(pixels(left), greaterThan(driverStart));
     // The throttle runs while the pointer is still down.
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));
@@ -73,9 +79,11 @@ void main() {
     await tester.pumpAndSettle();
     final beforeLeft = pixels(left);
     final reverse = await tester.startGesture(tester.getCenter(right));
-    await reverse.moveBy(const Offset(0, 40));
+    final reverseStart = pixels(right);
+    await reverse.moveBy(const Offset(0, 30));
     await tester.pump();
-    await reverse.moveBy(const Offset(0, 180));
+    await reverse.moveBy(const Offset(0, 240));
+    expect(pixels(right), lessThan(reverseStart));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump();

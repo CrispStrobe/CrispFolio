@@ -33,6 +33,9 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final String _rangeRef = _isRange ? '$_ref-$_endRef' : _ref;
   bool _words = false;
   late int _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
+  VariantKind? _variantFilter;
+  bool _onlyOverlapping = false;
+  bool _expandAbbreviations = false;
 
   /// Asked for only when the reader wants them, since it goes to the internet.
   Future<Json>? _manuscripts;
@@ -468,54 +471,153 @@ class _PassageDetailsState extends State<_PassageDetails> {
                       (a) =>
                           a.type != 'note' && (a.data[ownMark] == null || a.data['shown'] == null),
                     ) ||
-                    [for (var p = passage; p <= lastPassage; p++) ...extractApparatus(_pack, p)]
-                        .isNotEmpty ||
                     _versions.length > 1 ||
                     _hasOrder ||
                     _hasManuscripts),
-            builder: () => [
-              if (show(_StudyTask.readings)) ...[
-                ManuscriptApparatusPanel(pack: _pack, passage: passage, lastPassage: lastPassage),
+            builder: () {
+              final visibleReadings = [
                 for (final a in annotations)
                   if (a.type != 'note' &&
                       a.data['kind'] != damaged &&
                       // What the text has at a reading that the reader added stands in the text.
                       (a.data[ownMark] == null || a.data['shown'] == null))
-                    _annotation(context, a),
-                if (_versions case final versions when versions.length > 1)
-                  _Versions(
-                    versions,
-                    _pack.info.language,
-                    _shelf.textSize,
-                    rightToLeft: _pack.info.rightToLeft,
-                    edition: _pack.passageText(widget.detail.passage),
-                  ),
-                if (_hasOrder)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                      icon: const Icon(Icons.low_priority, size: 18),
-                      label: Text(tr('Order of the readings…')),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+                    a,
+              ];
+              final apparatus = [
+                for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
+                  ...extractApparatus(_pack, p),
+              ];
+              final overlappingEntries = overlappingApparatus(apparatus);
+              ApparatusEntry? entryOf(Annotation a) {
+                final text = (a.data['text'] ?? '').trim();
+                for (final e in apparatus) {
+                  if (e.type == a.type &&
+                      e.start == a.start &&
+                      e.end == a.end &&
+                      e.reading == text) {
+                    return e;
+                  }
+                }
+                for (final e in apparatus) {
+                  if (e.type == a.type && e.start == a.start && e.end == a.end) {
+                    return e;
+                  }
+                }
+                return null;
+              }
+
+              final presentKinds = <VariantKind>{
+                for (final a in visibleReadings) ?entryOf(a)?.kind,
+              };
+              final hasOverlapping = overlappingEntries.isNotEmpty;
+              final hasExpansions = apparatus.any((e) => e.kind == VariantKind.expansion);
+              final activeFilter = _variantFilter != null && presentKinds.contains(_variantFilter)
+                  ? _variantFilter
+                  : null;
+              final onlyOverlapping = _onlyOverlapping && hasOverlapping;
+              final shownReadings = [
+                for (final a in visibleReadings)
+                  if ((activeFilter == null || entryOf(a)?.kind == activeFilter) &&
+                      (!onlyOverlapping || overlappingEntries.contains(entryOf(a))))
+                    a,
+              ];
+              return [
+                if (show(_StudyTask.readings)) ...[
+                  if (presentKinds.length > 1 || hasOverlapping || hasExpansions)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4, bottom: 4),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          if (presentKinds.length > 1) ...[
+                            FilterChip(
+                              label: Text(tr('All variants')),
+                              selected: activeFilter == null,
+                              onSelected: (_) => setState(() => _variantFilter = null),
+                            ),
+                            for (final kind in VariantKind.values)
+                              if (presentKinds.contains(kind))
+                                FilterChip(
+                                  label: Text(_variantKindLabel(kind)),
+                                  selected: activeFilter == kind,
+                                  onSelected: (selected) =>
+                                      setState(() => _variantFilter = selected ? kind : null),
+                                ),
+                          ],
+                          if (hasOverlapping)
+                            FilterChip(
+                              label: Text(tr('Overlapping only')),
+                              selected: onlyOverlapping,
+                              onSelected: (selected) => setState(() => _onlyOverlapping = selected),
+                            ),
+                          if (hasExpansions)
+                            FilterChip(
+                              label: Text(tr('Show expanded abbreviations')),
+                              selected: _expandAbbreviations,
+                              onSelected: (selected) =>
+                                  setState(() => _expandAbbreviations = selected),
+                            ),
+                        ],
+                      ),
+                    ),
+                  if (_expandAbbreviations && hasExpansions)
+                    Container(
+                      margin: const EdgeInsets.only(top: 4, bottom: 8),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Directionality(
+                        textDirection: _pack.info.rightToLeft
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
+                        child: SelectableText(
+                          [
+                            for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
+                              renderDiplomaticView(_pack, p, expandAbbreviations: true),
+                          ].join('\n'),
+                          style: readingStyle(context, _pack.info.language, _shelf.textSize),
                         ),
                       ),
                     ),
-                  ),
-                // There can be dozens of them, and few readers want to see them.
-                if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
-                    when mended.isNotEmpty)
-                  ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    title: Text(tr('{0} places mended', ['${mended.length}'])),
-                    subtitle: Text(tr('What the digital text had there before')),
-                    children: [for (final a in mended) _annotation(context, a)],
-                  ),
-              ],
-              if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
-            ],
+                  for (final a in shownReadings) _annotation(context, a),
+                  if (_versions case final versions when versions.length > 1)
+                    _Versions(
+                      versions,
+                      _pack.info.language,
+                      _shelf.textSize,
+                      rightToLeft: _pack.info.rightToLeft,
+                      edition: _pack.passageText(widget.detail.passage),
+                    ),
+                  if (_hasOrder)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                        icon: const Icon(Icons.low_priority, size: 18),
+                        label: Text(tr('Order of the readings…')),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+                          ),
+                        ),
+                      ),
+                    ),
+                  // There can be dozens of them, and few readers want to see them.
+                  if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
+                      when mended.isNotEmpty)
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: Text(tr('{0} places mended', ['${mended.length}'])),
+                      subtitle: Text(tr('What the digital text had there before')),
+                      children: [for (final a in mended) _annotation(context, a)],
+                    ),
+                ],
+                if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
+              ];
+            },
           ),
           StudySection.lazy(
             'compare',
@@ -1651,3 +1753,15 @@ class _LongTextState extends State<_LongText> {
     );
   }
 }
+
+String _variantKindLabel(VariantKind kind) => switch (kind) {
+  VariantKind.omission => tr('Omission'),
+  VariantKind.addition => tr('Addition'),
+  VariantKind.substitution => tr('Substitution'),
+  VariantKind.transposition => tr('Transposition'),
+  VariantKind.orthography => tr('Orthography'),
+  VariantKind.expansion => tr('Expansion'),
+  VariantKind.correction => tr('Correction'),
+  VariantKind.lacuna => tr('Lacuna'),
+  VariantKind.unclear => tr('Uncertain'),
+};

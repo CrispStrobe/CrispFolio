@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:crispfolio/data/reading_workspace.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/word_alignment.dart';
@@ -21,6 +24,48 @@ List<ImportResult> texts() => [
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('built-in alignment evidence matches the receipt in each direction', () {
+    final file = File('../docs/benchmarks/ugarit-word-alignment.json');
+    final report = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    final rows = (report['results'] as List).cast<Map<String, dynamic>>().where(
+      (row) => row['aligner'] == 'statistical',
+    );
+    expect(rows.length, statisticalEvidence.length);
+    for (final row in rows) {
+      final pair = (row['pair'] as String).split('-');
+      final sample = statisticalEvidence[(pair.first, pair.last)]!;
+      expect(
+        [sample.pairs, sample.accepted, sample.proposed, sample.found, sample.requiredLinks],
+        [row['sentences'], row['possibleHit'], row['predicted'], row['sureHit'], row['sureTotal']],
+      );
+    }
+    expect(statisticalEvidence[('ar', 'en')], isNull);
+  });
+
+  testWidgets('alignment evidence is only shown on request and does not change links', (
+    tester,
+  ) async {
+    final shelf = await shelfWith(texts());
+    shelf
+      ..linkAlone = false
+      ..beside['gr'] = 'en';
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of gr'));
+    await tapVisible(tester, find.byTooltip('Reading view'));
+    await tapVisible(tester, find.text('Word by word').last);
+    await tapVisible(tester, find.byTooltip('Choose word aligner'));
+    expect(find.text('2629 / 7434'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Statistical alignment details'));
+    expect(find.text('2629 / 7434'), findsOneWidget);
+    expect(find.text('2359 / 6036'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    await tapVisible(tester, find.text('Cancel'));
+    expect(
+      ActiveAlignment.of(await shelf.open('gr'), await shelf.open('en')).source,
+      AlignmentSource.none,
+    );
+  });
 
   test('each manual model has supported, unsupported or experimental, and unavailable states', () {
     final gr = info('gr', 'grc', 'bible'), en = info('en', 'en', 'bible');

@@ -202,11 +202,13 @@ record unresolved gaps and repeat the journeys with real editions.
 
 | Priority | ID | Scope |
 | --- | --- | --- |
+| P0 | SCH-03 | `TerminologyPage` (`app/lib/pages/terminology_page.dart`, reachable from Reader and Search) and `folio terms` CLI now let readers browse the multilingual terminology concordance, inspect attributed matches, filter/mark review status, distinguish automatic suggestions from reviewed equivalents, and jump to the exact passage; expand reviewed concept entries beyond the three piloted concepts. |
 | P0 | SCH-04 | Stable author, work, translation and edition IDs with script and title variants. |
 | P1 | SCH-05 | Citation and quotation candidates with source spans, review status and precision on held-out examples. |
 | P1 | SCH-06 | Reconcile manuscript shelfmarks and printed references, retaining conflicting identifications. |
 | P1 | SCH-07 | Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions. |
 | P1 | SCH-08 | Historical dictionaries with edition, lemma, sense, citation and licence. |
+| P2 | SCH-09 | Transposition detection, overlapping-span helpers (`overlappingApparatus`, `apparatusEntriesOverlap`, `overlappingApparatusIndices`, `filterApparatus`), explicit TEI `cert` handling, and reader variant-type / overlap / abbreviation-expansion filters in `PassageDetails` are implemented and tested; extend evaluation on multi-witness medieval apparatus files. |
 | P2 | SCH-10 | Trace translation and reception through reviewed, citable relationships. |
 
 ## Release and evaluation
@@ -302,9 +304,9 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Benchmark continuous visible-token synchronization on physical devices; reconcile Isagoge and extend reviewed pairs. | Independent panes follow stored links, saved/reference addresses and bounded estimates; opt-in structural scrolling preserves omitted/moved chapters. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
+| ARI-04 | Test continuous synchronization on physical devices. Reconcile Isagoge and extend reviewed pairs. | Check saved addresses, missing chapters and opt-in estimates. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
 | ARI-05 | Benchmark bilingual search latency and peak memory in a large installed library. | Verify explicit links, compatible works, unreadable editions, token anchors and separate doubt counts. |
-| ARI-06 | Independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
+| ARI-06 | Extend the [word benchmark](docs/ALIGNMENT_BENCHMARKS.md) to Latin–English and Arabic–English and review semantic spans independently. | Preserve source offsets. Compare models on held-out labels and report wrong and missed links, abstentions and calibration. Keep benchmark texts out of store assets. |
 | ARI-07 | Validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Greek commentary follow-up

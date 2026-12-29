@@ -110,7 +110,8 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 - **DID-05A–C**. Measure [compact dictionary loading](HEXAMETER.md#latin-dictionary-and-frequency-audit)
   on a tablet before enabling learned votes. Seek independently marked
-  pauses outside Vergil and test real quotation boundaries. Retain the
+  pauses outside Vergil. Extend the [quotation checks](HEXAMETER.md#homeric-lines-embedded-in-plato)
+  to fragments and adaptations. Retain the
   standard tie order given the losses with frequency ranking.
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate

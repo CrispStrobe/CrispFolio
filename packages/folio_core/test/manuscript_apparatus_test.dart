@@ -179,4 +179,35 @@ void main() {
       VariantKind.substitution,
     ]);
   });
+
+  test('SCH-09: detects transpositions, overlapping spans, uncertain readings and filters', () {
+    final b = PackBuilder(_info('ms-tr', 'Codex T'));
+    b.passage('1');
+    b.token('verbum', after: ' ');
+    b.token('erat', after: ' ');
+    b.token('apud', after: ' ');
+    b.token('Deum', after: '.');
+    b.annotations.addAll([
+      Annotation('reading', 0, 2, {'wit': '#A', 'text': 'erat verbum'}), // transposition on [0,2)
+      Annotation('unclear', 1, 2, {'reason': 'erased'}), // overlaps [0,2) at token 1
+      Annotation('reading', 3, 4, {'wit': '#B', 'text': 'Dominum'}), // non-overlapping substitution
+    ]);
+
+    final pack = Pack.open(b.build());
+    final app = extractApparatus(pack, 0);
+    expect(app[0].kind, VariantKind.transposition);
+    expect(app[1].kind, VariantKind.unclear);
+    expect(app[2].kind, VariantKind.substitution);
+
+    final overlapping = overlappingApparatus(app);
+    expect(overlapping, hasLength(2));
+    expect(overlapping.map((e) => e.kind), [VariantKind.transposition, VariantKind.unclear]);
+
+    expect(
+      filterApparatus(app, kinds: const {VariantKind.transposition}).single.reading,
+      'erat verbum',
+    );
+    expect(filterApparatus(app, onlyUncertain: true).single.kind, VariantKind.unclear);
+    expect(filterApparatus(app, onlyOverlapping: true), hasLength(2));
+  });
 }

@@ -63,7 +63,6 @@ import 'study_sections.dart';
 import 'vowel_comparison.dart';
 import 'typed.dart' show directionOf;
 
-part 'details/apparatus.dart';
 part 'details/chapter.dart';
 part 'details/citations.dart';
 part 'details/concordance.dart';

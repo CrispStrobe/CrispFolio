@@ -302,22 +302,35 @@ Set<int> overlappingApparatusIndices(List<ApparatusEntry> entries) {
   return overlapping;
 }
 
-/// Filters [entries] by [kinds], certainty ([includeUncertain]), and overlap
-/// status ([onlyOverlapping]) for reader apparatus controls (`SCH-09`).
+/// Returns every entry in [entries] whose token span overlaps at least one
+/// other entry (including two insertions at the same token boundary or an
+/// insertion strictly inside a multi-token reading).
+List<ApparatusEntry> overlappingApparatus(List<ApparatusEntry> entries) {
+  final indices = overlappingApparatusIndices(entries);
+  return [
+    for (var i = 0; i < entries.length; i++)
+      if (indices.contains(i)) entries[i],
+  ];
+}
+
+/// Filters [entries] by manuscript variant [kinds], certainty
+/// ([includeUncertain] / [onlyUncertain]), and overlap status
+/// ([onlyOverlapping]) for reader apparatus controls (`SCH-09`).
 List<ApparatusEntry> filterApparatus(
   List<ApparatusEntry> entries, {
   Set<VariantKind>? kinds,
   bool includeUncertain = true,
+  bool onlyUncertain = false,
   bool onlyOverlapping = false,
 }) {
   final overlapping = onlyOverlapping ? overlappingApparatusIndices(entries) : null;
+  bool isUncertain(ApparatusEntry e) =>
+      e.certainty == 'uncertain' || e.kind == VariantKind.unclear || e.kind == VariantKind.lacuna;
   return [
     for (var i = 0; i < entries.length; i++)
       if ((kinds == null || kinds.isEmpty || kinds.contains(entries[i].kind)) &&
-          (includeUncertain ||
-              (entries[i].certainty != 'uncertain' &&
-                  entries[i].kind != VariantKind.unclear &&
-                  entries[i].kind != VariantKind.lacuna)) &&
+          (!onlyUncertain || isUncertain(entries[i])) &&
+          (includeUncertain || !isUncertain(entries[i])) &&
           (overlapping == null || overlapping.contains(i)))
         entries[i],
   ];

@@ -169,6 +169,13 @@ const french = {
   "No supported counterpart at this position.":
       "Aucun passage correspondant suffisamment étayé à cet endroit.",
   "Each pane can scroll independently.": "Chaque volet peut défiler indépendamment.",
+  "Statistical alignment details": "Détails de l’alignement statistique",
+  "No independent evaluation is available for this language direction.":
+      "Aucune évaluation indépendante n’est disponible dans ce sens de traduction.",
+  "The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.": "L’outil a appris sur {0} paires de phrases. Les annotations humaines ont servi uniquement à l’évaluation. Ces résultats ne prédisent pas la précision pour ce passage.",
+  "Proposed links accepted by annotators": "Liens proposés admis par les annotations",
+  "Definite reference links recovered": "Liens de référence certains retrouvés",
+  "Scroll options": "Options de défilement",
   "Allow estimated paragraph alignment": "Autoriser l’alignement estimé des paragraphes",
   "Estimated position from paragraph alignment. Not independently verified.":
       "Position estimée selon l’alignement des paragraphes. Non vérifiée indépendamment.",
@@ -2011,31 +2018,24 @@ const french = {
   'Terminology concordance': 'Concordance terminologique',
   'Browse multilingual concepts and attributed passage matches.':
       'Parcourir les concepts multilingues et les passages attestés.',
-  'Automatic suggestions are matched from installed editions and are not human verification.': 'Les suggestions automatiques proviennent des éditions installées et ne constituent pas une vérification humaine.',
-  'Filter concepts or search in any script': 'Filtrer les concepts ou chercher dans toute écriture',
-  'No matching concepts.': 'Aucun concept correspondant.',
-  'Reviewed concept equivalents': 'Équivalents conceptuels vérifiés',
+  'Search Arabic, Hebrew, Greek or Latin term…':
+      'Rechercher un terme arabe, hébreu, grec ou latin…',
+  'No matching terminology concept.': 'Aucun concept terminologique correspondant.',
+  'Cross-language expressions': 'Équivalents multilingues',
   'Attested passages': 'Passages attestés',
-  'No matching passages in installed texts.':
-      'Aucun passage correspondant dans les textes installés.',
-  'Automatic suggestion': 'Suggestion automatique',
+  'No installed edition attests this term yet.':
+      'Aucune édition installée n’atteste encore ce terme.',
   'Reviewed equivalent': 'Équivalent vérifié',
-  'Editorial equivalent': 'Équivalent éditorial',
+  'Editorial glossary': 'Glossaire éditorial',
+  'Automatic suggestion': 'Suggestion automatique',
   'Mark reviewed': 'Marquer comme vérifié',
   'Reset to suggestion': 'Rétablir en suggestion',
-  'Matched via reversible Judaeo-Arabic script key':
-      'Trouvé par clé d’écriture judéo-arabe réversible',
-  'Confidence: {0}%': 'Confiance : {0} %',
-  'Manuscript apparatus': 'Apparat manuscrit',
-  'Addition': 'Ajout',
+  'All variants': 'Toutes les variantes',
+  'Addition': 'Addition',
   'Transposition': 'Transposition',
   'Orthography': 'Orthographe',
   'Lacuna': 'Lacune',
-  'Unclear': 'Incertain (paléographie)',
   'Uncertain': 'Incertain',
-  'Overlapping span': 'Passage chevauchant',
   'Overlapping only': 'Chevauchements seuls',
-  'Include uncertain': 'Inclure les incertains',
   'Show expanded abbreviations': 'Afficher les abréviations développées',
-  'No readings match the current filters.': 'Aucune leçon ne correspond aux filtres actuels.',
 };

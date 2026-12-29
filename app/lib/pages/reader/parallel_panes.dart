@@ -120,42 +120,64 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
     body: SafeArea(
       child: Column(
         children: [
-          SwitchListTile(
-            title: Text(tr('Synchronize after scrolling')),
-            subtitle: Text(_notice ?? tr('Each pane can scroll independently.')),
-            value: _locked,
-            onChanged: (value) => setState(() {
-              _locked = value;
-              _notice = null;
-              if (value) {
-                _follow(_driver);
-                _paneKeys[_driver].currentState?.reportNow();
-              } else {
-                _paneKeys[1 - _driver].currentState?.cancelFollow();
-              }
-            }),
+          Row(
+            children: [
+              Expanded(
+                child: SwitchListTile(
+                  dense: true,
+                  title: Text(
+                    _continuous
+                        ? tr('Follow visible words while scrolling')
+                        : tr('Synchronize after scrolling'),
+                  ),
+                  subtitle: Text(_notice ?? tr('Each pane can scroll independently.')),
+                  value: _locked,
+                  onChanged: (value) => setState(() {
+                    _locked = value;
+                    _notice = null;
+                    if (value) {
+                      _follow(_driver);
+                      _paneKeys[_driver].currentState?.reportNow();
+                    } else {
+                      _paneKeys[1 - _driver].currentState?.cancelFollow();
+                    }
+                  }),
+                ),
+              ),
+              if (_locked)
+                PopupMenuButton<String>(
+                  tooltip: tr('Scroll options'),
+                  icon: const Icon(Icons.tune),
+                  onSelected: (choice) => setState(() {
+                    if (choice == 'estimated') {
+                      _estimated = !_estimated;
+                    } else {
+                      _continuous = choice == 'continuous';
+                    }
+                    _follow(_driver);
+                    _paneKeys[_driver].currentState?.reportNow();
+                  }),
+                  itemBuilder: (_) => [
+                    CheckedPopupMenuItem(
+                      value: 'settled',
+                      checked: !_continuous,
+                      child: Text(tr('Synchronize after scrolling')),
+                    ),
+                    CheckedPopupMenuItem(
+                      value: 'continuous',
+                      checked: _continuous,
+                      child: Text(tr('Follow visible words while scrolling')),
+                    ),
+                    const PopupMenuDivider(),
+                    CheckedPopupMenuItem(
+                      value: 'estimated',
+                      checked: _estimated,
+                      child: Text(tr('Allow estimated paragraph alignment')),
+                    ),
+                  ],
+                ),
+            ],
           ),
-          if (_locked)
-            SwitchListTile(
-              dense: true,
-              title: Text(tr('Follow visible words while scrolling')),
-              value: _continuous,
-              onChanged: (value) => setState(() {
-                _continuous = value;
-                _follow(_driver);
-                _paneKeys[_driver].currentState?.reportNow();
-              }),
-            ),
-          if (_locked)
-            CheckboxListTile(
-              dense: true,
-              title: Text(tr('Allow estimated paragraph alignment')),
-              value: _estimated,
-              onChanged: (value) => setState(() {
-                _estimated = value ?? false;
-                _follow(_driver);
-              }),
-            ),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -170,7 +192,12 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
                         token: _tokens[i],
                         jump: _jumps[i],
                         continuous: _locked && _continuous,
-                        onDrive: () => _driver = i,
+                        onDrive: () {
+                          if (_driver != i && _locked) {
+                            _paneKeys[_driver].currentState?.cancelFollow();
+                          }
+                          _driver = i;
+                        },
                         onObserved: (passage, token) => _observed(i, passage, token),
                         onJump: (passage) => setState(() {
                           _driver = i;

@@ -746,6 +746,8 @@ def main() -> int:
     from publish_mtp_macaulay import restore as restore_mtp_macaulay
     for restore in (restore_mtp_sarit, restore_mtp_ambuda, restore_mtp_shankara, restore_mtp_venkatesha, restore_mtp_macaulay):
         restore(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from spiritual_texts import restore as restore_spiritual_texts
+    restore_spiritual_texts(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vn_spanish import restore as restore_vn_spanish
     restore_vn_spanish(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_mtp_hymns import restore as restore_mtp_hymns

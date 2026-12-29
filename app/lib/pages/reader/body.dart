@@ -792,6 +792,36 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
+  Future<void> _statisticalDetails(BuildContext context, Pack beside) {
+    final pair = (_info.language, beside.info.language);
+    final result = statisticalEvidence[pair];
+    return showModelMetadata(
+      context,
+      title: tr('Statistical alignment'),
+      details: result == null
+          ? tr('No independent evaluation is available for this language direction.')
+          : tr(
+              'The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.',
+              [result.pairs],
+            ),
+      fields: [
+        (tr('Language pairs'), '${pair.$1} → ${pair.$2}'),
+        if (result != null) ...[
+          (tr('Proposed links accepted by annotators'), '${result.accepted} / ${result.proposed}'),
+          (tr('Definite reference links recovered'), '${result.found} / ${result.requiredLinks}'),
+          (tr('Credit'), 'Palladino et al. · Ugarit · CC BY-SA 4.0'),
+        ],
+      ],
+      links: [
+        if (result != null) (tr('Source'), 'https://doi.org/10.5334/johd.131'),
+        (
+          tr('Evaluation report'),
+          'https://github.com/CrispStrobe/CrispFolio/blob/e916aac6377cd90fdd8466bf289f15150bac8733/docs/ALIGNMENT_BENCHMARKS.md',
+        ),
+      ],
+    );
+  }
+
   Future<void> _chooseAligner([Pack? target]) async {
     final beside = target ?? _controller!.beside;
     if (beside == null) return;
@@ -837,6 +867,13 @@ class _ReaderState extends State<_Reader> {
                           ? tr('Co-occurrence alignment with Arabic clitic stemming')
                           : tr('Co-occurrence alignment from the texts alone'),
                     ),
+                    trailing: shared
+                        ? null
+                        : IconButton(
+                            tooltip: tr('Statistical alignment details'),
+                            icon: const Icon(Icons.info_outline, size: 18),
+                            onPressed: () => _statisticalDetails(context, beside),
+                          ),
                     onTap: () => Navigator.pop(context, 'statistical'),
                   ),
                   ChoiceMenu<WordMatching>(
@@ -1374,6 +1411,14 @@ class _ReaderState extends State<_Reader> {
             () => unawaited(
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
+            ),
+          ),
+          (
+            Icons.translate,
+            tr('Terminology concordance'),
+            () => unawaited(
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
             ),
           ),
           if (_info.id.startsWith('sefaria.bavli.'))

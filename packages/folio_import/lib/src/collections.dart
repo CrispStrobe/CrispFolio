@@ -2646,6 +2646,37 @@ final List<Collection> collections = [
         return importTei(source, info, paragraphs: true);
       },
     ),
+  if (index.hasSpiritualTexts)
+    Collection(
+      id: 'spiritual-texts',
+      title: 'Theology, letters and spiritual writings',
+      about: 'Latin and French editions, historical English translations and selections.',
+      licence: 'LicenseRef-Public-Domain',
+      credit: 'Project Gutenberg, with the full licence retained in each source file',
+      source: 'https://www.gutenberg.org',
+      notes: const [
+        'The historical work is public domain. The complete downloaded file retains the '
+            'Project Gutenberg terms at https://www.gutenberg.org/license.',
+      ],
+      build: (info, work, fetch) async {
+        final [path, revision, digest] = work.place.split('|');
+        if (path == 'pg') {
+          if (!RegExp(r'^[1-9][0-9]+$').hasMatch(revision) ||
+              work.id != 'spiritual-texts.pg$revision') {
+            throw const FormatException('Unexpected Gutenberg identifier');
+          }
+          final url = Uri.https('www.gutenberg.org', '/cache/epub/$revision/pg$revision.txt');
+          final bytes = await fetch.bytes(url);
+          if (sha256.convert(bytes).toString() != digest) {
+            throw FormatException('Edition differs from the verified copy of ${work.title}');
+          }
+          return importGutenberg(utf8.decode(bytes), info);
+        }
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = revision;
+        return importGutenberg(source, info);
+      },
+    ),
   if (index.hasVnSpanishWikisource)
     Collection(
       id: 'vn-spanish-wikisource',

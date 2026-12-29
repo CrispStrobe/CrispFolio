@@ -15,7 +15,7 @@ import 'lexicon_page.dart';
 import 'bilingual_concordance_page.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
-import 'term_concordance_page.dart';
+import 'terminology_page.dart';
 import '../parts/typed.dart';
 
 /// What a search in all texts found.
@@ -210,8 +210,9 @@ class _SearchAllPageState extends State<SearchAllPage> {
             leading: const Icon(Icons.translate_outlined),
             title: Text(tr('Terminology concordance')),
             subtitle: Text(tr('Browse multilingual concepts and attributed passage matches.')),
-            onTap: () => Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => const TerminologyConcordancePage())),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
