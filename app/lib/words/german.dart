@@ -1417,6 +1417,8 @@ const german = {
   'Possible role · {0}': 'Mögliche Funktion · {0}',
   'Role unspecified': 'Funktion unbestimmt',
   'Suggestions ranked by CrispNLP syntax': 'Nach CrispNLP-Syntax geordnete Vorschläge',
+  'Show long vowels': 'Lange Vokale anzeigen',
+  'Preview adds only marks shared by all readings. Unmarked vowels may still be long.': 'Die Vorschau ergänzt nur Längenzeichen, bei denen alle Analysen übereinstimmen. Auch unmarkierte Vokale können lang sein.',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',
   'Next sentence': 'Nächster Satz',
