@@ -1544,3 +1544,158 @@ verified singleton correspondences. No default, word-link certainty or
 classical parity promotion. Next: use additional disjoint independent works
 for hard-negative/omission calibration and specific Latin/Arabic gold, without
 refitting the held-out Voyage panel.
+
+### Independent Latin–English and Arabic–English Tatoeba retrieval
+
+The [LASER v1 test data](https://github.com/facebookresearch/LASER/tree/d7e2544234c1d2a7076280944bdc2637f98ef3c2/data/tatoeba/v1)
+(Artetxe & Schwenk, 2019; Tatoeba snapshot 2018-11-17) supplies 1,000
+published paired sentences in each of Latin–English and Arabic–English.
+The dataset README points to [Tatoeba's terms](https://tatoeba.org/en/terms_of_use),
+whose default text grant is CC BY 2.0 FR. These are independently supplied
+translation references, not adjudicated exhaustive word/span links or
+historical works; individual contributor attribution is not available in
+these four paired-line files. Keep them local; publish only aggregate
+receipts, immutable source pins, and sampled line IDs. No reader or HF
+text redistribution. `prepare_tatoeba_retrieval.py` verifies all four
+exact file hashes and the README hash, discards nonunique normalized
+endpoints (including English across pairs), takes deterministic hash-ordered
+samples and excludes exact normalized text repeats across every split.
+48 development, 96 qualification and 64 further confirmation pairs per
+language: 416 distinct reference pairs total. The initial development and
+qualification input bytes are unchanged after adding the third sample.
+Template paraphrases or model-training overlap are not ruled out; these
+are held-out evaluation samples, not independent translator censuses.
+
+The reader's pinned MIT E5-small Q8_0 (`0a34067a…`) really encoded all
+832 unique query-prompt strings and another 448 passage-prompt strings,
+with zero truncation. The same `MeaningModel` and resume cache format as
+previous evaluations were used; no model/text/vector assets committed.
+The benchmark scorer requires NumPy and SciPy (BSD-licensed), not a new
+runtime dependency. Four overlapping scenarios (intact, every-fifth
+source or target removal, staggered both-side removal) and two disjoint
+controls are evaluated independently in each language. Reciprocal CSLS
+k10 is the unchanged baseline. An incorrect reference ID is a proxy for
+an incorrect semantic link; another valid paraphrase is not adjudicated
+by these data. Omission tests remove known references artificially. In
+both-direction absence metrics an edge with two absent units counts in
+both directions; scenario totals repeat the same sentences, not
+independent trials.
+
+The first frozen experiment compares (a) one round of residual reciprocal
+matching with original-pool CSLS, absolute floors, both-direction margins
+and pessimistic ranks (360 policies), (b) assignment with free dummy
+targets, positive score reward, candidate rank limits and exact regret
+from forbidding each selected edge (576 policies; 1,000,000-cell preflight
+budget, maximum 1,000 source units), and (c) a distinct baseline-preserving
+72-policy extension diagnostic. The first two require at least 90%
+observed precision in every overlapping development scenario, no more
+incorrect or absent-direction links than baseline in *each* scenario,
+and optimize correct count then false count. The third retains every
+baseline edge and applies the user's no-additional-wrong-reference
+criterion directly, without claiming improved baseline precision or
+promotion. All three are frozen on original development before reading
+qualification scores, and separately receipt-hash-bound. The diagnostic
+extension was added after the initial development sweeps, not after
+qualification scoring. No tuning on the qualification data.
+
+| Qualification method | Correct / gold | Wrong reference edges | Absent source / target edges | Per-case safety | Strict recall gain |
+|---|---:|---:|---:|---|---|
+| Fixed reciprocal CSLS | 507/610 | 106 | 93 / 93 | comparator | — |
+| Residual, absolute-filtered | 490/610 | 79 | 67 / 68 | failed | no |
+| Exact assignment regret | 442/610 | 52 | 46 / 48 | passed | no |
+| Baseline-preserving extension | 510/610 | 109 | 94 / 94 | failed | yes |
+
+Assignment reduces wrong-reference edges by 50.9%, but sacrifices 65
+correct edges. The extension adds three correct and three wrong edges;
+reject it. The filtered residual produces a local Arabic staggered
+regression despite fewer aggregate errors. No option qualifies.
+
+A second independent diagnostic keeps the original development sample
+and uses two E5 prompt views (`query: ` and `passage: `); it does not fit
+on the first qualification sample. A third, unexamined 64-pair-per-language
+confirmation sample, with disjoint line IDs and normalized text, is encoded
+in both views. The 270-policy residual consensus and 175-policy score
+fusion grids require no added incorrect or absent-direction links in
+every development scenario. Neither found an extra correct development
+link; fusion selected the baseline, consensus selected query/passage
+reciprocal residual agreement with .72 raw floor, .04 margin and rank cap 2.
+Both policy receipts were frozen before reading confirmation scores.
+
+| Confirmation language | Available edges | Query reciprocal correct / wrong | Two-prompt consensus correct / wrong | Difference correct / wrong |
+|---|---:|---:|---:|---:|
+| Latin–English | 204 | 149 / 31 | 156 / 31 | +7 / 0 |
+| Arabic–English | 204 | 191 / 37 | 195 / 39 | +4 / +2 |
+| Total | 408 | 340 / 68 | 351 / 70 | +11 / +2 |
+
+Latin consensus has no local wrong-edge or absent-edge increase across
+its six scenarios, but the joint policy fails in two Arabic scenarios
+(staggered and disjoint). The fusion result is identical to baseline.
+No language-specific threshold can be selected on this examined sample;
+Latin's result is a promising diagnostic, not qualification of a new
+reader policy. Future work: independent historical prose and truly
+adjudicated natural omissions, stronger independently licensed encoder
+agreement, and new unseen samples for any language-specific policy.
+
+Receipts: [development residual](benchmarks/tatoeba-development-receipt.json),
+[qualification residual](benchmarks/tatoeba-qualification-receipt.json),
+[development assignment](benchmarks/tatoeba-development-assignment.json),
+[qualification assignment](benchmarks/tatoeba-qualification-assignment.json),
+[development extension](benchmarks/tatoeba-development-extension.json),
+[qualification extension](benchmarks/tatoeba-qualification-extension.json),
+[consensus development](benchmarks/tatoeba-consensus-development.json),
+[consensus confirmation](benchmarks/tatoeba-consensus-confirmation.json),
+[fusion development](benchmarks/tatoeba-fusion-development.json),
+[fusion confirmation](benchmarks/tatoeba-fusion-confirmation.json).
+
+Historical gold sourcing remains open: the LDC Arabic Treebank 10K-word
+English translation ([LDC2003T07](https://catalog.ldc.upenn.edu/LDC2003T07))
+has independently verified split/merge sentence alignments, but is a
+fee/licence-controlled news corpus. The Wikipedia-derived
+[Maha Althobaiti corpus](https://github.com/Maha-J-Althobaiti/Ara_Eng_Parallel_Corpus)
+is automatically aligned and CC BY-NC-ND, so it is held. Previously held
+Loeb-derived and Ugarit records remain held. Do not equate any Tatoeba
+results with historical word/span review or confirmed natural omissions.
+
+### Exact bounded-memory CSLS candidate retrieval
+
+`tool/streaming_csls.py` computes the same reciprocal CSLS result using
+two exhaustive score-tile passes. The first accumulates the top k raw
+values in both directions, the second keeps the two best scaled scores
+and IDs per unit. Strict score ties abstain, including ties across tiles.
+The algorithm requires O((n+m)k + tile²) score-state space (plus input
+embeddings and temporary arrays), not a full n*m score matrix. Pairwise
+work is still quadratic: not ANN or sublinear retrieval. It is not yet a
+Dart/Flutter integration, and close floating-point ties need independent
+physical-device validation. Above all, exact baseline equivalence is a
+memory improvement, not a precision or recall improvement.
+
+[Scale receipt](benchmarks/tatoeba-streaming-receipt.json): identical edge
+sets in all 36 comparisons (12 real Latin/Arabic qualification scenarios
+at tile sizes 7, 32, 128). A separate deterministic synthetic scale fixture
+(2,048 x 3,072 units, 384 dimensions) yields 1,425 identical reciprocal
+edges. One dense float64 score matrix is 50,331,648 bytes vs a maximum
+single score tile of 131,072 bytes (384x smaller); these are *matrix/tile
+sizes*, not actual peak memory. On the local single-BLAS-thread run the
+diagnostic measured approximately 0.81 seconds dense and 0.53 seconds
+tiled, not a reproducible mobile latency claim or guaranteed speedup.
+
+Reproduce locally from the pinned LASER checkout (do not publish texts
+or vectors), standard workspace Dart package dependencies and pinned E5:
+
+```sh
+python tool/prepare_tatoeba_retrieval.py /tmp/laser/data/tatoeba/v1 /tmp/tatoeba
+dart compile exe tool/encode_tatoeba_retrieval.dart -o /tmp/tatoeba-encode
+/tmp/tatoeba-encode /tmp/tatoeba/development.json /path/to/e5.gguf /tmp/dev-query.jsonl
+python tool/benchmark_tatoeba_retrieval.py development /tmp/tatoeba/development.json /tmp/dev-query.jsonl > /tmp/dev.json
+# Also freeze the separate development --assignment and --strict-extension receipts.
+/tmp/tatoeba-encode /tmp/tatoeba/qualification.json /path/to/e5.gguf /tmp/qual-query.jsonl
+python tool/benchmark_tatoeba_retrieval.py qualification /tmp/tatoeba/qualification.json /tmp/qual-query.jsonl --development-receipt /tmp/dev.json
+# Repeat with each matching mode and its frozen development receipt.
+/tmp/tatoeba-encode /tmp/tatoeba/development.json /path/to/e5.gguf /tmp/dev-passage.jsonl --passage
+python tool/benchmark_tatoeba_consensus.py development /tmp/tatoeba/development.json /tmp/dev-query.jsonl /tmp/dev-passage.jsonl > /tmp/consensus-dev.json
+# Freeze the separate --fusion development receipt too, then encode confirmation.
+/tmp/tatoeba-encode /tmp/tatoeba/confirmation.json /path/to/e5.gguf /tmp/confirm-query.jsonl
+/tmp/tatoeba-encode /tmp/tatoeba/confirmation.json /path/to/e5.gguf /tmp/confirm-passage.jsonl --passage
+python tool/benchmark_tatoeba_consensus.py confirmation /tmp/tatoeba/confirmation.json /tmp/confirm-query.jsonl /tmp/confirm-passage.jsonl --development-receipt /tmp/consensus-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_streaming_csls.py /tmp/tatoeba/qualification.json /tmp/qual-query.jsonl
+```

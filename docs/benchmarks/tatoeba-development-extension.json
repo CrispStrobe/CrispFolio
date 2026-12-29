@@ -1,0 +1,463 @@
+{
+  "split": "development",
+  "rule": "Separate baseline-preserving extension diagnostic: retain all reciprocal CSLS k10 links; add at most one round of residual links. Maximize extra correct development edges subject to ZERO additional wrong-reference and absent-direction edges in every scenario. No absolute precision gate (cannot improve existing baseline errors); never a production promotion. No qualification refit.",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "inputSha256": "0f197368b38114fb6f94ec4e50b7c5c949829855e07d7664fa355a4d3ac1ba31",
+  "vectorSha256": "c4c157ebaac50e75d9cc69ceb8bfa13404ae270e72b74ac25810a4967d136c81",
+  "uniqueVectors": 192,
+  "truncatedVectors": 0,
+  "source": "facebookresearch/LASER",
+  "revision": "d7e2544234c1d2a7076280944bdc2637f98ef3c2",
+  "licence": "CC-BY-2.0-FR",
+  "sampleIds": {
+    "lat": [
+      492,
+      536,
+      402,
+      70,
+      85,
+      131,
+      135,
+      487,
+      247,
+      14,
+      694,
+      913,
+      361,
+      879,
+      756,
+      426,
+      388,
+      116,
+      880,
+      742,
+      504,
+      435,
+      456,
+      862,
+      32,
+      161,
+      206,
+      793,
+      670,
+      987,
+      108,
+      441,
+      543,
+      514,
+      26,
+      439,
+      668,
+      782,
+      519,
+      200,
+      459,
+      342,
+      967,
+      900,
+      499,
+      629,
+      312,
+      150
+    ],
+    "ara": [
+      847,
+      802,
+      827,
+      370,
+      99,
+      404,
+      114,
+      571,
+      63,
+      206,
+      816,
+      931,
+      580,
+      98,
+      499,
+      588,
+      324,
+      491,
+      531,
+      594,
+      322,
+      135,
+      595,
+      220,
+      139,
+      942,
+      453,
+      144,
+      507,
+      227,
+      400,
+      81,
+      790,
+      285,
+      161,
+      9,
+      602,
+      55,
+      728,
+      295,
+      631,
+      113,
+      465,
+      701,
+      60,
+      315,
+      77,
+      589
+    ]
+  },
+  "eligibleUnique": {
+    "lat": 993,
+    "ara": 991
+  },
+  "gridSize": 72,
+  "eligiblePolicies": 28,
+  "selected": {
+    "baseFloor": -1.0,
+    "residualFloor": 0.72,
+    "margin": 0.04,
+    "rankCap": 2
+  },
+  "baseline": {
+    "gold": 304,
+    "correct": 249,
+    "accepted": 302,
+    "false": 53,
+    "absentSourceEdges": 42,
+    "absentTargetEdges": 40,
+    "recall": 0.819078947368421,
+    "precision": 0.8245033112582781
+  },
+  "selectedSummary": {
+    "gold": 304,
+    "correct": 250,
+    "accepted": 303,
+    "false": 53,
+    "absentSourceEdges": 42,
+    "absentTargetEdges": 40,
+    "recall": 0.8223684210526315,
+    "precision": 0.8250825082508251
+  },
+  "safetyPassed": true,
+  "strictRecallGain": true,
+  "qualifies": false,
+  "scenarios": {
+    "lat/intact": {
+      "baseline": {
+        "gold": 48,
+        "correct": 33,
+        "accepted": 34,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 0,
+        "recall": 0.6875,
+        "precision": 0.9705882352941176
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 33,
+        "accepted": 34,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 0,
+        "recall": 0.6875,
+        "precision": 0.9705882352941176
+      }
+    },
+    "lat/targetOmissions": {
+      "baseline": {
+        "gold": 38,
+        "correct": 26,
+        "accepted": 29,
+        "false": 3,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 0,
+        "recall": 0.6842105263157895,
+        "precision": 0.896551724137931
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 27,
+        "accepted": 30,
+        "false": 3,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 0,
+        "recall": 0.7105263157894737,
+        "precision": 0.9
+      }
+    },
+    "lat/sourceOmissions": {
+      "baseline": {
+        "gold": 38,
+        "correct": 27,
+        "accepted": 29,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 10,
+        "recall": 0.7105263157894737,
+        "precision": 0.9310344827586207
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 27,
+        "accepted": 29,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 10,
+        "recall": 0.7105263157894737,
+        "precision": 0.9310344827586207
+      }
+    },
+    "lat/bothStaggered": {
+      "baseline": {
+        "gold": 28,
+        "correct": 20,
+        "accepted": 25,
+        "false": 5,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 10,
+        "recall": 0.7142857142857143,
+        "precision": 0.8
+      },
+      "selected": {
+        "gold": 28,
+        "correct": 20,
+        "accepted": 25,
+        "false": 5,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 10,
+        "recall": 0.7142857142857143,
+        "precision": 0.8
+      }
+    },
+    "lat/disjointForward": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 7,
+        "false": 7,
+        "absentSourceEdges": 7,
+        "absentTargetEdges": 7,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 7,
+        "false": 7,
+        "absentSourceEdges": 7,
+        "absentTargetEdges": 7,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      }
+    },
+    "lat/disjointReverse": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 7,
+        "false": 7,
+        "absentSourceEdges": 7,
+        "absentTargetEdges": 7,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 7,
+        "false": 7,
+        "absentSourceEdges": 7,
+        "absentTargetEdges": 7,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      }
+    },
+    "ara/intact": {
+      "baseline": {
+        "gold": 48,
+        "correct": 45,
+        "accepted": 46,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 0,
+        "recall": 0.9375,
+        "precision": 0.9782608695652174
+      },
+      "selected": {
+        "gold": 48,
+        "correct": 45,
+        "accepted": 46,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 0,
+        "recall": 0.9375,
+        "precision": 0.9782608695652174
+      }
+    },
+    "ara/targetOmissions": {
+      "baseline": {
+        "gold": 38,
+        "correct": 36,
+        "accepted": 37,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 0,
+        "recall": 0.9473684210526315,
+        "precision": 0.972972972972973
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 36,
+        "accepted": 37,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 0,
+        "recall": 0.9473684210526315,
+        "precision": 0.972972972972973
+      }
+    },
+    "ara/sourceOmissions": {
+      "baseline": {
+        "gold": 38,
+        "correct": 36,
+        "accepted": 37,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 10,
+        "recall": 0.9473684210526315,
+        "precision": 0.972972972972973
+      },
+      "selected": {
+        "gold": 38,
+        "correct": 36,
+        "accepted": 37,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "absentSourceUnits": 0,
+        "absentTargetUnits": 10,
+        "recall": 0.9473684210526315,
+        "precision": 0.972972972972973
+      }
+    },
+    "ara/bothStaggered": {
+      "baseline": {
+        "gold": 28,
+        "correct": 26,
+        "accepted": 28,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 10,
+        "recall": 0.9285714285714286,
+        "precision": 0.9285714285714286
+      },
+      "selected": {
+        "gold": 28,
+        "correct": 26,
+        "accepted": 28,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "absentSourceUnits": 10,
+        "absentTargetUnits": 10,
+        "recall": 0.9285714285714286,
+        "precision": 0.9285714285714286
+      }
+    },
+    "ara/disjointForward": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 9,
+        "false": 9,
+        "absentSourceEdges": 9,
+        "absentTargetEdges": 9,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 9,
+        "false": 9,
+        "absentSourceEdges": 9,
+        "absentTargetEdges": 9,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      }
+    },
+    "ara/disjointReverse": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 14,
+        "false": 14,
+        "absentSourceEdges": 14,
+        "absentTargetEdges": 14,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 14,
+        "false": 14,
+        "absentSourceEdges": 14,
+        "absentTargetEdges": 14,
+        "absentSourceUnits": 24,
+        "absentTargetUnits": 24,
+        "recall": null,
+        "precision": 0.0
+      }
+    }
+  }
+}
