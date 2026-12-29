@@ -312,8 +312,14 @@ List<LatinReading> latinReadings(String word) {
         if (labels == null) continue;
         for (final (suffix, index) in labels) {
           final label = _labels[index];
+          // Dō and its first-conjugation compounds have short a in
+          // damus, dabam and dabō, unlike the usual first conjugation.
+          final shortA =
+              const {'do', 'circumdo', 'pessumdo', 'venumdo', 'satisdo'}.contains(entry.lemma) &&
+              suffix.startsWith('ā') &&
+              suffix != 'ās';
           final reading = (
-            form: entry.stem + suffix,
+            form: entry.stem + (shortA ? 'a${suffix.substring(1)}' : suffix),
             lemma: entry.lemma,
             pos: label.pos,
             features: label.features,

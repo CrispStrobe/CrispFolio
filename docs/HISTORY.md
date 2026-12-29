@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Latin long vowels](LATIN_WORDS.md#vowel-length).** Added a shared-macron sentence preview and per-analysis spellings, keeping the original text and prediction offsets intact. Measured agreement and recall in verse and prose.
+
 - **[ARI-06 global reciprocal anchors](ALIGNMENT_BENCHMARKS.md#global-alternatives-and-reciprocal-anchors-dec-29).** Replayed four prior Balex vector caches; recovered supported fragments in otherwise rejected beads, reducing 12 wrongly linked omitted tokens to zero with comparable or higher recall. Added a unit-tested local-window scorer with restartable cache prototype; real Cicero re-encoding remains blocked by memory. No production default changes.
 
 - **[ARI-06 Greek prose and unequal boundaries](ALIGNMENT_BENCHMARKS.md#independent-greek-prose-and-unequal-section-boundaries-dec-29).**

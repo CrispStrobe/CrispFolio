@@ -57,6 +57,18 @@ void main() {
     expect(find.text('creāvit · from creo'), findsNothing);
   });
 
+  testWidgets('word study separates the present and perfect spellings', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines('Nos legimus.', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+    ]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'legimus');
+    await tapVisible(tester, find.text('More readings').first);
+    expect(find.text('legimus · from lego'), findsOneWidget);
+    expect(find.text('lēgimus · from lego'), findsOneWidget);
+    expect((await shelf.open('vulgata')).passageText(0), 'Nos legimus.');
+  });
+
   testWidgets('CrispNLP respects repeated tokens and UTF-8 byte ranges', (tester) async {
     final builder = PackBuilder(info('book', 'la', 'bible'))
       ..passage('GEN.1.1')
