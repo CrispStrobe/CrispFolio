@@ -39,7 +39,7 @@ Future<List<Json>> _studyNotes(
   }
   if (verseCode(from) == null ||
       verseCode(to) == null ||
-      !shelf.packs.any((p) => p.references == 'commentary')) {
+      !shelf.packs.any(hasBibleNotes)) {
     return const [];
   }
   final result = await runCommand(shelf, 'notes', {
@@ -115,7 +115,7 @@ class ChapterNotes extends StatelessWidget {
   static bool available(Shelf shelf, Pack pack) {
     final quran = isQuran(pack);
     return shelf.marks.any((m) => m.text == pack.info.id && m.note.isNotEmpty) ||
-        shelf.items.any((i) => quran ? isTafsirInfo(i.info) : i.info.references == 'commentary') ||
+        shelf.items.any((i) => quran ? isTafsirInfo(i.info) : hasBibleNotes(i.info)) ||
         (_hasNotes[pack] ??= pack.annotations.any((a) => a.type == 'note'));
   }
 

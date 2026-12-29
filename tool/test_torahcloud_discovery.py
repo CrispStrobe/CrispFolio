@@ -16,7 +16,7 @@ class TorahCloudDiscoveryTests(unittest.TestCase):
         raw = json.dumps(self.payload).encode()
         self.raw = raw
         self.row = dict(title="Sample", version="Edition", source_license="CC-BY",
-                        export_language="he", language="he", licence="CC-BY-4.0", tier="A",
+                        export_language="he", language="he", licence="CC-BY-3.0", tier="A",
                         source_url="https://storage.googleapis.com/sefaria-export/json/Sample/Hebrew/Edition.json",
                         api="https://www.sefaria.org/api/texts/versions/Sample", author="author",
                         author_name="Author", work="sample", source_id="edition", variant="he-json",
@@ -71,6 +71,7 @@ class TorahCloudDiscoveryTests(unittest.TestCase):
 
     def test_reader_rows_fail_closed(self):
         from torahcloud_index import rows
+        from tc_rights import effective
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "tool").mkdir()
@@ -88,7 +89,7 @@ class TorahCloudDiscoveryTests(unittest.TestCase):
                 expected = [r for r in all_rows if r["tier"] == tier.upper()]
                 self.assertEqual(len(generated), len(expected))
                 self.assertTrue(all(c[6].endswith("|" + "a" * 40) for c in generated))
-                self.assertEqual({c[7] for c in generated}, {r["licence"] for r in expected})
+                self.assertEqual({c[7] for c in generated}, {effective(r)["licence"] for r in expected})
 
     def test_registry(self):
         rows = json.loads(REGISTRY.read_text())["works"]
