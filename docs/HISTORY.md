@@ -13,6 +13,7 @@ Completed plan items and lanes, newest first.
   editions can open without loading all the collection indexes. The index
   test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
   as the pinned Plaoul selections and Bonaventure transcription.
+
 - **[ARI-06 encoder agreement and semantic retrieval](ALIGNMENT_BENCHMARKS.md).**
   Verified existing MIT E5-small model; evaluated the same 139 word-reference
   segments and two prespecified cross-encoder intersections. Greek–Latin
