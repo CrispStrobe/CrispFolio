@@ -1,9 +1,12 @@
+import base64
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from web_startup import MARKER, SW_PRECACHE_MARKER, SW_VERSION_TOKEN, optimize, write_service_worker
+from compare_cold import BOOTSTRAP, MODULE, with_hint
+from web_startup import MARKER, SW_INTEGRITY, SW_PRECACHE_MARKER, SW_VERSION_TOKEN, optimize, write_service_worker
 
 
 class StartupTest(unittest.TestCase):
@@ -17,6 +20,16 @@ class StartupTest(unittest.TestCase):
         (self.site / "assets/FontManifest.json").write_text(json.dumps([
             {"fonts": [{"asset": "face A.ttf"}, {"asset": "face A.ttf"}]},
         ]))
+
+    def test_alternating_cold_profiles_change_only_the_module_hint(self):
+        for live in (BOOTSTRAP, BOOTSTRAP + MODULE):
+            control = with_hint(live, False)
+            early = with_hint(live, True)
+            self.assertNotIn(MODULE, control)
+            self.assertEqual(early.count(MODULE), 1)
+            self.assertEqual(early.replace('\n  ' + MODULE, ''), control)
+        with self.assertRaises(ValueError):
+            with_hint(BOOTSTRAP + MODULE * 2, False)
 
     def test_preloads_each_required_asset_once_without_a_renderer_assumption(self):
         (self.site / "assets/face A.ttf").touch()
@@ -75,6 +88,7 @@ class StartupTest(unittest.TestCase):
         sw = self.site / "sw.js"
         sw.write_text(
             f"const CACHE_VERSION = '{SW_VERSION_TOKEN}';\n"
+            f"const INTEGRITY = {SW_INTEGRITY};\n"
             f"const PRECACHE_URLS = {SW_PRECACHE_MARKER} ['./'];\n",
             encoding="utf-8",
         )
@@ -96,6 +110,11 @@ class StartupTest(unittest.TestCase):
         (self.site / "main.dart.js_1.part.js").touch()
         urls = write_service_worker(self.site, "0.2.0-abc123")
         rendered = sw.read_text(encoding="utf-8")
+        hashes = json.loads(rendered.split("const INTEGRITY = ")[1].split(";")[0])
+        expected = "sha256-" + base64.b64encode(hashlib.sha256(self.html.read_bytes()).digest()).decode()
+        self.assertEqual(hashes["./"], expected)
+        self.assertEqual(hashes["./index.html"], expected)
+        self.assertNotIn("./main.dart.wasm", hashes)
         self.assertIn("0.2.0-abc123", rendered)
         self.assertNotIn(SW_VERSION_TOKEN, rendered)
         self.assertIn("./manifest.json", urls)

@@ -7,12 +7,13 @@ import {runInNewContext} from 'node:vm';
 const sw = readFileSync(new URL('../app/web/sw.js', import.meta.url), 'utf8');
 const scope = 'https://reader.example/library/';
 
-function setup(missing, existing = false) {
+function setup(missing, existing = false, integrity = {}) {
   const handlers = {}, added = [], removed = [], fetched = [];
   const cache = {
     add: async request => {
       if (request.url === missing) throw Error('Cannot install');
-      assert.equal(request.cache, 'no-cache');
+      assert.equal(request.cache, integrity[request.url] ? 'reload' : 'no-cache');
+      assert.equal(request.integrity, integrity[request.url]);
       added.push(request.url);
     },
     match: async request => request === './index.html' ? 'offline' : undefined,
@@ -30,9 +31,10 @@ function setup(missing, existing = false) {
     delete: key => removed.push(key),
   };
   class LocalRequest {
-    constructor(url, options) { this.url = url; this.cache = options.cache; }
+    constructor(url, options) { this.url = url; Object.assign(this, options); }
   }
-  runInNewContext(sw, {self, caches, URL, Request: LocalRequest, fetch: async request => {
+  const source = sw.replace('/*__CRISPFOLIO_INTEGRITY__*/ {}', JSON.stringify(integrity));
+  runInNewContext(source, {self, caches, URL, Request: LocalRequest, fetch: async request => {
     fetched.push(request.url);
     return {status: 200};
   }});
@@ -73,4 +75,11 @@ test('offline navigation and updates stay within the deployment path', async () 
   assert.equal(dispatch('fetch', 'version.json', {cache:'no-store'}), undefined);
   await dispatch('fetch', 'version.json');
   assert.deepEqual(fetched, [scope + 'version.json']);
+});
+
+test('entry points are integrity checked, other files use conditional requests', async () => {
+  const state = setup(null, false, {'./index.html': 'sha256-example'});
+  await state.dispatch('install');
+  assert.ok(state.added.includes('./index.html'));
+  assert.ok(state.added.includes('./favicon.png'));
 });

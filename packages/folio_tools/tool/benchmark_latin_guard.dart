@@ -7,17 +7,35 @@ import 'dart:io';
 import 'package:folio_core/folio_core.dart';
 
 void main(List<String> args) {
-  if (args.isEmpty || args.length > 2 || (args.length == 2 && args.last != '--dump')) {
-    stderr.writeln('Usage: benchmark_latin_guard FILE.jsonl [--dump]');
+  if (args.isEmpty ||
+      args.length > 2 ||
+      (args.length == 2 && !const ['--dump', '--load-only'].contains(args.last))) {
+    stderr.writeln('Usage: benchmark_latin_guard FILE.jsonl [--dump] or HINTS.json --load-only');
     exitCode = 64;
     return;
   }
   final file = File(args.first);
-  final hints =
-      (jsonDecode(File('${file.parent.path}/hints.json').readAsStringSync())['hints'] as Map)
-          .cast<String, String>();
+  final loadOnly = args.length == 2 && args.last == '--load-only';
+  final dictionary = loadOnly ? file : File('${file.parent.path}/hints.json');
+  final memory = ProcessInfo.currentRss;
+  final timerLoad = Stopwatch()..start();
+  final hints = (jsonDecode(dictionary.readAsStringSync())['hints'] as Map).cast<String, String>();
+  timerLoad.stop();
+  if (hints.isEmpty) throw const FormatException('Empty dictionary');
+  if (loadOnly) {
+    final rss = ProcessInfo.currentRss;
+    stdout.writeln(
+      jsonEncode({
+        'forms': hints.length,
+        'loadMicros': timerLoad.elapsedMicroseconds,
+        'rssDeltaBytes': rss - memory,
+        'peakRssBytes': ProcessInfo.maxRss,
+      }),
+    );
+    return;
+  }
   final lines = file.readAsLinesSync().map((row) => jsonDecode(row)['text'] as String).toList();
-  if (lines.isEmpty || hints.isEmpty) throw const FormatException('Empty sample or dictionary');
+  if (lines.isEmpty) throw const FormatException('Empty sample');
   if (args.length == 2) {
     for (final line in lines) {
       stdout.writeln(

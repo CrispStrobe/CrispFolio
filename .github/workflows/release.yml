@@ -63,7 +63,25 @@ jobs:
             '/readings/v1/' '!/readings/v1/*' '/readings/v1/manifest.json' '/readings/v1/munqidh.folio.gz'
           git -C "$current" checkout -q --detach HEAD
           git -C "$current" worktree add -q --detach "$previous" HEAD^
-          nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous"
+          published=0
+          nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous" || published=$?
+          # Test pending worker changes on the same fixtures, without a
+          # Flutter rebuild. Never write to the published branch.
+          cp "$current/sw.js" "$RUNNER_TEMP/published-sw.js"
+          cp app/web/sw.js "$current/sw.js"
+          PYTHONPATH=tool python3 - "$current" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          from web_startup import write_service_worker
+          site = Path(sys.argv[1])
+          version = json.loads((site / "version.json").read_text())
+          write_service_worker(site, version["version"] + "-" + version["gitHash"])
+          PYTHON
+          if ! cmp -s "$current/sw.js" "$RUNNER_TEMP/published-sw.js"; then
+            echo "Testing pending service worker against published files"
+            nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous"
+          fi
+          exit "$published"
       - name: Measure cold Arabic reader and first word lookup
         run: |
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
@@ -114,7 +132,7 @@ jobs:
             packages/folio_tools/test/{aids,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,learning_commands,ocr_export,parallel_navigation,reading_parity_commands,tools,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
-            test/{views,arabic_dictionary,compact_dictionaries,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation}_test.dart \
+            test/{views,arabic_dictionary,compact_dictionaries,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,parallel_navigation,parallel_scroll}_test.dart \
             test/{crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
       - name: Configure git
         run: |

@@ -169,6 +169,22 @@ const french = {
   "No supported counterpart at this position.":
       "Aucun passage correspondant suffisamment étayé à cet endroit.",
   "Each pane can scroll independently.": "Chaque volet peut défiler indépendamment.",
+  "Statistical alignment details": "Détails de l’alignement statistique",
+  "No independent evaluation is available for this language direction.":
+      "Aucune évaluation indépendante n’est disponible dans ce sens de traduction.",
+  "The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.": "L’outil a appris sur {0} paires de phrases. Les annotations humaines ont servi uniquement à l’évaluation. Ces résultats ne prédisent pas la précision pour ce passage.",
+  "Proposed links accepted by annotators": "Liens proposés admis par les annotations",
+  "Definite reference links recovered": "Liens de référence certains retrouvés",
+  "Scroll options": "Options de défilement",
+  "Allow estimated paragraph alignment": "Autoriser l’alignement estimé des paragraphes",
+  "Estimated position from paragraph alignment. Not independently verified.":
+      "Position estimée selon l’alignement des paragraphes. Non vérifiée indépendamment.",
+  "Follow visible words while scrolling": "Suivre les mots visibles pendant le défilement",
+  "Synchronized by stored word link. Not independently verified.":
+      "Synchronisé selon un lien de mots enregistré. Non vérifié indépendamment.",
+  "Synchronized by saved passage link.": "Synchronisé selon un lien de passage enregistré.",
+  "Estimated position within corresponding chapter.":
+      "Position estimée dans le chapitre correspondant.",
   "Synchronize after scrolling": "Synchroniser après le défilement",
   "Independent parallel panes": "Volets de lecture parallèles indépendants",
   "Already downloaded or in the queue": "Déjà téléchargé ou dans la file d’attente",
@@ -774,8 +790,10 @@ const french = {
   'Possible commentary link from a matching Hebrew quotation.':
       'Renvoi possible au commentaire d’après une citation hébraïque commune.',
   'Commentary on this verse or range.': 'Commentaire sur ce verset ou passage.',
-  'A linked note cites this verse. The paragraph match is provisional.': 'Une note liée cite ce verset. Le rapprochement avec le paragraphe est provisoire.',
-  'Explicit Bible citation. The passage may discuss another subject.': 'Référence biblique explicite. Le passage peut traiter d’un autre sujet.',
+  'A linked note cites this verse. The paragraph match is provisional.':
+      'Une note liée cite ce verset. Le rapprochement avec le paragraphe est provisoire.',
+  'Explicit Bible citation. The passage may discuss another subject.':
+      'Référence biblique explicite. Le passage peut traiter d’un autre sujet.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
   'Same source reference. The wording may differ.':
       'Même référence dans les sources. Le texte peut différer.',

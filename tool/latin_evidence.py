@@ -92,14 +92,24 @@ def training(folder, *, without_vergil=False):
                 yield author, f'{book}.{number}', line
 
 
+def export(result, *, compact=False):
+    """Omit per-position counts only. Keep attribution and exclusions."""
+    if compact:
+        result = {k: v for k, v in result.items() if k != 'evidence'}
+        return json.dumps(result, ensure_ascii=False, separators=(',', ':'))
+    return json.dumps(result, ensure_ascii=False)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--without-vergil', action='store_true',
                         help='Hold out the author of the explicitly marked Latin pauses')
+    parser.add_argument('--compact', action='store_true',
+                        help='Export runtime hints without the training counts')
     args = parser.parse_args()
     result = consensus(training(args.folder, without_vergil=args.without_vergil))
     if args.without_vergil:
         result['excluded'] = ['Vergil']
     result['source'] = 'David Chamberlain, https://hypotactic.com/latin/ (CC BY 4.0)'
-    print(json.dumps(result, ensure_ascii=False))
+    print(export(result, compact=args.compact))
