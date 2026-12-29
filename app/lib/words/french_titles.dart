@@ -5,7 +5,7 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 const frenchTitles = {
   if (!storeBuild)
     "Salamis in Easy Attic Greek (readings only)":
-        "Salamine en grec attique facile (textes de lecture uniquement)",
+        "Salamine en attique facile (textes de lecture uniquement)",
   if (!storeBuild)
     "Tales from Herodotus (readings only)":
         "Récits tirés d’Hérodote (textes de lecture uniquement)",
@@ -13,7 +13,7 @@ const frenchTitles = {
     "A First Greek Course (readings only)": "Premier cours de grec (textes de lecture uniquement)",
   if (!storeBuild)
     "Stories in Attic Greek (readings only)":
-        "Histoires en grec attique (textes de lecture uniquement)",
+        "Récits en grec attique (textes de lecture uniquement)",
   if (!storeBuild)
     "Exocortex transcription, linked scan 1877":
         "Transcription Exocortex avec lien vers le fac-similé de 1877",
