@@ -101,8 +101,8 @@ edition, text and metadata checksums and extent caveats for every witness.
 
 The catalogue generator (`python tool/generate_eiw_catalogue.py --check`)
 checks its reviewed manifest against an immutable HF revision and the verified
-prefix hashes; unverified mirrors are never substituted. The 55 new offers
-initially use checked upstream release URLs.
+prefix hashes; unverified mirrors are never substituted. The 55 new offers initially used checked upstream release URLs; they
+now use byte-verified immutable HF URLs.
 
 The Bānat Suʿād reader now recognizes the two explicitly identified source
 recensions and navigates the 57 source-paired verse addresses in both
@@ -111,3 +111,16 @@ matches. Duplicate addresses, missing addresses or changed source editions
 disable the mapping; automatic redivision and sentence refinement are not
 used for this pair. Tests import the actual historical TSVs. Full Flutter
 device and accessibility checks remain outstanding.
+
+[Third publication run 52464302436](https://github.com/CrispStrobe/CrispFolio/actions/runs/52464302436)
+succeeded. The publisher verified all 303 public payloads at
+[HF revision b7d72852](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba).
+A separate unauthenticated download check reproduced all 110 new text and
+version-metadata digests (3,034,973 bytes). There are now 70 Arabic OpenITI source editions (3,242,923 source-reported
+tokens), four historical reading variants, and one catalogue offer: 75 reader
+offers with immutable HF pins. The 66 generated reviewed Arabic offers use
+the new immutable revision; other previously verified reader pins remain valid.
+No facsimile or paid job was included. Local checks passed: 27 parallel-reader
+tests (two optional skips), 50 core alignment and identity tests, seven Python
+tests (one live-source skip), catalogue import of all 66 reviewed editions,
+and direct app-store-build exclusion of EIW OpenITI witnesses.

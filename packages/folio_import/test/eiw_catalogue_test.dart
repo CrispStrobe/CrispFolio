@@ -12,8 +12,11 @@ void main() {
         jsonDecode(File('../../tool/eiw_reviewed_editions.json').readAsStringSync())
             as Map<String, dynamic>;
     final editions = (receipt['editions'] as List<dynamic>).cast<Map<String, dynamic>>();
+    final pins =
+        jsonDecode(File('../../tool/eiw_reader_pins.json').readAsStringSync())
+            as Map<String, dynamic>;
     final cache = Platform.environment['EIW_TEST_CACHE'];
-    for (final m in editions) {
+    for (final (index, m) in editions.indexed) {
       final id = 'openiti-eiw-${m['work']}';
       final matches = catalogue.where((entry) => entry.info().id == id).toList();
       if (storeBuild) {
@@ -30,6 +33,19 @@ void main() {
       await expectLater(
         entry.build((uri, {range}) async {
           expect(uri.scheme, 'https');
+          if (index < (pins['verified_count'] as int)) {
+            final digest = (m['sha256'] as String).substring(0, 12);
+            expect(
+              uri.toString(),
+              'https://huggingface.co/datasets/cstr/crispfolio-sources/'
+              'resolve/${pins['revision']}/authors/${m['author']}/works/${m['work']}/'
+              'eiw-openiti-$digest/original.txt',
+            );
+          } else {
+            expect(uri.host, 'raw.githubusercontent.com');
+            expect(uri.path, contains(receipt['revision'] as String));
+            expect(uri.path, endsWith(m['file'] as String));
+          }
           return Uint8List(7);
         }),
         throwsFormatException,

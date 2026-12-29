@@ -18,8 +18,8 @@ Check permissions for each edition, translation and image separately.
   texts (185,564 OpenITI tokens), six leads withheld with reasons; review
   further leads. Third review: 55 additional cleaned primary texts (287,523
   source tokens), 32 al-Hādī, 22 al-Qāsim al-Rassī and one al-Ǧāḥiẓ; two
-  ambiguous work identities withheld. The 15 previous Arabic offers remain
-  HF-pinned; the 55 additions use exact upstream pins pending HF verification.
+  ambiguous work identities withheld. All 70 Arabic offers now use verified
+  immutable HF pins; third publication revision `b7d72852`.
   Independent print collation remains open.
 - [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
   collation to works beyond the Quran.
@@ -46,8 +46,9 @@ Check permissions for each edition, translation and image separately.
 - [ ] **EIW-11** Supplement, Arabic witnesses and full catalogue verified (83 payloads
   in publication job, 48 independently rechecked); all reader pins updated.
   Generated edition offers from the reviewed manifest and verified-prefix
-  receipt; pending third publication and immutable HF pins. Test incremental
-  update with existing downloads.
+  receipt. Third publication verified all 303 payloads at `b7d72852`;
+  75 reader offers now have immutable HF pins. Test incremental update with
+  existing downloads.
 
 ## Scholarly reader sprint
 
