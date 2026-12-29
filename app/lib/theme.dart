@@ -1,8 +1,40 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'data/arabic_letters.dart';
 import 'data/diacritics_fonts.dart';
 import 'data/shelf.dart';
+
+const deferScriptFonts = bool.fromEnvironment('FOLIO_DEFER_SCRIPTS');
+const _scripts = {
+  'Noto Sans Syriac': 'assets/fonts/NotoSansSyriac.ttf',
+  'Noto Sans Thai': 'assets/fonts/NotoSansThai.ttf',
+  'Noto Sans Coptic': 'assets/fonts/NotoSansCoptic-Regular.ttf',
+};
+final _requested = <String>{};
+
+Future<void> _ensureScript(String family) async {
+  final asset = _scripts[family];
+  if (asset == null || !_requested.add(family)) return;
+  try {
+    await (FontLoader(family)..addFont(rootBundle.load(asset))).load();
+  } catch (_) {
+    // Let a later visit retry a transient failure.
+    _requested.remove(family);
+  }
+}
+
+/// A quotation or title may use any script regardless of the book's language.
+/// Restore the full fallback chain after first paint, one face at a time.
+/// Explicit reading styles can request their own face immediately.
+Future<void> loadFallbackScripts() async {
+  await WidgetsBinding.instance.endOfFrame;
+  for (final family in _scripts.keys) {
+    await _ensureScript(family);
+  }
+}
 
 const _fallback = [
   'Gentium Plus',
@@ -148,6 +180,9 @@ TextStyle readingStyle(
     ),
     _ => const <FontFeature>[],
   };
+  if (deferScriptFonts && _scripts.containsKey(family) && !_requested.contains(family)) {
+    unawaited(_ensureScript(family));
+  }
   return TextStyle(
     fontFamily: family,
     fontFamilyFallback: _fallbackFor(family),

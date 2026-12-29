@@ -10,6 +10,12 @@ from urllib.parse import quote
 
 MARKER = "<!-- Flutter startup resources -->"
 TAFSIR_ITALIC = "assets/fonts/GentiumPlus-Italic.ttf"
+# Keep in sync with the fallback faces in app/lib/theme.dart.
+SCRIPT_FACES = {
+    "Noto Sans Syriac": "assets/fonts/NotoSansSyriac.ttf",
+    "Noto Sans Thai": "assets/fonts/NotoSansThai.ttf",
+    "Noto Sans Coptic": "assets/fonts/NotoSansCoptic-Regular.ttf",
+}
 SW_VERSION_TOKEN = "__CRISPFOLIO_CACHE_VERSION__"
 SW_INTEGRITY = "/*__CRISPFOLIO_INTEGRITY__*/ {}"
 SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
@@ -42,7 +48,14 @@ def optimize(site: Path) -> None:
     # Flutter fetches every face in this manifest at engine startup. Only
     # tafsir notes request italic. Keep its file in the installed offline shell.
     deferred = False
-    for family in fonts:
+    for family in fonts.copy():
+        asset = SCRIPT_FACES.get(family.get("family"))
+        if asset:
+            if family["fonts"] != [{"asset": asset}] or not (site / "assets" / asset).is_file():
+                raise ValueError(f"Unexpected or missing script font {asset}")
+            fonts.remove(family)
+            deferred = True
+            continue
         if family.get("family") != "Gentium Plus":
             continue
         faces = family["fonts"]

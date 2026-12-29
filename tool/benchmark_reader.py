@@ -80,6 +80,7 @@ def measure_page(page, url, mobile, commit, lookup_only):
         language_files: all.filter(r => ['ui-de.json','ui-fr.json'].includes(new URL(r.name).pathname.split('/').pop())).length,
         encoded_bytes: all.reduce((n,r) => n + r.encodedBodySize, 0),
         fonts: {requests: fonts.length, encoded_bytes: fonts.reduce((n,r) => n + r.encodedBodySize, 0),
+          script_faces: fonts.filter(r => /NotoSans(?:Coptic-Regular|Syriac|Thai)[.]ttf$/.test(new URL(r.name).pathname)).length,
           italic: fonts.some(r => new URL(r.name).pathname.endsWith('/GentiumPlus-Italic.ttf'))},
         files: files.map(r => ({file: new URL(r.name).pathname.split('/').pop(),
           start_ms: Math.round(r.startTime), end_ms: Math.round(r.responseEnd),
