@@ -172,6 +172,38 @@ void main() {
     expect(search, '"نَبِيّ"');
   });
 
+  testWidgets('a guessed root cannot promote a Lisān article to a direct match', (tester) async {
+    final text = ImportResult(
+      PackBuilder(info('hypothesis', 'ar', 'plain'))
+        ..passage('1.1')
+        ..token('ززززم', after: '.', layers: {'root': 'جهل', 'guess': 'yes'}),
+    );
+    final lisan = importLisanOpenIti([
+      r'### $ جهل: الجهل نقيض العلم',
+    ], info('lisan-ar', 'ar', 'lexicon'));
+    final s = await shelf([text, lisan]);
+    final pack = await s.open('hypothesis');
+    await show(tester, s, desktop);
+    tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              body: DetailView(detail: Detail.word(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+    final body = find.textContaining('نقيض العلم', findRichText: true);
+    expect(body, findsNothing);
+    expect(find.text('ج ه ل'), findsNothing);
+    await tapVisible(tester, find.text('Possible dictionary matches'));
+    expect(body, findsOneWidget);
+    expect(find.textContaining('Possible match ·'), findsOneWidget);
+    expect(s.studyLayouts, isEmpty);
+  });
+
   testWidgets('Arabic is typed in Latin letters when an Arabic text is searched', (tester) async {
     final s = await shelf([_arabic()]);
     await show(tester, s, phone);
