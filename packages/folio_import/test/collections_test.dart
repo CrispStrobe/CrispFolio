@@ -2195,8 +2195,8 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, store ? 0 : 30);
-      expect(works, hasLength(store ? 13 : 79));
+      expect(textorCount, store ? 0 : 43);
+      expect(works, hasLength(store ? 13 : 92));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2217,6 +2217,22 @@ void main() {
             expect(
               revision,
               const {
+                'medieval-tei-research.textor-annales-mettenses-priores',
+                'medieval-tei-research.textor-annales-quedlinburgenses',
+                'medieval-tei-research.textor-annales-xantenses-et-vedastini',
+                'medieval-tei-research.textor-carmen-de-bello-saxonico',
+                'medieval-tei-research.textor-ebendorfer-chronica-austriae',
+                'medieval-tei-research.textor-ebendorfer-chronica-pontificum-romanorum',
+                'medieval-tei-research.textor-enrico-taube-chronica',
+                'medieval-tei-research.textor-giovanni-di-winterthur-chronica',
+                'medieval-tei-research.textor-levold-northof-chronica-comitum-de-marka',
+                'medieval-tei-research.textor-liutprando-cremona-opera',
+                'medieval-tei-research.textor-lorenzo-amalfi-opera',
+                'medieval-tei-research.textor-ottone-frisinga-gesta-friderici',
+                'medieval-tei-research.textor-thietmar-merseburg-chronicon',
+              }.contains(work.id)
+                  ? '404b428d970a667676d0bf4b6fe56fef23f729d7'
+                  : const {
                 'medieval-tei-research.textor-alberto-de-bezanis-cronica',
                 'medieval-tei-research.textor-annales-fuldenses',
                 'medieval-tei-research.textor-annales-regni-francorum',

@@ -871,8 +871,7 @@ No openMGH edition is replaced. Four pairs are withheld because of missing
 reference pages or lower token agreement. Ten other exact exports are held
 pending edition-specific upstream grants and/or OCR review (including four
 Cotta-Schönberg Piccolomini texts and two critical doctoral editions).
-The 13 approved witnesses are locally staged, not reader-active; publication
-and immutable HF read-back are required for reader activation.
+All 13 approved witnesses were published at HF revision `404b428d970a667676d0bf4b6fe56fef23f729d7`. Independent read-back verified the receipt and all compressed/uncompressed SHA-256 digests (2,284,499 compressed bytes). The 13 pinned reader offers bring Textor to 43 research-only witnesses.
 
 The [further audit](../tool/medieval_textor_further_audit.json) reviews another
 16 exact exports (11 compared with openMGH, five direct OCR polemical texts).
