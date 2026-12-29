@@ -13,11 +13,19 @@ import 'benchmark_xlwa.dart' as xlwa;
 import 'semantic_mutual_eval.dart';
 import 'semantic_retrieval_eval.dart';
 import 'semantic_window_pool.dart';
+import 'semantic_window_similarity.dart';
+import 'semantic_vector_cache.dart';
+import 'package:crypto/crypto.dart';
 
 void main(List<String> args) {
-  if (args.length != 3 || !['pilot', 'complement'].contains(args[2])) {
+  if ((args.length != 3 &&
+          !(args.length == 4 && (args[3] == '--local' || args[3].startsWith('--local-cache='))) &&
+          !(args.length == 5 &&
+              args[3].startsWith('--local-cache=') &&
+              args[4].startsWith('--batch='))) ||
+      !['pilot', 'complement'].contains(args[2])) {
     stderr.writeln(
-      'Usage: benchmark_cicero_pooling.dart <Cicero local JSON> <E5 GGUF> <pilot|complement>',
+      'Usage: benchmark_cicero_pooling.dart <Cicero local JSON> <E5 GGUF> <pilot|complement> [--local|--local-cache=directory [--batch=N]]',
     );
     exitCode = 64;
     return;
@@ -35,34 +43,121 @@ void main(List<String> args) {
   verifyDisjointAlignmentSplits(pilot, complement);
   final test = args[2] == 'pilot' ? pilot : complement;
   const model = BenchmarkEncoder.e5Small;
-  final encoder = MeaningModel(GgufFile(xlwa.checked(args[1], model.bytes, model.sha)));
+  final cache = args.length >= 4 && args[3].startsWith('--local-cache=')
+      ? Directory(args[3].substring(14))
+      : null;
+  final batch = args.length == 5 ? int.parse(args[4].substring(8)) : null;
+  if (batch != null && batch < 0) throw ArgumentError('Invalid batch');
+  const batchSize = 12;
   final prompt = meaningModels.firstWhere((m) => m.id == 'meaning').prompt;
   final baseline = <String, Float32List>{}, pooled = <String, Float32List>{};
+  final local = args.length >= 4;
+  final embedded = <String, List<EmbeddedWindow>>{};
   var truncated = 0, windows = 0, largest = 0;
   final texts = {
     for (final row in test) ...[canonicalSentence(row.source), canonicalSentence(row.target)],
   };
-  for (final (i, text) in texts.indexed) {
-    int count(String t) => encoder.encode('$prompt$t', longest: 257).length;
-    final original = encoder.vector('$prompt$text');
-    baseline[text] = original;
-    if (count(text) > 256) {
-      truncated++;
-      final chunks = tokenWindows(text, count);
-      windows += chunks.length;
-      for (final c in chunks) {
-        final n = count(c.text);
-        if (n > largest) largest = n;
-      }
-      pooled[text] = poolWindows(chunks, (t) => encoder.vector('$prompt$t'));
-    } else {
-      windows++;
-      final n = count(text);
-      if (n > largest) largest = n;
-      pooled[text] = original;
+  final ordered = texts.toList();
+  final identity = vectorIdentity(ordered, inputSha: inputSha, modelSha: model.sha, prompt: prompt);
+  final cacheIdentity = jsonEncode({...identity, 'windowFormat': 1, 'budget': 256});
+  final encoder = cache == null || batch != null
+      ? MeaningModel(GgufFile(xlwa.checked(args[1], model.bytes, model.sha)))
+      : null;
+  Float32List decodeVector(Object? raw) {
+    final v = Float32List.fromList((raw as List).map((x) => (x as num).toDouble()).toList());
+    if (v.length != 384 || v.any((x) => !x.isFinite) || v.every((x) => x == 0)) {
+      throw ArgumentError('Invalid model vector');
     }
-    if ((i + 1) % 8 == 0 || i + 1 == texts.length) {
-      stderr.writeln('${args[2]} vectors ${i + 1}/${texts.length}');
+    return v;
+  }
+
+  Map<String, Object> encodeRow(int i, String text) {
+    int count(String t) => encoder!.encode('$prompt$t', longest: 257).length;
+    final original = encoder!.vector('$prompt$text');
+    final n = count(text);
+    final chunks = n > 256
+        ? tokenWindows(text, count)
+        : [(text: text, words: text.split(RegExp(r'\s+')).length)];
+    return {
+      'index': i,
+      'truncated': n > 256,
+      'baseline': original,
+      'windows': [
+        for (final c in chunks)
+          {
+            'words': c.words,
+            'tokens': count(c.text),
+            'vector': n > 256 ? encoder.vector('$prompt${c.text}') : original,
+          },
+      ],
+    };
+  }
+
+  File fileFor(int i) => File('${cache!.path}/${args[2]}-$i.json');
+  if (batch != null) {
+    cache!.createSync(recursive: true);
+    final start = batch * batchSize;
+    if (start >= ordered.length) throw ArgumentError('Batch out of range');
+    final rows = <Map<String, Object>>[];
+    for (var i = start; i < ordered.length && i < start + batchSize; i++) {
+      rows.add(encodeRow(i, ordered[i]));
+    }
+    final file = fileFor(batch), temp = File('${file.path}.tmp');
+    temp.writeAsStringSync(jsonEncode({'identity': cacheIdentity, 'rows': rows}), flush: true);
+    temp.renameSync(file.path);
+    stderr.writeln(
+      'Encoded ${args[2]} batch $batch of ${(ordered.length + batchSize - 1) ~/ batchSize}',
+    );
+    return;
+  }
+  final records = <Object?>[];
+  final cacheDigests = <String>[];
+  if (cache != null) {
+    for (var i = 0; i * batchSize < ordered.length; i++) {
+      final raw = fileFor(i).readAsBytesSync();
+      cacheDigests.add(sha256.convert(raw).toString());
+      final d = jsonDecode(utf8.decode(raw)) as Map;
+      if (d['identity'] != cacheIdentity || d['rows'] is! List) {
+        throw StateError('Cache identity mismatch');
+      }
+      final batchRows = d['rows'] as List;
+      final expected = ordered.length - i * batchSize;
+      if (batchRows.length != (expected < batchSize ? expected : batchSize)) {
+        throw StateError('Incomplete batch');
+      }
+      records.addAll(batchRows);
+    }
+  }
+  for (final (i, text) in ordered.indexed) {
+    final row = cache == null ? encodeRow(i, text) : records[i] as Map;
+    if (row['index'] != i || row['truncated'] is! bool || row['windows'] is! List) {
+      throw StateError('Invalid cache row');
+    }
+    final original = decodeVector(row['baseline']);
+    baseline[text] = original;
+    final chunks = <EmbeddedWindow>[];
+    for (final c in row['windows'] as List) {
+      final n = c['tokens'] as int, words = c['words'] as int;
+      if (n < 1 || n > 256 || words < 1) throw StateError('Invalid window');
+      if (n > largest) largest = n;
+      chunks.add((vector: decodeVector(c['vector']), words: words));
+    }
+    if (chunks.isEmpty ||
+        chunks.fold(0, (n, c) => n + c.words) != text.split(RegExp(r'\s+')).length ||
+        (row['truncated'] == true) != (chunks.length > 1)) {
+      throw StateError('Window coverage mismatch');
+    }
+    if (row['truncated'] == true) truncated++;
+    windows += chunks.length;
+    var k = 0;
+    pooled[text] = chunks.length == 1
+        ? original
+        : poolWindows([
+            for (final c in chunks) (text: '', words: c.words),
+          ], (_) => chunks[k++].vector);
+    if (local) embedded[text] = chunks;
+    if ((i + 1) % 8 == 0 || i + 1 == ordered.length) {
+      stderr.writeln('${args[2]} vectors ${i + 1}/${ordered.length}');
     }
   }
   double Function(String, String) similarity(Map<String, Float32List> vectors) => (a, b) {
@@ -82,8 +177,7 @@ void main(List<String> args) {
       for (final (i, q) in retrievalQueries(test, reverse: !reverse).indexed)
         if (i % 5 == 0) q.text,
     };
-    Map<String, Object> metrics(Map<String, Float32List> vectors) {
-      final sim = similarity(vectors);
+    Map<String, Object> metrics(double Function(String, String) sim) {
       final r = rankReferences(q, sim);
       final closed = mutualRetrieval(test, sim, mode: SemanticScoreMode.csls);
       final missing = mutualRetrieval(
@@ -114,8 +208,9 @@ void main(List<String> args) {
       'direction': reverse ? 'reverse' : 'forward',
       'pilotFrozenMargin': oldMargin,
       'fullFrozenMargin': fullMargin,
-      'baseline': metrics(baseline),
-      'pooled': metrics(pooled),
+      'baseline': metrics(similarity(baseline)),
+      'pooled': metrics(similarity(pooled)),
+      if (local) 'localWindows': metrics((a, b) => windowSimilarity(embedded[a]!, embedded[b]!)),
     });
   }
   stdout.writeln(
@@ -138,6 +233,10 @@ void main(List<String> args) {
       'maxPooledTokens': largest,
       'selection':
           'Original 48-section deterministic sample or its disjoint 56-section complement, separate candidate pools. Fixed published Balex cosine margins and reciprocal CSLS margin zero; every fifth opposite-side candidate omitted. Greedy nonoverlapping prompt-inclusive 256-token windows, weighted by whitespace word count and normalized. No fitted Cicero setting or word gold.',
+      if (local)
+        'localWindowDesign':
+            'Word-weighted bidirectional best window dot products (late interaction), fixed 256-token windows, no tuning. One-window scoring identical to baseline.',
+      if (cache != null) 'vectorBatchSha256': cacheDigests,
       'results': results,
     }),
   );

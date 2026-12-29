@@ -90,11 +90,13 @@ Future<void> main(List<String> args) async {
   if (args.length < 4 ||
       args.length > 5 ||
       (args.length == 5 &&
-          (args[1] == '-' || (args[4] != '--vectors' && !args[4].startsWith('--encode-out=')))) ||
+          (args[1] == '-' ||
+              (!['--vectors', '--global-vectors'].contains(args[4]) &&
+                  !args[4].startsWith('--encode-out=')))) ||
       !['development', 'test'].contains(args[2]) ||
       !['intact', 'gaps'].contains(args[3])) {
     stderr.writeln(
-      'Usage: benchmark_balex_spans.dart <verified local references JSON> <E5 GGUF or - for statistics only> <development|test> <intact|gaps> [--encode-out=path|--vectors]',
+      'Usage: benchmark_balex_spans.dart <verified local references JSON> <E5 GGUF or - for statistics only> <development|test> <intact|gaps> [--encode-out=path|--vectors|--global-vectors]',
     );
     exitCode = 64;
     return;
@@ -111,7 +113,8 @@ Future<void> main(List<String> args) async {
   }
   verifyDisjointAlignmentSplits(dev, test);
   const model = BenchmarkEncoder.e5Small;
-  final cached = args.length == 5 && args[4] == '--vectors';
+  final global = args.length == 5 && args[4] == '--global-vectors';
+  final cached = args.length == 5 && (args[4] == '--vectors' || global);
   final encodePath = args.length == 5 && args[4].startsWith('--encode-out=')
       ? args[4].substring('--encode-out='.length)
       : null;
@@ -216,6 +219,9 @@ Future<void> main(List<String> args) async {
         'semantic': metrics(semantic.sentences),
         'semanticTrust': semantic.trust.name,
         'semanticSupported': metrics(semantic.semanticMatches),
+        if (global)
+          'globalSupported': metrics(semantic.semanticMatchesWithAlternatives(radius: null)),
+        if (global) 'globalAnchors': metrics(semantic.semanticGlobalAnchors),
       },
     });
     stderr.writeln('complete $split gaps=$gaps');
@@ -237,6 +243,9 @@ Future<void> main(List<String> args) async {
       'mode': encoder == null ? 'statistical-only' : 'statistical-and-semantic',
       'design':
           'Central contiguous 32-row window per chapter-disjoint split, separate process per scenario. Original text punctuation retained; arbitrary 3 vs 4 editorial-segment paragraph groups, reference IDs hidden. Omit row residues 3/7 modulo 11 on source/target respectively in gap scenario. Fixed existing TextMatcher; no parameter selection. Region area scores are not word-link gold.',
+      if (global)
+        'globalGate':
+            'Same navigation beads, 20-letter minimum, .18 score and .08 margin; compare every opposite-side piece, rather than four neighbours outside each bead. No fitting. Global anchors retain complete supported beads, otherwise recover unique reciprocal one-to-one constituent pieces inside the bead, rejecting crossings.',
       'results': results,
     }),
   );

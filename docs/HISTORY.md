@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 global reciprocal anchors](ALIGNMENT_BENCHMARKS.md#global-alternatives-and-reciprocal-anchors-dec-29).** Replayed four prior Balex vector caches; recovered supported fragments in otherwise rejected beads, reducing 12 wrongly linked omitted tokens to zero with comparable or higher recall. Added a unit-tested local-window scorer with restartable cache prototype; real Cicero re-encoding remains blocked by memory. No production default changes.
+
 - **SCH-04 · Four-level scholarly identity, script/title variants, and short-name guards.**
   Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
   [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
