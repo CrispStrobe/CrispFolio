@@ -22,6 +22,8 @@ void main() {
     line('dic', 'V 3 1 X', 'A', 'say'),
     line('vol', 'V 1 1 X', 'A', 'fly'),
     line('vol', 'V 6 2 X', 'A', 'want'),
+    line('quintadecim', 'NUM 2 0 ORD 15', 'E', 'fifteenth'),
+    line('octavodecim', 'NUM 2 0 ORD 18', 'E', 'eighteenth'),
     line('terr', 'N 1 1 F T', 'A', 'earth'),
   ].join('\n');
   final dictionary = entryOf('whitaker-la').info();
@@ -63,6 +65,19 @@ void main() {
     expect(treasury['possibleMatch'], true);
     expect((await define('Deus')).single['possibleMatch'], isNull);
     expect((await define('creavit', fallbacks: 'Deus')).single['text'], 'God');
+  });
+
+  test('joined ordinals find the WORDS entry in either order', () async {
+    for (final (form, headword) in [
+      ('decimoquinto', 'quintadecimus'),
+      ('quintamdecimam', 'quintadecimus'),
+      ('octavadecima', 'octavodecimus'),
+      ('decimooctavo', 'octavodecimus'),
+    ]) {
+      final result = (await define(form)).single;
+      expect(result['headword'], headword, reason: form);
+      expect(result['possibleMatch'], isTrue);
+    }
   });
 
   test('edition grammar overrides a conflicting first sentence reading', () {

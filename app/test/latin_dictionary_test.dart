@@ -6,6 +6,33 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Genesis keeps both meanings of hæres available offline', (tester) async {
+    const source = 'Mihi autem non dedisti semen, et ecce vernaculus meus, hæres meus erit.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'GEN 15:3', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.15.3');
+    await tapWord(tester, 'hæres');
+    expect(find.text('heres · heir, heiress'), findsOneWidget);
+    expect(find.text('haereo · cling, be stuck'), findsOneWidget);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
+  testWidgets('both ordinal orders open from the same verse in Chronicles', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines(
+        'tertiadecima Hoppha, decimaquarta Isbaab,',
+        '1CH 24:13',
+        info('vulgata', 'la', 'bible'),
+      ),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/1CH.24.13');
+    await tapWord(tester, 'tertiadecima');
+    expect(find.text('tertiusdecimus · thirteenth'), findsOneWidget);
+    await tapWord(tester, 'decimaquarta');
+    expect(find.text('quartusdecimus · fourteenth'), findsOneWidget);
+  });
+
   testWidgets('a verse spelling opens the WORDS lemma for the ephod', (tester) async {
     final shelf = await shelfWith([
       importVerseLines(

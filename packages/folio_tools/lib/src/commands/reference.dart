@@ -91,10 +91,17 @@ Future<Json> _define(Library library, Json a) async {
           _definitionPassages(pack, 'adsumo').isEmpty) {
         suggest('assumo');
       }
-      if (info.id == 'whitaker-la' &&
-          folded.contains('gazophylacium') &&
-          _definitionPassages(pack, 'gazophylacium').isEmpty) {
-        suggest('gazophylachium');
+      if (info.id == 'whitaker-la') {
+        // WORDS cites some joined ordinals with a fixed first component.
+        for (final (lemma, article) in const [
+          ('gazophylacium', 'gazophylachium'),
+          ('quintusdecimus', 'quintadecimus'),
+          ('octavusdecimus', 'octavodecimus'),
+        ]) {
+          if (folded.contains(fold(lemma, 'la')) && _definitionPassages(pack, lemma).isEmpty) {
+            suggest(article);
+          }
+        }
       }
       if (info.id == 'wikt-la-de') {
         for (final lemma in readings.where((r) => r.pos == 'verb').map((r) => r.lemma).toSet()) {

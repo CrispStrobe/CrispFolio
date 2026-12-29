@@ -14,9 +14,9 @@ The upstream permission for program and data is in [NOTICE](../NOTICE).
 Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN /path/to/INFLECTS.LAT`.
 The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
-a small supplement of biblical forms. The supplement includes 22 reviewed
+a small supplement of biblical forms. The supplement includes 23 reviewed
 class F headwords, the class N verb *pertranseo* and the assimilated
-stems of *adsumo*. The generated index has 42,835
+stems of *adsumo*. The generated index has 42,842
 stem records, 158 inflection tables and 481 grammatical labels. The
 reader loads stem groups by initial letter on demand.
 
@@ -25,7 +25,7 @@ WORDS. For a previous installation, choose **Update Whitaker's WORDS**
 in the same menu. This rebuilds articles from the same pinned source,
 including ordinal and adverbial entries and *uterque*. The importer also
 corrects the transposed definitions for *thronus* and *Threnus*.
-Reproduce the 46-headword article check with the pinned file on disk.
+Reproduce the 55-headword article check with the pinned file on disk.
 
 ```sh
 FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart test packages/folio_import/test/words_lexicon_test.dart
@@ -55,7 +55,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 215 headwords in
+Word study and **All dictionaries** offer hints for 228 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -121,6 +121,25 @@ and the [Georges entry with h](https://poliorcetes.github.io/Georges-Lateinisch-
 The index also recognizes *rugiet* as future indicative of *rugio* and
 both *pertransivit* and *pertransiit* as perfect forms of *pertranseo*.
 
+In 1 Chronicles 24:13, *tertiadecima* and *decimaquarta* mean
+“thirteenth” and “fourteenth”. The reader recognizes joined ordinals
+from thirteenth to nineteenth with both parts inflected in either order.
+It also preserves the fixed stems in WORDS. When an article for the
+regular compound is missing, *decimoquinto* can find *quintadecimus*
+and *octavadecima* can find *octavodecimus*. These are inferred matches.
+
+*Repererunt* in Genesis 26:19 has the same perfect analysis as
+*reppererunt*. The shorter perfect stem also makes *reperit* ambiguous
+between present and perfect. Word study keeps both [*heres*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_023041)
+and [*haereo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_022637)
+for *hæres* in Genesis 15:3. The spelling alone does not distinguish them.
+
+For *zelatus sum* the reader includes the deponent
+[*zelor*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_054747)
+alongside [*zelo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_054746).
+Both share a participle. Only *zelo* supplies the active perfect *zelavi*.
+The noun *zelus* also has an oblique form *zelo*.
+
 Ten impersonal citation forms, including *decet*, *licet* and *oportet*,
 now have infinitive lookup keys and perfect-system readings. For instance,
 *decuerit* can be future perfect indicative or perfect subjunctive.
@@ -137,7 +156,7 @@ so that *stercora* reaches the same dictionary article. The reader also
 recognizes *Cyri*, *Menelaum* and *Jasonis*. The last two have name
 hints without links to articles about Greek mythology.
 
-The **Georges (de)** button links to 192 distinct entries in the external German
+The **Georges (de)** button links to 198 distinct entries in the external German
 dictionary. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -152,8 +171,8 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 369,398 (60.3%), including
-332,856 (54.4%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 369,673 (60.4%), including
+333,042 (54.4%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -182,9 +201,9 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 358,029 | 58.5% |
-| Additional WORDS glosses | 220,385 | 36.0% |
-| Combined | 578,414 | 94.5% |
+| Built-in, first reading | 358,304 | 58.5% |
+| Additional WORDS glosses | 220,255 | 36.0% |
+| Combined | 578,559 | 94.5% |
 
 This measures availability using unannotated lexical order, before
 context ranking. Word study can match a hint on a later reading, which
@@ -327,8 +346,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
-yielded candidates for 603,993 of 612,221 tokens (98.7%) and 42,002 of
-46,396 distinct forms. Of all tokens, 303,831 had multiple candidates.
+yielded candidates for 604,100 of 612,221 tokens (98.7%) and 42,050 of
+46,396 distinct forms. Of all tokens, 303,944 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -345,7 +364,10 @@ including *Cæsaream*, *Sidonem* and *Ptolemaidam*, added 404 occurrences
 across 62 forms. The impersonal verbs, *mistum*, *stercora* and the
 next group of names added 320 occurrences across 46 forms. We reran
 9f4dee5d and the expanded index on the same archive. The first-reading
-gloss count rose by 87. Remaining misses include proper names,
+gloss count rose by 87. Compared with ebf003af, joined ordinals and
+the revisions for *heres*, *reperio* and *zelo* added 107 occurrences
+across 48 forms and 145 first-reading glosses. The latter include words
+that already had a reading. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)

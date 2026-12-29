@@ -36,7 +36,8 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [x] Check [clause markers and ambiguous verbs](docs/LATIN_WORDS.md#clause-markers-and-ambiguous-verbs) across PROIEL, Index Thomisticus and Perseus. Preserve lexical alternatives and guard against split *nec* and *neque*.
-- [x] Expand impersonal verb and name lookup, correct *stercora* and connect *mistum* to *misceo*. [Vulgate coverage](docs/LATIN_WORDS.md#measuring-coverage) now includes candidates for 603,993 of 612,221 tokens. Verify 46 WORDS headwords against the pinned source.
+- [x] Analyze joined ordinals in both orders and preserve competing readings for *hæres*, *reperit* and *zelatus*. Check [coverage](docs/LATIN_WORDS.md#measuring-coverage) on the same Vulgate archive and verify 55 WORDS headwords.
+- [x] Expand impersonal verb and name lookup, correct *stercora* and connect *mistum* to *misceo*. [Vulgate coverage](docs/LATIN_WORDS.md#measuring-coverage) at ebf003af included candidates for 603,993 of 612,221 tokens. Verify 46 WORDS headwords against the pinned source.
 - [x] Rank both words in *procurare vis* and check *Legesne?* against the corresponding verb. [Perseus diagnostics](docs/LATIN_WORDS.md#checking-homographs-in-perseus) recover three readings, with lexical order still ahead by three in the training sample.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Review inflected proper names and common words that share a dictionary headword.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.

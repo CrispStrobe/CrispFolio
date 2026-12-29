@@ -152,7 +152,7 @@ BIBLICAL_F = {
         "buccella", "contritio", "dilectio", "habitaculum", "hebdomada",
         "incredulitas", "ephi", "hin", "gomor", "batus",
     },
-    "V": {"rugio"},
+    "V": {"rugio", "zelo"},
     "ADJ": {"azymus", "leviticus", "muratus", "occidentalis", "odibilis"},
 }
 
@@ -230,6 +230,10 @@ def entries(lines):
         if pos == "V" and code[0] in "89":
             continue
         yield stems, pos, code, kind, freq
+        # Ecclesiastical Latin also uses the deponent zelor (Georges
+        # 054747), e.g. zelatus sum. It has no active perfect stem.
+        if pos == "V" and code == "11" and stems[0] == "zel":
+            yield (*stems[:2], "zzz", stems[3]), pos, code, "DEP", freq
         # The perfect of eo and its compounds can lose v (abiit, exiit).
         if code == "61" and pos == "V" and stems[2].endswith("iv"):
             yield (*stems[:2], stems[2][:-1], stems[3]), pos, code, kind, freq
@@ -346,15 +350,19 @@ def generate(lines, rules):
                 if stem.startswith("adsum"):
                     forms["as" + stem[2:]].update(variants)
         # Preserve the WORDS lemma and inflections for Vulgate spellings.
+        # Repererunt uses the perfect stem with single p. Borrow only
+        # the perfect endings, leaving the present and participle intact.
+        if pos == "V" and lemma == "reperio" and "repper" in forms:
+            forms["reper"].update(forms["repper"])
         # Georges 031740 lists both mixtum and mistum under misceo.
         if pos == "V" and lemma == "misceo" and "mixt" in forms:
             forms["mist"].update(forms["mixt"])
         if pos == "N" and lemma == "superumerale":
             for stem, variants in list(forms.items()):
                 forms[stem.replace("superu", "superhu", 1)].update(variants)
-        if (pos, lemma) in {("V", "heredito"), ("N", "turibulum")}:
+        if (pos, lemma) in {("V", "heredito"), ("N", "heres"), ("N", "turibulum")}:
             for stem, variants in list(forms.items()):
-                variant = "hae" + stem[2:] if lemma == "heredito" else "th" + stem[1:]
+                variant = "hae" + stem[2:] if lemma != "turibulum" else "th" + stem[1:]
                 forms[variant].update(variants)
         # Only selected fourth-declension nouns take -ubus.
         if pos == "N" and code == "41" and lemma in {"tribus", "arcus", "lacus", "artus", "quercus"}:

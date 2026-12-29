@@ -2,6 +2,74 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('joined ordinals inflect both halves and preserve ambiguous cases', () {
+    for (final (word, lemma, meaning) in [
+      ('tertiadecima', 'tertiusdecimus', 'thirteenth'),
+      ('decimaquarta', 'quartusdecimus', 'fourteenth'),
+      ('quintadecima', 'quintusdecimus', 'fifteenth'),
+      ('sextadecima', 'sextusdecimus', 'sixteenth'),
+      ('decimaseptima', 'septimusdecimus', 'seventeenth'),
+      ('octavadecima', 'octavusdecimus', 'eighteenth'),
+      ('nonadecima', 'nonusdecimus', 'nineteenth'),
+    ]) {
+      final readings = latinReadings(word);
+      final tags = readings.where((r) => r.lemma == lemma).map((r) => r.features);
+      expect(
+        tags,
+        containsAll([
+          'Case=Nom|Number=Sing|Gender=Fem|NumType=Ord',
+          'Case=Abl|Number=Sing|Gender=Fem|NumType=Ord',
+        ]),
+        reason: word,
+      );
+      expect(latinWordHints(word, 'en', readings).single.gloss, meaning);
+    }
+    expect(latinReadings('tertiodecimoque').first.lemma, 'tertiusdecimus');
+    expect(latinReadings('tertiamdecimo'), isEmpty);
+    expect(latinReadings('decimotertiam'), isEmpty);
+    expect(latinReadings('tredecim').any((r) => r.features.contains('NumType=Ord')), isFalse);
+  });
+
+  test('Clementine spellings keep the verb and noun readings distinct', () {
+    expect(
+      latinReadings(
+        'hæredes',
+      ).any((r) => r.lemma == 'heres' && r.features.contains('Case=Nom|Number=Plur')),
+      isTrue,
+    );
+    expect(latinReadings('hæredem').first.lemma, 'heres');
+    expect(
+      latinWordHints('hæres', 'en', latinReadings('hæres')).map((h) => h.lemma),
+      unorderedEquals(['heres', 'haereo']),
+    );
+    expect(
+      latinWordHints('zelo', 'en', latinReadings('zelo')).map((h) => h.lemma),
+      unorderedEquals(['zelus', 'zelo']),
+    );
+    expect(
+      latinWordHints('zelatus', 'en', latinReadings('zelatus')).map((h) => h.lemma),
+      unorderedEquals(['zelo', 'zelor']),
+    );
+    expect(latinReadings('zelaverunt').map((r) => r.lemma), ['zelo']);
+    expect(latinInfinitives('zelor').map((word) => fold(word, 'la')), contains('zelari'));
+    for (final word in ['repererunt', 'reppererunt']) {
+      expect(
+        latinReadings(word).any(
+          (r) =>
+              r.lemma == 'reperio' &&
+              r.features == 'Tense=Perf|Mood=Ind|Voice=Act|Person=3|Number=Plur',
+        ),
+        isTrue,
+      );
+    }
+    expect(
+      latinReadings(
+        'reperit',
+      ).where((r) => r.lemma == 'reperio').map((r) => r.features.split('|').first),
+      containsAll(['Tense=Pres', 'Tense=Perf']),
+    );
+  });
+
   test('Vulgate noun and numeral variants follow specific paradigms', () {
     for (final (word, lemma, features) in [
       ('vigesimo', 'vicesimus', 'Case=Abl|Number=Sing|Gender=Masc|NumType=Ord'),

@@ -5,6 +5,19 @@ import 'latin_verbs.dart';
 typedef LatinHint = ({String lemma, String gloss, String? article});
 
 const _glosses = <String, (String, String, String, String?)>{
+  'haereo': ('cling, be stuck', 'haften, feststecken', 'adhérer, rester fixé', '022637'),
+  'heres': ('heir, heiress', 'Erbe, Erbin', 'héritier, héritière', '023041'),
+  'reperio': ('find, discover', 'finden, entdecken', 'trouver, découvrir', '043313'),
+  'zelus': ('zeal, jealousy', 'Eifer, Eifersucht', 'zèle, jalousie', '054752'),
+  'zelo': ('be zealous or jealous', 'eifern, eifersüchtig sein', 'être zélé ou jaloux', '054746'),
+  'zelor': ('be zealous or jealous', 'eifern, eifersüchtig sein', 'être zélé ou jaloux', '054747'),
+  'tertiusdecimus': ('thirteenth', 'dreizehnte', 'treizième', null),
+  'quartusdecimus': ('fourteenth', 'vierzehnte', 'quatorzième', null),
+  'quintusdecimus': ('fifteenth', 'fünfzehnte', 'quinzième', null),
+  'sextusdecimus': ('sixteenth', 'sechzehnte', 'seizième', null),
+  'septimusdecimus': ('seventeenth', 'siebzehnte', 'dix-septième', null),
+  'octavusdecimus': ('eighteenth', 'achtzehnte', 'dix-huitième', null),
+  'nonusdecimus': ('nineteenth', 'neunzehnte', 'dix-neuvième', null),
   'decet': ('it is fitting, suits', 'es ziemt sich, passt', 'il convient', '014219'),
   'libet': ('it pleases', 'es gefällt', 'il plaît', '029125'),
   'licet': (
@@ -307,6 +320,9 @@ final _index = {for (final entry in _glosses.entries) fold(entry.key, 'la'): ent
 LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
   for (final lemma in lemmas) {
     final key = switch (fold(lemma, 'la')) {
+      'quartadecimus' => 'quartusdecimus',
+      'quintadecimus' => 'quintusdecimus',
+      'octauodecimus' => 'octauusdecimus',
       'assumo' => 'adsumo',
       'superhumerale' => 'superumerale',
       'magdalene' => 'magdalena',
@@ -405,6 +421,19 @@ List<LatinHint> latinWordHints(
   String? morphology,
 }) {
   final surface = fold(word, 'la');
+  // Zelo can itself be an oblique noun. Preserve both verbal entries
+  // for zelatus, where the deponent can have active meaning.
+  if (lemma == null && (surface.startsWith('zel') || surface == 'haeres')) {
+    final family = surface == 'haeres'
+        ? const {'heres', 'haereo'}
+        : const {'zelus', 'zelo', 'zelor'};
+    final keys = readings.map((r) => r.lemma).where(family.contains).toSet();
+    if (keys.isNotEmpty) {
+      return [
+        for (final key in keys) ?latinReadingHint([key], language),
+      ];
+    }
+  }
   if (surface == 'prius' && lemma == null) {
     final keys = readings
         .where((r) => r.pos == 'adv' || r.pos == 'adj')

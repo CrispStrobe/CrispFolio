@@ -293,6 +293,25 @@ Map<String, Set<LatinReading>> _nominalIndex() {
       }
     }
   }
+  // In joined ordinals both components can inflect, in either order
+  // (tertiadecima, decimaquarta). The two adjectives share the same
+  // paradigm. Reuse one ending twice to preserve agreement and quantity.
+  for (final entry in _buckets['d']!.index['decim']!) {
+    if (entry.lemma != 'decimus') continue;
+    for (final variants in _tables[entry.table].values) {
+      for (final (ending, id) in variants) {
+        final label = _labels[id];
+        if (!label.features.contains('NumType=Ord')) continue;
+        final tenth = 'decim$ending';
+        for (final unit in ['terti', 'quart', 'quint', 'sext', 'septim', 'octav', 'non']) {
+          final first = '$unit$ending';
+          final lemma = '${unit}usdecimus';
+          add('$first$tenth', lemma, label.pos, label.features);
+          add('$tenth$first', lemma, label.pos, label.features);
+        }
+      }
+    }
+  }
   // A loanword for the wood, alongside the place name Setim.
   add('setim', 'setim', 'noun', '');
   add('boum', 'bos', 'noun', 'Case=Gen|Number=Plur|Gender=Com');

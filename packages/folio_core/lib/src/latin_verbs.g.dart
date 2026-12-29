@@ -22125,12 +22125,14 @@ haedu D2us
 haemorrhagi E11a
 haemorroid E11a
 haer B12eo
+haered B52=heres
 haeredit E6=heredito
 haereditas B10
 haereditat B9=haereditas
 haereditat E8=heredito
 haereditāv E7=heredito
 haeres D34is
+haeres B53=heres
 haeresis D10
 haeretic D2us
 haeretic D4us
@@ -36492,7 +36494,7 @@ repent D44=repens
 repente B20
 repentin D4us
 repeperc E7=reperco
-reper A32io
+reper A75io
 reperc E19o
 repercuss D3us
 repercuss D39=repercutio
@@ -43796,7 +43798,12 @@ zain E13
 zami E11a
 ze E11a
 zebr E35a
+zel F6o
+zel F36or
 zel E2us
+zelat F8=zelo
+zelat F8=zelor
+zelāv F7=zelo
 zelotyp D4us
 zelotypi D11a
 zenith E13
