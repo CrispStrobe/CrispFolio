@@ -297,6 +297,113 @@ void main() {
     );
   });
 
+  test('Plutarch preserves the life name, lettered work and original label', () {
+    Pack text(String work, String version, List<String> refs) =>
+        _pack('tlg0007.tlg$work.perseus-$version', refs);
+    final gr = text('051', 'grc1', ['Agis.head1', 'Agis.1.1', 'Cleomenes.1.1']);
+    final en = text('051', 'eng1', ['Cleomenes.1.1', 'Agis.1.1', 'Agis.head1']);
+    expect(editionPassages(gr, 0, en), isNull);
+    expect(editionPassages(gr, 1, en)!.passages, [1]);
+    expect(editionPassages(gr, 2, en)!.passages, [0]);
+    final roman = text('084a', 'grc3', ['1']);
+    expect(editionPassages(roman, 0, text('084a', 'eng4', ['1']))!.exact, isTrue);
+    expect(editionPassages(roman, 0, text('084b', 'eng4', ['1'])), isNull);
+    final eighth = text('083', 'eng3', ['V8.head1']);
+    final greek = text('083', 'grc4', ['8.head1']);
+    expect(editionPassages(greek, 0, eighth)!.reference, 'V8.head1');
+    expect(editionPassages(eighth, 0, greek)!.exact, isFalse);
+    for (final labels in [
+      ['V8.head1', '8'],
+      ['V8.head1', 'V8.head1~2'],
+    ]) {
+      expect(editionPassages(greek, 0, text('083', 'eng3', labels)), isNull);
+    }
+    final chapter = text('082', 'eng4', ['1.head1']);
+    final sayings = text('082', 'grc3', ['1.head1', '1.1', '1.2']);
+    expect(editionPassages(chapter, 0, sayings)!.passages, [1, 2]);
+    expect(editionPassages(sayings, 0, chapter), isNull);
+    expect(editionPassages(sayings, 1, chapter)!.reference, '1.head1');
+    expect(editionRenumbered(sayings.info, '1.1', chapter.info), isFalse);
+  });
+
+  test('Camillus needs both adjacent sections for a reversible switch', () {
+    final en = _pack('tlg0007.tlg011.perseus-eng2', ['6.3', '38.3', '38.4']);
+    final gr = _pack('tlg0007.tlg011.perseus-grc2', ['6.3', '6.4', '38.3']);
+    expect(editionPassages(en, 0, gr)!.passages, [0, 1]);
+    expect(editionPassages(en, 2, gr)!.passages, [2]);
+    expect(editionPassages(gr, 2, en)!.passages, [1, 2]);
+    for (final refs in [
+      ['6.3'],
+      ['6.3', '7.1', '6.4'],
+      ['6.3', '6.4', '6.4~2'],
+    ]) {
+      final partial = _pack(gr.info.id, refs);
+      expect(editionPassages(en, 0, partial), isNull);
+      expect(editionPassages(partial, 0, en), isNull);
+    }
+  });
+
+  final plutarch = Platform.environment['FOLIO_PLUTARCH_STAGE'];
+  if (plutarch != null) {
+    // Smaller ranges also allow a single group to run on low-memory machines.
+    for (final (lo, hi, expectedDirections, expectedMatches) in const [
+      (1, 25, 50, 6328),
+      (26, 50, 50, 7600),
+      (51, 66, 32, 5662),
+      (67, 80, 84, 1704),
+      (81, 88, 120, 12672),
+      (89, 111, 102, 2180),
+      (112, 125, 62, 1366),
+      (126, 141, 58, 1252),
+    ]) {
+      test('Perseus Plutarch $lo–$hi switches on the original XML', () async {
+        final collection = collections.singleWhere((c) => c.id == 'perseus-greek');
+        final works = (await worksOf(
+          collection,
+        )).where((w) => w.id.startsWith('tlg0007.')).toList();
+        expect(works.length, 349);
+        var directions = 0, matches = 0;
+        for (final work in works.map((w) => w.id.split('.perseus').first).toSet()) {
+          final number = int.parse(work.split('.tlg').last.replaceAll(RegExp(r'[ab]$'), ''));
+          if (number < lo || number > hi) continue;
+          final editions = <Pack>[];
+          for (final w in works.where((w) => w.id.startsWith('$work.'))) {
+            final result = await collection.entry(w).build((uri, {range}) async {
+              expect(uri.path, endsWith('/${w.id}.xml'));
+              return File('$plutarch/${w.id}.xml').readAsBytes();
+            });
+            editions.add(Pack.open(result.pack.build()));
+          }
+          for (final a in editions) {
+            for (final b in editions) {
+              if (a == b) continue;
+              directions++;
+              var hits = 0;
+              for (var i = 0; i < a.passageCount; i++) {
+                final match = editionPassages(a, i, b);
+                if (match == null) {
+                  expect(
+                    RegExp(r'^\d+(?:\.\d+)*$').hasMatch(a.refs[i]),
+                    isFalse,
+                    reason: '${a.info.id} ${a.refs[i]} → ${b.info.id}',
+                  );
+                  continue;
+                }
+                hits++;
+                for (final j in match.passages) {
+                  expect(editionPassages(b, j, a)!.passages, contains(i));
+                }
+              }
+              expect(hits, greaterThan(0), reason: '${a.info.id} → ${b.info.id}');
+              matches += hits;
+            }
+          }
+        }
+        expect((directions, matches), (expectedDirections, expectedMatches));
+      }, timeout: const Timeout(Duration(minutes: 5)));
+    }
+  }
+
   final orators = Platform.environment['FOLIO_ORATORS_STAGE'];
   if (orators != null) {
     test('Attic orator editions switch only at reversible passages', () async {

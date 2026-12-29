@@ -115,3 +115,22 @@ The ten orators in the pinned Perseus collection have 162 paired works. The read
 * Lycurgus preserves the argument and sections 100, 107 and 119. Both parts of 119 must be present in order. Other headings and the separate numerals of Demosthenes’ Exordia stay outside the comparison.
 
 To reproduce, place the 324 XML files from the pinned Perseus collection under one directory using their source filenames. Set `FOLIO_ORATORS_STAGE` to that directory and run `dart test packages/folio_tools/test/edition_switch_test.dart`. The Places panel in passage notes and comparison previews reads gazetteer annotations from rebuilt packs.
+
+### Plutarch · paired Lives and Moralia
+
+The existing Perseus catalogue contains 349 XML files under `tlg0007` at revision `7d430e754771db61a4ae6dc3e79965bf937623e9`. Of those, 348 belong to 142 works with at least one Greek and one English edition. The remaining Greek epitome on the Timaeus (`tlg135`) has no English counterpart in this collection. The 66 French Wikisource files at `418596adaf98666472e4ffce1ecfe0dd752ce095` all use paragraph labels such as p1, so their paragraph order does not establish section correspondence. This comparison adds no copies or licence changes.
+
+| Direction | Before | After |
+|---|---:|---:|
+| Greek to English | 14,884 | 17,202 |
+| English to Greek | 14,070 | 15,690 |
+| Between editions in the same language | 4,362 | 5,872 |
+| Total | 33,316 | 38,764 |
+
+Each count represents a source passage with a reversible match in a particular target edition. A chapter opening several sections counts once in that direction. There are 279 edition pairs, including 215 Greek–English pairs. All 558 directions have matches. Of those, 133 gained coverage across 25 works and 72 previously had no matches. These checks do not certify translation accuracy.
+
+* Keep Agis and Cleomenes distinct within work 051, and Tiberius and Caius within 052. Keep the letter in 082a, 082b, 084a and 084b. The Roman and Greek Questions have separate numbering.
+* Use a heading address only in reviewed editions where the passage includes the reading itself. Goodwin's Spartan sayings group the sayings for each speaker. A standalone speaker heading in the other witnesses does not count as a saying. The eighth story of the Bravery of Women has the label V8 in Babbitt.
+* In Solon, Greek 11.1 corresponds to English 11.11. In Demetrius, Greek 33.4 corresponds to English 33.5. In Camillus, English 6.3 covers Greek 6.3–4 and Greek 38.3 covers English 38.3–4. In the sayings of Pompey, Babbitt 89.14 includes the account of his death at 89.15 in both Greek witnesses. These combined readings require both consecutive passages in the divided edition.
+
+To repeat the check, put the original XML files in a directory under their Perseus filenames, set `FOLIO_PLUTARCH_STAGE` to that directory, then run `dart test packages/folio_tools/test/edition_switch_test.dart`. The eight Plutarch groups can run separately with the test name filter on smaller machines.
