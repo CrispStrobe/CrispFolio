@@ -3534,26 +3534,21 @@ final List<Collection> collections = [
     id: 'scta',
     title: 'SCTA: scholastic commentaries',
     about:
-        'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries '
+        'Scholastic commentaries, questions and treatises in Latin, Spanish and German from the Scholastic Commentaries '
         'and Texts Archive (SCTA)',
     licence: 'CC-BY-NC-SA-4.0',
     licenceSummary: 'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection',
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [
-      'Live API reading is limited to offline-enabled works; separately distributed TEI is included only with a reviewed component grant and immutable source.',
+      'Each selection uses a verified TEI snapshot. Partial editions list the included and total component counts.',
       'Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against '
           'the corpus CC BY-NC-SA 4.0 notice.',
       'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
     ],
     build: (info, work, fetch) async {
-      final pinned = work.place.startsWith('authors/');
-      final source = pinned
-          ? await _verifiedWitness(work, fetch)
-          : await fetch(
-              Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'}),
-            );
-      if (pinned) info.revision = work.place.split('|')[1];
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
       return importScta(source, info);
     },
   ),

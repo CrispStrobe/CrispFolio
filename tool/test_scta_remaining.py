@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -37,6 +38,25 @@ class RemainingTests(unittest.TestCase):
         for invalid in [vs[:-1],vs+vs,[dict(v,tier='A') for v in vs]]:
             with self.assertRaises(ValueError):
                 make(invalid)
+
+    def test_streamed_components_keep_credits_and_reject_late_restrictions(self):
+        def check(second, count=2):
+            first = component(cc('by'), 'one').replace(
+                '</titleStmt>', '<editor>Z</editor><respStmt><name>A</name></respStmt></titleStmt>')
+            raw = ('<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'+first+second+'</teiCorpus>').encode()
+            row = dict(id='sample', licence='CC-BY-4.0', tier='A', components=count,
+                       credit='SCTA.', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+            verify(row, raw)
+            return row['credit']
+
+        second = component(cc('by'), 'two').replace('</titleStmt>', '<editor>Z</editor></titleStmt>')
+        self.assertEqual(check(second), 'SCTA. Contributors: A, Z.')
+        with self.assertRaises(ValueError):
+            check(component(cc('by-nd'), 'restricted'))
+        with self.assertRaises(ValueError):
+            check(second, 1)
+        with self.assertRaises(ValueError):
+            check('<div/>')
 
     @unittest.skipUnless(REGISTRY.exists(),'registry not yet generated')
     def test_registry_accounting(self):

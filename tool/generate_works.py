@@ -859,26 +859,14 @@ def scta():
         digest = e['selection_sha256' if e['held'] else 'sha256']
         if not pin or pin[7] != 'CC-BY-NC-SA-4.0' or pin[6].split('|')[-1] != digest:
             raise ValueError('Missing or changed SCTA selection ' + key)
-    remainder = json.loads(read(HERE + '/tool/medieval_scta_remaining_audit.json'))
-    remainder_by_id = {e['id'].lower(): e for e in remainder['editions']}
-    remaining_published = os.path.exists(HERE + '/tool/medieval_scta_remaining_published.json')
+    if not os.path.exists(HERE + '/tool/medieval_scta_remaining_published.json'):
+        raise ValueError('Missing verified SCTA publication')
     for work in data['works']:
         if work.get('excluded_reason') or work['id'] in review['holds']:
             continue
         key = 'scta.' + work['id'].lower()
         if key in pins:
             yield pins.pop(key)
-        elif work['id'].lower() in remainder_by_id and (
-                remaining_published or remainder_by_id[work['id'].lower()].get('held')
-                or remainder_by_id[work['id'].lower()].get('error')):
-            # Never serve the original mixed/restricted or unverifiable download.
-            continue
-        # These legacy records have no verified reader pin; keep them out of
-        # the generated catalogue rather than reintroducing a live fallback.
-        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio',
-                         'scta.ddbrugescommentary', 'scta.guqs8x', 'scta.x53goz'}:
-            yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
-                      work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
     yield from pins.values()
 
 
