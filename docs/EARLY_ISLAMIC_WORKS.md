@@ -19,8 +19,23 @@ Four cleaned OpenITI Arabic texts were fetched at RELEASE cfc4157a3cf2054c0888f1
 
 ## Reproduction and publication
 
-`python tool/eiw_openiti_candidates.py tool/eiw_catalogue_snapshot/work.jsonl.gz candidates.json` regenerates the source candidate registry. `PYTHONPATH=tool python -m unittest tool/test_eiw.py` checks range counting, source identity ambiguity and (if cached) actual catalogue counts. Three tests passed with the local live snapshot. Pure-Dart witness analysis and live payload checks passed; the complete Flutter build and physical-device tests have not run.
+`python tool/eiw_openiti_candidates.py tool/eiw_catalogue_snapshot/work.jsonl.gz candidates.json` regenerates the source candidate registry. `PYTHONPATH=tool python -m unittest tool/test_eiw.py` checks range counting, source identity ambiguity and (if cached) actual catalogue counts.
 
-The local HF connector rejected direct writes. Two single-job workflows use the repository's existing HF_TOKEN, updating the standard author/work/source/variant catalogue with a parent-commit lease and public SHA verification. Initial runs: https://github.com/CrispStrobe/CrispFolio/actions/runs/52414825730 and https://github.com/CrispStrobe/CrispFolio/actions/runs/52415934654. As of the current review they remain queued/pending. The readers use verified immutable OpenITI and GitHub URLs in the meantime, not unverified HF URLs. A reproducible metadata fallback is committed in GitHub; if the upstream HTML changes, publish the checked snapshot instead of silently substituting different bytes.
+The reader and publisher use the same reviewed metadata under
+`tool/eiw_catalogue_snapshot/`. Run `PYTHONPATH=tool python -m unittest test_eiw`
+before publication. The offline checks verify all eight files against their
+receipt, unique IDs, all 6,236 verses and reproducible evidence links. To
+review a refresh, generate it separately and compare IDs, ranges and credit
+before replacing that directory and the reader assets together.
 
-Remaining: verify both HF publications, pin new HF URLs, connect poem alignment to parallel reader UI, generalize the witness/quotation model and UI beyond Quran, acquire further high-quality e-texts and independently clear additional facsimiles, verify non-Quran line anchors, add catalogue timeline/map and exercise sync and release journeys. The PLAN.md checkboxes remain open for these completion gates.
+The [first publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52414825730)
+verified 21 payloads. The four Arabic downloads match their original source
+hashes at [revision 4948707a](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/4948707af39b4c7b667b7c354fc3004e37c656d8).
+Each reader entry credits the original edition. The catalogue at that revision
+came from a fresh crawl and has 4,052 records. Compared with the bundled
+4,053-record index it lacks `schoyen-ms-2980-quran` and differs on nine other
+Quran manuscript records and one work. Keep the existing reader metadata
+pin until the complete reviewed snapshot matches byte for byte.
+
+Track the [historical translations and Leiden scan](https://github.com/CrispStrobe/CrispFolio/actions/runs/52415934654)
+separately. Outstanding checks are in [the plan](../PLAN.md#early-islamic-works).

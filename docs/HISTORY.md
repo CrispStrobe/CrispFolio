@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **Early Islamic Works publication.** Compared eight metadata files with
+  their published receipt and checked the four Arabic downloads against
+  the original source hashes. Pinned 25,669,053 bytes at revision
+  `4948707a`. Changed publication to use the reviewed metadata directory
+  after the [live listings diverged](EARLY_ISLAMIC_WORKS.md#reproduction-and-publication).
+- **Greek dictionary order.** Grouped Dodson with the New Testament
+  dictionaries. General Greek texts keep full LSJ ahead of specialist
+  biblical aids. Language preferences retain priority.
+
 - **[Early Islamic Works](EARLY_ISLAMIC_WORKS.md).** Preserved 4,053 records
   from five listings, the checksum receipt and the searchable index. Matched
   three work aliases and recorded 270 Fihrist references and seven collection

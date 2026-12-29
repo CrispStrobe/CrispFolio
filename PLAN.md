@@ -5,13 +5,15 @@
 Follow the [acquisition and verification commands](docs/EARLY_ISLAMIC_WORKS.md).
 Check permissions for each edition, translation and image separately.
 
-- [ ] **EIW-01** Compare the public metadata mirror with the local receipt. Recheck
-  the advertised JSONL manifest before the next refresh.
+- [ ] **EIW-01** Publish the reviewed snapshot with receipt prefix
+  `6af21622af23d773`. Compare its public files with the bundled index.
+  Resolve the Schøyen MS 2980 discrepancy and review ten changed records
+  before the next refresh. Recheck the advertised JSONL manifest.
 - [ ] **EIW-02** Review 17 proposed work matches, 30 author matches and 1,199
   unresolved works. Audit the 799 OpenITI leads individually. Keep lost and
   unresolved works in the metadata index.
-- [ ] **EIW-03** Verify the four Arabic source files on the mirror, collate
-  independent witnesses and review further editions before adding offers.
+- [ ] **EIW-03** Collate independent Arabic witnesses and review further
+  editions before adding offers.
 - [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
   collation to works beyond the Quran.
 - [ ] **EIW-05** Exercise the coverage page on a phone and in the published
@@ -29,8 +31,8 @@ Check permissions for each edition, translation and image separately.
   and al-Ǧāḥiẓ. Resolve bibliographic references separately from fragments.
 - [ ] **EIW-10** Add a catalogue timeline, map, AH and CE dates, and filters
   for uncertain dates and preservation.
-- [ ] **EIW-11** Compare public file hashes for both publications, pin
-  verified revisions and test an incremental update with existing downloads.
+- [ ] **EIW-11** Check the supplement hashes, pin verified revisions and test
+  an incremental update with existing downloads.
 
 ## Scholarly reader sprint
 
