@@ -170,21 +170,24 @@ class _TerminologyPageState extends State<TerminologyPage> {
             }),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final c in concepts)
-                ChoiceChip(
-                  label: Text(c.label),
-                  selected: selected?.id == c.id,
-                  onSelected: (_) => setState(() {
-                    _selectedId = c.id;
-                    _statusFilter = null;
-                    _loadedForId = null;
-                  }),
-                ),
-            ],
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final (idx, c) in concepts.indexed) ...[
+                  if (idx > 0) const SizedBox(width: 8),
+                  ChoiceChip(
+                    label: Text(c.label),
+                    selected: selected?.id == c.id,
+                    onSelected: (_) => setState(() {
+                      _selectedId = c.id;
+                      _statusFilter = null;
+                      _loadedForId = null;
+                    }),
+                  ),
+                ],
+              ],
+            ),
           ),
           if (selected == null) ...[
             const SizedBox(height: 24),

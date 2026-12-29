@@ -150,6 +150,10 @@ def check(r, data):
     ps = root.findall(".//"+Q("body")+"/"+Q("p"))
     refs = {p.get("n") for p in ps}
     links = [p.get("corresp") for p in ps if p.get("corresp")]
+    if (any(not re.fullmatch(r"[1-9]\d*\.[1-9]\d*[ab]?", ref or "") for ref in refs)
+            or any(not re.fullmatch(r"urn:crispfolio:sarit:(?:[1-9]\d*\.[1-9]\d*|cowell\.(?:1\.[1-9]\d*|13\.supplement))", link)
+                   for link in links)):
+        raise ValueError("Malformed Cowell references")
     if (len(ps) != sum(LENGTHS) or len(refs) != len(ps) or len(links) != len(set(links))
             or len(links) != r["links"] or root.findtext(".//"+Q("licence")) != CREDIT):
         raise ValueError("Incorrect Cowell extent or credits")
@@ -178,7 +182,7 @@ def rows():
     pin = json.loads(PIN.read_bytes())
     raw = REG.read_bytes()
     rev = pin["hf_revision"]
-    if not REV.fullmatch(rev) or pin["registry_sha256"] != sha(raw):
+    if not REV.fullmatch(rev) or pin["registry_sha256"] != sha(raw) or pin.get("witnesses") != 1:
         raise ValueError("Unverified Cowell pin")
     r, = json.loads(raw)["works"]
     rec = record(r)

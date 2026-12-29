@@ -2039,4 +2039,10 @@ const french = {
   'Uncertain': 'Incertain',
   'Overlapping only': 'Chevauchements seuls',
   'Show expanded abbreviations': 'Afficher les abréviations développées',
+  'Word diff': 'Comparaison mot à mot',
+  'Witness apparatus': 'Apparat des témoins',
+  'Diplomatic': 'Diplomatique',
+  'Expand abbreviations': 'Développer les abréviations',
+  'Overlapping': 'Chevauchement',
+  'No matching apparatus entries.': 'Aucune entrée d’apparat correspondante.',
 };

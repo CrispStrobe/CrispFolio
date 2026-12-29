@@ -76,11 +76,17 @@ class CollationPage extends StatefulWidget {
   State<CollationPage> createState() => _CollationPageState();
 }
 
+enum _CollationMode { diff, apparatus }
+
 class _CollationPageState extends State<CollationPage> {
   String? _choice;
   CollationKind? _kind;
+  _CollationMode _mode = _CollationMode.diff;
   bool _checkPunctuation = true;
   bool _showSpelling = true;
+  bool _expandAbbreviations = false;
+  bool _onlyOverlapping = false;
+  VariantKind? _variantKind;
 
   /// The result, once there is one, or why there is none.
   ({CollationReport report, Pack witness, List<FolioPage> witnessPages, int unrecorded, int lost})?
@@ -96,6 +102,7 @@ class _CollationPageState extends State<CollationPage> {
 
   (Pack, List<PackInfo>, String, List<({String id, String label})>)? _optionsCache;
   (CollationReport?, bool, CollationKind?, List<CollationFlag>, List<CollationKind>)? _viewCache;
+  (Object?, List<String>, Map<String, WitnessParallelView>)? _apparatusCache;
 
   List<({String id, String label})> _choices(Shelf shelf) {
     final pack = widget.pack, packs = shelf.packs, language = appLanguage;
@@ -146,6 +153,39 @@ class _CollationPageState extends State<CollationPage> {
     return (visible: visible, activeKinds: activeKinds);
   }
 
+  ({List<String> refs, Map<String, WitnessParallelView> views}) _apparatusViews() {
+    final data = _result;
+    if (data == null) return (refs: const [], views: const {});
+    if (_apparatusCache case (final key, final refs, final views) when identical(key, data)) {
+      return (refs: refs, views: views);
+    }
+    final isSelf = _choice == _selfEditionChoice;
+    final packs = isSelf ? [widget.pack] : [widget.pack, data.witness];
+    final seen = <String>{};
+    final refs = <String>[];
+    for (final f in data.report.flags) {
+      if (f.baseRef.isNotEmpty && seen.add(f.baseRef)) refs.add(f.baseRef);
+    }
+    // Also include passages carrying structured TEI apparatus entries even when
+    // base and witness diplomatic texts agree.
+    for (var p = 0; p < widget.pack.passageCount && refs.length < 200; p++) {
+      final r = widget.pack.refs[p];
+      if (seen.contains(r)) continue;
+      if (extractApparatus(widget.pack, p).isNotEmpty && seen.add(r)) refs.add(r);
+    }
+    if (refs.isEmpty && widget.pack.passageCount > 0) {
+      for (var p = 0; p < widget.pack.passageCount && p < 25; p++) {
+        final r = widget.pack.refs[p];
+        if (seen.add(r)) refs.add(r);
+      }
+    }
+    final views = <String, WitnessParallelView>{
+      for (final r in refs) r: compareWitnessPassages(packs, r),
+    };
+    _apparatusCache = (data, refs, views);
+    return (refs: refs, views: views);
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -169,6 +209,8 @@ class _CollationPageState extends State<CollationPage> {
   void _select(Shelf shelf, String choice) {
     _choice = choice;
     _kind = null;
+    _variantKind = null;
+    _apparatusCache = null;
     unawaited(_run(shelf, choice));
   }
 
@@ -290,20 +332,222 @@ class _CollationPageState extends State<CollationPage> {
   int? _passageForRef(Pack pack, String ref) =>
       ref.isEmpty ? null : pack.find(ref).firstOrNull ?? pack.resolve(ref).firstOrNull;
 
-  void _compareScans(Pack witness, List<FolioPage> witnessPages, CollationFlag flag) {
+  void _compareScans(
+    Pack witness,
+    List<FolioPage> witnessPages,
+    String baseRef,
+    String witnessRef,
+  ) {
     unawaited(
       Navigator.of(context).push<void>(
         MaterialPageRoute(
           builder: (_) => FolioComparisonPage(
             pack: widget.pack,
             pages: _pages,
-            passage: _passageForRef(widget.pack, flag.baseRef),
+            passage: _passageForRef(widget.pack, baseRef),
             witness: witness,
             witnessPages: witnessPages,
-            witnessPassage: _passageForRef(witness, flag.witnessRef),
+            witnessPassage: _passageForRef(witness, witnessRef),
           ),
         ),
       ),
+    );
+  }
+
+  String _variantKindLabel(VariantKind kind) => switch (kind) {
+    VariantKind.omission => tr('Omission'),
+    VariantKind.addition => tr('Addition'),
+    VariantKind.substitution => tr('Substitution'),
+    VariantKind.transposition => tr('Transposition'),
+    VariantKind.orthography => tr('Orthography'),
+    VariantKind.expansion => tr('Expansion'),
+    VariantKind.correction => tr('Correction'),
+    VariantKind.lacuna => tr('Lacuna'),
+    VariantKind.unclear => tr('Uncertain'),
+  };
+
+  Color _variantKindColor(BuildContext context, VariantKind kind) {
+    final colors = Theme.of(context).colorScheme;
+    return switch (kind) {
+      VariantKind.omission || VariantKind.lacuna => colors.error,
+      VariantKind.addition || VariantKind.expansion => colors.primary,
+      VariantKind.substitution || VariantKind.transposition => colors.tertiary,
+      VariantKind.orthography || VariantKind.correction => colors.secondary,
+      VariantKind.unclear => colors.onSurfaceVariant,
+    };
+  }
+
+  Widget _buildApparatusCard(
+    BuildContext context, {
+    required Shelf shelf,
+    required PackInfo info,
+    required WitnessParallelView view,
+    required Pack witness,
+    required List<FolioPage> witnessPages,
+    required bool isSelf,
+  }) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final refLabel = shownRef(view.ref, info.references);
+    final divergenceKinds = <VariantKind>{for (final d in view.divergences) d.kind};
+
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(refLabel, style: theme.textTheme.titleSmall),
+                      for (final kind in divergenceKinds)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: _variantKindColor(context, kind).withValues(alpha: 0.14),
+                            borderRadius: const BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Text(
+                            _variantKindLabel(kind),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: _variantKindColor(context, kind),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (widget.onJump != null)
+                  IconButton(
+                    tooltip: refLabel,
+                    icon: const Icon(Icons.my_location, size: 18),
+                    onPressed: () => _jumpToBase(view.ref),
+                  ),
+                if (!isSelf && (_pages.isNotEmpty || witnessPages.isNotEmpty))
+                  IconButton(
+                    tooltip: tr('Compare folio scans'),
+                    icon: const Icon(Icons.compare_outlined, size: 18),
+                    onPressed: () => _compareScans(witness, witnessPages, view.ref, view.ref),
+                  ),
+                if (!isSelf)
+                  IconButton(
+                    tooltip: tr('Open witness'),
+                    icon: const Icon(Icons.open_in_new, size: 18),
+                    onPressed: () => openReader(context, witness.info.id, ref: view.ref),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            for (final (idx, snap) in view.witnesses.indexed) ...[
+              if (idx > 0) const Divider(height: 18),
+              _buildWitnessSnapshot(context, shelf, snap, colors),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWitnessSnapshot(
+    BuildContext context,
+    Shelf shelf,
+    WitnessSnapshot snap,
+    ColorScheme colors,
+  ) {
+    final theme = Theme.of(context);
+    final shownText = _expandAbbreviations ? snap.expandedText : snap.diplomaticText;
+    final expandedDiffers = _expandAbbreviations && snap.expandedText != snap.diplomaticText;
+    final overlaps = overlappingApparatus(snap.apparatus).toSet();
+    final filtered = filterApparatus(
+      snap.apparatus,
+      kinds: _variantKind == null ? null : {_variantKind!},
+      onlyOverlapping: _onlyOverlapping,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(snap.title, style: theme.textTheme.labelMedium),
+            Text(
+              expandedDiffers ? tr('Expanded') : tr('Diplomatic'),
+              style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            if (snap.anchor.citation.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHighest,
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                ),
+                child: Text(snap.anchor.citation, style: theme.textTheme.labelSmall),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        SelectableText(
+          shownText,
+          style: readingStyle(context, snap.language, shelf.textSize * 0.94),
+        ),
+        if (filtered.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          for (final entry in filtered)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 2,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    _variantKindLabel(entry.kind),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: _variantKindColor(context, entry.kind),
+                    ),
+                  ),
+                  Text(
+                    entry.reading.isEmpty
+                        ? '− ${entry.lemma}'
+                        : entry.lemma.isEmpty
+                        ? '+ ${entry.reading}'
+                        : '${entry.lemma} ] ${entry.reading}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  if (entry.witnesses.isNotEmpty)
+                    Text(
+                      entry.witnesses.join(' '),
+                      style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                    ),
+                  if (overlaps.contains(entry))
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: colors.tertiaryContainer,
+                        borderRadius: const BorderRadius.all(Radius.circular(8)),
+                      ),
+                      child: Text(
+                        tr('Overlapping'),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onTertiaryContainer,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ],
     );
   }
 
@@ -331,10 +575,40 @@ class _CollationPageState extends State<CollationPage> {
                     final data = _result, report = data?.report;
                     final isSelf = _choice == _selfEditionChoice;
                     final (:visible, :activeKinds) = _viewFor(report);
+                    final apparatus = _mode == _CollationMode.apparatus
+                        ? _apparatusViews()
+                        : (refs: const <String>[], views: const <String, WitnessParallelView>{});
+                    final presentVariantKinds = <VariantKind>{
+                      for (final v in apparatus.views.values) ...[
+                        for (final d in v.divergences) d.kind,
+                        for (final s in v.witnesses)
+                          for (final a in s.apparatus) a.kind,
+                      ],
+                    };
+                    final visibleApparatusRefs = _mode != _CollationMode.apparatus
+                        ? const <String>[]
+                        : [
+                            for (final r in apparatus.refs)
+                              if (apparatus.views[r] case final view?)
+                                if ((_variantKind == null ||
+                                        view.divergences.any((d) => d.kind == _variantKind) ||
+                                        view.witnesses.any(
+                                          (s) => s.apparatus.any((a) => a.kind == _variantKind),
+                                        )) &&
+                                    (!_onlyOverlapping ||
+                                        view.witnesses.any(
+                                          (s) => overlappingApparatus(s.apparatus).isNotEmpty,
+                                        )))
+                                  r,
+                          ];
 
                     return ListView.builder(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
-                      itemCount: visible.length + 1,
+                      itemCount:
+                          (_mode == _CollationMode.diff
+                              ? visible.length
+                              : visibleApparatusRefs.length) +
+                          1,
                       itemBuilder: (context, i) {
                         if (i == 0) {
                           return Padding(
@@ -366,7 +640,7 @@ class _CollationPageState extends State<CollationPage> {
                                   Message(explain(e), icon: Icons.error_outline)
                                 else if (report == null)
                                   LinearProgressIndicator(value: _done == 0 ? null : _done)
-                                else
+                                else ...[
                                   Text(
                                     tr('{0} % agreement · {1} differences', [
                                       (report.agreementRate * 100).toStringAsFixed(1),
@@ -374,6 +648,27 @@ class _CollationPageState extends State<CollationPage> {
                                     ]),
                                     style: theme.textTheme.bodySmall,
                                   ),
+                                  const SizedBox(height: 10),
+                                  Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: SegmentedButton<_CollationMode>(
+                                      segments: [
+                                        ButtonSegment(
+                                          value: _CollationMode.diff,
+                                          label: Text(tr('Word diff')),
+                                          icon: const Icon(Icons.difference_outlined, size: 18),
+                                        ),
+                                        ButtonSegment(
+                                          value: _CollationMode.apparatus,
+                                          label: Text(tr('Witness apparatus')),
+                                          icon: const Icon(Icons.menu_book_outlined, size: 18),
+                                        ),
+                                      ],
+                                      selected: {_mode},
+                                      onSelectionChanged: (s) => setState(() => _mode = s.first),
+                                    ),
+                                  ),
+                                ],
                                 if (data != null && data.unrecorded > 0)
                                   Text(
                                     tr(
@@ -402,50 +697,107 @@ class _CollationPageState extends State<CollationPage> {
                                     ),
                                   ),
                                 const SizedBox(height: 10),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    if (activeKinds.length > 1)
-                                      ChoiceMenu<CollationKind?>(
-                                        label: tr('Kinds of differences'),
-                                        icon: Icons.filter_list,
-                                        value: _kind,
-                                        onChanged: (kind) => setState(() => _kind = kind),
-                                        options: [
-                                          (null, tr('All')),
-                                          for (final k in activeKinds)
-                                            (k, '${_kindLabel(k)} (${report!.counts[k]})'),
-                                        ],
+                                if (_mode == _CollationMode.diff)
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    children: [
+                                      if (activeKinds.length > 1)
+                                        ChoiceMenu<CollationKind?>(
+                                          label: tr('Kinds of differences'),
+                                          icon: Icons.filter_list,
+                                          value: _kind,
+                                          onChanged: (kind) => setState(() => _kind = kind),
+                                          options: [
+                                            (null, tr('All')),
+                                            for (final k in activeKinds)
+                                              (k, '${_kindLabel(k)} (${report!.counts[k]})'),
+                                          ],
+                                        ),
+                                      FilterChip(
+                                        label: Text(tr('Spelling variants')),
+                                        selected: _showSpelling,
+                                        onSelected: (v) => setState(() {
+                                          _showSpelling = v;
+                                          if (!v && _kind == CollationKind.spelling) _kind = null;
+                                        }),
                                       ),
-                                    FilterChip(
-                                      label: Text(tr('Spelling variants')),
-                                      selected: _showSpelling,
-                                      onSelected: (v) => setState(() {
-                                        _showSpelling = v;
-                                        if (!v && _kind == CollationKind.spelling) _kind = null;
-                                      }),
-                                    ),
-                                    FilterChip(
-                                      label: Text(tr('Quotation marks and brackets')),
-                                      selected: _checkPunctuation,
-                                      onSelected: (v) => setState(() {
-                                        _checkPunctuation = v;
-                                        unawaited(_run(shelf, _choice!));
-                                      }),
-                                    ),
-                                  ],
-                                ),
-                                if (report != null && visible.isEmpty)
+                                      FilterChip(
+                                        label: Text(tr('Quotation marks and brackets')),
+                                        selected: _checkPunctuation,
+                                        onSelected: (v) => setState(() {
+                                          _checkPunctuation = v;
+                                          unawaited(_run(shelf, _choice!));
+                                        }),
+                                      ),
+                                    ],
+                                  )
+                                else if (report != null)
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    children: [
+                                      FilterChip(
+                                        label: Text(tr('Expand abbreviations')),
+                                        selected: _expandAbbreviations,
+                                        onSelected: (v) => setState(() => _expandAbbreviations = v),
+                                      ),
+                                      FilterChip(
+                                        label: Text(tr('Overlapping only')),
+                                        selected: _onlyOverlapping,
+                                        onSelected: (v) => setState(() => _onlyOverlapping = v),
+                                      ),
+                                      if (presentVariantKinds.length > 1) ...[
+                                        ChoiceChip(
+                                          label: Text(tr('All variants')),
+                                          selected: _variantKind == null,
+                                          onSelected: (_) => setState(() => _variantKind = null),
+                                        ),
+                                        for (final k in VariantKind.values)
+                                          if (presentVariantKinds.contains(k))
+                                            ChoiceChip(
+                                              label: Text(_variantKindLabel(k)),
+                                              selected: _variantKind == k,
+                                              onSelected: (_) => setState(
+                                                () => _variantKind = _variantKind == k ? null : k,
+                                              ),
+                                            ),
+                                      ],
+                                    ],
+                                  ),
+                                if (_mode == _CollationMode.diff &&
+                                    report != null &&
+                                    visible.isEmpty)
                                   Padding(
                                     padding: const EdgeInsets.only(top: 24),
                                     child: Text(
                                       tr('No differences found between these two texts.'),
                                     ),
                                   ),
+                                if (_mode == _CollationMode.apparatus &&
+                                    report != null &&
+                                    visibleApparatusRefs.isEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 24),
+                                    child: Text(tr('No matching apparatus entries.')),
+                                  ),
                               ],
                             ),
+                          );
+                        }
+
+                        if (_mode == _CollationMode.apparatus) {
+                          final r = visibleApparatusRefs[i - 1];
+                          return _buildApparatusCard(
+                            context,
+                            shelf: shelf,
+                            info: info,
+                            view: apparatus.views[r]!,
+                            witness: data!.witness,
+                            witnessPages: data.witnessPages,
+                            isSelf: isSelf,
                           );
                         }
 
@@ -519,8 +871,12 @@ class _CollationPageState extends State<CollationPage> {
                                   IconButton(
                                     tooltip: tr('Compare folio scans'),
                                     icon: const Icon(Icons.compare_outlined, size: 18),
-                                    onPressed: () =>
-                                        _compareScans(data.witness, data.witnessPages, flag),
+                                    onPressed: () => _compareScans(
+                                      data.witness,
+                                      data.witnessPages,
+                                      flag.baseRef,
+                                      flag.witnessRef,
+                                    ),
                                   ),
                                 if (!isSelf)
                                   IconButton(

@@ -81,6 +81,32 @@ void main() {
     expect(() => _read(id, '$stanza$stanza'), throwsFormatException);
   });
 
+  test('Buddhacarita keeps Cowell numbers distinct and never substitutes a note', () {
+    const id = 'mtp-sanskrit-b.asvaghosa.buddhacarita';
+    const group = '<lg><l>base <note>gloss</note> ||1.8|</l></lg>';
+    final pack = _read(id, '<div n="1"><lg><l>X(C variant |1.8| C)</l></lg>$group</div>');
+    expect(pack.passageText(pack.findExact('cowell.1.8')!), contains('variant'));
+    expect(pack.passageText(pack.findExact('1.8')!), isNot(contains('gloss')));
+    expect(() => _read(id, '<div n="1">$group$group</div>'), throwsFormatException);
+    expect(() => _read(id, '<div n="2">$group</div>'), throwsFormatException);
+    expect(
+      () => _read(id, '<div n="1"><lg><l>missing<note>||1.8|</note></l></lg></div>'),
+      throwsFormatException,
+    );
+  });
+
+  test('Cowell rejects conflicting, malformed and repeated verse references', () {
+    const id = 'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell';
+    const a = '<p n="1.25" corresp="urn:crispfolio:sarit:1.9">First</p>';
+    for (final other in [
+      '<p n="1.25">Duplicate local</p>',
+      '<p n="1.26" corresp="urn:crispfolio:sarit:1.9">Repeated target</p>',
+      '<p n="1.27" corresp="urn:crispfolio:sarit:head1">Non-verse</p>',
+    ]) {
+      expect(() => _read(id, '$a$other'), throwsFormatException);
+    }
+  });
+
   test('catalogue resolves immutable paths and rejects altered downloads', () async {
     final groups = collections.where((c) => c.id.startsWith('mtp-'));
     expect(groups.any((c) => c.id.endsWith('-b')), !storeBuild);
@@ -115,6 +141,7 @@ void main() {
     test('build all downloaded packs from exact original bytes', () async {
       final yoga = <Set<String>>[];
       var count = 0;
+      var buddhacarita = false;
       final expected = <String, int>{
         'mtp-sanskrit-a.shankara.subrahmanyabhujangam': 33,
         'mtp-sanskrit-a.shankara.annapurnashtakam': 12,
@@ -136,6 +163,21 @@ void main() {
           final pack = Pack.open(result.pack.build());
           expect(pack.tokenCount, greaterThan(0));
           expect(pack.info.revision, rev);
+          if (w.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita') {
+            buddhacarita = true;
+            expect(pack.info.licence.id, 'CC-BY-SA-4.0');
+            expect(pack.annotations.where((a) => a.type == 'note'), hasLength(13));
+            final numbered = RegExp(r'^\d+\.\d+$');
+            final refs = [for (var i = 0; i < pack.passageCount; i++) pack.refs[i]];
+            expect(refs.where(numbered.hasMatch), hasLength(1011));
+            expect(refs.where((ref) => ref.startsWith('cowell.')), hasLength(8));
+            for (final ref in ['1.8', '1.24', '1.40', '13.72', '14.31', 'cowell.1.26', 'endnote']) {
+              expect(pack.findExact(ref), isNotNull, reason: ref);
+            }
+            for (final ref in ['1.1', '1.25', '1.26', '1.39', '13.73', '14.32']) {
+              expect(pack.findExact(ref), isNull, reason: ref);
+            }
+          }
           if (c.id == 'mtp-classics-a') {
             expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1454));
             expect(pack.find('7.35'), isEmpty);
@@ -153,6 +195,7 @@ void main() {
         }
       }
       expect(expected, isEmpty);
+      expect(buddhacarita, !storeBuild);
       if (!storeBuild) {
         expect(yoga.map((refs) => refs.length), unorderedEquals([195, 194]));
       }

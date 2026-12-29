@@ -1,5 +1,6 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/entries.dart';
@@ -250,6 +251,92 @@ void main() {
       expect(find.text('verbum erat principio Deum.'), findsOneWidget);
       final pack = await shelf.openTransient('ms-filter');
       expect(pack.passageText(0), 'verbum erat pncipio Deum.');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'MED-32: CollationPage Witness apparatus renders folio anchors, non-destructive expansion and overlaps',
+    (tester) async {
+      final base = PackBuilder(
+        PackInfo(
+          id: 'ms-base',
+          title: 'Codex Base',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      base.passage('1');
+      base.token('quonia', after: ' ');
+      base.token('verbum', after: ' ');
+      base.token('erat', after: '.');
+      base.annotations.addAll([
+        Annotation('page', 0, 0, {'folio': '12r', 'column': 'b'}),
+        Annotation('alternative', 0, 1, {'kind': 'expan', 'text': 'quoniam'}),
+        Annotation('reading', 1, 3, {'wit': '#P', 'text': 'erat verbum'}),
+        Annotation('unclear', 1, 2, {'reason': 'rubbed'}),
+      ]);
+
+      final witness = PackBuilder(
+        PackInfo(
+          id: 'ms-wit',
+          title: 'Codex Witness',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      witness.passage('1');
+      witness.token('quonia', after: ' ');
+      witness.token('erat', after: ' ');
+      witness.token('verbum', after: '.');
+
+      final shelf = await shelfWith([ImportResult(base), ImportResult(witness)]);
+      addTearDown(shelf.dispose);
+      final basePack = await shelf.open('ms-base');
+
+      tester.view
+        ..physicalSize = const Size(1200, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: CollationPage(pack: basePack, initialWitnessId: 'ms-wit'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Switch to Witness apparatus mode.
+      await tapVisible(tester, find.text('Witness apparatus'));
+      await tester.pumpAndSettle();
+
+      // Diplomatic text, folio anchor, transposition badge, and overlapping badge are shown.
+      expect(find.text('fol. 12r, col. b'), findsOneWidget);
+      expect(find.text('Transposition'), findsWidgets);
+      expect(find.text('Overlapping'), findsWidgets);
+      expect(find.textContaining('quonia verbum erat.', findRichText: true), findsOneWidget);
+
+      // Toggle Expand abbreviations non-destructively.
+      await tapVisible(tester, find.text('Expand abbreviations'));
+      await tester.pumpAndSettle();
+      expect(find.text('Expanded'), findsOneWidget);
+      expect(find.textContaining('quoniam verbum erat.', findRichText: true), findsOneWidget);
+      // Underlying diplomatic pack remains untouched.
+      expect(basePack.passageText(0), 'quonia verbum erat.');
+
+      // Toggle Overlapping only.
+      await tapVisible(tester, find.text('Overlapping only'));
+      await tester.pumpAndSettle();
+      expect(find.text('Overlapping'), findsWidgets);
       expect(tester.takeException(), isNull);
     },
   );
