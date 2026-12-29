@@ -23,6 +23,12 @@ Future<void> main(List<String> roots) async {
       entries[id] = c.entry(w);
     }
   }
+  final withheld = <String>{
+    for (final item in (_read('judaica_rights_holds')['items'] as List).cast<_Row>())
+      if (item['kind'] == 'pinned' && (item['reader_id'] as String).startsWith('judaica-etext-'))
+        (item['reader_id'] as String).split('.').skip(1).join('.'),
+  };
+  if (withheld.any(entries.containsKey)) throw StateError('A held work is still in the catalogue');
   final rows = <String, _Row>{};
   final revisions = <String, String>{};
   final batches = <String, List<String>>{};
@@ -47,6 +53,7 @@ Future<void> main(List<String> roots) async {
     }
     for (final row in (_read(name)['works'] as List).cast<_Row>()) {
       final id = row['id'] as String;
+      if (withheld.contains(id)) continue;
       if (rows.containsKey(id) || !entries.containsKey(id)) {
         throw StateError('Invalid registry ID: $id');
       }
@@ -121,9 +128,13 @@ Future<void> main(List<String> roots) async {
   }
 
   if (batches.containsKey('tc_supplement')) {
+    var candidates = 0;
     for (final p in (_read('tc_supplement_paths')['pairs'] as List).cast<_Row>()) {
+      if (withheld.contains(p['left']) || withheld.contains(p['right'])) continue;
+      candidates += p['candidate_paths'] as int;
       await check(p['left'] as String, p['right'] as String, p['candidate_paths'] as int);
     }
+    if (candidates != 9017) throw StateError('Review changed supplement coverage');
   }
   for (final p in (_read('judaica_passage_review')['pairs'] as List).cast<_Row>()) {
     await check(

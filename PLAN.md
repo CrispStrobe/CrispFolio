@@ -432,7 +432,7 @@ Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count i
   passage meaning for the nine structurally matched pairs before suggesting
   parallel reading.
 
-- TC-04/05/06/08 (29 December 2026). [Independent editions and passage evidence](docs/TORAHCLOUD_WITNESSES.md#reader-update-of-29-december-2026). Eleven Chabad editions and twelve separate [Dicta OCR variants](docs/TORAHCLOUD_DICTA_OCR.md) verified and pinned. The 31-edition supplement has its own publication gate. Preserve the existing 405 download pins and apply the 135 corrected source credits.
+- TC-04/05/06/08 (29 December 2026). [Independent editions and passage evidence](docs/TORAHCLOUD_WITNESSES.md#reader-update-of-29-december-2026). Eleven Chabad editions and twelve separate [Dicta OCR variants](docs/TORAHCLOUD_DICTA_OCR.md) verified and pinned. The 31-edition supplement passed its separate HF readback and brings the active e-text count to 444 (310 A, 134 B). Keep the three TC rights holds in effect. Preserve the 402 other download pins and apply the 135 corrected source credits.
 - Reader navigation now respects exact edition pairs, duplicate and missing addresses, exclusions, limited review decisions, and many-to-one paragraph groups. Prioritize independent review of the 1,764 Kaufmann–Romm lexical candidates, 46 Torah Ohr candidates and 29 Derekh groups. The six selected Alnakawa and Rosanes parallels remain provisional.
 - Review archived ChabadText licence notices and attribution history for the 79 target pages. Seek independently cleared, proofread Hebrew Paaneach Raza and Panim Yafot. Collate the six additional Warsaw Yalkut Reuveni paragraphs, including the three uncertain source abbreviations, before release.
 

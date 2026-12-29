@@ -28,7 +28,7 @@ Run from the repository root with Python 3 and curl. These checks use the shared
 python tool/tc_dicta_ocr.py --output /tmp/tc-dicta
 python tool/tc_dicta_collation.py --dicta /tmp/tc-dicta
 python -m unittest discover -s tool -p test_tc_dicta_ocr.py
-dart run tool/verify_torahcloud_packs.dart tool/tc_dicta_ocr_editions.json /tmp/tc-dicta
+dart run tool/verify_otzar_packs.dart tool/tc_dicta_ocr_editions.json /tmp/tc-dicta
 ```
 
 All twelve variants reproduced from live sources (18,277,306 reader bytes) and imported through Dart, yielding 1,992 passages. The three offline tests exercise title and year drift, page numbering, Hebrew-letter comparison, Tier B eligibility and repeated catalogue merge. Full results reside in `tool/tc_dicta_ocr_editions.json` and `tool/tc_dicta_collation.json`.

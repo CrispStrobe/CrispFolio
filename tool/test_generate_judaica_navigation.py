@@ -22,7 +22,7 @@ class JudaicaNavigationTests(unittest.TestCase):
         self.assertEqual(nav.OUTPUT.read_text(encoding="utf-8"), nav.generate())
         self.assertEqual(len(self.editions), 459)
         self.assertEqual(Counter(method for method, _ in self.pairs.values()),
-                         {"source-ref": 191, "source-except": 9, "review-candidate": 3, "lexical-ref": 63, "lexical-group": 1})
+                         {"source-ref": 191, "source-except": 8, "review-candidate": 3, "lexical-ref": 63, "lexical-group": 1})
         for key, (method, refs) in self.pairs.items():
             a, b = key.split("|")
             self.assertLess(a, b)
@@ -54,10 +54,19 @@ class JudaicaNavigationTests(unittest.TestCase):
         self.assertEqual((method, len(refs.splitlines())), ("review-candidate", 46))
         self.assertNotIn("Bereshit.2.22", refs.splitlines())
         self.assertEqual(self.pair(nav.ch.KEHOT, nav.ch.WIKI)[0], "lexical-group")
+        active = 0
+        held = nav.holds(nav.TOOL)
+        for key in self.pairs:
+            self.assertFalse(held.keys() & set(key.split("|")))
         for p in nav.read("tc_supplement_paths")["pairs"]:
+            if any(self.ids[p[side]] in held for side in ("left", "right")):
+                self.assertIsNone(self.pair(p["left"], p["right"]))
+                continue
+            active += p["candidate_paths"]
             method, refs = self.pair(p["left"], p["right"])
             self.assertEqual(method, "source-except" if p["excluded_refs"] else "source-ref")
             self.assertEqual(refs.splitlines(), p["excluded_refs"])
+        self.assertEqual(active, 9017)
         # No transitive pair between Tanya translations.
         self.assertIsNone(self.pair("sefaria-tc-5cd57512ac01-en", "sefaria-tc-6feec47b9393-en"))
         for left, right, _ in nav.CHABAD:

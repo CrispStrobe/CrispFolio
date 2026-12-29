@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 
 import audit_chabad_passages as ch
+from judaica_rights_holds import holds, pinned_held
 from audit_judaica_passages import REVIEWS, checked_leaves, reader_ref
 
 TOOL = Path(__file__).resolve().parent
@@ -194,9 +195,15 @@ def rules(kaufmann_audit=None):
     editions = dict(map(reader, rows))
     if len(by_id) != len(rows) or len(editions) != len(rows):
         raise ValueError("duplicate edition")
+    held = holds(TOOL)
+    blocked = {r["id"] for r in rows if pinned_held(held, ids[r["id"]], r)}
     pairs = {}
 
     def add(left, right, method="source-ref", refs=()):
+        # Keep the group guard, but withhold links for quarantined editions
+        # even if a copy is already installed.
+        if left in blocked or right in blocked:
+            return
         a, b = sorted((ids[left], ids[right]))
         key = a + "|" + b
         if a == b or editions[a][0] != editions[b][0] or key in pairs:

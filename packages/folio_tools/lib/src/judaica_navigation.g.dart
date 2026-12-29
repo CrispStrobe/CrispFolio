@@ -524,7 +524,6 @@ const Map<String, (String, String)> _judaicaPairs = {
   "judaica-etext-a.sefaria-tc-2332dfbfc354-en|judaica-etext-a.sefaria-tc-fb90517ed21f-he": ("source-ref", ""),
   "judaica-etext-a.sefaria-tc-2334e65626ac-en|judaica-etext-a.sefaria-tc-5eebbb6d482d-de": ("source-except", "48.20"),
   "judaica-etext-a.sefaria-tc-2334e65626ac-en|judaica-etext-b.sefaria-tc-82de9f9df26c-he": ("source-ref", ""),
-  "judaica-etext-a.sefaria-tc-2414c60c53df-he|judaica-etext-a.sefaria-tc-827ee96b4981-en": ("source-except", "Sefer Bereshit.Miketz.1.1\nSefer Bereshit.Miketz.1.2\nSefer Bereshit.Miketz.1.3\nSefer Bereshit.Miketz.1.4\nSefer Bereshit.Miketz.1.5\nSefer Bereshit.Miketz.1.6\nSefer Bereshit.Miketz.1.7\nSefer Shemot.Shemot.15.1\nSefer Shemot.Shemot.15.2\nSefer Shemot.Shemot.15.3\nSefer Shemot.Shemot.15.4"),
   "judaica-etext-a.sefaria-tc-2562a9240481-en|judaica-etext-a.sefaria-tc-d2a85e8f81c9-he": ("source-ref", ""),
   "judaica-etext-a.sefaria-tc-25f11832b1f3-en|judaica-etext-a.sefaria-tc-4e83c429fe1d-he": ("source-ref", ""),
   "judaica-etext-a.sefaria-tc-25ff089214f4-en|judaica-etext-a.sefaria-tc-ee9b523ed399-he": ("source-ref", ""),
