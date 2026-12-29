@@ -14,7 +14,7 @@ void verifyXlmrOffset() {
         '$arch.block_count': 0,
         '$arch.attention.head_count': 2,
         '$arch.attention.layer_norm_epsilon': 1e-5,
-        if (offset != null) '$arch.position_offset': offset,
+        '$arch.position_offset': ?offset,
       },
       {
         'token_embd.weight': (8, 8),

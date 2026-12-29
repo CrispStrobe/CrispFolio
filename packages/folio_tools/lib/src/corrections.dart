@@ -48,3 +48,132 @@ int correctedWords(Pack pack) {
       if (read.value(t).isNotEmpty) t,
   ].length;
 }
+
+/// Source kind for a recorded correction in a pack (ARI-07).
+enum CorrectionKind { automated, editorial }
+
+/// One inspectable correction entry with passage reference, before/after text,
+/// and surrounding context for scholarly correction review (ARI-07).
+class CorrectionReviewEntry {
+  const CorrectionReviewEntry({
+    required this.kind,
+    required this.passage,
+    required this.ref,
+    required this.token,
+    required this.before,
+    required this.after,
+    required this.context,
+    this.reviewer,
+    this.note,
+  });
+
+  final CorrectionKind kind;
+  final int passage;
+  final String ref;
+  final int token;
+  final String before;
+  final String after;
+  final String context;
+  final String? reviewer;
+  final String? note;
+
+  Map<String, Object?> toJson() => {
+    'kind': kind.name,
+    'passage': passage,
+    'ref': ref,
+    'token': token,
+    'before': before,
+    'after': after,
+    'context': context,
+    'reviewer': ?reviewer,
+    'note': ?note,
+  };
+}
+
+/// Aggregate counts from [reviewCorrections].
+class CorrectionReviewSummary {
+  const CorrectionReviewSummary({
+    required this.total,
+    required this.automated,
+    required this.editorial,
+  });
+
+  final int total;
+  final int automated;
+  final int editorial;
+}
+
+/// Extracts all automated OCR corrections (`misreadLayer`) and editorial
+/// proofreading revisions (`proofread-revision` annotations) from [pack] in
+/// document order so scholars and CI scripts can audit every change.
+List<CorrectionReviewEntry> reviewCorrections(Pack pack, {int contextWords = 3}) {
+  final out = <CorrectionReviewEntry>[];
+  final text = pack.layer('text');
+  final read = pack.layer(misreadLayer);
+  if (text != null && read != null) {
+    for (var t = 0; t < pack.tokenCount; t++) {
+      final original = read.value(t);
+      if (original.isEmpty) continue;
+      final p = pack.passageOf(t);
+      final pStart = pack.start(p);
+      final pEnd = pack.end(p);
+      final ctxStart = t - contextWords < pStart ? pStart : t - contextWords;
+      final ctxEnd = t + contextWords + 1 > pEnd ? pEnd : t + contextWords + 1;
+      out.add(
+        CorrectionReviewEntry(
+          kind: CorrectionKind.automated,
+          passage: p,
+          ref: pack.refs[p],
+          token: t,
+          before: original,
+          after: text.value(t),
+          context: pack.text(ctxStart, ctxEnd).trim(),
+        ),
+      );
+    }
+  }
+  for (final a in pack.annotations) {
+    if (a.type != 'proofread-revision') continue;
+    if (pack.passageCount == 0) continue;
+    final tok = a.start < pack.tokenCount ? a.start : pack.tokenCount - 1;
+    final p = pack.passageOf(tok < 0 ? 0 : tok);
+    final previous = (a.data['previous'] ?? a.data['orig'] ?? '').trim();
+    final current = (a.data['current'] ?? a.data['corr'] ?? pack.passageText(p)).trim();
+    if (previous.isEmpty && current.isEmpty) continue;
+    final reviewer = (a.data['reviewer'] ?? '').trim();
+    final note = (a.data['note'] ?? '').trim();
+    out.add(
+      CorrectionReviewEntry(
+        kind: CorrectionKind.editorial,
+        passage: p,
+        ref: pack.refs[p],
+        token: a.start,
+        before: previous,
+        after: current,
+        context: pack.passageText(p).trim(),
+        reviewer: reviewer.isEmpty ? null : reviewer,
+        note: note.isEmpty ? null : note,
+      ),
+    );
+  }
+  out.sort((a, b) {
+    final byPassage = a.passage.compareTo(b.passage);
+    if (byPassage != 0) return byPassage;
+    return a.token.compareTo(b.token);
+  });
+  return out;
+}
+
+/// Summarizes automated vs. editorial corrections recorded in [pack].
+CorrectionReviewSummary summarizeCorrections(Pack pack) {
+  final entries = reviewCorrections(pack);
+  var automated = 0, editorial = 0;
+  for (final e in entries) {
+    if (e.kind == CorrectionKind.automated) {
+      automated++;
+    } else {
+      editorial++;
+    }
+  }
+  return CorrectionReviewSummary(total: entries.length, automated: automated, editorial: editorial);
+}

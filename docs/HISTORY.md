@@ -4,6 +4,22 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **ARI-07, COR-01 & main CI health · TEI P5 validation, verified-only TMX, correction review, and HF readback.**
+  Fixed TEI P5 schema edge cases in [`tei.dart`](../packages/folio_tools/lib/src/export/tei.dart)
+  (declaring all edition languages in `<langUsage>`, omitting empty `<standOff>`, and emitting
+  `<gap reason="omitted"/>` rather than empty `<body>`), added [`validateTeiExport`](../packages/folio_tools/lib/src/export/tei_validate.dart),
+  strengthened TMX verified-only guards in [`export.dart`](../packages/folio_tools/lib/src/export.dart)
+  (`estimatedAlignments`, `excludeEstimated`, and row-level estimated-alignment filtering), and added
+  [`reviewCorrections`](../packages/folio_tools/lib/src/corrections.dart) / `summarizeCorrections`
+  for automated `misreadLayer` and editorial `proofread-revision` audits. Wired live Hugging Face
+  HTTP/SHA-256 readback (`--verify-hf`, `--hf-sample`, `--hf-timeout`) into
+  [`check_inventory_drift.py`](../tool/check_inventory_drift.py) with offline mock-fetcher tests in
+  [`test_inventory_drift.py`](../tool/test_inventory_drift.py). Also repaired `dart analyze --fatal-infos`
+  issues and formatting diffs on `main`.
+
+- **Reformed & Puritan Library Wave 4 (Tier A, +46 works -> 350 Tier A / 357 total).**
+  Published 46 final individually `CC0-1.0`-verified EEBO/Evans-TCP classics (45 English + Robert Baron's Latin *Metaphysica Generalis*) to `cstr/crispfolio-sources` at immutable commit `2d5a8c19930caaaa9268c130a98b60339abf7fb9` via [reformed-library-wave4-publish.yml #52547865526](https://github.com/CrispStrobe/CrispFolio/actions/runs/52547865526) (7,607,431 words, 47,412,278 TEI bytes; Dart pack smoke 46/46 works, 12,818 passages, 7,624,159 tokens), bringing the combined Reformed & Puritan Library to 357 works (350 Tier A + 7 Tier B) and 62,107,001 words. Independently pinned SHA-256 digests in [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json), regenerated `reformed_library_a.g.dart`, and verified with `test_reformed_library.py`, `verify_catalog.py`, `collections_test.dart`, `words_test.dart`, and `licence_check.dart`.
+
 - **REL-03 · [CrispFolio v0.3.0](https://github.com/CrispStrobe/CrispFolio/releases/tag/v0.3.0).**
   Published 12 downloads from tag `59e0f4cf` and [SHA256SUMS.txt](https://github.com/CrispStrobe/CrispFolio/releases/download/v0.3.0/SHA256SUMS.txt).
   Downloaded each archive independently, verified its contents and compared all digests with GitHub.

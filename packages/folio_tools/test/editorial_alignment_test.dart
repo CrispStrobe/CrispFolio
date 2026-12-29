@@ -177,9 +177,9 @@ void main() {
       throwsA(isA<UserError>()),
     );
     for (final (a, b) in [(greek, peters), (peters, greek)]) {
-      final tei = XmlDocument.parse(
-        utf8.decode(exportText(a, 'tei', beside: [b], passages: [0, 1])),
-      );
+      final teiText = utf8.decode(exportText(a, 'tei', beside: [b], passages: [0, 1]));
+      expect(validateTeiExport(teiText).issues, isEmpty);
+      final tei = XmlDocument.parse(teiText);
       final documents = tei
           .findAllElements('text')
           .where((e) => e.getAttribute('n') != null)
@@ -207,7 +207,9 @@ void main() {
         );
       }
     }
-    expect(utf8.decode(exportText(peters, 'tei', passages: [0])), contains('n="1.1.1"'));
+    final singlePetersTei = utf8.decode(exportText(peters, 'tei', passages: [0]));
+    expect(validateTeiExport(singlePetersTei).issues, isEmpty);
+    expect(singlePetersTei, contains('n="1.1.1"'));
   });
 
   test('missing, duplicate or unreviewed sources cannot create chapter alignment', () {

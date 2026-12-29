@@ -1339,6 +1339,7 @@ void main() {
       'diplomatic': {'text': 'gnt', 'ref': 'John.1.1'},
       'historical-dict': {'query': 'Lewis & Short'},
       'topics': {'query': 'creation'},
+      'alignment-export': {'text': 'gnt', 'target': 'gnt', 'limit': 2},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},

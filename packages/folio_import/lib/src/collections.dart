@@ -2745,7 +2745,7 @@ final List<Collection> collections = [
     id: 'reformed-library-a',
     title: 'Reformed & Puritan Library',
     about:
-        'Individually cleared Reformed Books Online exclusives and 285 EEBO/Evans/ECCO-TCP classics (Tier A).',
+        'Individually cleared Reformed Books Online exclusives and 331 EEBO/Evans/ECCO-TCP classics (Tier A).',
     licence: 'LicenseRef-Public-Domain',
     licenceSummary: 'Public domain, CC0 or CC BY by edition',
     credit:

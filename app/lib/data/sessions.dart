@@ -105,6 +105,7 @@ class StudySession {
     this.extraAssetIds = const [],
     this.ref,
     this.endRef,
+    this.paneRefs = const {},
     this.view,
     this.favorite = false,
     required this.updatedAt,
@@ -122,6 +123,17 @@ class StudySession {
       for (final item in (json['extraAssetIds'] as List? ?? const []).whereType<String>())
         if (item.isNotEmpty && seen.add(item)) item,
     ];
+    final rawPaneRefs = json['paneRefs'];
+    final paneRefs = <String, String>{};
+    if (rawPaneRefs is Map) {
+      for (final entry in rawPaneRefs.entries) {
+        final k = entry.key;
+        final v = entry.value;
+        if (k is String && k.isNotEmpty && v is String && v.isNotEmpty) {
+          paneRefs[k] = v;
+        }
+      }
+    }
     return StudySession(
       id: json['id']! as String,
       name: (json['name'] as String?) ?? primary,
@@ -130,6 +142,7 @@ class StudySession {
       extraAssetIds: List.unmodifiable(extra),
       ref: json['ref'] as String?,
       endRef: json['endRef'] as String?,
+      paneRefs: Map<String, String>.unmodifiable(paneRefs),
       view: byView[json['view'] as String?],
       favorite: json['favorite'] == true,
       updatedAt:
@@ -137,6 +150,32 @@ class StudySession {
           DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
+
+  /// Ready-to-open named workspace pilot for an Arabic philosophical work with
+  /// Hebrew, Latin, and modern translations carrying independent scroll/passage
+  /// positions across unequal chapter divisions (`PAR-01`).
+  static StudySession multilingualPhilosophyPilot({
+    String id = 'pilot-guide-multilingual',
+    String name = 'Guide for the Perplexed (Arabic · Hebrew · Latin · English)',
+    String primaryId = 'guide-jrb',
+    List<String> comparedIds = const ['guide-he', 'guide-la', 'guide-en'],
+    Map<String, String> paneRefs = const {
+      'guide-jrb': '1.68',
+      'guide-he': '1.68',
+      'guide-la': '1.67',
+      'guide-en': '1.68',
+    },
+    DateTime? updatedAt,
+  }) => StudySession(
+    id: id,
+    name: name,
+    primaryId: primaryId,
+    comparedIds: List.unmodifiable(comparedIds),
+    ref: paneRefs[primaryId],
+    paneRefs: Map<String, String>.unmodifiable(paneRefs),
+    view: ReadingView.columns,
+    updatedAt: updatedAt ?? DateTime.utc(2026, 12, 29),
+  );
 
   final String id;
   final String name;
@@ -151,9 +190,36 @@ class StudySession {
 
   final String? ref;
   final String? endRef;
+
+  /// Independent per-edition passage/scroll positions for unequal parallel
+  /// editions in the same named workspace (`PAR-01`).
+  final Map<String, String> paneRefs;
+
   final ReadingView? view;
   final bool favorite;
   final DateTime updatedAt;
+
+  /// Returns the independent saved ref for [editionId], falling back to [ref]
+  /// when [editionId] is [primaryId].
+  String? refFor(String editionId) => paneRefs[editionId] ?? (editionId == primaryId ? ref : null);
+
+  /// Returns a copy updating the independent reading position for [editionId]
+  /// without disturbing the positions of other panes (`PAR-01`).
+  StudySession withPaneRef(String editionId, String? newRef, {DateTime? now}) {
+    final next = Map<String, String>.of(paneRefs);
+    if (newRef == null || newRef.trim().isEmpty) {
+      next.remove(editionId);
+    } else {
+      next[editionId] = newRef.trim();
+    }
+    return copyWith(
+      ref: editionId == primaryId
+          ? (newRef?.trim().isEmpty ?? true ? null : newRef!.trim())
+          : _keep,
+      paneRefs: Map<String, String>.unmodifiable(next),
+      updatedAt: now ?? updatedAt,
+    );
+  }
 
   /// All distinct asset IDs required by this session, in order.
   List<String> get assetIds {
@@ -171,6 +237,7 @@ class StudySession {
     List<String>? extraAssetIds,
     Object? ref = _keep,
     Object? endRef = _keep,
+    Map<String, String>? paneRefs,
     Object? view = _keep,
     bool? favorite,
     DateTime? updatedAt,
@@ -182,6 +249,7 @@ class StudySession {
     extraAssetIds: extraAssetIds ?? this.extraAssetIds,
     ref: identical(ref, _keep) ? this.ref : ref as String?,
     endRef: identical(endRef, _keep) ? this.endRef : endRef as String?,
+    paneRefs: paneRefs ?? this.paneRefs,
     view: identical(view, _keep) ? this.view : view as ReadingView?,
     favorite: favorite ?? this.favorite,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -195,6 +263,7 @@ class StudySession {
     if (extraAssetIds.isNotEmpty) 'extraAssetIds': extraAssetIds,
     if (ref != null && ref!.isNotEmpty) 'ref': ref,
     if (endRef != null && endRef!.isNotEmpty) 'endRef': endRef,
+    if (paneRefs.isNotEmpty) 'paneRefs': paneRefs,
     if (view != null) 'view': view!.name,
     if (favorite) 'favorite': true,
     'updatedAt': updatedAt.toUtc().toIso8601String(),
