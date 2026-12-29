@@ -25,6 +25,17 @@ def validate_live(row):
         row["quality"]!="transcription" or not row["parts"] or
         row["source_url"]!=part_url(row,row["parts"][0]["ref"])):
         raise ValueError("unapproved live Sefaria witness")
+    if row.get("root_witness"):
+        # Whole-work API response; numbered references stay in the source array.
+        p=row["parts"][0];structure=row.get("source_structure") or {}
+        schema=structure.get("index_schema") or {}
+        if (len(row["parts"])!=1 or row.get("absent_parts") or p["ref"]!=row["title"] or p["path"]!=[] or
+            p["url"]!=part_url(row,p["ref"]) or not re.fullmatch(r"[a-f0-9]{64}",p["text_sha256"]) or p["segments"]<1 or
+            schema.get("nodes") or structure.get("section_names")!=schema.get("sectionNames") or
+            structure.get("address_types")!=schema.get("addressTypes") or not schema.get("depth") or
+            len(structure["section_names"])!=schema["depth"]):
+            raise ValueError("unapproved whole-work reference schema")
+        return
     paths=set();refs=set()
     for part in row["parts"]+row.get("absent_parts",[]):
         path=tuple(part["path"])
@@ -70,6 +81,16 @@ def checked_absent(row,part,data):
 
 def payload(row,read):
     validate_live(row)
+    if row.get("root_witness"):
+        part=row["parts"][0];data=read(part)
+        if data.get("sections")!=[] or data.get("toSections")!=[] or data.get("sectionRef")!=row["title"]:
+            raise ValueError("not a whole-work response")
+        text=checked_text(row,part,data)
+        structure=row["source_structure"]
+        return dump(dict(title=row["title"],heTitle=row["heTitle"],language=row["export_language"],actualLanguage=row["language"],
+            versionTitle=row["version"],versionSource=row["version_source"],license=row["source_license"],categories=row["categories"],
+            sectionNames=structure["section_names"],addressTypes=structure["address_types"],text=text,sourceParts=row["parts"],
+            credit=row["credit"],modifications="Exact whole-work live API response; preserved source array, no fallback or text corrections."))
     text={}
     parts={tuple(p["path"]):(p,False) for p in row["parts"]}
     parts.update({tuple(p["path"]):(p,True) for p in row.get("absent_parts",[])})

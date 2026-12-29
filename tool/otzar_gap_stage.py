@@ -21,37 +21,39 @@ FAMILIES=(
     ("Megillat Antiochus","the Open Siddur Project - Aramaic","anonymous","Anonymous",(),{"CC-BY-SA","CC-BY-SA-3.0","CC-BY-SA-4.0"},"opensiddur.org"),
 )
 
-def selected(b):
-    for f in FAMILIES:
+def selected(b, families=FAMILIES):
+    for f in families:
         prefix,version,*_=f
-        if (b["title"].startswith(prefix) if prefix.endswith(" ") else b["title"]==prefix) and b["versionTitle"]==version and b["language"]=="Hebrew":
+        if (b["title"].startswith(prefix) if prefix.endswith(" ") else b["title"]==prefix) and b["versionTitle"]==version and b["language"]==("English" if len(f)>7 and f[7] in ("fr","en") else "Hebrew"):
             return f
     return None
 
-def checked_metadata(b,versions,index):
-    f=selected(b)
+def checked_metadata(b,versions,index,families=FAMILIES):
+    f=selected(b,families)
     if f is None:raise ValueError("outside reviewed family selection")
-    prefix,version,author,author_name,topics,allowed,source_host=f
+    prefix,version,author,author_name,topics,allowed,source_host=f[:7]
+    expected_language=f[7] if len(f)>7 else None
+    export_language="en" if b["language"]=="English" else "he"
     if tuple(index.get("authors") or ())!=topics:raise ValueError("unexpected author topics")
-    matches=[v for v in versions if v.get("versionTitle")==version and v.get("language")=="he"]
+    matches=[v for v in versions if v.get("versionTitle")==version and v.get("language")==export_language]
     if len(matches)!=1:raise ValueError("missing or ambiguous exact version")
     v=matches[0]
     if v.get("unreleased") or v.get("license") not in allowed:raise ValueError("uncleared or changed grant: "+str(v.get("license")))
     host=urlsplit(v.get("versionSource") or "").hostname
     if not host or not (host==source_host or host.endswith("."+source_host)):raise ValueError("unexpected upstream edition source")
     language=v.get("actualLanguage") or v["language"]
-    if language not in {"he","arc"}:raise ValueError("unexpected original language")
+    if (expected_language and language!=expected_language) or (not expected_language and language not in {"he","arc"}):raise ValueError("unexpected witness language")
     if prefix=="Megillat Antiochus" and language!=("arc" if version.endswith("Aramaic") else "he"):raise ValueError("unexpected Hebrew/Aramaic identity")
     if re.search(r"\bOCR\b",v.get("versionNotes","") or "",re.I):raise ValueError("OCR deferred: high-quality text priority")
     return f,v,language
 
-def stage(gaps,catalog,repo,cache,output,registry,audit):
+def stage(gaps,catalog,repo,cache,output,registry,audit,families=FAMILIES):
     data=json.loads(gaps.read_bytes());missing=set(data["missing"])
     remote=set();hashes=set()
     for v in map(json.loads,(catalog/"variants.jsonl").open()):
         remote.update(edition_source_paths(v));hashes.add(v["sha256"])
     reserved=registered_source_paths(p for p in (repo/"tool").glob("*editions.json") if p!=registry)
-    jobs=[b for b in data["records"] if b["title"] in missing and selected(b)]
+    jobs=[b for b in data["records"] if b["title"] in missing and selected(b,families)]
     cache.mkdir(parents=True,exist_ok=True)
     def obtain(url,host):
         path=cache/(sha(url.encode())+".json")
@@ -73,21 +75,21 @@ def stage(gaps,catalog,repo,cache,output,registry,audit):
             vv=json.loads(obtain(api,"www.sefaria.org"));idx=json.loads(obtain(evidence,"www.sefaria.org"))
             if not isinstance(vv,list) or not isinstance(idx,dict) or idx.get("error"):raise ValueError("unavailable source metadata")
             decision.update(author_topics=idx.get("authors",[]),versions=[{k:v.get(k) for k in ("versionTitle","license","versionSource","actualLanguage")} for v in vv if v.get("versionTitle")==version])
-            f,v,language=checked_metadata(b,vv,idx)
+            f,v,language=checked_metadata(b,vv,idx,families)
             _,_,author,name,*_=f;lic=LICENSES[v["license"]]
             raw=obtain(b["json_url"],"storage.googleapis.com");j=json.loads(raw)
             if sha(raw) in hashes:raise ValueError("already registered exact bytes")
             wid=slug(title);sid="sefaria-otz-"+sha(b["json_url"].encode())[:12];variant=language+"-json"
             if v.get("versionSource")!=j.get("versionSource",v.get("versionSource")):raise ValueError("export provenance differs from current version metadata")
             row=dict(provider="sefaria",id=sid,title=title,heTitle=j.get("heTitle",""),author=author,author_name=name,work=wid,source_id=sid,variant=variant,language=language,
-              export_language="he",licence=lic,tier="B" if "-SA" in lic or "-NC" in lic else "A",version=version,source_url=b["json_url"],api=api,source_license=v["license"],
+              export_language=v["language"],licence=lic,tier="B" if "-SA" in lic or "-NC" in lic else "A",version=version,source_url=b["json_url"],api=api,source_license=v["license"],
               version_source=v["versionSource"],version_notes=v.get("versionNotes",""),categories=b["categories"],quality="transcription",pointing_provenance="source supplied; not independently reviewed",
               credit=f"{name}; {title}; {version}; Sefaria and edition contributors; {lic}; {v['versionSource']}; {b['json_url']}",
               rights_evidence=LICENSE_MAP,scope="Edition as supplied, exact source structure retained; scholarly completeness and proofreading not independently established.",
               source_author_topics=idx.get("authors") or [],author_evidence=evidence,discovery="official Sefaria exact edition, Otzar title-gap audit",
               source_structure=dict(section_names=j.get("sectionNames"),address_types=j.get("addressTypes"),**index_structure(idx)))
             row.update(verified_sefaria(row,raw,vv))
-            if row["pointing"]["hebrew_script_words"]<25:raise ValueError("very small witness; manual review required")
+            if (row["pointing"]["hebrew_script_words"]<25 if language in {"he","arc"} else row["nonempty_segments"]<5):raise ValueError("very small witness; manual review required")
             row.update(path=f"authors/{author}/works/{wid}/{sid}/{variant}.json",sha256=sha(raw),bytes=len(raw));validate(row)
             return decision|{"status":"staged","sha256":row["sha256"]},row,raw
         except Exception as e:return decision|{"status":"held","reason":str(e)[:250]},None,None

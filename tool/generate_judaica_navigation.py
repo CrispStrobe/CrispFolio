@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 
 import audit_chabad_passages as ch
+import otzar_index
 from judaica_rights_holds import holds, pinned_held
 from audit_judaica_passages import REVIEWS, checked_leaves, reader_ref
 
@@ -176,6 +177,8 @@ def reader(row):
     if row.get("provider") == "dicta":
         prefix = "otzar-dicta"
         version += " · pointed" if row["pointed"] else " · unpointed"
+    elif row.get("provider") == "opensiddur":
+        prefix = "otzar-etext-b"
     else:
         prefix = "judaica-etext-" + row["tier"].lower()
     version = re.sub(r"[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+", " ", version).strip()
@@ -188,6 +191,14 @@ def rules(kaufmann_audit=None):
     chabad = read("chabadtext_witnesses")["works"]
     ocr = read("tc_dicta_ocr_editions")["works"]
     rows = original + witnesses + chabad + ocr + read("tc_supplement")["works"]
+    osp = []
+    if (TOOL / "otzar_next_revision.json").exists():
+        # Same immutable publication gate as the reader; reject mismatched receipts.
+        visible = {r[0] for r in otzar_index.rows("otzar-etext-b")}
+        osp = [r for r in read("otzar_next_editions")["works"] if r["provider"] == "opensiddur"]
+        if any(reader(r)[0] not in visible for r in osp):
+            osp = []  # never offer a link to a held edition
+        rows += osp
     by_id = {r["id"]: r for r in rows}
     ids = {r["id"]: reader(r)[0] for r in rows}
     # Include groups even when no pair is eligible, so the reader suppresses
@@ -212,6 +223,16 @@ def rules(kaufmann_audit=None):
                 or any(not ref or "\n" in ref or "\r" in ref for ref in refs)):
             raise ValueError("invalid reference list " + key)
         pairs[key] = (method, "\n".join(refs))
+
+    if osp:
+        from otzar_opensiddur import validate as validate_osp
+        for r in osp:
+            validate_osp(r)
+            if r["source_structure"]["parallel_row_group"] != "opensiddur-34705" or r["source_structure"]["source_rows"] != 7:
+                raise ValueError("unapproved editorial row correspondence")
+        if {r["id"] for r in osp} != {"opensiddur-34705-arc", "opensiddur-34705-en"} or len(osp) != 2:
+            raise ValueError("unexpected Open Siddur edition group")
+        add("opensiddur-34705-arc", "opensiddur-34705-en")
 
     for audit in ("torahcloud_alignment_audit", "torahcloud_tractate_alignment_audit"):
         for pair in read(audit)["pairs"]:
