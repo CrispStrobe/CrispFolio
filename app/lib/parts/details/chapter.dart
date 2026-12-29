@@ -166,8 +166,10 @@ class _EmbeddedNotesState extends State<_EmbeddedNotes> {
       children: [
         for (final entry in notes.entries) ...[
           SectionTitle(shownRef(pack.refs[entry.key], info.references)),
-          for (final note in entry.value)
+          for (final note in entry.value) ...[
             _LongText(note.data['text']!, style: readingStyle(context, info.language, size * 0.92)),
+            QuickTranslation.note(info, note.data['text']!),
+          ],
         ],
         SourceCredit(info, name: tr('Notes in the text')),
       ],
@@ -401,6 +403,7 @@ class _ChapterResultsState extends State<_ChapterResults> {
                 label: Text(shown),
               ),
               _LongText(body, style: readingStyle(context, info.language, shelf.textSize)),
+              QuickTranslation.note(info, body),
             ],
           ),
         );

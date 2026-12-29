@@ -11,6 +11,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
 
+class _NoteService extends TranslationService {
+  _NoteService() : super(ServiceKind.chat, address: 'https://example.invalid', model: 'test');
+  final requests = <(String, String, String)>[];
+
+  @override
+  Stream<MachinePassage> translate(
+    Pack pack,
+    List<int> passages,
+    String target, {
+    Guide guide = const Guide(),
+  }) async* {
+    requests.add((pack.passageText(passages.single), pack.info.language, target));
+    yield (passage: passages.single, text: 'Translated gloss', links: const []);
+  }
+}
+
 void main() {
   testWidgets('word by word, with a translation that gets linked', (tester) async {
     ImportResult verses(String id, String language, List<String> text) => importVerseLines(
@@ -280,20 +296,55 @@ void main() {
 
     await tester.tapOnText(find.textRange.ofSubstring('λόγος').first);
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Translate'));
-    await tester.tap(find.text('Translate'));
-    await tester.pumpAndSettle();
+    final toggle = find.text('Translate John 1:2 → English');
+    await tapVisible(tester, toggle);
     expect(find.text('Set up a service'), findsOneWidget);
+    expect(find.text('Translate with lingva.ml'), findsOneWidget);
+    expect(find.text('Translate with api.mymemory.translated.net'), findsOneWidget);
+    await tapVisible(tester, find.text('Set up a service'));
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    expect(find.text('LibreTranslate'), findsOneWidget);
+    expect(find.text('OpenAI'), findsOneWidget);
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
     await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Translate'));
-    await tester.tap(find.text('Translate'));
+    await tapVisible(tester, find.textContaining('Translate with OPUS-MT'));
+    final result = find.textContaining('Machine translation, not checked.');
+    expect(result, findsOneWidget);
+    await tapVisible(tester, toggle);
+    expect(result, findsNothing);
+    await tapVisible(tester, toggle);
+    expect(result, findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a Glossa request translates only this note in the chosen language', (tester) async {
+    final text = importPlain('In principio creavit', info('vulgata', 'la', 'plain'));
+    text.pack.annotations.add(Annotation('note', 0, 1, {'text': 'Non dicit'}));
+    final service = _NoteService();
+    final shelf = await shelfWith([text]);
+    await shelf.setService(service);
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of vulgata'));
+    await tapVisible(tester, find.bySemanticsLabel(RegExp('^Details of 1')));
+    await tapVisible(tester, find.text('Included with this edition'));
+    await tapVisible(tester, find.text('Translate this note → English'));
+    await tapVisible(tester, find.text('Into English'));
+    await tester.tap(find.text('Into German'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Machine translation, not checked.'), findsOneWidget);
-    await tester.ensureVisible(find.text('Hide the translation'));
-    await tester.tap(find.text('Hide the translation'));
+    expect(service.requests, isEmpty);
+    await tapVisible(tester, find.text('Translate with example.invalid'));
+    expect(service.requests, [('Non dicit', 'la', 'de')]);
+    expect(find.text('Translated gloss'), findsOneWidget);
+    expect(shelf.has(machineId('vulgata', 'de')), isFalse);
+    await tapVisible(tester, find.text('Into German'));
+    await tester.tap(find.text('Into English'));
     await tester.pumpAndSettle();
-    expect(find.text('Show the translation'), findsOneWidget);
+    expect(find.text('Translated gloss'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

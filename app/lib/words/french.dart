@@ -1464,20 +1464,19 @@ const french = {
   'What else to observe, such as: keep the sentences short':
       'Autres indications, par exemple : phrases courtes',
   '{0} of {1} passages': '{0} sur {1} passages',
+  'Language models may also receive preceding passages for context.':
+      'Les modèles de langue peuvent aussi recevoir les passages précédents pour le contexte.',
+  'Translate this note → {0}': 'Traduire cette note → {0}',
+  'Translate {0} → {1}': 'Traduire {0} → {1}',
+  'The result appears here. An online service receives the selected text.':
+      'La traduction apparaîtra ici. Le service en ligne choisi recevra le texte sélectionné.',
   'Translate with {0}': 'Traduire avec {0}',
   'Translate on this device': 'Traduire sur cet appareil',
   'The passages are sent to {0}. {1}': 'Les passages sont envoyés à {0}. {1}',
   'Translating': 'Traduction en cours',
-  'Translate again': 'Traduire à nouveau',
-  'Translate again with {0}': 'Traduire à nouveau avec {0}',
-  'With {0}': 'Avec {0}',
-  'With another model: {0}': 'Avec un autre modèle : {0}',
   'Language of the translation': 'Langue de la traduction',
   'Into {0}': 'En {0}',
-  'Show the translation': 'Afficher la traduction',
   'Machine translation, not checked. {0}': 'Traduction automatique, non vérifiée. {0}',
-  'Hide the translation': 'Masquer la traduction',
-  'A model works on this device. You can also use a translation service on the internet; it then receives the passages you translate.': 'Un modèle fonctionne sur cet appareil. Vous pouvez aussi utiliser un service de traduction en ligne ; il reçoit alors les passages que vous traduisez.',
   'Set up a service': 'Configurer un service',
 
   // Settings

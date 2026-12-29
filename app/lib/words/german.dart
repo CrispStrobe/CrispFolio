@@ -1467,20 +1467,19 @@ const german = {
   'What else to observe, such as: keep the sentences short':
       'Was sonst zu beachten ist, etwa: kurze Sätze',
   '{0} of {1} passages': '{0} von {1} Stellen',
+  'Language models may also receive preceding passages for context.':
+      'Sprachmodelle erhalten gegebenenfalls auch vorherige Stellen als Kontext.',
+  'Translate this note → {0}': 'Diese Anmerkung übersetzen → {0}',
+  'Translate {0} → {1}': '{0} übersetzen → {1}',
+  'The result appears here. An online service receives the selected text.':
+      'Die Übersetzung erscheint hier. Ein gewählter Onlinedienst erhält den ausgewählten Text.',
   'Translate with {0}': 'Mit {0} übersetzen',
   'Translate on this device': 'Auf diesem Gerät übersetzen',
   'The passages are sent to {0}. {1}': 'Die Stellen werden an {0} gesendet. {1}',
   'Translating': 'Wird übersetzt',
-  'Translate again': 'Neu übersetzen',
-  'Translate again with {0}': 'Mit {0} neu übersetzen',
-  'With {0}': 'Mit {0}',
-  'With another model: {0}': 'Mit einem anderen Modell: {0}',
   'Language of the translation': 'Sprache der Übersetzung',
   'Into {0}': 'Auf {0}',
-  'Show the translation': 'Übersetzung zeigen',
   'Machine translation, not checked. {0}': 'Maschinelle Übersetzung, nicht geprüft. {0}',
-  'Hide the translation': 'Übersetzung ausblenden',
-  'A model works on this device. You can also use a translation service on the internet; it then receives the passages you translate.': 'Ein Modell arbeitet auf diesem Gerät. Sie können auch einen Übersetzungsdienst im Internet nutzen; er erhält dann die Stellen, die Sie übersetzen.',
   'Set up a service': 'Dienst einrichten',
 
   // Settings
