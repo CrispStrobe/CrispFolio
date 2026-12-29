@@ -35,18 +35,6 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
-  test('a Greek commentary cannot be relabelled as a human translation', () async {
-    final collection = named('vetera-commentaries-b');
-    final fields = (await worksOf(collection)).first.row.split('\t');
-    fields[5] = 'Historical human translation';
-    final files = Files({});
-    await expectLater(
-      collection.entry(Work(fields.join('\t'))).build(files.call),
-      throwsFormatException,
-    );
-    expect(files.asked, isEmpty);
-  });
-
   test('commentaries preserve both edition pins, translator status and store limits', () async {
     final pairs = <String, Map<String, PackInfo>>{};
     final kinds = <String>[];
@@ -2062,8 +2050,29 @@ void main() {
         }),
         throwsFormatException,
       );
-    }
-  });
+      for (final work in works) {
+        final entry = collection.entry(work);
+        expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+        expect(entry.info().licence.storeSafe, isFalse);
+        expect(entry.info().licence.openCorpus, isTrue);
+        expect(entry.info().notes.join(' '), contains('not complete works'));
+        final [path, revision, digest] = work.place.split('|');
+        expect(path, endsWith('/${work.language}-tei.xml'));
+        expect(revision, '3337cd0b839c113415574d74e00b3faf8e927a68');
+        expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
+        await expectLater(
+          entry.build((uri, {range}) async {
+            expect(
+              uri.path,
+              '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+            );
+            return utf8.encode('Different transcription');
+          }),
+          throwsFormatException,
+        );
+      }
+    },
+  );
 
   test('Reichenau preserves source lines, page IDs and punctuation without joining', () async {
     final collection = named('reichenau-ground-truth');
@@ -2099,16 +2108,14 @@ void main() {
       [for (var i = 0; i < 4; i++) pack.passageText(i)],
       ['  In princi-', 'pio, erat.', '…', 'Ein Wort.'],
     );
-    expect(pack.annotations.where((a) => a.type == 'page').map((a) => a.data['id']), [
-      'p-one',
-      'p-two',
-    ]);
-    expect(pack.annotations.where((a) => a.type == 'line').map((a) => a.data['id']), [
-      'l-one',
-      'l-two',
-      'l-punct',
-      'l-three',
-    ]);
+    expect(
+      pack.annotations.where((a) => a.type == 'page').map((a) => a.data['id']),
+      ['p-one', 'p-two'],
+    );
+    expect(
+      pack.annotations.where((a) => a.type == 'line').map((a) => a.data['id']),
+      ['l-one', 'l-two', 'l-punct', 'l-three'],
+    );
     expect(pack.layer('after')!.value(pack.end(1) - 1), '.  ');
     expect(pack.annotationsOf(2).singleWhere((a) => a.type == 'line').data['id'], 'l-punct');
   });

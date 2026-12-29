@@ -2,7 +2,7 @@ import 'vn_ethics.g.dart';
 import 'vn_links.g.dart';
 
 /// A source-declared link to a commentary section in Vetera Novis.
-/// Check the exact section in the installed witness before navigating.
+/// Neither an independently checked lemma alignment nor a local edition ref.
 class VeteraCommentaryLink {
   VeteraCommentaryLink._(List<String> cells)
     : targetId = cells[0],
@@ -44,16 +44,13 @@ int? _column(String value) {
   return m == null ? null : int.parse(m[1]!) * 5 + m[2]!.codeUnitAt(0) - 97;
 }
 
-final _byTarget = _indexLinks();
-
-Map<String, List<VeteraCommentaryLink>> _indexLinks() {
-  final index = <String, List<VeteraCommentaryLink>>{};
-  for (final row in vnLinkRows.trim().split('\n')) {
-    final link = VeteraCommentaryLink._(row.split('\t'));
-    (index[link.targetId] ??= []).add(link);
-  }
-  return index;
-}
+final _byTarget = <String, List<VeteraCommentaryLink>>{
+  for (final id in greekCommentariesByText.keys)
+    id: [
+      for (final row in vnLinkRows.split('\n'))
+        if (row.startsWith('$id\t')) VeteraCommentaryLink._(row.split('\t')),
+    ],
+};
 
 /// Find source links intersecting a selected canonical column or column
 /// range. Refuse editions for which its reference scheme is not established.
@@ -62,7 +59,6 @@ List<VeteraCommentaryLink> veteraCommentariesAt(
   String firstRef, [
   String? lastRef,
 ]) {
-  if (!greekCommentariesByText.containsKey(editionId)) return const [];
   final list = _byTarget[editionId];
   if (list == null) return const [];
   final canonical = RegExp(editionId.contains('.plato-') ? r'^\d+[a-e]$' : r'^\d+[ab]$');
