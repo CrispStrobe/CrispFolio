@@ -1803,3 +1803,106 @@ dart run tool/benchmark_causis.dart /tmp/causis/encoding.json /tmp/causis/chapte
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_streaming_csls.py /tmp/tatoeba/qualification.json /tmp/qual-query.jsonl --dart-matrices /tmp/csls-matrices.json
 dart run tool/verify_dart_csls.dart /tmp/csls-matrices.json
 ```
+
+### Independent Arabic–Latin paragraph and chapter splits (ALCorpus)
+
+Four additional edition-checked structural-reference panels from [Arabic
+and Latin Corpus v0.4.0](https://doi.org/10.5281/zenodo.21065898).
+All eight TEI witnesses match pinned checksums and declare CC BY-SA 4.0.
+Only local text and vector caches are used; no source text or vectors are
+published in Git or included in store assets. Common unique editorial IDs
+are structural positives; unknown/duplicate IDs and unnumbered prefaces
+are excluded, not treated as natural translation omissions.
+
+| Panel | Reference units per language | Unique E5-small windows |
+|---|---:|---:|
+| Alcabitius, Introduction to Astrology (development) | 48 paragraphs | 237 |
+| Nicolaus Damascenus, On Plants (initial qualification) | 48 paragraphs | 130 |
+| Abū Maʿšar, Abbreviation of the Introduction (confirmation) | 7 chapters | 411 |
+| Aristotle, Meteorology (confirmation) | 12 chapters | 457 |
+
+The source audits preserve exact editions, translators, witness/manifest
+hashes, sample IDs and exclusion counts. All 1,235 encodes completed without
+truncation. Simulated one-to-two / two-to-one unit merges, omitted units,
+reversals, permutations and disjoint controls use the same fixed local
+windows; no artificially aligned text or inferred editorial labels reach
+the scorer. The ten scenarios reuse the same underlying references.
+
+#### Size-aware candidate extension
+
+`tool/semantic_split_support.py` retains reciprocal balanced-window
+CSLS baseline edges, considers contiguous singleton and split groups
+with 1:1, 1:2 or 2:1 edges, requires global window-level CSLS evidence
+against outside competitors for every member, and distinct bidirectional
+support for each constituent edge. Competing maximal groups abstain.
+There is no monotonic position shortcut; split members must be adjacent
+in the supplied order, and permutation can reduce recovery. This is an
+offline diagnostic with dense window scores, not a bounded-memory reader
+integration.
+
+The 80-policy development grid chose raw cosine >= .84, outside scaled
+margin > .01, minimum per-member directional coverage .5. Freeze on
+Alcabitius, then evaluate on *On Plants* without refit.
+
+| Panel | Baseline correct / wrong | Extension correct / wrong | Relative safety |
+|---|---:|---:|---|
+| Alcabitius development (392 positive edges) | 108 / 33 | 114 / 33 | pass |
+| On Plants qualification (392 positive edges) | 226 / 34 | 246 / 35 | **fail** |
+| Liber de causis (previously viewed replay, 82 positive edges) | 63 / 6 | 63 / 6 | no gain |
+
+Qualification recovers 17 additional split edges but adds one wrong edge
+in the disjoint case (both absent-direction counts rise by one). It does
+not qualify. The actual *Liber de causis* chapter IV split is still not
+recovered. The failure receipt must remain visible.
+
+#### Document-overlap guard refinement
+
+After the initial failure, treat both paragraphs panels as examined
+development for a new, explicitly separate refinement. Keep the original
+candidate policy unchanged; require an independent census of supported
+existing reciprocal anchors before adding links. The 24-gate grid chooses
+at least 3 such anchors and at least 5% of the smaller unit pool.
+Across both examined panels this yields 355 vs 334 correct and 67 vs 67
+wrong edges (including +17 split edges) and no relative per-case
+regression. It blocks the additional disjoint false edge but also blocks
+some valid additions on Alcabitius.
+
+| Untouched confirmation work | Baseline correct / wrong | Guarded correct / wrong |
+|---|---:|---:|
+| Abū Maʿšar (55 repeated positive edges) | 41 / 1 | 41 / 1 |
+| Meteorology (96 repeated positive edges) | 75 / 2 | 75 / 2 |
+
+The gate never opened on either confirmation work: the longer chapter
+units contained too few anchors satisfying the strict per-window
+support floor. This is **safe abstention, not improved independent
+historical recall**. It does not repair the baseline's disjoint errors.
+No reader default changes. Next develop length-aware support and
+independently corroborated anchor/context evidence on examined works,
+then qualify on a further untouched work; do not lower thresholds on
+these confirmation receipts and claim qualification.
+
+Receipts:
+[paragraph development](benchmarks/alcorpus-split-development.json),
+[initial qualification](benchmarks/alcorpus-split-qualification.json),
+[previously viewed Causis replay](benchmarks/alcorpus-split-causis-replay.json),
+[overlap development](benchmarks/alcorpus-split-overlap-development.json),
+[Abū Maʿšar confirmation](benchmarks/alcorpus-split-overlap-chapter-confirmation.json),
+[Meteorology confirmation](benchmarks/alcorpus-split-overlap-meteorology-confirmation.json).
+Source audits use the matching `alcorpus-split-*-source-audit.json` names.
+
+Reproduce with locally downloaded, pinned ALCorpus TEI witnesses named
+`<work>.ar.xml` and `<work>.la.xml` (see `tool/alcorpus_works.json`).
+For each of development, qualification, chapter-confirmation and
+meteorology-confirmation:
+```sh
+python tool/prepare_alcorpus_paragraph_splits.py /tmp/local-tei "$split" "/tmp/$split"
+/tmp/tatoeba-encode "/tmp/$split/encoding.json" /path/to/e5-small.gguf "/tmp/$split-vectors.jsonl"
+```
+Use `benchmark_paragraph_splits.py development` with its manifest, units
+and vector cache, then `qualification` with `--development-receipt`.
+Use `benchmark_split_overlap.py development` with the first panel's
+manifest, units and vector cache, `--second` followed by the other
+panel's three files, and `--original-receipt` pointing to the first
+development receipt. Finally use each confirmation mode with its three
+files, the original receipt and `--gate-receipt` pointing to the frozen
+overlap development receipt.
