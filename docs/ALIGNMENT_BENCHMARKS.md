@@ -716,3 +716,61 @@ dart compile exe tool/benchmark_mutual_retrieval.dart -o /tmp/mutual-retrieval
 
 All benchmark code is offline and no production defaults, reader pins,
 word-alignment layers, assets or publisher workflows are changed.
+
+### Frozen omission-risk objective: untouched PUD documents
+
+The initial pilot suggested explicitly penalizing acceptance when the true
+translation is absent. Before encoding any new validation material, froze
+the local selection rule: at least 30 accepted development queries, at
+least 90% observed precision, at most 5% acceptance among missing-target
+development queries; maximize **correct** proposals, then precision, then
+reciprocity, with a stable grid order. The 12 development omissions mean
+that the 5% constraint permits zero false missing-target proposals there.
+No qualifying gate means abstention. The comparator is fixed reciprocal
+CSLS (k=10, positive top-two gap), not a newly tuned test threshold.
+
+Reuse the 60 earlier development references and exclude every document
+from both earlier samples (180 document groups). From 144 remaining
+original test groups (83 news, 61 Wikipedia), take 50 new documents per
+genre, one deterministic hash-selected segment per document, holding exact
+text repeats with either prior sample or other validation rows in any of
+the three languages. The [source audit](benchmarks/pud-validation-source-audit.json)
+records all sampled IDs, input digests and the unchanged CC BY-SA 3.0
+grant; the 100 validation documents are disjoint from both previous
+samples. The model encoded all 480 distinct strings without truncation.
+
+| Direction | Intact cosine / CSLS top-1 (of 100) | Old coverage gate correct/accepted | Risk gate correct/accepted | Fixed reciprocal CSLS correct/accepted |
+| --- | ---: | ---: | ---: | ---: |
+| Arabic → German | 97 / 99 | 78/83 | 79/79 | 79/79 |
+| German → Arabic | 99 / 100 | 80/95 | 79/79 | 79/79 |
+| Arabic → English | 100 / 100 | 80/94 | 80/80 | 80/80 |
+| English → Arabic | 99 / 100 | 79/90 | 80/80 | 80/80 |
+| German → English | 100 / 100 | 80/85 | 79/79 | 80/80 |
+| English → German | 99 / 100 | 80/84 | 79/79 | 80/80 |
+
+With 20 omitted destinations per direction, the risk gate recovered
+476/480 available references and accepted none of 120 absent references.
+Fixed reciprocal CSLS recovered 478/480 with zero false missing-target
+proposals; the development-selected risk gate used reciprocal cosine for
+German/English and reciprocal CSLS otherwise. The previous
+coverage-maximizing omission gate found 477/480 valid references but
+accepted 54 absent ones. On the intact pool the risk gate recovered
+596/600 correct references. See the [complete aggregate receipt](benchmarks/pud-validation-risk-retrieval.json).
+
+The six directions share the same 100 document groups, so their pooled
+counts are descriptive rather than independent trials or a universal
+precision estimate. Fixed reciprocal CSLS did slightly better than the
+risk gate on these held-out modern texts. Declining to choose a more
+complex model on this result is important: further historical validation
+needs independent works, naturally abridged text, unequal segment sizes,
+and reviewed sentence and word evidence, not just artificial omissions.
+Do not enable a default based on this modern document benchmark.
+
+Reproduce with the same verified source files and model:
+
+```sh
+python tool/prepare_pud_retrieval.py /tmp/pud-sources /tmp/pud-validation.json --validation
+dart compile exe tool/benchmark_mutual_retrieval.dart -o /tmp/mutual-retrieval
+/tmp/mutual-retrieval pud-validation /tmp/pud-validation.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/pud-validation-vectors.jsonl
+/tmp/mutual-retrieval pud-validation /tmp/pud-validation.json /tmp/pud-validation-vectors.jsonl --vectors > /tmp/pud-validation-receipt.json
+```
