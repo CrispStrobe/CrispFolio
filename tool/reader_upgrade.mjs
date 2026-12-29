@@ -219,6 +219,19 @@ try {
       keys.includes(prefix + secondKey) && !keys.includes(prefix + firstKey) &&
       !keys.includes(prefix + 'interrupted');
   }, {scope, firstKey, secondKey});
+  // Check the installed bytes independently of navigation. The monitor
+  // lives outside the worker scope, so inspecting Cache Storage here does
+  // not create a controlled tab or interfere with activation.
+  assert.equal(await cachedVersion(monitor, secondKey), newBuild.commit);
+  const marker = await monitor.evaluate(async ({site, key}) => {
+    const cache = await caches.open('crispfolio-' + site + '|' + key);
+    const response = await cache.match(new URL('index.html', site));
+    if (!response) return null;
+    const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+    return html.querySelector('meta[name=test-shell]')?.content;
+  }, {site, key: secondKey});
+  assert.equal(marker, 'second', 'Activated cache contains the wrong index.html');
+  console.log('Activated cache contains the new version and index.html');
   offlineOnly = true;
   await context.setOffline(true);
   const offline = await openReader();
