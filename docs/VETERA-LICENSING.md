@@ -141,3 +141,13 @@ Review of 4,358 shared sections in 57 pairs through B04 identified four exceptio
 | Dionysius, *De divinis nominibus* | 11159 | The discussion of peace continues with commentary citing *Summa theologiae* II–II, q. 29. The export places it in the same paragraph as the translation. |
 
 Compare the boundaries against the Leonine edition and PG 3 before proposing a separate corrected text. No automatic trimming has been applied.
+
+## Aristotle and Plato in English, B07
+
+[Publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52462319412) and independent [HF readback](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/863265942babe78c8636c51d2df6b6098ab12dbf) verified [39 English TEIs](../tool/vetera_library_releases/20261229-b07.json), 10,355,757 bytes, 24 Tier A and 15 Tier B. All 2,377 section IDs match in order. Fourteen are whole-work pairs. Through B07 there are 152 multilingual TEIs and 132 original views, giving 206 Tier A and 78 Tier B offers. Importing all editions of these 39 works exercised 81 packs, 4,807 passages and 2,233,727 tokens. Navigation found 4,966 exact matches and left 98 gaps open in 90 directions.
+
+Keep the eight CC BY opening fragments of the Athenian Constitution separately credited from Kenyon's 299 historical sections. At 67.4 (section-3547), Kenyon's English breaks off with an ellipsis where the Greek has fragmentary readings. Preserve the lacuna. The separate Aristotle fragment collection remains a provisional AI translation. All 15 Perseus derivatives retain CC BY-SA 4.0 with upstream blob identifiers.
+
+The [comparison](../tool/review_vn_english.json) counts distinct contiguous sequences of five ASCII letter words after lowercasing and excluding TEI notes. Eighteen Aristotle texts share at least 96% in both directions with existing reader witnesses. Avoid treating them as independent evaluation samples. Prior Analytics, Sophistical Refutations, Politics, Rhetoric, Eudemian Ethics and Poetics have different translator credits and share under 8% in each direction.
+
+Six Jowett exports lack adequate source attribution. The cited Gutenberg volume 76464 covers 96.6% and 97.9% of VN phrases for Alcibiades I and II, 86.6% for Gorgias and 81.8% for Meno. Ion and Laches score around 2% there but 100% in standalone books 1635 and 1584 respectively. These one-way counts include all Gutenberg paratext and cannot establish edition identity, completeness or accuracy. Retain the holds. Reproduce with `python tool/review_vn_english.py MIRROR CACHE` using the [offline verifier](../tool/review_vn_english.py).

@@ -24,7 +24,8 @@ from verify_vetera_library_alignment import sections, alignment
 REPO='https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
 REV=re.compile(r'[a-f0-9]{40}\Z')
 SHA=re.compile(r'[a-f0-9]{64}\Z')
-LABELS={'provisional-ai-translation':'Provisional AI working translation',
+LABELS={'mixed-translation-review-required':'Historical translation with separately credited additions',
+        'provisional-ai-translation':'Provisional AI working translation',
         'historical-translation-review-required':'Historical translation; transcription unreviewed',
         'digital-edition-review-required':'Historical digital edition; transcription unreviewed'}
 

@@ -88,6 +88,8 @@ def record(row):
     notes=('Provisional working translation; not scholarly or independent gold.' if m['quality']=='provisional-ai-translation' else
            'Historical translation source; digital transcription not independently reviewed.' if row['language']!=row['original_language'] else
            'Source-attributed historical digital text; transcription accuracy not independently reviewed.')
+    if m['quality']=='mixed-translation-review-required':
+        notes='Historical translation and separately credited additions. Review both before scholarly use.'
     notes+=' Section IDs preserved; no lexical alignment asserted.'
     coverage=row.get('coverage')
     if coverage and coverage['scope']=='partial':

@@ -6,7 +6,7 @@ Per-language exclusions. Incomplete and unreviewed are not a finding of copyrigh
 
 Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, research-only, unknown, permission-limited or unverified component rights.
 
-**694 language rows; 104 exclusion records, 5 additional partial published witnesses, 130 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
+**694 language rows; 110 exclusion records, 5 additional partial published witnesses, 85 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
 
 | Category | Rows |
 |---|---:|
@@ -14,7 +14,7 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | export-invalid | 16 |
 | incomplete | 24 |
 | legacy-reader-hold | 2 |
-| rights-hold | 49 |
+| rights-hold | 55 |
 | rights-review | 5 |
 
 ## Edition-level register
@@ -97,13 +97,19 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Augustine of Hippo: On the Catechising of the Uninstructed](https://veteranovis.org/works/on-the-catechising-of-the-uninstructed) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Augustine of Hippo: On the Trinity](https://veteranovis.org/works/on-the-trinity) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Peter Lombard: Sentences, Books I–II](https://veteranovis.org/works/peter-lombard-sententiae-books-i-ii) · `en` | rights-hold | The CC0 translation expressly uses the 1971 Grottaferrata edition. English TEI also contains critical readings. Resolve modern editorial rights or obtain a translation based on a historical print. | Unresolved |
+| [Plato: Alcibiades 1](https://veteranovis.org/works/plato-alcibiades-1) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-alcibiades-1 / review undated public-domain edition: src-jowett-1892-alcibiades-1 / Review source identity and individual digital rights before release | Jowett text comparison |
 | [Plato: Alcibiades 1](https://veteranovis.org/works/plato-alcibiades-1) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-1 | independent-etext-lead; independent-hf-verified |
+| [Plato: Alcibiades 2](https://veteranovis.org/works/plato-alcibiades-2) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-alcibiades-2 / review undated public-domain edition: src-jowett-1892-alcibiades-2 / Review source identity and individual digital rights before release | Jowett text comparison |
 | [Plato: Alcibiades 2](https://veteranovis.org/works/plato-alcibiades-2) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-alcibiades-2 | independent-etext-lead; independent-hf-verified |
 | [Plato: Cleitophon](https://veteranovis.org/works/plato-cleitophon) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-cleitophon | independent-etext-lead; independent-hf-verified |
 | [Plato: Crito](https://veteranovis.org/works/plato-crito) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-crito | independent-etext-lead; independent-hf-verified |
 | [Plato: Euthyphro](https://veteranovis.org/works/plato-euthyphro) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-euthyphro | independent-etext-lead; independent-hf-verified |
+| [Plato: Gorgias](https://veteranovis.org/works/plato-gorgias) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-gorgias / review undated public-domain edition: src-jowett-1892-gorgias / Review source identity and individual digital rights before release | Jowett text comparison |
+| [Plato: Ion](https://veteranovis.org/works/plato-ion) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-ion / review undated public-domain edition: src-jowett-1892-ion / Review source identity and individual digital rights before release | Jowett text comparison |
 | [Plato: Ion](https://veteranovis.org/works/plato-ion) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-ion | independent-etext-lead; independent-hf-verified |
+| [Plato: Laches](https://veteranovis.org/works/plato-laches) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-laches / review undated public-domain edition: src-jowett-1892-laches / Review source identity and individual digital rights before release | Jowett text comparison |
 | [Plato: Laches](https://veteranovis.org/works/plato-laches) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-laches | independent-etext-lead; independent-hf-verified |
+| [Plato: Meno](https://veteranovis.org/works/plato-meno) · `en` | rights-hold | missing explicit attribution/source: src-jowett-1892-meno / review undated public-domain edition: src-jowett-1892-meno / Review source identity and individual digital rights before release | Jowett text comparison |
 | [Plato: Phaedrus](https://veteranovis.org/works/plato-phaedrus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-phaedrus | independent-etext-lead; independent-hf-verified |
 | [Plato: Philebus](https://veteranovis.org/works/plato-philebus) · `es` | rights-hold | missing explicit attribution/source: src-azcarate-1872-philebus | independent-etext-lead; independent-hf-verified |
 | [Alan of Lille: Quod non est celebrandum bis in die](https://veteranovis.org/works/quod-non-est-celebrandum-bis-in-die) · `en` | rights-hold | VN contribution CC0, but old companion is d’Alverny 1965 Textes inédits pp. 290–294; modern editorial rights and translation dependence not established. | Unresolved |
@@ -185,9 +191,15 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 ### Bonaventure: Itinerarium mentis in Deum (es)
 - [permission-needed](https://www.documentacatholicaomnia.eu/03d/1221-1274%2C_Bonaventura%2C_Itinerarium_Mentis_in_Deum%2C_ES.pdf); rights not newly cleared; Spanish digital PDF available, no identified historical translator or downstream grant confirmed; do not import merely because Latin work is PD..
 
+### Plato: Alcibiades 1 (en)
+- [Jowett text comparison](https://www.gutenberg.org/ebooks/76464); rights not newly cleared; 96.59% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately.
+
 ### Plato: Alcibiades 1 (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Primer Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
 - [independent-hf-verified](https://es.wikisource.org/w/index.php?oldid=1274437); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.. Reader: `vn-spanish-wikisource.plato-alcibiades-1`.
+
+### Plato: Alcibiades 2 (en)
+- [Jowett text comparison](https://www.gutenberg.org/ebooks/76464); rights not newly cleared; 97.90% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately.
 
 ### Plato: Alcibiades 2 (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue El segundo Alcibíades and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
@@ -205,13 +217,25 @@ Existing reader items are distinct witnesses, not evidence that the VN edition i
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Eutifrón and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
 - [independent-hf-verified](https://es.wikisource.org/w/index.php?oldid=1274746); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF readback verified. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.. Reader: `vn-spanish-wikisource.plato-euthyphro`.
 
+### Plato: Gorgias (en)
+- [Jowett text comparison](https://www.gutenberg.org/ebooks/76464); rights not newly cleared; 86.62% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately.
+
+### Plato: Ion (en)
+- [Jowett text comparison](https://www.gutenberg.org/ebooks/1635); rights not newly cleared; 100.00% of distinct VN English five-word phrases in Project Gutenberg 1635. Confirm the precise edition and extract the dialogue separately.
+
 ### Plato: Ion (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Ion and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
 - [independent-hf-verified](https://es.wikisource.org/w/index.php?oldid=1274335); CC-BY-SA-4.0; Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.. Reader: `vn-spanish-wikisource.plato-ion`.
 
+### Plato: Laches (en)
+- [Jowett text comparison](https://www.gutenberg.org/ebooks/1584); rights not newly cleared; 100.00% of distinct VN English five-word phrases in Project Gutenberg 1584. Confirm the precise edition and extract the dialogue separately.
+
 ### Plato: Laches (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Laques and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..
 - [independent-hf-verified](https://es.wikisource.org/w/index.php?oldid=1274336); CC-BY-SA-4.0; Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.. Reader: `vn-spanish-wikisource.plato-laches`.
+
+### Plato: Meno (en)
+- [Jowett text comparison](https://www.gutenberg.org/ebooks/76464); rights not newly cleared; 81.78% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately.
 
 ### Plato: Phaedrus (es)
 - [independent-etext-lead](https://es.wikisource.org/wiki/Autor:Plat%C3%B3n); rights not newly cleared; Spanish Wikisource author index links the separate dialogue Fedro and Azcárate 1871–72 eleven-volume historical edition. The site advertises CC BY-SA 4.0 for contributions; verify exact page/revision, underlying translation, print scope and tier before acquisition. Not a VN export or clearance..

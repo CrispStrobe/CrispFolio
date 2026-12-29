@@ -510,5 +510,47 @@
       "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
       "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
     }
+  ],
+  "plato-alcibiades-1:en": [
+    {
+      "status": "Jowett text comparison",
+      "url": "https://www.gutenberg.org/ebooks/76464",
+      "coverage": "96.59% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+    }
+  ],
+  "plato-alcibiades-2:en": [
+    {
+      "status": "Jowett text comparison",
+      "url": "https://www.gutenberg.org/ebooks/76464",
+      "coverage": "97.90% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+    }
+  ],
+  "plato-gorgias:en": [
+    {
+      "status": "Jowett text comparison",
+      "url": "https://www.gutenberg.org/ebooks/76464",
+      "coverage": "86.62% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+    }
+  ],
+  "plato-ion:en": [
+    {
+      "status": "Jowett text comparison",
+      "url": "https://www.gutenberg.org/ebooks/1635",
+      "coverage": "100.00% of distinct VN English five-word phrases in Project Gutenberg 1635. Confirm the precise edition and extract the dialogue separately"
+    }
+  ],
+  "plato-laches:en": [
+    {
+      "status": "Jowett text comparison",
+      "url": "https://www.gutenberg.org/ebooks/1584",
+      "coverage": "100.00% of distinct VN English five-word phrases in Project Gutenberg 1584. Confirm the precise edition and extract the dialogue separately"
+    }
+  ],
+  "plato-meno:en": [
+    {
+      "status": "Jowett text comparison",
+      "url": "https://www.gutenberg.org/ebooks/76464",
+      "coverage": "81.78% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+    }
   ]
 }

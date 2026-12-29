@@ -27,6 +27,11 @@
       "verification": "Independent full HF raw, audit, catalogue, manifest and original section-ID verification"
     },
     {
+      "registry_sha256": "cfb542ca51a8e29396d8ff799c4298261459244add5469070e346f1de950c879",
+      "hf_revision": "863265942babe78c8636c51d2df6b6098ab12dbf",
+      "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
+    },
+    {
       "registry_sha256": "fcb984f1aeddc74efe2fbf2e0fa17e43b34dffb1dddeb183dcc0f404ba049903",
       "hf_revision": "813e514de9a15d12e426a5393eaf49ff55d06f38",
       "verification": "Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs"
