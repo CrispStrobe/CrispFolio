@@ -1,5 +1,9 @@
 part of '../catalogue.dart';
 
+const _eiwOpenItiMirror =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '4948707af39b4c7b667b7c354fc3004e37c656d8/';
+
 // Optional Tier B downloads only. No corpus bytes or prebuilt packs in the app.
 CatalogueEntry _openItiReading({
   required String id,
@@ -10,9 +14,11 @@ CatalogueEntry _openItiReading({
   required String file,
   required String digest,
   required int size,
+  String? mirror,
 }) {
   final [writer, work, _, ...] = file.split('.');
   final path = 'OpenITI/$repo/$revision/data/$writer/$writer.$work/$file';
+  final download = mirror == null ? raw(path) : Uri.parse('$_eiwOpenItiMirror$mirror');
   return CatalogueEntry(
     size / 1000000,
     () => PackInfo(
@@ -26,7 +32,7 @@ CatalogueEntry _openItiReading({
       source: 'https://github.com/OpenITI/$repo/blob/$revision/data/$writer/$writer.$work/$file',
     ),
     (info, fetch) async {
-      final bytes = await fetch.bytes(raw(path));
+      final bytes = await fetch.bytes(download);
       if (bytes.length != size || sha256.convert(bytes).toString() != digest) {
         throw FormatException('The text differs from the verified copy of ${info.title}');
       }
@@ -44,6 +50,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
+      mirror: 'authors/al-shaybani/works/al-asl/eiw-openiti-bb0f57311ee2/original.txt',
       digest: 'bb0f57311ee26a7dca2559c63da632176ad43e8a08cbd446d1f9d4d2f1cb4773',
       size: 13241456,
     ),
@@ -55,6 +62,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0204Shafici.Umm.JK000147-ara1',
+      mirror: 'authors/al-shafii/works/al-umm/eiw-openiti-9e5e2a1c82a5/original.txt',
       digest: '9e5e2a1c82a59d0c05f3b3bd697e94bce968571e7cf720a3de3c3667786948ff',
       size: 10828604,
     ),
@@ -66,6 +74,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0224QasimIbnSallam.GharibHadith.JK000718-ara1',
+      mirror: 'authors/abu-ubayd/works/gharib-al-hadith/eiw-openiti-3d3ddc5fdfd3/original.txt',
       digest: '3d3ddc5fdfd36be3681fa95bb1d75e44e0c752b774b49fc55eae327e3e263637',
       size: 1505848,
     ),
@@ -77,6 +86,8 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
+      mirror:
+          'authors/al-qasim-al-rassi/works/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/original.txt',
       digest: '7deb8c71540ee41e65d90c82207dfa1a20171863eaa5f7ebdaf72ba23eb1eab0',
       size: 93145,
     ),

@@ -23,9 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0
-      - run: python tool/mirror_eiw.py --cache eiw --output eiw/prepared
+      - run: python -m pip install huggingface_hub==0.36.0
+      # Publish the reviewed reader snapshot. Live listings can change during a run.
       - run: PYTHONPATH=tool python -m unittest -v test_eiw
-      - run: python tool/publish_eiw.py --cache eiw/downloads --metadata eiw/prepared
+      - run: python tool/publish_eiw.py --cache eiw/downloads --metadata tool/eiw_catalogue_snapshot
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
