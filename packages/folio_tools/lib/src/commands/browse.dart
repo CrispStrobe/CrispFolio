@@ -85,10 +85,11 @@ _lookUp(Corpus<_CorpusItem> corpus, List<String> words) {
         if (author.matchesName(name)) author,
     ];
     if (named.isEmpty) continue;
-    // `plato` is Plato, though there is a Plato Comicus.
+    // `plato` / `platon` is Plato, though there is a Plato Comicus or
+    // John Smith (Cambridge Platonist).
     final exact = [
       for (final author in named)
-        if (plainName(author.author) == name) author,
+        if (plainName(author.author) == name || author.spellings.contains(name)) author,
     ];
     if (title.isEmpty) {
       final these = exact.isEmpty ? named : exact;

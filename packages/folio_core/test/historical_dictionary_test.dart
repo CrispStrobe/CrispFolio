@@ -47,13 +47,18 @@ Pack _sampleLexicon() {
 
 void main() {
   test('SCH-08: historicalDictionaryRegister resolves core editions with licences', () {
-    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(8));
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(15));
     for (final d in historicalDictionaryRegister) {
       expect(d.edition, isNotEmpty);
       expect(d.licence, isNotEmpty);
       expect(d.attribution, isNotEmpty);
     }
     expect(lookupHistoricalDictionary('L&S')?.id, 'lewis-short');
+    expect(lookupHistoricalDictionary('lsj-full')?.id, 'lsj');
+    expect(lookupHistoricalDictionary('lane-ar')?.id, 'lane');
+    expect(lookupHistoricalDictionary('lisan-ar')?.author, 'Ibn Manẓūr');
+    expect(lookupHistoricalDictionary('whitaker-la')?.licence, 'LicenseRef-WORDS');
+    expect(lookupHistoricalDictionary('bible-easton')?.publicationYear, '1897');
     expect(lookupHistoricalDictionary('Georges 1913')?.id, 'georges');
     expect(lookupHistoricalDictionary('Du Cange')?.licence, 'CC-BY-NC-SA-3.0');
   });

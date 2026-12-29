@@ -2127,4 +2127,6 @@ const german = {
   'Import alignment (JSON)': 'Ausrichtung importieren (JSON)',
   'Imported {0} alignment units ({1} conflicts)':
       '{0} Ausrichtungseinheiten importiert ({1} Konflikte)',
+  '1 primary citation': '1 Primärbeleg',
+  '{0} primary citations': '{0} Primärbelege',
 };

@@ -52,10 +52,10 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants: `ScholarlyIdentity` (`author:`/`work:`/`translation:`/`edition:`), 18 reviewed cross-tradition authors and 29 works with multilingual script/title variants, bare shared short-name guards + automated `authors.dart` alias audit, `folio identity` CLI/MCP, and `AuthorPage`/`WorkPage` authority strips with cross-script search are shipped. Remaining: assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
-- [ ] **SCH-05 (P1)** Measure quotation precision and recall on held-out commentary pairs. Check candidate and reviewed labels in the reader with those passages.
+- [ ] **SCH-05 (P1)** Extend held-out commentary quotation evaluation to larger external commentary corpora (`runQuotationBenchmark`, `tool/benchmark_quotations.dart` covering 4-tradition held-out panels with negative controls, and automated reader `Reviewed`/`Candidate` badge tests in `app/test/scholarly_ui_wiring_test.dart` are shipped).
 - [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
 - [ ] **SCH-07 (P1)** Verify page-synchronized diplomatic/normalized offsets (`DiplomaticPageSync`, `folio diplomatic`) and reviewed expansion tables against full archival ALTO/early-print editions.
-- [ ] **SCH-08 (P1)** Expand reviewed entries and primary-source citations across installed historical dictionaries.
+- [ ] **SCH-08 (P1)** Expand reviewed sense and primary-source citation annotations across full installed historical dictionary editions (15-dictionary `historicalDictionaryRegister` and `Entries` UI edition/author/licence/primary-citation provenance display are shipped).
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
 - [ ] **SCH-10 (P2)** Expand reviewed reception registers across additional traditions and editions.
 

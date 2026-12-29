@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -201,6 +202,17 @@ class _EntryState extends State<_Entry> {
             info,
             name: e['possibleMatch'] == true ? tr('Possible match · {0}', [info.shownTitle]) : null,
           ),
+          if (_historicalDictionaryProvenance(context, info, _places.length)
+              case final histProvenance?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                histProvenance,
+                key: ValueKey('historical-dict-provenance-${info.id}'),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
           if (_wordnetProvenance(e) case final provenance?)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -312,6 +324,23 @@ String? _wordnetProvenance(Json entry) {
     if (senses.isNotEmpty) senses.take(3).join(', '),
     if (otherLang != null) trLanguage(otherLang),
     ?licence,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
+/// Concise bibliographic edition, licence, and primary-citation line for
+/// historical dictionaries registered in [historicalDictionaryRegister] (`SCH-08`).
+String? _historicalDictionaryProvenance(BuildContext context, PackInfo info, int citationCount) {
+  final registered = lookupHistoricalDictionary(info.id) ?? lookupHistoricalDictionary(info.title);
+  if (registered == null) return null;
+  final words = FolioWords.of(context);
+  final licence = info.licence.id.isNotEmpty ? info.licence.name : registered.licence;
+  final parts = <String>[
+    if (registered.author.isNotEmpty) registered.author,
+    registered.edition,
+    if (licence.isNotEmpty) licence,
+    if (citationCount > 0)
+      words.plural(citationCount, '1 primary citation', '{0} primary citations'),
   ];
   return parts.isEmpty ? null : parts.join(' · ');
 }

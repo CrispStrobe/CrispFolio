@@ -539,6 +539,123 @@ QuotationEvaluation evaluateQuotationCandidates(
   );
 }
 
+/// One held-out commentary-to-source benchmark panel with gold quotation pairs
+/// (`SCH-05`).
+class QuotationBenchmarkPanel {
+  const QuotationBenchmarkPanel({
+    required this.name,
+    required this.language,
+    required this.citing,
+    required this.source,
+    required this.gold,
+  });
+
+  final String name;
+  final String language;
+  final Pack citing;
+  final Pack source;
+  final List<QuotationGold> gold;
+}
+
+/// Per-panel evaluation breakdown inside a [QuotationBenchmarkReport] (`SCH-05`).
+class QuotationBenchmarkPanelResult {
+  const QuotationBenchmarkPanelResult({
+    required this.name,
+    required this.language,
+    required this.evaluation,
+    required this.candidates,
+  });
+
+  final String name;
+  final String language;
+  final QuotationEvaluation evaluation;
+  final List<QuotationCandidate> candidates;
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'language': language,
+    'evaluation': evaluation.toJson(),
+  };
+}
+
+/// Aggregate multi-panel precision, recall, F1, and span-accuracy report across
+/// held-out commentary pairs (`SCH-05`).
+class QuotationBenchmarkReport {
+  const QuotationBenchmarkReport({
+    required this.minSharedTokens,
+    required this.panels,
+    required this.aggregate,
+  });
+
+  final int minSharedTokens;
+  final List<QuotationBenchmarkPanelResult> panels;
+  final QuotationEvaluation aggregate;
+
+  Map<String, Object?> toJson() => {
+    'minSharedTokens': minSharedTokens,
+    'aggregate': aggregate.toJson(),
+    'panels': [for (final p in panels) p.toJson()],
+  };
+}
+
+/// Runs [extractQuotationCandidates] and [evaluateQuotationCandidates] across a
+/// list of held-out [panels], preserving each panel's metrics and aggregating
+/// micro-averaged precision, recall, F1, exact span accuracy, and unreviewed
+/// candidate counts (`SCH-05`).
+QuotationBenchmarkReport runQuotationBenchmark(
+  List<QuotationBenchmarkPanel> panels, {
+  int minSharedTokens = 4,
+  int maxCandidatesPerPanel = 500,
+}) {
+  final results = <QuotationBenchmarkPanelResult>[];
+  var tp = 0;
+  var fp = 0;
+  var fn = 0;
+  var spanExact = 0;
+  var predicted = 0;
+  var gold = 0;
+  var unreviewed = 0;
+
+  for (final panel in panels) {
+    final candidates = extractQuotationCandidates(
+      panel.citing,
+      panel.source,
+      minSharedTokens: minSharedTokens,
+      maxCandidates: maxCandidatesPerPanel,
+    );
+    final eval = evaluateQuotationCandidates(candidates, panel.gold);
+    results.add(
+      QuotationBenchmarkPanelResult(
+        name: panel.name,
+        language: panel.language,
+        evaluation: eval,
+        candidates: List<QuotationCandidate>.unmodifiable(candidates),
+      ),
+    );
+    tp += eval.truePositives;
+    fp += eval.falsePositives;
+    fn += eval.falseNegatives;
+    spanExact += eval.spanExactMatches;
+    predicted += eval.totalPredicted;
+    gold += eval.totalGold;
+    unreviewed += eval.unreviewedCount;
+  }
+
+  return QuotationBenchmarkReport(
+    minSharedTokens: minSharedTokens,
+    panels: List<QuotationBenchmarkPanelResult>.unmodifiable(results),
+    aggregate: QuotationEvaluation(
+      truePositives: tp,
+      falsePositives: fp,
+      falseNegatives: fn,
+      spanExactMatches: spanExact,
+      totalPredicted: predicted,
+      totalGold: gold,
+      unreviewedCount: unreviewed,
+    ),
+  );
+}
+
 String _normToken(String token, String lang) => fold(token.replaceAll(_nonWord, ''), lang).trim();
 
 final _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
