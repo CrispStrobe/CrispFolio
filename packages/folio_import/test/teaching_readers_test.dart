@@ -9,7 +9,7 @@ void main() {
       .where((e) => e.info().id.endsWith('-exocortex') && !e.info().id.startsWith('moss-'))
       .toList();
   test('reviewed teaching editions require non-store mode and verified bytes', () async {
-    expect(entries, hasLength(storeBuild ? 0 : 5));
+    expect(entries, hasLength(storeBuild ? 0 : 9));
     for (final entry in entries) {
       final info = entry.info();
       expect(info.licence.corpusTier, CorpusTier.b);
@@ -25,7 +25,7 @@ void main() {
     }
   });
   final root = Platform.environment['TEACHING_READERS'];
-  test('reopen all 17,357 exact lines including discontinuous digital numbering', () async {
+  test('reopen all 23,647 exact lines including discontinuous digital numbering', () async {
     var count = 0;
     for (final entry in entries) {
       final file = File('$root/${entry.info().id}/readings.tsv');
@@ -33,6 +33,11 @@ void main() {
       final pack = Pack.open(result.pack.build());
       final rows = await file.readAsLines();
       expect(pack.passageCount, rows.length);
+      if (entry.info().id == 'morice-stories-in-attic-greek-exocortex') {
+        final refs = [for (var i = 0; i < pack.passageCount; i++) pack.refs[i]];
+        expect(refs.toSet(), hasLength(3178));
+        expect(refs, containsAll(['62.62.1', '62.62.10', '132.1560', '137.1560']));
+      }
       count += rows.length;
       for (final (i, row) in rows.indexed) {
         final fields = row.split('\t');
@@ -40,6 +45,6 @@ void main() {
         expect(pack.passageText(i), fields.last);
       }
     }
-    expect(count, 17357);
+    expect(count, 23647);
   }, skip: root == null || storeBuild ? 'Set TEACHING_READERS in a non-store build.' : false);
 }

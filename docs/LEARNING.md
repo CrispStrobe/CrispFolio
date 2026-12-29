@@ -178,10 +178,29 @@ Rebuild with `python tool/build_learning_readers.py /tmp/readers`. From `package
 run `TEACHING_READERS=/tmp/readers dart test test/teaching_readers_test.dart`. The app checks
 each TSV length, digest and reference order before installation. Store builds exclude the set.
 
-The additional Exocortex Morice transcription has 3,127 numbered rows but only 3,056 distinct
-IDs, against 3,178 advertised lines. Hold this witness for collation. The existing GLTP
-Morice text is a separate transcription. Hold the Exocortex Colson copy because its linked
-scan describes a 1965 edition and the credit differs. Do not equate it with the 1908 GLTP edition.
+### Four more teaching readers
+
+The [supplement readback](../tool/learning_readers_supplement_receipt.json) covers all 27
+files at [HF 5105033a](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/5105033aac2295a3fb24b79516295a1d3d70c324/learning/tier-b).
+The original five remain pinned to their first verified revision. The four new editions
+add 6,290 lines across 449 sections. The digital licence is CC BY-NC 4.0 for each
+transcription. See the [register](../tool/learning_readers.json) for the individual
+scan, credit, rights evidence, source blob and output digests.
+
+| Editor | Linked scan | Sections | Lines |
+|---|---|---:|---:|
+| [Gerald Maclean Edwards](https://openlibrary.org/authors/OL5868788A/G._M._Edwards?mode=all) (d. 1924) | [Salamis in Easy Attic Greek (1913)](https://archive.org/details/salamisineasyatt00edwa) | 22 | 782 |
+| [George Stanley Farnell](https://en.wikipedia.org/wiki/George_Stanley_Farnell) (d. 1895) | [Tales from Herodotus (1892)](https://archive.org/details/talesfromherodot00hero) | 63 | 1390 |
+| [Karl Schenkl](https://archive.org/details/afirstgreekcour00schegoog) (d. 1900) | [A First Greek Course (1877)](https://archive.org/details/afirstgreekcour00schegoog) | 100 | 940 |
+| [Francis David Morice](https://en.wikisource.org/wiki/Author:Francis_David_Morice) (d. 1926) | [Stories in Attic Greek (1883)](https://archive.org/details/storiesinatticg00unkngoog) | 264 | 3178 |
+
+The earlier Morice audit missed 51 decimal labels. All 3,178 readings have distinct
+section and line combinations. Preserve `62.62.1` and `62.62.10` as different strings.
+The two occurrences of line 1560 are `132.1560` and `137.1560`. These are digital IDs,
+and the order comes from the source page. The GLTP Morice edition remains independent.
+
+Hold the Exocortex Colson copy because its linked scan describes a 1965 edition and
+the credit differs from the catalogue. Do not equate it with the 1908 GLTP edition.
 
 ### Independent Rouse comparison
 
@@ -196,3 +215,24 @@ The 9,444 shared windows support 2,944 candidate row pairs across 2,929 Exocorte
 heading accounts for 36 shifted pairs in Exocortex sections 86–88. A single section 83 to 75
 match needs inspection. These counts describe textual overlap. They do not measure OCR accuracy
 or establish interchangeable row identifiers. No mixed-licence text is produced.
+
+### Comparing the four parallel teaching texts
+
+Run `python tool/check_learning_rouse.py --edition morice GLTP_DIRECTORY readings.tsv --links`
+with the two unpacked sources. The default edition is `rouse`. Edwards requires all three
+GLTP files in the same directory. The tool verifies each digest and reproduces the reader's
+duplicate suffixes before counting text matches. Leading zeros are ignored solely when
+comparing section numbers. Original references retain their spelling.
+
+| Edition | Shared unique five-word windows | Candidate line-to-row links | Competing lines | Single-window lines |
+|---|---:|---:|---:|---:|
+| Rouse | 9,444 | 2,386 | 15 | 528 |
+| Edwards | 1,943 | 606 | 0 | 81 |
+| Morice | 10,471 | 2,548 | 1 | 270 |
+| Farnell | 3,690 | 951 | 0 | 138 |
+
+The optional output contains reference pairs for manual review only. Each candidate
+has at least two matching windows and exactly one target row. Windows may overlap.
+Several digital lines may belong to one paragraph. The reference number is never
+used as evidence of agreement. In particular 28 Farnell candidates lead to suffixed
+GLTP rows. No reader text or cross-edition mastery data is exported.

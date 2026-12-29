@@ -3,6 +3,8 @@ import base64
 import csv
 import importlib.util
 import json
+import os
+import time
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -29,6 +31,7 @@ class AnkiFields(unittest.TestCase):
         now = datetime.now(timezone.utc)
         self.review = {
             "successes": 8, "failures": 1, "assisted": 3, "self_assessed": 2, "streak": 4,
+            "delayed_attempts": 6, "delayed_correct": 4,
             "last_day": int(now.timestamp() / 86400), "last": now.isoformat(),
             "due": (now + timedelta(days=3)).isoformat(), "ease": 2.612345,
         }
@@ -61,6 +64,41 @@ class PureBridgeTest(AnkiFields):
         self.assertEqual(bridge.anki_day(cutoff.astimezone(), cutoff), 1)
         self.assertEqual(bridge.anki_day((cutoff - timedelta(seconds=1)).astimezone(), cutoff), 0)
         self.assertEqual(bridge.anki_day((cutoff + timedelta(days=3)).astimezone(), cutoff), 4)
+
+
+    @unittest.skipUnless(hasattr(time, "tzset"), "POSIX timezone switch required")
+    def test_calendar_boundaries(self):
+        old = os.environ.get("TZ")
+        try:
+            for zone, spring, autumn in [
+                ("Europe/Berlin", (3, 29), (10, 25)),
+                ("America/New_York", (3, 8), (11, 1)),
+            ]:
+                os.environ["TZ"] = zone
+                time.tzset()
+                for date, hours in [(spring, 23), (autumn, 25)]:
+                    cutoff = datetime(2026, *date, 4)
+                    before, after = [bridge.day_start(i, cutoff) for i in (0, 1)]
+                    self.assertEqual(after - before, timedelta(hours=hours))
+                    for day in (-2, -1, 0, 1, 2, 8):
+                        start = bridge.day_start(day, cutoff)
+                        self.assertEqual(bridge.anki_day(start, cutoff), day)
+                        self.assertEqual(bridge.anki_day(start - timedelta(seconds=1), cutoff), day - 1)
+
+            os.environ["TZ"] = "Europe/Berlin"
+            time.tzset()
+            missing = datetime(2026, 3, 29, 2, 30)
+            self.assertEqual(bridge.day_start(1, missing), datetime(2026, 3, 29, 1, tzinfo=timezone.utc))
+            repeated = datetime(2026, 10, 25, 2, 30)
+            self.assertEqual(bridge.day_start(1, repeated), datetime(2026, 10, 25, 0, 30, tzinfo=timezone.utc))
+            again = datetime(2026, 10, 25, 1, 10, tzinfo=timezone.utc)
+            self.assertEqual(bridge.anki_day(again, repeated), 1)
+        finally:
+            if old is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = old
+            time.tzset()
 
 
 @unittest.skipUnless(importlib.util.find_spec("anki"), "Optional Anki Python backend unavailable")
