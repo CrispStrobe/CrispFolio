@@ -516,3 +516,126 @@ sufficient for those annotations. Alpheios's *Herodotus* English–Arabic
 excerpt and *P.Tebt.* example still point to unavailable old viewers;
 GALE Arabic–English requires LDC access. Do not copy these held alignments
 or treat generated/LLM-adjudicated Arabic links as human gold.
+
+## Reciprocal semantic retrieval with missing candidates (Dec 29)
+
+This separate diagnostic tests cross-domain similarity local scaling (CSLS,
+two times cosine minus the mean of each side's ten nearest candidates) and a
+unique mutual-top-one policy. No positions, source ordinal, word links or
+candidate labels enter the score. Tied top destinations are ambiguous even
+if all are correct. Both directions use the same score matrix; only unique
+reciprocal matches qualify as mutual. The development operating-point search
+considers cosine/CSLS, reciprocal or unrestricted, and a fixed gap grid,
+requires 90% observed precision and at least 30 accepted development queries,
+then maximizes accepted count and precision, with stable ties. It has no access
+to test labels. All observations, including abstentions, enter the denominator.
+
+### Parallel Universal Dependencies: Arabic, German and English
+
+The [source audit](benchmarks/pud-retrieval-source-audit.json) freezes the
+three edition-specific repository revisions, README, licence and CoNLL-U
+digests. The Arabic, German and English PUD editions explicitly grant
+CC BY-SA 3.0 including their text. Cite the Universal Dependencies PUD
+treebanks, the CoNLL 2017 shared task, and the contributors in the pinned
+READMEs. The references are translated news and Wikipedia segments, not
+classical prose, not word gold, and upstream model pretraining overlap is
+unknown. They are Tier B and no source text or vectors are committed.
+
+All three editions have exactly 1,000 identical segment IDs, with 397
+document-ID groups confirmed against their actual new-document markers.
+The deterministic split partitions whole documents by genre and hashed ID:
+133 development groups and 264 test groups. One segment is sampled from each
+of 60 development and 120 test documents (half news and half Wikipedia).
+There were no cross-split exact text duplicates in any of the three languages.
+The 180 sample refs and input hashes are retained, but not the texts.
+
+The local E5-small run encodes 540 distinct texts without truncation. All
+six directions rank against the complete respective 120-candidate test pool
+([aggregate receipt](benchmarks/pud-mutual-retrieval.json)).
+
+| Direction | Length only | Cosine top-1 | CSLS top-1 |
+| --- | ---: | ---: | ---: |
+| Arabic → German | 1/120 | 117/120 | 120/120 |
+| German → Arabic | 0/120 | 118/120 | 119/120 |
+| Arabic → English | 2/120 | 118/120 | 120/120 |
+| English → Arabic | 1/120 | 119/120 | 120/120 |
+| German → English | 1/120 | 120/120 | 120/120 |
+| English → German | 2/120 | 120/120 | 120/120 |
+
+This is a closed candidate set containing the correct translation for every
+query. For an open-set stress test, remove every fifth unique candidate in
+the prespecified sample order, preserving the queries. In each direction
+24/120 test queries have no correct destination, and 12/60 dev queries have
+no correct destination. These are controlled synthetic omissions, not an
+independent annotation of omissions in real texts. Rank zero means no
+available true reference and contributes zero to MRR; accepting such a query
+is a false acceptance. Recompute neighborhood densities and reciprocity on
+the actual surviving pool.
+
+| Direction | Closed-set chosen rule: absent accepted | Fixed reciprocal CSLS: present correct/accepted | Absent accepted |
+| --- | ---: | ---: | ---: |
+| Arabic → German | 24/24 | 95/95 | 0/24 |
+| German → Arabic | 24/24 | 95/95 | 0/24 |
+| Arabic → English | 24/24 | 96/96 | 0/24 |
+| English → Arabic | 24/24 | 96/96 | 0/24 |
+| German → English | 24/24 | 96/96 | 0/24 |
+| English → German | 24/24 | 96/96 | 0/24 |
+
+There are 96 available true matches in every direction. With the separately
+development-selected omission margin, the coverage-oriented choice still
+accepts 6–14 false missing-target proposals on test, and two directions
+fall below 90% precision. The fixed reciprocal rule is a prespecified
+comparator, **not** a new production default chosen from this test. In future,
+freeze a policy that limits missing-target false acceptance on development and
+test on untouched documents and independent classical works. A 100%-precision
+closed-pool result does not guarantee safe scrolling when an edition omits text.
+
+### Historical Latin prose transfer
+
+Apply the same prespecified scoring and omission protocol to the previously
+audited CC BY-SA 4.0 LDLT *Bellum Alexandrinum* reference, taking 60 evenly
+spaced rows from the 174 development references and 120 from the 146 test
+references. The partitions still separate paragraphs 1–39 from 40–78.
+All 360 strings encoded without truncation. This is a new candidate-pool
+protocol on previously studied editorial material, not a new independent
+work ([aggregate receipt](benchmarks/balex-mutual-retrieval.json)).
+
+| Direction | Length only | Cosine top-1 | CSLS top-1 | Reciprocal CSLS, omitted pool correct/accepted | Missing targets falsely accepted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Latin → English | 6/120 | 107/120 | 111/120 | 92/93 (98.9%) | 1/24 |
+| English → Latin | 5/120 | 107/120 | 112/120 | 89/91 (97.8%) | 2/24 |
+
+The fixed reciprocal CSLS comparator therefore recovers 92/96 and 89/96
+available references, with one and two false missing-target proposals.
+The closed-set dev-selected CSLS rule accepts all missing targets and
+retrieves only 92/120 correctly in either direction when omissions are added.
+The omission-specific, coverage-maximizing dev choices still accept nine of
+24 missing destinations in each direction and yield 85/94 and 89/99 correct
+(90.4% and 89.9%). This is a limitation of optimizing aggregate acceptance
+without a separate omission-specific guard. Do not select thresholds after
+looking at these test numbers; a follow-up must freeze the risk objective
+and validate on previously unexamined works or samples. The real reader
+also needs reliable paragraph segmentation and omission adjudication.
+
+For reproduction, use the PUD files at the exact source-audit revisions:
+save each CoNLL-U as `ar.conllu`, `de.conllu`, or `en.conllu`, and the
+corresponding `README.md` and `LICENSE.txt` as
+`ar.README.md`, `ar.LICENSE.txt` etc. The converter verifies every byte,
+every document marker and the declared grant. The encoder and scorer can
+run as separate local processes on memory-constrained machines; the local
+vector cache binds model/input digests, the prompt and the ordered text
+sequence, rejects incomplete/stale records, and contains no raw text. Its
+hash in the result records the actual scoring input, not a guarantee of
+execution authenticity. Keep the local vectors and text out of Git/HF.
+
+```sh
+python tool/prepare_pud_retrieval.py /tmp/pud-sources /tmp/pud-local.json
+dart compile exe tool/benchmark_mutual_retrieval.dart -o /tmp/mutual-retrieval
+/tmp/mutual-retrieval pud /tmp/pud-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/pud-vectors.jsonl
+/tmp/mutual-retrieval pud /tmp/pud-local.json /tmp/pud-vectors.jsonl --vectors > /tmp/pud-receipt.json
+/tmp/mutual-retrieval balex /tmp/balex-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/balex-vectors.jsonl
+/tmp/mutual-retrieval balex /tmp/balex-local.json /tmp/balex-vectors.jsonl --vectors > /tmp/balex-receipt.json
+```
+
+All benchmark code is offline and no production defaults, reader pins,
+word-alignment layers, assets or publisher workflows are changed.
