@@ -56,7 +56,7 @@ class _ArabicBrowserModels extends FakeModels {
               'end': start + 8,
               'text': 'الحق',
               'pos': 'NOUN',
-              'segments': <Object>[],
+              'segments': const <Object?>[],
               'dep': i == 0 ? 'root' : 'nmod',
               'head': 0,
             },

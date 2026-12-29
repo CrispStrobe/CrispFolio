@@ -14,7 +14,7 @@ import 'storage.dart';
 /// already is only replaced when its version differs.
 const crispDiacriticsBaseUrl =
     'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-    'd0fcee6897b0d543b4a2d8aec2fbd9c59e39a97f/dist';
+    'a11400f05418f38a6ef84d5de612cc1216bb9184/dist';
 
 /// Whether [language] is Hebrew or Aramaic written in the Hebrew script.
 bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.split('-').first);
@@ -30,7 +30,7 @@ enum HebrewLetters {
 
   /// Crisp Diacritics `Niqqud Noto` — adds Biblical, Classical, Rabbinic, and
   /// Modern Hebrew niqqud live in the font shaping layer.
-  niqqud('Niqqud Noto', '2.007', 'NiqqudNoto.ttf', '$crispDiacriticsBaseUrl/NiqqudNoto.ttf');
+  niqqud('Niqqud Noto', '2.008', 'NiqqudNoto.ttf', '$crispDiacriticsBaseUrl/NiqqudNoto.ttf');
 
   const HebrewLetters(this.family, this.version, this.fileName, this.downloadUrl);
 
@@ -50,7 +50,7 @@ enum GreekLetters {
   /// breathings, accents, iota subscript, and enclitic rules live in the font.
   polytonic(
     'Polytonic Gentium',
-    '6.106',
+    '6.107',
     'PolytonicGentium.ttf',
     '$crispDiacriticsBaseUrl/PolytonicGentium.ttf',
   );

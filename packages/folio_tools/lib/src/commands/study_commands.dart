@@ -1181,6 +1181,25 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'alignment-export',
+    'export_alignment_exchange',
+    'Exports portable many-to-many and unaligned-span word alignments between a source and target '
+        'edition, preserving provenance and reader edits (EVD-02).',
+    const [
+      _text,
+      Param('target', 'Id of the aligned target edition', required: true),
+      Param('limit', 'Maximum target passages to export', type: 'integer', fallback: 50),
+    ],
+    _alignmentExport,
+    (r) {
+      final units = _list(r, 'units');
+      final prov = (r['provenance'] as Json?) ?? const <String, Object?>{};
+      return '${prov['sourceEditionId']} → ${prov['targetEditionId']}: '
+          '${units.length} alignment units (${r['manyToManyCount']} many-to-many, '
+          '${r['unalignedCount']} unaligned, ${r['readerEditedCount']} reader-edited)';
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1418,5 +1437,18 @@ Future<Json> _topics(Library library, Json a) async {
         ];
   return {
     'topics': [for (final d in filtered) d.toJson()],
+  };
+}
+
+Future<Json> _alignmentExport(Library library, Json a) async {
+  final source = await library.open(a['text'] as String);
+  final target = await library.open(a['target'] as String);
+  final limit = (a['limit'] as int? ?? 50).clamp(1, 5000);
+  final doc = AlignmentExchangeDocument.extractWordLinks(source, target, maxPassages: limit);
+  return {
+    ...doc.toJson(),
+    'manyToManyCount': doc.manyToManyCount,
+    'unalignedCount': doc.unalignedCount,
+    'readerEditedCount': doc.readerEditedCount,
   };
 }
