@@ -4,6 +4,16 @@ const _macaulay = 'tlg0016.tlg001.macaulay-eng1';
 const _histories = {_macaulay, 'tlg0016.tlg001.perseus-eng2', 'tlg0016.tlg001.perseus-grc2'};
 const _buddha = 'mtp-sanskrit-b.asvaghosa.buddhacarita';
 const _cowell = '$_buddha-cowell';
+const _cowellSa = '$_cowell-sa';
+const _abt = {_cowell, _cowellSa};
+const _buddhacarita = {_buddha, ..._abt};
+// See the four printed correspondences in docs/MTP-INDIC-REVIEW.md.
+// These supplement the automatic matches for the reviewed files only.
+const _additional = {'4.87': '4.87', '10.33': '10.33', '12.89': '12.92', '14.22': '14.21'};
+const _reviewedRevisions = {
+  _cowell: '658e8c03b2203e419b04701ad0507fa9aa4ccdfd',
+  _cowellSa: 'bc01fb4f242c467aa68ea4058e2c6758a49e474b',
+};
 const _bhoja = 'mtp-sanskrit-b.bhoja.rajamartanda';
 const _yoga = {'spiritual-texts.pg2526', 'mtp-sanskrit-b.patanjali.yogasutra-with-bhasya', _bhoja};
 
@@ -21,8 +31,7 @@ bool _sameCts(PackInfo a, PackInfo b) {
 bool canSwitchEdition(PackInfo a, PackInfo b) =>
     a.id != b.id &&
     (_histories.contains(a.id) && _histories.contains(b.id) ||
-        a.id == _cowell && b.id == _buddha ||
-        b.id == _cowell && a.id == _buddha ||
+        _buddhacarita.contains(a.id) && _buddhacarita.contains(b.id) ||
         _yoga.contains(a.id) && _yoga.contains(b.id) ||
         sharesWrootChunks(a, b) ||
         _sameCts(a, b));
@@ -64,23 +73,34 @@ class _Addresses {
       // A repeated address cannot select a unique passage in either direction.
       unique[ref] = unique.containsKey(ref) ? -1 : i;
     }
-    if (id == _cowell) {
+    if (_abt.contains(id)) {
       for (final a in pack.annotations.where((a) => a.type == 'sarit-verse')) {
         final local = pack.refs[pack.passageOf(a.start)];
         final other = a.data['reference'];
-        if (other is! String || toSanskrit.containsKey(local) || toEnglish.containsKey(other)) {
-          toSanskrit.clear();
-          toEnglish.clear();
+        if (other is! String || toSarit.containsKey(local) || fromSarit.containsKey(other)) {
+          toSarit.clear();
+          fromSarit.clear();
           return;
         }
-        toSanskrit[local] = other;
-        toEnglish[other] = local;
+        toSarit[local] = other;
+        fromSarit[other] = local;
+      }
+      if (pack.info.revision == _reviewedRevisions[id]) {
+        for (final pair in _additional.entries) {
+          if (unique[pair.key] == null ||
+              toSarit.containsKey(pair.key) ||
+              fromSarit.containsKey(pair.value)) {
+            continue;
+          }
+          toSarit[pair.key] = pair.value;
+          fromSarit[pair.value] = pair.key;
+        }
       }
     }
   }
 
-  final toSanskrit = <String, String>{};
-  final toEnglish = <String, String>{};
+  final toSarit = <String, String>{};
+  final fromSarit = <String, String>{};
   final levels = <int>{};
 
   /// Do not project a missing section to a parent in a mixed-depth edition.
@@ -122,8 +142,16 @@ _Addresses _addresses(Pack pack) => _index[pack] ??= _Addresses(pack);
     return (reference: ref, passages: List<int>.unmodifiable(group), exact: false);
   }
   var key = ref;
-  if (source.info.id == _cowell || target.info.id == _cowell) {
-    final mapped = source.info.id == _cowell ? here.toSanskrit[ref] : other.toEnglish[ref];
+  if (_abt.contains(source.info.id) && _abt.contains(target.info.id)) {
+    // The two ABT files share native labels, including 9.42a/b through 9.51a/b.
+    // The coal and dream comparisons occur in opposite order in Book XI.
+    key = switch (ref) {
+      '11.29' => '11.30',
+      '11.30' => '11.29',
+      _ => ref,
+    };
+  } else if (_buddhacarita.contains(source.info.id)) {
+    final mapped = _abt.contains(source.info.id) ? here.toSarit[ref] : other.fromSarit[ref];
     if (mapped == null) return null;
     key = mapped;
   }
