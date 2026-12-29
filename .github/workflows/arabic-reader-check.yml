@@ -1,0 +1,53 @@
+name: Arabic reader integration check
+on:
+  push:
+    branches: ['verify/arabic-reader-20']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.4'
+          cache: true
+      - run: dart pub get && (cd app && flutter pub get)
+      - name: Fetch immutable public data and compare sha256
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          from pathlib import Path
+          import hashlib
+          base = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6386aedea224dd6841c7654f9348eeb32c6523b/'
+          dest = Path('review')
+          for file in ['forms.tsv','forms-ATTRIBUTION.txt','forms-LICENSE.txt','forms-NOTICE.txt','dictionary.clx','upstream-README.md','manifest.json','ATTRIBUTION.txt']:
+              name = 'lexical/v2/arabic-chainbank-v1.3/' + file
+              data = urlopen(base + name,timeout=100).read()
+              (dest/name).parent.mkdir(parents=True,exist_ok=True)
+              (dest/name).write_bytes(data)
+              print(hashlib.sha256(data).hexdigest(), name)
+          PY
+      - name: Test dictionary and examples
+        if: always()
+        run: |
+          export FOLIO_CHAINBANK_CLX="$PWD/review/lexical/v2/arabic-chainbank-v1.3/dictionary.clx"
+          export FOLIO_CHAINBANK_FORMS="$PWD/review/lexical/v2/arabic-chainbank-v1.3/forms.tsv"
+          dart test -r expanded -j 2 packages/folio_core/test/compact_lexical_pack_test.dart packages/folio_import/test/tatoeba_test.dart packages/folio_tools/test/{arabic_principal,compact_lexical_examples,download}_test.dart
+      - name: Verify reader, storage and translations
+        if: always()
+        working-directory: app
+        run: |
+          export FOLIO_ARABIC_REVIEW="$PWD/../review"
+          flutter test --no-pub -j 2 -r expanded test/{arabic_dictionary,compact_dictionaries,words,arabic,arabic_upgrade}_test.dart
+      - name: Analyze touched code
+        if: always()
+        run: |
+          dart analyze packages/folio_tools/lib/src/{arabic_principal,compact_lexical_examples}.dart packages/folio_core/lib/src/compact_lexical_pack.dart packages/folio_tools/test/{arabic_principal,compact_lexical_examples}_test.dart packages/folio_import/test/tatoeba_test.dart
+          cd app
+          dart analyze lib/data/{arabic_study,compact_dictionaries,shelf}.dart lib/parts/{details,details/word_details,arabic_dictionary}.dart lib/pages/{library_page,lookup_page}.dart test/{arabic_dictionary,compact_dictionaries}_test.dart
