@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare image-first Greek samples with pinned TEI witnesses, without OCR."""
 import argparse
+from difflib import SequenceMatcher
 import hashlib
 import json
 from pathlib import Path
@@ -134,6 +135,17 @@ def alexander_delta(raw, texts):
             "print_reading": "αὑτοῖς", "body_substitutions": 1, "witnesses": result}
 
 
+def differences(reviewed, span, offset):
+    """Locate review regions without copying witness text or scoring opcodes."""
+    return [
+        {"operation": op, "sample_range": [i, j],
+         "witness_range": [offset + k, offset + l],
+         "marks_only": plain(reviewed[i:j]) == plain(span[k:l])}
+        for op, i, j, k, l in SequenceMatcher(None, reviewed, span, autojunk=False).get_opcodes()
+        if op != "equal"
+    ]
+
+
 def verify(directory, fetch=False):
     data = SAMPLES.read_bytes()
     spec = json.loads(data)
@@ -155,6 +167,8 @@ def verify(directory, fetch=False):
             result = compare(ref, words, sections)
             start, end = result["token_range"]
             result["after_visual_recheck_edits"] = edit(reviewed, words[start:end])
+            if name == "first.xml":
+                result["differences"] = differences(reviewed, words[start:end], start)
             row["witnesses"][name] = result
             count = totals.setdefault(name, dict(print_tokens=0, tokens=0, polytonic_edits=0,
                                                  unmarked_edits=0, after_visual_recheck_edits=0))

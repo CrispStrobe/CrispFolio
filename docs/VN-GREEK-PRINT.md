@@ -11,11 +11,11 @@ line 3 and the smooth breathing of ἐν immediately before αὑτοῖς.
 First1K and the earlier VN mirror read αὐτοῖς. The new reader witness
 therefore follows the printed reading at the changed point. The earlier
 edition stays independently identifiable. This targeted check is separate
-from the eight samples below.
+from the ten samples below.
 
 ## Image-first comparison, 29 December 2026
 
-The [sample file](../tool/vn_greek_print_samples.json) records eight
+The [sample file](../tool/vn_greek_print_samples.json) records ten
 AI readings made directly from enlarged images of Greek print, before
 collation with the digital witnesses. It retains the original draft and
 lists subsequent image checks by line and token. These are comparison
@@ -24,14 +24,14 @@ offers, training sets and reference translations.
 
 | Historical Greek print | Printed pages | Digital witness | Sample words | First-pass differences, polytonic | First-pass differences, marks removed | Polytonic differences after checking images again |
 |---|---|---|---:|---:|---:|---:|
-| Proclus, *In Cratylum*, Pasquali 1908 | 9, 31, 60, 81 | VN Greek | 648 | 7 | 5 | 0 |
-| Alexander, *De sensu*, Wendland 1901 | 2, 24, 53, 109 | VN Greek, paired release | 828 | 2 | 1 | 0 |
-| Same Alexander sample | Same | VN Greek, earlier release | 828 | 2 | 1 | 0 |
-| Same Alexander sample | Same | First1K Greek | 828 | 10 | 4 | 8 |
+| Proclus, *In Cratylum*, Pasquali 1908 | 9, 31, 47, 60, 81 | VN Greek | 729 | 8 | 6 | 0 |
+| Alexander, *De sensu*, Wendland 1901 | 2, 24, 53, 71, 109 | VN Greek, paired release | 967 | 3 | 2 | 0 |
+| Same Alexander sample | Same | VN Greek, earlier release | 967 | 3 | 2 | 0 |
+| Same Alexander sample | Same | First1K Greek | 967 | 17 | 8 | 14 |
 
 Each count is a minimum number of unit-cost word edits over fixed spans,
-summed over the four pages of that work. There are **1,476 distinct sample
-word positions**. All nine initial disagreements with VN led to magnified
+summed over the five pages of that work. There are **1,696 distinct sample
+word positions**. All eleven initial disagreements with VN led to magnified
 image checks. These support the VN readings in the sampled passages. For
 example, Pasquali 60.19–20 has μετα- at the line break and διώκων below.
 The first pass expanded it incorrectly. The rechecks were informed by the
@@ -39,6 +39,26 @@ comparison and cannot serve as independent accuracy estimates. The small
 convenience sample, shared historical print and exact endpoint requirement
 also limit generalization. First1K differences include word segmentation
 and diacritics. None of the counts measures translation quality.
+
+## Checking the First1K differences
+
+The fourteen remaining word edits fall in thirteen regions. The receipt
+gives each region as a range within the reviewed sample and an absolute
+range within the tokenized First1K witness. Operations go from print to
+First1K. A zero-width range marks an insertion point. SequenceMatcher
+groups nearby differences for inspection. The table above still uses
+minimum edit distance. Seven regions differ only in combining marks.
+
+| Wendland page | Image check |
+|---|---|
+| 2 | The accents on Δηλοῖ, τοῦ and γὰρ differ in First1K. |
+| 24 | Line 19 reads ἀφ’ ὧν after τοῖς. |
+| 53 | The heading splits ποσαχῶς across lines 9–10. The next paragraph starts Ἐν τοῖς. Check the smooth breathing on Ἐνδέχεται at line 18 separately. |
+| 71 | Lines 4–5 split τοι-ούτων once. First1K repeats a fragment after the full word. Compare λεπτότητα across lines 5–6, the two smooth breathings in ἐπεκτείνεσθαι ἐπὶ, final iota in εἶναι at line 9 and the subscript in αὐτῷ at line 13. |
+| 109 | Line 6 has a second accent on αἰσθήσεώς before φησιν. |
+
+These observations apply to the pinned witnesses. No transcription has
+been patched or promoted on this evidence.
 
 ## Sources and scope
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from verify_vn_greek_print import (REPORT, SAMPLES, compare, plain, read_pinned,
+from verify_vn_greek_print import (REPORT, SAMPLES, compare, differences, plain, read_pinned,
                                     rechecked, tokens, witness)
 
 
@@ -53,17 +53,38 @@ class GreekPrintTests(unittest.TestCase):
             rechecked({"reading": "λέγει", "visual_rechecks": [
                 {"token": 0, "draft": "λόγος", "rechecked": "λέγει"}]})
 
+    def test_review_offsets_and_marks(self):
+        rows = differences(tokens("τοῦ ἐν"), tokens("τοὺ ἐν καὶ"), 187)
+        self.assertEqual(rows, [
+            {"operation": "replace", "sample_range": [0, 1],
+             "witness_range": [187, 188], "marks_only": True},
+            {"operation": "insert", "sample_range": [2, 2],
+             "witness_range": [189, 190], "marks_only": False},
+        ])
+        self.assertEqual(differences(tokens("ἐν"), [], 5), [
+            {"operation": "delete", "sample_range": [0, 1],
+             "witness_range": [5, 5], "marks_only": False},
+        ])
+
     def test_sample_and_receipt_integrity(self):
         source = json.loads(SAMPLES.read_bytes())
         report = json.loads(REPORT.read_bytes())
         self.assertEqual(report["samples_sha256"], hashlib.sha256(SAMPLES.read_bytes()).hexdigest())
         self.assertEqual(len(source["samples"]), len(report["samples"]))
-        self.assertEqual(sum(len(rechecked(s)) for s in source["samples"]), 1476)
+        self.assertEqual(sum(len(rechecked(s)) for s in source["samples"]), 1696)
         for sample, row in zip(source["samples"], report["samples"]):
             self.assertEqual(len(tokens(sample["reading"])), row["print_tokens"])
             self.assertEqual((sample["edition"], sample["page"]), (row["edition"], row["page"]))
             for filename in row["witnesses"]:
                 self.assertEqual(sample["edition"], source["inputs"][filename]["edition"])
+            first = row["witnesses"].get("first.xml")
+            if first:
+                start, end = first["token_range"]
+                for region in first["differences"]:
+                    i, j = region["sample_range"]
+                    k, l = region["witness_range"]
+                    self.assertTrue(0 <= i <= j <= row["print_tokens"])
+                    self.assertTrue(start <= k <= l <= end)
         result = report["separate_targeted_check"]["witnesses"]
         self.assertEqual(result["alex.xml"]["section"], "section-93410")
         self.assertTrue(result["alex.xml"]["matches_print"])

@@ -338,7 +338,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 - **VN-05–08/10** [B05 and B06](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410527497) passed publication and independent readback. The six [multilingual releases](docs/VETERA-LICENSING.md#historical-and-scholastic-english-editions) supply 113 TEI files plus 96 original-language views. The 50 new English witnesses have 4,173 shared structural IDs, including one heading. Review the [four Latin exceptions](docs/VETERA-LICENSING.md#when-a-shared-section-contains-different-material) against print. Continue independent checks of translation accuracy before using any material for evaluation.
 - **VN-06** Prioritize the 25 Aristotle, 20 Plato and 12 other non-scriptural texts among the 130 uninspected English entries. Identify the [73 biblical editions](docs/VN-SCRIPTURE-COVERAGE.md) and check verse boundaries before duplicating existing independent coverage. Resolve the Frassen metadata and Portuguese attribution gaps. Retain the six base-edition holds.
 - **VN-08/12** Keep the [two quarantined Proclus objects](tool/vn_legacy_exposure.json) out of future publications. Active removal and the complete parent comparison passed. Preserve historical receipts.
-- **VN-09/11** Extend [eight Greek print comparisons](docs/VN-GREEK-PRINT.md) to independent samples and review residual First1K differences.
+- **VN-09/11** Reviewed [ten Greek print samples](docs/VN-GREEK-PRINT.md) and located 14 First1K edits in 13 regions. Obtain independent human readings before evaluation and extend coverage beyond Alexander and Proclus.
 
 - **VN-12** Review the [withheld editions](docs/VN-WITHHELD-EDITIONS.md)
   against independent sources. Keep rights holds separate from incomplete

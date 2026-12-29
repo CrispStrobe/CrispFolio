@@ -1,36 +1,36 @@
 {
   "schema": 1,
-  "samples_sha256": "afc87c3024932ba57e0dcda66b13a76a8550cae8d0b8b66cd3b8787781753649",
+  "samples_sha256": "9a92ed69500e767567d9bbfaf93655a54d263e556a8c7abf6d06645f0a2d4187",
   "scope": "Image-first draft differences. Visual rechecks followed comparison and are not independent. No accuracy or gold claim.",
   "coordinates": "Zero-based Greek token offsets, end exclusive. PDF pages one-based.",
   "totals": {
     "proclus.xml": {
-      "print_tokens": 648,
-      "tokens": 648,
-      "polytonic_edits": 7,
-      "unmarked_edits": 5,
+      "print_tokens": 729,
+      "tokens": 729,
+      "polytonic_edits": 8,
+      "unmarked_edits": 6,
       "after_visual_recheck_edits": 0
     },
     "alex.xml": {
-      "print_tokens": 828,
-      "tokens": 828,
-      "polytonic_edits": 2,
-      "unmarked_edits": 1,
+      "print_tokens": 967,
+      "tokens": 967,
+      "polytonic_edits": 3,
+      "unmarked_edits": 2,
       "after_visual_recheck_edits": 0
     },
     "old.xml": {
-      "print_tokens": 828,
-      "tokens": 828,
-      "polytonic_edits": 2,
-      "unmarked_edits": 1,
+      "print_tokens": 967,
+      "tokens": 967,
+      "polytonic_edits": 3,
+      "unmarked_edits": 2,
       "after_visual_recheck_edits": 0
     },
     "first.xml": {
-      "print_tokens": 828,
-      "tokens": 828,
-      "polytonic_edits": 10,
-      "unmarked_edits": 4,
-      "after_visual_recheck_edits": 8
+      "print_tokens": 967,
+      "tokens": 968,
+      "polytonic_edits": 17,
+      "unmarked_edits": 8,
+      "after_visual_recheck_edits": 14
     }
   },
   "samples": [
@@ -167,7 +167,45 @@
           "tokens": 267,
           "polytonic_edits": 3,
           "unmarked_edits": 0,
-          "after_visual_recheck_edits": 3
+          "after_visual_recheck_edits": 3,
+          "differences": [
+            {
+              "operation": "replace",
+              "sample_range": [
+                0,
+                1
+              ],
+              "witness_range": [
+                187,
+                188
+              ],
+              "marks_only": true
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                62,
+                63
+              ],
+              "witness_range": [
+                249,
+                250
+              ],
+              "marks_only": true
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                256,
+                257
+              ],
+              "witness_range": [
+                443,
+                444
+              ],
+              "marks_only": true
+            }
+          ]
         }
       }
     },
@@ -213,7 +251,21 @@
           "tokens": 213,
           "polytonic_edits": 3,
           "unmarked_edits": 2,
-          "after_visual_recheck_edits": 1
+          "after_visual_recheck_edits": 1,
+          "differences": [
+            {
+              "operation": "replace",
+              "sample_range": [
+                113,
+                114
+              ],
+              "witness_range": [
+                6718,
+                6719
+              ],
+              "marks_only": false
+            }
+          ]
         }
       }
     },
@@ -259,7 +311,45 @@
           "tokens": 162,
           "polytonic_edits": 3,
           "unmarked_edits": 2,
-          "after_visual_recheck_edits": 3
+          "after_visual_recheck_edits": 3,
+          "differences": [
+            {
+              "operation": "insert",
+              "sample_range": [
+                7,
+                7
+              ],
+              "witness_range": [
+                15399,
+                15400
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "delete",
+              "sample_range": [
+                11,
+                12
+              ],
+              "witness_range": [
+                15404,
+                15404
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                89,
+                90
+              ],
+              "witness_range": [
+                15481,
+                15482
+              ],
+              "marks_only": true
+            }
+          ]
         }
       }
     },
@@ -307,7 +397,152 @@
           "tokens": 186,
           "polytonic_edits": 1,
           "unmarked_edits": 0,
-          "after_visual_recheck_edits": 1
+          "after_visual_recheck_edits": 1,
+          "differences": [
+            {
+              "operation": "replace",
+              "sample_range": [
+                53,
+                54
+              ],
+              "witness_range": [
+                31671,
+                31672
+              ],
+              "marks_only": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "edition": "pasquali-1908",
+      "pdf_page": 66,
+      "page": 47,
+      "lines": "1–11 (συγγενομένην … Ὅμηρον)",
+      "print_tokens": 81,
+      "witnesses": {
+        "proclus.xml": {
+          "token_range": [
+            11223,
+            11304
+          ],
+          "sections": [
+            "section-93227",
+            "section-93228"
+          ],
+          "tokens": 81,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        }
+      }
+    },
+    {
+      "edition": "wendland-1901",
+      "pdf_page": 97,
+      "page": 71,
+      "lines": "2–14 (οὐδὲ … συναίτιον)",
+      "print_tokens": 139,
+      "witnesses": {
+        "alex.xml": {
+          "token_range": [
+            20574,
+            20713
+          ],
+          "sections": [
+            "section-93423"
+          ],
+          "tokens": 139,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        },
+        "old.xml": {
+          "token_range": [
+            20574,
+            20713
+          ],
+          "sections": [
+            "section-93423"
+          ],
+          "tokens": 139,
+          "polytonic_edits": 1,
+          "unmarked_edits": 1,
+          "after_visual_recheck_edits": 0
+        },
+        "first.xml": {
+          "token_range": [
+            20578,
+            20718
+          ],
+          "sections": [],
+          "tokens": 140,
+          "polytonic_edits": 7,
+          "unmarked_edits": 4,
+          "after_visual_recheck_edits": 6,
+          "differences": [
+            {
+              "operation": "insert",
+              "sample_range": [
+                33,
+                33
+              ],
+              "witness_range": [
+                20611,
+                20612
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                44,
+                45
+              ],
+              "witness_range": [
+                20623,
+                20624
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                51,
+                53
+              ],
+              "witness_range": [
+                20630,
+                20632
+              ],
+              "marks_only": true
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                80,
+                81
+              ],
+              "witness_range": [
+                20659,
+                20660
+              ],
+              "marks_only": false
+            },
+            {
+              "operation": "replace",
+              "sample_range": [
+                129,
+                130
+              ],
+              "witness_range": [
+                20708,
+                20709
+              ],
+              "marks_only": true
+            }
+          ]
         }
       }
     }
