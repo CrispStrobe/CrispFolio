@@ -81,6 +81,41 @@ class ClassicalReceipts(unittest.TestCase):
         forward = balex["results"][0]["testAtSelectedMargin"]
         self.assertEqual((forward["correct"], forward["accepted"]), (41, 42))
 
+    def test_full_balex_retrieval_census_and_frozen_pilot_margin(self):
+        full = receipt("balex-full-pool-retrieval")
+        prior = next(
+            p for p in receipt("classical-semantic-retrieval")["results"]
+            if p["input"].get("repository", "").endswith("/balex")
+        )
+        self.assertEqual(full["scope"], "full-balex-census")
+        self.assertEqual(full["sha256"], prior["sha256"])
+        self.assertEqual(full["input"]["convertedSha256"], prior["input"]["convertedSha256"])
+        self.assertEqual((full["developmentRows"], full["testRows"]), (174, 146))
+        self.assertEqual(full["textsTruncatedAt256"], 0)
+        self.assertEqual(full["uniqueTextsEncoded"], 640)
+        for row, pilot in zip(full["results"], prior["results"], strict=True):
+            self.assertEqual(row["direction"], pilot["direction"])
+            self.assertEqual(row["publishedPilotMargin"], pilot["devSelectedMargin90"])
+            self.assertEqual((row["developmentCandidates"], row["testCandidates"]), (174, 146))
+            self.assertEqual(row["nonPilotQueriesFullPool"]["queries"], 98)
+            for key, total in (
+                ("development", 174), ("test", 146), ("testLengthOnly", 146),
+                ("testAtSelectedMargin", 146), ("testAtPublishedPilotMargin", 146),
+                ("nonPilotQueriesFullPool", 98), ("nonPilotAtPublishedPilotMargin", 98),
+            ):
+                metric = row[key]
+                if metric is None:
+                    self.assertIsNone(row["devSelectedMargin90"])
+                    continue
+                self.assertEqual(metric["queries"], total)
+                self.assertLessEqual(metric["correct"], metric["accepted"])
+                self.assertLessEqual(metric["accepted"], total)
+                self.assertAlmostEqual(metric["coverage"], metric["accepted"] / total)
+                self.assertAlmostEqual(metric["precision"], metric["correct"] / metric["accepted"] if metric["accepted"] else 0)
+            selected = next((r["margin"] for r in row["developmentMarginSweep"]
+                             if r["accepted"] >= 8 and r["precision"] >= .9), None)
+            self.assertEqual(row["devSelectedMargin90"], selected)
+
     def test_cross_encoder_agreement_respects_development_gate_and_set_counts(self):
         rows = receipt("classical-encoder-agreement")["results"]
         self.assertEqual(len(rows), 4)

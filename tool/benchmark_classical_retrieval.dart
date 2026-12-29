@@ -16,14 +16,18 @@ import 'benchmark_xlwa.dart' as xlwa;
 import 'semantic_retrieval_eval.dart';
 
 void main(List<String> args) {
-  if (args.length != 4 || !const ['ugarit', 'alpheios', 'balex'].contains(args[0])) {
+  final full = args.length == 5 && args.last == '--full-balex';
+  if ((args.length != 4 && !full) ||
+      !const ['ugarit', 'alpheios', 'balex'].contains(args[0]) ||
+      (full && args[0] != 'balex')) {
     stderr.writeln(
-      'Usage: benchmark_classical_retrieval.dart <ugarit|alpheios|balex> <source> <en|la|pt> <E5-small GGUF>',
+      'Usage: benchmark_classical_retrieval.dart <ugarit|alpheios|balex> <source> <en|la|pt> <E5-small GGUF> [--full-balex]',
     );
     exitCode = 64;
     return;
   }
   late final List<GoldSentence> dev, test;
+  List<GoldSentence>? pilotTest;
   late final String pair;
   late final Map<String, Object> input;
   if (args[0] == 'ugarit') {
@@ -61,8 +65,9 @@ void main(List<String> args) {
       throw ArgumentError('Unexpected editorial reference census');
     }
     verifyDisjointAlignmentSplits(d, t);
-    dev = xlwa.sample(d, 24);
-    test = xlwa.sample(t, 48);
+    pilotTest = xlwa.sample(t, 48);
+    dev = full ? d : xlwa.sample(d, 24);
+    test = full ? t : pilotTest;
     pair = 'la-en';
     input = {
       'repository': decoded['repository'] as String,
@@ -74,8 +79,9 @@ void main(List<String> args) {
           'matching editorial segment addresses, not word gold or independently adjudicated sentence spans',
       'availableDevelopmentRows': d.length,
       'availableTestRows': t.length,
-      'split':
-          'chapters 1–39 vs 40–78, even deterministic samples, incomplete and inconsistent paragraphs held',
+      'split': full
+          ? 'chapters 1–39 vs 40–78, full eligible census, incomplete and inconsistent paragraphs held'
+          : 'chapters 1–39 vs 40–78, even deterministic samples, incomplete and inconsistent paragraphs held',
     };
   } else {
     if (args[2] != 'en') throw ArgumentError.value(args[2]);
@@ -128,6 +134,12 @@ void main(List<String> args) {
     final margin = chooseSemanticMargin(d);
     final t = rankReferences(tq, cosine);
     final ratio = lengthRatio(dev, reverse: reverse);
+    // Stress the previously published pilot operating point on a larger pool,
+    // including the query strings not selected for its 48-row sample.
+    final previousMargin = reverse ? 0.0 : .005;
+    final unseen = full
+        ? nonPilotResults(tq, t, retrievalQueries(pilotTest!, reverse: reverse))
+        : <RetrievalResult>[];
     return {
       'direction': reverse ? 'reverse' : 'forward',
       'developmentCandidates': {for (final q in dq) ...q.answers}.length,
@@ -139,6 +151,12 @@ void main(List<String> args) {
       'devSelectedMargin90': margin,
       'test': retrievalMetrics(t),
       'testAtSelectedMargin': margin == null ? null : retrievalMetrics(t, margin: margin),
+      if (full) ...{
+        'publishedPilotMargin': previousMargin,
+        'testAtPublishedPilotMargin': retrievalMetrics(t, margin: previousMargin),
+        'nonPilotQueriesFullPool': retrievalMetrics(unseen),
+        'nonPilotAtPublishedPilotMargin': retrievalMetrics(unseen, margin: previousMargin),
+      },
       'testLengthOnly': retrievalMetrics(
         rankReferences(tq, (a, b) => lengthSimilarity(a, b, ratio)),
       ),
@@ -148,6 +166,7 @@ void main(List<String> args) {
   stdout.writeln(
     const JsonEncoder.withIndent('  ').convert({
       'pair': pair,
+      if (full) 'scope': 'full-balex-census',
       'input': input,
       'model': encoder.repository,
       'revision': encoder.revision,

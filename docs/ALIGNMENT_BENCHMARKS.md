@@ -473,6 +473,37 @@ dart compile exe tool/benchmark_classical_retrieval.dart -o /tmp/balex-retrieval
 /tmp/balex-retrieval balex /tmp/balex-local.json en /path/to/e5-small-q8_0.gguf
 ```
 
+### Full-census Latin prose retrieval stress test
+
+The [aggregate receipt](benchmarks/balex-full-pool-retrieval.json) uses the
+same verified model and editorial source, all 174 development and 146 test
+pairs, and ranks against every distinct target in the relevant split.
+All 640 distinct inputs were encoded without truncation. No ordering
+or paragraph-distance information enters the rank.
+
+| Direction | Top-1 correct | Length only | Dev margin | Correct/accepted | Coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Latin → English | 127/146 | 7/146 | .01 | 105/106 (99.1%) | 72.6% |
+| English → Latin | 129/146 | 6/146 | .005 | 116/120 (96.7%) | 82.2% |
+
+The earlier pilot margins (.005 forward, zero reverse) are frozen for a
+second evaluation. On the full pool the forward gate retains 117/121
+correct (96.7% precision, 82.9% coverage); reverse retains 129/146.
+Of the 98 test query strings absent from the previous 48-pair pilot,
+forward has 89/98 top-1 and the frozen margin accepts 82, 80 correct
+(97.6% precision, 83.7% coverage). Reverse has 88/98 correct and the
+zero margin accepts all 98. These subset ranks still use the full
+146-target pool, not a smaller subset reranking. All results share
+one work and editorial segmentation, so neither the larger census
+nor held-out-within-work queries establish cross-work generalization.
+
+```sh
+/tmp/balex-retrieval balex /tmp/balex-local.json en /path/to/e5-small-q8_0.gguf --full-balex
+```
+
+The previous pilot remains intact. No reader thresholds, model defaults,
+training data, or published corpus files changed.
+
 Further open-philology candidates are promising but not cleared for
 redistribution: the [Perseids alignment prototypes](https://pubs.perseids.org/alignment-prototypes/)
 list Bodin's Latin/French/English alignment, Aristotle's Greek/Arabic

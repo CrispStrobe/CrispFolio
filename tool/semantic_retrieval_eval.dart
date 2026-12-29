@@ -49,6 +49,22 @@ List<RetrievalResult> rankReferences(
   ];
 }
 
+/// Select already-ranked queries omitted from a previous pilot. Match the
+/// canonical query string rather than row identity (duplicates may share
+/// a query), and retain ranks against the full pool, not a smaller rerank.
+List<RetrievalResult> nonPilotResults(
+  List<RetrievalQuery> queries,
+  List<RetrievalResult> results,
+  List<RetrievalQuery> pilot,
+) {
+  if (queries.length != results.length) throw ArgumentError('Mismatched queries and ranks');
+  final excluded = pilot.map((q) => q.text).toSet();
+  return [
+    for (final (i, q) in queries.indexed)
+      if (!excluded.contains(q.text)) results[i],
+  ];
+}
+
 Map<String, Object> retrievalMetrics(List<RetrievalResult> rows, {double? margin}) {
   if (rows.isEmpty) throw ArgumentError('No queries');
   final accepted = rows.where((r) => margin == null || r.margin > margin).toList();
