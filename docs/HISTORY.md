@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **Parallel editions.** Both edition menus stay visible in columns, lines and word-by-word reading. Shared comparisons offer a combined download for compatible editions. Swapping the base preserves the passage and reading layout.
+- **Release packaging.** Added per-platform publication, archive validation and a final checksum check before promotion. Matched the Linux CrispNLP helper and browser runtime to the pointed Hebrew release.
+- Separated *velle* from *volāre* and checked [four verb homographs on 91 Perseus tokens](LATIN_WORDS.md#checking-homographs-in-perseus), including the alternatives retained after syntax ranking.
+
 - **PARITY-08 & PARITY-06 · Offline-only network audit, portable attributed links, and PR #261 integration.**
   Audited all outbound network paths in `app/lib/` and closed remaining `offlineOnly` bypasses across
   [`CompactDictionaries`](../app/lib/data/compact_dictionaries.dart), remote `TranslationService`

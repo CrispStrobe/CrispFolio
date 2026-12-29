@@ -9,6 +9,7 @@ from unittest.mock import patch
 import zipfile
 
 from release_assets import PAYLOADS, validate
+import web_crispnlp
 
 
 class ReleaseAssets(unittest.TestCase):
@@ -44,6 +45,29 @@ class ReleaseAssets(unittest.TestCase):
         self.assertIn(self.folder / "crispfolio-cli-macos-arm64.tar.gz", args)
         self.assertIn(self.folder / "crispfolio-macos-arm64-appstore.zip", args)
         self.assertFalse(any(str(arg).endswith(".ipa") for arg in args))
+
+    def test_linux_helper_required_in_cli_and_desktop(self):
+        for name in PAYLOADS["linux-x64"]:
+            self.assertIn("crisp-ar", PAYLOADS["linux-x64"][name])
+            self.assertIn("crispnlp.LICENSE", PAYLOADS["linux-x64"][name])
+
+    def test_stage_linux_helper_with_licence(self):
+        data = BytesIO()
+        with tarfile.open(fileobj=data, mode="w:gz") as archive:
+            helper = tarfile.TarInfo("crisp-ar")
+            helper.size = 3
+            archive.addfile(helper, BytesIO(b"exe"))
+        with patch.object(web_crispnlp, "fetch", return_value=data.getvalue()):
+            web_crispnlp.stage_linux(self.folder)
+        binary = self.folder / "crisp-ar"
+        self.assertEqual(binary.read_bytes(), b"exe")
+        self.assertTrue(binary.stat().st_mode & 0o111)
+        self.assertIn("ggml", (self.folder / "crispnlp.LICENSE").read_text())
+
+    def test_helper_digest_mismatch_stops_install(self):
+        with patch.object(web_crispnlp.subprocess, "check_output", return_value=b"changed"):
+            with self.assertRaisesRegex(ValueError, "digest"):
+                web_crispnlp.fetch("fixture", "0" * 64)
 
     def test_wrong_or_empty_payload(self):
         with zipfile.ZipFile(self.folder / "crispfolio-windows-x64.zip", "w") as archive:
