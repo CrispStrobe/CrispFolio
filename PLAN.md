@@ -531,8 +531,11 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
   to the 17 affected variants at the next catalogue update. Keep historical
   pins and local copies intact. Reconcile 277 Friedberg offers covering
   1,297 parts. Check each grant before acquiring additional editions.
-  Implement separate extraction and row correspondence for the Open Siddur
-  Project Aramaic and English Megilat Antiokhos edition.
+  See the [next multilingual batch](docs/OTZAR_NEXT.md): 149 independent
+  Sefaria editions and two Tier B Open Siddur witnesses, with 17 exact HF
+  rights markers. Activate only after the immutable publication receipt.
+  Acquire Radak on Nach through separately verified live API versions (21
+  stale exports); retain unknown Benayahu grants as holds (12 editions).
 
 Keep CI small. Consolidate publication into one job per batch and check the
 published files against their receipts before enabling new downloads.

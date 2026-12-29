@@ -50,6 +50,9 @@ def validate(r):
         if len({p["key"] for p in r["pages"]})!=len(r["pages"]):raise ValueError("duplicate reference key")
         for p in r["pages"]:
             if (not isinstance(p["revision"],int) or p["revision"]<1 or p["url"]!=page_url(p["title"],p["revision"],host) or p["history"]!=history_url(p["title"],host) or not re.fullmatch(r"[a-f0-9]{64}",p["sha256"]) or p["words"]<minimum_words(p.get("selection")) or p["blocks"]<1):raise ValueError("unverified page pin")
+    elif r["provider"]=="opensiddur":
+        from otzar_opensiddur import validate as validate_osp
+        validate_osp(r)
     elif r["provider"]=="pby":
         if (r["licence"]!="LicenseRef-Public-Domain" or not r["source_url"].startswith(PBY_BASE+"/txt/") or r["rights_evidence"]!=PBY_LICENSE or not r["reader_registered"] or r["edition_year"]>1930 or not r["edition_review"]):raise ValueError("unverified PBY mirror")
     else:raise ValueError("unknown source")
@@ -84,6 +87,9 @@ def download(rows,output):
         elif r["provider"]=="sefaria-live":raw=fetch_live(r)
         elif r["provider"]=="wikisource":raw=fetch_payload(r)
         elif r["provider"]=="pby":raw=fetch_pby(r)
+        elif r["provider"]=="opensiddur":
+            from otzar_opensiddur import fetch as fetch_osp
+            raw=fetch_osp(r)
         else:
             archive=get(r["source_url"],"files.dicta.org.il")
             if len(archive)!=r["source_archive_bytes"] or sha(archive)!=r["source_archive_sha256"]:raise ValueError("Dicta archive changed")
@@ -110,7 +116,7 @@ def records(r):
     directory=f"authors/{a}/works/{w}"; ident=f"{a}/{w}/{s}/{v}"
     dicta=r["provider"]=="dicta"
     provider=r["provider"]
-    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":("English Wikisource" if r["language"]=="en" else "Hebrew Wikisource"),"pby":"Project Ben-Yehuda"}[provider]
+    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":("English Wikisource" if r["language"]=="en" else "Hebrew Wikisource"),"pby":"Project Ben-Yehuda","opensiddur":"Open Siddur Project"}[provider]
     url="https://library.dicta.org.il/book/"+r["provider_id"] if dicta else r["source_url"]
     source_credit=(f"{r['author_name']}; {r['title']}; {r['version']}; Dicta – Israel Center for Text Analysis; CC BY-SA 4.0; {url}" if dicta else r["credit"])
     return {
@@ -175,7 +181,7 @@ def apply_quality_corrections(tables,manifest,corrections):
             if record.get("quality_evidence") not in (None,c["evidence"]):raise ValueError("conflicting quality evidence")
             record["quality"]="ocr";record["quality_evidence"]=c["evidence"]
 
-def prepare(rows,output,remote,commit_dir,registry=REG):
+def prepare_catalog(rows,remote,registry=REG):
     tables={t:read_table(remote(f"catalog/{t}.jsonl")) for t in TABLES}
     manifest=read_table(remote("manifest.jsonl"))
     merge(tables,manifest,rows)
@@ -188,6 +194,13 @@ def prepare(rows,output,remote,commit_dir,registry=REG):
         if any(approved.get(h["reader_id"])!=h for h in metadata["rights_holds"]["items"]):
             raise ValueError("unapproved publication rights hold")
         apply_rights_holds(tables,manifest,metadata["rights_holds"])
+    if metadata.get("upstream_rights_holds"):
+        from otzar_upstream_holds_publish import apply
+        apply(tables,manifest,metadata["upstream_rights_holds"])
+    return tables,manifest
+
+def prepare(rows,output,remote,commit_dir,registry=REG):
+    tables,manifest=prepare_catalog(rows,remote,registry)
     out={f"catalog/{t}.jsonl":table_bytes(tables[t]) for t in TABLES}
     out["manifest.jsonl"]=table_bytes(manifest)
     audit=registry.read_bytes();out["audit/otzar_independent_"+sha(audit)+".json"]=audit

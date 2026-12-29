@@ -52,22 +52,24 @@ Future<void> main(List<String> args) async {
     if (r['reader_passages'] != null && pack.passageCount != r['reader_passages']) {
       throw StateError('Reviewed passage count changed: ${r['id']}');
     }
-    if (r['provider'] == 'sefaria' && r['source_structure'] != null) {
+    if ((r['provider'] == 'sefaria' || r['provider'] == 'opensiddur') && r['source_structure'] != null) {
       final source = jsonDecode(utf8.decode(raw)) as Map;
       final allowed = <String>{}, required = <String>{};
       final daf = (source['sectionNames'] as List?)?.firstOrNull == 'Daf';
-      final letters = RegExp(r'[\u05d0-\u05ea]');
+      final letters = ['en', 'fr'].contains(r['language'])
+          ? RegExp(r'[A-Za-z\u00c0-\u024f\u1e00-\u1eff]')
+          : RegExp(r'[\u05d0-\u05ea]');
       final tags = RegExp(r'<[^>]*>');
-      bool hebrew(Object? node) => switch (node) {
+      bool textBearing(Object? node) => switch (node) {
         final String s => letters.hasMatch(s.replaceAll(tags, '')),
-        final List xs => xs.any(hebrew),
-        final Map xs => xs.values.any(hebrew),
+        final List xs => xs.any(textBearing),
+        final Map xs => xs.values.any(textBearing),
         _ => false,
       };
       void record(List<String> path, Object? node) {
         final ref = path.join('.');
         if (!allowed.add(ref)) throw StateError('Ambiguous source reference: $ref');
-        if (hebrew(node)) required.add(ref);
+        if (textBearing(node)) required.add(ref);
       }
       void visit(Object? node, List<String> path, int depth) {
         switch (node) {
@@ -93,6 +95,12 @@ Future<void> main(List<String> args) async {
       if (refs.length != actual.length || !allowed.containsAll(actual) || !actual.containsAll(required)) {
         throw StateError('Source passage references shifted or lost: ${r['id']} '
           'missing=${required.difference(actual).take(5)} unexpected=${actual.difference(allowed).take(5)}');
+      }
+    }
+    if (r['provider'] == 'opensiddur') {
+      final notes = pack.annotations.where((a) => a.type == 'note').length;
+      if (notes != r['source_structure']['notes']) {
+        throw StateError('Open Siddur notes lost: ${r['id']} ($notes)');
       }
     }
     if (r['provider'] == 'dicta') {
