@@ -4,6 +4,7 @@ const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
+const INTEGRITY = /*__CRISPFOLIO_INTEGRITY__*/ {};
 const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
   './',
   './index.html',
@@ -35,9 +36,13 @@ self.addEventListener('install', event => {
       while (queue.length && !failure) {
         const path = queue.shift();
         try {
-          // Revalidate the HTTP cache, including assets the page just loaded.
-          // An unchanged response can reuse its body after a 304.
-          await cache.add(new Request(path, {cache: 'no-cache'}));
+          // Fetch the small entry points afresh. A mixed deployment must
+          // fail installation even when the stale response has status 200.
+          // Larger assets can still reuse their HTTP cache body after a 304.
+          const integrity = INTEGRITY[path];
+          await cache.add(new Request(path, integrity
+            ? {cache: 'reload', integrity}
+            : {cache: 'no-cache'}));
         } catch (error) {
           failure = error;
         }

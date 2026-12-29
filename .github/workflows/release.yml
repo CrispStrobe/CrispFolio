@@ -64,6 +64,22 @@ jobs:
           git -C "$current" checkout -q --detach HEAD
           git -C "$current" worktree add -q --detach "$previous" HEAD^
           nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous"
+          # Test pending worker changes on the same fixtures, without a
+          # Flutter rebuild. Never write to the published branch.
+          cp "$current/sw.js" "$RUNNER_TEMP/published-sw.js"
+          cp app/web/sw.js "$current/sw.js"
+          PYTHONPATH=tool python3 - "$current" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          from web_startup import write_service_worker
+          site = Path(sys.argv[1])
+          version = json.loads((site / "version.json").read_text())
+          write_service_worker(site, version["version"] + "-" + version["gitHash"])
+          PYTHON
+          if ! cmp -s "$current/sw.js" "$RUNNER_TEMP/published-sw.js"; then
+            echo "Testing pending service worker against published files"
+            nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous"
+          fi
       - name: Measure cold Arabic reader and first word lookup
         run: |
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"

@@ -1,5 +1,7 @@
 """Prepare startup resource hints and the offline shell for Flutter web releases."""
 
+import base64
+import hashlib
 import json
 import sys
 from html import escape
@@ -8,6 +10,7 @@ from urllib.parse import quote
 
 MARKER = "<!-- Flutter startup resources -->"
 SW_VERSION_TOKEN = "__CRISPFOLIO_CACHE_VERSION__"
+SW_INTEGRITY = "/*__CRISPFOLIO_INTEGRITY__*/ {}"
 SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 
 # Directories with large optional corpora or on-demand codecs are cached at
@@ -58,7 +61,7 @@ def write_service_worker(site: Path, version: str) -> list[str]:
     if not sw.is_file():
         raise ValueError(f"Missing service worker template {sw}")
     template = sw.read_text(encoding="utf-8")
-    if SW_VERSION_TOKEN not in template or SW_PRECACHE_MARKER not in template:
+    if any(token not in template for token in (SW_VERSION_TOKEN, SW_PRECACHE_MARKER, SW_INTEGRITY)):
         raise ValueError("Service worker template is missing required placeholders")
 
     urls = ["./"]
@@ -77,6 +80,14 @@ def write_service_worker(site: Path, version: str) -> list[str]:
             continue
         urls.append("./" + "/".join(quote(part) for part in rel.parts))
 
+    # Limit browser-side integrity buffering to the small entry points.
+    integrity = {}
+    for name in ("index.html", "version.json", "flutter_bootstrap.js", "main.dart.mjs"):
+        if "./" + name in urls:
+            digest = hashlib.sha256((site / name).read_bytes()).digest()
+            integrity["./" + name] = "sha256-" + base64.b64encode(digest).decode("ascii")
+    integrity["./"] = integrity["./index.html"]
+    template = template.replace(SW_INTEGRITY, json.dumps(integrity))
     prefix, rest = template.split(SW_PRECACHE_MARKER, 1)
     end_bracket = rest.find("];")
     if end_bracket < 0:
