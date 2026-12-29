@@ -15,7 +15,7 @@ All 50 record Arun Prasad's digital work, direct export from Ambuda's proofing e
 
 The export listed 90 Śaṅkara-attributed texts under CC0, with 28 in the short-treatise collection. Of those 28, the current selection excludes seven. [Aparokṣānubhūti](https://ambuda.org/texts/aparokshanubhuti/) and [Praśnottararatnamālikā](https://ambuda.org/texts/prashnottararatnamalika/) include supplied readings. [Ekaślokī](https://ambuda.org/texts/ekashloki/) and [Tattvopadeśa](https://ambuda.org/texts/tattvopadesha/) encode editorial alternatives. [Svātmaprakāśikā](https://ambuda.org/texts/svatmaprakashika/) has additional notes and supplied text. [Pañcīkaraṇa](https://ambuda.org/texts/pancikaranam/) has embedded quotation markup and a spelling discrepancy in the colophon. [Brahmānucintana](https://ambuda.org/texts/brahmanucintanam/) lacks a tagged colophon. These need textual review before extending the importer. Other collections were outside this selection.
 
-## Buddhist and Jain candidates held for review
+## Buddhist and Jain witnesses reviewed
 
 Ambuda's [Saundarānanda](https://ambuda.org/texts/saundaranandam/) is a third-party import with an unresolved availability field. Its [Bodhicaryāvatāra](https://ambuda.org/texts/bodhicaryavatara/) retains the GRETIL [noncommercial share-alike licence](https://creativecommons.org/licenses/by-nc-sa/4.0/) with an empty source bibliography. Neither qualifies for the CC0 batches.
 
@@ -23,7 +23,7 @@ The seven linked SARIT files below were inspected at commit `1eac9ee0b055c8d1114
 
 | Witness | Print edition and specific follow-up |
 | --- | --- |
-| [Aśvaghoṣa, Buddhacarita](https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/asvaghosa-buddhacarita.xml) | E. H. Johnston, Calcutta 1935. Strongest next candidate for a separate share-alike batch. SARIT and Peter Schreiner hold the digital credit. There are 1,020 verse groups, 13 English notes and no paragraph tags. The text ends at 14.31. Preserve that boundary and review the embedded variant and sandhi markers before producing a reading edition. |
+| [Aśvaghoṣa, Buddhacarita](https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/asvaghosa-buddhacarita.xml) | E. H. Johnston, Calcutta 1935. Published in the second SARIT batch described below. SARIT and Peter Schreiner hold the digital credit. There are 1,020 verse groups, 13 English notes and no paragraph tags. The text ends at 14.31. The reader retains that boundary, variants and sandhi markers. |
 | [Dharmakīrti with Manorathanandin](https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/pramanavarttikavrtti.xml) | Rāhula Sāṅkṛtyāyana, Patna, 1938–1940. The commentary and base work share one file with 2,413 notes. Identify the source of the notes, then map base verses to commentary before indexing them separately. |
 | [Jitāri, Nairātmyasiddhi](https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/jitari-nairatmyasiddhi.xml) | Gudrun Bühnemann, Vienna 1982. Three German notes accompany the nine Sanskrit paragraphs. Check the provenance of those editorial additions and permission for the print-derived layer. |
 | [Pūjyapāda, Sarvārthasiddhi](https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/pujyapada-sarvarthasiddhi.xml) | Phūlcandra Śāstrī, fifth edition, Delhi 1991. Jayandra Soni's digital edition excludes the printed Hindi translation. Review 63 notes and confirm the boundary of the modern editorial contribution. |
@@ -60,3 +60,24 @@ The [second Śaṅkara batch](../tool/mtp_shankara_a02.json) includes ten more f
 Each numbered verse group opens as one passage. These local addresses do not establish correspondence to a translation. Earlier packs retain their original anchors. The XML preserves editorial alternatives. This batch admits supplied spacing, punctuation and Devanagari numerals. Nine other first-pass candidates remain outside the selection because of missing colophons, notes, unclear readings or mixed script.
 
 Run `python tool/mirror_mtp_shankara.py --batch a02 --verify-revision bb1eaf862a2ac6b7e3a633ce8a2b2d26bd3b23d7` to check the immutable files, registry, catalogue and manifest.
+
+
+## Buddhacarita in Sanskrit and English
+
+Both editions are optional Tier B downloads. Open both in **Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts**. Choose **Switch edition at this passage** on a matched verse. Numbers belong to their respective editions. The comparison shows both numbers when they differ.
+
+* [SARIT Sanskrit](../tool/mtp_sarit_b02.json) retains Peter Schreiner’s unmodified IAST TEI under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The base is E. H. Johnston’s 1935 edition with variants from Cowell. The file is incomplete at the beginning and stops at 14.31. It has 1,011 double-bar addresses, eight Cowell-only groups and a terminal note group. The reader keeps all 13 notes, sandhi markers, lacunae and inline variants. A single bar followed by a Cowell number does not create a base-edition address. There is no interpolation across the jump from 1.24 to 1.40.
+* [English extraction](../tool/mtp_cowell.json) takes the 1,037 numbered English paragraphs from [Ancient Buddhist Texts](https://ancient-buddhist-texts.net/Texts-and-Translations/Buddhacarita/index.htm). The [publisher’s notice](https://ancient-buddhist-texts.net/Miscellaneous/Copyright-Notice.htm) identifies Cowell’s work as public domain. The digital presentation credits Ānandajoti Bhikkhu. The adapted file retains [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) for the added editorial work. It excludes the introduction, notes, layout, fonts, images and the later continuation from Tibetan and Chinese. It stops before the second paragraph numbered 32 in Book XIV. In Book IX, the two runs of 42–51 have suffixes a and b. Printed numbers remain visible.
+
+The English extraction tests the adjacent Sanskrit against the proposed SARIT address. An explicit alternative number takes precedence. The comparison strips editorial markers, folds diacritics and requires a character sequence similarity of at least 0.75. This threshold filters structural candidates only. It is not a calibrated probability. The SARIT note at 11.29 identifies the reversal at 11.29–30. The importer checks the coal and dream comparisons and switches these two targets accordingly. No nearest-neighbour fallback is allowed.
+
+Of 1,009 reversible links, 835 have identical addresses and 174 have different addresses. Unmatched English paragraphs remain readable. They are 1.5–24, 1.44–45, 4.87, 10.33, 12.71, 12.89 and 14.21–22. This comparison does not certify translation accuracy.
+
+To reproduce the files, run the following from the repository root.
+
+```sh
+python tool/mirror_mtp_sarit.py --batch b02 --output STAGE
+python tool/mirror_mtp_cowell.py --output STAGE
+FOLIO_BUDDHACARITA_STAGE=STAGE python -m unittest discover -s tool -p 'test_mtp*.py'
+FOLIO_BUDDHACARITA_STAGE=STAGE dart test packages/folio_tools/test/edition_switch_test.dart
+```

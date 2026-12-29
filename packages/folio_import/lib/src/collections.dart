@@ -2622,10 +2622,11 @@ final List<Collection> collections = [
   if (index.hasMtpSanskritB && !storeBuild)
     Collection(
       id: 'mtp-sanskrit-b',
-      title: 'Sanskrit philosophy · SARIT',
-      about: 'IAST editions with original commentary. Optional Tier B downloads.',
+      title: 'Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts',
+      about: 'IAST editions, commentaries and Cowell’s English Buddhacarita. Optional Tier B.',
+      licenceSummary: 'CC BY-SA 3.0 or 4.0 per edition',
       licence: 'CC-BY-SA-3.0',
-      credit: 'SARIT and per-edition editors',
+      credit: 'SARIT, Ancient Buddhist Texts and per-edition editors',
       source: 'https://github.com/sarit/SARIT-corpus',
       build: _mtpWitness,
     ),

@@ -739,12 +739,13 @@ def main() -> int:
     restore_neoplatonic(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vn_replacements import restore as restore_vn_replacements
     restore_vn_replacements(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_cowell import restore as restore_mtp_cowell
     from mirror_mtp_sarit import restore as restore_mtp_sarit
     from mirror_mtp_ambuda import restore as restore_mtp_ambuda
     from mirror_mtp_shankara import restore as restore_mtp_shankara
     from mirror_mtp_venkatesha import restore as restore_mtp_venkatesha
     from publish_mtp_macaulay import restore as restore_mtp_macaulay
-    for restore in (restore_mtp_sarit, restore_mtp_ambuda, restore_mtp_shankara, restore_mtp_venkatesha, restore_mtp_macaulay):
+    for restore in (restore_mtp_sarit, restore_mtp_cowell, restore_mtp_ambuda, restore_mtp_shankara, restore_mtp_venkatesha, restore_mtp_macaulay):
         restore(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from spiritual_texts import restore as restore_spiritual_texts
     restore_spiritual_texts(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})

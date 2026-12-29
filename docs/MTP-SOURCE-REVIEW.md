@@ -16,7 +16,7 @@ All three witnesses passed HF publication and independent readback. The reader v
 
 ## Structural alignment pilot (MTP-05)
 
-The [Johnston interpretation](https://www.gutenberg.org/ebooks/2526) adds English to the two Sanskrit editions. The [1912 work](https://openlibrary.org/works/OL42718381W/The_Yoga_sutras_of_Patanjali) is public domain. The [pinned 200,113-byte file](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/267ff244c0629d16b4d8ab8b432556da15613fc5) retains the Project Gutenberg licence and credits. Its own [registry](../tool/spiritual_yoga.json) and revision receipt are independent of the earlier spiritual texts. The reader lists it under **Theology, letters and spiritual writings**. Download both Sanskrit editions from **Sanskrit philosophy · SARIT** in the non-store build to switch among all three. Reimport older local SARIT packs to obtain the newly recovered references.
+The [Johnston interpretation](https://www.gutenberg.org/ebooks/2526) adds English to the two Sanskrit editions. The [1912 work](https://openlibrary.org/works/OL42718381W/The_Yoga_sutras_of_Patanjali) is public domain. The [pinned 200,113-byte file](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/267ff244c0629d16b4d8ab8b432556da15613fc5) retains the Project Gutenberg licence and credits. Its own [registry](../tool/spiritual_yoga.json) and revision receipt are independent of the earlier spiritual texts. The reader lists it under **Theology, letters and spiritual writings**. Download both Sanskrit editions from **Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts** in the non-store build to switch among all three. Reimport older local SARIT packs to obtain the newly recovered references.
 
 | Edition pair | Bidirectional sūtra matches |
 |---|---:|
@@ -62,11 +62,13 @@ Both variants passed full immutable HF readback. The reader offers only the TEI.
 
 ## Verified reader catalogue · 29 December 2026
 
-All 112 pinned reader files (3,879,267 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
+All 114 pinned reader files (4,423,271 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
 
 | Edition | Reader texts | Immutable HF revision |
 |---|---:|---|
-| SARIT | 3 | 8bb0e6eccfe2a68d685b0c623ee83b7cc4b1011b |
+| [Buddhacarita Sanskrit](MTP-INDIC-REVIEW.md#buddhacarita-in-sanskrit-and-english) | 1 | c648de6fdd6fa63c507e2b52744348be9e38d445 |
+| Buddhacarita English | 1 | 658e8c03b2203e419b04701ad0507fa9aa4ccdfd |
+| SARIT philosophy | 3 | 8bb0e6eccfe2a68d685b0c623ee83b7cc4b1011b |
 | Macaulay | 1 | 53879f98fbbf37d88e2d05e9874eb2b66d1fc68d |
 | Upaniṣads | 29 | 0e24372efd944a008410ffeed358d0c452dc7ca2 |
 | Śaṅkara-attributed treatises | 21 | d3d6fa6ebf2779707c4b96eeeaff53f49f8de7d2 |
@@ -79,4 +81,4 @@ Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskr
 
 ### Upaniṣad extension
 
-Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and three Tier B editions. Each batch has its own immutable revision and registry digest.
+Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and five Tier B editions including the Buddhacarita pair. Each batch has its own immutable revision and registry digest.
