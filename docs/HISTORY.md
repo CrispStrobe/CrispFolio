@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **Study navigation.** Added a menu for the visible word, passage or
+  reading aids sections in the reader’s saved order. Choosing a section
+  opens and focuses it without changing its saved collapse setting. Added
+  keyboard, narrow pane and reload checks.
+- **Arabic dictionary evidence.** Split possible dictionary matches into a
+  separate section, collapsed by default. A guessed root can suggest a
+  Lisān article. Direct matches, including Lane, remain in Dictionary
+  articles. Suggested roots and their concordance links stay together.
+
 - **[Latin vocabulary and dictionary updates](LATIN_WORDS.md#medieval-latin).** Expanded lower-frequency nouns, ordinal numbers, pronominal adjectives and irregular verbs. Verified 16 Whitaker headwords against the pinned source and compared PROIEL and Index Thomisticus results.
 
 - **Manuscript research.** Added a multi-witness selector and IIIF canvas badges in the apparatus, a quotation candidate detector with span evaluation and a shelfmark reconciliation library that retains conflicts.
