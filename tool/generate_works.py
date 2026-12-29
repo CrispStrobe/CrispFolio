@@ -1141,12 +1141,18 @@ def reichenau_ground_truth():
 
 
 def lta_annotated():
-    receipt = json.loads(read(HERE + '/tool/medieval_lta_expansion_published.json'))
+    yield from _lta_batch('expansion')
+    if os.path.exists(HERE + '/tool/medieval_lta_monastic_published.json'):
+        yield from _lta_batch('monastic')
+
+
+def _lta_batch(batch):
+    receipt = json.loads(read(HERE + f'/tool/medieval_lta_{batch}_published.json'))
     revision = receipt['revision']
     if (not re.fullmatch(r'[0-9a-f]{40}', revision)
             or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', receipt['receipt'])):
         raise ValueError('Unpinned LTA expansion')
-    audit = json.loads(read(HERE + '/tool/medieval_lta_expansion_audit.json'))
+    audit = json.loads(read(HERE + f'/tool/medieval_lta_{batch}_audit.json'))
     approved = {'lta-annotated.' + e['id'].lower().replace('_', '-'): e
                 for e in audit['editions'] if e['decision'] == 'publish-tier-b'}
     if len(receipt['files']) != len(approved) or {w['id'] for w in receipt['files']} != set(approved):
@@ -1157,7 +1163,7 @@ def lta_annotated():
                 or w['licence'] != 'CC-BY-NC-4.0'
                 or w['tier'] != 'B' or w['language'] != 'la'
                 or w['quality'] not in ('annotated-analytical-tei', 'annotated-edition-tei')
-                or not w['path'].endswith('/la-tei.xml') or w['bytes'] <= 0
+                or w['path'] != f"authors/{e['author_id']}/works/{e['work_id']}/lta-{e['id'].replace('_','-')}/la-tei.xml" or w['bytes'] <= 0
                 or not re.fullmatch(r'[0-9a-f]{64}', w['sha256'])):
             raise ValueError('Unverified LTA reader edition ' + w['id'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
