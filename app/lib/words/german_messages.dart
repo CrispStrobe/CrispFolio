@@ -2,6 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection":
+      "Gemeinfrei, CC BY, CC BY-SA oder CC BY-NC-SA je nach Auswahl",
   "Theology, letters and spiritual writings": "Theologie, Briefe und geistliche Schriften",
   "Latin and French editions, historical English translations and selections.":
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
