@@ -754,6 +754,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
             tr('Notes'),
             available: show(_StudyTask.notes) || task == _StudyTask.notes,
             builder: () => [
+              PassagePlaces(_pack, passage, lastPassage),
               if (task == _StudyTask.notes)
                 Wrap(
                   children: [
@@ -1859,3 +1860,36 @@ String _variantKindLabel(VariantKind kind) => switch (kind) {
   VariantKind.lacuna => tr('Lacuna'),
   VariantKind.unclear => tr('Uncertain'),
 };
+
+/// Keep gazetteer expansions out of the running text in both reader views.
+class PassagePlaces extends StatelessWidget {
+  const PassagePlaces(this.pack, this.first, this.last, {super.key});
+
+  final Pack pack;
+  final int first, last;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = <String>{};
+    for (var p = first; p <= last; p++) {
+      for (final a in pack.annotationsOf(p)) {
+        if (a.type != 'place' || a.start >= a.end) continue;
+        final label = a.data['text']?.trim();
+        if (label == null || label.isEmpty) continue;
+        final name = pack.text(a.start, a.end);
+        entries.add('$name · $label');
+      }
+    }
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      leading: const Icon(Icons.place_outlined),
+      title: Text(tr('Places')),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final entry in entries)
+          Padding(padding: const EdgeInsets.only(bottom: 8), child: SelectableText(entry)),
+      ],
+    );
+  }
+}

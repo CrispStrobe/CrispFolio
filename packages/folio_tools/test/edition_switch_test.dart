@@ -262,6 +262,37 @@ void main() {
   }
 
   // Optional local audit. Supply one pack reference per line, in reading order.
+  final lysias = Platform.environment['FOLIO_LYSIAS_STAGE'];
+  if (lysias != null) {
+    test('all 34 Lysias pairs share unique bidirectional section addresses', () async {
+      final collection = collections.singleWhere((c) => c.id == 'perseus-greek');
+      final works = await worksOf(collection);
+      var sections = 0;
+      for (var n = 1; n <= 34; n++) {
+        final stem = 'tlg0540.tlg${n.toString().padLeft(3, '0')}.perseus-';
+        Future<Pack> load(String version) async {
+          final work = works.singleWhere((w) => w.id == '$stem$version');
+          final result = await collection.entry(work).build((uri, {range}) async {
+            expect(uri.path, endsWith('/${work.id}.xml'));
+            return File('$lysias/${work.id}.xml').readAsBytes();
+          });
+          return Pack.open(result.pack.build());
+        }
+
+        final gr = await load('grc2'), en = await load('eng2');
+        expect(gr.passageCount, greaterThan(0));
+        expect(gr.passageCount, en.passageCount);
+        for (var i = 0; i < gr.passageCount; i++) {
+          final hit = editionPassages(gr, i, en)!;
+          expect(hit.exact, isTrue);
+          expect(editionPassages(en, hit.passages.single, gr)!.passages, [i]);
+        }
+        sections += gr.passageCount;
+      }
+      expect(sections, 1116);
+    }, timeout: const Timeout(Duration(minutes: 2)));
+  }
+
   final dir = Platform.environment['FOLIO_HERODOTUS_REFS'];
   if (dir != null) {
     test('complete Herodotus reference lists round-trip across all three editions', () {
