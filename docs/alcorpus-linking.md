@@ -171,4 +171,4 @@ dart test packages/folio_tools/test/parallel_history_test.dart
 
 ### Using saved links as bounds
 
-When the only suggestion is based on whole-text position, two saved links can narrow the search. The reader estimates the corresponding token by relative length inside the nearest surrounding links. It excludes both endpoints and never extrapolates. Crossing or ambiguous links disable interpolation. Changed endpoints are ignored. These estimates remain unverified and are recalculated after cache lookup, so removing a link takes effect on the next comparison.
+When the only suggestion is based on whole-text position, two saved links can narrow the search. The reader estimates the corresponding token by relative length inside the nearest surrounding links. It excludes both endpoints and never extrapolates. A crossing or ambiguous link disables interpolation wherever it conflicts with either boundary. Reordering entirely before or after both bounds in both editions leaves the interval usable. Changed endpoints are ignored. These estimates remain unverified and are recalculated after cache lookup, so removing a link takes effect on the next comparison.
