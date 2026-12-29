@@ -383,6 +383,45 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('enabling accessibility exposes word buttons on an already painted row', (
+    tester,
+  ) async {
+    final pack = Pack.open(
+      (PackBuilder(info('ar', 'ar', 'plain'))
+            ..passage('1')
+            ..token('النبوة'))
+          .build(),
+    );
+    final tapped = <int>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: InterlinearText(
+            pack: pack,
+            units: interlinear(pack, 0),
+            size: 18,
+            onWord: tapped.add,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('النبوة'), findsNothing);
+    await tapInterlinear(tester, 'النبوة');
+    final handle = tester.ensureSemantics();
+    try {
+      await tester.pumpAndSettle();
+      expect(find.text('النبوة'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('النبوة')), findsWidgets);
+      await tester.tap(find.text('النبوة'));
+    } finally {
+      handle.dispose();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('النبوة'), findsNothing);
+    await tapInterlinear(tester, 'النبوة');
+    expect(tapped, [0, 0, 0]);
+  }, semanticsEnabled: false);
+
   testWidgets('tapping any word column in InterlinearText selects its exact token', (tester) async {
     final pack = Pack.open(
       (PackBuilder(info('gr', 'grc', 'bible'))

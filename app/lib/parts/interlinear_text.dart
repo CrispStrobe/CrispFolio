@@ -128,6 +128,22 @@ class _InterlinearTextState extends State<InterlinearText> {
   static const _unitPadding = EdgeInsets.symmetric(horizontal: 5, vertical: 2);
   static const _highlightRadius = BorderRadius.all(Radius.circular(6));
 
+  @override
+  void initState() {
+    super.initState();
+    SemanticsBinding.instance.addSemanticsEnabledListener(_semanticsChanged);
+  }
+
+  // Web accessibility can be enabled after the first canvas frame. Rebuild
+  // mounted rows so each word immediately exposes its own tap action.
+  void _semanticsChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    SemanticsBinding.instance.removeSemanticsEnabledListener(_semanticsChanged);
+    super.dispose();
+  }
+
   Pack? _cachedPack;
   List<InterlinearUnit>? _cachedUnitsInput;
   Pack? _cachedTranslation;
@@ -727,7 +743,7 @@ class _InterlinearTextState extends State<InterlinearText> {
   }
 }
 
-typedef _PainterKey = (String, TextStyle, TextDirection, TextScaler, int, Color?);
+typedef _PainterKey = (String, TextStyle, TextDirection, TextScaler, double, Color?);
 
 /// Shared bounded LRU cache of laid-out [TextPainter]s for interlinear word
 /// lines. Reuses shaped paragraphs across verses (stopwords, transliterations,
@@ -744,8 +760,8 @@ class _InterlinearPainterCache {
     double maxWidth,
     Color? unsureColor,
   ) {
-    final maxWKey = maxWidth.isFinite ? maxWidth.floor() : -1;
-    final key = (text, style, dir, scaler, maxWKey, unsureColor);
+    // A fractional width change can wrap a line and move the hit targets.
+    final key = (text, style, dir, scaler, maxWidth, unsureColor);
     final hit = _entries.remove(key);
     if (hit != null) {
       _entries[key] = hit;
