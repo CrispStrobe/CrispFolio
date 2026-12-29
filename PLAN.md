@@ -32,8 +32,9 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
-- [ ] Rank ambiguous readings by contextual part of speech and agreement. Measure first lemma, full morphology, heads and relations separately on held-out biblical, classical and medieval texts. Retain alternatives and respect edition tags.
-- [ ] Review frequent unknown forms, names, spelling variants and dictionary misses by corpus. Measure whether the correct article opens for each source and target language.
+- [x] Rank Latin readings by predicted syntax and agreement, retain alternatives, preserve edition tags and handle tokenization differences. [PROIEL and Vulgate results](docs/LATIN_WORDS.md#contextual-ranking-in-sentence-study).
+- [ ] Evaluate first lemma, full morphology, heads and relations on independent biblical, classical and medieval texts with documented training exclusions. Review failure cases for subtypes and coordinated phrases.
+- [ ] Extend lexical coverage for missing nouns (*holocaustum*, *peccator*), ordinals (*tertius*, *septimus*) and pronominal adjectives (*alter*). Measure whether each dictionary opens the correct article by source and target language.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Test contextual vowel length on independent prose and verse before adding a Latin display layer.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.

@@ -25,6 +25,7 @@ export 'src/genealogy.dart';
 export 'src/incunabula.dart';
 export 'src/interlinear.dart';
 export 'src/judaeo_arabic.dart';
+export 'src/latin_context.dart';
 export 'src/latin_verbs.dart';
 export 'src/lemmatizer.dart';
 export 'src/lexicon.dart';
