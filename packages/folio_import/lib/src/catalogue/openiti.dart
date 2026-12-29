@@ -2,7 +2,7 @@ part of '../catalogue.dart';
 
 const _eiwOpenItiMirror =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    '4948707af39b4c7b667b7c354fc3004e37c656d8/';
+    '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5/';
 
 // Optional Tier B downloads only. No corpus bytes or prebuilt packs in the app.
 CatalogueEntry _openItiReading({
@@ -59,6 +59,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0243HarithMuhasibi.AdabNufus.JK000850-ara1',
+      mirror: 'authors/al-muhasibi/works/adab-al-nufus/eiw-openiti-d53b757dc48f/original.txt',
       editionLabel: 'ʿAbd al-Qādir Aḥmad ʿAṭā, Dār al-Ǧīl, Beirut 1984',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -74,6 +75,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0243HarithMuhasibi.MaiyyatCaql.JK000802-ara1',
+      mirror: 'authors/al-muhasibi/works/maiyyat-al-aql/eiw-openiti-bf33b07f0d3e/original.txt',
       editionLabel: 'Ḥusayn al-Qūwatlī, Dār al-Kindī / Dār al-Fikr, Beirut, 2nd ed., 1398 AH',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -89,6 +91,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0204Shafici.JimacCilm.JK000249-ara1',
+      mirror: 'authors/al-shafii/works/jima-al-ilm/eiw-openiti-1836840993df/original.txt',
       editionLabel: 'Dār al-Kutub al-ʿIlmiyya, Beirut, 1st ed., 1405 AH',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -104,6 +107,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0204Shafici.SunanMathura.JK000677-ara1',
+      mirror: 'authors/al-shafii/works/al-sunan-al-mathura/eiw-openiti-fc756c45abb3/original.txt',
       editionLabel: 'ʿAbd al-Muʿṭī Amīn Qalʿaǧī, Dār al-Maʿrifa, Beirut, 1st ed., 1406 AH',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -119,6 +123,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0224QasimIbnSallam.Amthal.Shamela0000135-ara1',
+      mirror: 'authors/abu-ubayd/works/kitab-al-amthal-abu-ubayd/eiw-openiti-f413feb4750a/original.txt',
       editionLabel:
           'ʿAbd al-Maǧīd Qaṭāmiš, Dār al-Maʾmūn li-l-Turāṯ, 1st ed., 1980',
       sourceReview:
@@ -135,6 +140,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0246QasimRassi.DalilKabir.Zaydiyya0000075BK1-ara1',
+      mirror: 'authors/al-qasim-al-rassi/works/al-dalil-al-kabir/eiw-openiti-c2cfea171a98/original.txt',
       editionLabel: 'Zaydiyya electronic Majmūʿ, individual treatise; print edition unconfirmed',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -150,6 +156,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0246QasimRassi.RaddCalaZindiq.Zaydiyya0000075BK4-ara1',
+      mirror: 'authors/al-qasim-al-rassi/works/refutation-of-ibn-al-muqaffa/eiw-openiti-e76ad016a628/original.txt',
       editionLabel: 'Zaydiyya electronic Majmūʿ, individual treatise; print edition unconfirmed',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -166,6 +173,10 @@ final _openItiReadings = [
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file:
           '0298HadiIlaHaqqYahya.CadlWaTawhid.Zaydiyya0000076BK2-ara1.completed',
+      mirror: 'authors/al-hadi-yahya/works/kitab-al-adl-wa-l-tawhid/eiw-openiti-a2d999c505f9/original.txt',
+      editionLabel: 'Majd al-Dīn al-Muʾayyadī edition, Zaydiyya electronic Majmūʿ; pagination differs from known reprints',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
       digest:
           'a2d999c505f98b70702e5d5c8cbb57b9fbbd2d4524853754e2943f788b098fb3',
       size: 97840,
@@ -178,6 +189,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0298HadiIlaHaqqYahya.UsulDin.Zaydiyya0000076BK9-ara1.completed',
+      mirror: 'authors/al-hadi-yahya/works/kitab-usul-al-din/eiw-openiti-d1a562141bab/original.txt',
       editionLabel: 'Majd al-Dīn al-Muʾayyadī edition, Zaydiyya electronic Majmūʿ; pagination differs from known reprints',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -193,6 +205,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0255Jahiz.HakamaynWaTaswibCali.Shamela0010709BK3-ara2.mARkdown',
+      mirror: 'authors/al-jahiz/works/risala-fi-al-hakamayn/eiw-openiti-67561804a59c/original.txt',
       editionLabel: 'al-Rasāʾil al-siyāsiyya, Dār wa-Maktabat al-Hilāl, Beirut, pp. 337–399; source marks lacunae',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
@@ -208,6 +221,7 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0255Jahiz.Futya.Shamela0010670BK10-ara2.mARkdown',
+      mirror: 'authors/al-jahiz/works/risalat-al-futya/eiw-openiti-71e8104b4842/original.txt',
       editionLabel: 'al-Rasāʾil al-adabiyya, Dār wa-Maktabat al-Hilāl, Beirut, 2nd ed., 1423 AH, pp. 245–253',
       sourceReview:
           'OpenITI cleaned primary text; independent print collation pending.',
