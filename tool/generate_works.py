@@ -854,7 +854,9 @@ def scta():
         key = 'scta.' + work['id'].lower()
         if key in pins:
             yield pins.pop(key)
-        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio'}:
+        # No live fallback for works with known NoDerivatives components.
+        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio',
+                         'scta.dinkelsbuhllectura', 'scta.hiltalingencommentary'}:
             yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
                       work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
     yield from pins.values()
