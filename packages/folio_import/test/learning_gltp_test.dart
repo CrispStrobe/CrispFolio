@@ -8,7 +8,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
 const revision = '66a42196eb9a4911fad56a3f22ddbbc9df1e4715';
-const String? supplementRevision = null;
+const supplementRevision = 'e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf';
 const prefix = 'learning/tier-b/gltp';
 const base = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve';
 const vocabulary = 'gltp-stoffel-epitome-vocabulary';
@@ -33,13 +33,8 @@ void main() {
     for (final entry in entries) {
       final info = entry.info();
       final pin = info.id.startsWith('gltp-') ? supplementRevision : revision;
-      if (pin == null) {
-        expect(info.source, endsWith('/tree/${info.revision}'));
-        expect(info.revision, matches(RegExp(r'^[0-9a-f]{40}$')));
-      } else {
-        expect(info.revision, pin);
-        expect(info.source, '$base/$pin/$prefix/${info.id}/source.json');
-      }
+      expect(info.revision, pin);
+      expect(info.source, '$base/$pin/$prefix/${info.id}/source.json');
       expect(info.language, translations.containsKey(info.id) ? 'en' : 'grc');
       if (translations.containsKey(info.id)) expect(info.translator, translations[info.id]);
       expect(info.references, info.id == vocabulary ? 'lexicon' : 'plain');
@@ -53,12 +48,7 @@ void main() {
         }),
         throwsFormatException,
       );
-      if (pin == null) {
-        expect(visited.single.host, 'raw.githubusercontent.com');
-        expect(visited.single.pathSegments[2], info.revision);
-      } else {
-        expect(visited.single.toString(), startsWith('$base/$pin/$prefix/${info.id}/'));
-      }
+      expect(visited.single.toString(), startsWith('$base/$pin/$prefix/${info.id}/'));
     }
   });
 
@@ -90,12 +80,7 @@ void main() {
           final name = uri.pathSegments.last;
           loaded.add(name);
           final file = files.singleWhere((file) => file['filename'] == name);
-          expect(
-            uri.toString(),
-            batch.pin == null
-                ? 'https://raw.githubusercontent.com/${source['repo']}/${source['source_revision']}/${file['path']}'
-                : '$base/${batch.pin}/$prefix/$id/$name',
-          );
+          expect(uri.toString(), '$base/${batch.pin}/$prefix/$id/$name');
           final bytes = await fixtureFile(file).readAsBytes();
           expect(sha256.convert(bytes).toString(), file['sha256']);
           expect(bytes.length, file['bytes']);
@@ -104,13 +89,8 @@ void main() {
         expect(loaded, files.map((file) => file['filename']));
         final pack = Pack.open(result.pack.build());
         final info = pack.info;
-        expect(info.revision, batch.pin ?? source['source_revision']);
-        expect(
-          info.source,
-          batch.pin == null
-              ? 'https://github.com/${source['repo']}/tree/${source['source_revision']}'
-              : '$base/${batch.pin}/$prefix/$id/source.json',
-        );
+        expect(info.revision, batch.pin);
+        expect(info.source, '$base/${batch.pin}/$prefix/$id/source.json');
         expect(info.licence.id, source['licence']);
         expect(info.language, source['language']);
         expect(info.author, source['author']);

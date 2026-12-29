@@ -3,6 +3,7 @@ part of '../catalogue.dart';
 // Optional, separately licensed reading witnesses. Raw upstream files were
 // independently checked at the immutable HF revision, not vendored in the app.
 const _gltpRevision = '66a42196eb9a4911fad56a3f22ddbbc9df1e4715';
+const _gltpSupplementRevision = 'e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf';
 
 enum _GltpFormat { referenceText, spacedReferenceText, vocabulary }
 
@@ -46,7 +47,7 @@ CatalogueEntry _gltpEntry({
   required String edition,
   String? translator,
   String language = 'grc',
-  String? revision = _gltpRevision,
+  String revision = _gltpRevision,
   _GltpFormat format = _GltpFormat.referenceText,
   int? passages,
   required String credit,
@@ -54,14 +55,9 @@ CatalogueEntry _gltpEntry({
   required String note,
   required List<_GltpFile> files,
 }) {
-  // A new witness can use its verified source commit before HF readback.
-  // Never construct a floating HF URL from main.
-  final pin = revision ?? Uri.parse(upstream).pathSegments.last;
-  final directory = format == _GltpFormat.spacedReferenceText ? 'src' : 'text';
-  final url = revision == null
-      ? '${upstream.replaceFirst('github.com/', 'raw.githubusercontent.com/').replaceFirst('/tree/', '/')}/$directory'
-      : 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-            '$pin/learning/tier-b/gltp/$id';
+  final url =
+      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+      '$revision/learning/tier-b/gltp/$id';
   final vocabulary = format == _GltpFormat.vocabulary;
   final expectedPassages = passages ?? files.fold<int>(0, (total, file) => total + file.rows);
   return CatalogueEntry(
@@ -76,8 +72,8 @@ CatalogueEntry _gltpEntry({
       references: vocabulary ? 'lexicon' : 'plain',
       licence: Licence.parse('CC-BY-SA-4.0'),
       attribution: '$credit, CC BY-SA 4.0',
-      source: revision == null ? upstream : '$url/source.json',
-      revision: pin,
+      source: '$url/source.json',
+      revision: revision,
       notes: [
         note,
         'Tier B: optional share-alike download; excluded from store builds.',
@@ -491,9 +487,9 @@ final _learningGltp = [
       ),
     ],
   ),
-  // New witnesses use immutable upstream revisions pending HF readback.
+  // The supplement was published separately and checked at its own revision.
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-euthyphro-burnet',
     title: 'Euthyphro',
     author: 'Plato',
@@ -515,7 +511,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-apology-burnet',
     title: 'Apology',
     author: 'Plato',
@@ -537,7 +533,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-crito-burnet',
     title: 'Crito',
     author: 'Plato',
@@ -559,7 +555,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-phaedo-burnet',
     title: 'Phaedo',
     author: 'Plato',
@@ -581,7 +577,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-symposium-burnet',
     title: 'Symposium',
     author: 'Plato',
@@ -603,7 +599,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-meno-burnet',
     title: 'Meno',
     author: 'Plato',
@@ -625,7 +621,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-ion-burnet',
     title: 'Ion',
     author: 'Plato',
@@ -647,7 +643,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-plato-republic-burnet',
     title: 'Republic',
     author: 'Plato',
@@ -669,7 +665,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-epictetus-handbook-schenkl',
     title: 'Enchiridion (Schenkl)',
     author: 'Epictetus',
@@ -691,7 +687,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-epictetus-handbook-long',
     title: 'Enchiridion (Long)',
     author: 'Epictetus',
@@ -714,7 +710,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-epictetus-handbook-higginson',
     title: 'Enchiridion (Higginson)',
     author: 'Epictetus',
@@ -738,7 +734,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-rouse-greek-boy-1909',
     title: 'A Greek Boy at Home',
     author: 'William Henry Denham Rouse',
@@ -761,7 +757,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-colson-stories-1908',
     title: 'Stories and Legends (selected readings)',
     author: 'Francis Henry Colson',
@@ -950,7 +946,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-stoffel-epitome',
     title: 'An Epitome of the New Testament',
     author: 'Nicholas Joseph Stoffel',
@@ -977,7 +973,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-stoffel-epitome-vocabulary',
     title: 'An Epitome of the New Testament (Greek–English vocabulary)',
     author: 'Nicholas Joseph Stoffel',
@@ -1000,7 +996,7 @@ final _learningGltp = [
     ],
   ),
   _gltpEntry(
-    revision: null,
+    revision: _gltpSupplementRevision,
     id: 'gltp-edwards-salamis-1913',
     title: 'Salamis in Easy Attic Greek',
     author: 'Herodotus',

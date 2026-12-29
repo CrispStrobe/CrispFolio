@@ -1,0 +1,14 @@
+{
+  "dataset": "cstr/crispfolio-sources",
+  "revision": "b7d73c0eb3aa74f38e58e0106227c2fc009a7053",
+  "path": "learning/tier-a/dodson-greek-lexicon",
+  "publish_run": 52410505058,
+  "editions": 1,
+  "files": 5,
+  "source_files": 1,
+  "source_bytes": 1315372,
+  "source_rows": 28048,
+  "verification": "Publisher byte-for-byte readback at immutable revision. Independent HF path check confirmed every file and matched all source payload Git blob IDs and byte lengths.",
+  "licence": "CC0-1.0",
+  "tier": "A"
+}

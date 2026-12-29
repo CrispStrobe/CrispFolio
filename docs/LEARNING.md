@@ -72,7 +72,7 @@ Publication verified: the single source workflow [52389799897](https://github.co
 ## Validation and follow-up
 - Focused Dart tests cover accent separation, absent annotation denominator, scope deduplication, declarations, exercise evidence, independent skills, five-day mastery, assisted answers, lapses, due ordering, profile round-trips, multi-edition isolation/aggregation and adaptive ease.
 - 22 core learning tests, seven CLI learning tests and the broader 74-test command suite passed locally. The Anki bridge passed ten tests with the optional official backend. Fifteen Flutter engine tests passed locally after the dialog lifetime fix, including German and French at 360 px, restarting the in-memory shelf, reader overlay semantics and five voice checks. See the [Anki verification limits](LEARNING-ANKI.md).
-- Historical speech, on-device validation, browser persistence and a curated pedagogical sequence remain open. Local learner profiles separate settings and progress. They provide no access controls against people sharing a device.
+- IndexedDB persistence passed across three separate Chromium launches using `tool/verify_learning_web.py`. Historical speech, on-device validation and a curated pedagogical sequence remain open. Local learner profiles separate settings and progress. They provide no access controls against people sharing a device.
 
 ## GLTP supplement and lexical sources
 
@@ -82,7 +82,7 @@ The [supplement register](../tool/learning_gltp_supplement.json) records the sou
 - Rouse 1909, Colson 1908 (stories 1–28 and 30), Edwards 1913 and Stoffel’s Greek reader and vocabulary retain their individual edition caveats. [Edwards](https://openlibrary.org/authors/OL5868788A/G._M._Edwards?mode=all) lived 1857–1924. The adaptation includes the preface and introduction. The Stoffel list has 2,497 headwords. One blank English gloss remains blank. Use the complete supplied entry for drills.
 - [Dodson XML](../tool/learning_dodson.json) is a separate **Tier A** CC0 compilation. Its 5,410 entries preserve full forms, brief glosses, definitions and repeated numbers 0030 and 0518. It cites Souter 1917. It cannot stand in for a transcription of Souter 1916. The CSV's additional crosswalk is excluded.
 
-Publication jobs for [GLTP](https://github.com/CrispStrobe/CrispFolio/actions/runs/52407911008) and [Dodson](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410505058) use the repository's existing dataset credential. The new downloads use immutable upstream Git commits and byte-length and SHA-256 checks pending independent HF readback.
+The reader pins [16 additional GLTP editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf/learning/tier-b/gltp) and [Dodson](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/b7d73c0eb3aa74f38e58e0106227c2fc009a7053/learning/tier-a/dodson-greek-lexicon) after readback. The [GLTP receipt](../tool/learning_gltp_supplement_receipt.json) and [Dodson receipt](../tool/learning_dodson_receipt.json) cover 84 files including 48 source payloads. Downloads retain byte-length and SHA-256 checks.
 
 ## GLTP edition publication and verification (2026-12-28)
 

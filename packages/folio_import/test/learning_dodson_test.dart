@@ -8,9 +8,10 @@ import 'package:test/test.dart';
 import 'package:xml/xml.dart';
 
 const id = 'dodson-greek-lexicon';
-const revision = '74f70358d4acfaf2f980bf2feb58ab7115cbbcbc';
+const revision = 'b7d73c0eb3aa74f38e58e0106227c2fc009a7053';
 const url =
-    'https://raw.githubusercontent.com/biblicalhumanities/Dodson-Greek-Lexicon/$revision/dodson.xml';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '$revision/learning/tier-a/dodson-greek-lexicon/dodson.xml';
 
 void main() {
   final entry = catalogue.singleWhere((entry) => entry.info().id == id);
@@ -24,7 +25,10 @@ void main() {
     expect(info.source, url);
     expect(info.revision, revision);
     expect(info.attribution, contains('Sandborg-Petersen'));
-    expect(info.notes.join(' '), contains('/$revision/README-ulrikp.txt'));
+    expect(
+      info.notes.join(' '),
+      contains('/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/README-ulrikp.txt'),
+    );
     final requested = <String>[];
     await expectLater(
       entry.build((uri, {range}) async {
