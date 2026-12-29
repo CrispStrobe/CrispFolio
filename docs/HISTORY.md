@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Latin vowel preview](LATIN_WORDS.md#checking-the-preview).** Added 628 D’Ooge vocabulary prefixes, separated genitive endings from stems and measured precision and recall on independent verse and prose samples.
+
 - **Manuscript citations and reception.** Linked apparatus citations to regions of IIIF scans, added 14 reviewed work relationships to the reception panel, and exposed quotations, shelfmarks and reception through the command line and MCP.
 
 - **[ARI-06 completed Cicero local windows](ALIGNMENT_BENCHMARKS.md#completed-cicero-late-interaction-retrieval-dec-29).** Completed all 18 real E5 batches, with exact prior baseline and mean-pooling metric reproduction; local-window retrieval 67/104 forward and 88/104 reverse, no truncation, with slight reciprocal coverage loss. No default changes.
