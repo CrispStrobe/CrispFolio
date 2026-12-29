@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
 
 Future<void> main(List<String> args) async {
   if (args.length != 1) {
@@ -16,6 +17,15 @@ Future<void> main(List<String> args) async {
   final file = File(args.single);
   final imported = await entry.build((uri, {range}) => file.readAsBytes());
   final book = Pack.open(imported.pack.build());
+  final source = Platform.environment['FOLIO_DICTLINE'];
+  final dictionary = source == null
+      ? null
+      : Pack.open(
+          (await entryOf(
+            'whitaker-la',
+          ).build((uri, {range}) => File(source).readAsBytes())).pack.build(),
+        );
+  var local = 0, wordsGlosses = 0;
   final counts = <String, int>{};
   final words = book.layer('text')!;
   final setim = <String, int>{};
@@ -33,6 +43,14 @@ Future<void> main(List<String> args) async {
   final missing = <String>[];
   for (final MapEntry(key: word, value: count) in counts.entries) {
     final readings = latinReadings(word);
+    final gloss = latinSentenceGloss(word, 'en', readings, dictionary: dictionary);
+    if (gloss != null) {
+      if (gloss.words) {
+        wordsGlosses += count;
+      } else {
+        local += count;
+      }
+    }
     final matches = latinWordHints(word, 'de', readings);
     if (matches.isNotEmpty) hints += count;
     if (matches.any((hint) => hint.article != null)) links += count;
@@ -45,6 +63,9 @@ Future<void> main(List<String> args) async {
     }
   }
   stdout.writeln('Tokens with hints $hints and Georges links $links of ${book.tokenCount}');
+  stdout.writeln(
+    'First-reading glosses: $local built-in + $wordsGlosses WORDS = ${local + wordsGlosses}/${book.tokenCount}',
+  );
   missing.sort((a, b) => counts[b]!.compareTo(counts[a]!));
   stdout.writeln(
     'Tokens with candidates $hit/${book.tokenCount} · distinct forms $forms/${counts.length} · multiple candidates $multiple',

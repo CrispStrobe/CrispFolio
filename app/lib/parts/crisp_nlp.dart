@@ -8,6 +8,7 @@ import '../data/build.dart' show VerseScanner;
 import '../data/shelf.dart';
 import '../words/words.dart';
 import 'common.dart';
+import 'latin_dictionary.dart';
 
 part 'latin_sentence.dart';
 

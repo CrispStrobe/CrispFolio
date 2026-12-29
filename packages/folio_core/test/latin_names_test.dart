@@ -43,6 +43,27 @@ void main() {
       'Salmanasar',
       'Galgal',
       'Eleazar',
+      'Segor',
+      'Melchisedech',
+      'Theman',
+      'Gessen',
+      'Elisabeth',
+      'Eliel',
+      'Ammiud',
+      'Dathan',
+      'Abiron',
+      'Agag',
+      'Cariath',
+      'Ennom',
+      'Ziph',
+      'Jesse',
+      'Thabor',
+      'Elioënai',
+      'Jeroham',
+      'Eliu',
+      'Naas',
+      'Machmas',
+      'Sanaballat',
       'Aroër',
       'Cariathiarim',
       'Masphath',
@@ -71,10 +92,34 @@ void main() {
     );
     expect(latinReadings('Jonathan').map((r) => r.lemma), containsAll(['Jonathan', 'Jonathas']));
     expect(latinReadings('Joabem').where((r) => r.pos == 'name'), isEmpty);
+    expect(latinReadings('Caesarem').any((r) => r.lemma == 'Cæsarea'), isFalse);
+    expect(latinReadings('Elioenai').any((r) => r.lemma == 'Elioënai'), isTrue);
   });
 
   test('attested names and peoples respect case, number and spelling', () {
     for (final (word, lemma, features) in [
+      ('Pherezaeum', 'Pherezæus', 'Case=Acc|Number=Sing'),
+      ('Pherezæos', 'Pherezæus', 'Case=Acc|Number=Plur'),
+      ('Caesaream', 'Cæsarea', 'Case=Acc|Number=Sing'),
+      ('Cæsareæ', 'Cæsarea', 'Case=Gen|Number=Sing'),
+      ('Sidonem', 'Sidon', 'Case=Acc|Number=Sing'),
+      ('Sidoni', 'Sidon', 'Case=Dat|Number=Sing'),
+      ('Sidoniorum', 'Sidonius', 'Case=Gen|Number=Plur'),
+      ('Martha', 'Martha', 'Case=Voc|Number=Sing'),
+      ('Martham', 'Martha', 'Case=Acc|Number=Sing'),
+      ('Zebedæi', 'Zebedæus', 'Case=Gen|Number=Sing'),
+      ('Oniam', 'Onias', 'Case=Acc|Number=Sing'),
+      ('Ptolemaidam', 'Ptolemaida', 'Case=Acc|Number=Sing'),
+      ('Ptolemaidis', 'Ptolemaida', 'Case=Gen|Number=Sing'),
+      ('Ptolemaide', 'Ptolemaida', 'Case=Abl|Number=Sing'),
+      ('Ptolemaidæ', 'Ptolemaida', 'Case=Loc|Number=Sing'),
+      ('Bacchides', 'Bacchides', 'Case=Nom|Number=Sing'),
+      ('Bacchidem', 'Bacchides', 'Case=Acc|Number=Sing'),
+      ('Bacchidi', 'Bacchides', 'Case=Dat|Number=Sing'),
+      ('Alcimus', 'Alcimus', 'Case=Nom|Number=Sing'),
+      ('Alcimum', 'Alcimus', 'Case=Acc|Number=Sing'),
+      ('Ziphæi', 'Ziphæus', 'Case=Nom|Number=Plur'),
+      ('Themanitem', 'Themanites', 'Case=Acc|Number=Sing'),
       ('Romeliae', 'Romelias', 'Case=Gen|Number=Sing'),
       ('Athalia', 'Athalia', 'Case=Nom|Number=Sing'),
       ('Athaliæ', 'Athalia', 'Case=Gen|Number=Sing'),
@@ -123,6 +168,8 @@ void main() {
 
   test('oblique forms keep all plausible singular cases', () {
     for (final (word, lemma, cases) in [
+      ('Zebedaeo', 'Zebedæus', ['Dat', 'Abl']),
+      ('Oniæ', 'Onias', ['Gen', 'Dat']),
       ('Magdalene', 'Magdalena', ['Nom', 'Dat']),
       ('Eleazaro', 'Eleazarus', ['Dat', 'Abl']),
       ('Libano', 'Libanus', ['Dat', 'Abl']),

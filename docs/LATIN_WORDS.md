@@ -55,7 +55,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 196 headwords in
+Word study and **All dictionaries** offer hints for 199 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -114,7 +114,7 @@ and the [Georges entry with h](https://poliorcetes.github.io/Georges-Lateinisch-
 The index also recognizes *rugiet* as future indicative of *rugio* and
 both *pertransivit* and *pertransiit* as perfect forms of *pertranseo*.
 
-The **Georges (de)** button offers 176 links to the external German
+The **Georges (de)** button offers 178 links to the external German
 dictionary article. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -129,10 +129,43 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 368,345 (60.2%), including
-331,856 (54.2%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 368,412 (60.2%), including
+331,906 (54.2%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
+
+## Sentence glosses
+
+Open **Study this sentence** and select **Glosses**. A supplied edition
+gloss takes precedence. Otherwise the reader uses the edition lemma or
+the first suggested reading, including any reordering by CrispNLP.
+Built-in hints use the interface language. For additional English
+meanings, select **Latin dictionary** and install **Whitaker’s WORDS**.
+The reader opens the installed pack only on request. Selecting a word
+still opens its full analysis and dictionary articles.
+
+The fallback searches the local lemma index and matches the word class
+when available. It skips suggested proper names and continuation lines.
+For matching headwords it shows the first short meaning from the most
+frequent entry, marked **WORDS (EN)**. A likely reading can still have
+the wrong sense for a particular sentence.
+
+To reproduce the first-reading count, supply the pinned WORDS source
+and the Vulgate archive used below.
+
+```sh
+FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latVUC_usfm.zip
+```
+
+| Gloss source | Tokens | Share of 612,221 |
+|---|---:|---:|
+| Built-in, first reading | 357,063 | 58.3% |
+| Additional WORDS glosses | 221,264 | 36.1% |
+| Combined | 578,327 | 94.5% |
+
+This measures availability using unannotated lexical order, before
+context ranking. Word study can match a hint on a later reading, which
+explains its higher built-in count. Percentages are rounded independently.
 
 ## Checking dictionary articles
 
@@ -271,8 +304,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 603,269 of 612,221 tokens (98.5%) and 41,894 of
-46,396 distinct forms. Of all tokens, 303,714 had multiple candidates.
+yielded candidates for 603,673 of 612,221 tokens (98.6%) and 41,956 of
+46,396 distinct forms. Of all tokens, 303,779 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -284,7 +317,9 @@ WORDS spelling *gazophylachium*. The next group of biblical names,
 peoples and measures added 2,364 tokens across 229 forms. The intensive pronouns,
 adjective degrees and spelling variants added another 214 occurrences
 across 38 forms. The next name review, *superhumerale*, *rugio* and
-*pertranseo* added 489 occurrences across 79 forms. Remaining misses include proper names,
+*pertranseo* added 489 occurrences across 79 forms. The next group of names,
+including *Cæsaream*, *Sidonem* and *Ptolemaidam*, added 404 occurrences
+across 62 forms. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
@@ -294,9 +329,9 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,804 / 14,091 | 98.0% |
-| First lemma matches | 12,546 / 14,091 | 89.0% |
-| Any lemma matches | 13,354 / 14,091 | 94.8% |
+| At least one candidate | 13,806 / 14,091 | 98.0% |
+| First lemma matches | 12,548 / 14,091 | 89.0% |
+| Any lemma matches | 13,356 / 14,091 | 94.8% |
 | One candidate matches lemma and every selected annotation | 6,319 / 9,834 | 64.3% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
@@ -348,9 +383,9 @@ for the rest of the sentence.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 12,470 / 13,992 (89.1%) | 12,747 / 13,992 (91.1%) |
+| Lemma | 12,472 / 13,992 (89.1%) | 12,749 / 13,992 (91.1%) |
 | Lemma and selected features | 4,338 / 9,775 (44.4%) | 4,803 / 9,775 (49.1%) |
-| Vulgate lemma | 6,411 / 6,922 | 6,497 / 6,922 |
+| Vulgate lemma | 6,413 / 6,922 | 6,499 / 6,922 |
 | Other PROIEL lemma | 6,059 / 7,070 | 6,250 / 7,070 |
 
 The model matched 11,397 part-of-speech tags, 8,585 heads and 4,909
@@ -414,7 +449,7 @@ and 3,315 out of 6,889. The model matched 7,710 part-of-speech tags,
 5,252 heads and 2,960 head–relation pairs before any suggestions.
 
 Compared with 25fb26d1, the additional readings improved contextual
-first-lemma matches by eleven on PROIEL and 20 on Index Thomisticus.
+first-lemma matches by thirteen on PROIEL and 20 on Index Thomisticus.
 Perseus lost one contextual lemma match and four matches requiring
 all selected features. The corpora also disagree on lemma conventions.
 For instance, PROIEL labels adverbial *prius* as *prius* and Perseus

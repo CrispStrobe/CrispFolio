@@ -167,6 +167,58 @@ Future<Json> _define(Library library, Json a) async {
   return {'entries': entries.values.expand((e) => e).toList()};
 }
 
+/// A short, local gloss for the first reading in sentence study.
+/// A supplied lemma constrains the lookup. Never search another lemma just
+/// because its definition is available. The full article stays in word study.
+({String lemma, String text, bool words})? latinSentenceGloss(
+  String word,
+  String language,
+  List<LatinReading> readings, {
+  Pack? dictionary,
+  String? lemma,
+  String? pos,
+}) {
+  final first = readings.firstOrNull;
+  final key = lemma ?? first?.lemma ?? word;
+  if (lemma == null && first != null) {
+    final sense = latinSenseForReading(word, first, language);
+    if (sense != null) return (lemma: key, text: sense, words: false);
+  }
+  final local = latinReadingHint([key], language);
+  if (local != null) return (lemma: local.lemma, text: local.gloss, words: false);
+  if (dictionary == null ||
+      dictionary.info.id != 'whitaker-la' ||
+      dictionary.layer('lemma~')?.indexed != true)
+    return null;
+  final gloss = dictionary.layer('gloss');
+  if (gloss == null) return null;
+  final expected = pos ?? (lemma == null ? first?.pos : null);
+  // Avoid turning a proper name into a similarly spelled common noun.
+  if (expected == 'name') return null;
+  final code = switch (expected) {
+    'noun' => 'N',
+    'verb' => 'V',
+    'intj' => 'INTERJ',
+    _ => expected?.toUpperCase(),
+  };
+  final frequency = dictionary.layer('words-frequency');
+  final classes = dictionary.layer('pos');
+  String? best, rank;
+  for (final passage in _definitionPassages(dictionary, key)) {
+    final t = dictionary.start(passage);
+    if (code != null && classes?.value(t) != code) continue;
+    final value = gloss.value(t).trim();
+    if (value.isEmpty || value.startsWith('|')) continue;
+    final f = frequency?.value(t) ?? '';
+    if (rank != null && (f.isEmpty || (rank.isNotEmpty && rank.compareTo(f) <= 0))) continue;
+    final brief = value.split(';').first.trim();
+    if (brief.isEmpty) continue;
+    best = brief;
+    rank = f;
+  }
+  return best == null ? null : (lemma: key, text: best, words: true);
+}
+
 /// Distinct result shape from dictionary articles: source-scoped records and
 /// an explicit query field; no assumption that a root lookup denotes a sense.
 Future<Json> _compactDefine(Library library, Json a) async {
