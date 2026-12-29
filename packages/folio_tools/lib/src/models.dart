@@ -360,6 +360,7 @@ const _broaderPath = 'a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-b
 const _libraryPath = 'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library';
 const _namesPath = '411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names';
 const _expandedHebrewPath = '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded';
+const _cliticHebrewPath = '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics';
 const _tafsirPath = 'f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir';
 const _tafsirEncoderPath = '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder';
 const _refinedPath = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
@@ -375,7 +376,7 @@ class CrispNlpModel extends LocalModel {
             ? 'CrispStrobe, CrispNLP v3 Tafsir mixed precision'
             : variant == 'tafsir-encoder'
             ? 'CrispStrobe, CrispNLP v3 Tafsir contextual encoder mixed precision'
-            : variant == 'biblical-library-names' || variant == 'biblical-expanded'
+            : variant == 'biblical-library-names' || variant == 'biblical-expanded' || variant == 'biblical-clitics'
             ? 'CrispStrobe, MACULA Hebrew and STEPBible.org (CC BY 4.0)'
             : variant == 'biblical' ||
                   variant == 'biblical-broader' ||
@@ -405,6 +406,8 @@ class CrispNlpModel extends LocalModel {
                       ? _namesPath
                       : variant == "biblical-expanded"
                       ? _expandedHebrewPath
+                      : variant == "biblical-clitics"
+                      ? _cliticHebrewPath
                       : _refinedPath}/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
@@ -543,6 +546,13 @@ const _expandedBiblicalHebrew = CrispNlpModel(
   'cb07da2893a377c8cb7c91dc1f3b4995e2bd1d71c5b706ced9eebc32e2ef4b67',
   variant: 'biblical-expanded',
 );
+const _cliticBiblicalHebrew = CrispNlpModel(
+  'he',
+  'CrispNLP v3 (Biblical Hebrew, clitics)',
+  11,
+  '8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b',
+  variant: 'biblical-clitics',
+);
 
 const _tafsirArabic = CrispNlpModel(
   'ar',
@@ -575,6 +585,7 @@ CrispNlpModel? crispNlpFor(String language) {
   if (key == 'he-biblical-library') return _libraryBiblicalHebrew;
   if (key == 'he-biblical-library-names') return _namesBiblicalHebrew;
   if (key == 'he-biblical-expanded') return _expandedBiblicalHebrew;
+  if (key == 'he-biblical-clitics') return _cliticBiblicalHebrew;
   if (key == 'ar-tafsir') return _tafsirArabic;
   if (key == 'ar-tafsir-encoder') return _tafsirEncoderArabic;
   final base = key.split('-').first;
@@ -613,6 +624,7 @@ final allModels = List<LocalModel>.unmodifiable([
   _libraryBiblicalHebrew,
   _namesBiblicalHebrew,
   _expandedBiblicalHebrew,
+  _cliticBiblicalHebrew,
   _tafsirArabic,
   _tafsirEncoderArabic,
   ...models,

@@ -18,6 +18,7 @@ Json _validate(String source, Object? doc) {
   final tokens = doc['tokens']! as List<Object?>;
   var previous = 0;
   for (final item in tokens) {
+    final segmentPos = item is Json ? item['segment_pos'] : null;
     if (item case {
       'start': final int start,
       'end': final int end,
@@ -35,6 +36,12 @@ Json _validate(String source, Object? doc) {
           relation.isNotEmpty &&
           pos.isNotEmpty &&
           parts.every((p) => p is String) &&
+          (segmentPos == null ||
+              segmentPos is List<Object?> &&
+                  parts.length > 1 &&
+                  segmentPos.length == parts.length &&
+                  segmentPos.every((p) => p is String && p.isNotEmpty) &&
+                  parts.join() == word) &&
           utf8.decode(utf.sublist(start, end)) == word &&
           utf8.decode(utf.sublist(previous, start)).trim().isEmpty) {
         previous = end;
