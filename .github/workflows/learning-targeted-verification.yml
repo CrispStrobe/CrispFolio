@@ -1,0 +1,42 @@
+name: Learning targeted verification
+on:
+  push:
+    branches: [learning-targeted-verification-20261228]
+    paths: ['.github/workflows/learning-targeted-verification.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: learn-adaptive-collections-20261228
+      - run: test "$(git rev-parse HEAD)" = "d71016cffdd89c9176ba9a9ff55112beb9937e05"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Format learning files
+        run: |
+          dart format packages/folio_core/lib/src/learning.dart packages/folio_core/test/learning_test.dart packages/folio_tools/lib/src/commands/learning_commands.dart app/lib/data/learning_voice.dart app/lib/data/learning_voice_native.dart app/lib/pages/learn_page.dart app/lib/pages/reader/row.dart app/lib/parts/interlinear_text.dart app/test/learning_voice_native_test.dart
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git commit -am "Format learning changes [skip ci]"
+            git push origin HEAD:refs/heads/learn-adaptive-collections-20261228
+          fi
+          git rev-parse HEAD
+      - name: Package tests
+        run: |
+          dart pub get
+          dart analyze packages/folio_core/lib/src/learning.dart packages/folio_core/test/learning_test.dart packages/folio_tools/lib/src/commands.dart
+          dart test packages/folio_core/test/learning_test.dart
+      - name: Flutter tests
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze --no-pub
+          flutter test --no-pub test/learning_voice_native_test.dart

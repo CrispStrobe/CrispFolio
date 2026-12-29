@@ -1,7 +1,7 @@
 """Regression tests for the fail-closed exact-version import."""
 import copy,json,unittest
 from pathlib import Path
-from otzar_sefaria_live import validate_live,checked_text,checked_absent,part_url
+from otzar_sefaria_live import validate_live,checked_text,checked_absent,part_url,payload
 from otzar_acquire import dump,sha,edition_source_paths
 from otzar_publish import records,merge
 
@@ -36,6 +36,24 @@ class LiveEditionTest(unittest.TestCase):
         self.assertEqual(checked_absent(r,absent,d),[])
         with self.assertRaises(ValueError):checked_absent(r,absent,{**d,'versions':[v]})
         with self.assertRaises(ValueError):checked_absent(r,absent,{**d,'warnings':[]})
+    def test_exact_whole_work_root(self):
+        r=next(iter(json.loads((ROOT/'otzar_radak_editions.json').read_text())['works']))
+        validate_live(r)
+        text=[[["אב"],[],["גד"]]]
+        r=copy.deepcopy(r);p=r['parts'][0]
+        p.update(segments=2,text_sha256=sha(dump(text)))
+        v=dict(versionTitle=r['version'],language=r['export_language'],actualLanguage=r['language'],
+               languageFamilyName=r['language_family'],license=r['source_license'],versionSource=r['version_source'],
+               versionNotes=r['version_notes'],text=text)
+        d=dict(ref=r['title'],indexTitle=r['title'],sectionRef=r['title'],sections=[],toSections=[],warnings=[],versions=[v])
+        self.assertEqual(json.loads(payload(r,lambda _:d))['text'],text)
+        for override in (dict(sections=['1']),dict(toSections=['1']),dict(sectionRef=r['title']+' 1'),
+                         dict(warnings=[{'fallback':True}]),dict(versions=[v|{'license':'unknown'}]),
+                         dict(versions=[v|{'text':[['אב']]}])):
+            with self.assertRaises(ValueError):payload(r,lambda _:d|override)
+        bad=copy.deepcopy(r);bad['parts'][0]['path']=['unexpected']
+        with self.assertRaises(ValueError):validate_live(bad)
+
     def test_duplicate_export_alias(self):
         r=self.row;alias=next(iter(edition_source_paths(r)))
         self.assertIn('Judeo Arabic, Paris, 1856 [jrb].json',alias)

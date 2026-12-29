@@ -3,7 +3,7 @@ import hashlib, json, re, runpy
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 COLLECTIONS={"otzar-etext-a","otzar-etext-b","otzar-dicta"}
-BATCHES=("otzar","otzar_followup","otzar_alternatives","tc_dicta_ocr","otzar_rabbinic","otzar_thought","otzar_recursive","otzar_section","otzar_biur","otzar_gap")
+BATCHES=("otzar","otzar_followup","otzar_alternatives","tc_dicta_ocr","otzar_rabbinic","otzar_thought","otzar_recursive","otzar_section","otzar_biur","otzar_gap","otzar_next","otzar_radak")
 def rows(collection,root=ROOT):
     if collection not in COLLECTIONS:raise ValueError("unknown Otzar collection")
     rights=runpy.run_path(str(ROOT/"judaica_rights_holds.py"))

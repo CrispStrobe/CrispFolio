@@ -27,11 +27,15 @@ class UpstreamRightsTest(unittest.TestCase):
         held={k:v for k,v in mapping.items() if v.get("provider")=="torat-emet"}
         self.assertEqual(set(held),set(claimed))
         generated=root.parent/"packages/folio_import/lib/src/works"
+        def index(col):
+            files=list(generated.glob(col+"*.g.dart"))
+            self.assertTrue(files)
+            return "\n".join(f.read_text() for f in files)
         for k,r in claimed.items():
             self.assertTrue(pinned_held(mapping,k,r))
             with self.assertRaises(ValueError):pinned_held(mapping,k,r|{"sha256":"0"*64})
             col=k.split(".")[0].replace("-","_")
-            self.assertFalse(any(l.startswith(k+"\t") for l in (generated/(col+".g.dart")).read_text().splitlines()))
+            self.assertFalse(any(l.startswith(k+"\t") for l in index(col).splitlines()))
         new=json.loads((root/"otzar_gap_editions.json").read_bytes())["works"]
-        offers=(generated/"otzar_etext_a.g.dart").read_text()
+        offers=index("otzar_etext_a")
         self.assertTrue(all(("otzar-etext-a."+r["id"]+"\t") in offers and "otzar-etext-a."+r["id"] not in mapping for r in new))

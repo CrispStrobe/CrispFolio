@@ -345,3 +345,143 @@ than word-level links. Keep those data out of the reader/dataset pending
 rights and annotation verification. Next seek independent Arabic–English
 human word links and a larger, adjudicated Latin–English prose set; compare
 separately licensed multilingual encoders and human-reviewed semantic spans.
+
+## E5 contextual-word comparison and sentence retrieval (Dec 29)
+
+The already registered multilingual E5-small Q8_0 encoder
+([immutable model](https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf))
+has 131,624,960 bytes and SHA-256
+`0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8`.
+Its immutable README declares MIT (base model intfloat/multilingual-e5-small);
+the registry already pins the same digest. No model file is added to the
+repository. `--encoder=e5-small` on both classical extraction CLIs selects
+that exact file; default awesome-align behavior remains unchanged.
+
+[Aggregate extraction receipt](benchmarks/e5-small-classical-extraction.json):
+the same 108 Ugarit and 31 Propertius segments, same development/test samples,
+seven extraction methods, and unchanged dev-only threshold grid. E5 word
+scores use final-layer contextual token vectors, **not** pooled sentence
+embeddings. Method/threshold combinations were selected independently on
+development by minimum AER (at least 30 predictions), not on test.
+
+| Pair | Awesome-align dev-selected test AER | E5 dev-selected test AER | E5 precision / recall |
+| --- | ---: | ---: | ---: |
+| grc–en | 65.9% | 76.5% | 38.6% / 16.8% |
+| grc–la | 43.0% | 58.3% | 41.0% / 42.5% |
+| grc–pt | 65.4% | 79.5% | 15.8% / 30.7% |
+| la–en (Propertius reference proxy) | 52.2% | 62.2% | 37.6% / 38.1% |
+
+E5 is not a replacement for the alignment-trained encoder on these data.
+However, for the Propertius reference proxy, dev-selected entmax15/.5
+reached 82.1% precision on 39 development links and 84.6% precision
+on 39 held-out links (10.6% held-out recall). Dev-selected softmax/.3
+fell from 83.3% to 71.4% precision. The entmax result is a narrow
+precision-oriented prospect, with severe abstention, on one verse
+translation whose reciprocal markup is only a reference proxy.
+An observed precision gate is not calibrated confidence across editions.
+
+The new offline agreement evaluator compares two prespecified options:
+both encoders' fixed mutual-best cosine rule (inter/.7), and each encoder's
+individually development-selected minimum-AER rule. Report intersection
+and union independently, and select an intersection as a candidate only if
+its development precision is at least 80% with at least 30 predictions.
+These are experimental proposals, not adjudicated word links.
+
+[Aggregate agreement receipt](benchmarks/classical-encoder-agreement.json)
+(fixed mutual-best intersection on both models):
+
+| Pair | Development precision (links) | Held-out precision (links) | Held-out recall | Dev gate |
+| --- | ---: | ---: | ---: | --- |
+| grc–en | 85.2% (27) | 82.3% (62) | 8.3% | Insufficient support |
+| grc–la | 81.2% (48) | 80.9% (110) | 26.9% | Pass |
+| grc–pt | 45.0% (20) | 75.0% (56) | 9.8% | Fail |
+| la–en (Propertius proxy) | 95.5% (66) | 94.2% (52) | 15.5% | Pass |
+
+When the alternatives are compared solely on dev, the individual
+dev-min-AER intersection is selected for Propertius (87.6% dev precision
+on 113 links, 87.6% held-out precision on 89 links, 24.8% held-out recall);
+fixed mutual-best remains selected for Greek–Latin. No choice for the
+other two pairs. Even these qualified pilots cannot establish a calibrated
+production threshold for independent prose, different editions, or
+every token. The union increases coverage but reduces precision.
+
+The pooled E5 retrieval experiment uses the reader's symmetric query
+prompt, evaluates both directions, and ranks against all unique target
+segments in each split, without relying on candidate order/position.
+Exact repeated query strings admit all their corresponding reference
+translations. Incorrect ties are pessimistic; zero margins abstain.
+A development margin gate requires at least 90% observed precision and
+eight accepted queries. The length-only baseline uses the development
+median log token-count ratio. This tests selection among already segmented
+reference translations, not the discovery of exact sentence boundaries in
+a work. It does not validate any particular reader projection.
+
+[Aggregate retrieval receipt](benchmarks/classical-semantic-retrieval.json)
+for the Ugarit, Propertius and new Latin prose references, zero texts truncated:
+
+| Pair | E5 forward correct/queries | Length-only | E5 reverse correct/queries | Length-only |
+| --- | ---: | ---: | ---: | ---: |
+| grc–en | 16/24 | 4/24 | 20/24 | 5/24 |
+| grc–la | 17/24 | 0/24 | 22/24 | 1/24 |
+| grc–pt | 8/23 | 5/23 | 12/24 | 5/24 |
+| la–en (Propertius) | 11/15 | 4/15 | 10/15 | 3/15 |
+| la–en (Bellum Alexandrinum) | 41/48 | 10/48 | 44/48 | 10/48 |
+
+The Greek–English reverse development margin .005 retained 15/24 held-out
+queries, all 15 correct. In Greek–Latin the development-selected zero
+margin accepted all 24 queries in each direction, but forward precision
+fell to 70.8% (reverse 91.7%). Propertius's .005 accepted 11/15 forward
+(9 correct) and 13/15 reverse (10 correct). No qualifying development
+margin in either Greek–Portuguese direction or Greek–English forward.
+These small samples, even the 15/15 observation, do not justify promoting
+the margin into the reader without broader independent evidence.
+
+### New Latin prose editorial reference
+
+The [LDLT Bellum Alexandrinum source repository](https://github.com/Library-of-Digital-Latin-Texts/balex/tree/0e6ee82976a6ffeff41b5515594826719bfdfb0f)
+contains the edition (`ldlt-balex.xml`) and Cynthia Damon et al.'s English
+translation (`translation.xml`, not the obsolete README filename). Both
+TEI headers explicitly grant CC BY-SA 4.0, Tier B. This is a different
+immutable revision from the existing reader's Latin-only LDLT entry.
+No reader pin is changed here. The translation is a good candidate for
+a later verified Tier B reader acquisition; do not infer a grant for the
+separate ATLAS links or the 559-sentence Ugarit word-alignment example.
+
+[Editorial segment audit](benchmarks/balex-editorial-segment-audit.json):
+338 Latin and 337 English numbered segments. Hold all of paragraphs 3, 62
+and 78 because their numbered segment sets differ, not just individual
+missing addresses. Exclude gap-bearing selected readings and one apparatus
+without a unique lemma. The parser chooses the lemma, excludes notes,
+variant readings and surplus material, retains supplied readings, and
+rejects unknown reading structures. It yields 320 paired editorial
+references (174 from paragraphs 1–39, 146 from 40–78); exact source/target
+duplicates across the split would be held. The local JSON contains no
+word links and is not committed. These are editorial-reference proxies for
+retrieval, not independently adjudicated sentence gold.
+
+An actual deterministic run sampled 24 development and 48 held-out pairs,
+encoding 144 distinct strings without truncation. The forward .005 margin
+selected on development retained 42/48 held-out queries, 41 correct (97.6%
+precision, 87.5% coverage). The reverse development zero-margin rule retained
+48/48, 44 correct (91.7%). Unlike word alignment this compares competing
+editorial segments, not exact translation spans. It is encouraging prose
+evidence on one work, not a general calibration or a reader default.
+
+```sh
+python tool/prepare_balex_retrieval.py /tmp/balex /tmp/balex-local.json
+dart compile exe tool/benchmark_classical_retrieval.dart -o /tmp/balex-retrieval
+/tmp/balex-retrieval balex /tmp/balex-local.json en /path/to/e5-small-q8_0.gguf
+```
+
+Further open-philology candidates are promising but not cleared for
+redistribution: the [Perseids alignment prototypes](https://pubs.perseids.org/alignment-prototypes/)
+list Bodin's Latin/French/English alignment, Aristotle's Greek/Arabic
+Poetics (Bekker 1837 and Badawī 1953), and Hafez's Persian/Clarke English
+alignment. Their public prototype HTML lacks an explicit annotation
+grant; the Hafez edition and alignment metadata must each be established.
+Scaife ATLAS lists 1,470 Hafez English word-alignment records and separate
+German links, but its data-preparation software grant alone is not
+sufficient for those annotations. Alpheios's *Herodotus* English–Arabic
+excerpt and *P.Tebt.* example still point to unavailable old viewers;
+GALE Arabic–English requires LDC access. Do not copy these held alignments
+or treat generated/LLM-adjudicated Arabic links as human gold.
