@@ -43,6 +43,11 @@ verified item to history with its test evidence. Keep unfinished checks here.
 
 ### P0 · Release and reader checks
 
+- **REL-05** Repeat the two-tab offline upgrade on the next release and
+  after a browser restart. Compare the activated cache and the first offline
+  navigation. If they differ, capture the worker state and both version IDs.
+  For a read-only replay use `release.yml` with `deploy_web=false`,
+  `verify_reader=true` and `replay_upgrade=true`.
 - **REL-04** Check the Hebrew grammar, Kaufmann and early German editions
   in an existing reader profile. Verify saved review preferences and offline
   access to the downloaded texts. Run the read-only Arabic check if the
@@ -334,8 +339,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
   two legacy holds and retain share-alike terms on derived transcriptions.
 - **VN-05–08/10** Review the [four Latin exceptions](docs/VETERA-LICENSING.md#when-a-shared-section-contains-different-material)
   against print. Check translation accuracy independently before evaluation.
-- **VN-06** Include B09 Proclus *Elements of Physics* in the next publication.
-  Resolve six Jowett source gaps and check [73 biblical editions](docs/VN-SCRIPTURE-COVERAGE.md)
+- **VN-06** Resolve six Jowett source gaps and check [73 biblical editions](docs/VN-SCRIPTURE-COVERAGE.md)
   against print, starting with six empty verses and 54 potential boundary
   changes. Resolve the Frassen metadata and Portuguese attribution gaps.
   Retain the six base-edition holds.
@@ -465,20 +469,16 @@ Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count i
 
 - **TC-04/05/06/08** Keep the three rights holds in effect. Preserve the 402
   other download pins and check the 135 corrected source credits.
-- **TC-08 Bible navigation** Compare now distinguishes commentary addresses,
-  explicit Hebrew citations and provisional matches via linked Kehot notes.
-  [Reproduce the two-way audit](docs/TORAHCLOUD_WITNESSES.md#bible-links).
-  Next, find unmarked quotations by matching normalized Hebrew word sequences
+- **TC-08 Bible navigation** [Reproduce the two-way audit](docs/TORAHCLOUD_WITNESSES.md#bible-links).
+  Find unmarked quotations by matching normalized Hebrew word sequences
   against Tanakh. Measure precision on held-out verses and repeated phrases
   before enabling suggestions. A quotation alone cannot establish the subject.
 - **TC-08** Review 1,764 Kaufmann–Romm lexical candidates, 46 Torah Ohr
   candidates and 29 Derekh groups. Check the six provisional Alnakawa
   and Rosanes parallels. Sample [quotations](tool/chabad_notes_review.json)
   for editorial accuracy, including abbreviated and repeated lemmata.
-  [PR #227](https://github.com/CrispStrobe/CrispFolio/pull/227) added 579 links.
-  The [independent HTML check](tool/check_chabad_quotes.py) found all 13,876
-  quotations in their linked paragraphs. For 180, the wording repeats within
-  the paragraph. Keep these links provisional and avoid inferring word offsets.
+  Review the 180 cases where wording repeats in the same paragraph.
+  Keep these links provisional and avoid inferring word offsets.
 - Review archived ChabadText licence notices and attribution history for the 79 target pages. Seek independently cleared, proofread Hebrew Paaneach Raza and Panim Yafot. Collate the six additional Warsaw Yalkut Reuveni paragraphs, including the three uncertain source abbreviations, before release.
 
 ## Corpus-based learning and vocabulary
@@ -489,13 +489,13 @@ licence checks and reproducible measurements. Keep private progress local.
 | ID | Next verification |
 | --- | --- |
 | LEARN-01 | Extend the authority register before grouping further homonyms. |
-| LEARN-02 | Berlin and New York day boundaries tested with Anki 25.9.2 and 26.11. Verify desktop GUI exchange and physical sync. Leave FSRS and review histories in Anki. |
+| LEARN-02 | Verify desktop GUI exchange and physical sync. Leave FSRS and review histories in Anki. |
 | LEARN-03 | Measure sustained review latency and retention on low-memory devices. |
 | LEARN-04 | Validate selection, word details and parallel overlays with VoiceOver and TalkBack. |
 | LEARN-05 | Review further sense-specific evidence and keep spelling-only matches separate. |
 | LEARN-06 | Evaluate teaching outcomes on independent learners. |
 | LEARN-07 | Test Apple builds, backgrounding and audible playback on handsets. |
-| LEARN-08 | Nine Exocortex readers plus Moss pinned. Morice section IDs resolved. Review the 6,491 cross-edition candidates. Hold Colson pending edition identification, Nunn and Metzger pending rights. Check Moss appendix, Souter 1916 and Blass tables. |
+| LEARN-08 | Review the 6,491 cross-edition candidates. Hold Colson pending edition identification, Nunn and Metzger pending rights. Check Moss appendix, Souter 1916 and Blass tables. |
 | LEARN-09 | Measure end-to-end saves and OS eviction on hardware. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
