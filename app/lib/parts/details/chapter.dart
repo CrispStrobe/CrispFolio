@@ -37,9 +37,7 @@ Future<List<Json>> _studyNotes(
     });
     return (result['notes'] as List).cast<Json>();
   }
-  if (verseCode(from) == null ||
-      verseCode(to) == null ||
-      !shelf.packs.any(hasBibleNotes)) {
+  if (verseCode(from) == null || verseCode(to) == null || !shelf.packs.any(hasBibleNotes)) {
     return const [];
   }
   final result = await runCommand(shelf, 'notes', {

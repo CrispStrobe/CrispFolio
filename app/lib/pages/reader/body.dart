@@ -1328,9 +1328,8 @@ class _ReaderState extends State<_Reader> {
               Icons.school_outlined,
               tr('Learn vocabulary'),
               () => unawaited(
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
               ),
             ),
             (
@@ -1373,9 +1372,8 @@ class _ReaderState extends State<_Reader> {
             Icons.topic_outlined,
             tr('Comparative reading topics'),
             () => unawaited(
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
             ),
           ),
           if (_info.id.startsWith('sefaria.bavli.'))

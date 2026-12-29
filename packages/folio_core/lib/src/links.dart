@@ -104,6 +104,20 @@ List<TextLink> _computeLinksOf(Pack source, int passage, Pack translation) {
   ];
 }
 
+/// Concordance evidence prefers an explicit edition link over a generic
+/// language/Strong layer in the opposite direction. Never synthesize facing
+/// column links when neither edition has a stored link layer.
+List<TextLink> concordanceLinksOf(Pack source, int passage, Pack target) {
+  if (!hasLinks(source, target)) return const [];
+  if (!target.hasLayer(linkLayer(source.info.id)) && source.hasLayer(linkLayer(target.info.id))) {
+    return [
+      for (final l in _stored(target, source, passage))
+        (source: l.word, word: l.source, sure: l.sure),
+    ]..sort((a, b) => a.word.compareTo(b.word));
+  }
+  return linksOf(source, passage, target);
+}
+
 /// The links between columns that face each other, which nobody has to prepare.
 List<TextLink> _facing(Pack source, int passage, Pack translation) => [
   for (final l

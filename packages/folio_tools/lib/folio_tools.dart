@@ -46,3 +46,5 @@ export 'src/whole_texts.dart' show Listener, machinesFor, placesOf;
 export 'src/parallel_navigation.dart';
 export 'src/parallel_history.dart';
 export 'src/parallel_refinement.dart';
+
+export 'src/library_concordance.dart';

@@ -6,15 +6,19 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
+File _metadata(String name) {
+  final file = File('tool/$name');
+  return file.existsSync() ? file : File('../../${file.path}');
+}
+
 void main() {
   test('reviewed EIW sources have exact gated catalogue offers and digest checks', () async {
     final receipt =
-        jsonDecode(File('../../tool/eiw_reviewed_editions.json').readAsStringSync())
+        jsonDecode(_metadata('eiw_reviewed_editions.json').readAsStringSync())
             as Map<String, dynamic>;
     final editions = (receipt['editions'] as List<dynamic>).cast<Map<String, dynamic>>();
     final pins =
-        jsonDecode(File('../../tool/eiw_reader_pins.json').readAsStringSync())
-            as Map<String, dynamic>;
+        jsonDecode(_metadata('eiw_reader_pins.json').readAsStringSync()) as Map<String, dynamic>;
     final cache = Platform.environment['EIW_TEST_CACHE'];
     for (final (index, m) in editions.indexed) {
       final id = 'openiti-eiw-${m['work']}';

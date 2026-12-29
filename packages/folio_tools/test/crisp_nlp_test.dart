@@ -17,6 +17,7 @@ void main() {
       'biblical',
       'biblical-broader',
       'biblical-library',
+      'biblical-library-names',
     ]);
     expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
       null,
@@ -64,6 +65,22 @@ void main() {
       model.address,
       'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
       'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library/he_v3_biblical-library-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('dictionary-assisted Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-LIBRARY-NAMES')!;
+    expect(model.id, 'nlp-he-v3-biblical-library-names');
+    expect(model.language, 'he');
+    expect(model.sha256, '234ccea5b9310ad0e1586ceaf9eb9a051f216ef88385178b80c37ffab8e56baa');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf',
     );
     expect(allModels.singleWhere((other) => model.id == other.id), same(model));
     expect(crispNlpFor('he'), isNot(same(model)));

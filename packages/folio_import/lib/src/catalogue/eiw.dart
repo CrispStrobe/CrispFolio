@@ -1,8 +1,7 @@
 part of '../catalogue.dart';
 
 const _eiwTranslationRevision = '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5';
-const _eiwHfBase =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/';
+const _eiwHfBase = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/';
 
 CatalogueEntry _eiwHistoricalTranslation({
   required String work,
@@ -17,9 +16,7 @@ CatalogueEntry _eiwHistoricalTranslation({
   required int passages,
   required String digest,
 }) {
-  final authorId = work == 'banat-suad'
-      ? 'kab-ibn-zuhayr'
-      : 'early-islamic-documents';
+  final authorId = work == 'banat-suad' ? 'kab-ibn-zuhayr' : 'early-islamic-documents';
   final uri = Uri.parse(
     '$_eiwHfBase$_eiwTranslationRevision/authors/$authorId/works/$work/'
     'eiw-historical-${digest.substring(0, 12)}/readings.tsv',
@@ -39,31 +36,26 @@ CatalogueEntry _eiwHistoricalTranslation({
       revision: _eiwTranslationRevision,
       notes: [
         'Historical digital transcription; independent print collation pending.',
-        if (work == 'banat-suad') 'Source-paired nonidentical recensions; shared refs represent source correspondences, with 43 and extra-3 unmatched.',
+        if (work == 'banat-suad')
+          'Source-paired nonidentical recensions; shared refs represent source correspondences, with 43 and extra-3 unmatched.',
         if (work == 'constitution-of-medina')
           'Abridged historical rendering; no exact Arabic clause alignment.',
-        if (work == 'farewell-sermon') 'Historical selection; different recension; no exact Arabic alignment.',
+        if (work == 'farewell-sermon')
+          'Historical selection; different recension; no exact Arabic alignment.',
         'Verified source data: $uri',
       ],
     ),
     (info, fetch) async {
       final data = await fetch.bytes(uri);
       if (data.length != bytes || sha256.convert(data).toString() != digest) {
-        throw const FormatException(
-          'Historical transcription differs from checked source',
-        );
+        throw const FormatException('Historical transcription differs from checked source');
       }
       final pack = PackBuilder(info);
       final seen = <String>{};
       for (final line in const LineSplitter().convert(utf8.decode(data))) {
         final fields = line.split('\t');
-        if (fields.length != 2 ||
-            fields[0].isEmpty ||
-            fields[1].isEmpty ||
-            !seen.add(fields[0])) {
-          throw const FormatException(
-            'Invalid Early Islamic Works reading row',
-          );
+        if (fields.length != 2 || fields[0].isEmpty || fields[1].isEmpty || !seen.add(fields[0])) {
+          throw const FormatException('Invalid Early Islamic Works reading row');
         }
         addPassage(pack, fields[0], fields[1]);
       }
@@ -83,7 +75,8 @@ final _eiwHistoricalTranslations = [
     author: 'Early Islamic documents',
     edition: 'Muir 1894',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Muir, William (1894), The Life of Mahomet, pp. 177–178 (abridged); Early Islamic Works transcription',
+    credit:
+        'Muir, William (1894), The Life of Mahomet, pp. 177–178 (abridged); Early Islamic Works transcription',
     translator: 'William Muir',
     bytes: 2299,
     passages: 14,
@@ -96,7 +89,8 @@ final _eiwHistoricalTranslations = [
     author: 'Early Islamic documents',
     edition: 'Lane-Poole 1882',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Lane-Poole, Stanley (1882), The Speeches & Table-Talk of the Prophet Mohammad, pp. xlviii–xlix (selection); Early Islamic Works transcription',
+    credit:
+        'Lane-Poole, Stanley (1882), The Speeches & Table-Talk of the Prophet Mohammad, pp. xlviii–xlix (selection); Early Islamic Works transcription',
     translator: 'Stanley Lane-Poole',
     bytes: 975,
     passages: 7,
@@ -109,7 +103,8 @@ final _eiwHistoricalTranslations = [
     author: 'Kaʿb ibn Zuhayr',
     edition: 'Redhouse 1881',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Redhouse, J. W. (1881), Ka’b’s Poem of the Mantle, pp. 311–318; Early Islamic Works transcription',
+    credit:
+        'Redhouse, J. W. (1881), Ka’b’s Poem of the Mantle, pp. 311–318; Early Islamic Works transcription',
     translator: 'J. W. Redhouse',
     bytes: 7500,
     passages: 58,
@@ -123,11 +118,11 @@ final _eiwHistoricalTranslations = [
       author: 'Kaʿb ibn Zuhayr',
       edition: 'EIW/OpenITI Ibn Hishām recension, EIW row order',
       licence: 'CC-BY-NC-SA-4.0',
-      credit: 'OpenITI; Ibn Hishām, al-Sīra ed. al-Saqqā et al., vol. 2 pp. 503–513; EIW: reordered to match Redhouse, two typing errors corrected',
+      credit:
+          'OpenITI; Ibn Hishām, al-Sīra ed. al-Saqqā et al., vol. 2 pp. 503–513; EIW: reordered to match Redhouse, two typing errors corrected',
       bytes: 5699,
       passages: 58,
-      digest:
-          'd8306cb41d15d5fdb2ccd12d01062facb46a4a7b837200e02ade21af63abb117',
+      digest: 'd8306cb41d15d5fdb2ccd12d01062facb46a4a7b837200e02ade21af63abb117',
     ),
 ];
 
@@ -141,8 +136,7 @@ final _eiwCatalogueIndex = CatalogueEntry(
     language: 'mul',
     edition: 'Catalogue snapshot 2026-12-29',
     licence: Licence.parse('CC-BY-4.0'),
-    attribution:
-        'Early Islamic Works · https://islamicworks.vercel.app/ · CC BY 4.0',
+    attribution: 'Early Islamic Works · https://islamicworks.vercel.app/ · CC BY 4.0',
     source: 'https://islamicworks.vercel.app/',
     revision: _eiwCatalogueRevision,
     references: 'index',
@@ -167,18 +161,12 @@ final _eiwCatalogueIndex = CatalogueEntry(
     final seen = <String>{};
     for (final line in const LineSplitter().convert(rawText)) {
       final fields = line.split('\t');
-      if (fields.length != 2 ||
-          fields[0].isEmpty ||
-          fields[1].isEmpty ||
-          !seen.add(fields[0])) {
-        throw const FormatException(
-          'Invalid Early Islamic Works catalogue row',
-        );
+      if (fields.length != 2 || fields[0].isEmpty || fields[1].isEmpty || !seen.add(fields[0])) {
+        throw const FormatException('Invalid Early Islamic Works catalogue row');
       }
       addPassage(pack, fields[0], fields[1]);
     }
-    if (pack.passageCount != 4053)
-      throw const FormatException('Incomplete catalogue');
+    if (pack.passageCount != 4053) throw const FormatException('Incomplete catalogue');
     return ImportResult(pack);
   },
 );

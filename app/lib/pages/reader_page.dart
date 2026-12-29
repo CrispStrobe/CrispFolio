@@ -57,6 +57,7 @@ import '../parts/work_texts.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'authors_page.dart';
+import 'bilingual_concordance_page.dart';
 import 'citations_page.dart';
 import 'collation_page.dart';
 import 'collections_page.dart';

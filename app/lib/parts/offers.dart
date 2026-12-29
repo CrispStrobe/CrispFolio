@@ -629,6 +629,7 @@ class _ReadingAidsState extends State<ReadingAids> {
                 alignment: Alignment.centerLeft,
                 child: TextButton(
                   style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  key: ValueKey(kind),
                   onPressed: () => setState(() => _all.add(kind)),
                   child: Text(tr('{0} more', [some.length - 4])),
                 ),

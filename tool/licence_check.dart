@@ -98,6 +98,118 @@ bool _judaicaRegistry(File file) {
   return false;
 }
 
+/// The inventory contains per-language bibliographic records. Limit each
+/// independently, including nested source credits and coverage statistics.
+bool validVeteraInventory(Object? value) {
+  if (value is! Map<String, Object?> || value.length != 3) return false;
+  final rows = value['rows'];
+  final digest = value['catalogue_sha256'];
+  if (rows is! List<Object?> ||
+      rows.isEmpty ||
+      value['checked'] is! String ||
+      !RegExp(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$').hasMatch(value['checked']! as String) ||
+      DateTime.tryParse(value['checked']! as String) == null ||
+      digest is! String ||
+      !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
+    return false;
+  }
+  bool fields(Object? data, Set<String> allowed, int limit) =>
+      data is Map<String, Object?> &&
+      data.keys.every(allowed.contains) &&
+      data.values.every(
+        (v) => v == null || v is bool || v is int || v is String && v.length <= 1024,
+      ) &&
+      utf8.encode(jsonEncode(data)).length <= limit;
+  final seen = <(String, String)>{};
+  for (final row in rows) {
+    if (row is! Map<String, Object?> || utf8.encode(jsonEncode(row)).length > 8192) {
+      return false;
+    }
+    final metadata = {...row};
+    final inspection = metadata.remove('inspection');
+    final slug = row['slug'];
+    final language = row['language'];
+    if (slug is! String ||
+        slug.isEmpty ||
+        language is! String ||
+        language.isEmpty ||
+        !seen.add((slug, language)) ||
+        row['work_url'] != 'https://veteranovis.org/works/$slug' ||
+        !fields(metadata, const {
+          'slug',
+          'language',
+          'original_language',
+          'author',
+          'author_id',
+          'author_death',
+          'title',
+          'complete',
+          'work_rights',
+          'work_contribution',
+          'parallel_paragraphs',
+          'language_added',
+          'status',
+          'work_url',
+        }, 1024)) {
+      return false;
+    }
+    if (inspection == null) continue;
+    if (inspection is! Map<String, Object?>) return false;
+    final review = {...inspection};
+    final sources = review.remove('sources') ?? const <Object?>[];
+    final coverage = review.remove('coverage');
+    if (!fields(review, const {
+      'bytes',
+      'evidence',
+      'hf_revision',
+      'licence',
+      'reason',
+      'sections',
+      'sha256',
+      'state',
+    }, 1024)) {
+      return false;
+    }
+    if (coverage != null) {
+      if (coverage is! Map<String, Object?>) return false;
+      final counts = {...coverage};
+      final headings = counts.remove('heading_only');
+      if (headings != null &&
+          (headings is! List<Object?> ||
+              headings.length > 64 ||
+              headings.any(
+                (id) => id is! String || !RegExp(r'^section-[0-9]{1,12}$').hasMatch(id),
+              ))) {
+        return false;
+      }
+      if (!fields(counts, const {
+        'ordered',
+        'translation_only',
+        'shared',
+        'scope',
+        'original_only',
+      }, 256)) {
+        return false;
+      }
+    }
+    if (sources is! List<Object?> || sources.length > 16) return false;
+    for (final source in sources) {
+      if (!fields(source, const {
+        'basis',
+        'credit',
+        'id',
+        'licence_code',
+        'licence_url',
+        'title',
+        'url',
+      }, 1536)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 void main(List<String> arguments) {
   final appOnly = arguments.contains('--app');
   final requireApp = appOnly || arguments.contains('--require-app');
@@ -151,6 +263,10 @@ void main(List<String> arguments) {
       if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
     } else if (path == 'tool/torahcloud_editions.json') {
       if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
+    } else if (path == 'tool/vetera_library_inventory.json') {
+      if (!validVeteraInventory(jsonDecode(file.readAsStringSync()))) {
+        problems.add('$path: invalid Vetera edition metadata');
+      }
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }

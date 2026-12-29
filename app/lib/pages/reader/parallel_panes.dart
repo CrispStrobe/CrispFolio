@@ -338,7 +338,23 @@ class _BilingualConcordancePageState extends State<_BilingualConcordancePage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(tr('Bilingual concordance'))),
+    appBar: AppBar(
+      title: Text(tr('Bilingual concordance')),
+      actions: [
+        IconButton(
+          tooltip: tr('Search stored word links across installed editions.'),
+          icon: const Icon(Icons.library_books_outlined),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => LibraryConcordancePage(
+                sourceLanguage: _source.info.language,
+                targetLanguage: _target.info.language,
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
     body: SafeArea(
       child: Column(
         children: [
@@ -411,10 +427,7 @@ class _BilingualConcordancePageState extends State<_BilingualConcordancePage> {
                                         context,
                                         example.sourceId,
                                         ref: example.sourceRef,
-                                        word: PassageTokenAnchor.capture(
-                                          _source,
-                                          example.sourceToken,
-                                        ),
+                                        word: example.sourceAnchor,
                                       ),
                                     ),
                                   ),
@@ -426,10 +439,7 @@ class _BilingualConcordancePageState extends State<_BilingualConcordancePage> {
                                         context,
                                         example.targetId,
                                         ref: example.targetRef,
-                                        word: PassageTokenAnchor.capture(
-                                          _target,
-                                          example.targetTokens.first,
-                                        ),
+                                        word: example.targetAnchor,
                                       ),
                                     ),
                                   ),

@@ -2,18 +2,42 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Herodotus · Macaulay":
+      "Herodot · Macaulay",
+  "Historical English translation with section references and translator’s notes.":
+      "Historische englische Übersetzung mit Abschnittsangaben und Anmerkungen des Übersetzers.",
+  "Sanskrit philosophy · Ambuda":
+      "Sanskrit-Philosophie · Ambuda",
+  "Devanagari texts from historical editions. First proofing pass.":
+      "Texte in Devanagari aus historischen Ausgaben. Einmal korrekturgelesen.",
+  "Sanskrit philosophy · SARIT":
+      "Sanskrit-Philosophie · SARIT",
+  "IAST editions with original commentary. Optional Tier B downloads.":
+      "IAST-Ausgaben mit Originalkommentar. Optionale Downloads der Stufe B.",
+  "Historical translation with separately credited additions":
+      "Historische Übersetzung mit gesondert ausgewiesenen Zusätzen",
+  "Historical translation with separately credited additions (partial)":
+      "Historische Übersetzung mit gesondert ausgewiesenen Zusätzen (Auszug)",
+  "Invalid learner file":
+      "Ungültige Lernprofildatei.",
+  "Review session changed":
+      "Die Lerneinheit hat sich geändert.",
+  "Revealed answer requires assisted review":
+      "Die Lösung wurde angezeigt. Bitte als Übung mit Hilfe bewerten.",
+  "Review card changed":
+      "Die Lernkarte hat sich geändert.",
+  "Missing review passage":
+      "Die Textstelle für die Wiederholung fehlt.",
+  "Review evidence changed":
+      "Die Daten für die Wiederholung haben sich geändert.",
   "Historical transcription differs from checked source":
       "Die historische Transkription weicht von der geprüften Quelle ab.",
-  "Invalid Early Islamic Works reading row":
-      "Ungültige Textzeile in Early Islamic Works.",
-  "Incomplete Early Islamic Works reading":
-      "Der Text aus Early Islamic Works ist unvollständig.",
-  "Early Islamic Works catalogue changed":
-      "Der Katalog von Early Islamic Works hat sich geändert.",
+  "Invalid Early Islamic Works reading row": "Ungültige Textzeile in Early Islamic Works.",
+  "Incomplete Early Islamic Works reading": "Der Text aus Early Islamic Works ist unvollständig.",
+  "Early Islamic Works catalogue changed": "Der Katalog von Early Islamic Works hat sich geändert.",
   "Invalid Early Islamic Works catalogue row":
       "Ungültiger Eintrag im Katalog von Early Islamic Works.",
-  "Incomplete catalogue":
-      "Der Katalog ist unvollständig.",
+  "Incomplete catalogue": "Der Katalog ist unvollständig.",
   "Invalid principal forms header": "Ungültiger Spaltenkopf der Stammformen",
   "Invalid principal form or duplicate identifier": "Ungültige Stammform oder doppelte Kennung",
   "Empty or non-Arabic form": "Leere oder nichtarabische Form",
@@ -261,6 +285,7 @@ const germanMessages = {
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (Biblisches Hebräisch)',
   'CrispNLP v3 (Biblical Hebrew, broader books)': 'CrispNLP v3 (Biblisches Hebräisch, mehr Bücher)',
   'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher)',
+  'CrispNLP v3 (Biblical Hebrew, 31 books, names)': 'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher, Eigennamen)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',

@@ -71,8 +71,9 @@ bool sourceRecensionSpan(Pack a, int from, int to, Pack b, int start, int end) {
       to > a.tokenCount ||
       start < 0 ||
       start >= end ||
-      end > b.tokenCount)
+      end > b.tokenCount) {
     return false;
+  }
   final p = a.passageOf(from), q = b.passageOf(start);
   return to <= a.end(p) && end <= b.end(q) && sourceRecensionAt(a, p, b) == q;
 }

@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-05 · Bilingual concordance](ARISTOTLE_EDITIONS.md).** Added
+  installed-edition language/author search, sequential candidate reads,
+  indexed folded form/lemma lookup, explicit link precedence, guarded
+  occurrence anchors, separate doubt counts and cancellation. Generic links
+  are limited to compatible works; no new alignments inferred.
+
 - **Early Islamic Works publication.** Compared eight metadata files with
   their published receipt and checked the four Arabic downloads against
   the original source hashes. Pinned 25,669,053 bytes at revision
