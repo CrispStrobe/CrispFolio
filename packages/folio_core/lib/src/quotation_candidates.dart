@@ -302,6 +302,199 @@ List<QuotationCandidate> extractQuotationCandidates(
   return results;
 }
 
+/// Extracts explicit `quote` annotations attached to [citingPassage] in
+/// [citing], preserving their declared [QuotationReviewStatus] (`verified`,
+/// `editorial`, `candidate`, or `rejected`) (`SCH-05`).
+List<QuotationCandidate> explicitPassageQuotations(Pack citing, int citingPassage) {
+  if (citingPassage < 0 || citingPassage >= citing.passageCount) return const [];
+  final pStart = citing.start(citingPassage);
+  final pEnd = citing.end(citingPassage);
+  final out = <QuotationCandidate>[];
+  for (final a in citing.annotationsOf(citingPassage)) {
+    if (a.type != 'quote') continue;
+    final sourceId = (a.data['source'] ?? '').trim();
+    final sourceRef = (a.data['ref'] ?? '').trim();
+    if (sourceId.isEmpty && sourceRef.isEmpty) continue;
+    final statusRaw = (a.data['status'] ?? 'editorial').trim().toLowerCase();
+    final status = switch (statusRaw) {
+      'verified' || 'reviewed' => QuotationReviewStatus.verified,
+      'candidate' || 'automatic' => QuotationReviewStatus.candidate,
+      'rejected' => QuotationReviewStatus.rejected,
+      _ => QuotationReviewStatus.editorial,
+    };
+    if (status == QuotationReviewStatus.rejected) continue;
+    final start = a.start.clamp(pStart, pEnd);
+    final end = a.end.clamp(start, pEnd);
+    final excerpt = end > start
+        ? citing.text(start, end).trim()
+        : (a.data['excerpt'] ?? citing.passageText(citingPassage)).trim();
+    final sourceExcerpt = (a.data['text'] ?? excerpt).trim();
+    out.add(
+      QuotationCandidate(
+        citingEditionId: citing.info.id,
+        citingRef: citing.refs[citingPassage],
+        citingStart: start - pStart,
+        citingEnd: end - pStart,
+        citingExcerpt: excerpt,
+        sourceEditionId: sourceId,
+        sourceRef: sourceRef,
+        sourceStart: 0,
+        sourceEnd: 0,
+        sourceExcerpt: sourceExcerpt,
+        sharedTokens: (end - start).clamp(0, 100000),
+        confidence: status == QuotationReviewStatus.candidate ? 0.65 : 1.0,
+        citingAttribution: citing.info.attribution,
+        sourceAttribution: (a.data['attribution'] ?? sourceId).trim(),
+        sourceLicence: (a.data['licence'] ?? '').trim(),
+        status: status,
+        evidenceKind: status == QuotationReviewStatus.candidate
+            ? ParallelEvidenceKind.candidateParallel
+            : ParallelEvidenceKind.documentedDependence,
+        note: (a.data['note'] ?? '').trim(),
+      ),
+    );
+  }
+  return out;
+}
+
+/// Fast single-passage quotation candidate detector for interactive reader views
+/// (`SCH-05`). Indexes only [citingPassage]'s token n-grams and scans [source]
+/// for contiguous normalized overlaps of at least [minSharedTokens] tokens.
+///
+/// Unreviewed lexical overlaps remain tagged [QuotationReviewStatus.candidate].
+/// If [citingPassage] already carries a reviewed/editorial `quote` annotation
+/// targeting the same `(sourceEditionId, sourceRef)`, that reviewed status is
+/// preserved.
+List<QuotationCandidate> extractPassageQuotationCandidates(
+  Pack citing,
+  int citingPassage,
+  Pack source, {
+  int minSharedTokens = 4,
+  int maxCandidates = 20,
+}) {
+  if (minSharedTokens < 2 ||
+      citingPassage < 0 ||
+      citingPassage >= citing.passageCount ||
+      source.passageCount == 0) {
+    return const [];
+  }
+  final lang = source.info.language;
+  final citingText = citing.layer('text')!;
+  final sourceText = source.layer('text')!;
+
+  final cStart = citing.start(citingPassage), cEnd = citing.end(citingPassage);
+  final cTokens = [for (var t = cStart; t < cEnd; t++) _normToken(citingText.value(t), lang)];
+  if (cTokens.length < minSharedTokens) return const [];
+
+  final citingWordSet = <String>{};
+  final citingIndex = <String, List<int>>{};
+  for (var i = 0; i <= cTokens.length - minSharedTokens; i++) {
+    final slice = cTokens.sublist(i, i + minSharedTokens);
+    if (slice.any((w) => w.isEmpty)) continue;
+    citingWordSet.addAll(slice);
+    (citingIndex[slice.join(' ')] ??= []).add(i);
+  }
+  if (citingIndex.isEmpty) return const [];
+
+  // Pre-index any reviewed/editorial `quote` annotations on this passage.
+  final reviewedByTarget = <String, QuotationCandidate>{
+    for (final q in explicitPassageQuotations(citing, citingPassage))
+      if (q.sourceEditionId == source.info.id && q.sourceRef.isNotEmpty) q.sourceRef: q,
+  };
+
+  final results = <QuotationCandidate>[];
+  for (var sp = 0; sp < source.passageCount && results.length < maxCandidates; sp++) {
+    if (citing.info.id == source.info.id && sp == citingPassage) continue;
+    final sStart = source.start(sp), sEnd = source.end(sp);
+    if (sEnd - sStart < minSharedTokens) continue;
+
+    // Fast skip: only allocate/match if the source passage shares at least one n-gram word.
+    var hasAny = false;
+    for (var t = sStart; t < sEnd; t++) {
+      if (citingWordSet.contains(_normToken(sourceText.value(t), lang))) {
+        hasAny = true;
+        break;
+      }
+    }
+    if (!hasAny) continue;
+
+    final sTokens = [for (var t = sStart; t < sEnd; t++) _normToken(sourceText.value(t), lang)];
+    ({int cOff, int sOff, int len})? best;
+    for (var j = 0; j <= sTokens.length - minSharedTokens; j++) {
+      if (!citingWordSet.contains(sTokens[j])) continue;
+      final slice = sTokens.sublist(j, j + minSharedTokens);
+      if (slice.any((w) => w.isEmpty)) continue;
+      final cHits = citingIndex[slice.join(' ')];
+      if (cHits == null) continue;
+      for (final cOff in cHits) {
+        var len = minSharedTokens;
+        while (cOff + len < cTokens.length &&
+            j + len < sTokens.length &&
+            cTokens[cOff + len].isNotEmpty &&
+            cTokens[cOff + len] == sTokens[j + len]) {
+          len++;
+        }
+        if (best == null || len > best.len) {
+          best = (cOff: cOff, sOff: j, len: len);
+        }
+      }
+    }
+    if (best == null) continue;
+
+    final cSpanStart = cStart + best.cOff;
+    final cSpanEnd = cSpanStart + best.len;
+    final sSpanStart = sStart + best.sOff;
+    final sSpanEnd = sSpanStart + best.len;
+    final ratio = best.len / sTokens.length.clamp(1, 1000000);
+    final confidence = (0.55 + 0.06 * (best.len - minSharedTokens) + 0.15 * ratio).clamp(
+      0.55,
+      0.95,
+    );
+    final reviewed = reviewedByTarget[source.refs[sp]];
+
+    results.add(
+      QuotationCandidate(
+        citingEditionId: citing.info.id,
+        citingRef: citing.refs[citingPassage],
+        citingStart: best.cOff,
+        citingEnd: best.cOff + best.len,
+        citingExcerpt: citing.text(cSpanStart, cSpanEnd).trim(),
+        sourceEditionId: source.info.id,
+        sourceRef: source.refs[sp],
+        sourceStart: best.sOff,
+        sourceEnd: best.sOff + best.len,
+        sourceExcerpt: source.text(sSpanStart, sSpanEnd).trim(),
+        sharedTokens: best.len,
+        confidence: reviewed != null && reviewed.status != QuotationReviewStatus.candidate
+            ? 1.0
+            : double.parse(confidence.toStringAsFixed(3)),
+        citingAttribution: citing.info.attribution,
+        sourceAttribution: source.info.attribution,
+        sourceLicence: source.info.licence.id,
+        status: reviewed?.status ?? QuotationReviewStatus.candidate,
+        evidenceKind: reviewed?.evidenceKind ?? ParallelEvidenceKind.candidateParallel,
+        note: reviewed?.note ?? '',
+      ),
+    );
+  }
+
+  results.sort((a, b) {
+    final rankA = a.status == QuotationReviewStatus.verified
+        ? 0
+        : a.status == QuotationReviewStatus.editorial
+        ? 1
+        : 2;
+    final rankB = b.status == QuotationReviewStatus.verified
+        ? 0
+        : b.status == QuotationReviewStatus.editorial
+        ? 1
+        : 2;
+    if (rankA != rankB) return rankA.compareTo(rankB);
+    return b.sharedTokens.compareTo(a.sharedTokens);
+  });
+  return results;
+}
+
 /// Evaluates predicted quotation/citation candidates against a held-out [gold]
 /// set, excluding rejected candidates from positive predictions (`SCH-05`).
 QuotationEvaluation evaluateQuotationCandidates(

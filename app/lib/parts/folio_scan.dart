@@ -357,7 +357,7 @@ class _FolioScanViewState extends State<FolioScanView> {
   final _transform = TransformationController();
   _ScanLayout? _layout;
   bool _applyingPosition = false;
-  bool _showLines = true, _showDoubts = true;
+  bool _showLines = true, _showDoubts = true, _showMagnifier = false;
   bool? _showEdition;
   int _rotation = 0;
   Future<Uint8List?>? _storedImage;
@@ -367,6 +367,7 @@ class _FolioScanViewState extends State<FolioScanView> {
   int get _activePassage => widget.selectedPassage ?? widget.currentPassage;
   FolioPage get _page => widget.pages[_pageIndex.clamp(0, widget.pages.length - 1)];
   FolioLine? get _activeLine => _page.lines.where((l) => l.passage == _activePassage).firstOrNull;
+  Rect? get _magnifierRegion => widget.highlightRegion ?? _activeLine?.bounds;
 
   @override
   void initState() {
@@ -622,6 +623,12 @@ class _FolioScanViewState extends State<FolioScanView> {
       PopupMenuItem(value: _rotate, child: Text(tr('Rotate clockwise'))),
       if (_activeLine != null)
         PopupMenuItem(value: () => _centerLine(), child: Text(tr('Center selected line'))),
+      if (_magnifierRegion != null)
+        CheckedPopupMenuItem(
+          value: () => setState(() => _showMagnifier = !_showMagnifier),
+          checked: _showMagnifier,
+          child: Text(tr('Line magnifier')),
+        ),
       if (widget._isComparison && _page.lines.isNotEmpty)
         CheckedPopupMenuItem(
           value: () => setState(() => _showLines = !_showLines),
@@ -720,6 +727,16 @@ class _FolioScanViewState extends State<FolioScanView> {
                   onPressed: () => _setPosition(_fit),
                   visualDensity: VisualDensity.compact,
                 ),
+                if (_magnifierRegion != null)
+                  IconButton(
+                    tooltip: tr('Line magnifier'),
+                    icon: Icon(
+                      _showMagnifier ? Icons.loupe : Icons.loupe_outlined,
+                      color: _showMagnifier ? theme.colorScheme.primary : null,
+                    ),
+                    onPressed: () => setState(() => _showMagnifier = !_showMagnifier),
+                    visualDensity: VisualDensity.compact,
+                  ),
                 _scanMenu(),
                 if (page.imageUrl case final url?)
                   IconButton(
@@ -929,6 +946,109 @@ class _FolioScanViewState extends State<FolioScanView> {
     );
   }
 
+  Widget _lineMagnifier(ThemeData theme, Shelf? shelf) {
+    final region = _magnifierRegion;
+    if (!_showMagnifier || region == null) return const SizedBox.shrink();
+    final page = _page;
+    final colors = theme.colorScheme;
+    final rotated = _rotation.isOdd;
+    final rotWidth = rotated ? page.height : page.width;
+    final rotHeight = rotated ? page.width : page.height;
+    final center = switch (_rotation) {
+      1 => Offset(page.height - region.center.dy, region.center.dx),
+      2 => Offset(page.width - region.center.dx, page.height - region.center.dy),
+      3 => Offset(region.center.dy, page.width - region.center.dx),
+      _ => region.center,
+    };
+    final lineRef = _activeLine?.ref ?? '';
+
+    return Container(
+      key: const ValueKey('folio-line-magnifier'),
+      height: 88,
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        border: Border(top: BorderSide(color: colors.outlineVariant)),
+      ),
+      child: LayoutBuilder(
+        builder: (_, constraints) {
+          final vw = constraints.maxWidth;
+          final vh = constraints.maxHeight;
+          final dx = vw / 2 - center.dx;
+          final dy = vh / 2 - center.dy;
+          return ClipRect(
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: OverflowBox(
+                    alignment: Alignment.topLeft,
+                    minWidth: rotWidth,
+                    maxWidth: rotWidth,
+                    minHeight: rotHeight,
+                    maxHeight: rotHeight,
+                    child: Transform.translate(
+                      offset: Offset(dx, dy),
+                      child: RotatedBox(
+                        quarterTurns: _rotation,
+                        child: SizedBox(
+                          width: page.width,
+                          height: page.height,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              _scanImage(page, shelf),
+                              CustomPaint(
+                                painter: _FolioOverlayPainter(
+                                  page: page,
+                                  activePassage: _activePassage,
+                                  showLines: false,
+                                  showDoubts: _showDoubts,
+                                  highlightRegion: widget.highlightRegion,
+                                  colors: colors,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 8,
+                  top: 6,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surface.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: colors.outlineVariant),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      child: Text(
+                        lineRef.isEmpty ? '1:1' : '1:1 · $lineRef',
+                        style: theme.textTheme.labelSmall?.copyWith(color: colors.primary),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 4,
+                  top: 2,
+                  child: IconButton(
+                    icon: const Icon(Icons.close, size: 16),
+                    tooltip: tr('Close'),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => setState(() => _showMagnifier = false),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     FolioWords.of(context);
@@ -942,6 +1062,7 @@ class _FolioScanViewState extends State<FolioScanView> {
         children: [
           _toolbar(theme),
           Expanded(child: _viewer(shelf, theme.colorScheme)),
+          _lineMagnifier(theme, shelf),
           _footer(context, theme, shelf),
         ],
       ),
