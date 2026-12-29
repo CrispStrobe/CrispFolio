@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 import urllib.request
 
-from spiritual_texts import PREFIX, PIN, registry, record, sha, verify
+from spiritual_texts import PREFIX, PIN, REG, YOGA, registry, record, sha, verify
 
 
-def verify_release(read):
-    raw, works = registry()
+def verify_release(read, path=REG):
+    raw, works = registry(path)
     if read(f'audit/{PREFIX}-{sha(raw)}.json') != raw:
         raise ValueError('Audit differs')
 
@@ -48,7 +48,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('revision')
     parser.add_argument('--save', type=Path)
+    parser.add_argument('--yoga', action='store_true')
     args = parser.parse_args()
+    pin_path = YOGA.with_name('spiritual_yoga_revision.json') if args.yoga else PIN
     if not re.fullmatch('[a-f0-9]{40}',args.revision):
         parser.error('Immutable revision required')
 
@@ -62,9 +64,9 @@ if __name__ == '__main__':
             dest.write_bytes(data)
         return data
 
-    digest = verify_release(fetch)
+    digest = verify_release(fetch, YOGA if args.yoga else REG)
     pin = dict(revision=args.revision, registry_sha256=digest)
-    if PIN.exists() and json.loads(PIN.read_bytes()) != pin:
+    if pin_path.exists() and json.loads(pin_path.read_bytes()) != pin:
         raise ValueError('Refusing to overwrite an existing pin')
-    PIN.write_text(json.dumps(pin,indent=2)+'\n')
+    pin_path.write_text(json.dumps(pin,indent=2)+'\n')
     print('Verified',args.revision)
