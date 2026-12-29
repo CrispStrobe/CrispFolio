@@ -1410,6 +1410,8 @@ const french = {
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
+  'Possible role · {0}': 'Rôle possible · {0}',
+  'Role unspecified': 'Rôle indéterminé',
   'Suggestions ranked by CrispNLP syntax':
       'Suggestions classées selon la syntaxe prédite par CrispNLP',
   'Study this sentence': 'Étudier cette phrase',

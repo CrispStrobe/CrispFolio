@@ -83,11 +83,11 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 597,081 of 612,221 tokens (97.5%) and 41,285 of
-46,396 distinct forms. Of all tokens, 301,766 had multiple candidates.
+yielded candidates for 599,574 of 612,221 tokens (97.9%) and 41,440 of
+46,396 distinct forms. Of all tokens, 302,551 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
-Expanding the vocabulary, ordinals and irregular verbs added 6,413
-covered tokens since a5581b06. Remaining misses include proper names,
+More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
+*unicuique* and *ejusdem* added 2,493 covered tokens since a42f98df. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
@@ -97,10 +97,10 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,773 / 14,091 | 97.7% |
-| First lemma matches | 12,513 / 14,091 | 88.8% |
-| Any lemma matches | 13,311 / 14,091 | 94.5% |
-| One candidate matches lemma and every selected annotation | 6,292 / 9,834 | 64.0% |
+| At least one candidate | 13,791 / 14,091 | 97.9% |
+| First lemma matches | 12,534 / 14,091 | 89.0% |
+| Any lemma matches | 13,334 / 14,091 | 94.6% |
+| One candidate matches lemma and every selected annotation | 6,304 / 9,834 | 64.1% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values
@@ -139,10 +139,10 @@ for the rest of the sentence.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 12,437 / 13,992 (88.9%) | 12,704 / 13,992 (90.8%) |
-| Lemma and selected features | 4,345 / 9,775 (44.5%) | 4,801 / 9,775 (49.1%) |
-| Vulgate lemma | 6,388 / 6,922 | 6,474 / 6,922 |
-| Other PROIEL lemma | 6,049 / 7,070 | 6,230 / 7,070 |
+| Lemma | 12,458 / 13,992 (89.0%) | 12,725 / 13,992 (90.9%) |
+| Lemma and selected features | 4,334 / 9,775 (44.3%) | 4,796 / 9,775 (49.1%) |
+| Vulgate lemma | 6,402 / 6,922 | 6,488 / 6,922 |
+| Other PROIEL lemma | 6,056 / 7,070 | 6,237 / 7,070 |
 
 The model matched 11,397 part-of-speech tags, 8,585 heads and 4,909
 head–relation pairs out of 13,992 tokens. This uses exact UD labels,
@@ -159,11 +159,57 @@ excluded 78 of 2,101 sentences (872 rows) for tokenization differences.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 20,655 / 24,919 (82.9%) | 22,441 / 24,919 (90.1%) |
-| Lemma and selected features | 8,837 / 16,177 (54.6%) | 9,845 / 16,177 (60.9%) |
+| Lemma | 20,726 / 24,919 (83.2%) | 22,512 / 24,919 (90.3%) |
+| Lemma and selected features | 8,860 / 16,177 (54.8%) | 9,874 / 16,177 (61.0%) |
 
 Of 24,919 scored words, the model matched 23,833 part-of-speech tags,
 16,390 heads and 8,369 head–relation pairs. The low agreement on exact
 dependency labels merits a review of label conventions and parsing errors
 before relying on individual arrows. The sample covers a single corpus
 and may overlap model training.
+
+
+## Reading uncertain dependencies
+
+The [CrispEmbed training label map](https://github.com/CrispStrobe/CrispEmbed/blob/6efa82776b68839f06cd112fe733bac978c4fdeb/tools/nlp/prepare_ud.py#L20)
+keeps 11 specific relations. It strips subtypes and assigns other roles to
+`other`. This accounts for many missing labels even when the predicted
+head is right.
+
+For Latin, the reader displays **Possible role** when a local rule can
+suggest a determiner, numeral, copula, clause marker or discourse particle.
+For example, *est* tagged as an auxiliary with a predicate adjective
+can be a copula. With a verb as its head, the same word may instead be
+part of a passive construction, so the rule abstains. **Role unspecified**
+means there is insufficient evidence. No rule alters the governor,
+raw JSON, edition tags or ordering of readings.
+
+The table evaluates only the cases where a rule made a suggestion. The
+last column requires the predicted arrow to be correct too. PROIEL and
+Index Thomisticus informed rule selection. The rules were fixed before
+running the Latin Perseus comparison. These measurements do not establish
+whether the underlying model saw the texts during training.
+
+| Corpus | Unspecified by model | Suggestions | Correct role | Correct role and head |
+|---|---:|---:|---:|---:|
+| PROIEL | 4,306 | 1,325 | 1,117 (84.3%) | 849 (64.1%) |
+| Index Thomisticus | 9,200 | 3,611 | 3,293 (91.2%) | 2,344 (64.9%) |
+| Latin Perseus | 2,514 | 592 | 521 (88.0%) | 413 (69.8%) |
+
+For [Latin Perseus r2.14](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-test.conllu)
+(SHA-256 `f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2`),
+all 939 sentences aligned. Of 9,120 scored words, the lexical order
+gave the right first lemma for 7,741 and the contextual order for 7,820.
+The corresponding counts for lemma plus selected features were 2,934
+and 3,317 out of 6,889. The model matched 7,710 part-of-speech tags,
+5,252 heads and 2,960 head–relation pairs before any suggestions.
+
+### Sentence boundaries
+
+The PROIEL alignment exclusions included abbreviations such as *Kal.*
+and *Decembr.*. The Index Thomisticus exclusions included *ethic.*,
+*eccli.* and *ioan.*. In sentence study a short list of reference
+abbreviations followed by a number, including a Roman numeral, now
+stays with the surrounding clause. This affects the reader’s sentence
+navigation. Model evaluation still uses the supplied sentence boundaries
+and excludes tokenization mismatches.

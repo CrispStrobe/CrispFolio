@@ -1412,6 +1412,8 @@ const german = {
 
   // A word
   'Hide the sentence': 'Satz ausblenden',
+  'Possible role · {0}': 'Mögliche Funktion · {0}',
+  'Role unspecified': 'Funktion unbestimmt',
   'Suggestions ranked by CrispNLP syntax': 'Nach CrispNLP-Syntax geordnete Vorschläge',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',

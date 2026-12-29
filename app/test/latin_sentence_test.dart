@@ -34,6 +34,13 @@ class _Syntax extends FakeModels {
                       ('movet', 8, 13, 'VERB', 'root'),
                       ('terra.»', 14, 22, 'NOUN', 'obl'),
                     ]
+                  : text == 'Terra bona est.'
+                  ? [
+                      ('Terra', 0, 5, 'NOUN', 'nsubj'),
+                      ('bona', 6, 10, 'ADJ', 'root'),
+                      ('est', 11, 14, 'AUX', 'other'),
+                      ('.', 14, 15, 'PUNCT', 'punct'),
+                    ]
                   : [
                       ('Deus', 0, 4, 'NOUN', 'nsubj'),
                       ('creavit', 5, 12, 'VERB', 'root'),
@@ -118,6 +125,14 @@ void main() {
     expect(shelf.installedModels, isEmpty);
   });
 
+  testWidgets('numbered references stay with their clause', (tester) async {
+    await _open(tester, _Offline(), 'Vide Ioan. 14:6 et cap. IV. Fiat lux.', 0);
+    expect(find.text('Sentence 1 of 2'), findsOneWidget);
+    expect(find.text('Vide Ioan. 14:6 et cap. IV.'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Next sentence'));
+    expect(find.text('Fiat lux.'), findsOneWidget);
+  });
+
   testWidgets('Latin ranking requires exact sentence UTF-8 ranges and clears when hidden', (
     tester,
   ) async {
@@ -130,6 +145,14 @@ void main() {
     expect(find.textContaining('More readings ('), findsAtLeastNWidgets(2));
     await tapVisible(tester, find.text('Hide predicted syntax'));
     expect(label, findsNothing);
+  });
+
+  testWidgets('unspecified Latin roles are marked as suggestions', (tester) async {
+    await _open(tester, _Syntax(), 'Terra bona est.', 2);
+    await tapVisible(tester, find.textContaining('and predict syntax'));
+    expect(find.textContaining('Possible role · copula   → 2. bona'), findsOneWidget);
+    await tapVisible(tester, find.text('Hide predicted syntax'));
+    expect(find.textContaining('Possible role'), findsNothing);
   });
 
   testWidgets('CrispNLP predicts dependencies only for the chosen Latin sentence', (tester) async {
