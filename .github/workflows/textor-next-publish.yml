@@ -1,0 +1,25 @@
+name: Publish next reviewed Textor expansion
+on:
+  push:
+    branches: [textor-next-publish-20261229]
+    paths:
+      - '.github/workflows/textor-next-publish.yml'
+      - '.textor-next-stage/**'
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-textor
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.36.0
+      - run: python tool/mirror_textor_expanded.py --batch next --publish-stage .textor-next-stage --receipt audit/medieval_1c8c870380eb88d36d0a117efc54eb4fc0fb4286e022777082f6f5051f656e1f.json
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
