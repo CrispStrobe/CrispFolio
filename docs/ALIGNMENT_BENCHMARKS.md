@@ -1042,3 +1042,231 @@ previously examined editorial reference proxies, not independent word gold.
 Evaluate untouched works and naturally omitted material next. The earlier
 prototype section describes the first failed inference attempt; this receipt
 supersedes that pending status.
+
+### Xenophon gap-aware ordered blocks (Dec 29)
+
+Added a standalone exact monotone gap path with 1:1, 1:2, 2:1, and
+2:2 blocks, free omissions, no positional fallback, and strict per-edge
+score floors. The reward is half the sum of directional maxima above the
+floor, minus a penalty per extra unit. The optional stricter guard requires
+each unit to prefer its best in-block edge over every outside competitor.
+An exact top-(maximum group size + 1) summary suffices for that guard.
+Distinct optimal match sequences within 1e-12 abstain; different orders of
+skips alone do not constitute ambiguity. The DP stores one winning
+backpointer per state and has a preflight one-million-state budget; the
+dense input matrix and worst-case DP storage remain quadratic. This is
+offline tooling, not a production reader integration.
+
+Three non-overlapping chapter panels of the same pinned Xenophon edition
+(CC BY-SA 4.0 digital witness; MIT E5 model) were evaluated. No raw text or
+vectors are committed. The initial 47-reference panel (1.1, 1.5, 1.10)
+reproduces all previous retrieval metrics exactly. Fixed exploratory
+settings (CSLS k=10, floor .02, extra-unit penalty .015) yield zero wrong
+accepted edges across six intact/omitted, equal/merged-boundary scenarios
+on that panel (63/63 strict local-window edges), and on the 30-reference
+validation panel (1.4, 1.6; 59/59). They accept no multi-unit blocks in
+either panel and lose many correct edges versus reciprocal retrieval.
+
+A development-only grid of 30 policies on the original 47 references
+optimizes correct edge counts subject to at least 90% precision in each
+scenario, 95% aggregate precision, no wholly absent-unit links and no
+ambiguous/budget cases. Eight policies qualify. The selected unguarded
+floor .01 / penalty .0025 accepts 112/115 correct edges with four multi-unit
+blocks and zero wholly absent-unit links. It was frozen before evaluating
+chapter 1.3 (21 references, 329 real embedding inputs), with the exact
+development receipt SHA-256 recorded in the qualification receipt.
+
+| Qualification / local CSLS | Gold edges | Reciprocal top-1 correct/accepted | Strict path correct/accepted | Frozen path correct/accepted | Frozen absent-unit edges |
+|---|---:|---:|---:|---:|---:|
+| Equal, intact | 21 | 13/13 | 9/9 | 15/15 | 0 |
+| Equal, target omitted | 16 | 11/12 | 6/6 | 12/13 | 1 |
+| Equal, source omitted | 16 | 10/11 | 6/6 | 11/12 | 1 |
+| Unequal, intact | 21 | 7/7 | 6/6 | 10/10 | 0 |
+| Unequal, target omitted | 16 | 5/5 | 4/4 | 7/7 | 0 |
+| Unequal, source omitted | 16 | 5/6 | 5/5 | 7/8 | 0 |
+| Scenario total | 106 | 51/54 | 36/36 | 62/65 | 2 |
+
+The frozen path recovers 11 more correct edges than reciprocal top-1
+(58.5% vs 48.1% scenario-weighted recall), with precision 95.4% vs 94.4%;
+it recovers seven multi-unit blocks but **fails the development omission
+gate** (two wholly absent-unit edges vs one for reciprocal top-1).
+The strict path avoids both but recovers only 34.0% of gold edges.
+These sums count the same reference units across stress variants and
+are not independent trials or confidence intervals. The panels share
+one edition and translator, simulated omissions/merged boundaries, and
+editorial section addresses rather than independently adjudicated gold.
+Do not retune on qualification chapter 1.3 or promote either path to a
+reader default. Next: independent works/translators, naturally abridged
+texts, omission-aware constraints and scale-qualified candidate retrieval.
+
+Receipts: [development](benchmarks/xenophon-gap-path-development.json),
+[validation](benchmarks/xenophon-gap-path-validation.json),
+[qualification](benchmarks/xenophon-gap-path-qualification.json).
+
+### Monotone gap-aware section paths on held-out Xenophon (Dec 29)
+
+Reuse the previously examined 47-section panel (chapters 1, 5, 10)
+as development only. Before scoring new data, fix all 39 sections of
+chapters 4 and 7 (the one-third and two-thirds positions of book one)
+as holdout, from the same verified source audit. No shared section
+addresses or exact full Greek/English texts between the samples. The
+575 unique held-out real E5 inputs include five truncated whole
+inputs and no truncated local windows. The two samples share a work
+and translator: this is independent passage validation, not independent
+work or sentence/word gold.
+
+This diagnostic complements, rather than replaces, the reader's existing
+`TextMatcher`. It operates on presegmented section similarities
+(whole-input or balanced local windows, CSLS k=10). A monotone dynamic
+program allows 1:1, 1:2, 2:1, and free single-side gaps. No address,
+length-ratio label, or chapter boundary feeds the path score. Each unit
+of a matched move must have a best within-move score above the floor;
+the reward is half the sum of excess evidence minus a penalty per
+additional unit. Quantize at 10^-6 for exact optimal-path tie checks.
+Only matched moves forced in *every* maximum-score path become proposals.
+For each forced move, quantify the alternative-path loss when that exact
+move is forbidden: every path crosses the start diagonal cut exactly
+once. Forward and backward optima plus the best two distinct crossings
+per cut give exact regret without a per-move rerun. Exhaustive small
+path enumeration tests the tie counts and regret calculation; the
+algorithm is explicitly cell-budgeted. Regret is **not** a probability
+of correct translation.
+
+Development calibration required **every** scenario to achieve at
+least 90% edge precision, 50% edge recall and at most 5% acceptance
+among wholly absent units on each side. Optimize correct edges,
+then aggregate precision, with stable grid ties. The initial 72
+floor/merge choices yielded no operating point, so the low-score
+interval was refined on development only (224 choices, still none).
+Before scoring holdout, added six exact regret thresholds including
+zero, yielding 1,344 choices. **None qualified**. The unchanged limits
+prevent a high-precision but too-sparse or omission-prone policy from
+being promoted. No test threshold is fitted or selected; the fixed
+zero-floor/zero-merge and positive-floor comparators remain diagnostic.
+
+[Full receipt](benchmarks/xenophon-gap-path.json), held-out results
+(correct/accepted reference-membership edges):
+
+| Scenario | Available edges | Whole reciprocal top-one | Whole zero-floor path | Local reciprocal top-one | Local zero-floor path |
+|---|---:|---:|---:|---:|---:|
+| Equal, intact | 39 | 25/26 | 28/32 | 30/31 | 34/36 |
+| Equal, target omitted | 31 | 19/21 | 23/28 | 25/27 | 29/30 |
+| Equal, source omitted | 31 | 18/21 | 22/29 | 24/27 | 29/32 |
+| Unequal, intact | 39 | 13/15 | 26/26 | 18/18 | 31/31 |
+| Unequal, target omitted | 31 | 10/12 | 17/19 | 14/15 | 25/26 |
+| Unequal, source omitted | 31 | 12/13 | 20/23 | 16/18 | 24/27 |
+
+The local zero-floor path recovers markedly more unequal-boundary
+reference edges than reciprocal retrieval, including 31/39 with zero
+false edges on the intact merged pool (versus 18/39). However, the
+equal-boundary source-omission case links three wholly absent target
+units, and the equal and unequal target-omission cases each link one
+wholly absent source unit. Partial units in the unequal scenario
+remain distinct from fully absent ones. The fixed positive-floor
+path is too sparse. These are controlled section membership proxies;
+no promotion of a default, word links, or claims of natural omission
+detection. Future work: combine the existing reader's lexical evidence
+with exact path margins and compare on independently reviewed
+naturally abridged works before choosing a reader operating point.
+
+Reproduce with the previous development cache and the verified input:
+
+```sh
+dart compile exe tool/benchmark_xenophon_windows.dart -o /tmp/xenophon-windows
+/tmp/xenophon-windows /tmp/xenophon-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/xenophon-holdout.jsonl holdout
+dart compile exe tool/benchmark_xenophon_gap_path.dart -o /tmp/xenophon-gap-path
+# Development only, before reading holdout scores:
+/tmp/xenophon-gap-path /tmp/xenophon-local.json /tmp/xenophon-vectors.jsonl
+# Frozen policy and independent passage evaluation:
+/tmp/xenophon-gap-path /tmp/xenophon-local.json /tmp/xenophon-vectors.jsonl /tmp/xenophon-holdout.jsonl
+```
+
+The previous window-retrieval receipt is unchanged byte-for-byte; source
+parsing and verified vector cache identities are shared. No original
+text, model or vectors are committed or published.
+
+Both experiments are preserved and use one source/matrix preparation and
+one block scorer. The original floating-score path retains its exact
+outside-competitor guard and whole-path ambiguity rule; the microunit
+diagnostic measures unavoidable moves and exact alternative-path regret
+on its predeclared restricted shapes. The two evaluation protocols
+share the same 47 development sections and overlap in chapter 1.4 of
+their later panels. Do not combine their counts as independent evidence
+or qualify a new policy on those already scored passages. All four
+gap-path receipts remain historical results, not production thresholds.
+
+### Forced-unit omission margins on independent works (Dec 29)
+
+Extends the exact floating-point rectangular path's shared
+`GapCandidateScorer` with a suffix score grid. For source unit i, the
+best alignment constrained to omit it is the maximum over j of the
+best prefix at (i,j) plus the best suffix at (i+1,j). The symmetric
+target constraint uses (i,j+1). Every path that skips that unit crosses
+one such gap transition, so the difference from the unconstrained
+optimum is exact for the same score matrix and policy. This is
+complementary to the quantized forbidden-*move* regret diagnostic;
+a unit can be necessary even when a particular counterpart is not.
+The added work is one suffix DP plus linear scans of the two score
+grids, not a separate optimization per unit. The coordinate-state
+budget remains strict; auxiliary memory increases by one Float64
+grid and the margin arrays. Distinct near-tied paths and budget
+failures abstain. Filtered rectangles are retained whole or dropped
+whole, never reoptimized or reduced to fabricated partial links.
+Margins are objective differences, not calibrated probabilities.
+
+Independent evaluation uses Perseus *Lycurgus* by Plutarch (Bernadotte
+Perrin, first five chapters, 26 editorial addresses) for development
+and Lysias *In Defense of Mantitheus* (W. R. M. Lamb, complete speech,
+21 addresses) for qualification. Both original and translated
+digital witnesses are individually CC BY-SA 4.0; exact Git blobs and
+SHA-256 are verified at pinned canonical-greekLit revision
+`7d430e754771db61a4ae6dc3e79965bf937623e9`. The conversion tool
+retains reading markup and excludes editorial meta-text. No source
+text or vectors are committed. E5 (MIT) encoded 442 and 333 unique
+local windows with no truncation. No source publication.
+
+The initial development-only experiment with 15 overlapping stress
+scenarios gave 208/208 correct edges already at zero margin. To create
+a harder development test before reading qualification scores, added
+staggered both-side omissions, offset excerpts and fully disjoint
+negative controls. Equal, target-merged and source-merged boundaries
+each have 11 scenarios (33 total, 27 overlapping and 6 disjoint).
+On the expanded development panel, three of nine predeclared margin
+values meet the safety gate (no wholly absent-unit errors, at least
+one accepted edge and 90% precision in each overlapping scenario,
+95% overall precision, all disjoint controls abstaining). The selected
+threshold .01 is frozen before qualification and its receipt hash is
+bound in the qualification output. Base policy remains the previously
+frozen Xenophon floor .01 / extra-unit penalty .0025, unguarded. CSLS
+is recomputed for each excerpt pool.
+
+| Panel / method | Gold edges | Correct / accepted | Absent directional edges | Disjoint false links |
+|---|---:|---:|---:|---:|
+| Plutarch reciprocal top-1 | 495 | 293/313 | 38 | 11 |
+| Plutarch previous path | 495 | 324/342 | 31 | 13 |
+| Plutarch strict path | 495 | 166/173 | 14 | 6 |
+| Plutarch selected margin | 495 | 133/133 | 0 | 0 |
+| Lysias reciprocal top-1 | 406 | 147/210 | 60 | 19 |
+| Lysias previous path | 406 | 181/208 | 32 | 10 |
+| Lysias strict path | 406 | 102/106 | 7 | 2 |
+| Lysias frozen margin | 406 | 64/64 | 0 | 0 |
+
+An edge involving absent units on both sides counts twice in directional
+absent-edge sums. No-overlap negative controls have zero gold edges
+and require complete abstention; precision and recall there are
+undefined, encoded as zero in the generic metrics. Scenario totals
+reuse references, so are not independent trials. The Lysias margin
+filter removes all false edges, including all 19 reciprocal disjoint
+false acceptances, but recall falls to 15.8% (previous path 44.6%,
+strict path 25.1%) and 15/27 overlapping scenarios abstain entirely.
+No multi-unit block survives either panel. Thus the frozen margin
+**fails the overlapping-scenario coverage gate on qualification**,
+despite meeting its omission safety gate. Neither this nor the
+forbidden-move regret result supports production promotion. Next:
+develop independent comparability/no-overlap detection and
+block-size-aware support on new development texts, and freeze before
+new independent Latin/Arabic and naturally abridged qualification;
+do not tune on Lysias now that it has been examined.
+
+Receipts: [development](benchmarks/gap-omission-plutarch-development.json)
+and [qualification](benchmarks/gap-omission-lysias-qualification.json).
