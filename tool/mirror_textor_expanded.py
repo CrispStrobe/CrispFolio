@@ -136,7 +136,7 @@ def verify(revision,receipt):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--batch',choices=('expanded','next','further'),default='expanded')
+    p.add_argument('--batch',choices=('expanded','next','further','recovered'),default='expanded')
     p.add_argument('--cache',type=Path);p.add_argument('--stage',type=Path)
     p.add_argument('--publish-stage',type=Path);p.add_argument('--receipt');p.add_argument('--revision')
     a=p.parse_args()

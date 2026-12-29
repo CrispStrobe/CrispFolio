@@ -886,3 +886,35 @@ Humbert of Silva Candida, Honorius of Autun, Gerhoch of Reichersberg, Manegold
 of Lautenbach and the York tracts are not cleared on the strength of the
 Textor licence alone: they explicitly derive from OCR of dMGH print images
 with automatically reconstructed critical apparatus.
+
+### Continuous comparison and recovered witnesses
+
+The earlier page-based comparison can underestimate agreement when an edition
+moves a broken word across a page marker or omits a page marker while retaining
+the text. The new [continuous comparator](../tool/compare_textor_continuous.py)
+uses unique five-token anchors in monotone order, bounded exact gap alignment,
+and separately counts character-identical split/join variation. It verifies
+both directions of reading coverage and each unmatched-marker page group.
+Explicit named reference-work divisions may be selected only if unique and in
+source order. Missing text and reordering are not treated as formatting.
+
+The [recovered audit](../tool/medieval_textor_recovered_audit.json) re-examines
+ten held exports against the exact earlier checksums. Nine pass: Cosmas of
+Prague, Wipo, Gregory of Tours, the Kölner Weltchronik, Ruotger, Arnulf of Milan,
+Eugippius, Ratpert and the Vita sancti Heinrici. Across these nine,
+259,425 of 259,470 reference reading tokens agree exactly or by a verified
+split/join (99.9827%). A substantial omission remains in the Gesta Federici in
+Lombardia even after explicitly excluding the separately titled expeditione sacra, so it remains
+held. The earlier audits remain immutable. These are annotated Tier B
+derivatives rather than independent corrected texts. Nine recovered and two
+previously staged witnesses are ready for a consolidated free-tier publication.
+
+The [targeted acquisition queue](../tool/medieval_textor_candidate_queue.json)
+lists 81 new catalogue leads in legal history, theology, philosophy, the
+Huillard-Bréholles and Winkelmann document series, and medieval chronicles.
+Attempts encountered HTTP failures or timeouts; no exact export was
+successfully obtained in that sweep. Acquisition paused rather than repeatedly
+requesting a failing endpoint. These are not cleared reader offers.
+The official openMGH downloadable-volume list matches the 153 registered
+openMGH volume IDs exactly, checked 2026-12-29. Existing work-within-volume
+entries already expose separately named works in collected volumes.
