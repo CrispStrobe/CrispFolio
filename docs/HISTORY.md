@@ -4,6 +4,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release d6f82819](https://github.com/CrispStrobe/CrispFolio/actions/runs/52538416006).**
+  Passed 601 Dart tests and 309 Flutter tests with six skips. Chromium opened
+  Lane at the headword on the first click and restored the saved section
+  order after reloading. The upgrade from a5581b06 recovered an interrupted
+  download, rejected stale HTML and reopened the Arabic text offline after
+  restarting Chromium. Word details opened in 75 ms on desktop and 88 ms
+  in mobile emulation in one run per viewport.
+- **[Latin dictionaries and Vulgate analysis](LATIN_WORDS.md#checking-dictionary-articles).**
+  Checked four dictionaries and the nine German lookup misses against
+  Georges. Added article links and multilingual hints, tested homographs
+  and adjective agreement, and checked all 30 Clementine uses of *Setim*.
+  Expanded names, measures, intensive pronouns, degrees and spelling variants.
+  Reviewed 30 frequent outstanding forms, including *superhumeralis*,
+  *rugiet* and *pertransit*. Added optional [sentence glosses](LATIN_WORDS.md#sentence-glosses)
+  from the installed WORDS pack and measured first-reading coverage.
+- **Study sources and offline controls.** Added reviewed and candidate
+  quotation labels, historical dictionary metadata, topic links and a saved
+  offline-only preference. The latter blocks remote downloads and lookups.
+
+
 - **PARITY-02 · Reading-plan continuity, large-type layout, and cancellation safety.**
   Hardened [`ReadingPlanDialog`](../app/lib/pages/reading_plan_dialog.dart) with `AlertDialog(scrollable: true)`,
   expanded duration picker, and `PopScope(canPop: !_loading)` mid-save cancellation protection,

@@ -33,13 +33,6 @@ Active, scoped work ahead for CrispFolio.
 ### Parallel reading and Latin analysis
 
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
-- [x] Check [article selection across four Latin dictionaries](docs/LATIN_WORDS.md#checking-dictionary-articles) and add Vulgate analyses for *assumpsit*, *afflictionem* and *habitaculum*.
-- [x] Check the nine German Wiktionary misses against Georges, add [multilingual hints and article links](docs/LATIN_WORDS.md#reading-hints-and-german-articles) and cover *hujusmodi* and *gazophylacia*.
-- [x] Separate the readings of *dico*, *lego*, *appello* and *populus*. Check article order on six verb forms and [measure adjective agreement](docs/LATIN_WORDS.md#contextual-ranking-in-sentence-study) on three corpora.
-- [x] Review *Setim* in all 30 Clementine occurrences, expand biblical names and peoples, and connect *ephi*, *gomor*, *hin* and *batus* to WORDS and multilingual hints. See [measurements](docs/LATIN_WORDS.md).
-- [x] Add intensive pronouns such as *vosmetipsos*, the two readings of *interius*, separate comparative and superlative entries, and biblical spellings such as *thuribula*. Check [coverage and contextual ranking](docs/LATIN_WORDS.md).
-- [x] Review all 30 leading misses from 321573b2, including *superhumeralis*, *rugiet*, *pertransit* and the two cases of *Magdalene*. Check the [reader and corpus results](docs/LATIN_WORDS.md).
-- [x] Add [optional sentence glosses](docs/LATIN_WORDS.md#sentence-glosses) from the installed WORDS pack, measure first-reading coverage and review *Cæsaream*, *Sidonem*, *Ptolemaidam* and related names.
 - [ ] Evaluate meaning in context on independently sense-tagged passages. Review inflected proper names and common words that share a dictionary headword.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
@@ -59,10 +52,10 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants: `ScholarlyIdentity` (`author:`/`work:`/`translation:`/`edition:`), 18 reviewed cross-tradition authors and 29 works with multilingual script/title variants, bare shared short-name guards + automated `authors.dart` alias audit, `folio identity` CLI/MCP, and `AuthorPage`/`WorkPage` authority strips with cross-script search are shipped. Remaining: assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
-- [ ] **SCH-05 (P1)** Run held-out precision/recall evaluation on real commentary pairs (reviewed vs. candidate quotation badges are surfaced in `PassageDetails` and `folio quotations`).
+- [ ] **SCH-05 (P1)** Measure quotation precision and recall on held-out commentary pairs. Check candidate and reviewed labels in the reader with those passages.
 - [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
 - [ ] **SCH-07 (P1)** Verify page-synchronized diplomatic/normalized offsets (`DiplomaticPageSync`, `folio diplomatic`) and reviewed expansion tables against full archival ALTO/early-print editions.
-- [ ] **SCH-08 (P1)** Expand reviewed entries and primary-source citations across installed historical dictionaries (`HistoricalDictionaryEntry`, `historicalDictionaryRegister`, and `folio historical-dict` CLI/MCP shipped).
+- [ ] **SCH-08 (P1)** Expand reviewed entries and primary-source citations across installed historical dictionaries.
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
 - [ ] **SCH-10 (P2)** Expand reviewed reception registers across additional traditions and editions.
 
@@ -89,12 +82,11 @@ Active, scoped work ahead for CrispFolio.
 ### Scripture & Comparative Reading (`PARITY-01`–`08`)
 
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
-- [x] **PARITY-02 (P0)** Plan continuity: hardened `ReadingPlanDialog` with `AlertDialog(scrollable: true)`, expanded duration dropdown, and `PopScope(canPop: !_loading)` mid-save cancellation guard, and verified narrow-phone large-type (1.8×) ↔ desktop round trips, interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation safety in `app/test/reading_plan_test.dart`.
-- [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review (related-passage topic links distinguishing shared topic, quotation, and reception are surfaced in `PassageDetails` and `folio topics`).
+- [ ] **PARITY-03 (P1)** Have a second reader verify all 15 topic anchors against full editions.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Privacy: audit live web/native network traces under `Offline-only mode` (persisted `Shelf.offlineOnly` toggle in `SettingsPage` blocking outbound downloads, models, fonts, semantic index fetches, and remote Münster lookups is shipped) and keep reminders opt-in and device-local.
+- [ ] **PARITY-08 (P2)** Audit browser and native network traffic in offline-only mode. Check downloads, model and font requests, semantic indexes and external lookups. Keep reminders opt-in and device-local.
 
 ---
 
