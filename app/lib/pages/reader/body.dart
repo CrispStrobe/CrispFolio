@@ -550,8 +550,9 @@ class _ReaderState extends State<_Reader> {
     }
     if (!mounted || id == column || !shelf.has(id)) return;
     final next = await shelf.open(id);
-    if (!mounted || _view != ReadingView.columns) return;
-    final columns = [_pack, ...controller.compared];
+    if (!mounted || _view == ReadingView.text || controller.beside == null) return;
+    final view = _view;
+    final columns = [_pack, ...controller.comparedIn(view)];
     final index = columns.indexWhere((p) => p.info.id == column);
     if (index < 0) return;
     final existing = columns.indexWhere((p) => p.info.id == id);
@@ -580,6 +581,12 @@ class _ReaderState extends State<_Reader> {
       }
       return;
     }
+    if (view != ReadingView.columns && index > 0 && existing < 0) {
+      // Keep any additional editions hidden by the current layout.
+      await _showBeside(id);
+      if (mounted && controller.detail?.pack.info.id == column) controller.clearDetail();
+      return;
+    }
     final ids = [
       for (final p in others) p.info.id,
       for (final c in controller.requestedCommentaries) c.id,
@@ -602,9 +609,10 @@ class _ReaderState extends State<_Reader> {
         return;
       }
       final ref = base.refs[start], endRef = end != null && end > start ? base.refs[end] : null;
-      shelf.views[base.info.id] = ReadingView.columns;
+      shelf.views[base.info.id] = view;
       shelf.beside[base.info.id] = ids.first;
       _saveTimer?.cancel();
+      unawaited(shelf.saveSettings(quiet: true));
       unawaited(
         Navigator.of(context).pushReplacement<void, void>(
           MaterialPageRoute(
@@ -1747,11 +1755,17 @@ class _ReaderState extends State<_Reader> {
     final page = Column(
       children: [
         if (!_viewsInTitle) views,
-        if (view == ReadingView.columns && compared.isNotEmpty)
-          _BibleColumnsHeader(
+        if (compared.isNotEmpty)
+          _EditionSelectors(
+            view: view,
             base: _info,
             compared: compared,
-            others: _others,
+            others: [
+              for (final other in _others)
+                if (!(_info.references == 'bible' && other.references == 'commentary') &&
+                    !(isQuran(_pack) && isTafsirInfo(other)))
+                  other,
+            ],
             downloads: () => controller.suggestedBibles,
             onChoose: _chooseColumn,
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),

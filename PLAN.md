@@ -35,7 +35,8 @@ Active, scoped work ahead for CrispFolio.
 ### Parallel reading and Latin analysis
 
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
-- [ ] Evaluate meaning in context on independently sense-tagged passages. Review inflected proper names and common words that share a dictionary headword.
+- [x] Separate *velle* from *volāre* and check [four verb homographs on 91 Perseus tokens](docs/LATIN_WORDS.md#checking-homographs-in-perseus), including the alternatives retained after syntax ranking.
+- [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Review inflected proper names and common words that share a dictionary headword.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
@@ -86,9 +87,9 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
 - [ ] **PARITY-03 (P1)** Have a second reader verify all 15 topic anchors against full editions.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
-- [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
+- [ ] **PARITY-06 (P1)** Navigation: shipped portable attributed link generation/parsing (`EditionCitation.portableLink`, `attributedLink`, `parsePortableLink`) and automated zoomed narrow-phone chapter navigation tests (`app/test/offline_privacy_and_navigation_test.dart`). Remaining: verify physical-device pinch-zoom/touch gestures and screen-reader inline previews on live releases.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Audit live browser and native network traces under `Offline-only mode` (app-wide `Shelf.offlineOnly` guards are enforced across downloads, models, fonts, semantic indexes, compact dictionaries, `FolioScanView` remote images, IIIF/OCR, Daf, Münster lookups, and contribution uploads) and keep reminders opt-in and device-local.
+- [ ] **PARITY-08 (P2)** Audit live browser and native network traces under `Offline-only mode` (app-wide `Shelf.offlineOnly` guards are enforced across downloads, models, fonts, semantic indexes, compact dictionaries, remote `TranslationService` in `machinesFor`/`translateInto`, `FolioScanView` remote images, IIIF/OCR, `ScanProofView`, Daf, Münster lookups, and contribution uploads, verified with zero-HTTP-request regression tests in `app/test/offline_privacy_and_navigation_test.dart`) and keep reminders opt-in and device-local.
 
 ---
 

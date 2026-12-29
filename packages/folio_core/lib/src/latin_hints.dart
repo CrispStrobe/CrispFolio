@@ -97,6 +97,7 @@ const _glosses = <String, (String, String, String, String?)>{
   'spiritus': ('breath, spirit', 'Atem, Geist', 'souffle, esprit', '047529'),
   'fero': ('carry, bear', 'tragen, bringen', 'porter, apporter', '020245'),
   'aqua': ('water', 'Wasser', 'eau', '003952'),
+  'volo': ('want or fly', 'wollen oder fliegen', 'vouloir ou voler', null),
   'dico': ('say, speak', 'sagen, sprechen', 'dire, parler', null),
   'fio': ('become, happen', 'werden, geschehen', 'devenir, arriver', '020516'),
   'lux': ('light', 'Licht', 'lumière', '029935'),
@@ -301,10 +302,15 @@ LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
   return null;
 }
 
+/// Verbs with separate infinitive hints and WORDS conjugation references.
+const latinAmbiguousVerbs = {'dico', 'lego', 'appello', 'volo'};
+
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
   'interiusAdv': ('intra', 'further inside', 'weiter innen', 'plus à l’intérieur', '027270'),
+  'velle': ('velle', 'want, be willing', 'wollen, bereit sein', 'vouloir, consentir', '054510'),
+  'volare': ('volāre', 'fly', 'fliegen', 'voler dans les airs', '054509'),
   'dicere': ('dīcere', 'say, speak', 'sagen, sprechen', 'dire, parler', '015693'),
   'dicare': ('dicāre', 'dedicate, consecrate', 'widmen, weihen', 'dédier, consacrer', '015692'),
   'legere': ('legere', 'read, gather', 'lesen, sammeln', 'lire, recueillir', '028822'),
@@ -356,7 +362,7 @@ String? latinSenseForReading(String word, LatinReading reading, String language)
       reading.features.contains('Gender=Fem') ? '${lemma}Fem' : '${lemma}Masc',
     ], language).single.gloss;
   }
-  if (reading.pos != 'verb' || !const {'dico', 'lego', 'appello'}.contains(lemma)) return null;
+  if (reading.pos != 'verb' || !latinAmbiguousVerbs.contains(lemma)) return null;
   final choices = latinVerbAlternatives(word, lemma, features: reading.features);
   if (choices.isEmpty) return null;
   return _localizedSenses(
@@ -426,7 +432,12 @@ List<LatinHint> latinWordHints(
       if (choices.isEmpty) choices.addAll(['Masc', 'Fem']);
     }
     return _localizedSenses(choices.map((gender) => '$key$gender'), language);
-  } else if (key == 'dico' || key == 'lego' || key == 'appello') {
+  } else if (latinAmbiguousVerbs.contains(key)) {
+    if (lemma == null &&
+        readings.isNotEmpty &&
+        !readings.any((r) => r.lemma == key && r.pos == 'verb')) {
+      return const [];
+    }
     choices.addAll(latinVerbAlternatives(word, key, features: morphology));
     if (choices.isEmpty) choices.addAll(latinInfinitives(key, word: word));
   } else {

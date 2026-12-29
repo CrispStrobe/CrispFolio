@@ -3,7 +3,9 @@ part of '../reader_page.dart';
 /// In place of a text that a link or the address names and that is not on this
 /// device: what it is, the way to get it, and the other languages of the work.
 class _MissingText extends StatefulWidget {
-  const _MissingText(this.id, {this.ref});
+  const _MissingText(this.id, {this.ref, required this.compared});
+
+  final List<String> compared;
 
   final String id;
   final String? ref;
@@ -78,6 +80,17 @@ class _MissingTextState extends State<_MissingText> {
         final author = work?.author ?? text?.info.author ?? '';
         final title = work?.title ?? text?.info.title;
         final entry = text?.entry;
+        // A shared comparison should be ready when the primary edition
+        // opens. Only offer known, permitted editions of the same work.
+        final additional = <CatalogueEntry>[
+          if (entry != null)
+            for (final id in widget.compared.toSet())
+              if (id != widget.id && !shelf.has(id))
+                if (standaloneReading(shelf, id)?.entry case final other?
+                    when isSameWork(entry.info(), other.info()))
+                  other,
+        ];
+        final groupBusy = additional.any((e) => shelf.downloads.containsKey(e.info().id));
         final loading = shelf.downloads.containsKey(widget.id);
         final others = work == null
             ? null
@@ -102,6 +115,28 @@ class _MissingTextState extends State<_MissingText> {
                 icon: Icons.download_outlined,
               ),
               OfferTile(entry, language: true, from: text!.shownSource),
+              if (additional.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(tr('Compare with'), style: theme.titleSmall),
+                for (final other in additional) OfferTile(other, language: true),
+                if (!loading)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.view_column_outlined),
+                      label: Text(tr('Download and compare')),
+                      onPressed: groupBusy || shelf.offlineOnly
+                          ? null
+                          : () => unawaited(
+                              getBooks(
+                                shelf,
+                                [entry, ...additional].map((e) => e.info().shownTitle).join(' · '),
+                                [...additional, entry],
+                              ),
+                            ),
+                    ),
+                  ),
+              ],
               const SizedBox(height: 12),
               if (!loading)
                 Align(
@@ -110,7 +145,9 @@ class _MissingTextState extends State<_MissingText> {
                     icon: const Icon(Icons.download),
                     label: Text(tr('Download and read')),
                     // The page looks again when the text is there.
-                    onPressed: () => unawaited(getEntry(shelf, entry)),
+                    onPressed: groupBusy || shelf.offlineOnly
+                        ? null
+                        : () => unawaited(getEntry(shelf, entry)),
                   ),
                 ),
             ],

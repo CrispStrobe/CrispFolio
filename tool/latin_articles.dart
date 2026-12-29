@@ -54,6 +54,9 @@ Future<void> main(List<String> args) async {
         ('legaverunt', 'lego#V1'),
         ('appellavit', 'appello#V1'),
         ('appulit', 'appello#V3'),
+        ('voluit', 'volo#V6'),
+        ('volavit', 'volo#V1'),
+        ('vult', 'volo#V6'),
       ]) {
         final result = await define(library, {'word': word, 'language': 'la'});
         final refs = (result['entries'] as List)
@@ -64,7 +67,7 @@ Future<void> main(List<String> args) async {
           throw StateError('$word expected $expected first, found ${refs.toList()}');
         }
       }
-      stdout.writeln('WORDS: all six conjugation checks passed');
+      stdout.writeln('WORDS: all nine conjugation checks passed');
     }
     var first = 0, any = 0;
     for (final MapEntry(key: word, value: expected) in _sample.entries) {

@@ -108,6 +108,10 @@ class _ContributePageState extends State<ContributePage> {
       return;
     }
     final shelf = ShelfScope.of(context);
+    if (shelf.offlineOnly) {
+      setState(() => _error = tr('Offline-only mode is enabled'));
+      return;
+    }
     final endpoint = shelf.hubEndpoint.trim();
     if (endpoint.isEmpty) {
       setState(
@@ -115,10 +119,6 @@ class _ContributePageState extends State<ContributePage> {
           'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.',
         ),
       );
-      return;
-    }
-    if (shelf.offlineOnly) {
-      setState(() => _error = tr('Offline-only mode is enabled'));
       return;
     }
     setState(() {

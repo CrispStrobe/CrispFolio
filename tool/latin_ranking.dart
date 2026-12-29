@@ -22,9 +22,48 @@ class _Counts {
       ' · unspecified $other, suggested $hinted, correct roles $correctHints, correct role and head $correctLinks';
 }
 
+// Perseus LId values distinguish lexical entries. These are local to
+// this treebank and are not the numbering in Georges or WORDS.
+const _perseusVerbs = {
+  'dico1': 'dicare',
+  'dico2': 'dicere',
+  'lego1': 'legare',
+  'lego2': 'legere',
+  'appello1': 'appellare',
+  'appello2': 'appellere',
+  'volo1': 'velle',
+  'volo2': 'volare',
+};
+
+class _Homographs {
+  int correct = 0, ambiguous = 0, wrong = 0, missing = 0;
+
+  void score(String word, Iterable<LatinReading> readings, String target) {
+    final options = {
+      for (final r in readings)
+        if (r.pos == 'verb') ...latinVerbAlternatives(word, r.lemma, features: r.features),
+    };
+    if (options.isEmpty) {
+      missing++;
+    } else if (!options.contains(target)) {
+      wrong++;
+    } else if (options.length > 1) {
+      ambiguous++;
+    } else {
+      correct++;
+    }
+  }
+
+  @override
+  String toString() =>
+      'unique correct $correct, includes target with alternatives $ambiguous, excludes target $wrong, unavailable $missing';
+}
+
 /// Compare identical candidates on exactly token-aligned sentences. No gold
 /// features, dependencies or lemmas enter the ranking function.
 void main(List<String> args) {
+  final all = _Homographs(), lexical = _Homographs(), syntax = _Homographs();
+  final perseus = args.skip(2).contains('--perseus-homographs');
   final sections = File(args[0]).readAsStringSync().trim().split(RegExp(r'\r?\n\r?\n'));
   final documents = File(args[1]).readAsLinesSync();
   if (documents.length != sections.length) {
@@ -52,6 +91,14 @@ void main(List<String> args) {
       if (row[2] == '_' || row[3] == 'PUNCT') continue;
       final readings = latinReadings(row[1]);
       final ranked = rankLatinReadings(readings, tokens, i);
+      if (perseus && row[3] == 'VERB') {
+        final id = RegExp(r'(?:^|\|)LId=([^|]+)').firstMatch(row[9])?.group(1);
+        if (_perseusVerbs[id] case final target?) {
+          all.score(row[1], readings, target);
+          lexical.score(row[1], readings.take(1), target);
+          syntax.score(row[1], ranked.take(1), target);
+        }
+      }
       const keys = {'Case', 'Gender', 'Number', 'Person', 'Mood', 'Voice', 'Tense'};
       final features = row[5].split('|').where((v) => keys.contains(v.split('=').first)).toSet();
       final t = tokens[i];
@@ -85,6 +132,11 @@ void main(List<String> args) {
         }
       }
     }
+  }
+  if (perseus) {
+    print('Perseus homographs, all candidates: $all');
+    print('Perseus homographs, lexical: $lexical');
+    print('Perseus homographs, ranked: $syntax');
   }
   print('Skipped $skipped of ${sections.length} sentences ($lost rows) due to tokenization');
   for (final (i, name) in ['All', 'Vulgate', 'Other'].indexed) {

@@ -446,6 +446,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
       );
       return;
     }
+    if (shelf.offlineOnly && chosen != OcrBackendChoice.crispEmbed) {
+      shelf.notices.say(tr('Offline-only mode is enabled'), kind: NoticeKind.warning);
+      return;
+    }
     final service = shelf.service;
     final endpoint = shelf.ocrEndpoint.trim();
     final revision = _ocrRevision;

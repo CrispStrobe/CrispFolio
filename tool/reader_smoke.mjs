@@ -165,6 +165,33 @@ try {
   assert.ok((await tree()).includes('الرَّحْمٰنُ'));
   console.log('Reopened the saved text, customized study order and Lane after restart');
 
+  // Start at the public link with neither edition installed. Exercise both
+  // selectors against the actual downloaded Bible packs and reload the link.
+  await page.close();
+  await newProfile();
+  const genesis = new URL('#/read/vulgata,luther/GEN.1.1', site).href;
+  await page.goto(genesis, {waitUntil: 'domcontentloaded'});
+  await enable();
+  await expectText('Download and compare');
+  await tap(/Download and compare/);
+  const column = n => new RegExp('Choose edition for column ' + n);
+  await expectText('Choose edition for column 2', 180000);
+  for (const n of [1, 2]) {
+    await tap(column(n));
+    // The swap action exists only in the open menu beside the other edition.
+    await expectText('Swap columns', 15000);
+    assert.match(await tree(), n === 1 ? /Luther/i : /Vulgata|Vulgate|Clementina/i);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
+    assert.ok(!(await tree()).includes('Swap columns'));
+  }
+  await page.reload({waitUntil: 'domcontentloaded'});
+  await enable();
+  await expectText('Choose edition for column 1');
+  await expectText('Choose edition for column 2');
+  assert.ok(!(await tree()).includes('Download and compare'));
+  console.log('Genesis 1:1 opened both Vulgate and Luther edition selectors and survived reload');
+
   // Use a clean shelf so downloadPack really has to start a worker.
   await page.close();
   await newProfile();

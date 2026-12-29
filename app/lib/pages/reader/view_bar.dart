@@ -912,10 +912,11 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
   );
 }
 
-/// Compact 1-line header above synchronized side-by-side columns (e.g.
-/// `Lutherbibel (de) | Biblia Sacra Vulgata (la) | Novum Testamentum Graece (grc)`).
-class _BibleColumnsHeader extends StatelessWidget {
-  const _BibleColumnsHeader({
+/// Keep both selectors visible when a comparison stacks on a phone or the
+/// reader switches to an interlinear view. In columns, align them with the text.
+class _EditionSelectors extends StatelessWidget {
+  const _EditionSelectors({
+    required this.view,
     required this.base,
     required this.compared,
     required this.onRemove,
@@ -924,6 +925,7 @@ class _BibleColumnsHeader extends StatelessWidget {
     required this.onChoose,
   });
 
+  final ReadingView view;
   final PackInfo base;
   final List<Pack> compared;
   final ValueChanged<String> onRemove;
@@ -931,12 +933,20 @@ class _BibleColumnsHeader extends StatelessWidget {
   final List<CatalogueEntry> Function() downloads;
   final void Function(String column, String selection) onChoose;
 
+  static const _close = '\x00closeColumn';
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final narrow = MediaQuery.sizeOf(context).width < 600;
+    final columns = view == ReadingView.columns;
     final gutter = narrow ? 38.0 : 60.0;
     final all = [base, for (final p in compared) p.info];
+    final gap = narrow || !columns
+        ? 12.0
+        : all.length == 2
+        ? 32.0
+        : 24.0;
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow,
@@ -944,88 +954,118 @@ class _BibleColumnsHeader extends StatelessWidget {
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
+          constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
           child: Padding(
             padding: EdgeInsets.fromLTRB(narrow ? 4 : 20, 4, narrow ? 14 : 20, 4),
             child: Row(
+              textDirection: TextDirection.ltr,
               children: [
-                SizedBox(width: gutter + 8),
+                if (columns) SizedBox(width: gutter),
                 for (var i = 0; i < all.length; i++) ...[
-                  if (i > 0) SizedBox(width: narrow ? 12 : 24),
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: PopupMenuButton<String>(
-                            key: ValueKey('column-${all[i].id}'),
-                            tooltip: all[i].shownTitle,
-                            position: PopupMenuPosition.under,
-                            onSelected: (id) async {
-                              if (id == _findBible) {
-                                final entry = await findBibleEdition(context, downloads());
-                                if (context.mounted && entry != null) {
-                                  onChoose(all[i].id, '$_installPrefix${entry.info().id}');
-                                }
-                              } else {
-                                onChoose(all[i].id, id);
-                              }
-                            },
-                            itemBuilder: (_) => [
-                              for (final option in {
-                                for (final o in [...all, ...others]) o.id: o,
-                              }.values)
-                                CheckedPopupMenuItem(
-                                  value: option.id,
-                                  checked: option.id == all[i].id,
-                                  child: Text(
-                                    '${_ViewBar.nameOf(option, base)} (${option.language})',
-                                  ),
-                                ),
-                              ..._editionDownloads(downloads(), base),
-                              if (base.references != 'bible')
-                                _OtherLanguages(base, {
-                                  for (final o in [...others, ...all]) o.id,
-                                }),
-                            ],
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    i == 0 ||
-                                            all[i].shownTitle != base.shownTitle ||
-                                            all[i].shownEdition == null
-                                        ? '${all[i].shownTitle} (${all[i].language})'
-                                        : '${all[i].shownEdition} (${all[i].language})',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelMedium?.copyWith(
-                                      color: theme.colorScheme.onSurfaceVariant,
-                                    ),
-                                  ),
-                                ),
-                                const Icon(Icons.arrow_drop_down, size: 18),
-                              ],
-                            ),
-                          ),
-                        ),
-                        if (i > 0)
-                          IconButton(
-                            tooltip: tr('Close'),
-                            icon: const Icon(Icons.close, size: 14),
-                            visualDensity: VisualDensity.compact,
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-                            onPressed: () => onRemove(all[i].id),
-                          ),
-                      ],
-                    ),
-                  ),
+                  if (i > 0) SizedBox(width: gap),
+                  Expanded(child: _selector(context, all, i)),
                 ],
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _selector(BuildContext context, List<PackInfo> all, int i) {
+    final selected = all[i];
+    final theme = Theme.of(context), colors = theme.colorScheme;
+    final title = i > 0 && selected.shownTitle == base.shownTitle
+        ? selected.shownEdition ?? selected.shownTitle
+        : selected.shownTitle;
+    final label = '$title (${selected.language})';
+    final choose = tr('Choose edition for column {0}', [i + 1]);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 180;
+        return Row(
+          children: [
+            Expanded(
+              child: PopupMenuButton<String>(
+                key: ValueKey('column-${selected.id}'),
+                tooltip: choose,
+                position: PopupMenuPosition.under,
+                onSelected: (id) async {
+                  if (id == _close) {
+                    onRemove(selected.id);
+                  } else if (id == _findBible) {
+                    final entry = await findBibleEdition(context, downloads());
+                    if (context.mounted && entry != null) {
+                      onChoose(selected.id, '$_installPrefix${entry.info().id}');
+                    }
+                  } else {
+                    onChoose(selected.id, id);
+                  }
+                },
+                itemBuilder: (_) => [
+                  for (final option in {
+                    for (final o in [...all, ...others]) o.id: o,
+                  }.values)
+                    CheckedPopupMenuItem<String>(
+                      value: option.id,
+                      checked: option.id == selected.id,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text('${_ViewBar.nameOf(option, base)} (${option.language})'),
+                          ),
+                          if (option.id != selected.id && all.any((o) => o.id == option.id))
+                            Icon(Icons.swap_horiz, size: 18, semanticLabel: tr('Swap columns')),
+                        ],
+                      ),
+                    ),
+                  if (i > 0 && compact) PopupMenuItem(value: _close, child: Text(tr('Close'))),
+                  ..._editionDownloads(downloads(), base),
+                  if (base.references != 'bible')
+                    _OtherLanguages(base, {
+                      for (final o in [...others, ...all]) o.id,
+                    }),
+                ],
+                child: Semantics(
+                  button: true,
+                  label: '$choose, $label',
+                  excludeSemantics: true,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 10),
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      border: Border.all(color: colors.outline),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                        ),
+                        Icon(Icons.arrow_drop_down, size: 22, color: colors.primary),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (i > 0 && !compact)
+              IconButton(
+                tooltip: tr('Close'),
+                icon: const Icon(Icons.close, size: 18),
+                visualDensity: VisualDensity.compact,
+                onPressed: () => onRemove(selected.id),
+              ),
+          ],
+        );
+      },
     );
   }
 }

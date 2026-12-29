@@ -502,6 +502,42 @@ void main() {
       expect(cached.cachedEntryCount, 0);
     },
   );
+
+  test(
+    'PARITY-06: portable attributed links preserve edition, range, licence, and attribution',
+    () {
+      final pack = fixture();
+      final single = EditionCitation.passages(pack, 0, 0);
+      final singleUrl = single.portableLink();
+      expect(singleUrl, 'https://crispstrobe.github.io/CrispFolio/#/read/test-edition/GEN.1.1');
+      expect(EditionCitation.parsePortableLink(singleUrl), (
+        edition: 'test-edition',
+        ref: 'GEN.1.1',
+        endRef: null,
+      ));
+
+      final range = EditionCitation.passages(pack, 0, 2);
+      final rangeUrl = range.portableLink(baseUrl: 'https://crispstro.be/folio/');
+      expect(rangeUrl, 'https://crispstro.be/folio/#/read/test-edition/GEN.1.1?end=GEN.3.2');
+      expect(EditionCitation.parsePortableLink(rangeUrl), (
+        edition: 'test-edition',
+        ref: 'GEN.1.1',
+        endRef: 'GEN.3.2',
+      ));
+      expect(EditionCitation.parsePortableLink('/read/test-edition/EXO.2.1'), (
+        edition: 'test-edition',
+        ref: 'EXO.2.1',
+        endRef: null,
+      ));
+      expect(EditionCitation.parsePortableLink('https://example.test/not-a-route'), isNull);
+
+      final attributed = range.attributedLink();
+      expect(attributed, contains('GEN.1.1–GEN.3.2'));
+      expect(attributed, contains('CC0-1.0; Editor'));
+      expect(attributed, contains('Source: https://example.test/edition'));
+      expect(attributed, contains(range.portableLink()));
+    },
+  );
 }
 
 class _FixtureRemoteProvider implements PassageProvider {

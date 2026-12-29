@@ -1,0 +1,53 @@
+"""Small archive fixtures for complete and interrupted platform builds."""
+
+from io import BytesIO
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+from release_assets import PAYLOADS, validate
+
+
+class ReleaseAssets(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        for group in PAYLOADS.values():
+            for name, entries in group.items():
+                if name.endswith(".tar.gz"):
+                    with tarfile.open(self.folder / name, "w:gz") as archive:
+                        for item in entries:
+                            info = tarfile.TarInfo("./" + item)
+                            info.size = 1
+                            archive.addfile(info, BytesIO(b"x"))
+                else:
+                    with zipfile.ZipFile(self.folder / name, "w") as archive:
+                        for item in entries:
+                            archive.writestr(item, b"x")
+
+    def test_all_platforms_and_source(self):
+        validate(self.folder, "all")
+        (self.folder / "crispfolio-source.tar.gz").unlink()
+        with self.assertRaisesRegex(ValueError, "source.tar.gz"):
+            validate(self.folder, "all")
+
+    @patch("release_assets.subprocess.run")
+    def test_keeps_completed_apple_assets_when_ios_fails(self, run):
+        (self.folder / "crispfolio-ios-appstore-unsigned.ipa").write_bytes(b"partial")
+        with self.assertRaisesRegex(ValueError, "unsigned.ipa"):
+            validate(self.folder, "macos-arm64", "v0.3.0")
+        args = run.call_args.args[0]
+        self.assertIn(self.folder / "crispfolio-cli-macos-arm64.tar.gz", args)
+        self.assertIn(self.folder / "crispfolio-macos-arm64-appstore.zip", args)
+        self.assertFalse(any(str(arg).endswith(".ipa") for arg in args))
+
+    def test_wrong_or_empty_payload(self):
+        with zipfile.ZipFile(self.folder / "crispfolio-windows-x64.zip", "w") as archive:
+            archive.writestr("crispfolio.exe", b"")
+            archive.writestr("flutter_windows.dll", b"x")
+        with self.assertRaisesRegex(ValueError, "crispfolio.exe"):
+            validate(self.folder, "windows-x64")

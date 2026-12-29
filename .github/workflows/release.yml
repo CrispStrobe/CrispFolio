@@ -43,21 +43,51 @@ env:
 
 jobs:
   check:
-    name: Check for binary changes
-    if: github.event_name == 'schedule' && vars.NIGHTLY_BINARIES == 'true'
+    name: Prepare tagged release or check nightly changes
+    if: github.event_name == 'push' || (github.event_name == 'schedule' && vars.NIGHTLY_BINARIES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: read
+      contents: write
       actions: read
     outputs:
       changed: ${{ steps.decide.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'schedule' && '0' || '1' }}
           filter: tree:0
+      # Keep source and completed downloads accessible if a scarce platform
+      # runner never starts. Only the final job can mark this release stable.
+      - name: Publish source as a prerelease
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tool/test_project_licence.py
+          python3 -B -m unittest discover -s tool -p test_release_assets.py
+          mkdir -p dist
+          git archive --format=tar.gz --prefix=crispfolio/ -o dist/crispfolio-source.tar.gz HEAD
+          python3 tool/release_assets.py source
+          notes="docs/RELEASE_${GITHUB_REF_NAME#v}.md"
+          {
+            echo '**Builds pending.** Downloads appear as each platform finishes. This prerelease remains incomplete until all platforms and the web reader pass verification.'
+            echo
+            if [[ -f "$notes" ]]; then cat "$notes"; fi
+          } > "$RUNNER_TEMP/pending.md"
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
+              --title "CrispFolio $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/pending.md" \
+              dist/crispfolio-source.tar.gz
+          else
+            # A retry may repair a partial publication, never a stable release.
+            test "$(gh release view "$GITHUB_REF_NAME" --json isPrerelease --jq .isPrerelease)" = true
+            gh release upload "$GITHUB_REF_NAME" dist/crispfolio-source.tar.gz --clobber
+          fi
       - name: Compare with the last successful nightly build
+        if: github.event_name == 'schedule'
         id: decide
         env:
           GH_TOKEN: ${{ github.token }}
@@ -157,7 +187,7 @@ jobs:
           dart pub get
           (cd app && flutter pub get)
       - name: Check reader and offline cache
-        if: inputs.verify_reader
+        if: github.event_name == 'push' || inputs.verify_reader
         run: |
           node --test tool/test_reader_cache.mjs
           python3 -B -m unittest discover -s tool -p 'test_persian_tei.py'
@@ -199,7 +229,7 @@ jobs:
         if: steps.publish.outputs.published == 'true'
         uses: actions/deploy-pages@v4
       - name: Verify the deployed reader
-        if: inputs.verify_reader && steps.publish.outputs.published == 'true'
+        if: (github.event_name == 'push' || inputs.verify_reader) && steps.publish.outputs.published == 'true'
         timeout-minutes: 9
         env:
           READER_URL: ${{ steps.deployment.outputs.page_url }}
@@ -223,7 +253,7 @@ jobs:
           nice -n 10 node tool/reader_upgrade.mjs app/build/web "${previous[@]}"
 
       - name: Measure cold Arabic reader and first word lookup
-        if: inputs.verify_reader && steps.publish.outputs.published == 'true'
+        if: (github.event_name == 'push' || inputs.verify_reader) && steps.publish.outputs.published == 'true'
         timeout-minutes: 5
         env:
           READER_URL: ${{ steps.deployment.outputs.page_url }}
@@ -233,11 +263,14 @@ jobs:
           python3 -m pip install --quiet playwright==1.56.0
           nice -n 10 python3 tool/benchmark_reader.py "$READER_URL" --commit "$GITHUB_SHA" --lookup-only
 
-  cli:
-    name: Build CLI (${{ matrix.target }})
+  # Share a checkout, SDK and runner for each OS. In particular, tags need
+  # only one Apple runner for the CLI, both macOS editions and unsigned iOS.
+  desktop:
+    name: Build ${{ matrix.target }}
     needs: check
     if: >-
-      !cancelled() && (github.event_name == 'push' || inputs.build_cli || needs.check.outputs.changed == 'true')
+      !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -245,50 +278,119 @@ jobs:
           - os: ubuntu-latest
             target: linux-x64
             ext: ''
-            archive: tar.gz
           - os: macos-15
             target: macos-arm64
             ext: ''
-            archive: tar.gz
           - os: windows-latest
             target: windows-x64
             ext: .exe
-            archive: zip
     runs-on: ${{ matrix.os }}
+    env:
+      CLI: ${{ github.event_name == 'push' || inputs.build_cli || needs.check.outputs.changed == 'true' }}
+      APPS: ${{ github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - name: Resolve dependencies
-        run: dart pub get
-      - name: Compile folio binary
-        run: dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}" -DGIT_HASH="$(git rev-parse --short HEAD)"
-      - name: Package release archive (Unix)
-        if: matrix.archive == 'tar.gz'
+      - name: Prepare output directory
+        shell: bash
+        run: mkdir -p dist
+      - name: Compile and smoke-test CLI
+        if: env.CLI == 'true'
+        shell: bash
         run: |
-          tar -czf "crispfolio-cli-${{ matrix.target }}.tar.gz" "folio${{ matrix.ext }}" LICENSE NOTICE README.md
-      - name: Package release archive (Windows)
-        if: matrix.archive == 'zip'
+          dart pub get
+          dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}" -DGIT_HASH="$(git rev-parse --short HEAD)"
+          "./folio${{ matrix.ext }}" --version
+      - name: Package CLI (Unix)
+        if: env.CLI == 'true' && runner.os != 'Windows'
+        run: tar -czf "dist/crispfolio-cli-${{ matrix.target }}.tar.gz" folio LICENSE NOTICE README.md
+      - name: Package CLI (Windows)
+        if: env.CLI == 'true' && runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path "folio.exe", "LICENSE", "NOTICE", "README.md" -DestinationPath "dist/crispfolio-cli-windows-x64.zip"
+      - name: Resolve app dependencies
+        id: app
+        if: "!cancelled() && env.APPS == 'true'"
+        working-directory: app
+        run: flutter pub get
+      - name: Build Linux
+        if: "!cancelled() && runner.os == 'Linux' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev
+          flutter build linux --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          test -x build/linux/x64/release/bundle/crispfolio
+          tar -czf ../dist/crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
+      - name: Build Windows
+        if: "!cancelled() && runner.os == 'Windows' && steps.app.outcome == 'success'"
+        working-directory: app
         shell: pwsh
         run: |
-          Compress-Archive -Path "folio${{ matrix.ext }}", "LICENSE", "NOTICE", "README.md" -DestinationPath "crispfolio-cli-${{ matrix.target }}.zip"
-      - name: Upload artifact
+          $hash = git rev-parse --short HEAD
+          flutter build windows --release --no-pub --dart-define="GIT_HASH=$hash" --dart-define="GIT_HASH_FULL=$(git rev-parse HEAD)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\dist\crispfolio-windows-x64.zip" -Force
+      - name: Build macOS
+        if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          bundle=build/macos/Build/Products/Release/CrispFolio.app
+          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-arm64.zip
+      - name: Build macOS (App Store edition)
+        if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          flutter build macos --release --no-pub \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          bundle=build/macos/Build/Products/Release/CrispFolio.app
+          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-arm64-appstore.zip
+      - name: Build iOS unsigned (App Store edition)
+        if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        working-directory: app
+        run: |
+          flutter build ios --release --no-pub --no-codesign \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr ../dist/crispfolio-ios-appstore-unsigned.ipa Payload
+      - name: Upload completed release binaries
+        if: "!cancelled() && github.event_name == 'push'"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} tool/release_assets.py ${{ matrix.target }} --upload "$GITHUB_REF_NAME"
+      - name: Upload manual or nightly builds
+        if: "!cancelled() && github.event_name != 'push'"
         uses: actions/upload-artifact@v4
         with:
-          name: crispfolio-cli-${{ matrix.target }}
-          path: crispfolio-cli-${{ matrix.target }}.${{ matrix.archive }}
+          name: crispfolio-${{ matrix.target }}
+          path: dist/crispfolio-*
+          if-no-files-found: error
+          compression-level: 0
 
   app-android:
     name: Build App (Android)
     needs: check
     if: >-
-      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
+      !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -299,175 +401,58 @@ jobs:
           channel: stable
           cache: true
       - name: Resolve dependencies
-        run: (cd app && flutter pub get)
+        working-directory: app
+        run: |
+          mkdir -p ../dist
+          flutter pub get
       - name: Build Android APK and AAB
         working-directory: app
         run: |
           hash=$(git rev-parse --short HEAD)
-          flutter build apk --release --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
-          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android.apk
-          flutter build appbundle --release --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
-          cp build/app/outputs/bundle/release/app-release.aab ../crispfolio-android.aab
-      - name: Upload artifacts
+          flutter build apk --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/crispfolio-android.apk
+          flutter build appbundle --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          cp build/app/outputs/bundle/release/app-release.aab ../dist/crispfolio-android.aab
+      - name: Upload completed release binaries
+        if: "!cancelled() && github.event_name == 'push'"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tool/release_assets.py android --upload "$GITHUB_REF_NAME"
+      - name: Upload manual or nightly builds
+        if: "!cancelled() && github.event_name != 'push'"
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-android
-          path: |
-            crispfolio-android.apk
-            crispfolio-android.aab
-
-  app-linux:
-    name: Build App (Linux x64)
-    needs: check
-    if: >-
-      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Linux desktop dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        run: (cd app && flutter pub get)
-      - name: Build Linux
-        working-directory: app
-        run: |
-          flutter build linux --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
-          tar -czf ../crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-linux
-          path: |
-            crispfolio-linux-x64.tar.gz
-
-  app-windows:
-    name: Build App (Windows x64)
-    needs: check
-    if: >-
-      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        working-directory: app
-        run: flutter pub get
-      - name: Build Windows
-        working-directory: app
-        shell: pwsh
-        run: |
-          $hash = git rev-parse --short HEAD
-          flutter build windows --release --dart-define="GIT_HASH=$hash" --dart-define="GIT_HASH_FULL=$(git rev-parse HEAD)"
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64.zip" -Force
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-windows
-          path: |
-            crispfolio-windows-x64.zip
-
-  app-macos:
-    name: Build App (macOS arm64, and for the App Store)
-    needs: check
-    if: >-
-      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        working-directory: app
-        run: flutter pub get
-      - name: Build macOS
-        working-directory: app
-        run: |
-          flutter build macos --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
-          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64.zip
-      - name: Build macOS (App Store edition)
-        working-directory: app
-        run: |
-          flutter build macos --release \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
-          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-appstore.zip
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-macos
-          path: |
-            crispfolio-macos-arm64.zip
-            crispfolio-macos-arm64-appstore.zip
-
-  app-ios:
-    name: Build App (iOS for the App Store, unsigned)
-    needs: check
-    if: >-
-      !cancelled() && (github.event_name == 'push' || inputs.build_apps || needs.check.outputs.changed == 'true')
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve dependencies
-        working-directory: app
-        run: flutter pub get
-      - name: Build iOS unsigned (App Store edition)
-        working-directory: app
-        run: |
-          flutter build ios --release --no-codesign \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
-          mkdir -p Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qr ../crispfolio-ios-appstore-unsigned.ipa Payload
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: crispfolio-ios
-          path: crispfolio-ios-appstore-unsigned.ipa
+          path: dist/crispfolio-*
+          if-no-files-found: error
+          compression-level: 0
 
   publish-release:
-    name: Publish GitHub Release
+    name: Verify downloads and promote GitHub Release
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [web, cli, app-android, app-linux, app-windows, app-macos, app-ios]
+    needs: [check, web, desktop, app-android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          path: dist
-          merge-multiple: true
-      - name: Include source for this release
-        run: |
-          python3 tool/test_project_licence.py
-          git archive --format=tar.gz --prefix=crispfolio/ -o dist/crispfolio-source.tar.gz HEAD
-      - name: Generate checksums
-        working-directory: dist
-        run: sha256sum crispfolio-* > SHA256SUMS.txt
-      - name: Create GitHub Release
+      - name: Verify uploaded assets and generate checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" dist/* \
-            --title "CrispFolio ${{ github.ref_name }}" \
-            --generate-notes
+          set -euo pipefail
+          gh release download "$GITHUB_REF_NAME" --pattern 'crispfolio-*' --dir dist
+          python3 tool/release_assets.py all
+          (cd dist && sha256sum crispfolio-* > SHA256SUMS.txt)
+          gh release upload "$GITHUB_REF_NAME" dist/SHA256SUMS.txt --clobber
+      - name: Promote the verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes="docs/RELEASE_${GITHUB_REF_NAME#v}.md"
+          if [[ ! -f "$notes" ]]; then
+            notes="$RUNNER_TEMP/notes.md"
+            gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$GITHUB_REF_NAME" --jq .body > "$notes"
+          fi
+          gh release edit "$GITHUB_REF_NAME" --verify-tag --prerelease=false --latest --notes-file "$notes"

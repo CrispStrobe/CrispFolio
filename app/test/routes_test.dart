@@ -1,5 +1,8 @@
 import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/data/routes.dart';
+import 'package:crispfolio/data/secrets.dart';
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/reader_bar.dart';
@@ -95,6 +98,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 1);
     expect(find.textContaining('λόγος', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('shared Genesis link downloads the companion before opening both editions', (
+    tester,
+  ) async {
+    final installed = <String>[];
+    final shelf = Shelf(
+      MemoryStorage(),
+      secrets: MemorySecretStore(),
+      openModels: (_) => FakeModels(),
+      downloader: (ticket, onBytes, {cancel}) async {
+        final edition = entryOf(ticket).info();
+        installed.add(edition.id);
+        final verses = importVerseLines(
+          edition.id == 'luther' ? 'Am Anfang' : 'In principio',
+          'GEN 1:1',
+          edition,
+        );
+        return (bytes: verses.pack.build(), warnings: const <String, int>{});
+      },
+    );
+    addTearDown(shelf.dispose);
+    await shelf.load();
+    await show(tester, shelf, desktop, route: '/read/vulgata,luther/GEN.1.1');
+    expect(installed, isEmpty);
+    await tapVisible(tester, find.text('Download and compare'));
+    expect(installed, ['luther', 'vulgata']);
+    expect(find.byTooltip('Choose edition for column 1'), findsOneWidget);
+    expect(find.byTooltip('Choose edition for column 2'), findsOneWidget);
+    expect(find.textContaining('In principio', findRichText: true), findsWidgets);
+    expect(find.textContaining('Am Anfang', findRichText: true), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('edition menus replace one column and swap the base at the current verse', (

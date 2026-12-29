@@ -179,7 +179,7 @@ class _ReaderPageState extends State<ReaderPage> {
             word: widget.word,
           )
         : !ShelfScope.of(context).has(widget.id)
-        ? _MissingText(widget.id, ref: widget.ref)
+        ? _MissingText(widget.id, ref: widget.ref, compared: widget.compared)
         : Scaffold(
             appBar: AppBar(),
             body: s.hasError

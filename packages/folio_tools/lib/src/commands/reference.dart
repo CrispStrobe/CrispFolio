@@ -146,13 +146,16 @@ Future<Json> _define(Library library, Json a) async {
         });
       }
       if (info.id == 'whitaker-la') {
-        // These folded headwords have both a first and a third
-        // conjugation. Keep all articles, but prefer a compatible one.
-        final citations = infer && const {'dico', 'lego', 'appello'}.contains(word)
+        // Keep homographs, preferring the conjugation supported by the form.
+        final citations = infer && latinAmbiguousVerbs.contains(word)
             ? latinVerbAlternatives(words.first, word)
             : const <String>{};
         final preferred = citations.length == 1
-            ? (citations.single.endsWith('are') ? '#V1' : '#V3')
+            ? switch (citations.single) {
+                'velle' => '#V6',
+                final infinitive when infinitive.endsWith('are') => '#V1',
+                _ => '#V3',
+              }
             : null;
         bool fits(Json row) => (row['ref'] as String).split('~').first.endsWith(preferred!);
         rows.sort((a, b) {
@@ -177,6 +180,7 @@ Future<Json> _define(Library library, Json a) async {
   Pack? dictionary,
   String? lemma,
   String? pos,
+  String? morphology,
 }) {
   final first = readings.firstOrNull;
   final key = lemma ?? first?.lemma ?? word;
@@ -184,7 +188,21 @@ Future<Json> _define(Library library, Json a) async {
     final sense = latinSenseForReading(word, first, language);
     if (sense != null) return (lemma: key, text: sense, words: false);
   }
-  final local = latinReadingHint([key], language);
+  if (lemma != null &&
+      (pos == 'verb' || pos == 'aux' || pos == null) &&
+      latinAmbiguousVerbs.contains(lemma.toLowerCase())) {
+    final hints = latinWordHints(word, language, readings, lemma: lemma, morphology: morphology);
+    if (hints.isNotEmpty) {
+      return (
+        lemma: lemma,
+        text: hints.map((h) => '${h.lemma} · ${h.gloss}').join(' / '),
+        words: false,
+      );
+    }
+  }
+  final local = latinAmbiguousVerbs.contains(key.toLowerCase()) && (pos ?? first?.pos) != 'verb'
+      ? null
+      : latinReadingHint([key], language);
   if (local != null) return (lemma: local.lemma, text: local.gloss, words: false);
   if (dictionary == null ||
       dictionary.info.id != 'whitaker-la' ||

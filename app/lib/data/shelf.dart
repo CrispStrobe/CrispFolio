@@ -1378,7 +1378,8 @@ class Shelf extends ChangeNotifier
   List<Machine> machinesFor(PackInfo text, String target) => [
     for (final m in models)
       if (installedModels.contains(m.id) && m.fits(text, target)) LocalMachine(this, m),
-    if (service case final s? when s.missing == null) s,
+    if (!offlineOnly)
+      if (service case final s? when s.missing == null) s,
   ];
 
   static bool isMachine(String id) => id.endsWith('-machine');
@@ -1406,6 +1407,9 @@ class Shelf extends ChangeNotifier
     bool ifBetter = false,
     List<int> notesIn = const [],
   }) async {
+    if (offlineOnly && machine is! LocalMachine) {
+      throw UserError(tr('Offline-only mode is enabled'));
+    }
     if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
     progress.setTranslating(source, (0, passages.length));
@@ -2349,6 +2353,10 @@ class ShelfScope extends InheritedNotifier<Shelf> {
   /// Reads the [Shelf] without subscribing [context] to rebuilds.
   static Shelf read(BuildContext context) =>
       context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
+
+  /// Reads the [Shelf] without subscribing if a [ShelfScope] is present.
+  static Shelf? maybeRead(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ShelfScope>()?.notifier;
 }
 
 /// What went wrong, in words for the reader.

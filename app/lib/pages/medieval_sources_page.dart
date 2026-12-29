@@ -561,21 +561,10 @@ class _FacsimilePage extends StatefulWidget {
 }
 
 class _FacsimilePageState extends State<_FacsimilePage> {
-  late final Future<IiifManifest> _manifest;
-  bool _initialized = false;
+  Future<IiifManifest>? _manifest;
   late int _index = widget.entry.openingIndex;
   int? _preview;
   bool _boost = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_initialized) return;
-    _initialized = true;
-    _manifest = (ShelfScope.maybeOf(context)?.offlineOnly ?? false)
-        ? Future<IiifManifest>.error(FormatException(tr('Offline-only mode is enabled')))
-        : _loadManifest(widget.entry);
-  }
 
   // Anchor white at 255 so faint microfilm strokes darken. Display only.
   static const _contrast = ui.ColorFilter.matrix(<double>[
@@ -609,10 +598,17 @@ class _FacsimilePageState extends State<_FacsimilePage> {
   @override
   Widget build(BuildContext context) {
     FolioWords.of(context);
+    if (ShelfScope.maybeOf(context)?.offlineOnly ?? false) {
+      return PageFrame(
+        title: widget.entry.shelfmark,
+        children: [Message(tr('Offline-only mode is enabled'), icon: Icons.cloud_off)],
+      );
+    }
+    final manifestFuture = _manifest ??= _loadManifest(widget.entry);
     return PageFrame(
       title: widget.entry.shelfmark,
       children: [
-        Later(_manifest, (manifest) {
+        Later(manifestFuture, (manifest) {
           final canvas = manifest.canvases[_index];
           final image = Image.network(
             _imageAddress(widget.entry, canvas, _index),
