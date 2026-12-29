@@ -4,6 +4,9 @@ on:
   push:
     tags:
       - 'v*'
+  schedule:
+    # Build binaries nightly (at most once per 24h) only when code changed.
+    - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
       deploy_web:
@@ -29,11 +32,89 @@ on:
 
 permissions:
   contents: write
+  actions: read
+
+concurrency:
+  group: release-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
+  cancel-in-progress: false
 
 env:
   FLUTTER_VERSION: '3.50.4'
 
 jobs:
+  check:
+    name: Decide what to build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      build_web: ${{ steps.decide.outputs.build_web }}
+      build_cli: ${{ steps.decide.outputs.build_cli }}
+      build_apps: ${{ steps.decide.outputs.build_apps }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          fetch-depth: 0
+          filter: tree:0
+          persist-credentials: false
+      - name: Determine build targets
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          event="${{ github.event_name }}"
+          build_web="false"
+          build_cli="false"
+          build_apps="false"
+
+          if [ "$event" = "push" ]; then
+            # Tagged release (v*): build web + CLI + all supported app platforms.
+            build_web="true"
+            build_cli="true"
+            build_apps="true"
+          elif [ "$event" = "workflow_dispatch" ]; then
+            [ "${{ inputs.deploy_web == true }}" = "true" ] && build_web="true"
+            [ "${{ inputs.build_cli == true }}" = "true" ] && build_cli="true"
+            [ "${{ inputs.build_apps == true }}" = "true" ] && build_apps="true"
+          elif [ "$event" = "schedule" ]; then
+            # Nightly binary builds: run only if code changed since the previous
+            # successful nightly build (or in the last 24 hours on the first run).
+            # GitHub Pages is deployed on its own 8-hour schedule in pages.yml.
+            changed="false"
+            last_sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""' 2>/dev/null || true)
+            if [ -n "$last_sha" ] && git rev-parse -q --verify "$last_sha^{commit}" >/dev/null 2>&1; then
+              if [ "$(git rev-parse "$last_sha^{commit}")" = "$(git rev-parse HEAD)" ]; then
+                echo "No commits since last successful nightly build ($last_sha)."
+              elif ! git diff --quiet "$last_sha^{commit}..HEAD" -- \
+                app packages pubspec.yaml pubspec.lock .github/workflows/release.yml; then
+                changed="true"
+                echo "Binary-relevant changes detected since last nightly build ($last_sha)."
+              else
+                echo "Only non-binary files changed since last nightly build ($last_sha); skipping."
+              fi
+            else
+              recent=$(git log --since='24 hours ago' --format=%H -- \
+                app packages pubspec.yaml pubspec.lock .github/workflows/release.yml | head -n 1)
+              if [ -n "$recent" ]; then
+                changed="true"
+                echo "Binary-relevant commits found in the last 24 hours ($recent)."
+              else
+                echo "No binary-relevant commits in the last 24 hours; skipping nightly build."
+              fi
+            fi
+            if [ "$changed" = "true" ]; then
+              build_cli="true"
+              build_apps="true"
+            fi
+          fi
+
+          echo "build_web=$build_web" >> "$GITHUB_OUTPUT"
+          echo "build_cli=$build_cli" >> "$GITHUB_OUTPUT"
+          echo "build_apps=$build_apps" >> "$GITHUB_OUTPUT"
   measure:
     name: Measure deployed reader without publishing
     if: github.event_name == 'workflow_dispatch' && inputs.verify_reader && !inputs.deploy_web
@@ -91,7 +172,8 @@ jobs:
 
   web:
     name: Deploy Web App
-    if: github.event_name == 'push' || inputs.deploy_web
+    needs: check
+    if: needs.check.outputs.build_web == 'true'
     permissions:
       contents: write
       pages: write
@@ -196,7 +278,8 @@ jobs:
 
   cli:
     name: Build CLI (${{ matrix.target }})
-    if: github.event_name == 'push' || inputs.build_cli
+    needs: check
+    if: needs.check.outputs.build_cli == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -242,7 +325,8 @@ jobs:
 
   app-android:
     name: Build App (Android)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: needs.check.outputs.build_apps == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -275,7 +359,8 @@ jobs:
 
   app-linux:
     name: Build App (Linux x64)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: needs.check.outputs.build_apps == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -304,7 +389,8 @@ jobs:
 
   app-windows:
     name: Build App (Windows x64)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: needs.check.outputs.build_apps == 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -332,7 +418,8 @@ jobs:
 
   app-macos:
     name: Build App (macOS arm64, and for the App Store)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: needs.check.outputs.build_apps == 'true'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -366,7 +453,8 @@ jobs:
 
   app-ios:
     name: Build App (iOS for the App Store, unsigned)
-    if: github.event_name == 'push' || inputs.build_apps
+    needs: check
+    if: needs.check.outputs.build_apps == 'true'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
