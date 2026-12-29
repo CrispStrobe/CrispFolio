@@ -200,7 +200,7 @@ class CompiledApp {
       GG: x0 => x0.index,
       GH: x0 => x0.selectionEnd,
       GI: x0 => x0.stopPropagation(),
-      GJ: (o, p) => p in o,
+      GJ: Function.prototype.call.bind(DataView.prototype.getBigUint64),
       GK: x0 => x0.headers,
       GL: x0 => x0.children,
       GM: (x0,x1) => { x0.onerror = x1 },
@@ -214,7 +214,7 @@ class CompiledApp {
       HG: x0 => x0.next(),
       HH: x0 => x0.value,
       HI: x0 => x0.disabled,
-      HJ: x0 => x0.groups,
+      HJ: (o, p) => p in o,
       HK: x0 => x0.signal,
       HL: (x0,x1) => x0.createElement(x1),
       HM: x0 => x0.error,
@@ -228,7 +228,7 @@ class CompiledApp {
       IG: x0 => x0.value,
       IH: x0 => x0.selectionDirection,
       II: (x0,x1) => { x0.min = x1 },
-      IJ: Function.prototype.call.bind(DataView.prototype.getBigUint64),
+      IJ: x0 => x0.groups,
       IK: () => {
         return typeof process != "undefined" &&
                Object.prototype.toString.call(process) == "[object process]" &&
