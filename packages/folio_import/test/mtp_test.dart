@@ -59,6 +59,17 @@ void main() {
     expect(_read('mtp-sanskrit-a.test', '<p>शान्तिः</p>').passageText(0), contains('शान्तिः'));
   });
 
+  test('Ambuda stanzas keep their explicit numbers across line breaks and gaps', () {
+    const id = 'mtp-sanskrit-a.shankara.shivanandalahari';
+    const stanza = '<lg n="3"><l>शिव</l><l>शान्तिः</l></lg>';
+    final pack = _read(id, '<lg n="1"><l>ॐ</l></lg>$stanza');
+    expect(pack.find('2'), isEmpty);
+    final words = pack.passageText(pack.find('3').single);
+    expect(words, contains('शिव'));
+    expect(words, contains('शान्तिः'));
+    expect(() => _read(id, '$stanza$stanza'), throwsFormatException);
+  });
+
   test('catalogue resolves immutable paths and rejects altered downloads', () async {
     final groups = collections.where((c) => c.id.startsWith('mtp-'));
     expect(groups.any((c) => c.id.endsWith('-b')), !storeBuild);
@@ -93,6 +104,18 @@ void main() {
     test('build all downloaded packs from exact original bytes', () async {
       final yoga = <Set<String>>[];
       var count = 0;
+      final expected = <String, int>{
+        'mtp-sanskrit-a.shankara.subrahmanyabhujangam': 33,
+        'mtp-sanskrit-a.shankara.annapurnashtakam': 12,
+        'mtp-sanskrit-a.shankara.yamunashtakam-1': 8,
+        'mtp-sanskrit-a.shankara.shivanandalahari': 100,
+        'mtp-sanskrit-a.shankara.shivapadadikeshantavarnanastotram': 41,
+        'mtp-sanskrit-a.shankara.aparokshanubhuti': 144,
+        'mtp-sanskrit-a.shankara.ekashloki': 1,
+        'mtp-sanskrit-a.shankara.pancikaranam': 8,
+        'mtp-sanskrit-a.shankara.tattvopadesha': 87,
+        'mtp-sanskrit-a.shankara.prashnottararatnamalika': 67,
+      };
       for (final c in collections.where((c) => c.id.startsWith('mtp-'))) {
         for (final w in await worksOf(c)) {
           final [path, rev, digest] = w.place.split('|');
@@ -107,11 +130,18 @@ void main() {
             expect(pack.find('7.35'), isEmpty);
             expect(pack.find('9.122'), hasLength(1));
           }
+          if (expected.remove(w.id) case final n?) {
+            final prefix = w.id.endsWith('.pancikaranam') ? 'p' : '';
+            for (var i = 1; i <= n; i++) {
+              expect(pack.findExact('$prefix$i'), isNotNull, reason: '${w.id} $i');
+            }
+          }
           final refs = result.pack.places.keys.where((r) => r.startsWith('ys.')).toSet();
           if (refs.isNotEmpty) yoga.add(refs);
           count++;
         }
       }
+      expect(expected, isEmpty);
       if (!storeBuild) expect(yoga.first.intersection(yoga.last), hasLength(183));
       expect(count, greaterThan(0));
     }, timeout: const Timeout(Duration(minutes: 3)));

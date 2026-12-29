@@ -26,7 +26,7 @@ The audit accepts a single terminal period in numbered base-text IDs. It finds 1
 | Standard Ebooks Plutarch Moralia | Candidate; reconcile existing Plutarch EEBO, Gutenberg and VN entries before import; verify translator and edition. |
 | Perseus Lysias Greek (Lamb 1930) | Already in app's Perseus collection: all 34 original and 34 Lamb English variants; do not duplicate. Review territorial eligibility and preserve existing licences; English Lamb edition term requires review. |
 | Indian classics: DCS | Official DCS site grants CC BY 3.0; downloadable data may have different CC BY 4.0 grant; audit exact per-source edition and release. Parse-layer and machine-reconstructed text are not proofread critical editions. |
-| Ambuda direct exports | 89 CC0 texts verified per edition. See [Indic evidence](MTP-INDIC-REVIEW.md). |
+| Ambuda direct exports | 108 CC0 texts verified per edition. See [Indic evidence](MTP-INDIC-REVIEW.md). |
 | GRETIL | Per-file terms: NC-SA may qualify for Tier B; academic-only, reference-only, ND, missing terms withheld. |
 | SARIT Aṣṭāvakragītā, 1971 edition | Held until scope and editorial rights checked. |
 | SARIT Bhartṛhari Vākyapadīya, Rau 1977 | Held: header cites publisher copyright and licence for digital contribution; underlying rights unclear. |
@@ -50,7 +50,7 @@ Both variants passed full immutable HF readback. The reader offers only the TEI.
 
 ## Verified reader catalogue · 29 December 2026
 
-All 93 pinned reader files (3,559,474 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
+All 112 pinned reader files (3,879,267 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
 
 | Edition | Reader texts | Immutable HF revision |
 |---|---:|---|
@@ -60,9 +60,11 @@ All 93 pinned reader files (3,559,474 bytes) passed independent HTTP download an
 | Śaṅkara-attributed treatises | 21 | d3d6fa6ebf2779707c4b96eeeaff53f49f8de7d2 |
 | Śrīveṅkaṭeśa hymns | 4 | 37c8fdab37b3beb9cdcf96ca503ab7744f151e6a |
 | Śaṅkara-attributed hymns | 35 | 6bb7b1935052337db9e28b7200c195b949de8f9f |
+| Additional Upaniṣads | 9 | 3141b87a16f4ced4cb097ee2f481775aef0644a3 |
+| Additional Śaṅkara-attributed works | 10 | bb1eaf862a2ac6b7e3a633ce8a2b2d26bd3b23d7 |
 
 Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskrit-b` to reproduce the offers. Set `FOLIO_MTP_STAGE` to a local mirror root containing the original authors hierarchy to exercise full imports in `packages/folio_import/test/mtp_test.dart`. The app’s passage comparison requires both editions on the shelf. It displays each edition’s own notes and reading estimate. Missing matches do not redirect to adjacent passages.
 
 ### Upaniṣad extension
 
-Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The current MTP reader index therefore contains 102 editions (99 Tier A and three Tier B). Both Ambuda batches use their own immutable revision and registry digest.
+Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and three Tier B editions. Each batch has its own immutable revision and registry digest.

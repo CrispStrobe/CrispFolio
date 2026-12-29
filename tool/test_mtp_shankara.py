@@ -7,7 +7,7 @@ import zipfile
 
 from mirror_dcgas_arabic import merge
 from mirror_mtp_shankara import (
-    REGISTRY, PIN, PREFIX, EDITIONS, NOTICE, PROOF, prepare, record, restore,
+    REGISTRY, PIN, PREFIX, SECOND, SECOND_PREFIX, EDITIONS, NOTICE, PROOF, prepare, record, restore,
     rows, sha, validate, verify,
 )
 
@@ -54,6 +54,25 @@ class TestMtpShankara(unittest.TestCase):
         with zipfile.ZipFile(self.root/"ambuda-xml.zip", "w") as archive:
             archive.writestr(r["file"], self.raw)
             archive.writestr("../ignore.xml", b"unreviewed")
+
+    def test_second_inventory(self):
+        works = json.loads(SECOND.read_bytes())["works"]
+        ids = {record(r, SECOND_PREFIX)["works"]["id"] for r in works}
+        self.assertEqual(len(ids), 10)
+        self.assertEqual(sum(r["bytes"] for r in works), 228953)
+        self.assertEqual(sum(r["structure"]["lg"] for r in works), 493)
+        self.assertEqual(sum(r["structure"]["p"] for r in works), 8)
+
+    def test_second_editorial_and_passage_limits(self):
+        raw = self.raw.replace(b"<body><p>", '<body><p n="p1"><supplied>॥</supplied>'.encode())
+        r = dict(self.r, editorial=dict(supplied=1, choice=0, quote=0))
+        validate(repin(r, raw), raw, SECOND_PREFIX)
+        for bad in (raw.replace("॥".encode(), "हि".encode()), raw.replace(b"p1", b"p2"),
+                    raw.replace(b"</p>", b"<sic/></p>")):
+            with self.assertRaises(ValueError):
+                validate(repin(r, bad), bad, SECOND_PREFIX)
+        with self.assertRaises(ValueError):
+            validate(repin(r, raw), raw)
 
     def test_inventory(self):
         works = json.loads(REGISTRY.read_bytes())["works"]
