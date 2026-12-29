@@ -2336,13 +2336,10 @@ final List<Collection> collections = [
     ],
     packs: (at: _correctedPacks, notes: const [_correctedNote]),
     build: (info, work, fetch) async {
-      if (work.place == 'scta:bonaventurecommentary') {
-        return importScta(
-          await fetch(
-            Uri.https('scta.info', '/api/corpus/v1/texts/bonaventurecommentary', {'format': 'xml'}),
-          ),
-          info,
-        );
+      if (work.id == 'bonaventure.sentences-scta') {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importScta(source, info);
       }
       return importOcr(await fetch(_mirrored(work.place)), info);
     },
@@ -2622,10 +2619,11 @@ final List<Collection> collections = [
   if (index.hasMtpSanskritB && !storeBuild)
     Collection(
       id: 'mtp-sanskrit-b',
-      title: 'Sanskrit philosophy · SARIT',
-      about: 'IAST editions with original commentary. Optional Tier B downloads.',
+      title: 'Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts',
+      about: 'IAST editions, commentaries and Cowell’s English Buddhacarita. Optional Tier B.',
+      licenceSummary: 'CC BY-SA 3.0 or 4.0 per edition',
       licence: 'CC-BY-SA-3.0',
-      credit: 'SARIT and per-edition editors',
+      credit: 'SARIT, Ancient Buddhist Texts and per-edition editors',
       source: 'https://github.com/sarit/SARIT-corpus',
       build: _mtpWitness,
     ),
@@ -3517,6 +3515,7 @@ final List<Collection> collections = [
         'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries '
         'and Texts Archive (SCTA)',
     licence: 'CC-BY-NC-SA-4.0',
+    licenceSummary: 'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection',
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [

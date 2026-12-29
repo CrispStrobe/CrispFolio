@@ -540,6 +540,10 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
     return;
   }
   final parts = match.passages;
+  final renumbered =
+      !match.exact &&
+      (match.reference.startsWith('ys.') ||
+          source.info.id.startsWith('mtp-sanskrit-b.asvaghosa.buddhacarita'));
   final first = target.refs[parts.first];
   final last = parts.length > 1 ? target.refs[parts.last] : null;
   final original = match.exact
@@ -591,15 +595,11 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
                 title: Text(
                   match.exact
                       ? tr('Same reference · unreviewed')
-                      : match.reference.startsWith('ys.')
+                      : renumbered
                       ? tr('Different numbering · unreviewed')
                       : tr('Same chapter · unreviewed'),
                 ),
-                subtitle: Text(
-                  !match.exact && match.reference.startsWith('ys.')
-                      ? '${source.refs[passage]} → $first'
-                      : match.reference,
-                ),
+                subtitle: Text(renumbered ? '${source.refs[passage]} → $first' : match.reference),
               ),
               Expanded(
                 child: LayoutBuilder(

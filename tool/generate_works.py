@@ -805,10 +805,12 @@ def bonaventure():
         yield row('bonaventure.' + item['id'].removeprefix('bonaventure-'), item['language'], size,
                   item['author'], item['title'], edition, item['mirror_path'],
                   'LicenseRef-Public-Domain', digitised_by(item['source']))
-    yield row('bonaventure.sentences-scta', 'la', 19_000_000, 'Bonaventure',
-              'Commentaria in quatuor libros Sententiarum',
-              'Quaracchi 1882–1889, SCTA transcription', 'scta:bonaventurecommentary',
-              'CC-BY-NC-SA-4.0', 'Scholastic Commentaries and Texts Archive (SCTA), CC BY-NC-SA 4.0')
+    # Both collection entries must follow the same reviewed SCTA witness.
+    witness = next(r for r in medieval_witnesses('scta') if r[0] == 'scta.bonaventurecommentary')
+    witness[0] = 'bonaventure.sentences-scta'
+    witness[4] = 'Commentaria in quatuor libros Sententiarum'
+    witness[5] = 'Quaracchi 1882–1889, SCTA transcription'
+    yield witness
 
 
 def wroot_bonaventure():
@@ -1088,6 +1090,21 @@ def blb_prints():
 def medieval_witnesses(collection):
     prints = blb_prints() if collection == 'medieval-ocr' else {}
     batches = json.loads(read(HERE + '/tool/medieval_witness_published.json'))
+    if collection == 'scta':
+        prefix = HERE + '/tool/medieval_scta_doctrina_'
+        split_batch = json.loads(read(prefix + 'published.json'))
+        review = json.loads(read(prefix + 'audit.json'))
+        parts = {p['id']:p for e in review['editions'] for p in e['parts']}
+        if (not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', split_batch['receipt'])
+                or len(split_batch['files']) != len(parts)
+                or {w['id'] for w in split_batch['files']} != set(parts)):
+            raise ValueError('Incomplete SCTA selection')
+        for w in split_batch['files']:
+            part = parts[w['id']]
+            licence = 'LicenseRef-Public-Domain' if part['licence'] == 'public_domain' else part['licence']
+            if licence != w['licence'] or any(w[k] != part[k] for k in ('path','bytes','sha256','edition')):
+                raise ValueError('Unverified SCTA selection')
+        batches.append(split_batch)
     for batch in batches:
         revision = batch['revision']
         if not re.fullmatch(r'[0-9a-f]{40}', revision):
@@ -1098,6 +1115,8 @@ def medieval_witnesses(collection):
             ocr = collection == 'medieval-ocr'
             expected = ({'LicenseRef-Public-Domain'} if ocr else
                         {'CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'} if collection == 'scta' else {'CC0-1.0'})
+            if collection == 'scta' and batch is split_batch:
+                expected |= {'LicenseRef-Public-Domain', 'CC-BY-4.0'}
             if (w['licence'] not in expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
                 raise ValueError('Unverified witness ' + w['id'])
@@ -1144,6 +1163,8 @@ def lta_annotated():
     yield from _lta_batch('expansion')
     if os.path.exists(HERE + '/tool/medieval_lta_monastic_published.json'):
         yield from _lta_batch('monastic')
+    if os.path.exists(HERE + '/tool/medieval_lta_doctrina_published.json'):
+        yield from _lta_batch('doctrina')
 
 
 def _lta_batch(batch):
@@ -1714,7 +1735,7 @@ COLLECTIONS = {
     **({'mtp-sanskrit-a': lambda: mtp_editions('mirror_mtp_ambuda', 'mirror_mtp_shankara', 'mirror_mtp_venkatesha', 'mirror_mtp_hymns')}
        if any(os.path.exists(HERE + '/tool/mtp_' + batch + '_revision.json')
               for batch in ('ambuda_a01', 'shankara_a01', 'venkatesha_a01', 'hymns_a01')) else {}),
-    **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit')}
+    **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit', 'mirror_mtp_cowell')}
        if os.path.exists(HERE + '/tool/mtp_sarit_b01_revision.json') else {}),
     'arabic-vocalized': arabic_vocalized,
     'tafsir': lambda: tafsir_rows('tafsir'),

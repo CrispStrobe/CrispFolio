@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:folio_import/src/collections.dart';
+import 'package:folio_import/src/mtp.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/src/edition_switch.dart' show canSwitchEdition, editionPassages;
 import 'package:test/test.dart';
@@ -119,6 +120,70 @@ void main() {
     expect(editionPassages(duplicate, 2, a), isNull);
     expect(editionPassages(a, 0, duplicate), isNull);
   });
+
+  const sanskrit = 'mtp-sanskrit-b.asvaghosa.buddhacarita';
+  const cowell = '$sanskrit-cowell';
+  test('Buddhacarita never assumes equal numbers in the absence of a link', () {
+    final sa = _pack(sanskrit, ['11.29', '11.30', '1.8']);
+    final en = Pack.open(
+      importMtp(
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<p n="11.29" corresp="urn:crispfolio:sarit:11.30">Coal</p>'
+        '<p n="11.30" corresp="urn:crispfolio:sarit:11.29">Dream</p>'
+        '<p n="1.8">Unpaired</p></body></text></TEI>',
+        _pack(cowell, ['test']).info,
+      ).pack.build(),
+    );
+    expect(editionPassages(en, 0, sa)!.passages, [1]);
+    expect(editionPassages(sa, 0, en)!.passages, [1]);
+    expect(editionPassages(en, 2, sa), isNull);
+    expect(editionPassages(sa, 2, en), isNull);
+  });
+  final bcStage = Platform.environment['FOLIO_BUDDHACARITA_STAGE'];
+  if (bcStage != null) {
+    test(
+      'all pinned Buddhacarita links round-trip and unresolved numbers stay unmatched',
+      () async {
+        final collection = collections.singleWhere((c) => c.id == 'mtp-sanskrit-b');
+        final works = await worksOf(collection);
+        Future<Pack> load(String id) async {
+          final w = works.singleWhere((w) => w.id == id);
+          final [path, rev, _] = w.place.split('|');
+          final result = await collection.entry(w).build((uri, {range}) async {
+            expect(uri.path, endsWith('/resolve/$rev/$path'));
+            return File('$bcStage/$path').readAsBytes();
+          });
+          return Pack.open(result.pack.build());
+        }
+
+        final sa = await load(sanskrit), en = await load(cowell);
+        expect(en.passageCount, 1037);
+        expect(en.info.translator, 'Edward Byles Cowell');
+        expect(en.info.licence.id, 'CC-BY-SA-3.0');
+        var hits = 0;
+        for (var i = 0; i < en.passageCount; i++) {
+          final hit = editionPassages(en, i, sa);
+          if (hit == null) continue;
+          hits++;
+          expect(editionPassages(sa, hit.passages.single, en)!.passages, [i]);
+        }
+        expect(hits, 1009);
+        for (final (source, target) in [
+          ('1.25', '1.9'),
+          ('9.42a', '9.42'),
+          ('9.42b', '9.52'),
+          ('11.29', '11.30'),
+          ('12.55', '12.57'),
+          ('14.32', '14.31'),
+        ]) {
+          expect(editionPassages(en, en.findExact(source)!, sa)!.reference, target);
+        }
+        for (final source in ['1.8', '10.33', '12.71', '14.21']) {
+          expect(editionPassages(en, en.findExact(source)!, sa), isNull);
+        }
+      },
+    );
+  }
 
   final stage = Platform.environment['FOLIO_YOGA_STAGE'];
   if (stage != null) {

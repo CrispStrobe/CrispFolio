@@ -36,13 +36,13 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PAR-01** Named workspaces: pilot a named workspace for an Arabic philosophical text with Hebrew, Latin, and modern translations; reconcile workspace controls with library sessions and test independent scroll positions in unequal editions.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
-- [ ] **MED-32 (UI integration)** Interactive `Witness apparatus` mode in `CollationPage` (`app/lib/pages/collation_page.dart`) now renders side-by-side witness snapshots, non-destructive abbreviation expansion, `FolioAnchor` citations, overlapping-span badges, and `VariantKind` filters; extend with multi-witness (>2) selection and IIIF region deep-linking.
-- [ ] **MED-33** Scholastic citation parser and deterministic `Pack.resolve` fallback (`packages/folio_core/lib/src/scholastic_refs.dart`: `liber`/`distinctio`/`quaestio`/`articulus`/`argumentum`) and core *esse*/*intellectus*/*unitas* terminology entries are implemented; combine lemma concordances with quotation/paraphrase search across editions and verify dependence vs. candidate parallels on real scholastic corpora.
+- [ ] **MED-32** Extend the witness apparatus to more than two witnesses and link citations to IIIF regions.
+- [ ] **MED-33** Combine lemma concordances with quotation and paraphrase search across editions. Review proposed parallels in scholastic corpora for evidence of dependence.
 - [ ] **QA-01–QA-08 (live & physical tablet):** Repeat the eight core scholarly journeys against live published releases and physical tablets ([tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet)); offline fixtures are already automated in `app/test/qa_journeys_test.dart`.
 
 ### Scholarly Infrastructure (`SCH-03`–`10`)
 
-- [ ] **SCH-03 (P0)** Expanded `pilotPhilosophicalTerms` to 12 classical & medieval philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, Greek, and Latin in `TerminologyPage` and `folio terms`; continue curating domain-specific entries and reviewing attestations against full editions.
+- [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants; review authors with shared short names before adding aliases, and assess replacing fixed app URLs with `catalog/variants.jsonl`.
 - [ ] **SCH-05 (P1)** Citation and quotation candidates with source spans, review status, and held-out precision reporting.
 - [ ] **SCH-06 (P1)** Reconcile manuscript shelfmarks and printed references while preserving conflicting identifications.
@@ -61,7 +61,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **ARI-03** Obtain independent human reviews of projected Bekker positions across Aristotle works (exact, ±5/±10 words, omissions, abstentions).
 - [ ] **ARI-04** Test continuous pane synchronization on physical devices, reconcile *Isagoge*, and extend independently reviewed pairs ([chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics)).
 - [ ] **ARI-05** Benchmark bilingual concordance latency and peak memory in a large installed library.
-- [ ] **ARI-06** Extend [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) to Latin–English and Arabic–English and benchmark `awesome-align` vs. `SimAlign` (mBERT vs. multilingual E5) across `grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en`, `hbo-de`, and short German/English texts; calibrate confidence flags on blind held-out samples.
+- [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets.
 - [ ] **ARI-07** Validate comparative TEI exports against TEI schema, extend correction review, and keep estimated rows out of verified TMX units.
 - [ ] **Translation & semantic search benchmarks:** Run `packages/folio_tools/tool/compare_translations.dart` (doubt checks + chrF) on texts with printed translations; generate and publish semantic search indexes for additional Bible editions via `tool/publish_assets.py`.
 
