@@ -1,5 +1,9 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "No source-paired line in this recension.":
+      "La source ne donne aucune ligne correspondante dans cette recension.",
+  "Source-paired lines from different recensions.":
+      "Lignes de recensions différentes mises en correspondance par la source.",
   "Catalogue unavailable.": "Catalogue indisponible.",
   "Coverage follows the catalogue. It does not establish a reading. Radiocarbon can date the material. The writing may be later. Counts include partial and conservative ranges and exclude outer bounds and writing exercises.": "La couverture suit le catalogue et ne confirme aucune leçon. Le carbone 14 peut dater le support. L’écriture peut être postérieure. Le décompte inclut les plages partielles et prudentes, et exclut les simples bornes et les exercices d’écriture.",
   "Sūra and verse": "Sourate et verset",

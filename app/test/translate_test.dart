@@ -274,7 +274,11 @@ void main() {
     await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
     expect(find.text('Dictionaries'), findsWidgets);
-    expect(find.text('Wiktionary: Ancient Greek, with English definitions'), findsOneWidget);
+    expect(find.text('Greek–English Lexicon of the New Testament'), findsOneWidget);
+    final general = find.text('Wiktionary: Ancient Greek, with English definitions');
+    expect(general, findsNothing);
+    await tapVisible(tester, find.byKey(const ValueKey('more-aids-dictionary')));
+    expect(general, findsOneWidget);
     expect(find.textContaining('Wiktionary: Latin'), findsNothing);
 
     await tester.tapOnText(find.textRange.ofSubstring('λόγος').first);

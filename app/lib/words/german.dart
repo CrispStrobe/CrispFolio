@@ -1,5 +1,9 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "No source-paired line in this recension.":
+      "Für diese Zeile ist in dieser Fassung keine Entsprechung belegt.",
+  "Source-paired lines from different recensions.":
+      "Von der Quelle zugeordnete Zeilen aus unterschiedlichen Fassungen.",
   "Catalogue unavailable.": "Katalog nicht verfügbar.",
   "Coverage follows the catalogue. It does not establish a reading. Radiocarbon can date the material. The writing may be later. Counts include partial and conservative ranges and exclude outer bounds and writing exercises.": "Die Abdeckung folgt dem Katalog. Sie belegt keine Lesart. Eine Radiokarbondatierung kann das Material betreffen. Die Schrift kann jünger sein. Teilbereiche und vorsichtig eingegrenzte Bereiche zählen mit, bloße Rahmendaten und Schreibübungen bleiben unberücksichtigt.",
   "Sūra and verse": "Sure und Vers",
