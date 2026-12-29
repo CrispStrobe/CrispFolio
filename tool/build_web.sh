@@ -21,6 +21,7 @@ fi
 site=app/build/web
 python3 tool/web_scan_codecs.py "$site/scan-codecs"
 python3 tool/web_ocr_codecs.py "$site/ocr-codecs"
+python3 tool/web_crispnlp.py "$site/crispnlp"
 python3 tool/web_startup.py
 # The worker starts on the first job. Match the renderer's runtime, retaining
 # the JS worker for older browsers and failed Wasm initialization. Both compile

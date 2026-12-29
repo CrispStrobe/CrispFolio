@@ -15,7 +15,7 @@ SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 
 # Directories with large optional corpora or on-demand codecs are cached at
 # runtime on first fetch rather than eagerly precached on install.
-_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs"}
+_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs", "crispnlp"}
 # Neither opt-in Flutter renderer is enabled in app/web/flutter_bootstrap.js.
 # Keep both files on the server for runtime fallback, outside the offline shell.
 _OPTIONAL_RENDERERS = {

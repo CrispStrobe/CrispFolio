@@ -115,6 +115,9 @@ void main() {
       browserModelRequirement(entries['nlp-ar-v3']!.local!, 2),
       BrowserModelRequirement.nativeHelper,
     );
+    for (final id in ['nlp-la-v3', 'nlp-la-v3-distilled']) {
+      expect(browserModelRequirement(entries[id]!.local!, 1), isNull);
+    }
     final platforms = entries['lector-2b-v1-q4_k']!.toJson()['platforms'] as Map;
     expect(platforms['web']['supported'], isFalse);
     expect(platforms['desktop']['startupGates'], contains('CRISPEMBED_QWEN35_QUANT'));

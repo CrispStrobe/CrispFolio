@@ -9,6 +9,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'build.dart';
+import 'latin_web.dart';
 import 'model_catalogue.dart' show browserModelRequirement;
 import 'office_web.dart';
 import 'storage.dart';
@@ -305,7 +306,7 @@ class _BrowserModels implements ModelStore {
 
   @override
   Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
-      throw UserError('CrispNLP requires the desktop app.');
+      predictLatin(_storage, model, text, cancel);
 
   @override
   bool get linksFast => false;
