@@ -92,8 +92,26 @@ Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskr
 
 Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and six Tier B editions including three Buddhacarita witnesses. Each batch has its own immutable revision and registry digest.
 
-### Lysias and place annotations
+### Attic orators and place annotations
 
-The 34 Lysias works already in the Perseus collection have 1,116 matching numbered Greek and English sections. Each section switched to a unique target and back in the reader importer. This verifies addresses only. The existing territorial review for Lamb still applies. No additional copy is offered.
+The ten orators in the pinned Perseus collection have 162 paired works. The reader switched 9,935 Greek passages and 9,934 English passages back to their native addresses. A return from Lycurgus 119 includes the decree heading and the following paragraph together. These counts verify structural links only. Existing licensing and territorial reviews, including Lamb, still apply. No new copy is offered.
 
-To reproduce, place the 68 XML files from the pinned Perseus collection under one directory using their source filenames. Set `FOLIO_LYSIAS_STAGE` to that directory and run `dart test packages/folio_tools/test/edition_switch_test.dart`. The Places panel in passage notes and comparison previews reads gazetteer annotations from rebuilt packs.
+| Author | Works | Greek passages linked | English passages linked |
+|---|---:|---:|---:|
+| Aeschines | 3 | 640 | 640 |
+| Andocides | 4 | 261 | 261 |
+| Antiphon | 6 | 295 | 295 |
+| Demosthenes | 63 | 4,465 | 4,465 |
+| Dinarchus | 3 | 162 | 162 |
+| Hyperides | 6 | 177 | 177 |
+| Isaeus | 12 | 549 | 549 |
+| Isocrates | 30 | 2,118 | 2,118 |
+| Lycurgus | 1 | 152 | 151 |
+| Lysias | 34 | 1,116 | 1,116 |
+
+* In Andocides 1, 2 and 4, English rhetorical divisions prefix continuous section numbers. The 220 matches use the divisions and their actual endpoints.
+* In the Panathenaicus (tlg0010.tlg021), Greek 268 corresponds to English 269 (abandoning the work because of age and illness). Greek 269 corresponds to English 269a (the listeners’ praise). A literal 269-to-269 switch would land on the wrong passage.
+* Hyperides 1, 2 and 5 retain 24 numbered and lettered fragment readings under Greek heading references. The collected citations at the end of 5 correspond as a group. Greek 30 and frag_36 in Hyperides 3 remain unmatched.
+* Lycurgus preserves the argument and sections 100, 107 and 119. Both parts of 119 must be present in order. Other headings and the separate numerals of Demosthenes’ Exordia stay outside the comparison.
+
+To reproduce, place the 324 XML files from the pinned Perseus collection under one directory using their source filenames. Set `FOLIO_ORATORS_STAGE` to that directory and run `dart test packages/folio_tools/test/edition_switch_test.dart`. The Places panel in passage notes and comparison previews reads gazetteer annotations from rebuilt packs.
