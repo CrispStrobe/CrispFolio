@@ -3,6 +3,18 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  "Constitution of Medina":
+      "Gemeindeordnung von Medina",
+  "Farewell Sermon":
+      "Abschiedspredigt",
+  "Bānat Suʿād":
+      "Bānat Suʿād · Suʿād ist fort",
+  "Early Islamic Works: authors, works, manuscripts and evidence":
+      "Early Islamic Works · Autoren, Werke, Handschriften und Zeugnisse",
+  "Catalogue snapshot 2026-12-29":
+      "Katalogstand vom 29.12.2026",
+  if (!storeBuild) "EIW/OpenITI Ibn Hishām recension, EIW row order":
+      "EIW/OpenITI · Fassung des Ibn Hishām, Zeilenfolge nach EIW",
   "Greek–English Lexicon of the New Testament": "Griechisch-englisches Wörterbuch zum Neuen Testament",
   "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML": "Dodson 2010, Sandborg-Petersen 2012, XML von Biblical Humanities",
   if (!storeBuild) ...{

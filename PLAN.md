@@ -1,20 +1,36 @@
 # Historical texts and scholarly reading
 
-## Early Islamic Works (EIW) — catalogue and manuscript evidence
+## Early Islamic Works
 
-Active acquisition and implementation lanes (2026-12-29). Source: https://islamicworks.vercel.app/dataset and /about. Metadata CC BY 4.0; third-party editions, translations and images retain separate rights. Prefer high-quality born-digital texts. Keep GitHub CI minimal, publish cleared data to cstr/crispfolio-sources and verify immutable pins. Implementation evidence and reproduction commands: [EIW acquisition](docs/EARLY_ISLAMIC_WORKS.md).
+Follow the [acquisition and verification commands](docs/EARLY_ISLAMIC_WORKS.md).
+Check permissions for each edition, translation and image separately.
 
-- [ ] EIW-01: Initial complete snapshot verified and committed (4,053 records); advertised JSONL manifest is unavailable, so use count-checked public list pages, embedded coverage and reproducible checksum receipts. Tier A HF mirror pending.
-- [ ] EIW-02: Reconciled three reviewed work IDs; 17 candidate matches, 30 author candidates, 1,199 unresolved works. Review remaining aliases; retain lost/unresolved works as metadata only. Audit 799 OpenITI leads individually, not as 799 usable editions.
-- [ ] EIW-03: Acquired and hash-checked four priority Arabic sources (al-Aṣl, al-Umm, Ġarīb al-ḥadīṯ and al-Rassī), 2,769,836 source tokens; optional Tier B reader offers use pinned OpenITI releases. Verify HF mirror; continue edition-level review of new leads and independent collation.
-- [ ] EIW-04: Implemented typed Quran witnesses and range precision, date bounds and holdings; reviewed manuscript/quotation relationships are preserved. Generalize the passage evidence model, split-codex handling and diplomatic collation for non-Quran works.
-- [ ] EIW-05: Native Quran witness and coverage page with verse, script, material, holding region and date filters; 1,679 counted records; pure-Dart checks passed. Full Flutter/device accessibility and release smoke checks remain.
-- [ ] EIW-06: Historical Muir, Lane-Poole and Redhouse English editions verified and available as separate reader sources. Arabic Bānat Suʿād recension has 57 reviewed verse-reference pairs, with two unmatched items; do not imply exact alignment for the abridged documents. Connect alignment to active parallel-reading UI, acquire further translations and verify HF pins.
-- [ ] EIW-07: Independently downloaded and hash-checked Leiden Or. 298, CC BY 4.0, 252 scanned pages; HF job pending. PERF 731, PERF 665 and Raqqāda links reviewed at passage/chapter candidate level. Acquire further image rights individually, add linked facsimile view and verify line anchors.
-- [ ] EIW-08: Imported 200 physical evidence records and added 154 candidate verse-reference links to 97 objects in the native Quran page; evidence remains separate from manuscript coverage. Review links, extend to hadith and non-Quran passages.
-- [ ] EIW-09: Typed initial relationships for quotation, surviving excerpt, distinct work and uncertain alignment; link candidates flag 270 Fihrist references and seven collection/fragment references. Verify quotation spans/recensions, particularly al-Warrāq, al-Rassī and al-Ǧāḥiẓ.
-- [ ] EIW-10: Chronological, script, material, region and attestation discovery in explorer/metadata queries; add native catalogue timeline and map, AH/CE display and uncertain-date/preservation filters.
-- [ ] EIW-11: Repeatable snapshot and publication commands, stable IDs, SHA receipts, offline tests and immutable upstream/GitHub reader pins. Both single-job HF publications queued; validate public hashes, replace reader URLs with verified HF revisions and exercise incremental updates. Never treat catalogue licence as text/image clearance.
+- [ ] **EIW-01** Compare the public metadata mirror with the local receipt. Recheck
+  the advertised JSONL manifest before the next refresh.
+- [ ] **EIW-02** Review 17 proposed work matches, 30 author matches and 1,199
+  unresolved works. Audit the 799 OpenITI leads individually. Keep lost and
+  unresolved works in the metadata index.
+- [ ] **EIW-03** Verify the four Arabic source files on the mirror, collate
+  independent witnesses and review further editions before adding offers.
+- [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
+  collation to works beyond the Quran.
+- [ ] **EIW-05** Exercise the coverage page on a phone and in the published
+  reader. Check large type, screen readers, Eastern digits, offline access,
+  overlapping citations and filtered navigation to the first covered verse.
+- [ ] **EIW-06** Connect Bānat Suʿād to parallel reading. Show both unmatched
+  items and distinguish abridgements from exact pairs. Check additional
+  translations and verify the mirror revisions.
+- [ ] **EIW-07** Verify the Leiden Or. 298 mirror and link the facsimile to
+  the reader. Check line anchors for PERF 731, PERF 665 and Raqqāda before
+  promoting passage candidates. Record rights for each additional image.
+- [ ] **EIW-08** Review 154 proposed verse links to physical objects and
+  extend the review to hadith and other passages.
+- [ ] **EIW-09** Check quotation spans and recensions for al-Warrāq, al-Rassī
+  and al-Ǧāḥiẓ. Resolve bibliographic references separately from fragments.
+- [ ] **EIW-10** Add a catalogue timeline, map, AH and CE dates, and filters
+  for uncertain dates and preservation.
+- [ ] **EIW-11** Compare public file hashes for both publications, pin
+  verified revisions and test an incremental update with existing downloads.
 
 ## Scholarly reader sprint
 

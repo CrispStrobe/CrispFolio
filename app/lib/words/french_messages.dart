@@ -2,6 +2,18 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Historical transcription differs from checked source":
+      "La transcription historique diffère de la source vérifiée.",
+  "Invalid Early Islamic Works reading row":
+      "Ligne de texte invalide dans Early Islamic Works.",
+  "Incomplete Early Islamic Works reading":
+      "Le texte issu d’Early Islamic Works est incomplet.",
+  "Early Islamic Works catalogue changed":
+      "Le catalogue d’Early Islamic Works a changé.",
+  "Invalid Early Islamic Works catalogue row":
+      "Entrée invalide dans le catalogue d’Early Islamic Works.",
+  "Incomplete catalogue":
+      "Le catalogue est incomplet.",
   "Invalid principal forms header": "En-tête des formes principales incorrect",
   "Invalid principal form or duplicate identifier":
       "Forme principale incorrecte ou identifiant en double",

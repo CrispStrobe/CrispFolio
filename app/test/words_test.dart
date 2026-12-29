@@ -207,6 +207,7 @@ void main() {
   test('the works in the catalogue have their titles in German and French, and no others', () {
     // Names of works and editions, and what is written in other languages.
     const same = {
+      'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',
       'Open English WordNet', 'Hebrew Old Testament Text Project', 'Ganjoor',

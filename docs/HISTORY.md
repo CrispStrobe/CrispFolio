@@ -4,6 +4,27 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Early Islamic Works](EARLY_ISLAMIC_WORKS.md).** Preserved 4,053 records
+  from five listings, the checksum receipt and the searchable index. Matched
+  three work aliases and recorded 270 Fihrist references and seven collection
+  or fragment references. Verified the pinned editions of al-Aṣl, al-Umm,
+  Ġarīb al-ḥadīṯ and al-Rassī (2,769,836 source-reported tokens), translations
+  by Muir, Lane-Poole and Redhouse, 57 verse pairs for Bānat Suʿād and the
+  252-page Leiden Or. 298 scan.
+- **Quran manuscript coverage.** The offline index has 1,732 records with
+  1,679 eligible for counts. Added German and French filters and grouped
+  overlapping references to each physical object. The index accepts Arabic
+  and Persian digits. Coverage uses sorted ranges and counts each manuscript
+  once per verse. Checked all 6,236 verses, all receipt hashes and reproduction
+  of 154 links to 97 objects from 200 evidence records.
+- **German patristic texts.** Restored 16 works from the scan collection,
+  including alternate translations of Ephrem. Verified all 336 catalogue
+  paths and checked the 16 added XML files against the pinned source tree.
+  All 74 scan tests passed.
+- **Web startup.** Complete Wasm builds preload the Dart support module
+  while Flutter starts. Twelve web packaging tests and three offline cache
+  tests passed.
+
 - **[AR-LEX-20 · Arabic lookup](ARABIC-LEXICAL-SOURCES.md#reader-release).**
   After a spelling and edition lemma miss, offer nominal matches for words
   with the definite article. Show one selected reading per dictionary and
