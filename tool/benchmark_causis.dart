@@ -1,5 +1,7 @@
 /// Historical chapter reference diagnostic. No raw text or vectors in receipts.
 /// All ranking and path operations are label-free; no threshold refitting.
+library;
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -163,7 +165,8 @@ void main(List<String> args) {
         'minimumContrast': .01,
         'omissionMargin': 0,
       },
-      'referenceType': 'Editorial chapter labels, including natural 1:2 split; omission scenarios are simulated.',
+      'referenceType':
+          'Editorial chapter labels, including natural 1:2 split; omission scenarios are simulated.',
       'cases': {
         'intact': run(a, b),
         'targetOmissions': run(a, [

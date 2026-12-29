@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
+import 'package:xml/xml.dart';
 
 import 'columns.dart';
 import 'library.dart';
@@ -14,6 +15,7 @@ part 'export/docx.dart';
 part 'export/ocr.dart';
 part 'export/tei.dart';
 part 'export/tei_apparatus.dart';
+part 'export/tei_validate.dart';
 part 'export/text_formats.dart';
 
 /// Formats a text can be written in, with their names and file endings.
@@ -55,6 +57,29 @@ typedef _Row = ({
   List<List<String>> words,
 });
 
+/// Identifies companions in [beside] whose alignment to [pack] is estimated
+/// rather than verified exact passage correspondence (ARI-07).
+Map<String, String> estimatedAlignments(Pack pack, List<Pack> beside) => {
+  for (final other in beside)
+    if (registeredEditorialAlignment(pack, other) != null)
+      other.info.id: 'chapter-estimate'
+    else if (FacingColumns.of(pack, other) != null)
+      other.info.id: 'facing-column-estimate'
+    else if (LineGroups.of(pack, other) != null && !dividedAlike(pack, other))
+      other.info.id: 'line-group-estimate',
+};
+
+bool _hasEstimatedRowMarker(Pack pack, int passage) => pack.annotationsOf(passage).any((a) {
+  if (a.type != 'alignment' && a.type != 'editorial-alignment') return false;
+  final status = (a.data['status'] ?? a.data['method'] ?? '').toLowerCase();
+  final verified = (a.data['verified'] ?? '').toLowerCase();
+  return verified == 'false' ||
+      status == 'estimated' ||
+      status == 'chapter-estimate' ||
+      status == 'projected' ||
+      status == 'candidate';
+});
+
 /// Writes [passages] of [pack], or all, together with their counterparts in
 /// the texts [beside]. Editions, licences and credits always go with them.
 ///
@@ -66,6 +91,11 @@ typedef _Row = ({
 ///
 /// Word by word, a translation can have its original beside it. Then [original]
 /// says what stands below each word of that.
+///
+/// When [format] is `'tmx'`, estimated alignments are refused by default so
+/// estimated rows never enter verified translation memory units. Passing
+/// [excludeEstimated] as `true` drops estimated companions and estimated rows
+/// while keeping verified translation units.
 Uint8List exportText(
   Pack pack,
   String format, {
@@ -76,17 +106,37 @@ Uint8List exportText(
   bool marks = false,
   bool caseEndings = true,
   bool edition = false,
+  bool excludeEstimated = false,
   Set<OriginalLine> original = const {...OriginalLine.values},
 }) {
   final structure = {
     for (final other in beside)
       if (registeredEditorialAlignment(pack, other) != null) other.info.id: 'chapter-estimate',
   };
-  // A translation memory would assert translation units for estimated cuts.
-  if (structure.isNotEmpty && format == 'tmx') {
-    throw UserError(
-      'Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.',
-    );
+  final estimated = estimatedAlignments(pack, beside);
+  // A translation memory must never assert verified units for estimated cuts or rows.
+  if (format == 'tmx') {
+    if (estimated.isNotEmpty) {
+      if (!excludeEstimated) {
+        throw UserError(
+          'Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.',
+        );
+      }
+      beside = [
+        for (final other in beside)
+          if (!estimated.containsKey(other.info.id)) other,
+      ];
+      if (beside.isEmpty) {
+        throw UserError(
+          'No verified translation companions remain after excluding estimated alignments.',
+        );
+      }
+    }
+    final requested = passages ?? Iterable<int>.generate(pack.passageCount);
+    passages = [
+      for (final p in requested)
+        if (!_hasEstimatedRowMarker(pack, p)) p,
+    ];
   }
   if (structure.isNotEmpty && format == 'tei') {
     return utf8.encode(
