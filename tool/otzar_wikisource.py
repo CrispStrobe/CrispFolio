@@ -274,6 +274,15 @@ def extract(rendered,selection=None):
         for n in children[i+1:]:
             if heading(n) is not None:break
             walk(n)
+    elif selection=={"kind":"leading-navigation","value":"ביאור הלכה • על שולחן ערוך אורח חיים"}:
+        children=list(root)
+        # Exact reviewed Biur Halacha leaf layout: one leading navigation div.
+        # Its text is never a commentary or a source section.
+        if (not children or children[0].tag!="div" or
+                selection["value"] not in norm(children[0].text_content()) or
+                len(norm(children[0].text_content()))>100):
+            raise ValueError("unreviewed leading navigation layout")
+        for n in children[1:]:walk(n)
     elif selection.get("kind")=="proofread-transclusion":
         # ProofreadPage's exact two top-level output containers; first is
         # transcluded text, second is scholarly apparatus. Reject layout drift.
@@ -286,7 +295,7 @@ def extract(rendered,selection=None):
     return out
 
 def minimum_words(selection):
-    return 3 if selection in ({"kind":"heading","value":"הערות שוליים"},{"kind":"proofread-transclusion","value":"notes"}) else 20
+    return 3 if selection in ({"kind":"heading","value":"הערות שוליים"},{"kind":"proofread-transclusion","value":"notes"},{"kind":"leading-navigation","value":"ביאור הלכה • על שולחן ערוך אורח חיים"}) else 20
 
 def reviewed_page(p,key,host=HOST,language="he",selection=None):
     if WIKI_HOSTS.get(language)!=host:raise ValueError("unapproved language/host pair")
