@@ -77,8 +77,16 @@
       "reason": "HTTP 403; do not retry",
       "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
       "vn_retry_allowed": false,
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Third edition, Latin. Library record only, no verified distribution rights",
+          "url": "https://pkk.piarista.hu/eredmenyek?rnums=192428",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "michael-in-ethica-v",
@@ -488,8 +496,16 @@
         "sha256": "c415287cae33aa0ca7ecef82572df0288021c4a11ba659e5d1ac0bbc1dd6a3a9",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "permission-needed",
+          "language": "en",
+          "coverage": "Two 2026 AI-assisted translations by Dick Wursten. Confirm permission before copying either version",
+          "url": "https://dick.wursten.be/alain_de_lille_deincarnatione.htm",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "rhythmus-de-miseria-mundi",
@@ -568,8 +584,19 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "licensed-scan",
+          "language": "la",
+          "coverage": "Robert Bellarmine, Ingolstadt, Sartorius 1599, first volume, third controversy, five books. Erzbischöfliche Akademische Bibliothek Paderborn, urn:nbn:de:hbz:466:1-53860. PDF and IIIF available. Scan only, defer until transcription",
+          "url": "https://digital.ub.uni-paderborn.de/eab/content/titleinfo/3445135",
+          "checked": "2026-12-29",
+          "licence": "CC-BY-4.0",
+          "tier": "A",
+          "terms": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-fide-catholica",
@@ -682,8 +709,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "de",
+          "coverage": "J. B. Heinrich, Mainz 1900, Franz Kirchheim. Verify scan and transcription against print",
+          "url": "https://openlibrary.org/books/OL7219191M/Lehrbuch_der_katholischen_Dogmatik",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "hurtado-universa-philosophia",
@@ -1506,8 +1541,16 @@
         "sha256": "ac04d5d1d37c24405af3cce5478b23e86c0bdf24964874c2a73b8b93ad3060cb",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "permission-needed",
+          "language": "en",
+          "coverage": "Fordham Medieval Sourcebook. Verify translator and downstream rights before copying",
+          "url": "https://sourcebooks.fordham.edu/basis/aquinas-eternity.asp",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-consideratione",

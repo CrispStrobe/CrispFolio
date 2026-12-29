@@ -847,5 +847,53 @@
       "url": "https://www.franciscan-archive.org/lombardus/I-Sent.html",
       "checked": "2026-12-29"
     }
+  ],
+  "de-controversiis-tertia-controversia-generalis-de-summo-pontifice:la": [
+    {
+      "status": "licensed-scan",
+      "language": "la",
+      "coverage": "Robert Bellarmine, Ingolstadt, Sartorius 1599, first volume, third controversy, five books. Erzbischöfliche Akademische Bibliothek Paderborn, urn:nbn:de:hbz:466:1-53860. PDF and IIIF available. Scan only, defer until transcription",
+      "url": "https://digital.ub.uni-paderborn.de/eab/content/titleinfo/3445135",
+      "checked": "2026-12-29",
+      "licence": "CC-BY-4.0",
+      "tier": "A",
+      "terms": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "heinrich-lehrbuch:de": [
+    {
+      "status": "bibliographic-lead",
+      "language": "de",
+      "coverage": "J. B. Heinrich, Mainz 1900, Franz Kirchheim. Verify scan and transcription against print",
+      "url": "https://openlibrary.org/books/OL7219191M/Lehrbuch_der_katholischen_Dogmatik",
+      "checked": "2026-12-29"
+    }
+  ],
+  "lennerz-de-deo-uno:la": [
+    {
+      "status": "bibliographic-lead",
+      "language": "la",
+      "coverage": "Third edition, Latin. Library record only, no verified distribution rights",
+      "url": "https://pkk.piarista.hu/eredmenyek?rnums=192428",
+      "checked": "2026-12-29"
+    }
+  ],
+  "rhythmus-de-incarnatione-christi:en": [
+    {
+      "status": "permission-needed",
+      "language": "en",
+      "coverage": "Two 2026 AI-assisted translations by Dick Wursten. Confirm permission before copying either version",
+      "url": "https://dick.wursten.be/alain_de_lille_deincarnatione.htm",
+      "checked": "2026-12-29"
+    }
+  ],
+  "de-aeternitate-mundi:en": [
+    {
+      "status": "permission-needed",
+      "language": "en",
+      "coverage": "Fordham Medieval Sourcebook. Verify translator and downstream rights before copying",
+      "url": "https://sourcebooks.fordham.edu/basis/aquinas-eternity.asp",
+      "checked": "2026-12-29"
+    }
   ]
 }

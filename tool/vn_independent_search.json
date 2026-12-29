@@ -1,0 +1,351 @@
+{
+  "checked": "2026-12-29",
+  "scope": "57 work-language gaps remaining after HF reconciliation and initial bibliographic review. Discovery queries only. A negative result does not imply no edition exists. See vn_alternative_sources.json for individual leads and rights.",
+  "searches": [
+    {
+      "slug": "cajetan-in-analytica-posteriora-aristotelis",
+      "language": "en",
+      "query": "Tommaso de Vio Cajetan Commentaria in Analytica Posteriora Aristotelis English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cajetan-in-categorias-aristotelis",
+      "language": "en",
+      "query": "Tommaso de Vio Cajetan Commentaria in Praedicamenta Aristotelis English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cajetan-in-isagogen-porphyrii",
+      "language": "en",
+      "query": "Tommaso de Vio Cajetan Commentaria in Isagogen Porphyrii English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "lennerz-de-deo-uno",
+      "language": "la",
+      "query": "Heinrich Lennerz De Deo uno Latin digitized scan -site:veteranovis.org -site:scholathomistica.com",
+      "result": "catalogue-only"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
+      "language": "es",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis",
+      "language": "en",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Prima Pars Philosophiae Naturalis English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "partial-translation-review",
+      "url": "https://johngbrungardt.com/resources/cursus-philosophicus-thomisticus/"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-philosophiae-naturalis",
+      "language": "es",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Prima Pars Philosophiae Naturalis traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-artis-logicae",
+      "language": "es",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+      "language": "es",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "de-angelica-hierarchia",
+      "language": "en",
+      "query": "Alan of Lille De angelica hierarchia English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "de-arte-praedicatoria",
+      "language": "en",
+      "query": "Alan of Lille De arte praedicatoria English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "expositio-super-orationem-dominicam",
+      "language": "en",
+      "query": "Alan of Lille Expositio super orationem Dominicam English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "expositio-super-symbolum-apostolorum",
+      "language": "en",
+      "query": "Alan of Lille Expositio super symbolum Apostolorum English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "expositio-super-symbolum-nicenum",
+      "language": "en",
+      "query": "Alan of Lille Expositio super symbolum Nicenum English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "felder-apologeticae-i",
+      "language": "en",
+      "query": "Hilarin Felder Apologeticae sive Theologiae Fundamentalis, Tomus I: Demonstratio Christiana English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "on-the-divine-institution-of-the-papacy",
+      "language": "en",
+      "query": "Tommaso de Vio Cajetan On the Divine Institution of The Papacy English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "rhythmus-de-amore-veneris",
+      "language": "en",
+      "query": "Alan of Lille Rhythmus de amore Veneris English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "rhythmus-de-incarnatione-christi",
+      "language": "en",
+      "query": "Alan of Lille Rhythmus de incarnatione Christi English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "translation-permission-unverified"
+    },
+    {
+      "slug": "rhythmus-de-miseria-mundi",
+      "language": "en",
+      "query": "Alan of Lille Rhythmus de miseria mundi English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "brizeno-tomus-alter",
+      "language": "en",
+      "query": "Alonso Briceño Celebriores Controversiae in Primum Sententiarum Ioannis Scoti — Tomus Alter (d English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "brizeno-tomus-alter",
+      "language": "la",
+      "query": "Alonso Briceño Celebriores Controversiae in Primum Sententiarum Ioannis Scoti — Tomus Alter (d Latin digitized scan -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "de-controversiis-tertia-controversia-generalis-de-summo-pontifice",
+      "language": "la",
+      "query": "Robert Bellarmine De Controversiis, Tertia Controversia Generalis: De Summo Pontifice Latin digitized scan -site:veteranovis.org -site:scholathomistica.com",
+      "result": "licensed-scan"
+    },
+    {
+      "slug": "de-fide-catholica",
+      "language": "en",
+      "query": "Alan of Lille De fide catholica English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "denis-the-carthusian-de-auctoritate-summi-pontificis-et-generalis-concilii",
+      "language": "la",
+      "query": "Denis the Carthusian De Auctoritate Summi Pontificis et Generalis Concilii Latin digitized scan -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "heinrich-lehrbuch",
+      "language": "de",
+      "query": "Johann Baptist Heinrich Lehrbuch der katholischen Dogmatik Digitalisat -site:veteranovis.org -site:scholathomistica.com",
+      "result": "historical-print-review"
+    },
+    {
+      "slug": "hurtado-universa-philosophia",
+      "language": "en",
+      "query": "Pedro Hurtado de Mendoza Universa Philosophia English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "scholastica-commentaria-in-primam-partem",
+      "language": "en",
+      "query": "Domingo Báñez Scholastica commentaria in Primam Partem Summae Theologicae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "scholastica-commentaria-in-primam-partem",
+      "language": "es",
+      "query": "Domingo Báñez Scholastica commentaria in Primam Partem Summae Theologicae traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "scholastica-commentaria-in-secundam-secundae",
+      "language": "es",
+      "query": "Domingo Báñez Scholastica commentaria in Secundam Secundae Summae Theologicae traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "summa-philosophiae-alamannus",
+      "language": "en",
+      "query": "Cosmus Alamannus Summa philosophiae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "summa-theologiae-scotisticae",
+      "language": "la",
+      "query": "Sébastien Dupasquier Summa Theologiae Scotisticae Vol. I Latin digitized scan -site:veteranovis.org -site:scholathomistica.com",
+      "result": "volume-VII-is-not-volume-I",
+      "url": "https://www.digitale-sammlungen.de/de/details/bsb11118904"
+    },
+    {
+      "slug": "athenaeum-minoriticum-novum-et-vetus",
+      "language": "pt",
+      "query": "Antonio Castel Athenaeum minoriticum, novum et vetus tradução português -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "caietani-commentaria-in-primam-partem",
+      "language": "en",
+      "query": "Tommaso de Vio Cajetan Commentaria in Primam Partem Summae Theologiae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cano-de-locis-theologicis",
+      "language": "en",
+      "query": "Melchor Cano De locis theologicis English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "correctorium-fratris-thomae",
+      "language": "en",
+      "query": "William de la Mare Correctorium fratris Thomae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
+      "language": "en",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
+      "language": "en",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-philosophicus-thomisticus-tertia-pars-philosophiae-naturalis",
+      "language": "en",
+      "query": "John of St. Thomas Cursus Philosophicus Thomisticus, Tertia Pars Philosophiae Naturalis English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "cursus-theologicus-tomus-ii",
+      "language": "en",
+      "query": "John of St. Thomas Cursus Theologicus, Tomus II English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "de-aeternitate-mundi",
+      "language": "en",
+      "query": "Thomas Aquinas De aeternitate mundi English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "translation-permission-unverified"
+    },
+    {
+      "slug": "de-esse-et-essentia",
+      "language": "en",
+      "query": "Giles of Rome Theoremata de Esse et Essentia English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "de-principiis-naturae",
+      "language": "en",
+      "query": "Thomas Aquinas De principiis naturae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "felder-apologeticae-ii",
+      "language": "en",
+      "query": "Hilarin Felder Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstrati English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "isagoge-philosophica",
+      "language": "en",
+      "query": "Pedro da Fonseca Isagoge Philosophica English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "la-evolucion-homogenea-del-dogma-catolico",
+      "language": "en",
+      "query": "Francisco Marín-Sola La evolución homogénea del dogma católico English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "quod-non-est-celebrandum-bis-in-die",
+      "language": "en",
+      "query": "Alan of Lille Quod non est celebrandum bis in die English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "scotus-academicus",
+      "language": "es",
+      "query": "Claude Frassen Scotus Academicus, Tomus primus: De Deo in se subsistente traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "scotus-academicus-vii",
+      "language": "en",
+      "query": "Claude Frassen Scotus Academicus, Tomus septimus: De Incarnatione Verbi Divini English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "scotus-academicus-viii",
+      "language": "en",
+      "query": "Claude Frassen Scotus Academicus, Tomus octavus: De Divino Gratiae Beneficio, et initium De Vi English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "summa-summae-s-thomae-sive-compendium-theologiae",
+      "language": "en",
+      "query": "Charles René Billuart Summa summae S. Thomae sive compendium theologiae English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "summa-summae-s-thomae-tomus-ii",
+      "language": "en",
+      "query": "Charles René Billuart Summa summae S. Thomae, Tomus II English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "VN-derived-mirror",
+      "url": "https://moralsofthechurch.com/files/billuart/pdf-vol2#page=1"
+    },
+    {
+      "slug": "summa-totius-logicae-aristotelis",
+      "language": "pt",
+      "query": "Pseudo-Thomas Aquinas Summa totius Logicae Aristotelis tradução português -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "the-great-letter",
+      "language": "en",
+      "query": "Macarius of Egypt The Great Letter English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "garcia-cuadrado-introduccion-sagrada-doctrina",
+      "language": "es",
+      "query": "José Ángel García Cuadrado Introducción a La sagrada doctrina de Domingo Báñez traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "garcia-cuadrado-introduccion-tratado-guerra",
+      "language": "es",
+      "query": "José Ángel García Cuadrado Introducción a De bello de Domingo Báñez traducción español texto -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "lennerz-de-deo-uno",
+      "language": "en",
+      "query": "Heinrich Lennerz De Deo uno English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    },
+    {
+      "slug": "lennerz-de-gratia-redemptoris",
+      "language": "en",
+      "query": "Heinrich Lennerz De gratia Redemptoris English translation public domain -site:veteranovis.org -site:scholathomistica.com",
+      "result": "no-confirmed-open-match"
+    }
+  ]
+}
