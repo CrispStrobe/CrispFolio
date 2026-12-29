@@ -38,7 +38,7 @@ def get(url, host, cap=50_000_000, user_agent=None):
     if p.scheme!="https" or p.hostname!=host or p.username or p.password:
         raise ValueError("unexpected URL")
     # Refuse redirects: exact source host, no fallback mirror.
-    proc=subprocess.run(["curl","-fsS","--max-time","120","--max-filesize",str(cap),
+    proc=subprocess.run(["curl","-fsS","--retry","2","--retry-delay","1","--retry-max-time","30","--max-time","120","--max-filesize",str(cap),
                          "--proto","=https",*(["--user-agent",user_agent] if user_agent else []),url],capture_output=True,check=True)
     if not proc.stdout or len(proc.stdout)>cap: raise ValueError("invalid download size")
     return proc.stdout
@@ -134,6 +134,15 @@ def catalog_coverage(page, books, local, remote, pending):
             "version_path_counts":dict(counts),
             "note":"Exact URL path matches, not proof of completeness or rights; catalogue metadata not mirrored."}
 
+def index_structure(index):
+    """Stable structural evidence, not a claim of reviewed commentary links."""
+    def node(n):
+        return {k:n[k] for k in ("key","depth","sectionNames","addressTypes") if k in n} | (
+            {"nodes":[node(x) for x in n["nodes"]]} if "nodes" in n else {})
+    return dict(base_text_titles=index.get("base_text_titles", []),
+                base_text_mapping=index.get("base_text_mapping"),
+                index_schema=node(index.get("schema") or {}))
+
 def verified_sefaria(row, raw, versions):
     data=json.loads(raw)
     expected={"title":row["title"],"versionTitle":row["version"],"language":row["export_language"],"license":row["source_license"]}
@@ -144,6 +153,10 @@ def verified_sefaria(row, raw, versions):
     if v[0].get("versionSource")!=row["version_source"] or v[0].get("versionNotes","")!=row["version_notes"]:
         raise ValueError("source version provenance changed")
     if LICENSES.get(row["source_license"])!=row["licence"]:raise ValueError("unapproved licence")
+    if structure:=row.get("source_structure"):
+        if (structure["section_names"]!=data.get("sectionNames") or structure["address_types"]!=data.get("addressTypes")
+            or data.get("versionSource")!=row["version_source"]):
+            raise ValueError("export reference schema or provenance changed")
     if not data.get("sectionNames") and not (isinstance(data.get("text"),dict) and isinstance(data.get("schema"),dict)):
         raise ValueError("no recognized reference structure")
     ss=list(segments(data["text"]))

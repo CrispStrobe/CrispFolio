@@ -6,7 +6,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from otzar_acquire import (sha, dump, get, verified_sefaria, dicta_payload, safe_pages,
-                           pair_info, canonical, edition_source_paths, DICTA_GRANT, DICTA_MANIFEST, LICENSES)
+                           pair_info, canonical, edition_source_paths, DICTA_GRANT, DICTA_MANIFEST, LICENSES, index_structure)
 from otzar_wikisource import (LICENSE as WIKI_LICENCE, EVIDENCE as WIKI_EVIDENCE, PBY_BASE, PBY_LICENSE,
     page_url, history_url, verify_rights, fetch_payload, fetch_pby, HOST, WIKI_HOSTS, minimum_words)
 from otzar_sefaria_live import validate_live, fetch_live
@@ -63,13 +63,16 @@ def download(rows,output):
     author_checks={}
     for r in rows:
         if r.get("author_evidence"):
-            url=r["author_evidence"];expected=r["source_author_topics"]
+            url=r["author_evidence"];expected=(r["source_author_topics"],r.get("source_structure"))
             if url in author_checks and author_checks[url]!=expected:raise ValueError("conflicting author evidence")
             author_checks[url]=expected
     def check_author(item):
         url,expected=item
         data=json.loads(get(url,"www.sefaria.org"))
-        if "error" in data or (data.get("authors") or [])!=expected:raise ValueError("source author topics changed")
+        topics,structure=expected
+        if "error" in data or (data.get("authors") or [])!=topics:raise ValueError("source author topics changed")
+        if structure and any(structure.get(k)!=v for k,v in index_structure(data).items()):
+            raise ValueError("source index structure changed")
     def fetch(r):
         validate(r)
         pages=None
@@ -101,6 +104,8 @@ def download(rows,output):
 
 def records(r):
     validate(r)
+    if r.get("source_structure") and (type(r.get("reader_passages")) is not int or r["reader_passages"]<1):
+        raise ValueError("reviewed reader passage count required")
     a,w,s,v=(r[k] for k in ("author","work","source_id","variant"))
     directory=f"authors/{a}/works/{w}"; ident=f"{a}/{w}/{s}/{v}"
     dicta=r["provider"]=="dicta"
@@ -117,6 +122,7 @@ def records(r):
             "quality":r["quality"],"collection":"otzar-independent-"+provider,
             **({"quality_evidence":r["version_notes"]} if provider=="sefaria" and r["quality"]=="ocr" else {}),
             **({"source_author_topics":r["source_author_topics"],"author_evidence":r["author_evidence"],"discovery":r["discovery"]} if r.get("author_evidence") else {}),
+            **({"source_structure":r["source_structure"]} if r.get("source_structure") else {}),
             "rights":{"pass":True,"evidence":r["rights_evidence"],"label":r["licence"],"tier":r["tier"],
                       "basis":r["edition_review"] if provider!="sefaria" else "exact export and live version licence"}},
         "variants":{"id":ident,"author":a,"work":w,"source":s,"variant":v,"language":r["language"],"format":"txt" if provider=="pby" else "json",
@@ -125,6 +131,7 @@ def records(r):
             **({"quality_evidence":r["version_notes"]} if provider=="sefaria" and r["quality"]=="ocr" else {}),
             "pointing":r["pointing"],"pointing_provenance":r["pointing_provenance"],
             "nonempty_segments":r["nonempty_segments"],"empty_segments":r["empty_segments"],
+            **({"source_structure":r["source_structure"],"reader_passages":r["reader_passages"]} if r.get("source_structure") else {}),
             **({"source_pages":r["pages"],"rights_evidence":r["rights_evidence"]} if provider=="wikisource" else {}),
             **({"source_parts":r["parts"],"absent_parts":r.get("absent_parts",[]),"rights_evidence":r["rights_evidence"],"source_text_comparison":r["source_text_comparison"]} if provider=="sefaria-live" else {}),
             **({"reader_registered":r["reader_registered"]} if provider=="pby" else {}),
