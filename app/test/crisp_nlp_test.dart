@@ -99,11 +99,12 @@ void main() {
       expect(shelf.passageModel(lang), isNot(selected));
       await tester.tap(find.byTooltip('Choose prediction model'));
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.byWidgetPredicate(
-          (w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == selected,
-        ),
+      final option = find.byWidgetPredicate(
+        (w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == selected,
       );
+      await tester.ensureVisible(option);
+      await tester.pumpAndSettle();
+      await tester.tap(option);
       await tester.pumpAndSettle();
       expect(shelf.passageModel(lang), selected);
       expect(shelf.installedModels, isEmpty);
