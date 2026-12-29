@@ -9,7 +9,7 @@ WORKS=ROOT.parent/'packages/folio_import/lib/src/works'
 
 class SourceRightsHoldTest(unittest.TestCase):
     def test_exact_identity_and_no_generated_exposure(self):
-        held=holds(ROOT)
+        held={rid:h for rid,h in holds(ROOT).items() if not h.get("provider")}
         self.assertEqual(len(held),20)
         direct=json.loads((ROOT/'sefaria_library_works.json').read_text())['works']
         legacy=[dict(r,id=r['work_id'],path=r['file']) for r in json.loads((ROOT/'sefaria_hebrew_works.json').read_text())['works']]

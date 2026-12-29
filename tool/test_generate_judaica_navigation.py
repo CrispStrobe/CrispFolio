@@ -22,7 +22,7 @@ class JudaicaNavigationTests(unittest.TestCase):
         self.assertEqual(nav.OUTPUT.read_text(encoding="utf-8"), nav.generate())
         self.assertEqual(len(self.editions), 459)
         self.assertEqual(Counter(method for method, _ in self.pairs.values()),
-                         {"source-ref": 191, "source-except": 8, "review-candidate": 3, "lexical-ref": 63, "lexical-group": 1})
+                         {"source-ref": 183, "source-except": 7, "review-candidate": 3, "lexical-ref": 63, "lexical-group": 1})
         for key, (method, refs) in self.pairs.items():
             a, b = key.split("|")
             self.assertLess(a, b)
@@ -43,10 +43,11 @@ class JudaicaNavigationTests(unittest.TestCase):
         self.assertEqual(sum(k.startswith("otzar-dicta.") for k in self.pairs), 6)
 
     def test_only_audited_structural_pairs(self):
+        held = nav.holds(nav.TOOL)
         for audit in ("torahcloud_alignment_audit", "torahcloud_tractate_alignment_audit"):
             for p in nav.read(audit)["pairs"]:
                 actual = self.pair(p["left"], p["right"])
-                if p["same_section_names"] and p["common_reference_paths"] > 0:
+                if p["same_section_names"] and p["common_reference_paths"] > 0 and not any(self.ids[p[side]] in held for side in ("left", "right")):
                     self.assertEqual(actual, ("source-ref", ""))
                 else:
                     self.assertIsNone(actual)
@@ -55,7 +56,6 @@ class JudaicaNavigationTests(unittest.TestCase):
         self.assertNotIn("Bereshit.2.22", refs.splitlines())
         self.assertEqual(self.pair(nav.ch.KEHOT, nav.ch.WIKI)[0], "lexical-group")
         active = 0
-        held = nav.holds(nav.TOOL)
         for key in self.pairs:
             self.assertFalse(held.keys() & set(key.split("|")))
         for p in nav.read("tc_supplement_paths")["pairs"]:
@@ -66,7 +66,7 @@ class JudaicaNavigationTests(unittest.TestCase):
             method, refs = self.pair(p["left"], p["right"])
             self.assertEqual(method, "source-except" if p["excluded_refs"] else "source-ref")
             self.assertEqual(refs.splitlines(), p["excluded_refs"])
-        self.assertEqual(active, 9017)
+        self.assertEqual(active, 6550)
         # No transitive pair between Tanya translations.
         self.assertIsNone(self.pair("sefaria-tc-5cd57512ac01-en", "sefaria-tc-6feec47b9393-en"))
         for left, right, _ in nav.CHABAD:
