@@ -639,6 +639,44 @@
       "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
     },
     {
+      "id": "nlp-he-v3-biblical-clitics",
+      "title": "CrispNLP v3 (Biblical Hebrew, clitics)",
+      "tasks": [
+        "passagePrediction"
+      ],
+      "delivery": "managed",
+      "languages": [
+        "hbo",
+        "he"
+      ],
+      "multilingual": false,
+      "pairs": [],
+      "platforms": {
+        "desktop": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "mobile": {
+          "supported": true,
+          "helper": "crisp-ar (CRISPNLP_EXECUTABLE)"
+        },
+        "web": {
+          "supported": false,
+          "requirement": "nativeHelper"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 11,
+      "storedMegabytes": 11,
+      "credit": "CrispStrobe, MACULA Hebrew and STEPBible.org (CC BY 4.0)",
+      "source": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "8e6f759c7c38dbd937db371765fded995a007165",
+      "sha256": "8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b",
+      "evaluation": "Held-out POS and span scores on the treebanks and model revisions listed in the report.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/main/docs/crispnlp.md"
+    },
+    {
       "id": "nlp-ar-v3-tafsir",
       "title": "CrispNLP v3 (Qurʾanic Arabic)",
       "tasks": [

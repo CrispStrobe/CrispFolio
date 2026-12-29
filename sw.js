@@ -1,10 +1,10 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-b347ec2c';
+const CACHE_VERSION = '0.2.0+2-a364da26';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
-const INTEGRITY = {"./index.html": "sha256-vTJzUDFiW+L6gpIMVWkW0SXV6zzy3VNtAyeiVu25wB8=", "./version.json": "sha256-XXbGYOeWAUEL1hx9fnw67wGu75WD1kuh2kx/VXxVeU0=", "./flutter_bootstrap.js": "sha256-f4SIZ99ruwHGN8EI29WeiuaGMUBj8/0x87WYMqF0RXM=", "./main.dart.mjs": "sha256-l8mdjcYepXL655zAw2qF9VIGFz51viQ8Wbn5VFkG6uc=", "./": "sha256-vTJzUDFiW+L6gpIMVWkW0SXV6zzy3VNtAyeiVu25wB8="};
+const INTEGRITY = {"./index.html": "sha256-vTJzUDFiW+L6gpIMVWkW0SXV6zzy3VNtAyeiVu25wB8=", "./version.json": "sha256-KscTo80O+X1MGH15jEq5KorgQHUG+tK0PoYoABvJ2tQ=", "./flutter_bootstrap.js": "sha256-6mXO7S6nprHHFSxoXosJwjIyuOYMBmCFqNnWvt2Lx9Q=", "./main.dart.mjs": "sha256-l8mdjcYepXL655zAw2qF9VIGFz51viQ8Wbn5VFkG6uc=", "./": "sha256-vTJzUDFiW+L6gpIMVWkW0SXV6zzy3VNtAyeiVu25wB8="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
