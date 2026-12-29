@@ -72,7 +72,10 @@ void main() {
           ..token('النبي')
           ..token('الأنبياء')
           ..token('كَتَبَ')
-          ..token('كُتُب');
+          ..token('كُتُب')
+          ..token('النُّبُوَّةِ', layers: {'lemma': 'النب', 'guess': 'yes', 'root': 'نبو'})
+          ..token('وَبِالنُّبُوءَةِ')
+          ..token('النب', layers: {'root': 'نبأ'});
     final pack = Pack.open(builder.build());
     Future<List<int>> positions(ArabicKey key, int token) async => [
       for (final hit in await key.occurrences(pack, token)) hit.token,
@@ -86,6 +89,10 @@ void main() {
     expect(ArabicKey.possibleRoot.at(pack, 2), 'كتب');
     expect(ArabicKey.possibleRoot.at(pack, 4), isNull);
     expect(await positions(ArabicKey.headword, 5), [5, 6]);
+    expect(await positions(ArabicKey.headword, 9), [9, 10]);
+    expect(await positions(ArabicKey.lexiconRoot, 9), [5, 6, 9, 10]);
+    expect(await positions(ArabicKey.root, 9), [9]);
+    expect(await positions(ArabicKey.lexiconRoot, 11), isEmpty);
   });
 
   test('ranked concordance preserves repeated words, scopes and context boundaries', () {

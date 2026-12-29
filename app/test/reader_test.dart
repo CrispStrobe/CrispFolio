@@ -173,7 +173,10 @@ void main() {
       )
       ..token('حق', after: '.')
       ..passage('2.1')
-      ..token('النب', after: '.', layers: {'lemma': 'النب'});
+      ..token('النب', after: '.', layers: {'lemma': 'النب'})
+      ..passage('3.1')
+      ..token('النبي', after: ' ')
+      ..token('وبالنبوءة', after: '.');
     await show(tester, await shelfWith([ImportResult(pack)]), desktop);
     await tester.tap(find.text('Title of prophecy'));
     await tester.pumpAndSettle();
@@ -223,8 +226,22 @@ void main() {
     await tester.ensureVisible(study);
     await tester.tap(study);
     await tester.pumpAndSettle();
-    expect(find.text('1 occurrences in this text'), findsOneWidget);
+    expect(find.text('1 occurrence in this text'), findsOneWidget);
     expect(find.textContaining('النبوة حق'), findsWidgets);
+    for (final (label, count) in [
+      ('Headword concordance · نُبُوَّة', 2),
+      ('Related headwords in Lane · ن ب أ', 3),
+    ]) {
+      final link = find.text(label);
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(find.text('$count of $count occurrences'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('1 occurrence in this text'), findsOneWidget);
+    }
   });
 
   testWidgets('go to a place, and continue there next time', (tester) async {

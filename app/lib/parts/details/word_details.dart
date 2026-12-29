@@ -1266,12 +1266,19 @@ class _WordDetailsState extends State<_WordDetails> {
     );
   }
 
-  Widget _arabicLink(int token, ArabicKey key, String value, bool guessed) {
+  Widget _arabicLink(
+    int token,
+    ArabicKey key,
+    String value,
+    bool guessed, {
+    BuildContext? studyDialog,
+  }) {
     final label = switch (key) {
       ArabicKey.spelling => tr('Exact spelling · {0}', [value]),
       ArabicKey.lemma => tr('Lemma concordance · {0}', [value]),
       ArabicKey.headword => tr('Headword concordance · {0}', [value]),
       ArabicKey.root => tr('Root concordance · {0}', [value]),
+      ArabicKey.lexiconRoot => tr('Related headwords in Lane · {0}', [value.split('').join(' ')]),
       ArabicKey.possibleRoot => tr('Possible root matches · {0}', [value]),
     };
     return TextButton.icon(
@@ -1306,6 +1313,7 @@ class _WordDetailsState extends State<_WordDetails> {
                     key: key,
                     label: label,
                     estimated:
+                        key == ArabicKey.lexiconRoot ||
                         key == ArabicKey.possibleRoot ||
                         (guessed && (key == ArabicKey.lemma || key == ArabicKey.root)),
                     hits: result.requireData,
@@ -1315,7 +1323,12 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           ),
         );
-        if (selected != null && mounted) widget.onVisit(selected);
+        if (selected == null || !mounted) return;
+        if (studyDialog != null) {
+          if (!studyDialog.mounted) return;
+          Navigator.pop(studyDialog);
+        }
+        widget.onVisit(selected);
       },
     );
   }
@@ -1360,8 +1373,19 @@ class _WordDetailsState extends State<_WordDetails> {
                 ),
                 if (entry != null) Text(tr(entry.gloss)),
                 if (_arabic) ...[
-                  if (entry != null)
+                  if (entry != null) ...[
                     _studyRoot(context, entry.root, tr('Root in Lane'), vocalized: entry.rootWord),
+                    Text(tr(entry.rootGloss)),
+                    for (final key in [ArabicKey.headword, ArabicKey.lexiconRoot])
+                      if (key.at(_pack, widget.detail.word!.$2 + index) case final value?)
+                        _arabicLink(
+                          widget.detail.word!.$2 + index,
+                          key,
+                          value,
+                          false,
+                          studyDialog: context,
+                        ),
+                  ],
                   Later<List<Json>>(_entries, key: ObjectKey(_entries), explain: explain, (
                     entries,
                   ) {
@@ -1370,7 +1394,11 @@ class _WordDetailsState extends State<_WordDetails> {
                   }),
                 ],
                 if (byForm) Text(tr('This token form'), style: theme.titleSmall),
-                Text(tr('{0} occurrences in this text', [grouped(study.total)])),
+                Text(
+                  study.total == 1
+                      ? tr('1 occurrence in this text')
+                      : tr('{0} occurrences in this text', [grouped(study.total)]),
+                ),
                 if (study.forms.isNotEmpty && !arranged) ...[
                   const SizedBox(height: 12),
                   Text(tr('Forms'), style: theme.titleSmall),
