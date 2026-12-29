@@ -217,10 +217,15 @@ class _PredictionState extends State<_Prediction> {
 
   String _describe(int index, Json token, List<Json> tokens) {
     final parts = (token['segments']! as List<Object?>).cast<String>();
+    final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
     return [
       '${index + 1}. ${token['text']}',
-      if (parts.length > 1) parts.join(' + '),
+      if (parts.length > 1)
+        [
+          for (final (i, part) in parts.indexed)
+            tags == null ? part : '$part (${tags[i]})',
+        ].join(' + '),
       '${token['pos']}',
       '${token['dep']}',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',

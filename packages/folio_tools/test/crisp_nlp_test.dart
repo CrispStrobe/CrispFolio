@@ -19,6 +19,7 @@ void main() {
       'biblical-library',
       'biblical-library-names',
       'biblical-expanded',
+      'biblical-clitics',
     ]);
     expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
       null,
@@ -98,6 +99,21 @@ void main() {
       model.address,
       'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
       '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded/he_v3_biblical-expanded-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+  test('Biblical Hebrew clitics has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-CLITICS')!;
+    expect(model.id, 'nlp-he-v3-biblical-clitics');
+    expect(model.language, 'he');
+    expect(model.sha256, '37dad7f30ef56d09d04f735c70ef135d5c1edd20f1211ace27aa95e548f04832');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      'bc7173d3941a5092a55b76ef952a9758c78e43b0/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf',
     );
     expect(allModels.singleWhere((other) => model.id == other.id), same(model));
     expect(crispNlpFor('he'), isNot(same(model)));
