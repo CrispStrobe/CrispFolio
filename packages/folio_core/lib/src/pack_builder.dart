@@ -249,13 +249,22 @@ class PackBuilder {
       if (seenNames.add(name)) layerNames.add(name);
     }
 
+    // Derived layers that will be written below from their base columns.
+    bool isGeneratedBelow(String name) =>
+        name == 'form' ||
+        name == 'word' ||
+        (name == 'lemma~' && _hasBaseLayer('lemma')) ||
+        (name == '$editionLayer~' && _hasBaseLayer(editionLayer)) ||
+        (name.endsWith('~') &&
+            _english.contains(name.substring(0, name.length - 1)) &&
+            _hasBaseLayer(name.substring(0, name.length - 1)));
+
     // Write base layers in original order, copying raw sections verbatim for
     // unmodified source layers.
     for (final name in _layerOrder) {
       if (!_hasBaseLayer(name)) continue;
       if (_encodedReadings != null && name == 'camelCandidates') continue;
-      // Derived layers are written below if a caller somehow overwrote one.
-      if (_derivedLayers.contains(name)) continue;
+      if (isGeneratedBelow(name)) continue;
       addName(name);
       final indexed = _isIndexed(name);
       if (src != null &&
