@@ -158,8 +158,7 @@ final _learningCommands = <Command>[
       Param('limit', 'Maximum next lemmas', type: 'integer', fallback: 10),
     ],
     (library, args) async {
-      final deck = await _learningVocabulary(library, args),
-          profile = _learningProfile(args);
+      final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
       return {
         if (deck is LearningDeck) 'source': _source(deck.pack.info),
         'editions': deck.editions,
@@ -320,11 +319,7 @@ final _learningCommands = <Command>[
         'editions': deck.editions,
         'exercises': [
           for (final e in exercises)
-            if (profile
-                    .review(e.key, e.skill, contextId: e.contextId)
-                    ?.due
-                    .isAfter(now) !=
-                true)
+            if (profile.review(e.key, e.skill, contextId: e.contextId)?.due.isAfter(now) != true)
               {
                 'id': e.key.id,
                 'skill': e.skill.name,
@@ -363,8 +358,7 @@ final _learningCommands = <Command>[
       ),
     ],
     (library, args) async {
-      final deck = await _learningVocabulary(library, args),
-          profile = _learningProfile(args);
+      final deck = await _learningVocabulary(library, args), profile = _learningProfile(args);
       final word = deck.word(args['id'] as String);
       if (word == null) throw UserError('Lexical ID not available in the scope');
       final skill = args.containsKey('skill')
@@ -405,12 +399,7 @@ final _learningCommands = <Command>[
                       1)) {
             throw UserError('Ambiguous answer; use contextual exercises');
           }
-          exercise = LearningExercise.vocabulary(
-            deck,
-            word,
-            skill,
-            multipleChoice: false,
-          );
+          exercise = LearningExercise.vocabulary(deck, word, skill, multipleChoice: false);
         }
         final outcome = switch (mode) {
           'typed' =>

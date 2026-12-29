@@ -561,14 +561,7 @@ abstract class LearningVocabulary {
           unknownTypes++;
       }
     }
-    return LearningCoverage(
-      total,
-      analysed,
-      mastered,
-      declared,
-      learning,
-      unknownTypes,
-    );
+    return LearningCoverage(total, analysed, mastered, declared, learning, unknownTypes);
   }
 
   /// Next cards: all due playable cards first, then a bounded number of new
@@ -591,8 +584,7 @@ abstract class LearningVocabulary {
     if (skill == LearningSkill.production) {
       for (final w in words) {
         final g = compose(w.gloss.trim()).toLowerCase();
-        if (g.isNotEmpty)
-          glossCounts.update(g, (n) => n + 1, ifAbsent: () => 1);
+        if (g.isNotEmpty) glossCounts.update(g, (n) => n + 1, ifAbsent: () => 1);
       }
     }
     for (final word in words) {
@@ -714,9 +706,7 @@ class LearningCollection extends LearningVocabulary {
     for (final pack in packs) {
       if (_decks.containsKey(pack.info.id)) {
         if (!identical(_decks[pack.info.id]!.pack, pack)) {
-          throw ArgumentError(
-            'Choose only one installed version of each edition',
-          );
+          throw ArgumentError('Choose only one installed version of each edition');
         }
         continue;
       }
@@ -728,18 +718,10 @@ class LearningCollection extends LearningVocabulary {
         final target = _byTuple.putIfAbsent(word.key._tuple, () => LearningWord(word.key));
         target.count += word.count;
         for (final e in word.glosses.entries) {
-          target.glosses.update(
-            e.key,
-            (n) => n + e.value,
-            ifAbsent: () => e.value,
-          );
+          target.glosses.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
         }
         for (final e in word.forms.entries) {
-          target.forms.update(
-            e.key,
-            (n) => n + e.value,
-            ifAbsent: () => e.value,
-          );
+          target.forms.update(e.key, (n) => n + e.value, ifAbsent: () => e.value);
         }
         for (final e in word._inflections.entries) {
           final existing = target._inflections[e.key];
@@ -753,9 +735,7 @@ class LearningCollection extends LearningVocabulary {
           target._glossSources.putIfAbsent(e.key, () => e.value);
         }
         target.roots.addAll(word.roots);
-        target.examples.addAll(
-          word.examples.take(math.max(0, 12 - target.examples.length)),
-        );
+        target.examples.addAll(word.examples.take(math.max(0, 12 - target.examples.length)));
       }
     }
     if (_decks.isEmpty) throw ArgumentError('Select at least one edition');
@@ -805,9 +785,7 @@ class LearningExercise {
   bool accepts(String input) {
     final a = compose(input.trim()), b = compose(answer.trim());
     return a.isNotEmpty &&
-        (skill == LearningSkill.recognition
-            ? a.toLowerCase() == b.toLowerCase()
-            : a == b);
+        (skill == LearningSkill.recognition ? a.toLowerCase() == b.toLowerCase() : a == b);
   }
 
   static LearningExercise vocabulary(
@@ -850,8 +828,7 @@ class LearningExercise {
   }
 }
 
-int _day(DateTime date) =>
-    date.toUtc().millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+int _day(DateTime date) => date.toUtc().millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
 
 class LearningReview {
   LearningReview({required this.due});
@@ -1158,8 +1135,7 @@ class LearningProfile {
   }
 
   factory LearningProfile.fromJson(Map<String, Object?> json) {
-    if (json['version'] != 1)
-      throw const FormatException('Unsupported learning profile version');
+    if (json['version'] != 1) throw const FormatException('Unsupported learning profile version');
     final profile = LearningProfile();
     if (json.containsKey('preferences')) {
       final preferences = json['preferences'];

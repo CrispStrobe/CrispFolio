@@ -419,17 +419,6 @@ class _WordDetailsState extends State<_WordDetails> {
               ]),
             StudySection('word', tr('Word study'), [
               ?_points(context, word.$2),
-              if (_arabic) ...[
-                const ArabicDictionaryDownloads(),
-                ArabicDictionary(
-                  arabicStudyTerm(shownHeadline),
-                  preferredId: info.id,
-                  lemmas: [
-                    for (final part in _parts)
-                      if (!_guessed(part) && part['lemma'] != null) part['lemma']!,
-                  ],
-                ),
-              ],
               if (dafReading case (final language, final root))
                 Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
               if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),

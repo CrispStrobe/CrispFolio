@@ -6,8 +6,7 @@ import 'package:crispfolio/data/learning_voice_native.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('crispfolio/learning_voice');
-  final messenger =
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
   test('native adapter maps classical languages without silently choosing a voice', () async {

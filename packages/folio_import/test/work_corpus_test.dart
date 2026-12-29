@@ -241,7 +241,10 @@ void main() {
     expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
     expect(
       corpus.authors.map((a) => a.author).toSet().intersection({
-        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
+        'Hincmarus Remensis',
+        'Liudprand of Cremona',
+        'Ruotger',
+        'Salvian of Marseille', //
         'Theganus', 'Victor Vitensis',
       }),
       isEmpty,
@@ -261,7 +264,9 @@ void main() {
       expect(
         ids('Aristotle', 'Parts of Animals'),
         containsAll([
-          'alcorpus-aris-anim2.ar', 'alcorpus-aris-anim2.la', 'tlg0086.tlg030.1st1k-grc1', //
+          'alcorpus-aris-anim2.ar',
+          'alcorpus-aris-anim2.la',
+          'tlg0086.tlg030.1st1k-grc1', //
         ]),
       );
       // Called *On the Use of Breathing* there, but it is the book on the pulse.
@@ -286,7 +291,10 @@ void main() {
       expect(
         authors.keys.toSet().intersection({
           'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
-          'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
+          'Claudius Ptolemaeus',
+          'Pseudo-Thomas',
+          'Lotario dei Segni',
+          'Vicentius Lerinensis',
         }),
         isEmpty,
       );

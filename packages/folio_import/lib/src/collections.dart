@@ -768,6 +768,19 @@ Uri _mirrored(String place) => Uri.parse(
 );
 
 Future<ImportResult> _commentaryPair(PackInfo info, Work work, Loader fetch) async {
+  // The edition label carries the review status of this particular witness.
+  // Never present a provisional translation as a historical or Greek text.
+  final valid = switch (info.language) {
+    'en' => const {'Provisional AI working translation', 'Historical human translation'},
+    'grc' => const {
+      'Corrected digital Greek edition',
+      'Greek edition; digitization review required',
+    },
+    _ => const <String>{},
+  };
+  if (!valid.contains(info.edition)) {
+    throw const FormatException('Missing or inconsistent commentary edition label');
+  }
   final source = await _verifiedWitness(work, fetch);
   info.revision = work.place.split('|')[1];
   return importVeteraCommentary(source, info);
