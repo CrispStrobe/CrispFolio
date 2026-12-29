@@ -29,4 +29,30 @@ void main() {
     expect(find.textContaining('Wiktionary'), findsNothing);
     expect(shelf.has('whitaker-la'), isFalse);
   });
+
+  testWidgets('a previous WORDS download can be updated in place once', (tester) async {
+    final old = entryOf('whitaker-la').info();
+    old.revision = old.source.split('/').last;
+    final shelf = await shelfWith([
+      latin(),
+      importForms(old, const ['1\tverba\tverbum\tNOUN\t_']),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgate/JHN.1.1');
+    await tapWord(tester, 'principio');
+    await tester.tap(find.byType(LatinDictionaryDownloads));
+    await tester.pumpAndSettle();
+    final action = find.textContaining("Update Whitaker's WORDS");
+    expect(action, findsOneWidget);
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    expect(shelf.packById('whitaker-la')!.revision, entryOf('whitaker-la').info().revision);
+    expect(shelf.packs.where((p) => p.id == 'whitaker-la'), hasLength(1));
+    // Other Latin dictionaries may still be offered.
+    final menu = find.byTooltip('Download Latin dictionary');
+    if (menu.evaluate().isNotEmpty) {
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(find.textContaining("Whitaker's WORDS"), findsNothing);
+    }
+  });
 }

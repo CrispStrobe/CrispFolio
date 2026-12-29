@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Latin vocabulary and dictionary updates](LATIN_WORDS.md#medieval-latin).** Expanded lower-frequency nouns, ordinal numbers, pronominal adjectives and irregular verbs. Verified 16 Whitaker headwords against the pinned source and compared PROIEL and Index Thomisticus results.
+
 - **Manuscript research.** Added a multi-witness selector and IIIF canvas badges in the apparatus, a quotation candidate detector with span evaluation and a shelfmark reconciliation library that retains conflicts.
 
 - **[Latin sentence ranking](LATIN_WORDS.md#contextual-ranking-in-sentence-study).** Added syntax and agreement ranking with alternative readings, edition tags and tokenization safeguards.

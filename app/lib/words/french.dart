@@ -901,6 +901,7 @@ const french = {
   'attributed': 'attribué',
   'and others': 'et autres',
   'Download all {0} books ({1})': 'Télécharger les {0} livres ({1})',
+  'Update {0}': 'Mettre à jour {0}',
   'Download {0}': 'Télécharger {0}',
   '{0} more': 'Encore {0}',
   'Analysed by a program: {0}': 'Analysé par un programme : {0}',

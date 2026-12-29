@@ -69,7 +69,9 @@ final CatalogueEntry _whitakerLa = CatalogueEntry(
     licence: Licence.parse('LicenseRef-WORDS'),
     attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
     source: 'https://github.com/mk270/whitakers-words/tree/$_wordsRevision',
-    revision: _wordsRevision,
+    // The pinned source is unchanged. The importer now creates additional
+    // articles for related forms and fixes two transposed definitions.
+    revision: '$_wordsRevision+articles2',
     references: 'lexicon',
     notes: const ['Headwords are made from the stems and inflection numbers of the source.'],
   ),

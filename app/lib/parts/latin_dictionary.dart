@@ -24,10 +24,19 @@ class LatinDictionaryDownloads extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
+    bool outdated(PackInfo info) {
+      final installed = shelf.packById(info.id);
+      return info.id == 'whitaker-la' &&
+          installed != null &&
+          installed.source == info.source &&
+          installed.revision == info.source.split('/').last &&
+          installed.revision != info.revision;
+    }
+
     final choices = [
       for (final entry in _lexica)
         if (cachedEntryInfo(entry) case final info
-            when !shelf.has(info.id) &&
+            when (!shelf.has(info.id) || outdated(info)) &&
                 info.licence.availableInCorpus(forStore: shelf.forStore || storeBuild))
           entry,
     ];
@@ -51,9 +60,18 @@ class LatinDictionaryDownloads extends StatelessWidget {
                   final info = cachedEntryInfo(entry);
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(info.id == 'whitaker-la' ? info.shownEdition! : info.shownTitle),
+                    title: Text(
+                      outdated(info)
+                          ? tr('Update {0}', [info.shownEdition!])
+                          : info.id == 'whitaker-la'
+                          ? info.shownEdition!
+                          : info.shownTitle,
+                    ),
                     subtitle: Text('${info.licence.name} · ${decimal(entry.size)}'),
-                    trailing: const Icon(Icons.download_outlined, size: 18),
+                    trailing: Icon(
+                      outdated(info) ? Icons.refresh : Icons.download_outlined,
+                      size: 18,
+                    ),
                   );
                 },
               ),

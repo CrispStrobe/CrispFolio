@@ -32,8 +32,8 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
-- [ ] Evaluate first lemma, full morphology, heads and relations on independent biblical, classical and medieval texts with documented training exclusions. Review failure cases for subtypes and coordinated phrases.
-- [ ] Extend lexical coverage for missing nouns (*holocaustum*, *peccator*), ordinals (*tertius*, *septimus*) and pronominal adjectives (*alter*). Measure whether each dictionary opens the correct article by source and target language.
+- [ ] Investigate incorrect dependency labels and tokenization mismatches. Evaluate on biblical, classical and medieval material with documented training exclusions.
+- [ ] Cover additional proper names, variant ordinals (*vigesimus*) and irregular plurals (*boum*). Measure article selection across dictionaries and target languages.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Test contextual vowel length on independent prose and verse before adding a Latin display layer.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
