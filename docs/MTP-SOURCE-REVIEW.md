@@ -62,3 +62,7 @@ All 93 pinned reader files (3,559,474 bytes) passed independent HTTP download an
 | Śaṅkara-attributed hymns | 35 | 6bb7b1935052337db9e28b7200c195b949de8f9f |
 
 Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskrit-b` to reproduce the offers. Set `FOLIO_MTP_STAGE` to a local mirror root containing the original authors hierarchy to exercise full imports in `packages/folio_import/test/mtp_test.dart`. The app’s passage comparison requires both editions on the shelf. It displays each edition’s own notes and reading estimate. Missing matches do not redirect to adjacent passages.
+
+### Upaniṣad extension
+
+Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The current MTP reader index therefore contains 102 editions (99 Tier A and three Tier B). Both Ambuda batches use their own immutable revision and registry digest.

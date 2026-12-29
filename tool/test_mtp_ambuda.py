@@ -126,5 +126,32 @@ class TestMtpAmbuda(unittest.TestCase):
         self.assertIn(self.r["sha256"], row[6])
 
 
+
+class AdditionalUpanishadTests(unittest.TestCase):
+    def test_explicit_correction_is_batch_specific(self):
+        from mirror_mtp_ambuda import SECOND_PREFIX
+        entry, xml = fixture()
+        entry["editorial"] = dict(add=0, choice=1, ref=0, quote=0)
+        xml = xml.replace(b"<p>\xe0\xa5\x90</p>", "<p><choice><sic>क</sic><corr>ख</corr></choice></p>".encode())
+        pinned = repin(entry, xml)
+        validate(pinned, xml, SECOND_PREFIX)
+        with self.assertRaises(ValueError):
+            validate(pinned, xml)
+        for tag in (b"supplied", b"sic"):
+            wrong = xml.replace(b"corr", tag)
+            with self.assertRaises(ValueError):
+                validate(repin(entry, wrong), wrong, SECOND_PREFIX)
+        with self.assertRaises(ValueError):
+            validate(dict(pinned, editorial={}), xml, SECOND_PREFIX)
+
+    def test_distinct_immutable_offers(self):
+        from mirror_mtp_ambuda import SECOND
+        old, new = (json.loads(p.read_bytes())["works"] for p in (REGISTRY, SECOND))
+        for key in ("work_id", "path", "sha256"):
+            self.assertFalse({r[key] for r in old} & {r[key] for r in new})
+        self.assertEqual(len(new), 9)
+        self.assertTrue(all(r["tier"] == "A" and r["licence"] == "CC0-1.0" for r in new))
+
+
 if __name__ == "__main__":
     unittest.main()
