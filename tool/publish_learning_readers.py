@@ -25,8 +25,8 @@ def main():
             if name == "headings.json" and hashlib.sha256(raw).hexdigest() != meta["headings_sha256"]:
                 raise ValueError("Changed headings")
             files[f"learning/tier-b/{base}/{name}"] = raw
-    if len(files) != 15:
-        raise ValueError("Expected five reviewed editions")
+    if not registry or len(files) != 3 * len(registry):
+        raise ValueError("Expected three files per distinct reviewed edition")
     if "--publish" not in sys.argv[2:]:
         print("Verified", len(files), "files")
         return
@@ -46,7 +46,7 @@ def main():
             missing.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
     if missing:
         commit = api.create_commit(REPO, repo_type="dataset", revision="main", parent_commit=head,
-                                   operations=missing, commit_message="Five Greek readers by Coy, Mayor, Rouse and Smith — CC BY-NC 4.0, Tier B")
+                                   operations=missing, commit_message="Additional verified Greek teaching readers — CC BY-NC 4.0, Tier B")
         revision = commit.oid
     else:
         revision = head
