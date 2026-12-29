@@ -370,27 +370,33 @@ Future<Json> _compare(Library library, Json a) async {
     final pack = await openOnce(library, info.id);
     final found = _corresponding(pack, a['ref'] as String, numbering);
     if (found.isEmpty) continue;
-    final apparatus = [
-      for (final p in found)
-        for (final a in pack.annotationsOf(p))
-          if (a.type == 'reading' || a.type == 'note')
-            {
-              'ref': pack.refs[p],
-              'kind': a.type,
-              'from': a.start - pack.start(p),
-              'to': a.end - pack.start(p),
-              'data': a.data,
-            },
-    ];
-    editions.add({
-      ..._source(info),
-      if (apparatus.isNotEmpty) 'apparatus': apparatus,
-      'refs': [for (final p in found) pack.refs[p]],
-      'text': [for (final p in found) pack.passageText(p)].join('\n'),
-    });
+    editions.add(bibleComparisonRow(pack, found));
   }
   if (editions.isEmpty) throw UserError('No installed edition has "${a['ref']}"');
   return {'editions': editions};
+}
+
+/// Text, attribution and apparatus for the verses aligned in the reader or
+/// resolved by the command-line comparison.
+Json bibleComparisonRow(Pack pack, Iterable<int> found) {
+  final apparatus = [
+    for (final p in found)
+      for (final a in pack.annotationsOf(p))
+        if (a.type == 'reading' || a.type == 'note')
+          {
+            'ref': pack.refs[p],
+            'kind': a.type,
+            'from': a.start - pack.start(p),
+            'to': a.end - pack.start(p),
+            'data': a.data,
+          },
+  ];
+  return {
+    ..._source(pack.info),
+    if (apparatus.isNotEmpty) 'apparatus': apparatus,
+    'refs': [for (final p in found) pack.refs[p]],
+    'text': [for (final p in found) pack.passageText(p)].join('\n'),
+  };
 }
 
 Future<Json> _crossReferences(Library library, Json a) async {

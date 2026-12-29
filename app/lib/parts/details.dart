@@ -34,6 +34,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/arabic_study.dart' show arabicStudyTerm;
 import '../data/arabic_letters.dart' show isArabic;
+import '../data/bible_editions.dart';
 import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';
 import '../data/notices.dart' show NoticeKind;
@@ -51,6 +52,7 @@ import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
 import 'arabic_dictionary.dart';
+import 'bible_downloads.dart';
 import 'edit_reading.dart';
 import 'citations.dart';
 import 'common.dart';
