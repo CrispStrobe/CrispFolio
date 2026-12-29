@@ -604,4 +604,30 @@ void main() {
     expect(copied, '/read/gnt,vulgate/JHN.1.1');
     expect(tester.takeException(), isNull);
   });
+
+  test('PAR-01: multilingual philosophy workspace preserves independent paneRefs across unequal editions', () {
+    final pilot = StudySession.multilingualPhilosophyPilot();
+    expect(pilot.assetIds, ['guide-jrb', 'guide-he', 'guide-la', 'guide-en']);
+    expect(pilot.refFor('guide-jrb'), '1.68');
+    expect(pilot.refFor('guide-la'), '1.67');
+
+    // Advancing the Latin pane leaves the Arabic, Hebrew, and English panes untouched.
+    final scrolled = pilot.withPaneRef('guide-la', '1.69');
+    expect(scrolled.refFor('guide-la'), '1.69');
+    expect(scrolled.refFor('guide-jrb'), '1.68');
+    expect(scrolled.refFor('guide-he'), '1.68');
+    expect(scrolled.refFor('guide-en'), '1.68');
+
+    // Advancing the primary pane keeps both primary `ref` and `paneRefs` synchronized.
+    final advancedPrimary = scrolled.withPaneRef('guide-jrb', '1.70');
+    expect(advancedPrimary.ref, '1.70');
+    expect(advancedPrimary.refFor('guide-jrb'), '1.70');
+    expect(advancedPrimary.refFor('guide-la'), '1.69');
+
+    // JSON round-trip preserves all per-edition positions cleanly.
+    final roundTripped = StudySession.fromJson(advancedPrimary.toJson());
+    expect(roundTripped.paneRefs, advancedPrimary.paneRefs);
+    expect(roundTripped.refFor('guide-la'), '1.69');
+    expect(roundTripped.refFor('guide-jrb'), '1.70');
+  });
 }
