@@ -12,12 +12,17 @@ import 'package:test/test.dart';
 
 const revision = '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5';
 
+File _fixture(String path) {
+  final file = File('tool/eiw_translations/banat-suad/$path');
+  return file.existsSync() ? file : File('../../${file.path}');
+}
+
 PackInfo _info(String language) =>
     catalogue.singleWhere((e) => e.info().id == 'eiw-banat-suad-$language').info();
 
 Future<Pack> _reading(String language) async {
   final entry = catalogue.singleWhere((e) => e.info().id == 'eiw-banat-suad-$language');
-  final file = File('../../tool/eiw_translations/banat-suad/$language/readings.tsv');
+  final file = _fixture('$language/readings.tsv');
   final result = await entry.build((uri, {range}) async {
     expect(uri.host, 'huggingface.co');
     expect(uri.path, contains(revision));
@@ -39,10 +44,7 @@ void main() {
   test('actual source pairs and both omissions survive import and navigation', () async {
     final arabic = await _reading('ar'), english = await _reading('en');
     final edges =
-        (jsonDecode(
-                  File('../../tool/eiw_translations/banat-suad/alignment.json').readAsStringSync(),
-                )
-                as Map<String, dynamic>)['edges']
+        (jsonDecode(_fixture('alignment.json').readAsStringSync()) as Map<String, dynamic>)['edges']
             as List<dynamic>;
     expect(edges.length, 59);
     expect(isSameWork(arabic.info, english.info), isTrue);

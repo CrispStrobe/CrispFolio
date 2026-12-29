@@ -41,7 +41,10 @@ void main() {
             final revision = info.notes.isEmpty
                 ? '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5'
                 : 'b7d72852c06d0a4909cdd723cf2bb2a4304a8fba';
-            expect(uri.path, startsWith('/datasets/cstr/crispfolio-sources/resolve/$revision/authors/'));
+            expect(
+              uri.path,
+              startsWith('/datasets/cstr/crispfolio-sources/resolve/$revision/authors/'),
+            );
             expect(uri.path, matches(RegExp(r'/eiw-openiti-[0-9a-f]{12}/original.txt$')));
             expect(
               info.source,

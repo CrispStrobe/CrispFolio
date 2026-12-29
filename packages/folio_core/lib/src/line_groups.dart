@@ -60,8 +60,9 @@ class LineGroups {
     // A missing source section is an omission, never part of a nearby paragraph.
     if (identical(pack, other) ||
         isVeteraSectionPair(pack.info, other.info) ||
-        isSourceRecensionPair(pack.info, other.info))
+        isSourceRecensionPair(pack.info, other.info)) {
       return null;
+    }
     for (final p in [pack, other]) {
       // Verses of the Bible are counted elsewhere, and a remark on a line does not go on to the next one.
       if (!const {'plain', 'numbers'}.contains(p.info.references) || p.passageCount < 3) {
