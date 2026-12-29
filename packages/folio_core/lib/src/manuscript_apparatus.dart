@@ -39,7 +39,7 @@ enum VariantKind {
   unclear,
 }
 
-/// Folio, column, and IIIF canvas anchor associated with a passage or variant.
+/// Folio, column, and IIIF canvas/region anchor associated with a passage or variant.
 class FolioAnchor {
   const FolioAnchor({
     this.folio = '',
@@ -47,6 +47,7 @@ class FolioAnchor {
     this.canvas = '',
     this.manifest = '',
     this.page = '',
+    this.region = '',
   });
 
   final String folio;
@@ -55,8 +56,21 @@ class FolioAnchor {
   final String manifest;
   final String page;
 
+  /// Optional IIIF region selector (`x,y,w,h` or `#xywh=x,y,w,h`).
+  final String region;
+
   bool get isEmpty =>
-      folio.isEmpty && column.isEmpty && canvas.isEmpty && manifest.isEmpty && page.isEmpty;
+      folio.isEmpty &&
+      column.isEmpty &&
+      canvas.isEmpty &&
+      manifest.isEmpty &&
+      page.isEmpty &&
+      region.isEmpty;
+
+  /// Parsed pixel bounding box from [region] or a `#xywh=x,y,w,h` fragment on
+  /// [canvas], or `null` if none is present or valid (`MED-32`).
+  ({double x, double y, double width, double height})? get iiifRegion =>
+      parseIiifRegion(region.isNotEmpty ? region : canvas);
 
   String get citation {
     final parts = <String>[
@@ -73,8 +87,39 @@ class FolioAnchor {
     if (canvas.isNotEmpty) 'canvas': canvas,
     if (manifest.isNotEmpty) 'manifest': manifest,
     if (page.isNotEmpty) 'page': page,
+    if (region.isNotEmpty) 'region': region,
   };
 }
+
+/// Parses an IIIF `#xywh=x,y,w,h` fragment or bare `x,y,w,h` coordinate string
+/// into positive pixel geometry, returning `null` if absent or malformed.
+({double x, double y, double width, double height})? parseIiifRegion(String raw) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) return null;
+  final m = _iiifXywhRe.firstMatch(trimmed);
+  final coords = m != null ? m[1]! : trimmed;
+  final parts = coords.split(',');
+  if (parts.length != 4) return null;
+  final x = double.tryParse(parts[0].trim());
+  final y = double.tryParse(parts[1].trim());
+  final w = double.tryParse(parts[2].trim());
+  final h = double.tryParse(parts[3].trim());
+  if (x == null ||
+      y == null ||
+      w == null ||
+      h == null ||
+      !x.isFinite ||
+      !y.isFinite ||
+      !w.isFinite ||
+      !h.isFinite ||
+      w <= 0 ||
+      h <= 0) {
+    return null;
+  }
+  return (x: x, y: y, width: w, height: h);
+}
+
+final _iiifXywhRe = RegExp(r'(?:#|&|\?)xywh=([0-9.\-+,\s]+)', caseSensitive: false);
 
 /// One structured apparatus entry attached to a token span `[start, end)` of
 /// a passage without altering the underlying diplomatic tokens.
@@ -216,13 +261,15 @@ class _AnchorIndex {
   final List<Annotation>? fallback;
 }
 
-({String folio, String column, String canvas, String manifest, String page}) _applyAnchorMark(
+({String folio, String column, String canvas, String manifest, String page, String region})
+_applyAnchorMark(
   Annotation a,
   String folio,
   String column,
   String canvas,
   String manifest,
   String page,
+  String region,
 ) {
   if (a.type == 'page') {
     final f = a.data['folio'] ?? a.data['n'] ?? '';
@@ -235,6 +282,8 @@ class _AnchorIndex {
     if (man.isNotEmpty) manifest = man;
     final n = a.data['n'] ?? '';
     if (n.isNotEmpty && a.data['folio'] == null) page = n;
+    final reg = a.data['xywh'] ?? a.data['region'] ?? '';
+    if (reg.isNotEmpty) region = reg;
   } else if (a.type == 'milestone') {
     final unit = (a.data['unit'] ?? '').toLowerCase();
     final n = a.data['n'] ?? '';
@@ -248,9 +297,18 @@ class _AnchorIndex {
       }
       final can = a.data['facs'] ?? a.data['canvas'] ?? '';
       if (can.isNotEmpty) canvas = can;
+      final reg = a.data['xywh'] ?? a.data['region'] ?? '';
+      if (reg.isNotEmpty) region = reg;
     }
   }
-  return (folio: folio, column: column, canvas: canvas, manifest: manifest, page: page);
+  return (
+    folio: folio,
+    column: column,
+    canvas: canvas,
+    manifest: manifest,
+    page: page,
+    region: region,
+  );
 }
 
 _AnchorIndex _anchorIndexFor(Pack pack) {
@@ -273,20 +331,22 @@ _AnchorIndex _anchorIndexFor(Pack pack) {
   } else {
     final starts = <int>[];
     final anchors = <FolioAnchor>[];
-    var folio = '', column = '', canvas = '', manifest = '', page = '';
+    var folio = '', column = '', canvas = '', manifest = '', page = '', region = '';
     for (final a in marks) {
-      final next = _applyAnchorMark(a, folio, column, canvas, manifest, page);
+      final next = _applyAnchorMark(a, folio, column, canvas, manifest, page, region);
       folio = next.folio;
       column = next.column;
       canvas = next.canvas;
       manifest = next.manifest;
       page = next.page;
+      region = next.region;
       final anchor = FolioAnchor(
         folio: folio,
         column: column,
         canvas: canvas,
         manifest: manifest,
         page: page,
+        region: region,
       );
       if (starts.isNotEmpty && starts.last == a.start) {
         anchors[anchors.length - 1] = anchor;
@@ -301,21 +361,22 @@ _AnchorIndex _anchorIndexFor(Pack pack) {
   return index;
 }
 
-/// Resolves the folio, column, page, and IIIF canvas anchor active at token
-/// [tokenIndex] in [pack] from `page` and `milestone` annotations.
+/// Resolves the folio, column, page, and IIIF canvas/region anchor active at
+/// token [tokenIndex] in [pack] from `page` and `milestone` annotations.
 FolioAnchor folioAnchorAt(Pack pack, int tokenIndex) {
   final index = _anchorIndexFor(pack);
   final fallback = index.fallback;
   if (fallback != null) {
-    var folio = '', column = '', canvas = '', manifest = '', page = '';
+    var folio = '', column = '', canvas = '', manifest = '', page = '', region = '';
     for (final a in fallback) {
       if (a.start > tokenIndex) continue;
-      final next = _applyAnchorMark(a, folio, column, canvas, manifest, page);
+      final next = _applyAnchorMark(a, folio, column, canvas, manifest, page, region);
       folio = next.folio;
       column = next.column;
       canvas = next.canvas;
       manifest = next.manifest;
       page = next.page;
+      region = next.region;
     }
     return FolioAnchor(
       folio: folio,
@@ -323,6 +384,7 @@ FolioAnchor folioAnchorAt(Pack pack, int tokenIndex) {
       canvas: canvas,
       manifest: manifest,
       page: page,
+      region: region,
     );
   }
   final starts = index.starts;

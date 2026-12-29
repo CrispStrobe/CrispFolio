@@ -2075,4 +2075,13 @@ const french = {
       'Édition locale · aucune autorisation de fournisseur distant requise',
   'Remote providers require an active reviewed edition grant':
       'Les fournisseurs distants nécessitent une autorisation d’édition vérifiée et active',
+  'Open scan region': 'Ouvrir la zone du fac-similé',
+  'Translation and reception': 'Traduction et réception',
+  'Commentary': 'Commentaire',
+  'Abridgement': 'Abrégé',
+  'Refutation': 'Réfutation',
+  'Reception': 'Réception',
+  'Reviewed': 'Vérifié',
+  'Editorial': 'Éditorial',
+  'Candidate': 'Candidat',
 };

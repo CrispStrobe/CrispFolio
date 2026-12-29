@@ -210,4 +210,36 @@ void main() {
     expect(filterApparatus(app, onlyUncertain: true).single.kind, VariantKind.unclear);
     expect(filterApparatus(app, onlyOverlapping: true), hasLength(2));
   });
+
+  test('MED-32: FolioAnchor parses IIIF #xywh and explicit region coordinates safely', () {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'ms-iiif',
+        title: 'Codex IIIF',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Ed.',
+        source: 'test',
+        references: 'numbers',
+      ),
+    );
+    b.passage('1');
+    b.token('In', after: ' ');
+    b.token('principio', after: '.');
+    b.annotations.add(
+      Annotation('page', 0, 0, {
+        'folio': '12r',
+        'column': 'b',
+        'canvas': 'https://example.org/iiif/ms/canvas/12r#xywh=100,200,400,60',
+      }),
+    );
+
+    final pack = Pack.open(b.build());
+    final anchor = folioAnchorAt(pack, 0);
+    expect(anchor.citation, 'fol. 12r, col. b');
+    expect(anchor.iiifRegion, (x: 100.0, y: 200.0, width: 400.0, height: 60.0));
+    expect(parseIiifRegion('10,20,300,40'), (x: 10.0, y: 20.0, width: 300.0, height: 40.0));
+    expect(parseIiifRegion('10,20,0,40'), isNull);
+    expect(parseIiifRegion('not-a-region'), isNull);
+  });
 }

@@ -2084,4 +2084,13 @@ const german = {
       'Lokale Ausgabe · keine Freigabe eines externen Anbieters erforderlich',
   'Remote providers require an active reviewed edition grant':
       'Externe Anbieter erfordern eine aktive geprüfte Ausgabenfreigabe',
+  'Open scan region': 'Scanbereich öffnen',
+  'Translation and reception': 'Übersetzung und Rezeption',
+  'Commentary': 'Kommentar',
+  'Abridgement': 'Auszug',
+  'Refutation': 'Widerlegung',
+  'Reception': 'Rezeption',
+  'Reviewed': 'Geprüft',
+  'Editorial': 'Editionsangabe',
+  'Candidate': 'Kandidat',
 };
