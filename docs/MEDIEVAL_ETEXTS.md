@@ -612,3 +612,35 @@ full titles were written by hand after reading how each work begins. The places 
 the works in the volumes with 115 likely texts again: a life by Hucbald or Notger can have the title of an
 older one in the MGH and be another work, so nothing is linked by its title. Left out are appendices, excerpts and
 the volumes of charters. Works by nobody known have the author `Anonymous`, and there the same title must mean the same work.
+
+## 29 December 2026 · Latin theology and scholastic commentaries
+
+The [LTA review](../tool/medieval_lta_doctrina_audit.json) adds 44 original Latin TEI editions to
+the annotated reader. Each XML file specifies CC BY-NC 4.0 and enables export. The source preserves
+editorial notes as well as running text. The reader counts tokens in the reading text separately
+from notes. LTA lemma assignments are automatic. Attribution follows the edition, including the
+commentaries under Bruno of Cologne. Four files lack the affirmative export flag. A separate
+Boethius edition uses CC BY-NC-SA 3.0 Italy and remains outside this batch.
+
+The [SCTA component review](../tool/medieval_scta_doctrina_audit.json) revisits four works previously
+held as whole files. Each column counts TEI documents. Each nonempty licence group is a separate
+reader entry with its original component headers and source order. The groups are complementary
+parts of the same work. Selecting just one omits the others.
+
+| Work | Public domain | CC BY | CC BY-SA | CC BY-NC-SA | Withheld |
+|---|---:|---:|---:|---:|---:|
+| [Peter Lombard, Sententiae](https://scta.info/resource/lombardsententia) | 6 | 169 | 424 | 328 | 3 |
+| [Peter John Olivi, commentary](https://scta.info/resource/olivicommentary) | 21 | 0 | 0 | 2 | 0 |
+| [Robert Holcot, commentary](https://scta.info/resource/holcotcommentary) | 0 | 0 | 0 | 18 | 1 |
+| [Robert Holcot, Quodlibeta](https://scta.info/resource/beq3sc) | 0 | 0 | 0 | 7 | 1 |
+
+All included CC grants are version 4.0. For the 424 Lombard components whose generic attribution label
+links to ShareAlike, the reader retains ShareAlike. Only the public-domain and CC BY groups qualify
+for Tier A. The five CC BY-NC-ND 3.0 components excluded from the mirror and reader are Lombard II,
+distinction 16, chapters 1–3, Holcot I, question 1, and Holcot's question 16 in the Balliol 246
+transcription. The independent hold on the Summa Halensis remains in place.
+
+Run `packages/folio_import/tool/latin_tei_smoke.dart` from the repository root with a local copy of
+the HF directory tree. It checks all 52 URLs, rejects modified bytes, builds the reading packs and
+verifies the tier of each one. The Bonaventure collection separately reuses the already pinned SCTA
+commentary and adds no new edition.
