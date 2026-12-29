@@ -265,6 +265,8 @@ Map<String, Set<LatinReading>> _nominalIndex() {
       }
     }
   }
+  // A loanword for the wood, alongside the place name Setim.
+  add('setim', 'setim', 'noun', '');
   add('boum', 'bos', 'noun', 'Case=Gen|Number=Plur|Gender=Com');
   for (final form in ['bobus', 'bubus']) {
     for (final c in ['Dat', 'Abl']) {

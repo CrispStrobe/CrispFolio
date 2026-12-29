@@ -158,7 +158,7 @@ void main() {
       final pack = Pack.open(result.pack.build());
       final layer = pack.layer('lemma~')!;
       final sought =
-          'tertius septimus semel bis ter sexcenti uterque alter memini odi volo thronus threnus pretium holocaustum tribulatio'
+          'tertius septimus semel bis ter sexcenti uterque alter memini odi volo thronus threnus pretium holocaustum tribulatio ephi hin gomor batus'
               .split(' ');
       final entries = {for (final lemma in sought) fold(lemma, 'la'): <String>[]};
       for (var p = 0; p < pack.passageCount; p++) {

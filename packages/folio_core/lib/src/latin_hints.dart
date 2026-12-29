@@ -5,6 +5,39 @@ import 'latin_verbs.dart';
 typedef LatinHint = ({String lemma, String gloss, String? article});
 
 const _glosses = <String, (String, String, String, String?)>{
+  'ephi': (
+    'ephah, a dry measure',
+    'Efa, ein Hohlmaß für Schüttgut',
+    'épha, mesure de capacité pour les solides',
+    null,
+  ),
+  'hin': (
+    'hin, a liquid measure',
+    'Hin, ein Flüssigkeitsmaß',
+    'hin, mesure de capacité pour les liquides',
+    null,
+  ),
+  'gomor': (
+    'omer, a tenth of an ephah',
+    'Gomer, ein Zehntel eines Efa',
+    'omer, un dixième d’épha',
+    null,
+  ),
+  'batus': (
+    'bath, a liquid measure',
+    'Bat, ein Flüssigkeitsmaß',
+    'bath, mesure de capacité pour les liquides',
+    null,
+  ),
+  'levita': ('Levite', 'Levit', 'lévite', null),
+  'euphrates': ('Euphrates, a river', 'Euphrat, ein Fluss', 'Euphrate, fleuve', null),
+  'philisthæus': ('Philistine', 'Philister', 'Philistin', null),
+  'chananæus': ('Canaanite', 'Kanaaniter', 'Cananéen', null),
+  'jebusæus': ('Jebusite', 'Jebusiter', 'Jébuséen', null),
+  'hethæus': ('Hittite', 'Hetiter', 'Hittite', null),
+  'hevæus': ('Hivite', 'Hiwiter', 'Hivvite', null),
+  'medus': ('Mede', 'Meder', 'Mède', null),
+  'moabita': ('Moabite', 'Moabiter', 'Moabite', null),
   'principium': ('beginning, origin', 'Anfang, Ursprung', 'début, origine', '040401'),
   'creo': (
     'create, bring into being',
@@ -242,17 +275,36 @@ const _senses = {
     'pousser vers, aborder',
     '003800',
   ),
-  'Masc': ('populus', 'people, nation', 'Volk, Bevölkerung', 'peuple, nation', '039161'),
-  'Fem': ('pōpulus', 'poplar tree', 'Pappel', 'peuplier', '039162'),
+  'batusMasc': (
+    'batus',
+    'bath, a liquid measure',
+    'Bat, ein Flüssigkeitsmaß',
+    'bath, mesure de capacité pour les liquides',
+    null,
+  ),
+  'batusFem': ('batus', 'bramble', 'Brombeerstrauch', 'ronce', null),
+  'populusMasc': ('populus', 'people, nation', 'Volk, Bevölkerung', 'peuple, nation', '039161'),
+  'populusFem': ('pōpulus', 'poplar tree', 'Pappel', 'peuplier', '039162'),
 };
+
+LatinHint _setim(String pos, String language) {
+  final place = pos == 'name';
+  final gloss = switch (language) {
+    'de' => place ? 'Schittim, ein Ort' : 'Akazienholz',
+    'fr' => place ? 'Shittim, lieu' : 'bois d’acacia',
+    _ => place ? 'Shittim, a place' : 'acacia wood',
+  };
+  return (lemma: place ? 'Setim' : 'setim', gloss: gloss, article: null);
+}
 
 /// Keep morphological explanations and their senses together even when
 /// syntax reorders the readings. No article is chosen on frequency alone.
 String? latinSenseForReading(String word, LatinReading reading, String language) {
   final lemma = reading.lemma;
-  if (lemma == 'populus' && reading.pos == 'noun') {
+  if (lemma == 'setim' || lemma == 'Setim') return _setim(reading.pos, language).gloss;
+  if ((lemma == 'populus' || lemma == 'batus') && reading.pos == 'noun') {
     return _localizedSenses([
-      reading.features.contains('Gender=Fem') ? 'Fem' : 'Masc',
+      reading.features.contains('Gender=Fem') ? '${lemma}Fem' : '${lemma}Masc',
     ], language).single.gloss;
   }
   if (reading.pos != 'verb' || !const {'dico', 'lego', 'appello'}.contains(lemma)) return null;
@@ -272,6 +324,11 @@ List<LatinHint> latinWordHints(
   String? predictedLemma,
   String? morphology,
 }) {
+  if (fold(lemma ?? word, 'la') == 'setim') {
+    final positions = readings.map((r) => r.pos).toSet();
+    if (positions.isEmpty) positions.addAll(['noun', 'name']);
+    return [for (final pos in positions) _setim(pos, language)];
+  }
   if (lemma != null && _senses.containsKey(fold(lemma, 'la'))) {
     return _localizedSenses([fold(lemma, 'la')], language);
   }
@@ -282,7 +339,7 @@ List<LatinHint> latinWordHints(
   if (hint == null) return const [];
   final key = hint.lemma;
   final choices = <String>{};
-  if (key == 'populus') {
+  if (key == 'populus' || key == 'batus') {
     final features = morphology?.split('|') ?? const <String>[];
     final marked = word.toLowerCase();
     if (features.contains('Gender=Fem') || features.contains('Gender=Masc')) {
@@ -298,6 +355,7 @@ List<LatinHint> latinWordHints(
       }
       if (choices.isEmpty) choices.addAll(['Masc', 'Fem']);
     }
+    return _localizedSenses(choices.map((gender) => '$key$gender'), language);
   } else if (key == 'dico' || key == 'lego' || key == 'appello') {
     choices.addAll(latinVerbAlternatives(word, key, features: morphology));
     if (choices.isEmpty) choices.addAll(latinInfinitives(key, word: word));

@@ -84,7 +84,7 @@ class _LatinSentence extends StatefulWidget {
 class _LatinSentenceState extends State<_LatinSentence> {
   Pack get _pack => widget.source.pack!;
   late final _spans = _latinSentences(_pack, widget.source.passage!);
-  final _readings = <String, List<LatinReading>>{};
+  final _readings = <int, List<LatinReading>>{};
   final _expanded = <int>{};
   bool _open = false;
   bool _quantities = false;
@@ -190,8 +190,8 @@ class _LatinSentenceState extends State<_LatinSentence> {
     );
   }
 
-  List<LatinReading> _candidates(String word) =>
-      _readings.putIfAbsent(word, () => latinReadings(word));
+  List<LatinReading> _candidates(int token) =>
+      _readings.putIfAbsent(token, () => latinReadingsAt(_pack, token));
 
   // Keep the original sentence for prediction and byte offsets. Only the
   // preview uses quantity marks, including when a model reorders readings.
@@ -201,7 +201,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     for (var t = span.from; t < span.to; t++) {
       final word = words.value(t);
       preview
-        ..write(latinQuantityConsensus(word, _candidates(word)))
+        ..write(latinQuantityConsensus(word, _candidates(t)))
         ..write(t + 1 == span.to ? span.tail : after.value(t));
     }
     return preview.toString();
@@ -221,7 +221,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
       final word = words.value(token);
       final end = byte + utf8.encode(word).length;
       final i = byRange[(byte, end)];
-      final readings = _candidates(word);
+      final readings = _candidates(token);
       final ranked =
           i != null && tokens != null && tokens[i]['text'] == word && readings.length > 1;
       rows.add(
