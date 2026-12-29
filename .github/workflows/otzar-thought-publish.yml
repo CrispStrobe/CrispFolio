@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/otzar-thought-publish.yml
       - tool/otzar_bundle.py
+      - tool/otzar_wikisource.py
+      - tool/test_otzar_wiki_transport.py
       - tool/otzar_rabbinic_editions.json
       - tool/otzar_thought_editions.json
 permissions:

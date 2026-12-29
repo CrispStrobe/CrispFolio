@@ -46,3 +46,7 @@ editions. The combined publisher performs one leased atomic commit for both
 batches, checks all current catalogue collisions before acquisition, and
 requires separate digest-pinned readback receipts before activating either
 registry. This replaces the earlier sequential job dependency.
+
+### Publication retry
+
+The combined run [52462489780](https://github.com/CrispStrobe/CrispFolio/actions/runs/52462489780) passed preflight and tests but stopped on a source HTTP error before HF upload. The exact Wikisource revision 952872 subsequently returned successfully and matched its registered normalized SHA-256. Requests now share a process-wide rate and concurrency limit with bounded retries for transient errors; permanent errors and content drift still fail closed. No mutable source fallback.

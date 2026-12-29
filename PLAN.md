@@ -547,3 +547,5 @@ Use free tiers and minimal CI. Work in small locally validated batches; do not o
 
 - Keep the three partial Latin witnesses explicitly labelled in the reader.
 - Compare the [nine pinned Spanish dialogues](docs/VN-SPANISH-WIKISOURCE.md) with print, starting with the two scan-page dialogues.
+
+- **OTZ-04/05:** Consolidated PR #206 contains 66 nonduplicate editions after reconciling two already-published TorahCloud paths. Combined run 52462489780 stopped on a transient Wikisource fetch before upload; rate-limit and retry transport with immutable-revision verification. Keep pending, not reader-active, until verified receipt.
