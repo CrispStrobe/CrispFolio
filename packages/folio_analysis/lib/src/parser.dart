@@ -344,6 +344,8 @@ class MoveScorer {
     }
   }
 
+  static const _useSimd = bool.fromEnvironment('dart.library.io');
+
   final int _looks, _moves;
   final Set<int> _unseen = {};
   late final Affine _reduce, _lower;
@@ -377,12 +379,58 @@ class MoveScorer {
     final size = _hidden * _pieces, sums = Float32List(size), words = Int32List(_looks);
     final upper = _upper, count = upper?.rows ?? _hidden;
     final x = Float32List(upper?.columns ?? _hidden), allowed = Uint8List(_moves);
+    final upperOut = upper == null ? null : Float32List(upper.stride);
+    final useSimd = _useSimd && size & 3 == 0;
+    final quads = size >> 2;
+    final sums4 = useSimd ? Float32x4List.sublistView(sums) : null;
+    final pad4 = useSimd && _pad.offsetInBytes & 15 == 0 && _pad.length & 3 == 0
+        ? Float32x4List.sublistView(_pad)
+        : null;
+    final quadViews = useSimd ? Map<Float32List, Float32x4List?>.identity() : null;
+    Float32List? lastBuf;
+    Float32x4List? lastBuf4;
     for (var step = 1; !building.isFinal; step++) {
       building.look(words);
       sums.setAll(0, _bias);
       for (var f = 0; f < _looks; f++) {
-        final (numbers, start) = words[f] < 0 ? (_pad, 0) : prepared(words[f]);
+        final w = words[f];
+        if (w < 0) {
+          final from = f * size;
+          if (sums4 != null && pad4 != null) {
+            final base = from >> 2;
+            for (var i = 0; i < quads; i++) {
+              sums4[i] += pad4[base + i];
+            }
+          } else {
+            for (var i = 0; i < size; i++) {
+              sums[i] += _pad[from + i];
+            }
+          }
+          continue;
+        }
+        final (numbers, start) = prepared(w);
         final from = start + f * size;
+        if (sums4 != null && quadViews != null && from & 3 == 0) {
+          Float32x4List? num4;
+          if (identical(numbers, lastBuf)) {
+            num4 = lastBuf4;
+          } else {
+            num4 = quadViews.containsKey(numbers)
+                ? quadViews[numbers]
+                : (quadViews[numbers] = numbers.offsetInBytes & 15 == 0 && numbers.length & 3 == 0
+                      ? Float32x4List.sublistView(numbers)
+                      : null);
+            lastBuf = numbers;
+            lastBuf4 = num4;
+          }
+          if (num4 != null) {
+            final base = from >> 2;
+            for (var i = 0; i < quads; i++) {
+              sums4[i] += num4[base + i];
+            }
+            continue;
+          }
+        }
         for (var i = 0; i < size; i++) {
           sums[i] += numbers[from + i];
         }
@@ -395,7 +443,13 @@ class MoveScorer {
         }
         x[o] = _pieces == 1 && best < 0 && upper != null ? 0 : best;
       }
-      final scores = upper?.apply(x, 1) ?? x;
+      final Float32List scores;
+      if (upper != null && upperOut != null) {
+        upper.applyInto(x, 1, upperOut);
+        scores = upperOut;
+      } else {
+        scores = x;
+      }
       if (_unseen.isNotEmpty) {
         var least = scores[0];
         for (var i = 1; i < count; i++) {

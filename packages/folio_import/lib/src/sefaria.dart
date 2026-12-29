@@ -541,6 +541,15 @@ void _read(
 const _noteText = r'<i class="footnote">((?:[^<]|<(?!/?i\b)|<i\b[^>]*>[^<]*</i>)*)</i>';
 final _footnote = RegExp('<sup class="footnote-marker">(.*?)</sup>\\s*$_noteText', dotAll: true);
 
+final _spaceBeforeNote = RegExp(' +(?=$noteMark+(?:\\s|\$))');
+final _supOrNote = RegExp('<sup\\b[^>]*>.*?</sup>|$_noteText', dotAll: true);
+final _spaces = RegExp(r'\s+');
+final _brTag = RegExp(r'<br\s*/?>');
+final _spaceEntity = RegExp(r'&nbsp;|&thinsp;');
+final _bidiMarks = RegExp('[\u200e\u200f\u202a-\u202e\ufeff]');
+final _inlineSpaces = RegExp(r'[^\S\n]+');
+final _blankLines = RegExp(r' ?\n[ \n]*');
+
 /// The text without its marks. Its footnotes go to [notes], with a [noteMark] in place of each.
 /// [lines] stands where the edition begins a line.
 String _noted(String text, List<({String n, String text})> notes, [String lines = ' ']) =>
@@ -554,25 +563,25 @@ String _noted(String text, List<({String n, String text})> notes, [String lines 
       lines,
     )
     // The space before the number of a note, if there is one after it.
-    .replaceAll(RegExp(' +(?=$noteMark+(?:\\s|\$))'), '');
+    .replaceAll(_spaceBeforeNote, '');
 
 /// The text without its marks. Footnotes, the pages of other prints and the
 /// small letters that count the sentences go too.
 String _plain(String text, [String lines = ' ']) => text
-    .replaceAll(RegExp('<sup\\b[^>]*>.*?</sup>|$_noteText', dotAll: true), '')
+    .replaceAll(_supOrNote, '')
     .replaceAll(_counted, ' ')
-    .replaceAll(RegExp(r'\s+'), ' ')
-    .replaceAll(RegExp(r'<br\s*/?>'), lines)
-    .replaceAll(RegExp(r'<[^>]*>'), '')
-    .replaceAll(RegExp(r'&nbsp;|&thinsp;'), ' ')
+    .replaceAll(_spaces, ' ')
+    .replaceAll(_brTag, lines)
+    .replaceAll(_tag, '')
+    .replaceAll(_spaceEntity, ' ')
     .replaceAll('&quot;', '"')
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
     .replaceAll('&amp;', '&')
     // Marks for the direction of the text are no part of it.
-    .replaceAll(RegExp('[\u200e\u200f\u202a-\u202e\ufeff]'), '')
-    .replaceAll(RegExp(r'[^\S\n]+'), ' ')
-    .replaceAll(RegExp(r' ?\n[ \n]*'), '\n')
+    .replaceAll(_bidiMarks, '')
+    .replaceAll(_inlineSpaces, ' ')
+    .replaceAll(_blankLines, '\n')
     .trim();
 
 /// Numbers up to 99 in small letters. Other words in them are of the text.

@@ -145,9 +145,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Word by word').last);
       await tester.pumpAndSettle();
-      expect(find.text('كِتَاب'), findsOneWidget);
-      expect(find.text('kitāb'), findsOneWidget);
-      expect(find.text('كِتَابٌ'), findsNothing);
+      expect(interlinearRects(tester, 'كِتَاب'), hasLength(1));
+      expect(interlinearRects(tester, 'kitāb'), hasLength(1));
+      expect(interlinearRects(tester, 'كِتَابٌ'), isEmpty);
 
       // Re-enabling restores them.
       await tester.tap(find.byTooltip('Options'));
@@ -155,8 +155,8 @@ void main() {
       await tester.tap(find.text('Case endings').last);
       await tester.pumpAndSettle();
       expect(shelf.showCaseEndings, isTrue);
-      expect(find.text('كِتَابٌ'), findsOneWidget);
-      expect(find.text('kitābun'), findsOneWidget);
+      expect(interlinearRects(tester, 'كِتَابٌ'), hasLength(1));
+      expect(interlinearRects(tester, 'kitābun'), hasLength(1));
 
       // Setting persists across reload.
       await tester.tap(find.byTooltip('Options'));

@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release b347ec2c](https://github.com/CrispStrobe/CrispFolio/actions/runs/52486871187).**
+  Passed 581 Dart and 210 Flutter tests with six skips. Verified all 239
+  tracked assets and 85 model entries. The reader opened Lane on the first
+  tap, searched Hebrew models and reopened a saved Arabic text offline
+  after a full Chromium restart.
+- **Reading links and source checks.** Direct links to eligible standalone
+  editions can open without loading all the collection indexes. The index
+  test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
+  as the pinned Plaoul selections and Bonaventure transcription.
+
 - **[ARI-06 encoder agreement and semantic retrieval](ALIGNMENT_BENCHMARKS.md).**
   Verified existing MIT E5-small model; evaluated the same 139 word-reference
   segments and two prespecified cross-encoder intersections. Greek–Latin

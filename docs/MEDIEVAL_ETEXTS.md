@@ -644,3 +644,27 @@ Run `packages/folio_import/tool/latin_tei_smoke.dart` from the repository root w
 the HF directory tree. It checks all 52 URLs, rejects modified bytes, builds the reading packs and
 verifies the tier of each one. The Bonaventure collection separately reuses the already pinned SCTA
 commentary and adds no new edition.
+
+## 29 December 2026 · Sentences commentaries and theology
+
+The [SCTA review](../tool/medieval_scta_sentences_audit.json) covers 33 previously live
+downloads. The reader now uses 32 immutable Tier B selections containing 3,954 TEI
+components under CC BY-NC-SA 4.0. The archive's draft and transcription status varies
+by component. A complete download here means all components supplied by the API,
+which may cover only part of the historical work.
+
+The selections include Hugh of Saint Victor's *De sacramentis*, Albert the Great's
+*Summa Theologica*, Thomas Bradwardine's *De causa Dei*, Robert Holcot's commentary
+on Wisdom and both redactions of John Mair's fourth book on the Sentences.
+
+* John Hiltalingen of Basel retains 27 of 35 components, in source order. The
+  remaining eight have CC BY-NC-ND 3.0 notices. The reader verifies the digest
+  of the filtered XML. The source digest identifies the original mixed file.
+* All 45 components of Nicolas de Dinkelsbühl's *Lectura Mellicensis* have
+  CC BY-NC-ND 3.0 notices. The previous live download is excluded.
+
+The review records excluded titles and source hashes. To recheck the published
+files, run `python tool/integrate_sentences.py REVISION RECEIPT` using the revision
+and receipt from the [pin manifest](../tool/medieval_scta_sentences_published.json).
+It verifies the receipt, downloads each file, checks its digest and component grants,
+and collects contributor names from the retained headers.

@@ -267,6 +267,27 @@ class TextStates {
                 a.type == 'deleted' && !isStruckOut(a),
           ));
 
+  /// Whether [passage] of [pack] has any apparatus annotations that can
+  /// produce a [VariationPlace]. Avoids building full-pack [TextStates.of]
+  /// when inspecting passages without variants.
+  static bool hasPassageVariations(Pack pack, int passage) {
+    if (!mayBeIn(pack)) return false;
+    bool isVariant(Annotation a) =>
+        a.type == 'reading' || a.type == 'added' || (a.type == 'deleted' && !isStruckOut(a));
+    for (final a in pack.annotationsOf(passage)) {
+      if (isVariant(a)) return true;
+    }
+    // A point annotation at the boundary between [passage] and [passage + 1]
+    // may be indexed on [passage + 1] while belonging to the end of [passage].
+    if (passage + 1 < pack.passageCount) {
+      final end = pack.end(passage);
+      for (final a in pack.annotationsOf(passage + 1)) {
+        if (a.start == end && a.end == end && isVariant(a)) return true;
+      }
+    }
+    return false;
+  }
+
   /// It takes a moment to find them in a long text, and a page may ask often.
   static final _known = Expando<TextStates>();
   static final _mayBeIn = Expando<bool>();
@@ -509,6 +530,9 @@ class TextStates {
 
   /// How many words the longest place has: one can begin in the passage before.
   late final int _reach = [0, for (final p in places) p.end - p.start].reduce(max);
+
+  /// The variation places belonging to [passage], using binary search over [places].
+  Iterable<VariationPlace> placesIn(Pack pack, int passage) => _placesIn(pack, passage);
 
   /// The places of a passage, for which [places] must be in order.
   Iterable<VariationPlace> _placesIn(Pack pack, int passage) sync* {

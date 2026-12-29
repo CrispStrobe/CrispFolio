@@ -44,6 +44,11 @@ class MarianModel {
     _end = number('eos_token_id');
     _start = number('decoder_start_token_id');
     _scale = number('scale_embedding') != 0 ? sqrt(_size) : 1.0;
+    final half = _size ~/ 2;
+    _invFreq = Float64List(half);
+    for (var j = 0; j < half; j++) {
+      _invFreq[j] = 1.0 / pow(10000, 2 * j / _size);
+    }
     _activation = switch (file.values['marian.activation_function']) {
       'relu' => Activation.relu,
       'swish' || 'silu' => Activation.silu,
@@ -93,6 +98,7 @@ class MarianModel {
   final MarianTokenizer tokenizer;
   late final int _size, _heads, _pad, _end, _start;
   late final double _scale;
+  late final Float64List _invFreq;
   late final Activation _activation;
   late final Kernel? _kernel;
   late final Matrix _embedding;
@@ -111,16 +117,32 @@ class MarianModel {
     }
     final length = source.ids.length;
     var states = _embed(source.ids, [for (var i = 0; i < length; i++) i]);
+    final width = _size ~/ _heads, kernel = _kernel;
     for (final layer in _encoder) {
       final a = layer.self;
-      final keys = a.k(states, length), values = a.v(states, length);
-      final seen = _attend(a, a.q(states, length), length, (_) => [(keys, values, length)]);
+      final queries = a.q(states, length), keys = a.k(states, length), values = a.v(states, length);
+      final out = kernel != null && width % 4 == 0 ? Float32List(length * _size) : null;
+      final Float32List seen;
+      if (kernel != null &&
+          out != null &&
+          kernel.attend(queries, keys, values, length, _heads, width, out)) {
+        seen = a.o(out, length);
+      } else {
+        final block = [(quadsOf(keys), quadsOf(values), length)];
+        seen = _attend(a, queries, length, (_) => block, out: out);
+      }
       states = _forward(layer, a.norm.add(states, seen, length), length);
       yield null;
     }
     final memory = [
       for (final layer in _decoder)
-        (layer.cross!.k(states, length), layer.cross!.v(states, length), length),
+        [
+          (
+            quadsOf(layer.cross!.k(states, length)),
+            quadsOf(layer.cross!.v(states, length)),
+            length,
+          ),
+        ],
     ];
 
     var open = [
@@ -138,12 +160,12 @@ class MarianModel {
         final a = layer.self, c = layer.cross!;
         final keys = a.k(x, n), values = a.v(x, n);
         for (final (b, beam) in open.indexed) {
-          Float32List part(Float32List all) =>
-              Float32List.sublistView(all, b * _size, (b + 1) * _size);
+          Quads part(Float32List all) =>
+              quadsOf(Float32List.sublistView(all, b * _size, (b + 1) * _size));
           beam.past[l] = [...beam.past[l], (part(keys), part(values), 1)];
         }
         x = a.norm.add(x, _attend(a, a.q(x, n), n, (b) => open[b].past[l]), n);
-        final seen = _attend(c, c.q(x, n), n, (_) => [memory[l]], looked: looked);
+        final seen = _attend(c, c.q(x, n), n, (_) => memory[l], looked: looked);
         x = _forward(layer, c.norm.add(x, seen, n), n);
       }
       final next = <(double, int, int)>[];
@@ -252,11 +274,22 @@ class MarianModel {
   Float32List _embed(List<int> ids, List<int> positions) {
     final out = Float32List(ids.length * _size), row = Float32List(_size);
     final half = _size ~/ 2;
+    final posEnc = Float64List(_size);
+    int? lastPos;
     for (final (i, id) in ids.indexed) {
+      final pos = positions[i];
+      if (pos != lastPos) {
+        lastPos = pos;
+        for (var j = 0; j < half; j++) {
+          final turn = pos * _invFreq[j];
+          posEnc[j] = sin(turn);
+          posEnc[half + j] = cos(turn);
+        }
+      }
       _embedding.read(id, row);
+      final base = i * _size;
       for (var j = 0; j < _size; j++) {
-        final turn = positions[i] / pow(10000, 2 * (j % half) / _size);
-        out[i * _size + j] = row[j] * _scale + (j < half ? sin(turn) : cos(turn));
+        out[base + j] = row[j] * _scale + posEnc[j];
       }
     }
     return out;
@@ -269,23 +302,25 @@ class MarianModel {
     _Attention a,
     Float32List queries,
     int n,
-    List<(Float32List, Float32List, int)> Function(int q) past, {
+    List<(Quads, Quads, int)> Function(int q) past, {
     List<Float32List>? looked,
+    Float32List? out,
   }) {
-    final out = Float32List(n * _size), width = _size ~/ _heads, quads = width ~/ 4;
+    final target = out ?? Float32List(n * _size), width = _size ~/ _heads, quads = width ~/ 4;
+    final sizeQuads = _size ~/ 4;
     final root = 1 / sqrt(width), share = 1 / (_heads * _decoder.length);
-    final q4 = quadsOf(queries), o4 = quadsOf(out);
+    final q4 = quadsOf(queries), o4 = quadsOf(target);
     for (var q = 0; q < n; q++) {
       final blocks = past(q);
       final total = blocks.fold(0, (sum, b) => sum + b.$3);
       final weights = Float64List(total);
       for (var h = 0; h < _heads; h++) {
-        final qAt = (q * _size + h * width) ~/ 4;
+        final hQuads = h * quads;
+        final qAt = q * sizeQuads + hQuads;
         var place = 0, top = double.negativeInfinity;
-        for (final (keys, _, count) in blocks) {
-          final k4 = quadsOf(keys);
+        for (final (k4, _, count) in blocks) {
           for (var i = 0; i < count; i++) {
-            final w = dot(q4, qAt, k4, (i * _size + h * width) ~/ 4, quads) * root;
+            final w = dot(q4, qAt, k4, i * sizeQuads + hQuads, quads) * root;
             weights[place++] = w;
             if (w > top) top = w;
           }
@@ -294,19 +329,19 @@ class MarianModel {
         for (var i = 0; i < total; i++) {
           sum += weights[i] = exp(weights[i] - top);
         }
+        final invSum = 1.0 / sum;
         place = 0;
-        for (final (_, values, count) in blocks) {
-          final v4 = quadsOf(values);
+        for (final (_, v4, count) in blocks) {
           for (var i = 0; i < count; i++) {
-            final w = weights[place] / sum;
-            addScaled(o4, qAt, v4, (i * _size + h * width) ~/ 4, w, quads);
+            final w = weights[place] * invSum;
+            addScaled(o4, qAt, v4, i * sizeQuads + hQuads, w, quads);
             if (looked != null) looked[q][place] += w * share;
             place++;
           }
         }
       }
     }
-    return a.o(out, n);
+    return a.o(target, n);
   }
 
   Float32List _forward(_Layer layer, Float32List x, int n) =>
@@ -368,7 +403,7 @@ class _Beam {
   final List<double> logProbs;
 
   /// Keys and values of the words so far, by layer.
-  final List<List<(Float32List, Float32List, int)>> past;
+  final List<List<(Quads, Quads, int)>> past;
 
   /// Where the model looked when it wrote each piece.
   final List<Float32List> looks;

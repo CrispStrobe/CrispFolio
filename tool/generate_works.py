@@ -847,16 +847,28 @@ def public_domain():
 
 def scta():
     data = json.loads(read(HERE + '/tool/scta_works.json'))
-    pins = {r[0]:r for r in medieval_witnesses('scta')}
+    pins = {}
+    for r in medieval_witnesses('scta'):
+        if r[0] in pins:
+            raise ValueError('Duplicate SCTA pin ' + r[0])
+        pins[r[0]] = r
+    review = json.loads(read(HERE + '/tool/medieval_scta_sentences_audit.json'))
+    for e in review['editions']:
+        key = 'scta.' + e['id'].lower()
+        pin = pins.get(key)
+        digest = e['selection_sha256' if e['held'] else 'sha256']
+        if not pin or pin[7] != 'CC-BY-NC-SA-4.0' or pin[6].split('|')[-1] != digest:
+            raise ValueError('Missing or changed SCTA selection ' + key)
     for work in data['works']:
-        if work.get('excluded_reason'):
+        if work.get('excluded_reason') or work['id'] in review['holds']:
             continue
         key = 'scta.' + work['id'].lower()
         if key in pins:
             yield pins.pop(key)
-        # No live fallback for works with known NoDerivatives components.
+        # These legacy records have no verified reader pin; keep them out of
+        # the generated catalogue rather than reintroducing a live fallback.
         elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio',
-                         'scta.dinkelsbuhllectura', 'scta.hiltalingencommentary'}:
+                         'scta.ddbrugescommentary', 'scta.guqs8x', 'scta.x53goz'}:
             yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
                       work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
     yield from pins.values()
@@ -1107,6 +1119,10 @@ def medieval_witnesses(collection):
             if licence != w['licence'] or any(w[k] != part[k] for k in ('path','bytes','sha256','edition')):
                 raise ValueError('Unverified SCTA selection')
         batches.append(split_batch)
+        sentences = json.loads(read(HERE + '/tool/medieval_scta_sentences_published.json'))
+        if not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', sentences['receipt']):
+            raise ValueError('Missing SCTA receipt')
+        batches.append(sentences)
     for batch in batches:
         revision = batch['revision']
         if not re.fullmatch(r'[0-9a-f]{40}', revision):

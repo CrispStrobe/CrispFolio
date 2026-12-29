@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'bert.dart';
 import 'gguf.dart';
+import 'kernel.dart';
 import 'layers.dart';
 import 'wordpiece.dart';
 
@@ -73,8 +74,10 @@ class HebrewModel {
     _query = linear('syntax.query');
     _key = linear('syntax.key');
     _relation = linear('syntax.cls', 2 * size);
-    _prefixClasses = BertEncoder.matrixOf(file, 'prefix.prefix_class_embeddings.weight');
-    final classes = _prefixes.length * _prefixClasses.columns;
+    final prefixClasses = BertEncoder.matrixOf(file, 'prefix.prefix_class_embeddings.weight');
+    _prefixClassWidth = prefixClasses.columns;
+    _prefixClasses = prefixClasses.toList();
+    final classes = _prefixes.length * _prefixClassWidth;
     _prefixTransform = linear('prefix.transform', size + classes);
     _isPrefix = [for (var i = 0; i < _prefixes.length; i++) linear('prefix.classifiers.$i')];
     _prefixPos = linear('morph.prefix_cls');
@@ -114,7 +117,8 @@ class HebrewModel {
   late final Linear _query, _key, _relation, _prefixTransform, _prefixPos, _pos, _suffix;
   late final List<Linear> _isPrefix, _features, _suffixFeatures;
   Linear? _entity;
-  late final Matrix _prefixClasses;
+  late final Float32List _prefixClasses;
+  late final int _prefixClassWidth;
   late final Linear _lexemeTransform;
   late final LayerNorm _lexemeNorm;
 
@@ -337,24 +341,41 @@ class HebrewModel {
   /// How likely each piece depends on each other one: rows that sum up to 1.
   List<Float64List> _scores(Float32List x, int n) {
     final q = _query(x, n), k = _key(x, n), width = q.length ~/ n, root = 1 / sqrt(width);
+    final useQuads = width & 3 == 0 && q.offsetInBytes & 15 == 0 && k.offsetInBytes & 15 == 0;
+    final quads = width >> 2;
+    final q4 = useQuads ? quadsOf(q) : null;
+    final k4 = useQuads ? quadsOf(k) : null;
     return [
       for (var i = 0; i < n; i++)
         () {
           final row = Float64List(n);
           var top = double.negativeInfinity, sum = 0.0;
-          for (var j = 0; j < n; j++) {
-            var s = 0.0;
-            for (var c = 0; c < width; c++) {
-              s += q[i * width + c] * k[j * width + c];
+          if (q4 != null && k4 != null) {
+            final qi = i * quads;
+            for (var j = 0; j < n; j++) {
+              final v = dot(q4, qi, k4, j * quads, quads) * root;
+              row[j] = v;
+              if (v > top) top = v;
             }
-            row[j] = s * root;
-            top = max(top, row[j]);
+          } else {
+            final qi = i * width;
+            for (var j = 0; j < n; j++) {
+              var s = 0.0;
+              final kj = j * width;
+              for (var c = 0; c < width; c++) {
+                s += q[qi + c] * k[kj + c];
+              }
+              final v = s * root;
+              row[j] = v;
+              if (v > top) top = v;
+            }
           }
           for (var j = 0; j < n; j++) {
             sum += row[j] = exp(row[j] - top);
           }
+          final invSum = 1.0 / sum;
           for (var j = 0; j < n; j++) {
-            row[j] /= sum;
+            row[j] *= invSum;
           }
           return row;
         }(),
@@ -426,9 +447,9 @@ class HebrewModel {
 
   /// How many letters of each unit are prefixes.
   List<int> _prefixLengths(List<_Unit> units, Float32List h) {
-    final m = units.length, size = _encoder.size, small = _prefixClasses.columns;
+    final m = units.length, size = _encoder.size, small = _prefixClassWidth;
     final kinds = _prefixes.length, wide = size + kinds * small;
-    final x = Float32List(m * wide), classes = _prefixClasses.toList();
+    final x = Float32List(m * wide), classes = _prefixClasses;
     for (final (u, unit) in units.indexed) {
       final possible = <int>{};
       // The model learnt from words whose first piece has at least two letters.
@@ -529,19 +550,31 @@ class HebrewModel {
     ];
   }
 
+  static final _nonLexeme = RegExp(r'^(\[.+|##.*)$');
+
+  // Weak Hebrew letters (אהוי) that often come and go in inflections.
+  static bool _isWeak(int c) => c == 0x05D0 || c == 0x05D4 || c == 0x05D5 || c == 0x05D9;
+
   /// The first of [lexemes] that shares enough letters with [word]. The letters
   /// that often come and go do not count.
   static String? _pickLexeme(String word, List<String> lexemes) {
-    const weak = 'אהוי';
-    final letters = {
-      for (final c in word.split(''))
-        if (!weak.contains(c)) c,
-    };
+    final letters = <int>{};
+    for (var i = 0; i < word.length; i++) {
+      final c = word.codeUnitAt(i);
+      if (!_isWeak(c)) letters.add(c);
+    }
     for (final l in lexemes) {
-      final own = l.split(''), strong = own.where((c) => !weak.contains(c)).length;
-      if (own.where(letters.contains).length >= min(2, min(letters.length, strong))) {
+      var strong = 0, shared = 0;
+      for (var i = 0; i < l.length; i++) {
+        final c = l.codeUnitAt(i);
+        if (!_isWeak(c)) {
+          strong++;
+          if (letters.contains(c)) shared++;
+        }
+      }
+      if (shared >= min(2, min(letters.length, strong))) {
         // The model can also say that it knows none, or name a mere piece of a word.
-        return RegExp(r'^(\[.+|##.*)$').hasMatch(l) ? null : l;
+        return _nonLexeme.hasMatch(l) ? null : l;
       }
     }
     return null;

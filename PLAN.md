@@ -15,6 +15,16 @@ Active, scoped work ahead for CrispFolio.
 
 ---
 
+## Parallel reader integration · 29 December 2026
+
+Use three parallel contributors and one integration owner. Verify against
+`#/read/vulgata,luther/GEN.1.1` with a fresh profile and with downloads.
+
+- [ ] **Editions** Share eligible editions across the parallel picker and selected passage, including Elberfelder. Distinguish downloads from installed texts, respect coverage and rights, and reuse section alignment when identifiers differ.
+- [ ] **Translation** Compare CrispDeck providers. Identify the source, target and result location for each explicit translation request, including Glossa ordinaria notes.
+- [ ] **Latin** Trace word taps through CrispNLP, test the full grammatical reading of *creavit*, check model licences and evaluate optional vowel length marks with crisp-diacritics.
+- [ ] **Reader and integration** Move study filters into the action row, make both column titles selectors, preserve the passage, reconcile outstanding branches and PRs with main, and run regression checks before publishing.
+
 ## 1. Releases, Web & Platform Packaging
 
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; verify which optional screens need an initial online visit; test retrying interrupted installs on low-storage phones so only complete editions appear on the shelf.

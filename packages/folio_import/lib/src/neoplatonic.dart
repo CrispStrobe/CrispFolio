@@ -154,6 +154,11 @@ Map<(String, String), List<NeoplatonicLink>> _buildLinks() {
 /// Only attested endpoints. Unsupported references, notes and unreviewed
 /// paragraphs have no fallback based on order or string similarity.
 List<NeoplatonicLink> neoplatonicLinks(String id, String ref, {required bool forStore}) {
+  if (!id.startsWith('neoplatonic.') &&
+      !id.startsWith('vetera-') &&
+      !id.startsWith('tlg0059.tlg031.')) {
+    return const [];
+  }
   final links = _links[(id, ref)];
   if (links == null) return const [];
   return [

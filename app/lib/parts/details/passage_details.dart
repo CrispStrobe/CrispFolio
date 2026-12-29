@@ -5,7 +5,7 @@ enum _StudyTask { all, words, compare, notes, readings, related }
 class _PassageDetails extends StatefulWidget {
   const _PassageDetails(
     this.detail, {
-    super.key,
+    required this.items,
     this.resumeWordPassage,
     required this.onWord,
     this.onCopyLink,
@@ -14,6 +14,7 @@ class _PassageDetails extends StatefulWidget {
   });
 
   final Detail detail;
+  final List<ShelfItem> items;
   final int? resumeWordPassage;
   final _StudyTask task;
   final ValueChanged<_StudyTask> onTask;
@@ -26,11 +27,11 @@ class _PassageDetails extends StatefulWidget {
 
 class _PassageDetailsState extends State<_PassageDetails> {
   late final Shelf _shelf = ShelfScope.of(context);
-  late final Pack _pack = widget.detail.pack;
-  late final bool _isRange = widget.detail.isRange;
-  late final String _ref = _pack.refs[widget.detail.passage];
-  late final String _endRef = _pack.refs[widget.detail.lastPassage];
-  late final String _rangeRef = _isRange ? '$_ref-$_endRef' : _ref;
+  Pack get _pack => widget.detail.pack;
+  bool get _isRange => widget.detail.isRange;
+  String get _ref => _pack.refs[widget.detail.passage];
+  String get _endRef => _pack.refs[widget.detail.lastPassage];
+  String get _rangeRef => _isRange ? '$_ref-$_endRef' : _ref;
   bool _words = false;
   late int _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
   VariantKind? _variantFilter;
@@ -40,81 +41,152 @@ class _PassageDetailsState extends State<_PassageDetails> {
   /// Asked for only when the reader wants them, since it goes to the internet.
   Future<Json>? _manuscripts;
 
-  late final bool _hasManuscripts =
-      !_isRange &&
-      _bible &&
-      _pack.info.language == 'grc' &&
-      manuscriptBooks.containsKey(_ref.split('.').first) &&
-      manuscriptsAddress(_ref) != null;
+  bool _hasManuscripts = false;
+  bool _initialized = false;
+  Future<List<Json>> _notes = SynchronousFuture(const <Json>[]);
+  Future<List<Json>> _editions = SynchronousFuture(const <Json>[]);
+  Future<Map<int, List<String>>> _translated = SynchronousFuture(const <int, List<String>>{});
+  bool? _cachedHasOrder;
+  List<Json>? _cachedVersions;
+  Map<Annotation, int>? _cachedNoteIndices;
 
   bool get _bible => _pack.info.references == 'bible';
 
   /// Verse numbers depend on the edition.
-  late final Json _counted = {'numbering': _pack.info.numbering ?? 'original'};
+  Json get _counted => {'numbering': _pack.info.numbering ?? 'original'};
 
-  late final Future<List<Json>> _notes = _studyNotes(
-    _shelf,
-    _pack,
-    widget.detail.passage,
-    widget.detail.lastPassage,
-    widget.detail.commentaryIds,
-  );
+  static bool _sameDetail(Detail a, Detail b) =>
+      identical(a.pack, b.pack) &&
+      a.passage == b.passage &&
+      a.endPassage == b.endPassage &&
+      listEquals(a.commentaryIds, b.commentaryIds);
+
+  void _refreshAsync(Shelf shelf) {
+    _notes = _studyNotes(
+      shelf,
+      _pack,
+      widget.detail.passage,
+      widget.detail.lastPassage,
+      widget.detail.commentaryIds,
+    );
+    _editions = _loadEditions(shelf);
+    _translated = _loadTranslated(shelf);
+  }
+
+  void _syncDetail(Shelf shelf) {
+    _hasManuscripts =
+        !_isRange &&
+        _bible &&
+        _pack.info.language == 'grc' &&
+        manuscriptBooks.containsKey(_ref.split('.').first) &&
+        manuscriptsAddress(_ref) != null;
+    _cachedHasOrder = null;
+    _cachedVersions = null;
+    _cachedNoteIndices = null;
+    _refreshAsync(shelf);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    _syncDetail(ShelfScope.of(context));
+  }
+
+  @override
+  void didUpdateWidget(_PassageDetails oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_sameDetail(oldWidget.detail, widget.detail)) {
+      _words = false;
+      _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
+      _variantFilter = null;
+      _onlyOverlapping = false;
+      _expandAbbreviations = false;
+      _manuscripts = null;
+      _syncDetail(ShelfScope.read(context));
+    } else if (!identical(oldWidget.items, widget.items)) {
+      _refreshAsync(ShelfScope.read(context));
+    }
+  }
 
   List<Json> _ordered(List<Json> rows) => _orderedSources(_shelf, _pack, rows);
 
-  late final Future<List<Json>> _editions = () async {
-    if (isQuran(_pack)) {
-      final refs = [
-        for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++) _pack.refs[p],
-      ];
-      final rows = <Json>[];
-      for (final info in _shelf.packs) {
-        if (info.id == _pack.info.id ||
-            Shelf.isMachine(info.id) ||
-            authorGroupOf(info) != quranAuthor) {
-          continue;
+  Future<List<Json>> _loadEditions(Shelf shelf) {
+    final pack = _pack;
+    final detail = widget.detail;
+    if (isQuran(pack)) {
+      final hasOther = shelf.packs.any(
+        (info) =>
+            info.id != pack.info.id &&
+            !Shelf.isMachine(info.id) &&
+            authorGroupOf(info) == quranAuthor,
+      );
+      if (!hasOther) return SynchronousFuture(const <Json>[]);
+      final refs = [for (var p = detail.passage; p <= detail.lastPassage; p++) pack.refs[p]];
+      return () async {
+        final rows = <Json>[];
+        for (final info in shelf.packs) {
+          if (info.id == pack.info.id ||
+              Shelf.isMachine(info.id) ||
+              authorGroupOf(info) != quranAuthor) {
+            continue;
+          }
+          final other = await shelf.open(info.id);
+          final verses = matchingAyahs(other, refs);
+          if (verses != null) {
+            rows.add({
+              'id': info.id,
+              'title': info.shownTitle,
+              'refs': refs,
+              'text': verses.map(other.passageText).join('\n'),
+            });
+          }
         }
-        final other = await _shelf.open(info.id);
-
-        final verses = matchingAyahs(other, refs);
-        if (verses != null) {
-          rows.add({
-            'id': info.id,
-            'title': info.shownTitle,
-            'refs': refs,
-            'text': verses.map(other.passageText).join('\n'),
-          });
-        }
-      }
-      return rows;
+        return rows;
+      }();
     }
-    if (!_bible) return const <Json>[];
-    final all =
-        ((await runCommand(_shelf, 'compare', {'ref': _rangeRef, ..._counted}))['editions'] as List)
-            .cast<Json>();
-    return [
-      for (final e in all)
-        // A machine translation has its own place on the page.
-        if (e['id'] != _pack.info.id && !Shelf.isMachine(e['id'] as String)) e,
-    ];
-  }();
+    if (!_bible) return SynchronousFuture(const <Json>[]);
+    final hasOtherBible = shelf.packs.any(
+      (p) => p.references == 'bible' && p.id != pack.info.id && !Shelf.isMachine(p.id),
+    );
+    if (!hasOtherBible) return SynchronousFuture(const <Json>[]);
+    final rangeRef = _rangeRef;
+    final counted = _counted;
+    return () async {
+      final all =
+          ((await runCommand(shelf, 'compare', {'ref': rangeRef, ...counted}))['editions'] as List)
+              .cast<Json>();
+      return [
+        for (final e in all)
+          // A machine translation has its own place on the page.
+          if (e['id'] != pack.info.id && !Shelf.isMachine(e['id'] as String)) e,
+      ];
+    }();
+  }
 
   /// What machines have made of the notes of this passage, by their number.
-  late final Future<Map<int, List<String>>> _translated = () async {
-    if (_isRange) return const <int, List<String>>{};
-    final out = <int, List<String>>{}, id = _pack.info.id;
-    for (final p in _shelf.packs) {
-      if (p.id != machineId(id, p.language)) continue;
-      final machine = await _shelf.open(p.id);
-      for (final at in machine.find(_ref)) {
-        for (final a in machine.annotationsOf(at)) {
-          final n = int.tryParse(a.data[noteOf] ?? '');
-          if (n != null && a.type == 'note') (out[n] ??= []).add(a.data['text'] ?? '');
+  Future<Map<int, List<String>>> _loadTranslated(Shelf shelf) {
+    final id = _pack.info.id;
+    if (_isRange || !shelf.packs.any((p) => p.id == machineId(id, p.language))) {
+      return SynchronousFuture(const <int, List<String>>{});
+    }
+    final ref = _ref;
+    return () async {
+      final out = <int, List<String>>{};
+      for (final p in shelf.packs) {
+        if (p.id != machineId(id, p.language)) continue;
+        final machine = await shelf.open(p.id);
+        for (final at in machine.find(ref)) {
+          for (final a in machine.annotationsOf(at)) {
+            final n = int.tryParse(a.data[noteOf] ?? '');
+            if (n != null && a.type == 'note') (out[n] ??= []).add(a.data['text'] ?? '');
+          }
         }
       }
-    }
-    return out;
-  }();
+      return out;
+    }();
+  }
 
   String get _shownRange => shownRange(_pack, widget.detail.passage, widget.detail.lastPassage);
 
@@ -233,22 +305,22 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final annotations = [
       for (var p = passage; p <= lastPassage; p++)
         for (final a in _pack.annotationsOf(p))
-          if (_noteTitles.containsKey(a.type)) a,
+          if (_noteTypes.contains(a.type)) a,
     ];
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
-    final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
-    final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
-    final ethics = ethicsLemmaLinks(
-      info.id,
-      _isRange ? '' : _ref,
-      forStore: shelf.forStore || storeBuild,
-    );
-    final historical = neoplatonicLinks(
-      info.id,
-      _isRange ? '' : _ref,
-      forStore: shelf.forStore || storeBuild,
-    );
+    final vnLinks = scripture
+        ? const <VeteraCommentaryLink>[]
+        : veteraCommentariesAt(info.id, _ref, _endRef);
+    final vnPrimary = scripture
+        ? const <VeteraCommentaryLink>[]
+        : veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
+    final ethics = scripture
+        ? const <EthicsLemmaLink>[]
+        : ethicsLemmaLinks(info.id, _isRange ? '' : _ref, forStore: shelf.forStore || storeBuild);
+    final historical = scripture
+        ? const <NeoplatonicLink>[]
+        : neoplatonicLinks(info.id, _isRange ? '' : _ref, forStore: shelf.forStore || storeBuild);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -487,24 +559,16 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
                   ...extractApparatus(_pack, p),
               ];
-              final overlappingEntries = overlappingApparatus(apparatus);
-              ApparatusEntry? entryOf(Annotation a) {
-                final text = (a.data['text'] ?? '').trim();
-                for (final e in apparatus) {
-                  if (e.type == a.type &&
-                      e.start == a.start &&
-                      e.end == a.end &&
-                      e.reading == text) {
-                    return e;
-                  }
-                }
-                for (final e in apparatus) {
-                  if (e.type == a.type && e.start == a.start && e.end == a.end) {
-                    return e;
-                  }
-                }
-                return null;
+              final overlappingEntries = overlappingApparatus(apparatus).toSet();
+              final byExact = <(String, int, int, String), ApparatusEntry>{};
+              final bySpan = <(String, int, int), ApparatusEntry>{};
+              for (final e in apparatus) {
+                byExact.putIfAbsent((e.type, e.start, e.end, e.reading), () => e);
+                bySpan.putIfAbsent((e.type, e.start, e.end), () => e);
               }
+              ApparatusEntry? entryOf(Annotation a) =>
+                  byExact[(a.type, a.start, a.end, (a.data['text'] ?? '').trim())] ??
+                  bySpan[(a.type, a.start, a.end)];
 
               final presentKinds = <VariantKind>{
                 for (final a in visibleReadings) ?entryOf(a)?.kind,
@@ -896,23 +960,25 @@ class _PassageDetailsState extends State<_PassageDetails> {
   );
 
   /// Whether one can say of the readings here which arose from which.
-  late final bool _hasOrder = () {
+  bool get _hasOrder => _cachedHasOrder ??= () {
     final Detail(:passage, :lastPassage) = widget.detail;
     return passage == lastPassage &&
-        TextStates.mayBeIn(_pack) &&
-        TextStates.of(_pack).places.any((p) => hasOrder(p) && passageOfPlace(_pack, p) == passage);
+        TextStates.hasPassageVariations(_pack, passage) &&
+        TextStates.of(_pack).placesIn(_pack, passage).any(hasOrder);
   }();
 
   /// The texts that the passage has in the manuscripts, hands and stages of which the edition tells.
-  late final List<Json> _versions = () {
+  List<Json> get _versions => _cachedVersions ??= () {
     final Detail(:passage, :lastPassage) = widget.detail;
-    if (passage != lastPassage || !TextStates.mayBeIn(_pack)) return const <Json>[];
+    if (passage != lastPassage || !TextStates.hasPassageVariations(_pack, passage)) {
+      return const <Json>[];
+    }
     final all = TextStates.of(_pack);
     return versionsJson(all, all.versionsOf(_pack, passage));
   }();
 
   /// Indices of bundled notes in [widget.detail.passage] for O(1) lookup.
-  late final Map<Annotation, int> _noteIndices = {
+  Map<Annotation, int> get _noteIndices => _cachedNoteIndices ??= {
     for (final (i, note) in notesOf(_pack, widget.detail.passage).indexed) note: i,
   };
 

@@ -6,6 +6,7 @@ import 'package:crispfolio/data/secrets.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/parts/interlinear_text.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -281,6 +282,26 @@ Future<void> tapWord(WidgetTester tester, String word) async {
   );
   final paragraph = find.descendant(of: text.first, matching: find.byType(RichText)).first;
   await tester.tapOnText(find.textRange.ofSubstring(word, descendentOf: paragraph));
+  await tester.pumpAndSettle();
+}
+
+/// Measure the visible line in either the canvas or accessible widget tree.
+/// Scope both searches to the reader so matching words in study tools do not count.
+List<Rect> interlinearRects(WidgetTester tester, String text) {
+  final rows = find.byType(InterlinearText);
+  final labels = find.descendant(of: rows, matching: find.text(text, findRichText: true));
+  return [
+    for (final row in rows.evaluate()) ...InterlinearText.lineRectsOf(row, text),
+    for (final box in tester.renderObjectList<RenderBox>(labels))
+      box.localToGlobal(Offset.zero) & box.size,
+  ];
+}
+
+/// Tap a visible line, including transliterations and translations.
+Future<void> tapInterlinear(WidgetTester tester, String text, {int index = 0}) async {
+  final rects = interlinearRects(tester, text);
+  expect(rects.length, greaterThan(index), reason: 'No interlinear line "$text" at index $index');
+  await tester.tapAt(rects[index].center);
   await tester.pumpAndSettle();
 }
 

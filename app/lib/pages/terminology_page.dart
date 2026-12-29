@@ -26,6 +26,8 @@ class TerminologyPage extends StatefulWidget {
 }
 
 class _TerminologyPageState extends State<TerminologyPage> {
+  static final _langSep = RegExp(r'[-_]');
+
   late final TerminologyConcordance _concordance = widget.concordance ?? TerminologyConcordance();
   late final TextEditingController _controller = TextEditingController(text: widget.initialQuery);
   final Map<String, TermReviewStatus> _overrides = {};
@@ -35,9 +37,10 @@ class _TerminologyPageState extends State<TerminologyPage> {
   bool _loading = false;
   List<TermAttestation> _extracted = const [];
   String? _loadedForId;
+  int _scanGeneration = 0;
 
   static bool _isRtl(String language, [String script = '']) {
-    final base = language.toLowerCase().split(RegExp(r'[-_]')).first;
+    final base = language.toLowerCase().split(_langSep).first;
     return script == 'Hebr' ||
         script == 'Arab' ||
         const {'ar', 'arb', 'ara', 'he', 'hbo', 'heb', 'jrb', 'fa', 'syc', 'arc'}.contains(base);
@@ -63,6 +66,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
 
   @override
   void dispose() {
+    _scanGeneration++;
     _controller.dispose();
     super.dispose();
   }
@@ -88,6 +92,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
 
   Future<void> _scan(TermConcept concept) async {
     if (_loadedForId == concept.id) return;
+    final generation = ++_scanGeneration;
     _loadedForId = concept.id;
     setState(() {
       _loading = true;
@@ -95,24 +100,78 @@ class _TerminologyPageState extends State<TerminologyPage> {
     });
     final shelf = ShelfScope.of(context);
     final langs = {for (final e in concept.expressions) e.language};
-    final packs = <Pack>[];
+    final found = <TermAttestation>[];
     for (final info in shelf.packs) {
+      if (!mounted || _scanGeneration != generation) return;
       if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
       final matches =
           langs.any((l) => servesLanguage(info.language, l)) ||
           (info.language == 'jrb' && (langs.contains('ar') || langs.contains('he')));
       if (!matches) continue;
+      Pack pack;
       try {
-        packs.add(await shelf.openTransient(info.id));
+        pack = await shelf.openTransient(info.id);
       } catch (_) {
         // Ignore packs that fail to open locally.
+        continue;
       }
+      if (!mounted || _scanGeneration != generation) return;
+      found.addAll(_concordance.extractAttestations([pack], concept));
+      await Future<void>.delayed(Duration.zero);
     }
-    if (!mounted || _loadedForId != concept.id) return;
+    if (!mounted || _scanGeneration != generation) return;
     setState(() {
-      _extracted = _concordance.extractAttestations(packs, concept);
+      _extracted = found;
       _loading = false;
     });
+  }
+
+  Widget _buildAttestationCard(BuildContext context, ThemeData theme, TermAttestation a) {
+    final status = _effectiveStatus(a);
+    final key = _attestationKey(a);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        title: Text('${a.editionTitle} · ${a.ref}'),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 4),
+            Text(
+              a.passageExcerpt,
+              style: readingStyle(context, a.language, 15),
+              textDirection: _isRtl(a.language) ? TextDirection.rtl : TextDirection.ltr,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              [
+                _statusLabel(status),
+                '${(a.confidence * 100).round()} %',
+                a.attribution,
+                a.licence,
+              ].where((s) => s.isNotEmpty).join(' · '),
+              style: theme.textTheme.bodySmall,
+            ),
+            if (status == TermReviewStatus.candidate)
+              TextButton.icon(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                icon: const Icon(Icons.check_circle_outline, size: 16),
+                label: Text(tr('Mark reviewed')),
+                onPressed: () => setState(() => _overrides[key] = TermReviewStatus.reviewed),
+              )
+            else if (_overrides.containsKey(key))
+              TextButton.icon(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                icon: const Icon(Icons.undo, size: 16),
+                label: Text(tr('Reset to suggestion')),
+                onPressed: () => setState(() => _overrides.remove(key)),
+              ),
+          ],
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => unawaited(openReader(context, a.editionId, ref: a.ref)),
+      ),
+    );
   }
 
   @override
@@ -128,10 +187,14 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final recorded = selected == null
         ? const <TermAttestation>[]
         : _concordance.attestationsFor(selected.id);
+    final extracted = selected != null && _loadedForId == selected.id
+        ? _extracted
+        : const <TermAttestation>[];
+    final recordedKeys = <(String, String)>{for (final r in recorded) (r.editionId, r.ref)};
     final allAttestations = <TermAttestation>[
       ...recorded,
-      for (final cand in _extracted)
-        if (!recorded.any((r) => r.editionId == cand.editionId && r.ref == cand.ref)) cand,
+      for (final cand in extracted)
+        if (!recordedKeys.contains((cand.editionId, cand.ref))) cand,
     ];
     final attestations = _statusFilter == null
         ? allAttestations
@@ -139,183 +202,133 @@ class _TerminologyPageState extends State<TerminologyPage> {
             for (final a in allAttestations)
               if (_effectiveStatus(a) == _statusFilter) a,
           ];
+    final loading = _loading || (selected != null && _loadedForId != selected.id);
+    final showCards = selected != null && !loading && attestations.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Terminology concordance'))),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.all(16),
-        children: [
-          TextField(
-            controller: _controller,
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search),
-              hintText: tr('Search Arabic, Hebrew, Greek or Latin term…'),
-              suffixIcon: _query.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: tr('Clear'),
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        _controller.clear();
-                        setState(() {
-                          _query = '';
-                          _loadedForId = null;
-                        });
-                      },
-                    ),
-            ),
-            onChanged: (value) => setState(() {
-              _query = value.trim();
-              _loadedForId = null;
-            }),
-          ),
-          const SizedBox(height: 12),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final (idx, c) in concepts.indexed) ...[
-                  if (idx > 0) const SizedBox(width: 8),
-                  ChoiceChip(
-                    label: Text(c.label),
-                    selected: selected?.id == c.id,
-                    onSelected: (_) => setState(() {
-                      _selectedId = c.id;
-                      _statusFilter = null;
-                      _loadedForId = null;
-                    }),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          if (selected == null) ...[
-            const SizedBox(height: 24),
-            Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium),
-          ] else ...[
-            const SizedBox(height: 16),
-            Text(selected.label, style: theme.textTheme.titleLarge),
-            if (selected.domain.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(selected.domain, style: theme.textTheme.bodySmall),
-              ),
-            if (selected.sense.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(selected.sense, style: theme.textTheme.bodyMedium),
-              ),
-            const SizedBox(height: 12),
-            Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final e in selected.expressions)
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 320),
-                    child: Chip(
-                      label: Text(
-                        [
-                          '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
-                          if (e.transliteration.isNotEmpty) e.transliteration,
-                        ].join(' · '),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
-            if (allAttestations.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  FilterChip(
-                    label: Text(tr('All')),
-                    selected: _statusFilter == null,
-                    onSelected: (_) => setState(() => _statusFilter = null),
-                  ),
-                  for (final status in TermReviewStatus.values)
-                    FilterChip(
-                      label: Text(_statusLabel(status)),
-                      selected: _statusFilter == status,
-                      onSelected: (on) => setState(() => _statusFilter = on ? status : null),
-                    ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 6),
-            if (_loading)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (attestations.isEmpty)
-              Text(
-                tr('No installed edition attests this term yet.'),
-                style: theme.textTheme.bodyMedium,
-              )
-            else
-              for (final a in attestations)
-                Builder(
-                  builder: (context) {
-                    final status = _effectiveStatus(a);
-                    final key = _attestationKey(a);
-                    return Card(
-                      margin: const EdgeInsets.only(bottom: 10),
-                      child: ListTile(
-                        title: Text('${a.editionTitle} · ${a.ref}'),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 4),
-                            Text(
-                              a.passageExcerpt,
-                              style: readingStyle(context, a.language, 15),
-                              textDirection: _isRtl(a.language)
-                                  ? TextDirection.rtl
-                                  : TextDirection.ltr,
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              [
-                                _statusLabel(status),
-                                '${(a.confidence * 100).round()} %',
-                                a.attribution,
-                                a.licence,
-                              ].where((s) => s.isNotEmpty).join(' · '),
-                              style: theme.textTheme.bodySmall,
-                            ),
-                            if (status == TermReviewStatus.candidate)
-                              TextButton.icon(
-                                style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                                icon: const Icon(Icons.check_circle_outline, size: 16),
-                                label: Text(tr('Mark reviewed')),
-                                onPressed: () =>
-                                    setState(() => _overrides[key] = TermReviewStatus.reviewed),
-                              )
-                            else if (_overrides.containsKey(key))
-                              TextButton.icon(
-                                style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                                icon: const Icon(Icons.undo, size: 16),
-                                label: Text(tr('Reset to suggestion')),
-                                onPressed: () => setState(() => _overrides.remove(key)),
-                              ),
-                          ],
+        itemCount: 1 + (showCards ? attestations.length : 0),
+        itemBuilder: (context, index) {
+          if (index > 0) {
+            return _buildAttestationCard(context, theme, attestations[index - 1]);
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                controller: _controller,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: tr('Search Arabic, Hebrew, Greek or Latin term…'),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: tr('Clear'),
+                          icon: const Icon(Icons.clear),
+                          onPressed: () {
+                            _controller.clear();
+                            setState(() => _query = '');
+                          },
                         ),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => unawaited(openReader(context, a.editionId, ref: a.ref)),
-                      ),
-                    );
-                  },
                 ),
-          ],
-        ],
+                onChanged: (value) => setState(() => _query = value.trim()),
+              ),
+              const SizedBox(height: 12),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final (idx, c) in concepts.indexed) ...[
+                      if (idx > 0) const SizedBox(width: 8),
+                      ChoiceChip(
+                        label: Text(c.label),
+                        selected: selected?.id == c.id,
+                        onSelected: (_) => setState(() {
+                          _selectedId = c.id;
+                          _statusFilter = null;
+                        }),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (selected == null) ...[
+                const SizedBox(height: 24),
+                Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium),
+              ] else ...[
+                const SizedBox(height: 16),
+                Text(selected.label, style: theme.textTheme.titleLarge),
+                if (selected.domain.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(selected.domain, style: theme.textTheme.bodySmall),
+                  ),
+                if (selected.sense.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(selected.sense, style: theme.textTheme.bodyMedium),
+                  ),
+                const SizedBox(height: 12),
+                Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final e in selected.expressions)
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 320),
+                        child: Chip(
+                          label: Text(
+                            [
+                              '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
+                              if (e.transliteration.isNotEmpty) e.transliteration,
+                            ].join(' · '),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
+                if (allAttestations.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      FilterChip(
+                        label: Text(tr('All')),
+                        selected: _statusFilter == null,
+                        onSelected: (_) => setState(() => _statusFilter = null),
+                      ),
+                      for (final status in TermReviewStatus.values)
+                        FilterChip(
+                          label: Text(_statusLabel(status)),
+                          selected: _statusFilter == status,
+                          onSelected: (on) => setState(() => _statusFilter = on ? status : null),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 6),
+                if (loading)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else if (attestations.isEmpty)
+                  Text(
+                    tr('No installed edition attests this term yet.'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
