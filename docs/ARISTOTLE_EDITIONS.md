@@ -242,8 +242,17 @@ The bilingual concordance looks up a folded form or lemma in the selected
 linked editions, in either direction. Attestations retain edition IDs, actual
 passage references, and token positions; doubt is excluded by default and
 counted separately when requested. A multi-pair core query can filter by
-source author; the reader's current interface is pair-scoped. It performs no
-new word alignment and does not infer a dictionary from chapter boundaries.
+source author. The all-text search and the pair reader now open a library
+concordance with source/target language and author filters. It inventories
+installed target layer names, reads candidate pairs sequentially, and searches
+folded form and lemma postings (legacy lemma layers are normalized by distinct
+term). Direct edition links are preferred over generic language/Strong layers;
+generic links are eligible only within compatible works. Capped examples retain
+both edition IDs and guarded passage-local anchors; counts include all examined
+linked editions, not independent translations. Unreadable editions are reported,
+and cancellation discards unfinished results. It performs no new word alignment
+and does not infer a dictionary from chapter boundaries. Large-library timing
+and memory on physical devices still need measurement.
 
 On the immutable Greek and Peters payloads above, the existing projection
 check reproduced 571/581 vs 345/581 held-out English-to-Greek chapter matches,
