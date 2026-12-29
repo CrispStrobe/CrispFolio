@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:folio_import/src/collections.dart';
 import 'package:folio_import/src/mtp.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/src/edition_switch.dart' show canSwitchEdition, editionPassages;
+import 'package:folio_tools/src/edition_switch.dart'
+    show canSwitchEdition, editionPassages, editionRenumbered;
 import 'package:test/test.dart';
 
 const _ma = 'tlg0016.tlg001.macaulay-eng1';
@@ -262,34 +263,98 @@ void main() {
   }
 
   // Optional local audit. Supply one pack reference per line, in reading order.
-  final lysias = Platform.environment['FOLIO_LYSIAS_STAGE'];
-  if (lysias != null) {
-    test('all 34 Lysias pairs share unique bidirectional section addresses', () async {
+  test('Attic orators keep native addresses and reject partial groups', () {
+    Pack text(String work, String language, List<String> refs) =>
+        _pack('tlg$work.perseus-${language}2', refs);
+    final gr = text('0010.tlg021', 'grc', ['268', '269']);
+    final en = text('0010.tlg021', 'eng', ['269', '269a']);
+    expect(editionPassages(gr, 0, en)!.reference, '269');
+    expect(editionPassages(en, 0, gr)!.reference, '268');
+    expect(editionPassages(gr, 1, en)!.reference, '269a');
+    expect(editionPassages(gr, 1, text('0010.tlg021', 'eng', ['269'])), isNull);
+    expect(editionRenumbered(gr.info, '269', en.info), isTrue);
+    expect(editionRenumbered(ma.info, '1.1', en.info), isFalse);
+    final passage = text('0027.tlg004', 'grc', ['8']);
+    expect(
+      editionPassages(passage, 0, text('0027.tlg004', 'eng', ['Narrative_Proof.8']))!.reference,
+      'Narrative_Proof.8',
+    );
+    expect(editionPassages(passage, 0, text('0027.tlg004', 'eng', ['Intro.8'])), isNull);
+    final decree = text('0034.tlg001', 'eng', ['119']);
+    final both = text('0034.tlg001', 'grc', ['119.decree and inscription', '119.p1']);
+    expect(editionPassages(decree, 0, both)!.passages, [0, 1]);
+    expect(editionPassages(both, 1, decree)!.passages, [0]);
+    final partial = text('0034.tlg001', 'grc', ['119.p1']);
+    expect(editionPassages(decree, 0, partial), isNull);
+    expect(editionPassages(partial, 0, decree), isNull);
+    expect(
+      editionPassages(
+        text('0030.tlg001', 'grc', ['frag_3a.head1']),
+        0,
+        text('0030.tlg001', 'eng', ['frag_3a']),
+      )!.reference,
+      'frag_3a',
+    );
+  });
+
+  final orators = Platform.environment['FOLIO_ORATORS_STAGE'];
+  if (orators != null) {
+    test('Attic orator editions switch only at reversible passages', () async {
       final collection = collections.singleWhere((c) => c.id == 'perseus-greek');
       final works = await worksOf(collection);
-      var sections = 0;
-      for (var n = 1; n <= 34; n++) {
-        final stem = 'tlg0540.tlg${n.toString().padLeft(3, '0')}.perseus-';
-        Future<Pack> load(String version) async {
-          final work = works.singleWhere((w) => w.id == '$stem$version');
+      const authors = {
+        'tlg0540',
+        'tlg0010',
+        'tlg0014',
+        'tlg0017',
+        'tlg0026',
+        'tlg0027',
+        'tlg0028',
+        'tlg0029',
+        'tlg0030',
+        'tlg0034',
+      };
+      var greekHits = 0, englishHits = 0, pairs = 0;
+      for (final greek in works.where(
+        (w) => authors.contains(w.id.split('.').first) && w.id.contains('-grc'),
+      )) {
+        Future<Pack> load(String id) async {
+          final work = works.singleWhere((w) => w.id == id);
           final result = await collection.entry(work).build((uri, {range}) async {
             expect(uri.path, endsWith('/${work.id}.xml'));
-            return File('$lysias/${work.id}.xml').readAsBytes();
+            return File('$orators/${work.id}.xml').readAsBytes();
           });
           return Pack.open(result.pack.build());
         }
 
-        final gr = await load('grc2'), en = await load('eng2');
-        expect(gr.passageCount, greaterThan(0));
-        expect(gr.passageCount, en.passageCount);
-        for (var i = 0; i < gr.passageCount; i++) {
-          final hit = editionPassages(gr, i, en)!;
-          expect(hit.exact, isTrue);
-          expect(editionPassages(en, hit.passages.single, gr)!.passages, [i]);
+        final gr = await load(greek.id), en = await load(greek.id.replaceFirst('-grc', '-eng'));
+        pairs++;
+        for (final (source, target) in [(gr, en), (en, gr)]) {
+          for (var i = 0; i < source.passageCount; i++) {
+            final hit = editionPassages(source, i, target);
+            if (hit == null) {
+              final ref = source.refs[i];
+              final heading = RegExp(r'^(?:[0-9]+\.)?head1$').hasMatch(ref);
+              final numeral =
+                  source.info.id == 'tlg0014.tlg062.perseus-grc2' && ref.endsWith('.p1');
+              final fragment =
+                  source.info.id == 'tlg0030.tlg003.perseus-grc2' &&
+                  const {'30', 'frag_36'}.contains(ref);
+              expect(heading || numeral || fragment, isTrue, reason: '${source.info.id} $ref');
+              continue;
+            }
+            for (final j in hit.passages) {
+              expect(editionPassages(target, j, source)!.passages, contains(i));
+            }
+            if (source == gr) {
+              greekHits++;
+            } else {
+              englishHits++;
+            }
+          }
         }
-        sections += gr.passageCount;
       }
-      expect(sections, 1116);
+      expect((pairs, greekHits, englishHits), (162, 9935, 9934));
     }, timeout: const Timeout(Duration(minutes: 2)));
   }
 
