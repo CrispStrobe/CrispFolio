@@ -29,9 +29,15 @@ const frenchMessages = {
   "Sanskrit philosophy · Ambuda": "Philosophie en sanskrit · Ambuda",
   "Devanagari texts from historical editions. First proofing pass.":
       "Textes en dévanagari tirés d’éditions historiques. Première relecture.",
-  "Sanskrit philosophy · SARIT": "Philosophie en sanskrit · SARIT",
-  "IAST editions with original commentary. Optional Tier B downloads.":
-      "Éditions en IAST avec commentaire original. Téléchargements facultatifs de catégorie B.",
+  "Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts":
+      "Philosophie et poésie en sanskrit · SARIT et Ancient Buddhist Texts",
+  "IAST editions, commentaries and Cowell’s English Buddhacarita. Optional Tier B.": "Éditions en IAST, commentaires et traduction anglaise du Buddhacarita par Cowell. Niveau B facultatif.",
+  "CC BY-SA 3.0 or 4.0 per edition": "CC BY-SA 3.0 ou 4.0 selon l’édition",
+  "Unknown Buddhacarita verse boundary": "Limite de vers inconnue dans le Buddhacarita",
+  "Repeated Buddhacarita address {0}": "Référence répétée dans le Buddhacarita {0}",
+  "Missing or repeated Cowell address": "Référence manquante ou répétée chez Cowell",
+  "Invalid Cowell correspondence": "Correspondance incorrecte chez Cowell",
+  "Empty Cowell passage": "Passage vide chez Cowell",
   "Historical translation with separately credited additions":
       "Traduction historique avec ajouts attribués séparément",
   "Historical translation with separately credited additions (partial)":
