@@ -87,6 +87,8 @@ class _CollationPageState extends State<CollationPage> {
   bool _expandAbbreviations = false;
   bool _onlyOverlapping = false;
   VariantKind? _variantKind;
+  final Map<String, Pack> _extraWitnesses = {};
+  int _extraVersion = 0;
 
   /// The result, once there is one, or why there is none.
   ({CollationReport report, Pack witness, List<FolioPage> witnessPages, int unrecorded, int lost})?
@@ -104,6 +106,7 @@ class _CollationPageState extends State<CollationPage> {
   (CollationReport?, bool, CollationKind?, List<CollationFlag>, List<CollationKind>)? _viewCache;
   (
     Object?,
+    int,
     List<String>,
     Map<String, WitnessParallelView>,
     Set<VariantKind>,
@@ -173,16 +176,16 @@ class _CollationPageState extends State<CollationPage> {
       return (refs: const [], views: const {}, presentVariantKinds: const {}, overlaps: const {});
     }
     final cached = _apparatusCache;
-    if (cached != null && identical(cached.$1, data)) {
+    if (cached != null && identical(cached.$1, data) && cached.$2 == _extraVersion) {
       return (
-        refs: cached.$2,
-        views: cached.$3,
-        presentVariantKinds: cached.$4,
-        overlaps: cached.$5,
+        refs: cached.$3,
+        views: cached.$4,
+        presentVariantKinds: cached.$5,
+        overlaps: cached.$6,
       );
     }
     final isSelf = _choice == _selfEditionChoice;
-    final packs = isSelf ? [widget.pack] : [widget.pack, data.witness];
+    final packs = <Pack>[widget.pack, if (!isSelf) data.witness, ..._extraWitnesses.values];
     final seen = <String>{};
     final refs = <String>[];
     for (final f in data.report.flags) {
@@ -218,7 +221,7 @@ class _CollationPageState extends State<CollationPage> {
         overlaps[s] = ov.isEmpty ? const <ApparatusEntry>{} : ov.toSet();
       }
     }
-    _apparatusCache = (data, refs, views, presentVariantKinds, overlaps);
+    _apparatusCache = (data, _extraVersion, refs, views, presentVariantKinds, overlaps);
     return (refs: refs, views: views, presentVariantKinds: presentVariantKinds, overlaps: overlaps);
   }
 
@@ -247,6 +250,27 @@ class _CollationPageState extends State<CollationPage> {
     return visible;
   }
 
+  Future<void> _toggleExtraWitness(Shelf shelf, String id) async {
+    if (_extraWitnesses.containsKey(id)) {
+      setState(() {
+        _extraWitnesses.remove(id);
+        _extraVersion++;
+      });
+      return;
+    }
+    final choiceAtStart = _choice;
+    try {
+      final pack = await shelf.open(id);
+      if (!mounted || _choice != choiceAtStart) return;
+      setState(() {
+        _extraWitnesses[id] = pack;
+        _extraVersion++;
+      });
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -271,6 +295,8 @@ class _CollationPageState extends State<CollationPage> {
     _choice = choice;
     _kind = null;
     _variantKind = null;
+    _extraWitnesses.remove(choice);
+    _extraVersion++;
     _apparatusCache = null;
     _apparatusFilterCache = null;
     unawaited(_run(shelf, choice));
@@ -565,6 +591,21 @@ class _CollationPageState extends State<CollationPage> {
                 ),
                 child: Text(snap.anchor.citation, style: theme.textTheme.labelSmall),
               ),
+            if (snap.anchor.canvas.isNotEmpty)
+              Tooltip(
+                message: snap.anchor.canvas,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer,
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  ),
+                  child: Text(
+                    'IIIF',
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.onSecondaryContainer),
+                  ),
+                ),
+              ),
           ],
         ),
         const SizedBox(height: 4),
@@ -796,37 +837,69 @@ class _CollationPageState extends State<CollationPage> {
                                     ],
                                   )
                                 else if (report != null)
-                                  Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
                                     children: [
-                                      FilterChip(
-                                        label: Text(tr('Expand abbreviations')),
-                                        selected: _expandAbbreviations,
-                                        onSelected: (v) => setState(() => _expandAbbreviations = v),
-                                      ),
-                                      FilterChip(
-                                        label: Text(tr('Overlapping only')),
-                                        selected: _onlyOverlapping,
-                                        onSelected: (v) => setState(() => _onlyOverlapping = v),
-                                      ),
-                                      if (presentVariantKinds.length > 1) ...[
-                                        ChoiceChip(
-                                          label: Text(tr('All variants')),
-                                          selected: _variantKind == null,
-                                          onSelected: (_) => setState(() => _variantKind = null),
+                                      if (options.any(
+                                        (o) => o.id != _choice && o.id != _selfEditionChoice,
+                                      )) ...[
+                                        Text(
+                                          tr('Additional witnesses'),
+                                          style: theme.textTheme.labelSmall,
                                         ),
-                                        for (final k in VariantKind.values)
-                                          if (presentVariantKinds.contains(k))
-                                            ChoiceChip(
-                                              label: Text(_variantKindLabel(k)),
-                                              selected: _variantKind == k,
-                                              onSelected: (_) => setState(
-                                                () => _variantKind = _variantKind == k ? null : k,
-                                              ),
-                                            ),
+                                        const SizedBox(height: 6),
+                                        Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          children: [
+                                            for (final o in options)
+                                              if (o.id != _choice && o.id != _selfEditionChoice)
+                                                FilterChip(
+                                                  label: Text(o.label),
+                                                  selected: _extraWitnesses.containsKey(o.id),
+                                                  onSelected: (_) =>
+                                                      unawaited(_toggleExtraWitness(shelf, o.id)),
+                                                ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 10),
                                       ],
+                                      Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        crossAxisAlignment: WrapCrossAlignment.center,
+                                        children: [
+                                          FilterChip(
+                                            label: Text(tr('Expand abbreviations')),
+                                            selected: _expandAbbreviations,
+                                            onSelected: (v) =>
+                                                setState(() => _expandAbbreviations = v),
+                                          ),
+                                          FilterChip(
+                                            label: Text(tr('Overlapping only')),
+                                            selected: _onlyOverlapping,
+                                            onSelected: (v) => setState(() => _onlyOverlapping = v),
+                                          ),
+                                          if (presentVariantKinds.length > 1) ...[
+                                            ChoiceChip(
+                                              label: Text(tr('All variants')),
+                                              selected: _variantKind == null,
+                                              onSelected: (_) =>
+                                                  setState(() => _variantKind = null),
+                                            ),
+                                            for (final k in VariantKind.values)
+                                              if (presentVariantKinds.contains(k))
+                                                ChoiceChip(
+                                                  label: Text(_variantKindLabel(k)),
+                                                  selected: _variantKind == k,
+                                                  onSelected: (_) => setState(
+                                                    () =>
+                                                        _variantKind = _variantKind == k ? null : k,
+                                                  ),
+                                                ),
+                                          ],
+                                        ],
+                                      ),
                                     ],
                                   ),
                                 if (_mode == _CollationMode.diff &&

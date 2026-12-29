@@ -2069,4 +2069,5 @@ const german = {
   'Expand abbreviations': 'Abkürzungen auflösen',
   'Overlapping': 'Überlappend',
   'No matching apparatus entries.': 'Keine passenden Apparateinträge.',
+  'Additional witnesses': 'Weitere Zeugen',
 };

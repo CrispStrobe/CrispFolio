@@ -2060,4 +2060,5 @@ const french = {
   'Expand abbreviations': 'Développer les abréviations',
   'Overlapping': 'Chevauchement',
   'No matching apparatus entries.': 'Aucune entrée d’apparat correspondante.',
+  'Additional witnesses': 'Témoins supplémentaires',
 };
