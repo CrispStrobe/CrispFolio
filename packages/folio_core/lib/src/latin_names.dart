@@ -1,0 +1,176 @@
+import 'fold.dart';
+
+/// Frequent Vulgate names. Preserve alternative spellings and avoid assigning
+/// a syntactic case to an indeclinable name from spelling alone.
+typedef LatinNameReading = ({String lemma, String form, String features, String pos});
+
+final _names = _index();
+
+Map<String, List<LatinNameReading>> _index() {
+  final out = <String, List<LatinNameReading>>{};
+  void add(String form, String lemma, [String cases = '', String number = 'Sing']) {
+    final key = fold(form, 'la');
+    for (final c in cases.split(' ')) {
+      (out[key] ??= []).add((
+        lemma: lemma,
+        form: form,
+        pos: 'name',
+        features: c.isEmpty ? '' : 'Case=$c|Number=$number',
+      ));
+    }
+  }
+
+  for (final name in const [
+    'Israël',
+    'Jerusalem',
+    'Juda',
+    'Saul',
+    'Jacob',
+    'Aaron',
+    'Joseph',
+    'Josue',
+    'Abraham',
+    'Isaac',
+    'David',
+    'Samuel',
+    'Benjamin',
+    'Sion',
+    'Ephraim',
+    'Manasses',
+    'Ruben',
+    'Levi',
+    'Gad',
+    'Dan',
+    'Asher',
+    'Naphthali',
+    'Esau',
+    'Abel',
+    'Noë',
+    'Sem',
+    'Cham',
+    'Lot',
+    'Salomon',
+    'Bethlehem',
+    'Chanaan',
+    'Sinai',
+    'Jericho',
+    'Moab',
+    'Edom',
+    'Madian',
+    'Sichem',
+    'Bethel',
+    'Hebron',
+    'Galaad',
+    'Rama',
+    'Baal',
+    'Nabuchodonosor',
+    'Ezechiel',
+    'Daniel',
+    'Michael',
+    // Spellings in the Clementine text, including indeclinable forms
+    // beside names that sometimes take Latin or Greek case endings.
+    'Joab', 'Jonathan', 'Ammon', 'Absalom', 'Jeroboam', 'Achab', 'Josaphat',
+    'Joas', 'Job', 'Abner', 'Basan', 'Sadoc', 'Jehu', 'Abimelech', 'Nephthali',
+    'Asa', 'Joram', 'Abram', 'Gabaa', 'Semei', 'Zabulon', 'Roboam', 'Asaph',
+    'Joakim', 'Aser', 'Eleazar', 'Aman', 'Adam', 'Balaam', 'Nathan', 'Core',
+    'Caleb', 'Assur', 'Issachar', 'Caath', 'Amalec', 'Seir', 'Hesebon', 'Achaz',
+    'Isai', 'Merari', 'Nun', 'Emath', 'Gabaon', 'Geth', 'Hiram', 'Silo',
+    'Esther', 'Johanan', 'Rachel', 'Sehon', 'Heli', 'Bersabee', 'Laban',
+    'Abiathar', 'Sellum', 'Judith', 'Balac', 'Ramoth', 'Samson', 'Jezrahel',
+    'Philisthiim', 'Simeon', 'Gedeon',
+  ]) {
+    add(name, name);
+  }
+  // A Hebrew spelling alone need not indicate the case. In particular
+  // Manasse occurs as a subject, as a dependent of caput, and after prepositions.
+  add('Manasse', 'Manasses');
+  add('Manassen', 'Manasses', 'Acc');
+  add('Israëli', 'Israël', 'Dat');
+  add('Israëlem', 'Israël', 'Acc');
+  add('Israëlis', 'Israël', 'Gen');
+  add('Davidi', 'David', 'Dat');
+  add('Abrahæ', 'Abraham', 'Gen Dat');
+  add('Ninive', 'Ninive');
+  add('Niniven', 'Ninive', 'Acc');
+  for (final name in ['Salomon', 'Gedeon', 'Simeon']) {
+    add('${name}is', name, 'Gen');
+    add('${name}i', name, 'Dat');
+  }
+  add('Salomonem', 'Salomon', 'Acc');
+  add('Salomone', 'Salomon', 'Abl');
+  add('Simeone', 'Simeon', 'Abl');
+
+  // Judah and Judas cannot be distinguished by their oblique forms.
+  add('Judam', 'Juda', 'Acc');
+  add('Judæ', 'Juda', 'Gen Dat');
+  add('Jonathan', 'Jonathas', 'Acc');
+  for (final stem in const [
+    'Jud',
+    'Jonath',
+    'Jeremi',
+    'Ezechi',
+    'Eli',
+    'Tobi',
+    'Isai',
+    'Sedeci',
+    'Azari',
+    'Zachari',
+    'Josi',
+  ]) {
+    final lemma = '${stem}as';
+    add(lemma, lemma, 'Nom');
+    add('$stemæ', lemma, 'Gen Dat');
+    add('${stem}a', lemma, 'Abl Voc');
+    if (stem != 'Jonath') add('${stem}am', lemma, 'Acc');
+  }
+  for (final stem in const ['Samari', 'Judæ', 'Galilæ', 'Antiochi']) {
+    final lemma = '${stem}a';
+    add(lemma, lemma, 'Nom Abl Voc');
+    add('$stemæ', lemma, 'Gen Dat');
+    add('${stem}am', lemma, 'Acc');
+  }
+  // The text uses both the singular and plural forms of Jerusalem.
+  add('Jerosolyma', 'Jerosolyma');
+  add('Jerosolymam', 'Jerosolyma', 'Acc');
+  add('Jerosolymæ', 'Jerosolyma', 'Gen Dat');
+  add('Jerosolymis', 'Jerosolyma', 'Dat Abl Loc', 'Plur');
+  add('Jerosolymorum', 'Jerosolyma', 'Gen', 'Plur');
+
+  for (final stem in const ['Assyri', 'Chaldæ', 'Amorrhæ', 'Ægypti', 'Judæ']) {
+    final lemma = '${stem}us';
+    add(lemma, lemma, 'Nom');
+    add('${stem}um', lemma, 'Acc');
+    add('${stem}o', lemma, 'Dat Abl');
+    add('${stem}i', lemma, 'Gen');
+    add('${stem}i', lemma, 'Nom Voc', 'Plur');
+    add('${stem}os', lemma, 'Acc', 'Plur');
+    add('${stem}is', lemma, 'Dat Abl', 'Plur');
+    add('${stem}orum', lemma, 'Gen', 'Plur');
+  }
+  add('Philisthinorum', 'Philisthini', 'Gen', 'Plur');
+  add('Jesus', 'Jesus', 'Nom');
+  add('Jesu', 'Jesus', 'Gen Dat Abl Voc');
+  add('Jesum', 'Jesus', 'Acc');
+  add('Moyses', 'Moyses', 'Nom Voc');
+  add('Moysi', 'Moyses', 'Dat');
+  add('Moysen', 'Moyses', 'Acc');
+  add('Moysem', 'Moyses', 'Acc');
+  add('Moyse', 'Moyses', 'Abl');
+  add('Moysis', 'Moyses', 'Gen');
+  for (final (lemma, stem) in const [
+    ('Simon', 'Simon'),
+    ('Joannes', 'Joann'),
+    ('Babylon', 'Babylon'),
+    ('Pharao', 'Pharaon'),
+    ('Jordanis', 'Jordan'),
+  ]) {
+    add(lemma, lemma, 'Nom Voc');
+    add('${stem}is', lemma, 'Gen');
+    add('${stem}i', lemma, 'Dat');
+    add('${stem}em', lemma, 'Acc');
+    add('${stem}e', lemma, 'Abl');
+  }
+  return out;
+}
+
+List<LatinNameReading> latinNames(String folded) => _names[folded] ?? const [];

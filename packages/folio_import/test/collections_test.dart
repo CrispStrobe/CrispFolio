@@ -1712,7 +1712,17 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(219));
+      expect(
+        scta,
+        hasLength(207),
+      ); // Unfiltered mixed/restricted downloads withheld until publication.
+      expect(scta.any((w) => w.id == 'scta.wodehamlectura'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.qda'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.hispanusdeanima'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.dinkelsbuhllectura'), isFalse);
+      final partial = scta.singleWhere((w) => w.id == 'scta.hiltalingencommentary');
+      expect(partial.edition, contains('27/35'));
+      expect(partial.place, startsWith('authors/'));
       final alias = bonaventure.singleWhere((w) => w.id == 'bonaventure.sentences-scta');
       final witness = scta.singleWhere((w) => w.id == 'scta.bonaventurecommentary');
       expect(alias.place, witness.place);
@@ -2152,7 +2162,11 @@ void main() {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 13 : 49));
+      final textorCount = works
+          .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
+          .length;
+      expect(textorCount, anyOf(0, 11)); // Staged metadata is not exposed until verified publication.
+      expect(works, hasLength(store ? 13 : 49 + textorCount));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2164,8 +2178,12 @@ void main() {
           }
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
-          expect(path, endsWith('-tei.xml'));
-          if (work.id.startsWith('medieval-tei-research.lta-')) {
+          final textor = work.id.startsWith('medieval-tei-research.textor-');
+          expect(path, endsWith(textor ? '-tei.xml.gz' : '-tei.xml'));
+          if (textor) {
+            expect(entry.info().licence.id, 'CC-BY-NC-SA-4.0');
+            expect(work.language, 'la');
+          } else if (work.id.startsWith('medieval-tei-research.lta-')) {
             expect(entry.info().licence.id, 'CC-BY-NC-4.0');
             expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
           } else {

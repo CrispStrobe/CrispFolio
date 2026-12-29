@@ -7,6 +7,8 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
+
 /// Licence and words that identify it. LGPL is allowed by the project's rules
 /// but cannot be met by a store build that links statically, so it needs a
 /// decision each time and is not on the list.
@@ -57,6 +59,80 @@ bool _clearanceLedger(File file) {
   return false;
 }
 
+/// A held witness must point to the same file and reader as its audit record.
+bool validOtzarHolds(Object? value) {
+  if (value is! List<Object?> || value.isEmpty) return false;
+  final seen = <String>{};
+  const fields = {
+    'kind',
+    'reader_id',
+    'path',
+    'sha256',
+    'claimed_licence',
+    'status',
+    'provider',
+    'source',
+    'version',
+    'provenance_evidence',
+    'upstream_terms',
+    'reason',
+  };
+  for (final row in value) {
+    if (row is! Map<String, Object?> ||
+        row.length != 2 ||
+        utf8.encode(jsonEncode(row)).length > 4096) {
+      return false;
+    }
+    final hold = row['hold'], evidence = row['evidence'];
+    if (hold is! Map<String, Object?> ||
+        evidence is! Map<String, Object?> ||
+        !hold.keys.every(fields.contains) ||
+        !hold.values.every((v) => v is String) ||
+        hold['status'] != 'hold' ||
+        hold['kind'] != 'pinned') {
+      return false;
+    }
+    final id = hold['reader_id'], digest = hold['sha256'], ids = evidence['reader_ids'];
+    const evidenceFields = {
+      'variant',
+      'reader_ids',
+      'path',
+      'sha256',
+      'claimed_licence',
+      'edition',
+      'export_url',
+      'api',
+      'version',
+      'source',
+      'label',
+      'version_notes',
+      'provider',
+      'review_status',
+    };
+    if (id is! String ||
+        id.isEmpty ||
+        !seen.add(id) ||
+        digest is! String ||
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest) ||
+        ids is! List<Object?> ||
+        ids.length != 1 ||
+        ids.single != id ||
+        !evidence.keys.every(evidenceFields.contains) ||
+        evidence.entries.any(
+          (e) => e.key != 'reader_ids' && e.value != null && e.value is! String,
+        ) ||
+        [
+          'sha256',
+          'path',
+          'claimed_licence',
+          'provider',
+        ].any((k) => hold[k] == null || hold[k] != evidence[k])) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /// Independent Judaica edition metadata grows with verified editions. Bound each
 /// metadata record independently so no text payloads can enter the registry.
 bool _judaicaRegistry(File file) {
@@ -67,6 +143,10 @@ bool _judaicaRegistry(File file) {
       for (final e in registry.entries)
         if (e.key != 'works') e.key: e.value,
     };
+    if (file.path.endsWith('otzar_next_editions.json') &&
+        !validOtzarHolds(header.remove('upstream_rights_holds'))) {
+      return false;
+    }
     if (utf8.encode(jsonEncode(header)).length > 4096) return false;
     final seen = <String>{};
     final hex64 = RegExp(r'^[a-f0-9]{64}$');
@@ -332,7 +412,12 @@ void main(List<String> arguments) {
     }
     if (path == 'tool/hf_clearance.json') {
       if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
-    } else if (path == 'tool/torahcloud_editions.json' || path == 'tool/otzar_gap_editions.json') {
+    } else if (const {
+      'tool/torahcloud_editions.json',
+      'tool/otzar_gap_editions.json',
+      'tool/otzar_next_editions.json',
+      'tool/otzar_radak_editions.json',
+    }.contains(path)) {
       if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
     } else if (path == 'tool/otzar_upstream_rights_audit.json') {
       if (!validOtzarAudit(jsonDecode(file.readAsStringSync()))) {
@@ -341,6 +426,12 @@ void main(List<String> arguments) {
     } else if (path == 'tool/vetera_library_inventory.json') {
       if (!validVeteraInventory(jsonDecode(file.readAsStringSync()))) {
         problems.add('$path: invalid Vetera edition metadata');
+      }
+    } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
+      // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '199febc3da444d8877e367764084c93f4c3f8ae468bade37cdc9cdfb71c29b99') {
+        problems.add('$path: review regenerated Latin data and its licence');
       }
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');

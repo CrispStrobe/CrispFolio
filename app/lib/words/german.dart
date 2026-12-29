@@ -565,6 +565,7 @@ const german = {
   'Lemma concordance · {0}': 'Lemmakonkordanz · {0}',
   'Root concordance · {0}': 'Wurzelkonkordanz · {0}',
   'Possible root matches · {0}': 'Mögliche Wurzeltreffer · {0}',
+  'Related headwords in Lane · {0}': 'Verwandte Stichwörter bei Lane · {0}',
   'Headword concordance · {0}': 'Stichwortkonkordanz · {0}',
   'Pin passage': 'Stelle festhalten',
   'Follow reading': 'Beim Lesen folgen',
@@ -903,6 +904,7 @@ const german = {
   'attributed': 'zugeschrieben',
   'and others': 'und andere',
   'Download all {0} books ({1})': 'Alle {0} Bücher herunterladen ({1})',
+  'Update {0}': '{0} aktualisieren',
   'Download {0}': '{0} herunterladen',
   '{0} more': 'Noch {0}',
   'Analysed by a program: {0}': 'Von einem Programm bestimmt: {0}',
@@ -1410,6 +1412,17 @@ const german = {
 
   // A word
   'Hide the sentence': 'Satz ausblenden',
+  'Suggestions ranked by CrispNLP syntax': 'Nach CrispNLP-Syntax geordnete Vorschläge',
+  'Study this sentence': 'Diesen Satz untersuchen',
+  'Previous sentence': 'Vorheriger Satz',
+  'Next sentence': 'Nächster Satz',
+  'Sentence {0} of {1}': 'Satz {0} von {1}',
+  'Offline suggestions use word forms alone. Several readings may fit. Sentence boundaries follow punctuation within this passage.': 'Die Offline-Analyse berücksichtigt nur die Wortformen. Mehrere Deutungen sind möglich. Die Satzgrenzen folgen der Zeichensetzung innerhalb dieser Stelle.',
+  'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP schätzt die Satzstruktur aus dem Kontext. Die Pfeile zeigen zum übergeordneten Wort. Diese Zuordnungen können falsch sein.',
+  'Hide predicted syntax': 'Vorgeschlagene Satzstruktur ausblenden',
+  'Predict sentence syntax with CrispNLP': 'Satzstruktur mit CrispNLP vorhersagen',
+  'Download {0} ({1} MB) and predict syntax':
+      '{0} ({1} MB) herunterladen und Satzstruktur vorhersagen',
   'The sentence as a tree': 'Der Satz als Baum',
   'No dictionary article found for this form.':
       'Zu dieser Form wurde kein Wörterbuchartikel gefunden.',
@@ -1467,20 +1480,19 @@ const german = {
   'What else to observe, such as: keep the sentences short':
       'Was sonst zu beachten ist, etwa: kurze Sätze',
   '{0} of {1} passages': '{0} von {1} Stellen',
+  'Language models may also receive preceding passages for context.':
+      'Sprachmodelle erhalten gegebenenfalls auch vorherige Stellen als Kontext.',
+  'Translate this note → {0}': 'Diese Anmerkung übersetzen → {0}',
+  'Translate {0} → {1}': '{0} übersetzen → {1}',
+  'The result appears here. An online service receives the selected text.':
+      'Die Übersetzung erscheint hier. Ein gewählter Onlinedienst erhält den ausgewählten Text.',
   'Translate with {0}': 'Mit {0} übersetzen',
   'Translate on this device': 'Auf diesem Gerät übersetzen',
   'The passages are sent to {0}. {1}': 'Die Stellen werden an {0} gesendet. {1}',
   'Translating': 'Wird übersetzt',
-  'Translate again': 'Neu übersetzen',
-  'Translate again with {0}': 'Mit {0} neu übersetzen',
-  'With {0}': 'Mit {0}',
-  'With another model: {0}': 'Mit einem anderen Modell: {0}',
   'Language of the translation': 'Sprache der Übersetzung',
   'Into {0}': 'Auf {0}',
-  'Show the translation': 'Übersetzung zeigen',
   'Machine translation, not checked. {0}': 'Maschinelle Übersetzung, nicht geprüft. {0}',
-  'Hide the translation': 'Übersetzung ausblenden',
-  'A model works on this device. You can also use a translation service on the internet; it then receives the passages you translate.': 'Ein Modell arbeitet auf diesem Gerät. Sie können auch einen Übersetzungsdienst im Internet nutzen; er erhält dann die Stellen, die Sie übersetzen.',
   'Set up a service': 'Dienst einrichten',
 
   // Settings
@@ -1619,6 +1631,7 @@ const german = {
   'By source': 'Nach Quelle',
   'More dictionaries': 'Weitere Wörterbücher',
   'Word study': 'Wortstudie',
+  '1 occurrence in this text': '1 Vorkommen in diesem Text',
   '{0} occurrences in this text': '{0} Vorkommen in diesem Text',
   'Forms': 'Formen',
   'Attested forms': 'Belegte Formen',
@@ -2059,4 +2072,5 @@ const german = {
   'Canonical ID': 'Kanonische ID',
   'Script variants': 'Schriftvarianten',
   'Title variants': 'Titelvarianten',
+  'Additional witnesses': 'Weitere Zeugen',
 };

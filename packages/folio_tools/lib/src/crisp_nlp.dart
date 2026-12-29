@@ -7,7 +7,31 @@ import 'library.dart';
 
 /// Validate native byte ranges against the exact passage, without normalization.
 Json parseCrispNlp(String source, String output) {
-  return _validate(source, jsonDecode(output));
+  final Object? result = jsonDecode(output);
+  // The standalone crisp-ar helper emits native JSON directly. The full
+  // crispnlp CLI supplies a parallel reading for each native token.
+  if (result case {'native': final Json native, 'readings': final List<Object?> readings}) {
+    final doc = _validate(source, native);
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    if (tokens.length != readings.length) {
+      throw UserError('Invalid token in the CrispNLP analysis.');
+    }
+    final enriched = <Json>[];
+    for (final (i, token) in tokens.indexed) {
+      final reading = readings[i];
+      if (reading is! Json || reading['lemma'] is! String || reading['feats'] is! String) {
+        throw UserError('Invalid token in the CrispNLP analysis.');
+      }
+      enriched.add({
+        ...token,
+        'lemma': reading['lemma'],
+        'feats': reading['feats'],
+        if (reading['upos'] case final String pos when pos.isNotEmpty) 'pos': pos,
+      });
+    }
+    return {...doc, 'tokens': enriched, 'readings': readings};
+  }
+  return _validate(source, result);
 }
 
 Json _validate(String source, Object? doc) {
@@ -18,6 +42,7 @@ Json _validate(String source, Object? doc) {
   final tokens = doc['tokens']! as List<Object?>;
   var previous = 0;
   for (final item in tokens) {
+    final segmentPos = item is Json ? item['segment_pos'] : null;
     if (item case {
       'start': final int start,
       'end': final int end,
@@ -35,6 +60,12 @@ Json _validate(String source, Object? doc) {
           relation.isNotEmpty &&
           pos.isNotEmpty &&
           parts.every((p) => p is String) &&
+          (segmentPos == null ||
+              segmentPos is List<Object?> &&
+                  parts.length > 1 &&
+                  segmentPos.length == parts.length &&
+                  segmentPos.every((p) => p is String && p.isNotEmpty) &&
+                  parts.join() == word) &&
           utf8.decode(utf.sublist(start, end)) == word &&
           utf8.decode(utf.sublist(previous, start)).trim().isEmpty) {
         previous = end;

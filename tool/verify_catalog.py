@@ -21,7 +21,7 @@ WITNESS_PREFIXES = (
     "reformed-library-", "ref-transcriptions.", "zwingli-oll.",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
-    "lta-annotated.", "medieval-tei-research.lta-", "author-expansion.", "otzar-",
+    "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "author-expansion.", "otzar-",
 )
 DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"}
 REVISION_FIRST = {"spiritual_texts", "mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
@@ -52,8 +52,8 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if (name in REVISION_FIRST or key == "bonaventure.sentences-scta"
-                    or key.startswith(WITNESS_PREFIXES)):
+            bonaventure_scta = key == "bonaventure.sentences-scta"
+            if bonaventure_scta or name in REVISION_FIRST or key.startswith(WITNESS_PREFIXES):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra
@@ -82,8 +82,7 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            check_licence = (name in CHECK_LICENCE or key == "bonaventure.sentences-scta"
-                             or key.startswith("medieval-tei-research.lta-"))
+            check_licence = bonaventure_scta or name in CHECK_LICENCE or key.startswith(("medieval-tei-research.lta-", "medieval-tei-research.textor-", "otzar-"))
             if check_licence and (len(cells) < 8 or not cells[7].strip()):
                 raise ValueError(f"missing licence {key}")
             licence = cells[7] if check_licence else None
@@ -117,7 +116,12 @@ def audit(cache):
             local.write_bytes(data)
         for key, path, digest, licence in records:
             item = index.get(path)
-            if not item or (digest and item["sha256"] != digest) or (licence and item["licence"] != licence):
+            published = item.get("licence") if item else None
+            # Mirror the SCTA importer’s explicit spelling conversion in
+            # integrate_doctrina.scta_pins. Other licence names must match exactly.
+            if key.startswith("scta.") and published == "public_domain":
+                published = "LicenseRef-Public-Domain"
+            if not item or (digest and item["sha256"] != digest) or (licence and published != licence):
                 failures.append(f"{key} differs from {rev}/{path}")
     if failures:
         raise SystemExit("\n".join(failures))

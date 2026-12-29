@@ -71,6 +71,7 @@ const _related = [
   {'hbo', 'he', 'arc'},
   {'syc', 'syr'},
   {'grc', 'el'},
+  {'la', 'lat'},
 ];
 
 String _main(String language) => language.split('-').first;

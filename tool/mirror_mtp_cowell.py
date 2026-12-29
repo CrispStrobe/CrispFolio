@@ -1,4 +1,4 @@
-"""Reproduce the numbered Cowell translations from the ABT bilingual EPUB."""
+"""Reproduce the paired Cowell Sanskrit and English texts from the ABT bilingual EPUB."""
 import argparse
 from collections import Counter
 import difflib
@@ -124,20 +124,90 @@ def extract(epub, xml):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True), len(used)
 
 
+SA_REG = DIR / "mtp_cowell_sa.json"
+SA_PIN = DIR / "mtp_cowell_sa_revision.json"
+SA_PREFIX = "mtp-cowell-sa-b01"
+SA_CREDIT = ("E. B. Cowell, Sanskrit edition. Peter Schreiner, electronic database. "
+             "Ānandajoti Bhikkhu, Ancient Buddhist Texts, digital edition. "
+             "Paired Sanskrit stanzas extracted and joined, notes omitted, "
+             "references added. CC BY-SA 3.0. " + LICENSE + " " + URL)
+SA_SCOPE = ("Sanskrit paired with the numbered English paragraphs in Books I–XIV, "
+            "including the supplementary opening. Original markers retained. "
+            "Repeated Book IX numbers use a/b. English 11.29 and 11.30 are reversed. "
+            "The separate unnumbered interpolation before 12.89 is excluded.")
+
+
+def sanskrit(epub, xml):
+    # Rebuild and verify the English witness first. Keep its HF receipt immutable.
+    english, _ = extract(epub, xml)
+    check(json.loads(REG.read_bytes())["works"][0], english)
+    root = ET.fromstring(english)
+    root.find(".//"+Q("title")).text = "Buddhacarita · Cowell Sanskrit"
+    root.find(".//"+Q("licence")).text = SA_CREDIT
+    text = root.find(Q("text"))
+    text.set("{http://www.w3.org/XML/1998/namespace}lang", "sa-Latn")
+    ps = text.findall(Q("body")+"/"+Q("p"))
+    target = {p.get("n"): p.get("corresp") for p in ps}
+    count = 0
+    with zipfile.ZipFile(BytesIO(epub)) as z:
+        for book in range(1, len(LENGTHS)+1):
+            pending = []
+            for line in paragraphs(z, book):
+                if not re.match(r"^\d+\. ", line):
+                    pending.append(line)
+                    continue
+                p = ps[count]
+                if p.text != line:
+                    raise ValueError("English paragraph drift")
+                n = p.get("n")
+                if pending and pending[0].startswith("["):
+                    pending.pop(0)
+                if n == "12.89":
+                    if (len(pending) != 3 or not pending[0].endswith("(12.91)")
+                            or not pending[1].startswith("(Then he saw five")):
+                        raise ValueError("Unexpected 12.91 supplement")
+                    pending = pending[2:]
+                if not pending or any("|" not in part for part in pending):
+                    raise ValueError("Missing or mixed Sanskrit group "+n)
+                p.text = " ".join(pending)
+                # Several stanzas carry the label at the caesura, not the end.
+                book_no, verse = n.rstrip("ab").split(".")
+                if not re.search(rf"\|\s*{book_no}\.\s*{verse}(?!\d)", p.text):
+                    raise ValueError("Sanskrit label disagrees with paired paragraph "+n)
+                pending = []
+                english_ref = {"11.29":"11.30", "11.30":"11.29"}.get(n, n)
+                if target[english_ref]:
+                    p.set("corresp", target[english_ref])
+                count += 1
+    if count != len(ps):
+        raise ValueError("Incomplete paired Sanskrit")
+    # Keep the default namespace and the original TEI hierarchy.
+    ET.register_namespace("", "http://www.tei-c.org/ns/1.0")
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
 def record(r):
-    a,w,s = "asvaghosa","buddhacarita","abt-cowell-"+EPUB[:12]
+    language = r.get("language", "en")
+    if language not in {"sa", "en"}:
+        raise ValueError("Unexpected Cowell language")
+    sa = language == "sa"
+    variant = language+"-tei"
+    a, w = "asvaghosa", "buddhacarita"
+    s = ("abt-sanskrit-" if sa else "abt-cowell-")+EPUB[:12]
+    title = "Buddhacarita · Sanskrit" if sa else "Buddhacarita · English"
+    edition = "E. B. Cowell, Sanskrit, Ancient Buddhist Texts" if sa else "E. B. Cowell, Ancient Buddhist Texts"
     path = f"authors/{a}/works/{w}"
     sid = f"{a}/{w}/{s}"
     shared = dict(author=a, work=w, source=s, tier="B", licence="CC-BY-SA-3.0",
-                  quality="historical-etext", credit=CREDIT, notes=SCOPE)
+                  quality="historical-etext", credit=SA_CREDIT if sa else CREDIT, notes=SA_SCOPE if sa else SCOPE)
     return dict(
         authors=dict(id=a, name="Aśvaghoṣa", works_path=f"authors/{a}/works"),
         works=dict(id=a+"/"+w, author=a, work=w, title="Buddhacarita", directory=path),
-        sources=dict(id=sid, title="Buddhacarita · English", edition="E. B. Cowell, Ancient Buddhist Texts",
-                     publisher="Ancient Buddhist Texts", url=URL, collection=PREFIX,
+        sources=dict(id=sid, title=title, edition=edition,
+                     publisher="Ancient Buddhist Texts", url=URL, collection=SA_PREFIX if sa else PREFIX,
                      rights=dict(uri=LICENSE, evidence=RIGHTS), **shared),
-        variants=dict(id=sid+"/en-tei", variant="en-tei", path=path+"/"+s+"/en-tei.xml",
-                      language="en", script="Latn", format="xml", bytes=r["bytes"],
+        variants=dict(id=sid+"/"+variant, variant=variant, path=f"{path}/{s}/{variant}.xml",
+                      language=language, script="Latn", format="xml", bytes=r["bytes"],
                       sha256=r["sha256"], source_url=URL, **shared))
 
 
@@ -154,16 +224,23 @@ def check(r, data):
             or any(not re.fullmatch(r"urn:crispfolio:sarit:(?:[1-9]\d*\.[1-9]\d*|cowell\.(?:1\.[1-9]\d*|13\.supplement))", link)
                    for link in links)):
         raise ValueError("Malformed Cowell references")
+    sa = r.get("language") == "sa"
+    if root.find(Q("text")).get("{http://www.w3.org/XML/1998/namespace}lang") != ("sa-Latn" if sa else "en"):
+        raise ValueError("Unexpected Cowell language")
     if (len(ps) != sum(LENGTHS) or len(refs) != len(ps) or len(links) != len(set(links))
-            or len(links) != r["links"] or root.findtext(".//"+Q("licence")) != CREDIT):
+            or len(links) != r["links"] or root.findtext(".//"+Q("licence")) != (SA_CREDIT if sa else CREDIT)):
         raise ValueError("Incorrect Cowell extent or credits")
 
 
 def restore(output, tables):
-    raw = REG.read_bytes()
+    return sum(restore_batch(output, tables, reg) for reg in (REG, SA_REG))
+
+
+def restore_batch(output, tables, reg):
+    raw = reg.read_bytes()
     r, = json.loads(raw)["works"]
     rec = record(r)
-    audit = output / "audit" / (PREFIX+"-"+sha(raw)+".json")
+    audit = output / "audit" / (rec["sources"]["collection"]+"-"+sha(raw)+".json")
     payload = output / rec["variants"]["path"]
     old = output / "catalog/variants.jsonl"
     if not audit.exists() and not payload.exists() and not (
@@ -177,19 +254,25 @@ def restore(output, tables):
 
 
 def rows():
-    if not PIN.exists():
+    yield from batch_rows(REG, PIN)
+    yield from batch_rows(SA_REG, SA_PIN)
+
+
+def batch_rows(reg, receipt):
+    if not receipt.exists():
         return
-    pin = json.loads(PIN.read_bytes())
-    raw = REG.read_bytes()
+    pin = json.loads(receipt.read_bytes())
+    raw = reg.read_bytes()
     rev = pin["hf_revision"]
     if not REV.fullmatch(rev) or pin["registry_sha256"] != sha(raw) or pin.get("witnesses") != 1:
         raise ValueError("Unverified Cowell pin")
     r, = json.loads(raw)["works"]
     rec = record(r)
     v = rec["variants"]
-    yield ["mtp-sanskrit-b.asvaghosa.buddhacarita-cowell","en",str(round(v["bytes"]/1000)),
+    suffix = "cowell-sa" if v["language"] == "sa" else "cowell"
+    yield ["mtp-sanskrit-b.asvaghosa.buddhacarita-"+suffix,v["language"],str(round(v["bytes"]/1000)),
            "Aśvaghoṣa",rec["sources"]["title"],rec["sources"]["edition"],
-           "|".join((v["path"],rev,v["sha256"])),v["licence"],CREDIT,"plain","","","",SCOPE,URL]
+           "|".join((v["path"],rev,v["sha256"])),v["licence"],v["credit"],"plain","","","",v["notes"],URL]
 
 
 if __name__ == "__main__":
@@ -197,20 +280,23 @@ if __name__ == "__main__":
     parser.add_argument("--output",type=Path)
     parser.add_argument("--publish",action="store_true")
     parser.add_argument("--verify-revision")
+    parser.add_argument("--sanskrit", action="store_true")
     args = parser.parse_args()
-    raw = REG.read_bytes()
+    reg, prefix = (SA_REG, SA_PREFIX) if args.sanskrit else (REG, PREFIX)
+    raw = reg.read_bytes()
     r, = json.loads(raw)["works"]
     if args.verify_revision:
         rev = args.verify_revision
         if not REV.fullmatch(rev):
             parser.error("Immutable revision required")
-        verify_records(REG,lambda path:fetch(BASE+rev+"/"+path,100_000_000),PREFIX,record,check)
+        verify_records(reg,lambda path:fetch(BASE+rev+"/"+path,100_000_000),prefix,record,check)
         print(json.dumps(dict(hf_revision=rev,registry_sha256=sha(raw),witnesses=1)),flush=True)
     else:
         if not args.output:
             parser.error("--output required")
         path = json.loads(SECOND.read_bytes())["works"][0]["path"]
-        data, _ = extract(fetch(URL,2_000_000),fetch(BASE+SARIT+"/"+path,500_000))
+        epub, xml = fetch(URL,2_000_000), fetch(BASE+SARIT+"/"+path,500_000)
+        data = sanskrit(epub, xml) if args.sanskrit else extract(epub, xml)[0]
         check(r,data)
         rec = record(r)
         dest = args.output/rec["variants"]["path"]
@@ -219,4 +305,4 @@ if __name__ == "__main__":
             raise ValueError("Immutable local collision")
         dest.write_bytes(data)
         if args.publish:
-            publish(args.output,[rec],raw,audit_prefix=PREFIX,message="Buddhacarita · Cowell English numbered passages, ABT")
+            publish(args.output,[rec],raw,audit_prefix=prefix,message="Buddhacarita · Cowell "+rec["variants"]["language"]+" passages, ABT")

@@ -9,13 +9,14 @@ from pathlib import Path
 from urllib.parse import quote
 
 MARKER = "<!-- Flutter startup resources -->"
+TAFSIR_ITALIC = "assets/fonts/GentiumPlus-Italic.ttf"
 SW_VERSION_TOKEN = "__CRISPFOLIO_CACHE_VERSION__"
 SW_INTEGRITY = "/*__CRISPFOLIO_INTEGRITY__*/ {}"
 SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 
 # Directories with large optional corpora or on-demand codecs are cached at
 # runtime on first fetch rather than eagerly precached on install.
-_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs"}
+_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs", "crispnlp"}
 # Neither opt-in Flutter renderer is enabled in app/web/flutter_bootstrap.js.
 # Keep both files on the server for runtime fallback, outside the offline shell.
 _OPTIONAL_RENDERERS = {
@@ -38,6 +39,19 @@ def optimize(site: Path) -> None:
         raise ValueError("Missing or repeated startup marker")
     manifest = "assets/FontManifest.json"
     fonts = json.loads((site / manifest).read_text(encoding="utf-8"))
+    # Flutter fetches every face in this manifest at engine startup. Only
+    # tafsir notes request italic. Keep its file in the installed offline shell.
+    deferred = False
+    for family in fonts:
+        if family.get("family") != "Gentium Plus":
+            continue
+        faces = family["fonts"]
+        keep = [f for f in faces if f.get("style") != "italic" or f["asset"] != TAFSIR_ITALIC]
+        if len(keep) != len(faces):
+            if not keep or not (site / "assets" / TAFSIR_ITALIC).is_file():
+                raise ValueError("Incomplete Gentium Plus font assets")
+            family["fonts"] = keep
+            deferred = True
     paths = dict.fromkeys("assets/" + font["asset"] for family in fonts for font in family["fonts"])
     # Flutter loads these with fetch(), not CSS. Use matching request mode and
     # credentials so the renderer consumes each preload exactly once.
@@ -52,6 +66,8 @@ def optimize(site: Path) -> None:
             raise ValueError(f"Missing or invalid web asset {path!r}")
         url = escape(quote(path))
         hints.append(f'<link rel="preload" href="{url}" as="fetch" crossorigin fetchpriority="low">')
+    if deferred:
+        (site / manifest).write_text(json.dumps(fonts, separators=(",", ":")), encoding="utf-8")
     html.write_text(source.replace(MARKER, "\n  ".join(hints)), encoding="utf-8")
 
 

@@ -90,8 +90,8 @@ class _ViewBar extends StatelessWidget {
   /// Texts of the library that might stand beside this one.
   final List<PackInfo> others;
 
-  /// Core Bible editions from the catalogue not yet installed.
-  final List<CatalogueEntry> suggestedBibles;
+  /// Available downloads at the current position when the menu opens.
+  final List<CatalogueEntry> Function() suggestedBibles;
 
   /// Live progress of active word linking, if running.
   final ValueListenable<double?>? progress;
@@ -340,8 +340,11 @@ class _ViewBar extends StatelessWidget {
               Flexible(
                 child: PopupMenuButton<String>(
                   tooltip: tr('Show another text beside this one'),
-                  onSelected: (id) {
-                    if (id == _machine) {
+                  onSelected: (id) async {
+                    if (id == _findBible) {
+                      final entry = await findBibleEdition(context, suggestedBibles());
+                      if (context.mounted && entry != null) onInstall(entry);
+                    } else if (id == _machine) {
                       onTranslate();
                     } else if (id == _more) {
                       onMore();
@@ -349,7 +352,7 @@ class _ViewBar extends StatelessWidget {
                       onStates();
                     } else if (id.startsWith(_installPrefix)) {
                       final targetId = id.substring(_installPrefix.length);
-                      final entry = suggestedBibles
+                      final entry = suggestedBibles()
                           .where((e) => e.info().id == targetId)
                           .firstOrNull;
                       if (entry != null) onInstall(entry);
@@ -386,25 +389,6 @@ class _ViewBar extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (isBible && suggestedBibles.isNotEmpty) ...[
-                      const PopupMenuDivider(),
-                      for (final e in suggestedBibles)
-                        PopupMenuItem<String>(
-                          value: '$_installPrefix${e.info().id}',
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 28, child: Icon(Icons.download, size: 18)),
-                              Expanded(
-                                child: Text(
-                                  '${e.info().shownTitle} (${e.info().language})',
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
                     if (!isBible) _OtherLanguages(pack.info, {for (final o in others) o.id}),
                     const PopupMenuDivider(),
                     PopupMenuItem<String>(
@@ -428,6 +412,7 @@ class _ViewBar extends StatelessWidget {
                         ],
                       ),
                     ),
+                    ..._editionDownloads(suggestedBibles(), pack.info),
                   ],
                   child: _dropdownChip(
                     context,
@@ -765,6 +750,48 @@ class _ViewBar extends StatelessWidget {
   }
 }
 
+List<PopupMenuEntry<String>> _editionDownloads(List<CatalogueEntry> entries, PackInfo base) {
+  if (entries.isEmpty) return const [];
+  final options = entries.map((entry) => entry.info()).toList();
+  final titles = <String>{}, duplicate = <String>{};
+  for (final option in options) {
+    if (!titles.add(option.shownTitle)) duplicate.add(option.shownTitle);
+  }
+  String label(PackInfo option) {
+    final title = '${option.shownTitle} (${option.language})';
+    if (duplicate.contains(option.shownTitle) || option.shownTitle == base.shownTitle) {
+      return '$title · ${option.shownEdition ?? option.id}';
+    }
+    return title;
+  }
+
+  PopupMenuItem<String> item(String value, Icon icon, String label) => PopupMenuItem(
+    value: value,
+    child: Row(
+      children: [
+        SizedBox(width: 28, child: icon),
+        Expanded(child: Text(label, maxLines: 3, overflow: TextOverflow.ellipsis)),
+      ],
+    ),
+  );
+  return [
+    const PopupMenuDivider(),
+    item(
+      _findBible,
+      const Icon(Icons.search, size: 18),
+      '${tr('Find editions')} (${entries.length})',
+    ),
+    const PopupMenuDivider(),
+    for (final option in options)
+      item(
+        '$_installPrefix${option.id}',
+        Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+        label(option),
+      ),
+  ];
+}
+
+const _findBible = '\x00findBible';
 const _installPrefix = '\x00install:', _downloadPrefix = '\x00download:';
 
 /// Part of the menu of translations: what can be downloaded of the same work, by
@@ -888,11 +915,21 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
 /// Compact 1-line header above synchronized side-by-side columns (e.g.
 /// `Lutherbibel (de) | Biblia Sacra Vulgata (la) | Novum Testamentum Graece (grc)`).
 class _BibleColumnsHeader extends StatelessWidget {
-  const _BibleColumnsHeader({required this.base, required this.compared, required this.onRemove});
+  const _BibleColumnsHeader({
+    required this.base,
+    required this.compared,
+    required this.onRemove,
+    required this.others,
+    required this.downloads,
+    required this.onChoose,
+  });
 
   final PackInfo base;
   final List<Pack> compared;
   final ValueChanged<String> onRemove;
+  final List<PackInfo> others;
+  final List<CatalogueEntry> Function() downloads;
+  final void Function(String column, String selection) onChoose;
 
   @override
   Widget build(BuildContext context) {
@@ -919,16 +956,55 @@ class _BibleColumnsHeader extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            i == 0 ||
-                                    all[i].shownTitle != base.shownTitle ||
-                                    all[i].shownEdition == null
-                                ? '${all[i].shownTitle} (${all[i].language})'
-                                : '${all[i].shownEdition} (${all[i].language})',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
+                          child: PopupMenuButton<String>(
+                            key: ValueKey('column-${all[i].id}'),
+                            tooltip: all[i].shownTitle,
+                            position: PopupMenuPosition.under,
+                            onSelected: (id) async {
+                              if (id == _findBible) {
+                                final entry = await findBibleEdition(context, downloads());
+                                if (context.mounted && entry != null) {
+                                  onChoose(all[i].id, '$_installPrefix${entry.info().id}');
+                                }
+                              } else {
+                                onChoose(all[i].id, id);
+                              }
+                            },
+                            itemBuilder: (_) => [
+                              for (final option in {
+                                for (final o in [...all, ...others]) o.id: o,
+                              }.values)
+                                CheckedPopupMenuItem(
+                                  value: option.id,
+                                  checked: option.id == all[i].id,
+                                  child: Text(
+                                    '${_ViewBar.nameOf(option, base)} (${option.language})',
+                                  ),
+                                ),
+                              ..._editionDownloads(downloads(), base),
+                              if (base.references != 'bible')
+                                _OtherLanguages(base, {
+                                  for (final o in [...others, ...all]) o.id,
+                                }),
+                            ],
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    i == 0 ||
+                                            all[i].shownTitle != base.shownTitle ||
+                                            all[i].shownEdition == null
+                                        ? '${all[i].shownTitle} (${all[i].language})'
+                                        : '${all[i].shownEdition} (${all[i].language})',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.labelMedium?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ),
+                                const Icon(Icons.arrow_drop_down, size: 18),
+                              ],
                             ),
                           ),
                         ),

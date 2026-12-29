@@ -1,0 +1,79 @@
+import 'dart:io';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+
+Future<void> main(List<String> args) async {
+  if (args.length != 1) {
+    stderr.writeln('Supply a local latVUC_usfm.zip or a Latin UD .conllu test file.');
+    exitCode = 64;
+    return;
+  }
+  if (args.single.endsWith('.conllu')) {
+    evaluate(File(args.single));
+    return;
+  }
+  final entry = entryOf('vulgata');
+  final file = File(args.single);
+  final imported = await entry.build((uri, {range}) => file.readAsBytes());
+  final book = Pack.open(imported.pack.build());
+  final counts = <String, int>{};
+  final words = book.layer('text')!;
+  for (var t = 0; t < book.tokenCount; t++) {
+    final word = words.value(t).toLowerCase();
+    counts.update(word, (n) => n + 1, ifAbsent: () => 1);
+  }
+  var hit = 0, forms = 0, multiple = 0;
+  final missing = <String>[];
+  for (final MapEntry(key: word, value: count) in counts.entries) {
+    final readings = latinReadings(word);
+    if (readings.isEmpty) {
+      missing.add(word);
+    } else {
+      hit += count;
+      forms++;
+      if (readings.length > 1) multiple += count;
+    }
+  }
+  missing.sort((a, b) => counts[b]!.compareTo(counts[a]!));
+  stdout.writeln(
+    'Tokens with candidates $hit/${book.tokenCount} · distinct forms $forms/${counts.length} · multiple candidates $multiple',
+  );
+  stdout.writeln(
+    'Most frequent misses: ${missing.take(30).map((w) => "$w (${counts[w]})").join(", ")}',
+  );
+}
+
+/// Evaluate lexical retrieval separately from the Vulgate coverage count.
+/// Compare only categories shared with the inspector. Preserve exact values
+/// (including mismatches from different treebank conventions).
+void evaluate(File file) {
+  const keys = {'Case', 'Gender', 'Number', 'Person', 'Mood', 'Voice', 'Tense'};
+  var tokens = 0, any = 0, lemma = 0, first = 0, tagged = 0, correct = 0;
+  for (final line in file.readAsLinesSync()) {
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final row = line.split('\t');
+    if (row.length != 10) throw const FormatException('Expected ten CoNLL-U columns');
+    if (int.tryParse(row[0]) == null || row[2] == '_' || row[3] == 'PUNCT') continue;
+    tokens++;
+    final readings = latinReadings(row[1]);
+    final expected = fold(row[2], 'la');
+    bool matches(LatinReading r) => fold(r.lemma, 'la') == expected;
+    if (readings.isNotEmpty) {
+      any++;
+      if (matches(readings.first)) first++;
+      if (readings.any(matches)) lemma++;
+    }
+    final features = row[5]
+        .split('|')
+        .where((pair) => keys.contains(pair.split('=').first))
+        .toSet();
+    if (features.isEmpty) continue;
+    tagged++;
+    if (readings.any((r) => matches(r) && r.features.split('|').toSet().containsAll(features))) {
+      correct++;
+    }
+  }
+  stdout.writeln(
+    'UD tokens $tokens · covered $any · first lemma $first · any lemma $lemma · lemma and all selected features $correct/$tagged',
+  );
+}

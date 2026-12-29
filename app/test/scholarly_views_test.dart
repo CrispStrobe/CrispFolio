@@ -275,7 +275,11 @@ void main() {
       base.token('verbum', after: ' ');
       base.token('erat', after: '.');
       base.annotations.addAll([
-        Annotation('page', 0, 0, {'folio': '12r', 'column': 'b'}),
+        Annotation('page', 0, 0, {
+          'folio': '12r',
+          'column': 'b',
+          'canvas': 'https://example.org/iiif/ms/canvas/12r',
+        }),
         Annotation('alternative', 0, 1, {'kind': 'expan', 'text': 'quoniam'}),
         Annotation('reading', 1, 3, {'wit': '#P', 'text': 'erat verbum'}),
         Annotation('unclear', 1, 2, {'reason': 'rubbed'}),
@@ -297,7 +301,27 @@ void main() {
       witness.token('erat', after: ' ');
       witness.token('verbum', after: '.');
 
-      final shelf = await shelfWith([ImportResult(base), ImportResult(witness)]);
+      final third = PackBuilder(
+        PackInfo(
+          id: 'ms-third',
+          title: 'Codex Tertius',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      third.passage('1');
+      third.token('quonia', after: ' ');
+      third.token('sermo', after: ' ');
+      third.token('erat', after: '.');
+
+      final shelf = await shelfWith([
+        ImportResult(base),
+        ImportResult(witness),
+        ImportResult(third),
+      ]);
       addTearDown(shelf.dispose);
       final basePack = await shelf.open('ms-base');
 
@@ -320,11 +344,18 @@ void main() {
       await tapVisible(tester, find.text('Witness apparatus'));
       await tester.pumpAndSettle();
 
-      // Diplomatic text, folio anchor, transposition badge, and overlapping badge are shown.
+      // Diplomatic text, folio anchor, IIIF canvas badge, transposition and overlapping badges shown.
       expect(find.text('fol. 12r, col. b'), findsOneWidget);
+      expect(find.text('IIIF'), findsOneWidget);
       expect(find.text('Transposition'), findsWidgets);
       expect(find.text('Overlapping'), findsWidgets);
       expect(find.textContaining('quonia verbum erat.', findRichText: true), findsOneWidget);
+
+      // Add a 3rd witness via Additional witnesses chip.
+      expect(find.text('Additional witnesses'), findsOneWidget);
+      await tapVisible(tester, find.widgetWithText(FilterChip, 'Codex Tertius'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('quonia sermo erat.', findRichText: true), findsOneWidget);
 
       // Toggle Expand abbreviations non-destructively.
       await tapVisible(tester, find.text('Expand abbreviations'));

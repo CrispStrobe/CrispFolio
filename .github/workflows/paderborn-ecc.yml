@@ -1,0 +1,32 @@
+name: Verify and publish text-only Paderborn ECC
+on:
+  push:
+    branches: [paderborn-ecc-20261229]
+    paths: ['tool/paderborn_ecc.*', '.github/workflows/paderborn-ecc.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python -m pip install 'huggingface_hub==0.36.0'
+      - run: python tool/paderborn_ecc.py "$RUNNER_TEMP/ecc"
+      - name: Publish only hash-verified reading texts and catalogues
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: |
+          PYTHONPATH=tool python - <<'PY'
+          import os
+          from paderborn_ecc import REG, PREFIX, records, Path
+          from mirror_dcgas_arabic import publish
+          raw = REG.read_bytes()
+          publish(Path(os.environ['RUNNER_TEMP']) / 'ecc', records(raw), raw,
+                  audit_prefix=PREFIX, message='Paderborn ECC reference articles (CC BY-SA 4.0, text only)')
+          PY

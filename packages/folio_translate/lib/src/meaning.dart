@@ -30,6 +30,8 @@ class MeaningModel {
     }
   }
 
+  static final _spaces = RegExp(r'\s+');
+
   final BertEncoder _encoder;
   WordPieces? _wordPieces;
   late final int _start, _end, _unknown;
@@ -42,7 +44,7 @@ class MeaningModel {
   /// The numbers of the pieces of [text]. What goes beyond [longest] is left out.
   List<int> encode(String text, {int longest = 256}) {
     if (_wordPieces case final pieces?) return pieces.encode(text, longest: longest);
-    final words = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+    final words = text.split(_spaces).where((w) => w.isNotEmpty);
     if (words.isEmpty) return [_start, _end];
     return [
       _start,
@@ -64,8 +66,10 @@ class MeaningModel {
         continue;
       }
       final out = Float32List(size);
-      for (var i = 0; i < x.length; i++) {
-        out[i % size] += x[i];
+      for (var off = 0; off < x.length; off += size) {
+        for (var j = 0; j < size; j++) {
+          out[j] += x[off + j];
+        }
       }
       yield toLength1(out);
     }

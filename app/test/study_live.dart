@@ -154,7 +154,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(excerpt, findsNothing);
     expect(source, findsOneWidget);
@@ -189,7 +189,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/quran/2.255');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Compare'));
+    await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
     final translated = translation.passageText(translation.find('2.255').single);
     expect(find.text(translated), findsOneWidget);
@@ -225,7 +225,7 @@ void main() {
     await tester.pumpAndSettle();
     final detail = tester.widget<DetailView>(find.byType(DetailView)).detail;
     expect(detail.pack.refs[detail.passage], 'JHN.3.16');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Words'));
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     expect(find.text('Word by word'), findsNothing);
     expect(tester.takeException(), isNull);

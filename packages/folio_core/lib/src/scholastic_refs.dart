@@ -274,12 +274,8 @@ ScholasticResolution resolveParsedScholasticRef(Pack pack, ScholasticRef ref) {
     return ScholasticResolution(ref: ref, level: ScholasticMatchLevel.none, passages: const []);
   }
 
-  final exactHits = <int>[];
-  for (var i = 0; i < pack.refs.length; i++) {
-    if (_matchesRef(pack.refs[i], ref, allowAncestor: false)) {
-      exactHits.add(i);
-    }
-  }
+  final index = _scholasticIndexFor(pack);
+  final exactHits = index.lookup(ref);
   if (exactHits.isNotEmpty) {
     return ScholasticResolution(
       ref: ref,
@@ -314,12 +310,7 @@ ScholasticResolution resolveParsedScholasticRef(Pack pack, ScholasticRef ref) {
 
   for (final ancestor in ancestors) {
     if (ancestor.isEmpty) continue;
-    final hits = <int>[];
-    for (var i = 0; i < pack.refs.length; i++) {
-      if (_matchesRef(pack.refs[i], ancestor, allowAncestor: false)) {
-        hits.add(i);
-      }
-    }
+    final hits = index.lookup(ancestor);
     if (hits.isNotEmpty) {
       return ScholasticResolution(
         ref: ref,
@@ -333,53 +324,122 @@ ScholasticResolution resolveParsedScholasticRef(Pack pack, ScholasticRef ref) {
   return ScholasticResolution(ref: ref, level: ScholasticMatchLevel.none, passages: const []);
 }
 
-bool _matchesRef(String packRef, ScholasticRef target, {required bool allowAncestor}) {
-  final normPack = packRef.trim();
-  if (normPack.isEmpty) return false;
+final _scholasticIndexCache = Expando<_ScholasticIndex>('scholasticRefIndex');
 
-  // Case 1: The pack ref itself parses as a structured scholastic ref (e.g.
-  // `l1.d3.q2.a1.ad2`, `I.d3.q2.a1`, `d. 3, q. 2, a. 1`).
-  final parsedPack = _parseCompactScta(normPack) ?? parseScholasticRef(normPack);
-  if (parsedPack != null) {
-    return _sameStructured(parsedPack, target, allowAncestor: allowAncestor);
+_ScholasticIndex _scholasticIndexFor(Pack pack) =>
+    _scholasticIndexCache[pack] ??= _ScholasticIndex.build(pack);
+
+typedef _StructuredEntry = ({int passage, String? liber, String? argNum});
+
+class _ScholasticIndex {
+  _ScholasticIndex(this._structuredByTail, this._positionalByKey);
+
+  final Map<String, List<_StructuredEntry>> _structuredByTail;
+  final Map<String, List<int>> _positionalByKey;
+
+  static String _optSeg(String? s) => s == null ? '\x01' : _normSegment(s);
+
+  static String _tailKey(ScholasticRef r) =>
+      '${_optSeg(r.distinctio)}\x00${_optSeg(r.quaestio)}\x00'
+      '${_optSeg(r.articulus)}\x00${r.argumentKind?.name ?? '\x01'}';
+
+  static _ScholasticIndex build(Pack pack) {
+    final structured = <String, List<_StructuredEntry>>{};
+    final positional = <String, List<int>>{};
+    for (var i = 0; i < pack.refs.length; i++) {
+      final normPack = pack.refs[i].trim();
+      if (normPack.isEmpty) continue;
+
+      // Case 1: The pack ref itself parses as a structured scholastic ref (e.g.
+      // `l1.d3.q2.a1.ad2`, `I.d3.q2.a1`, `d. 3, q. 2, a. 1`).
+      final parsedPack = _parseCompactScta(normPack) ?? parseScholasticRef(normPack);
+      if (parsedPack != null) {
+        final liber = parsedPack.liber == null ? null : _normSegment(parsedPack.liber!);
+        final argNum = parsedPack.argumentNumber == null
+            ? null
+            : _normSegment(parsedPack.argumentNumber!);
+        (structured[_tailKey(parsedPack)] ??= <_StructuredEntry>[]).add((
+          passage: i,
+          liber: liber,
+          argNum: argNum,
+        ));
+        continue;
+      }
+
+      // Case 2: Purely dot-separated positional numeric/Roman ref (e.g. `1.3.2.1`,
+      // `I.3.2.1`, `I-II.94.2`, `1.3.2.1.ad2`).
+      final key = _positionalKeyFromRaw(normPack);
+      if (key != null) {
+        (positional[key] ??= <int>[]).add(i);
+      }
+    }
+    return _ScholasticIndex(structured, positional);
   }
 
-  // Case 2: Purely dot-separated positional numeric/Roman ref (e.g. `1.3.2.1`,
-  // `I.3.2.1`, `I-II.94.2`, `1.3.2.1.ad2`).
-  final rawParts = normPack.split(RegExp(r'[.:/\s]+')).where((s) => s.isNotEmpty).toList();
-  if (rawParts.isEmpty) return false;
-  final targetPositional = _positionalSegments(target);
-  if (targetPositional.isEmpty) return false;
-  if (rawParts.length != targetPositional.length) return false;
+  static String? _positionalKeyFromRaw(String normPack) {
+    final parts = normPack.split(_refSepRe);
+    final buf = StringBuffer();
+    var count = 0;
+    for (final part in parts) {
+      if (part.isEmpty) continue;
+      if (count > 0) buf.write('\x00');
+      buf.write(_normSegment(part));
+      count++;
+    }
+    return count == 0 ? null : buf.toString();
+  }
 
-  for (var i = 0; i < rawParts.length; i++) {
-    final p = _normSegment(rawParts[i]);
-    final t = _normSegment(targetPositional[i]);
-    if (p != t) return false;
-  }
-  return true;
-}
+  List<int> lookup(ScholasticRef target) {
+    List<int>? structuredHits;
+    final bucket = _structuredByTail[_tailKey(target)];
+    if (bucket != null) {
+      final tLiber = target.liber == null ? null : _normSegment(target.liber!);
+      final tArgNum = target.argumentNumber == null ? null : _normSegment(target.argumentNumber!);
+      for (final entry in bucket) {
+        if (tLiber != null && entry.liber != null && entry.liber != tLiber) continue;
+        if (tLiber != null && entry.liber == null && target.distinctio == null) continue;
+        if (tArgNum != null && entry.argNum != tArgNum) continue;
+        (structuredHits ??= <int>[]).add(entry.passage);
+      }
+    }
 
-bool _sameStructured(ScholasticRef actual, ScholasticRef target, {required bool allowAncestor}) {
-  bool eq(String? a, String? b) =>
-      a == null || b == null ? a == b : _normSegment(a) == _normSegment(b);
+    List<int>? positionalHits;
+    final posSegs = _positionalSegments(target);
+    if (posSegs.isNotEmpty) {
+      final buf = StringBuffer();
+      for (var i = 0; i < posSegs.length; i++) {
+        if (i > 0) buf.write('\x00');
+        buf.write(_normSegment(posSegs[i]));
+      }
+      positionalHits = _positionalByKey[buf.toString()];
+    }
 
-  if (target.liber != null && actual.liber != null && !eq(actual.liber, target.liber)) {
-    return false;
+    if (structuredHits == null) {
+      return positionalHits == null ? const [] : List<int>.of(positionalHits);
+    }
+    if (positionalHits == null || positionalHits.isEmpty) return structuredHits;
+
+    // Merge both sorted hit lists preserving passage order.
+    final merged = <int>[];
+    var i = 0, j = 0;
+    while (i < structuredHits.length && j < positionalHits.length) {
+      final a = structuredHits[i], b = positionalHits[j];
+      if (a < b) {
+        merged.add(a);
+        i++;
+      } else {
+        merged.add(b);
+        j++;
+      }
+    }
+    while (i < structuredHits.length) {
+      merged.add(structuredHits[i++]);
+    }
+    while (j < positionalHits.length) {
+      merged.add(positionalHits[j++]);
+    }
+    return merged;
   }
-  if (target.liber != null && actual.liber == null && target.distinctio == null) {
-    return false;
-  }
-  if (!eq(actual.distinctio, target.distinctio)) return false;
-  if (!eq(actual.quaestio, target.quaestio)) return false;
-  if (!eq(actual.articulus, target.articulus)) return false;
-  if (actual.argumentKind != target.argumentKind) {
-    if (!allowAncestor || target.argumentKind == null) return false;
-  }
-  if (target.argumentNumber != null && !eq(actual.argumentNumber, target.argumentNumber)) {
-    return false;
-  }
-  return true;
 }
 
 ScholasticRef? _parseCompactScta(String raw) {
@@ -435,22 +495,40 @@ String _normPart(String s) {
   return _normNum(cleaned);
 }
 
+bool _isAsciiDigits(String s) {
+  if (s.isEmpty) return false;
+  for (var i = 0; i < s.length; i++) {
+    final c = s.codeUnitAt(i);
+    if (c < 0x30 || c > 0x39) return false;
+  }
+  return true;
+}
+
 String _normNum(String s) {
   final cleaned = s.trim().toLowerCase().replaceAll('.', '');
   if (cleaned == 'prol' || cleaned == 'prologus' || cleaned == 'prolog') return 'prol';
   if (cleaned == 'un' || cleaned == 'unica' || cleaned == 'unicus') return 'un';
-  if (RegExp(r'^\d+$').hasMatch(cleaned)) return int.parse(cleaned).toString();
+  if (_isAsciiDigits(cleaned)) return int.parse(cleaned).toString();
   final roman = _romanToInt(cleaned);
   return roman == null ? cleaned : '$roman';
 }
 
 int? _romanToInt(String raw) {
-  if (!RegExp(r'^[ivxlcdm]+$').hasMatch(raw)) return null;
-  const vals = {'i': 1, 'v': 5, 'x': 10, 'l': 50, 'c': 100, 'd': 500, 'm': 1000};
+  if (raw.isEmpty) return null;
   var total = 0;
   var prev = 0;
   for (var i = raw.length - 1; i >= 0; i--) {
-    final v = vals[raw[i]]!;
+    final v = switch (raw.codeUnitAt(i)) {
+      0x69 => 1, // i
+      0x76 => 5, // v
+      0x78 => 10, // x
+      0x6C => 50, // l
+      0x63 => 100, // c
+      0x64 => 500, // d
+      0x6D => 1000, // m
+      _ => 0,
+    };
+    if (v == 0) return null;
     if (v < prev) {
       total -= v;
     } else {
@@ -503,6 +581,8 @@ final _adArg = RegExp(
 );
 
 final _prologus = RegExp(r'\bprol(?:ogus|og)?\.?\b', caseSensitive: false);
+
+final _refSepRe = RegExp(r'[.:/\s]+');
 
 final _compactScta = RegExp(
   r'^(?:l([IVX]+|\d+))?[._-]?(?:d(\d+|prol))?[._-]?(?:q(\d+|un))?[._-]?(?:a(\d+|un))?[._-]?(ad\d+|arg\d+|obj\d+|sc|corp|co|resp)?$',

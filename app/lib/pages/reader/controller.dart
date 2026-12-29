@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, stateOfId;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, stateOfId;
 import 'package:folio_tools/folio_tools.dart' show TextTranslation, UserError, machineId;
 
+import '../../data/bible_editions.dart';
 import '../../data/reading_view.dart';
 import '../../data/reading_workspace.dart';
 import '../../data/shelf.dart';
 import '../../parts/details.dart';
-import '../../words/words.dart';
 
 /// Outcome of attempting to show another text beside the current one.
 sealed class BesideOutcome {
@@ -413,90 +413,10 @@ class ReaderController extends ChangeNotifier {
   bool _fitsBeside(Pack other) =>
       explains(other.info, info) || explains(info, other.info) || standTogether(_pack, other);
 
-  static final Map<String, ({CatalogueEntry entry, bool storeSafe})> _coreBibleEntries = () {
-    const wanted = {
-      'sblgnt',
-      'nestle1904',
-      'wlc',
-      'lxx-swete',
-      'vulgata',
-      'luther',
-      'segond',
-      'kjv',
-    };
-    final out = <String, ({CatalogueEntry entry, bool storeSafe})>{};
-    for (final e in catalogue) {
-      final i = e.info();
-      if (wanted.contains(i.id)) {
-        out.putIfAbsent(i.id, () => (entry: e, storeSafe: i.licence.storeSafe));
-      }
-    }
-    return out;
-  }();
-
-  Pack? _suggestedPack;
-  List<PackInfo>? _suggestedShelfPacks;
-  String? _suggestedLanguage;
-  bool? _suggestedForStore;
-  List<CatalogueEntry> _cachedSuggestedBibles = const [];
-
-  /// The original texts and the great versions of the Bible that are not
-  /// installed yet, for the menu of texts to compare with. Only those that have
-  /// what is read: the Hebrew Bible has no Gospels.
-  List<CatalogueEntry> get suggestedBibles {
-    if (info.references != 'bible') return const [];
-    final packs = shelf.packs;
-    final lang = appLanguage;
-    final forStore = shelf.forStore;
-    if (identical(_suggestedPack, _pack) &&
-        identical(_suggestedShelfPacks, packs) &&
-        _suggestedLanguage == lang &&
-        _suggestedForStore == forStore) {
-      return _cachedSuggestedBibles;
-    }
-    _suggestedPack = _pack;
-    _suggestedShelfPacks = packs;
-    _suggestedLanguage = lang;
-    _suggestedForStore = forStore;
-    final (old, young) = _testaments;
-    final core = [
-      if (young) ...['sblgnt', 'nestle1904'],
-      if (old) ...['wlc', 'lxx-swete'],
-      'vulgata',
-      if (lang == 'de') 'luther',
-      if (lang == 'fr') 'segond',
-      'kjv',
-    ];
-    return _cachedSuggestedBibles = [
-      for (final id in core)
-        if (!shelf.has(id))
-          if (_coreBibleEntries[id] case final found? when !forStore || found.storeSafe)
-            found.entry,
-    ];
-  }
-
-  Pack? _testamentsPack;
-  (bool, bool) _cachedTestaments = (false, false);
-
-  /// Whether the text has books of the Old and of the New Testament.
-  (bool, bool) get _testaments {
-    if (identical(_testamentsPack, _pack)) return _cachedTestaments;
-    _testamentsPack = _pack;
-    var hasOld = false, hasNew = false;
-    final count = _pack.passageCount;
-    for (var i = 0; i < count; i++) {
-      final ref = _pack.refs[i];
-      final dot = ref.indexOf('.');
-      final book = dot < 0 ? ref : ref.substring(0, dot);
-      if (inNewTestament(book)) {
-        hasNew = true;
-      } else {
-        hasOld = true;
-      }
-      if (hasOld && hasNew) break;
-    }
-    return _cachedTestaments = (hasOld, hasNew);
-  }
+  /// Read at menu-open time because scrolling can cross into another book
+  /// without rebuilding the reader.
+  List<CatalogueEntry> get suggestedBibles =>
+      _pack.passageCount == 0 ? const [] : bibleDownloads(shelf, info, _pack.refs[current.value]);
 
   /// Words of the other text that correspond to the currently selected word.
   (Pack, Set<int>)? get counterparts {

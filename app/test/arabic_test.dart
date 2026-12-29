@@ -160,7 +160,7 @@ void main() {
     await tapVisible(tester, study);
     final dialog = find.byType(AlertDialog);
     Finder inDialog(Finder finder) => find.descendant(of: dialog, matching: finder);
-    expect(inDialog(find.text('1 occurrences in this text')), findsOneWidget);
+    expect(inDialog(find.text('1 occurrence in this text')), findsOneWidget);
     expect(inDialog(find.text('Prophethood is true.')), findsOneWidget);
     expect(inDialog(find.text('ن ب أ')), findsOneWidget);
     expect(inDialog(find.text('ن ب و')), findsOneWidget);

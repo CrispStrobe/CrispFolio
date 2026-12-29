@@ -2,6 +2,7 @@ import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/data/routes.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/parts/reader_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -94,6 +95,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 1);
     expect(find.textContaining('λόγος', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('edition menus replace one column and swap the base at the current verse', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      greek(),
+      for (final id in ['one', 'two', 'three'])
+        importVerseLines('first-$id\nsecond-$id', 'JHN 1:1\nJHN 1:2', info(id, 'la', 'bible')),
+    ]);
+    await show(tester, shelf, desktop, route: '/read/one,two,gnt/JHN.1.2');
+    Future<void> choose(String column, String id) async {
+      await tester.tap(find.byKey(ValueKey('column-$column')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.ancestor(
+          of: find.text('Title of $id (la)'),
+          matching: find.bySubtype<CheckedPopupMenuItem<Object?>>(),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await choose('two', 'three');
+    expect(find.byKey(const ValueKey('column-two')), findsNothing);
+    expect(find.byKey(const ValueKey('column-gnt')), findsOneWidget);
+    expect(shelf.beside['one'], 'three');
+    await choose('one', 'three');
+    expect(shelf.beside['three'], 'one');
+    expect(find.byKey(const ValueKey('column-gnt')), findsOneWidget);
+    expect(find.textContaining('second-three', findRichText: true), findsWidgets);
+    expect(tester.widget<ReaderBar>(find.byType(ReaderBar)).current.value, 1);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('multi-column Bible deep link /read/a,b,c/REF opens parallel columns', (
@@ -363,7 +397,7 @@ void main() {
 
       // Chapter browsing should include the rest of the chapter, preserving
       // the commentary's own numbering on its links.
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+      await selectStudyTask(tester, 'Notes');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Browse chapter notes'));
       await tester.pumpAndSettle();
@@ -421,7 +455,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Cited range: John 1:1–3'), findsOneWidget);
       expect(find.textContaining('The text "missing-parallel" is not installed'), findsWidgets);
-      expect(find.textContaining('In principio', findRichText: true), findsNothing);
+      // A selected range still lists partial matches in study. No substitute
+      // may appear in the reading columns or in the reader's active pair.
+      expect(find.byKey(const ValueKey('column-vul')), findsNothing);
+      final latin = find.textContaining('In principio', findRichText: true);
+      expect(latin, findsOneWidget);
+      expect(find.ancestor(of: latin, matching: find.byType(DetailView)), findsOneWidget);
 
       // 3. Missing ref in installed edition reports explicitly.
       await tester.pumpWidget(

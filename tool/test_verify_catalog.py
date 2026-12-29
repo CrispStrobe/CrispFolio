@@ -65,22 +65,44 @@ class CatalogAudit(unittest.TestCase):
                 with self.subTest(work=file["id"]):
                     self.assertEqual(rows[file["id"]], (batch["revision"], file["path"], file["sha256"]))
 
-    def test_doctrina_scta_and_bonaventure_alias_match_receipts(self):
+    def test_scta_selections_and_bonaventure_alias(self):
         rows = {key: (rev, path, digest, licence)
                 for rev, key, path, digest, licence in verify_catalog.entries()}
-        receipt = json.loads(Path("tool/medieval_scta_doctrina_published.json").read_text())
-        self.assertEqual(len(receipt["files"]), 8)
-        for item in receipt["files"]:
-            self.assertEqual(rows[item["id"]], (
-                receipt["revision"], item["path"], item["sha256"], item["licence"]))
-        self.assertEqual(rows["scta.bonaventurecommentary"], rows["bonaventure.sentences-scta"])
-        for batch in json.loads(Path("tool/medieval_witness_published.json").read_text()):
+        self.assertEqual(rows["bonaventure.sentences-scta"], rows["scta.bonaventurecommentary"])
+        self.assertEqual(rows["bonaventure.sentences-scta"][3], "CC-BY-NC-SA-4.0")
+        # The snapshot audit ignores direct API downloads, so also check
+        # the generated reader index itself for an unfiltered fallback.
+        index = (verify_catalog.SRC / "works" / "scta.g.dart").read_text()
+        offered = {cells[0]: cells[6] for line in index.splitlines()
+                   if len(cells := line.split("\t")) >= 7}
+        self.assertNotIn("scta.dinkelsbuhllectura", offered)
+        remainder = json.loads(Path("tool/medieval_scta_remaining_audit.json").read_text())
+        for item in remainder["editions"]:
+            key = "scta." + item["id"].lower()
+            if item.get("held") or item.get("error"):
+                self.assertTrue(key not in offered or offered[key].startswith("authors/"), key)
+        for filtered in ("scta.hiltalingencommentary", "scta.plaoulcommentary", "scta.plaoulreportatio"):
+            self.assertTrue(offered[filtered].startswith("authors/"))
+            self.assertIn(filtered, rows)
+        receipts = json.loads(Path("tool/medieval_witness_published.json").read_text())
+        self.assertEqual([rows["bonaventure.sentences-scta"]], [
+            (receipt["revision"], item["path"], item["sha256"], item["licence"])
+            for receipt in receipts for item in receipt["files"]
+            if item["id"] == "scta.bonaventurecommentary"
+        ])
+        names = ["doctrina", "sentences"]
+        if Path("tool/medieval_scta_remaining_published.json").exists():
+            names.append("remaining")
+            self.assertTrue(all(path.startswith("authors/") for path in offered.values()))
+        for name in names:
+            batch = json.loads(Path(f"tool/medieval_scta_{name}_published.json").read_text())
+            self.assertTrue(batch["files"])
             for item in batch["files"]:
-                if item["id"] == "scta.bonaventurecommentary":
-                    self.assertEqual(rows["bonaventure.sentences-scta"], (
+                with self.subTest(work=item["id"]):
+                    if item["id"] == "scta.hiltalingencommentary":
+                        self.assertEqual(item["components"], 27)
+                    self.assertEqual(rows[item["id"]], (
                         batch["revision"], item["path"], item["sha256"], item["licence"]))
-                    return
-        self.fail("Bonaventure publication receipt missing")
 
     def test_wroot_pins_and_licences_match_publication_receipt(self):
         receipt = json.loads(Path("tool/wroot_bonaventure_published.json").read_text())
@@ -204,6 +226,21 @@ class CatalogAudit(unittest.TestCase):
             for record in records:
                 path, digest, rev = record[6].split("|")
                 self.assertEqual(rows[record[0]], (rev, path, digest, record[7]))
+
+    def test_public_domain_spelling_applies_only_to_scta(self):
+        rev, path, digest = "a" * 40, "authors/a", "1" * 64
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d)
+            (cache / rev).write_text(json.dumps(dict(path=path, sha256=digest, licence="public_domain")))
+            row = (rev, "scta.selection", path, digest, "LicenseRef-Public-Domain")
+            with patch.object(verify_catalog, "entries", return_value=[row]):
+                verify_catalog.audit(cache)
+            for other in [(rev, "other", path, digest, row[-1]),
+                          (rev, row[1], path, digest, "CC0-1.0"),
+                          (rev, row[1], path, "2" * 64, row[-1])]:
+                with patch.object(verify_catalog, "entries", return_value=[other]):
+                    with self.assertRaisesRegex(SystemExit, "differs"):
+                        verify_catalog.audit(cache)
 
     def test_catalogue_rejects_mismatched_pin_data(self):
         rev, path = "a" * 40, "authors/a"

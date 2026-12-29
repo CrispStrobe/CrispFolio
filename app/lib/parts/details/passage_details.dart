@@ -5,7 +5,7 @@ enum _StudyTask { all, words, compare, notes, readings, related }
 class _PassageDetails extends StatefulWidget {
   const _PassageDetails(
     this.detail, {
-    super.key,
+    required this.items,
     this.resumeWordPassage,
     required this.onWord,
     this.onCopyLink,
@@ -14,6 +14,7 @@ class _PassageDetails extends StatefulWidget {
   });
 
   final Detail detail;
+  final List<ShelfItem> items;
   final int? resumeWordPassage;
   final _StudyTask task;
   final ValueChanged<_StudyTask> onTask;
@@ -26,11 +27,11 @@ class _PassageDetails extends StatefulWidget {
 
 class _PassageDetailsState extends State<_PassageDetails> {
   late final Shelf _shelf = ShelfScope.of(context);
-  late final Pack _pack = widget.detail.pack;
-  late final bool _isRange = widget.detail.isRange;
-  late final String _ref = _pack.refs[widget.detail.passage];
-  late final String _endRef = _pack.refs[widget.detail.lastPassage];
-  late final String _rangeRef = _isRange ? '$_ref-$_endRef' : _ref;
+  Pack get _pack => widget.detail.pack;
+  bool get _isRange => widget.detail.isRange;
+  String get _ref => _pack.refs[widget.detail.passage];
+  String get _endRef => _pack.refs[widget.detail.lastPassage];
+  String get _rangeRef => _isRange ? '$_ref-$_endRef' : _ref;
   bool _words = false;
   late int _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
   VariantKind? _variantFilter;
@@ -40,81 +41,149 @@ class _PassageDetailsState extends State<_PassageDetails> {
   /// Asked for only when the reader wants them, since it goes to the internet.
   Future<Json>? _manuscripts;
 
-  late final bool _hasManuscripts =
-      !_isRange &&
-      _bible &&
-      _pack.info.language == 'grc' &&
-      manuscriptBooks.containsKey(_ref.split('.').first) &&
-      manuscriptsAddress(_ref) != null;
+  bool _hasManuscripts = false;
+  bool _initialized = false;
+  Future<List<Json>> _notes = SynchronousFuture(const <Json>[]);
+  Future<List<Json>> _editions = SynchronousFuture(const <Json>[]);
+  Future<Map<int, List<String>>> _translated = SynchronousFuture(const <int, List<String>>{});
+  bool? _cachedHasOrder;
+  List<Json>? _cachedVersions;
+  Map<Annotation, int>? _cachedNoteIndices;
 
   bool get _bible => _pack.info.references == 'bible';
 
-  /// Verse numbers depend on the edition.
-  late final Json _counted = {'numbering': _pack.info.numbering ?? 'original'};
+  static bool _sameDetail(Detail a, Detail b) =>
+      identical(a.pack, b.pack) &&
+      a.passage == b.passage &&
+      a.endPassage == b.endPassage &&
+      listEquals(a.commentaryIds, b.commentaryIds);
 
-  late final Future<List<Json>> _notes = _studyNotes(
-    _shelf,
-    _pack,
-    widget.detail.passage,
-    widget.detail.lastPassage,
-    widget.detail.commentaryIds,
-  );
+  void _refreshAsync(Shelf shelf) {
+    _notes = _studyNotes(
+      shelf,
+      _pack,
+      widget.detail.passage,
+      widget.detail.lastPassage,
+      widget.detail.commentaryIds,
+    );
+    _editions = _loadEditions(shelf);
+    _translated = _loadTranslated(shelf);
+  }
+
+  void _syncDetail(Shelf shelf) {
+    _hasManuscripts =
+        !_isRange &&
+        _bible &&
+        _pack.info.language == 'grc' &&
+        manuscriptBooks.containsKey(_ref.split('.').first) &&
+        manuscriptsAddress(_ref) != null;
+    _cachedHasOrder = null;
+    _cachedVersions = null;
+    _cachedNoteIndices = null;
+    _refreshAsync(shelf);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    _syncDetail(ShelfScope.of(context));
+  }
+
+  @override
+  void didUpdateWidget(_PassageDetails oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_sameDetail(oldWidget.detail, widget.detail)) {
+      _words = false;
+      _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
+      _variantFilter = null;
+      _onlyOverlapping = false;
+      _expandAbbreviations = false;
+      _manuscripts = null;
+      _syncDetail(ShelfScope.read(context));
+    } else if (!identical(oldWidget.items, widget.items)) {
+      _refreshAsync(ShelfScope.read(context));
+    }
+  }
 
   List<Json> _ordered(List<Json> rows) => _orderedSources(_shelf, _pack, rows);
 
-  late final Future<List<Json>> _editions = () async {
-    if (isQuran(_pack)) {
-      final refs = [
-        for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++) _pack.refs[p],
-      ];
+  Future<List<Json>> _loadEditions(Shelf shelf) {
+    final pack = _pack;
+    final detail = widget.detail;
+    if (isQuran(pack)) {
+      final hasOther = shelf.packs.any(
+        (info) =>
+            info.id != pack.info.id &&
+            !Shelf.isMachine(info.id) &&
+            authorGroupOf(info) == quranAuthor,
+      );
+      if (!hasOther) return SynchronousFuture(const <Json>[]);
+      final refs = [for (var p = detail.passage; p <= detail.lastPassage; p++) pack.refs[p]];
+      return () async {
+        final rows = <Json>[];
+        for (final info in shelf.packs) {
+          if (info.id == pack.info.id ||
+              Shelf.isMachine(info.id) ||
+              authorGroupOf(info) != quranAuthor) {
+            continue;
+          }
+          final other = await shelf.open(info.id);
+          final verses = matchingAyahs(other, refs);
+          if (verses != null) {
+            rows.add({
+              'id': info.id,
+              'title': info.shownTitle,
+              'refs': refs,
+              'text': verses.map(other.passageText).join('\n'),
+            });
+          }
+        }
+        return rows;
+      }();
+    }
+    if (!_bible) return SynchronousFuture(const <Json>[]);
+    final candidates = shelf.packs.where(
+      (p) => p.references == 'bible' && p.id != pack.info.id && !Shelf.isMachine(p.id),
+    );
+    if (candidates.isEmpty) return SynchronousFuture(const <Json>[]);
+    return () async {
       final rows = <Json>[];
-      for (final info in _shelf.packs) {
-        if (info.id == _pack.info.id ||
-            Shelf.isMachine(info.id) ||
-            authorGroupOf(info) != quranAuthor) {
-          continue;
-        }
-        final other = await _shelf.open(info.id);
-
-        final verses = matchingAyahs(other, refs);
-        if (verses != null) {
-          rows.add({
-            'id': info.id,
-            'title': info.shownTitle,
-            'refs': refs,
-            'text': verses.map(other.passageText).join('\n'),
-          });
-        }
+      for (final info in candidates) {
+        final other = await openOnce(shelf, info.id);
+        // Use the reader's mapping, including split verses and psalm headings.
+        final found = {
+          for (var p = detail.passage; p <= detail.lastPassage; p++) ...alongside(pack, p, other),
+        };
+        if (found.isNotEmpty) rows.add(bibleComparisonRow(other, found));
       }
       return rows;
-    }
-    if (!_bible) return const <Json>[];
-    final all =
-        ((await runCommand(_shelf, 'compare', {'ref': _rangeRef, ..._counted}))['editions'] as List)
-            .cast<Json>();
-    return [
-      for (final e in all)
-        // A machine translation has its own place on the page.
-        if (e['id'] != _pack.info.id && !Shelf.isMachine(e['id'] as String)) e,
-    ];
-  }();
+    }();
+  }
 
   /// What machines have made of the notes of this passage, by their number.
-  late final Future<Map<int, List<String>>> _translated = () async {
-    if (_isRange) return const <int, List<String>>{};
-    final out = <int, List<String>>{}, id = _pack.info.id;
-    for (final p in _shelf.packs) {
-      if (p.id != machineId(id, p.language)) continue;
-      final machine = await _shelf.open(p.id);
-      for (final at in machine.find(_ref)) {
-        for (final a in machine.annotationsOf(at)) {
-          final n = int.tryParse(a.data[noteOf] ?? '');
-          if (n != null && a.type == 'note') (out[n] ??= []).add(a.data['text'] ?? '');
+  Future<Map<int, List<String>>> _loadTranslated(Shelf shelf) {
+    final id = _pack.info.id;
+    if (_isRange || !shelf.packs.any((p) => p.id == machineId(id, p.language))) {
+      return SynchronousFuture(const <int, List<String>>{});
+    }
+    final ref = _ref;
+    return () async {
+      final out = <int, List<String>>{};
+      for (final p in shelf.packs) {
+        if (p.id != machineId(id, p.language)) continue;
+        final machine = await shelf.open(p.id);
+        for (final at in machine.find(ref)) {
+          for (final a in machine.annotationsOf(at)) {
+            final n = int.tryParse(a.data[noteOf] ?? '');
+            if (n != null && a.type == 'note') (out[n] ??= []).add(a.data['text'] ?? '');
+          }
         }
       }
-    }
-    return out;
-  }();
+      return out;
+    }();
+  }
 
   String get _shownRange => shownRange(_pack, widget.detail.passage, widget.detail.lastPassage);
 
@@ -233,22 +302,22 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final annotations = [
       for (var p = passage; p <= lastPassage; p++)
         for (final a in _pack.annotationsOf(p))
-          if (_noteTitles.containsKey(a.type)) a,
+          if (_noteTypes.contains(a.type)) a,
     ];
     final bundled = annotations.where((a) => a.type == 'note').toList();
     final scripture = _bible || isQuran(_pack);
-    final vnLinks = veteraCommentariesAt(info.id, _ref, _endRef);
-    final vnPrimary = veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
-    final ethics = ethicsLemmaLinks(
-      info.id,
-      _isRange ? '' : _ref,
-      forStore: shelf.forStore || storeBuild,
-    );
-    final historical = neoplatonicLinks(
-      info.id,
-      _isRange ? '' : _ref,
-      forStore: shelf.forStore || storeBuild,
-    );
+    final vnLinks = scripture
+        ? const <VeteraCommentaryLink>[]
+        : veteraCommentariesAt(info.id, _ref, _endRef);
+    final vnPrimary = scripture
+        ? const <VeteraCommentaryLink>[]
+        : veteraPrimaryLinks(info.id, _isRange ? '' : _ref);
+    final ethics = scripture
+        ? const <EthicsLemmaLink>[]
+        : ethicsLemmaLinks(info.id, _isRange ? '' : _ref, forStore: shelf.forStore || storeBuild);
+    final historical = scripture
+        ? const <NeoplatonicLink>[]
+        : neoplatonicLinks(info.id, _isRange ? '' : _ref, forStore: shelf.forStore || storeBuild);
     final tasks = <_StudyTask, String>{
       _StudyTask.all: tr('All'),
       if (from < _pack.end(lastPassage)) _StudyTask.words: tr('Words'),
@@ -265,7 +334,35 @@ class _PassageDetailsState extends State<_PassageDetails> {
       children: [
         Row(
           children: [
-            Expanded(child: Text(_shownRange, style: theme.textTheme.titleLarge)),
+            Expanded(
+              child: Tooltip(
+                message: _shownRange,
+                child: Text(
+                  _shownRange,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
+            ),
+            if (scripture)
+              PopupMenuButton<_StudyTask>(
+                key: const ValueKey('study-filter'),
+                tooltip: '${tr('Study current passage')} · ${tasks[task]}',
+                icon: Icon(
+                  task == _StudyTask.all ? Icons.filter_list : Icons.filter_list_alt,
+                  color: task == _StudyTask.all ? null : theme.colorScheme.primary,
+                ),
+                onSelected: widget.onTask,
+                itemBuilder: (_) => [
+                  for (final entry in tasks.entries)
+                    CheckedPopupMenuItem(
+                      value: entry.key,
+                      checked: task == entry.key,
+                      child: Text(entry.value),
+                    ),
+                ],
+              ),
             if (!_isRange) ...[
               IconButton(
                 tooltip: mark == null ? tr('Mark this place') : tr('Remove the bookmark'),
@@ -320,19 +417,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 shelf.notices.say(tr('Copied with its reference'));
               },
             ),
-          ),
-        if (scripture)
-          Wrap(
-            spacing: 6,
-            children: [
-              for (final entry in tasks.entries)
-                ChoiceChip(
-                  label: Text(entry.value),
-                  selected: task == entry.key,
-                  showCheckmark: false,
-                  onSelected: (_) => widget.onTask(entry.key),
-                ),
-            ],
           ),
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
@@ -393,7 +477,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
             if (task == _StudyTask.words && scripture)
               Later<List<Json>>(_editions, explain: explain, _wordSources),
             if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
-              PassageNlp(_pack, _wordPassage, key: ValueKey(('crispnlp', _pack, _wordPassage))),
+              PassageNlp(
+                _pack,
+                _wordPassage,
+                key: ValueKey(('crispnlp', _pack, _wordPassage)),
+                onWord: widget.onWord,
+              ),
             if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
               CompareVowels(_pack, _wordPassage),
             if (_isRange && task == _StudyTask.words) ...[
@@ -487,24 +576,16 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
                   ...extractApparatus(_pack, p),
               ];
-              final overlappingEntries = overlappingApparatus(apparatus);
-              ApparatusEntry? entryOf(Annotation a) {
-                final text = (a.data['text'] ?? '').trim();
-                for (final e in apparatus) {
-                  if (e.type == a.type &&
-                      e.start == a.start &&
-                      e.end == a.end &&
-                      e.reading == text) {
-                    return e;
-                  }
-                }
-                for (final e in apparatus) {
-                  if (e.type == a.type && e.start == a.start && e.end == a.end) {
-                    return e;
-                  }
-                }
-                return null;
+              final overlappingEntries = overlappingApparatus(apparatus).toSet();
+              final byExact = <(String, int, int, String), ApparatusEntry>{};
+              final bySpan = <(String, int, int), ApparatusEntry>{};
+              for (final e in apparatus) {
+                byExact.putIfAbsent((e.type, e.start, e.end, e.reading), () => e);
+                bySpan.putIfAbsent((e.type, e.start, e.end), () => e);
               }
+              ApparatusEntry? entryOf(Annotation a) =>
+                  byExact[(a.type, a.start, a.end, (a.data['text'] ?? '').trim())] ??
+                  bySpan[(a.type, a.start, a.end)];
 
               final presentKinds = <VariantKind>{
                 for (final a in visibleReadings) ?entryOf(a)?.kind,
@@ -624,6 +705,19 @@ class _PassageDetailsState extends State<_PassageDetails> {
             tr('Compare'),
             available: show(_StudyTask.compare) || task == _StudyTask.compare,
             builder: () => [
+              if (_bible && show(_StudyTask.compare))
+                if (bibleDownloads(shelf, info, _ref) case final entries when entries.isNotEmpty)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.download_outlined, size: 18),
+                      label: Text('${tr('Texts to download')} (${entries.length})'),
+                      onPressed: () async {
+                        final entry = await findBibleEdition(context, entries);
+                        if (entry != null && mounted) await getEntry(shelf, entry);
+                      },
+                    ),
+                  ),
               if (show(_StudyTask.compare))
                 Later<List<Json>>(
                   _editions,
@@ -665,6 +759,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
             tr('Notes'),
             available: show(_StudyTask.notes) || task == _StudyTask.notes,
             builder: () => [
+              PassagePlaces(_pack, passage, lastPassage),
               if (task == _StudyTask.notes)
                 Wrap(
                   children: [
@@ -717,6 +812,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                                     _shelf.textSize * 0.88,
                                   ),
                                 ),
+                                QuickTranslation.note(source, n['text'] as String),
                                 const SizedBox(height: 14),
                               ],
                               SourceCredit(source),
@@ -896,23 +992,25 @@ class _PassageDetailsState extends State<_PassageDetails> {
   );
 
   /// Whether one can say of the readings here which arose from which.
-  late final bool _hasOrder = () {
+  bool get _hasOrder => _cachedHasOrder ??= () {
     final Detail(:passage, :lastPassage) = widget.detail;
     return passage == lastPassage &&
-        TextStates.mayBeIn(_pack) &&
-        TextStates.of(_pack).places.any((p) => hasOrder(p) && passageOfPlace(_pack, p) == passage);
+        TextStates.hasPassageVariations(_pack, passage) &&
+        TextStates.of(_pack).placesIn(_pack, passage).any(hasOrder);
   }();
 
   /// The texts that the passage has in the manuscripts, hands and stages of which the edition tells.
-  late final List<Json> _versions = () {
+  List<Json> get _versions => _cachedVersions ??= () {
     final Detail(:passage, :lastPassage) = widget.detail;
-    if (passage != lastPassage || !TextStates.mayBeIn(_pack)) return const <Json>[];
+    if (passage != lastPassage || !TextStates.hasPassageVariations(_pack, passage)) {
+      return const <Json>[];
+    }
     final all = TextStates.of(_pack);
     return versionsJson(all, all.versionsOf(_pack, passage));
   }();
 
   /// Indices of bundled notes in [widget.detail.passage] for O(1) lookup.
-  late final Map<Annotation, int> _noteIndices = {
+  Map<Annotation, int> get _noteIndices => _cachedNoteIndices ??= {
     for (final (i, note) in notesOf(_pack, widget.detail.passage).indexed) note: i,
   };
 
@@ -1149,6 +1247,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
               label: Text(tr('Change this reading')),
               onPressed: () => editReading(context, _pack, reading: a),
             ),
+          if (a.type == 'note' && a.data['text'] != null)
+            QuickTranslation.note(_pack.info, a.data['text']!),
           if (a.type == 'note')
             FutureBuilder(
               future: _translated,
@@ -1765,3 +1865,36 @@ String _variantKindLabel(VariantKind kind) => switch (kind) {
   VariantKind.lacuna => tr('Lacuna'),
   VariantKind.unclear => tr('Uncertain'),
 };
+
+/// Keep gazetteer expansions out of the running text in both reader views.
+class PassagePlaces extends StatelessWidget {
+  const PassagePlaces(this.pack, this.first, this.last, {super.key});
+
+  final Pack pack;
+  final int first, last;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = <String>{};
+    for (var p = first; p <= last; p++) {
+      for (final a in pack.annotationsOf(p)) {
+        if (a.type != 'place' || a.start >= a.end) continue;
+        final label = a.data['text']?.trim();
+        if (label == null || label.isEmpty) continue;
+        final name = pack.text(a.start, a.end);
+        entries.add('$name · $label');
+      }
+    }
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      leading: const Icon(Icons.place_outlined),
+      title: Text(tr('Places')),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final entry in entries)
+          Padding(padding: const EdgeInsets.only(bottom: 8), child: SelectableText(entry)),
+      ],
+    );
+  }
+}

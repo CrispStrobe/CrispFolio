@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:folio_import/src/collections.dart';
 import 'package:folio_import/src/mtp.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/src/edition_switch.dart' show canSwitchEdition, editionPassages;
+import 'package:folio_tools/src/edition_switch.dart'
+    show canSwitchEdition, editionPassages, editionRenumbered;
 import 'package:test/test.dart';
 
 const _ma = 'tlg0016.tlg001.macaulay-eng1';
@@ -51,6 +52,19 @@ void main() {
     expect(editionPassages(gr, 2, en)!.passages, [5]);
     expect(editionPassages(en, 2, gr), isNull);
     expect(editionPassages(en, 4, gr), isNull);
+  });
+  test('Herodotus proems and divergent Godley section numbers are bidirectional', () {
+    final m = _pack(_ma, ['1.p1'], revision: '53879f98fbbf37d88e2d05e9874eb2b66d1fc68d');
+    expect(editionPassages(en, 0, m)!.reference, '1.p1');
+    expect(editionPassages(m, 0, gr)!.reference, '1.1.0');
+    expect(editionPassages(gr, 0, en)!.reference, '1.1.pr');
+    final g = _pack(_gr, ['6.58.3', '7.37.3']);
+    final e = _pack(_en, ['7.37.4', '6.58.6']);
+    expect(editionPassages(g, 0, e)!.passages, [1]);
+    expect(editionPassages(e, 0, g)!.reference, '7.37.3');
+    expect(editionPassages(e, 0, g)!.exact, isFalse);
+    expect(editionPassages(g, 0, _pack(_en, ['6.58.3', '6.58.6'])), isNull);
+    expect(editionPassages(g, 0, _pack(_en, ['6.58.6', '6.58.6'])), isNull);
   });
   test('never substitute nearby chapters or introductory matter', () {
     for (final p in [-1, 0, 1, 5, 6]) {
@@ -139,6 +153,17 @@ void main() {
     expect(editionPassages(en, 2, sa), isNull);
     expect(editionPassages(sa, 2, en), isNull);
   });
+  test('Cowell stanzas switch with the corresponding English interpretation', () {
+    final en = _pack(cowell, ['1.8', '9.42a', '9.42b', '11.29', '11.30', '12.71']);
+    final abt = _pack('$cowell-sa', ['1.8', '9.42b', '11.29', '11.30', '12.71']);
+    expect(editionPassages(en, 0, abt)!.passages, [0]);
+    expect(editionPassages(en, 1, abt), isNull);
+    expect(editionPassages(en, 2, abt)!.passages, [1]);
+    expect(editionPassages(en, 3, abt)!.passages, [3]);
+    expect(editionPassages(abt, 2, en)!.passages, [4]);
+    expect(editionPassages(abt, 4, en)!.passages, [5]);
+    expect(editionPassages(abt, 0, _pack(sanskrit, ['1.8'])), isNull);
+  });
   final bcStage = Platform.environment['FOLIO_BUDDHACARITA_STAGE'];
   if (bcStage != null) {
     test(
@@ -160,25 +185,42 @@ void main() {
         expect(en.passageCount, 1037);
         expect(en.info.translator, 'Edward Byles Cowell');
         expect(en.info.licence.id, 'CC-BY-SA-3.0');
-        var hits = 0;
-        for (var i = 0; i < en.passageCount; i++) {
-          final hit = editionPassages(en, i, sa);
-          if (hit == null) continue;
-          hits++;
-          expect(editionPassages(sa, hit.passages.single, en)!.passages, [i]);
+        final abt = await load('$cowell-sa');
+        expect(abt.passageCount, 1037);
+        expect(abt.info.language, 'sa');
+        expect(abt.info.licence.id, 'CC-BY-SA-3.0');
+        expect(abt.passageText(abt.findExact('11.30')!), contains('aṁgāra'));
+        for (final (left, right, total) in [(en, sa, 1013), (abt, sa, 1013), (en, abt, 1037)]) {
+          var hits = 0;
+          for (var i = 0; i < left.passageCount; i++) {
+            final hit = editionPassages(left, i, right);
+            if (hit == null) continue;
+            hits++;
+            expect(editionPassages(right, hit.passages.single, left)!.passages, [i]);
+            if (left == en && right == abt) {
+              expect(
+                editionPassages(abt, hit.passages.single, sa)?.reference,
+                editionPassages(en, i, sa)?.reference,
+              );
+            }
+          }
+          expect(hits, total);
         }
-        expect(hits, 1009);
         for (final (source, target) in [
           ('1.25', '1.9'),
           ('9.42a', '9.42'),
           ('9.42b', '9.52'),
           ('11.29', '11.30'),
           ('12.55', '12.57'),
+          ('4.87', '4.87'),
+          ('10.33', '10.33'),
+          ('12.89', '12.92'),
+          ('14.22', '14.21'),
           ('14.32', '14.31'),
         ]) {
           expect(editionPassages(en, en.findExact(source)!, sa)!.reference, target);
         }
-        for (final source in ['1.8', '10.33', '12.71', '14.21']) {
+        for (final source in ['1.8', '12.71', '14.21']) {
           expect(editionPassages(en, en.findExact(source)!, sa), isNull);
         }
       },
@@ -221,19 +263,117 @@ void main() {
   }
 
   // Optional local audit. Supply one pack reference per line, in reading order.
+  test('Attic orators keep native addresses and reject partial groups', () {
+    Pack text(String work, String language, List<String> refs) =>
+        _pack('tlg$work.perseus-${language}2', refs);
+    final gr = text('0010.tlg021', 'grc', ['268', '269']);
+    final en = text('0010.tlg021', 'eng', ['269', '269a']);
+    expect(editionPassages(gr, 0, en)!.reference, '269');
+    expect(editionPassages(en, 0, gr)!.reference, '268');
+    expect(editionPassages(gr, 1, en)!.reference, '269a');
+    expect(editionPassages(gr, 1, text('0010.tlg021', 'eng', ['269'])), isNull);
+    expect(editionRenumbered(gr.info, '269', en.info), isTrue);
+    expect(editionRenumbered(ma.info, '1.1', en.info), isFalse);
+    final passage = text('0027.tlg004', 'grc', ['8']);
+    expect(
+      editionPassages(passage, 0, text('0027.tlg004', 'eng', ['Narrative_Proof.8']))!.reference,
+      'Narrative_Proof.8',
+    );
+    expect(editionPassages(passage, 0, text('0027.tlg004', 'eng', ['Intro.8'])), isNull);
+    final decree = text('0034.tlg001', 'eng', ['119']);
+    final both = text('0034.tlg001', 'grc', ['119.decree and inscription', '119.p1']);
+    expect(editionPassages(decree, 0, both)!.passages, [0, 1]);
+    expect(editionPassages(both, 1, decree)!.passages, [0]);
+    final partial = text('0034.tlg001', 'grc', ['119.p1']);
+    expect(editionPassages(decree, 0, partial), isNull);
+    expect(editionPassages(partial, 0, decree), isNull);
+    expect(
+      editionPassages(
+        text('0030.tlg001', 'grc', ['frag_3a.head1']),
+        0,
+        text('0030.tlg001', 'eng', ['frag_3a']),
+      )!.reference,
+      'frag_3a',
+    );
+  });
+
+  final orators = Platform.environment['FOLIO_ORATORS_STAGE'];
+  if (orators != null) {
+    test('Attic orator editions switch only at reversible passages', () async {
+      final collection = collections.singleWhere((c) => c.id == 'perseus-greek');
+      final works = await worksOf(collection);
+      const authors = {
+        'tlg0540',
+        'tlg0010',
+        'tlg0014',
+        'tlg0017',
+        'tlg0026',
+        'tlg0027',
+        'tlg0028',
+        'tlg0029',
+        'tlg0030',
+        'tlg0034',
+      };
+      var greekHits = 0, englishHits = 0, pairs = 0;
+      for (final greek in works.where(
+        (w) => authors.contains(w.id.split('.').first) && w.id.contains('-grc'),
+      )) {
+        Future<Pack> load(String id) async {
+          final work = works.singleWhere((w) => w.id == id);
+          final result = await collection.entry(work).build((uri, {range}) async {
+            expect(uri.path, endsWith('/${work.id}.xml'));
+            return File('$orators/${work.id}.xml').readAsBytes();
+          });
+          return Pack.open(result.pack.build());
+        }
+
+        final gr = await load(greek.id), en = await load(greek.id.replaceFirst('-grc', '-eng'));
+        pairs++;
+        for (final (source, target) in [(gr, en), (en, gr)]) {
+          for (var i = 0; i < source.passageCount; i++) {
+            final hit = editionPassages(source, i, target);
+            if (hit == null) {
+              final ref = source.refs[i];
+              final heading = RegExp(r'^(?:[0-9]+\.)?head1$').hasMatch(ref);
+              final numeral =
+                  source.info.id == 'tlg0014.tlg062.perseus-grc2' && ref.endsWith('.p1');
+              final fragment =
+                  source.info.id == 'tlg0030.tlg003.perseus-grc2' &&
+                  const {'30', 'frag_36'}.contains(ref);
+              expect(heading || numeral || fragment, isTrue, reason: '${source.info.id} $ref');
+              continue;
+            }
+            for (final j in hit.passages) {
+              expect(editionPassages(target, j, source)!.passages, contains(i));
+            }
+            if (source == gr) {
+              greekHits++;
+            } else {
+              englishHits++;
+            }
+          }
+        }
+      }
+      expect((pairs, greekHits, englishHits), (162, 9935, 9934));
+    }, timeout: const Timeout(Duration(minutes: 2)));
+  }
+
   final dir = Platform.environment['FOLIO_HERODOTUS_REFS'];
   if (dir != null) {
     test('complete Herodotus reference lists round-trip across all three editions', () {
-      Pack load(String id, String filename) =>
-          _pack(id, File('$dir/$filename.refs').readAsLinesSync());
+      Pack load(String id, String filename) => _pack(
+        id,
+        File('$dir/$filename.refs').readAsLinesSync(),
+        revision: id == _ma ? '53879f98fbbf37d88e2d05e9874eb2b66d1fc68d' : null,
+      );
       final m = load(_ma, 'en-tei'), e = load(_en, 'eng2'), g = load(_gr, 'grc2');
       for (final (source, target, count) in [
-        (m, e, 1533),
-        (m, g, 1532),
-        (e, m, 4334),
-        (g, m, 4331),
-        (e, g, 4326),
-        (g, e, 4326),
+        (m, e, 1535),
+        (m, g, 1534),
+        (e, m, 4338),
+        (g, m, 4335),
+        (e, g, 4335),
+        (g, e, 4335),
       ]) {
         var matched = 0;
         for (var i = 0; i < source.passageCount; i++) {

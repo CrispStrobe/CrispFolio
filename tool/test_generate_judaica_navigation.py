@@ -20,9 +20,12 @@ class JudaicaNavigationTests(unittest.TestCase):
 
     def test_generated_and_scoped(self):
         self.assertEqual(nav.OUTPUT.read_text(encoding="utf-8"), nav.generate())
-        self.assertEqual(len(self.editions), 459)
+        osp = int("opensiddur-34705-arc" in self.ids)
+        self.assertEqual(len(self.editions), 459 + 2 * osp)
+        if osp:
+            self.assertEqual(self.pair("opensiddur-34705-arc", "opensiddur-34705-en"), ("source-ref", ""))
         self.assertEqual(Counter(method for method, _ in self.pairs.values()),
-                         {"source-ref": 183, "source-except": 7, "review-candidate": 3, "lexical-ref": 63, "lexical-group": 1})
+                         {"source-ref": 183 + osp, "source-except": 7, "review-candidate": 3, "lexical-ref": 63, "lexical-group": 1})
         for key, (method, refs) in self.pairs.items():
             a, b = key.split("|")
             self.assertLess(a, b)

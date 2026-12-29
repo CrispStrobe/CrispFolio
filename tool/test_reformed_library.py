@@ -137,6 +137,20 @@ class ReformedLibraryTests(unittest.TestCase):
         paths2 = {rl.catalog_record(w)['variants']['path'] for w in w2}
         self.assertEqual(paths1 & paths2, set())
 
+        import reformed_library_wave3 as rl3
+
+        if not rl3.REGISTRY_WAVE3.is_file():
+            return
+        w3 = json.loads(rl3.REGISTRY_WAVE3.read_text(encoding='utf-8'))['works']
+        self.assertEqual(len(w3), 120)
+        for w in w3:
+            self.assertEqual(w['tier'], 'A')
+            self.assertEqual(tier(w['licence']), 'A')
+        slugs3 = {w['slug'] for w in w3}
+        self.assertEqual((slugs1 | slugs2) & slugs3, set())
+        paths3 = {rl.catalog_record(w)['variants']['path'] for w in w3}
+        self.assertEqual((paths1 | paths2) & paths3, set())
+
 
 if __name__ == '__main__':
     unittest.main()

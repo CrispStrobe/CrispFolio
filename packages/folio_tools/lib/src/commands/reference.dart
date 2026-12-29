@@ -66,19 +66,40 @@ Future<Json> _define(Library library, Json a) async {
     throw UserError('No such dictionary installed. See: folio aids <text>');
   }
   final entries = {for (final word in words) word: <Json>[]};
+  // A text with its own lemmatization supplies an explicit fallback order.
+  // For a standalone Latin lookup, preserve homographs and mark inferred keys.
+  late final latin = {
+    for (final reading in latinReadings(words.first))
+      if (fold(reading.lemma, 'la') != fold(words.first, 'la'))
+        fold(reading.lemma, 'la'): reading.lemma,
+  }.values;
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
-    for (final word in words) {
+    final infer = fallbacks == null && familyOf(info.language) == 'latin';
+    for (final word in infer ? words.followedBy(latin) : words) {
       final found = _definitionPassages(pack, word).toList();
       if (found.isEmpty) continue;
+      final rows = <Json>[];
       for (final p in found) {
-        final start = pack.start(p), text = pack.text(start + 1, pack.end(p));
+        final start = pack.start(p);
+        var text = pack.text(start + 1, pack.end(p));
+        // WORDS breaks longer articles across lines, encoded as separate
+        // passages even on old shelves. Keep the original passage IDs intact.
+        if (info.id == 'whitaker-la' && text.startsWith('|')) {
+          text = text.replaceFirst(RegExp(r'^\|+'), '');
+          if (rows.isNotEmpty &&
+              (rows.last['ref'] as String).split('~').first == pack.refs[p].split('~').first) {
+            final joined = '${rows.last['text']} $text';
+            rows.last['gloss'] = rows.last['text'] = joined;
+            continue;
+          }
+        }
         final wnSenses = [
           for (final ann in pack.annotationsOf(p))
             if (ann.type == 'wordnet') ann.data,
         ];
         final unreviewed = wnSenses.any((s) => s['definition_status'] == 'unreviewed');
-        entries[word]!.add({
+        rows.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
           'headword': pack.layer('lemma')!.value(start),
@@ -87,13 +108,20 @@ Future<Json> _define(Library library, Json a) async {
           ..._lexicalEvidence(pack, start, text),
           if (wnSenses.isNotEmpty) 'senses': wnSenses,
           if (unreviewed) 'unreviewed': true,
-          if (fallbacks != null) 'matched': word,
+          if (fallbacks != null || !words.contains(word)) 'matched': word,
+          if (!words.contains(word)) 'possibleMatch': true,
+          if (info.id == 'whitaker-la')
+            'frequency': pack.layer('words-frequency')?.value(start) ?? '',
           if (a['places'] == 'yes') 'places': _placesOf(pack, p),
           'licence': info.licence.id,
           'attribution': info.attribution,
         });
       }
-      break;
+      if (info.id == 'whitaker-la') {
+        rows.sort((a, b) => (a['frequency'] as String).compareTo(b['frequency'] as String));
+      }
+      (entries[word] ??= []).addAll(rows);
+      if (!infer) break;
     }
   }
   return {'entries': entries.values.expand((e) => e).toList()};
@@ -370,27 +398,33 @@ Future<Json> _compare(Library library, Json a) async {
     final pack = await openOnce(library, info.id);
     final found = _corresponding(pack, a['ref'] as String, numbering);
     if (found.isEmpty) continue;
-    final apparatus = [
-      for (final p in found)
-        for (final a in pack.annotationsOf(p))
-          if (a.type == 'reading' || a.type == 'note')
-            {
-              'ref': pack.refs[p],
-              'kind': a.type,
-              'from': a.start - pack.start(p),
-              'to': a.end - pack.start(p),
-              'data': a.data,
-            },
-    ];
-    editions.add({
-      ..._source(info),
-      if (apparatus.isNotEmpty) 'apparatus': apparatus,
-      'refs': [for (final p in found) pack.refs[p]],
-      'text': [for (final p in found) pack.passageText(p)].join('\n'),
-    });
+    editions.add(bibleComparisonRow(pack, found));
   }
   if (editions.isEmpty) throw UserError('No installed edition has "${a['ref']}"');
   return {'editions': editions};
+}
+
+/// Text, attribution and apparatus for the verses aligned in the reader or
+/// resolved by the command-line comparison.
+Json bibleComparisonRow(Pack pack, Iterable<int> found) {
+  final apparatus = [
+    for (final p in found)
+      for (final a in pack.annotationsOf(p))
+        if (a.type == 'reading' || a.type == 'note')
+          {
+            'ref': pack.refs[p],
+            'kind': a.type,
+            'from': a.start - pack.start(p),
+            'to': a.end - pack.start(p),
+            'data': a.data,
+          },
+  ];
+  return {
+    ..._source(pack.info),
+    if (apparatus.isNotEmpty) 'apparatus': apparatus,
+    'refs': [for (final p in found) pack.refs[p]],
+    'text': [for (final p in found) pack.passageText(p)].join('\n'),
+  };
 }
 
 Future<Json> _crossReferences(Library library, Json a) async {

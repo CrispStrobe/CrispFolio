@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
+import 'package:flutter/foundation.dart' show SynchronousFuture, kIsWeb, listEquals;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
@@ -22,6 +22,9 @@ import 'package:folio_import/folio_import.dart'
         veteraPrimaryLinks,
         ethicsLemmaLinks,
         neoplatonicLinks,
+        VeteraCommentaryLink,
+        EthicsLemmaLink,
+        NeoplatonicLink,
         NeoplatonicRelation,
         collections,
         worksOf;
@@ -31,6 +34,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/arabic_study.dart' show arabicStudyTerm;
 import '../data/arabic_letters.dart' show isArabic;
+import '../data/bible_editions.dart';
 import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';
 import '../data/notices.dart' show NoticeKind;
@@ -48,11 +52,13 @@ import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';
 import 'arabic_dictionary.dart';
+import 'bible_downloads.dart';
 import 'edit_reading.dart';
 import 'citations.dart';
 import 'common.dart';
 import 'crisp_nlp.dart';
 import 'entries.dart';
+import 'latin_dictionary.dart';
 import 'mark_note.dart';
 import 'offers.dart';
 import 'paradigm_view.dart';
@@ -165,6 +171,8 @@ class _DetailViewState extends State<DetailView> {
   }
 
   Detail? _origin;
+  Detail? _lastPassageDetail;
+  Detail? _lastWordDetail;
   int? _resumeWordPassage;
   ScrollController? _ownController;
 
@@ -251,6 +259,22 @@ class _DetailViewState extends State<DetailView> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.read(context);
+    final showingPassage = _detail.token == null;
+    // Keep the other mode warm only while it belongs to this selection.
+    // Switching editions must release the old pack and its dictionary jobs.
+    final previous = showingPassage ? _lastWordDetail : _lastPassageDetail;
+    if (previous != null &&
+        (!identical(previous.pack, _detail.pack) ||
+            previous.lastPassage < _detail.passage ||
+            previous.passage > _detail.lastPassage)) {
+      _lastPassageDetail = null;
+      _lastWordDetail = null;
+    }
+    if (showingPassage) {
+      _lastPassageDetail = _detail;
+    } else {
+      _lastWordDetail = _detail;
+    }
     return ListView(
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
@@ -274,7 +298,7 @@ class _DetailViewState extends State<DetailView> {
               ),
             ],
           ),
-        if (_detail.token != null &&
+        if (!showingPassage &&
             (_origin != null || _detail.pack.info.references == 'bible' || isQuran(_detail.pack)))
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -284,40 +308,48 @@ class _DetailViewState extends State<DetailView> {
               label: Text(_origin == null ? tr('Study current passage') : tr('Back to passage')),
             ),
           ),
-        if (_detail.token == null)
-          ListenableBuilder(
-            listenable: shelf.library,
-            builder: (_, _) => _PassageDetails(
-              _detail,
-              key: ValueKey((
-                _detail.pack,
-                _detail.passage,
-                _detail.endPassage,
-                _detail.commentaryIds?.join(','),
-                shelf.items,
-              )),
-              resumeWordPassage: _resumeWordPassage,
-              onWord: _word,
-              onCopyLink: widget.onCopyLink == null ? null : () => widget.onCopyLink!(_detail),
-              task: _task,
-              onTask: _selectTask,
+        if (_lastPassageDetail case final passageDetail?)
+          Offstage(
+            offstage: !showingPassage,
+            child: TickerMode(
+              enabled: showingPassage,
+              child: ListenableBuilder(
+                listenable: shelf.library,
+                builder: (_, _) => _PassageDetails(
+                  passageDetail,
+                  items: shelf.items,
+                  resumeWordPassage: _resumeWordPassage,
+                  onWord: _word,
+                  onCopyLink: widget.onCopyLink == null
+                      ? null
+                      : () => widget.onCopyLink!(passageDetail),
+                  task: _task,
+                  onTask: _selectTask,
+                ),
+              ),
             ),
-          )
-        else
-          _WordDetails(
-            _detail,
-            beside: widget.beside,
-            onLinked: widget.onLinked,
-            onSearch: widget.onSearch,
-            onWord: _word,
-            onVisit: (token) {
-              widget.onVisit?.call(_detail.pack.passageOf(token));
-              _word(token);
-            },
-            onChanged: (pack) {
-              setState(() => _detail = Detail.word(pack, _detail.token!));
-              _resetScroll();
-            },
+          ),
+        if (_lastWordDetail case final wordDetail?)
+          Offstage(
+            offstage: showingPassage,
+            child: TickerMode(
+              enabled: !showingPassage,
+              child: _WordDetails(
+                wordDetail,
+                beside: widget.beside,
+                onLinked: widget.onLinked,
+                onSearch: widget.onSearch,
+                onWord: _word,
+                onVisit: (token) {
+                  widget.onVisit?.call(wordDetail.pack.passageOf(token));
+                  _word(token);
+                },
+                onChanged: (pack) {
+                  setState(() => _detail = Detail.word(pack, wordDetail.token!));
+                  _resetScroll();
+                },
+              ),
+            ),
           ),
       ],
     );

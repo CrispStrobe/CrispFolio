@@ -345,3 +345,497 @@ than word-level links. Keep those data out of the reader/dataset pending
 rights and annotation verification. Next seek independent Arabic–English
 human word links and a larger, adjudicated Latin–English prose set; compare
 separately licensed multilingual encoders and human-reviewed semantic spans.
+
+## E5 contextual-word comparison and sentence retrieval (Dec 29)
+
+The already registered multilingual E5-small Q8_0 encoder
+([immutable model](https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf))
+has 131,624,960 bytes and SHA-256
+`0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8`.
+Its immutable README declares MIT (base model intfloat/multilingual-e5-small);
+the registry already pins the same digest. No model file is added to the
+repository. `--encoder=e5-small` on both classical extraction CLIs selects
+that exact file; default awesome-align behavior remains unchanged.
+
+[Aggregate extraction receipt](benchmarks/e5-small-classical-extraction.json):
+the same 108 Ugarit and 31 Propertius segments, same development/test samples,
+seven extraction methods, and unchanged dev-only threshold grid. E5 word
+scores use final-layer contextual token vectors, **not** pooled sentence
+embeddings. Method/threshold combinations were selected independently on
+development by minimum AER (at least 30 predictions), not on test.
+
+| Pair | Awesome-align dev-selected test AER | E5 dev-selected test AER | E5 precision / recall |
+| --- | ---: | ---: | ---: |
+| grc–en | 65.9% | 76.5% | 38.6% / 16.8% |
+| grc–la | 43.0% | 58.3% | 41.0% / 42.5% |
+| grc–pt | 65.4% | 79.5% | 15.8% / 30.7% |
+| la–en (Propertius reference proxy) | 52.2% | 62.2% | 37.6% / 38.1% |
+
+E5 is not a replacement for the alignment-trained encoder on these data.
+However, for the Propertius reference proxy, dev-selected entmax15/.5
+reached 82.1% precision on 39 development links and 84.6% precision
+on 39 held-out links (10.6% held-out recall). Dev-selected softmax/.3
+fell from 83.3% to 71.4% precision. The entmax result is a narrow
+precision-oriented prospect, with severe abstention, on one verse
+translation whose reciprocal markup is only a reference proxy.
+An observed precision gate is not calibrated confidence across editions.
+
+The new offline agreement evaluator compares two prespecified options:
+both encoders' fixed mutual-best cosine rule (inter/.7), and each encoder's
+individually development-selected minimum-AER rule. Report intersection
+and union independently, and select an intersection as a candidate only if
+its development precision is at least 80% with at least 30 predictions.
+These are experimental proposals, not adjudicated word links.
+
+[Aggregate agreement receipt](benchmarks/classical-encoder-agreement.json)
+(fixed mutual-best intersection on both models):
+
+| Pair | Development precision (links) | Held-out precision (links) | Held-out recall | Dev gate |
+| --- | ---: | ---: | ---: | --- |
+| grc–en | 85.2% (27) | 82.3% (62) | 8.3% | Insufficient support |
+| grc–la | 81.2% (48) | 80.9% (110) | 26.9% | Pass |
+| grc–pt | 45.0% (20) | 75.0% (56) | 9.8% | Fail |
+| la–en (Propertius proxy) | 95.5% (66) | 94.2% (52) | 15.5% | Pass |
+
+When the alternatives are compared solely on dev, the individual
+dev-min-AER intersection is selected for Propertius (87.6% dev precision
+on 113 links, 87.6% held-out precision on 89 links, 24.8% held-out recall);
+fixed mutual-best remains selected for Greek–Latin. No choice for the
+other two pairs. Even these qualified pilots cannot establish a calibrated
+production threshold for independent prose, different editions, or
+every token. The union increases coverage but reduces precision.
+
+The pooled E5 retrieval experiment uses the reader's symmetric query
+prompt, evaluates both directions, and ranks against all unique target
+segments in each split, without relying on candidate order/position.
+Exact repeated query strings admit all their corresponding reference
+translations. Incorrect ties are pessimistic; zero margins abstain.
+A development margin gate requires at least 90% observed precision and
+eight accepted queries. The length-only baseline uses the development
+median log token-count ratio. This tests selection among already segmented
+reference translations, not the discovery of exact sentence boundaries in
+a work. It does not validate any particular reader projection.
+
+[Aggregate retrieval receipt](benchmarks/classical-semantic-retrieval.json)
+for the Ugarit, Propertius and new Latin prose references, zero texts truncated:
+
+| Pair | E5 forward correct/queries | Length-only | E5 reverse correct/queries | Length-only |
+| --- | ---: | ---: | ---: | ---: |
+| grc–en | 16/24 | 4/24 | 20/24 | 5/24 |
+| grc–la | 17/24 | 0/24 | 22/24 | 1/24 |
+| grc–pt | 8/23 | 5/23 | 12/24 | 5/24 |
+| la–en (Propertius) | 11/15 | 4/15 | 10/15 | 3/15 |
+| la–en (Bellum Alexandrinum) | 41/48 | 10/48 | 44/48 | 10/48 |
+
+The Greek–English reverse development margin .005 retained 15/24 held-out
+queries, all 15 correct. In Greek–Latin the development-selected zero
+margin accepted all 24 queries in each direction, but forward precision
+fell to 70.8% (reverse 91.7%). Propertius's .005 accepted 11/15 forward
+(9 correct) and 13/15 reverse (10 correct). No qualifying development
+margin in either Greek–Portuguese direction or Greek–English forward.
+These small samples, even the 15/15 observation, do not justify promoting
+the margin into the reader without broader independent evidence.
+
+### New Latin prose editorial reference
+
+The [LDLT Bellum Alexandrinum source repository](https://github.com/Library-of-Digital-Latin-Texts/balex/tree/0e6ee82976a6ffeff41b5515594826719bfdfb0f)
+contains the edition (`ldlt-balex.xml`) and Cynthia Damon et al.'s English
+translation (`translation.xml`, not the obsolete README filename). Both
+TEI headers explicitly grant CC BY-SA 4.0, Tier B. This is a different
+immutable revision from the existing reader's Latin-only LDLT entry.
+No reader pin is changed here. The translation is a good candidate for
+a later verified Tier B reader acquisition; do not infer a grant for the
+separate ATLAS links or the 559-sentence Ugarit word-alignment example.
+
+[Editorial segment audit](benchmarks/balex-editorial-segment-audit.json):
+338 Latin and 337 English numbered segments. Hold all of paragraphs 3, 62
+and 78 because their numbered segment sets differ, not just individual
+missing addresses. Exclude gap-bearing selected readings and one apparatus
+without a unique lemma. The parser chooses the lemma, excludes notes,
+variant readings and surplus material, retains supplied readings, and
+rejects unknown reading structures. It yields 320 paired editorial
+references (174 from paragraphs 1–39, 146 from 40–78); exact source/target
+duplicates across the split would be held. The local JSON contains no
+word links and is not committed. These are editorial-reference proxies for
+retrieval, not independently adjudicated sentence gold.
+
+An actual deterministic run sampled 24 development and 48 held-out pairs,
+encoding 144 distinct strings without truncation. The forward .005 margin
+selected on development retained 42/48 held-out queries, 41 correct (97.6%
+precision, 87.5% coverage). The reverse development zero-margin rule retained
+48/48, 44 correct (91.7%). Unlike word alignment this compares competing
+editorial segments, not exact translation spans. It is encouraging prose
+evidence on one work, not a general calibration or a reader default.
+
+```sh
+python tool/prepare_balex_retrieval.py /tmp/balex /tmp/balex-local.json
+dart compile exe tool/benchmark_classical_retrieval.dart -o /tmp/balex-retrieval
+/tmp/balex-retrieval balex /tmp/balex-local.json en /path/to/e5-small-q8_0.gguf
+```
+
+### Full-census Latin prose retrieval stress test
+
+The [aggregate receipt](benchmarks/balex-full-pool-retrieval.json) uses the
+same verified model and editorial source, all 174 development and 146 test
+pairs, and ranks against every distinct target in the relevant split.
+All 640 distinct inputs were encoded without truncation. No ordering
+or paragraph-distance information enters the rank.
+
+| Direction | Top-1 correct | Length only | Dev margin | Correct/accepted | Coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Latin → English | 127/146 | 7/146 | .01 | 105/106 (99.1%) | 72.6% |
+| English → Latin | 129/146 | 6/146 | .005 | 116/120 (96.7%) | 82.2% |
+
+The earlier pilot margins (.005 forward, zero reverse) are frozen for a
+second evaluation. On the full pool the forward gate retains 117/121
+correct (96.7% precision, 82.9% coverage); reverse retains 129/146.
+Of the 98 test query strings absent from the previous 48-pair pilot,
+forward has 89/98 top-1 and the frozen margin accepts 82, 80 correct
+(97.6% precision, 83.7% coverage). Reverse has 88/98 correct and the
+zero margin accepts all 98. These subset ranks still use the full
+146-target pool, not a smaller subset reranking. All results share
+one work and editorial segmentation, so neither the larger census
+nor held-out-within-work queries establish cross-work generalization.
+
+```sh
+/tmp/balex-retrieval balex /tmp/balex-local.json en /path/to/e5-small-q8_0.gguf --full-balex
+```
+
+The previous pilot remains intact. No reader thresholds, model defaults,
+training data, or published corpus files changed.
+
+### Repacked editorial-region alignment and missing-content stress
+
+[Statistical TextMatcher receipt](benchmarks/balex-span-statistical.json).
+A central contiguous 32-row window in each distinct LDLT development/test
+partition was repacked in differently sized paragraphs (three Latin vs
+four English editorial segments per paragraph; no shared reference IDs).
+Token text and following punctuation are retained, original leading
+punctuation is not retained. The omission scenario independently drops
+row indices congruent to 3 (Latin) or 7 (English) modulo 11. No thresholds
+were adjusted. Gold regions are the token intervals of the retained
+editorial addresses, not word gold. Rectangle intersection area measures
+the overlap of proposed and reference regions; it does not assert that
+all words within each rectangle translate each other. Exact spans are
+reported separately.
+
+| Scenario | Dev region F1 | Test region F1 | Test exact spans |
+| --- | ---: | ---: | ---: |
+| Intact, regrouped | 86.4% | 75.8% | 8/32 |
+| Asymmetric omissions | 55.5% | 63.8% | 3/26 |
+
+The statistical matcher marked all four cases reliable. In the held-out
+omission scenario 33/60 unmatched source tokens and 86/211 unmatched
+target tokens were nonetheless included in predicted regions. The
+existing trust label is therefore not a sufficient omission detector.
+Keep the estimated navigation spans separate from reviewed equivalence
+and develop calibrated gap/abstention feedback rather than interpreting
+this label as a probability. The full model-enabled run was killed by
+memory pressure, including a bounded-window retry; no semantic-span
+performance is claimed. Reuse the local diagnostic vector cache when
+landed, to separate model inference from scoring.
+
+```sh
+dart compile exe tool/benchmark_balex_spans.dart -o /tmp/balex-spans
+/tmp/balex-spans /tmp/balex-local.json - test gaps
+# Replace "-" with the verified E5 model path to evaluate semantic guidance.
+```
+
+### Cross-work transfer: Cicero's De amicitia
+
+The [Perseus Latin repository](https://github.com/PerseusDL/canonical-latinLit/tree/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0474/phi052)
+contains the Falconer 1923 printing (1927 reprint), CTS versions
+`perseus-lat2` and `perseus-eng2`. Both source TEI licences explicitly
+grant CC BY-SA 4.0 (Tier B). The [source audit](benchmarks/cicero-section-source-audit.json)
+pins their exact revision and SHA-256 digests and verifies 104 ordered
+sections in both editions. Notes, printed speaker labels, milestone
+markers and bibliographic annotations are excluded; unknown tags,
+mismatched or missing sections and changed licences fail closed.
+Address correspondence is not independently annotated sentence or word
+gold. No text is published by this benchmark.
+
+The [cross-work receipt](benchmarks/cicero-frozen-margin-retrieval.json)
+uses a deterministic 48-section sample, the same verified E5 model and
+both frozen previously published Balex margin pairs. No Cicero material
+selects a threshold. Length ratio is estimated from Balex development
+only. Nine of 96 unique inputs exceeded 256 model tokens and were
+truncated; this is a material limitation in longer section retrieval.
+
+| Method | Latin → English | English → Latin |
+| --- | ---: | ---: |
+| E5 unfiltered top-1 | 29/48 | 39/48 |
+| Length only | 4/48 | 4/48 |
+| Frozen prior pilot margin, correct/accepted | 27/33 | 39/48 |
+| Frozen full-census margin, correct/accepted | 23/25 | 33/33 |
+
+The full-census margins retain 52.1% and 68.8% coverage respectively;
+the reverse 33/33 observation is not a universal 100% accuracy claim.
+This is meaningful different-work/translator evidence, but section
+length and genre vary. Next compare pooled nontruncating windows against
+the same frozen thresholds, then independently reviewed spans and wider
+classical/Arabic prose; do not promote defaults yet.
+
+```sh
+python tool/prepare_cicero_retrieval.py /tmp/cicero /tmp/cicero-local.json
+dart compile exe tool/benchmark_cicero_retrieval.dart -o /tmp/cicero-retrieval
+/tmp/cicero-retrieval /tmp/cicero-local.json /tmp/balex-local.json /path/to/e5-small-q8_0.gguf
+```
+
+Further open-philology candidates are promising but not cleared for
+redistribution: the [Perseids alignment prototypes](https://pubs.perseids.org/alignment-prototypes/)
+list Bodin's Latin/French/English alignment, Aristotle's Greek/Arabic
+Poetics (Bekker 1837 and Badawī 1953), and Hafez's Persian/Clarke English
+alignment. Their public prototype HTML lacks an explicit annotation
+grant; the Hafez edition and alignment metadata must each be established.
+Scaife ATLAS lists 1,470 Hafez English word-alignment records and separate
+German links, but its data-preparation software grant alone is not
+sufficient for those annotations. Alpheios's *Herodotus* English–Arabic
+excerpt and *P.Tebt.* example still point to unavailable old viewers;
+GALE Arabic–English requires LDC access. Do not copy these held alignments
+or treat generated/LLM-adjudicated Arabic links as human gold.
+
+## Reciprocal semantic retrieval with missing candidates (Dec 29)
+
+This separate diagnostic tests cross-domain similarity local scaling (CSLS,
+two times cosine minus the mean of each side's ten nearest candidates) and a
+unique mutual-top-one policy. No positions, source ordinal, word links or
+candidate labels enter the score. Tied top destinations are ambiguous even
+if all are correct. Both directions use the same score matrix; only unique
+reciprocal matches qualify as mutual. The development operating-point search
+considers cosine/CSLS, reciprocal or unrestricted, and a fixed gap grid,
+requires 90% observed precision and at least 30 accepted development queries,
+then maximizes accepted count and precision, with stable ties. It has no access
+to test labels. All observations, including abstentions, enter the denominator.
+
+### Parallel Universal Dependencies: Arabic, German and English
+
+The [source audit](benchmarks/pud-retrieval-source-audit.json) freezes the
+three edition-specific repository revisions, README, licence and CoNLL-U
+digests. The Arabic, German and English PUD editions explicitly grant
+CC BY-SA 3.0 including their text. Cite the Universal Dependencies PUD
+treebanks, the CoNLL 2017 shared task, and the contributors in the pinned
+READMEs. The references are translated news and Wikipedia segments, not
+classical prose, not word gold, and upstream model pretraining overlap is
+unknown. They are Tier B and no source text or vectors are committed.
+
+All three editions have exactly 1,000 identical segment IDs, with 397
+document-ID groups confirmed against their actual new-document markers.
+The deterministic split partitions whole documents by genre and hashed ID:
+133 development groups and 264 test groups. One segment is sampled from each
+of 60 development and 120 test documents (half news and half Wikipedia).
+There were no cross-split exact text duplicates in any of the three languages.
+The 180 sample refs and input hashes are retained, but not the texts.
+
+The local E5-small run encodes 540 distinct texts without truncation. All
+six directions rank against the complete respective 120-candidate test pool
+([aggregate receipt](benchmarks/pud-mutual-retrieval.json)).
+
+| Direction | Length only | Cosine top-1 | CSLS top-1 |
+| --- | ---: | ---: | ---: |
+| Arabic → German | 1/120 | 117/120 | 120/120 |
+| German → Arabic | 0/120 | 118/120 | 119/120 |
+| Arabic → English | 2/120 | 118/120 | 120/120 |
+| English → Arabic | 1/120 | 119/120 | 120/120 |
+| German → English | 1/120 | 120/120 | 120/120 |
+| English → German | 2/120 | 120/120 | 120/120 |
+
+This is a closed candidate set containing the correct translation for every
+query. For an open-set stress test, remove every fifth unique candidate in
+the prespecified sample order, preserving the queries. In each direction
+24/120 test queries have no correct destination, and 12/60 dev queries have
+no correct destination. These are controlled synthetic omissions, not an
+independent annotation of omissions in real texts. Rank zero means no
+available true reference and contributes zero to MRR; accepting such a query
+is a false acceptance. Recompute neighborhood densities and reciprocity on
+the actual surviving pool.
+
+| Direction | Closed-set chosen rule: absent accepted | Fixed reciprocal CSLS: present correct/accepted | Absent accepted |
+| --- | ---: | ---: | ---: |
+| Arabic → German | 24/24 | 95/95 | 0/24 |
+| German → Arabic | 24/24 | 95/95 | 0/24 |
+| Arabic → English | 24/24 | 96/96 | 0/24 |
+| English → Arabic | 24/24 | 96/96 | 0/24 |
+| German → English | 24/24 | 96/96 | 0/24 |
+| English → German | 24/24 | 96/96 | 0/24 |
+
+There are 96 available true matches in every direction. With the separately
+development-selected omission margin, the coverage-oriented choice still
+accepts 6–14 false missing-target proposals on test, and two directions
+fall below 90% precision. The fixed reciprocal rule is a prespecified
+comparator, **not** a new production default chosen from this test. In future,
+freeze a policy that limits missing-target false acceptance on development and
+test on untouched documents and independent classical works. A 100%-precision
+closed-pool result does not guarantee safe scrolling when an edition omits text.
+
+### Historical Latin prose transfer
+
+Apply the same prespecified scoring and omission protocol to the previously
+audited CC BY-SA 4.0 LDLT *Bellum Alexandrinum* reference, taking 60 evenly
+spaced rows from the 174 development references and 120 from the 146 test
+references. The partitions still separate paragraphs 1–39 from 40–78.
+All 360 strings encoded without truncation. This is a new candidate-pool
+protocol on previously studied editorial material, not a new independent
+work ([aggregate receipt](benchmarks/balex-mutual-retrieval.json)).
+
+| Direction | Length only | Cosine top-1 | CSLS top-1 | Reciprocal CSLS, omitted pool correct/accepted | Missing targets falsely accepted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Latin → English | 6/120 | 107/120 | 111/120 | 92/93 (98.9%) | 1/24 |
+| English → Latin | 5/120 | 107/120 | 112/120 | 89/91 (97.8%) | 2/24 |
+
+The fixed reciprocal CSLS comparator therefore recovers 92/96 and 89/96
+available references, with one and two false missing-target proposals.
+The closed-set dev-selected CSLS rule accepts all missing targets and
+retrieves only 92/120 correctly in either direction when omissions are added.
+The omission-specific, coverage-maximizing dev choices still accept nine of
+24 missing destinations in each direction and yield 85/94 and 89/99 correct
+(90.4% and 89.9%). This is a limitation of optimizing aggregate acceptance
+without a separate omission-specific guard. Do not select thresholds after
+looking at these test numbers; a follow-up must freeze the risk objective
+and validate on previously unexamined works or samples. The real reader
+also needs reliable paragraph segmentation and omission adjudication.
+
+For reproduction, use the PUD files at the exact source-audit revisions:
+save each CoNLL-U as `ar.conllu`, `de.conllu`, or `en.conllu`, and the
+corresponding `README.md` and `LICENSE.txt` as
+`ar.README.md`, `ar.LICENSE.txt` etc. The converter verifies every byte,
+every document marker and the declared grant. The encoder and scorer can
+run as separate local processes on memory-constrained machines; the local
+vector cache binds model/input digests, the prompt and the ordered text
+sequence, rejects incomplete/stale records, and contains no raw text. Its
+hash in the result records the actual scoring input, not a guarantee of
+execution authenticity. Keep the local vectors and text out of Git/HF.
+
+```sh
+python tool/prepare_pud_retrieval.py /tmp/pud-sources /tmp/pud-local.json
+dart compile exe tool/benchmark_mutual_retrieval.dart -o /tmp/mutual-retrieval
+/tmp/mutual-retrieval pud /tmp/pud-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/pud-vectors.jsonl
+/tmp/mutual-retrieval pud /tmp/pud-local.json /tmp/pud-vectors.jsonl --vectors > /tmp/pud-receipt.json
+/tmp/mutual-retrieval balex /tmp/balex-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/balex-vectors.jsonl
+/tmp/mutual-retrieval balex /tmp/balex-local.json /tmp/balex-vectors.jsonl --vectors > /tmp/balex-receipt.json
+```
+
+All benchmark code is offline and no production defaults, reader pins,
+word-alignment layers, assets or publisher workflows are changed.
+
+### Frozen omission-risk objective: untouched PUD documents
+
+The initial pilot suggested explicitly penalizing acceptance when the true
+translation is absent. Before encoding any new validation material, froze
+the local selection rule: at least 30 accepted development queries, at
+least 90% observed precision, at most 5% acceptance among missing-target
+development queries; maximize **correct** proposals, then precision, then
+reciprocity, with a stable grid order. The 12 development omissions mean
+that the 5% constraint permits zero false missing-target proposals there.
+No qualifying gate means abstention. The comparator is fixed reciprocal
+CSLS (k=10, positive top-two gap), not a newly tuned test threshold.
+
+Reuse the 60 earlier development references and exclude every document
+from both earlier samples (180 document groups). From 144 remaining
+original test groups (83 news, 61 Wikipedia), take 50 new documents per
+genre, one deterministic hash-selected segment per document, holding exact
+text repeats with either prior sample or other validation rows in any of
+the three languages. The [source audit](benchmarks/pud-validation-source-audit.json)
+records all sampled IDs, input digests and the unchanged CC BY-SA 3.0
+grant; the 100 validation documents are disjoint from both previous
+samples. The model encoded all 480 distinct strings without truncation.
+
+| Direction | Intact cosine / CSLS top-1 (of 100) | Old coverage gate correct/accepted | Risk gate correct/accepted | Fixed reciprocal CSLS correct/accepted |
+| --- | ---: | ---: | ---: | ---: |
+| Arabic → German | 97 / 99 | 78/83 | 79/79 | 79/79 |
+| German → Arabic | 99 / 100 | 80/95 | 79/79 | 79/79 |
+| Arabic → English | 100 / 100 | 80/94 | 80/80 | 80/80 |
+| English → Arabic | 99 / 100 | 79/90 | 80/80 | 80/80 |
+| German → English | 100 / 100 | 80/85 | 79/79 | 80/80 |
+| English → German | 99 / 100 | 80/84 | 79/79 | 80/80 |
+
+With 20 omitted destinations per direction, the risk gate recovered
+476/480 available references and accepted none of 120 absent references.
+Fixed reciprocal CSLS recovered 478/480 with zero false missing-target
+proposals; the development-selected risk gate used reciprocal cosine for
+German/English and reciprocal CSLS otherwise. The previous
+coverage-maximizing omission gate found 477/480 valid references but
+accepted 54 absent ones. On the intact pool the risk gate recovered
+596/600 correct references. See the [complete aggregate receipt](benchmarks/pud-validation-risk-retrieval.json).
+
+The six directions share the same 100 document groups, so their pooled
+counts are descriptive rather than independent trials or a universal
+precision estimate. Fixed reciprocal CSLS did slightly better than the
+risk gate on these held-out modern texts. Declining to choose a more
+complex model on this result is important: further historical validation
+needs independent works, naturally abridged text, unequal segment sizes,
+and reviewed sentence and word evidence, not just artificial omissions.
+Do not enable a default based on this modern document benchmark.
+
+Reproduce with the same verified source files and model:
+
+```sh
+python tool/prepare_pud_retrieval.py /tmp/pud-sources /tmp/pud-validation.json --validation
+dart compile exe tool/benchmark_mutual_retrieval.dart -o /tmp/mutual-retrieval
+/tmp/mutual-retrieval pud-validation /tmp/pud-validation.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/pud-validation-vectors.jsonl
+/tmp/mutual-retrieval pud-validation /tmp/pud-validation.json /tmp/pud-validation-vectors.jsonl --vectors > /tmp/pud-validation-receipt.json
+```
+
+### Nontruncating Cicero window pooling (Dec 29)
+
+[Receipt](benchmarks/cicero-window-pooling.json) compares the original E5
+256-token truncation policy with greedy nonoverlapping prompt-inclusive
+windows (word-weighted normalized means). The original deterministic
+48-section panel and its disjoint 56-section complement are scored in
+separate candidate pools. All 104 eligible editorial reference pairs are
+represented, not manually adjudicated word alignments. The comparison
+changes only long inputs (9/96 and 17/112 respectively); each short input
+retains its exact original embedding. No Cicero parameter fitting.
+
+| Panel / direction | Top-1 original → pooled | Reciprocal CSLS correct / accepted, original → pooled | Missing candidates accepted, original → pooled |
+|---|---:|---:|---:|
+| 48, Latin → English | 29 → 25 | 35/36 → 32/32 | 2/10 → 1/10 |
+| 48, English → Latin | 39 → 39 | 35/36 → 32/32 | 1/10 → 1/10 |
+| 56, Latin → English | 37 → 30 | 42/43 → 41/41 | 1/12 → 0/12 |
+| 56, English → Latin | 49 → 47 | 42/43 → 41/41 | 1/12 → 1/12 |
+
+Pooling eliminated all truncation but reduced raw retrieval accuracy,
+especially Latin → English. Reciprocal CSLS with zero margin produced
+no incorrect closed-pool accepted pairs after pooling, at the cost of
+fewer correct accepts; the missing-candidate stress still allows false
+accepts. Frozen Balex cosine margins also lose correct forward accepts.
+This does not justify replacing the default model or enabling word-level
+confidence. Next assess local-window matching rather than averaging
+entire long inputs, with an untouched work and explicit missing-target risk.
+
+```sh
+dart compile exe tool/benchmark_cicero_pooling.dart -o /tmp/cicero-pooling
+/tmp/cicero-pooling /tmp/cicero-local.json /path/to/e5-small-q8_0.gguf pilot
+/tmp/cicero-pooling /tmp/cicero-local.json /path/to/e5-small-q8_0.gguf complement
+```
+
+### Reader span evaluation with cached E5 vectors (Dec 29)
+
+[Receipt](benchmarks/balex-span-semantic-cache.json) completes the four
+previously measured statistical-only scenarios with the same fixed
+model-assisted TextMatcher. Run encoding and scoring in separate processes:
+no encoder model remains loaded beside the matcher. The cache binds the
+input and model hashes, prompt and ordered unique reader sentence pieces;
+centering is recomputed separately on the actual source and target. All
+525 distinct-per-scenario vectors were encoded without truncation. No
+source text or vectors are committed.
+
+| Split / scenario | Statistical region F1 | E5 region F1 | E5-supported precision / recall | Missing source / target tokens wrongly linked (statistical → E5 → supported) |
+|---|---:|---:|---:|---:|
+| Development intact | 86.4% | 87.5% | 96.1% / 24.2% | 0/0 → 0/0 → 0/0 |
+| Development omissions | 55.5% | 85.6% | 97.8% / 38.3% | 58/92 → 29/16 → 12/0 |
+| Test intact | 75.8% | 76.1% | 99.7% / 23.4% | 0/0 → 0/0 → 0/0 |
+| Test omissions | 63.8% | 72.4% | 99.6% / 26.7% | 33/86 → 44/31 → 0/0 |
+
+Semantic support is a much more conservative region subset, not a
+calibrated probability. It did not universally reject missing material
+(12 development source tokens remained linked) and excludes most correct
+region area. The matcher calls both omission scenarios reliable even with
+wrongly linked material; this is not reliable omission detection. Keep
+navigation separate from confidence and test an explicit omission gate on
+independent works and untouched groups before changing reader defaults.
+
+```sh
+dart compile exe tool/benchmark_balex_spans.dart -o /tmp/balex-spans
+/tmp/balex-spans /tmp/balex-local.json /path/to/e5-small-q8_0.gguf test gaps --encode-out=/tmp/balex-span-vectors.jsonl
+/tmp/balex-spans /tmp/balex-local.json /tmp/balex-span-vectors.jsonl test gaps --vectors
+```

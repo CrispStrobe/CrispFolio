@@ -30,13 +30,22 @@ Active, scoped work ahead for CrispFolio.
 
 ## 2. Reader, Study & Parallel Alignment
 
+### Parallel reading and Latin analysis
+
+- [ ] Investigate incorrect dependency labels and tokenization mismatches. Evaluate on biblical, classical and medieval material with documented training exclusions.
+- [ ] Cover additional proper names, variant ordinals (*vigesimus*) and irregular plurals (*boum*). Measure article selection across dictionaries and target languages.
+- [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
+- [ ] Test contextual vowel length on independent prose and verse before adding a Latin display layer.
+- [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
+
 ### Study Pane, Workspaces & Facsimiles
 
+- [ ] **PANE-01** Add direct navigation to available study sections in saved order. Open collapsed targets on demand, skip hidden sections and preserve the saved layout. Check keyboard access, large type and persistence after reload.
 - [ ] **PANE-02** Accessibility & preset review: audit word, passage, and open-text defaults with large text and screen readers across all five presets, keeping direct access to citations, variants, and chapter commentary while clearly distinguishing manual corrections, editorial readings, and predictions.
 - [ ] **PAR-01** Named workspaces: pilot a named workspace for an Arabic philosophical text with Hebrew, Latin, and modern translations; reconcile workspace controls with library sessions and test independent scroll positions in unequal editions.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
-- [ ] **MED-32** Extend the witness apparatus to more than two witnesses and link citations to IIIF regions.
+- [ ] **MED-32** Link citations directly to IIIF scan regions inside `FolioScanView`.
 - [ ] **MED-33** Combine lemma concordances with quotation and paraphrase search across editions. Review proposed parallels in scholastic corpora for evidence of dependence.
 - [ ] **QA-01–QA-08 (live & physical tablet):** Repeat the eight core scholarly journeys against live published releases and physical tablets ([tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet)); offline fixtures are already automated in `app/test/qa_journeys_test.dart`.
 
@@ -44,8 +53,8 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants: `ScholarlyIdentity` (`author:`/`work:`/`translation:`/`edition:`), 18 reviewed cross-tradition authors and 29 works with multilingual script/title variants, bare shared short-name guards + automated `authors.dart` alias audit, `folio identity` CLI/MCP, and `AuthorPage`/`WorkPage` authority strips with cross-script search are shipped. Remaining: assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
-- [ ] **SCH-05 (P1)** Citation and quotation candidates with source spans, review status, and held-out precision reporting.
-- [ ] **SCH-06 (P1)** Reconcile manuscript shelfmarks and printed references while preserving conflicting identifications.
+- [ ] **SCH-05 (P1)** Evaluate on real held-out commentary pairs and surface reviewed vs. candidate badges in the reader.
+- [ ] **SCH-06 (P1)** Wire against SCTA/DRCS/PiK/Steinschneider catalogue exports.
 - [ ] **SCH-07 (P1)** Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions, plus reviewed expansion layers for early prints linked to sources.
 - [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
@@ -61,7 +70,11 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **ARI-03** Obtain independent human reviews of projected Bekker positions across Aristotle works (exact, ±5/±10 words, omissions, abstentions).
 - [ ] **ARI-04** Test continuous pane synchronization on physical devices, reconcile *Isagoge*, and extend independently reviewed pairs ([chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics)).
 - [ ] **ARI-05** Benchmark bilingual concordance latency and peak memory in a large installed library.
-- [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets. Local seven-method mBERT comparison completed on 108 Greek gold rows and 31 Alpheios Latin–English reference segments; no method met the 80% development precision target. The two Propertius examples are Tier B and reciprocal links are a proxy, not adjudicated gold.
+- [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets. Fresh document-disjoint PUD validation now compares a frozen missing-target risk gate with fixed reciprocal CSLS (both zero false omissions in 120 directional omitted cases; 476 vs 478 of 480 available). Next: historical cross-work and naturally abridged/unequal-segment validation, with independent sentence and word review; no default promotion.
+  - Validate the frozen omission rule on independent historical editions and unseen translators. Measure incorrect links across gaps as well as accepted matches. Compare local window scoring with the whole passage for long inputs.
+  - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
+  - Separate works and translators across evaluation splits. Freeze development thresholds, preserve one-to-many and unaligned cases and report precision, recall and coverage on physical devices.
+  - Review the English *Bellum Alexandrinum* edition at its pinned revision for publication. Keep the [Scaife segment links](https://atlas.perseus.tufts.edu/text-alignments/) separate from independently reviewed word alignments.
 - [ ] **ARI-07** Validate comparative TEI exports against TEI schema, extend correction review, and keep estimated rows out of verified TMX units.
 - [ ] **Translation & semantic search benchmarks:** Run `packages/folio_tools/tool/compare_translations.dart` (doubt checks + chrF) on texts with printed translations; generate and publish semantic search indexes for additional Bible editions via `tool/publish_assets.py`.
 

@@ -1,0 +1,58 @@
+import 'package:crispfolio/parts/latin_dictionary.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+
+import 'support.dart';
+
+void main() {
+  testWidgets('Latin hints and dictionary choices are available without a model', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines(
+        'In principio creavit Deus cælum et terram.',
+        'GEN 1:1',
+        info('vulgata', 'la', 'bible'),
+      ),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    for (final (word, hint) in [
+      ('creavit', 'creo · create, bring into being'),
+      ('Deus', 'deus · god, deity'),
+      ('cælum', 'caelum · sky, heaven'),
+      ('terram', 'terra · earth, land'),
+    ]) {
+      await tapWord(tester, word);
+      expect(find.text(hint), findsOneWidget);
+    }
+    await tester.tap(find.byType(LatinDictionaryDownloads));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Whitaker's WORDS"), findsOneWidget);
+    expect(find.textContaining('Wiktionary'), findsNothing);
+    expect(shelf.has('whitaker-la'), isFalse);
+  });
+
+  testWidgets('a previous WORDS download can be updated in place once', (tester) async {
+    final old = entryOf('whitaker-la').info();
+    old.revision = old.source.split('/').last;
+    final shelf = await shelfWith([
+      latin(),
+      importForms(old, const ['1\tverba\tverbum\tNOUN\t_']),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgate/JHN.1.1');
+    await tapWord(tester, 'principio');
+    await tester.tap(find.byType(LatinDictionaryDownloads));
+    await tester.pumpAndSettle();
+    final action = find.textContaining("Update Whitaker's WORDS");
+    expect(action, findsOneWidget);
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    expect(shelf.packById('whitaker-la')!.revision, entryOf('whitaker-la').info().revision);
+    expect(shelf.packs.where((p) => p.id == 'whitaker-la'), hasLength(1));
+    // Other Latin dictionaries may still be offered.
+    final menu = find.byTooltip('Download Latin dictionary');
+    if (menu.evaluate().isNotEmpty) {
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(find.textContaining("Whitaker's WORDS"), findsNothing);
+    }
+  });
+}

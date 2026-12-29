@@ -560,6 +560,7 @@ const french = {
   'Lemma concordance · {0}': 'Concordance du lemme · {0}',
   'Root concordance · {0}': 'Concordance de la racine · {0}',
   'Possible root matches · {0}': 'Correspondances possibles de la racine · {0}',
+  'Related headwords in Lane · {0}': 'Mots apparentés chez Lane · {0}',
   'Headword concordance · {0}': 'Concordance du mot-vedette · {0}',
   'Pin passage': 'Épingler le passage',
   'Follow reading': 'Suivre la lecture',
@@ -899,6 +900,7 @@ const french = {
   'attributed': 'attribué',
   'and others': 'et autres',
   'Download all {0} books ({1})': 'Télécharger les {0} livres ({1})',
+  'Update {0}': 'Mettre à jour {0}',
   'Download {0}': 'Télécharger {0}',
   '{0} more': 'Encore {0}',
   'Analysed by a program: {0}': 'Analysé par un programme : {0}',
@@ -1408,6 +1410,17 @@ const french = {
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
+  'Suggestions ranked by CrispNLP syntax':
+      'Suggestions classées selon la syntaxe prédite par CrispNLP',
+  'Study this sentence': 'Étudier cette phrase',
+  'Previous sentence': 'Phrase précédente',
+  'Next sentence': 'Phrase suivante',
+  'Sentence {0} of {1}': 'Phrase {0} sur {1}',
+  'Offline suggestions use word forms alone. Several readings may fit. Sentence boundaries follow punctuation within this passage.': 'Les suggestions hors ligne reposent sur les seules formes des mots. Plusieurs analyses sont possibles. La ponctuation du passage délimite les phrases.',
+  'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP prédit la syntaxe selon le contexte. Les flèches indiquent le mot régissant. Ces liens peuvent être erronés.',
+  'Hide predicted syntax': 'Masquer la syntaxe prédite',
+  'Predict sentence syntax with CrispNLP': 'Prédire la syntaxe avec CrispNLP',
+  'Download {0} ({1} MB) and predict syntax': 'Télécharger {0} ({1} Mo) et prédire la syntaxe',
   'The sentence as a tree': 'La phrase en arbre',
   'No dictionary article found for this form.':
       'Aucun article de dictionnaire trouvé pour cette forme.',
@@ -1464,20 +1477,19 @@ const french = {
   'What else to observe, such as: keep the sentences short':
       'Autres indications, par exemple : phrases courtes',
   '{0} of {1} passages': '{0} sur {1} passages',
+  'Language models may also receive preceding passages for context.':
+      'Les modèles de langue peuvent aussi recevoir les passages précédents pour le contexte.',
+  'Translate this note → {0}': 'Traduire cette note → {0}',
+  'Translate {0} → {1}': 'Traduire {0} → {1}',
+  'The result appears here. An online service receives the selected text.':
+      'La traduction apparaîtra ici. Le service en ligne choisi recevra le texte sélectionné.',
   'Translate with {0}': 'Traduire avec {0}',
   'Translate on this device': 'Traduire sur cet appareil',
   'The passages are sent to {0}. {1}': 'Les passages sont envoyés à {0}. {1}',
   'Translating': 'Traduction en cours',
-  'Translate again': 'Traduire à nouveau',
-  'Translate again with {0}': 'Traduire à nouveau avec {0}',
-  'With {0}': 'Avec {0}',
-  'With another model: {0}': 'Avec un autre modèle : {0}',
   'Language of the translation': 'Langue de la traduction',
   'Into {0}': 'En {0}',
-  'Show the translation': 'Afficher la traduction',
   'Machine translation, not checked. {0}': 'Traduction automatique, non vérifiée. {0}',
-  'Hide the translation': 'Masquer la traduction',
-  'A model works on this device. You can also use a translation service on the internet; it then receives the passages you translate.': 'Un modèle fonctionne sur cet appareil. Vous pouvez aussi utiliser un service de traduction en ligne ; il reçoit alors les passages que vous traduisez.',
   'Set up a service': 'Configurer un service',
 
   // Settings
@@ -1615,6 +1627,7 @@ const french = {
   'By source': 'Par source',
   'More dictionaries': 'Autres dictionnaires',
   'Word study': 'Étude du mot',
+  '1 occurrence in this text': '1 occurrence dans ce texte',
   '{0} occurrences in this text': '{0} occurrences dans ce texte',
   'Forms': 'Formes',
   'Attested forms': 'Formes attestées',
@@ -2050,4 +2063,5 @@ const french = {
   'Canonical ID': 'Identifiant canonique',
   'Script variants': 'Variantes d’écriture',
   'Title variants': 'Variantes de titre',
+  'Additional witnesses': 'Témoins supplémentaires',
 };

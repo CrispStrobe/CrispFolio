@@ -19,6 +19,7 @@ void main() {
       'biblical-library',
       'biblical-library-names',
       'biblical-expanded',
+      'biblical-clitics',
     ]);
     expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
       null,
@@ -98,6 +99,21 @@ void main() {
       model.address,
       'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
       '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded/he_v3_biblical-expanded-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+  test('Biblical Hebrew clitics has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-CLITICS')!;
+    expect(model.id, 'nlp-he-v3-biblical-clitics');
+    expect(model.language, 'he');
+    expect(model.sha256, '8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf',
     );
     expect(allModels.singleWhere((other) => model.id == other.id), same(model));
     expect(crispNlpFor('he'), isNot(same(model)));
@@ -264,6 +280,17 @@ void main() {
       'tokens': [first, second],
     });
     expect(parseCrispNlp(source, output())['tokens'], [first, second]);
+    String enriched(List<Json> readings) =>
+        jsonEncode({'native': jsonDecode(output()), 'readings': readings});
+    final verb = {'lemma': 'كتب', 'feats': 'Tense=Past', 'start': 99};
+    final name = {'lemma': 'علي', 'feats': '', 'upos': 'NOUN'};
+    final doc = parseCrispNlp(source, enriched([verb, name]));
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    expect(tokens.first['start'], 0);
+    expect(tokens.first['lemma'], 'كتب');
+    expect(tokens.first['feats'], 'Tense=Past');
+    expect(tokens.last['pos'], 'NOUN');
+    expect(() => parseCrispNlp(source, enriched([verb])), throwsA(isA<UserError>()));
     expect(() => parseCrispNlp('كتب', output()), throwsA(isA<UserError>()));
     second['head'] = 2;
     expect(() => parseCrispNlp(source, output()), throwsA(isA<UserError>()));

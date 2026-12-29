@@ -1,0 +1,2126 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Amos",
+      "heTitle": "רד\"ק על עמוס",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-amos",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Amos",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Amos",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Amos"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Amos",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-f1127ec08042",
+      "source_id": "sefaria-live-otz-f1127ec08042",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Amos?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Amos",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Amos?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "7846669ae7d47f475e334fa53b8bebeab09bf403a2d54d5efec6ac9b985a2c97",
+          "segments": 318
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Amos; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Amos?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Amos/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "2370ebe8b8a8e78e3738f0104aa213fe7b7450b832068971dfceac97b6a03660",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "7846669ae7d47f475e334fa53b8bebeab09bf403a2d54d5efec6ac9b985a2c97",
+        "stale_text_sha256": "7846669ae7d47f475e334fa53b8bebeab09bf403a2d54d5efec6ac9b985a2c97",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 318,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 12516,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-amos/sefaria-live-otz-f1127ec08042/he-json.json",
+      "sha256": "b079ce537df164269cb5a71b9d95cd949e27a6ef949690144375d09e501fef26",
+      "bytes": 123727,
+      "reader_passages": 318
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Ezekiel",
+      "heTitle": "רד\"ק על יחזקאל",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-ezekiel",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Ezekiel",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Ezekiel",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Ezekiel"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Ezekiel",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-b41008888c37",
+      "source_id": "sefaria-live-otz-b41008888c37",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Ezekiel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Ezekiel",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Ezekiel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "8c9968085c811afcfc5b2bc2e5a7b74e0367b4e88874d5b67070b1034ae82b61",
+          "segments": 2570
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Ezekiel; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Ezekiel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Ezekiel/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "d5b02c69f9ecdc81bfb1616a67a88e27bb7fa1532a7529f23f0975be32296865",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "8c9968085c811afcfc5b2bc2e5a7b74e0367b4e88874d5b67070b1034ae82b61",
+        "stale_text_sha256": "8c9968085c811afcfc5b2bc2e5a7b74e0367b4e88874d5b67070b1034ae82b61",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 2570,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 72588,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-ezekiel/sefaria-live-otz-b41008888c37/he-json.json",
+      "sha256": "ceb99d877dfe4c40729bafea3f48567bc0dd065ead266c72be58a1632f4f0dea",
+      "bytes": 732035,
+      "reader_passages": 2570
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Habakkuk",
+      "heTitle": "רד\"ק על חבקוק",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-habakkuk",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Habakkuk",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Habakkuk",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Habakkuk"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Habakkuk",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-e075db7a301d",
+      "source_id": "sefaria-live-otz-e075db7a301d",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Habakkuk?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Habakkuk",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Habakkuk?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "e40a5903b228e67bf1497a662f3af43ef035a1ead202ddc4078febc825875e6e",
+          "segments": 170
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Habakkuk; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Habakkuk?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Habakkuk/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "6df8dedf9cc97d7241531d1e4a0ad4547b7c7e9be81310b4a76dafb9d446679f",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "e40a5903b228e67bf1497a662f3af43ef035a1ead202ddc4078febc825875e6e",
+        "stale_text_sha256": "e40a5903b228e67bf1497a662f3af43ef035a1ead202ddc4078febc825875e6e",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 170,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 5742,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-habakkuk/sefaria-live-otz-e075db7a301d/he-json.json",
+      "sha256": "1a8120ef8dc2d2952b7942c5c3b76b9eec51c41773217f9f390be827b4f97dbd",
+      "bytes": 56410,
+      "reader_passages": 170
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Haggai",
+      "heTitle": "רד\"ק על חגי",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-haggai",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Haggai",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Haggai",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Haggai"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Haggai",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-75ba26a40ea0",
+      "source_id": "sefaria-live-otz-75ba26a40ea0",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Haggai?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Haggai",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Haggai?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "d9ce0a7376e46acfe4bf848da38a8767dca62e236edba331ecbb83a713a3df40",
+          "segments": 66
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Haggai; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Haggai?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Haggai/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "2d953cde902d682a4a5ce71f6d5079feadcff427369ffb456d1cf4eec8c1151f",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "d9ce0a7376e46acfe4bf848da38a8767dca62e236edba331ecbb83a713a3df40",
+        "stale_text_sha256": "d9ce0a7376e46acfe4bf848da38a8767dca62e236edba331ecbb83a713a3df40",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 66,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 2398,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-haggai/sefaria-live-otz-75ba26a40ea0/he-json.json",
+      "sha256": "77c46bbd0e88785024c9fb46064fe4b4572defe2b914d6ed61babf3ac7379f65",
+      "bytes": 24074,
+      "reader_passages": 66
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Hosea",
+      "heTitle": "רד\"ק על הושע",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-hosea",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Hosea",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Hosea",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Hosea"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Hosea",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-a6c7381d392d",
+      "source_id": "sefaria-live-otz-a6c7381d392d",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Hosea?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Hosea",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Hosea?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "c206b8d1ab61ca43c26d1d85fc2e159846d7c38b7c9ecefd72116719560a616f",
+          "segments": 550
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Hosea; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Hosea?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Hosea/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "06fee648802225aa978be824712d36e7d564fe0a01dd84286369918081ec2ec5",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "c206b8d1ab61ca43c26d1d85fc2e159846d7c38b7c9ecefd72116719560a616f",
+        "stale_text_sha256": "c206b8d1ab61ca43c26d1d85fc2e159846d7c38b7c9ecefd72116719560a616f",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 550,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 20404,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-hosea/sefaria-live-otz-a6c7381d392d/he-json.json",
+      "sha256": "f811fe03f090af3fa9343b1e41bdabcee0d1c5db3c32e59e83c1142714e094b2",
+      "bytes": 198732,
+      "reader_passages": 550
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on I Kings",
+      "heTitle": "רד\"ק על מלכים א׳",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-i-kings",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_I_Kings",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_I_Kings",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "I Kings"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on I Kings",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Integer",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Integer",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-3f8d09554a72",
+      "source_id": "sefaria-live-otz-3f8d09554a72",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_I_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on I Kings",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_I_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "2bd5cb4ca6570d3d02c04c293690fb870c7aa2e250bdf4fc8327ba08ee9001cc",
+          "segments": 850
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on I Kings; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_I_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20I%20Kings/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "6ee663ad9625aef270b9393067fecab00b8387bedb329a1a88495f9ac474bd8e",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "2bd5cb4ca6570d3d02c04c293690fb870c7aa2e250bdf4fc8327ba08ee9001cc",
+        "stale_text_sha256": "2bd5cb4ca6570d3d02c04c293690fb870c7aa2e250bdf4fc8327ba08ee9001cc",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 850,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 33461,
+        "marked_vowel_words": 1,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-i-kings/sefaria-live-otz-3f8d09554a72/he-json.json",
+      "sha256": "b1f4693cad9ec8b5f2e9ee1cb24793a42bb8363549af830ad85b137d84e212c0",
+      "bytes": 324887,
+      "reader_passages": 850
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on I Samuel",
+      "heTitle": "רד\"ק על שמואל א",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-i-samuel",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_I_Samuel",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_I_Samuel",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "I Samuel"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on I Samuel",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-da6c0872e330",
+      "source_id": "sefaria-live-otz-da6c0872e330",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_I_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on I Samuel",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_I_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "d5a3d10f319a3bdbb93b7b3fb28f8f77a283607cb80b2e7d24f95f794efc51e2",
+          "segments": 1039
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on I Samuel; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_I_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20I%20Samuel/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "5b65424c3df2da647a57952a483cc556a5f397ef5e86cff285af62916952aec3",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "d5a3d10f319a3bdbb93b7b3fb28f8f77a283607cb80b2e7d24f95f794efc51e2",
+        "stale_text_sha256": "d5a3d10f319a3bdbb93b7b3fb28f8f77a283607cb80b2e7d24f95f794efc51e2",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 1039,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 38761,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-i-samuel/sefaria-live-otz-da6c0872e330/he-json.json",
+      "sha256": "5cde9c1adade869fdd87dfa50f0f7d7aca1f455967e4b564cfd2d1869e07dbba",
+      "bytes": 372678,
+      "reader_passages": 1039
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on II Kings",
+      "heTitle": "רד\"ק על מלכים ב'",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-ii-kings",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_II_Kings",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_II_Kings",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "II Kings"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on II Kings",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Integer",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Integer",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-d15097646687",
+      "source_id": "sefaria-live-otz-d15097646687",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_II_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on II Kings",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_II_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "0e459e2bd8e24a268db0f8a88c7c43e8a9fd269a6f339e13bc289914b786dd44",
+          "segments": 719
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on II Kings; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_II_Kings?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20II%20Kings/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "b2880773ba014d9e63816fa60f41b3a929b592dd2b9875653f61b2601be8bbdb",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "0e459e2bd8e24a268db0f8a88c7c43e8a9fd269a6f339e13bc289914b786dd44",
+        "stale_text_sha256": "0e459e2bd8e24a268db0f8a88c7c43e8a9fd269a6f339e13bc289914b786dd44",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 719,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 27405,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-ii-kings/sefaria-live-otz-d15097646687/he-json.json",
+      "sha256": "6edad0e9b779701ff14104b4fc3d845f37e611057a3a5f0946c2db1774a60cba",
+      "bytes": 266503,
+      "reader_passages": 719
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on II Samuel",
+      "heTitle": "רד\"ק על שמואל ב",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-ii-samuel",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_II_Samuel",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_II_Samuel",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "II Samuel"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on II Samuel",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Integer",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Integer",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-c817d8918795",
+      "source_id": "sefaria-live-otz-c817d8918795",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_II_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on II Samuel",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_II_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "4cf3b401d9d55b27308f043d3b66dd003a3a60f137d88c90071711b920d1d378",
+          "segments": 801
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on II Samuel; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_II_Samuel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20II%20Samuel/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "0936fc760e72c7d42448bde5541b6e603bea927f6fe83ad2835e9e9c443d02d9",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "4cf3b401d9d55b27308f043d3b66dd003a3a60f137d88c90071711b920d1d378",
+        "stale_text_sha256": "4cf3b401d9d55b27308f043d3b66dd003a3a60f137d88c90071711b920d1d378",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 801,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 30342,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-ii-samuel/sefaria-live-otz-c817d8918795/he-json.json",
+      "sha256": "a4d0a901c5b460618f2aa323778be98b698bc684476b1a8fa8faf221a18832f0",
+      "bytes": 292694,
+      "reader_passages": 801
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Isaiah",
+      "heTitle": "רד\"ק על ישעיהו",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-isaiah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Isaiah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Isaiah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Isaiah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Isaiah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-d72ded703f28",
+      "source_id": "sefaria-live-otz-d72ded703f28",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Isaiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Isaiah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Isaiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "14fb1fef29f5a19bc4004fec872039c024ab925c9a61e743801bf0612592c23f",
+          "segments": 3009
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Isaiah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Isaiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Isaiah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "bf7a4a0be4e3702401aacd6b1bd678e2380eba94f3a497a23fcd82035c5e8717",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "14fb1fef29f5a19bc4004fec872039c024ab925c9a61e743801bf0612592c23f",
+        "stale_text_sha256": "14fb1fef29f5a19bc4004fec872039c024ab925c9a61e743801bf0612592c23f",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 3009,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 103287,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-isaiah/sefaria-live-otz-d72ded703f28/he-json.json",
+      "sha256": "18cb56f16eeddb0faa7fd1aff56249bb82cdb38a1d8824106e14057cf88e0191",
+      "bytes": 1016848,
+      "reader_passages": 3009
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Jeremiah",
+      "heTitle": "רד\"ק על ירמי׳",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-jeremiah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Jeremiah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Jeremiah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Jeremiah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Jeremiah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-a7943e0e8580",
+      "source_id": "sefaria-live-otz-a7943e0e8580",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Jeremiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Jeremiah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Jeremiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "2ed64addfbe9e15e6773f3faa705529896b53be583bca72a551c480ebdf98f03",
+          "segments": 2154
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Jeremiah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Jeremiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Jeremiah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "d706d3ff831bc7f48264dacc05702228abf24d9cdec4af39781e9b91d28a35a1",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "2ed64addfbe9e15e6773f3faa705529896b53be583bca72a551c480ebdf98f03",
+        "stale_text_sha256": "2ed64addfbe9e15e6773f3faa705529896b53be583bca72a551c480ebdf98f03",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 2154,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 67099,
+        "marked_vowel_words": 2,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-jeremiah/sefaria-live-otz-a7943e0e8580/he-json.json",
+      "sha256": "de2a31a90803220725689035de2f2af7eb20d5dece2c03eb702ad2bf8a310106",
+      "bytes": 663721,
+      "reader_passages": 2154
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Joel",
+      "heTitle": "רד\"ק על יואל",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-joel",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Joel",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Joel",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Joel"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Joel",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-ccf5253f2be2",
+      "source_id": "sefaria-live-otz-ccf5253f2be2",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Joel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Joel",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Joel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "eb2d8a7939a984507d5e8ec60f714ffea191fd510e726088763f1e5842a1c606",
+          "segments": 177
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Joel; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Joel?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Joel/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "bbb275c4af87dae7833498fe8a9bc278e9843042a43f188224f4782c860eb2e9",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "eb2d8a7939a984507d5e8ec60f714ffea191fd510e726088763f1e5842a1c606",
+        "stale_text_sha256": "eb2d8a7939a984507d5e8ec60f714ffea191fd510e726088763f1e5842a1c606",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 177,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 5050,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-joel/sefaria-live-otz-ccf5253f2be2/he-json.json",
+      "sha256": "59cf8089f1dd627309274b057865b3a6db6c8692b7679c3fabbafb40eef6258c",
+      "bytes": 51553,
+      "reader_passages": 177
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Jonah",
+      "heTitle": "רד\"ק על יונה",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-jonah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Jonah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Jonah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Jonah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Jonah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-616a5a87c16e",
+      "source_id": "sefaria-live-otz-616a5a87c16e",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Jonah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Jonah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Jonah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "f402d6c7e891f8b0bbe72b2fbc798fd930149da2be32e070b7fdac159a9de9a6",
+          "segments": 92
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Jonah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Jonah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Jonah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "13852c2bc1aba42477e41506fd8c507b52450091f732381cf0f72d4911f7d097",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "f402d6c7e891f8b0bbe72b2fbc798fd930149da2be32e070b7fdac159a9de9a6",
+        "stale_text_sha256": "f402d6c7e891f8b0bbe72b2fbc798fd930149da2be32e070b7fdac159a9de9a6",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 92,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 2832,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-jonah/sefaria-live-otz-616a5a87c16e/he-json.json",
+      "sha256": "4b585f337410886a8e69e59d04cf850a09c80fe08218ea707e186ae153b38332",
+      "bytes": 28799,
+      "reader_passages": 92
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Joshua",
+      "heTitle": "רד\"ק על יהושע",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-joshua",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Joshua",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Joshua",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Joshua"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Joshua",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-75f453bb3c84",
+      "source_id": "sefaria-live-otz-75f453bb3c84",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Joshua?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Joshua",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Joshua?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "eb90e5ca1516115a22273979009266cd93d93490e0fa5d917c2d120291887a6d",
+          "segments": 431
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Joshua; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Joshua?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Joshua/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "11cf313d9296bb2be2fd4b93e3e57e347ced3fe10763aafa27fbc5341619288b",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "eb90e5ca1516115a22273979009266cd93d93490e0fa5d917c2d120291887a6d",
+        "stale_text_sha256": "eb90e5ca1516115a22273979009266cd93d93490e0fa5d917c2d120291887a6d",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 431,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 17990,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-joshua/sefaria-live-otz-75f453bb3c84/he-json.json",
+      "sha256": "bfe4b4aa512c1caf1b480e03f53c73afdd56c75c2cd2aad61df2709cbb712274",
+      "bytes": 176245,
+      "reader_passages": 431
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Judges",
+      "heTitle": "רד\"ק על שופטים",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-judges",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Judges",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Judges",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Judges"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Judges",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-12f4171095ad",
+      "source_id": "sefaria-live-otz-12f4171095ad",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Judges?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Judges",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Judges?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "73f6e44149af33641a4d7b7445b84f11c767f6f5d254cb067166783f3ccbc522",
+          "segments": 496
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Judges; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Judges?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Judges/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "0b71e86883eb1a06e35c54477a080cfcbebc4fe34ad8acb0756e11251694533d",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "73f6e44149af33641a4d7b7445b84f11c767f6f5d254cb067166783f3ccbc522",
+        "stale_text_sha256": "73f6e44149af33641a4d7b7445b84f11c767f6f5d254cb067166783f3ccbc522",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 496,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 18621,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-judges/sefaria-live-otz-12f4171095ad/he-json.json",
+      "sha256": "8d0433e32531f7680cc5d2cf55faab6c2f5d37341647fa90276be3c074443b0a",
+      "bytes": 184892,
+      "reader_passages": 496
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Malachi",
+      "heTitle": "רד\"ק על מלאכי",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-malachi",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Malachi",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Malachi",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Malachi"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Malachi",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-d5c197ec7987",
+      "source_id": "sefaria-live-otz-d5c197ec7987",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Malachi?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Malachi",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Malachi?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "18e4740e132ff3c2711c380d53b108b412199aadd62fde1e26b81148b960ec9b",
+          "segments": 139
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Malachi; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Malachi?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Malachi/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "f86957451b52bf8b11432092c4f76abc4f03dff5ca388302f43ee9cdc4580465",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "18e4740e132ff3c2711c380d53b108b412199aadd62fde1e26b81148b960ec9b",
+        "stale_text_sha256": "18e4740e132ff3c2711c380d53b108b412199aadd62fde1e26b81148b960ec9b",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 139,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 4106,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-malachi/sefaria-live-otz-d5c197ec7987/he-json.json",
+      "sha256": "93acf1846ff0826b75470eb6b4e0b8c8accf09e586571e02dc65347db879e932",
+      "bytes": 41772,
+      "reader_passages": 139
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Micah",
+      "heTitle": "רד\"ק על מיכה",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-micah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Micah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Micah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Micah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Micah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-674e1b256217",
+      "source_id": "sefaria-live-otz-674e1b256217",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Micah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Micah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Micah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "e0001edc958cdb3ed7db23356875215383fdb028a4f2634fd3f8de6384673cc8",
+          "segments": 293
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Micah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Micah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Micah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "7d58d950626782aec0dc109d1b2519d7f0fc4c461c5c139d90e630762b240e3d",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "e0001edc958cdb3ed7db23356875215383fdb028a4f2634fd3f8de6384673cc8",
+        "stale_text_sha256": "e0001edc958cdb3ed7db23356875215383fdb028a4f2634fd3f8de6384673cc8",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 293,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 8443,
+        "marked_vowel_words": 2,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-micah/sefaria-live-otz-674e1b256217/he-json.json",
+      "sha256": "ef41a222080bf281c469c243519c6df27c2d73bea6d616605b662d3395d8c6c5",
+      "bytes": 84970,
+      "reader_passages": 293
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Nahum",
+      "heTitle": "רד\"ק על נחום",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-nahum",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Nahum",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Nahum",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Nahum"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Nahum",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-bee894cfeddc",
+      "source_id": "sefaria-live-otz-bee894cfeddc",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Nahum?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Nahum",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Nahum?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "f3e99a45010a9600fb4d83b98f10f1a2ffc77bd57c7ce758e2f98af851070355",
+          "segments": 138
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Nahum; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Nahum?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Nahum/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "5399adb3f9cdde7a4807f4d48dc5aff7b60fab9d20b02d82c6b4592fc932437b",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "f3e99a45010a9600fb4d83b98f10f1a2ffc77bd57c7ce758e2f98af851070355",
+        "stale_text_sha256": "f3e99a45010a9600fb4d83b98f10f1a2ffc77bd57c7ce758e2f98af851070355",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 138,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 3590,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-nahum/sefaria-live-otz-bee894cfeddc/he-json.json",
+      "sha256": "51b5bb1cdb183a5980a98e2a19e14ff42f66fc65053f38578bf92b41acabb5dc",
+      "bytes": 37020,
+      "reader_passages": 138
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Obadiah",
+      "heTitle": "רד\"ק על עובדיה",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-obadiah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Obadiah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Obadiah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Obadiah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Obadiah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-4206a9998365",
+      "source_id": "sefaria-live-otz-4206a9998365",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Obadiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Obadiah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Obadiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "377e4ee1a144521984f8df5a11e803d64ad9d94833311d770692840d2aa36f78",
+          "segments": 57
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Obadiah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Obadiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Obadiah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "6fc12b528764f9738cfb08f5ca97f9a72d8001d8bb6126da673e2b110be57b07",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "377e4ee1a144521984f8df5a11e803d64ad9d94833311d770692840d2aa36f78",
+        "stale_text_sha256": "377e4ee1a144521984f8df5a11e803d64ad9d94833311d770692840d2aa36f78",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 57,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 1711,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-obadiah/sefaria-live-otz-4206a9998365/he-json.json",
+      "sha256": "3c00d1fb7404cd68b6122f02b1983b55cf334b1641ac3d6a153eea4b69b82cda",
+      "bytes": 18238,
+      "reader_passages": 57
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Zechariah",
+      "heTitle": "רד\"ק על זכריה",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-zechariah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Zechariah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Zechariah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Zechariah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Zechariah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-6d8e72344695",
+      "source_id": "sefaria-live-otz-6d8e72344695",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Zechariah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Zechariah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Zechariah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "4a1ba918380eefd869d1215889483832ca7b84d81377acd7ca46448cc552829b",
+          "segments": 451
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Zechariah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Zechariah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Zechariah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "6b9b644c953b0b0a10d807cf2e17b499f1c6ec8f29a37ed8923abd069ea93ca7",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "4a1ba918380eefd869d1215889483832ca7b84d81377acd7ca46448cc552829b",
+        "stale_text_sha256": "4a1ba918380eefd869d1215889483832ca7b84d81377acd7ca46448cc552829b",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 451,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 14973,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-zechariah/sefaria-live-otz-6d8e72344695/he-json.json",
+      "sha256": "ca630ea38bfd17a4da7d491281ce1a277472502afc6eb73cc52e07c58e585242",
+      "bytes": 148653,
+      "reader_passages": 451
+    },
+    {
+      "provider": "sefaria-live",
+      "root_witness": true,
+      "title": "Radak on Zephaniah",
+      "heTitle": "רד\"ק על צפניה",
+      "author": "david-kimhi",
+      "author_name": "David Kimhi",
+      "work": "radak-on-zephaniah",
+      "language": "he",
+      "export_language": "he",
+      "language_family": "hebrew",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "version": "Radak on Nach",
+      "api": "https://www.sefaria.org/api/texts/versions/Radak_on_Zephaniah",
+      "source_license": "Public Domain",
+      "version_source": "https://www.sefaria.org",
+      "version_notes": "",
+      "categories": [
+        "Tanakh",
+        "Rishonim on Tanakh",
+        "Radak",
+        "Prophets"
+      ],
+      "quality": "transcription",
+      "pointing_provenance": "source supplied; not independently reviewed",
+      "rights_evidence": "https://developers.sefaria.org/reference/get-v3-texts",
+      "source_author_topics": [
+        "radak"
+      ],
+      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Radak_on_Zephaniah",
+      "discovery": "reviewed missing Radak on Nach; exact live API witness, not stale export",
+      "source_structure": {
+        "base_text_titles": [
+          "Zephaniah"
+        ],
+        "base_text_mapping": "many_to_one",
+        "index_schema": {
+          "key": "Radak on Zephaniah",
+          "depth": 3,
+          "sectionNames": [
+            "Chapter",
+            "Verse",
+            "Paragraph"
+          ],
+          "addressTypes": [
+            "Perek",
+            "Pasuk",
+            "Integer"
+          ]
+        },
+        "section_names": [
+          "Chapter",
+          "Verse",
+          "Paragraph"
+        ],
+        "address_types": [
+          "Perek",
+          "Pasuk",
+          "Integer"
+        ]
+      },
+      "edition_review": "Exact whole-work API licensed public domain; live version and author topics checked; no fallback.",
+      "scope": "Source chapter/verse/paragraph structure as supplied; no independent proof of completeness or commentary semantic alignment.",
+      "id": "sefaria-live-otz-df57768c0f56",
+      "source_id": "sefaria-live-otz-df57768c0f56",
+      "variant": "he-json",
+      "source_url": "https://www.sefaria.org/api/v3/texts/Radak_on_Zephaniah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+      "parts": [
+        {
+          "ref": "Radak on Zephaniah",
+          "path": [],
+          "url": "https://www.sefaria.org/api/v3/texts/Radak_on_Zephaniah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default",
+          "text_sha256": "9f5e2b9d537f6e570efdac270d6d84d35137ac25e9b331d89ba0df44355df4f6",
+          "segments": 130
+        }
+      ],
+      "absent_parts": [],
+      "credit": "David Kimhi; Radak on Zephaniah; Radak on Nach; Sefaria and edition contributors; Public Domain; https://www.sefaria.org/api/v3/texts/Radak_on_Zephaniah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default; exact live API; normalized JSON metadata.",
+      "source_text_comparison": {
+        "stale_export_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Radak/Prophets/Radak%20on%20Zephaniah/Hebrew/Radak%20on%20Nach.json",
+        "stale_export_sha256": "19f52cb07c1da2405cb80c378e05ca35e2863ba4b32bef93f7ee7d37864d1a4a",
+        "stale_export_license": "unknown",
+        "all_sections_equal": true,
+        "live_text_sha256": "9f5e2b9d537f6e570efdac270d6d84d35137ac25e9b331d89ba0df44355df4f6",
+        "stale_text_sha256": "9f5e2b9d537f6e570efdac270d6d84d35137ac25e9b331d89ba0df44355df4f6",
+        "method": "exact full nested text-array equality"
+      },
+      "nonempty_segments": 130,
+      "empty_segments": 0,
+      "pointing": {
+        "hebrew_script_words": 3437,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "path": "authors/david-kimhi/works/radak-on-zephaniah/sefaria-live-otz-df57768c0f56/he-json.json",
+      "sha256": "5a5bc4a329faf27eed62efc948c2267abff3c1d93df820d8556e68ea03ea97c2",
+      "bytes": 35245,
+      "reader_passages": 130
+    }
+  ]
+}

@@ -6,6 +6,56 @@ import 'package:folio_tools/folio_tools.dart' hide Sentence;
 import 'package:folio_translate/folio_translate.dart';
 import 'benchmark_xlwa.dart' as xlwa;
 
+/// Only exact registered local GGUFs are accepted. E5 uses contextual token
+/// vectors from the final layer, not pooled sentence embeddings; this is an
+/// experimental extraction comparison, not a new reader model capability.
+enum BenchmarkEncoder {
+  awesomeAlign(
+    'awesome-align',
+    'cstr/awesome-align-co-GGUF',
+    xlwa.modelRevision,
+    xlwa.modelBytes,
+    xlwa.modelSha,
+    'BSD-3-Clause',
+  ),
+  e5Small(
+    'e5-small',
+    'cstr/multilingual-e5-small-GGUF',
+    '178420da727e544c2689e89b6648b205ad176eda',
+    131624960,
+    '0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8',
+    'MIT',
+  );
+
+  const BenchmarkEncoder(
+    this.id,
+    this.repository,
+    this.revision,
+    this.bytes,
+    this.sha,
+    this.licence,
+  );
+  final String id, repository, revision, sha, licence;
+  final int bytes;
+
+  WordMatcher load(String path) => WordMatcher.ofFile(xlwa.checked(path, bytes, sha));
+
+  /// Strip one optional trailing encoder flag before the existing positional
+  /// arguments are interpreted. Preserve the previous default and CLI shapes.
+  static ({BenchmarkEncoder encoder, List<String> positional}) parse(List<String> args) {
+    final positional = args.toList();
+    var encoder = awesomeAlign;
+    if (positional.isNotEmpty && positional.last.startsWith('--encoder=')) {
+      final id = positional.removeLast().substring('--encoder='.length);
+      encoder = values.firstWhere((e) => e.id == id, orElse: () => throw ArgumentError.value(id));
+    }
+    if (positional.any((arg) => arg.startsWith('--encoder'))) {
+      throw ArgumentError('Pass one trailing --encoder flag');
+    }
+    return (encoder: encoder, positional: positional);
+  }
+}
+
 typedef MethodScores = Map<WordMatching, List<ScoredAlignmentRow>>;
 final methods = WordMatching.values.toSet();
 

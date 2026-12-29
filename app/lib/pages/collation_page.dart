@@ -87,6 +87,8 @@ class _CollationPageState extends State<CollationPage> {
   bool _expandAbbreviations = false;
   bool _onlyOverlapping = false;
   VariantKind? _variantKind;
+  final Map<String, Pack> _extraWitnesses = {};
+  int _extraVersion = 0;
 
   /// The result, once there is one, or why there is none.
   ({CollationReport report, Pack witness, List<FolioPage> witnessPages, int unrecorded, int lost})?
@@ -102,7 +104,16 @@ class _CollationPageState extends State<CollationPage> {
 
   (Pack, List<PackInfo>, String, List<({String id, String label})>)? _optionsCache;
   (CollationReport?, bool, CollationKind?, List<CollationFlag>, List<CollationKind>)? _viewCache;
-  (Object?, List<String>, Map<String, WitnessParallelView>)? _apparatusCache;
+  (
+    Object?,
+    int,
+    List<String>,
+    Map<String, WitnessParallelView>,
+    Set<VariantKind>,
+    Map<WitnessSnapshot, Set<ApparatusEntry>>,
+  )?
+  _apparatusCache;
+  (Map<String, WitnessParallelView>, VariantKind?, bool, List<String>)? _apparatusFilterCache;
 
   List<({String id, String label})> _choices(Shelf shelf) {
     final pack = widget.pack, packs = shelf.packs, language = appLanguage;
@@ -153,14 +164,28 @@ class _CollationPageState extends State<CollationPage> {
     return (visible: visible, activeKinds: activeKinds);
   }
 
-  ({List<String> refs, Map<String, WitnessParallelView> views}) _apparatusViews() {
+  ({
+    List<String> refs,
+    Map<String, WitnessParallelView> views,
+    Set<VariantKind> presentVariantKinds,
+    Map<WitnessSnapshot, Set<ApparatusEntry>> overlaps,
+  })
+  _apparatusViews() {
     final data = _result;
-    if (data == null) return (refs: const [], views: const {});
-    if (_apparatusCache case (final key, final refs, final views) when identical(key, data)) {
-      return (refs: refs, views: views);
+    if (data == null) {
+      return (refs: const [], views: const {}, presentVariantKinds: const {}, overlaps: const {});
+    }
+    final cached = _apparatusCache;
+    if (cached != null && identical(cached.$1, data) && cached.$2 == _extraVersion) {
+      return (
+        refs: cached.$3,
+        views: cached.$4,
+        presentVariantKinds: cached.$5,
+        overlaps: cached.$6,
+      );
     }
     final isSelf = _choice == _selfEditionChoice;
-    final packs = isSelf ? [widget.pack] : [widget.pack, data.witness];
+    final packs = <Pack>[widget.pack, if (!isSelf) data.witness, ..._extraWitnesses.values];
     final seen = <String>{};
     final refs = <String>[];
     for (final f in data.report.flags) {
@@ -171,7 +196,7 @@ class _CollationPageState extends State<CollationPage> {
     for (var p = 0; p < widget.pack.passageCount && refs.length < 200; p++) {
       final r = widget.pack.refs[p];
       if (seen.contains(r)) continue;
-      if (extractApparatus(widget.pack, p).isNotEmpty && seen.add(r)) refs.add(r);
+      if (hasApparatus(widget.pack, p) && seen.add(r)) refs.add(r);
     }
     if (refs.isEmpty && widget.pack.passageCount > 0) {
       for (var p = 0; p < widget.pack.passageCount && p < 25; p++) {
@@ -182,8 +207,68 @@ class _CollationPageState extends State<CollationPage> {
     final views = <String, WitnessParallelView>{
       for (final r in refs) r: compareWitnessPassages(packs, r),
     };
-    _apparatusCache = (data, refs, views);
-    return (refs: refs, views: views);
+    final presentVariantKinds = <VariantKind>{};
+    final overlaps = Map<WitnessSnapshot, Set<ApparatusEntry>>.identity();
+    for (final v in views.values) {
+      for (final d in v.divergences) {
+        presentVariantKinds.add(d.kind);
+      }
+      for (final s in v.witnesses) {
+        for (final a in s.apparatus) {
+          presentVariantKinds.add(a.kind);
+        }
+        final ov = overlappingApparatus(s.apparatus);
+        overlaps[s] = ov.isEmpty ? const <ApparatusEntry>{} : ov.toSet();
+      }
+    }
+    _apparatusCache = (data, _extraVersion, refs, views, presentVariantKinds, overlaps);
+    return (refs: refs, views: views, presentVariantKinds: presentVariantKinds, overlaps: overlaps);
+  }
+
+  List<String> _visibleApparatusRefs(
+    List<String> refs,
+    Map<String, WitnessParallelView> views,
+    Map<WitnessSnapshot, Set<ApparatusEntry>> overlaps,
+  ) {
+    final cached = _apparatusFilterCache;
+    if (cached != null &&
+        identical(cached.$1, views) &&
+        cached.$2 == _variantKind &&
+        cached.$3 == _onlyOverlapping) {
+      return cached.$4;
+    }
+    final visible = [
+      for (final r in refs)
+        if (views[r] case final view?)
+          if ((_variantKind == null ||
+                  view.divergences.any((d) => d.kind == _variantKind) ||
+                  view.witnesses.any((s) => s.apparatus.any((a) => a.kind == _variantKind))) &&
+              (!_onlyOverlapping || view.witnesses.any((s) => overlaps[s]?.isNotEmpty ?? false)))
+            r,
+    ];
+    _apparatusFilterCache = (views, _variantKind, _onlyOverlapping, visible);
+    return visible;
+  }
+
+  Future<void> _toggleExtraWitness(Shelf shelf, String id) async {
+    if (_extraWitnesses.containsKey(id)) {
+      setState(() {
+        _extraWitnesses.remove(id);
+        _extraVersion++;
+      });
+      return;
+    }
+    final choiceAtStart = _choice;
+    try {
+      final pack = await shelf.open(id);
+      if (!mounted || _choice != choiceAtStart) return;
+      setState(() {
+        _extraWitnesses[id] = pack;
+        _extraVersion++;
+      });
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
   }
 
   @override
@@ -210,7 +295,10 @@ class _CollationPageState extends State<CollationPage> {
     _choice = choice;
     _kind = null;
     _variantKind = null;
+    _extraWitnesses.remove(choice);
+    _extraVersion++;
     _apparatusCache = null;
+    _apparatusFilterCache = null;
     unawaited(_run(shelf, choice));
   }
 
@@ -382,6 +470,7 @@ class _CollationPageState extends State<CollationPage> {
     required Shelf shelf,
     required PackInfo info,
     required WitnessParallelView view,
+    required Map<WitnessSnapshot, Set<ApparatusEntry>> overlapsBySnapshot,
     required Pack witness,
     required List<FolioPage> witnessPages,
     required bool isSelf,
@@ -447,7 +536,13 @@ class _CollationPageState extends State<CollationPage> {
             const SizedBox(height: 10),
             for (final (idx, snap) in view.witnesses.indexed) ...[
               if (idx > 0) const Divider(height: 18),
-              _buildWitnessSnapshot(context, shelf, snap, colors),
+              _buildWitnessSnapshot(
+                context,
+                shelf,
+                snap,
+                overlapsBySnapshot[snap] ?? const <ApparatusEntry>{},
+                colors,
+              ),
             ],
           ],
         ),
@@ -459,17 +554,20 @@ class _CollationPageState extends State<CollationPage> {
     BuildContext context,
     Shelf shelf,
     WitnessSnapshot snap,
+    Set<ApparatusEntry> overlaps,
     ColorScheme colors,
   ) {
     final theme = Theme.of(context);
     final shownText = _expandAbbreviations ? snap.expandedText : snap.diplomaticText;
     final expandedDiffers = _expandAbbreviations && snap.expandedText != snap.diplomaticText;
-    final overlaps = overlappingApparatus(snap.apparatus).toSet();
-    final filtered = filterApparatus(
-      snap.apparatus,
-      kinds: _variantKind == null ? null : {_variantKind!},
-      onlyOverlapping: _onlyOverlapping,
-    );
+    final filtered = _variantKind == null && !_onlyOverlapping
+        ? snap.apparatus
+        : [
+            for (final entry in snap.apparatus)
+              if ((_variantKind == null || entry.kind == _variantKind) &&
+                  (!_onlyOverlapping || overlaps.contains(entry)))
+                entry,
+          ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -492,6 +590,21 @@ class _CollationPageState extends State<CollationPage> {
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
                 child: Text(snap.anchor.citation, style: theme.textTheme.labelSmall),
+              ),
+            if (snap.anchor.canvas.isNotEmpty)
+              Tooltip(
+                message: snap.anchor.canvas,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer,
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  ),
+                  child: Text(
+                    'IIIF',
+                    style: theme.textTheme.labelSmall?.copyWith(color: colors.onSecondaryContainer),
+                  ),
+                ),
               ),
           ],
         ),
@@ -577,30 +690,20 @@ class _CollationPageState extends State<CollationPage> {
                     final (:visible, :activeKinds) = _viewFor(report);
                     final apparatus = _mode == _CollationMode.apparatus
                         ? _apparatusViews()
-                        : (refs: const <String>[], views: const <String, WitnessParallelView>{});
-                    final presentVariantKinds = <VariantKind>{
-                      for (final v in apparatus.views.values) ...[
-                        for (final d in v.divergences) d.kind,
-                        for (final s in v.witnesses)
-                          for (final a in s.apparatus) a.kind,
-                      ],
-                    };
+                        : (
+                            refs: const <String>[],
+                            views: const <String, WitnessParallelView>{},
+                            presentVariantKinds: const <VariantKind>{},
+                            overlaps: const <WitnessSnapshot, Set<ApparatusEntry>>{},
+                          );
+                    final presentVariantKinds = apparatus.presentVariantKinds;
                     final visibleApparatusRefs = _mode != _CollationMode.apparatus
                         ? const <String>[]
-                        : [
-                            for (final r in apparatus.refs)
-                              if (apparatus.views[r] case final view?)
-                                if ((_variantKind == null ||
-                                        view.divergences.any((d) => d.kind == _variantKind) ||
-                                        view.witnesses.any(
-                                          (s) => s.apparatus.any((a) => a.kind == _variantKind),
-                                        )) &&
-                                    (!_onlyOverlapping ||
-                                        view.witnesses.any(
-                                          (s) => overlappingApparatus(s.apparatus).isNotEmpty,
-                                        )))
-                                  r,
-                          ];
+                        : _visibleApparatusRefs(
+                            apparatus.refs,
+                            apparatus.views,
+                            apparatus.overlaps,
+                          );
 
                     return ListView.builder(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
@@ -734,37 +837,69 @@ class _CollationPageState extends State<CollationPage> {
                                     ],
                                   )
                                 else if (report != null)
-                                  Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
                                     children: [
-                                      FilterChip(
-                                        label: Text(tr('Expand abbreviations')),
-                                        selected: _expandAbbreviations,
-                                        onSelected: (v) => setState(() => _expandAbbreviations = v),
-                                      ),
-                                      FilterChip(
-                                        label: Text(tr('Overlapping only')),
-                                        selected: _onlyOverlapping,
-                                        onSelected: (v) => setState(() => _onlyOverlapping = v),
-                                      ),
-                                      if (presentVariantKinds.length > 1) ...[
-                                        ChoiceChip(
-                                          label: Text(tr('All variants')),
-                                          selected: _variantKind == null,
-                                          onSelected: (_) => setState(() => _variantKind = null),
+                                      if (options.any(
+                                        (o) => o.id != _choice && o.id != _selfEditionChoice,
+                                      )) ...[
+                                        Text(
+                                          tr('Additional witnesses'),
+                                          style: theme.textTheme.labelSmall,
                                         ),
-                                        for (final k in VariantKind.values)
-                                          if (presentVariantKinds.contains(k))
-                                            ChoiceChip(
-                                              label: Text(_variantKindLabel(k)),
-                                              selected: _variantKind == k,
-                                              onSelected: (_) => setState(
-                                                () => _variantKind = _variantKind == k ? null : k,
-                                              ),
-                                            ),
+                                        const SizedBox(height: 6),
+                                        Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          children: [
+                                            for (final o in options)
+                                              if (o.id != _choice && o.id != _selfEditionChoice)
+                                                FilterChip(
+                                                  label: Text(o.label),
+                                                  selected: _extraWitnesses.containsKey(o.id),
+                                                  onSelected: (_) =>
+                                                      unawaited(_toggleExtraWitness(shelf, o.id)),
+                                                ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 10),
                                       ],
+                                      Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        crossAxisAlignment: WrapCrossAlignment.center,
+                                        children: [
+                                          FilterChip(
+                                            label: Text(tr('Expand abbreviations')),
+                                            selected: _expandAbbreviations,
+                                            onSelected: (v) =>
+                                                setState(() => _expandAbbreviations = v),
+                                          ),
+                                          FilterChip(
+                                            label: Text(tr('Overlapping only')),
+                                            selected: _onlyOverlapping,
+                                            onSelected: (v) => setState(() => _onlyOverlapping = v),
+                                          ),
+                                          if (presentVariantKinds.length > 1) ...[
+                                            ChoiceChip(
+                                              label: Text(tr('All variants')),
+                                              selected: _variantKind == null,
+                                              onSelected: (_) =>
+                                                  setState(() => _variantKind = null),
+                                            ),
+                                            for (final k in VariantKind.values)
+                                              if (presentVariantKinds.contains(k))
+                                                ChoiceChip(
+                                                  label: Text(_variantKindLabel(k)),
+                                                  selected: _variantKind == k,
+                                                  onSelected: (_) => setState(
+                                                    () =>
+                                                        _variantKind = _variantKind == k ? null : k,
+                                                  ),
+                                                ),
+                                          ],
+                                        ],
+                                      ),
                                     ],
                                   ),
                                 if (_mode == _CollationMode.diff &&
@@ -795,6 +930,7 @@ class _CollationPageState extends State<CollationPage> {
                             shelf: shelf,
                             info: info,
                             view: apparatus.views[r]!,
+                            overlapsBySnapshot: apparatus.overlaps,
                             witness: data!.witness,
                             witnessPages: data.witnessPages,
                             isSelf: isSelf,

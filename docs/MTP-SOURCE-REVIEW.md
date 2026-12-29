@@ -56,17 +56,26 @@ The HF mirror alone understates app coverage. The generated `perseus_greek.g.dar
 
 The 1890 Macaulay translation was independently acquired from Standard Ebooks at `ace49670eda4360bc5b5fb0d4646a9c3830ed341`. Historical edition and translator death evidence: https://en.wikisource.org/wiki/Author:George_Campbell_Macaulay ; upstream licence: https://github.com/standardebooks/herodotus_histories_g-c-macaulay/blob/ace49670eda4360bc5b5fb0d4646a9c3830ed341/LICENSE.md. The ebook contributions are explicitly CC0; source translation predates 1931 and translator died 1915.
 
-All 14 selected original files (nine book XHTMLs, preface, endnotes, uncopyright, OPF, LICENSE) were individually read, checked against upstream Git blob hashes and hashed with SHA-256. Total original bytes 2,149,334. Deterministic stored ZIP 2,151,120 bytes and derived TEI 1,837,393 bytes. Reader TEI preserves all prose under whitespace normalization, explicit section numbers and all linked note contents (1,454 notes with no dangling, duplicated or unreferenced note IDs). Inline typography, link destinations and decorative separators are not reproduced in the TEI; exact original files in ZIP preserve these. Section anchor 7.35 is absent in upstream markup: preserve the entire prose and flag an unresolved reference; do not manufacture a boundary. 1,533 explicit canonical section IDs. No claim of independent critical-text collation. 
+All 14 selected original files (nine book XHTMLs, preface, endnotes, uncopyright, OPF, LICENSE) were individually read, checked against upstream Git blob hashes and hashed with SHA-256. Total original bytes 2,149,334. Deterministic stored ZIP 2,151,120 bytes and derived TEI 1,837,393 bytes. Reader TEI preserves all prose under whitespace normalization, explicit section numbers and all linked note contents (1,454 notes with no dangling, duplicated or unreferenced note IDs). Inline typography, link destinations and decorative separators are not reproduced in the TEI; exact original files in ZIP preserve these. Section anchor 7.35 is absent in upstream markup: the archived XML retains the entire prose under 7.34. See the reader correction below. 1,533 explicit canonical section IDs. No claim of independent critical-text collation. 
 
 Both variants passed full immutable HF readback. The reader offers only the TEI. The original archive is preserved for comparison.
 
+### Herodotus reader comparison
+
+The Macaulay reader separates 7.35 at Xerxes’ reaction after the storm has destroyed the bridges. Both [Godley Greek](https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0016/tlg001/tlg0016.tlg001.perseus-grc2.xml) and [Godley English](https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml) place the boundary here. Only the pinned Macaulay revision receives this reader division. Rebuild existing packs to see it. All 1,454 notes remain. The three proems (1.p1, 1.1.0, 1.1.pr) are separate from chapter 1.1.
+
+The eight reviewed Greek → English differences are 6.11.3 → 4, 6.49.2 → 3, 6.58.3 → 6, 7.19.2 → 3, 7.37.3 → 4, 7.41.2 → 3, 7.67.2 → 3 and 7.83.2 → 3 within their respective chapters. Each pair was checked against the passage text. The 4,326 equal numbered addresses plus these eight and the proem cover 4,335 Greek passages. English 1.148.2, 6.122.1 and 6.122.2 have no separate Greek target. Macaulay has 1,534 chapters plus the proem, all linked to English and all except 6.122 linked to Greek. These are structural links.
+
+The Godley English import keeps 4,004 TGN and Perseus gazetteer expansions as place annotations alongside the printed names. Another 301 occur inside notes, which retain their text. The original XML files and their licences are unchanged.
+
 ## Verified reader catalogue · 29 December 2026
 
-All 114 pinned reader files (4,423,271 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
+All 115 pinned reader files (4,634,406 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
 
 | Edition | Reader texts | Immutable HF revision |
 |---|---:|---|
 | [Buddhacarita Sanskrit](MTP-INDIC-REVIEW.md#buddhacarita-in-sanskrit-and-english) | 1 | c648de6fdd6fa63c507e2b52744348be9e38d445 |
+| Buddhacarita Cowell Sanskrit | 1 | bc01fb4f242c467aa68ea4058e2c6758a49e474b |
 | Buddhacarita English | 1 | 658e8c03b2203e419b04701ad0507fa9aa4ccdfd |
 | SARIT philosophy | 3 | 8bb0e6eccfe2a68d685b0c623ee83b7cc4b1011b |
 | Macaulay | 1 | 53879f98fbbf37d88e2d05e9874eb2b66d1fc68d |
@@ -81,4 +90,28 @@ Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskr
 
 ### Upaniṣad extension
 
-Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and five Tier B editions including the Buddhacarita pair. Each batch has its own immutable revision and registry digest.
+Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and six Tier B editions including three Buddhacarita witnesses. Each batch has its own immutable revision and registry digest.
+
+### Attic orators and place annotations
+
+The ten orators in the pinned Perseus collection have 162 paired works. The reader switched 9,935 Greek passages and 9,934 English passages back to their native addresses. A return from Lycurgus 119 includes the decree heading and the following paragraph together. These counts verify structural links only. Existing licensing and territorial reviews, including Lamb, still apply. No new copy is offered.
+
+| Author | Works | Greek passages linked | English passages linked |
+|---|---:|---:|---:|
+| Aeschines | 3 | 640 | 640 |
+| Andocides | 4 | 261 | 261 |
+| Antiphon | 6 | 295 | 295 |
+| Demosthenes | 63 | 4,465 | 4,465 |
+| Dinarchus | 3 | 162 | 162 |
+| Hyperides | 6 | 177 | 177 |
+| Isaeus | 12 | 549 | 549 |
+| Isocrates | 30 | 2,118 | 2,118 |
+| Lycurgus | 1 | 152 | 151 |
+| Lysias | 34 | 1,116 | 1,116 |
+
+* In Andocides 1, 2 and 4, English rhetorical divisions prefix continuous section numbers. The 220 matches use the divisions and their actual endpoints.
+* In the Panathenaicus (tlg0010.tlg021), Greek 268 corresponds to English 269 (abandoning the work because of age and illness). Greek 269 corresponds to English 269a (the listeners’ praise). A literal 269-to-269 switch would land on the wrong passage.
+* Hyperides 1, 2 and 5 retain 24 numbered and lettered fragment readings under Greek heading references. The collected citations at the end of 5 correspond as a group. Greek 30 and frag_36 in Hyperides 3 remain unmatched.
+* Lycurgus preserves the argument and sections 100, 107 and 119. Both parts of 119 must be present in order. Other headings and the separate numerals of Demosthenes’ Exordia stay outside the comparison.
+
+To reproduce, place the 324 XML files from the pinned Perseus collection under one directory using their source filenames. Set `FOLIO_ORATORS_STAGE` to that directory and run `dart test packages/folio_tools/test/edition_switch_test.dart`. The Places panel in passage notes and comparison previews reads gazetteer annotations from rebuilt packs.

@@ -462,6 +462,8 @@ const Map<String, (String, String, String)> _judaicaEditions = {
   "otzar-dicta.dicta-sifteikohenshemot-pointed": ("mordechai-cohen2/siftei-kohen-on-exodus", "Warsaw, 1884 · Dicta OCR · pointed", "he"),
   "otzar-dicta.dicta-sifteikohenvayikra-plain": ("mordechai-cohen2/siftei-kohen-on-leviticus", "Warsaw, 1884 · Dicta OCR · unpointed", "he"),
   "otzar-dicta.dicta-sifteikohenvayikra-pointed": ("mordechai-cohen2/siftei-kohen-on-leviticus", "Warsaw, 1884 · Dicta OCR · pointed", "he"),
+  "otzar-etext-b.opensiddur-34705-arc": ("anonymous/megillat-antiokhus", "Open Siddur Project, Aramaic transcription; BL Or 5866", "arc"),
+  "otzar-etext-b.opensiddur-34705-en": ("anonymous/megillat-antiokhus", "Tsvi Hirsch Filipowski, English translation adapted by Aharon Varady; Open Siddur Project", "en"),
 };
 
 const Map<String, (String, String)> _judaicaPairs = {
@@ -722,6 +724,7 @@ const Map<String, (String, String)> _judaicaPairs = {
   "otzar-dicta.dicta-sifteikohendevarim-plain|otzar-dicta.dicta-sifteikohendevarim-pointed": ("source-ref", ""),
   "otzar-dicta.dicta-sifteikohenshemot-plain|otzar-dicta.dicta-sifteikohenshemot-pointed": ("source-ref", ""),
   "otzar-dicta.dicta-sifteikohenvayikra-plain|otzar-dicta.dicta-sifteikohenvayikra-pointed": ("source-ref", ""),
+  "otzar-etext-b.opensiddur-34705-arc|otzar-etext-b.opensiddur-34705-en": ("source-ref", ""),
 };
 
 const _kehotId = "judaica-etext-b.sefaria-tc-544f70072486-he";

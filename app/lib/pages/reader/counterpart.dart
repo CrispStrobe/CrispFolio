@@ -541,9 +541,7 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
   }
   final parts = match.passages;
   final renumbered =
-      !match.exact &&
-      (match.reference.startsWith('ys.') ||
-          source.info.id.startsWith('mtp-sanskrit-b.asvaghosa.buddhacarita'));
+      !match.exact && editionRenumbered(source.info, source.refs[passage], target.info);
   final first = target.refs[parts.first];
   final last = parts.length > 1 ? target.refs[parts.last] : null;
   final original = match.exact
@@ -573,6 +571,7 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
             for (final p in positions) ...[
               const SizedBox(height: 12),
               SelectableText('${pack.refs[p]}  ${pack.passageText(p)}'),
+              PassagePlaces(pack, p, p),
               for (final note in pack.annotationsOf(p))
                 if (note.type == 'note' && note.data['text']?.isNotEmpty == true)
                   ExpansionTile(

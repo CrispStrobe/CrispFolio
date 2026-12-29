@@ -8,6 +8,12 @@ import 'tei_states.dart';
 import 'tokenise.dart';
 import 'vetera_novis.dart' show isOnlyNumber;
 
+final _entityDecl = RegExp(r'<!ENTITY\s+(\S+)\s+"([^"]*)"');
+final _charRef = RegExp(r'&#(x?)([0-9A-Fa-f]+);');
+final _folioLeaf = RegExp(r'(?:^|_)0*([0-9]+[rv])$');
+final _spaces = RegExp(r'\s+');
+final _doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true);
+
 /// Reads entity declarations such as `<!ENTITY alpha "&#x3B1;">`.
 ///
 /// The table published by the Trier Center for Digital Humanities writes
@@ -15,8 +21,8 @@ import 'vetera_novis.dart' show isOnlyNumber;
 /// read as hexadecimal when [hexWithoutX] is set.
 Map<String, String> parseEntities(String source, {bool hexWithoutX = false}) {
   final out = <String, String>{};
-  for (final m in RegExp(r'<!ENTITY\s+(\S+)\s+"([^"]*)"').allMatches(source)) {
-    out[m[1]!] = m[2]!.replaceAllMapped(RegExp(r'&#(x?)([0-9A-Fa-f]+);'), (r) {
+  for (final m in _entityDecl.allMatches(source)) {
+    out[m[1]!] = m[2]!.replaceAllMapped(_charRef, (r) {
       final hex = r[1]!.isNotEmpty || hexWithoutX;
       final code = int.tryParse(r[2]!, radix: hex ? 16 : 10);
       if (code == null || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) {
@@ -163,7 +169,7 @@ void _readSourceDoc(XmlDocument document, ImportResult result, TeiStates states)
       for (final page in zones.isEmpty ? [surface] : zones) {
         pageIndex++;
         final id = page.attributes.where((a) => a.localName == 'id').firstOrNull?.value ?? '';
-        final leaf = RegExp(r'(?:^|_)0*([0-9]+[rv])$').firstMatch(id)?[1];
+        final leaf = _folioLeaf.firstMatch(id)?[1];
         final label =
             leaf ?? page.getAttribute('n') ?? surface.getAttribute('n') ?? 'surface$pageIndex';
         final canvas = surface.getAttribute('source');
@@ -201,7 +207,7 @@ void _readSourceDoc(XmlDocument document, ImportResult result, TeiStates states)
           }
 
           walk(line);
-          final value = buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+          final value = buffer.toString().replaceAll(_spaces, ' ').trim();
           if (!wordPattern.hasMatch(value)) {
             result.warn('Empty or nonverbal transcription line');
             continue;
@@ -545,7 +551,7 @@ const _inline = {
 final _wordBreak = RegExp(r'[-¬\u00AD]+\s+(?=\p{Ll})', unicode: true);
 
 XmlDocument _parse(String source, ImportResult result, [Map<String, String> entities = const {}]) {
-  final doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true).firstMatch(source);
+  final doctype = _doctype.firstMatch(source);
   final own = {...entities, if (doctype != null) ...parseEntities(doctype[1]!)};
   final mapping = _Entities(own, (name) => result.warn('unknown entity &$name;'));
   try {
@@ -721,6 +727,9 @@ class _TeiWalker {
   /// The reference of the numbered part whose paragraphs are one passage.
   String? _part;
   bool _space = true, _join = false;
+  int _unitDepth = 0, _wordDepth = 0;
+  int _watchStart = -1;
+  bool _watchWasSpace = false;
 
   /// The name of a speaker that stands above the paragraph it belongs to.
   XmlElement? _name;
@@ -825,14 +834,31 @@ class _TeiWalker {
     return _shortNames[bare] ?? bare;
   }
 
-  static final _spaces = RegExp(r'\s+');
-
   /// The Melian dialogue has its two sides only so.
   static const _shortNames = {'ΑΘ.': 'Ἀθηναῖοι', 'ΜΗΛ.': 'Μήλιοι'};
   static final _aroundName = RegExp(r'^[\s,:;—-]+|[\s,:;—-]+$');
   static final _inBrackets = RegExp(r'^[(\[<]([^)\]>]*)[)\]>]\.?$');
 
   void _read(XmlElement e, String name) {
+    // A TGN or Perseus label precedes the printed place in some Perseus texts.
+    // It is gazetteer metadata, not a second part of the place name.
+    if (name == 'name' &&
+        e.getAttribute('type') == 'place' &&
+        _result.pack.info.id.contains('.perseus-')) {
+      final key = e.getAttribute('key');
+      final labels = e.findElements('reg').toList();
+      if (key != null &&
+          (key.startsWith('tgn,') || key.startsWith('perseus,')) &&
+          labels.length == 1) {
+        final reading = e.children.where((n) => n != labels.single);
+        if (reading.any((n) => (n is XmlText ? n.value : n.innerText).trim().isNotEmpty)) {
+          final start = _text.length;
+          reading.forEach(_node);
+          _mark('place', start, {'key': key, 'text': _plain(labels.single)});
+          return;
+        }
+      }
+    }
     // Perseus writes "tr" for lines that only the translation has, and "#Χάρων"
     // for a speaker.
     final n = switch (e.getAttribute('n')) {
@@ -849,23 +875,27 @@ class _TeiWalker {
     if (_part == null && name == 'label' && speaks && !identical(e, _name)) {
       // `<label>Soc.</label> <p>Yes.</p>` is one paragraph.
       final next = e.nextElementSibling?.localName;
-      if ((next == 'p' || next == 'ab') && !_insideUnit(e)) {
+      if ((next == 'p' || next == 'ab') && _unitDepth == 0) {
         _name = e;
         return;
       }
     }
     if (_part != null && name != 'head' && _units.contains(name)) {
       _write(' ');
+      _unitDepth++;
       _children(e);
+      _unitDepth--;
       return _write(' ');
     }
     if (headingsAbove && name == 'head') return _above(e);
     if (paragraphs && name == 'head') return _heading(e);
     if (_units.contains(name)) {
       // A verse or list inside a paragraph belongs to the paragraph.
-      if (_insideUnit(e)) {
+      if (_unitDepth > 0) {
         _write(' ');
+        _unitDepth++;
         _children(e);
+        _unitDepth--;
         return _write(' ');
       }
       _flush();
@@ -878,7 +908,9 @@ class _TeiWalker {
         _name = null;
         _write(' ');
       }
+      _unitDepth++;
       _children(e);
+      _unitDepth--;
       if (unitZone != null && _text.length > unitStart) {
         _mark('line', unitStart, {'id': unitZone.id, 'facs': ?unitFacs, 'bbox': unitZone.bbox});
       }
@@ -959,21 +991,28 @@ class _TeiWalker {
             !_join &&
             _fixed.lastOrNull?.end == _text.length &&
             !_goesOn(e) &&
-            !e.ancestorElements.any((a) => a.localName == 'w') &&
+            _wordDepth == 0 &&
             _standsApart(e)) {
           _write(' ');
         }
         final start = _text.length;
+        final watch = !_space && !_join;
+        final prevWatchStart = _watchStart;
+        final prevWatchWasSpace = _watchWasSpace;
+        if (watch) {
+          _watchStart = start;
+          _watchWasSpace = false;
+        }
+        _wordDepth++;
         _children(e);
+        _wordDepth--;
         // The space before a word belongs to the text, not to the word.
         var from = start;
-        // Plain TEI words need no copy of the entire paragraph to find their start.
-        final child = e.children.length == 1 ? e.children.first : null;
-        if (child is! XmlText || child.value.isEmpty || _blank.hasMatch(child.value[0])) {
-          final written = _text.toString();
-          while (from < written.length && written[from] == ' ') {
-            from++;
-          }
+        if (watch) {
+          final ledWithSpace = _watchWasSpace;
+          _watchStart = prevWatchStart;
+          _watchWasSpace = prevWatchWasSpace || (prevWatchStart == start && ledWithSpace);
+          if (ledWithSpace && from < _text.length) from++;
         }
         if (_goesOn(e) && _fixed.lastOrNull?.end == from) from = _fixed.last.start;
         final pos = e.getAttribute('pos'), morph = e.getAttribute('msd') ?? e.getAttribute('ana');
@@ -1051,7 +1090,9 @@ class _TeiWalker {
       return _mark('head', 0, {'text': text});
     }
     _ref = _reference('head', null);
+    _unitDepth++;
     _children(e);
+    _unitDepth--;
     _flush();
   }
 
@@ -1061,9 +1102,6 @@ class _TeiWalker {
         d.getAttribute('n') != null &&
         starts.contains(d.getAttribute('unit')),
   );
-
-  static bool _insideUnit(XmlElement e) =>
-      e.ancestorElements.any((a) => _units.contains(a.localName));
 
   void _division(XmlElement e, String name, String? n) {
     _flush();
@@ -1082,7 +1120,7 @@ class _TeiWalker {
       return;
     }
     if (numbered) {
-      _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
+      _path.add(n?.replaceAll(_spaces, '_') ?? '${_next('div')}');
     }
     final part = cited && !paragraphs && named && _part == null && !_hasParts(e) && !_isDivided(e);
     final divided = _divided;
@@ -1258,7 +1296,7 @@ class _TeiWalker {
     }
 
     e.children.forEach(read);
-    return out.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    return out.toString().replaceAll(_spaces, ' ').trim();
   }
 
   void _mark(String type, int start, Map<String, String> data) =>
@@ -1297,18 +1335,55 @@ class _TeiWalker {
       }
       _joining.clear();
     }
-    final written = StringBuffer();
-    for (final c in s.split('')) {
-      if (c == ' ' || c == '\n' || c == '\t' || c == '\r') {
+    var runStart = -1;
+    final len = s.length;
+    for (var i = 0; i < len; i++) {
+      final cu = s.codeUnitAt(i);
+      if (cu == 0x20 || cu == 0x0A || cu == 0x09 || cu == 0x0D) {
+        if (runStart >= 0) {
+          _text.write(s.substring(runStart, i));
+          runStart = -1;
+        }
         if (_space || _join) continue;
-        written.write(' ');
+        if (_watchStart == _text.length) _watchWasSpace = true;
+        _text.write(' ');
         _space = true;
       } else {
-        written.write(c);
+        if (runStart < 0) runStart = i;
         _space = _join = false;
       }
     }
-    _text.write(written);
+    if (runStart >= 0) {
+      _text.write(runStart == 0 ? s : s.substring(runStart));
+    }
+  }
+
+  /// First index in sorted [spans] with `s.end > offset` (equals count with `s.end <= offset`).
+  static int _firstEndingAfter(List<FixedToken> spans, int offset) {
+    var lo = 0, hi = spans.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (spans[mid].end <= offset) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo;
+  }
+
+  /// Last index in `[lo, spans.length)` with `spans[i].start < offset`.
+  static int _lastStartingBefore(List<FixedToken> spans, int offset, int lo) {
+    var hi = spans.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (spans[mid].start < offset) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    return lo - 1;
   }
 
   static final _blank = RegExp(r'\s');
@@ -1377,15 +1452,11 @@ class _TeiWalker {
             },
           );
         }
+        final lo = _firstEndingAfter(spans, m.start);
         if (m.end > m.start) {
-          var firstIdx = -1, lastIdx = -1;
-          for (var i = 0; i < spans.length; i++) {
-            if (spans[i].end > m.start && spans[i].start < m.end) {
-              if (firstIdx < 0) firstIdx = i;
-              lastIdx = i;
-            }
-          }
-          if (firstIdx >= 0) {
+          if (lo < spans.length && spans[lo].start < m.end) {
+            final firstIdx = lo;
+            final lastIdx = _lastStartingBefore(spans, m.end, firstIdx);
             final baseStart = spans[firstIdx].start;
             final baseEnd = spans[lastIdx].end;
             final relFrom = (m.start - baseStart).clamp(0, baseEnd - baseStart);
@@ -1395,24 +1466,17 @@ class _TeiWalker {
                 : m.data;
             pack.annotations.add(Annotation(m.type, first + firstIdx, first + lastIdx + 1, data));
           } else {
-            final pos = first + spans.where((s) => s.end <= m.start).length;
+            final pos = first + lo;
             pack.annotations.add(Annotation(m.type, pos, pos, m.data));
           }
         } else {
-          int? insideIdx;
-          for (var i = 0; i < spans.length; i++) {
-            if (spans[i].start < m.start && m.start < spans[i].end) {
-              insideIdx = i;
-              break;
-            }
-          }
-          if (insideIdx != null) {
-            final rel = m.start - spans[insideIdx].start;
+          if (lo < spans.length && spans[lo].start < m.start) {
+            final rel = m.start - spans[lo].start;
             pack.annotations.add(
-              Annotation(m.type, first + insideIdx, first + insideIdx, {...m.data, 'at': '$rel'}),
+              Annotation(m.type, first + lo, first + lo, {...m.data, 'at': '$rel'}),
             );
           } else {
-            final pos = first + spans.where((s) => s.end <= m.start).length;
+            final pos = first + lo;
             final atStart =
                 m.type == 'gap' && spans.isNotEmpty && pos == first && m.start <= spans.first.start;
             final data = atStart ? {...m.data, 'at': '0'} : m.data;
@@ -1434,5 +1498,7 @@ class _TeiWalker {
     _fixed.clear();
     _space = true;
     _join = false;
+    _watchStart = -1;
+    _watchWasSpace = false;
   }
 }

@@ -1,0 +1,106 @@
+{
+  "repository": "https://github.com/Library-of-Digital-Latin-Texts/balex",
+  "revision": "0e6ee82976a6ffeff41b5515594826719bfdfb0f",
+  "licence": "CC-BY-SA-4.0",
+  "inputs": [
+    {
+      "file": "ldlt-balex.xml",
+      "bytes": 1123840,
+      "sha256": "3591fc0db9d0e8e5c2943850e65221a1705b7487abc032c9c28e6d533888d46f"
+    },
+    {
+      "file": "translation.xml",
+      "bytes": 156666,
+      "sha256": "a7c857e9ea791b3c033b45bce5b8a1bdc0c292dd491e6cf7a93e09cc8d3924a7"
+    }
+  ],
+  "sourceSegments": 338,
+  "targetSegments": 337,
+  "heldParagraphs": [
+    3,
+    62,
+    78
+  ],
+  "held": [
+    {
+      "ref": "3.1",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "3.2",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "3.3",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "3.4",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "12.1",
+      "reason": "gap"
+    },
+    {
+      "ref": "17.3",
+      "reason": "gap"
+    },
+    {
+      "ref": "17.6",
+      "reason": "gap"
+    },
+    {
+      "ref": "22.2",
+      "reason": "gap"
+    },
+    {
+      "ref": "62.1",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "62.2",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "62.3",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "66.3",
+      "reason": "gap"
+    },
+    {
+      "ref": "66.4",
+      "reason": "ambiguous apparatus"
+    },
+    {
+      "ref": "66.5",
+      "reason": "gap"
+    },
+    {
+      "ref": "78.1",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "78.2",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "78.3",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "78.4",
+      "reason": "paragraph segment sets differ"
+    },
+    {
+      "ref": "78.5",
+      "reason": "paragraph segment sets differ"
+    }
+  ],
+  "developmentRows": 174,
+  "testRows": 146,
+  "convertedBytes": 190373,
+  "convertedSha256": "c04d34a479723ce8aac67b768a4e8b7fb8ce9f27a0daf2d8f04a62fa92869f06"
+}

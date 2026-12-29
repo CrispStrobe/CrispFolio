@@ -9,33 +9,52 @@ import '../data/shelf.dart';
 import '../words/words.dart';
 import 'common.dart';
 
+part 'latin_sentence.dart';
+
 /// A temporary reading aid. Native offsets refer to the displayed passage,
 /// while the edition's checked word layers keep their own tokenization.
 class PassageNlp extends StatelessWidget {
-  PassageNlp(Pack book, int at, {super.key})
+  PassageNlp(Pack book, int at, {super.key, this.selectedToken, this.onWord})
     : pack = book,
       passage = at,
       language = book.info.language,
       read = (() => book.passageText(at));
 
-  const PassageNlp.text(this.language, this.read, {super.key}) : pack = null, passage = null;
+  const PassageNlp.text(this.language, this.read, {super.key})
+    : pack = null,
+      passage = null,
+      onWord = null,
+      selectedToken = null;
 
   final String language;
   final String Function() read;
   final Pack? pack;
   final int? passage;
+  final int? selectedToken;
+  final ValueChanged<int>? onWord;
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final model = shelf.passageModel(language);
+    if (pack != null &&
+        familyOf(language) == 'latin' &&
+        pack!.start(passage!) < pack!.end(passage!)) {
+      return _LatinSentence(
+        this,
+        model != null && shelf.canHold(model) ? model : null,
+        key: ValueKey((pack, passage)),
+      );
+    }
     if (model == null || !shelf.canHold(model)) return const SizedBox.shrink();
     return _Prediction(this, model, key: ValueKey((pack, passage, model.id)));
   }
 }
 
 class _Prediction extends StatefulWidget {
-  const _Prediction(this.source, this.model, {super.key});
+  const _Prediction(this.source, this.model, {super.key, this.sentenceWords});
+  final List<Widget> Function(List<Json>? tokens)? sentenceWords;
+  bool get sentence => sentenceWords != null;
   final PassageNlp source;
   final CrispNlpModel model;
 
@@ -107,6 +126,7 @@ class _PredictionState extends State<_Prediction> {
     final options = crispNlpOptions(model.language).where(shelf.canHold).toList();
     final ready = shelf.installedModels.contains(model.id);
     final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
+    final selected = tokens == null ? null : _selected(tokens);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -155,13 +175,19 @@ class _PredictionState extends State<_Prediction> {
                 icon: const Icon(Icons.account_tree_outlined, size: 18),
                 label: Text(
                   tokens != null
-                      ? tr('Hide word classes')
+                      ? tr(widget.sentence ? 'Hide predicted syntax' : 'Hide word classes')
                       : ready
-                      ? tr('Predict word classes with CrispNLP')
-                      : tr('Download {0} ({1} MB) and predict word classes', [
-                          trMessage(model.title),
-                          model.megabytes,
-                        ]),
+                      ? tr(
+                          widget.sentence
+                              ? 'Predict sentence syntax with CrispNLP'
+                              : 'Predict word classes with CrispNLP',
+                        )
+                      : tr(
+                          widget.sentence
+                              ? 'Download {0} ({1} MB) and predict syntax'
+                              : 'Download {0} ({1} MB) and predict word classes',
+                          [trMessage(model.title), model.megabytes],
+                        ),
                 ),
                 onPressed: tokens == null
                     ? () => _run(shelf, model)
@@ -185,10 +211,13 @@ class _PredictionState extends State<_Prediction> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 6),
-          SelectableText(
-            [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
-                .join('\n'),
-          ),
+          if (selected != null)
+            SelectableText(_describe(selected, tokens[selected], tokens))
+          else
+            SelectableText(
+              [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
+                  .join('\n'),
+            ),
           if (_tags.isNotEmpty)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
@@ -211,18 +240,43 @@ class _PredictionState extends State<_Prediction> {
             ),
           _AnalysisJson(_document!),
         ],
+        ...?widget.sentenceWords?.call(_document?['text'] == widget.source.read() ? tokens : null),
       ],
     );
   }
 
+  // Match by source byte range, even if a spelling occurs twice. Keep
+  // the full passage prediction when the two tokenizations disagree.
+  int? _selected(List<Json> tokens) {
+    final source = widget.source;
+    final token = source.selectedToken;
+    if (token == null || _document?['text'] != source.read()) return null;
+    for (final span in editionWordSpans(source.pack!, source.passage!)) {
+      if (span.from <= token && token < span.to) {
+        final index = tokens.indexWhere((t) => t['start'] == span.start && t['end'] == span.end);
+        return index < 0 ? null : index;
+      }
+    }
+    return null;
+  }
+
   String _describe(int index, Json token, List<Json> tokens) {
     final parts = (token['segments']! as List<Object?>).cast<String>();
+    final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
     return [
       '${index + 1}. ${token['text']}',
-      if (parts.length > 1) parts.join(' + '),
+      if (parts.length > 1)
+        [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
+            .join(' + '),
       '${token['pos']}',
-      '${token['dep']}',
+      if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
+      if (token['feats'] case final String feats when feats.contains('='))
+        trGrammar(explainFeatures(feats)),
+      if (widget.sentence)
+        trGrammar(explainRelation(token['dep']! as String))
+      else
+        '${token['dep']}',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
     ].join('   ');
   }

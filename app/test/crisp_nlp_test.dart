@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:crispfolio/data/shelf.dart';
@@ -10,6 +11,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
+
+class _CliticModels extends FakeModels {
+  @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) async {
+    cancel.throwIfCancelled();
+    return parseCrispNlp(
+      text,
+      jsonEncode({
+        'text': text,
+        'tokens': [
+          {
+            'start': 0,
+            'end': utf8.encode(text).length,
+            'text': text,
+            'pos': 'VERB',
+            'dep': 'root',
+            'head': 0,
+            'segments': ['וַ', text.substring(2)],
+            'segment_pos': ['CCONJ', 'VERB'],
+          },
+        ],
+      }),
+    );
+  }
+}
 
 void main() {
   testWidgets('a passage prediction needs consent and preserves the edition', (tester) async {
@@ -78,6 +104,7 @@ void main() {
     ('he', 'he-biblical-library', 'וַיְהִי'),
     ('he', 'he-biblical-library-names', 'וַיְהִי'),
     ('he', 'he-biblical-expanded', 'וַיְהִי'),
+    ('he', 'he-biblical-clitics', 'וַיְהִ֗י'),
     ('ar', 'ar-tafsir', 'نَصْرُ'),
     ('ar', 'ar-tafsir-encoder', 'نَصْرُ'),
   ]) {
@@ -86,7 +113,8 @@ void main() {
         ..passage('1.1')
         ..token(source, after: '');
       final book = Pack.open(builder.build());
-      final shelf = await shelfWith([]);
+      final clitics = alias == 'he-biblical-clitics';
+      final shelf = await shelfWith([], models: clitics ? _CliticModels() : null);
       final selected = crispNlpFor(alias)!;
       await tester.pumpWidget(
         ShelfScope(
@@ -113,6 +141,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(shelf.installedModels, {selected.id});
       expect(book.passageText(0), source);
+      if (clitics) {
+        expect(find.textContaining('וַ (CCONJ) + יְהִ֗י (VERB)'), findsOneWidget);
+      }
     });
   }
 

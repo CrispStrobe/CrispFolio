@@ -4,7 +4,7 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
-- **SCH-04 · Four-level scholarly identity, script/title variants, and PR #241/#242 integration.**
+- **SCH-04 · Four-level scholarly identity, script/title variants, and short-name guards.**
   Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
   [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
   reviewed cross-tradition authors and 29 works across Arabic, Judaeo-Arabic, Hebrew, Greek, Latin,
@@ -12,9 +12,110 @@ Completed plan items and lanes, newest first.
   `authors.dart` alias auditing against bare shared short names; added `folio identity` CLI/MCP
   command; and integrated canonical IDs, script/title variant strips, and cross-script title search
   into [`AuthorPage`](../app/lib/pages/authors_page.dart) and `WorkPage` (with DE/FR localization).
-  Also integrated PR #241 (fast direct reading links, fixing a `setState` returning a `Future`
-  crash in [`missing.dart`](../app/lib/pages/reader/missing.dart)), PR #242 (ARI-06 classical
-  word-alignment benchmarks), and missing DE/FR SCTA licence strings.
+
+- **[Latin vocabulary and dictionary updates](LATIN_WORDS.md#medieval-latin).** Expanded lower-frequency nouns, ordinal numbers, pronominal adjectives and irregular verbs. Verified 16 Whitaker headwords against the pinned source and compared PROIEL and Index Thomisticus results.
+
+- **Manuscript research.** Added a multi-witness selector and IIIF canvas badges in the apparatus, a quotation candidate detector with span evaluation and a shelfmark reconciliation library that retains conflicts.
+
+- **[Latin sentence ranking](LATIN_WORDS.md#contextual-ranking-in-sentence-study).** Added syntax and agreement ranking with alternative readings, edition tags and tokenization safeguards.
+- **[Alignment baselines](ALIGNMENT_BENCHMARKS.md).** Across 320 Latin prose pairs, first choices matched 127/146 forward and 129/146 reverse. The earlier threshold accepted 80/82 correct on new forward test queries. In omission tests the closed-set choice accepted all 24 missing targets on both panels, prompting a separate validation of abstention.
+
+- **[ARI-06 untouched omission validation](ALIGNMENT_BENCHMARKS.md#frozen-omission-risk-objective-untouched-pud-documents).**
+  Frozen development-only selection with explicit missing-target risk cap;
+  100 new PUD documents disjoint from both earlier samples. 480 verified
+  E5 vectors, no truncation. Recovered 476/480 available directional
+  references with zero of 120 absent accepted; fixed reciprocal CSLS
+  achieved 478/480 and zero absent, while the old coverage gate falsely
+  accepted 54. Modern translation IDs, not independent word gold; no
+  reader default or publication change.
+
+- **[ARI-06 cached E5 spans](ALIGNMENT_BENCHMARKS.md#reader-span-evaluation-with-cached-e5-vectors-dec-29).** Completed all four intact/omission region trials, without retaining the model while matching. Held-out omission region F1 rose from 63.8% to 72.4%; supported-only links are highly precise but low recall, and development omissions still expose false links.
+
+- **[ARI-06 Cicero window pooling](ALIGNMENT_BENCHMARKS.md#nontruncating-cicero-window-pooling-dec-29).** Tested 104 editorial reference pairs in disjoint panels, eliminating 26 truncated inputs without a retrieval improvement. Kept the original production policy.
+
+- **[Pages release 2342dc36](https://github.com/CrispStrobe/CrispFolio/actions/runs/52508869521).**
+  Passed 591 Dart and 299 Flutter tests with six skips. The release checks
+  now include Bible editions, Quran study, Latin word lookup and navigation.
+  Verified 241 files and 86 catalogue entries on Pages. Lane opened with
+  the headword on the first click and reopened with the saved text.
+  Chromium rejected stale HTML and reopened the Arabic text offline after
+  a browser restart. In one run per viewport, opening word details took
+  62 ms on desktop and 138 ms in mobile emulation.
+- **[Latin dictionary and analysis](LATIN_WORDS.md).** Connected dictionary
+  downloads, inflected lookup, offline analyses and optional CrispNLP syntax
+  in the browser and native helper. The December 29 catalogue audit found
+  no matching paths or hashes for the 21 Radak witnesses and 144 historical
+  author files. Their publication checks remain open.
+
+- **[ARI-06 reciprocal semantic retrieval and omissions](ALIGNMENT_BENCHMARKS.md#reciprocal-semantic-retrieval-with-missing-candidates-dec-29).**
+  Audited 1,000 shared PUD Arabic/German/English segment IDs and
+  397 source document groups (CC BY-SA 3.0). Document-disjoint 60/120
+  samples, CSLS and unique reciprocal top-one, explicit absent-target
+  stress tests and digest-bound split-process vector cache. Fixed
+  reciprocal CSLS on controlled omissions recovered 95–96/96 available
+  PUD matches with no false absent-target acceptance; Latin prose
+  recovered 92/96 and 89/96 with one and two false missing-target
+  proposals. Closed-set gates accepted all missing targets in both
+  datasets. No production default, reader asset or publisher change;
+  new validation on untouched documents and works still needed.
+
+- **[Pages release a364da26](https://github.com/CrispStrobe/CrispFolio/actions/runs/52503299156).**
+  Passed 591 Dart and 270 Flutter tests with six skips. The interlinear
+  tests exercise both canvas and accessible word taps, including a change
+  in accessibility mode during reading. Chromium opened Lane on the first
+  tap and reopened a saved Arabic text offline after restarting. Checked
+  the Hebrew clitic model digest and 52 Latin and scholastic catalogue
+  records against their published snapshots.
+- **[Parallel reader integration](https://github.com/CrispStrobe/CrispFolio/commit/326994ab29dfeecfbc0ae57f2c0010fae701d104).**
+  The local Chromium check opened Genesis 1:1 with Vulgata and Luther.
+  The toolbar, column headings and passage study offered 46 downloadable
+  editions, including searchable Elberfelder. Column swaps retain mapped
+  passages. Study filters share the bookmark row. Passage and note translation
+  allow a compatible local model or a selected service. Tests used a recording
+  service. The [offline Latin analyzer](LATIN_WORDS.md) traced *creāvit* to
+  *creo*. CLI checks used fixtures. Integrated the development work from
+  #203, #230, #233 and #247 and recorded the [Otzar receipt](OTZAR_NEXT.md).
+  The Thaqalayn staging archive and published output remain separate.
+
+- **[Pages release b347ec2c](https://github.com/CrispStrobe/CrispFolio/actions/runs/52486871187).**
+  Passed 581 Dart and 210 Flutter tests with six skips. Verified all 239
+  tracked assets and 85 model entries. The reader opened Lane on the first
+  tap, searched Hebrew models and reopened a saved Arabic text offline
+  after a full Chromium restart.
+- **Reading links and source checks.** Direct links to eligible standalone
+  editions can open without loading all the collection indexes. The index
+  test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
+  as the pinned Plaoul selections and Bonaventure transcription.
+
+- **[ARI-06 cross-work and omission stress](ALIGNMENT_BENCHMARKS.md#repacked-editorial-region-alignment-and-missing-content-stress).**
+  Statistical TextMatcher on differently repacked LDLT sections with
+  controlled omissions linked 33/60 and 86/211 unmatched held-out tokens
+  while reporting reliable; model run exceeded local available memory.
+  Verified both Falconer 1923 Cicero editions CC BY-SA 4.0; 48-section
+  external retrieval test with frozen Balex margins yielded 23/25 and
+  33/33 correct accepted, with nine of 96 inputs truncated. Aggregate
+  receipts and regression tests, no production defaults or uploads.
+
+- **[ARI-06 full-census prose retrieval](ALIGNMENT_BENCHMARKS.md#full-census-latin-prose-retrieval-stress-test).**
+  Expanded the verified LDLT experiment to 174 development and 146 test
+  pairs. E5 selected 127/146 and 129/146 versus 7/146 and 6/146 length-only.
+  Development-only margins yielded 105/106 and 116/120 correct accepted;
+  the old forward margin retained 80/82 correct on 98 unsampled queries
+  against all 146 candidates. Same-work editorial proxies, no production
+  default changes or uploads. Added shard-aware rights regression and
+  refreshed the bundled notice from the checked LICENSE and NOTICE.
+
+- **[ARI-06 encoder agreement and semantic retrieval](ALIGNMENT_BENCHMARKS.md).**
+  Verified existing MIT E5-small model; evaluated the same 139 word-reference
+  segments and two prespecified cross-encoder intersections. Greek–Latin
+  fixed mutual-best achieved 80.9% precision and 26.9% recall on held-out
+  references; Propertius's development-selected intersection achieved 87.6%
+  and 24.8%. Added bidirectional semantic retrieval and the CC BY-SA 4.0
+  LDLT Latin prose reference audit (320 paired editorial addresses).
+  Bellum Alexandrinum retrieval selected 41/48 and 44/48 held-out targets,
+  vs 10/48 length-only in each direction. No production default changes,
+  text/link uploads, or new reader pins; references are not sentence gold.
+>>>>>>> origin/main
 
 - **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
   Shared encoder passes for seven extraction methods; local AOT completed
