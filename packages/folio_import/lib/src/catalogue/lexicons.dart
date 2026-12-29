@@ -58,8 +58,9 @@ String _two(int n) => '$n'.padLeft(2, '0');
 const _step =
     'Data created by www.STEPBible.org based on work at Tyndale House Cambridge, CC BY 4.0';
 
+const _wordsRevision = 'e958a5bbc17327884dacfcfe8ec5df789a30eaa4';
 final CatalogueEntry _whitakerLa = CatalogueEntry(
-  15,
+  6.1,
   () => PackInfo(
     id: 'whitaker-la',
     title: 'Latin dictionary',
@@ -67,12 +68,19 @@ final CatalogueEntry _whitakerLa = CatalogueEntry(
     language: 'la',
     licence: Licence.parse('LicenseRef-WORDS'),
     attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
-    source: 'https://github.com/mk270/whitakers-words',
+    source: 'https://github.com/mk270/whitakers-words/tree/$_wordsRevision',
+    revision: _wordsRevision,
     references: 'lexicon',
     notes: const ['Headwords are made from the stems and inflection numbers of the source.'],
   ),
-  (info, fetch) async =>
-      importWordsLexicon(await fetch(raw('mk270/whitakers-words/master/DICTLINE.GEN')), info),
+  (info, fetch) async {
+    final bytes = await fetch.bytes(raw('mk270/whitakers-words/$_wordsRevision/DICTLINE.GEN'));
+    if (sha256.convert(bytes).toString() !=
+        '8f6c0fc84d12859abc863eac84ddd49b7e039503855ca34c1d44a6e78abf7569') {
+      throw FormatException('The text differs from the verified copy of ${info.title}');
+    }
+    return importWordsLexicon(ascii.decode(bytes), info);
+  },
 );
 
 const _neuu = 'neuu-org/bible-dictionary-dataset';

@@ -13,7 +13,14 @@ const _stemWidth = 19;
 ImportResult importWordsLexicon(String source, PackInfo info) {
   final pack = PackBuilder(info);
   final result = ImportResult(pack);
-  void add(String headword, String pos, String number, String kind, String meaning) {
+  void add(
+    String headword,
+    String pos,
+    String number,
+    String kind,
+    String meaning, [
+    String frequency = '',
+  ]) {
     pack.passage('$headword#${pos.isEmpty ? 'x' : pos}$number');
     pack.annotations.add(
       Annotation('head', pack.tokenCount, pack.tokenCount, {
@@ -26,7 +33,15 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
         'gloss': meaning,
       }),
     );
-    pack.token(headword, layers: {'lemma': headword, 'pos': pos, 'gloss': meaning});
+    pack.token(
+      headword,
+      layers: {
+        'lemma': headword,
+        'pos': pos,
+        'gloss': meaning,
+        if (frequency.isNotEmpty) 'words-frequency': frequency,
+      },
+    );
     for (final m in RegExp(r'(\S+)(\s*)').allMatches(meaning)) {
       pack.token(m[1]!, after: m[2]!);
     }
@@ -50,7 +65,7 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
     final number = inflected ? codes.elementAtOrNull(1) ?? '' : '';
     // `N 1 F`: the variant of the inflection says nothing to a reader.
     final kind = codes.elementAtOrNull(inflected ? 3 : 1) ?? '';
-    add(headword, pos, number, kind, meaning);
+    add(headword, pos, number, kind, meaning, line[106].trim());
     any = true;
     // Melior is not found under bonus by someone who does not know it.
     if (pos == 'ADJ' && kind == 'X' && stems.first != 'zzz') {

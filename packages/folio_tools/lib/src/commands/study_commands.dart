@@ -249,7 +249,7 @@ final List<Command> _studyCommands = [
   Command(
     'define',
     'look_up_lexicon',
-    'Looks a word up in the installed dictionaries, by headword or Strong number (G3056, H430).',
+    'Looks up a headword, Latin inflection or Strong number (G3056, H430) in installed dictionaries.',
     const [
       Param('word', 'Headword or Strong number', required: true),
       Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
@@ -260,7 +260,7 @@ final List<Command> _studyCommands = [
     _define,
     (r) => [
       for (final e in _list(r, 'entries'))
-        '${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
+        '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
             '${e['text']}\n'
             '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
             '[${e['licence']}] ${e['attribution']}\n',
