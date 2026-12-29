@@ -220,9 +220,9 @@ jobs:
         working-directory: app
         run: |
           hash=$(git rev-parse --short HEAD)
-          flutter build apk --release --dart-define=GIT_HASH="$hash"
+          flutter build apk --release --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android.apk
-          flutter build appbundle --release --dart-define=GIT_HASH="$hash"
+          flutter build appbundle --release --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           cp build/app/outputs/bundle/release/app-release.aab ../crispfolio-android.aab
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -252,7 +252,7 @@ jobs:
       - name: Build Linux
         working-directory: app
         run: |
-          flutter build linux --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          flutter build linux --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           tar -czf ../crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -280,7 +280,7 @@ jobs:
         shell: pwsh
         run: |
           $hash = git rev-parse --short HEAD
-          flutter build windows --release --dart-define="GIT_HASH=$hash"
+          flutter build windows --release --dart-define="GIT_HASH=$hash" --dart-define="GIT_HASH_FULL=$(git rev-parse HEAD)"
           Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64.zip" -Force
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -306,14 +306,14 @@ jobs:
       - name: Build macOS
         working-directory: app
         run: |
-          flutter build macos --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          flutter build macos --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64.zip
       - name: Build macOS (App Store edition)
         working-directory: app
         run: |
           flutter build macos --release \
             --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-appstore.zip
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -342,7 +342,7 @@ jobs:
         run: |
           flutter build ios --release --no-codesign \
             --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qr ../crispfolio-ios-appstore-unsigned.ipa Payload
@@ -358,10 +358,17 @@ jobs:
     needs: [web, cli, app-android, app-linux, app-windows, app-macos, app-ios]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
+      - name: Include source for this release
+        run: |
+          python3 tool/test_project_licence.py
+          git archive --format=tar.gz --prefix=crispfolio/ -o dist/crispfolio-source.tar.gz HEAD
       - name: Generate checksums
         working-directory: dist
         run: sha256sum crispfolio-* > SHA256SUMS.txt

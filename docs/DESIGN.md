@@ -6,7 +6,8 @@
   gives back the source; folded forms are extra layers.
 - Nothing is dropped silently. Importers report what they could not read.
 - Every answer names edition and licence.
-- Code we use is MIT, BSD, Apache or MPL. LGPL needs a decision, because a
+- First-party code uses [AGPLv3 with the marketplace permission](../LICENSE).
+- External software dependencies use MIT, BSD, Apache or MPL. LGPL needs a decision, because a
   store build links statically. `tool/licence_check.dart` enforces the list.
 - Only public domain and CC0 texts may ship inside the app. Everything else is
   a pack that the user downloads (`Licence.distribution`).

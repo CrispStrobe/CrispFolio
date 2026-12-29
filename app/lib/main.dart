@@ -18,6 +18,9 @@ import 'words/words.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'CrispFolio',
+    ], await rootBundle.loadString('assets/crispfolio.txt'));
     const fonts = {
       'Alegreya Sans': 'alegreyasans',
       'Gentium Plus': 'gentiumplus',

@@ -15,6 +15,7 @@ const appBuild = folioBuild;
 const _version = folioVersionLabel;
 
 const _source = 'https://github.com/CrispStrobe/CrispFolio';
+const _revision = String.fromEnvironment('GIT_HASH_FULL');
 const _web = 'https://crispstrobe.github.io';
 
 Future<void> openAbout(BuildContext context) =>
@@ -71,13 +72,13 @@ class AboutPage extends StatelessWidget {
         SectionTitle(tr('Licence')),
         text(
           tr(
-            'CrispFolio is free software under the MIT licence. You may use, change and pass it on. '
+            'CrispFolio is free software under GNU AGPLv3 with a Section 7 app marketplace exception. '
             'It comes "as is", without warranty of any kind.\n\n'
             'Texts, dictionaries and models have licences of their own. Each is named under Texts, '
             'in the menu beside it.',
           ),
         ),
-        _Link(tr('Source code'), _source),
+        _Link(tr('Source code'), _revision.isEmpty ? _source : '$_source/tree/$_revision'),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(

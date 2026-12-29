@@ -1,5 +1,5 @@
 /// Lightweight pure-Dart morphological segmenter and triliteral/quadriliteral
-/// root extractor for Classical and Quranic Arabic (MIT, zero model files,
+/// root extractor for Classical and Quranic Arabic (zero model files,
 /// offline and store-safe).
 ///
 /// Segments attached proclitics (conjunctions, prepositions, definite article,

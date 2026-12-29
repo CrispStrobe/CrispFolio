@@ -6,7 +6,7 @@ classics, and whatever you import.
 
 **[Open the web app](https://crispstrobe.github.io/CrispFolio/)**, or use the app on your
 own device, the command line, or an assistant through MCP. All of them do the same work with
-the same code, in pure Dart. Texts stay on your device. Free software (MIT).
+the same code, in pure Dart. Texts stay on your device. [GNU AGPLv3 with an app marketplace exception](LICENSE).
 
 The library includes [140 Arabic reading texts](docs/hq-arabic-etexts.md) and
 [14 Hebrew and Aramaic editions](docs/hq-hebrew-etexts.md). Search for إخوان الصفا
@@ -27,7 +27,7 @@ and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfo
 | **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
 | **Search** | Spellings, dictionary forms, grammar, Strong’s numbers, distances, OCR errors, recurrent phrases (`PhraseStatistics`/`PhraseCorpus`), corpus lexicon, semantic search |
 | **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, word frequencies by form, parsing and book (`folio study`) |
-| **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
+| **Analyse** | Morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser, `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, ALTO/PAGE XML, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; deterministic diplomatic → edition expansion |
 | **Translate** | Selectable backends: on-device `WMT21 dense-24-wide` (MIT), `M2M-100 418M` (MIT), `MADLAD-400-3B-MT` (Apache-2.0), `OPUS-MT`, Ollama, or API services with your own key; selectable word aligners + per-language benchmark (`tool/benchmark_aligners.dart`) |
 | **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI with the critical apparatus (dictionaries as Lex-0), plain text, with translations or diplomatic/edition layers |
@@ -1071,6 +1071,24 @@ revision of the Hugging Face dataset `cstr/crispfolio-sources`. The app uses
 anything with `python3 tool/publish_assets.py FOLDER`. Keep the generated pack index
 and release revision in sync. The Pages branch contains the deployed site.
 
-The code is under the MIT licence. Texts, dictionaries and models have their own, which every
-answer names; only public domain works come with the app. [docs/SOURCES.md](docs/SOURCES.md)
-lists them.
+## Software licence and source
+
+CrispFolio’s first-party software and documentation are licensed under the
+[GNU AGPL version 3 with an additional Section 7 permission](LICENSE).
+This includes the reader, CLI, Dart packages, native and server code, build
+tools and Arabic lookup. The permission follows [WordUniverse](https://github.com/CrispStrobe/WordUniverse/blob/1a22b8effbd65f4093481159ee28d970c6f4527c/LICENSE)
+and allows distribution through app marketplaces whose terms would otherwise
+conflict with Section 10. All other licence obligations remain in force.
+
+Distribute the licence and notices with binaries. Provide recipients with
+the complete Corresponding Source for the actual build, including any
+modifications, build scripts and required installation information. For
+network use of modified versions, follow Section 13. In the app, About
+links to the build’s source and lists the software licence offline.
+[Tagged releases](https://github.com/CrispStrobe/CrispFolio/releases) include
+source for builds made with this release workflow.
+
+[NOTICE](NOTICE) retains earlier MIT attribution and third-party credits.
+Earlier MIT releases keep their terms. Texts, dictionaries, examples,
+models, fonts and other external works retain their own licences. See
+[the sources](docs/SOURCES.md) and [Arabic data terms](docs/ARABIC-LEXICAL-SOURCES.md).
