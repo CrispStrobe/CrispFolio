@@ -316,3 +316,14 @@ Future<void> choose(WidgetTester tester, String menu, String option) async {
   await tester.tap(find.widgetWithText(MenuItemButton, option));
   await tester.pumpAndSettle();
 }
+
+Future<void> selectStudyTask(WidgetTester tester, String label) async {
+  final menu = find.byKey(const ValueKey('study-filter'));
+  await tester.ensureVisible(menu);
+  await tester.pumpAndSettle();
+  await tester.tap(menu);
+  await tester.pumpAndSettle();
+  await tester.tap(
+    find.descendant(of: find.bySubtype<CheckedPopupMenuItem>(), matching: find.text(label)),
+  );
+}

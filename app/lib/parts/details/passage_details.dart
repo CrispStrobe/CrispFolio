@@ -337,7 +337,35 @@ class _PassageDetailsState extends State<_PassageDetails> {
       children: [
         Row(
           children: [
-            Expanded(child: Text(_shownRange, style: theme.textTheme.titleLarge)),
+            Expanded(
+              child: Tooltip(
+                message: _shownRange,
+                child: Text(
+                  _shownRange,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
+            ),
+            if (scripture)
+              PopupMenuButton<_StudyTask>(
+                key: const ValueKey('study-filter'),
+                tooltip: '${tr('Study current passage')} · ${tasks[task]}',
+                icon: Icon(
+                  task == _StudyTask.all ? Icons.filter_list : Icons.filter_list_alt,
+                  color: task == _StudyTask.all ? null : theme.colorScheme.primary,
+                ),
+                onSelected: widget.onTask,
+                itemBuilder: (_) => [
+                  for (final entry in tasks.entries)
+                    CheckedPopupMenuItem(
+                      value: entry.key,
+                      checked: task == entry.key,
+                      child: Text(entry.value),
+                    ),
+                ],
+              ),
             if (!_isRange) ...[
               IconButton(
                 tooltip: mark == null ? tr('Mark this place') : tr('Remove the bookmark'),
@@ -392,19 +420,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 shelf.notices.say(tr('Copied with its reference'));
               },
             ),
-          ),
-        if (scripture)
-          Wrap(
-            spacing: 6,
-            children: [
-              for (final entry in tasks.entries)
-                ChoiceChip(
-                  label: Text(entry.value),
-                  selected: task == entry.key,
-                  showCheckmark: false,
-                  onSelected: (_) => widget.onTask(entry.key),
-                ),
-            ],
           ),
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),

@@ -35,7 +35,7 @@ void main() {
   testWidgets('range study searches the full selection by meaning', (tester) async {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Related passages'));
+    await selectStudyTask(tester, 'Related passages');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Search by meaning'));
     await tester.pumpAndSettle();
@@ -54,7 +54,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/quran-en/2.1');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Words'));
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Inspect words in another edition'));
     await tester.pumpAndSettle();
@@ -95,8 +95,7 @@ void main() {
     await shelf.setMark(Mark.at(pack, 1, 'My private reading'));
     await shelf.setMark(Mark.at(pack, 4, 'Outside the range'));
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');
-    final notes = find.widgetWithText(ChoiceChip, 'Notes');
-    await tester.tap(notes);
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(find.text('My private reading'), findsOneWidget);
     expect(find.text('Outside the range'), findsNothing);
@@ -126,8 +125,7 @@ void main() {
     expect(table, contains('JHN.1.3 · 1'));
     expect(table, isNot(contains('JHN.1.4')));
     expect(table, isNot(contains('My private reading')));
-    final words = find.widgetWithText(ChoiceChip, 'Words');
-    await tester.tap(words);
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(of: find.byType(DetailView), matching: find.byTooltip('Next passage')),
@@ -138,7 +136,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Back to passage'));
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(words).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Words'), findsOneWidget);
     expect(second, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -236,7 +234,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(
       tester.getTopLeft(find.text('Title of second')).dy,
@@ -269,7 +267,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Compare'));
+    await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
     expect(find.text('No other installed edition covers this passage.'), findsOneWidget);
     await tester.tap(find.text('Find editions'));
@@ -331,9 +329,8 @@ void main() {
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
     expect(find.text('translation-1-1'), findsOneWidget);
-    expect(find.widgetWithText(ChoiceChip, 'Words'), findsOneWidget);
-    final compare = find.widgetWithText(ChoiceChip, 'Compare');
-    await tester.tap(compare);
+    expect(find.widgetWithText(ChoiceChip, 'Words'), findsNothing);
+    await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
     expect(find.text('Search in Title of quran-en'), findsOneWidget);
     int passage() => tester.widget<DetailView>(find.byType(DetailView)).detail.passage;
@@ -345,7 +342,7 @@ void main() {
     await scroll();
     final selected = passage();
     expect(selected, greaterThan(0));
-    expect(tester.widget<ChoiceChip>(compare).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Compare'), findsOneWidget);
     await tester.tap(find.text('Pin passage'));
     await tester.pumpAndSettle();
     await scroll();
@@ -353,7 +350,7 @@ void main() {
     await tester.tap(find.text('Follow reading'));
     await tester.pumpAndSettle();
     expect(passage(), greaterThan(selected));
-    expect(tester.widget<ChoiceChip>(compare).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Compare'), findsOneWidget);
     await tester.tap(find.text('Search in Title of quran-en'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsWidgets);
@@ -366,16 +363,10 @@ void main() {
     await show(tester, await shelfWith([greek()]), phone, route: '/read/gnt/JHN.1.1');
     await tester.tap(find.byTooltip('Study current passage'));
     await tester.pumpAndSettle();
-    final notes = find.widgetWithText(ChoiceChip, 'Notes');
-    await tester.ensureVisible(notes);
-    await tester.pumpAndSettle();
-    await tester.tap(notes);
+    await selectStudyTask(tester, 'Notes');
     await tester.pumpAndSettle();
     expect(find.text('No notes for this passage.'), findsOneWidget);
-    final words = find.widgetWithText(ChoiceChip, 'Words');
-    await tester.ensureVisible(words);
-    await tester.pumpAndSettle();
-    await tester.tap(words);
+    await selectStudyTask(tester, 'Words');
     await tester.pumpAndSettle();
     expect(find.textContaining('N-DSF'), findsWidgets);
     final word = find.widgetWithText(ListTile, 'ἀρχῇ');
@@ -388,7 +379,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(back);
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(words).selected, isTrue);
+    expect(find.byTooltip('Study current passage · Words'), findsOneWidget);
     expect(find.text('No notes for this passage.'), findsNothing);
     expect(tester.takeException(), isNull);
   });

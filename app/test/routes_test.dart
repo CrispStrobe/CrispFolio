@@ -363,7 +363,7 @@ void main() {
 
       // Chapter browsing should include the rest of the chapter, preserving
       // the commentary's own numbering on its links.
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Notes'));
+      await selectStudyTask(tester, 'Notes');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Browse chapter notes'));
       await tester.pumpAndSettle();
