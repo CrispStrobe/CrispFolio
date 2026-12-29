@@ -69,7 +69,8 @@ import 'mtp_sanskrit_b.g.dart' deferred as mtp_sanskrit_b;
 import 'neoplatonic.g.dart' deferred as neoplatonic;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'otzar_dicta.g.dart' deferred as otzar_dicta;
-import 'otzar_etext_a.g.dart' deferred as otzar_etext_a;
+import 'otzar_etext_a_1.g.dart' deferred as otzar_etext_a_1;
+import 'otzar_etext_a_2.g.dart' deferred as otzar_etext_a_2;
 import 'otzar_etext_b.g.dart' deferred as otzar_etext_b;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
@@ -204,8 +205,9 @@ Future<String> rowsOf(String collection) async {
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
     case 'otzar-etext-a':
-      await otzar_etext_a.loadLibrary();
-      return otzar_etext_a.rows;
+      await otzar_etext_a_1.loadLibrary();
+      await otzar_etext_a_2.loadLibrary();
+      return otzar_etext_a_1.rows + otzar_etext_a_2.rows;
     case 'otzar-etext-b':
       await otzar_etext_b.loadLibrary();
       return otzar_etext_b.rows;
