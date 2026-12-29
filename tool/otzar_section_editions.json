@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "id": "book-of-tobit-he-wikisource-sections",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "work": "book-of-tobit",
+      "source_id": "wikisource-otz-sections",
+      "variant": "he-json",
+      "title": "Book of Tobit",
+      "heTitle": "ספר טובי",
+      "version": "Adolf Neubauer, Oxford 1878; Hebrew text, Wikisource",
+      "provider": "wikisource",
+      "language": "he",
+      "wiki_host": "he.wikisource.org",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Second Temple"
+      ],
+      "scope": "Hebrew witness as supplied by the digital source; introduction, thirteen source-numbered chapters and source notes. Aramaic manuscript and English translation are not present in this transcription. Base edition identified by source; no independent collation.",
+      "edition_review": "Hebrew witness as supplied by the digital source; introduction, thirteen source-numbered chapters and source notes. Aramaic manuscript and English translation are not present in this transcription. Base edition identified by source; no independent collation. Direct CC BY-SA 4.0, individual source revision and history links, selected rendered blocks.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+      "index_title": "ספר טובי",
+      "index_revision": 1130690,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Anonymous; Adolf Neubauer, Oxford 1878; Hebrew text, Wikisource; Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690. Source revision and contributor history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "הנוסח העברי - מבוא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 2,
+          "words": 85,
+          "sha256": "bbbc0e4a58ab9e8831e249f6826636ad0eee824bdbc8305dd644f7fbae9942fb",
+          "selection": {
+            "kind": "heading",
+            "value": "הנוסח העברי - מבוא"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק א",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 768,
+          "sha256": "f737fb5f38ea5bdfd471cecc6dc1e914657fa2ea4ce2db782e8a93887aafebb1",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק א"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 263,
+          "sha256": "387042a2fe5cf699a7b5312cdab0b6eecf0c55bc467447cf4a1a91c20c0f4f91",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ב"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 398,
+          "sha256": "b19d070011fbbd70ac11dbdeccb63a925f5cca25a0bced03b160e2c6981c90e6",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ג"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ד",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 385,
+          "sha256": "041a507b73874b167fa121884403950aab902f6677c9b5ec6c9c21798772dc7d",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ד"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ה",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 561,
+          "sha256": "c2da2bc6d9e2ac61ef113aa0d86b990a587e6db3bfeba0bcc7a09336ccf7c509",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ה"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ו",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 303,
+          "sha256": "9e3857117e9faabd9e8fbf57dc8d8843f386ec51bb5fce066ab660649801c14b",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ו"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ז",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 281,
+          "sha256": "f72b0e3e505cf95939f4ff5ebe45d74b8ec7ea1750526f1c0684b6fcaf3dbd95",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ז"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ח",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 312,
+          "sha256": "e99bc3e25be63e08c425127f4bd15cf7bb0a80338d72e788fa3bc1e947dd9760",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ח"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק ט",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 142,
+          "sha256": "031eb0654058fee0fb2cf5717aa4a87330115d48eeef3346fb4806d2ad2fedd7",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק ט"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק י",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 185,
+          "sha256": "8af292ff4708f000b1e0106c0520656e9331632a477c5458fa003a06c34460db",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק י"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק יא",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 261,
+          "sha256": "eb02d770ce56d89f99edcc785b2efa05076d663ca48bea3f4a53f3579a662236",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק יא"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק יב",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 1,
+          "words": 298,
+          "sha256": "04c5b6031c64f32c019e0222512a39841e79b4f6e8210a2262fd2ccf637f962b",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק יב"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "פרק יג",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 2,
+          "words": 162,
+          "sha256": "4b0166eaaf3796dfea02238d54164fa61845814f6968f2c01fe8c31c18c804c6",
+          "selection": {
+            "kind": "heading",
+            "value": "פרק יג"
+          }
+        },
+        {
+          "title": "ספר טובי",
+          "revision": 1130690,
+          "key": "הערות שוליים",
+          "url": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&oldid=1130690",
+          "history": "https://he.wikisource.org/w/index.php?title=%D7%A1%D7%A4%D7%A8+%D7%98%D7%95%D7%91%D7%99&action=history",
+          "blocks": 3,
+          "words": 20,
+          "sha256": "96ec3a61d53d28bca7d0b278a57467e88d0249410fe38367f28e6dd9a6f211aa",
+          "selection": {
+            "kind": "heading",
+            "value": "הערות שוליים"
+          }
+        }
+      ],
+      "pointing": {
+        "hebrew_script_words": 4424,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "source editorial/partial markings",
+      "reader_passages": 19,
+      "nonempty_segments": 19,
+      "empty_segments": 0,
+      "path": "authors/anonymous/works/book-of-tobit/wikisource-otz-sections/he-json.json",
+      "sha256": "6d390fa0dd4a281278a9e0e4746ebbdbf58c9c5f73cb8d0f6cc062c7b81f6a87",
+      "bytes": 49336
+    },
+    {
+      "id": "eight-chapters-en-wikisource-sections",
+      "author": "moses-maimonides",
+      "author_name": "Moses Maimonides",
+      "work": "eight-chapters",
+      "source_id": "wikisource-otz-sections",
+      "variant": "en-json",
+      "title": "Eight Chapters",
+      "heTitle": "שמונה פרקים",
+      "version": "Joseph I. Gorfinkle, New York 1912; English Wikisource",
+      "provider": "wikisource",
+      "language": "en",
+      "wiki_host": "en.wikisource.org",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "transcription",
+      "categories": [
+        "Jewish Thought"
+      ],
+      "scope": "Gorfinkle's introduction, foreword, and eight chapter transclusions. Separate printed scholarly apparatus retained under notes keys, not interleaved as the author's text. No independent collation or equivalence claim.",
+      "edition_review": "Gorfinkle's introduction, foreword, and eight chapter transclusions. Separate printed scholarly apparatus retained under notes keys, not interleaved as the author's text. No independent collation or equivalence claim. Direct CC BY-SA 4.0, individual source revision and history links, selected rendered blocks.",
+      "source_url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics&oldid=15663482",
+      "index_title": "Eight chapters of Maimonides on Ethics",
+      "index_revision": 15663482,
+      "rights_evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Moses Maimonides; Joseph I. Gorfinkle, New York 1912; English Wikisource; Wikisource contributors, CC BY-SA 4.0, https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics&oldid=15663482. Source revision and contributor history links in sourcePages; text normalized and resegmented.",
+      "pages": [
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Introduction",
+          "revision": 4781593,
+          "key": "Introduction",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FIntroduction&oldid=4781593",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FIntroduction&action=history",
+          "blocks": 221,
+          "words": 8982,
+          "sha256": "77a0ce741178d61b1b30744ec716970f002ccda2be2398ec38698e5956d9e9c5",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Introduction",
+          "revision": 4781593,
+          "key": "Introduction · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FIntroduction&oldid=4781593",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FIntroduction&action=history",
+          "blocks": 110,
+          "words": 2789,
+          "sha256": "e5b63b75bca1a310933f292fa6133b8bd49f579763c4562bc36748df58bd2896",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Foreword",
+          "revision": 4781595,
+          "key": "Foreword",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FForeword&oldid=4781595",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FForeword&action=history",
+          "blocks": 4,
+          "words": 536,
+          "sha256": "c6a5a60302fdd117e019e11f8c1b29c3aca7836a2ade88287195c068573d6514",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Foreword",
+          "revision": 4781595,
+          "key": "Foreword · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FForeword&oldid=4781595",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FForeword&action=history",
+          "blocks": 8,
+          "words": 308,
+          "sha256": "f3815f02311b89ce13c321ad354daae31c201abcd0d8d9d85e1232cd5d53bd4a",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter I",
+          "revision": 4781592,
+          "key": "Chapter I",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+I&oldid=4781592",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+I&action=history",
+          "blocks": 15,
+          "words": 1417,
+          "sha256": "c4105e14b21d6ff557f92030bc17753c063dcd6522a2bc99830f37de74beec92",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter I",
+          "revision": 4781592,
+          "key": "Chapter I · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+I&oldid=4781592",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+I&action=history",
+          "blocks": 23,
+          "words": 2410,
+          "sha256": "491ae4d7e5da3fa1ed2f9400dfed542958a89cfcf41cfa03c270a0940e1736d4",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter II",
+          "revision": 4781596,
+          "key": "Chapter II",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+II&oldid=4781596",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+II&action=history",
+          "blocks": 20,
+          "words": 491,
+          "sha256": "1fcad74938ff9cacacf238643079746522d0e16db49645be75614777ed12c50e",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter II",
+          "revision": 4781596,
+          "key": "Chapter II · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+II&oldid=4781596",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+II&action=history",
+          "blocks": 11,
+          "words": 930,
+          "sha256": "3645b80d4c9e443adb0c4c3ef4e3366e8b5a206300fd5849ebf14a343b677857",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter III",
+          "revision": 4781590,
+          "key": "Chapter III",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+III&oldid=4781590",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+III&action=history",
+          "blocks": 6,
+          "words": 630,
+          "sha256": "fdd72523c99ff70064cdb4933f9c4fe3dd664fa8a7ebd846edd83d21fb3b0f8b",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter III",
+          "revision": 4781590,
+          "key": "Chapter III · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+III&oldid=4781590",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+III&action=history",
+          "blocks": 8,
+          "words": 425,
+          "sha256": "0af708b70c44ee9928497e2bdbc462135d1789f6125bbe01ab72eb90d4bcf88b",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter IV",
+          "revision": 4781578,
+          "key": "Chapter IV",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+IV&oldid=4781578",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+IV&action=history",
+          "blocks": 19,
+          "words": 3813,
+          "sha256": "965c440e111450e90e7c9971003ef8d992e2e432fe023986ba6e7e12281b2cca",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter IV",
+          "revision": 4781578,
+          "key": "Chapter IV · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+IV&oldid=4781578",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+IV&action=history",
+          "blocks": 60,
+          "words": 2370,
+          "sha256": "599db4ae441e443ca630383e26b7836f4349aa7deca8b3388a93f85795565c20",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter V",
+          "revision": 4781577,
+          "key": "Chapter V",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+V&oldid=4781577",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+V&action=history",
+          "blocks": 11,
+          "words": 1705,
+          "sha256": "df9e9ff6a6b92bd0006b11680c76cfbcfa40b237b0a0d6a2767df200084a1831",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter V",
+          "revision": 4781577,
+          "key": "Chapter V · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+V&oldid=4781577",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+V&action=history",
+          "blocks": 17,
+          "words": 329,
+          "sha256": "03c41858615eb9ec514856910467174ae02698d52e1129abd59eedf13733fe58",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter VI",
+          "revision": 4781576,
+          "key": "Chapter VI",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VI&oldid=4781576",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VI&action=history",
+          "blocks": 8,
+          "words": 1072,
+          "sha256": "0fa8cba0e3cabb3a428970b6c721006a73623baae876e933e90e3ac692c5d582",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter VI",
+          "revision": 4781576,
+          "key": "Chapter VI · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VI&oldid=4781576",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VI&action=history",
+          "blocks": 12,
+          "words": 362,
+          "sha256": "21f21235c24dd51a4edd8f6024e811463541e568f314143da7d9fd2ac798d6d6",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter VII",
+          "revision": 9727545,
+          "key": "Chapter VII",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VII&oldid=9727545",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VII&action=history",
+          "blocks": 28,
+          "words": 1357,
+          "sha256": "d7a48e1301ec5fab9b0f56ceb734e399c1ce19eac7c3389f56c0a60417b2c77f",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter VII",
+          "revision": 9727545,
+          "key": "Chapter VII · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VII&oldid=9727545",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VII&action=history",
+          "blocks": 25,
+          "words": 546,
+          "sha256": "9814280e643903e5fe8a6c1376a279119746ae9b6713c3bb83148289871176ae",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter VIII",
+          "revision": 9727543,
+          "key": "Chapter VIII",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VIII&oldid=9727543",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VIII&action=history",
+          "blocks": 24,
+          "words": 5850,
+          "sha256": "97fa743a8c2be7606e22b753bb2b3775160602f9def02746cdc3182835541913",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "text"
+          }
+        },
+        {
+          "title": "Eight chapters of Maimonides on Ethics/Chapter VIII",
+          "revision": 9727543,
+          "key": "Chapter VIII · notes",
+          "url": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VIII&oldid=9727543",
+          "history": "https://en.wikisource.org/w/index.php?title=Eight+chapters+of+Maimonides+on+Ethics%2FChapter+VIII&action=history",
+          "blocks": 68,
+          "words": 1230,
+          "sha256": "f7828bad3e7eb4f0c112f33c5f10d0a2c74f9b78723e543aa239c60425c938c0",
+          "selection": {
+            "kind": "proofread-transclusion",
+            "value": "notes"
+          }
+        }
+      ],
+      "pointing": {
+        "hebrew_script_words": 1140,
+        "marked_vowel_words": 7,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "pointing_provenance": "not applicable to English",
+      "reader_passages": 679,
+      "nonempty_segments": 698,
+      "empty_segments": 0,
+      "path": "authors/moses-maimonides/works/eight-chapters/wikisource-otz-sections/en-json.json",
+      "sha256": "48f22910a69e84394983528f822053c2637921c7badb23efb93ae7ba587213ad",
+      "bytes": 257435
+    }
+  ],
+  "rights_holds": {
+    "items": [
+      {
+        "kind": "pinned",
+        "reader_id": "sefaria-classics.eight-chapters",
+        "title": "Eight Chapters",
+        "version": "Wikisource",
+        "source": "https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%A0%D7%94_%D7%A4%D7%A8%D7%A7%D7%99%D7%9D_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+        "path": "authors/moses-maimonides/works/eight-chapters/sefaria-wikisource/he-json.json",
+        "sha256": "1e648d203d6ea26be7998cb027ba1c23535f882372dab16060763ef8800455da",
+        "claimed_licence": "LicenseRef-Public-Domain",
+        "status": "hold",
+        "legacy_catalog_source": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Eight%20Chapters/Hebrew/Wikisource.json",
+        "legacy_credit": "Moses Maimonides, Eight Chapters, Wikisource; via Sefaria, public domain, https://www.sefaria.org",
+        "provenance_evidence": "https://www.sefaria.org/api/texts/versions/Eight_Chapters",
+        "additional_source": "https://he.wikisource.org/w/index.php?oldid=1356684",
+        "review": "Exact live Hebrew Wikisource version has Sefaria PD label. Direct historical revision attributes the digital text and notes to Daat, not independently cleared. Existing Gorfinkle Hebrew witness remains separate."
+      }
+    ]
+  }
+}

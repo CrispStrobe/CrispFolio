@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse, html as escaping, json, re, time, subprocess, threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlencode, quote
+from urllib.parse import urlencode, quote, urlsplit
 from html.parser import HTMLParser
 from otzar_acquire import get, sha, dump, marks
 
@@ -138,6 +138,7 @@ def _parse_html(markup):
 
 HOST="he.wikisource.org"
 BASE=f"https://{HOST}/w/api.php?"
+WIKI_HOSTS={"he":HOST,"en":"en.wikisource.org"}
 LICENSE="CC-BY-SA-4.0"
 EVIDENCE="https://creativecommons.org/licenses/by-sa/4.0/"
 TERMS="https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
@@ -160,7 +161,9 @@ def _wiki_request(url):
             delay=max(0.0,_WIKI_NEXT-time.monotonic())
             if delay:time.sleep(delay)
             _WIKI_NEXT=time.monotonic()+_WIKI_INTERVAL
-        return json.loads(get(url,HOST,user_agent="CrispFolio/1.0 (https://github.com/CrispStrobe/CrispFolio)"))
+        host=urlsplit(url).hostname
+        if host not in WIKI_HOSTS.values():raise ValueError("unapproved Wikisource host")
+        return json.loads(get(url,host,user_agent="CrispFolio/1.0 (https://github.com/CrispStrobe/CrispFolio)"))
 
 def _transient_wiki_error(error):
     # curl -f uses exit 22 for HTTP errors. Retry only transient status codes,
@@ -177,8 +180,9 @@ def _wiki_cooldown(seconds):
     global _WIKI_NEXT
     with _WIKI_CLOCK:_WIKI_NEXT=max(_WIKI_NEXT,time.monotonic()+seconds)
 
-def api(params):
-    url=BASE+urlencode(dict(params,format="json",formatversion=2))
+def api(params,host=HOST):
+    if host not in WIKI_HOSTS.values():raise ValueError("unapproved Wikisource host")
+    url=f"https://{host}/w/api.php?"+urlencode(dict(params,format="json",formatversion=2))
     for i in range(_WIKI_RETRIES):
         try:
             data=_wiki_request(url)
@@ -193,20 +197,20 @@ def api(params):
         _wiki_cooldown(min(60,4*2**i))
 
 
-def page_url(title,rev):
-    return f"https://{HOST}/w/index.php?"+urlencode({"title":title,"oldid":rev})
+def page_url(title,rev,host=HOST):
+    return f"https://{host}/w/index.php?"+urlencode({"title":title,"oldid":rev})
 
-def history_url(title):
-    return f"https://{HOST}/w/index.php?"+urlencode({"title":title,"action":"history"})
+def history_url(title,host=HOST):
+    return f"https://{host}/w/index.php?"+urlencode({"title":title,"action":"history"})
 
-def source_page(title,rev=None):
+def source_page(title,rev=None,host=HOST):
     query={"action":"parse","prop":"text|revid|displaytitle","disableeditsection":1,"disablelimitreport":1}
     query.update({"oldid":rev} if rev else {"page":title})
-    p=api(query)["parse"]
+    p=api(query,host)["parse"]
     if p["title"]!=title or (rev and p["revid"]!=rev):raise ValueError("page identity changed")
     return p
 
-def extract(rendered):
+def extract(rendered,selection=None):
     root=_parse_html(rendered)
     # CSS, navigation, edit controls and dynamically generated TOCs only.
     for el in root.xpath('//style|//script|//noscript|//div[@id="toc"]|//*[@role="navigation"]|//*[contains(concat(" ",normalize-space(@class)," ")," mw-editsection ") or contains(concat(" ",normalize-space(@class)," ")," noprint ") or contains(concat(" ",normalize-space(@class)," ")," flatToc ") or contains(concat(" ",normalize-space(@class)," ")," mw-cite-backlink ")]'):
@@ -252,39 +256,71 @@ def extract(rendered):
                 walk(x)
                 if x.tail and x.tail.strip():add(x.tail)
         else:add(inline(e))
-    walk(root)
+    if selection is None:
+        walk(root)
+    elif selection.get("kind")=="heading":
+        # Exact top-level h2 delimiter. The heading serves as the reader key,
+        # not a duplicated paragraph. Preserve all content until the next h2.
+        def heading(n):
+            if n.tag=="h2":return norm(n.text_content())
+            if n.tag=="div" and "mw-heading" in (n.get("class") or "").split():
+                h=[c for c in n if c.tag=="h2"]
+                if len(h)==1:return norm(h[0].text_content())
+            return None
+        children=list(root)
+        matches=[i for i,n in enumerate(children) if heading(n)==selection.get("value")]
+        if len(matches)!=1:raise ValueError("heading identity changed")
+        i=matches[0]
+        for n in children[i+1:]:
+            if heading(n) is not None:break
+            walk(n)
+    elif selection.get("kind")=="proofread-transclusion":
+        # ProofreadPage's exact two top-level output containers; first is
+        # transcluded text, second is scholarly apparatus. Reject layout drift.
+        sections=[n for n in root if n.tag=="div" and "prp-pages-output" in (n.get("class") or "").split()]
+        if len(sections)!=2 or selection.get("value") not in ("text","notes"):
+            raise ValueError("proofread-page container inventory changed")
+        walk(sections[0 if selection["value"]=="text" else 1])
+    else:raise ValueError("unknown source selection")
     if not out:raise ValueError("empty rendered transcription")
     return out
 
-def reviewed_page(p,key):
-    blocks=extract(p["text"])
-    n=marks(blocks)["hebrew_script_words"]
-    if n<20:raise ValueError("insubstantial page: "+p["title"])
+def minimum_words(selection):
+    return 3 if selection in ({"kind":"heading","value":"הערות שוליים"},{"kind":"proofread-transclusion","value":"notes"}) else 20
+
+def reviewed_page(p,key,host=HOST,language="he",selection=None):
+    if WIKI_HOSTS.get(language)!=host:raise ValueError("unapproved language/host pair")
+    blocks=extract(p["text"],selection)
+    n=marks(blocks)["hebrew_script_words"] if language=="he" else sum(len(re.findall(r"[A-Za-z]+",b)) for b in blocks)
+    if n<minimum_words(selection):raise ValueError("insubstantial page: "+p["title"])
     return dict(title=p["title"],revision=p["revid"],key=key,
-                url=page_url(p["title"],p["revid"]),history=history_url(p["title"]),
-                blocks=len(blocks),words=n,sha256=sha(dump(blocks))),blocks
+                url=page_url(p["title"],p["revid"],host),history=history_url(p["title"],host),
+                blocks=len(blocks),words=n,sha256=sha(dump(blocks)),
+                **({"selection":selection} if selection else {})),blocks
 
 def payload(row,pages):
     if len(pages)!=len(row["pages"]):raise ValueError("page count drift")
     text={}
     for expected,p in zip(row["pages"],pages):
-        got,blocks=reviewed_page(p,expected["key"])
+        got,blocks=reviewed_page(p,expected["key"],row.get("wiki_host",HOST),row.get("language","he"),expected.get("selection"))
         if got!=expected:raise ValueError("revision or normalized text drift: "+expected["title"])
         if got["key"] in text:raise ValueError("duplicate reference key")
         text[got["key"]]=[escaping.escape(s,quote=False) for s in blocks]
-    return dump(dict(title=row["title"],heTitle=row["heTitle"],language="he",
+    return dump(dict(title=row["title"],heTitle=row["heTitle"],language=row.get("language","he"),
         versionTitle=row["version"],versionSource=row["source_url"],license=LICENSE,
         sectionNames=["Section","Paragraph"],text=text,sourcePages=row["pages"],
         credit=row["credit"],licenceUrl=EVIDENCE,modifications="HTML navigation/CSS removed; normalized whitespace; source blocks segmented, tables flattened, editorial notes retained."))
 
-def verify_rights():
-    v=api({"action":"query","meta":"siteinfo","siprop":"rightsinfo"})["query"]["rightsinfo"]
+def verify_rights(host=HOST):
+    v=api({"action":"query","meta":"siteinfo","siprop":"rightsinfo"},host)["query"]["rightsinfo"]
     if not v["url"].startswith(EVIDENCE) or "4.0" not in v["text"]:raise ValueError("Wikisource licence changed")
 
 def fetch_payload(row):
+    host=row.get("wiki_host",HOST)
+    identities=list(dict.fromkeys((p["title"],p["revision"]) for p in row["pages"]))
     with ThreadPoolExecutor(max_workers=2) as ex:
-        pages=list(ex.map(lambda p:source_page(p["title"],p["revision"]),row["pages"]))
-    return payload(row,pages)
+        parsed=dict(zip(identities,ex.map(lambda p:source_page(*p,host),identities)))
+    return payload(row,[parsed[p["title"],p["revision"]] for p in row["pages"]])
 
 def fetch_pby(row):
     url=row["source_url"]
