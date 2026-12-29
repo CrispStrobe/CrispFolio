@@ -70,6 +70,35 @@ the first compact release keep their original four-file ChainBank descriptor.
   Read example passages as occurrences of a spelling. The lookup does
   not assign the selected dictionary sense to the quoted text.
 
+### Learner display
+
+The reader uses editorial preferences for 47 ambiguous pairs of vocalized
+headword and root. For example, **قَرَأ** shows **قِرَاءَة**. **Source evidence**
+retains the other derivation links. Every suggested spelling must occur among
+that entry’s own qualifying noun targets. When no preference applies and both
+ordinary and mīm candidates are present, the table shows ordinary candidates.
+The mīm pattern can also denote a place or time. Some genuine mīm verbal nouns
+will therefore appear only in the evidence. When those are the only links,
+they remain visible in the table.
+
+Checking all 11,320 verb IDs against the pinned files gives 5,668 with
+suggestions before and after the change. The display changed for 380 IDs.
+Counting each target spelling once per verb gives 8,236 choices before and
+7,735 afterwards. All 8,239 source edges remain inspectable. These are counts
+of evidence and presentation choices. They give no estimate of linguistic
+accuracy.
+
+A small hand-written check found the expected three inflections together for
+16 of 16 verbs and the expected plural for 11 of 12 nouns. The missing
+**طَرِيق → طُرُقٌ** has two numbered noun entries. The unnumbered adjective
+cannot establish either noun’s identity. Keep this gap open until a source
+supports the individual senses.
+
+To repeat the full sweep, also set `FOLIO_CHAINBANK_LEX` to the absolute path
+of the `chainbank.lex` produced by [CrispNLP’s importer](https://github.com/CrispStrobe/CrispNLP/blob/79e71c504c8f057e6dc34fb2c890e1d780b707e0/scripts/import-lexicon.py)
+from the pinned CSV. Run the package tests below with all three ChainBank
+variables set. The smaller fixture tests need no downloads.
+
 ### Generated forms
 
 The [pinned table and notices](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f6386aedea224dd6841c7654f9348eeb32c6523b/lexical/v2/arabic-chainbank-v1.3)

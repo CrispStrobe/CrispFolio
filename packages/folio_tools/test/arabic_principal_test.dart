@@ -90,6 +90,34 @@ void main() {
     expect(table.parents('يَكْتُبُ'), {first: true, second: true});
   });
 
+  test('maṣdar display preserves source evidence, homographs and abstentions', () {
+    const read = <String, Object?>{'lemma': 'قَرَأ', 'root': 'قرأ'};
+    const say = <String, Object?>{'lemma': 'قَال', 'root': 'قيل'};
+    const links = <CompactLexicalJson>[
+      {'targetLemma': 'قُرُوء', 'kind': 'derives:n_verb_i'},
+      {'targetLemma': 'قِرَاءَة', 'kind': 'derives:n_verb_i'},
+      {'targetLemma': 'مِقْرَاء', 'kind': 'derives:masdar_m'},
+    ];
+    expect(arabicMasdarDisplay(read, links), ['قِرَاءَة']);
+    expect(links, hasLength(3));
+    expect(arabicMasdarDisplay(read, const []), isEmpty);
+    expect(arabicMasdarDisplay(read, [links.last]), ['مِقْرَاء']);
+    expect(
+      arabicMasdarDisplay(say, const [
+        {'targetLemma': 'قَيْلُولَة', 'kind': 'derives:n_verb_i'},
+        {'targetLemma': 'مَقِيل', 'kind': 'derives:masdar_m'},
+      ]),
+      ['قَيْلُولَة'],
+    );
+    expect(
+      arabicMasdarDisplay({}, const [
+        {'targetLemma': 'أ', 'kind': 'derives:masdar_m'},
+        {'targetLemma': 'ب', 'kind': 'derives:masdar_m'},
+      ]),
+      ['أ', 'ب'],
+    );
+  });
+
   // Optional offline integration against the published pair. Use absolute paths.
   final clx = Platform.environment['FOLIO_CHAINBANK_CLX'];
   final tsv = Platform.environment['FOLIO_CHAINBANK_FORMS'];
@@ -147,6 +175,163 @@ void main() {
         expect(root.entries, hasLength(4));
       },
     );
+
+    final lex = Platform.environment['FOLIO_CHAINBANK_LEX'];
+    if (lex != null) {
+      test('every verb keeps its evidence and at least one choice when supported', () async {
+        var verbs = 0, supported = 0, edges = 0, before = 0, after = 0, changed = 0;
+        for (final row in await File(lex).readAsLines()) {
+          if (!row.startsWith('entry\t')) continue;
+          final fields = row.split('\t');
+          if (fields[4] != 'verb') continue;
+          final entry = (await pack.entryById(fields[1]))!;
+          expect(entry['lemma'], fields[2]);
+          final links = await arabicMasdarCandidates(pack, entry);
+          final all = links.map((x) => x['targetLemma']).toSet();
+          final display = arabicMasdarDisplay(entry, links);
+          expect(display.isEmpty, all.isEmpty, reason: fields[1]);
+          expect(all.containsAll(display), isTrue, reason: fields[1]);
+          verbs++;
+          if (links.isNotEmpty) supported++;
+          edges += links.length;
+          before += all.length;
+          after += display.length;
+          if (all.length != display.length) changed++;
+        }
+        expect(
+          [verbs, supported, edges, before, after, changed],
+          [11320, 5668, 8239, 8236, 7735, 380],
+        );
+      }, timeout: const Timeout(Duration(minutes: 2)));
+    }
+
+    test('learner probes require a complete paradigm on the same entry', () async {
+      for (final (past, present, imperative) in const [
+        ('فَتَحَ', 'يَفْتَحُ', 'اِفْتَحْ'),
+        ('دَخَلَ', 'يَدْخُلُ', 'اُدْخُلْ'),
+        ('خَرَجَ', 'يَخْرُجُ', 'اُخْرُجْ'),
+        ('نَصَرَ', 'يَنْصُرُ', 'اُنْصُرْ'),
+        ('ضَرَبَ', 'يَضْرِبُ', 'اِضْرِبْ'),
+        ('جَلَسَ', 'يَجْلِسُ', 'اِجْلِسْ'),
+        ('سَارَ', 'يَسِيرُ', 'سِرْ'),
+        ('قَامَ', 'يَقُومُ', 'قُمْ'),
+        ('صَامَ', 'يَصُومُ', 'صُمْ'),
+        ('وَصَلَ', 'يَصِلُ', 'صِلْ'),
+        ('بَنَى', 'يَبْنِي', 'اِبْنِ'),
+        ('تَعَلَّمَ', 'يَتَعَلَّمُ', 'تَعَلَّمْ'),
+        ('عَلَّمَ', 'يُعَلِّمُ', 'عَلِّمْ'),
+        ('قَاتَلَ', 'يُقَاتِلُ', 'قَاتِلْ'),
+        ('نَزَلَ', 'يَنْزِلُ', 'اِنْزِلْ'),
+        ('حَفِظَ', 'يَحْفَظُ', 'اِحْفَظْ'),
+      ]) {
+        final hits = (await table.lookup(pack, past, fold: false)).entries;
+        expect(
+          hits.any((e) {
+            final f = table.formsFor(e);
+            return f['past']?.contains(past) == true &&
+                f['present']?.contains(present) == true &&
+                f['imperative']?.contains(imperative) == true;
+          }),
+          isTrue,
+          reason: past,
+        );
+      }
+      for (final (lemma, plural) in const [
+        ('جَبَل', 'جِبَالٌ'),
+        ('بَحْر', 'بِحَارٌ'),
+        ('شَجَرَة', 'أَشْجَارٌ'),
+        ('طَالِب', 'طُلَّابٌ'),
+        ('وَلَد', 'أَوْلَادٌ'),
+        ('طِفْل', 'أَطْفَالٌ'),
+        ('عَيْن', 'عُيُونٌ'),
+        ('سُوق', 'أَسْوَاقٌ'),
+        ('مَسْجِد', 'مَسَاجِدُ'),
+        ('قَلْب', 'قُلُوبٌ'),
+        ('عِلْم', 'عُلُومٌ'),
+      ]) {
+        final hits = (await table.lookup(pack, plural, fold: false)).entries;
+        expect(
+          hits.any(
+            (e) =>
+                e['pos'] == 'noun' &&
+                e['lemma'] == lemma &&
+                table.formsFor(e)['plural']?.contains(plural) == true,
+          ),
+          isTrue,
+          reason: lemma,
+        );
+      }
+      // The pinned release excludes numbered stems. Do not silently
+      // attach the plural of a noun to its unnumbered adjective.
+      final road = (await table.lookup(pack, 'طُرُقٌ', fold: false)).entries;
+      expect(road.where((e) => e['lemma'] == 'طَرِيق' && e['pos'] == 'adj'), isEmpty);
+    });
+
+    test('learner suggestions come only from the same direct source links', () async {
+      for (final (lemma, root, expected) in const [
+        ('قَرَأ', 'قرأ', {'قِرَاءَة'}),
+        ('قَال', 'قول', {'قَوْل'}),
+        ('لَعِب', 'لعب', {'لَعْب'}),
+        ('شَرِب', 'شرب', {'شُرْب'}),
+        ('خَرَج', 'خرج', {'خُرُوج'}),
+        ('دَخَل', 'دخل', {'دُخُول'}),
+        ('وَعَد', 'وعد', {'عِدَة'}),
+        ('رَمَى', 'رمي', {'رَمْي', 'رِمَايَة'}),
+        ('سَعَى', 'سعي', {'سَعْي'}),
+        ('دَعَا', 'دعو', {'دُعَاء'}),
+        ('رَأَى', 'رأي', {'رُؤْيَة'}),
+        ('قَام', 'قوم', {'قِيَام'}),
+        ('كَان', 'كون', {'كَوْن'}),
+        ('عَاد', 'عود', {'عَوْد'}),
+        ('بَاع', 'بيع', {'بَيْع'}),
+        ('نَام', 'نوم', {'نَوْم'}),
+        ('جَاء', 'جيأ', {'مَجِيء'}),
+        ('عَلِم', 'علم', {'عِلْم'}),
+        ('دَرَس', 'درس', {'دَرْس', 'دِرَاسَة'}),
+        ('جَلَس', 'جلس', {'جُلُوس'}),
+        ('ذَهَب', 'ذهب', {'ذَهَاب'}),
+        ('شَدّ', 'شدد', {'شَدّ'}),
+        ('مَدّ', 'مدد', {'مَدّ'}),
+        ('وَقَى', 'وقي', {'وِقَايَة'}),
+        ('صَار', 'صير', {'صَيْرُورَة'}),
+        ('عَمِل', 'عمل', {'عَمَل'}),
+        ('عَبَد', 'عبد', {'عِبَادَة'}),
+        ('سَمِع', 'سمع', {'سَمْع', 'سَمَاع'}),
+        ('سَأَل', 'سأل', {'سُؤَال'}),
+        ('حَفِظ', 'حفظ', {'حِفْظ'}),
+        ('رَكَع', 'ركع', {'رُكُوع'}),
+        ('حَجّ', 'حجج', {'حَجّ'}),
+        ('عَاش', 'عيش', {'عَيْش'}),
+        ('مَات', 'موت', {'مَوْت'}),
+        ('حَمَل', 'حمل', {'حَمْل'}),
+        ('نَظَر', 'نظر', {'نَظَر'}),
+        ('سَكَن', 'سكن', {'سُكْنَى', 'سُكُون'}),
+        ('نَصَر', 'نصر', {'نَصْر'}),
+        ('غَفَر', 'غفر', {'مَغْفِرَة', 'غُفْرَان'}),
+        ('خَلَق', 'خلق', {'خَلْق'}),
+        ('رَجَع', 'رجع', {'رُجُوع'}),
+        ('نَزَل', 'نزل', {'نُزُول'}),
+        ('بَنَى', 'بني', {'بِنَاء'}),
+        ('لَبِس', 'لبس', {'لُبْس'}),
+        ('سَار', 'سير', {'سَيْر'}),
+        ('طَلَب', 'طلب', {'طَلَب'}),
+        ('وَصَل', 'وصل', {'وُصُول'}),
+      ]) {
+        final hits = (await pack.lookup(
+          'ar',
+          lemma,
+          fold: false,
+        )).where((e) => e['pos'] == 'verb' && e['root'] == root);
+        final observed = <String>{};
+        for (final hit in hits) {
+          final links = await arabicMasdarCandidates(pack, hit);
+          final display = arabicMasdarDisplay(hit, links);
+          expect(links.map((e) => e['targetLemma']), containsAll(display));
+          observed.addAll(display);
+        }
+        expect(observed, expected, reason: lemma);
+      }
+    });
 
     test(
       'maṣdar evidence retains direct verb-to-noun links and excludes unrelated senses',

@@ -148,3 +148,75 @@ Future<List<CompactLexicalJson>> arabicMasdarCandidates(
   }
   return result;
 }
+
+/// Suggestions for the learner table only. Keep the complete list from
+/// [arabicMasdarCandidates] alongside it for inspecting the source.
+List<String> arabicMasdarDisplay(CompactLexicalJson entry, List<CompactLexicalJson> links) {
+  final all = links.map((edge) => edge['targetLemma'] as String).toSet();
+  if (all.length < 2) return all.toList();
+  final preferred = _commonMasdars[(entry['lemma'], entry['root'])];
+  if (preferred != null) {
+    final supported = preferred.where(all.contains).toList();
+    if (supported.isNotEmpty) return supported;
+  }
+  // The mīm pattern also produces place and time nouns. When ordinary
+  // candidates exist keep mīm-only alternatives under Source evidence.
+  final ordinary = {
+    for (final edge in links)
+      if (edge['kind'].toString().toLowerCase() != 'derives:masdar_m')
+        edge['targetLemma'] as String,
+  };
+  return (ordinary.isEmpty ? all : ordinary).toList();
+}
+
+// Editorial preferences for ambiguous groups, keyed by vocalized lemma
+// and root. Never add a new link or transfer one across homographs.
+const _commonMasdars = <(String, String), Set<String>>{
+  ('قَرَأ', 'قرأ'): {'قِرَاءَة'},
+  ('قَال', 'قول'): {'قَوْل'},
+  ('لَعِب', 'لعب'): {'لَعْب'},
+  ('شَرِب', 'شرب'): {'شُرْب'},
+  ('خَرَج', 'خرج'): {'خُرُوج'},
+  ('دَخَل', 'دخل'): {'دُخُول'},
+  ('وَعَد', 'وعد'): {'عِدَة'},
+  ('رَمَى', 'رمي'): {'رَمْي', 'رِمَايَة'},
+  ('سَعَى', 'سعي'): {'سَعْي'},
+  ('دَعَا', 'دعو'): {'دُعَاء'},
+  ('رَأَى', 'رأي'): {'رُؤْيَة'},
+  ('قَام', 'قوم'): {'قِيَام'},
+  ('كَان', 'كون'): {'كَوْن'},
+  ('عَاد', 'عود'): {'عَوْد'},
+  ('بَاع', 'بيع'): {'بَيْع'},
+  ('نَام', 'نوم'): {'نَوْم'},
+  ('جَاء', 'جيأ'): {'مَجِيء'},
+  ('عَلِم', 'علم'): {'عِلْم'},
+  ('دَرَس', 'درس'): {'دَرْس', 'دِرَاسَة'},
+  ('جَلَس', 'جلس'): {'جُلُوس'},
+  ('ذَهَب', 'ذهب'): {'ذَهَاب'},
+  ('شَدّ', 'شدد'): {'شَدّ'},
+  ('مَدّ', 'مدد'): {'مَدّ'},
+  ('وَقَى', 'وقي'): {'وِقَايَة'},
+  ('صَار', 'صير'): {'صَيْرُورَة'},
+  ('عَمِل', 'عمل'): {'عَمَل'},
+  ('عَبَد', 'عبد'): {'عِبَادَة'},
+  ('سَمِع', 'سمع'): {'سَمْع', 'سَمَاع'},
+  ('سَأَل', 'سأل'): {'سُؤَال'},
+  ('حَفِظ', 'حفظ'): {'حِفْظ'},
+  ('رَكَع', 'ركع'): {'رُكُوع'},
+  ('حَجّ', 'حجج'): {'حَجّ'},
+  ('عَاش', 'عيش'): {'عَيْش'},
+  ('مَات', 'موت'): {'مَوْت'},
+  ('حَمَل', 'حمل'): {'حَمْل'},
+  ('نَظَر', 'نظر'): {'نَظَر'},
+  ('سَكَن', 'سكن'): {'سُكْنَى', 'سُكُون'},
+  ('نَصَر', 'نصر'): {'نَصْر'},
+  ('غَفَر', 'غفر'): {'مَغْفِرَة', 'غُفْرَان'},
+  ('خَلَق', 'خلق'): {'خَلْق'},
+  ('رَجَع', 'رجع'): {'رُجُوع'},
+  ('نَزَل', 'نزل'): {'نُزُول'},
+  ('بَنَى', 'بني'): {'بِنَاء'},
+  ('لَبِس', 'لبس'): {'لُبْس'},
+  ('سَار', 'سير'): {'سَيْر'},
+  ('طَلَب', 'طلب'): {'طَلَب'},
+  ('وَصَل', 'وصل'): {'وُصُول'},
+};

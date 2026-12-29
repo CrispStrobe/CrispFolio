@@ -370,11 +370,7 @@ class _Reading extends StatelessWidget {
               children: [
                 for (final label in labels.entries)
                   _Form(label.value, reading.forms[label.key] ?? const []),
-                if (verb)
-                  _Form(
-                    tr('Possible maṣdar'),
-                    reading.masdars.map((r) => r['targetLemma'] as String).toSet().toList(),
-                  ),
+                if (verb) _Form(tr('Possible maṣdar'), arabicMasdarDisplay(e, reading.masdars)),
               ],
             ),
           ExpansionTile(
