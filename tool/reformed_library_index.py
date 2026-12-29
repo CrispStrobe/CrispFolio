@@ -30,6 +30,7 @@ SHA = re.compile(r'[a-f0-9]{64}\Z')
 RELEASE_FILES = (
     'reformed_library_release.json',
     'reformed_library_wave2_release.json',
+    'reformed_library_wave3_release.json',
 )
 
 KIND_GROUP = {
