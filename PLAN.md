@@ -83,7 +83,7 @@ Active, scoped work ahead for CrispFolio.
   - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
   - Separate works and translators across evaluation splits. Freeze development thresholds, preserve one-to-many and unaligned cases and report precision, recall and coverage on physical devices.
   - Review the English *Bellum Alexandrinum* edition at its pinned revision for publication. Keep the [Scaife segment links](https://atlas.perseus.tufts.edu/text-alignments/) separate from independently reviewed word alignments.
-- [ ] **ARI-07** Validate comparative TEI exports against TEI schema, extend correction review, and keep estimated rows out of verified TMX units.
+- [x] **ARI-07** Shipped TEI P5 schema compliance fixes & validator (`validateTeiExport` in `packages/folio_tools/lib/src/export/tei_validate.dart`), verified-only TMX guards (`estimatedAlignments`, `excludeEstimated`, and row-level estimated-alignment exclusion in `export.dart`), and structured correction review (`reviewCorrections` / `summarizeCorrections` in `corrections.dart`), verified in `ari07_tei_tmx_corrections_test.dart` and `editorial_alignment_test.dart`.
 - [ ] **Translation & semantic search benchmarks:** Run `packages/folio_tools/tool/compare_translations.dart` (doubt checks + chrF) on texts with printed translations; generate and publish semantic search indexes for additional Bible editions via `tool/publish_assets.py`.
 
 ### Scripture & Comparative Reading (`PARITY-01`–`08`)
@@ -157,7 +157,7 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
 ### Core Inventory & Cross-Tradition (`COR`, `SCH-01`, `STEIN-01`)
 
-- [ ] **COR-01** Wire live HF readback into the automated inventory drift checker (`tool/check_inventory_drift.py` + `tool/test_inventory_drift.py` shipped, verifying 120 registries / 25,578 rows, Tier A store-safe licence rules, rights holds, SHA-256 digests, pinned HF revisions, and retention of the pointed Hebrew baseline).
+- [x] **COR-01** Shipped automated inventory drift checker with live HF readback verification (`tool/check_inventory_drift.py --verify-hf --hf-sample N` + offline mock-fetcher tests in `tool/test_inventory_drift.py`), verifying 120 registries / 25,610 rows, Tier A store-safe licence rules, rights holds, SHA-256 digests, pinned HF revisions, retention of the pointed Hebrew baseline, and HTTP/SHA-256 readback of pinned HF assets.
 - [ ] **COR-02** Acquire edited Judaeo-Arabic originals and medieval Hebrew translations (Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi, Ibn Tibbon family, Ibn Falaquera, Gersonides, Narboni, cleared Geniza transcriptions).
 - [ ] **COR-03** Acquire structured fiqh across five schools (Ḥanafī, Mālikī, Šāfiʿī, Ḥanbalī, Ǧaʿfarī) and philosophical/kalām/mystical prose (Ibn Sīnā, Ibn Rušd, al-Ġazālī, al-Suhrawardī, Ibn ʿArabī, Mullā Ṣadrā); seek edition grants for Maqraah primers & Perowne Āǧurrūmiyya and verify Sanadset rights/mark provenance.
 - [ ] **SCH-01** Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for Maimonides’ *Guide* and its five commentaries in both directions, showing gaps and labelling unreviewed links.
