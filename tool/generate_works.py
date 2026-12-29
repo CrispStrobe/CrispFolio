@@ -859,12 +859,20 @@ def scta():
         digest = e['selection_sha256' if e['held'] else 'sha256']
         if not pin or pin[7] != 'CC-BY-NC-SA-4.0' or pin[6].split('|')[-1] != digest:
             raise ValueError('Missing or changed SCTA selection ' + key)
+    remainder = json.loads(read(HERE + '/tool/medieval_scta_remaining_audit.json'))
+    remainder_by_id = {e['id'].lower(): e for e in remainder['editions']}
+    remaining_published = os.path.exists(HERE + '/tool/medieval_scta_remaining_published.json')
     for work in data['works']:
         if work.get('excluded_reason') or work['id'] in review['holds']:
             continue
         key = 'scta.' + work['id'].lower()
         if key in pins:
             yield pins.pop(key)
+        elif work['id'].lower() in remainder_by_id and (
+                remaining_published or remainder_by_id[work['id'].lower()].get('held')
+                or remainder_by_id[work['id'].lower()].get('error')):
+            # Never serve the original mixed/restricted or unverifiable download.
+            continue
         # These legacy records have no verified reader pin; keep them out of
         # the generated catalogue rather than reintroducing a live fallback.
         elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio',
@@ -1123,6 +1131,23 @@ def medieval_witnesses(collection):
         if not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', sentences['receipt']):
             raise ValueError('Missing SCTA receipt')
         batches.append(sentences)
+        remaining_path = HERE + '/tool/medieval_scta_remaining_published.json'
+        remaining_batch = None
+        if os.path.exists(remaining_path):
+            remaining_batch = json.loads(read(remaining_path))
+            remainder = json.loads(read(HERE + '/tool/medieval_scta_remaining_audit.json'))
+            parts = {p['id']:p for e in remainder['editions'] for p in e.get('parts', [])}
+            if (not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', remaining_batch['receipt'])
+                    or len(remaining_batch['files']) != len(parts)
+                    or {w['id'] for w in remaining_batch['files']} != set(parts)):
+                raise ValueError('Incomplete remaining SCTA selections')
+            for w in remaining_batch['files']:
+                p = parts[w['id']]
+                licence = 'LicenseRef-Public-Domain' if p['licence']=='public_domain' else p['licence']
+                if w['licence'] != licence or any(w[k] != p[k] for k in
+                        ('path','bytes','sha256','edition','language','components','tier')):
+                    raise ValueError('Unverified remaining SCTA selection '+w['id'])
+            batches.append(remaining_batch)
     for batch in batches:
         revision = batch['revision']
         if not re.fullmatch(r'[0-9a-f]{40}', revision):
@@ -1133,7 +1158,7 @@ def medieval_witnesses(collection):
             ocr = collection == 'medieval-ocr'
             expected = ({'LicenseRef-Public-Domain'} if ocr else
                         {'CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'} if collection == 'scta' else {'CC0-1.0'})
-            if collection == 'scta' and batch is split_batch:
+            if collection == 'scta' and (batch is split_batch or batch is remaining_batch):
                 expected |= {'LicenseRef-Public-Domain', 'CC-BY-4.0'}
             if (w['licence'] not in expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):

@@ -668,3 +668,26 @@ files, run `python tool/integrate_sentences.py REVISION RECEIPT` using the revis
 and receipt from the [pin manifest](../tool/medieval_scta_sentences_published.json).
 It verifies the receipt, downloads each file, checks its digest and component grants,
 and collects contributor names from the retained headers.
+
+## 29 December 2026 · remaining SCTA live catalogue audit
+
+The [component-level review](../tool/medieval_scta_remaining_audit.json) covers all 142
+previously unpinned reader records, comprising 11,891 source components. It identifies
+134 eligible selections (11,641 components): 13 Tier A and 121 Tier B. The review
+records 235 components carrying NoDerivatives notices, 13 with contradictory licence
+labels/links and two without a usable grant or text. Eight works are entirely withheld;
+three have eligible portions only. The original live downloads for those eleven are
+disabled before the new selections are published. All other reviewed live entries are
+to be replaced by immutable verified witnesses, not a second live fallback.
+
+Explicit component grants prevail over the general SCTA contributor policy.
+Retained components preserve their original header and sequence, separated by licence
+where necessary. Three already-mirrored Scotist witnesses have identical payload
+hashes and will reuse the existing catalogue records. Two Las Casas works were
+incorrectly labelled Latin in the upstream inventory; their reading language is
+Spanish. The three Spanish and 131 Latin selections are reading texts, not a guarantee
+of complete historical editions or corrected critical transcriptions.
+
+The component titles and original licences recorded in the review are a backlog for
+independently licensed witnesses; the disputed or restricted SCTA XML itself is not
+eligible for redistribution or normalization into reading packs.

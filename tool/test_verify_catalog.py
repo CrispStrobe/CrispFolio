@@ -76,6 +76,11 @@ class CatalogAudit(unittest.TestCase):
         offered = {cells[0]: cells[6] for line in index.splitlines()
                    if len(cells := line.split("\t")) >= 7}
         self.assertNotIn("scta.dinkelsbuhllectura", offered)
+        remainder = json.loads(Path("tool/medieval_scta_remaining_audit.json").read_text())
+        for item in remainder["editions"]:
+            key = "scta." + item["id"].lower()
+            if item.get("held") or item.get("error"):
+                self.assertTrue(key not in offered or offered[key].startswith("authors/"), key)
         for filtered in ("scta.hiltalingencommentary", "scta.plaoulcommentary", "scta.plaoulreportatio"):
             self.assertTrue(offered[filtered].startswith("authors/"))
             self.assertIn(filtered, rows)
@@ -85,7 +90,11 @@ class CatalogAudit(unittest.TestCase):
             for receipt in receipts for item in receipt["files"]
             if item["id"] == "scta.bonaventurecommentary"
         ])
-        for name in ("doctrina", "sentences"):
+        names = ["doctrina", "sentences"]
+        if Path("tool/medieval_scta_remaining_published.json").exists():
+            names.append("remaining")
+            self.assertTrue(all(path.startswith("authors/") for path in offered.values()))
+        for name in names:
             batch = json.loads(Path(f"tool/medieval_scta_{name}_published.json").read_text())
             self.assertTrue(batch["files"])
             for item in batch["files"]:
