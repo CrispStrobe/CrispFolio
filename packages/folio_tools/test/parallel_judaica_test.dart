@@ -170,7 +170,11 @@ void main() {
   });
 
   test('German split passages never get a positional fallback', () {
-    final he = _pack(
+    final en = _pack(
+      ('judaica-etext-a.sefaria-tc-2334e65626ac-en', 'The Sefaria Midrash Rabbah, 2022', 'en'),
+      ['48.19', '48.20'],
+    );
+    final held = _pack(
       ('judaica-etext-b.sefaria-tc-82de9f9df26c-he', 'Midrash Rabbah -- TE', 'he'),
       ['48.19', '48.20'],
     );
@@ -182,12 +186,17 @@ void main() {
       ),
       ['48.19', '48.20', '48.21'],
     );
-    for (final (x, y) in [(he, de), (de, he)]) {
+    for (final (x, y) in [(en, de), (de, en)]) {
       expect(suggestParallel(x, 0, y).method, 'source-ref');
       expect(suggestParallel(x, 1, y).choices, isEmpty);
       expect(refinementWindow(x, 1, y), isNull);
     }
-    expect(suggestParallel(de, 2, he).choices, isEmpty);
+    expect(suggestParallel(de, 2, en).choices, isEmpty);
+    // The Hebrew TE edition is on hold even at an otherwise matching reference.
+    for (final (x, y) in [(held, de), (de, held)]) {
+      expect(suggestParallel(x, 0, y).choices, isEmpty);
+      expect(refinementWindow(x, 0, y), isNull);
+    }
   });
 
   test('different paragraph divisions require the entire reviewed group in order', () {
