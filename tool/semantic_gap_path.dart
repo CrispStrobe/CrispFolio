@@ -40,6 +40,71 @@ class _Top {
   }
 }
 
+/// Reusable block reward and optional outside-competitor guard. Both path
+/// solvers validate matrix shape, finite scores and budgets before creating
+/// this scorer. It receives no labels and has no path or reference state.
+class GapCandidateScorer {
+  GapCandidateScorer(
+    this.scores, {
+    required this.maxGroup,
+    required this.minimumScore,
+    required this.extraUnitPenalty,
+    required this.guarded,
+    required this.outsideMargin,
+  }) : _rowBest = Float64List(maxGroup),
+       _colBest = Float64List(maxGroup) {
+    final n = scores.length, m = scores.first.length;
+    _rows = guarded ? List.generate(n, (_) => _Top(maxGroup + 1)) : <_Top>[];
+    _cols = guarded ? List.generate(m, (_) => _Top(maxGroup + 1)) : <_Top>[];
+    if (guarded) {
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < m; j++) {
+          _rows[i].add(j, scores[i][j]);
+          _cols[j].add(i, scores[i][j]);
+        }
+      }
+    }
+  }
+  final List<List<double>> scores;
+  final int maxGroup;
+  final double minimumScore, extraUnitPenalty, outsideMargin;
+  final bool guarded;
+  final Float64List _rowBest, _colBest;
+  late final List<_Top> _rows, _cols;
+  double? reward(GapBlock b) {
+    final a = b.to - b.from, c = b.end - b.start;
+    _rowBest.fillRange(0, a, double.negativeInfinity);
+    _colBest.fillRange(0, c, double.negativeInfinity);
+    for (var i = b.from; i < b.to; i++) {
+      for (var j = b.start; j < b.end; j++) {
+        final score = scores[i][j];
+        if (score <= minimumScore) return null;
+        _rowBest[i - b.from] = math.max(_rowBest[i - b.from], score);
+        _colBest[j - b.start] = math.max(_colBest[j - b.start], score);
+      }
+    }
+    if (guarded) {
+      for (var i = b.from; i < b.to; i++) {
+        final outside = _rows[i].outside(b.start, b.end);
+        if (outside == null || _rowBest[i - b.from] - outside <= outsideMargin) return null;
+      }
+      for (var j = b.start; j < b.end; j++) {
+        final outside = _cols[j].outside(b.from, b.to);
+        if (outside == null || _colBest[j - b.start] - outside <= outsideMargin) return null;
+      }
+    }
+    var excess = 0.0;
+    for (var k = 0; k < a; k++) {
+      excess += _rowBest[k] - minimumScore;
+    }
+    for (var k = 0; k < c; k++) {
+      excess += _colBest[k] - minimumScore;
+    }
+    final value = excess / 2 - extraUnitPenalty * (a + c - 2);
+    return value > 1e-12 ? value : null;
+  }
+}
+
 /// Exact maximum-reward monotone path. A gap consumes one unit, costs zero,
 /// and yields no link. Each matched rectangle consumes 1..[maxGroup] units
 /// on each side. All of its constituent edges must clear the fixed score
@@ -87,49 +152,14 @@ GapPath gapAwarePath(
     );
   }
   if (scores.any((r) => r.any((v) => !v.isFinite))) throw ArgumentError('Nonfinite similarity');
-  final rows = guarded ? List.generate(n, (_) => _Top(maxGroup + 1)) : <_Top>[];
-  final cols = guarded ? List.generate(m, (_) => _Top(maxGroup + 1)) : <_Top>[];
-  if (guarded) {
-    for (var i = 0; i < n; i++) {
-      for (var j = 0; j < m; j++) {
-        rows[i].add(j, scores[i][j]);
-        cols[j].add(i, scores[i][j]);
-      }
-    }
-  }
-  final rowBest = Float64List(maxGroup), colBest = Float64List(maxGroup);
-  double? reward(GapBlock b) {
-    final a = b.to - b.from, c = b.end - b.start;
-    rowBest.fillRange(0, a, double.negativeInfinity);
-    colBest.fillRange(0, c, double.negativeInfinity);
-    for (var i = b.from; i < b.to; i++) {
-      for (var j = b.start; j < b.end; j++) {
-        final score = scores[i][j];
-        if (score <= minimumScore) return null;
-        rowBest[i - b.from] = math.max(rowBest[i - b.from], score);
-        colBest[j - b.start] = math.max(colBest[j - b.start], score);
-      }
-    }
-    if (guarded) {
-      for (var i = b.from; i < b.to; i++) {
-        final outside = rows[i].outside(b.start, b.end);
-        if (outside == null || rowBest[i - b.from] - outside <= outsideMargin) return null;
-      }
-      for (var j = b.start; j < b.end; j++) {
-        final outside = cols[j].outside(b.from, b.to);
-        if (outside == null || colBest[j - b.start] - outside <= outsideMargin) return null;
-      }
-    }
-    var excess = 0.0;
-    for (var k = 0; k < a; k++) {
-      excess += rowBest[k] - minimumScore;
-    }
-    for (var k = 0; k < c; k++) {
-      excess += colBest[k] - minimumScore;
-    }
-    final value = excess / 2 - extraUnitPenalty * (a + c - 2);
-    return value > 1e-12 ? value : null;
-  }
+  final scoring = GapCandidateScorer(
+    scores,
+    maxGroup: maxGroup,
+    minimumScore: minimumScore,
+    extraUnitPenalty: extraUnitPenalty,
+    guarded: guarded,
+    outsideMargin: outsideMargin,
+  );
 
   final best = Float64List(states)..fillRange(0, states, double.negativeInfinity);
   best[0] = 0;
@@ -177,7 +207,7 @@ GapPath gapAwarePath(
         for (var b = 1; b <= math.min(maxGroup, j); b++) {
           final block = (from: i - a, to: i, start: j - b, end: j);
           candidates++;
-          final gain = reward(block);
+          final gain = scoring.reward(block);
           if (gain != null) {
             admissible++;
             consider((i - a) * width + j - b, gain, block);

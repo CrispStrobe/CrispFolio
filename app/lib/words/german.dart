@@ -2095,4 +2095,9 @@ const german = {
   'Candidate': 'Kandidat',
   'Line magnifier': 'Zeilenlupe',
   'Quotation candidates': 'Zitatkandidaten',
+  'Shared topic': 'Gemeinsames Thema',
+  'Offline-only mode': 'Nur-Offline-Modus',
+  'Offline-only mode is enabled': 'Der Nur-Offline-Modus ist aktiviert',
+  'Block all outbound downloads and network requests; keep reading local':
+      'Alle ausgehenden Downloads und Netzwerkanfragen sperren; nur lokal lesen',
 };

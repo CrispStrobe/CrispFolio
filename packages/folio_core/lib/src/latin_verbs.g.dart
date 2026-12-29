@@ -6949,6 +6949,7 @@ bastern E11a
 basternari E2us
 bat E49
 bat E34is
+bat F2us
 bat E48us
 batenim E49
 batill E18um
@@ -18662,6 +18663,7 @@ epheb C2us
 ephebi E11a
 ephes C48us
 ephesi C4us
+ephi F13
 ephippi D46um
 ephippiat D4us
 ephod E13
@@ -21821,6 +21823,7 @@ gnosc A19o
 gnot A8=gnosco
 gnov A7=gnosco
 gobi C2us
+gomor F13
 gonger D15
 gongr D69=gonger
 gordian C2us
@@ -22419,6 +22422,7 @@ hilarissi D31=hilarus
 hilaritas D10
 hilaritat D9=hilaritas
 hilarul E4us
+hin F13
 hinc A20
 hinn D32io
 hinn E2us

@@ -1,0 +1,97 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+Pack _sampleLexicon() {
+  final info = PackInfo(
+    id: 'lewis-short',
+    title: 'A Latin Dictionary',
+    author: 'Lewis & Short',
+    edition: 'Oxford: Clarendon Press, 1879',
+    language: 'la',
+    references: 'lexicon',
+    attribution: 'Lewis & Short (1879), via Perseus Digital Library',
+    source: 'https://github.com/PerseusDL/lexica',
+    licence: Licence.parse('CC-BY-SA-3.0'),
+  );
+  final b = PackBuilder(info);
+  b
+    ..passage('ratio')
+    ..token('ratio', after: ': ')
+    ..token('reckoning', after: ', ')
+    ..token('reason', after: '')
+    ..passage('intellectus')
+    ..token('intellectus', after: ': ')
+    ..token('understanding', after: '');
+  b.layer('lemma', ['ratio', 'ratio', 'ratio', 'intellectus', 'intellectus']);
+  b.layer('pos', ['noun', '', '', 'noun', '']);
+  b.layer('gloss', ['reason', '', '', 'understanding', '']);
+  b.annotations.addAll([
+    Annotation('sense', 0, 2, const {
+      'id': 'I',
+      'gloss': 'reckoning, account',
+      'definition': 'A reckoning, account, calculation',
+      'domain': 'commerce',
+      'citation': 'Cic. Verr.|2.1.36|rationem reddere',
+      'status': 'reviewed',
+    }),
+    Annotation('sense', 2, 3, const {
+      'id': 'II',
+      'gloss': 'reason, judgment',
+      'definition': 'The faculty of reason, judgment, understanding',
+      'domain': 'philosophy',
+      'citation': 'Cic. Tusc. 1.10; Lucr. 1.148',
+    }),
+  ]);
+  return Pack.open(b.build());
+}
+
+void main() {
+  test('SCH-08: historicalDictionaryRegister resolves core editions with licences', () {
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(8));
+    for (final d in historicalDictionaryRegister) {
+      expect(d.edition, isNotEmpty);
+      expect(d.licence, isNotEmpty);
+      expect(d.attribution, isNotEmpty);
+    }
+    expect(lookupHistoricalDictionary('L&S')?.id, 'lewis-short');
+    expect(lookupHistoricalDictionary('Georges 1913')?.id, 'georges');
+    expect(lookupHistoricalDictionary('Du Cange')?.licence, 'CC-BY-NC-SA-3.0');
+  });
+
+  test(
+    'SCH-08: extractHistoricalDictionaryEntries preserves edition, lemma, sense, citation & licence',
+    () {
+      final lex = _sampleLexicon();
+      final entries = extractHistoricalDictionaryEntries(lex, 'ratio');
+      expect(entries, hasLength(1));
+
+      final entry = entries.single;
+      expect(entry.dictionaryId, 'lewis-short');
+      expect(entry.edition, 'Oxford: Clarendon Press, 1879');
+      expect(entry.lemma, 'ratio');
+      expect(entry.partOfSpeech, 'noun');
+      expect(entry.licence, 'CC-BY-SA-3.0');
+      expect(entry.attribution, contains('Lewis & Short'));
+      expect(entry.senses, hasLength(2));
+
+      expect(entry.senses[0].id, 'I');
+      expect(entry.senses[0].status, DictionarySenseStatus.reviewed);
+      expect(entry.senses[0].citations.single.work, 'Cic. Verr.');
+      expect(entry.senses[0].citations.single.ref, '2.1.36');
+      expect(entry.senses[0].citations.single.quote, 'rationem reddere');
+
+      expect(entry.senses[1].id, 'II');
+      expect(entry.senses[1].citations, hasLength(2));
+      expect(entry.senses[1].citations[0].work, 'Cic. Tusc.');
+      expect(entry.senses[1].citations[0].ref, '1.10');
+
+      // JSON round-trip preserves all scholarly metadata fields.
+      final roundTripped = HistoricalDictionaryEntry.fromJson(entry.toJson());
+      expect(roundTripped.edition, entry.edition);
+      expect(roundTripped.lemma, entry.lemma);
+      expect(roundTripped.licence, entry.licence);
+      expect(roundTripped.senses, hasLength(2));
+      expect(roundTripped.senses[0].citations.single.quote, 'rationem reddere');
+    },
+  );
+}

@@ -148,7 +148,7 @@ BIBLICAL_F = {
     "N": {
         "adflictio", "afflictio", "aggaeus", "azotus", "baculus", "botrus",
         "buccella", "contritio", "dilectio", "habitaculum", "hebdomada",
-        "incredulitas",
+        "incredulitas", "ephi", "hin", "gomor", "batus",
     },
     "ADJ": {"azymus", "leviticus", "muratus", "occidentalis", "odibilis"},
 }

@@ -109,7 +109,7 @@ class _WordDetailsState extends State<_WordDetails> {
       final pos = part['pos'];
       if (part['morph'] == null) {
         _latin = [
-          for (final reading in latinReadings(part['text']!))
+          for (final reading in latinReadingsAt(_pack, from))
             if (_guessed(part) ||
                 ((pos == null || reading.pos == wordClassOf(pos)) &&
                     (lemma == null || fold(reading.lemma, 'la') == fold(lemma, 'la'))))
@@ -546,7 +546,7 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
               if (_latin.isNotEmpty) ...[
                 Text(
-                  _latin.any((r) => r.pos == 'name')
+                  _latin.any((r) => r.pos == 'name' || r.lemma == 'setim')
                       ? tr('Suggested analyses')
                       : "${tr('Suggested analyses')} · Whitaker’s WORDS",
                   style: theme.textTheme.labelMedium,

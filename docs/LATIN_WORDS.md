@@ -14,8 +14,8 @@ The upstream permission for program and data is in [NOTICE](../NOTICE).
 Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN /path/to/INFLECTS.LAT`.
 The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
-a small supplement of biblical forms. The supplement includes 17 reviewed
-class F headwords and the assimilated stems of *adsumo*. The generated index has 42,807
+a small supplement of biblical forms. The supplement includes 21 reviewed
+class F headwords and the assimilated stems of *adsumo*. The generated index has 42,811
 stem records, 157 inflection tables and 480 grammatical labels. The
 reader loads stem groups by initial letter on demand.
 
@@ -24,7 +24,7 @@ WORDS. For a previous installation, choose **Update Whitaker's WORDS**
 in the same menu. This rebuilds articles from the same pinned source,
 including ordinal and adverbial entries and *uterque*. The importer also
 corrects the transposed definitions for *thronus* and *Threnus*.
-Reproduce the 16-headword article check with the pinned file on disk.
+Reproduce the 20-headword article check with the pinned file on disk.
 
 ```sh
 FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart test packages/folio_import/test/words_lexicon_test.dart
@@ -54,7 +54,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 166 headwords in
+Word study and **All dictionaries** offer hints for 180 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -78,6 +78,18 @@ to distinguish people from a poplar tree. In sentence study each gloss
 stays with the corresponding grammatical reading. Unmarked words can
 still have several interpretations.
 
+In the Clementine Vulgate, *Setim* occurs 27 times after forms of
+*lignum* for acacia wood (see [Exodus 25](https://bible.usccb.org/bible/exodus/25))
+and three times after *de* for the place Shittim ([Joshua 2](https://bible.usccb.org/bible/joshua/2),
+Joshua 3 and Micah 6). Word and sentence study use the preceding word
+within a passage, stopping at punctuation. Standalone lookup keeps both
+meanings. These 30 occurrences informed the rule and are not an independent test.
+
+The reader recognizes *ephi* and *gomor* as dry measures and *hin*
+and masculine *batus* as liquid measures (see [Ezekiel 45](https://bible.usccb.org/bible/ezekiel/45)
+and Exodus 16:36). Feminine *batus* means bramble. When gender is
+unknown, the reader offers both meanings.
+
 The **Georges (de)** button offers 162 links to the external German
 dictionary article. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
@@ -93,9 +105,9 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 366,587 (59.9%), including
-330,772 (54.0%) with a Georges link. Both counts used the same updated
-morphology and the unannotated lookup order. These are availability
+tokens (27.4%). The expanded set matched 367,231 (60.0%), including
+330,772 (54.0%) with a Georges link. The expanded set uses the
+unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ## Checking dictionary articles
@@ -235,8 +247,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 600,202 of 612,221 tokens (98.0%) and 41,548 of
-46,396 distinct forms. Of all tokens, 302,903 had multiple candidates.
+yielded candidates for 602,566 of 612,221 tokens (98.4%) and 41,777 of
+46,396 distinct forms. Of all tokens, 303,326 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -244,7 +256,8 @@ The new entries for *afflictio*, *habitaculum* and other class F words,
 together with *assumpsit* and related forms, added another 562 tokens
 across 103 forms. *Hujusmodi* and the paradigm of *gazophylacium*
 added 66 more occurrences across five forms. The latter can find the
-WORDS spelling *gazophylachium*. Remaining misses include proper names,
+WORDS spelling *gazophylachium*. The next group of biblical names,
+peoples and measures added 2,364 tokens across 229 forms. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
@@ -254,9 +267,9 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,794 / 14,091 | 97.9% |
-| First lemma matches | 12,536 / 14,091 | 89.0% |
-| Any lemma matches | 13,336 / 14,091 | 94.6% |
+| At least one candidate | 13,802 / 14,091 | 97.9% |
+| First lemma matches | 12,540 / 14,091 | 89.0% |
+| Any lemma matches | 13,340 / 14,091 | 94.7% |
 | One candidate matches lemma and every selected annotation | 6,306 / 9,834 | 64.1% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
@@ -308,10 +321,10 @@ for the rest of the sentence.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 12,460 / 13,992 (89.1%) | 12,732 / 13,992 (91.0%) |
+| Lemma | 12,464 / 13,992 (89.1%) | 12,736 / 13,992 (91.0%) |
 | Lemma and selected features | 4,336 / 9,775 (44.4%) | 4,801 / 9,775 (49.1%) |
-| Vulgate lemma | 6,404 / 6,922 | 6,490 / 6,922 |
-| Other PROIEL lemma | 6,056 / 7,070 | 6,242 / 7,070 |
+| Vulgate lemma | 6,407 / 6,922 | 6,493 / 6,922 |
+| Other PROIEL lemma | 6,057 / 7,070 | 6,243 / 7,070 |
 
 The model matched 11,397 part-of-speech tags, 8,585 heads and 4,909
 head–relation pairs out of 13,992 tokens. This uses exact UD labels,

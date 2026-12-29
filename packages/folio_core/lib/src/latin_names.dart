@@ -88,11 +88,39 @@ Map<String, List<LatinNameReading>> _index() {
     'Joël', 'Baltassar', 'Henoch', 'Eliezer', 'Aminadab', 'Obed', 'Michol', 'Ner',
     'Abigail', 'Bel', 'Noëmi', 'Achitob', 'Achimelech', 'Micha', 'Amon', 'Eliasib',
     'Capharnaum', 'Sarai', 'Naaman',
+    // Bare forms attested in the Clementine text. Where the source
+    // also has oblique forms, those are recorded separately below.
+    'Setim', 'Abia', 'Masphath', 'Elcana', 'Cariathiarim', 'Thersa',
+    'Susan', 'Idithun', 'Oziel', 'Aroër', 'Jerimoth', 'Jephone',
+    'Anathoth', 'Osee', 'Nabuzardan', 'Hur', 'Elisama', 'Achior',
+    'Abdenago', 'Jehiel', 'Misach', 'Sidrach', 'Siceleg', 'Jerobaal',
+    'Achimaas', 'Miphiboseth', 'Jonadab', 'Asaël', 'Eliphaz', 'Heman',
+    'Hesron', 'Astaroth', 'Caree', 'Jair', 'Dagon', 'Ephron', 'Raphaim',
+    'Josedec', 'Rechab', 'Bethoron', 'Belial', 'Eglon', 'Hanan', 'Isboseth',
+    'Remmon', 'Salathiel', 'Gog', 'Moholi', 'Barac', 'Amram', 'Hermon',
+    'Eliacim', 'Rohob', 'Moloch', 'Zechri', 'Jether', 'Adad', 'Ruth',
+    'Abiu', 'Pharan', 'Gersom', 'Soba', 'Thare', 'Gazer', 'Haran',
+    'Abinadab', 'Giezi', 'Jahiel', 'Sobal', 'Bethsabee', 'Bethsan',
+    'Berzellai', 'Arphaxad', 'Mageddo', 'Seth', 'Beelzebub', 'Dibon',
+    'Phacee', 'Lamech', 'Japheth', 'Cadesbarne',
   ]) {
     add(name, name);
   }
   // A Hebrew spelling alone need not indicate the case. In particular
   // Manasse occurs as a subject, as a dependent of caput, and after prepositions.
+  add('Baalim', 'Baal');
+  add('Euphraten', 'Euphrates', 'Acc');
+  add('Joppe', 'Joppe');
+  add('Joppen', 'Joppe', 'Acc');
+  add('Levites', 'Levita', 'Nom');
+  add('Sodoma', 'Sodoma');
+  add('Sodomam', 'Sodoma', 'Acc');
+  add('Sodomorum', 'Sodoma', 'Gen', 'Plur');
+  add('Sodomis', 'Sodoma', 'Dat Abl Loc', 'Plur');
+  add('Moabitarum', 'Moabita', 'Gen', 'Plur');
+  add('Moabitas', 'Moabita', 'Acc', 'Plur');
+  add('Moabitæ', 'Moabita', 'Nom Voc', 'Plur');
+  add('Moabitæ', 'Moabita', 'Gen Dat');
   add('Manasse', 'Manasses');
   add('Manassen', 'Manasses', 'Acc');
   add('Israëli', 'Israël', 'Dat');
@@ -132,6 +160,22 @@ Map<String, List<LatinNameReading>> _index() {
     'Azari',
     'Zachari',
     'Josi',
+    'Amasi',
+    'Ozi',
+    'Banai',
+    'Helci',
+    'Nathani',
+    'Godoli',
+    'Uri',
+    'Ochozi',
+    'Mathathi',
+    'Lysi',
+    'Adoni',
+    'Jon',
+    'Barnab',
+    'Anani',
+    'Michæ',
+    'Satan',
   ]) {
     final lemma = '${stem}as';
     add(lemma, lemma, 'Nom');
@@ -149,6 +193,11 @@ Map<String, List<LatinNameReading>> _index() {
     'Idumæ',
     'Mari',
     'Syri',
+    'Galgal',
+    'Ramath',
+    'Mesopotami',
+    'Rebecc',
+    'Susann',
   ]) {
     final lemma = '${stem}a';
     add(lemma, lemma, 'Nom Abl Voc');
@@ -167,6 +216,10 @@ Map<String, List<LatinNameReading>> _index() {
     'Timothe',
     'Philipp',
     'Lazar',
+    'Jacob',
+    'Ptolemæ',
+    'Dari',
+    'Assuer',
   ]) {
     final lemma = '${stem}us';
     add(lemma, lemma, 'Nom');
@@ -183,7 +236,19 @@ Map<String, List<LatinNameReading>> _index() {
   add('Jerosolymis', 'Jerosolyma', 'Dat Abl Loc', 'Plur');
   add('Jerosolymorum', 'Jerosolyma', 'Gen', 'Plur');
 
-  for (final stem in const ['Assyri', 'Chaldæ', 'Amorrhæ', 'Ægypti', 'Judæ']) {
+  for (final stem in const [
+    'Assyri',
+    'Chaldæ',
+    'Amorrhæ',
+    'Ægypti',
+    'Judæ',
+    'Philisthæ',
+    'Chananæ',
+    'Jebusæ',
+    'Hethæ',
+    'Hevæ',
+    'Med',
+  ]) {
     final lemma = '${stem}us';
     add(lemma, lemma, 'Nom');
     add('${stem}um', lemma, 'Acc');
@@ -205,6 +270,8 @@ Map<String, List<LatinNameReading>> _index() {
   add('Moyse', 'Moyses', 'Abl');
   add('Moysis', 'Moyses', 'Gen');
   for (final (lemma, stem) in const [
+    ('Nicanor', 'Nicanor'),
+    ('Tryphon', 'Tryphon'),
     ('Herodes', 'Herod'),
     ('Holofernes', 'Holofern'),
     ('Simon', 'Simon'),

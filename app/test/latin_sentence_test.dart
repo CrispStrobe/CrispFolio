@@ -146,6 +146,14 @@ void main() {
     expect((await shelf.open('book')).passageText(0), source);
   });
 
+  testWidgets('two identical tokens in one sentence get distinct local readings', (tester) async {
+    const source = 'Ligna Setim et de Setim.';
+    final shelf = await _open(tester, _Offline(), source, 1);
+    expect(find.textContaining('acacia wood'), findsOneWidget);
+    expect(find.textContaining('Shittim, a place'), findsOneWidget);
+    expect((await shelf.open('book')).passageText(0), source);
+  });
+
   testWidgets('numbered references stay with their clause', (tester) async {
     await _open(tester, _Offline(), 'Vide Ioan. 14:6 et cap. IV. Fiat lux.', 0);
     expect(find.text('Sentence 1 of 2'), findsOneWidget);

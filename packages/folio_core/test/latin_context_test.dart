@@ -2,6 +2,64 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Setim uses the local phrase and never crosses punctuation or a verse break', () {
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'sample',
+              title: 'Sample',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'none',
+              source: 'none',
+              references: 'bible',
+            ),
+          )
+          ..passage('EXO.25.5')
+          ..token('ligna', after: ' ')
+          ..token('Setim', after: ', ')
+          ..token('de', after: ' ')
+          ..token('Setim', after: ', ')
+          ..token('lignis', after: '. ')
+          ..token('Setim', after: ' ')
+          ..token('de', after: ' ')
+          ..passage('EXO.25.6')
+          ..token('Setim');
+    final pack = Pack.open(builder.build());
+    expect(latinReadingsAt(pack, 1).single.pos, 'noun');
+    expect(latinReadingsAt(pack, 3).single.pos, 'name');
+    for (final t in [5, 7]) {
+      expect(latinReadingsAt(pack, t).map((r) => r.pos), unorderedEquals(['noun', 'name']));
+    }
+    expect(latinWordHints('Setim', 'de', latinReadingsAt(pack, 1)).single.gloss, 'Akazienholz');
+    expect(
+      latinWordHints('Setim', 'en', latinReadingsAt(pack, 3)).single.gloss,
+      'Shittim, a place',
+    );
+    expect(latinWordHints('setim', 'fr', latinReadings('setim')), hasLength(2));
+  });
+
+  test('measures keep a bare case when spelling gives no distinction', () {
+    for (final word in ['ephi', 'hin', 'gomor']) {
+      final reading = latinReadings(word).single;
+      expect(reading.pos, 'noun');
+      expect(reading.features, isEmpty);
+      expect(latinWordHints(word, 'en', [reading]).single.gloss, isNotEmpty);
+    }
+    final readings = latinReadings('batos');
+    expect(
+      latinWordHints('batos', 'en', readings).map((h) => h.gloss),
+      unorderedEquals(['bath, a liquid measure', 'bramble']),
+    );
+    expect(
+      latinWordHints('batos', 'en', readings, morphology: 'Gender=Fem').single.gloss,
+      'bramble',
+    );
+    final genders = latinReadings('batos').where((r) => r.lemma == 'batus').map((r) => r.features);
+    expect(genders, contains('Case=Acc|Number=Plur|Gender=Masc'));
+    expect(genders, contains('Case=Acc|Number=Plur|Gender=Fem'));
+  });
+
   test('dependent adjective agrees in one case, gender and number bundle', () {
     final readings = latinReadings('populus');
     List<LatinReading> ranked(List<String> modifiers) => rankLatinReadings(readings, [

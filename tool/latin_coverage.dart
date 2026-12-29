@@ -18,10 +18,17 @@ Future<void> main(List<String> args) async {
   final book = Pack.open(imported.pack.build());
   final counts = <String, int>{};
   final words = book.layer('text')!;
+  final setim = <String, int>{};
   for (var t = 0; t < book.tokenCount; t++) {
     final word = words.value(t).toLowerCase();
+    if (word == 'setim') {
+      final readings = latinReadingsAt(book, t);
+      final meaning = readings.length == 1 ? readings.single.pos : 'ambiguous';
+      setim.update(meaning, (n) => n + 1, ifAbsent: () => 1);
+    }
     counts.update(word, (n) => n + 1, ifAbsent: () => 1);
   }
+  stdout.writeln('Setim by occurrence: $setim');
   var hit = 0, forms = 0, multiple = 0, hints = 0, links = 0;
   final missing = <String>[];
   for (final MapEntry(key: word, value: count) in counts.entries) {

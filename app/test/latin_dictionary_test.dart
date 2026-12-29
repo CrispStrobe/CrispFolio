@@ -6,6 +6,18 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('word study uses the local phrase for Setim and explains ephi', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines('de lignis setim et ephi', 'EXO 25:10', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/EXO.25.10');
+    await tapWord(tester, 'setim');
+    expect(find.text('setim · acacia wood'), findsOneWidget);
+    expect(find.textContaining('Shittim'), findsNothing);
+    await tapWord(tester, 'ephi');
+    expect(find.text('ephi · ephah, a dry measure'), findsOneWidget);
+  });
+
   testWidgets('Latin hints and dictionary choices are available without a model', (tester) async {
     final shelf = await shelfWith([
       importVerseLines(

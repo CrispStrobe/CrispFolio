@@ -36,7 +36,8 @@ Active, scoped work ahead for CrispFolio.
 - [x] Check [article selection across four Latin dictionaries](docs/LATIN_WORDS.md#checking-dictionary-articles) and add Vulgate analyses for *assumpsit*, *afflictionem* and *habitaculum*.
 - [x] Check the nine German Wiktionary misses against Georges, add [multilingual hints and article links](docs/LATIN_WORDS.md#reading-hints-and-german-articles) and cover *hujusmodi* and *gazophylacia*.
 - [x] Separate the readings of *dico*, *lego*, *appello* and *populus*. Check article order on six verb forms and [measure adjective agreement](docs/LATIN_WORDS.md#contextual-ranking-in-sentence-study) on three corpora.
-- [ ] Evaluate meaning in context on independently sense-tagged passages. Review remaining place names and measures such as *Setim* and *ephi*.
+- [x] Review *Setim* in all 30 Clementine occurrences, expand biblical names and peoples, and connect *ephi*, *gomor*, *hin* and *batus* to WORDS and multilingual hints. See [measurements](docs/LATIN_WORDS.md).
+- [ ] Evaluate meaning in context on independently sense-tagged passages. Review remaining Vulgate misses such as *vosmetipsos*, *interius* and *thuribula*.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
@@ -58,7 +59,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **SCH-05 (P1)** Run held-out precision/recall evaluation on real commentary pairs (reviewed vs. candidate quotation badges are surfaced in `PassageDetails` and `folio quotations`).
 - [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
 - [ ] **SCH-07 (P1)** Verify page-synchronized diplomatic/normalized offsets (`DiplomaticPageSync`, `folio diplomatic`) and reviewed expansion tables against full archival ALTO/early-print editions.
-- [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
+- [ ] **SCH-08 (P1)** Expand reviewed entries and primary-source citations across installed historical dictionaries (`HistoricalDictionaryEntry`, `historicalDictionaryRegister`, and `folio historical-dict` CLI/MCP shipped).
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
 - [ ] **SCH-10 (P2)** Expand reviewed reception registers across additional traditions and editions.
 
@@ -74,7 +75,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **ARI-05** Benchmark bilingual concordance latency and peak memory in a large installed library.
 - [ ] **ARI-06** Expand the [word alignment benchmarks](docs/ALIGNMENT_BENCHMARKS.md) with independently annotated Latin–English and Arabic–English passages and semantic spans. Compare awesome-align and SimAlign with mBERT and multilingual E5 on grc–en, grc–de, la–de, ar–de, ar–en, hbo–de and short de–en passages. Validate thresholds on held-out data before changing defaults or language support. Keep benchmark texts out of store assets.
   - Review word and sentence links across disjoint historical chapters and naturally abridged texts. Measure alignment across gaps and unequal boundaries.
-  - Gap-aware exact ordered blocks: [three Xenophon panels](docs/ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29) show higher recall but fail frozen omission safety on chapter 1.3. Keep experimental; improve omission evidence on new development texts and qualify on independent works/translators, not the existing qualification panel.
+  - Consolidated [gap-aware ordered blocks](docs/ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29) and [exact alternative-path regret](docs/ALIGNMENT_BENCHMARKS.md#monotone-gap-aware-section-paths-on-held-out-xenophon-dec-29): substantial unequal-boundary gains, but neither frozen safety protocol qualifies. Keep offline, improve omissions on genuinely new works/translators, and retain separate overlapping-panel receipts.
   - Test indexing and partitioning against exact global comparisons on unseen works. Measure memory and latency at reader scale before enabling the method by default.
   - Validate the frozen omission rule on independent historical editions and unseen translators. Measure incorrect links across gaps as well as accepted matches. Compare local window scoring with the whole passage for long inputs.
   - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
@@ -87,11 +88,11 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
 - [x] **PARITY-02 (P0)** Plan continuity: hardened `ReadingPlanDialog` with `AlertDialog(scrollable: true)`, expanded duration dropdown, and `PopScope(canPop: !_loading)` mid-save cancellation guard, and verified narrow-phone large-type (1.8×) ↔ desktop round trips, interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation safety in `app/test/reading_plan_test.dart`.
-- [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review; link reviewed topics from related passages distinguishing quotation, reception, and shared topic.
+- [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review (related-passage topic links distinguishing shared topic, quotation, and reception are surfaced in `PassageDetails` and `folio topics`).
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Privacy: audit network requests, add an offline-only switch for web/native builds, and keep reminders opt-in and device-local.
+- [ ] **PARITY-08 (P2)** Privacy: audit live web/native network traces under `Offline-only mode` (persisted `Shelf.offlineOnly` toggle in `SettingsPage` blocking outbound downloads, models, fonts, semantic index fetches, and remote Münster lookups is shipped) and keep reminders opt-in and device-local.
 
 ---
 

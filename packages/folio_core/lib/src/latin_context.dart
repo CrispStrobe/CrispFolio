@@ -1,6 +1,26 @@
 import 'fold.dart';
 import 'latin_verbs.dart';
+import 'pack.dart';
 import 'universal.dart';
+
+/// Use only the immediate phrase, without crossing punctuation or a
+/// passage boundary. A standalone lookup retains both meanings of Setim.
+List<LatinReading> latinReadingsAt(Pack pack, int token) {
+  final words = pack.layer('text')!;
+  final word = words.value(token);
+  final readings = latinReadings(word);
+  if (fold(word, 'la') != 'setim' ||
+      token == pack.start(pack.passageOf(token)) ||
+      pack.layer('after')!.value(token - 1).trim().isNotEmpty) {
+    return readings;
+  }
+  final pos = switch (fold(words.value(token - 1), 'la')) {
+    'ligna' || 'lignaque' || 'lignis' || 'lignorum' || 'lignum' || 'ligno' => 'noun',
+    'de' => 'name',
+    _ => null,
+  };
+  return pos == null ? readings : readings.where((r) => r.pos == pos).toList();
+}
 
 typedef _Token = Map<String, Object?>;
 

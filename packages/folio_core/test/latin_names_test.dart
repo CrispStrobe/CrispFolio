@@ -20,6 +20,10 @@ void main() {
 
   test('Hebrew names preserve bare forms and ambiguous Latin alternatives', () {
     for (final name in [
+      'Aroër',
+      'Cariathiarim',
+      'Masphath',
+      'Elcana',
       'Phinees',
       'Baruch',
       'Ismahel',
@@ -48,6 +52,17 @@ void main() {
 
   test('attested names and peoples respect case, number and spelling', () {
     for (final (word, lemma, features) in [
+      ('Philisthaeos', 'Philisthæus', 'Case=Acc|Number=Plur'),
+      ('Medorum', 'Medus', 'Case=Gen|Number=Plur'),
+      ('Chananæum', 'Chananæus', 'Case=Acc|Number=Sing'),
+      ('Euphraten', 'Euphrates', 'Case=Acc|Number=Sing'),
+      ('Helciæ', 'Helcias', 'Case=Gen|Number=Sing'),
+      ('Godoliam', 'Godolias', 'Case=Acc|Number=Sing'),
+      ('Jacobum', 'Jacobus', 'Case=Acc|Number=Sing'),
+      ('Joppen', 'Joppe', 'Case=Acc|Number=Sing'),
+      ('Nicanoris', 'Nicanor', 'Case=Gen|Number=Sing'),
+      ('Sodomorum', 'Sodoma', 'Case=Gen|Number=Plur'),
+      ('Moabitarum', 'Moabita', 'Case=Gen|Number=Plur'),
       ('ASSYRIORVM', 'Assyrius', 'Case=Gen|Number=Plur'),
       ('Chaldaeis', 'Chaldæus', 'Case=Dat|Number=Plur'),
       ('Chaldæis', 'Chaldæus', 'Case=Abl|Number=Plur'),

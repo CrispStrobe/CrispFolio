@@ -1102,3 +1102,95 @@ texts, omission-aware constraints and scale-qualified candidate retrieval.
 Receipts: [development](benchmarks/xenophon-gap-path-development.json),
 [validation](benchmarks/xenophon-gap-path-validation.json),
 [qualification](benchmarks/xenophon-gap-path-qualification.json).
+
+### Monotone gap-aware section paths on held-out Xenophon (Dec 29)
+
+Reuse the previously examined 47-section panel (chapters 1, 5, 10)
+as development only. Before scoring new data, fix all 39 sections of
+chapters 4 and 7 (the one-third and two-thirds positions of book one)
+as holdout, from the same verified source audit. No shared section
+addresses or exact full Greek/English texts between the samples. The
+575 unique held-out real E5 inputs include five truncated whole
+inputs and no truncated local windows. The two samples share a work
+and translator: this is independent passage validation, not independent
+work or sentence/word gold.
+
+This diagnostic complements, rather than replaces, the reader's existing
+`TextMatcher`. It operates on presegmented section similarities
+(whole-input or balanced local windows, CSLS k=10). A monotone dynamic
+program allows 1:1, 1:2, 2:1, and free single-side gaps. No address,
+length-ratio label, or chapter boundary feeds the path score. Each unit
+of a matched move must have a best within-move score above the floor;
+the reward is half the sum of excess evidence minus a penalty per
+additional unit. Quantize at 10^-6 for exact optimal-path tie checks.
+Only matched moves forced in *every* maximum-score path become proposals.
+For each forced move, quantify the alternative-path loss when that exact
+move is forbidden: every path crosses the start diagonal cut exactly
+once. Forward and backward optima plus the best two distinct crossings
+per cut give exact regret without a per-move rerun. Exhaustive small
+path enumeration tests the tie counts and regret calculation; the
+algorithm is explicitly cell-budgeted. Regret is **not** a probability
+of correct translation.
+
+Development calibration required **every** scenario to achieve at
+least 90% edge precision, 50% edge recall and at most 5% acceptance
+among wholly absent units on each side. Optimize correct edges,
+then aggregate precision, with stable grid ties. The initial 72
+floor/merge choices yielded no operating point, so the low-score
+interval was refined on development only (224 choices, still none).
+Before scoring holdout, added six exact regret thresholds including
+zero, yielding 1,344 choices. **None qualified**. The unchanged limits
+prevent a high-precision but too-sparse or omission-prone policy from
+being promoted. No test threshold is fitted or selected; the fixed
+zero-floor/zero-merge and positive-floor comparators remain diagnostic.
+
+[Full receipt](benchmarks/xenophon-gap-path.json), held-out results
+(correct/accepted reference-membership edges):
+
+| Scenario | Available edges | Whole reciprocal top-one | Whole zero-floor path | Local reciprocal top-one | Local zero-floor path |
+|---|---:|---:|---:|---:|---:|
+| Equal, intact | 39 | 25/26 | 28/32 | 30/31 | 34/36 |
+| Equal, target omitted | 31 | 19/21 | 23/28 | 25/27 | 29/30 |
+| Equal, source omitted | 31 | 18/21 | 22/29 | 24/27 | 29/32 |
+| Unequal, intact | 39 | 13/15 | 26/26 | 18/18 | 31/31 |
+| Unequal, target omitted | 31 | 10/12 | 17/19 | 14/15 | 25/26 |
+| Unequal, source omitted | 31 | 12/13 | 20/23 | 16/18 | 24/27 |
+
+The local zero-floor path recovers markedly more unequal-boundary
+reference edges than reciprocal retrieval, including 31/39 with zero
+false edges on the intact merged pool (versus 18/39). However, the
+equal-boundary source-omission case links three wholly absent target
+units, and the equal and unequal target-omission cases each link one
+wholly absent source unit. Partial units in the unequal scenario
+remain distinct from fully absent ones. The fixed positive-floor
+path is too sparse. These are controlled section membership proxies;
+no promotion of a default, word links, or claims of natural omission
+detection. Future work: combine the existing reader's lexical evidence
+with exact path margins and compare on independently reviewed
+naturally abridged works before choosing a reader operating point.
+
+Reproduce with the previous development cache and the verified input:
+
+```sh
+dart compile exe tool/benchmark_xenophon_windows.dart -o /tmp/xenophon-windows
+/tmp/xenophon-windows /tmp/xenophon-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/xenophon-holdout.jsonl holdout
+dart compile exe tool/benchmark_xenophon_gap_path.dart -o /tmp/xenophon-gap-path
+# Development only, before reading holdout scores:
+/tmp/xenophon-gap-path /tmp/xenophon-local.json /tmp/xenophon-vectors.jsonl
+# Frozen policy and independent passage evaluation:
+/tmp/xenophon-gap-path /tmp/xenophon-local.json /tmp/xenophon-vectors.jsonl /tmp/xenophon-holdout.jsonl
+```
+
+The previous window-retrieval receipt is unchanged byte-for-byte; source
+parsing and verified vector cache identities are shared. No original
+text, model or vectors are committed or published.
+
+Both experiments are preserved and use one source/matrix preparation and
+one block scorer. The original floating-score path retains its exact
+outside-competitor guard and whole-path ambiguity rule; the microunit
+diagnostic measures unavoidable moves and exact alternative-path regret
+on its predeclared restricted shapes. The two evaluation protocols
+share the same 47 development sections and overlap in chapter 1.4 of
+their later panels. Do not combine their counts as independent evidence
+or qualify a new policy on those already scored passages. All four
+gap-path receipts remain historical results, not production thresholds.
