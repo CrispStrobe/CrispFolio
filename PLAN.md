@@ -559,3 +559,5 @@ Use free tiers and minimal CI. Work in small locally validated batches; do not o
 - Compare the [nine pinned Spanish dialogues](docs/VN-SPANISH-WIKISOURCE.md) with print, starting with the two scan-page dialogues.
 
 - **OTZ-04/05:** Consolidated PR #206 contains 66 nonduplicate editions after reconciling two already-published TorahCloud paths. Combined run 52462489780 stopped on a transient Wikisource fetch before upload; rate-limit and retry transport with immutable-revision verification. Keep pending, not reader-active, until verified receipt.
+
+- **OTZ-04/07 recursive alternatives:** Four further independently licensed Hebrew Wikisource editions (Ben Ish Hai, Shev Shmateta, Par Echad and Torat HaOlah), 464 pinned leaves, 689,478 Hebrew-script words, 8,956 actual reader passages, staged Tier B. See [recursive review](docs/OTZAR_RECURSIVE.md). Publish only after the concurrent 66-edition Otzar bundle has completed; require full immutable readback and receiver pins. Do not reactivate held Sefaria witnesses.
