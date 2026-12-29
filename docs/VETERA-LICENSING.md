@@ -110,3 +110,18 @@ B06 includes ten volumes of Frassen, the four Ferrariensis commentaries, both Bo
 The reader requires an exact immutable source identity and a unique section identifier shared by both editions. A heading can be opened even when the translation has no body text, as in Frassen V, section 7127. Such a heading supplies no evidence for inferred sentence or word matches. Navigation opens the beginning of a section. No interpolation across missing sections is allowed.
 
 To reproduce the catalogue smoke test, place each original HF path below its revision in a local mirror. Run `dart run packages/folio_tools/tool/vn_parallel_smoke.dart MIRROR`. Through B04, 154 packs including the paired commentaries gave 17,094 exact matches in 170 directed edition pairs. The reader declined 384 unmatched sections in partial witnesses. These counts measure addressability. They establish no translation accuracy.
+
+### When a shared section contains different material
+
+Run `python tool/review_vn_sections.py MIRROR` on the same revision-indexed files. It checks both digests, omits tagged notes, and compares each section with typical lengths for that particular pair. The report flags empty bodies, repeated text, extreme length ratios and possible later citations. These are review prompts. A quotation can be legitimate, and two texts of similar length can still disagree.
+
+Review of 4,358 shared sections in 57 pairs through B04 identified four exceptions in [the B03 revision](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/22b86619d938f76a9a00659d67c31ba400098999). The reader retains the complete files and exact section navigation. Both new and existing installations exclude these Latin sections from automatic sentence and word matching in either direction.
+
+| Latin edition | Section | Evidence |
+| --- | --- | --- |
+| Aristotle, *Meteorologica* | 72296 | The 47 Latin characters render the closing sentence of a 1,296-character Greek section. The beginning is absent. |
+| Dionysius, *De divinis nominibus* | 11055 | After the prayer ending *ab ore meo*, the paragraph continues with damaged commentary citing Aquinas. |
+| Dionysius, *De divinis nominibus* | 11107 | The paragraph ends in a truncated scholastic reference to the *Prima pars*. |
+| Dionysius, *De divinis nominibus* | 11159 | The discussion of peace continues with commentary citing *Summa theologiae* II–II, q. 29. The export places it in the same paragraph as the translation. |
+
+Compare the boundaries against the Leonine edition and PG 3 before proposing a separate corrected text. No automatic trimming has been applied.

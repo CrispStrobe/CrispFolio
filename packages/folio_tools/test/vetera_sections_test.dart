@@ -114,6 +114,32 @@ void main() {
     expect(aligner.links.take(en.end(0)), everyElement(isEmpty));
   });
 
+  test('partial or mixed Latin sections remain navigable without inferred text links', () {
+    const pin = '22b86619d938f76a9a00659d67c31ba400098999';
+    for (final (slug, blocked) in [
+      ('aristotelis-meteorologica', ['section-72296']),
+      ('on-the-divine-names', ['section-11055', 'section-11107', 'section-11159']),
+    ]) {
+      final refs = [...blocked, 'section-11160'];
+      final la = _witness('la', refs, slug: slug, revision: pin);
+      final grc = _witness('grc', refs, slug: slug, original: true);
+      final other = _witness('la', refs, slug: slug);
+      for (final (a, b) in [(la, grc), (grc, la)]) {
+        for (var p = 0; p < blocked.length; p++) {
+          expect(alongside(a, p, b), [p]);
+          expect(refinementWindow(a, p, b), isNull);
+          expect(veteraReadingSpan(a, a.start(p), a.end(p), b, b.start(p), b.end(p)), isFalse);
+          expect(refinementWindow(grc, p, other), isNotNull);
+        }
+        expect(refinementWindow(a, blocked.length, b), isNotNull);
+        final aligner = TextAligner(a, b);
+        aligner.run().toList();
+        expect(aligner.sentences, hasLength(1));
+        expect(aligner.links.take(b.start(blocked.length)), everyElement(isEmpty));
+      }
+    }
+  });
+
   test('Greek commentary addresses require the same work, independent of title', () {
     final grc = _witness(
       'grc',

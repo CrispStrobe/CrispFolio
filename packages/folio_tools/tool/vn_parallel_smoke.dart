@@ -32,6 +32,7 @@ Future<void> main(List<String> args) async {
     throw StateError('Unknown or empty work selection');
   }
   var imports = 0, pairs = 0, matches = 0, omitted = 0, tokens = 0, passages = 0, translations = 0;
+  final cautions = <String>{};
   for (final editions in works.values) {
     final packs = <Pack>[];
     for (final (collection, work) in editions) {
@@ -79,6 +80,14 @@ Future<void> main(List<String> args) async {
             omitted++;
             continue;
           }
+          for (final pack in [a, b]) {
+            if (veteraSectionCaution(pack.info, a.refs[p]) != null) {
+              if (window != null) {
+                throw StateError('Inferred a cautioned span at $label ${a.refs[p]}');
+              }
+              cautions.add('${pack.info.id} ${a.refs[p]}');
+            }
+          }
           if (result.method != 'address' ||
               result.choices.isEmpty ||
               result.choices.any((x) => x.passage != q || b.passageOf(x.token) != q) ||
@@ -96,6 +105,7 @@ Future<void> main(List<String> args) async {
       '$pairs directed pairs, $translations translation-to-translation, $matches matches, $omitted abstentions',
     );
   }
+  print('${cautions.length} distinct cautioned sections checked');
   print('$imports packs, $passages passages, $tokens tokens, ${works.length} works');
   print(
     '$pairs directed pairs including $translations translation-to-translation, '

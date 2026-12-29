@@ -66,6 +66,23 @@ int? veteraSectionAt(Pack source, int passage, Pack target) {
   return other != null && other >= 0 ? other : null;
 }
 
+/// Local review of the pinned Latin witnesses. A shared ID remains useful
+/// for navigation even if text is missing or mixed with later commentary.
+/// Keep the check here so previously installed packs get the same protection.
+String? veteraSectionCaution(PackInfo info, String ref) {
+  if (info.revision != '22b86619d938f76a9a00659d67c31ba400098999') return null;
+  return switch ((info.id, ref)) {
+    ('vetera-library-a.aristotelis-meteorologica-la', 'section-72296') =>
+      'Only the closing sentence is present in Latin',
+    (
+      'vetera-library-a.on-the-divine-names-la',
+      'section-11055' || 'section-11107' || 'section-11159',
+    ) =>
+      'Latin translation includes later commentary',
+    _ => null,
+  };
+}
+
 /// Both half-open spans lie in corresponding reading text. An attested
 /// heading standing in for a notes-only body is a navigation anchor only.
 bool veteraReadingSpan(Pack a, int from, int to, Pack b, int start, int end) {
@@ -84,6 +101,8 @@ bool veteraReadingSpan(Pack a, int from, int to, Pack b, int start, int end) {
   return to <= a.end(p) &&
       end <= b.end(q) &&
       veteraSectionAt(a, p, b) == q &&
+      veteraSectionCaution(a.info, a.refs[p]) == null &&
+      veteraSectionCaution(b.info, b.refs[q]) == null &&
       !heading(a, p) &&
       !heading(b, q);
 }

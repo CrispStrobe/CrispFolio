@@ -79,6 +79,8 @@ ImportResult importVeteraSections(String source, PackInfo info, {required String
       }
     }
     if (reading.isEmpty) throw const FormatException('Empty commentary section');
+    final caution = veteraSectionCaution(info, ref);
+    if (caution != null) result.warn('$ref · $caution');
     final first = result.pack.tokenCount;
     addPassage(result.pack, ref, reading);
     if (headingOnly) {
