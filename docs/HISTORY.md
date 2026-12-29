@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 untouched omission validation](ALIGNMENT_BENCHMARKS.md#frozen-omission-risk-objective-untouched-pud-documents).**
+  Frozen development-only selection with explicit missing-target risk cap;
+  100 new PUD documents disjoint from both earlier samples. 480 verified
+  E5 vectors, no truncation. Recovered 476/480 available directional
+  references with zero of 120 absent accepted; fixed reciprocal CSLS
+  achieved 478/480 and zero absent, while the old coverage gate falsely
+  accepted 54. Modern translation IDs, not independent word gold; no
+  reader default or publication change.
+
 - **[Pages release 2342dc36](https://github.com/CrispStrobe/CrispFolio/actions/runs/52508869521).**
   Passed 591 Dart and 299 Flutter tests with six skips. The release checks
   now include Bible editions, Quran study, Latin word lookup and navigation.

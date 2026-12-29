@@ -101,4 +101,43 @@ void main() {
     expect(gateMetrics(test, chosen)['correct'], 0);
     expect(chooseMutualGate(dev), chosen);
   });
+  test('omission risk gate prefers correct links over false coverage', () {
+    const good = (correct: true, rank: 1, margin: .05, mutual: true);
+    const missing = (correct: false, rank: 0, margin: .01, mutual: false);
+    const closeMissing = (correct: false, rank: 0, margin: .09, mutual: false);
+    final dev = {
+      SemanticScoreMode.cosine: [...List.filled(48, good), ...List.filled(12, missing)],
+      SemanticScoreMode.csls: [
+        ...List.filled(48, good),
+        ...List.filled(1, closeMissing),
+        ...List.filled(11, missing),
+      ],
+    };
+    final risk = chooseOmissionRiskGate(dev)!;
+    expect(risk.reciprocal, isTrue);
+    expect(gateMetrics(dev, risk)['correct'], 48);
+    expect(gateMetrics(dev, risk)['unmatchedAccepted'], 0);
+    // A gate with no omission evidence cannot establish omission risk.
+    expect(
+      () => chooseOmissionRiskGate({
+        for (final m in SemanticScoreMode.values) m: List.filled(60, good),
+      }),
+      throwsArgumentError,
+    );
+    expect(chooseOmissionRiskGate(dev, minimum: 49), isNull);
+    expect(
+      () => chooseOmissionRiskGate(dev, maximumMissingAcceptance: double.nan),
+      throwsArgumentError,
+    );
+    // All missing queries now have strong reciprocal evidence. They must be
+    // held even at the cost of returning no usable operating point.
+    const misleading = (correct: false, rank: 0, margin: .3, mutual: true);
+    expect(
+      chooseOmissionRiskGate({
+        for (final m in SemanticScoreMode.values)
+          m: [...List.filled(48, good), ...List.filled(12, misleading)],
+      }),
+      isNull,
+    );
+  });
 }

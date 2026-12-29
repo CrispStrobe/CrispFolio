@@ -93,5 +93,64 @@ class MutualRetrievalReceipts(unittest.TestCase):
                     if omitted["closedSetGateOnOmissions"] is not None:
                         self.metrics(omitted["closedSetGateOnOmissions"])
 
+    def test_untouched_validation_and_omission_risk_gate(self):
+        pilot = load("pud-retrieval-source-audit")
+        audit = load("pud-validation-source-audit")
+        report = load("pud-validation-risk-retrieval")
+        refs = audit["sampleRefs"]
+        self.assertEqual(audit["inputs"], pilot["inputs"])
+        self.assertEqual(refs["development"], pilot["sampleRefs"]["development"])
+        self.assertEqual(audit["pilotTestRefs"], pilot["sampleRefs"]["test"])
+        self.assertEqual(len(refs["test"]), 100)
+        self.assertEqual(sum(r.startswith("n") for r in refs["test"]), 50)
+        self.assertEqual(sum(r.startswith("w") for r in refs["test"]), 50)
+        self.assertEqual(len({r[:-3] for r in refs["development"] + refs["test"] +
+                              audit["pilotTestRefs"]}), 280)
+        self.assertEqual(report["inputSha256"], audit["convertedSha256"])
+        self.assertEqual(report["inputBytes"], audit["convertedBytes"])
+        self.assertEqual(report["inputs"], audit["inputs"])
+        self.assertEqual(report["modelSha256"], MODEL_SHA)
+        self.assertEqual(report["uniqueTextsEncoded"], 480)
+        self.assertEqual(report["textsTruncatedAt256"], 0)
+        totals = dict(risk_correct=0, risk_accepted=0, risk_missing=0,
+                      fixed_correct=0, fixed_missing=0, old_missing=0, old_correct=0)
+        for pair in report["results"]:
+            for direction in pair["results"]:
+                omitted = direction["omittedCandidateDiagnostic"]
+                qualified = []
+                for mode, entries in omitted["developmentModes"].items():
+                    for row in entries:
+                        self.metrics(row)
+                        self.assertEqual(row["unmatchedQueries"], 12)
+                        if (row["accepted"] >= 30 and row["precision"] >= .9
+                                and row["unmatchedAccepted"] / row["unmatchedQueries"] <= .05):
+                            qualified.append((row["correct"], row["precision"], row["reciprocal"], mode, row))
+                self.assertTrue(qualified)
+                # Same deterministic order as the Dart implementation:
+                # cosine before CSLS, reciprocal preferred, lowest margin first.
+                best = max(qualified, key=lambda x: x[:3])
+                gate = omitted["riskSelectedGate"]
+                self.assertEqual((gate["mode"], gate["reciprocal"], gate["margin"]),
+                                 (best[3], best[4]["reciprocal"], best[4]["margin"]))
+                self.assertEqual(gate["development"], {k:v for k,v in best[4].items()
+                                                       if k not in ("margin", "reciprocal")})
+                test = gate["test"]
+                self.metrics(test)
+                self.assertEqual(test["unmatchedQueries"], 20)
+                self.assertEqual(test["queries"], 100)
+                self.metrics(omitted["riskGateOnIntactPool"])
+                self.assertEqual(omitted["riskGateOnIntactPool"]["unmatchedQueries"], 0)
+                fixed = omitted["testModes"]["csls"]["mutual"]
+                old = omitted["devSelectedGate"]["test"]
+                for key, row, field in (
+                    ("risk_correct", test, "correct"), ("risk_accepted", test, "accepted"),
+                    ("risk_missing", test, "unmatchedAccepted"),
+                    ("fixed_correct", fixed, "correct"), ("fixed_missing", fixed, "unmatchedAccepted"),
+                    ("old_missing", old, "unmatchedAccepted"), ("old_correct", old, "correct"),
+                ):
+                    totals[key] += row[field]
+        self.assertEqual(totals, dict(risk_correct=476, risk_accepted=476, risk_missing=0,
+                                      fixed_correct=478, fixed_missing=0, old_missing=54, old_correct=477))
+
 if __name__ == "__main__":
     unittest.main()

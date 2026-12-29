@@ -109,10 +109,58 @@ def prepare(tables, per_genre_dev=30, per_genre_test=60):
     }
 
 
+
+def prepare_validation(tables, per_genre_dev=30, per_genre_pilot=60, per_genre_validation=50):
+    """Reuse the frozen development sample; never reuse an examined document.
+
+    Keep validation inside the original non-development partition. Reject all
+    normalized text repeats with either prior sample, in every language, and
+    among newly sampled documents. No embedding scores enter sampling.
+    """
+    pilot = prepare(tables, per_genre_dev, per_genre_pilot)
+    langs = sorted(tables)
+    docs = {}
+    for ref in sorted(tables[langs[0]]):
+        docs.setdefault(ref[:-3], []).append(ref)
+    prior = pilot["development"] + pilot["test"]
+    prior_docs = {r["ref"][:-3] for r in prior}
+    seen = {lang: {r["texts"][lang] for r in prior} for lang in langs}
+    held = set(pilot["heldCrossSplitDuplicates"])
+    selected = []
+    eligible_counts = {}
+    for genre in "nw":
+        genre_docs = sorted((doc for doc in docs if doc[0] == genre),
+                            key=lambda d: key("split", d))
+        eligible = [doc for i, doc in enumerate(genre_docs)
+                    if i % 3 != 0 and doc not in prior_docs]
+        eligible_counts[genre] = len(eligible)
+        for doc in sorted(eligible, key=lambda d: key("validation-document", d)):
+            choices = [ref for ref in docs[doc] if ref not in held
+                       and all(tables[lang][ref] not in seen[lang] for lang in langs)]
+            if not choices:
+                continue
+            ref = min(choices, key=lambda r: key("validation-row", r))
+            texts = {lang: tables[lang][ref] for lang in langs}
+            selected.append({"ref": ref, "texts": texts})
+            for lang in langs:
+                seen[lang].add(texts[lang])
+            if sum(r["ref"][0] == genre for r in selected) == per_genre_validation:
+                break
+        if sum(r["ref"][0] == genre for r in selected) != per_genre_validation:
+            raise ValueError("Insufficient untouched document groups")
+    return {
+        **pilot, "test": selected,
+        "pilotTestRefs": [r["ref"] for r in pilot["test"]],
+        "remainingTestDocumentsByGenre": eligible_counts,
+        "sampleRule": "original development sample; hash-ordered untouched original test documents by genre; one novel row per document",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--validation", action="store_true")
     args = parser.parse_args()
     tables, inputs = {}, []
     for lang, (name, revision, corpus, readme) in LANGUAGES.items():
@@ -129,7 +177,7 @@ def main():
                            {"name": file, "bytes": n, "sha256": sha}
                            for file, (n, sha) in ((f"{lang}_pud-ud-test.conllu", corpus),
                                                    ("README.md", readme), ("LICENSE.txt", LICENSE))]})
-    result = {"inputs": inputs, **prepare(tables)}
+    result = {"inputs": inputs, **(prepare_validation(tables) if args.validation else prepare(tables))}
     raw = json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     args.output.write_bytes(raw)
     audit = {k: v for k, v in result.items() if k not in ("development", "test")}
