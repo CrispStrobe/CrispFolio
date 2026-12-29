@@ -1712,7 +1712,10 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(218));
+      expect(scta, hasLength(207)); // Unfiltered mixed/restricted downloads withheld until publication.
+      expect(scta.any((w) => w.id == 'scta.wodehamlectura'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.qda'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.hispanusdeanima'), isFalse);
       expect(scta.any((w) => w.id == 'scta.dinkelsbuhllectura'), isFalse);
       final partial = scta.singleWhere((w) => w.id == 'scta.hiltalingencommentary');
       expect(partial.edition, contains('27/35'));
