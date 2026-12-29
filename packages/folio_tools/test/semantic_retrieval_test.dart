@@ -40,6 +40,29 @@ void main() {
     );
   });
 
+  test('non-pilot subset retains ranks against pilot distractors', () {
+    final queries = [
+      (text: 'a', answers: {'x'}),
+      (text: 'b', answers: {'y'}),
+      (text: 'c', answers: {'z'}),
+    ];
+    final ranks = rankReferences(
+      queries,
+      (a, b) => a == 'b' && b == 'x'
+          ? 2
+          : b == 'y'
+          ? 1
+          : 0,
+    );
+    final held = nonPilotResults(queries, ranks, [
+      (text: 'a', answers: {'other-reference-to-same-query'}),
+    ]);
+    expect(held.length, 2);
+    expect(held.first.rank, 2);
+    expect(held.first.correct, isFalse);
+    expect(() => nonPilotResults(queries, ranks.take(1).toList(), []), throwsArgumentError);
+  });
+
   test('margin gate uses minimum development coverage and never labels test data', () {
     final dev = [
       for (var i = 0; i < 10; i++) (correct: true, rank: 1, margin: .05),

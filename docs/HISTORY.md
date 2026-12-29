@@ -32,6 +32,15 @@ Completed plan items and lanes, newest first.
   test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
   as the pinned Plaoul selections and Bonaventure transcription.
 
+- **[ARI-06 full-census prose retrieval](ALIGNMENT_BENCHMARKS.md#full-census-latin-prose-retrieval-stress-test).**
+  Expanded the verified LDLT experiment to 174 development and 146 test
+  pairs. E5 selected 127/146 and 129/146 versus 7/146 and 6/146 length-only.
+  Development-only margins yielded 105/106 and 116/120 correct accepted;
+  the old forward margin retained 80/82 correct on 98 unsampled queries
+  against all 146 candidates. Same-work editorial proxies, no production
+  default changes or uploads. Added shard-aware rights regression and
+  refreshed the bundled notice from the checked LICENSE and NOTICE.
+
 - **[ARI-06 encoder agreement and semantic retrieval](ALIGNMENT_BENCHMARKS.md).**
   Verified existing MIT E5-small model; evaluated the same 139 word-reference
   segments and two prespecified cross-encoder intersections. Greek–Latin

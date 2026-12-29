@@ -1,0 +1,302 @@
+{
+  "pair": "la-en",
+  "scope": "full-balex-census",
+  "input": {
+    "repository": "https://github.com/Library-of-Digital-Latin-Texts/balex",
+    "revision": "0e6ee82976a6ffeff41b5515594826719bfdfb0f",
+    "licence": "CC-BY-SA-4.0",
+    "convertedBytes": 190373,
+    "convertedSha256": "c04d34a479723ce8aac67b768a4e8b7fb8ce9f27a0daf2d8f04a62fa92869f06",
+    "referenceType": "matching editorial segment addresses, not word gold or independently adjudicated sentence spans",
+    "availableDevelopmentRows": 174,
+    "availableTestRows": 146,
+    "split": "chapters 1–39 vs 40–78, full eligible census, incomplete and inconsistent paragraphs held"
+  },
+  "model": "cstr/multilingual-e5-small-GGUF",
+  "revision": "178420da727e544c2689e89b6648b205ad176eda",
+  "bytes": 131624960,
+  "sha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "licence": "MIT",
+  "prompt": "query: ",
+  "developmentRows": 174,
+  "testRows": 146,
+  "uniqueTextsEncoded": 640,
+  "textsTruncatedAt256": 0,
+  "selection": "deduplicated candidate pool per split; both directions; no positions; 90% dev precision with eight minimum accepted; diagnostic only, not sentence span gold",
+  "results": [
+    {
+      "direction": "forward",
+      "developmentCandidates": 174,
+      "testCandidates": 146,
+      "development": {
+        "queries": 174,
+        "accepted": 174,
+        "correct": 136,
+        "precision": 0.7816091954022989,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.8456177613401222
+      },
+      "developmentMarginSweep": [
+        {
+          "margin": 0.0,
+          "queries": 174,
+          "accepted": 174,
+          "correct": 136,
+          "precision": 0.7816091954022989,
+          "coverage": 1.0,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.005,
+          "queries": 174,
+          "accepted": 128,
+          "correct": 113,
+          "precision": 0.8828125,
+          "coverage": 0.735632183908046,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.01,
+          "queries": 174,
+          "accepted": 97,
+          "correct": 94,
+          "precision": 0.9690721649484536,
+          "coverage": 0.5574712643678161,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.02,
+          "queries": 174,
+          "accepted": 57,
+          "correct": 57,
+          "precision": 1.0,
+          "coverage": 0.3275862068965517,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.04,
+          "queries": 174,
+          "accepted": 14,
+          "correct": 14,
+          "precision": 1.0,
+          "coverage": 0.08045977011494253,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.08,
+          "queries": 174,
+          "accepted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "coverage": 0.0,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.12,
+          "queries": 174,
+          "accepted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "coverage": 0.0,
+          "meanReciprocalRank": 0.8456177613401222
+        },
+        {
+          "margin": 0.2,
+          "queries": 174,
+          "accepted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "coverage": 0.0,
+          "meanReciprocalRank": 0.8456177613401222
+        }
+      ],
+      "devSelectedMargin90": 0.01,
+      "test": {
+        "queries": 146,
+        "accepted": 146,
+        "correct": 127,
+        "precision": 0.8698630136986302,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.9051941713570658
+      },
+      "testAtSelectedMargin": {
+        "queries": 146,
+        "accepted": 106,
+        "correct": 105,
+        "precision": 0.9905660377358491,
+        "coverage": 0.726027397260274,
+        "meanReciprocalRank": 0.9051941713570658
+      },
+      "publishedPilotMargin": 0.005,
+      "testAtPublishedPilotMargin": {
+        "queries": 146,
+        "accepted": 121,
+        "correct": 117,
+        "precision": 0.9669421487603306,
+        "coverage": 0.8287671232876712,
+        "meanReciprocalRank": 0.9051941713570658
+      },
+      "nonPilotQueriesFullPool": {
+        "queries": 98,
+        "accepted": 98,
+        "correct": 89,
+        "precision": 0.9081632653061225,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.9315674971287217
+      },
+      "nonPilotAtPublishedPilotMargin": {
+        "queries": 98,
+        "accepted": 82,
+        "correct": 80,
+        "precision": 0.975609756097561,
+        "coverage": 0.8367346938775511,
+        "meanReciprocalRank": 0.9315674971287217
+      },
+      "testLengthOnly": {
+        "queries": 146,
+        "accepted": 146,
+        "correct": 7,
+        "precision": 0.04794520547945205,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.1641271208211536
+      }
+    },
+    {
+      "direction": "reverse",
+      "developmentCandidates": 174,
+      "testCandidates": 146,
+      "development": {
+        "queries": 174,
+        "accepted": 174,
+        "correct": 138,
+        "precision": 0.7931034482758621,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.8502655080437647
+      },
+      "developmentMarginSweep": [
+        {
+          "margin": 0.0,
+          "queries": 174,
+          "accepted": 174,
+          "correct": 138,
+          "precision": 0.7931034482758621,
+          "coverage": 1.0,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.005,
+          "queries": 174,
+          "accepted": 138,
+          "correct": 125,
+          "precision": 0.9057971014492754,
+          "coverage": 0.7931034482758621,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.01,
+          "queries": 174,
+          "accepted": 107,
+          "correct": 103,
+          "precision": 0.9626168224299065,
+          "coverage": 0.6149425287356322,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.02,
+          "queries": 174,
+          "accepted": 63,
+          "correct": 63,
+          "precision": 1.0,
+          "coverage": 0.3620689655172414,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.04,
+          "queries": 174,
+          "accepted": 14,
+          "correct": 14,
+          "precision": 1.0,
+          "coverage": 0.08045977011494253,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.08,
+          "queries": 174,
+          "accepted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "coverage": 0.0,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.12,
+          "queries": 174,
+          "accepted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "coverage": 0.0,
+          "meanReciprocalRank": 0.8502655080437647
+        },
+        {
+          "margin": 0.2,
+          "queries": 174,
+          "accepted": 0,
+          "correct": 0,
+          "precision": 0.0,
+          "coverage": 0.0,
+          "meanReciprocalRank": 0.8502655080437647
+        }
+      ],
+      "devSelectedMargin90": 0.005,
+      "test": {
+        "queries": 146,
+        "accepted": 146,
+        "correct": 129,
+        "precision": 0.8835616438356164,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.9245106738212098
+      },
+      "testAtSelectedMargin": {
+        "queries": 146,
+        "accepted": 120,
+        "correct": 116,
+        "precision": 0.9666666666666667,
+        "coverage": 0.821917808219178,
+        "meanReciprocalRank": 0.9245106738212098
+      },
+      "publishedPilotMargin": 0.0,
+      "testAtPublishedPilotMargin": {
+        "queries": 146,
+        "accepted": 146,
+        "correct": 129,
+        "precision": 0.8835616438356164,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.9245106738212098
+      },
+      "nonPilotQueriesFullPool": {
+        "queries": 98,
+        "accepted": 98,
+        "correct": 88,
+        "precision": 0.8979591836734694,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.9333000700280111
+      },
+      "nonPilotAtPublishedPilotMargin": {
+        "queries": 98,
+        "accepted": 98,
+        "correct": 88,
+        "precision": 0.8979591836734694,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.9333000700280111
+      },
+      "testLengthOnly": {
+        "queries": 146,
+        "accepted": 146,
+        "correct": 6,
+        "precision": 0.0410958904109589,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.15753048883383097
+      }
+    }
+  ]
+}
