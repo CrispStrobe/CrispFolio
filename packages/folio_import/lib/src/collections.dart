@@ -301,46 +301,181 @@ final hadithEditions = List<CatalogueEntry>.unmodifiable([
   ..._sourceEntries('hadith', hadith.rows),
 ]);
 
+final Map<String, CatalogueEntry> _catalogueById = () {
+  final out = <String, CatalogueEntry>{};
+  for (final e in catalogue) {
+    out.putIfAbsent(e.info().id, () => e);
+  }
+  return out;
+}();
+
+final Map<String, Collection> _collectionsById = {for (final c in collections) c.id: c};
+
+final _worksByIdCache = <String, Future<Map<String, Work>>>{};
+
+Future<Map<String, Work>> _worksById(Collection c) => _worksByIdCache[c.id] ??= () async {
+  final out = <String, Work>{};
+  for (final w in await worksOf(c)) {
+    out.putIfAbsent(w.id, () => w);
+  }
+  return out;
+}();
+
+PackInfo _targetInfo(String id) => PackInfo(
+  id: id,
+  title: '',
+  language: '',
+  licence: Licence.known.first,
+  attribution: '',
+  source: '',
+);
+
+final _recensionSuffix = RegExp(r'-(?:first|second|third)-recension$');
+
+final List<CatalogueEntry> _mishnahCommentaries = () {
+  final collection = _collectionsById['mishnah-commentaries']!;
+  final target = _targetInfo('mishnah');
+  return List<CatalogueEntry>.unmodifiable([
+    for (final row in const LineSplitter().convert(on_mishnah.rows))
+      if (row.isNotEmpty)
+        if (collection.entry(Work(row)) case final entry when explains(entry.info(), target)) entry,
+  ]);
+}();
+
+final Map<String, List<CatalogueEntry>> _hebrewLawCommentaries = () {
+  final collection = _collectionsById['hebrew-law']!;
+  final targets = [
+    for (final id in const [
+      'sefaria-classics.orach-chayim',
+      'sefaria-classics.yoreh-deah',
+      'sefaria-classics.even-haezer',
+      'sefaria-classics.choshen-mishpat',
+      'hebrew-law.tur-orach-chayim',
+      'hebrew-law.tur-yoreh-deah',
+      'hebrew-law.tur-even-haezer',
+      'hebrew-law.tur-choshen-mishpat',
+    ])
+      _targetInfo(id),
+  ];
+  final out = <String, List<CatalogueEntry>>{};
+  for (final row in const LineSplitter().convert(law.rows)) {
+    if (row.isEmpty) continue;
+    final entry = collection.entry(Work(row));
+    final info = entry.info();
+    for (final target in targets) {
+      if (explains(info, target)) {
+        (out[target.id] ??= []).add(entry);
+        break;
+      }
+    }
+  }
+  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
+}();
+
+final Map<String, List<CatalogueEntry>> _mishnehTorahCommentaries = () {
+  final collection = _collectionsById['mishneh-torah-commentaries']!;
+  final out = <String, List<CatalogueEntry>>{};
+  for (final row in const LineSplitter().convert(on_maimonides.rows)) {
+    if (row.isEmpty) continue;
+    final work = Work(row);
+    final baseId = basePackId(work.id);
+    final dot = baseId.lastIndexOf('.');
+    if (dot < 0) continue;
+    final targetId = 'mishneh-torah.${baseId.substring(dot + 1)}';
+    final entry = collection.entry(work);
+    if (explains(entry.info(), _targetInfo(targetId))) {
+      (out[targetId] ??= []).add(entry);
+    }
+  }
+  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
+}();
+
+final Map<String, List<CatalogueEntry>> _yerushalmiCommentaries = () {
+  final collection = _collectionsById['yerushalmi-commentaries']!;
+  final out = <String, List<CatalogueEntry>>{};
+  for (final row in const LineSplitter().convert(on_jerusalem.rows)) {
+    if (row.isEmpty) continue;
+    final work = Work(row);
+    final baseId = basePackId(work.id);
+    final first = baseId.indexOf('.');
+    final second = first < 0 ? -1 : baseId.indexOf('.', first + 1);
+    if (second < 0) continue;
+    final targetId = 'sefaria.yerushalmi.${baseId.substring(second + 1)}';
+    final entry = collection.entry(work);
+    if (explains(entry.info(), _targetInfo(targetId))) {
+      (out[targetId] ??= []).add(entry);
+    }
+  }
+  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
+}();
+
+final Map<String, List<CatalogueEntry>> _bavliCommentaries = () {
+  final out = <String, List<CatalogueEntry>>{};
+  for (final (id, rows) in const [
+    ('talmud-commentaries', on_talmud.rows),
+    ('talmud-novellae', more_on_talmud.rows),
+    ('talmud-acharonim', later_on_talmud.rows),
+  ]) {
+    final collection = _collectionsById[id]!;
+    for (final row in const LineSplitter().convert(rows)) {
+      if (row.isEmpty) continue;
+      final work = Work(row);
+      final baseId = basePackId(work.id);
+      final first = baseId.indexOf('.');
+      final second = first < 0 ? -1 : baseId.indexOf('.', first + 1);
+      if (second < 0) continue;
+      final tractate = baseId.substring(second + 1).replaceFirst(_recensionSuffix, '');
+      final targetId = 'sefaria.bavli.$tractate';
+      final entry = collection.entry(work);
+      if (explains(entry.info(), _targetInfo(targetId))) {
+        (out[targetId] ??= []).add(entry);
+      }
+    }
+  }
+  return {for (final e in out.entries) e.key: List<CatalogueEntry>.unmodifiable(e.value)};
+}();
+
 /// The commentaries of the collections that [explains] says are on [text].
 List<CatalogueEntry> commentariesOn(PackInfo text) {
   final base = basePackId(text.id);
-  return [
-    for (final (id, rows) in [
-      if (base == 'mishnah') ('mishnah-commentaries', on_mishnah.rows),
-      if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-'))
-        ('hebrew-law', law.rows),
-      if (base.startsWith('mishneh-torah.')) ('mishneh-torah-commentaries', on_maimonides.rows),
-      if (base.startsWith('sefaria.yerushalmi.')) ('yerushalmi-commentaries', on_jerusalem.rows),
-      if (base.startsWith('sefaria.bavli.')) ...const [
-        ('talmud-commentaries', on_talmud.rows),
-        ('talmud-novellae', more_on_talmud.rows),
-        ('talmud-acharonim', later_on_talmud.rows),
-      ],
-    ])
-      if (collections.firstWhere((c) => c.id == id) case final collection)
-        for (final row in const LineSplitter().convert(rows))
-          if (row.isNotEmpty)
-            if (collection.entry(Work(row)) case final entry when explains(entry.info(), text))
-              entry,
-  ];
+  if (base == 'mishnah') return _mishnahCommentaries;
+  if (base.startsWith('sefaria-classics.') || base.startsWith('hebrew-law.tur-')) {
+    return _hebrewLawCommentaries[base] ?? const [];
+  }
+  if (base.startsWith('mishneh-torah.')) {
+    return _mishnehTorahCommentaries[base] ?? const [];
+  }
+  if (base.startsWith('sefaria.yerushalmi.')) {
+    return _yerushalmiCommentaries[base] ?? const [];
+  }
+  if (base.startsWith('sefaria.bavli.')) {
+    return _bavliCommentaries[base] ?? const [];
+  }
+  return const [];
 }
 
 /// The entry that [CatalogueEntry.ticket] stands for.
 CatalogueEntry entryOf(String ticket) {
   final tab = ticket.indexOf('\t');
-  if (tab < 0) return catalogue.firstWhere((e) => e.info().id == ticket);
-  return collections
-      .firstWhere((c) => c.id == ticket.substring(0, tab))
-      .entry(Work(ticket.substring(tab + 1)));
+  if (tab < 0) return _catalogueById[ticket] ?? (throw StateError('No element'));
+  final collection = _collectionsById[ticket.substring(0, tab)] ?? (throw StateError('No element'));
+  return collection.entry(Work(ticket.substring(tab + 1)));
 }
 
 /// The entry of the catalogue or of a collection that gives the pack [id].
 Future<CatalogueEntry?> findEntry(String id) async {
-  final single = catalogue.where((e) => e.info().id == id).firstOrNull;
-  if (single != null) return single;
+  if (_catalogueById[id] case final single?) return single;
+  final dot = id.indexOf('.');
+  Collection? first;
+  if (dot > 0) {
+    first = _collectionsById[id.substring(0, dot)];
+    if (first != null) {
+      if ((await _worksById(first))[id] case final work?) return first.entry(work);
+    }
+  }
   for (final c in collections) {
-    final work = (await worksOf(c)).where((w) => w.id == id).firstOrNull;
-    if (work != null) return c.entry(work);
+    if (identical(c, first)) continue;
+    if ((await _worksById(c))[id] case final work?) return c.entry(work);
   }
   return null;
 }

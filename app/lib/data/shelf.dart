@@ -271,10 +271,10 @@ class Shelf extends ChangeNotifier
   }
 
   void recordReading(String id) {
+    final item = itemById(id);
     if (recentTexts.firstOrNull == id ||
-        !items.any(
-          (i) => i.info.id == id && const {'plain', 'bible'}.contains(i.info.references),
-        )) {
+        item == null ||
+        !const {'plain', 'bible'}.contains(item.info.references)) {
       return;
     }
     recentTexts = [id, ...recentTexts.where((other) => other != id && has(other)).take(4)];
@@ -434,9 +434,9 @@ class Shelf extends ChangeNotifier
     final others = marks.where((m) => m.text != mark.text || m.ref != mark.ref).toList();
     final pack = has(mark.text) ? await open(mark.text) : null;
     final count = pack?.passageCount ?? 0;
-    final at = {for (var i = 0; i < count; i++) pack!.refs[i]: i};
+    int pos(String ref) => pack == null ? count : (pack.find(ref).firstOrNull ?? count);
     final same = [...others.where((m) => m.text == mark.text), mark]
-      ..sort((a, b) => (at[a.ref] ?? count).compareTo(at[b.ref] ?? count));
+      ..sort((a, b) => pos(a.ref).compareTo(pos(b.ref)));
     marks = [...others.where((m) => m.text != mark.text), ...same];
     await _saveMarks();
   }
@@ -495,10 +495,9 @@ class Shelf extends ChangeNotifier
       for (final textId in touchedTexts) {
         if (!has(textId)) continue;
         final pack = await open(textId);
-        final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
-        byText[textId]!.sort(
-          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(at[b.ref] ?? pack.passageCount),
-        );
+        final count = pack.passageCount;
+        int pos(String ref) => pack.find(ref).firstOrNull ?? count;
+        byText[textId]!.sort((a, b) => pos(a.ref).compareTo(pos(b.ref)));
       }
       marks = [for (final list in byText.values) ...list];
       await _saveMarks();
@@ -1880,10 +1879,13 @@ class Shelf extends ChangeNotifier
     });
   }
 
-  static bool _sameWords(Pack a, Pack b) =>
-      a.tokenCount == b.tokenCount &&
-      a.passageCount == b.passageCount &&
-      [for (var p = 0; p < a.passageCount; p++) a.start(p) == b.start(p)].every((same) => same);
+  static bool _sameWords(Pack a, Pack b) {
+    if (a.tokenCount != b.tokenCount || a.passageCount != b.passageCount) return false;
+    for (var p = 0; p < a.passageCount; p++) {
+      if (a.start(p) != b.start(p)) return false;
+    }
+    return true;
+  }
 
   /// How often each text was stored.
   final _versions = <String, int>{};
@@ -1906,7 +1908,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> _findLemmas(String id, CancellationToken cancel) async {
-    final info = packs.firstWhere((p) => p.id == id);
+    final info = packById(id)!;
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
     cancel.throwIfCancelled();
     if (inflectionFor(info) case final tables? when _allowed(tables) && !has(tables.info().id)) {
@@ -1944,7 +1946,7 @@ class Shelf extends ChangeNotifier
     final sources = <Uint8List>[];
     // More words than these make it slower, and hardly better.
     var words = 0;
-    for (final i in _correctors(items.firstWhere((i) => i.info.id == id))) {
+    for (final i in _correctors(itemById(id)!)) {
       if (words > 3000000) break;
       words += i.words;
       sources.add(await _bytes(i.info.id));
@@ -2010,7 +2012,7 @@ class Shelf extends ChangeNotifier
     bool mishnah,
     MarkModel? selected,
   ) async {
-    final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
+    final info = packById(id)!, entry = marksFor(info)!;
     if (selected != null) {
       if (mishnah ||
           !markModelsFor(info.language).contains(selected) ||
@@ -2118,7 +2120,7 @@ class Shelf extends ChangeNotifier
       _adding(id, AidKind.meanings, (cancel) => _addMeanings(id, cancel));
 
   Future<void> _addMeanings(String id, CancellationToken cancel) async {
-    final text = packs.firstWhere((p) => p.id == id);
+    final text = packById(id)!;
     final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry, cancel: cancel);
     await _change(

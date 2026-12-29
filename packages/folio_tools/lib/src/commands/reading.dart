@@ -252,19 +252,47 @@ Json _searchOne(Pack pack, Query query, Json a, int limit) {
       throw UserError('Unknown order "$other": use text or relevance');
   }
   final language = pack.info.language;
+  final textLayer = pack.layer('text')!, afterLayer = pack.layer('after')!;
+  final singleForm = <int, String>{};
+  final plainGap = <int, bool>{};
+  bool isPlainGap(String s) {
+    for (var i = 0; i < s.length; i++) {
+      final c = s.codeUnitAt(i);
+      if (c >= 0x80 ||
+          (c >= 0x30 && c <= 0x39) ||
+          (c >= 0x41 && c <= 0x5A) ||
+          (c >= 0x61 && c <= 0x7A)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   final forms = <String, int>{};
   for (final h in hits) {
     for (final s in h.spans) {
-      final form = [
-        for (final w in wordsOf(pack.text(s.start, s.end), language)) fold(w, language),
-      ].join(' ');
+      final String form;
+      if (s.end == s.start + 1 &&
+          (plainGap[afterLayer.id(s.start)] ??= isPlainGap(afterLayer.value(s.start)))) {
+        final tid = textLayer.id(s.start);
+        form = singleForm[tid] ??= () {
+          final words = wordsOf(textLayer.value(s.start), language);
+          if (words.length == 1) return fold(words.first, language);
+          return [for (final w in words) fold(w, language)].join(' ');
+        }();
+      } else {
+        final words = wordsOf(pack.text(s.start, s.end), language);
+        form = words.length == 1
+            ? fold(words.first, language)
+            : [for (final w in words) fold(w, language)].join(' ');
+      }
       forms.update(form, (n) => n + 1, ifAbsent: () => 1);
     }
   }
   final common = forms.entries.toList()..sort((x, y) => y.value.compareTo(x.value));
   final distribution = <String, int>{};
   for (final h in hits) {
-    distribution.update(pack.refs[h.passage].split('.').first, (n) => n + 1, ifAbsent: () => 1);
+    distribution.update(pack.partOf(h.passage), (n) => n + 1, ifAbsent: () => 1);
   }
   return {
     'source': _source(pack.info),

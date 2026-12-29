@@ -5,6 +5,7 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/rendering.dart'
     show
+        ClearSelectionEvent,
         ScrollDirection,
         Selectable,
         SelectionEvent,

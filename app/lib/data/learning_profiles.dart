@@ -131,7 +131,7 @@ class LearningProfiles {
     LearningSession? Function()? checkpoint,
   }) => _serialLearning(() async {
     final current = await openLearningProfile();
-    final next = edit(LearningProfile.fromJson(current.toJson()));
+    final next = edit(current);
     final session = checkpoint == null ? _session : checkpoint();
     await _save(_profilePath(_learner), {...next.toJson(), 'session': ?session?.toJson()});
     _session = session;
@@ -139,13 +139,14 @@ class LearningProfiles {
   });
 
   Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
-      _writeLearning((profile) {
-        edit(profile);
-        return profile;
+      _writeLearning((current) {
+        final next = current.clone();
+        edit(next);
+        return next;
       });
 
   Future<void> replaceLearningProfile(LearningProfile profile) =>
-      _writeLearning((_) => LearningProfile.fromJson(profile.toJson()), checkpoint: () => null);
+      _writeLearning((_) => profile.clone(), checkpoint: () => null);
 
   Future<void> _checkpoint(LearningSession? next, bool Function() valid) =>
       _serialLearning(() async {
@@ -170,10 +171,11 @@ class LearningProfiles {
     LearningExercise card,
     LearningOutcome outcome,
     DateTime now,
-  ) => _writeLearning((p) {
+  ) => _writeLearning((current) {
     if (!identical(expected, _session)) throw StateError('Review session changed');
-    p.answer(card, outcome, now);
-    return p;
+    final next = current.clone();
+    next.answer(card, outcome, now);
+    return next;
   }, checkpoint: () => expected.advance(card, outcome));
 
   Future<void> toggleLearningOverlay() => _serialLearning(() async {

@@ -49,20 +49,30 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
 Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
     (await corpusFor(shelf)).workOf(factsOf(info));
 
+List<PackInfo>? _localCorpusPacks;
+Corpus<PackInfo>? _localCorpus;
+
 /// The books on this device of the work that [info] is a book of, in order, if
 /// books are texts of their own: `Lingua Latina V` to `X`.
 ({String title, List<String> ids})? booksHere(Shelf shelf, PackInfo info) {
   // The corpus is made of all texts here, so first a look at the title alone.
   if (workPartOf(info.title) == null) return null;
-  final work = Corpus.of(
-    shelf.packs.where((p) => const {'bible', 'plain'}.contains(p.references)),
-    factsOf,
-  ).workOf(factsOf(info));
+  final packs = shelf.packs;
+  final corpus = identical(_localCorpusPacks, packs) && _localCorpus != null
+      ? _localCorpus!
+      : (_localCorpus = Corpus.of(
+          (_localCorpusPacks = packs).where((p) => const {'bible', 'plain'}.contains(p.references)),
+          factsOf,
+        ));
+  final work = corpus.workOf(factsOf(info));
   if (work == null || work.partOf(info.id) == null) return null;
-  final language = info.language.split('-').first;
+  final dash = info.language.indexOf('-');
+  final language = dash < 0 ? info.language : info.language.substring(0, dash);
   final ids = [
     for (final p in work.variants)
-      if (p.language.split('-').first == language && work.partOf(p.id) != null) p.id,
+      if ((p.language.contains('-') ? p.language.split('-').first : p.language) == language &&
+          work.partOf(p.id) != null)
+        p.id,
   ];
   return ids.length < 2 ? null : (title: trTitle(work.title), ids: ids);
 }

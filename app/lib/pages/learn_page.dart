@@ -47,6 +47,37 @@ class _LearnPageState extends State<LearnPage> {
   final _answer = TextEditingController();
   LearningExercise? get _exercise => _cursor < _queue.length ? _queue[_cursor] : null;
 
+  LearningVocabulary? _statsDeck;
+  LearningProfile? _statsProfile;
+  ({LearningCoverage coverage, List<LearningWord> priorities, bool hasGloss})? _stats;
+
+  LearningVocabulary? _visibleDeck;
+  LearningProfile? _visibleProfile;
+  bool _visibleSavedOnly = false;
+  String _visibleFilter = '';
+  LearningKey? _visibleInitialKey;
+  List<LearningWord>? _visibleCache;
+
+  ({LearningCoverage coverage, List<LearningWord> priorities, bool hasGloss}) _deckStats(
+    LearningVocabulary deck,
+    LearningProfile profile,
+  ) {
+    final cached = _stats;
+    if (cached != null && identical(_statsDeck, deck) && identical(_statsProfile, profile)) {
+      return cached;
+    }
+    final coverage = deck.coverage(profile);
+    final priorities = coverage.unknownTypes > 0
+        ? deck.priorities(profile).take(5).toList()
+        : const <LearningWord>[];
+    final hasGloss = cached != null && identical(_statsDeck, deck)
+        ? cached.hasGloss
+        : deck.analysed > 0 && deck.words.any((word) => word.gloss.isNotEmpty);
+    _statsDeck = deck;
+    _statsProfile = profile;
+    return _stats = (coverage: coverage, priorities: priorities, hasGloss: hasGloss);
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -203,17 +234,37 @@ class _LearnPageState extends State<LearnPage> {
     _ranking = null;
   }
 
-  Iterable<LearningWord> _visibleWords(LearningVocabulary deck, LearningProfile profile) {
-    final initial = deck.word(widget.initialKey?.id ?? '');
-    return (initial == null ? deck.words : [initial, ...deck.words.where((w) => w != initial)])
-        .where(
-          (w) =>
-              (!_savedOnly || profile.saved(w.key)) &&
-              (_filter.isEmpty ||
-                  w.key.lemma.toLowerCase().contains(_filter) ||
-                  w.gloss.toLowerCase().contains(_filter)),
-        )
-        .take(50);
+  List<LearningWord> _visibleWords(LearningVocabulary deck, LearningProfile profile) {
+    final cached = _visibleCache;
+    final initialKey = widget.initialKey;
+    if (cached != null &&
+        identical(_visibleDeck, deck) &&
+        identical(_visibleProfile, profile) &&
+        _visibleSavedOnly == _savedOnly &&
+        _visibleFilter == _filter &&
+        identical(_visibleInitialKey, initialKey)) {
+      return cached;
+    }
+    bool matches(LearningWord w) =>
+        (!_savedOnly || profile.saved(w.key)) &&
+        (_filter.isEmpty ||
+            w.key.lemma.toLowerCase().contains(_filter) ||
+            w.gloss.toLowerCase().contains(_filter));
+
+    final initial = initialKey == null ? null : deck.word(initialKey.id);
+    final out = <LearningWord>[];
+    if (initial != null && matches(initial)) out.add(initial);
+    for (final w in deck.words) {
+      if (out.length == 50) break;
+      if (w == initial || !matches(w)) continue;
+      out.add(w);
+    }
+    _visibleDeck = deck;
+    _visibleProfile = profile;
+    _visibleSavedOnly = _savedOnly;
+    _visibleFilter = _filter;
+    _visibleInitialKey = initialKey;
+    return _visibleCache = out;
   }
 
   Future<void> _learners(Shelf shelf) async {
@@ -678,7 +729,8 @@ class _LearnPageState extends State<LearnPage> {
   }
 
   Widget _coverage(LearningVocabulary deck, LearningProfile profile) {
-    final c = deck.coverage(profile);
+    final stats = _deckStats(deck, profile);
+    final c = stats.coverage;
     final pct = c.fraction == null ? '—' : '${(100 * c.fraction!).toStringAsFixed(1)}%';
     return Card(
       child: Padding(
@@ -700,7 +752,8 @@ class _LearnPageState extends State<LearnPage> {
             ),
             if (c.unknownTypes > 0)
               Text(
-                '${tr('Study next')} · ${deck.priorities(profile).take(5).map((w) => '${w.key.lemma} ×${w.count}').join(', ')}',
+                '${tr('Study next')} · '
+                '${stats.priorities.map((w) => '${w.key.lemma} ×${w.count}').join(', ')}',
               ),
             Text(tr('Vocabulary coverage is not a comprehension score.')),
           ],
@@ -742,6 +795,7 @@ class _LearnPageState extends State<LearnPage> {
             );
     }
     final word = deck.word(e.key.id);
+    final fam = word != null && _revealed ? deck.family(word) : const <LearningWord>[];
     final title = deck.sourcePack(e.edition)?.info.shownTitle ?? e.edition;
     return Card(
       child: Padding(
@@ -838,9 +892,10 @@ class _LearnPageState extends State<LearnPage> {
             if (word != null && _revealed) ...[
               if (shelf.learningProfile?.mnemonic(word.key) case final aid?) Text(aid),
               Text('${word.key.lemma} · ${word.count} ${tr('occurrences')}'),
-              if (deck.family(word).isNotEmpty)
+              if (fam.isNotEmpty)
                 Text(
-                  '${tr('Attested root family')}: ${deck.family(word).map((w) => w.key.lemma).take(12).join(', ')}',
+                  '${tr('Attested root family')}: '
+                  '${fam.map((w) => w.key.lemma).take(12).join(', ')}',
                 ),
             ],
           ],
@@ -876,7 +931,7 @@ class _LearnPageState extends State<LearnPage> {
                     unawaited(_importProfile(shelf));
                   case 'summary':
                     if (deck != null) {
-                      final c = deck.coverage(profile);
+                      final c = _deckStats(deck, profile).coverage;
                       unawaited(
                         Clipboard.setData(
                           ClipboardData(
@@ -1040,7 +1095,7 @@ class _LearnPageState extends State<LearnPage> {
             _coverage(deck, profile),
             if (deck.analysed == 0)
               Text(tr('No supplied lemma layer in this text. Analyse it before vocabulary study.')),
-            if (deck.analysed > 0 && !deck.words.any((word) => word.gloss.isNotEmpty))
+            if (deck.analysed > 0 && !_deckStats(deck, profile).hasGloss)
               Text(
                 tr(
                   'No gloss layer. Use the existing word meanings tools before translation drills.',
@@ -1226,104 +1281,109 @@ class _LearnPageState extends State<LearnPage> {
                 ),
                 onTap: () => showDialog<void>(
                   context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text(w.key.lemma),
-                    content: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(w.gloss),
-                          if (profile.mnemonic(w.key) case final aid?) Text(aid),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                              unawaited(_editMnemonic(shelf, w));
-                            },
-                            child: Text(tr('Personal memory aid')),
-                          ),
-                          TextButton.icon(
-                            icon: const Icon(Icons.volume_up),
-                            label: Text(tr('Device pronunciation')),
-                            onPressed: () {
-                              Navigator.pop(context);
-                              unawaited(_pronounce(w));
-                            },
-                          ),
-                          Text(w.forms.keys.join(', ')),
-                          if (w.inflections.isNotEmpty)
-                            ExpansionTile(
-                              title: Text(
-                                '${tr('Attested inflections')} (${w.inflections.length})',
-                              ),
-                              children: [
-                                for (final f in w.inflections.take(20))
-                                  ListTile(
-                                    title: Text(f.form),
-                                    subtitle: Text(
-                                      [
-                                        f.pos,
-                                        f.morph,
-                                        '${f.source.edition} ${f.source.ref}',
-                                      ].where((part) => part.isNotEmpty).join(' · '),
-                                    ),
-                                    trailing: Text('${f.count}'),
-                                    onTap: () {
-                                      Navigator.pop(context);
-                                      unawaited(_openExample(shelf, deck, w.key, f.source));
-                                    },
-                                  ),
-                                if (w.inflections.length > 20)
-                                  Text(tr('First 20 forms shown; all are available in the CLI.')),
-                              ],
-                            ),
-                          for (final link in w.key.lexicalLinks)
-                            ListTile(
-                              title: Text(
-                                '${link.lemma} → ${link.related} (${link.relatedLanguage})',
-                              ),
-                              subtitle: Text(
-                                '${switch (link.relation) {
-                                  LexicalRelation.derivative => tr('Derived from'),
-                                  LexicalRelation.compound => tr('Compound element'),
-                                  LexicalRelation.cognate => tr('Cognate'),
-                                }} · ${Uri.parse(link.source).host}',
-                              ),
-                              trailing: const Icon(Icons.open_in_new),
-                              onTap: () async {
-                                if (!await launchUrl(Uri.parse(link.source))
-                                        .catchError((_) => false) &&
-                                    mounted) {
-                                  _message(link.source);
-                                }
-                              },
-                            ),
-                          if (w.roots.isNotEmpty)
-                            Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
-                          if (deck.family(w).isNotEmpty)
-                            Text(deck.family(w).map((a) => a.key.lemma).join(', ')),
-                          for (final e in w.attestations)
-                            TextButton.icon(
+                  builder: (context) {
+                    final fam = deck.family(w);
+                    return AlertDialog(
+                      title: Text(w.key.lemma),
+                      content: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(w.gloss),
+                            if (profile.mnemonic(w.key) case final aid?) Text(aid),
+                            TextButton(
                               onPressed: () {
                                 Navigator.pop(context);
-                                unawaited(_openExample(shelf, deck, w.key, e));
+                                unawaited(_editMnemonic(shelf, w));
                               },
-                              icon: const Icon(Icons.menu_book),
-                              label: Text(
-                                [
-                                  deck.sourcePack(e.edition)?.info.shownTitle ?? e.edition,
-                                  e.ref,
-                                  e.form,
-                                  if (e.gloss.isNotEmpty) e.gloss,
-                                ].join(' · '),
-                              ),
+                              child: Text(tr('Personal memory aid')),
                             ),
-                        ],
+                            TextButton.icon(
+                              icon: const Icon(Icons.volume_up),
+                              label: Text(tr('Device pronunciation')),
+                              onPressed: () {
+                                Navigator.pop(context);
+                                unawaited(_pronounce(w));
+                              },
+                            ),
+                            Text(w.forms.keys.join(', ')),
+                            if (w.inflections.isNotEmpty)
+                              ExpansionTile(
+                                title: Text(
+                                  '${tr('Attested inflections')} (${w.inflections.length})',
+                                ),
+                                children: [
+                                  for (final f in w.inflections.take(20))
+                                    ListTile(
+                                      title: Text(f.form),
+                                      subtitle: Text(
+                                        [
+                                          f.pos,
+                                          f.morph,
+                                          '${f.source.edition} ${f.source.ref}',
+                                        ].where((part) => part.isNotEmpty).join(' · '),
+                                      ),
+                                      trailing: Text('${f.count}'),
+                                      onTap: () {
+                                        Navigator.pop(context);
+                                        unawaited(_openExample(shelf, deck, w.key, f.source));
+                                      },
+                                    ),
+                                  if (w.inflections.length > 20)
+                                    Text(tr('First 20 forms shown; all are available in the CLI.')),
+                                ],
+                              ),
+                            for (final link in w.key.lexicalLinks)
+                              ListTile(
+                                title: Text(
+                                  '${link.lemma} → ${link.related} (${link.relatedLanguage})',
+                                ),
+                                subtitle: Text(
+                                  '${switch (link.relation) {
+                                    LexicalRelation.derivative => tr('Derived from'),
+                                    LexicalRelation.compound => tr('Compound element'),
+                                    LexicalRelation.cognate => tr('Cognate'),
+                                  }} · ${Uri.parse(link.source).host}',
+                                ),
+                                trailing: const Icon(Icons.open_in_new),
+                                onTap: () async {
+                                  if (!await launchUrl(Uri.parse(link.source))
+                                          .catchError((_) => false) &&
+                                      mounted) {
+                                    _message(link.source);
+                                  }
+                                },
+                              ),
+                            if (w.roots.isNotEmpty)
+                              Text('${tr('Attested roots')}: ${w.roots.join(', ')}'),
+                            if (fam.isNotEmpty) Text(fam.map((a) => a.key.lemma).join(', ')),
+                            for (final e in w.attestations)
+                              TextButton.icon(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                  unawaited(_openExample(shelf, deck, w.key, e));
+                                },
+                                icon: const Icon(Icons.menu_book),
+                                label: Text(
+                                  [
+                                    deck.sourcePack(e.edition)?.info.shownTitle ?? e.edition,
+                                    e.ref,
+                                    e.form,
+                                    if (e.gloss.isNotEmpty) e.gloss,
+                                  ].join(' · '),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                    actions: [
-                      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
-                    ],
-                  ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(tr('Close')),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
           ],

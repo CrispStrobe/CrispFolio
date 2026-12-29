@@ -487,6 +487,58 @@ class _ReadingAidsState extends State<ReadingAids> {
   bool _asked = false;
   CatalogueEntry? _edition;
 
+  Pack? _aidsPack;
+  List<String>? _aidsReaders;
+  bool? _aidsForStore;
+  CatalogueEntry? _aidsEdition;
+  Set<AidKind>? _aidsKinds;
+  List<Aid> _cachedAids = const [];
+
+  static bool _sameList(List<String>? a, List<String> b) {
+    if (identical(a, b)) return true;
+    if (a == null || a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  static bool _sameKinds(Set<AidKind>? a, Set<AidKind>? b) {
+    if (identical(a, b)) return true;
+    if (a == null || b == null || a.length != b.length) return false;
+    for (final k in a) {
+      if (!b.contains(k)) return false;
+    }
+    return true;
+  }
+
+  List<Aid> _aidsFor(Shelf shelf) {
+    final pack = widget.pack;
+    final readers = shelf.readers;
+    final forStore = shelf.forStore;
+    final edition = _edition;
+    final kinds = widget.kinds;
+    if (identical(_aidsPack, pack) &&
+        _sameList(_aidsReaders, readers) &&
+        _aidsForStore == forStore &&
+        identical(_aidsEdition, edition) &&
+        _sameKinds(_aidsKinds, kinds)) {
+      return _cachedAids;
+    }
+    _aidsPack = pack;
+    _aidsReaders = List<String>.of(readers);
+    _aidsForStore = forStore;
+    _aidsEdition = edition;
+    _aidsKinds = kinds == null ? null : Set<AidKind>.of(kinds);
+    return _cachedAids = aidsFor(
+      pack.info,
+      readers: readers,
+      canHold: shelf.canHold,
+      edition: edition,
+      kinds: kinds,
+    );
+  }
+
   static const _modelKinds = {
     AidKind.points,
     AidKind.analysis,
@@ -516,13 +568,7 @@ class _ReadingAidsState extends State<ReadingAids> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.pack.info;
     final byKind = <AidKind, List<Aid>>{};
-    for (final a in aidsFor(
-      info,
-      readers: shelf.readers,
-      canHold: shelf.canHold,
-      edition: _edition,
-      kinds: widget.kinds,
-    )) {
+    for (final a in _aidsFor(shelf)) {
       if ((!shelf.forStore || a.storeSafe) &&
           !(widget.missing && shelf.has(a.id)) &&
           isOffered(a, widget.pack)) {

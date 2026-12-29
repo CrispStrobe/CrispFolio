@@ -13,7 +13,7 @@ import 'typed.dart';
 /// Whether the reader can write into [pack] what manuscripts have. The text of a manuscript that was
 /// made from an edition is no file of its own.
 bool canEditReadings(Shelf shelf, Pack pack) =>
-    shelf.packs.any((p) => p.id == pack.info.id) &&
+    shelf.has(pack.info.id) &&
     stateOfId(pack.info.id) == null &&
     !const {'lexicon', 'forms', crossReferences}.contains(pack.info.references);
 

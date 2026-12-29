@@ -342,6 +342,46 @@ void main() {
     expect(mismatch, isA<BesideNeedsMatching>());
   });
 
+  testWidgets('revising a link updates interlinear text in place and after remount', (
+    tester,
+  ) async {
+    final source = Pack.open(
+      (PackBuilder(info('g', 'grc', 'plain'))
+            ..passage('1')
+            ..token('λόγος'))
+          .build(),
+    );
+    final target = Pack.open(
+      (PackBuilder(info('l', 'la', 'plain'))
+            ..passage('1')
+            ..token('verbum', layers: {linkLayer('g'): '1'}))
+          .build(),
+    );
+    Future<void> display(bool linked) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SelectionArea(
+            child: InterlinearText(
+              pack: source,
+              translation: target,
+              units: interlinear(source, 0, linked ? target : null),
+              size: 18,
+              onWord: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await display(false);
+    expect(find.text('verbum', findRichText: true), findsNothing);
+    await display(true);
+    expect(find.text('verbum', findRichText: true), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await display(false);
+    expect(find.text('verbum', findRichText: true), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('tapping any word column in InterlinearText selects its exact token', (tester) async {
     final pack = Pack.open(
       (PackBuilder(info('gr', 'grc', 'bible'))

@@ -146,7 +146,7 @@ typedef _PlainKey = (int, int, String, bool, bool, bool, bool, int);
 // Let the cache go with its book. A global map keyed by Pack retains all
 // of the book's text and indexes after the shelf evicts the book.
 final _plainCaches = Expando<Map<_PlainKey, String>>();
-const _plainCacheMax = 128;
+const _plainCacheMax = 512;
 
 class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and its rendered length.

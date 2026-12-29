@@ -139,7 +139,7 @@ enum OriginalLine {
 /// The words of [original] below those of a translation of it. Each has its
 /// number in the verse, because they stand in the order of the translation.
 class OriginalWords {
-  OriginalWords(Pack translation, int passage, this.original) {
+  OriginalWords(Pack translation, int passage, this.original) : _morph = original.layer('morph') {
     final after = original.layer('after')!;
     var number = 0;
     for (final p in alongside(translation, passage, original)) {
@@ -155,6 +155,7 @@ class OriginalWords {
   }
 
   final Pack original;
+  final Layer? _morph;
 
   /// For each token the number of its written word.
   final _numbers = <int, int>{};
@@ -199,21 +200,21 @@ class OriginalWords {
             OriginalLine.lemma => _joined(original, from, to, 'lemma', ' + '),
             OriginalLine.grammar => [
               for (var t = from; t < to; t++)
-                if (_code(t).isNotEmpty) shortMorphology(_code(t)),
+                if (_code(t) case final c when c.isNotEmpty) shortMorphology(c),
             ].join('/'),
             OriginalLine.strong => _joined(original, from, to, 'strong', '/'),
           } ??
           '',
   ].where((s) => s.isNotEmpty).join(line == OriginalLine.transliteration ? ' ' : ' · ');
 
-  String _code(int token) => original.layer('morph')?.value(token) ?? '';
+  String _code(int token) => _morph?.value(token) ?? '';
 
   /// The abbreviations that [OriginalLine.grammar] has for this verse, and what
   /// they mean.
   Map<String, String> get grammar => {
     for (final t in _numbers.keys)
-      if (_code(t).isNotEmpty)
-        shortMorphology(_code(t)): ?explainMorphology(_code(t), original.info.language),
+      if (_code(t) case final c when c.isNotEmpty)
+        shortMorphology(c): ?explainMorphology(c, original.info.language),
   };
 }
 

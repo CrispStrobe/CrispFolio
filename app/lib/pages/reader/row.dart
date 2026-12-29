@@ -98,6 +98,7 @@ class _RowStyle {
       ).copyWith(color: variant);
       otherHasEdition[p] = showEdition && p.hasLayer(editionLayer);
       otherDiplomatic[p] = !showEdition && hasDiplomaticAnnotations(p);
+      otherHasEditorialAlignment[p] = registeredEditorialAlignment(pack, p) != null;
       final arabic = isArabic(p.info.language);
       otherIsArabic[p] = arabic;
       if (arabicMetre && arabic) {
@@ -133,6 +134,7 @@ class _RowStyle {
   final otherTitleStyles = <Pack, TextStyle>{};
   final otherHasEdition = <Pack, bool>{};
   final otherDiplomatic = <Pack, bool>{};
+  final otherHasEditorialAlignment = <Pack, bool>{};
   final otherIsArabic = <Pack, bool>{};
   late final bool bySentence,
       showPoints,
@@ -158,6 +160,9 @@ class _RowStyle {
   bool isDiplomaticOf(Pack pack, bool isSource) => isSource
       ? sourceDiplomatic
       : (otherDiplomatic[pack] ?? (!showEdition && hasDiplomaticAnnotations(pack)));
+
+  bool hasEditorialAlignmentOf(Pack pack, Pack other) =>
+      otherHasEditorialAlignment[other] ?? registeredEditorialAlignment(pack, other) != null;
 
   bool isArabicOf(Pack pack, bool isSource) =>
       isSource ? sourceIsArabic : (otherIsArabic[pack] ?? isArabic(pack.info.language));
@@ -239,10 +244,11 @@ class _RowLayoutCache {
     final only = beside == null
         ? const (before: <int>[], after: <int>[])
         : onlyBeside(pack, passage, beside);
-    final otherTitles = <String>[
-      if (beside != null)
-        for (final q in beginningBeside(pack, passage, beside)) ..._RowState._titles(beside, q),
-    ];
+    final otherTitles = beside == null || (beside.annotations.isEmpty && !isQuran(beside))
+        ? const <String>[]
+        : <String>[
+            for (final q in beginningBeside(pack, passage, beside)) ..._RowState._titles(beside, q),
+          ];
     final units = view == ReadingView.words
         ? interlinear(pack, passage, besideLinked ? beside : null)
         : const <InterlinearUnit>[];
@@ -644,7 +650,7 @@ class _RowState extends State<_Row> {
     final showRef =
         part.from == otherPack.start(passage) &&
         (alone ||
-            registeredEditorialAlignment(widget.pack, otherPack) != null ||
+            rs.hasEditorialAlignmentOf(widget.pack, otherPack) ||
             otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]);
     final doubt = part.to == otherPack.end(passage)
         ? _doubt(rs.theme, otherPack, passage, notes)
