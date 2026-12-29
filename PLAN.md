@@ -17,13 +17,15 @@ Active, scoped work ahead for CrispFolio.
 
 ## Parallel reader integration · 29 December 2026
 
-Use three parallel contributors and one integration owner. Verify against
-`#/read/vulgata,luther/GEN.1.1` with a fresh profile and with downloads.
+Three contributors worked in parallel with one integration owner. A fresh
+Chromium profile opened `#/read/vulgata,luther/GEN.1.1` from the local web
+build using the Pages archives for both editions.
 
-- [ ] **Editions** Share eligible editions across the parallel picker and selected passage, including Elberfelder. Distinguish downloads from installed texts, respect coverage and rights, and reuse section alignment when identifiers differ.
-- [ ] **Translation** Compare CrispDeck providers. Identify the source, target and result location for each explicit translation request, including Glossa ordinaria notes.
-- [ ] **Latin** Trace word taps through CrispNLP, test the full grammatical reading of *creavit*, check model licences and evaluate optional vowel length marks with crisp-diacritics.
-- [ ] **Reader and integration** Move study filters into the action row, make both column titles selectors, preserve the passage, reconcile outstanding branches and PRs with main, and run regression checks before publishing.
+- [x] **Editions** The toolbar, column headings and passage study share downloadable Bibles by book and licence. Genesis offered 46 downloads with Vulgata and Luther installed. Search includes Elberfelder. The reader checks exact passage mappings in installed editions.
+- [x] **Translation** The study pane identifies the passage or note, target language and result location. Choose Lingva, MyMemory, a configured provider or a compatible local model. Tests use a recording service.
+- [x] **Latin** The [offline analyzer](docs/LATIN_WORDS.md) identified *creāvit* from *creo* in Chromium. Native CrispNLP can inspect the selected token. Its CLI integration was tested with fixtures.
+- [x] **Reader and integration** Study filters share the bookmark row. Column changes retain the mapped passage and support swapping editions. Integrated the development branches and PRs #203, #230, #233 and #247. The Pages output and the staging-only Thaqalayn archive stay separate.
+- [ ] **Follow-up** Verify the native model on a release build. Evaluate contextual vowel length on independent prose and verse before offering a Latin display layer. Verify reader pins separately for the [Radak witnesses](docs/OTZAR_RADAK.md) and historical author batch. The [multilingual Otzar batch](docs/OTZAR_NEXT.md) has a verified receipt.
 
 ## 1. Releases, Web & Platform Packaging
 
