@@ -38,6 +38,36 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  test('direct readings follow catalogue type and store restrictions', () async {
+    final full = await shelfWith([], forStore: false);
+    final store = await shelfWith([], forStore: true);
+    expect(standaloneReading(full, 'munqidh')?.id, 'munqidh');
+    expect(standaloneReading(store, 'munqidh'), isNull);
+    expect(standaloneReading(full, 'quran'), isNull);
+    expect(standaloneReading(full, 'missing-id'), isNull);
+    final other = catalogue.firstWhere(
+      (e) => !const {'plain', 'bible'}.contains(e.info().references),
+    );
+    expect(standaloneReading(full, other.info().id), isNull);
+  });
+
+  testWidgets('a direct Arabic link offers the book before looking up related editions', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([], forStore: false);
+    await show(tester, shelf, desktop, route: '/read/munqidh,munqidh-en-machine/1.1');
+    expect(find.text('Download and read'), findsOneWidget);
+    expect(find.textContaining('opens at 1.1'), findsOneWidget);
+    final more = find.widgetWithText(TextButton, 'Translations and other editions');
+    expect(more, findsOneWidget);
+    await tester.ensureVisible(more);
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    expect(more, findsNothing);
+    expect(find.text('Download and read'), findsOneWidget);
+    expect(shelf.downloads, isEmpty);
+  });
+
   testWidgets('a restricted Quran offer opens a local file prompt without a corpus download', (
     tester,
   ) async {

@@ -15,55 +15,79 @@ class _MissingText extends StatefulWidget {
 class _MissingTextState extends State<_MissingText> {
   Future<(CorpusWork, CorpusText?)?>? _known;
 
-  bool? _restricted;
+  CorpusText? _direct;
+  (String, bool)? _lookup;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(_MissingText oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.id != oldWidget.id) _resolve();
+  }
+
+  void _resolve() {
     final shelf = ShelfScope.of(context);
-    if (_restricted != shelf.forStore) {
-      _restricted = shelf.forStore;
-      _known = knownText(shelf, widget.id);
-    }
+    final lookup = (widget.id, shelf.forStore);
+    if (_lookup == lookup) return;
+    _lookup = lookup;
+    _direct = standaloneReading(shelf, widget.id);
+    _known = _direct == null ? knownText(shelf, widget.id) : null;
   }
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     return FutureBuilder(
+      key: ValueKey(_lookup),
       future: _known,
       builder: (context, found) {
-        if (found.connectionState != ConnectionState.done) {
+        if (_direct == null && found.connectionState != ConnectionState.done) {
           return Scaffold(
             appBar: AppBar(),
             body: const Center(child: CircularProgressIndicator()),
           );
         }
-        if (found.hasError) {
+        void loadEditions() {
+          final lookup = knownText(shelf, widget.id);
+          setState(() {
+            _known = lookup;
+          });
+        }
+
+        final retry = TextButton.icon(
+          icon: const Icon(Icons.refresh),
+          label: Text(tr('Retry')),
+          onPressed: loadEditions,
+        );
+        if (_direct == null && found.hasError) {
           return PageFrame(
             title: tr('Text'),
             children: [
               Message(explain(found.error!), icon: Icons.error_outline),
-              TextButton.icon(
-                icon: const Icon(Icons.refresh),
-                label: Text(tr('Retry')),
-                onPressed: () => setState(() => _known = knownText(shelf, widget.id)),
-              ),
+              retry,
             ],
           );
         }
-        final (work, text) = found.data ?? (null, null);
+        final work = found.data?.$1;
+        final text = _direct ?? found.data?.$2;
+        final author = work?.author ?? text?.info.author ?? '';
+        final title = work?.title ?? text?.info.title;
         final entry = text?.entry;
         final loading = shelf.downloads.containsKey(widget.id);
         final others = work == null
             ? null
             : WorkTexts(work, reading: entry?.info(), without: {widget.id});
         return PageFrame(
-          title: work?.shownTitle ?? tr('Text'),
+          title: work?.shownTitle ?? text?.info.shownTitle ?? tr('Text'),
           actions: const [LanguageMenu(), SizedBox(width: 8)],
           children: [
-            if (work != null && work.author != work.title && work.author.isNotEmpty)
-              Text(shownAuthor(work.author), style: theme.titleMedium),
+            if (author != title && author.isNotEmpty)
+              Text(shownAuthor(author), style: theme.titleMedium),
             if (entry == null)
               Message(tr('The text "{0}" is not installed', [widget.id]))
             else ...[
@@ -90,7 +114,21 @@ class _MissingTextState extends State<_MissingText> {
                   ),
                 ),
             ],
-            if (others != null) ...[
+            if (_direct != null && _known == null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.library_books_outlined),
+                  label: Text(tr('Translations and other editions')),
+                  onPressed: loadEditions,
+                ),
+              )
+            else if (found.connectionState == ConnectionState.waiting)
+              const LinearProgressIndicator()
+            else if (found.hasError) ...[
+              Message(explain(found.error!), icon: Icons.error_outline),
+              retry,
+            ] else if (others != null) ...[
               if (others.work.variants.any(others.shows))
                 Padding(
                   padding: const EdgeInsets.only(top: 28),

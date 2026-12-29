@@ -6,6 +6,7 @@ import 'package:folio_import/folio_import.dart';
 
 import '../pages/medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import '../words/words.dart';
+import 'catalogue_cache.dart';
 import 'shelf.dart';
 
 /// Collections whose files this platform can fetch.
@@ -75,6 +76,20 @@ Corpus<PackInfo>? _localCorpus;
         p.id,
   ];
   return ids.length < 2 ? null : (title: trTitle(work.title), ids: ids);
+}
+
+/// A direct link to a standalone reading needs no deferred collection indexes.
+/// Keep the same reading types and distribution checks as [corpusFor]. The
+/// shared lookup also contains hadith entries outside the standalone list.
+CorpusText? standaloneReading(Shelf shelf, String id) {
+  final hit = catalogueLookup()[id];
+  if (hit == null ||
+      !catalogue.contains(hit.entry) ||
+      !const {'bible', 'plain'}.contains(hit.info.references) ||
+      !hit.info.licence.availableInCorpus(forStore: storeBuild || shelf.forStore)) {
+    return null;
+  }
+  return CorpusText.single(hit.entry);
 }
 
 /// What is known of the text with [id], which is not installed: its work and,

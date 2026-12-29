@@ -1103,6 +1103,8 @@ const germanMessages = {
   'Vetera Novis · multilingual editions': 'Vetera Novis · mehrsprachige Ausgaben',
   'Individually licensed multilingual editions and source section views (Tier A).':
       'Einzeln lizenzierte mehrsprachige Ausgaben und Ansichten nach Quellenabschnitten (Stufe A).',
+  'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection':
+      'Je nach Auswahl gemeinfrei, CC BY, CC BY-SA oder CC BY-NC-SA',
   'Public domain, CC0 or CC BY by edition': 'Gemeinfrei, CC0 oder CC BY je nach Ausgabe',
   'Vetera Novis · multilingual editions (restricted open)':
       'Vetera Novis · mehrsprachige Ausgaben (eingeschränkt offen)',
