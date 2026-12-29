@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Parallel reading](ARISTOTLE_EDITIONS.md).** Moved the choice of
+  continuous or end-of-scroll updates and the opt-in paragraph estimates
+  into Scroll options. A drag test checks both directions before pointer
+  release with Arabic and English wrapped at different widths. The hosted
+  reader run passed 32 tests. The package run passed 716 with three skips.
+- **[Alignment details](ALIGNMENT_BENCHMARKS.md).** The built-in statistical
+  method has an information button with counts for the selected direction,
+  a linked source, evaluation method and attribution. Unsupported pairs
+  have no borrowed scores. The matching method and active links stay intact.
+- **[Verse analysis](HEXAMETER.md#homeric-lines-embedded-in-plato).** Added
+  checks for 36 Homeric quotations and 61 shifted spans in Plato. Added a
+  compact Latin quantity export and a frequency-loss audit. Kept the standard
+  ordering after the comparison. The miniature Python fixtures passed.
+- **Catalogue validation.** Added record-level limits for the Otzar audit
+  and commentary supplement. The held Hebrew edition remains excluded from
+  parallel reading, including when estimated alignment is allowed.
+
 - **[Pages release 9c1721fe](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472847903).**
   Passed 544 Dart and 200 Flutter tests with six skips. Verified all 237
   tracked files and 84 model entries on Pages. Live Chromium opened Lane

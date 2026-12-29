@@ -219,10 +219,11 @@ TEI export with distinct references.
 ### Independent panes, sentence proposals and lexical evidence
 
 The reader can open two independent, lazily rendered edition panes from
-**Compare with an installed text**. The lock follows the last manually
-scrolled pane at scroll end, or, with **Follow visible words while scrolling**,
-during scrolling. The source position uses the rendered paragraph's UTF-16
-token range at a reading line 14% down the viewport (also for RTL text); the
+**Compare with an installed text**. Turn on **Synchronize after scrolling**
+to follow the last pane you moved. Under **Scroll options**, select
+**Follow visible words while scrolling** for continuous updates. The
+source position uses the rendered paragraph’s UTF-16 token range at a
+reading line 14% down the viewport, including right-to-left text. The
 target reveals the actual rendered token or, for passage-only evidence, the
 passage. Updates are throttled to 80 ms, coalesced after layout, and guarded
 against programmatic feedback and stale jumps. Only unambiguous stored sure

@@ -38,7 +38,7 @@ def main():
                     )
                     page = context.new_page()
 
-                    def change(route, early=early):
+                    def change(route):
                         response = route.fetch()
                         route.fulfill(response=response, body=with_hint(response.text(), early))
 
