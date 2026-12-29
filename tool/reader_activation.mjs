@@ -3,7 +3,7 @@
 // waitForFunction accepts the Promise itself as truthy for an async predicate.
 import {setTimeout as delay} from 'node:timers/promises';
 
-export async function waitForReaderActivation(monitor, {site, firstKey, secondKey},
+export async function waitForReaderActivation(monitor, {site, secondKey},
     {timeout = 45000, interval = 100} = {}) {
   const end = Date.now() + timeout;
   let state;
@@ -14,13 +14,13 @@ export async function waitForReaderActivation(monitor, {site, firstKey, secondKe
       const keys = (await caches.keys()).filter(key => key.startsWith(prefix));
       return {
         active: registration?.active?.state,
-        waiting: !!registration?.waiting,
+        waiting: registration?.waiting?.state,
+        installing: registration?.installing?.state,
         keys: keys.map(key => key.slice(prefix.length)),
       };
     }, site);
-    if (state.active === 'activated' && !state.waiting &&
-        state.keys.includes(secondKey) && !state.keys.includes(firstKey) &&
-        !state.keys.includes('interrupted') && !state.keys.includes('mixed')) return;
+    if (state.active === 'activated' && !state.waiting && !state.installing &&
+        state.keys.length === 1 && state.keys[0] === secondKey) return;
     if (Date.now() >= end) break;
     await delay(interval);
   } while (true);

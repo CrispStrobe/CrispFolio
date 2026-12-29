@@ -125,12 +125,7 @@ try {
     const served = await response.headerValue('x-test-shell');
     if (offlineOnly && served !== 'second') {
       console.error('Unexpected offline response', served, response.url());
-      for (const worker of context.serviceWorkers()) {
-        console.error('Running worker', await worker.evaluate(async () => {
-          const index = await caches.match('./index.html', {cacheName: CACHE_NAME});
-          return [CACHE_NAME, index?.headers.get('x-test-shell'), await caches.keys()];
-        }).catch(error => error.message));
-      }
+      console.error('Remaining caches', await p.evaluate(() => caches.keys()));
     }
     assert.equal(served, offlineOnly ? 'second' : 'first');
     await p.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
@@ -237,10 +232,10 @@ try {
   assert.equal(await reloaded.headerValue('x-test-shell'), 'first');
   await first.close();
   assert.equal(await second.evaluate(async () =>
-    !!(await navigator.serviceWorker.ready).waiting), true);
+    (await navigator.serviceWorker.getRegistration())?.waiting?.state), 'installed');
   console.log('Interrupted update rejected, working shell retained while a tab was open');
   await second.close();
-  await waitForReaderActivation(monitor, {site, firstKey, secondKey});
+  await waitForReaderActivation(monitor, {site, secondKey});
   // Check the installed bytes independently of navigation. The monitor
   // lives outside the worker scope, so inspecting Cache Storage here does
   // not create a controlled tab or interfere with activation.
