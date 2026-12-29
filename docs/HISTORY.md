@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release 2342dc36](https://github.com/CrispStrobe/CrispFolio/actions/runs/52508869521).**
+  Passed 591 Dart and 299 Flutter tests with six skips. The release checks
+  now include Bible editions, Quran study, Latin word lookup and navigation.
+  Verified 241 files and 86 catalogue entries on Pages. Lane opened with
+  the headword on the first click and reopened with the saved text.
+  Chromium rejected stale HTML and reopened the Arabic text offline after
+  a browser restart. In one run per viewport, opening word details took
+  62 ms on desktop and 138 ms in mobile emulation.
+- **[Latin dictionary and analysis](LATIN_WORDS.md).** Connected dictionary
+  downloads, inflected lookup, offline analyses and optional CrispNLP syntax
+  in the browser and native helper. The December 29 catalogue audit found
+  no matching paths or hashes for the 21 Radak witnesses and 144 historical
+  author files. Their publication checks remain open.
+
 - **[ARI-06 reciprocal semantic retrieval and omissions](ALIGNMENT_BENCHMARKS.md#reciprocal-semantic-retrieval-with-missing-candidates-dec-29).**
   Audited 1,000 shared PUD Arabic/German/English segment IDs and
   397 source document groups (CC BY-SA 3.0). Document-disjoint 60/120

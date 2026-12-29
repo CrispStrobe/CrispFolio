@@ -32,12 +32,11 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
-- [x] Connect dictionary downloads, inflected lookup, offline analyses and optional CrispNLP syntax in the browser and native helper. [Measurements and reproduction](docs/LATIN_WORDS.md).
 - [ ] Rank ambiguous readings by contextual part of speech and agreement. Measure first lemma, full morphology, heads and relations separately on held-out biblical, classical and medieval texts. Retain alternatives and respect edition tags.
 - [ ] Review frequent unknown forms, names, spelling variants and dictionary misses by corpus. Measure whether the correct article opens for each source and target language.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Test contextual vowel length on independent prose and verse before adding a Latin display layer.
-- [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready. Neither batch matched generated reader paths or hashes in the December 29 audit.
+- [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
 
 ### Study Pane, Workspaces & Facsimiles
 
