@@ -691,3 +691,54 @@ of complete historical editions or corrected critical transcriptions.
 The component titles and original licences recorded in the review are a backlog for
 independently licensed witnesses; the disputed or restricted SCTA XML itself is not
 eligible for redistribution or normalization into reading packs.
+
+## 29 December 2026 · Independent medieval e-texts: CESURA Textor
+
+[Textor](https://www.cesura.info/textor/en/biblioteca) offers original reading tracks,
+apparatus, and translations in TEI. Its [licence policy](https://www.cesura.info/textor/en/licenza)
+distinguishes the licence of the individual editions from the non-free software.
+The [edition audit](../tool/medieval_textor_audit.json) records 60 downloaded TEI
+headers, 54 CC BY-NC-SA 4.0 and six CC BY-SA 4.0. A portal grant does not
+automatically clear a separately copyrighted source edition or an incompatible
+upstream transcription.
+
+Eleven independently edited Latin reading selections are cleared for Tier B:
+Dante's Monarchia, Epistolae (13 letters), Quaestio de aqua et terra; Boto da
+Vigevano's Liber florum; Annales Cavenses; Annales breves de Terra Sancta;
+Breve chronicon de rebus Siculis; Anonima cronichetta sub specie dictaminis;
+Itinerarium Federico II; Panormita's Alfonsi regis dicta (four books and Triumphus);
+and Peter of Eboli's De rebus Siculis carmen. The last is the explicitly licensed
+revised edition with new markup by the same named scholarly editor, not an ALIM
+download. The selections preserve the edition headers, original texts and inline
+apparatus; separate translations, commentary, introductory pages and corpus-wide
+analyses are not in the reader files. Eleven texts contain 27 original reading
+tracks (3,171,981 bytes XML; 835,730 bytes gzip). Modern critical readings and
+provisional collations require scholarly checking. The remaining 49 are held for
+source-edition/provenance or OCR review, not rejected solely for their site licence.
+The live export's generation date changes; publication uses the exact reviewed
+compressed files, not a mutable live fallback. Reader availability requires HF
+catalogue and byte verification. No source XML is stored on the application main
+branch.
+
+### Independent candidates for previously withheld SCTA works
+
+These are source leads, **not redistribution grants**. No restricted text is
+reintroduced. An alternative must have independently confirmed rights and
+sufficient electronic text coverage.
+
+| Withheld SCTA work | Separate lead or finding |
+| --- | --- |
+| Adam Wodeham, Lectura secunda | [SEP bibliography](https://plato.stanford.edu/entries/wodeham/): Gál/Wood, 1990 critical edition, not an open replacement. HF already has the historical abridgement as OCR and other Wodeham works; these are not the same redaction. |
+| Albert of Saxony, Quaestiones in libros De anima | [LombardPress](https://reader.lombardpress.org/text/qda) serves the same SCTA work; not independent. Seek an eligible edition or permission. |
+| Augustine of Ancona, Sentences | [SIEPM catalogue](https://siepm-digitalresources.bc.edu/books/) gives related print works, not a cleared e-text of the withheld questions. |
+| François Turrettin, Institutio | [Edinburgh 1847, vol. 2](https://archive.org/details/institutiotheolo02turr), linked from [Open Library](https://openlibrary.org/books/OL24347460M/Institutio_theologiae_elencticae), offers historical OCR/plain text. Review both volumes and quality separately before any import. |
+| Giles of Rome, Quodlibeta | [Basel manuscript](https://www.e-manuscripta.ch/bau/content/titleinfo/5466535), 1646 print and other related HF works are available, but not a cleared high-quality electronic text of this question. |
+| Gratian, first recension | [Winroth working edition](https://gratian.org/) has modern editor copyright. The [Friedberg 1879 text](https://geschichte.digitale-sammlungen.de/decretum-gratiani/online/angebot) is the second recension and cannot fill the first-recension gaps. |
+| John of Mirecourt, Sentences | [Provisionalia](https://www.colorado.edu/project/provisionalia/index-scholastic-texts) and [THESIS project](https://thesis-project.ro/jeandemirecourt/texts.html) point to the provisional book I edition edited by Massimo Parodi et al.; redistribution grant not confirmed. |
+| Peter of Spain, De anima | [Aristotelica Portugalensia](https://www.ifilosofia.up.pt/proj/aristport/pedro_hispano), [critical edition project](https://ifilosofia.up.pt/inv/celia_lopez/psychological_works_text_and_con); published or in-progress edition rights need checking. The current SCTA registry has only 45 eligible of 215 components. |
+| Pico della Mirandola, Apologia | [Mirabile](https://www.mirabileweb.it/mdl/1864-apologia) offers a 2010 edition under modern copyright; historical editions are catalogued in [Dougherty's bibliography](https://mvdougherty.com/pico.htm), but no cleared independent high-quality transcription identified. |
+| Placidus Aegidius Melander, De anima | No independent cleared reading text identified. |
+| William of Rothwell, Sentences | Reported electronic diplomatic edition is the SCTA/LombardPress transcription; no independent cleared edition confirmed. The audited eligible portion is 49/99. |
+
+The exact restricted component titles remain in the SCTA component audit; the
+above leads do not replace or alter that record.

@@ -1,0 +1,1581 @@
+{
+  "checked": "2026-12-29",
+  "editions": [
+    {
+      "id": "abbreviatio-institutionum",
+      "title": "Abbreviatio Institutionum et De verbis quibusdam legalibus",
+      "author": "Anonimo",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=abbreviatio-institutionum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/abbreviatio-institutionum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 82902,
+      "source_sha256": "9e4f8193305296b484cc67b934cd074b3f20dd34130109bd99d918518935c97e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "acta-pacis-s-germano-hampe",
+      "title": "Acta pacis ad S. Germanum anno 1230 initae",
+      "author": "Autori vari",
+      "editors": [
+        "Karl Hampe"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=acta-pacis-s-germano-hampe&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/acta-pacis-s-germano-hampe",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 174588,
+      "source_sha256": "36181957702231becb599252989f5ee682d6b56a37ae89151970473cd9abb10d",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "alberto-de-bezanis-cronica",
+      "title": "Cronica pontificum et imperatorum",
+      "author": "Albertus de Bezanis",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25022835",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=alberto-de-bezanis-cronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/alberto-de-bezanis-cronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 517815,
+      "source_sha256": "012fd3287f2dba036e4accf64281c5e92a2e7b5aa8c972f510eff08590a88401",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "albertus-stadensis-annales-lappenberg",
+      "title": "Annales Stadenses",
+      "author": "Albertus Stadensis",
+      "editors": [
+        "Johann Martin Lappenberg"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=albertus-stadensis-annales-lappenberg&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/albertus-stadensis-annales-lappenberg",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 517903,
+      "source_sha256": "df898efb8154d052e5b08df4cec22fb043a768c620a2dafb0b968b1387ea4c48",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "andrea-dandolo-chronica-brevis",
+      "title": "Chronica brevis",
+      "author": "Andrea Dandolo",
+      "editors": [
+        "Michele Vescovo"
+      ],
+      "doi": "10.5281/zenodo.25011567",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=andrea-dandolo-chronica-brevis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/andrea-dandolo-chronica-brevis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 273071,
+      "source_sha256": "9848ca5745d0e5be15fe89176bb81ed559d99f8a903b460939473c804664548e",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "commento": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "annales-aquenses-pertz",
+      "title": "Annales Aquenses",
+      "author": "Anonymus",
+      "editors": [
+        "Georg Heinrich Pertz"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-aquenses-pertz&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-aquenses-pertz",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 20869,
+      "source_sha256": "d730485daaf6e89802d5f947e5ac08b6351472b79370b2ede2fe4b2898ee9ea3",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "annales-breves-terra-sancta",
+      "title": "Annales breves de Terra Sancta",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24463881",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-breves-terra-sancta&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-breves-terra-sancta",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 73525,
+      "source_sha256": "bfda2fdba5c2780b52f224764f0d0f53ac798a3530929b65a67eb252c4ca0332",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "commento": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/anonymous/works/annales-breves-terra-sancta/cesura-textor/la-tei.xml.gz",
+      "bytes": 4885,
+      "sha256": "d5813e2869dfe3acdae409d9bbf67cbafd3a1db794e6c8168ab264bef7c7d096",
+      "reader_id": "medieval-tei-research.textor-annales-breves-terra-sancta",
+      "uncompressed_bytes": 16292,
+      "uncompressed_sha256": "ad7f465c11e6feb1f87ab3638ca86007e105ddebd8b7199f6d1cff748121f132"
+    },
+    {
+      "id": "annales-brunwilarenses-pertz",
+      "title": "Annales Brunwilarenses",
+      "author": "Anonymus",
+      "editors": [
+        "Georg Heinrich Pertz"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-brunwilarenses-pertz&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-brunwilarenses-pertz",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 22498,
+      "source_sha256": "b32f9419e868444d4e61cdc2ab528ac97728612a90df671a9d36ef9b21770887",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "annales-cavenses",
+      "title": "Annales Cavenses",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24463787",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-cavenses&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-cavenses",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 480209,
+      "source_sha256": "965710933fe582df6b910d3691c77cb876c52157140b7e525494bde03d7f1106",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/anonymous/works/annales-cavenses/cesura-textor/la-tei.xml.gz",
+      "bytes": 80007,
+      "sha256": "6b558c707979114364e8f4afcf9eca84a956be9a5f31ed35a495e39a2bd9a979",
+      "reader_id": "medieval-tei-research.textor-annales-cavenses",
+      "uncompressed_bytes": 308654,
+      "uncompressed_sha256": "91c193a64633e330121beced577e8ea6fedbb8dbc8e3a31d1d6f960c09685319"
+    },
+    {
+      "id": "annales-forolivienses",
+      "title": "Annales Forolivienses",
+      "author": "Anonymus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-forolivienses&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-forolivienses",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 407700,
+      "source_sha256": "dd39683785afd697b112656c7f54acf7fcdfcf8f3227e16e45143904565ccb06",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "annales-halesbrunnenses-pertz",
+      "title": "Annales Halesbrunnenses",
+      "author": "Anonymus",
+      "editors": [
+        "Georg Heinrich Pertz"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-halesbrunnenses-pertz&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-halesbrunnenses-pertz",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 13473,
+      "source_sha256": "63dbacb888fa5af2d0959d5c3cadaf02fb483e5bafc3ea0276a3cba1214f3b94",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "annales-herbipolenses-pertz",
+      "title": "Annales Herbipolenses",
+      "author": "Anonymus",
+      "editors": [
+        "Georg Heinrich Pertz"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-herbipolenses-pertz&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-herbipolenses-pertz",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 58215,
+      "source_sha256": "7958a7be33a55f522cd0f6e342286c28a1ed33628929827df3939dacd716029b",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "annales-sancti-pantaleonis-coloniensis",
+      "title": "Annales S. Pantaleonis Coloniensis",
+      "author": "",
+      "editors": [
+        "Hermann Cardauns"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-sancti-pantaleonis-coloniensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-sancti-pantaleonis-coloniensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 104420,
+      "source_sha256": "84bae9197c4778ff0c968b878e53bd7625139f22c6076ae2b4454d2da1340118",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "annales-siculi-pontieri",
+      "title": "Annales Siculi",
+      "author": "Anonimo",
+      "editors": [
+        "Ernesto Pontieri"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-siculi-pontieri&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-siculi-pontieri",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 32978,
+      "source_sha256": "d351d62da1ec769414863a34b919f538820a535e4e54c584a08adbcdd1e78ff7",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "antoninus-florentinus-chronica-titulus-xxii-fragmenta",
+      "title": "Chronica, titulus XXII (fragmenta originalia, 1378-1459)",
+      "author": "Antoninus Florentinus archiepiscopus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=antoninus-florentinus-chronica-titulus-xxii-fragmenta&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/antoninus-florentinus-chronica-titulus-xxii-fragmenta",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 145599,
+      "source_sha256": "eea94e1febdbc20bf930ee665db3d0695365ee122b46e0d56e1f71a17624f732",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "antonius-godi-chronica",
+      "title": "Chronica (aa. 1194-1260)",
+      "author": "Antonius Godi",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=antonius-godi-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/antonius-godi-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 52145,
+      "source_sha256": "1110b9b1d3e26b3489c57ba807922191edcf5ee708da32d4e273952f70ff824a",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "benzone-alba-ad-heinricum",
+      "title": "Ad Heinricum IV imperatorem libri VII",
+      "author": "Benzo Albensis episcopus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=benzone-alba-ad-heinricum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/benzone-alba-ad-heinricum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 498241,
+      "source_sha256": "9b6dc1391a50a60b2dfb246f0b00b100897cd8a284690eb280f9c3edfedac1d1",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "borselli-cronica-civitatis-bononie",
+      "title": "Cronica gestorum ac factorum memorabilium civitatis Bononie",
+      "author": "Hieronymus de Bursellis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=borselli-cronica-civitatis-bononie&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/borselli-cronica-civitatis-bononie",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 399103,
+      "source_sha256": "bac86a7c05140040042835872935bb1aa6e34f2d8e6f7c1e5677cdbe3f237cc2",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "boto-da-vigevano-liber-florum",
+      "title": "Boto da Vigevano, Liber florum",
+      "author": "",
+      "editors": [
+        "Martina Pavoni"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boto-da-vigevano-liber-florum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boto-da-vigevano-liber-florum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 276058,
+      "source_sha256": "60febfe6fef64a1b8dfdf31c0a981b166988a701452217a29abc05468f38f547",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "fonti": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status. Provisional automatic witness collation requires review.",
+      "path": "authors/boto-da-vigevano/works/liber-florum/cesura-textor/la-tei.xml.gz",
+      "bytes": 56149,
+      "sha256": "dd141598ea3ac70b68ccd9f60ae2572338b8a9644622a4c0ca3a615e26d9b7a7",
+      "reader_id": "medieval-tei-research.textor-boto-da-vigevano-liber-florum",
+      "uncompressed_bytes": 239073,
+      "uncompressed_sha256": "3174dd8392a76c721b2a4f3600bbd290b2e6e6ab222b4b23237d1d0500cb47b5"
+    },
+    {
+      "id": "breve-chronicon-de-rebus-siculis",
+      "title": "Breve chronicon de rebus Siculis",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24979249",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=breve-chronicon-de-rebus-siculis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/breve-chronicon-de-rebus-siculis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 358163,
+      "source_sha256": "e4d8fed47d2e20ae93a618efe4476c29aebe5ae3842089482cc552dbc24ddf63",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "traduzione": 1,
+        "commento": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/anonymous/works/breve-chronicon-de-rebus-siculis/cesura-textor/la-tei.xml.gz",
+      "bytes": 40568,
+      "sha256": "a404a4eecd2637bb8fe6f32d71c8b83f572d6a0053dfb532c94406b997ac2b53",
+      "reader_id": "medieval-tei-research.textor-breve-chronicon-de-rebus-siculis",
+      "uncompressed_bytes": 167619,
+      "uncompressed_sha256": "3f32cb5b25f311c67e8ce1dacd5ff1f537c5942ddce22f93fac5ac819a99b64e"
+    },
+    {
+      "id": "caresini-chronica",
+      "title": "Chronica (1343-1388)",
+      "author": "Raphaynus de Caresinis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=caresini-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/caresini-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 184017,
+      "source_sha256": "88115aa666d968d64bc0aaf349c6194e84d1481a03c1facf622e018973c4f193",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "castellano-venetiane-pacis",
+      "title": "Poema Venetiane pacis inter Ecclesiam et Imperatorem",
+      "author": "Castellanus de Bassano",
+      "editors": [
+        "Michele Vescovo"
+      ],
+      "doi": "10.5281/zenodo.25013504",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=castellano-venetiane-pacis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/castellano-venetiane-pacis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 234882,
+      "source_sha256": "e6847648f7e6b92cc0effce126e32f808d9d81dabf10c29c4a8e51527f82cc82",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "chronica-monasterii-casinensis",
+      "title": "Chronica monasterii Casinensis",
+      "author": "",
+      "editors": [
+        "Hartmut Hoffmann"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronica-monasterii-casinensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronica-monasterii-casinensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 2568397,
+      "source_sha256": "e5ed4739dd95c074f32de4fad60b214c4e1662cd24fe005c166e9c092fed192c",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "versione": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "chronica-sanctae-mariae-de-ferraria",
+      "title": "Chronica Romanorum pontificum et imperatorum ac de rebus in Apulia gestis (781-1228)",
+      "author": "Anonimo monaco cistercense di S. Maria della Ferraria",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronica-sanctae-mariae-de-ferraria&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronica-sanctae-mariae-de-ferraria",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 131731,
+      "source_sha256": "54c593748d1e5458718938d99e67daf9e294af5a0a98b5f185c5d60aa25726e7",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "chronicon-bergomense-guelpho-ghibellinum",
+      "title": "Chronicon Bergomense guelpho-ghibellinum (1378-1407)",
+      "author": "Anonymus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronicon-bergomense-guelpho-ghibellinum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronicon-bergomense-guelpho-ghibellinum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 589151,
+      "source_sha256": "f424f4355c8cc369677f0e52cde74849e55ecc41d2289a03a371e662ac0cea1e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "chronicon-estense",
+      "title": "Chronicon Estense",
+      "author": "Anonimo ferrarese",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronicon-estense&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronicon-estense",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 309399,
+      "source_sha256": "b2ac562f91a5a43b068dcb51a49b6f9c4b9d3977ea78e7822723214eba35af0e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "chronicon-parvum-ripaltae",
+      "title": "Chronicon parvum Ripaltae",
+      "author": "Anonymus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronicon-parvum-ripaltae&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronicon-parvum-ripaltae",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 33168,
+      "source_sha256": "dcec20533f31ff4f2a160a44d6453ddf61b488180e7fef376f100401874f9b3b",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "chronicon-sublacense",
+      "title": "Chronicon Sublacense (593-1369)",
+      "author": "Anonymus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=chronicon-sublacense&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/chronicon-sublacense",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 114867,
+      "source_sha256": "89639baf7e90846cb9423283fd56e1fe05f2b028368aa9ec84e9bb5a32af0b6d",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "codagnello-annales-placentini",
+      "title": "Annales Placentini",
+      "author": "Iohannes Codagnellus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25022825",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=codagnello-annales-placentini&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/codagnello-annales-placentini",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 425081,
+      "source_sha256": "e52d8c433b2873d3333b542dba75d08f115e5b9cca3189175180e1ee572c4b33",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "collenuccio-compendio",
+      "title": "Compendio de le istorie del Regno di Napoli",
+      "author": "Pandulphus Collenucius",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25219171",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=collenuccio-compendio&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/collenuccio-compendio",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "it": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 1018972,
+      "source_sha256": "503a25fecae3ad1cfde3225a101d4927dc92d4d5ff1dfa54394993288f98ce81",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "cronica-gestorum-in-partibus-lombardie",
+      "title": "Cronica gestorum in partibus Lombardie et reliquis Italie (Diarium Parmense)",
+      "author": "Anonymus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=cronica-gestorum-in-partibus-lombardie&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/cronica-gestorum-in-partibus-lombardie",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 478316,
+      "source_sha256": "2732e6d4281e5ff74edb1bfd53c1591c51dd8156f05a333b292b59c9a87b059e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "cronica-sicilie",
+      "title": "Cronica Sicilie",
+      "author": "Anonymus",
+      "editors": [
+        "Pietro Colletta"
+      ],
+      "doi": "10.5281/zenodo.25509773",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=cronica-sicilie&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/cronica-sicilie",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 2049321,
+      "source_sha256": "26d6ed8f8dbec0ba8b8eb56d1d5b43722979ac5892bff6ea726cdcffde455f0e",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "apparato": 1,
+        "commento": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "cronichetta-praga",
+      "title": "Anonima cronichetta sub specie dictaminis",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24462348",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=cronichetta-praga&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/cronichetta-praga",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 78842,
+      "source_sha256": "19fcf3cafa36811c070d01a6d2e0450d845f4d0653125d82b44feac5d8f03370",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "commento": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/anonymous/works/cronichetta-sub-specie-dictaminis/cesura-textor/la-tei.xml.gz",
+      "bytes": 7419,
+      "sha256": "7112a1761077d2e9fe6d336bb242179150ac49d665f07dc27ca620f7677732e5",
+      "reader_id": "medieval-tei-research.textor-cronichetta-praga",
+      "uncompressed_bytes": 22961,
+      "uncompressed_sha256": "74f5c42ab63b7f15f921eaf6921cf07eb6b18671d75f6145d9cd6cdc7e00ff1b"
+    },
+    {
+      "id": "dante-epistole",
+      "title": "Epistolae",
+      "author": "Dantes Alagherii",
+      "editors": [
+        "Fulvio Delle Donne e Laura Galluccio"
+      ],
+      "doi": "10.5281/zenodo.24565438",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=dante-epistole&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/dante-epistole",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 13
+      },
+      "provenance_flags": [],
+      "source_bytes": 2225001,
+      "source_sha256": "6c37abd2577893e8b02452800f6859e9c1adc18e8704e45b1c28a886ceceb6b9",
+      "roles": {
+        "pagina": 3,
+        "testo": 13,
+        "traduzione": 13,
+        "fonti": 5
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/dante-alighieri/works/epistolae/cesura-textor/la-tei.xml.gz",
+      "bytes": 364341,
+      "sha256": "50fff4771cb431aebf9342f01670032ce30a1f0c0e5c7adf01b9b367c40e5cf0",
+      "reader_id": "medieval-tei-research.textor-dante-epistole",
+      "uncompressed_bytes": 1315701,
+      "uncompressed_sha256": "e9bb9bbd107ddfcbd27ff03cbd1179ed148bb1a276999b0c2fbcc7fb9b7fcd1a"
+    },
+    {
+      "id": "dante-monarchia",
+      "title": "Monarchia",
+      "author": "Dantes Alagherii",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509670",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=dante-monarchia&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/dante-monarchia",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 484904,
+      "source_sha256": "c1fd3fa153435f1a7f8d4237324e8d527384f47917d0edca910d7b84e12166e3",
+      "roles": {
+        "testo": 1,
+        "traduzione": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/dante-alighieri/works/monarchia/cesura-textor/la-tei.xml.gz",
+      "bytes": 67708,
+      "sha256": "f407b593b4f31dcf484134ebb2176887ecbe19e9a19558c67ea0dff75f765cdf",
+      "reader_id": "medieval-tei-research.textor-dante-monarchia",
+      "uncompressed_bytes": 291406,
+      "uncompressed_sha256": "16202039fa7f69dca0fdb85be900ad01bfc8b1a1e319cdae83c1859da635275e"
+    },
+    {
+      "id": "dante-questio-de-aqua-et-terra",
+      "title": "Quaestio de aqua et terra",
+      "author": "Dantes Alagherii",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509728",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=dante-questio-de-aqua-et-terra&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/dante-questio-de-aqua-et-terra",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 89448,
+      "source_sha256": "75867e632b0b2478812f7cc3eebc805a2992108133767c764e79448a8a3fab35",
+      "roles": {
+        "testo": 1,
+        "traduzione": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status.",
+      "path": "authors/dante-alighieri/works/quaestio-de-aqua-et-terra/cesura-textor/la-tei.xml.gz",
+      "bytes": 14743,
+      "sha256": "29fee636df0d64c0375f3cc5adf039a772b5e936221fc38483226b2a6520194e",
+      "reader_id": "medieval-tei-research.textor-dante-questio-de-aqua-et-terra",
+      "uncompressed_bytes": 49589,
+      "uncompressed_sha256": "d29c22b47cdd5fd415c8d08a4212dec9f586baea055ad5d0bfd5b68886506d3f"
+    },
+    {
+      "id": "distinctiones-glossatorum-collectio-senensis",
+      "title": "Antiquissimorum glossatorum distinctiones. Collectio Senensis",
+      "author": "Glossatori bolognesi",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=distinctiones-glossatorum-collectio-senensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/distinctiones-glossatorum-collectio-senensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 186253,
+      "source_sha256": "215a8e19bc5165ef8e25b514d0272ffe8f0a951aed95cdc7a7255c823420bdac",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "francesco-pipino-chronicon",
+      "title": "Chronicon (libri XXII-XXXI)",
+      "author": "Franciscus Pipinus",
+      "editors": [
+        "Sara Crea"
+      ],
+      "doi": "10.5281/zenodo.25013405",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=francesco-pipino-chronicon&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/francesco-pipino-chronicon",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 3586057,
+      "source_sha256": "1c59a0db33a7a5f084a27cc5ebd28d4b47e5159cd73b3e0c729fc1ea648f2ff1",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "commento": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "georgius-et-iohannes-stella-annales-genuenses",
+      "title": "Annales Genuenses",
+      "author": "Georgius et Iohannes Stella",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=georgius-et-iohannes-stella-annales-genuenses&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/georgius-et-iohannes-stella-annales-genuenses",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 1193426,
+      "source_sha256": "69dbf81e298ee3e1256f00cf03d26b32cc97fbb6651177437b361a3664a6d9e1",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-provenance-review"
+    },
+    {
+      "id": "guillelmus-de-cortusiis-chronica-de-novitatibus-padue",
+      "title": "Chronica de novitatibus Padue et Lombardie",
+      "author": "Guillelmus de Cortusiis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=guillelmus-de-cortusiis-chronica-de-novitatibus-padue&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/guillelmus-de-cortusiis-chronica-de-novitatibus-padue",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 409970,
+      "source_sha256": "b4efc5d73f6f6d2dff46483230e3454ae6038ecc6d0bef07c89025f8b1df8347",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "guillelmus-de-nangiaco-chronicon",
+      "title": "Chronicon (1113-1300) e continuazioni (1300-1368)",
+      "author": "Guillaume de Nangis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=guillelmus-de-nangiaco-chronicon&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/guillelmus-de-nangiaco-chronicon",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 1033104,
+      "source_sha256": "52d0c33ce11810573173c6644bc84bf61c44e5971fb941bc5c37587a1319bd21",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "hieronymus-de-forlivio-chronicon",
+      "title": "Chronicon (1397-1433)",
+      "author": "Hieronymus de Forlivio",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=hieronymus-de-forlivio-chronicon&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/hieronymus-de-forlivio-chronicon",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 115583,
+      "source_sha256": "9de7b513f9a949c3982b57043fd3c775411ef8c1b31ceeb0123fa01bea25e730",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "hincmarus-rhemensis-de-ecclesiis-et-capellis",
+      "title": "Collectio de ecclesiis et capellis",
+      "author": "Hincmarus Remensis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=hincmarus-rhemensis-de-ecclesiis-et-capellis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/hincmarus-rhemensis-de-ecclesiis-et-capellis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 82411,
+      "source_sha256": "7812552934e2c5ea7f3cc08d84a69b6897088552977e70cf5a84b14314fd4396",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "iohannes-de-bazano-chronicon-mutinense",
+      "title": "Chronicon Mutinense (aa. 1188-1363)",
+      "author": "Iohannes de Bazano",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=iohannes-de-bazano-chronicon-mutinense&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/iohannes-de-bazano-chronicon-mutinense",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 299783,
+      "source_sha256": "ed44a62889f01f0cbb34894cb47bbf692b70fcb2dac109ff63ea9a9c9c7b5c03",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "itinerarium-federico-ii",
+      "title": "Itinerarium",
+      "author": "Anonimo pugliese",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24424525",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=itinerarium-federico-ii&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/itinerarium-federico-ii",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 352395,
+      "source_sha256": "f571283a7a92428a23a25bd2265f1e29b1506760d991241723c9fb2d8796ff69",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "traduzione": 1,
+        "versione": 2
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status. Same editor as the cited 1998 critical edition.",
+      "path": "authors/anonymous/works/itinerarium-federico-ii/cesura-textor/la-tei.xml.gz",
+      "bytes": 16594,
+      "sha256": "5af2cb6ba4ba446bb537f08e056bcd0ff0010aa503ad8f09aae04ad2dad6730e",
+      "reader_id": "medieval-tei-research.textor-itinerarium-federico-ii",
+      "uncompressed_bytes": 66337,
+      "uncompressed_sha256": "659cddfae58fd3429c347cc45c6627275801af625945db67da8cd411de43e1f1"
+    },
+    {
+      "id": "iulianus-canonicus-civitatensis-chronica",
+      "title": "Civitatensis chronica",
+      "author": "Iulianus canonicus Civitatensis",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=iulianus-canonicus-civitatensis-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/iulianus-canonicus-civitatensis-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 118961,
+      "source_sha256": "cf90a87c44a949a6610ba47b057a41ae82501a6d4dcc191acd9096d841908983",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "magister-tolosanus-chronicon-faventinum",
+      "title": "Chronicon Faventinum",
+      "author": "Magister Tolosanus",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=magister-tolosanus-chronicon-faventinum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/magister-tolosanus-chronicon-faventinum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 277199,
+      "source_sha256": "749caec89b6c65d33eedc3e8870379c203e36c5648f70253ae37fe72f4d5efcc",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "manenti",
+      "title": "Cronaca",
+      "author": "Luca di Domenico Manenti",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=manenti&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/manenti",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "it": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 291380,
+      "source_sha256": "bcb729f69ce468ea8b5914e2ad867c0df5f423d3558436931eb2bc2b3e172c15",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "montemarte",
+      "title": "Cronaca",
+      "author": "Francesco di Montemarte",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=montemarte&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/montemarte",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "it": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 168973,
+      "source_sha256": "360c58dc52c74fe0f869cfbf739129e1c3584af0cde7b3d720bea6beeacdcd8b",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "nerli-breve-chronicon-s-andree-mantuani",
+      "title": "Breve chronicon monasterii Mantuani Sancti Andree",
+      "author": "Antonius Nerlius",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=nerli-breve-chronicon-s-andree-mantuani&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/nerli-breve-chronicon-s-andree-mantuani",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 32933,
+      "source_sha256": "3233b82e7303ad23c905e00000144d31619b33ec77008a73c77da80071b947bc",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "notar-giacomo-cronica-di-napoli",
+      "title": "Cronica di Napoli",
+      "author": "Notar Giacomo",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=notar-giacomo-cronica-di-napoli&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/notar-giacomo-cronica-di-napoli",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "it": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 566806,
+      "source_sha256": "78ee6f3c81838947702198d4093958865bd4af59bc06d7cd92864ec0b30d3248",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "ottone-frisinga-chronica",
+      "title": "Chronica sive Historia de duabus civitatibus",
+      "author": "Otto I Frisingensis episcopus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ottone-frisinga-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ottone-frisinga-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1454046,
+      "source_sha256": "af244a4d92236b41b7239061c9cc7e76762ba4a1f49d3e65aa32d8c18d6ad49d",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "ottone-san-biagio-chronica",
+      "title": "Chronica",
+      "author": "Otto de Sancto Blasio abbas",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ottone-san-biagio-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ottone-san-biagio-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 337873,
+      "source_sha256": "daae191516b899b6d809bb526853c740f3816c2ed9215452caf7efd695cf3f64",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "palmieri-annales",
+      "title": "Annales",
+      "author": "Matteo Palmieri",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=palmieri-annales&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/palmieri-annales",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 232883,
+      "source_sha256": "b43aed4f75050ccb104bbb3f34f8d63c52dfaaac7735a349fa1d55b0ab77c8b1",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "panormita-dicta",
+      "title": "Alfonsi regis dicta aut facta memoratu digna",
+      "author": "Antonio Panormita",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24463805",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=panormita-dicta&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/panormita-dicta",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 5
+      },
+      "provenance_flags": [],
+      "source_bytes": 743154,
+      "source_sha256": "f036d8c3797df41831afaf77e0e4c20c46cf6ee43a517f32c169fc7565bf787d",
+      "roles": {
+        "pagina": 3,
+        "testo": 5,
+        "traduzione": 5
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status. Books I–IV and Triumphus; the separate commentary is not part of this selection.",
+      "path": "authors/antonio-beccadelli/works/alfonsi-regis-dicta/cesura-textor/la-tei.xml.gz",
+      "bytes": 103274,
+      "sha256": "5744cb6a0b46b7c86368d37cce6fe523d17509d3395c7661508e4af858dad9d2",
+      "reader_id": "medieval-tei-research.textor-panormita-dicta",
+      "uncompressed_bytes": 345570,
+      "uncompressed_sha256": "627796683544559af048ccac087cc08086c88882f9841b3c33290f9e9807468c"
+    },
+    {
+      "id": "pietro-da-eboli",
+      "title": "De rebus Siculis carmen - Poema sulle vicende del Regno di Sicilia",
+      "author": "Petrus de Ebulo",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24484017",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pietro-da-eboli&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pietro-da-eboli",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM"
+      ],
+      "source_bytes": 1264170,
+      "source_sha256": "cd0121502e1c579b160c8c574151950b81ae2b8ff74809c49a749af23e9ff4b0",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "traduzione": 1,
+        "commento": 1,
+        "fonti": 1,
+        "note": 1
+      },
+      "decision": "publish-tier-b",
+      "review_note": "Original Latin reading track(s), with source inline editorial apparatus/notes. Excluded separate translations, commentary, introductory pages and corpus-wide standOff analysis. See the edition for its editorial method and revision status. Revised 2024 edition with new markup by the same named scholarly editor; this is the explicitly licensed Textor edition, not the earlier ALIM download.",
+      "path": "authors/peter-of-eboli/works/de-rebus-siculis-carmen/cesura-textor/la-tei.xml.gz",
+      "bytes": 80042,
+      "sha256": "862396371bc67388c13b882e340f1ebd73833a9cfc917bf971098b1d4895e925",
+      "reader_id": "medieval-tei-research.textor-pietro-da-eboli",
+      "uncompressed_bytes": 348779,
+      "uncompressed_sha256": "d4c10fbf1744b8fdc61488e08ec6ed081d10f2cace9f1192a3da0ee57b4064d7"
+    },
+    {
+      "id": "pontano-actius",
+      "title": "Actius",
+      "author": "Iovianus Pontanus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25022822",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pontano-actius&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pontano-actius",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM"
+      ],
+      "source_bytes": 612141,
+      "source_sha256": "ac4fde34c2d4efbe0d717bacf6abbe2876465d2177587094fac14e69e711c62f",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "rainerius-de-perusio-ars-notaria",
+      "title": "Ars notaria",
+      "author": "Rainerius de Perusio",
+      "editors": [],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=rainerius-de-perusio-ars-notaria&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/rainerius-de-perusio-ars-notaria",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "Tesseract",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 233081,
+      "source_sha256": "dedf46b4d3c5d839219a610e62100bf7f34e0b9af870d06deae0cfc0aadf6799",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "tolomeo-lucca-annales-schmeidler",
+      "title": "Annales",
+      "author": "Ptolomaeus Lucensis",
+      "editors": [
+        "Bernhard Schmeidler"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=tolomeo-lucca-annales-schmeidler&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/tolomeo-lucca-annales-schmeidler",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 598374,
+      "source_sha256": "797c78827c3dd888d89cdd561e5f61e3d0f28119616bedcd939a6669e26f6ac3",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "versione": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    },
+    {
+      "id": "valla-antidotum-in-facium",
+      "title": "Antidotum in Facium",
+      "author": "Laurentius Valla",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=valla-antidotum-in-facium&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/valla-antidotum-in-facium",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM",
+        "OCR"
+      ],
+      "source_bytes": 1051690,
+      "source_sha256": "556af8bf3aa593d0e7afe77af7d8563e5ba615a87de23105663ba97f8c2eb479",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "hold-source-licence-or-ocr-review"
+    }
+  ]
+}

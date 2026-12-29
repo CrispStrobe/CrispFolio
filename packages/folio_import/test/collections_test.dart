@@ -2162,7 +2162,11 @@ void main() {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 13 : 49));
+      final textorCount = works
+          .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
+          .length;
+      expect(textorCount, anyOf(0, 11)); // Staged metadata is not exposed until verified publication.
+      expect(works, hasLength(store ? 13 : 49 + textorCount));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2174,8 +2178,12 @@ void main() {
           }
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
-          expect(path, endsWith('-tei.xml'));
-          if (work.id.startsWith('medieval-tei-research.lta-')) {
+          final textor = work.id.startsWith('medieval-tei-research.textor-');
+          expect(path, endsWith(textor ? '-tei.xml.gz' : '-tei.xml'));
+          if (textor) {
+            expect(entry.info().licence.id, 'CC-BY-NC-SA-4.0');
+            expect(work.language, 'la');
+          } else if (work.id.startsWith('medieval-tei-research.lta-')) {
             expect(entry.info().licence.id, 'CC-BY-NC-4.0');
             expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');
           } else {
