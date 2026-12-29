@@ -14,7 +14,10 @@ our corrections: the folder [`fathers-de-scans-by-hand`](https://huggingface.co/
    of a finished work that neither they nor the dictionary know. `by_hand/words.json` holds the misreadings found so, looked over one by one.
    `greek.py` reads the Greek words in the text again with Tesseract's own model `grc`; what it proposes has to be looked over.
    `by_hand/` holds the pages that no program can read, copied from their pictures (`VOLUME_PAGE.tsv`), and single corrected lines (`lines.json`).
-   For a book in roman type, read it with both `frak2021` and `MODEL=deu`; `roman.py` then joins the two.
+   For a book in roman type, read it with both `frak2021` and `MODEL=deu`; `roman.py` then joins the two, and a third reading (`MODEL=fra+deu`)
+   helps it with stops and quotation marks. `hanging.py` finds the numbers of stanzas in the
+   margin, and `italic.py` takes out what the translator put before every paragraph in italics. `by_hand/names.json` tells for a volume how names are
+   printed whose marks no model reads (`Schäpür`: Schâpûr).
 3. `hocr.py` and `scan.py` leave out running heads and notes, by the size of the letters and the gaps between the lines, and make paragraphs and headings.
 4. `chap.py` finds the numbered chapters: of all rising rows of numbers the best one, so that a misread number is taken where it fits.
    In a commentary on the psalms, the running heads (`Erklärung des 24. Psalmes`) limit the numbers.

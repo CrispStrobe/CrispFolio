@@ -3,7 +3,7 @@
 import re, statistics as st, sys, os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hocr import even, page, place, data
+from hocr import corrections, even, page, place, data
 
 FIX, KNOWN, BAD, SEEN = data('fix', {}), data('known', {}), set(data('bad', [])), set(data('seen', []))
 OFTEN = data('words', [{}])[0]
@@ -540,11 +540,14 @@ def stream(v, a, b, sect=False, begin=None, plain=False, near=0):
             res = res[:i]
             break
     rows = []
+    names = [(re.compile(rf'(?<![^\W\d_])(?:{read})(?![^\W\d_])'), right) for read, right in corrections('names').get(v, {}).items()]
     for i, (n, k, t) in enumerate(res):
         # the second half of a word, `Ge¬` and `beine`, is not a word to be put right
         half = re.match(r'[a-zäöüß]+', t) if i and res[i - 1][2].endswith('¬') else None
         x = mend(t[half.end() if half else 0 :].replace('¬ ', '').replace('¬', '-'), k == 'head', sect)
         x = (half[0] if half else '') + (' ' if half and x[:1].isalnum() else '') + x
+        for read, right in names:
+            x = read.sub(right, x)
         if re.search(r'\w\w', x):
             rows.append((n, k, x))
     return rows, heads
