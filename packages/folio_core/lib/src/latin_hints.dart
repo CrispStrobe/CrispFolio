@@ -31,6 +31,16 @@ const _glosses = <String, (String, String, String, String?)>{
   'intra': ('within, inside', 'innerhalb, innen', 'à l’intérieur', '027270'),
   'turibulum': ('censer', 'Räuchergefäß', 'encensoir', '052388'),
   'heredito': ('inherit', 'erben', 'hériter', '023037'),
+  'superumerale': (
+    'ephod, a priestly vestment',
+    'Efod, ein Priestergewand',
+    'éphod, vêtement sacerdotal',
+    '049299',
+  ),
+  'rugio': ('roar, bellow', 'brüllen, dröhnen', 'rugir, mugir', '044184'),
+  'pertranseo': ('pass through, go by', 'durchqueren, vorübergehen', 'traverser, passer', '037756'),
+  'Magdalena': ('Magdalene, of Magdala', 'Magdalena, aus Magdala', 'Madeleine, de Magdala', null),
+  'Nathinæi': ('temple servants', 'Tempeldiener', 'serviteurs du Temple', null),
   'ephi': (
     'ephah, a dry measure',
     'Efa, ein Hohlmaß für Schüttgut',
@@ -269,6 +279,8 @@ LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
   for (final lemma in lemmas) {
     final key = switch (fold(lemma, 'la')) {
       'assumo' => 'adsumo',
+      'superhumerale' => 'superumerale',
+      'magdalene' => 'magdalena',
       'adflictio' => 'afflictio',
       'gazophylachium' => 'gazophylacium',
       final other => other,

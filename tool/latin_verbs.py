@@ -152,6 +152,7 @@ BIBLICAL_F = {
         "buccella", "contritio", "dilectio", "habitaculum", "hebdomada",
         "incredulitas", "ephi", "hin", "gomor", "batus",
     },
+    "V": {"rugio"},
     "ADJ": {"azymus", "leviticus", "muratus", "occidentalis", "odibilis"},
 }
 
@@ -164,7 +165,10 @@ def entries(lines):
             continue
         pos = fields[0]
         freq = line[106]
-        if freq not in "ABCDEF" or (freq == "F" and pos not in BIBLICAL_F):
+        # Class N is normally excluded. The Clementine text has both
+        # pertransivit and pertransiit, matching this specific eo compound.
+        reviewed = freq == "N" and pos == "V" and line[:19].strip() == "pertranse"
+        if not reviewed and (freq not in "ABCDEF" or (freq == "F" and pos not in BIBLICAL_F)):
             continue
         stems = tuple(line[i : i + 19].strip().lower() for i in range(0, 76, 19))
         if pos == "ADV" and stems[:2] == ("intra", "interius"):
@@ -338,6 +342,9 @@ def generate(lines, rules):
                 if stem.startswith("adsum"):
                     forms["as" + stem[2:]].update(variants)
         # Preserve the WORDS lemma and inflections for Vulgate spellings.
+        if pos == "N" and lemma == "superumerale":
+            for stem, variants in list(forms.items()):
+                forms[stem.replace("superu", "superhu", 1)].update(variants)
         if (pos, lemma) in {("V", "heredito"), ("N", "turibulum")}:
             for stem, variants in list(forms.items()):
                 variant = "hae" + stem[2:] if lemma == "heredito" else "th" + stem[1:]

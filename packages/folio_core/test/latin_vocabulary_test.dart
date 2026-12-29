@@ -2,6 +2,37 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('reviewed Biblical entries preserve inflections, spelling and dictionary keys', () {
+    for (final (word, lemma, feature, article) in [
+      ('superhumeralis', 'superumerale', 'Case=Gen|Number=Sing|Gender=Neut', '049299'),
+      ('superhumerali', 'superumerale', 'Case=Abl|Number=Sing|Gender=Neut', '049299'),
+      ('rugiet', 'rugio', 'Tense=Fut|Mood=Ind|Voice=Act|Person=3|Number=Sing', '044184'),
+      ('pertransit', 'pertranseo', 'Tense=Pres|Mood=Ind|Voice=Act|Person=3|Number=Sing', '037756'),
+      (
+        'pertransivit',
+        'pertranseo',
+        'Tense=Perf|Mood=Ind|Voice=Act|Person=3|Number=Sing',
+        '037756',
+      ),
+      ('pertransiit', 'pertranseo', 'Tense=Perf|Mood=Ind|Voice=Act|Person=3|Number=Sing', '037756'),
+      ('pertransiet', 'pertranseo', 'Tense=Fut|Mood=Ind|Voice=Act|Person=3|Number=Sing', '037756'),
+    ]) {
+      final readings = latinReadings(word);
+      expect(
+        readings.any(
+          (r) =>
+              r.lemma == lemma && r.features == feature && fold(r.form, 'la') == fold(word, 'la'),
+        ),
+        isTrue,
+        reason: '$word $readings',
+      );
+      expect(latinWordHints(word, 'de', readings).single.article, article);
+    }
+    expect(latinReadings('superhumerale').any((r) => r.form == 'superhumerale'), isTrue);
+    expect(latinReadings('superumerale').any((r) => r.form == 'superumerale'), isTrue);
+    expect(latinReadings('pertransitque').first.lemma, 'pertranseo');
+  });
+
   test('degree-only WORDS articles keep their inflections and dictionary keys', () {
     for (final (word, lemma, grammar) in [
       ('interiora', 'interior', 'Case=Nom|Number=Plur|Gender=Neut|Degree=Cmp'),

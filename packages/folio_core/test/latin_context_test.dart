@@ -2,6 +2,35 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Magdalene agrees with Maria or Mariæ without discarding other readings', () {
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'sample',
+              title: 'Sample',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'none',
+              source: 'none',
+              references: 'bible',
+            ),
+          )
+          ..passage('MRK.16.9')
+          ..token('Mariæ', after: ' ')
+          ..token('Magdalene', after: '. ')
+          ..token('Maria', after: ' ')
+          ..token('Magdalene', after: '. ')
+          ..token('Mariæ', after: '. ')
+          ..token('Magdalene');
+    final pack = Pack.open(builder.build());
+    expect(latinReadingsAt(pack, 1).map((r) => r.features), [
+      'Case=Dat|Number=Sing',
+      'Case=Nom|Number=Sing',
+    ]);
+    expect(latinReadingsAt(pack, 3).first.features, 'Case=Nom|Number=Sing');
+    expect(latinReadingsAt(pack, 5), latinReadings('Magdalene'));
+  });
+
   test('Setim uses the local phrase and never crosses punctuation or a verse break', () {
     final builder =
         PackBuilder(

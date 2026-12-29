@@ -38,7 +38,8 @@ Active, scoped work ahead for CrispFolio.
 - [x] Separate the readings of *dico*, *lego*, *appello* and *populus*. Check article order on six verb forms and [measure adjective agreement](docs/LATIN_WORDS.md#contextual-ranking-in-sentence-study) on three corpora.
 - [x] Review *Setim* in all 30 Clementine occurrences, expand biblical names and peoples, and connect *ephi*, *gomor*, *hin* and *batus* to WORDS and multilingual hints. See [measurements](docs/LATIN_WORDS.md).
 - [x] Add intensive pronouns such as *vosmetipsos*, the two readings of *interius*, separate comparative and superlative entries, and biblical spellings such as *thuribula*. Check [coverage and contextual ranking](docs/LATIN_WORDS.md).
-- [ ] Evaluate meaning in context on independently sense-tagged passages. Review *superhumeralis*, *Magdalene* and other remaining Vulgate misses.
+- [x] Review all 30 leading misses from 321573b2, including *superhumeralis*, *rugiet*, *pertransit* and the two cases of *Magdalene*. Check the [reader and corpus results](docs/LATIN_WORDS.md).
+- [ ] Evaluate meaning in context on independently sense-tagged passages. Review remaining names and oblique forms such as *Cæsaream*, *Sidonem* and *Ptolemaidam*.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.

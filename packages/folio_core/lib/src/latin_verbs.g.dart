@@ -32467,6 +32467,11 @@ pertract D8=pertraho
 pertractatio E10
 pertractation E9=pertractatio
 pertrah D19o
+pertranse N23o
+pertransi N24=pertranseo
+pertransi N25=pertranseo
+pertransit N8=pertranseo
+pertransiv N7=pertranseo
 pertrax D7=pertraho
 pertricos D4us
 pertrist D16is
@@ -37150,9 +37155,13 @@ rufin E2us
 rufissi C31=rufus
 ruful D4us
 rug D11a
+rug F32io
 rug E6o
 rugat E8=rugo
 rugāv E7=rugo
+rugi F33o
+rugit F8=rugio
+rugīv F7=rugio
 rugos D4us
 ruin B11a
 ruinos D4us
@@ -40358,6 +40367,8 @@ superfut A42=supersum
 supergred D63ior
 supergredi D64or
 supergress D8=supergredior
+superhumeral E45=superumerale
+superhumerale E22=superumerale
 superi A30=superus
 superjac D29io
 superjaci D28o
