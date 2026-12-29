@@ -26,6 +26,12 @@ Completed plan items and lanes, newest first.
   preserve section-local numbering. German and French catalogue checks
   and bilingual concordance passed all 14 targeted tests. Anki day boundaries
   were checked in Berlin and New York with versions 25.9.2 and 26.11.
+- **[ARI-04 · Independent pane synchronization](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).**
+  Follow actual rendered reading positions during scrolling, not passage
+  midpoints; choose stored word links or saved/reference locations, mark chapter
+  and sentence estimates, and optionally follow structural alignment. Preserve
+  omitted/moved chapter groups, UTF-16/RTL token boundaries and guard against
+  programmatic feedback. Added local regressions and a hosted drag test.
 
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237

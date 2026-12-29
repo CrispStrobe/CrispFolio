@@ -1,8 +1,8 @@
 part of '../reader_page.dart';
 
-/// Two independent, lazily built lists. Synchronization follows the last
-/// pane the reader scrolled, on scroll end, without feeding programmatic
-/// navigation back into the other pane.
+/// Two independent, lazily built lists. Optional synchronized reading follows
+/// the last user-driven pane, using the visible word at a fixed reading line.
+/// Programmatic jumps never drive the other pane.
 class ParallelPanesPage extends StatefulWidget {
   const ParallelPanesPage({
     super.key,
@@ -24,35 +24,45 @@ class ParallelPanesPage extends StatefulWidget {
 class _ParallelPanesPageState extends State<ParallelPanesPage> {
   late final _packs = [widget.source, widget.target];
   late final _indices = [
-    ParallelIndex(widget.source, widget.target),
-    ParallelIndex(widget.target, widget.source),
+    ParallelScrollIndex(widget.source, widget.target),
+    ParallelScrollIndex(widget.target, widget.source),
   ];
   late final _positions = [widget.sourcePassage, widget.targetPassage];
   late final _anchors = [..._positions];
+  late final _tokens = <int?>[
+    for (var i = 0; i < 2; i++)
+      if (_packs[i].start(_positions[i]) < _packs[i].end(_positions[i]))
+        _packs[i].start(_positions[i])
+      else
+        null,
+  ];
   final _jumps = [0, 0];
-  bool _locked = false;
+  final _paneKeys = [GlobalKey<_ParallelPaneState>(), GlobalKey<_ParallelPaneState>()];
+  bool _locked = false, _continuous = false, _estimated = false;
+  int _driver = 0;
   String? _notice;
 
-  void _follow(int side, int passage) {
+  void _jump(int side, int passage, int? token) {
+    _positions[side] = passage;
+    _tokens[side] = token;
+    if (!(_paneKeys[side].currentState?.canReveal(passage) ?? false)) {
+      _anchors[side] = passage;
+    }
+    _jumps[side]++;
+  }
+
+  void _follow(int side) {
     final pack = _packs[side], target = _packs[1 - side];
-    if (pack.end(passage) <= pack.start(passage)) return;
-    final token = (pack.start(passage) + pack.end(passage)) ~/ 2;
-    final refined = widget.refinement?.preview(target, token, reverse: side == 1);
-    final suggestions = refined == null ? _indices[side].atToken(token) : null;
-    final hit =
-        refined ??
-        (const {
-              'reference',
-              'chapter',
-              'address',
-              'sentence',
-              'source-ref',
-              'recension-ref',
-              'lexical-ref',
-              'review-candidate',
-            }.contains(suggestions?.method)
-            ? suggestions?.choices.firstOrNull
-            : null);
+    final passage = _positions[side];
+    final shelf = ShelfScope.of(context);
+    final hit = _indices[side].at(
+      passage,
+      _tokens[side],
+      saved: shelf.parallelHistory.saved(pack, passage, target),
+      refinement: widget.refinement,
+      reverse: side == 1,
+      allowEstimated: _estimated,
+    );
     if (hit == null) {
       _notice = tr(
         isSourceRecensionPair(pack.info, target.info)
@@ -61,28 +71,31 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
       );
       return;
     }
-    _notice = refined != null
-        ? tr('Synchronized by proposed sentence match.')
-        : switch (suggestions?.method) {
-            'source-ref' => tr('Same source reference. The wording may differ.'),
-            'recension-ref' => tr('Source-paired lines from different recensions.'),
-            'lexical-ref' => tr(
-              'Same reference and similar Hebrew wording. Please check the passage.',
-            ),
-            'review-candidate' => tr('Possible parallel passage from a limited review.'),
-            _ => tr('Synchronized by editorial position.'),
-          };
-    if (_positions[1 - side] != hit.passage) {
-      _positions[1 - side] = _anchors[1 - side] = hit.passage;
-      _jumps[1 - side]++;
+    _notice = switch (hit.method) {
+      'word' => tr('Synchronized by stored word link. Not independently verified.'),
+      'saved' => tr('Synchronized by saved passage link.'),
+      'refined' || 'sentence' => tr('Synchronized by proposed sentence match.'),
+      'chapter' => tr('Estimated position within corresponding chapter.'),
+      'estimated' => tr('Estimated position from paragraph alignment. Not independently verified.'),
+      'source-ref' => tr('Same source reference. The wording may differ.'),
+      'recension-ref' => tr('Source-paired lines from different recensions.'),
+      'lexical-ref' => tr('Same reference and similar Hebrew wording. Please check the passage.'),
+      'review-candidate' => tr('Possible parallel passage from a limited review.'),
+      _ => tr('Synchronized by editorial position.'),
+    };
+    final other = 1 - side;
+    if (_positions[other] != hit.passage || _tokens[other] != hit.token) {
+      _jump(other, hit.passage, hit.token);
     }
   }
 
-  void _settled(int side, int passage) {
-    if (!mounted) return;
+  void _observed(int side, int passage, int? token) {
+    if (!mounted || (_locked && _driver != side)) return;
+    if (_positions[side] == passage && _tokens[side] == token) return;
     setState(() {
       _positions[side] = passage;
-      if (_locked) _follow(side, passage);
+      _tokens[side] = token;
+      if (_locked) _follow(side);
     });
   }
 
@@ -114,9 +127,35 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
             onChanged: (value) => setState(() {
               _locked = value;
               _notice = null;
-              if (value) _follow(0, _positions[0]);
+              if (value) {
+                _follow(_driver);
+                _paneKeys[_driver].currentState?.reportNow();
+              } else {
+                _paneKeys[1 - _driver].currentState?.cancelFollow();
+              }
             }),
           ),
+          if (_locked)
+            SwitchListTile(
+              dense: true,
+              title: Text(tr('Follow visible words while scrolling')),
+              value: _continuous,
+              onChanged: (value) => setState(() {
+                _continuous = value;
+                _follow(_driver);
+                _paneKeys[_driver].currentState?.reportNow();
+              }),
+            ),
+          if (_locked)
+            CheckboxListTile(
+              dense: true,
+              title: Text(tr('Allow estimated paragraph alignment')),
+              value: _estimated,
+              onChanged: (value) => setState(() {
+                _estimated = value ?? false;
+                _follow(_driver);
+              }),
+            ),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -124,16 +163,24 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
                   for (var i = 0; i < 2; i++)
                     Expanded(
                       child: _ParallelPane(
-                        key: ValueKey(i),
+                        key: _paneKeys[i],
                         pack: _packs[i],
                         anchor: _anchors[i],
                         passage: _positions[i],
+                        token: _tokens[i],
                         jump: _jumps[i],
-                        onSettled: (passage) => _settled(i, passage),
+                        continuous: _locked && _continuous,
+                        onDrive: () => _driver = i,
+                        onObserved: (passage, token) => _observed(i, passage, token),
                         onJump: (passage) => setState(() {
-                          _positions[i] = _anchors[i] = passage;
-                          _jumps[i]++;
-                          if (_locked) _follow(i, passage);
+                          _driver = i;
+                          final pack = _packs[i];
+                          _jump(
+                            i,
+                            passage,
+                            pack.start(passage) < pack.end(passage) ? pack.start(passage) : null,
+                          );
+                          if (_locked) _follow(i);
                         }),
                         witness: _packs[1 - i],
                       ),
@@ -158,58 +205,246 @@ class _ParallelPane extends StatefulWidget {
     required this.anchor,
     required this.passage,
     required this.jump,
-    required this.onSettled,
+    required this.token,
+    required this.continuous,
+    required this.onDrive,
+    required this.onObserved,
     required this.onJump,
     required this.witness,
   });
 
   final Pack pack, witness;
   final int anchor, passage, jump;
-  final ValueChanged<int> onSettled, onJump;
+  final int? token;
+  final bool continuous;
+  final VoidCallback onDrive;
+  final void Function(int passage, int? token) onObserved;
+  final ValueChanged<int> onJump;
 
   @override
   State<_ParallelPane> createState() => _ParallelPaneState();
 }
 
 class _ParallelPaneState extends State<_ParallelPane> {
+  static const _readingLine = .14;
   final _scroll = ScrollController();
   final _center = GlobalKey(), _viewport = GlobalKey();
-  final _rows = <int, GlobalKey>{};
-  bool _user = false;
+  final _rows = <int, GlobalKey>{}, _texts = <int, GlobalKey>{};
+  final _offsets = <int, PassageTextOffsets>{};
+  bool _user = false, _programmatic = false;
+  int _interaction = 0;
+  Timer? _reportTimer;
+
+  bool canReveal(int passage) {
+    final row = _rows[passage]?.currentContext?.findRenderObject();
+    return row is RenderBox && row.attached && row.hasSize;
+  }
+
+  void _afterFrame(VoidCallback callback) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) callback();
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
 
   @override
   void didUpdateWidget(covariant _ParallelPane oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.continuous && !widget.continuous) {
+      _reportTimer?.cancel();
+      _reportTimer = null;
+    }
     if (oldWidget.jump == widget.jump) return;
     _user = false;
-    _rows.clear();
-    final serial = widget.jump;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && widget.jump == serial && _scroll.hasClients) _scroll.jumpTo(0);
+    _reportTimer?.cancel();
+    _reportTimer = null;
+    final reset = oldWidget.anchor != widget.anchor || !canReveal(widget.passage);
+    if (oldWidget.anchor != widget.anchor) {
+      _rows.clear();
+      _texts.clear();
+      _offsets.clear();
+    }
+    final serial = widget.jump, interaction = ++_interaction;
+    bool current() => widget.jump == serial && _interaction == interaction && _scroll.hasClients;
+    _afterFrame(() {
+      if (!current()) return;
+      if (reset) {
+        _jumpTo(0);
+        // The centered sliver may need one layout after resetting the scroll
+        // offset before its word has a render box.
+        _afterFrame(() {
+          if (current()) _reveal();
+        });
+      } else {
+        _reveal();
+      }
     });
   }
 
   @override
   void dispose() {
+    _reportTimer?.cancel();
     _scroll.dispose();
     super.dispose();
+  }
+
+  PassageTextOffsets _textOf(int p) =>
+      _offsets.putIfAbsent(p, () => PassageTextOffsets(widget.pack, p));
+
+  RenderParagraph? _paragraph(int passage) {
+    RenderParagraph? found;
+    void visit(Element e) {
+      if (found != null) return;
+      final render = e.renderObject;
+      if (render is RenderParagraph && render.attached && render.hasSize) {
+        found = render;
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    if (_texts[passage]?.currentContext case final Element element) visit(element);
+    return found;
+  }
+
+  void _prune() {
+    for (final p in _rows.keys.toList()) {
+      if (_rows[p]?.currentContext == null) {
+        _rows.remove(p);
+        _texts.remove(p);
+        _offsets.remove(p);
+      }
+    }
+  }
+
+  void reportNow() => _queueReport(immediately: true);
+
+  void cancelFollow() {
+    _interaction++;
+    _reportTimer?.cancel();
+    _reportTimer = null;
+  }
+
+  void _jumpTo(double offset) {
+    if (!_scroll.hasClients || !_scroll.position.hasContentDimensions || !offset.isFinite) return;
+    final position = _scroll.position;
+    final next = offset.clamp(position.minScrollExtent, position.maxScrollExtent).toDouble();
+    if ((position.pixels - next).abs() < .5) return;
+    _programmatic = true;
+    try {
+      _scroll.jumpTo(next);
+    } finally {
+      _programmatic = false;
+    }
+  }
+
+  void _reveal() {
+    _prune();
+    final p = widget.passage, token = widget.token;
+    final paragraph = _paragraph(p);
+    final span = token == null ? null : _textOf(p).forToken(token);
+    if (paragraph != null && span != null) {
+      final boxes = paragraph.getBoxesForSelection(
+        TextSelection(baseOffset: span.start, extentOffset: span.end),
+      );
+      final rects = [for (final box in boxes) box.toRect()]..sort((a, b) => a.top.compareTo(b.top));
+      final viewport = RenderAbstractViewport.maybeOf(paragraph);
+      if (rects.isNotEmpty && viewport != null) {
+        _jumpTo(viewport.getOffsetToReveal(paragraph, _readingLine, rect: rects.first).offset);
+        return;
+      }
+    }
+    // A reference alone does not establish a word position.
+    final row = _rows[p]?.currentContext?.findRenderObject();
+    if (row is RenderBox && row.attached && row.hasSize) {
+      final viewport = RenderAbstractViewport.maybeOf(row);
+      if (viewport != null) {
+        _jumpTo(
+          viewport
+              .getOffsetToReveal(row, _readingLine, rect: Rect.fromLTWH(0, 0, row.size.width, 1))
+              .offset,
+        );
+      }
+    }
   }
 
   void _report() {
     final viewport = _viewport.currentContext?.findRenderObject() as RenderBox?;
     if (viewport == null || !viewport.attached || !viewport.hasSize) return;
-    int? first;
+    final line = viewport.size.height * _readingLine;
+    int? first, lastVisible;
     for (final entry in _rows.entries) {
       final row = entry.value.currentContext?.findRenderObject() as RenderBox?;
       if (row == null || !row.attached || !row.hasSize) continue;
       final top = row.localToGlobal(Offset.zero, ancestor: viewport).dy;
       final bottom = top + row.size.height;
-      if (bottom > 4 && top < viewport.size.height && (first == null || entry.key < first)) {
+      if (bottom > 0 &&
+          top < viewport.size.height &&
+          (lastVisible == null || entry.key > lastVisible)) {
+        lastVisible = entry.key;
+      }
+      if (bottom > line && top < viewport.size.height && (first == null || entry.key < first)) {
         first = entry.key;
       }
     }
-    _rows.removeWhere((_, key) => key.currentContext == null);
-    if (first != null) widget.onSettled(first);
+    _prune();
+    first ??= lastVisible;
+    if (first == null) return;
+    int? token;
+    final paragraph = _paragraph(first);
+    final offsets = _textOf(first);
+    if (paragraph != null && paragraph.size.height > 0) {
+      final top = paragraph.localToGlobal(Offset.zero, ancestor: viewport).dy;
+      final y = (line - top).clamp(0, math.max(0, paragraph.size.height - .5)).toDouble();
+      // Both edges support RTL and mixed-direction lines. The earlier logical
+      // offset is the reading position, not a fraction of a paragraph.
+      final left = paragraph.getPositionForOffset(Offset(0, y)).offset;
+      final right = paragraph.getPositionForOffset(Offset(paragraph.size.width, y)).offset;
+      token = offsets.atOffset(math.min(left, right))?.token;
+    }
+    widget.onObserved(first, token);
+  }
+
+  void _queueReport({bool immediately = false}) {
+    if (immediately) {
+      _reportTimer?.cancel();
+      _reportTimer = null;
+    } else if (_reportTimer != null) {
+      return;
+    }
+    final serial = widget.jump, interaction = _interaction;
+    void report() {
+      _reportTimer = null;
+      _afterFrame(() {
+        if (widget.jump == serial && _interaction == interaction) _report();
+      });
+    }
+
+    // Bound the work during fast drags, wheel scrolling and ballistic movement.
+    if (immediately) {
+      report();
+    } else {
+      _reportTimer = Timer(const Duration(milliseconds: 80), report);
+    }
+  }
+
+  bool _onScroll(ScrollNotification event) {
+    if (event.depth != 0 || _programmatic) return false;
+    if (event is ScrollStartNotification && event.dragDetails != null ||
+        event is ScrollUpdateNotification && event.dragDetails != null ||
+        event is UserScrollNotification && event.direction != ScrollDirection.idle) {
+      if (!_user) {
+        _user = true;
+        _interaction++;
+        widget.onDrive();
+      }
+    }
+    if (_user && event is ScrollUpdateNotification && widget.continuous) _queueReport();
+    if (event is ScrollEndNotification && _user) {
+      _user = false;
+      _queueReport(immediately: true);
+    }
+    return false;
   }
 
   Widget _row(int p) => Padding(
@@ -221,7 +456,8 @@ class _ParallelPaneState extends State<_ParallelPane> {
         Text(widget.pack.refs[p], style: Theme.of(context).textTheme.labelSmall),
         const SizedBox(height: 4),
         Text(
-          widget.pack.passageText(p),
+          _offsets[p]?.text ?? widget.pack.passageText(p),
+          key: _texts.putIfAbsent(p, () => GlobalKey()),
           textDirection: widget.pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: Theme.of(context).textTheme.bodyLarge,
         ),
@@ -263,7 +499,14 @@ class _ParallelPaneState extends State<_ParallelPane> {
               tooltip: tr('Open passage in reader'),
               icon: const Icon(Icons.open_in_new),
               onPressed: () => unawaited(
-                openReader(context, widget.pack.info.id, ref: widget.pack.refs[widget.passage]),
+                openReader(
+                  context,
+                  widget.pack.info.id,
+                  ref: widget.pack.refs[widget.passage],
+                  word: widget.token == null
+                      ? null
+                      : PassageTokenAnchor.capture(widget.pack, widget.token!),
+                ),
               ),
             ),
           ],
@@ -271,21 +514,7 @@ class _ParallelPaneState extends State<_ParallelPane> {
       ),
       Expanded(
         child: NotificationListener<ScrollNotification>(
-          onNotification: (event) {
-            if (event.depth != 0) return false;
-            if (event is ScrollStartNotification && event.dragDetails != null ||
-                event is UserScrollNotification && event.direction != ScrollDirection.idle) {
-              _user = true;
-            }
-            if (event is ScrollEndNotification && _user) {
-              _user = false;
-              final serial = widget.jump;
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted && widget.jump == serial) _report();
-              });
-            }
-            return false;
-          },
+          onNotification: _onScroll,
           child: SelectionArea(
             child: CustomScrollView(
               key: _viewport,

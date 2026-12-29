@@ -8,6 +8,7 @@ import 'package:folio_tools/division_alignment.dart';
 import 'package:folio_tools/src/translation.dart';
 import 'package:folio_tools/src/models.dart';
 import 'package:folio_tools/src/parallel_navigation.dart';
+import 'package:folio_tools/src/parallel_scroll.dart';
 import 'package:folio_tools/src/parallel_refinement.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
@@ -69,6 +70,46 @@ void main() {
         expect(reverse.choices.every((p) => p.passage ~/ 3 == j), isTrue);
       }
     }
+  });
+
+  test('opt-in continuous structural estimates preserve moved and omitted chapter groups', () {
+    final short = book('en', [46, 180, 84, 310, 130, 240], 5);
+    for (final gap in [1, 3, 6]) {
+      final long = book('ar', [23, 90, 42, 155, 65, 120]..insert(gap, 210), 2);
+      final forward = ParallelScrollIndex(long, short);
+      final reverse = ParallelScrollIndex(short, long);
+      for (var k = 0; k < 3; k++) {
+        final p = gap * 3 + k;
+        expect(forward.at(p, long.start(p), allowEstimated: true), isNull);
+      }
+      for (var i = 0; i < 6; i++) {
+        final j = i < gap ? i : i + 1;
+        final p = j * 3 + 1;
+        expect(forward.at(p, long.start(p)), isNull);
+        final first = forward.at(p, long.start(p), allowEstimated: true)!;
+        final last = forward.at(p, long.end(p) - 1, allowEstimated: true)!;
+        expect(first.method, 'estimated');
+        expect(first.passage ~/ 6, i);
+        expect(last.passage ~/ 6, i);
+        expect(last.token!, greaterThan(first.token!));
+        final q = i * 6 + 1;
+        expect(reverse.at(q, short.start(q), allowEstimated: true)!.passage ~/ 3, j);
+      }
+    }
+    final moved = book('en', [46, 310, 130, 180, 84, 240], 5);
+    final original = book('ar', [23, 90, 42, 155, 65, 120], 2);
+    final index = ParallelScrollIndex(original, moved);
+    for (final (i, j) in [0, 3, 4, 1, 2, 5].indexed) {
+      final p = 3 * i + 1;
+      expect(index.at(p, original.start(p), allowEstimated: true)!.passage ~/ 6, j);
+    }
+    final uncertain = book('ar', [23, 90, 210, 210, 42, 155, 65], 2);
+    final other = book('en', [46, 180, 420, 84, 310, 130], 5);
+    final p = 7;
+    expect(
+      ParallelScrollIndex(uncertain, other).at(p, uncertain.start(p), allowEstimated: true),
+      isNull,
+    );
   });
 
   test('identical adjacent chapters do not identify which one was omitted', () {

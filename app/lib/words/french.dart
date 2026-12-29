@@ -169,6 +169,15 @@ const french = {
   "No supported counterpart at this position.":
       "Aucun passage correspondant suffisamment étayé à cet endroit.",
   "Each pane can scroll independently.": "Chaque volet peut défiler indépendamment.",
+  "Allow estimated paragraph alignment": "Autoriser l’alignement estimé des paragraphes",
+  "Estimated position from paragraph alignment. Not independently verified.":
+      "Position estimée selon l’alignement des paragraphes. Non vérifiée indépendamment.",
+  "Follow visible words while scrolling": "Suivre les mots visibles pendant le défilement",
+  "Synchronized by stored word link. Not independently verified.":
+      "Synchronisé selon un lien de mots enregistré. Non vérifié indépendamment.",
+  "Synchronized by saved passage link.": "Synchronisé selon un lien de passage enregistré.",
+  "Estimated position within corresponding chapter.":
+      "Position estimée dans le chapitre correspondant.",
   "Synchronize after scrolling": "Synchroniser après le défilement",
   "Independent parallel panes": "Volets de lecture parallèles indépendants",
   "Already downloaded or in the queue": "Déjà téléchargé ou dans la file d’attente",

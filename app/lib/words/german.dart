@@ -172,6 +172,15 @@ const german = {
   "No supported counterpart at this position.":
       "Keine hinreichend belegte Entsprechung an dieser Stelle.",
   "Each pane can scroll independently.": "Jeder Lesebereich lässt sich unabhängig scrollen.",
+  "Allow estimated paragraph alignment": "Geschätzte Absatzzuordnung zulassen",
+  "Estimated position from paragraph alignment. Not independently verified.":
+      "Geschätzte Position anhand der Absatzzuordnung. Nicht unabhängig geprüft.",
+  "Follow visible words while scrolling": "Sichtbaren Wörtern beim Scrollen folgen",
+  "Synchronized by stored word link. Not independently verified.":
+      "Nach gespeicherter Wortverknüpfung synchronisiert. Nicht unabhängig geprüft.",
+  "Synchronized by saved passage link.": "Nach gespeicherter Stellenverknüpfung synchronisiert.",
+  "Estimated position within corresponding chapter.":
+      "Geschätzte Position im entsprechenden Kapitel.",
   "Synchronize after scrolling": "Nach dem Scrollen synchronisieren",
   "Independent parallel panes": "Unabhängige parallele Lesebereiche",
   "Already downloaded or in the queue": "Bereits heruntergeladen oder in der Warteschlange",
