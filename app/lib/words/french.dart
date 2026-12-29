@@ -774,8 +774,10 @@ const french = {
   'Possible commentary link from a matching Hebrew quotation.':
       'Renvoi possible au commentaire d’après une citation hébraïque commune.',
   'Commentary on this verse or range.': 'Commentaire sur ce verset ou passage.',
-  'A linked note cites this verse. The paragraph match is provisional.': 'Une note liée cite ce verset. Le rapprochement avec le paragraphe est provisoire.',
-  'Explicit Bible citation. The passage may discuss another subject.': 'Référence biblique explicite. Le passage peut traiter d’un autre sujet.',
+  'A linked note cites this verse. The paragraph match is provisional.':
+      'Une note liée cite ce verset. Le rapprochement avec le paragraphe est provisoire.',
+  'Explicit Bible citation. The passage may discuss another subject.':
+      'Référence biblique explicite. Le passage peut traiter d’un autre sujet.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
   'Same source reference. The wording may differ.':
       'Même référence dans les sources. Le texte peut différer.',

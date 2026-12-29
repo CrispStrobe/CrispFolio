@@ -778,8 +778,10 @@ const german = {
   'Possible commentary link from a matching Hebrew quotation.':
       'Mögliche Kommentarstelle anhand eines übereinstimmenden hebräischen Zitats.',
   'Commentary on this verse or range.': 'Kommentar zu diesem Vers oder Abschnitt.',
-  'A linked note cites this verse. The paragraph match is provisional.': 'Eine verknüpfte Anmerkung zitiert diesen Vers. Die Zuordnung zum Absatz ist vorläufig.',
-  'Explicit Bible citation. The passage may discuss another subject.': 'Ausdrücklicher Bibelverweis. Die Stelle kann ein anderes Thema behandeln.',
+  'A linked note cites this verse. The paragraph match is provisional.':
+      'Eine verknüpfte Anmerkung zitiert diesen Vers. Die Zuordnung zum Absatz ist vorläufig.',
+  'Explicit Bible citation. The passage may discuss another subject.':
+      'Ausdrücklicher Bibelverweis. Die Stelle kann ein anderes Thema behandeln.',
   'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
   'Same source reference. The wording may differ.':
       'Gleiche Stellenangabe. Der Wortlaut kann abweichen.',
