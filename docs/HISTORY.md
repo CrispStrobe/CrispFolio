@@ -4,6 +4,73 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
+  Passed 539 Dart and 197 Flutter tests with six skips. Verified 237
+  deployed files and 83 model entries. Chromium opened Lane with the
+  headword on the first click, reopened it after restart, checked Arabic
+  and Biblical Hebrew model requirements and read an imported text offline.
+- **Interlinear and dictionary views.** Cached columns now check the linked
+  token lists and translation identity. A changed link updates the text in
+  place and after reopening. Kept text selectable and restored citation
+  navigation on phone and desktop layouts. The Arabic pane clears previous
+  candidate readings and roots when the selected word changes. The pack
+  builder preserves standalone lemma indexes and attribution columns.
+
+- **[Otzar](OTZAR_READER_COVERAGE.md).** The recovered fifth registry and
+  the rabbinic supplement were reconciled into 66 distinct editions.
+  The [recovery register](../tool/otzar_thought_recovery.json) followed an
+  audit of 104 titles and 140 version records. Recovery reproduced 13 exact
+  payloads and 88 revision-pinned pages before adding five alternatives.
+  The expanded thought batch covered 19,775 passages and 201 source pages.
+  Seventeen acquisition tests passed. The unproofread appendix stayed out.
+  The bundled receipt at `84a2cb41` covers 74 files. Separate receipts
+  cover the [four recursive editions](OTZAR_RECURSIVE.md) at `dc068279`
+  and Neubauer Tobit and Gorfinkle Eight Chapters at `814be38b`. The two
+  batches covered 8,956 and 698 reader passages respectively.
+  [Biur Halacha](../tool/otzar_biur_revision.json) has 524 text sections,
+  two excluded placeholders and 5,338 passages. The [commentary batch](OTZAR_COMMENTARY_GAPS.md)
+  at `482909f2` includes 165 editions and 33,495 passages. Its 66 Lieberman
+  titles matched 20,904 addresses across 33 base witnesses. Separate
+  [upstream review](OTZAR_UPSTREAM_RIGHTS.md) suppressed 17 disputed variants
+  and their navigation links. The earlier 19 holds remain in force.
+- **[Hebrew commentary](TORAHCLOUD_WITNESSES.md#reader-update-of-29-december-2026).**
+  Verified 11 Chabad, 12 Dicta and 31 supplement files against two pinned
+  revisions. Exact edition-pair navigation handles gaps, repeated references
+  and paragraph groups. With 346 additional repeated quotations, 13,297
+  provisional links round-trip across 4,748 paragraphs. The private import
+  check covered 79 articles across three packs. Redistribution stays withheld.
+- **[Classical and Sanskrit editions](MTP-SOURCE-REVIEW.md).** SHA-256
+  checks passed for all 93 editions from #195, including Macaulay’s
+  Herodotus, 89 Ambuda texts and three optional SARIT editions. Switching
+  editions uses unique addresses and labels chapter-level comparisons.
+- **[Historical translations](VETERA-LICENSING.md).** B03 through B06 passed
+  readback. Six batches supplied 113 TEI files and 96 original-language
+  views. [B07](https://github.com/CrispStrobe/CrispFolio/actions/runs/52462319412)
+  verified 25 Aristotle and 14 Plato translations. [B08](https://github.com/CrispStrobe/CrispFolio/actions/runs/52463008594)
+  brought the total to 298 offers. The Creuzer review aligned 547 Greek
+  proof words with 64 print lines. Ten print samples located 14 First1K
+  edits in 13 regions. The two quarantined Proclus objects passed removal
+  and parent comparison checks.
+- **Learning and review.** Added guided practice, progress by skill,
+  synthetic voice labels, foreground checks and offline voice rechecks.
+  Review edits copy the profile once and retain delayed recall counts.
+  Two routes filter eight skills by evidence, saved words and due dates.
+  Tests covered restart and isolation of a 10,000-card profile. Added
+  accessibility labels for quiz prompts and answers, 31 cited word links
+  across four languages and edition checks for Plato, Epictetus and Rouse.
+  Five further noncommercial readers were pinned after readback.
+
+- **Early Islamic Works publication and navigation.** The reviewed 4,053-record
+  snapshot (receipt prefix `6af21622af23d773`) and four historical variants
+  were verified at `124ccde4`. The second review added eleven Arabic texts
+  (185,564 OpenITI tokens) and withheld six leads. The third added 32 works
+  by al-Hādī, 22 by al-Qāsim al-Rassī and one by al-Ǧāḥiẓ (287,523 tokens)
+  and withheld two ambiguous identifications. The publication job checked
+  303 payloads at `b7d72852`. Independent readback matched 84 hashes,
+  including the catalogue, all 70 Arabic editions and the Bānat Suʿād
+  alignment. Tests follow 57 explicit pairs in both directions and preserve
+  two gaps. The Leiden scan remained separate after a Wikimedia HTTP 403.
+
 - **[ARI-05 · Bilingual concordance](ARISTOTLE_EDITIONS.md).** Added
   installed-edition language/author search, sequential candidate reads,
   indexed folded form/lemma lookup, explicit link precedence, guarded
