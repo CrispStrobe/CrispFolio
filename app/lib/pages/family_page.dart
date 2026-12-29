@@ -30,6 +30,7 @@ class FamilyPage extends StatefulWidget {
 class _FamilyPageState extends State<FamilyPage> {
   late Pack _pack = widget.pack;
   late TextStates _states = TextStates.of(_pack);
+  late bool _hasAnyOrder = _states.places.any(hasOrder);
   late final _parts = _pack.outline;
   late final _hasHands = _states.states.values.any((s) => s.kind == StateKind.hand);
 
@@ -44,6 +45,7 @@ class _FamilyPageState extends State<FamilyPage> {
 
   late Genealogy _family;
   late List<(int, Branch)> _tree;
+  int _deepest = 1;
   late List<({int passage, VariationPlace place, Origins origins})> _changes;
 
   @override
@@ -68,6 +70,7 @@ class _FamilyPageState extends State<FamilyPage> {
       if (_family.hasDirection)
         for (final top in Genealogy.treeOf(_family.witnesses.map(_family.descentOf))) ...top.walk(),
     ];
+    _deepest = _tree.fold(1, (d, b) => max(d, b.$1));
     _changes = [
       if (_family.hasDirection)
         for (final (i, place) in _family.places.indexed)
@@ -102,6 +105,7 @@ class _FamilyPageState extends State<FamilyPage> {
     _set(() {
       _pack = now;
       _states = TextStates.of(now);
+      _hasAnyOrder = _states.places.any(hasOrder);
     });
   }
 
@@ -169,7 +173,7 @@ class _FamilyPageState extends State<FamilyPage> {
                           ),
                       ],
                     ),
-                    if (_states.places.any(hasOrder))
+                    if (_hasAnyOrder)
                       Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
@@ -265,9 +269,8 @@ class _FamilyPageState extends State<FamilyPage> {
     final mixed = [for (final k in branch.mixedWith) _name(_states, k.other)];
     return LayoutBuilder(
       builder: (context, box) {
-        final deepest = _tree.fold(1, (d, b) => max(d, b.$1));
         // Even a deep tree leaves half the width for the names.
-        final step = min(22.0, box.maxWidth * 0.5 / deepest);
+        final step = min(22.0, box.maxWidth * 0.5 / _deepest);
         return InkWell(
           onTap: () => _open(branch.witness),
           child: IntrinsicHeight(

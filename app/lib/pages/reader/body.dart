@@ -331,6 +331,7 @@ class _ReaderState extends State<_Reader> {
 
   @override
   void dispose() {
+    _settleTimer?.cancel();
     _saveTimer?.cancel();
     if (_placeDirty) unawaited(_shelf?.saveSettings(quiet: true));
     _layoutCache.clear();
@@ -344,8 +345,48 @@ class _ReaderState extends State<_Reader> {
 
   bool _tracking = false;
   final _trackWatch = Stopwatch();
+  Timer? _settleTimer;
   Timer? _saveTimer;
+  int _scrollUpdates = 0;
   bool _placeDirty = false;
+
+  void _onListTapUp(TapUpDetails details) {
+    final pos = details.globalPosition;
+    for (final rowContext in _rows.values) {
+      if (!rowContext.mounted) continue;
+      final box = rowContext.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached || !box.hasSize) continue;
+      final local = box.globalToLocal(pos);
+      if (!box.size.contains(local)) continue;
+      final element = rowContext as Element;
+      if (_dispatchVerseNumberTap(element, pos)) return;
+      PassageText.dispatchTapAt(element, pos);
+      return;
+    }
+  }
+
+  static bool _dispatchVerseNumberTap(Element root, Offset globalPosition) {
+    VoidCallback? action;
+    void visit(Element e) {
+      if (action != null) return;
+      if (e.widget case final Semantics s when s.properties.onTap != null) {
+        final box = e.renderObject as RenderBox?;
+        if (box != null && box.attached && box.hasSize) {
+          final local = box.globalToLocal(globalPosition);
+          if (box.size.contains(local)) action = s.properties.onTap;
+        }
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    visit(root);
+    if (action != null) {
+      action!();
+      return true;
+    }
+    return false;
+  }
 
   /// While scrolling is announced, rows still stand where they were.
   void _trackSoon() {
@@ -1109,15 +1150,33 @@ class _ReaderState extends State<_Reader> {
         onNotification: (notification) {
           if (notification.depth != 0) return false;
           if (notification is ScrollStartNotification) {
+            _scrollUpdates = 0;
+            _settleTimer?.cancel();
+            _settleTimer = null;
             _selectionDelegate.setScrolling(true);
+          } else if (notification is ScrollUpdateNotification) {
+            _scrollUpdates++;
           } else if (notification is ScrollEndNotification) {
             _selectionDelegate.setScrolling(false);
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (!mounted) return;
-              _track();
-              controller.settleStudy();
-              _savePlaceDebounced();
-            });
+            if (_scrollUpdates <= 1) {
+              // Discrete mouse-wheel notch: debounce settle work so continuous
+              // wheel scrolling stays single-frame without ReaderBar/study churn.
+              _settleTimer?.cancel();
+              _settleTimer = Timer(const Duration(milliseconds: 120), () {
+                _settleTimer = null;
+                if (!mounted) return;
+                _track();
+                controller.settleStudy();
+                _savePlaceDebounced();
+              });
+            } else {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!mounted) return;
+                _track();
+                controller.settleStudy();
+                _savePlaceDebounced();
+              });
+            }
           }
           return false;
         },
@@ -1135,34 +1194,45 @@ class _ReaderState extends State<_Reader> {
                   extraColumns: extraColumns,
                   selectionRegistrar: SelectionContainer.maybeOf(listContext),
                 );
-                return CustomScrollView(
-                  key: _listKey,
-                  controller: _scroll,
-                  center: _anchorKey,
-                  scrollCacheExtent: ScrollCacheExtent.pixels(
-                    view == ReadingView.words ? 160 : 350,
+                return MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    excludeFromSemantics: true,
+                    onTapUp: _onListTapUp,
+                    child: CustomScrollView(
+                      key: _listKey,
+                      controller: _scroll,
+                      center: _anchorKey,
+                      scrollCacheExtent: ScrollCacheExtent.pixels(
+                        view == ReadingView.words ? 160 : 200,
+                      ),
+                      slivers: [
+                        SliverList.builder(
+                          addAutomaticKeepAlives: false,
+                          addSemanticIndexes: false,
+                          itemCount: anchor,
+                          itemBuilder: (_, i) =>
+                              _row(anchor - 1 - i, view, rowStyle, beside, extraColumns),
+                        ),
+                        SliverList.builder(
+                          key: _anchorKey,
+                          addAutomaticKeepAlives: false,
+                          addSemanticIndexes: false,
+                          itemCount: _pack.passageCount - anchor,
+                          itemBuilder: (_, i) =>
+                              _row(anchor + i, view, rowStyle, beside, extraColumns),
+                        ),
+                        // Made only when somebody comes near the end.
+                        SliverList.builder(
+                          addAutomaticKeepAlives: false,
+                          addSemanticIndexes: false,
+                          itemCount: 1,
+                          itemBuilder: (_, _) => _NextBook(_info),
+                        ),
+                        const SliverToBoxAdapter(child: SizedBox(height: 80)),
+                      ],
+                    ),
                   ),
-                  slivers: [
-                    SliverList.builder(
-                      addAutomaticKeepAlives: false,
-                      itemCount: anchor,
-                      itemBuilder: (_, i) =>
-                          _row(anchor - 1 - i, view, rowStyle, beside, extraColumns),
-                    ),
-                    SliverList.builder(
-                      key: _anchorKey,
-                      addAutomaticKeepAlives: false,
-                      itemCount: _pack.passageCount - anchor,
-                      itemBuilder: (_, i) => _row(anchor + i, view, rowStyle, beside, extraColumns),
-                    ),
-                    // Made only when somebody comes near the end.
-                    SliverList.builder(
-                      addAutomaticKeepAlives: false,
-                      itemCount: 1,
-                      itemBuilder: (_, _) => _NextBook(_info),
-                    ),
-                    const SliverToBoxAdapter(child: SizedBox(height: 80)),
-                  ],
                 );
               },
             ),
@@ -1684,7 +1754,6 @@ class _ReaderState extends State<_Reader> {
                 Widget detailPane(Detail? currentDetail) => currentDetail == null
                     ? _aids()
                     : DetailView(
-                        key: ObjectKey(currentDetail.pack),
                         rememberTask: _scripture,
                         following: controller.following,
                         onFollow:
@@ -2116,9 +2185,10 @@ class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
     }
     if (!_scrolling) return;
     // Mouse wheels fire ScrollStart/ScrollEnd on every notch; debounce the
-    // flush briefly so continuous wheel scrolling avoids repeated sorting.
+    // flush so continuous wheel scrolling or back-to-back drags avoid repeated
+    // sorting and remove churn.
     _flushTimer?.cancel();
-    _flushTimer = Timer(const Duration(milliseconds: 150), () {
+    _flushTimer = Timer(const Duration(milliseconds: 350), () {
       _flushTimer = null;
       _scrolling = false;
       _flushPending();
@@ -2152,7 +2222,7 @@ class _ReaderSelectionDelegate extends StaticSelectionContainerDelegate {
 
   @override
   SelectionResult dispatchSelectionEvent(SelectionEvent event) {
-    if (event is ClearSelectionEvent && selectables.isEmpty) {
+    if (event is ClearSelectionEvent && value.status == SelectionStatus.none) {
       return SelectionResult.none;
     }
     _flushTimer?.cancel();

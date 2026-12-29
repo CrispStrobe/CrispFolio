@@ -47,18 +47,19 @@ class _PackLearningCache {
       guess = pack.layer('guess'),
       strong = pack.layer('strong'),
       sense = pack.layer('learningSense'),
-      pos = pack.layer('pos'),
-      gloss = pack.layer('gloss'),
-      text = pack.layer('text'),
-      root = pack.layer('root'),
-      morph = pack.layer('morph'),
-      relation = pack.layer('relation'),
-      subject = pack.layer('subject'),
-      head = pack.layer('head');
+      pos = pack.layer('pos');
 
   final Pack pack;
-  final Layer? lemma, guess, strong, sense, pos, gloss, text, root, morph;
-  final Layer? relation, subject, head;
+  final Layer? lemma, guess, strong, sense, pos;
+  // Opened lazily so LearningKey.at on the first word tap does not eagerly
+  // initialize syntax/gloss/root layers that key resolution does not read.
+  late final Layer? gloss = pack.layer('gloss');
+  late final Layer? text = pack.layer('text');
+  late final Layer? root = pack.layer('root');
+  late final Layer? morph = pack.layer('morph');
+  late final Layer? relation = pack.layer('relation');
+  late final Layer? subject = pack.layer('subject');
+  late final Layer? head = pack.layer('head');
 
   late final List<String?> _composedLemmas = List<String?>.filled(lemma!.terms.length, null);
   late final List<bool?> _isGuess = List<bool?>.filled(guess!.terms.length, null);

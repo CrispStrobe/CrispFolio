@@ -24,8 +24,34 @@ class _LibraryConcordancePageState extends State<LibraryConcordancePage> {
   int _generation = 0, _done = 0, _total = 0;
   LibraryConcordanceResult? _result;
   String? _error;
+  (List<PackInfo>, String?, String, List<String>, String?, List<String>)? _filterCache;
 
   static bool _text(PackInfo info) => !const {'lexicon', 'forms'}.contains(info.references);
+
+  ({List<String> languages, String? source, List<String> authors}) _filtersFor(
+    List<PackInfo> packs,
+  ) {
+    final language = appLanguage;
+    final cached = _filterCache;
+    if (cached != null &&
+        identical(cached.$1, packs) &&
+        cached.$2 == _source &&
+        cached.$3 == language) {
+      return (languages: cached.$4, source: cached.$5, authors: cached.$6);
+    }
+    final texts = [
+      for (final p in packs)
+        if (_text(p)) p,
+    ];
+    final languages = {for (final i in texts) i.language}.toList()..sort();
+    final source = languages.contains(_source) ? _source : null;
+    final authors = {
+      for (final i in texts)
+        if (i.language == source && i.author != null) i.author!,
+    }.toList()..sort();
+    _filterCache = (packs, _source, language, languages, source, authors);
+    return (languages: languages, source: source, authors: authors);
+  }
 
   @override
   void initState() {
@@ -103,14 +129,8 @@ class _LibraryConcordancePageState extends State<LibraryConcordancePage> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final texts = shelf.packs.where(_text).toList();
-    final languages = {for (final i in texts) i.language}.toList()..sort();
-    final source = languages.contains(_source) ? _source : null;
+    final (:languages, :source, :authors) = _filtersFor(shelf.packs);
     final target = languages.contains(_target) && _target != source ? _target : null;
-    final authors = {
-      for (final i in texts)
-        if (i.language == source && i.author != null) i.author!,
-    }.toList()..sort();
     final result = _result;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Bilingual concordance'))),

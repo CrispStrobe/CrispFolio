@@ -424,6 +424,8 @@ List<Json> decodeArabicCandidates(String raw) {
   return (canRank: canRank, candidates: candidates, chosen: chosen);
 }
 
+final _trailingWordPunct = RegExp(r'[\s,.;·:]+$');
+
 Json _analysis(Pack pack, int token, String? order) {
   final values = pack.token(token);
   final morph = values['morph'];
@@ -431,6 +433,7 @@ Json _analysis(Pack pack, int token, String? order) {
   final ranked = raw == null || order == null
       ? null
       : arabicCandidates(pack, token, decodeArabicCandidates(raw), modern: order == 'modern');
+  final named = namedBy(pack, token);
   return {
     if (ranked != null) ...{
       'readingOrder': ranked.canRank ? order : 'stored',
@@ -443,11 +446,11 @@ Json _analysis(Pack pack, int token, String? order) {
     'meaning': ?(morph == null
         ? null
         : explainMorphology(morph, values['lang'] ?? pack.info.language)),
-    for (final how in {for (final w in namedBy(pack, token)) w.how})
+    for (final how in {for (final w in named) w.how})
       _hows[how] ?? 'also involved ($how)': [
-        for (final w in namedBy(pack, token))
+        for (final w in named)
           if (w.how == how)
-            '${pack.text(w.from, w.to).replaceAll(RegExp(r'[\s,.;·:]+$'), '')} (${pack.refs[pack.passageOf(w.from)]})',
+            '${pack.text(w.from, w.to).replaceAll(_trailingWordPunct, '')} (${pack.refs[pack.passageOf(w.from)]})',
       ].join(', '),
   };
 }

@@ -39,6 +39,19 @@ class _QuickTranslationState extends State<QuickTranslation> {
     WidgetsBinding.instance.addPostFrameCallback((_) => shelf.ensureModelsLoaded().ignore());
   }
 
+  @override
+  void didUpdateWidget(QuickTranslation oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.passage != widget.passage) {
+      _shown = false;
+      _offers = false;
+      _error = null;
+      _article = null;
+      _credit = null;
+      _busy = false;
+    }
+  }
+
   Future<void> _translate(Shelf shelf, Machine machine, String target) async {
     setState(() => _error = null);
     try {

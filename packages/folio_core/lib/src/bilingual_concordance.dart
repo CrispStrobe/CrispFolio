@@ -84,6 +84,10 @@ class BilingualConcordance {
     if (wanted.isEmpty) return;
     final sourceForms = source.layer('text')!, sourceLemmas = source.layer('lemma~');
     final targetForms = target.layer('text')!, targetLemmas = target.layer('lemma~');
+    final sourceLemmasFolded = source.hasLayer('lemma');
+    final targetLemmasFolded = target.hasLayer('lemma');
+    final foldedSource = <String, String>{};
+    final foldedTarget = <String, String>{};
     final matches = _matches[source] ??= _matchingTokens(source, wanted);
     for (final match in matches.entries) {
       final p = match.key, tokens = match.value;
@@ -101,16 +105,44 @@ class BilingualConcordance {
           (passages[target.passageOf(w)] ??= []).add(w);
         }
         final sourceForm = sourceForms.value(t);
-        final lemma = _lemma(sourceLemmas, sourceForms, t);
+        final sourceLemmaVal = sourceLemmas?.value(t);
+        final hasSourceLemma = sourceLemmaVal != null && sourceLemmaVal.isNotEmpty;
+        final lemma = hasSourceLemma ? sourceLemmaVal : sourceForm;
+        final foldedLemma = hasSourceLemma && sourceLemmasFolded
+            ? lemma
+            : (foldedSource[lemma] ??= fold(lemma, language));
         for (final entry in passages.entries) {
           final ws = entry.value;
-          final rendering = ws.map((w) => _lemma(targetLemmas, targetForms, w)).join(' ');
-          final key = (
-            language,
-            otherLanguage,
-            fold(lemma, language),
-            fold(rendering, otherLanguage),
-          );
+          final String rendering;
+          final String foldedRendering;
+          if (ws.length == 1) {
+            final w = ws.first;
+            final targetLemmaVal = targetLemmas?.value(w);
+            final hasTargetLemma = targetLemmaVal != null && targetLemmaVal.isNotEmpty;
+            rendering = hasTargetLemma ? targetLemmaVal : targetForms.value(w);
+            foldedRendering = hasTargetLemma && targetLemmasFolded
+                ? rendering
+                : (foldedTarget[rendering] ??= fold(rendering, otherLanguage));
+          } else {
+            var allFolded = targetLemmasFolded && targetLemmas != null;
+            final buf = StringBuffer();
+            for (var i = 0; i < ws.length; i++) {
+              if (i > 0) buf.write(' ');
+              final w = ws[i];
+              final targetLemmaVal = targetLemmas?.value(w);
+              if (targetLemmaVal != null && targetLemmaVal.isNotEmpty) {
+                buf.write(targetLemmaVal);
+              } else {
+                allFolded = false;
+                buf.write(targetForms.value(w));
+              }
+            }
+            rendering = buf.toString();
+            foldedRendering = allFolded
+                ? rendering
+                : (foldedTarget[rendering] ??= fold(rendering, otherLanguage));
+          }
+          final key = (language, otherLanguage, foldedLemma, foldedRendering);
           final group = _found.putIfAbsent(key, () => BilingualRendering(lemma, rendering));
           final sure = ws.every((w) => e.value[w]!);
           if (sure) {
@@ -125,7 +157,7 @@ class BilingualConcordance {
               sourceRef: source.refs[p],
               targetRef: target.refs[entry.key],
               sourceToken: t,
-              targetTokens: List.unmodifiable(ws),
+              targetTokens: List<int>.unmodifiable(ws),
               sourceForm: sourceForm,
               targetForm: wordsAsText(target, ws),
               sure: sure,
@@ -187,9 +219,4 @@ Map<int, Set<int>> _matchingTokens(Pack pack, String wanted) {
     (byPassage[pack.passageOf(token)] ??= {}).add(token);
   }
   return byPassage;
-}
-
-String _lemma(Layer? lemmas, Layer forms, int token) {
-  final lemma = lemmas?.value(token);
-  return lemma == null || lemma.isEmpty ? forms.value(token) : lemma;
 }

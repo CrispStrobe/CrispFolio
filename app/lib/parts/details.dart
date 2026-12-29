@@ -210,8 +210,16 @@ class _DetailViewState extends State<DetailView> {
       _ownController = null;
     }
     if (!identical(old.detail, widget.detail)) {
+      final packChanged = !identical(old.detail.pack, widget.detail.pack);
       final changed = _detailKey(_detail) != _detailKey(widget.detail);
       _detail = widget.detail;
+      if (packChanged) {
+        _task = widget.rememberTask && _detail.commentaryIds == null
+            ? _StudyTask.values.asNameMap()[ShelfScope.read(context)
+                      .studyTasks[_detail.pack.info.id]] ??
+                  _StudyTask.all
+            : _StudyTask.all;
+      }
       if (_detail != _origin) _resumeWordPassage = null;
       if (_origin == null ||
           _detail.token == null ||
@@ -221,12 +229,15 @@ class _DetailViewState extends State<DetailView> {
         _origin = null;
       }
       if (changed) {
-        // jumpTo dispatches notifications to the enclosing AppBar. Wait until
-        // the new detail has been laid out so the bar can rebuild safely.
-        final target = _detailKey(_detail);
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted && target == _detailKey(_detail)) _resetScroll();
-        });
+        final controller = widget.controller ?? _ownController;
+        if (controller != null && controller.hasClients && controller.offset > 0) {
+          // jumpTo dispatches notifications to the enclosing AppBar. Wait until
+          // the new detail has been laid out so the bar can rebuild safely.
+          final target = _detailKey(_detail);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && target == _detailKey(_detail)) _resetScroll();
+          });
+        }
       }
     }
   }
@@ -295,7 +306,6 @@ class _DetailViewState extends State<DetailView> {
         else
           _WordDetails(
             _detail,
-            key: ObjectKey(_detail.pack),
             beside: widget.beside,
             onLinked: widget.onLinked,
             onSearch: widget.onSearch,
