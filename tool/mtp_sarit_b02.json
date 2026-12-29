@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "batch": "mtp-sarit-b02",
+  "created": "2026-12-29",
+  "works": [
+    {
+      "file": "asvaghosa-buddhacarita.xml",
+      "author_id": "asvaghosa",
+      "author": "Aśvaghoṣa",
+      "work_id": "buddhacarita",
+      "title": "Buddhacarita · Sanskrit, cantos 1–14.31",
+      "edition": "E. H. Johnston, Calcutta 1935, with variants from E. B. Cowell, Oxford 1893 (1970 reprint)",
+      "credit": "© 2017–2018 SARIT and Peter Schreiner. Original TEI unchanged. Reader groups lines by verse and separates notes. https://creativecommons.org/licenses/by-sa/4.0/",
+      "scope": "Partial IAST transcription with sandhi markers and inline variants. Cowell supplements are separate from the main numbering. Opening incomplete. Stops at 14.31. No translation or independent collation.",
+      "paragraphs": 0,
+      "source_id": "sarit-1eac9ee0b055",
+      "source_ref": "1eac9ee0b055c8d11147edac4a75c76008ccc363",
+      "git_blob": "cfdb9c2da9e57b0baf8c4c4c5c4608a299aac277",
+      "language": "sa",
+      "script": "Latn",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "quality": "edited-transcription",
+      "source_url": "https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/asvaghosa-buddhacarita.xml",
+      "path": "authors/asvaghosa/works/buddhacarita/sarit-1eac9ee0b055/sa-tei.xml",
+      "bytes": 287924,
+      "sha256": "60da18bf9628804ff28014df67fc61d6cf69a7fbe96ad8835fab95a6e2fe7e4b"
+    }
+  ]
+}
