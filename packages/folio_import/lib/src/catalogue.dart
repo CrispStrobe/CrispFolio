@@ -156,7 +156,6 @@ final List<CatalogueEntry> catalogue = [
   _drey1819(true),
   _drey1819(false),
   _whitakerLa,
-  _dodsonLexicon,
   _lxxSwete,
   ..._lexiconsAndCommentaries,
   _masnavi1,
