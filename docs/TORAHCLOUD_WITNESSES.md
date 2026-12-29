@@ -98,12 +98,14 @@ Open the Hebrew base text and select the corresponding *Sources and References* 
 
 | Hebrew text | Notes linked | Distinct paragraphs | Notes left unlinked |
 | --- | ---: | ---: | ---: |
-| Likkutei Torah | 9,437 | 3,141 | 13,032 |
-| Torah Ohr | 3,514 | 1,607 | 4,125 |
+| Likkutei Torah | 9,726 | 3,141 | 12,743 |
+| Torah Ohr | 3,571 | 1,607 | 4,068 |
 
-The base text groups paragraphs by discourse, while the reference volumes group notes by page. Matching numbers can point to unrelated material. The [auditor](../tool/audit_chabad_notes.py) instead looks for a note’s full bold opening quotation within the named section. It requires at least three words and ten Hebrew letters after normalization. The quotation must occur in a single paragraph. A different nearby quotation on the same source page must support the order. The auditor rejects conflicting nearby matches. Two explicitly listed heading variants cover Shemini Atzeret and Megillat Esther.
+The base text groups paragraphs by discourse, while the reference volumes group notes by page. Matching numbers can point to unrelated material. The [auditor](../tool/audit_chabad_notes.py) instead looks for a note’s full bold opening quotation within the named section. It requires at least three words and ten Hebrew letters after normalization. The first pass requires a unique paragraph. A different nearby quotation on the same source page must support the order. The auditor rejects conflicting nearby matches. Two explicitly listed heading variants cover Shemini Atzeret and Megillat Esther.
 
-The [report](../tool/chabad_notes_review.json) counts abstentions by reason. The index contains address pairs only. The reader requires the registered Hebrew editions and unambiguous populated addresses. Reversibility verifies the lookup mechanics. Scholarly validation of these candidate links is pending. Sentence refinement and automatic scrolling remain disabled for commentary links.
+The [report](../tool/chabad_notes_review.json) counts abstentions by reason. The index contains address pairs only. A second pass recovers 289 Likkutei Torah and 57 Torah Ohr notes with repeated quotations. Both immediately adjacent notes must already have independent links to the same paragraph on the same source page. Each of the three distinct quotations must occur exactly once in that paragraph, in order without overlap. Recovered links cannot support further matches.
+
+The reader requires the registered Hebrew editions and unambiguous populated addresses. Reversibility verifies the lookup mechanics. Scholarly validation of these candidate links is pending. Sentence refinement and automatic scrolling remain disabled for commentary links.
 
 Run from the repository root with the four files under their original dataset paths.
 
@@ -111,3 +113,17 @@ Run from the repository root with the four files under their original dataset pa
 python tool/audit_chabad_notes.py PAYLOAD_ROOT
 dart run tool/verify_judaica_navigation.dart --commentary-only PAYLOAD_ROOT
 ```
+
+### Private ChabadText import
+
+Use the [March 2026 archive](https://text.chabadpedia.com/index.php?title=חב%22דטקסט:אופליין&oldid=27352) with the pinned SHA-256 in [the archive review](../tool/chabadtext_zim_review.json). Run from the repository root with Dart and an isolated Python environment. Choose a new private destination outside the repository.
+
+```sh
+dart pub get
+python -m pip install libzim==4.1.0 lxml==6.1.1
+python tool/chabadtext_local.py /path/to/text.zim ~/ChabadText-private
+```
+
+Open the three resulting `.folio` files through local import. The importer checks all 79 archived revisions, including the eight that differ from the live inventory. It records source and history URLs in each pack. Torat Chaim covers eight articles, Sha’arei Orah seven and Derech Mitzvotecha 64. These are selected articles. Plain text extraction omits tables, superscripts and layout. References use the article title and local paragraph number.
+
+Keep these files private. The archived GFDL footer differs from the live contribution terms, and imported material can carry separate conditions. The importer assigns unknown distribution rights, adds no catalogue entries and sends no text to HF.

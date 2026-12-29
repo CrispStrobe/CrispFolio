@@ -32,11 +32,22 @@ class NoteLinks(unittest.TestCase):
         self.notes[1] = (self.notes[1][0], self.notes[0][1])
         self.assertFalse(audit.match(self.texts, self.notes)[0])
 
+    def test_repeated_quote_needs_two_independent_anchors_in_order(self):
+        a, b, c = 'אחד שנים שלושה', 'ארבע חמש שישה', 'שבע שמונה תשעה'
+        notes = [(('Book', 4, i), f'<b>{q}:</b> text') for i, q in enumerate((a,b,c), 1)]
+        def links(s):
+            return audit.match([(('Book',1,1), s), (('Book',1,2), b)], notes)[0]
+        self.assertEqual(len(links(' '.join((a,b,c)))), 3)
+        for group in ((a,c,b), (b,a,c), (a,b,b,c)):
+            self.assertEqual(len(links(' '.join(group))), 2)
+        notes[2] = (('Book', 5, 1), notes[2][1])
+        self.assertFalse(links(' '.join((a,b,c))))
+
     def test_review_pins(self):
         data = re.findall("r'''(.*?)'''", audit.OUTPUT.read_text(), re.S)
         report = json.loads(audit.REPORT.read_text())['pairs']
         self.assertEqual(len(data), 2)
-        for group, row, count in zip(data, report, [9437, 3514], strict=True):
+        for group, row, count in zip(data, report, [9726, 3571], strict=True):
             self.assertEqual(hashlib.sha256(group.encode()).hexdigest(), row['sha256'])
             self.assertEqual(len(group.splitlines()), count)
             self.assertEqual(len(set(x.split('|')[1] for x in group.splitlines())), count)

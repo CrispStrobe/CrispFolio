@@ -35,6 +35,7 @@ def match(texts, notes):
             index[tokens[j:j+3]].append((i, j, tokens))
     counts = Counter()
     hits = {}
+    repeated = {}
     for n, (path, s) in enumerate(notes):
         m = re.match(r'^\s*<b>([^<>]+):\s*</b>', s)
         if not m or re.search(r'\.\s*\.|…|—|\d', m[1]):
@@ -46,17 +47,42 @@ def match(texts, notes):
             continue
         candidates = {i for i, j, tokens in index.get(w[:3], ()) if tokens[j:j+len(w)] == w}
         if len(candidates) != 1:
+            if candidates:
+                repeated[n] = (candidates, w)
             counts['ambiguous' if candidates else 'unmatched'] += 1
             continue
         hits[n] = (candidates.pop(), w)
-    links = []
+    accepted = {}
     for n, (i, w) in hits.items():
         neighbors = [(k, dest) for k in range(n-5, n+6) if k in hits and k != n
                      for dest, quote in [hits[k]] if w != quote and notes[k][0][:-1] == notes[n][0][:-1]]
         if not neighbors or any((k-n)*(dest-i) < 0 or abs(dest-i) > 5 for k, dest in neighbors):
             counts['order_or_isolation'] += 1
             continue
-        links.append((address(texts[i][0]), address(notes[n][0])))
+        accepted[n] = i
+    # A full repeated quote can be localized if the two immediately
+    # adjacent notes independently point to the very same paragraph.
+    # Freeze anchors first so a recovered link never supports another.
+    resolved = {}
+    for n, (candidates, w) in repeated.items():
+        i = accepted.get(n-1)
+        if i not in candidates or accepted.get(n+1) != i:
+            continue
+        if any(notes[k][0][:-1] != notes[n][0][:-1] for k in (n-1, n+1)):
+            continue
+        a, b = hits[n-1][1], hits[n+1][1]
+        if len({a, w, b}) != 3:
+            continue
+        tokens = words(texts[i][1])
+        def offsets(q):
+            return [j for j in range(len(tokens)) if tokens[j:j+len(q)] == q]
+        left, middle, right = map(offsets, (a, w, b))
+        if (len(left) == len(middle) == len(right) == 1
+                and left[0]+len(a) <= middle[0] and middle[0]+len(w) <= right[0]):
+            resolved[n] = i
+    counts['ambiguous'] -= len(resolved)
+    links = [(address(texts[i][0]), address(notes[n][0]))
+             for n, i in sorted((accepted | resolved).items())]
     counts['linked'] = len(links)
     return links, counts
 

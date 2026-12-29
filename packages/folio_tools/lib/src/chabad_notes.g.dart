@@ -33,6 +33,7 @@ Beshalach.1.30|Beshalach.2.12
 Beshalach.1.30|Beshalach.2.13
 Beshalach.1.31|Beshalach.2.19
 Beshalach.1.31|Beshalach.2.21
+Beshalach.1.31|Beshalach.2.22
 Beshalach.1.31|Beshalach.2.23
 Beshalach.1.33|Beshalach.2.31
 Beshalach.1.33|Beshalach.2.33
@@ -116,6 +117,7 @@ Pekudei.1.43|Pekudei.4.62
 Pekudei.1.45|Pekudei.4.64
 Pekudei.1.45|Pekudei.4.65
 Pekudei.1.45|Pekudei.4.66
+Pekudei.1.45|Pekudei.4.67
 Pekudei.1.45|Pekudei.4.68
 Pekudei.1.45|Pekudei.4.69
 Pekudei.1.46|Pekudei.4.72
@@ -155,6 +157,7 @@ Pekudei.2.1|Pekudei.6.19
 Pekudei.2.5|Pekudei.6.26
 Pekudei.2.5|Pekudei.6.30
 Pekudei.2.5|Pekudei.6.32
+Pekudei.2.5|Pekudei.6.33
 Pekudei.2.5|Pekudei.6.34
 Pekudei.2.8|Pekudei.6.36
 Pekudei.2.8|Pekudei.6.37
@@ -165,6 +168,7 @@ Pekudei.2.14|Pekudei.7.1
 Pekudei.2.17|Pekudei.7.6
 Pekudei.2.19|Pekudei.7.10
 Pekudei.2.20|Pekudei.7.11
+Pekudei.2.20|Pekudei.7.12
 Pekudei.2.20|Pekudei.7.13
 Pekudei.2.21|Pekudei.7.17
 Pekudei.2.22|Pekudei.7.19
@@ -222,6 +226,7 @@ Vayikra.1.18|Vayikra.1.68
 Vayikra.1.19|Vayikra.1.70
 Vayikra.1.19|Vayikra.1.71
 Vayikra.1.20|Vayikra.1.73
+Vayikra.1.20|Vayikra.1.74
 Vayikra.1.20|Vayikra.1.75
 Vayikra.1.20|Vayikra.1.76
 Vayikra.1.20|Vayikra.1.78
@@ -274,6 +279,7 @@ Vayikra.2.22|Vayikra.3.2
 Vayikra.2.22|Vayikra.3.3
 Vayikra.2.23|Vayikra.3.6
 Vayikra.2.23|Vayikra.3.7
+Vayikra.2.23|Vayikra.3.8
 Vayikra.2.23|Vayikra.3.9
 Vayikra.2.23|Vayikra.3.10
 Vayikra.2.23|Vayikra.3.11
@@ -296,6 +302,7 @@ Vayikra.3.7|Vayikra.3.44
 Vayikra.3.7|Vayikra.3.45
 Vayikra.3.7|Vayikra.3.46
 Vayikra.3.7|Vayikra.3.47
+Vayikra.3.7|Vayikra.3.48
 Vayikra.3.7|Vayikra.3.49
 Vayikra.3.8|Vayikra.3.50
 Vayikra.3.8|Vayikra.3.51
@@ -396,6 +403,7 @@ Vayikra.5.47|Vayikra.6.38
 Vayikra.5.49|Vayikra.6.42
 Vayikra.5.49|Vayikra.6.45
 Vayikra.5.52|Vayikra.6.48
+Vayikra.5.52|Vayikra.6.49
 Vayikra.5.52|Vayikra.6.50
 Vayikra.5.52|Vayikra.6.52
 Vayikra.5.55|Vayikra.6.55
@@ -451,6 +459,7 @@ Tzav.2.1|Tzav.8.39
 Tzav.2.1|Tzav.8.40
 Tzav.2.1|Tzav.8.43
 Tzav.2.1|Tzav.8.45
+Tzav.2.1|Tzav.8.46
 Tzav.2.1|Tzav.8.47
 Tzav.2.1|Tzav.8.49
 Tzav.2.2|Tzav.8.51
@@ -476,6 +485,7 @@ Tzav.3.1|Tzav.9.6
 Tzav.3.2|Tzav.9.9
 Tzav.3.2|Tzav.9.10
 Tzav.3.2|Tzav.9.11
+Tzav.3.2|Tzav.9.12
 Tzav.3.2|Tzav.9.13
 Tzav.3.2|Tzav.9.14
 Tzav.3.3|Tzav.9.19
@@ -485,6 +495,7 @@ Tzav.3.3|Tzav.9.26
 Tzav.3.3|Tzav.9.27
 Tzav.3.3|Tzav.9.28
 Tzav.3.3|Tzav.9.29
+Tzav.3.3|Tzav.9.30
 Tzav.3.3|Tzav.9.31
 Tzav.3.3|Tzav.9.33
 Tzav.3.3|Tzav.9.34
@@ -513,10 +524,12 @@ Tzav.4.4|Tzav.9.72
 Tzav.4.4|Tzav.9.73
 Tzav.4.4|Tzav.9.74
 Tzav.4.4|Tzav.9.75
+Tzav.4.4|Tzav.9.76
 Tzav.4.4|Tzav.9.77
 Tzav.4.4|Tzav.9.78
 Tzav.4.4|Tzav.9.82
 Tzav.4.4|Tzav.9.83
+Tzav.4.4|Tzav.9.84
 Tzav.4.4|Tzav.9.85
 Tzav.4.4|Tzav.9.88
 Tzav.4.4|Tzav.9.89
@@ -526,6 +539,7 @@ Tzav.4.4|Tzav.9.93
 Tzav.4.4|Tzav.9.95
 Tzav.4.4|Tzav.9.98
 Tzav.4.4|Tzav.9.99
+Tzav.4.4|Tzav.9.100
 Tzav.4.4|Tzav.9.101
 Tzav.4.5|Tzav.9.105
 Tzav.4.5|Tzav.9.106
@@ -571,6 +585,7 @@ Tzav.5.20|Tzav.11.2
 Tzav.5.20|Tzav.11.3
 Tzav.5.21|Tzav.11.5
 Tzav.5.22|Tzav.11.6
+Tzav.5.22|Tzav.11.7
 Tzav.5.22|Tzav.11.8
 Tzav.5.23|Tzav.11.13
 Tzav.5.25|Tzav.11.18
@@ -592,6 +607,7 @@ Tzav.5.31|Tzav.11.40
 Tzav.5.31|Tzav.11.42
 Tzav.5.31|Tzav.11.44
 Tzav.5.32|Tzav.11.47
+Tzav.5.32|Tzav.11.48
 Tzav.5.32|Tzav.11.49
 Tzav.5.33|Tzav.11.52
 Tzav.5.33|Tzav.11.54
@@ -600,6 +616,7 @@ Tzav.5.36|Tzav.11.58
 Tzav.5.36|Tzav.11.59
 Tzav.5.36|Tzav.11.60
 Tzav.6.1|Tzav.11.63
+Tzav.6.1|Tzav.11.64
 Tzav.6.1|Tzav.11.65
 Tzav.6.1|Tzav.11.66
 Tzav.6.1|Tzav.11.67
@@ -762,6 +779,7 @@ Tzav.10.4|Tzav.16.34
 Tzav.10.4|Tzav.16.35
 Tzav.10.4|Tzav.16.37
 Tzav.10.4|Tzav.16.38
+Tzav.10.4|Tzav.16.39
 Tzav.10.4|Tzav.16.40
 Tzav.10.4|Tzav.16.41
 Tzav.11.1|Tzav.16.46
@@ -806,6 +824,7 @@ Tzav.12.12|Tzav.17.48
 Tzav.12.12|Tzav.17.49
 Tzav.12.12|Tzav.17.50
 Tzav.12.12|Tzav.17.51
+Tzav.12.12|Tzav.17.52
 Tzav.12.12|Tzav.17.53
 Tzav.12.12|Tzav.17.54
 Tzav.12.12|Tzav.17.58
@@ -828,6 +847,7 @@ Tzav.12.16|Tzav.17.83
 Tzav.12.16|Tzav.17.84
 Tzav.12.16|Tzav.17.86
 Tzav.12.16|Tzav.17.90
+Tzav.12.16|Tzav.17.91
 Tzav.12.16|Tzav.17.92
 Tzav.12.16|Tzav.17.93
 Tzav.12.17|Tzav.17.95
@@ -915,6 +935,7 @@ Tazria.3.2|Tazria.20.18
 Tazria.3.2|Tazria.20.19
 Tazria.3.2|Tazria.20.20
 Tazria.3.2|Tazria.20.22
+Tazria.3.2|Tazria.20.23
 Tazria.3.2|Tazria.20.24
 Tazria.3.2|Tazria.20.26
 Tazria.3.4|Tazria.20.30
@@ -1063,6 +1084,7 @@ Tazria.6.25|Tazria.24.3
 Tazria.6.25|Tazria.24.4
 Tazria.6.25|Tazria.24.7
 Tazria.6.26|Tazria.24.10
+Tazria.6.26|Tazria.24.11
 Tazria.6.26|Tazria.24.12
 Tazria.6.26|Tazria.24.13
 Tazria.6.27|Tazria.24.14
@@ -1191,6 +1213,7 @@ Achrei Mot.2.5|Achrei Mot.27.6
 Achrei Mot.2.5|Achrei Mot.27.10
 Achrei Mot.2.5|Achrei Mot.27.13
 Achrei Mot.2.5|Achrei Mot.27.14
+Achrei Mot.2.5|Achrei Mot.27.15
 Achrei Mot.2.5|Achrei Mot.27.16
 Achrei Mot.2.5|Achrei Mot.27.18
 Achrei Mot.2.6|Achrei Mot.27.24
@@ -1211,6 +1234,7 @@ Achrei Mot.2.17|Achrei Mot.27.65
 Achrei Mot.2.17|Achrei Mot.27.66
 Achrei Mot.2.18|Achrei Mot.27.67
 Achrei Mot.2.20|Achrei Mot.27.70
+Achrei Mot.2.20|Achrei Mot.27.71
 Achrei Mot.2.20|Achrei Mot.27.72
 Achrei Mot.2.21|Achrei Mot.27.76
 Achrei Mot.3.1|Achrei Mot.27.77
@@ -1267,6 +1291,7 @@ Kedoshim.1.4|Kedoshim.29.10
 Kedoshim.1.4|Kedoshim.29.11
 Kedoshim.1.5|Kedoshim.29.12
 Kedoshim.1.6|Kedoshim.29.13
+Kedoshim.1.6|Kedoshim.29.14
 Kedoshim.1.6|Kedoshim.29.15
 Kedoshim.1.6|Kedoshim.29.16
 Kedoshim.1.7|Kedoshim.29.19
@@ -1358,6 +1383,7 @@ Emor.2.4|Emor.33.43
 Emor.2.4|Emor.33.44
 Emor.2.4|Emor.33.46
 Emor.2.4|Emor.33.51
+Emor.2.4|Emor.33.52
 Emor.2.4|Emor.33.53
 Emor.2.6|Emor.33.55
 Emor.2.7|Emor.33.58
@@ -1551,6 +1577,7 @@ Behar.1.18|Behar.40.47
 Behar.1.19|Behar.40.48
 Behar.1.20|Behar.40.49
 Behar.1.20|Behar.40.50
+Behar.1.20|Behar.40.51
 Behar.1.20|Behar.40.52
 Behar.1.20|Behar.40.54
 Behar.1.21|Behar.40.55
@@ -1584,6 +1611,7 @@ Behar.2.5|Behar.41.35
 Behar.2.6|Behar.41.36
 Behar.2.6|Behar.41.38
 Behar.2.6|Behar.41.39
+Behar.2.6|Behar.41.40
 Behar.2.6|Behar.41.41
 Behar.2.6|Behar.41.42
 Behar.2.6|Behar.41.43
@@ -1689,6 +1717,7 @@ Behar.3.21|Behar.44.43
 Bechukotai.1.1|Bechukotai.45.3
 Bechukotai.1.3|Bechukotai.45.8
 Bechukotai.1.4|Bechukotai.45.13
+Bechukotai.1.4|Bechukotai.45.14
 Bechukotai.1.4|Bechukotai.45.15
 Bechukotai.1.4|Bechukotai.45.16
 Bechukotai.1.5|Bechukotai.45.19
@@ -1716,6 +1745,7 @@ Bechukotai.2.14|Bechukotai.46.6
 Bechukotai.2.14|Bechukotai.46.7
 Bechukotai.2.14|Bechukotai.46.8
 Bechukotai.2.16|Bechukotai.46.12
+Bechukotai.2.16|Bechukotai.46.13
 Bechukotai.2.16|Bechukotai.46.14
 Bechukotai.2.16|Bechukotai.46.16
 Bechukotai.2.16|Bechukotai.46.18
@@ -1816,6 +1846,7 @@ Bechukotai.4.5|Bechukotai.48.98
 Bechukotai.4.5|Bechukotai.48.100
 Bechukotai.4.5|Bechukotai.48.101
 Bechukotai.4.5|Bechukotai.48.102
+Bechukotai.4.5|Bechukotai.48.103
 Bechukotai.4.5|Bechukotai.48.104
 Bechukotai.4.5|Bechukotai.48.105
 Bechukotai.4.5|Bechukotai.48.106
@@ -1870,6 +1901,7 @@ Bechukotai.5.4|Bechukotai.49.102
 Bechukotai.5.4|Bechukotai.49.103
 Bechukotai.5.5|Bechukotai.49.104
 Bechukotai.5.5|Bechukotai.49.106
+Bechukotai.5.5|Bechukotai.49.107
 Bechukotai.5.5|Bechukotai.49.108
 Bechukotai.5.5|Bechukotai.49.109
 Bechukotai.5.8|Bechukotai.50.5
@@ -1879,12 +1911,14 @@ Bechukotai.5.9|Bechukotai.50.9
 Bechukotai.5.9|Bechukotai.50.10
 Bechukotai.5.9|Bechukotai.50.12
 Bechukotai.6.1|Bechukotai.50.18
+Bechukotai.6.1|Bechukotai.50.19
 Bechukotai.6.1|Bechukotai.50.20
 Bechukotai.6.1|Bechukotai.50.21
 Bechukotai.6.1|Bechukotai.50.22
 Bechukotai.6.2|Bechukotai.50.24
 Bechukotai.6.2|Bechukotai.50.27
 Bechukotai.6.2|Bechukotai.50.29
+Bechukotai.6.2|Bechukotai.50.30
 Bechukotai.6.2|Bechukotai.50.31
 Bechukotai.6.2|Bechukotai.50.32
 Bechukotai.6.2|Bechukotai.50.35
@@ -1920,6 +1954,7 @@ Bamidbar.1.2|Bamidbar.1.33
 Bamidbar.1.2|Bamidbar.1.36
 Bamidbar.1.3|Bamidbar.1.39
 Bamidbar.1.4|Bamidbar.1.42
+Bamidbar.1.4|Bamidbar.1.43
 Bamidbar.1.4|Bamidbar.1.44
 Bamidbar.1.4|Bamidbar.1.45
 Bamidbar.1.4|Bamidbar.1.46
@@ -1956,6 +1991,7 @@ Bamidbar.4.2|Bamidbar.2.33
 Bamidbar.4.2|Bamidbar.2.34
 Bamidbar.4.2|Bamidbar.2.35
 Bamidbar.4.2|Bamidbar.2.36
+Bamidbar.4.2|Bamidbar.2.37
 Bamidbar.4.2|Bamidbar.2.38
 Bamidbar.4.2|Bamidbar.2.40
 Bamidbar.4.2|Bamidbar.2.44
@@ -2019,6 +2055,7 @@ Bamidbar.5.19|Bamidbar.4.18
 Bamidbar.5.22|Bamidbar.4.19
 Bamidbar.5.22|Bamidbar.4.22
 Bamidbar.5.22|Bamidbar.4.25
+Bamidbar.5.22|Bamidbar.4.26
 Bamidbar.5.22|Bamidbar.4.27
 Bamidbar.5.23|Bamidbar.4.30
 Bamidbar.5.23|Bamidbar.4.32
@@ -2029,9 +2066,11 @@ Bamidbar.5.29|Bamidbar.4.54
 Bamidbar.6.3|Bamidbar.5.30
 Bamidbar.6.3|Bamidbar.5.34
 Bamidbar.6.3|Bamidbar.5.35
+Bamidbar.6.3|Bamidbar.5.36
 Bamidbar.6.3|Bamidbar.5.37
 Bamidbar.6.3|Bamidbar.5.38
 Bamidbar.6.3|Bamidbar.5.39
+Bamidbar.6.3|Bamidbar.5.40
 Bamidbar.6.3|Bamidbar.5.41
 Bamidbar.6.3|Bamidbar.5.51
 Bamidbar.6.3|Bamidbar.5.53
@@ -2049,9 +2088,11 @@ Bamidbar.6.6|Bamidbar.5.81
 Bamidbar.6.6|Bamidbar.5.82
 Bamidbar.6.6|Bamidbar.6.1
 Bamidbar.6.6|Bamidbar.6.2
+Bamidbar.6.6|Bamidbar.6.3
 Bamidbar.6.6|Bamidbar.6.4
 Bamidbar.6.6|Bamidbar.6.6
 Bamidbar.6.6|Bamidbar.6.7
+Bamidbar.6.6|Bamidbar.6.8
 Bamidbar.6.6|Bamidbar.6.9
 Bamidbar.6.6|Bamidbar.6.14
 Bamidbar.6.7|Bamidbar.6.17
@@ -2096,6 +2137,7 @@ Bamidbar.9.3|Bamidbar.8.29
 Bamidbar.9.6|Bamidbar.8.35
 Bamidbar.9.6|Bamidbar.8.36
 Bamidbar.9.8|Bamidbar.8.41
+Bamidbar.9.8|Bamidbar.8.42
 Bamidbar.9.8|Bamidbar.8.43
 Bamidbar.9.8|Bamidbar.8.44
 Bamidbar.9.9|Bamidbar.8.50
@@ -2129,6 +2171,7 @@ Bamidbar.11.3|Bamidbar.10.28
 Bamidbar.11.3|Bamidbar.10.32
 Bamidbar.11.3|Bamidbar.10.33
 Bamidbar.11.3|Bamidbar.10.36
+Bamidbar.11.3|Bamidbar.10.37
 Bamidbar.11.3|Bamidbar.10.38
 Bamidbar.11.4|Bamidbar.10.43
 Bamidbar.11.4|Bamidbar.10.46
@@ -2197,6 +2240,7 @@ Bamidbar.14.12|Bamidbar.13.51
 Bamidbar.14.14|Bamidbar.13.59
 Bamidbar.14.14|Bamidbar.13.60
 Bamidbar.14.14|Bamidbar.13.62
+Bamidbar.14.14|Bamidbar.13.63
 Bamidbar.14.14|Bamidbar.13.64
 Bamidbar.14.14|Bamidbar.13.65
 Bamidbar.14.14|Bamidbar.13.68
@@ -2212,6 +2256,7 @@ Bamidbar.14.24|Bamidbar.14.10
 Bamidbar.14.24|Bamidbar.14.11
 Bamidbar.14.24|Bamidbar.14.15
 Bamidbar.14.25|Bamidbar.14.17
+Bamidbar.14.25|Bamidbar.14.18
 Bamidbar.14.25|Bamidbar.14.19
 Bamidbar.14.25|Bamidbar.14.20
 Bamidbar.14.26|Bamidbar.14.24
@@ -2303,10 +2348,12 @@ Bamidbar.19.5|Bamidbar.18.2
 Bamidbar.19.6|Bamidbar.18.3
 Bamidbar.19.6|Bamidbar.18.4
 Bamidbar.19.8|Bamidbar.18.5
+Bamidbar.19.8|Bamidbar.18.6
 Bamidbar.19.8|Bamidbar.18.7
 Bamidbar.19.9|Bamidbar.18.9
 Bamidbar.19.10|Bamidbar.18.15
 Bamidbar.19.10|Bamidbar.18.16
+Bamidbar.19.10|Bamidbar.18.17
 Bamidbar.19.10|Bamidbar.18.18
 Bamidbar.19.11|Bamidbar.18.21
 Bamidbar.19.12|Bamidbar.18.23
@@ -2387,6 +2434,7 @@ Nasso.2.3|Nasso.21.41
 Nasso.2.3|Nasso.21.42
 Nasso.2.3|Nasso.21.43
 Nasso.2.4|Nasso.21.46
+Nasso.2.4|Nasso.21.47
 Nasso.2.4|Nasso.21.48
 Nasso.2.4|Nasso.21.49
 Nasso.2.5|Nasso.21.52
@@ -2527,6 +2575,7 @@ Nasso.5.3|Nasso.26.32
 Nasso.5.3|Nasso.26.33
 Nasso.5.3|Nasso.26.34
 Nasso.5.4|Nasso.26.37
+Nasso.5.4|Nasso.26.38
 Nasso.5.4|Nasso.26.39
 Nasso.5.8|Nasso.26.53
 Nasso.5.8|Nasso.26.54
@@ -2595,6 +2644,7 @@ Nasso.7.4|Nasso.28.36
 Nasso.7.5|Nasso.28.37
 Nasso.7.6|Nasso.28.39
 Nasso.7.6|Nasso.28.40
+Nasso.7.6|Nasso.28.41
 Nasso.7.6|Nasso.28.42
 Nasso.7.7|Nasso.28.45
 Nasso.7.8|Nasso.28.49
@@ -2603,6 +2653,7 @@ Nasso.7.9|Nasso.28.53
 Nasso.7.9|Nasso.28.55
 Nasso.7.9|Nasso.28.56
 Nasso.7.9|Nasso.28.57
+Nasso.7.9|Nasso.28.58
 Nasso.7.9|Nasso.28.59
 Nasso.7.11|Nasso.28.66
 Nasso.7.11|Nasso.28.67
@@ -2676,6 +2727,7 @@ Beha'alotcha.1.8|Beha'alotcha.30.13
 Beha'alotcha.1.8|Beha'alotcha.30.14
 Beha'alotcha.1.8|Beha'alotcha.30.15
 Beha'alotcha.1.9|Beha'alotcha.30.17
+Beha'alotcha.1.9|Beha'alotcha.30.18
 Beha'alotcha.1.9|Beha'alotcha.30.19
 Beha'alotcha.1.9|Beha'alotcha.30.21
 Beha'alotcha.1.9|Beha'alotcha.30.22
@@ -2702,9 +2754,11 @@ Beha'alotcha.1.15|Beha'alotcha.30.88
 Beha'alotcha.2.1|Beha'alotcha.31.1
 Beha'alotcha.2.2|Beha'alotcha.31.2
 Beha'alotcha.2.2|Beha'alotcha.31.3
+Beha'alotcha.2.2|Beha'alotcha.31.4
 Beha'alotcha.2.2|Beha'alotcha.31.5
 Beha'alotcha.2.3|Beha'alotcha.31.7
 Beha'alotcha.2.3|Beha'alotcha.31.8
+Beha'alotcha.2.3|Beha'alotcha.31.9
 Beha'alotcha.2.3|Beha'alotcha.31.10
 Beha'alotcha.2.4|Beha'alotcha.31.11
 Beha'alotcha.2.8|Beha'alotcha.31.13
@@ -2782,6 +2836,7 @@ Beha'alotcha.6.1|Beha'alotcha.33.36
 Beha'alotcha.6.1|Beha'alotcha.33.39
 Beha'alotcha.6.1|Beha'alotcha.33.40
 Beha'alotcha.6.1|Beha'alotcha.33.42
+Beha'alotcha.6.1|Beha'alotcha.33.43
 Beha'alotcha.6.1|Beha'alotcha.33.44
 Beha'alotcha.6.1|Beha'alotcha.33.47
 Beha'alotcha.6.1|Beha'alotcha.33.49
@@ -2813,6 +2868,7 @@ Beha'alotcha.6.17|Beha'alotcha.34.27
 Beha'alotcha.6.17|Beha'alotcha.34.28
 Beha'alotcha.6.17|Beha'alotcha.34.29
 Beha'alotcha.6.17|Beha'alotcha.34.30
+Beha'alotcha.6.17|Beha'alotcha.34.31
 Beha'alotcha.6.17|Beha'alotcha.34.32
 Beha'alotcha.6.19|Beha'alotcha.34.37
 Beha'alotcha.6.19|Beha'alotcha.34.38
@@ -2856,6 +2912,7 @@ Beha'alotcha.6.41|Beha'alotcha.35.45
 Beha'alotcha.6.41|Beha'alotcha.35.46
 Beha'alotcha.7.1|Beha'alotcha.35.47
 Beha'alotcha.7.2|Beha'alotcha.35.49
+Beha'alotcha.7.2|Beha'alotcha.35.50
 Beha'alotcha.7.2|Beha'alotcha.35.51
 Beha'alotcha.7.2|Beha'alotcha.35.52
 Beha'alotcha.7.2|Beha'alotcha.35.53
@@ -2905,11 +2962,13 @@ Sh'lach.1.3|Sh'lach.36.15
 Sh'lach.1.4|Sh'lach.36.18
 Sh'lach.1.5|Sh'lach.36.25
 Sh'lach.1.5|Sh'lach.36.26
+Sh'lach.1.5|Sh'lach.36.27
 Sh'lach.1.5|Sh'lach.36.28
 Sh'lach.1.5|Sh'lach.36.29
 Sh'lach.1.5|Sh'lach.37.7
 Sh'lach.1.5|Sh'lach.37.11
 Sh'lach.1.7|Sh'lach.37.22
+Sh'lach.1.7|Sh'lach.37.23
 Sh'lach.1.7|Sh'lach.37.24
 Sh'lach.1.8|Sh'lach.37.28
 Sh'lach.1.8|Sh'lach.37.29
@@ -2938,6 +2997,7 @@ Sh'lach.2.20|Sh'lach.38.19
 Sh'lach.2.23|Sh'lach.38.23
 Sh'lach.2.23|Sh'lach.38.24
 Sh'lach.2.25|Sh'lach.38.28
+Sh'lach.2.25|Sh'lach.38.29
 Sh'lach.2.25|Sh'lach.38.30
 Sh'lach.2.27|Sh'lach.38.37
 Sh'lach.2.27|Sh'lach.38.38
@@ -2960,7 +3020,9 @@ Sh'lach.3.6|Sh'lach.39.10
 Sh'lach.3.7|Sh'lach.39.11
 Sh'lach.3.7|Sh'lach.39.12
 Sh'lach.3.7|Sh'lach.39.13
+Sh'lach.3.7|Sh'lach.39.14
 Sh'lach.3.7|Sh'lach.39.15
+Sh'lach.3.7|Sh'lach.39.16
 Sh'lach.3.7|Sh'lach.39.17
 Sh'lach.3.7|Sh'lach.39.19
 Sh'lach.3.7|Sh'lach.39.20
@@ -3017,6 +3079,7 @@ Sh'lach.5.13|Sh'lach.41.2
 Sh'lach.5.13|Sh'lach.41.6
 Sh'lach.5.13|Sh'lach.41.9
 Sh'lach.5.13|Sh'lach.41.12
+Sh'lach.5.13|Sh'lach.41.13
 Sh'lach.5.13|Sh'lach.41.14
 Sh'lach.5.13|Sh'lach.41.18
 Sh'lach.5.13|Sh'lach.41.19
@@ -3057,6 +3120,7 @@ Sh'lach.6.6|Sh'lach.42.1
 Sh'lach.6.6|Sh'lach.42.4
 Sh'lach.6.6|Sh'lach.42.5
 Sh'lach.6.7|Sh'lach.42.7
+Sh'lach.6.7|Sh'lach.42.8
 Sh'lach.6.7|Sh'lach.42.9
 Sh'lach.6.7|Sh'lach.42.13
 Sh'lach.6.7|Sh'lach.42.15
@@ -3072,6 +3136,7 @@ Sh'lach.7.3|Sh'lach.42.49
 Sh'lach.7.3|Sh'lach.42.51
 Sh'lach.7.3|Sh'lach.42.53
 Sh'lach.7.3|Sh'lach.42.58
+Sh'lach.7.3|Sh'lach.42.59
 Sh'lach.7.3|Sh'lach.42.60
 Sh'lach.7.3|Sh'lach.42.63
 Sh'lach.7.3|Sh'lach.42.65
@@ -3091,6 +3156,7 @@ Sh'lach.7.9|Sh'lach.42.88
 Sh'lach.7.9|Sh'lach.43.2
 Sh'lach.7.10|Sh'lach.43.4
 Sh'lach.7.10|Sh'lach.43.5
+Sh'lach.7.10|Sh'lach.43.6
 Sh'lach.7.10|Sh'lach.43.7
 Sh'lach.8.2|Sh'lach.43.8
 Sh'lach.8.2|Sh'lach.43.9
@@ -3120,6 +3186,7 @@ Sh'lach.9.5|Sh'lach.43.61
 Sh'lach.9.6|Sh'lach.43.63
 Sh'lach.9.6|Sh'lach.43.65
 Sh'lach.9.6|Sh'lach.43.66
+Sh'lach.9.6|Sh'lach.43.67
 Sh'lach.9.6|Sh'lach.43.68
 Sh'lach.9.7|Sh'lach.43.71
 Sh'lach.9.7|Sh'lach.43.72
@@ -3191,6 +3258,7 @@ Sh'lach.12.12|Sh'lach.46.11
 Sh'lach.12.12|Sh'lach.46.12
 Sh'lach.12.13|Sh'lach.46.13
 Sh'lach.12.13|Sh'lach.46.14
+Sh'lach.12.13|Sh'lach.46.15
 Sh'lach.12.13|Sh'lach.46.16
 Sh'lach.12.13|Sh'lach.46.17
 Sh'lach.13.8|Sh'lach.46.30
@@ -3258,7 +3326,9 @@ Sh'lach.16.1|Sh'lach.48.27
 Sh'lach.16.1|Sh'lach.48.30
 Sh'lach.16.2|Sh'lach.48.32
 Sh'lach.16.5|Sh'lach.48.41
+Sh'lach.16.5|Sh'lach.48.42
 Sh'lach.16.5|Sh'lach.48.43
+Sh'lach.16.5|Sh'lach.48.44
 Sh'lach.16.5|Sh'lach.48.45
 Sh'lach.16.10|Sh'lach.48.57
 Sh'lach.16.11|Sh'lach.48.61
@@ -3288,11 +3358,13 @@ Sh'lach.16.17|Sh'lach.49.26
 Sh'lach.16.18|Sh'lach.49.30
 Sh'lach.17.1|Sh'lach.49.51
 Sh'lach.17.1|Sh'lach.49.54
+Sh'lach.17.1|Sh'lach.49.55
 Sh'lach.17.1|Sh'lach.49.56
 Sh'lach.17.2|Sh'lach.50.1
 Sh'lach.17.2|Sh'lach.50.3
 Sh'lach.17.3|Sh'lach.50.5
 Sh'lach.17.3|Sh'lach.50.9
+Sh'lach.17.3|Sh'lach.50.10
 Sh'lach.17.3|Sh'lach.50.11
 Sh'lach.17.4|Sh'lach.50.24
 Sh'lach.17.4|Sh'lach.50.25
@@ -3314,6 +3386,7 @@ Sh'lach.17.13|Sh'lach.51.6
 Sh'lach.17.13|Sh'lach.51.8
 Sh'lach.17.13|Sh'lach.51.9
 Sh'lach.17.13|Sh'lach.51.10
+Sh'lach.17.13|Sh'lach.51.11
 Sh'lach.17.13|Sh'lach.51.12
 Sh'lach.17.14|Sh'lach.51.17
 Sh'lach.17.14|Sh'lach.51.21
@@ -3323,6 +3396,7 @@ Sh'lach.17.14|Sh'lach.51.24
 Sh'lach.17.14|Sh'lach.51.25
 Sh'lach.17.14|Sh'lach.51.28
 Sh'lach.17.14|Sh'lach.51.29
+Sh'lach.17.14|Sh'lach.51.30
 Sh'lach.17.14|Sh'lach.51.31
 Sh'lach.18.1|Sh'lach.51.42
 Sh'lach.18.1|Sh'lach.51.44
@@ -3474,11 +3548,13 @@ Chukat.1.1|Chukat.56.4
 Chukat.1.1|Chukat.56.5
 Chukat.1.1|Chukat.56.13
 Chukat.1.2|Chukat.56.15
+Chukat.1.2|Chukat.56.16
 Chukat.1.2|Chukat.56.17
 Chukat.1.2|Chukat.56.18
 Chukat.1.2|Chukat.56.23
 Chukat.1.2|Chukat.56.29
 Chukat.1.4|Chukat.56.36
+Chukat.1.4|Chukat.56.37
 Chukat.1.4|Chukat.56.38
 Chukat.1.4|Chukat.56.39
 Chukat.1.5|Chukat.56.40
@@ -3487,6 +3563,7 @@ Chukat.1.9|Chukat.56.46
 Chukat.1.9|Chukat.56.47
 Chukat.1.9|Chukat.56.48
 Chukat.1.9|Chukat.56.49
+Chukat.1.9|Chukat.56.50
 Chukat.1.9|Chukat.56.51
 Chukat.1.9|Chukat.56.57
 Chukat.1.11|Chukat.56.62
@@ -3498,8 +3575,11 @@ Chukat.1.14|Chukat.57.2
 Chukat.1.14|Chukat.57.3
 Chukat.1.15|Chukat.57.6
 Chukat.1.15|Chukat.57.9
+Chukat.1.15|Chukat.57.10
 Chukat.1.15|Chukat.57.11
+Chukat.1.15|Chukat.57.12
 Chukat.1.15|Chukat.57.13
+Chukat.1.15|Chukat.57.14
 Chukat.1.15|Chukat.57.15
 Chukat.1.15|Chukat.57.16
 Chukat.1.15|Chukat.57.17
@@ -3577,6 +3657,7 @@ Chukat.3.5|Chukat.60.28
 Chukat.3.5|Chukat.60.29
 Chukat.3.8|Chukat.60.33
 Chukat.3.8|Chukat.60.34
+Chukat.3.8|Chukat.60.35
 Chukat.3.8|Chukat.60.36
 Chukat.3.10|Chukat.60.38
 Chukat.3.9|Chukat.60.44
@@ -3620,6 +3701,7 @@ Chukat.6.2|Chukat.61.67
 Chukat.6.3|Chukat.61.70
 Chukat.6.4|Chukat.61.72
 Chukat.6.4|Chukat.61.73
+Chukat.6.4|Chukat.61.74
 Chukat.6.4|Chukat.61.75
 Chukat.6.5|Chukat.61.77
 Chukat.6.6|Chukat.61.78
@@ -3646,6 +3728,7 @@ Chukat.7.5|Chukat.62.21
 Chukat.7.5|Chukat.62.23
 Chukat.7.5|Chukat.62.25
 Chukat.8.1|Chukat.62.29
+Chukat.8.1|Chukat.62.30
 Chukat.8.1|Chukat.62.31
 Chukat.8.1|Chukat.62.32
 Chukat.8.1|Chukat.62.33
@@ -3659,6 +3742,7 @@ Chukat.8.3|Chukat.62.42
 Chukat.8.5|Chukat.62.43
 Chukat.8.5|Chukat.62.44
 Chukat.8.5|Chukat.62.45
+Chukat.8.5|Chukat.62.46
 Chukat.8.5|Chukat.62.47
 Chukat.8.5|Chukat.62.48
 Chukat.8.5|Chukat.62.49
@@ -3670,6 +3754,7 @@ Chukat.8.9|Chukat.62.56
 Chukat.8.9|Chukat.62.59
 Chukat.8.9|Chukat.62.62
 Chukat.8.9|Chukat.62.64
+Chukat.8.9|Chukat.62.65
 Chukat.8.9|Chukat.62.66
 Chukat.8.10|Chukat.62.68
 Chukat.8.12|Chukat.62.73
@@ -3680,6 +3765,7 @@ Chukat.8.13|Chukat.62.94
 Chukat.8.13|Chukat.63.1
 Chukat.8.13|Chukat.63.2
 Chukat.8.13|Chukat.63.3
+Chukat.8.13|Chukat.63.4
 Chukat.8.13|Chukat.63.5
 Chukat.8.14|Chukat.63.9
 Chukat.8.14|Chukat.63.14
@@ -3699,6 +3785,7 @@ Chukat.8.17|Chukat.63.39
 Chukat.8.17|Chukat.63.40
 Chukat.9.1|Chukat.63.43
 Chukat.9.2|Chukat.63.44
+Chukat.9.2|Chukat.63.45
 Chukat.9.2|Chukat.63.46
 Chukat.9.2|Chukat.63.47
 Chukat.9.3|Chukat.63.48
@@ -3746,6 +3833,7 @@ Chukat.10.1|Chukat.64.64
 Chukat.10.7|Chukat.65.3
 Chukat.10.9|Chukat.65.4
 Chukat.10.11|Chukat.65.6
+Chukat.10.11|Chukat.65.7
 Chukat.10.11|Chukat.65.8
 Chukat.10.11|Chukat.65.10
 Chukat.10.13|Chukat.65.24
@@ -3764,6 +3852,7 @@ Chukat.10.25|Chukat.65.54
 Chukat.10.25|Chukat.65.55
 Chukat.10.29|Chukat.66.1
 Chukat.10.29|Chukat.66.3
+Chukat.10.29|Chukat.66.4
 Chukat.10.29|Chukat.66.5
 Chukat.10.29|Chukat.66.6
 Chukat.10.32|Chukat.66.9
@@ -3776,6 +3865,7 @@ Chukat.10.37|Chukat.66.29
 Chukat.10.37|Chukat.66.30
 Chukat.10.38|Chukat.66.31
 Chukat.10.38|Chukat.66.32
+Chukat.10.38|Chukat.66.33
 Chukat.10.38|Chukat.66.34
 Chukat.10.38|Chukat.66.35
 Chukat.10.39|Chukat.66.38
@@ -3977,6 +4067,7 @@ Balak.5.1|Balak.73.13
 Balak.5.1|Balak.73.15
 Balak.5.2|Balak.73.17
 Balak.5.2|Balak.73.18
+Balak.5.2|Balak.73.19
 Balak.5.2|Balak.73.20
 Balak.5.2|Balak.73.21
 Balak.5.2|Balak.73.22
@@ -3987,6 +4078,7 @@ Balak.5.2|Balak.73.30
 Balak.5.4|Balak.73.34
 Balak.5.4|Balak.73.35
 Balak.5.4|Balak.73.40
+Balak.5.4|Balak.73.41
 Balak.5.4|Balak.73.42
 Balak.5.5|Balak.73.43
 Balak.5.6|Balak.73.45
@@ -4019,6 +4111,7 @@ Balak.5.20|Balak.74.32
 Balak.5.21|Balak.74.36
 Balak.5.21|Balak.74.37
 Balak.5.21|Balak.74.41
+Balak.5.21|Balak.74.42
 Balak.5.21|Balak.74.43
 Balak.5.21|Balak.74.44
 Balak.5.21|Balak.74.45
@@ -4104,6 +4197,7 @@ Pinchas.1.23|Pinchas.76.67
 Pinchas.2.1|Pinchas.76.69
 Pinchas.2.2|Pinchas.76.70
 Pinchas.2.2|Pinchas.76.71
+Pinchas.2.2|Pinchas.76.72
 Pinchas.2.2|Pinchas.76.73
 Pinchas.2.2|Pinchas.76.74
 Pinchas.2.2|Pinchas.76.75
@@ -4115,6 +4209,7 @@ Pinchas.2.4|Pinchas.76.81
 Pinchas.2.4|Pinchas.76.82
 Pinchas.2.5|Pinchas.76.86
 Pinchas.2.5|Pinchas.76.87
+Pinchas.2.5|Pinchas.76.88
 Pinchas.2.5|Pinchas.76.89
 Pinchas.2.8|Pinchas.76.91
 Pinchas.2.8|Pinchas.76.92
@@ -4228,6 +4323,7 @@ Pinchas.3.24|Pinchas.79.11
 Pinchas.3.24|Pinchas.79.14
 Pinchas.3.24|Pinchas.79.16
 Pinchas.3.24|Pinchas.79.17
+Pinchas.3.24|Pinchas.79.18
 Pinchas.3.24|Pinchas.79.19
 Pinchas.3.24|Pinchas.79.20
 Pinchas.4.1|Pinchas.79.36
@@ -4250,6 +4346,7 @@ Pinchas.4.5|Pinchas.79.64
 Pinchas.4.6|Pinchas.79.66
 Pinchas.4.6|Pinchas.79.67
 Pinchas.4.6|Pinchas.79.68
+Pinchas.4.6|Pinchas.79.69
 Pinchas.4.6|Pinchas.79.70
 Pinchas.4.6|Pinchas.79.71
 Pinchas.4.6|Pinchas.79.73
@@ -4306,6 +4403,7 @@ Matot.1.6|Matot.81.21
 Matot.1.6|Matot.81.24
 Matot.1.6|Matot.81.28
 Matot.1.6|Matot.81.29
+Matot.1.6|Matot.81.30
 Matot.1.6|Matot.81.31
 Matot.1.6|Matot.81.38
 Matot.1.6|Matot.81.39
@@ -4322,6 +4420,7 @@ Matot.1.18|Matot.81.80
 Matot.1.18|Matot.81.81
 Matot.1.20|Matot.81.82
 Matot.1.20|Matot.81.83
+Matot.1.20|Matot.81.84
 Matot.1.20|Matot.81.85
 Matot.1.20|Matot.81.87
 Matot.1.20|Matot.82.1
@@ -4435,6 +4534,7 @@ Matot.3.15|Matot.84.76
 Matot.3.15|Matot.84.77
 Matot.3.15|Matot.84.78
 Matot.3.15|Matot.84.79
+Matot.3.15|Matot.84.80
 Matot.3.15|Matot.84.81
 Matot.3.17|Matot.84.86
 Matot.3.17|Matot.84.87
@@ -4452,6 +4552,7 @@ Matot.4.1|Matot.85.10
 Matot.4.1|Matot.85.12
 Matot.4.1|Matot.85.13
 Matot.5.1|Matot.85.21
+Matot.5.1|Matot.85.22
 Matot.5.1|Matot.85.23
 Matot.5.1|Matot.85.24
 Matot.5.1|Matot.85.25
@@ -4468,6 +4569,7 @@ Matot.5.3|Matot.85.49
 Matot.5.3|Matot.85.50
 Matot.5.3|Matot.85.52
 Matot.5.3|Matot.85.53
+Matot.5.3|Matot.85.54
 Matot.5.3|Matot.85.55
 Matot.5.3|Matot.85.57
 Matot.5.3|Matot.85.59
@@ -4494,6 +4596,7 @@ Matot.6.6|Matot.86.20
 Matot.6.6|Matot.86.22
 Matot.6.6|Matot.86.26
 Matot.6.6|Matot.86.27
+Matot.6.6|Matot.86.28
 Matot.6.6|Matot.86.29
 Matot.6.6|Matot.86.30
 Matot.6.7|Matot.86.33
@@ -4523,6 +4626,7 @@ Matot.6.24|Matot.87.4
 Matot.7.1|Matot.87.5
 Matot.7.1|Matot.87.6
 Matot.7.1|Matot.87.7
+Matot.7.1|Matot.87.8
 Matot.7.1|Matot.87.9
 Matot.7.1|Matot.87.11
 Matot.7.1|Matot.87.13
@@ -4533,6 +4637,7 @@ Matot.7.3|Matot.87.21
 Matot.7.3|Matot.87.24
 Matot.7.3|Matot.87.25
 Matot.7.3|Matot.87.26
+Matot.7.3|Matot.87.27
 Matot.7.3|Matot.87.28
 Matot.7.3|Matot.87.29
 Matot.7.4|Matot.87.33
@@ -4639,6 +4744,7 @@ Masei.3.25|Masei.91.3
 Masei.3.26|Masei.91.8
 Masei.3.26|Masei.91.9
 Masei.3.26|Masei.91.10
+Masei.3.26|Masei.91.11
 Masei.3.26|Masei.91.12
 Masei.3.26|Masei.91.13
 Masei.3.26|Masei.91.14
@@ -4646,6 +4752,7 @@ Masei.3.26|Masei.91.15
 Masei.3.26|Masei.91.16
 Masei.3.26|Masei.91.18
 Masei.3.26|Masei.91.20
+Masei.3.26|Masei.91.21
 Masei.3.26|Masei.91.22
 Masei.3.26|Masei.91.23
 Masei.4.1|Masei.91.28
@@ -4741,8 +4848,10 @@ Masei.5.22|Masei.93.50
 Masei.5.23|Masei.93.53
 Masei.5.23|Masei.93.54
 Masei.5.23|Masei.93.55
+Masei.5.23|Masei.93.56
 Masei.5.23|Masei.93.57
 Masei.5.23|Masei.93.59
+Masei.5.23|Masei.93.60
 Masei.5.23|Masei.93.61
 Masei.5.24|Masei.93.62
 Masei.5.24|Masei.93.63
@@ -4769,6 +4878,7 @@ Masei.8.10|Masei.95.29
 Masei.8.10|Masei.95.30
 Masei.8.10|Masei.95.31
 Masei.8.11|Masei.95.32
+Masei.8.11|Masei.95.33
 Masei.8.11|Masei.95.34
 Masei.8.11|Masei.95.35
 Masei.8.11|Masei.95.36
@@ -4808,8 +4918,10 @@ Masei.10.2|Masei.96.41
 Masei.10.3|Masei.96.43
 Masei.10.3|Masei.96.44
 Masei.10.3|Masei.96.45
+Masei.10.3|Masei.96.46
 Masei.10.3|Masei.96.47
 Masei.10.3|Masei.96.49
+Masei.10.3|Masei.96.50
 Masei.10.3|Masei.96.51
 Masei.10.4|Masei.96.53
 Masei.10.5|Masei.96.55
@@ -4825,6 +4937,7 @@ Devarim.1.4|Devarim.1.23
 Devarim.1.4|Devarim.1.24
 Devarim.1.4|Devarim.1.25
 Devarim.1.4|Devarim.1.26
+Devarim.1.4|Devarim.1.27
 Devarim.1.4|Devarim.1.28
 Devarim.1.4|Devarim.1.29
 Devarim.1.5|Devarim.1.33
@@ -4942,6 +5055,7 @@ Vaetchanan.3.2|Vaetchanan.3.50
 Vaetchanan.3.3|Vaetchanan.3.51
 Vaetchanan.3.3|Vaetchanan.3.53
 Vaetchanan.3.3|Vaetchanan.3.54
+Vaetchanan.3.3|Vaetchanan.3.55
 Vaetchanan.3.3|Vaetchanan.3.56
 Vaetchanan.3.3|Vaetchanan.3.58
 Vaetchanan.3.3|Vaetchanan.3.59
@@ -5048,6 +5162,7 @@ Vaetchanan.5.16|Vaetchanan.5.66
 Vaetchanan.5.16|Vaetchanan.5.67
 Vaetchanan.5.16|Vaetchanan.5.68
 Vaetchanan.5.16|Vaetchanan.5.69
+Vaetchanan.5.16|Vaetchanan.5.70
 Vaetchanan.5.16|Vaetchanan.5.71
 Vaetchanan.5.16|Vaetchanan.5.72
 Vaetchanan.5.17|Vaetchanan.5.73
@@ -5109,8 +5224,10 @@ Vaetchanan.7.1|Vaetchanan.8.1
 Vaetchanan.7.1|Vaetchanan.8.2
 Vaetchanan.7.1|Vaetchanan.8.3
 Vaetchanan.7.1|Vaetchanan.8.4
+Vaetchanan.7.1|Vaetchanan.8.5
 Vaetchanan.7.1|Vaetchanan.8.6
 Vaetchanan.7.1|Vaetchanan.8.8
+Vaetchanan.7.1|Vaetchanan.8.9
 Vaetchanan.7.1|Vaetchanan.8.10
 Vaetchanan.7.1|Vaetchanan.8.13
 Vaetchanan.7.3|Vaetchanan.8.16
@@ -5234,6 +5351,7 @@ Vaetchanan.11.2|Vaetchanan.12.7
 Vaetchanan.11.2|Vaetchanan.12.10
 Vaetchanan.11.2|Vaetchanan.12.12
 Vaetchanan.11.3|Vaetchanan.12.15
+Vaetchanan.11.3|Vaetchanan.12.16
 Vaetchanan.11.3|Vaetchanan.12.17
 Vaetchanan.11.5|Vaetchanan.12.21
 Vaetchanan.11.6|Vaetchanan.12.25
@@ -5304,6 +5422,7 @@ Eikev.1.3|Eikev.14.4
 Eikev.1.4|Eikev.14.7
 Eikev.1.4|Eikev.14.8
 Eikev.1.5|Eikev.14.11
+Eikev.1.5|Eikev.14.12
 Eikev.1.5|Eikev.14.13
 Eikev.1.5|Eikev.14.14
 Eikev.1.5|Eikev.14.20
@@ -5338,6 +5457,7 @@ Eikev.2.17|Eikev.15.13
 Eikev.2.17|Eikev.15.14
 Eikev.2.17|Eikev.15.16
 Eikev.2.18|Eikev.15.17
+Eikev.2.18|Eikev.15.18
 Eikev.2.18|Eikev.15.19
 Eikev.2.18|Eikev.15.20
 Eikev.2.18|Eikev.15.22
@@ -5427,6 +5547,7 @@ Eikev.3.11|Eikev.17.17
 Eikev.3.11|Eikev.17.20
 Eikev.3.11|Eikev.17.22
 Eikev.3.11|Eikev.17.24
+Eikev.3.11|Eikev.17.25
 Eikev.3.11|Eikev.17.26
 Eikev.3.12|Eikev.17.27
 Eikev.3.12|Eikev.17.28
@@ -5437,6 +5558,7 @@ Eikev.4.1|Eikev.17.38
 Eikev.4.1|Eikev.17.39
 Eikev.4.1|Eikev.17.40
 Eikev.4.1|Eikev.17.45
+Eikev.4.1|Eikev.17.46
 Eikev.4.1|Eikev.17.47
 Eikev.4.1|Eikev.17.49
 Eikev.4.1|Eikev.17.50
@@ -5518,6 +5640,7 @@ Re'eh.2.10|Re'eh.19.69
 Re'eh.2.10|Re'eh.19.70
 Re'eh.2.13|Re'eh.20.2
 Re'eh.2.14|Re'eh.20.5
+Re'eh.2.14|Re'eh.20.6
 Re'eh.2.14|Re'eh.20.7
 Re'eh.2.14|Re'eh.20.8
 Re'eh.2.14|Re'eh.20.9
@@ -5525,7 +5648,9 @@ Re'eh.2.15|Re'eh.20.15
 Re'eh.2.15|Re'eh.20.18
 Re'eh.2.15|Re'eh.20.20
 Re'eh.2.15|Re'eh.20.22
+Re'eh.2.15|Re'eh.20.23
 Re'eh.2.15|Re'eh.20.24
+Re'eh.2.15|Re'eh.20.25
 Re'eh.2.15|Re'eh.20.26
 Re'eh.2.15|Re'eh.20.27
 Re'eh.2.15|Re'eh.20.28
@@ -5569,6 +5694,7 @@ Re'eh.3.18|Re'eh.22.19
 Re'eh.3.20|Re'eh.22.20
 Re'eh.3.20|Re'eh.22.21
 Re'eh.3.21|Re'eh.22.23
+Re'eh.3.21|Re'eh.22.24
 Re'eh.3.21|Re'eh.22.25
 Re'eh.3.24|Re'eh.22.39
 Re'eh.3.28|Re'eh.22.56
@@ -5634,6 +5760,7 @@ Re'eh.6.5|Re'eh.25.10
 Re'eh.6.5|Re'eh.25.13
 Re'eh.6.5|Re'eh.25.14
 Re'eh.6.5|Re'eh.25.22
+Re'eh.6.5|Re'eh.25.23
 Re'eh.6.5|Re'eh.25.24
 Re'eh.6.6|Re'eh.25.26
 Re'eh.6.8|Re'eh.25.29
@@ -5668,6 +5795,7 @@ Re'eh.6.22|Re'eh.25.73
 Re'eh.6.22|Re'eh.25.75
 Re'eh.6.22|Re'eh.25.76
 Re'eh.6.23|Re'eh.25.81
+Re'eh.6.23|Re'eh.25.82
 Re'eh.6.23|Re'eh.25.83
 Re'eh.6.23|Re'eh.25.84
 Re'eh.6.24|Re'eh.25.86
@@ -5768,14 +5896,18 @@ Re'eh.7.57|Re'eh.29.12
 Re'eh.7.57|Re'eh.29.13
 Re'eh.8.1|Re'eh.29.17
 Re'eh.8.1|Re'eh.29.18
+Re'eh.8.1|Re'eh.29.19
 Re'eh.8.1|Re'eh.29.20
 Re'eh.8.1|Re'eh.29.21
 Re'eh.8.1|Re'eh.29.24
 Re'eh.8.3|Re'eh.29.27
 Re'eh.8.3|Re'eh.29.28
+Re'eh.8.3|Re'eh.29.29
 Re'eh.8.3|Re'eh.29.30
+Re'eh.8.3|Re'eh.29.31
 Re'eh.8.3|Re'eh.29.32
 Re'eh.8.4|Re'eh.29.34
+Re'eh.8.4|Re'eh.29.35
 Re'eh.8.4|Re'eh.29.36
 Re'eh.8.4|Re'eh.29.37
 Re'eh.8.4|Re'eh.29.39
@@ -5803,6 +5935,7 @@ Re'eh.8.9|Re'eh.29.81
 Re'eh.8.9|Re'eh.29.83
 Re'eh.8.10|Re'eh.29.86
 Re'eh.8.10|Re'eh.29.87
+Re'eh.8.10|Re'eh.29.88
 Re'eh.8.10|Re'eh.29.89
 Re'eh.8.13|Re'eh.29.91
 Re'eh.8.11|Re'eh.30.1
@@ -5813,18 +5946,21 @@ Re'eh.8.12|Re'eh.30.6
 Re'eh.8.12|Re'eh.30.8
 Re'eh.8.13|Re'eh.30.10
 Re'eh.8.13|Re'eh.30.13
+Re'eh.8.13|Re'eh.30.14
 Re'eh.8.13|Re'eh.30.15
 Re'eh.8.13|Re'eh.30.19
 Re'eh.8.14|Re'eh.30.21
 Re'eh.8.14|Re'eh.30.23
 Re'eh.8.15|Re'eh.30.30
 Re'eh.8.15|Re'eh.30.33
+Re'eh.8.15|Re'eh.30.34
 Re'eh.8.15|Re'eh.30.35
 Re'eh.8.15|Re'eh.30.38
 Re'eh.8.15|Re'eh.30.40
 Re'eh.8.15|Re'eh.30.43
 Re'eh.8.15|Re'eh.30.46
 Re'eh.8.15|Re'eh.30.47
+Re'eh.8.15|Re'eh.30.48
 Re'eh.8.15|Re'eh.30.49
 Re'eh.8.15|Re'eh.30.53
 Re'eh.8.15|Re'eh.30.54
@@ -5848,6 +5984,7 @@ Re'eh.8.20|Re'eh.30.90
 Re'eh.8.20|Re'eh.30.91
 Re'eh.8.20|Re'eh.30.92
 Re'eh.8.20|Re'eh.30.93
+Re'eh.8.20|Re'eh.30.94
 Re'eh.8.20|Re'eh.30.95
 Re'eh.9.1|Re'eh.31.2
 Re'eh.9.1|Re'eh.31.4
@@ -5876,6 +6013,7 @@ Re'eh.9.8|Re'eh.31.63
 Re'eh.9.8|Re'eh.31.68
 Re'eh.9.8|Re'eh.31.69
 Re'eh.9.8|Re'eh.31.71
+Re'eh.9.8|Re'eh.31.72
 Re'eh.9.8|Re'eh.31.73
 Re'eh.9.8|Re'eh.31.75
 Re'eh.9.9|Re'eh.31.78
@@ -5892,8 +6030,10 @@ Re'eh.9.14|Re'eh.31.95
 Re'eh.9.14|Re'eh.32.1
 Re'eh.9.14|Re'eh.32.3
 Re'eh.9.15|Re'eh.32.5
+Re'eh.9.15|Re'eh.32.6
 Re'eh.9.15|Re'eh.32.7
 Re'eh.9.15|Re'eh.32.11
+Re'eh.9.15|Re'eh.32.12
 Re'eh.9.15|Re'eh.32.13
 Re'eh.9.15|Re'eh.32.14
 Re'eh.10.1|Re'eh.32.21
@@ -5930,6 +6070,7 @@ Re'eh.10.7|Re'eh.32.81
 Re'eh.10.9|Re'eh.32.88
 Re'eh.10.9|Re'eh.32.90
 Re'eh.10.11|Re'eh.32.91
+Re'eh.10.11|Re'eh.32.92
 Re'eh.10.11|Re'eh.32.93
 Re'eh.10.11|Re'eh.33.1
 Re'eh.10.11|Re'eh.33.2
@@ -5945,6 +6086,7 @@ Re'eh.11.4|Re'eh.33.33
 Re'eh.11.4|Re'eh.33.34
 Re'eh.11.4|Re'eh.33.36
 Re'eh.11.5|Re'eh.33.38
+Re'eh.11.5|Re'eh.33.39
 Re'eh.11.5|Re'eh.33.40
 Re'eh.11.6|Re'eh.33.42
 Re'eh.11.8|Re'eh.33.46
@@ -5971,20 +6113,24 @@ Re'eh.12.8|Re'eh.34.19
 Re'eh.12.8|Re'eh.34.20
 Re'eh.12.8|Re'eh.34.22
 Re'eh.12.8|Re'eh.34.23
+Re'eh.12.8|Re'eh.34.24
 Re'eh.12.8|Re'eh.34.25
 Re'eh.12.8|Re'eh.34.27
 Re'eh.12.8|Re'eh.34.29
 Re'eh.12.8|Re'eh.34.30
 Re'eh.12.8|Re'eh.34.33
 Re'eh.12.9|Re'eh.34.34
+Re'eh.12.9|Re'eh.34.35
 Re'eh.12.9|Re'eh.34.36
 Re'eh.12.9|Re'eh.34.37
 Ki Teitzei.1.1|Ki Teitzei.34.5
 Ki Teitzei.1.2|Ki Teitzei.34.6
+Ki Teitzei.1.2|Ki Teitzei.34.7
 Ki Teitzei.1.2|Ki Teitzei.34.8
 Ki Teitzei.1.2|Ki Teitzei.34.9
 Ki Teitzei.1.2|Ki Teitzei.34.11
 Ki Teitzei.1.3|Ki Teitzei.34.18
+Ki Teitzei.1.3|Ki Teitzei.34.19
 Ki Teitzei.1.3|Ki Teitzei.34.20
 Ki Teitzei.1.3|Ki Teitzei.34.23
 Ki Teitzei.1.3|Ki Teitzei.34.26
@@ -5997,6 +6143,7 @@ Ki Teitzei.1.4|Ki Teitzei.34.35
 Ki Teitzei.1.4|Ki Teitzei.34.41
 Ki Teitzei.1.6|Ki Teitzei.34.45
 Ki Teitzei.1.6|Ki Teitzei.35.1
+Ki Teitzei.1.6|Ki Teitzei.35.2
 Ki Teitzei.1.6|Ki Teitzei.35.3
 Ki Teitzei.1.6|Ki Teitzei.35.6
 Ki Teitzei.1.7|Ki Teitzei.35.8
@@ -6011,6 +6158,7 @@ Ki Teitzei.1.9|Ki Teitzei.35.20
 Ki Teitzei.1.10|Ki Teitzei.35.21
 Ki Teitzei.1.10|Ki Teitzei.35.22
 Ki Teitzei.1.11|Ki Teitzei.35.24
+Ki Teitzei.1.11|Ki Teitzei.35.25
 Ki Teitzei.1.11|Ki Teitzei.35.26
 Ki Teitzei.1.12|Ki Teitzei.35.27
 Ki Teitzei.1.12|Ki Teitzei.35.29
@@ -6027,6 +6175,7 @@ Ki Teitzei.1.13|Ki Teitzei.35.55
 Ki Teitzei.2.2|Ki Teitzei.35.68
 Ki Teitzei.2.3|Ki Teitzei.35.81
 Ki Teitzei.2.4|Ki Teitzei.35.85
+Ki Teitzei.2.4|Ki Teitzei.35.86
 Ki Teitzei.2.4|Ki Teitzei.35.87
 Ki Teitzei.2.5|Ki Teitzei.35.91
 Ki Teitzei.2.5|Ki Teitzei.35.92
@@ -6050,6 +6199,7 @@ Ki Teitzei.2.15|Ki Teitzei.36.20
 Ki Teitzei.2.15|Ki Teitzei.36.22
 Ki Teitzei.2.15|Ki Teitzei.36.30
 Ki Teitzei.2.16|Ki Teitzei.36.31
+Ki Teitzei.2.16|Ki Teitzei.36.32
 Ki Teitzei.2.16|Ki Teitzei.36.33
 Ki Teitzei.2.16|Ki Teitzei.36.35
 Ki Teitzei.2.17|Ki Teitzei.36.38
@@ -6095,6 +6245,7 @@ Ki Teitzei.3.10|Ki Teitzei.37.29
 Ki Teitzei.3.10|Ki Teitzei.37.32
 Ki Teitzei.3.10|Ki Teitzei.37.33
 Ki Teitzei.3.11|Ki Teitzei.37.34
+Ki Teitzei.3.11|Ki Teitzei.37.35
 Ki Teitzei.3.11|Ki Teitzei.37.36
 Ki Teitzei.3.11|Ki Teitzei.37.37
 Ki Teitzei.3.11|Ki Teitzei.37.39
@@ -6159,6 +6310,7 @@ Ki Teitzei.5.4|Ki Teitzei.38.80
 Ki Teitzei.5.4|Ki Teitzei.38.83
 Ki Teitzei.5.4|Ki Teitzei.38.84
 Ki Teitzei.5.7|Ki Teitzei.39.4
+Ki Teitzei.5.7|Ki Teitzei.39.5
 Ki Teitzei.5.7|Ki Teitzei.39.6
 Ki Teitzei.5.9|Ki Teitzei.39.8
 Ki Teitzei.5.9|Ki Teitzei.39.9
@@ -6178,6 +6330,7 @@ Ki Teitzei.6.4|Ki Teitzei.39.34
 Ki Teitzei.6.4|Ki Teitzei.39.35
 Ki Teitzei.6.6|Ki Teitzei.39.39
 Ki Teitzei.6.7|Ki Teitzei.39.43
+Ki Teitzei.6.7|Ki Teitzei.39.44
 Ki Teitzei.6.7|Ki Teitzei.39.45
 Ki Teitzei.6.8|Ki Teitzei.39.47
 Ki Teitzei.6.9|Ki Teitzei.39.48
@@ -6196,6 +6349,7 @@ Ki Teitzei.7.1|Ki Teitzei.40.13
 Ki Teitzei.7.1|Ki Teitzei.40.14
 Ki Teitzei.7.2|Ki Teitzei.40.15
 Ki Teitzei.7.2|Ki Teitzei.40.16
+Ki Teitzei.7.2|Ki Teitzei.40.17
 Ki Teitzei.7.2|Ki Teitzei.40.18
 Ki Teitzei.7.2|Ki Teitzei.40.22
 Ki Teitzei.7.3|Ki Teitzei.40.24
@@ -6237,6 +6391,7 @@ Ki Teitzei.7.15|Ki Teitzei.41.15
 Ki Teitzei.7.15|Ki Teitzei.41.16
 Ki Teitzei.7.15|Ki Teitzei.41.17
 Ki Teitzei.7.15|Ki Teitzei.41.18
+Ki Teitzei.7.15|Ki Teitzei.41.19
 Ki Teitzei.7.15|Ki Teitzei.41.20
 Ki Teitzei.7.15|Ki Teitzei.41.21
 Ki Teitzei.7.15|Ki Teitzei.41.22
@@ -6272,6 +6427,7 @@ Ki Tavo.1.10|Ki Tavo.42.6
 Ki Tavo.1.10|Ki Tavo.42.7
 Ki Tavo.1.10|Ki Tavo.42.9
 Ki Tavo.1.10|Ki Tavo.42.10
+Ki Tavo.1.10|Ki Tavo.42.11
 Ki Tavo.1.10|Ki Tavo.42.12
 Ki Tavo.1.10|Ki Tavo.42.13
 Ki Tavo.1.10|Ki Tavo.42.14
@@ -6283,6 +6439,7 @@ Ki Tavo.1.12|Ki Tavo.42.24
 Ki Tavo.1.12|Ki Tavo.42.25
 Ki Tavo.1.12|Ki Tavo.42.29
 Ki Tavo.1.12|Ki Tavo.42.30
+Ki Tavo.1.12|Ki Tavo.42.31
 Ki Tavo.1.12|Ki Tavo.42.32
 Ki Tavo.2.1|Ki Tavo.42.36
 Ki Tavo.2.1|Ki Tavo.42.39
@@ -6299,6 +6456,7 @@ Ki Tavo.3.4|Ki Tavo.42.92
 Ki Tavo.3.4|Ki Tavo.42.93
 Ki Tavo.3.5|Ki Tavo.43.1
 Ki Tavo.3.5|Ki Tavo.43.3
+Ki Tavo.3.5|Ki Tavo.43.4
 Ki Tavo.3.5|Ki Tavo.43.5
 Ki Tavo.3.5|Ki Tavo.43.8
 Ki Tavo.3.6|Ki Tavo.43.11
@@ -6322,6 +6480,7 @@ Ki Tavo.3.11|Ki Tavo.43.34
 Ki Tavo.3.11|Ki Tavo.43.36
 Ki Tavo.3.11|Ki Tavo.43.37
 Ki Tavo.3.11|Ki Tavo.43.38
+Ki Tavo.3.11|Ki Tavo.43.39
 Ki Tavo.3.11|Ki Tavo.43.40
 Ki Tavo.3.11|Ki Tavo.43.41
 Ki Tavo.3.11|Ki Tavo.43.42
@@ -6368,8 +6527,10 @@ Nitzavim.1.1|Nitzavim.44.11
 Nitzavim.1.2|Nitzavim.44.12
 Nitzavim.1.2|Nitzavim.44.13
 Nitzavim.1.2|Nitzavim.44.14
+Nitzavim.1.2|Nitzavim.44.15
 Nitzavim.1.2|Nitzavim.44.16
 Nitzavim.1.2|Nitzavim.44.18
+Nitzavim.1.2|Nitzavim.44.19
 Nitzavim.1.2|Nitzavim.44.20
 Nitzavim.1.2|Nitzavim.44.21
 Nitzavim.1.2|Nitzavim.44.22
@@ -6414,6 +6575,7 @@ Nitzavim.1.16|Nitzavim.45.18
 Nitzavim.1.16|Nitzavim.45.20
 Nitzavim.1.20|Nitzavim.45.28
 Nitzavim.1.20|Nitzavim.45.29
+Nitzavim.1.20|Nitzavim.45.30
 Nitzavim.1.20|Nitzavim.45.31
 Nitzavim.2.1|Nitzavim.45.36
 Nitzavim.2.2|Nitzavim.45.37
@@ -6433,6 +6595,7 @@ Nitzavim.2.5|Nitzavim.45.65
 Nitzavim.2.5|Nitzavim.45.66
 Nitzavim.2.5|Nitzavim.45.67
 Nitzavim.2.7|Nitzavim.45.71
+Nitzavim.2.7|Nitzavim.45.72
 Nitzavim.2.7|Nitzavim.45.73
 Nitzavim.2.8|Nitzavim.45.76
 Nitzavim.2.8|Nitzavim.45.78
@@ -6451,6 +6614,7 @@ Nitzavim.2.10|Nitzavim.45.95
 Nitzavim.2.11|Nitzavim.45.96
 Nitzavim.2.11|Nitzavim.45.97
 Nitzavim.2.11|Nitzavim.46.2
+Nitzavim.2.11|Nitzavim.46.3
 Nitzavim.2.11|Nitzavim.46.4
 Nitzavim.2.11|Nitzavim.46.5
 Nitzavim.2.11|Nitzavim.46.6
@@ -6496,6 +6660,7 @@ Nitzavim.3.17|Nitzavim.46.85
 Nitzavim.3.18|Nitzavim.46.86
 Nitzavim.3.18|Nitzavim.46.87
 Nitzavim.3.18|Nitzavim.46.88
+Nitzavim.3.18|Nitzavim.46.89
 Nitzavim.3.18|Nitzavim.46.90
 Nitzavim.3.18|Nitzavim.46.91
 Nitzavim.3.19|Nitzavim.46.93
@@ -6565,6 +6730,7 @@ Nitzavim.4.30|Nitzavim.48.53
 Nitzavim.4.32|Nitzavim.48.56
 Nitzavim.4.33|Nitzavim.48.60
 Nitzavim.4.33|Nitzavim.48.62
+Nitzavim.4.33|Nitzavim.48.63
 Nitzavim.4.33|Nitzavim.48.64
 Nitzavim.4.36|Nitzavim.48.68
 Nitzavim.4.38|Nitzavim.48.72
@@ -6591,6 +6757,7 @@ Nitzavim.5.23|Nitzavim.49.38
 Nitzavim.5.24|Nitzavim.49.39
 Nitzavim.5.24|Nitzavim.49.41
 Nitzavim.5.25|Nitzavim.50.1
+Nitzavim.5.25|Nitzavim.50.2
 Nitzavim.5.25|Nitzavim.50.3
 Nitzavim.5.25|Nitzavim.50.6
 Nitzavim.5.30|Nitzavim.50.7
@@ -6712,6 +6879,7 @@ Rosh Hashanah.1.2|Rosh Hashanah.53.32
 Rosh Hashanah.1.3|Rosh Hashanah.54.7
 Rosh Hashanah.1.3|Rosh Hashanah.54.11
 Rosh Hashanah.1.3|Rosh Hashanah.54.12
+Rosh Hashanah.1.3|Rosh Hashanah.54.13
 Rosh Hashanah.1.3|Rosh Hashanah.54.14
 Rosh Hashanah.1.3|Rosh Hashanah.54.15
 Rosh Hashanah.1.5|Rosh Hashanah.54.18
@@ -6803,9 +6971,11 @@ Rosh Hashanah.3.10|Rosh Hashanah.56.53
 Rosh Hashanah.3.10|Rosh Hashanah.56.54
 Rosh Hashanah.3.11|Rosh Hashanah.56.57
 Rosh Hashanah.3.12|Rosh Hashanah.57.4
+Rosh Hashanah.3.12|Rosh Hashanah.57.5
 Rosh Hashanah.3.12|Rosh Hashanah.57.6
 Rosh Hashanah.3.12|Rosh Hashanah.57.8
 Rosh Hashanah.3.13|Rosh Hashanah.57.12
+Rosh Hashanah.3.13|Rosh Hashanah.57.13
 Rosh Hashanah.3.13|Rosh Hashanah.57.14
 Rosh Hashanah.3.13|Rosh Hashanah.57.16
 Rosh Hashanah.3.14|Rosh Hashanah.57.17
@@ -6817,6 +6987,7 @@ Rosh Hashanah.3.17|Rosh Hashanah.57.24
 Rosh Hashanah.3.18|Rosh Hashanah.57.25
 Rosh Hashanah.3.18|Rosh Hashanah.57.27
 Rosh Hashanah.3.18|Rosh Hashanah.57.29
+Rosh Hashanah.3.18|Rosh Hashanah.57.30
 Rosh Hashanah.3.18|Rosh Hashanah.57.31
 Rosh Hashanah.3.18|Rosh Hashanah.57.32
 Rosh Hashanah.3.20|Rosh Hashanah.57.33
@@ -6856,6 +7027,7 @@ Rosh Hashanah.4.1|Rosh Hashanah.58.35
 Rosh Hashanah.4.1|Rosh Hashanah.58.36
 Rosh Hashanah.4.2|Rosh Hashanah.58.44
 Rosh Hashanah.4.2|Rosh Hashanah.58.49
+Rosh Hashanah.4.2|Rosh Hashanah.58.50
 Rosh Hashanah.4.2|Rosh Hashanah.58.51
 Rosh Hashanah.4.4|Rosh Hashanah.58.54
 Rosh Hashanah.4.4|Rosh Hashanah.58.55
@@ -6883,6 +7055,7 @@ Rosh Hashanah.4.7|Rosh Hashanah.59.24
 Rosh Hashanah.4.7|Rosh Hashanah.59.26
 Rosh Hashanah.4.7|Rosh Hashanah.59.27
 Rosh Hashanah.4.7|Rosh Hashanah.59.32
+Rosh Hashanah.4.7|Rosh Hashanah.59.33
 Rosh Hashanah.4.7|Rosh Hashanah.59.34
 Rosh Hashanah.4.7|Rosh Hashanah.59.35
 Rosh Hashanah.4.8|Rosh Hashanah.59.37
@@ -6905,6 +7078,7 @@ Rosh Hashanah.4.9|Rosh Hashanah.60.1
 Rosh Hashanah.4.9|Rosh Hashanah.60.2
 Rosh Hashanah.4.9|Rosh Hashanah.60.5
 Rosh Hashanah.4.9|Rosh Hashanah.60.7
+Rosh Hashanah.4.9|Rosh Hashanah.60.8
 Rosh Hashanah.4.9|Rosh Hashanah.60.9
 Rosh Hashanah.4.9|Rosh Hashanah.60.11
 Rosh Hashanah.4.9|Rosh Hashanah.60.13
@@ -6932,10 +7106,12 @@ Rosh Hashanah.4.13|Rosh Hashanah.60.53
 Rosh Hashanah.4.15|Rosh Hashanah.60.57
 Rosh Hashanah.4.15|Rosh Hashanah.60.58
 Rosh Hashanah.4.15|Rosh Hashanah.60.60
+Rosh Hashanah.4.15|Rosh Hashanah.60.61
 Rosh Hashanah.4.15|Rosh Hashanah.60.62
 Rosh Hashanah.4.15|Rosh Hashanah.60.63
 Rosh Hashanah.4.15|Rosh Hashanah.60.64
 Rosh Hashanah.4.15|Rosh Hashanah.60.65
+Rosh Hashanah.4.15|Rosh Hashanah.60.66
 Rosh Hashanah.4.15|Rosh Hashanah.60.67
 Rosh Hashanah.5.1|Rosh Hashanah.60.68
 Rosh Hashanah.5.2|Rosh Hashanah.60.74
@@ -6954,6 +7130,7 @@ Rosh Hashanah.5.5|Rosh Hashanah.61.5
 Rosh Hashanah.5.5|Rosh Hashanah.61.6
 Rosh Hashanah.5.5|Rosh Hashanah.61.11
 Rosh Hashanah.5.6|Rosh Hashanah.61.12
+Rosh Hashanah.5.6|Rosh Hashanah.61.13
 Rosh Hashanah.5.6|Rosh Hashanah.61.14
 Rosh Hashanah.5.6|Rosh Hashanah.61.15
 Rosh Hashanah.5.7|Rosh Hashanah.61.16
@@ -7006,6 +7183,7 @@ Rosh Hashanah.6.3|Rosh Hashanah.62.39
 Rosh Hashanah.6.3|Rosh Hashanah.62.40
 Rosh Hashanah.6.3|Rosh Hashanah.62.44
 Rosh Hashanah.6.3|Rosh Hashanah.62.48
+Rosh Hashanah.6.3|Rosh Hashanah.62.49
 Rosh Hashanah.6.3|Rosh Hashanah.62.50
 Rosh Hashanah.6.4|Rosh Hashanah.62.52
 Rosh Hashanah.6.5|Rosh Hashanah.62.54
@@ -7013,6 +7191,7 @@ Rosh Hashanah.6.5|Rosh Hashanah.62.55
 Rosh Hashanah.6.5|Rosh Hashanah.62.60
 Rosh Hashanah.6.5|Rosh Hashanah.62.63
 Rosh Hashanah.6.5|Rosh Hashanah.62.64
+Rosh Hashanah.6.5|Rosh Hashanah.62.65
 Rosh Hashanah.6.5|Rosh Hashanah.62.66
 Rosh Hashanah.6.5|Rosh Hashanah.62.67
 Rosh Hashanah.6.6|Rosh Hashanah.62.68
@@ -7032,6 +7211,7 @@ Rosh Hashanah.6.12|Rosh Hashanah.63.26
 Rosh Hashanah.7.1|Rosh Hashanah.63.32
 Rosh Hashanah.7.1|Rosh Hashanah.63.33
 Rosh Hashanah.7.1|Rosh Hashanah.63.36
+Rosh Hashanah.7.1|Rosh Hashanah.63.37
 Rosh Hashanah.7.1|Rosh Hashanah.63.38
 Rosh Hashanah.7.1|Rosh Hashanah.63.40
 Rosh Hashanah.7.1|Rosh Hashanah.63.41
@@ -7078,6 +7258,7 @@ Rosh Hashanah.7.7|Rosh Hashanah.64.21
 Rosh Hashanah.7.7|Rosh Hashanah.64.22
 Rosh Hashanah.7.7|Rosh Hashanah.64.24
 Rosh Hashanah.7.7|Rosh Hashanah.64.28
+Rosh Hashanah.7.7|Rosh Hashanah.64.29
 Rosh Hashanah.7.7|Rosh Hashanah.64.30
 Rosh Hashanah.7.8|Rosh Hashanah.64.32
 Rosh Hashanah.7.8|Rosh Hashanah.64.33
@@ -7096,6 +7277,7 @@ Shabbat Shuvah.1.2|Shabbat Shuvah.64.38
 Shabbat Shuvah.1.4|Shabbat Shuvah.64.51
 Shabbat Shuvah.1.5|Shabbat Shuvah.64.53
 Shabbat Shuvah.1.5|Shabbat Shuvah.65.1
+Shabbat Shuvah.1.5|Shabbat Shuvah.65.2
 Shabbat Shuvah.1.5|Shabbat Shuvah.65.3
 Shabbat Shuvah.1.5|Shabbat Shuvah.65.4
 Shabbat Shuvah.1.5|Shabbat Shuvah.65.5
@@ -7161,6 +7343,7 @@ Shabbat Shuvah.3.7|Shabbat Shuvah.66.46
 Shabbat Shuvah.3.7|Shabbat Shuvah.66.48
 Shabbat Shuvah.3.8|Shabbat Shuvah.66.49
 Shabbat Shuvah.3.8|Shabbat Shuvah.66.50
+Shabbat Shuvah.3.8|Shabbat Shuvah.66.51
 Shabbat Shuvah.3.8|Shabbat Shuvah.66.52
 Shabbat Shuvah.3.8|Shabbat Shuvah.66.53
 Shabbat Shuvah.3.8|Shabbat Shuvah.66.54
@@ -7203,6 +7386,7 @@ Shabbat Shuvah.3.33|Shabbat Shuvah.67.63
 Shabbat Shuvah.3.34|Shabbat Shuvah.68.1
 Shabbat Shuvah.3.34|Shabbat Shuvah.68.6
 Yom Kippur.1.1|Yom Kippur.68.1
+Yom Kippur.1.1|Yom Kippur.68.2
 Yom Kippur.1.1|Yom Kippur.68.3
 Yom Kippur.1.1|Yom Kippur.68.6
 Yom Kippur.1.1|Yom Kippur.68.7
@@ -7212,6 +7396,7 @@ Yom Kippur.1.1|Yom Kippur.68.26
 Yom Kippur.1.2|Yom Kippur.68.27
 Yom Kippur.1.2|Yom Kippur.68.28
 Yom Kippur.1.2|Yom Kippur.68.30
+Yom Kippur.1.2|Yom Kippur.68.31
 Yom Kippur.1.2|Yom Kippur.68.32
 Yom Kippur.1.2|Yom Kippur.68.34
 Yom Kippur.1.2|Yom Kippur.68.35
@@ -7257,6 +7442,7 @@ Yom Kippur.2.8|Yom Kippur.69.38
 Yom Kippur.2.8|Yom Kippur.69.44
 Yom Kippur.2.8|Yom Kippur.69.45
 Yom Kippur.2.8|Yom Kippur.69.46
+Yom Kippur.2.8|Yom Kippur.69.47
 Yom Kippur.2.8|Yom Kippur.69.48
 Yom Kippur.2.9|Yom Kippur.69.49
 Yom Kippur.2.9|Yom Kippur.69.52
@@ -7449,7 +7635,9 @@ Ha'Azinu.3.7|Ha'Azinu.74.84
 Ha'Azinu.3.7|Ha'Azinu.74.85
 Ha'Azinu.3.7|Ha'Azinu.74.86
 Ha'Azinu.3.8|Ha'Azinu.74.88
+Ha'Azinu.3.8|Ha'Azinu.74.89
 Ha'Azinu.3.8|Ha'Azinu.74.90
+Ha'Azinu.3.8|Ha'Azinu.74.91
 Ha'Azinu.3.8|Ha'Azinu.74.92
 Ha'Azinu.3.8|Ha'Azinu.74.94
 Ha'Azinu.3.8|Ha'Azinu.74.95
@@ -7486,6 +7674,7 @@ Ha'Azinu.3.28|Ha'Azinu.76.5
 Ha'Azinu.3.28|Ha'Azinu.76.6
 Ha'Azinu.3.28|Ha'Azinu.76.7
 Ha'Azinu.3.30|Ha'Azinu.76.8
+Ha'Azinu.3.30|Ha'Azinu.76.9
 Ha'Azinu.3.30|Ha'Azinu.76.10
 Ha'Azinu.3.32|Ha'Azinu.76.15
 Ha'Azinu.3.33|Ha'Azinu.76.16
@@ -7510,6 +7699,7 @@ Ha'Azinu.3.36|Ha'Azinu.76.43
 Ha'Azinu.3.36|Ha'Azinu.76.44
 Ha'Azinu.3.37|Ha'Azinu.76.46
 Ha'Azinu.3.37|Ha'Azinu.76.47
+Ha'Azinu.3.37|Ha'Azinu.76.48
 Ha'Azinu.3.37|Ha'Azinu.76.49
 Ha'Azinu.3.38|Ha'Azinu.76.50
 Ha'Azinu.3.38|Ha'Azinu.76.52
@@ -7643,6 +7833,7 @@ Sukkot.2.2|Sukkot.80.9
 Sukkot.2.2|Sukkot.80.10
 Sukkot.2.2|Sukkot.80.11
 Sukkot.2.2|Sukkot.80.12
+Sukkot.2.2|Sukkot.80.13
 Sukkot.2.2|Sukkot.80.14
 Sukkot.2.2|Sukkot.80.16
 Sukkot.2.2|Sukkot.80.20
@@ -7684,6 +7875,7 @@ Sukkot.3.9|Sukkot.81.14
 Sukkot.3.10|Sukkot.81.15
 Sukkot.3.10|Sukkot.81.16
 Sukkot.3.12|Sukkot.81.19
+Sukkot.3.12|Sukkot.81.20
 Sukkot.3.12|Sukkot.81.21
 Sukkot.3.12|Sukkot.81.24
 Sukkot.3.13|Sukkot.81.25
@@ -7716,8 +7908,10 @@ Sukkot.3.20|Sukkot.81.76
 Sukkot.3.20|Sukkot.81.77
 Sukkot.3.20|Sukkot.81.78
 Sukkot.4.1|Sukkot.82.1
+Sukkot.4.1|Sukkot.82.2
 Sukkot.4.1|Sukkot.82.3
 Sukkot.4.1|Sukkot.82.5
+Sukkot.4.1|Sukkot.82.6
 Sukkot.4.1|Sukkot.82.7
 Sukkot.4.2|Sukkot.82.11
 Sukkot.4.3|Sukkot.82.14
@@ -7815,18 +8009,22 @@ Shemini Atzeret.2.4|Shemini Atzeret.84.60
 Shemini Atzeret.2.4|Shemini Atzeret.84.61
 Shemini Atzeret.2.4|Shemini Atzeret.85.2
 Shemini Atzeret.2.8|Shemini Atzeret.85.6
+Shemini Atzeret.2.8|Shemini Atzeret.85.7
 Shemini Atzeret.2.8|Shemini Atzeret.85.8
 Shemini Atzeret.2.8|Shemini Atzeret.85.12
 Shemini Atzeret.2.8|Shemini Atzeret.85.13
 Shemini Atzeret.2.8|Shemini Atzeret.85.18
 Shemini Atzeret.2.8|Shemini Atzeret.85.20
 Shemini Atzeret.2.8|Shemini Atzeret.85.21
+Shemini Atzeret.2.8|Shemini Atzeret.85.22
 Shemini Atzeret.2.8|Shemini Atzeret.85.23
 Shemini Atzeret.2.9|Shemini Atzeret.85.25
 Shemini Atzeret.2.9|Shemini Atzeret.85.27
 Shemini Atzeret.2.10|Shemini Atzeret.85.30
+Shemini Atzeret.2.10|Shemini Atzeret.85.31
 Shemini Atzeret.2.10|Shemini Atzeret.85.32
 Shemini Atzeret.2.10|Shemini Atzeret.85.35
+Shemini Atzeret.2.10|Shemini Atzeret.85.36
 Shemini Atzeret.2.10|Shemini Atzeret.85.37
 Shemini Atzeret.2.11|Shemini Atzeret.85.41
 Shemini Atzeret.2.11|Shemini Atzeret.85.42
@@ -7873,6 +8071,7 @@ Shemini Atzeret.4.1|Shemini Atzeret.86.67
 Shemini Atzeret.4.1|Shemini Atzeret.86.68
 Shemini Atzeret.4.1|Shemini Atzeret.86.69
 Shemini Atzeret.4.1|Shemini Atzeret.86.70
+Shemini Atzeret.4.1|Shemini Atzeret.86.71
 Shemini Atzeret.4.1|Shemini Atzeret.86.72
 Shemini Atzeret.4.1|Shemini Atzeret.86.74
 Shemini Atzeret.4.2|Shemini Atzeret.86.75
@@ -7880,11 +8079,13 @@ Shemini Atzeret.4.2|Shemini Atzeret.86.76
 Shemini Atzeret.4.3|Shemini Atzeret.87.1
 Shemini Atzeret.4.7|Shemini Atzeret.87.14
 Shemini Atzeret.4.8|Shemini Atzeret.87.18
+Shemini Atzeret.4.8|Shemini Atzeret.87.19
 Shemini Atzeret.4.8|Shemini Atzeret.87.20
 Shemini Atzeret.4.8|Shemini Atzeret.87.21
 Shemini Atzeret.4.8|Shemini Atzeret.87.25
 Shemini Atzeret.4.8|Shemini Atzeret.87.26
 Shemini Atzeret.4.8|Shemini Atzeret.87.27
+Shemini Atzeret.4.8|Shemini Atzeret.87.28
 Shemini Atzeret.4.8|Shemini Atzeret.87.29
 Shemini Atzeret.4.8|Shemini Atzeret.87.32
 Shemini Atzeret.4.8|Shemini Atzeret.87.34
@@ -7918,11 +8119,13 @@ Shemini Atzeret.5.1|Shemini Atzeret.88.35
 Shemini Atzeret.5.2|Shemini Atzeret.88.36
 Shemini Atzeret.5.4|Shemini Atzeret.88.40
 Shemini Atzeret.5.4|Shemini Atzeret.88.42
+Shemini Atzeret.5.4|Shemini Atzeret.88.43
 Shemini Atzeret.5.4|Shemini Atzeret.88.44
 Shemini Atzeret.5.4|Shemini Atzeret.88.49
 Shemini Atzeret.5.4|Shemini Atzeret.88.50
 Shemini Atzeret.5.6|Shemini Atzeret.88.56
 Shemini Atzeret.5.7|Shemini Atzeret.88.57
+Shemini Atzeret.5.7|Shemini Atzeret.88.58
 Shemini Atzeret.5.7|Shemini Atzeret.88.59
 Shemini Atzeret.5.7|Shemini Atzeret.88.60
 Shemini Atzeret.5.7|Shemini Atzeret.88.61
@@ -7979,7 +8182,9 @@ Shemini Atzeret.5.28|Shemini Atzeret.90.35
 Shemini Atzeret.5.28|Shemini Atzeret.90.39
 Shemini Atzeret.5.37|Shemini Atzeret.90.49
 Shemini Atzeret.6.1|Shemini Atzeret.90.51
+Shemini Atzeret.6.1|Shemini Atzeret.90.52
 Shemini Atzeret.6.1|Shemini Atzeret.90.53
+Shemini Atzeret.6.1|Shemini Atzeret.90.54
 Shemini Atzeret.6.1|Shemini Atzeret.90.55
 Shemini Atzeret.6.1|Shemini Atzeret.90.57
 Shemini Atzeret.6.2|Shemini Atzeret.90.58
@@ -8030,6 +8235,7 @@ Shemini Atzeret.7.19|Shemini Atzeret.92.15
 Shemini Atzeret.7.19|Shemini Atzeret.92.16
 Shemini Atzeret.7.19|Shemini Atzeret.92.17
 Shemini Atzeret.7.19|Shemini Atzeret.92.18
+Shemini Atzeret.7.19|Shemini Atzeret.92.19
 Shemini Atzeret.7.19|Shemini Atzeret.92.20
 Shemini Atzeret.7.19|Shemini Atzeret.92.21
 Shemini Atzeret.7.19|Shemini Atzeret.92.22
@@ -8051,6 +8257,7 @@ Shemini Atzeret.7.29|Shemini Atzeret.92.48
 Shemini Atzeret.8.1|Shemini Atzeret.92.52
 Shemini Atzeret.8.1|Shemini Atzeret.92.55
 Shemini Atzeret.8.1|Shemini Atzeret.92.58
+Shemini Atzeret.8.1|Shemini Atzeret.92.59
 Shemini Atzeret.8.1|Shemini Atzeret.92.60
 Shemini Atzeret.8.2|Shemini Atzeret.92.66
 Shemini Atzeret.8.3|Shemini Atzeret.92.69
@@ -8068,6 +8275,7 @@ Shemini Atzeret.8.5|Shemini Atzeret.93.11
 Shemini Atzeret.8.5|Shemini Atzeret.93.12
 Shemini Atzeret.8.5|Shemini Atzeret.93.13
 Shemini Atzeret.8.5|Shemini Atzeret.93.14
+Shemini Atzeret.8.5|Shemini Atzeret.93.15
 Shemini Atzeret.8.5|Shemini Atzeret.93.16
 V'Zot HaBerachah.1.1|V'Zot HaBerachah.93.4
 V'Zot HaBerachah.1.1|V'Zot HaBerachah.93.5
@@ -8161,6 +8369,7 @@ V'Zot HaBerachah.3.33|V'Zot HaBerachah.96.62
 V'Zot HaBerachah.4.1|V'Zot HaBerachah.96.67
 V'Zot HaBerachah.4.1|V'Zot HaBerachah.96.68
 V'Zot HaBerachah.4.1|V'Zot HaBerachah.96.69
+V'Zot HaBerachah.4.1|V'Zot HaBerachah.96.70
 V'Zot HaBerachah.4.1|V'Zot HaBerachah.96.71
 V'Zot HaBerachah.4.1|V'Zot HaBerachah.96.73
 V'Zot HaBerachah.4.1|V'Zot HaBerachah.97.2
@@ -8178,6 +8387,7 @@ V'Zot HaBerachah.4.4|V'Zot HaBerachah.97.23
 V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.28
 V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.32
 V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.34
+V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.35
 V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.36
 V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.38
 V'Zot HaBerachah.4.5|V'Zot HaBerachah.97.39
@@ -8263,6 +8473,7 @@ V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.30
 V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.32
 V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.34
 V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.38
+V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.39
 V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.40
 V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.41
 V'Zot HaBerachah.6.9|V'Zot HaBerachah.99.42
@@ -8316,6 +8527,7 @@ Shir HaShirim.1.5|Shir HaShirim.1.61
 Shir HaShirim.1.6|Shir HaShirim.1.66
 Shir HaShirim.1.6|Shir HaShirim.1.67
 Shir HaShirim.1.6|Shir HaShirim.1.68
+Shir HaShirim.1.6|Shir HaShirim.1.69
 Shir HaShirim.1.6|Shir HaShirim.1.70
 Shir HaShirim.1.6|Shir HaShirim.1.74
 Shir HaShirim.1.7|Shir HaShirim.1.76
@@ -8339,9 +8551,11 @@ Shir HaShirim.2.8|Shir HaShirim.2.55
 Shir HaShirim.3.1|Shir HaShirim.2.60
 Shir HaShirim.3.1|Shir HaShirim.2.61
 Shir HaShirim.3.1|Shir HaShirim.2.62
+Shir HaShirim.3.1|Shir HaShirim.2.63
 Shir HaShirim.3.1|Shir HaShirim.2.64
 Shir HaShirim.3.1|Shir HaShirim.2.69
 Shir HaShirim.3.2|Shir HaShirim.2.71
+Shir HaShirim.3.2|Shir HaShirim.2.72
 Shir HaShirim.3.2|Shir HaShirim.2.73
 Shir HaShirim.3.2|Shir HaShirim.2.74
 Shir HaShirim.3.3|Shir HaShirim.3.2
@@ -8373,10 +8587,12 @@ Shir HaShirim.4.3|Shir HaShirim.4.1
 Shir HaShirim.4.3|Shir HaShirim.4.2
 Shir HaShirim.4.4|Shir HaShirim.4.4
 Shir HaShirim.4.6|Shir HaShirim.4.19
+Shir HaShirim.4.6|Shir HaShirim.4.20
 Shir HaShirim.4.6|Shir HaShirim.4.21
 Shir HaShirim.5.1|Shir HaShirim.4.26
 Shir HaShirim.5.1|Shir HaShirim.4.27
 Shir HaShirim.5.2|Shir HaShirim.4.30
+Shir HaShirim.5.2|Shir HaShirim.4.31
 Shir HaShirim.5.2|Shir HaShirim.4.32
 Shir HaShirim.5.2|Shir HaShirim.4.33
 Shir HaShirim.5.2|Shir HaShirim.4.35
@@ -8386,6 +8602,7 @@ Shir HaShirim.5.2|Shir HaShirim.4.38
 Shir HaShirim.5.2|Shir HaShirim.4.39
 Shir HaShirim.5.4|Shir HaShirim.4.49
 Shir HaShirim.5.4|Shir HaShirim.4.52
+Shir HaShirim.5.4|Shir HaShirim.4.53
 Shir HaShirim.5.4|Shir HaShirim.4.54
 Shir HaShirim.5.4|Shir HaShirim.4.57
 Shir HaShirim.5.4|Shir HaShirim.4.63
@@ -8394,9 +8611,11 @@ Shir HaShirim.5.4|Shir HaShirim.4.70
 Shir HaShirim.5.4|Shir HaShirim.4.72
 Shir HaShirim.5.4|Shir HaShirim.4.75
 Shir HaShirim.5.4|Shir HaShirim.4.76
+Shir HaShirim.5.4|Shir HaShirim.4.77
 Shir HaShirim.5.4|Shir HaShirim.4.78
 Shir HaShirim.5.6|Shir HaShirim.4.81
 Shir HaShirim.5.6|Shir HaShirim.5.11
+Shir HaShirim.5.6|Shir HaShirim.5.12
 Shir HaShirim.5.6|Shir HaShirim.5.13
 Shir HaShirim.5.8|Shir HaShirim.5.14
 Shir HaShirim.5.10|Shir HaShirim.5.17
@@ -8408,23 +8627,28 @@ Shir HaShirim.5.14|Shir HaShirim.5.34
 Shir HaShirim.5.14|Shir HaShirim.5.35
 Shir HaShirim.5.14|Shir HaShirim.5.36
 Shir HaShirim.5.14|Shir HaShirim.5.38
+Shir HaShirim.5.14|Shir HaShirim.5.39
 Shir HaShirim.5.14|Shir HaShirim.5.40
 Shir HaShirim.5.14|Shir HaShirim.5.41
+Shir HaShirim.5.14|Shir HaShirim.5.42
 Shir HaShirim.5.14|Shir HaShirim.5.43
 Shir HaShirim.5.14|Shir HaShirim.5.49
 Shir HaShirim.5.14|Shir HaShirim.5.50
 Shir HaShirim.5.14|Shir HaShirim.6.1
 Shir HaShirim.5.14|Shir HaShirim.6.3
 Shir HaShirim.5.14|Shir HaShirim.6.6
+Shir HaShirim.5.14|Shir HaShirim.6.7
 Shir HaShirim.5.14|Shir HaShirim.6.8
 Shir HaShirim.5.15|Shir HaShirim.6.9
 Shir HaShirim.5.16|Shir HaShirim.6.14
 Shir HaShirim.5.16|Shir HaShirim.6.17
 Shir HaShirim.5.19|Shir HaShirim.6.21
 Shir HaShirim.5.19|Shir HaShirim.6.22
+Shir HaShirim.5.19|Shir HaShirim.6.23
 Shir HaShirim.5.19|Shir HaShirim.6.24
 Shir HaShirim.5.20|Shir HaShirim.6.26
 Shir HaShirim.5.20|Shir HaShirim.6.27
+Shir HaShirim.5.20|Shir HaShirim.6.28
 Shir HaShirim.5.20|Shir HaShirim.6.29
 Shir HaShirim.5.20|Shir HaShirim.6.30
 Shir HaShirim.5.20|Shir HaShirim.6.33
@@ -8456,14 +8680,17 @@ Shir HaShirim.6.9|Shir HaShirim.7.8
 Shir HaShirim.6.9|Shir HaShirim.7.10
 Shir HaShirim.6.10|Shir HaShirim.7.12
 Shir HaShirim.6.10|Shir HaShirim.7.13
+Shir HaShirim.6.10|Shir HaShirim.7.14
 Shir HaShirim.6.10|Shir HaShirim.7.15
 Shir HaShirim.6.12|Shir HaShirim.7.19
 Shir HaShirim.6.12|Shir HaShirim.7.20
+Shir HaShirim.6.12|Shir HaShirim.7.21
 Shir HaShirim.6.12|Shir HaShirim.7.22
 Shir HaShirim.6.12|Shir HaShirim.7.23
 Shir HaShirim.6.14|Shir HaShirim.7.25
 Shir HaShirim.6.14|Shir HaShirim.7.26
 Shir HaShirim.7.1|Shir HaShirim.7.30
+Shir HaShirim.7.1|Shir HaShirim.7.31
 Shir HaShirim.7.1|Shir HaShirim.7.32
 Shir HaShirim.7.2|Shir HaShirim.7.36
 Shir HaShirim.7.3|Shir HaShirim.7.38
@@ -8478,11 +8705,14 @@ Shir HaShirim.7.4|Shir HaShirim.7.46
 Shir HaShirim.7.5|Shir HaShirim.7.49
 Shir HaShirim.7.5|Shir HaShirim.7.52
 Shir HaShirim.7.6|Shir HaShirim.7.55
+Shir HaShirim.7.6|Shir HaShirim.7.56
 Shir HaShirim.7.6|Shir HaShirim.7.57
 Shir HaShirim.7.6|Shir HaShirim.7.59
+Shir HaShirim.7.6|Shir HaShirim.7.60
 Shir HaShirim.7.6|Shir HaShirim.7.61
 Shir HaShirim.8.3|Shir HaShirim.7.73
 Shir HaShirim.8.3|Shir HaShirim.7.78
+Shir HaShirim.8.3|Shir HaShirim.7.79
 Shir HaShirim.8.3|Shir HaShirim.7.80
 Shir HaShirim.8.3|Shir HaShirim.8.2
 Shir HaShirim.8.3|Shir HaShirim.8.3
@@ -8549,6 +8779,7 @@ Shir HaShirim.9.3|Shir HaShirim.11.35
 Shir HaShirim.9.4|Shir HaShirim.11.36
 Shir HaShirim.9.5|Shir HaShirim.11.39
 Shir HaShirim.9.6|Shir HaShirim.11.40
+Shir HaShirim.9.6|Shir HaShirim.11.41
 Shir HaShirim.9.6|Shir HaShirim.11.42
 Shir HaShirim.9.6|Shir HaShirim.11.43
 Shir HaShirim.9.6|Shir HaShirim.11.48
@@ -8563,7 +8794,9 @@ Shir HaShirim.10.3|Shir HaShirim.12.7
 Shir HaShirim.10.3|Shir HaShirim.12.10
 Shir HaShirim.10.4|Shir HaShirim.12.15
 Shir HaShirim.10.13|Shir HaShirim.12.34
+Shir HaShirim.10.13|Shir HaShirim.12.35
 Shir HaShirim.10.13|Shir HaShirim.12.36
+Shir HaShirim.10.13|Shir HaShirim.12.37
 Shir HaShirim.10.13|Shir HaShirim.12.38
 Shir HaShirim.10.13|Shir HaShirim.12.39
 Shir HaShirim.10.13|Shir HaShirim.12.40
@@ -8592,6 +8825,7 @@ Shir HaShirim.11.7|Shir HaShirim.13.31
 Shir HaShirim.11.7|Shir HaShirim.13.40
 Shir HaShirim.11.7|Shir HaShirim.13.41
 Shir HaShirim.11.7|Shir HaShirim.13.43
+Shir HaShirim.11.7|Shir HaShirim.13.44
 Shir HaShirim.11.7|Shir HaShirim.13.45
 Shir HaShirim.12.4|Shir HaShirim.13.57
 Shir HaShirim.12.5|Shir HaShirim.13.62
@@ -8601,10 +8835,12 @@ Shir HaShirim.12.8|Shir HaShirim.14.10
 Shir HaShirim.12.8|Shir HaShirim.14.11
 Shir HaShirim.12.10|Shir HaShirim.14.23
 Shir HaShirim.12.10|Shir HaShirim.14.24
+Shir HaShirim.12.10|Shir HaShirim.14.25
 Shir HaShirim.12.10|Shir HaShirim.14.26
 Shir HaShirim.12.10|Shir HaShirim.14.29
 Shir HaShirim.12.10|Shir HaShirim.14.30
 Shir HaShirim.12.10|Shir HaShirim.14.36
+Shir HaShirim.12.10|Shir HaShirim.14.37
 Shir HaShirim.12.10|Shir HaShirim.14.38
 Shir HaShirim.12.10|Shir HaShirim.14.40
 Shir HaShirim.12.10|Shir HaShirim.14.42
@@ -8669,7 +8905,9 @@ Shir HaShirim.13.23|Shir HaShirim.15.83
 Shir HaShirim.14.1|Shir HaShirim.15.85
 Shir HaShirim.14.2|Shir HaShirim.16.1
 Shir HaShirim.14.2|Shir HaShirim.16.2
+Shir HaShirim.14.2|Shir HaShirim.16.3
 Shir HaShirim.14.2|Shir HaShirim.16.4
+Shir HaShirim.14.2|Shir HaShirim.16.5
 Shir HaShirim.14.2|Shir HaShirim.16.6
 Shir HaShirim.14.2|Shir HaShirim.16.7
 Shir HaShirim.14.2|Shir HaShirim.16.8
@@ -8678,12 +8916,14 @@ Shir HaShirim.14.3|Shir HaShirim.16.10
 Shir HaShirim.14.4|Shir HaShirim.16.15
 Shir HaShirim.14.4|Shir HaShirim.16.17
 Shir HaShirim.14.5|Shir HaShirim.16.18
+Shir HaShirim.14.5|Shir HaShirim.16.19
 Shir HaShirim.14.5|Shir HaShirim.16.20
 Shir HaShirim.14.5|Shir HaShirim.16.21
 Shir HaShirim.14.6|Shir HaShirim.16.23
 Shir HaShirim.14.7|Shir HaShirim.16.24
 Shir HaShirim.14.7|Shir HaShirim.16.25
 Shir HaShirim.14.7|Shir HaShirim.16.28
+Shir HaShirim.14.7|Shir HaShirim.16.29
 Shir HaShirim.14.7|Shir HaShirim.16.30
 Shir HaShirim.14.7|Shir HaShirim.16.32
 Shir HaShirim.14.8|Shir HaShirim.16.33
@@ -8693,13 +8933,16 @@ Shir HaShirim.14.11|Shir HaShirim.16.43
 Shir HaShirim.14.11|Shir HaShirim.16.44
 Shir HaShirim.14.11|Shir HaShirim.16.45
 Shir HaShirim.14.13|Shir HaShirim.16.49
+Shir HaShirim.14.13|Shir HaShirim.16.50
 Shir HaShirim.14.13|Shir HaShirim.16.51
 Shir HaShirim.15.3|Shir HaShirim.16.60
 Shir HaShirim.15.3|Shir HaShirim.16.61
 Shir HaShirim.15.3|Shir HaShirim.16.62
 Shir HaShirim.15.3|Shir HaShirim.16.63
 Shir HaShirim.15.3|Shir HaShirim.16.64
+Shir HaShirim.15.3|Shir HaShirim.16.65
 Shir HaShirim.15.3|Shir HaShirim.16.66
+Shir HaShirim.15.3|Shir HaShirim.16.67
 Shir HaShirim.15.3|Shir HaShirim.16.68
 Shir HaShirim.15.3|Shir HaShirim.16.69
 Shir HaShirim.15.3|Shir HaShirim.16.72
@@ -8713,6 +8956,7 @@ Shir HaShirim.15.5|Shir HaShirim.16.88
 Shir HaShirim.15.5|Shir HaShirim.17.1
 Shir HaShirim.15.5|Shir HaShirim.17.3
 Shir HaShirim.15.7|Shir HaShirim.17.9
+Shir HaShirim.15.7|Shir HaShirim.17.10
 Shir HaShirim.15.7|Shir HaShirim.17.11
 Shir HaShirim.15.7|Shir HaShirim.17.12
 Shir HaShirim.15.10|Shir HaShirim.17.31
@@ -8735,11 +8979,13 @@ Shir HaShirim.16.7|Shir HaShirim.18.8
 Shir HaShirim.16.8|Shir HaShirim.18.14
 Shir HaShirim.16.8|Shir HaShirim.18.15
 Shir HaShirim.16.8|Shir HaShirim.18.16
+Shir HaShirim.16.8|Shir HaShirim.18.17
 Shir HaShirim.16.8|Shir HaShirim.18.18
 Shir HaShirim.16.9|Shir HaShirim.18.22
 Shir HaShirim.16.9|Shir HaShirim.18.24
 Shir HaShirim.16.10|Shir HaShirim.18.26
 Shir HaShirim.16.10|Shir HaShirim.18.31
+Shir HaShirim.16.10|Shir HaShirim.18.32
 Shir HaShirim.16.10|Shir HaShirim.18.33
 Shir HaShirim.16.10|Shir HaShirim.18.34
 Shir HaShirim.16.11|Shir HaShirim.18.45
@@ -8754,6 +9000,7 @@ Shir HaShirim.16.15|Shir HaShirim.19.2
 Shir HaShirim.16.15|Shir HaShirim.19.3
 Shir HaShirim.16.15|Shir HaShirim.19.4
 Shir HaShirim.16.16|Shir HaShirim.19.7
+Shir HaShirim.16.16|Shir HaShirim.19.8
 Shir HaShirim.16.16|Shir HaShirim.19.9
 Shir HaShirim.17.2|Shir HaShirim.19.22
 Shir HaShirim.17.2|Shir HaShirim.19.27
@@ -8761,6 +9008,7 @@ Shir HaShirim.17.2|Shir HaShirim.19.29
 Shir HaShirim.17.2|Shir HaShirim.19.30
 Shir HaShirim.17.5|Shir HaShirim.19.34
 Shir HaShirim.17.5|Shir HaShirim.19.35
+Shir HaShirim.17.5|Shir HaShirim.19.36
 Shir HaShirim.17.5|Shir HaShirim.19.37
 Shir HaShirim.17.5|Shir HaShirim.19.39
 Shir HaShirim.17.5|Shir HaShirim.19.40
@@ -8779,13 +9027,16 @@ Shir HaShirim.17.11|Shir HaShirim.20.3
 Shir HaShirim.17.11|Shir HaShirim.20.4
 Shir HaShirim.17.11|Shir HaShirim.20.7
 Shir HaShirim.17.11|Shir HaShirim.20.8
+Shir HaShirim.17.11|Shir HaShirim.20.9
 Shir HaShirim.17.11|Shir HaShirim.20.10
 Shir HaShirim.17.11|Shir HaShirim.20.11
+Shir HaShirim.17.11|Shir HaShirim.20.12
 Shir HaShirim.17.11|Shir HaShirim.20.13
 Shir HaShirim.17.11|Shir HaShirim.20.15
 Shir HaShirim.17.11|Shir HaShirim.20.19
 Shir HaShirim.17.13|Shir HaShirim.20.21
 Shir HaShirim.17.14|Shir HaShirim.20.23
+Shir HaShirim.17.14|Shir HaShirim.20.24
 Shir HaShirim.17.14|Shir HaShirim.20.25
 Shir HaShirim.17.15|Shir HaShirim.20.27
 Shir HaShirim.17.15|Shir HaShirim.20.32
@@ -8804,6 +9055,7 @@ Shir HaShirim.17.21|Shir HaShirim.21.1
 Shir HaShirim.17.22|Shir HaShirim.21.3
 Shir HaShirim.18.2|Shir HaShirim.21.19
 Shir HaShirim.18.2|Shir HaShirim.21.20
+Shir HaShirim.18.2|Shir HaShirim.21.21
 Shir HaShirim.18.2|Shir HaShirim.21.22
 Shir HaShirim.18.4|Shir HaShirim.21.29
 Shir HaShirim.18.5|Shir HaShirim.21.34
@@ -8814,7 +9066,9 @@ Shir HaShirim.18.9|Shir HaShirim.21.52
 Shir HaShirim.18.9|Shir HaShirim.21.53
 Shir HaShirim.18.9|Shir HaShirim.21.54
 Shir HaShirim.18.13|Shir HaShirim.22.21
+Shir HaShirim.18.13|Shir HaShirim.22.22
 Shir HaShirim.18.13|Shir HaShirim.22.23
+Shir HaShirim.18.13|Shir HaShirim.22.24
 Shir HaShirim.18.13|Shir HaShirim.22.25
 Shir HaShirim.18.14|Shir HaShirim.22.26
 Shir HaShirim.18.14|Shir HaShirim.22.27
@@ -8851,6 +9105,7 @@ Shir HaShirim.19.37|Shir HaShirim.24.29
 Shir HaShirim.19.38|Shir HaShirim.24.32
 Shir HaShirim.20.1|Shir HaShirim.24.37
 Shir HaShirim.20.1|Shir HaShirim.24.38
+Shir HaShirim.20.1|Shir HaShirim.24.39
 Shir HaShirim.20.1|Shir HaShirim.24.40
 Shir HaShirim.20.1|Shir HaShirim.24.41
 Shir HaShirim.20.1|Shir HaShirim.24.44
@@ -8872,6 +9127,7 @@ Shir HaShirim.20.14|Shir HaShirim.25.39
 Shir HaShirim.20.14|Shir HaShirim.25.40
 Shir HaShirim.20.15|Shir HaShirim.25.47
 Shir HaShirim.20.16|Shir HaShirim.25.50
+Shir HaShirim.20.16|Shir HaShirim.25.51
 Shir HaShirim.20.16|Shir HaShirim.25.52
 Shir HaShirim.20.21|Shir HaShirim.26.5
 Shir HaShirim.20.22|Shir HaShirim.26.6
@@ -8885,6 +9141,7 @@ Shir HaShirim.20.31|Shir HaShirim.26.30
 Shir HaShirim.20.31|Shir HaShirim.26.33
 Shir HaShirim.20.31|Shir HaShirim.26.34
 Shir HaShirim.20.32|Shir HaShirim.26.36
+Shir HaShirim.20.32|Shir HaShirim.26.37
 Shir HaShirim.20.32|Shir HaShirim.26.38
 Shir HaShirim.20.32|Shir HaShirim.26.41
 Shir HaShirim.21.1|Shir HaShirim.27.1
@@ -8892,6 +9149,7 @@ Shir HaShirim.21.2|Shir HaShirim.27.3
 Shir HaShirim.21.2|Shir HaShirim.27.8
 Shir HaShirim.21.2|Shir HaShirim.27.11
 Shir HaShirim.21.2|Shir HaShirim.27.14
+Shir HaShirim.21.2|Shir HaShirim.27.15
 Shir HaShirim.21.2|Shir HaShirim.27.16
 Shir HaShirim.21.3|Shir HaShirim.27.22
 Shir HaShirim.21.3|Shir HaShirim.27.23
@@ -8902,6 +9160,7 @@ Shir HaShirim.21.3|Shir HaShirim.27.27
 Shir HaShirim.21.3|Shir HaShirim.27.29
 Shir HaShirim.21.3|Shir HaShirim.27.30
 Shir HaShirim.21.3|Shir HaShirim.27.31
+Shir HaShirim.21.3|Shir HaShirim.27.32
 Shir HaShirim.21.3|Shir HaShirim.27.33
 Shir HaShirim.21.3|Shir HaShirim.27.35
 Shir HaShirim.21.7|Shir HaShirim.27.50
@@ -8934,11 +9193,14 @@ Shir HaShirim.22.13|Shir HaShirim.28.62
 Shir HaShirim.22.16|Shir HaShirim.29.3
 Shir HaShirim.22.16|Shir HaShirim.29.4
 Shir HaShirim.22.16|Shir HaShirim.29.5
+Shir HaShirim.22.16|Shir HaShirim.29.6
 Shir HaShirim.22.16|Shir HaShirim.29.7
 Shir HaShirim.22.20|Shir HaShirim.29.11
+Shir HaShirim.22.20|Shir HaShirim.29.12
 Shir HaShirim.22.20|Shir HaShirim.29.13
 Shir HaShirim.22.23|Shir HaShirim.29.18
 Shir HaShirim.22.23|Shir HaShirim.29.19
+Shir HaShirim.22.23|Shir HaShirim.29.20
 Shir HaShirim.22.23|Shir HaShirim.29.21
 Shir HaShirim.22.24|Shir HaShirim.29.22
 Shir HaShirim.22.25|Shir HaShirim.29.30
@@ -8989,8 +9251,10 @@ Shir HaShirim.25.7|Shir HaShirim.33.9
 Shir HaShirim.25.8|Shir HaShirim.33.11
 Shir HaShirim.25.8|Shir HaShirim.33.13
 Shir HaShirim.25.8|Shir HaShirim.33.15
+Shir HaShirim.25.8|Shir HaShirim.33.16
 Shir HaShirim.25.8|Shir HaShirim.33.17
 Shir HaShirim.25.9|Shir HaShirim.33.21
+Shir HaShirim.25.9|Shir HaShirim.33.22
 Shir HaShirim.25.9|Shir HaShirim.33.23
 Shir HaShirim.25.9|Shir HaShirim.33.25
 Shir HaShirim.25.12|Shir HaShirim.33.27
@@ -8998,6 +9262,7 @@ Shir HaShirim.25.13|Shir HaShirim.33.35
 Shir HaShirim.25.13|Shir HaShirim.33.38
 Shir HaShirim.26.1|Shir HaShirim.33.43
 Shir HaShirim.26.1|Shir HaShirim.33.44
+Shir HaShirim.26.1|Shir HaShirim.33.45
 Shir HaShirim.26.1|Shir HaShirim.33.46
 Shir HaShirim.26.2|Shir HaShirim.33.49
 Shir HaShirim.26.2|Shir HaShirim.33.50
@@ -9024,6 +9289,7 @@ Shir HaShirim.27.5|Shir HaShirim.35.23
 Shir HaShirim.27.6|Shir HaShirim.35.26
 Shir HaShirim.27.6|Shir HaShirim.35.29
 Shir HaShirim.27.6|Shir HaShirim.35.32
+Shir HaShirim.27.6|Shir HaShirim.35.33
 Shir HaShirim.27.6|Shir HaShirim.35.34
 Shir HaShirim.27.7|Shir HaShirim.35.41
 Shir HaShirim.27.8|Shir HaShirim.35.42
@@ -9077,6 +9343,7 @@ Shir HaShirim.30.1|Shir HaShirim.38.25
 Shir HaShirim.30.1|Shir HaShirim.38.26
 Shir HaShirim.30.2|Shir HaShirim.38.40
 Shir HaShirim.30.3|Shir HaShirim.38.44
+Shir HaShirim.30.3|Shir HaShirim.38.45
 Shir HaShirim.30.3|Shir HaShirim.38.46
 Shir HaShirim.30.3|Shir HaShirim.38.47
 Shir HaShirim.30.3|Shir HaShirim.38.50
@@ -9084,6 +9351,7 @@ Shir HaShirim.30.6|Shir HaShirim.38.60
 Shir HaShirim.30.6|Shir HaShirim.38.61
 Shir HaShirim.30.6|Shir HaShirim.38.62
 Shir HaShirim.30.7|Shir HaShirim.38.64
+Shir HaShirim.30.7|Shir HaShirim.38.65
 Shir HaShirim.30.7|Shir HaShirim.38.66
 Shir HaShirim.30.7|Shir HaShirim.38.69
 Shir HaShirim.30.9|Shir HaShirim.39.12
@@ -9124,6 +9392,7 @@ Shir HaShirim.32.1|Shir HaShirim.40.24
 Shir HaShirim.32.1|Shir HaShirim.40.27
 Shir HaShirim.32.1|Shir HaShirim.40.28
 Shir HaShirim.32.2|Shir HaShirim.40.29
+Shir HaShirim.32.2|Shir HaShirim.40.30
 Shir HaShirim.32.2|Shir HaShirim.40.31
 Shir HaShirim.32.3|Shir HaShirim.40.34
 Shir HaShirim.32.17|Shir HaShirim.40.50
@@ -9131,6 +9400,7 @@ Shir HaShirim.32.18|Shir HaShirim.40.53
 Shir HaShirim.32.18|Shir HaShirim.40.54
 Shir HaShirim.32.20|Shir HaShirim.40.55
 Shir HaShirim.32.20|Shir HaShirim.40.56
+Shir HaShirim.32.20|Shir HaShirim.40.57
 Shir HaShirim.32.20|Shir HaShirim.40.58
 Shir HaShirim.32.20|Shir HaShirim.41.1
 Shir HaShirim.32.24|Shir HaShirim.41.5
@@ -9152,6 +9422,7 @@ Shir HaShirim.32.32|Shir HaShirim.41.38
 Shir HaShirim.32.34|Shir HaShirim.41.43
 Shir HaShirim.32.37|Shir HaShirim.41.44
 Shir HaShirim.32.38|Shir HaShirim.41.47
+Shir HaShirim.32.38|Shir HaShirim.41.48
 Shir HaShirim.32.38|Shir HaShirim.41.49
 Shir HaShirim.32.41|Shir HaShirim.42.3
 Shir HaShirim.32.41|Shir HaShirim.42.4
@@ -9189,6 +9460,7 @@ Shir HaShirim.34.6|Shir HaShirim.43.65
 Shir HaShirim.34.6|Shir HaShirim.43.66
 Shir HaShirim.34.6|Shir HaShirim.43.67
 Shir HaShirim.34.6|Shir HaShirim.43.68
+Shir HaShirim.34.6|Shir HaShirim.43.69
 Shir HaShirim.34.6|Shir HaShirim.43.70
 Shir HaShirim.34.6|Shir HaShirim.43.71
 Shir HaShirim.34.7|Shir HaShirim.43.74
@@ -9199,19 +9471,24 @@ Shir HaShirim.34.9|Shir HaShirim.44.10
 Shir HaShirim.34.9|Shir HaShirim.44.11
 Shir HaShirim.34.9|Shir HaShirim.44.13
 Shir HaShirim.35.2|Shir HaShirim.44.25
+Shir HaShirim.35.2|Shir HaShirim.44.26
 Shir HaShirim.35.2|Shir HaShirim.44.27
 Shir HaShirim.35.2|Shir HaShirim.44.33
 Shir HaShirim.35.2|Shir HaShirim.44.36
+Shir HaShirim.35.2|Shir HaShirim.44.37
 Shir HaShirim.35.2|Shir HaShirim.44.38
 Shir HaShirim.35.2|Shir HaShirim.44.39
 Shir HaShirim.35.2|Shir HaShirim.44.40
 Shir HaShirim.35.2|Shir HaShirim.44.46
+Shir HaShirim.35.2|Shir HaShirim.44.47
 Shir HaShirim.35.2|Shir HaShirim.44.48
+Shir HaShirim.35.2|Shir HaShirim.44.49
 Shir HaShirim.35.2|Shir HaShirim.44.50
 Shir HaShirim.35.2|Shir HaShirim.44.51
 Shir HaShirim.35.2|Shir HaShirim.44.54
 Shir HaShirim.35.2|Shir HaShirim.44.55
 Shir HaShirim.35.2|Shir HaShirim.44.57
+Shir HaShirim.35.2|Shir HaShirim.44.58
 Shir HaShirim.35.2|Shir HaShirim.44.59
 Shir HaShirim.35.2|Shir HaShirim.44.63
 Shir HaShirim.35.2|Shir HaShirim.44.64
@@ -9219,6 +9496,7 @@ Shir HaShirim.35.2|Shir HaShirim.44.65
 Shir HaShirim.35.3|Shir HaShirim.44.69
 Shir HaShirim.35.3|Shir HaShirim.44.71
 Shir HaShirim.35.3|Shir HaShirim.44.72
+Shir HaShirim.35.3|Shir HaShirim.44.73
 Shir HaShirim.35.3|Shir HaShirim.44.74
 Shir HaShirim.35.3|Shir HaShirim.44.77
 Shir HaShirim.35.3|Shir HaShirim.44.79
@@ -9238,6 +9516,7 @@ Shir HaShirim.36.3|Shir HaShirim.45.39
 Shir HaShirim.36.4|Shir HaShirim.45.42
 Shir HaShirim.36.4|Shir HaShirim.45.43
 Shir HaShirim.36.6|Shir HaShirim.45.45
+Shir HaShirim.36.6|Shir HaShirim.45.46
 Shir HaShirim.36.6|Shir HaShirim.45.47
 Shir HaShirim.36.7|Shir HaShirim.45.55
 Shir HaShirim.36.7|Shir HaShirim.45.57
@@ -9259,10 +9538,13 @@ Shir HaShirim.37.14|Shir HaShirim.47.3
 Shir HaShirim.37.14|Shir HaShirim.47.4
 Shir HaShirim.37.14|Shir HaShirim.47.5
 Shir HaShirim.37.14|Shir HaShirim.47.6
+Shir HaShirim.37.14|Shir HaShirim.47.7
 Shir HaShirim.37.14|Shir HaShirim.47.8
 Shir HaShirim.37.14|Shir HaShirim.47.9
+Shir HaShirim.37.14|Shir HaShirim.47.10
 Shir HaShirim.37.14|Shir HaShirim.47.11
 Shir HaShirim.38.1|Shir HaShirim.47.16
+Shir HaShirim.38.1|Shir HaShirim.47.17
 Shir HaShirim.38.1|Shir HaShirim.47.18
 Shir HaShirim.38.1|Shir HaShirim.47.19
 Shir HaShirim.38.1|Shir HaShirim.47.23
@@ -9285,7 +9567,9 @@ Shir HaShirim.39.9|Shir HaShirim.48.15
 Shir HaShirim.40.2|Shir HaShirim.48.30
 Shir HaShirim.40.3|Shir HaShirim.48.34
 Shir HaShirim.40.3|Shir HaShirim.48.35
+Shir HaShirim.40.3|Shir HaShirim.48.36
 Shir HaShirim.40.3|Shir HaShirim.48.37
+Shir HaShirim.40.3|Shir HaShirim.48.38
 Shir HaShirim.40.3|Shir HaShirim.48.39
 Shir HaShirim.40.3|Shir HaShirim.48.43
 Shir HaShirim.40.3|Shir HaShirim.48.44
@@ -9299,9 +9583,11 @@ Shir HaShirim.41.3|Shir HaShirim.49.2
 Shir HaShirim.41.3|Shir HaShirim.49.3
 Shir HaShirim.41.7|Shir HaShirim.49.10
 Shir HaShirim.41.9|Shir HaShirim.49.15
+Shir HaShirim.41.9|Shir HaShirim.49.16
 Shir HaShirim.41.9|Shir HaShirim.49.17
 Shir HaShirim.41.9|Shir HaShirim.49.21
 Shir HaShirim.41.9|Shir HaShirim.49.22
+Shir HaShirim.41.9|Shir HaShirim.49.23
 Shir HaShirim.41.9|Shir HaShirim.49.24
 Shir HaShirim.41.11|Shir HaShirim.49.26
 Shir HaShirim.41.16|Shir HaShirim.49.31
@@ -9327,11 +9613,13 @@ Shir HaShirim.41.38|Shir HaShirim.51.11
 Shir HaShirim.41.38|Shir HaShirim.51.12
 Shir HaShirim.41.40|Shir HaShirim.51.13
 Shir HaShirim.41.40|Shir HaShirim.51.14
+Shir HaShirim.41.40|Shir HaShirim.51.15
 Shir HaShirim.41.40|Shir HaShirim.51.16
 Shir HaShirim.41.40|Shir HaShirim.51.19
 Shir HaShirim.41.40|Shir HaShirim.51.20
 Shir HaShirim.41.40|Shir HaShirim.51.22
 Shir HaShirim.41.40|Shir HaShirim.51.23
+Shir HaShirim.41.40|Shir HaShirim.51.24
 Shir HaShirim.41.40|Shir HaShirim.51.25
 Shir HaShirim.41.42|Shir HaShirim.51.30
 Supplements.Vayikra.2.1|Supplements.Vayikra.51.11
@@ -9356,6 +9644,7 @@ Supplements.Vayikra.2.9|Supplements.Vayikra.51.49
 Supplements.Vayikra.2.9|Supplements.Vayikra.51.51
 Supplements.Vayikra.2.9|Supplements.Vayikra.51.54
 Supplements.Vayikra.2.9|Supplements.Vayikra.52.1
+Supplements.Vayikra.2.9|Supplements.Vayikra.52.2
 Supplements.Vayikra.2.9|Supplements.Vayikra.52.3
 Supplements.Vayikra.2.9|Supplements.Vayikra.52.4
 Supplements.Vayikra.2.9|Supplements.Vayikra.52.8
@@ -9489,6 +9778,7 @@ Bereshit.2.17|Bereshit.2.25
 Bereshit.2.17|Bereshit.2.27
 Bereshit.2.19|Bereshit.2.29
 Bereshit.2.20|Bereshit.2.30
+Bereshit.2.20|Bereshit.2.31
 Bereshit.2.20|Bereshit.2.32
 Bereshit.2.20|Bereshit.2.33
 Bereshit.2.20|Bereshit.2.34
@@ -9747,6 +10037,7 @@ Lech Lecha.3.6|Lech Lecha.12.61
 Lech Lecha.3.6|Lech Lecha.12.62
 Lech Lecha.3.6|Lech Lecha.12.63
 Lech Lecha.3.7|Lech Lecha.12.64
+Lech Lecha.3.7|Lech Lecha.12.65
 Lech Lecha.3.7|Lech Lecha.12.66
 Lech Lecha.3.8|Lech Lecha.12.67
 Lech Lecha.3.8|Lech Lecha.12.68
@@ -9792,6 +10083,7 @@ Lech Lecha.6.2|Lech Lecha.13.47
 Lech Lecha.6.2|Lech Lecha.13.48
 Lech Lecha.6.2|Lech Lecha.13.49
 Lech Lecha.6.2|Lech Lecha.13.50
+Lech Lecha.6.2|Lech Lecha.13.51
 Lech Lecha.6.2|Lech Lecha.13.52
 Lech Lecha.6.2|Lech Lecha.13.58
 Lech Lecha.6.2|Lech Lecha.13.60
@@ -9975,6 +10267,7 @@ Toldot.2.15|Toldot.18.27
 Toldot.2.15|Toldot.18.28
 Toldot.2.16|Toldot.18.31
 Toldot.2.17|Toldot.18.35
+Toldot.2.17|Toldot.18.36
 Toldot.2.17|Toldot.18.37
 Toldot.2.18|Toldot.18.39
 Toldot.2.18|Toldot.18.40
@@ -10209,6 +10502,7 @@ Vayishlach.4.19|Vayishlach.25.54
 Vayishlach.4.21|Vayishlach.25.55
 Vayishlach.4.21|Vayishlach.25.56
 Vayishlach.4.21|Vayishlach.25.57
+Vayishlach.4.21|Vayishlach.25.58
 Vayishlach.4.21|Vayishlach.25.59
 Vayishlach.4.21|Vayishlach.25.62
 Vayishlach.4.21|Vayishlach.25.63
@@ -10392,10 +10686,12 @@ Vayeshev.4.39|Vayeshev.30.4
 Vayeshev.4.39|Vayeshev.30.5
 Vayeshev.4.40|Vayeshev.30.8
 Vayeshev.4.41|Vayeshev.30.9
+Vayeshev.4.41|Vayeshev.30.10
 Vayeshev.4.41|Vayeshev.30.11
 Vayeshev.4.43|Vayeshev.30.13
 Vayeshev.4.43|Vayeshev.30.15
 Vayeshev.4.43|Vayeshev.30.16
+Vayeshev.4.43|Vayeshev.30.17
 Vayeshev.4.43|Vayeshev.30.18
 Vayeshev.5.1|Vayeshev.30.19
 Vayeshev.5.1|Vayeshev.30.21
@@ -10472,16 +10768,19 @@ Miketz.3.2|Miketz.32.17
 Miketz.3.2|Miketz.32.18
 Miketz.3.4|Miketz.32.28
 Miketz.3.5|Miketz.32.30
+Miketz.3.5|Miketz.32.31
 Miketz.3.5|Miketz.32.32
 Miketz.3.7|Miketz.32.36
 Miketz.3.7|Miketz.32.37
 Miketz.3.9|Miketz.32.38
 Miketz.3.9|Miketz.32.40
 Miketz.3.9|Miketz.32.41
+Miketz.3.9|Miketz.32.42
 Miketz.3.9|Miketz.32.43
 Miketz.4.1|Miketz.32.45
 Miketz.4.1|Miketz.32.46
 Miketz.4.1|Miketz.32.48
+Miketz.4.1|Miketz.32.49
 Miketz.4.1|Miketz.32.50
 Miketz.4.1|Miketz.32.53
 Miketz.4.2|Miketz.32.54
@@ -10519,6 +10818,7 @@ Miketz.4.39|Miketz.34.3
 Miketz.4.40|Miketz.34.4
 Miketz.4.41|Miketz.34.6
 Miketz.4.42|Miketz.34.7
+Miketz.4.42|Miketz.34.8
 Miketz.4.42|Miketz.34.9
 Miketz.4.42|Miketz.34.10
 Miketz.4.42|Miketz.34.11
@@ -10563,6 +10863,7 @@ Miketz.5.8|Miketz.35.5
 Miketz.5.8|Miketz.35.7
 Miketz.5.8|Miketz.35.8
 Miketz.5.9|Miketz.35.13
+Miketz.5.9|Miketz.35.14
 Miketz.5.9|Miketz.35.15
 Miketz.5.10|Miketz.35.17
 Miketz.5.11|Miketz.35.19
@@ -10615,7 +10916,9 @@ Miketz.7.25|Miketz.36.75
 Miketz.7.26|Miketz.36.80
 Miketz.7.27|Miketz.36.81
 Miketz.7.27|Miketz.36.82
+Miketz.7.27|Miketz.36.83
 Miketz.7.27|Miketz.36.84
+Miketz.7.27|Miketz.36.85
 Miketz.7.27|Miketz.36.86
 Miketz.7.27|Miketz.36.87
 Miketz.7.28|Miketz.36.89
@@ -10676,6 +10979,7 @@ Miketz.10.7|Miketz.38.38
 Miketz.10.8|Miketz.38.40
 Miketz.10.8|Miketz.38.41
 Miketz.10.10|Miketz.38.42
+Miketz.10.10|Miketz.38.43
 Miketz.10.10|Miketz.38.44
 Miketz.10.12|Miketz.38.51
 Miketz.10.12|Miketz.38.52
@@ -10737,6 +11041,7 @@ Miketz.12.23|Miketz.41.6
 Miketz.12.23|Miketz.41.9
 Miketz.12.27|Miketz.41.12
 Miketz.12.28|Miketz.41.15
+Miketz.12.28|Miketz.41.16
 Miketz.12.28|Miketz.41.17
 Miketz.13.1|Miketz.41.18
 Miketz.13.6|Miketz.41.23
@@ -10754,6 +11059,7 @@ Miketz.14.2|Miketz.41.60
 Miketz.14.2|Miketz.41.61
 Miketz.14.2|Miketz.41.62
 Miketz.14.4|Miketz.41.71
+Miketz.14.4|Miketz.41.72
 Miketz.14.4|Miketz.41.73
 Miketz.14.5|Miketz.41.74
 Miketz.14.5|Miketz.41.75
@@ -10846,6 +11152,7 @@ Vayechi.1.6|Vayechi.45.40
 Vayechi.1.7|Vayechi.45.41
 Vayechi.1.7|Vayechi.45.44
 Vayechi.1.8|Vayechi.45.46
+Vayechi.1.8|Vayechi.45.47
 Vayechi.1.8|Vayechi.45.48
 Vayechi.1.8|Vayechi.45.53
 Vayechi.1.9|Vayechi.45.54
@@ -10872,6 +11179,7 @@ Vayechi.3.13|Vayechi.46.43
 Vayechi.3.15|Vayechi.46.44
 Vayechi.3.16|Vayechi.46.45
 Vayechi.3.16|Vayechi.46.47
+Vayechi.3.16|Vayechi.46.48
 Vayechi.3.16|Vayechi.46.49
 Vayechi.3.16|Vayechi.46.50
 Vayechi.3.18|Vayechi.46.51
@@ -11077,6 +11385,7 @@ Shemot.5.1|Shemot.53.37
 Shemot.5.1|Shemot.53.38
 Shemot.5.2|Shemot.53.40
 Shemot.5.2|Shemot.53.41
+Shemot.5.2|Shemot.53.42
 Shemot.5.2|Shemot.53.43
 Shemot.5.2|Shemot.53.45
 Shemot.5.2|Shemot.53.46
@@ -11105,6 +11414,7 @@ Shemot.6.13|Shemot.53.94
 Shemot.6.13|Shemot.53.96
 Shemot.6.13|Shemot.53.98
 Shemot.6.14|Shemot.53.99
+Shemot.6.14|Shemot.53.100
 Shemot.6.14|Shemot.53.101
 Shemot.6.15|Shemot.53.102
 Shemot.6.16|Shemot.53.104
@@ -11296,6 +11606,7 @@ Beshalach.1.8|Beshalach.61.50
 Beshalach.1.9|Beshalach.61.52
 Beshalach.1.10|Beshalach.61.54
 Beshalach.1.10|Beshalach.61.55
+Beshalach.1.10|Beshalach.61.56
 Beshalach.1.10|Beshalach.61.57
 Beshalach.1.10|Beshalach.61.59
 Beshalach.1.10|Beshalach.61.62
@@ -11312,6 +11623,7 @@ Beshalach.1.15|Beshalach.61.80
 Beshalach.1.16|Beshalach.61.81
 Beshalach.1.16|Beshalach.61.84
 Beshalach.1.18|Beshalach.61.89
+Beshalach.1.18|Beshalach.61.90
 Beshalach.1.18|Beshalach.61.91
 Beshalach.2.1|Beshalach.61.95
 Beshalach.2.2|Beshalach.61.98
@@ -11343,6 +11655,7 @@ Beshalach.3.8|Beshalach.62.48
 Beshalach.3.8|Beshalach.62.49
 Beshalach.3.12|Beshalach.62.53
 Beshalach.3.14|Beshalach.62.56
+Beshalach.3.14|Beshalach.62.57
 Beshalach.3.14|Beshalach.62.58
 Beshalach.3.14|Beshalach.62.59
 Beshalach.3.15|Beshalach.62.60
@@ -11387,6 +11700,7 @@ Beshalach.4.26|Beshalach.63.56
 Beshalach.4.26|Beshalach.63.58
 Beshalach.5.1|Beshalach.63.60
 Beshalach.5.1|Beshalach.63.61
+Beshalach.5.1|Beshalach.63.62
 Beshalach.5.1|Beshalach.63.63
 Beshalach.5.1|Beshalach.63.64
 Beshalach.5.2|Beshalach.63.67
@@ -11469,6 +11783,7 @@ Beshalach.8.14|Beshalach.66.7
 Beshalach.8.17|Beshalach.66.9
 Beshalach.8.18|Beshalach.66.10
 Beshalach.8.19|Beshalach.66.14
+Beshalach.8.19|Beshalach.66.15
 Beshalach.8.19|Beshalach.66.16
 Beshalach.8.19|Beshalach.66.17
 Beshalach.8.21|Beshalach.66.20
@@ -11544,6 +11859,7 @@ Yitro.2.12|Yitro.68.9
 Yitro.2.12|Yitro.68.10
 Yitro.2.12|Yitro.68.12
 Yitro.2.14|Yitro.68.16
+Yitro.2.14|Yitro.68.17
 Yitro.2.14|Yitro.68.18
 Yitro.2.15|Yitro.68.20
 Yitro.2.17|Yitro.68.22
@@ -11568,6 +11884,7 @@ Yitro.3.2|Yitro.68.61
 Yitro.3.5|Yitro.68.65
 Yitro.3.5|Yitro.68.66
 Yitro.3.5|Yitro.68.68
+Yitro.3.5|Yitro.68.69
 Yitro.3.5|Yitro.68.70
 Yitro.3.5|Yitro.68.72
 Yitro.3.5|Yitro.68.75
@@ -11599,6 +11916,7 @@ Yitro.6.2|Yitro.69.61
 Yitro.6.2|Yitro.69.63
 Yitro.6.3|Yitro.69.64
 Yitro.6.3|Yitro.69.65
+Yitro.6.3|Yitro.69.66
 Yitro.6.3|Yitro.69.67
 Yitro.6.4|Yitro.69.69
 Yitro.6.4|Yitro.69.72
@@ -11667,6 +11985,7 @@ Yitro.7.43|Yitro.72.2
 Yitro.7.43|Yitro.72.3
 Yitro.7.44|Yitro.72.4
 Yitro.7.45|Yitro.72.8
+Yitro.7.45|Yitro.72.9
 Yitro.7.45|Yitro.72.10
 Yitro.7.46|Yitro.72.12
 Yitro.7.47|Yitro.72.14
@@ -11687,6 +12006,7 @@ Yitro.9.1|Yitro.72.49
 Yitro.9.2|Yitro.72.53
 Yitro.9.3|Yitro.72.55
 Yitro.9.3|Yitro.72.57
+Yitro.9.3|Yitro.72.58
 Yitro.9.3|Yitro.72.59
 Yitro.9.3|Yitro.72.60
 Yitro.9.5|Yitro.73.1
@@ -11754,6 +12074,7 @@ Mishpatim.1.2|Mishpatim.74.20
 Mishpatim.1.2|Mishpatim.74.22
 Mishpatim.1.2|Mishpatim.75.5
 Mishpatim.1.2|Mishpatim.75.6
+Mishpatim.1.2|Mishpatim.75.7
 Mishpatim.1.2|Mishpatim.75.8
 Mishpatim.1.2|Mishpatim.75.10
 Mishpatim.1.2|Mishpatim.75.11
@@ -11805,6 +12126,7 @@ Mishpatim.3.7|Mishpatim.76.17
 Mishpatim.3.7|Mishpatim.76.18
 Mishpatim.3.8|Mishpatim.76.20
 Mishpatim.4.2|Mishpatim.76.23
+Mishpatim.4.2|Mishpatim.76.24
 Mishpatim.4.2|Mishpatim.76.25
 Mishpatim.4.2|Mishpatim.76.26
 Mishpatim.4.3|Mishpatim.76.28
@@ -11823,6 +12145,7 @@ Mishpatim.4.12|Mishpatim.76.52
 Mishpatim.4.13|Mishpatim.76.53
 Mishpatim.4.13|Mishpatim.76.54
 Mishpatim.4.15|Mishpatim.76.55
+Mishpatim.4.15|Mishpatim.76.56
 Mishpatim.4.15|Mishpatim.76.57
 Mishpatim.5.2|Mishpatim.76.65
 Mishpatim.5.2|Mishpatim.76.66
@@ -11835,6 +12158,7 @@ Mishpatim.5.8|Mishpatim.76.80
 Mishpatim.5.9|Mishpatim.76.81
 Mishpatim.5.9|Mishpatim.77.1
 Mishpatim.5.10|Mishpatim.77.2
+Mishpatim.5.10|Mishpatim.77.3
 Mishpatim.5.10|Mishpatim.77.4
 Mishpatim.5.12|Mishpatim.77.8
 Mishpatim.5.13|Mishpatim.77.9
@@ -11860,6 +12184,7 @@ Mishpatim.5.31|Mishpatim.78.1
 Mishpatim.5.31|Mishpatim.78.2
 Mishpatim.5.33|Mishpatim.78.5
 Mishpatim.5.34|Mishpatim.78.6
+Mishpatim.5.34|Mishpatim.78.7
 Mishpatim.5.34|Mishpatim.78.8
 Mishpatim.5.37|Mishpatim.78.10
 Mishpatim.6.1|Mishpatim.78.11
@@ -11926,6 +12251,7 @@ Mishpatim.7.20|Mishpatim.79.37
 Terumah.1.1|Terumah.79.3
 Terumah.1.1|Terumah.79.4
 Terumah.1.1|Terumah.79.7
+Terumah.1.1|Terumah.79.8
 Terumah.1.1|Terumah.79.9
 Terumah.1.1|Terumah.79.10
 Terumah.1.1|Terumah.79.11
@@ -11962,12 +12288,14 @@ Terumah.1.9|Terumah.80.22
 Terumah.1.10|Terumah.80.23
 Terumah.1.10|Terumah.80.24
 Terumah.1.13|Terumah.80.32
+Terumah.1.13|Terumah.80.33
 Terumah.1.13|Terumah.80.34
 Terumah.1.13|Terumah.80.35
 Terumah.1.13|Terumah.80.36
 Terumah.1.13|Terumah.80.37
 Terumah.1.13|Terumah.80.38
 Terumah.1.13|Terumah.80.41
+Terumah.1.13|Terumah.80.42
 Terumah.1.13|Terumah.80.43
 Terumah.1.13|Terumah.80.44
 Terumah.1.14|Terumah.80.47
@@ -12014,6 +12342,7 @@ Tetzaveh.1.22|Tetzaveh.82.4
 Tetzaveh.1.24|Tetzaveh.82.6
 Tetzaveh.2.1|Tetzaveh.82.10
 Tetzaveh.2.1|Tetzaveh.82.12
+Tetzaveh.2.1|Tetzaveh.82.13
 Tetzaveh.2.1|Tetzaveh.82.14
 Tetzaveh.2.1|Tetzaveh.82.15
 Tetzaveh.2.3|Tetzaveh.82.21
@@ -12050,6 +12379,7 @@ Tetzaveh.2.23|Tetzaveh.83.1
 Tetzaveh.2.23|Tetzaveh.83.2
 Tetzaveh.3.1|Tetzaveh.83.6
 Tetzaveh.3.1|Tetzaveh.83.9
+Tetzaveh.3.1|Tetzaveh.83.10
 Tetzaveh.3.1|Tetzaveh.83.11
 Tetzaveh.3.2|Tetzaveh.83.12
 Tetzaveh.3.3|Tetzaveh.83.13
@@ -12081,6 +12411,7 @@ Tetzaveh.4.4|Tetzaveh.84.2
 Tetzaveh.4.4|Tetzaveh.84.5
 Tetzaveh.4.4|Tetzaveh.84.7
 Tetzaveh.4.5|Tetzaveh.84.8
+Tetzaveh.4.5|Tetzaveh.84.9
 Tetzaveh.4.5|Tetzaveh.84.10
 Tetzaveh.4.7|Tetzaveh.84.13
 Parashat Zakhor.1.7|Parashat Zakhor.84.2
@@ -12210,6 +12541,7 @@ Megillat Esther.1.4|Megilat Esther.90.17
 Megillat Esther.1.5|Megilat Esther.90.19
 Megillat Esther.1.19|Megilat Esther.90.30
 Megillat Esther.1.22|Megilat Esther.90.37
+Megillat Esther.1.22|Megilat Esther.90.38
 Megillat Esther.1.22|Megilat Esther.90.39
 Megillat Esther.1.22|Megilat Esther.90.41
 Megillat Esther.1.22|Megilat Esther.90.42
@@ -12267,6 +12599,7 @@ Megillat Esther.3.21|Megilat Esther.92.41
 Megillat Esther.3.21|Megilat Esther.92.42
 Megillat Esther.3.22|Megilat Esther.92.43
 Megillat Esther.4.1|Megilat Esther.92.46
+Megillat Esther.4.1|Megilat Esther.92.47
 Megillat Esther.4.1|Megilat Esther.92.48
 Megillat Esther.4.2|Megilat Esther.92.49
 Megillat Esther.4.2|Megilat Esther.92.50
@@ -12309,6 +12642,7 @@ Megillat Esther.5.26|Megilat Esther.93.74
 Megillat Esther.5.26|Megilat Esther.93.76
 Megillat Esther.5.26|Megilat Esther.93.77
 Megillat Esther.6.1|Megilat Esther.93.80
+Megillat Esther.6.1|Megilat Esther.93.81
 Megillat Esther.6.1|Megilat Esther.93.82
 Megillat Esther.6.3|Megilat Esther.94.3
 Megillat Esther.6.3|Megilat Esther.94.5
@@ -12339,6 +12673,7 @@ Megillat Esther.6.19|Megilat Esther.94.49
 Megillat Esther.6.22|Megilat Esther.94.53
 Megillat Esther.7.1|Megilat Esther.94.55
 Megillat Esther.7.2|Megilat Esther.94.59
+Megillat Esther.7.2|Megilat Esther.94.60
 Megillat Esther.7.2|Megilat Esther.94.61
 Megillat Esther.7.3|Megilat Esther.94.65
 Megillat Esther.7.3|Megilat Esther.94.66
@@ -12392,6 +12727,7 @@ Megillat Esther.9.15|Megilat Esther.96.30
 Megillat Esther.9.17|Megilat Esther.96.33
 Megillat Esther.10.1|Megilat Esther.96.38
 Megillat Esther.10.2|Megilat Esther.96.39
+Megillat Esther.10.2|Megilat Esther.96.40
 Megillat Esther.10.2|Megilat Esther.96.41
 Megillat Esther.10.2|Megilat Esther.96.42
 Megillat Esther.10.2|Megilat Esther.96.45
@@ -12450,6 +12786,7 @@ Megillat Esther.12.10|Megilat Esther.98.37
 Megillat Esther.12.10|Megilat Esther.98.38
 Megillat Esther.12.10|Megilat Esther.98.39
 Megillat Esther.12.10|Megilat Esther.98.41
+Megillat Esther.12.10|Megilat Esther.98.42
 Megillat Esther.12.10|Megilat Esther.98.43
 Megillat Esther.12.10|Megilat Esther.98.44
 Megillat Esther.12.10|Megilat Esther.98.45
@@ -12558,6 +12895,7 @@ Supplements.Vayechi.1.21|Supplements.Vayechi.103.30
 Supplements.Vayechi.1.21|Supplements.Vayechi.103.31
 Supplements.Vayechi.1.21|Supplements.Vayechi.103.32
 Supplements.Vayechi.1.21|Supplements.Vayechi.103.33
+Supplements.Vayechi.1.21|Supplements.Vayechi.103.34
 Supplements.Vayechi.1.21|Supplements.Vayechi.103.35
 Supplements.Vayechi.2.3|Supplements.Vayechi.105.10
 Supplements.Vayechi.2.6|Supplements.Vayechi.105.13
@@ -12722,6 +13060,7 @@ Supplements.Vayakhel.13|Supplements.Vayakhel.114.11
 Supplements.Vayakhel.13|Supplements.Vayakhel.114.12
 Supplements.Vayakhel.14|Supplements.Vayakhel.114.13
 Supplements.Vayakhel.14|Supplements.Vayakhel.114.14
+Supplements.Vayakhel.14|Supplements.Vayakhel.114.15
 Supplements.Vayakhel.14|Supplements.Vayakhel.114.16
 Supplements.Vayakhel.16|Supplements.Vayakhel.114.17
 Supplements.Vayakhel.17|Supplements.Vayakhel.114.19
@@ -12742,6 +13081,7 @@ Supplements.Vayakhel.23|Supplements.Vayakhel.115.3
 Supplements.Vayakhel.23|Supplements.Vayakhel.115.4
 Supplements.Vayakhel.23|Supplements.Vayakhel.115.7
 Supplements.Vayakhel.23|Supplements.Vayakhel.115.9
+Supplements.Vayakhel.23|Supplements.Vayakhel.115.10
 Supplements.Vayakhel.23|Supplements.Vayakhel.115.11
 Supplements.Vayakhel.24|Supplements.Vayakhel.115.19
 Supplements.Vayakhel.24|Supplements.Vayakhel.115.20
@@ -12766,6 +13106,7 @@ Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.8
 Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.9
 Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.10
 Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.11
+Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.12
 Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.13
 Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.14
 Supplements.Megillat Esther.1.2|Supplements.Megillat Esther.116.16
@@ -12842,6 +13183,7 @@ Supplements.Megillat Esther.1.20|Supplements.Megillat Esther.118.35
 Supplements.Megillat Esther.1.20|Supplements.Megillat Esther.118.37
 Supplements.Megillat Esther.1.20|Supplements.Megillat Esther.118.40
 Supplements.Megillat Esther.1.20|Supplements.Megillat Esther.118.44
+Supplements.Megillat Esther.1.20|Supplements.Megillat Esther.118.45
 Supplements.Megillat Esther.1.20|Supplements.Megillat Esther.118.46
 Supplements.Megillat Esther.1.21|Supplements.Megillat Esther.118.47
 Supplements.Megillat Esther.1.21|Supplements.Megillat Esther.118.49
@@ -12901,6 +13243,7 @@ Supplements.Megillat Esther.2.4|Supplements.Megillat Esther.120.29
 Supplements.Megillat Esther.2.4|Supplements.Megillat Esther.120.31
 Supplements.Megillat Esther.2.4|Supplements.Megillat Esther.121.3
 Supplements.Megillat Esther.2.6|Supplements.Megillat Esther.121.7
+Supplements.Megillat Esther.2.6|Supplements.Megillat Esther.121.8
 Supplements.Megillat Esther.2.6|Supplements.Megillat Esther.121.9
 Supplements.Megillat Esther.2.6|Supplements.Megillat Esther.121.10
 Supplements.Megillat Esther.2.6|Supplements.Megillat Esther.121.11
@@ -12913,11 +13256,13 @@ Supplements.Megillat Esther.3.7|Supplements.Megillat Esther.121.24
 Supplements.Megillat Esther.4.1|Supplements.Megillat Esther.122.9
 Supplements.Megillat Esther.4.1|Supplements.Megillat Esther.122.11
 Supplements.Megillat Esther.4.1|Supplements.Megillat Esther.122.12
+Supplements.Megillat Esther.4.1|Supplements.Megillat Esther.122.13
 Supplements.Megillat Esther.4.1|Supplements.Megillat Esther.122.14
 Supplements.Megillat Esther.4.2|Supplements.Megillat Esther.122.16
 Supplements.Megillat Esther.4.2|Supplements.Megillat Esther.122.17
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.122.21
 Supplements.Megillat Esther.4.3|Supplements.Megillat Esther.122.27
+Supplements.Megillat Esther.4.3|Supplements.Megillat Esther.122.28
 Supplements.Megillat Esther.4.3|Supplements.Megillat Esther.122.29
 Supplements.Megillat Esther.4.3|Supplements.Megillat Esther.122.32
 Supplements.Megillat Esther.4.4|Supplements.Megillat Esther.122.34
@@ -12935,6 +13280,7 @@ Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.16
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.17
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.18
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.20
+Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.21
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.22
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.23
 Supplements.Megillat Esther.4.6|Supplements.Megillat Esther.123.26
