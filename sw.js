@@ -1,10 +1,10 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-866fc46e';
+const CACHE_VERSION = '0.3.0+3-5bd7cc56';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
 const CACHE_NAME = PREFIX + CACHE_VERSION;
-const INTEGRITY = {"./index.html": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA=", "./version.json": "sha256-vMUgCfXkhH5ddMP7HPfb3yILuq8LgVYxeYun+gFt/Uc=", "./flutter_bootstrap.js": "sha256-QuimrsXg/jWMFGLRlWL4hzWUHBlziY6xbwDSPtxK7l8=", "./main.dart.mjs": "sha256-LS9PdIMKlilFV+XaD4dEsX8LY/es4/P/3dKvT1pHMQA=", "./assets/ui-de.json": "sha256-B4ikFOcJ9ILEF+2QgxnaaEu/f7Zw/bb64Bg1DrpdlS0=", "./assets/ui-fr.json": "sha256-+BIPuvjkCBs+tkwxFqn/tZpHDCtkTKGsiUPENAnFvXk=", "./": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA="};
+const INTEGRITY = {"./index.html": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA=", "./version.json": "sha256-Do6rdtq213T75k9Eea8KcKixO5f7LnCj34OA4bS2jnE=", "./flutter_bootstrap.js": "sha256-XlZSda4llCbQH3BHiX/HQ2PRSghTOQgIS2rvTbooA7A=", "./main.dart.mjs": "sha256-LS9PdIMKlilFV+XaD4dEsX8LY/es4/P/3dKvT1pHMQA=", "./assets/ui-de.json": "sha256-s8BDgx6eKy9t5biuWA13quuicSsu6oAbezd7zLPQDf8=", "./assets/ui-fr.json": "sha256-ESiVHmG/Lahaop0ZKvvXIZzBfL4NM3zgG8cCVcZ04kc=", "./": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -32,6 +32,7 @@ const PRECACHE_URLS = [
   "./assets/assets/fonts/OFL-notosansthai.txt",
   "./assets/assets/fonts/OFL-notoserifhebrew.txt",
   "./assets/assets/fonts/OFL-scheherazadenew.txt",
+  "./assets/assets/fonts/PoetryKitab.ttf",
   "./assets/assets/fonts/ScheherazadeNew-Regular.ttf",
   "./assets/assets/historical_arabic_judaica_facsimiles.json",
   "./assets/assets/icon.png",
@@ -43,6 +44,7 @@ const PRECACHE_URLS = [
   "./assets/packages/folio_core/LICENSE-SIL.txt",
   "./assets/packages/folio_import/LICENSE-PYSWORD.txt",
   "./assets/packages/folio_import/LICENSE-TUSTEP.txt",
+  "./assets/packages/folio_tools/arabic_words.xz",
   "./assets/packages/material_ui/shaders/ink_sparkle.frag",
   "./assets/shaders/ink_sparkle.frag",
   "./assets/shaders/stretch_effect.frag",
@@ -82,6 +84,8 @@ const PRECACHE_URLS = [
 const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'model-inventory.json']);
 const SKIP_PATH = /^(sources|readings|models|packs|meaning)\//;
 const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
+
+const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
 
 let cachePromise;
 function openCache() {
@@ -161,8 +165,12 @@ self.addEventListener('fetch', event => {
         return (await cache.match(request, {ignoreSearch: true})) || Response.error();
       }
     }
-    const worker = WORKER_PATH.test(path);
-    const cached = await cache.match(request, {ignoreSearch: worker});
+    // Dart imports these two shell files with ?v=<git hash>. Resolve only
+    // those requests to the installed URL. Codec and model keys stay exact.
+    const loader = DOCUMENT_LOADERS.has(path) && /^\?v=[0-9a-f]+$/.test(url.search);
+    const cached = await cache.match(loader ? './' + path : request, {
+      ignoreSearch: WORKER_PATH.test(path),
+    });
     if (cached) return cached;
     const response = await fetch(request);
     if (response.status === 200 && response.type === 'basic') {
