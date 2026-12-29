@@ -285,6 +285,7 @@ const germanMessages = {
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (Biblisches Hebräisch)',
   'CrispNLP v3 (Biblical Hebrew, broader books)': 'CrispNLP v3 (Biblisches Hebräisch, mehr Bücher)',
   'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher)',
+  'CrispNLP v3 (Biblical Hebrew, 31 books, names)': 'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher, Eigennamen)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',

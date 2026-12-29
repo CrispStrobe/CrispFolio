@@ -76,6 +76,7 @@ void main() {
     ('he', 'he-biblical', 'וַיְהִי'),
     ('he', 'he-biblical-broader', 'וַיְהִי'),
     ('he', 'he-biblical-library', 'וַיְהִי'),
+    ('he', 'he-biblical-library-names', 'וַיְהִי'),
     ('ar', 'ar-tafsir', 'نَصْرُ'),
     ('ar', 'ar-tafsir-encoder', 'نَصْرُ'),
   ]) {

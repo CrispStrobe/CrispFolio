@@ -128,7 +128,11 @@ try {
   await page.keyboard.type('nlp-ar-v3-tafsir-encoder', {delay: 75});
   await expectText('CrispNLP v3 (Qurʾanic Arabic, contextual)');
   await expectText('Requires the CrispNLP helper');
-  for (const [variant, label] of [['library', '31 books'], ['broader', 'broader books']]) {
+  for (const [variant, label] of [
+    ['library', '31 books'],
+    ['library-names', '31 books, names'],
+    ['broader', 'broader books'],
+  ]) {
     await page.keyboard.press('Control+a');
     await page.keyboard.type('nlp-he-v3-biblical-' + variant, {delay: 65});
     await expectText('CrispNLP v3 (Biblical Hebrew, ' + label + ')');
