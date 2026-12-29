@@ -2,8 +2,6 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
-  "Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection":
-      "Gemeinfrei, CC BY, CC BY-SA oder CC BY-NC-SA je nach Auswahl",
   "Theology, letters and spiritual writings": "Theologie, Briefe und geistliche Schriften",
   "Latin and French editions, historical English translations and selections.":
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
@@ -373,8 +371,8 @@ const germanMessages = {
       'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
-  'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis':
-      'Editionen des Latin Text Archive und kritische und diplomatische Texte von Peter Gracilis',
+  'Latin Text Archive, Peter Gracilis and CESURA Textor critical editions':
+      'Kritische Ausgaben des Latin Text Archive, von Peter Gracilis und CESURA Textor',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',

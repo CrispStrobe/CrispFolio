@@ -2165,7 +2165,10 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, anyOf(0, 11)); // Staged metadata is not exposed until verified publication.
+      expect(
+        textorCount,
+        anyOf(0, 11),
+      ); // Staged metadata is not exposed until verified publication.
       expect(works, hasLength(store ? 13 : 49 + textorCount));
       for (final work in works) {
         final entry = collection.entry(work);

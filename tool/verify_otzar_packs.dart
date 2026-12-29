@@ -52,7 +52,10 @@ Future<void> main(List<String> args) async {
     if (r['reader_passages'] != null && pack.passageCount != r['reader_passages']) {
       throw StateError('Reviewed passage count changed: ${r['id']}');
     }
-    if ((r['provider'] == 'sefaria' || r['provider'] == 'opensiddur' || r['root_witness'] == true) && r['source_structure'] != null) {
+    if ((r['provider'] == 'sefaria' ||
+            r['provider'] == 'opensiddur' ||
+            r['root_witness'] == true) &&
+        r['source_structure'] != null) {
       final source = jsonDecode(utf8.decode(raw)) as Map;
       final allowed = <String>{}, required = <String>{};
       final daf = (source['sectionNames'] as List?)?.firstOrNull == 'Daf';

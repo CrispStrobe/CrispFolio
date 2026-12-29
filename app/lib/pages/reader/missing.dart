@@ -58,6 +58,7 @@ class _MissingTextState extends State<_MissingText> {
             _known = lookup;
           });
         }
+
         final retry = TextButton.icon(
           icon: const Icon(Icons.refresh),
           label: Text(tr('Retry')),

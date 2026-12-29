@@ -4,7 +4,76 @@ Only the independently reviewed immutable post is accepted. No image, site
 navigation, scripts, musical performance, or ancillary reading suggestions.
 """
 import json,re,html as stdhtml
-from lxml import html
+from html.parser import HTMLParser
+try:
+    from lxml import html
+except ImportError:
+    _VOID=frozenset({"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"})
+    class _Node:
+        def __init__(self,tag,attrib=None,order=0):
+            self.tag=tag;self.attrib=dict(attrib or {});self.text=None;self.tail=None;self._children=[];self._order=order
+        def get(self,k,default=None):return self.attrib.get(k,default)
+        def __len__(self):return len(self._children)
+        def __getitem__(self,i):return self._children[i]
+        def __iter__(self):return iter(self._children)
+        def text_content(self):
+            parts=[self.text or ""]
+            for c in self._children:
+                parts.append(c.text_content())
+                if c.tail:parts.append(c.tail)
+            return "".join(parts)
+        def _walk(self,tag):
+            out=[]
+            for c in self._children:
+                if c.tag==tag:out.append(c)
+                out.extend(c._walk(tag))
+            return out
+        def xpath(self,expr):
+            seen=set();out=[]
+            for part in expr.split("|"):
+                if part.startswith(".//"):
+                    hits=self._walk(part[3:])
+                elif part.startswith("./"):
+                    hits=[self]
+                    for seg in part[2:].split("/"):
+                        hits=[c for n in hits for c in n._children if c.tag==seg]
+                else:
+                    raise ValueError("unsupported xpath: "+expr)
+                for n in hits:
+                    if n._order not in seen:
+                        seen.add(n._order);out.append(n)
+            out.sort(key=lambda n:n._order)
+            return out
+    class _TreeBuilder(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self._next=1;self.root=_Node("div",order=0);self.stack=[self.root]
+        def _new(self,tag,attrs):
+            n=_Node(tag.lower(),attrs,self._next);self._next+=1;return n
+        def handle_starttag(self,tag,attrs):
+            node=self._new(tag,attrs)
+            self.stack[-1]._children.append(node)
+            if node.tag not in _VOID:self.stack.append(node)
+        def handle_startendtag(self,tag,attrs):
+            self.stack[-1]._children.append(self._new(tag,attrs))
+        def handle_endtag(self,tag):
+            t=tag.lower()
+            for i in range(len(self.stack)-1,0,-1):
+                if self.stack[i].tag==t:
+                    del self.stack[i:]
+                    break
+        def handle_data(self,data):
+            parent=self.stack[-1]
+            if parent._children:
+                parent._children[-1].tail=(parent._children[-1].tail or "")+data
+            else:
+                parent.text=(parent.text or "")+data
+    class _StdHtml:
+        @staticmethod
+        def fragment_fromstring(markup,create_parent=False):
+            p=_TreeBuilder();p.feed(markup);p.close()
+            return p.root if create_parent else (p.root[0] if len(p.root)==1 else p.root)
+    html=_StdHtml()
 from otzar_acquire import get,sha,dump,marks
 
 POST=34705
