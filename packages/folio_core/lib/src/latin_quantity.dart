@@ -1,0 +1,144 @@
+import 'fold.dart';
+import 'latin_verbs.dart';
+
+// Partial quantities only. A long syllable by position does not establish
+// a long vowel. Keys are lemmas, so homographs need not share a marking.
+const _longStems = {
+  'lux': 'lū',
+  'lumen': 'lū',
+  'nomen': 'nōm',
+  'mater': 'māt',
+  'rex': 'rē',
+  'lex': 'lē',
+  'pax': 'pā',
+  'vox': 'vō',
+  'vita': 'vīt',
+  'filius': 'fīli',
+  'filia': 'fīli',
+  'amicus': 'amīc',
+  'amica': 'amīc',
+  'sol': 'sōl',
+  'luna': 'lūn',
+  'donum': 'dōn',
+  'forma': 'fōrm',
+  'natura': 'nātūr',
+  'hora': 'hōr',
+  'fama': 'fām',
+  'regina': 'rēgīn',
+  'regnum': 'rēgn',
+  'primus': 'prīm',
+  'unus': 'ūn',
+  'totus': 'tōt',
+  'verus': 'vēr',
+  'finis': 'fīn',
+  'virtus': 'virtū',
+  'salus': 'salū',
+  'spiritus': 'spīr',
+  'non': 'nōn',
+  'sic': 'sīc',
+  'si': 'sī',
+  'de': 'dē',
+  'pro': 'prō',
+  'cur': 'cūr',
+  'nos': 'nōs',
+  'vos': 'vōs',
+};
+const _perfectStems = {
+  'lego': 'lēg',
+  'venio': 'vēn',
+  'video': 'vīd',
+  'facio': 'fēc',
+  'fugio': 'fūg',
+  'emo': 'ēm',
+  'capio': 'cēp',
+  'ago': 'ēg',
+  'vinco': 'vīc',
+  'frango': 'frēg',
+  'rumpo': 'rūp',
+  'iacio': 'iēc',
+  'maneo': 'māns',
+  'scribo': 'scrīps',
+  'dico': 'dīx',
+  'duco': 'dūx',
+};
+const _longVowels = {'a': 'ā', 'e': 'ē', 'i': 'ī', 'o': 'ō', 'u': 'ū', 'y': 'ȳ'};
+
+/// A display spelling for a single analysis. All insertions are one-to-one
+/// substitutions of matching vowels. Keep the edition's case, u/v, i/j,
+/// ligatures and existing marks. Abstain on incompatible spellings.
+String latinQuantityForm(String word, LatinReading reading) {
+  final form = reading.form;
+  if (form.isEmpty || word.length < form.length || reading.pos == 'name') return word;
+  final base = word.substring(0, form.length);
+  final plain = fold(form, 'la');
+  if (plain.length != form.length ||
+      plain != fold(base, 'la') ||
+      !const {'', 'que', 'ue', 'ne'}.contains(fold(word.substring(form.length), 'la')))
+    return word;
+  final result = word.split('');
+  void mark(int i) {
+    final original = word[i];
+    final lower = original.toLowerCase();
+    final long = _longVowels[lower];
+    if (long != null && lower == plain[i])
+      result[i] = lower == original ? long : long.toUpperCase();
+  }
+
+  void overlay(String? pattern) {
+    if (pattern == null || pattern.length > plain.length || !plain.startsWith(fold(pattern, 'la')))
+      return;
+    for (var i = 0; i < pattern.length; i++) {
+      if (_longVowels.values.contains(pattern[i])) mark(i);
+    }
+  }
+
+  overlay(form);
+  final f = reading.features.split('|').toSet();
+  final lemma = reading.lemma;
+  if (reading.pos == 'verb') {
+    if (!f.contains('VerbForm=Part') &&
+        f.contains('Voice=Act') &&
+        f.any(const {'Tense=Perf', 'Tense=Pqp', 'Tense=FutPerf'}.contains)) {
+      overlay(_perfectStems[lemma]);
+    }
+    if (lemma == 'dico') overlay('dīc');
+    if (lemma == 'duco') overlay('dūc');
+    if (lemma == 'scribo') overlay('scrīb');
+  } else {
+    overlay(_longStems[lemma]);
+  }
+  final last = plain.length - 1;
+  if (f.contains('Number=Sing')) {
+    if (f.contains('Case=Abl') && plain.endsWith('a') && f.contains('Gender=Fem')) mark(last);
+    if ((f.contains('Case=Abl') || f.contains('Case=Dat')) && plain.endsWith('o')) mark(last);
+    if (plain.endsWith('i') &&
+        reading.pos != 'pron' &&
+        (f.contains('Case=Gen') || f.contains('Case=Dat')))
+      mark(last);
+  }
+  if (f.contains('Number=Plur')) {
+    if ((f.contains('Case=Nom') || f.contains('Case=Voc')) && plain.endsWith('i')) mark(last);
+    if ((f.contains('Case=Abl') || f.contains('Case=Dat')) && plain.endsWith('is')) mark(last - 1);
+    if (f.contains('Case=Acc') && (plain.endsWith('as') || plain.endsWith('os'))) mark(last - 1);
+    if (f.contains('Case=Gen') && (plain.endsWith('arum') || plain.endsWith('orum')))
+      mark(last - 3);
+    if (plain.endsWith('es') &&
+        (f.contains('Case=Nom') || f.contains('Case=Acc') || f.contains('Case=Voc')))
+      mark(last - 1);
+  }
+  return result.join();
+}
+
+/// Display only those long vowels supported at the same position by every
+/// available reading. Contextual ranking must never decide an ambiguous mark.
+String latinQuantityConsensus(String word, List<LatinReading> readings) {
+  if (readings.isEmpty) return word;
+  final shared = latinQuantityForm(word, readings.first).split('');
+  for (final reading in readings.skip(1)) {
+    final form = latinQuantityForm(word, reading);
+    for (var i = 0; i < shared.length; i++) {
+      if (shared[i] != form[i]) shared[i] = word[i];
+    }
+  }
+  return shared.join();
+}
