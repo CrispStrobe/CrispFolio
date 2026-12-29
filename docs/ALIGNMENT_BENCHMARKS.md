@@ -224,3 +224,124 @@ performance.
   and New Testament data; training membership for a specific checkpoint must
   be established before calling any score on Ugarit independent. The
   Ugarit-derived Dragoman model explicitly used Ugarit gold in training.
+
+## Classical extraction-method comparison (local model, Dec 29)
+
+Reuse the same verified existing awesome-align-co GGUF (model digest and
+revision above); `WordMatcher.judgeMethods` amortizes encoding one sentence
+pair over all seven matching methods, yielding the same single-method results
+and preserving unread-cell NaNs. Softmax, entmax15, intersection (mutual
+argmax), itermax, maximum-weight bipartite matching (mwmf), forward and reverse
+argmax use the same subword vectors here. Neither this model nor the extraction
+rules are retrained. This is a decoder comparison on mBERT, **not** an independent
+multilingual E5 encoder comparison.
+
+### Ugarit (Greek–English/Latin/Portuguese)
+Take 12 development and 24 test rows evenly spaced within the previously
+verified, duplicate-grouped partitions of each language pair, for 108 model
+evaluations. Select method and minimum-AER operating point on development
+labels before evaluating test scores; also test the fixed .001 softmax rule.
+All seven methods use the same 10-threshold grid and min. 30 development
+predictions. Pure statistical comparison uses only the same 24 test texts,
+not the full 557-row corpus from above; this can reduce statistical support.
+
+Two JIT attempts were killed by the local resource limit and yielded no
+final receipts. AOT compilation and serial per-pair execution completed every
+sampled row without an unknown score cell. The three reports were combined
+without changing their identical input/model metadata or per-pair results.
+
+```sh
+dart compile exe tool/benchmark_ugarit_models.dart -o /tmp/ugarit-models
+for pair in en la pt; do
+  /tmp/ugarit-models /tmp/ugarit-gold /path/to/awesome-align-co-q8_0.gguf 12 24 "$pair" > "/tmp/ugarit-$pair.json"
+done
+```
+
+[Aggregate receipt](benchmarks/ugarit-neural-extraction.json):
+
+| Pair | Statistical AER | Fixed softmax .001 AER | Dev-selected method / threshold | Held-out precision | Held-out recall | Held-out AER |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| grc-en | 80.4% | 65.2% | mwmf / .7 | 30.5% | 39.0% | 65.9% |
+| grc-la | 60.2% | 42.7% | inter / .7 | 59.3% | 54.7% | 43.0% |
+| grc-pt | 80.0% | 65.9% | itermax / .7 | 35.5% | 33.7% | 65.4% |
+
+The neural model improves on the sampled transductive statistical baseline.
+Choosing a different decoder on development does not reliably beat fixed
+softmax on these small held-out samples. Not one of the tested methods meets
+the 80% precision target with 30 development proposals for any pair.
+The existing reader support flags, default matching method, link confidence
+flags and thresholds remain unchanged. No model-training overlap audit
+was exhaustive; these are neither new trained-independent gold nor
+validated sentence-level alignment.
+
+### New Latin–English external reference: Alpheios Propertius
+
+Found two published alignment examples for *Elegies* 1.1 and 1.2 with P. J. F.
+Gantillon's 1884 English translation. [Poem 1](https://www.alpheios.net/alpheios-texts/Perseus.text.1999.02.0066/book1_poem1.html)
+and [poem 2](https://www.alpheios.net/alpheios-texts/Perseus.text.1999.02.0066/book1_poem2.html)
+both identify the edition and link to [CC BY-NC-SA 3.0 United States](https://creativecommons.org/licenses/by-nc-sa/3.0/us/).
+The exact jurisdictional grant is not the SPDX unported 3.0 licence.
+CrispFolio recognizes `LicenseRef-CC-BY-NC-SA-3.0-US` as Tier B only with
+non-commercial and share-alike restrictions; no store packaging. We do not use it for training.
+This is a noncommercial local benchmark, not an acquisition/publication.
+The Alpheios page describes these as alignment examples; whether a human
+adjudicated every word is not independently established. They are an external
+editorial reference, **not** fully reviewed scholarly gold.
+
+`prepare_alpheios_alignment.py` verifies both HTML payloads (280,560 total
+bytes), their exact licence links, legacy `nrefs` and corresponding selector
+ID sets. Legacy bare-ID lists only pass if their sets match the source's
+explicit legacy references. Neither punctuation nor synthetic links are
+introduced: coordinates are the original lexical span order within each
+source segment. It records ten repeated legacy references, 37 bare selector
+references and two duplicate target token IDs; two affected poem 1 segments
+(s7, s9) are withheld rather than selecting a duplicate. Of 33 segments,
+31 remain, with 636 reciprocal links (sure-reference proxy) and nine one-way
+links (possible-reference proxy). These proxies are based on the published
+two-way markup, not an independent judgment of correctness. Separate poem
+1 (16 segments) for threshold selection and poem 2 (15) for held-out
+evaluation; verify no exact source or target segment occurs in both. The
+statistical raw learner uses both sets of paired texts without their links.
+The source pages and the local converter output have exact SHA-256 receipts.
+No text or individual links are committed, and the two partial poems are
+not offered as a complete reader edition.
+
+```sh
+# Download the two exact licensed HTML pages to a local scratch directory.
+python tool/prepare_alpheios_alignment.py /tmp/alpheios /tmp/alpheios-local.json > /tmp/alpheios-audit.json
+dart compile exe tool/benchmark_alpheios_alignment.dart -o /tmp/alpheios-bench
+/tmp/alpheios-bench /tmp/alpheios-local.json /path/to/awesome-align-co-q8_0.gguf > /tmp/alpheios-report.json
+```
+
+[Aggregate receipt with page audit](benchmarks/alpheios-propertius-alignment.json):
+
+| Method | Held-out precision | Held-out recall | AER |
+| --- | ---: | ---: | ---: |
+| Position | 22.7% | 14.2% | 82.5% |
+| Existing statistical, all links | 22.6% | 23.2% | 77.1% |
+| Folded raw statistical, dev-chosen .001 | 23.1% | 23.5% | 76.7% |
+| Softmax .001 (dev-chosen method) | 62.4% | 38.7% | 52.2% |
+| Inter, dev-chosen .7 | 71.9% | 35.2% | 52.7% |
+| Mwmf, dev-chosen .7 | 47.3% | 50.0% | 51.4% |
+
+The neural model does better than the statistical baselines, but no
+development threshold/method meets the 80%-precision target and the samples
+are limited to one historical verse translation. Do not extrapolate to Latin
+scholastic prose, Arabic, or full application links. Evidence is aggregate;
+no automatic supported-pair or confidence changes.
+
+The additional candidate search did not clear comparable Arabic–English
+word-level gold: Alpheios lists an English–Arabic *P.Tebt.* example, but its
+old Perseids viewer could not be reached via the available lookup and its
+record-level grant/coordinates are unverified. Clear-Bible/Alignments is
+already used by the reader for existing biblical links; it is not a newly
+found independent Arabic/Latin word benchmark. Jisr-WordAlign's evaluation
+labels are LLM-adjudicated, not human gold; its card explicitly notes large
+label disagreement, and the referenced gold set was not shown as openly
+downloadable. The grosenthal Latin–English corpus describes transformed
+copyrighted English Loeb translations, so its MIT dataset label alone does
+not clear the affected editions; also its labels are sentence pairs rather
+than word-level links. Keep those data out of the reader/dataset pending
+rights and annotation verification. Next seek independent Arabic–English
+human word links and a larger, adjudicated Latin–English prose set; compare
+separately licensed multilingual encoders and human-reviewed semantic spans.

@@ -7,6 +7,7 @@ const frenchMessages = {
       "Éditions latines et françaises, traductions anglaises historiques et extraits.",
   "Missing or ambiguous Ambuda verse number":
       "Numéro de vers manquant ou ambigu dans l’édition Ambuda",
+  "Expected rows": "Lignes attendues",
   "Empty dataset": "Jeu de données vide",
   "Unexpected Yoga book boundary": "Limite de livre inattendue dans l’édition de yoga",
   "Unexpected Yoga sūtra sequence": "Ordre inattendu des sūtras du yoga",
@@ -1101,7 +1102,7 @@ const frenchMessages = {
   'Individually licensed multilingual editions and source section views (Tier A).':
       'Éditions multilingues à licence individuelle et vues par section source (niveau A).',
   'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection':
-      'Selon la sélection, domaine public, CC BY, CC BY-SA ou CC BY-NC-SA',
+      'Domaine public, CC BY, CC BY-SA ou CC BY-NC-SA selon la sélection',
   'Public domain, CC0 or CC BY by edition': 'Domaine public, CC0 ou CC BY selon l’édition',
   'Vetera Novis · multilingual editions (restricted open)':
       'Vetera Novis · éditions multilingues (ouvertes avec restrictions)',
