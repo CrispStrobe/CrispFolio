@@ -1,4 +1,4 @@
-"""Start fetching Flutter's required fonts alongside the renderer and populate the PWA service worker in release builds."""
+"""Prepare startup resource hints and the offline shell for Flutter web releases."""
 
 import json
 import sys
@@ -39,6 +39,11 @@ def optimize(site: Path) -> None:
     # Flutter loads these with fetch(), not CSS. Use matching request mode and
     # credentials so the renderer consumes each preload exactly once.
     hints = []
+    # Flutter awaits this small module before fetching the Wasm application.
+    # Let the browser parse it alongside flutter_bootstrap.js. Leave the large
+    # entry point and renderer choice to Flutter, including the JS fallback.
+    if (site / "main.dart.mjs").is_file() and (site / "main.dart.wasm").is_file():
+        hints.append('<link rel="modulepreload" href="main.dart.mjs" crossorigin>')
     for path in [manifest, *paths]:
         if not (site / path).is_file() or ".." in Path(path).parts:
             raise ValueError(f"Missing or invalid web asset {path!r}")

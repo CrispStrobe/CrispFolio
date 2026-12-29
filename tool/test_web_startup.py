@@ -27,6 +27,27 @@ class StartupTest(unittest.TestCase):
         self.assertIn('href="assets/FontManifest.json"', text)
         self.assertNotIn(".wasm", text)
 
+    def test_only_complete_wasm_builds_hint_the_support_module(self):
+        (self.site / "assets/face A.ttf").touch()
+        (self.site / "main.dart.js").touch()
+        for module, wasm in [(False, False), (False, True), (True, False), (True, True)]:
+            with self.subTest(module=module, wasm=wasm):
+                self.html.write_text(MARKER)
+                for name, present in [("main.dart.mjs", module), ("main.dart.wasm", wasm)]:
+                    path = self.site / name
+                    if present:
+                        path.touch()
+                    else:
+                        path.unlink(missing_ok=True)
+                optimize(self.site)
+                html = self.html.read_text()
+                hint = '<link rel="modulepreload" href="main.dart.mjs" crossorigin>'
+                self.assertEqual(html.count(hint), int(module and wasm))
+                if module and wasm:
+                    self.assertLess(html.index(hint), html.index("FontManifest.json"))
+                self.assertNotIn(".wasm", html)
+                self.assertNotIn("main.dart.js", html)
+
     def test_missing_font_does_not_leave_partial_html(self):
         with self.assertRaises(ValueError):
             optimize(self.site)
