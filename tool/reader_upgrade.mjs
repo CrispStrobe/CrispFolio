@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {extname, resolve, sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {once} from 'node:events';
+import {waitForReaderActivation} from './reader_activation.mjs';
 
 const {chromium} = createRequire(import.meta.url)('playwright-core');
 const root = await realpath(process.argv[2] ?? 'app/build/web');
@@ -124,13 +125,7 @@ try {
     const served = await response.headerValue('x-test-shell');
     if (offlineOnly && served !== 'second') {
       console.error('Unexpected offline response', served, response.url());
-      for (const worker of context.serviceWorkers()) {
-        console.error('Running worker', await worker.evaluate(async () => {
-          const cache = await openCache();
-          const index = await cache.match('./index.html');
-          return [CACHE_NAME, index?.headers.get('x-test-shell'), await caches.keys()];
-        }).catch(error => error.message));
-      }
+      console.error('Remaining caches', await p.evaluate(() => caches.keys()));
     }
     assert.equal(served, offlineOnly ? 'second' : 'first');
     await p.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
@@ -236,17 +231,11 @@ try {
   const reloaded = await second.reload({waitUntil: 'domcontentloaded'});
   assert.equal(await reloaded.headerValue('x-test-shell'), 'first');
   await first.close();
-  await second.waitForFunction(async () => !!(await navigator.serviceWorker.ready).waiting);
+  assert.equal(await second.evaluate(async () =>
+    (await navigator.serviceWorker.getRegistration())?.waiting?.state), 'installed');
   console.log('Interrupted update rejected, working shell retained while a tab was open');
   await second.close();
-  await monitor.waitForFunction(async ({scope, firstKey, secondKey}) => {
-    const registration = await navigator.serviceWorker.getRegistration(scope);
-    const keys = await caches.keys();
-    const prefix = 'crispfolio-' + new URL(scope, location.href).href + '|';
-    return registration?.active?.state === 'activated' && !registration.waiting &&
-      keys.includes(prefix + secondKey) && !keys.includes(prefix + firstKey) &&
-      !keys.includes(prefix + 'interrupted');
-  }, {scope, firstKey, secondKey});
+  await waitForReaderActivation(monitor, {site, secondKey});
   // Check the installed bytes independently of navigation. The monitor
   // lives outside the worker scope, so inspecting Cache Storage here does
   // not create a controlled tab or interfere with activation.
@@ -264,6 +253,9 @@ try {
     const offline = await openReader();
     assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
     assert.equal(await cachedVersion(offline, firstKey), null);
+    const servedCommit = await offline.evaluate(async () =>
+      (await (await fetch('version.json')).json()).commit);
+    assert.equal(servedCommit, newBuild.commit);
     await tap(offline, saved);
     await checkArabic(offline);
     assert.deepEqual(errors, []);

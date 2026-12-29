@@ -1483,6 +1483,14 @@ class _ReaderState extends State<_Reader> {
                   .push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
             ),
           ),
+          (
+            Icons.translate,
+            tr('Terminology concordance'),
+            () => unawaited(
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
+            ),
+          ),
           if (_info.id.startsWith('sefaria.bavli.'))
             (
               Icons.link,

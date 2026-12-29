@@ -43,13 +43,13 @@ Active, scoped work ahead for CrispFolio.
 
 ### Scholarly Infrastructure (`SCH-03`–`10`)
 
-- [ ] **SCH-03 (P0)** Browsable multilingual terminology concordance with attributed matches, jump-to-passage, and clear separation of automatic suggestions from reviewed equivalents.
+- [ ] **SCH-03 (P0)** Expand reviewed multilingual terminology concept entries beyond the three piloted concepts in `TerminologyPage` and `folio terms`.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants; review authors with shared short names before adding aliases, and assess replacing fixed app URLs with `catalog/variants.jsonl`.
 - [ ] **SCH-05 (P1)** Citation and quotation candidates with source spans, review status, and held-out precision reporting.
 - [ ] **SCH-06 (P1)** Reconcile manuscript shelfmarks and printed references while preserving conflicting identifications.
 - [ ] **SCH-07 (P1)** Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions, plus reviewed expansion layers for early prints linked to sources.
 - [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
-- [ ] **SCH-09 (P2)** Manuscript transposition detection and variant-type filters (overlapping readings and uncertain classifications).
+- [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
 - [ ] **SCH-10 (P2)** Reviewed, citable translation and reception links.
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)

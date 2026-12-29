@@ -2024,4 +2024,21 @@ const german = {
   'translation of #{0}': 'Übersetzung von #{0}',
   'links #{0}': 'verknüpft mit #{0}',
   'by {0}': 'von {0}',
+  'Terminology concordance': 'Terminologiekonkordanz',
+  'Search Arabic, Hebrew, Greek or Latin term…':
+      'Arabischen, hebräischen, griechischen oder lateinischen Begriff suchen…',
+  'No matching terminology concept.': 'Kein passender Fachbegriff gefunden.',
+  'Cross-language expressions': 'Sprachübergreifende Entsprechungen',
+  'Attested passages': 'Belegte Stellen',
+  'No installed edition attests this term yet.':
+      'Noch keine installierte Ausgabe belegt diesen Begriff.',
+  'Reviewed equivalent': 'Geprüfte Entsprechung',
+  'Editorial glossary': 'Editionsglossar',
+  'Automatic suggestion': 'Automatischer Vorschlag',
+  'All variants': 'Alle Varianten',
+  'Addition': 'Zusatz',
+  'Transposition': 'Umstellung',
+  'Orthography': 'Schreibweise',
+  'Lacuna': 'Textlücke',
+  'Uncertain': 'Unsicher',
 };

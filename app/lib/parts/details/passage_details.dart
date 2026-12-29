@@ -33,6 +33,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final String _rangeRef = _isRange ? '$_ref-$_endRef' : _ref;
   bool _words = false;
   late int _wordPassage = widget.resumeWordPassage ?? widget.detail.passage;
+  VariantKind? _variantFilter;
 
   /// Asked for only when the reader wants them, since it goes to the internet.
   Future<Json>? _manuscripts;
@@ -471,48 +472,97 @@ class _PassageDetailsState extends State<_PassageDetails> {
                     _versions.length > 1 ||
                     _hasOrder ||
                     _hasManuscripts),
-            builder: () => [
-              if (show(_StudyTask.readings)) ...[
+            builder: () {
+              final visibleReadings = [
                 for (final a in annotations)
                   if (a.type != 'note' &&
                       a.data['kind'] != damaged &&
                       // What the text has at a reading that the reader added stands in the text.
                       (a.data[ownMark] == null || a.data['shown'] == null))
-                    _annotation(context, a),
-                if (_versions case final versions when versions.length > 1)
-                  _Versions(
-                    versions,
-                    _pack.info.language,
-                    _shelf.textSize,
-                    rightToLeft: _pack.info.rightToLeft,
-                    edition: _pack.passageText(widget.detail.passage),
-                  ),
-                if (_hasOrder)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                      icon: const Icon(Icons.low_priority, size: 18),
-                      label: Text(tr('Order of the readings…')),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+                    a,
+              ];
+              final apparatus = [
+                for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++)
+                  ...extractApparatus(_pack, p),
+              ];
+              VariantKind? kindOf(Annotation a) {
+                for (final e in apparatus) {
+                  if (e.type == a.type && e.start == a.start && e.end == a.end) {
+                    return e.kind;
+                  }
+                }
+                return null;
+              }
+
+              final presentKinds = <VariantKind>{for (final a in visibleReadings) ?kindOf(a)};
+              final shownReadings = _variantFilter == null || !presentKinds.contains(_variantFilter)
+                  ? visibleReadings
+                  : [
+                      for (final a in visibleReadings)
+                        if (kindOf(a) == _variantFilter) a,
+                    ];
+              return [
+                if (show(_StudyTask.readings)) ...[
+                  if (presentKinds.length > 1)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4, bottom: 4),
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          FilterChip(
+                            label: Text(tr('All variants')),
+                            selected:
+                                _variantFilter == null || !presentKinds.contains(_variantFilter),
+                            onSelected: (_) => setState(() => _variantFilter = null),
+                          ),
+                          for (final kind in VariantKind.values)
+                            if (presentKinds.contains(kind))
+                              FilterChip(
+                                label: Text(_variantKindLabel(kind)),
+                                selected: _variantFilter == kind,
+                                onSelected: (selected) =>
+                                    setState(() => _variantFilter = selected ? kind : null),
+                              ),
+                        ],
+                      ),
+                    ),
+                  for (final a in shownReadings) _annotation(context, a),
+                  if (_versions case final versions when versions.length > 1)
+                    _Versions(
+                      versions,
+                      _pack.info.language,
+                      _shelf.textSize,
+                      rightToLeft: _pack.info.rightToLeft,
+                      edition: _pack.passageText(widget.detail.passage),
+                    ),
+                  if (_hasOrder)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                        icon: const Icon(Icons.low_priority, size: 18),
+                        label: Text(tr('Order of the readings…')),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => OrderPage(pack: _pack, passage: widget.detail.passage),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                // There can be dozens of them, and few readers want to see them.
-                if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
-                    when mended.isNotEmpty)
-                  ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    title: Text(tr('{0} places mended', ['${mended.length}'])),
-                    subtitle: Text(tr('What the digital text had there before')),
-                    children: [for (final a in mended) _annotation(context, a)],
-                  ),
-              ],
-              if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
-            ],
+                  // There can be dozens of them, and few readers want to see them.
+                  if (annotations.where((a) => a.data['kind'] == damaged).toList() case final mended
+                      when mended.isNotEmpty)
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: Text(tr('{0} places mended', ['${mended.length}'])),
+                      subtitle: Text(tr('What the digital text had there before')),
+                      children: [for (final a in mended) _annotation(context, a)],
+                    ),
+                ],
+                if (_hasManuscripts && show(_StudyTask.readings)) ..._variants(context),
+              ];
+            },
           ),
           StudySection.lazy(
             'compare',
@@ -1648,3 +1698,15 @@ class _LongTextState extends State<_LongText> {
     );
   }
 }
+
+String _variantKindLabel(VariantKind kind) => switch (kind) {
+  VariantKind.omission => tr('Omission'),
+  VariantKind.addition => tr('Addition'),
+  VariantKind.substitution => tr('Substitution'),
+  VariantKind.transposition => tr('Transposition'),
+  VariantKind.orthography => tr('Orthography'),
+  VariantKind.expansion => tr('Expansion'),
+  VariantKind.correction => tr('Correction'),
+  VariantKind.lacuna => tr('Lacuna'),
+  VariantKind.unclear => tr('Uncertain'),
+};

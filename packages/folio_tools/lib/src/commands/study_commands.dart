@@ -931,4 +931,53 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'terms',
+    'terminology_concordance',
+    'Looks up cross-language philosophical concepts (Arabic, Judaeo-Arabic, Hebrew, Greek, Latin) '
+        'and extracts real attributed attestations from installed editions, distinguishing '
+        'automatic candidate matches from reviewed equivalents.',
+    const [
+      Param('query', 'Term or concept label in any script (omit to list all piloted concepts)'),
+    ],
+    _terms,
+    (r) {
+      final concepts = _list(r, 'concepts');
+      if (concepts.isEmpty) return 'No matching terminology concept.';
+      return [
+        for (final c in concepts) ...[
+          '${c['label']} (${c['id']})',
+          if ((c['sense'] as String? ?? '').isNotEmpty) '  ${c['sense']}',
+          '  ${[for (final e in _list(c, 'expressions')) '${e['language']}: ${e['form']}'].join(' · ')}',
+          for (final a in _list(c, 'attestations'))
+            '  [${a['status']}] ${a['editionId']} ${a['ref']}  ${a['passageExcerpt']}  (${a['attribution']}, ${a['licence']})',
+        ],
+      ].join('\n');
+    },
+  ),
 ];
+
+Future<Json> _terms(Library library, Json a) async {
+  final concordance = TerminologyConcordance();
+  final query = (a['query'] as String? ?? '').trim();
+  final matched = query.isEmpty ? concordance.concepts : concordance.lookup(query);
+  final concepts = <Json>[];
+  for (final c in matched) {
+    final langs = {for (final e in c.expressions) e.language};
+    final packs = <Pack>[];
+    for (final info in library.packs) {
+      if (info.references == 'lexicon') continue;
+      final matches =
+          langs.any((l) => servesLanguage(info.language, l)) ||
+          (info.language == 'jrb' && (langs.contains('ar') || langs.contains('he')));
+      if (!matches) continue;
+      packs.add(await library.open(info.id));
+    }
+    final attestations = concordance.extractAttestations(packs, c);
+    concepts.add({
+      ...c.toJson(),
+      'attestations': [for (final att in attestations) att.toJson()],
+    });
+  }
+  return {'concepts': concepts};
+}

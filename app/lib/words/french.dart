@@ -2015,4 +2015,21 @@ const french = {
   'translation of #{0}': 'traduction de #{0}',
   'links #{0}': 'liens #{0}',
   'by {0}': 'par {0}',
+  'Terminology concordance': 'Concordance terminologique',
+  'Search Arabic, Hebrew, Greek or Latin term…':
+      'Rechercher un terme arabe, hébreu, grec ou latin…',
+  'No matching terminology concept.': 'Aucun concept terminologique correspondant.',
+  'Cross-language expressions': 'Équivalents multilingues',
+  'Attested passages': 'Passages attestés',
+  'No installed edition attests this term yet.':
+      'Aucune édition installée n’atteste encore ce terme.',
+  'Reviewed equivalent': 'Équivalent vérifié',
+  'Editorial glossary': 'Glossaire éditorial',
+  'Automatic suggestion': 'Suggestion automatique',
+  'All variants': 'Toutes les variantes',
+  'Addition': 'Addition',
+  'Transposition': 'Transposition',
+  'Orthography': 'Orthographe',
+  'Lacuna': 'Lacune',
+  'Uncertain': 'Incertain',
 };
