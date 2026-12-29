@@ -542,4 +542,48 @@ class AlignmentExchangeDocument {
     }
     return values;
   }
+
+  /// Converts word-level units in this document to a `Map<int, List<int>?>`
+  /// suitable for [withLinks] / [LinkChange] (`EVD-02`).
+  ///
+  /// Only source tokens inside [linkPlaces] for the corresponding target
+  /// passage are retained so stale or re-numbered reinstalls never throw
+  /// [ArgumentError]; skipped stale units are omitted safely.
+  Map<int, List<int>?> toLinkChanges(Pack source, Pack target, {bool onlyReaderEdits = false}) {
+    final changes = <int, List<int>?>{};
+    final validPlaces = <int, Set<int>>{};
+    for (final u in units) {
+      if (u.granularity != AlignmentGranularity.word) continue;
+      if (onlyReaderEdits && !u.editedByReader) continue;
+      if (u.targetSpans.isEmpty) continue;
+
+      for (final tSpan in u.targetSpans) {
+        final tPassages = target.find(tSpan.ref);
+        if (tPassages.isEmpty || tSpan.startToken == null) continue;
+        final tp = tPassages.first;
+        final allowed = validPlaces[tp] ??= linkPlaces(source, target, tp).toSet();
+
+        final resolvedSources = <int>[];
+        for (final sSpan in u.sourceSpans) {
+          final sPassages = source.find(sSpan.ref);
+          if (sPassages.isEmpty || sSpan.startToken == null) continue;
+          final sp = sPassages.first;
+          final sStart = source.start(sp) + sSpan.startToken!;
+          final sEnd = source.start(sp) + (sSpan.endToken ?? sSpan.startToken! + 1);
+          for (var st = sStart; st < sEnd && st < source.end(sp); st++) {
+            if (allowed.contains(st) && !resolvedSources.contains(st)) {
+              resolvedSources.add(st);
+            }
+          }
+        }
+        if (u.sourceSpans.isNotEmpty && resolvedSources.isEmpty) continue;
+        final tFrom = target.start(tp) + tSpan.startToken!;
+        final tTo = target.start(tp) + (tSpan.endToken ?? tSpan.startToken! + 1);
+        for (var tt = tFrom; tt < tTo && tt < target.end(tp); tt++) {
+          changes[tt] = List<int>.unmodifiable(resolvedSources);
+        }
+      }
+    }
+    return changes;
+  }
 }

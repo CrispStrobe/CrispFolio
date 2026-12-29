@@ -728,8 +728,9 @@ class _WorkspaceCard extends StatelessWidget {
           tooltip: tr('Remove workspace'),
           icon: const Icon(Icons.delete_outline),
           onPressed: () async {
-            if (await confirmRemoveWorkspace(context, item.name) != true || !context.mounted)
+            if (await confirmRemoveWorkspace(context, item.name) != true || !context.mounted) {
               return;
+            }
             try {
               await shelf.deleteWorkspace(item);
             } on Exception catch (e) {

@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **EVD-02 · Alignment-exchange UI, Shelf conflict/reinstall persistence, and main CI fixes.**
+  Added [`AlignmentExchangeDocument.toLinkChanges`](../packages/folio_core/lib/src/alignment_exchange.dart)
+  for stale-safe `withLinks` updates, wired [`Shelf.exportAlignmentExchange`](../app/lib/data/shelf.dart)
+  and `Shelf.importAlignmentExchange` (preserving reader edits on conflict and restoring them cleanly
+  across edition reinstalls), and exposed JSON alignment export/import controls with a conflict-policy
+  toggle in [`ExportPage`](../app/lib/pages/export_page.dart) (with German/French translations).
+  Verified end-to-end export, reinstall recovery, and conflict-policy switching in
+  [`alignment_exchange_ui_test.dart`](../app/test/alignment_exchange_ui_test.dart) and
+  [`alignment_exchange_test.dart`](../packages/folio_core/test/alignment_exchange_test.dart).
+  Also fixed the `curly_braces_in_flow_control_structures` lint in [`sessions_page.dart`](../app/lib/pages/sessions_page.dart)
+  and Dart formatting in `view_bar.dart` and `german_messages.dart`.
+
 - **Early Modern Philosophy & Natural Philosophy (`early-modern-tcp`, 72 Tier A works) and Persian, Latin & Arabic Wikisource expansions (+47 Tier B works).**
   Published 72 individually `CC0-1.0`-verified EEBO/ECCO-TCP classics (70 English + 2 Latin: Newton’s 1687 *Principia* and Herbert of Cherbury’s 1633 *De Veritate*; 5,581,298 words, 36,854,979 TEI bytes; Dart smoke 72/72 works, 9,671 passages, 5,580,932 tokens) to `cstr/crispfolio-sources` at immutable commit `5b47dcd1b1deb92f644a53892b78012b34d8dacd` via [early-modern-tcp-publish.yml #52600380533](https://github.com/CrispStrobe/CrispFolio/actions/runs/52600380533), independently pinned in [`tool/early_modern_tcp_revision.json`](../tool/early_modern_tcp_revision.json), and registered as store-eligible Tier A collection `early-modern-tcp` (Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Whichcote, John Smith, Culverwel, Anne Conway, Mary Astell, Margaret Cavendish, Descartes, Malebranche, Boyle, Newton, Herbert of Cherbury, Pufendorf, Cumberland, Harrington, Filmer, Sidney, Browne, Burton, Shaftesbury, Toland, Kames, Ferguson, Burke, Paley). Expanded Wikimedia Wikisource Parquet indexes (CC BY-SA 4.0, Tier B) without altering any existing digests: `persian-wikisource` 3 → 13 works (+3.6 MB: ʿAṭṭār’s *Tadhkirat al-Awliyāʾ*, Naṣrullāh Munshī’s *Kalīla wa Dimna*, *Tafsīr-i Qurʾān-i Pāk*, Narshakhī’s *Tārīkh-i Bukhārā*, Kātib Çelebi, Astarābādī, al-Aḥsāʾī’s *Ḥayāt al-Nafs*, Bībī Khānum, al-Bayḍāwī, Nasafī’s *Insān-i Kāmil*), `latin-wikisource` 95 → 106 works (+6.9 MB: Descartes’ *Principia philosophiae*, Abelard’s *Ethica*, Grosseteste & Valla’s *De libero arbitrio*, Dante’s *De monarchia*, Erasmus’ *Moriae encomium*, Melanchthon’s *Confessio Augustana*, Luther’s *Catechismus minor*, Castellio’s 1551 27-book Latin NT, Bridget’s *Revelationes*, Polydore Vergil’s *Anglica Historia*), and `arabic-wikisource` 212 → 238 works (+43 MB: Ibn Sīnā’s *al-Naǧāt*, al-Ġazālī’s *al-Iqtiṣād*, Ibn Ḥazm’s *al-Faṣl*, al-Bāqillānī’s *al-Intiṣār*, Ibn Taymiyya’s *Darʾ taʿāruḍ*, *al-Ǧawāb al-ṣaḥīḥ*, *Bayān talbīs*, *al-Ṣafadiyya*, Ibn Abī l-ʿIzz’s *Šarḥ al-Ṭaḥāwiyya*, Ibn al-Qayyim’s *Madāriǧ al-sālikīn*, *Šifāʾ al-ʿalīl*, *Ṭarīq al-hiǧratayn*, *Iʿlām al-muwaqqiʿīn*, al-Šawkānī’s *Iršād al-fuḥūl*, Ibn al-Ǧazarī’s *al-Našr*, al-Yaʿqūbī’s *Tārīḫ*, and 10 more classical *kalām*/*tawḥīd* treatises). Verified with `test_early_modern_tcp.py`, `verify_catalog.py`, `dart analyze`, `collections_test.dart`, `hebrew_wikisource_test.dart`, `words_test.dart`, `licence_check.dart`, and 47/47 Wikisource Dart smoke (104,379 passages, 5,919,343 tokens).
 

@@ -2194,6 +2194,80 @@ class Shelf extends ChangeNotifier
     return open(id);
   }
 
+  /// Exports word-level alignments (including reader edits, unaligned spans,
+  /// and provenance) between [sourceId] and [targetId] as a portable
+  /// [AlignmentExchangeDocument] (`EVD-02`).
+  Future<AlignmentExchangeDocument> exportAlignmentExchange(
+    String sourceId,
+    String targetId, {
+    bool includeUnaligned = true,
+  }) async {
+    if (!has(sourceId) || !has(targetId)) {
+      throw UserError('Install both editions before exporting alignments.');
+    }
+    final first = await open(sourceId);
+    final second = await open(targetId);
+    // Preserve the stored direction when links reside on the first pack.
+    final (
+      source,
+      target,
+    ) = linkLayerBetween(first, second) == null && linkLayerBetween(second, first) != null
+        ? (second, first)
+        : (first, second);
+    return AlignmentExchangeDocument.extractWordLinks(
+      source,
+      target,
+      includeUnaligned: includeUnaligned,
+    );
+  }
+
+  /// Imports a portable [AlignmentExchangeDocument] JSON payload, merges it
+  /// with local alignments according to [policy], and persists accepted edits
+  /// into the target edition's corrected link layer (`EVD-02`).
+  Future<AlignmentMergeResult> importAlignmentExchange(
+    String jsonText, {
+    AlignmentConflictResolution policy = AlignmentConflictResolution.keepReaderEdits,
+  }) async {
+    final AlignmentExchangeDocument incoming;
+    try {
+      incoming = AlignmentExchangeDocument.decodeJson(jsonText);
+    } on FormatException catch (e) {
+      throw UserError('Invalid alignment exchange file: ${e.message}');
+    }
+    final sourceId = incoming.provenance.sourceEditionId;
+    final targetId = incoming.provenance.targetEditionId;
+    if (!has(sourceId) || !has(targetId)) {
+      throw UserError('Alignment file requires installed editions "$sourceId" and "$targetId".');
+    }
+    final source = await open(sourceId);
+    final target = await open(targetId);
+    final local = AlignmentExchangeDocument.extractWordLinks(
+      source,
+      target,
+      includeUnaligned: true,
+    );
+    final localByAnchor = {for (final u in local.units) u.anchorKey: u};
+    final result = local.merge(incoming, policy: policy);
+
+    // Apply all reader-edited units plus any newly added or policy-accepted incoming units.
+    final toApply = [
+      for (final u in result.document.units)
+        if (u.editedByReader ||
+            !localByAnchor.containsKey(u.anchorKey) ||
+            localByAnchor[u.anchorKey]!.conflictKey != u.conflictKey)
+          u,
+    ];
+    final changes = AlignmentExchangeDocument(
+      schemaVersion: result.document.schemaVersion,
+      provenance: result.document.provenance,
+      units: toApply,
+    ).toLinkChanges(source, target);
+    if (changes.isNotEmpty) {
+      await correctLinks((stored: targetId, source: sourceId, links: changes));
+    }
+    return result;
+  }
+
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.
   Future<void> addMeanings(String id) =>
