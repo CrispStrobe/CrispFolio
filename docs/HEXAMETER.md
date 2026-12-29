@@ -779,6 +779,53 @@ done > "$work/guard-all.jsonl"
 "$work/guard-bench" "$work/guard-all.jsonl" --dump | sha256sum
 ```
 
+## Homeric lines embedded in Plato
+
+The offline benchmark locates whole Homeric lines in six pinned CC0
+Plato Reader dialogues by John H. Boyer. Reference schemes come from
+David Chamberlain’s [Hypotactic](https://hypotactic.com/latin/about.html)
+Iliad and Odyssey (CC BY 4.0). Retain both credits with derived fixtures.
+Only checksums and scripts are distributed here.
+
+We match at least five consecutive words after folding case, accents
+and final sigma. Section boundaries, speaker markers and marked gaps
+interrupt matching. Repeated Homeric lines must agree on the scheme.
+The scanner receives Plato's words with accents and without punctuation.
+Neither predictions nor reference quantities select the boundaries.
+
+| Measurement | Ordinary | Mixed |
+| --- | ---: | ---: |
+| Exact first five feet / 36 occurrences | 34 | 33 |
+| Exact / 33 distinct texts | 31 | 30 |
+| Resolved / 36 occurrences | 35 | 34 |
+| Resolved after a one-word shift / 61 windows | 11 | 5 |
+
+Three occurrences came from Phaedo, 31 from Republic and two from
+Symposium. Each shifted window keeps the same width and stays within
+its section and speech. We exclude other matched spans. Five of the 33
+exact mixed readings had a plausible shifted neighbour. These controls
+can include parts of adjacent verses. They test boundary ambiguity,
+not prose acceptance. Textual matching misses adaptations, fragments
+and lines spanning sections, so this sample cannot measure quotation
+discovery recall. Keep automatic boundary selection experimental.
+
+Run from the root with Python 3, curl and the Dart packages installed.
+
+```sh
+work=$(mktemp -d)
+rev=f6bef505cf1e977965a31dbbe545a1c726bb13e1
+for title in euthyphro apology crito phaedo symposium republic; do
+  curl -fsSL "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$rev/authors/plato/works/$title/plato-reader/grc.json" -o "$work/$title.json" || exit 1
+done
+for poem in iliad odyssey; do
+  for book in $(seq 24); do
+    curl -fsSL "https://hypotactic.com/latin/$poem$book.html" -o "$work/$poem$book.html" || exit 1
+  done
+done
+python3 tool/prepare_quotations.py "$work" > "$work/quotes.jsonl" || exit 1
+dart run packages/folio_tools/tool/evaluate_quotations.dart "$work/quotes.jsonl"
+```
+
 ## Competing readings and quotation checks
 
 The earlier PR #62 holdout uses five more SHA-256 pinned files from David
