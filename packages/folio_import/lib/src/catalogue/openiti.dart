@@ -15,10 +15,14 @@ CatalogueEntry _openItiReading({
   required String digest,
   required int size,
   String? mirror,
+  String? editionLabel,
+  String? sourceReview,
 }) {
   final [writer, work, _, ...] = file.split('.');
   final path = 'OpenITI/$repo/$revision/data/$writer/$writer.$work/$file';
-  final download = mirror == null ? raw(path) : Uri.parse('$_eiwOpenItiMirror$mirror');
+  final download = mirror == null
+      ? raw(path)
+      : Uri.parse('$_eiwOpenItiMirror$mirror');
   return CatalogueEntry(
     size / 1000000,
     () => PackInfo(
@@ -26,15 +30,20 @@ CatalogueEntry _openItiReading({
       title: title,
       author: author,
       language: 'ar',
-      edition: 'OpenITI · $file',
+      edition: editionLabel ?? 'OpenITI · $file',
+      revision: revision,
+      notes: [if (sourceReview != null) sourceReview],
       licence: Licence.parse('CC-BY-NC-SA-4.0'),
       attribution: 'OpenITI · $file · CC BY-NC-SA 4.0 · mARkdown → CrispFolio',
-      source: 'https://github.com/OpenITI/$repo/blob/$revision/data/$writer/$writer.$work/$file',
+      source:
+          'https://github.com/OpenITI/$repo/blob/$revision/data/$writer/$writer.$work/$file',
     ),
     (info, fetch) async {
       final bytes = await fetch.bytes(download);
       if (bytes.length != size || sha256.convert(bytes).toString() != digest) {
-        throw FormatException('The text differs from the verified copy of ${info.title}');
+        throw FormatException(
+          'The text differs from the verified copy of ${info.title}',
+        );
       }
       return importOpenIti(utf8.decode(bytes), info);
     },
@@ -44,6 +53,170 @@ CatalogueEntry _openItiReading({
 final _openItiReadings = [
   if (!storeBuild)
     _openItiReading(
+      id: 'eiw-adab-al-nufus',
+      author: 'al-Ḥāriṯ al-Muḥāsibī',
+      title: 'Adab al-nufūs',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0243HarithMuhasibi.AdabNufus.JK000850-ara1',
+      editionLabel: 'ʿAbd al-Qādir Aḥmad ʿAṭā, Dār al-Ǧīl, Beirut 1984',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'd53b757dc48fa65676e3a6776a3c670e7a6e4e05a237712b1e0fe07c8416e60b',
+      size: 226086,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-maiyyat-al-aql',
+      author: 'al-Ḥāriṯ al-Muḥāsibī',
+      title: 'Māʾiyyat al-ʿaql',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0243HarithMuhasibi.MaiyyatCaql.JK000802-ara1',
+      editionLabel: 'Ḥusayn al-Qūwatlī, Dār al-Kindī / Dār al-Fikr, Beirut, 2nd ed., 1398 AH',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'bf33b07f0d3e9f26c193ecaca254c370c033846d8e2025ad74dc09e1fdff2287',
+      size: 43225,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-jima-al-ilm',
+      author: 'Muḥammad ibn Idrīs al-Šāfiʿī',
+      title: 'Ǧimāʿ al-ʿilm',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0204Shafici.JimacCilm.JK000249-ara1',
+      editionLabel: 'Dār al-Kutub al-ʿIlmiyya, Beirut, 1st ed., 1405 AH',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          '1836840993dfb3c57c3e3b152ad8c63b1e36f47e1c82c9043774178baec4eccd',
+      size: 108170,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-al-sunan-al-mathura',
+      author: 'Muḥammad ibn Idrīs al-Šāfiʿī',
+      title: 'al-Sunan al-maʾṯūra',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0204Shafici.SunanMathura.JK000677-ara1',
+      editionLabel: 'ʿAbd al-Muʿṭī Amīn Qalʿaǧī, Dār al-Maʿrifa, Beirut, 1st ed., 1406 AH',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'fc756c45abb31d38d94d84437beebb75e00a5be4548957a85ea268fbbfd1aaa4',
+      size: 418039,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-kitab-al-amthal-abu-ubayd',
+      author: 'Abū ʿUbayd al-Qāsim ibn Sallām',
+      title: 'Kitāb al-amṯāl',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0224QasimIbnSallam.Amthal.Shamela0000135-ara1',
+      editionLabel:
+          'ʿAbd al-Maǧīd Qaṭāmiš, Dār al-Maʾmūn li-l-Turāṯ, 1st ed., 1980',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'f413feb4750ab50982381f3ef3830443d4c73347ea8a73364b8f43b0895b0dd8',
+      size: 419869,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-al-dalil-al-kabir',
+      author: 'al-Qāsim al-Rassī',
+      title: 'al-Dalīl al-kabīr',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0246QasimRassi.DalilKabir.Zaydiyya0000075BK1-ara1',
+      editionLabel: 'Zaydiyya electronic Majmūʿ, individual treatise; print edition unconfirmed',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'c2cfea171a9825d4f85baf3a61851d2f72b2627730be5943a3289db17fbb871e',
+      size: 134368,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-refutation-of-ibn-al-muqaffa',
+      author: 'al-Qāsim al-Rassī',
+      title: 'al-Radd ʿalā Ibn al-Muqaffaʿ',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0246QasimRassi.RaddCalaZindiq.Zaydiyya0000075BK4-ara1',
+      editionLabel: 'Zaydiyya electronic Majmūʿ, individual treatise; print edition unconfirmed',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'e76ad016a628ac35d73d36eab280ce9977eaf5728422bc249877549ec6c73a84',
+      size: 136563,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-kitab-al-adl-wa-l-tawhid',
+      author: 'al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn',
+      title: 'Kitāb al-ʿadl wa-l-tawḥīd',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file:
+          '0298HadiIlaHaqqYahya.CadlWaTawhid.Zaydiyya0000076BK2-ara1.completed',
+      digest:
+          'a2d999c505f98b70702e5d5c8cbb57b9fbbd2d4524853754e2943f788b098fb3',
+      size: 97840,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-kitab-usul-al-din',
+      author: 'al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn',
+      title: 'Kitāb uṣūl al-dīn',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0298HadiIlaHaqqYahya.UsulDin.Zaydiyya0000076BK9-ara1.completed',
+      editionLabel: 'Majd al-Dīn al-Muʾayyadī edition, Zaydiyya electronic Majmūʿ; pagination differs from known reprints',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          'd1a562141babf331e7902779f3de520f9c74a291325db4dfb1125c8f76c80dd9',
+      size: 17604,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-risala-fi-al-hakamayn',
+      author: 'al-Ǧāḥiẓ',
+      title: 'Risāla fī l-ḥakamayn wa-taṣwīb ʿAlī',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0255Jahiz.HakamaynWaTaswibCali.Shamela0010709BK3-ara2.mARkdown',
+      editionLabel: 'al-Rasāʾil al-siyāsiyya, Dār wa-Maktabat al-Hilāl, Beirut, pp. 337–399; source marks lacunae',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          '67561804a59cd493320324acdc3edd3261073ebcb7334a0012a271dc11c9650d',
+      size: 165824,
+    ),
+  if (!storeBuild)
+    _openItiReading(
+      id: 'eiw-risalat-al-futya',
+      author: 'al-Ǧāḥiẓ',
+      title: 'Risālat al-futyā',
+      repo: 'RELEASE',
+      revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
+      file: '0255Jahiz.Futya.Shamela0010670BK10-ara2.mARkdown',
+      editionLabel: 'al-Rasāʾil al-adabiyya, Dār wa-Maktabat al-Hilāl, Beirut, 2nd ed., 1423 AH, pp. 245–253',
+      sourceReview:
+          'OpenITI cleaned primary text; independent print collation pending.',
+      digest:
+          '71e8104b48425e08d32c6b6628656505c28ecc8d9f27437a68e812261c197a5b',
+      size: 13865,
+    ),
+  if (!storeBuild)
+    _openItiReading(
       id: 'eiw-asl',
       author: 'Muḥammad ibn al-Ḥasan al-Šaybānī',
       title: 'كتاب الأصل · Kitāb al-Aṣl',
@@ -51,7 +224,8 @@ final _openItiReadings = [
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
       mirror: 'authors/al-shaybani/works/al-asl/eiw-openiti-bb0f57311ee2/original.txt',
-      digest: 'bb0f57311ee26a7dca2559c63da632176ad43e8a08cbd446d1f9d4d2f1cb4773',
+      digest:
+          'bb0f57311ee26a7dca2559c63da632176ad43e8a08cbd446d1f9d4d2f1cb4773',
       size: 13241456,
     ),
   if (!storeBuild)
@@ -63,7 +237,8 @@ final _openItiReadings = [
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0204Shafici.Umm.JK000147-ara1',
       mirror: 'authors/al-shafii/works/al-umm/eiw-openiti-9e5e2a1c82a5/original.txt',
-      digest: '9e5e2a1c82a59d0c05f3b3bd697e94bce968571e7cf720a3de3c3667786948ff',
+      digest:
+          '9e5e2a1c82a59d0c05f3b3bd697e94bce968571e7cf720a3de3c3667786948ff',
       size: 10828604,
     ),
   if (!storeBuild)
@@ -75,7 +250,8 @@ final _openItiReadings = [
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0224QasimIbnSallam.GharibHadith.JK000718-ara1',
       mirror: 'authors/abu-ubayd/works/gharib-al-hadith/eiw-openiti-3d3ddc5fdfd3/original.txt',
-      digest: '3d3ddc5fdfd36be3681fa95bb1d75e44e0c752b774b49fc55eae327e3e263637',
+      digest:
+          '3d3ddc5fdfd36be3681fa95bb1d75e44e0c752b774b49fc55eae327e3e263637',
       size: 1505848,
     ),
   if (!storeBuild)
@@ -86,9 +262,9 @@ final _openItiReadings = [
       repo: 'RELEASE',
       revision: 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c',
       file: '0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
-      mirror:
-          'authors/al-qasim-al-rassi/works/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/original.txt',
-      digest: '7deb8c71540ee41e65d90c82207dfa1a20171863eaa5f7ebdaf72ba23eb1eab0',
+      mirror: 'authors/al-qasim-al-rassi/works/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/original.txt',
+      digest:
+          '7deb8c71540ee41e65d90c82207dfa1a20171863eaa5f7ebdaf72ba23eb1eab0',
       size: 93145,
     ),
   _openItiReading(
@@ -144,8 +320,7 @@ final _openItiReadings = [
   _openItiReading(
     id: 'asfar',
     author: 'Mullā Ṣadrā',
-    title:
-        'الحكمة المتعالية في الأسفار العقلية الأربعة · al-Ḥikma al-mutaʿāliya fī l-asfār al-ʿaqliyya al-arbaʿa',
+    title: 'الحكمة المتعالية في الأسفار العقلية الأربعة · al-Ḥikma al-mutaʿāliya fī l-asfār al-ʿaqliyya al-arbaʿa',
     repo: '1050AH',
     revision: 'c8c3aaa8994443c8ceb1ded0f5e3f7a5476e000a',
     file: '1050SadrDinShirazi.HikmaMutacaliya.Shia004695Vols-ara1',

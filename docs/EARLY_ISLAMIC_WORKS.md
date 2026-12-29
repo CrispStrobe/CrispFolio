@@ -39,3 +39,32 @@ pin until the complete reviewed snapshot matches byte for byte.
 
 Track the [historical translations and Leiden scan](https://github.com/CrispStrobe/CrispFolio/actions/runs/52415934654)
 separately. Outstanding checks are in [the plan](../PLAN.md#early-islamic-works).
+
+## Second reviewed Arabic e-text batch
+
+Eleven additional OpenITI primary/cleaned versions were independently downloaded
+from the same immutable release. Their headers, source metadata, beginnings and
+endings were checked for work identity; both the actual text and upstream version
+YAML are SHA-256 pinned. The batch contains 185,564 source-reported tokens in
+1,781,453 bytes, with 1,234 page markers. The edition-specific registry
+`tool/eiw_reviewed_editions.json` lists each print/source edition, attestation,
+licence and review caveats; six rejected/deferred or already-present leads are
+recorded separately. No independent print collation is claimed. In particular
+the electronic Zaydiyya collections have unresolved print pagination and the
+al-Ǧāḥiẓ witness retains source lacunae.
+
+OpenITI's [licence and citation guidance](https://openiti.org/documentation/)
+and [copyright policy](https://openiti.org/docs/Copyright_Questions.html)
+support reuse of the cleaned historical text under CC BY-NC-SA 4.0, with
+source-version identifiers and attribution. All new offers are optional Tier B;
+no commercial-training or app-store eligibility. The already-present direct
+ALCorpus al-Kindī text keeps its original licence; no duplicate is added.
+
+The original supplemental run failed before uploading the four text variants
+because the Wikimedia PDF returned HTTP 403. The new combined publisher defaults
+to **e-text only**, with no download or upload of the 435 MB scan. The verified
+facsimile source link remains available; later image mirroring should use separate
+storage. One publication job now includes the reviewed frozen metadata snapshot,
+the eleven new Arabic sources and the four checked historical reading variants.
+The publisher verifies the immutable source and metadata hashes before commit,
+takes a parent-revision lease, and verifies all public payloads after upload.

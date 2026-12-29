@@ -13,7 +13,9 @@ Check permissions for each edition, translation and image separately.
   unresolved works. Audit the 799 OpenITI leads individually. Keep lost and
   unresolved works in the metadata index.
 - [ ] **EIW-03** Collate independent Arabic witnesses and review further
-  editions before adding offers.
+  editions before adding offers. Second review: 11 cleaned primary Arabic
+  texts (185,564 OpenITI tokens), six leads withheld with reasons; review
+  further leads and pin these offers after public HF verification.
 - [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
   collation to works beyond the Quran.
 - [ ] **EIW-05** Exercise the coverage page on a phone and in the published
@@ -21,9 +23,11 @@ Check permissions for each edition, translation and image separately.
   overlapping citations and filtered navigation to the first covered verse.
 - [ ] **EIW-06** Connect Bānat Suʿād to parallel reading. Show both unmatched
   items and distinguish abridgements from exact pairs. Check additional
-  translations and verify the mirror revisions.
-- [ ] **EIW-07** Verify the Leiden Or. 298 mirror and link the facsimile to
-  the reader. Check line anchors for PERF 731, PERF 665 and Raqqāda before
+  translations and verify the mirror revisions. Publish these independently
+  of blocked facsimile downloads.
+- [ ] **EIW-07** Defer the 435 MB Leiden Or. 298 mirror to separate
+  facsimile storage; keep the verified source link. The prior upload job
+  failed before publication (HTTP 403 on Wikimedia). Check line anchors for PERF 731, PERF 665 and Raqqāda before
   promoting passage candidates. Record rights for each additional image.
 - [ ] **EIW-08** Review 154 proposed verse links to physical objects and
   extend the review to hadith and other passages.

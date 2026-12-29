@@ -35,10 +35,18 @@ def editions(cache):
         payloads[root+'/LICENCE.txt']=(CREDIT+'\nhttps://creativecommons.org/licenses/by-nc-sa/4.0/\n').encode()
     return payloads,records
 
-def publish(cache,metadata):
+def publish(cache,metadata,supplement=None,reviewed_editions=None):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     api=HfApi(token=os.environ['HF_TOKEN'])
     raw, records=editions(cache)
+    if supplement is not None:
+        from publish_eiw_supplement import prepare
+        extra_records, extra_payloads = prepare(supplement)
+        records.extend(extra_records); raw.update(extra_payloads)
+    if reviewed_editions is not None:
+        from eiw_reviewed_editions import prepare_reviewed
+        extra_records, extra_payloads = prepare_reviewed(reviewed_editions, cache)
+        records.extend(extra_records); raw.update(extra_payloads)
     receipt=(metadata/'receipt.json').read_bytes()
     doc=json.loads(receipt); prefix='catalog/early-islamic-works/'+sha(receipt)[:16]+'/'
     for p,info in doc['files'].items():
@@ -64,7 +72,7 @@ def publish(cache,metadata):
             else: updates[path]=b
         updates={p:b for p,b in updates.items() if p not in files or remote(p,base)!=b}
         try:
-            rev=api.create_commit(REPO,repo_type='dataset',parent_commit=base,operations=[CommitOperationAdd(path_in_repo=p,path_or_fileobj=b) for p,b in updates.items()],commit_message='EIW CC BY catalogue and edition-specific OpenITI witnesses').oid if updates else base
+            rev=api.create_commit(REPO,repo_type='dataset',parent_commit=base,operations=[CommitOperationAdd(path_in_repo=p,path_or_fileobj=b) for p,b in updates.items()],commit_message='EIW CC BY catalogue and reviewed e-text witnesses').oid if updates else base
             break
         except Exception:
             if attempt==4 or api.repo_info(REPO,repo_type='dataset').sha==base: raise
@@ -75,7 +83,7 @@ def publish(cache,metadata):
     print(json.dumps({'revision':rev,'catalogue':prefix,'metadata_counts':doc['counts'],'editions':[r['variants']['path'] for r in records],'verified_payloads':len(raw)}),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--cache',type=Path,required=True);p.add_argument('--metadata',type=Path,required=True);p.add_argument('--check-only',action='store_true'); a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--cache',type=Path,required=True);p.add_argument('--metadata',type=Path,required=True);p.add_argument('--check-only',action='store_true'); p.add_argument('--supplement',type=Path); p.add_argument('--reviewed-editions',type=Path); a=p.parse_args()
     if a.check_only:
         raw,records=editions(a.cache);print('verified editions',len(records),'bytes',sum(len(v) for v in raw.values()))
-    else: publish(a.cache,a.metadata)
+    else: publish(a.cache,a.metadata,a.supplement,a.reviewed_editions)

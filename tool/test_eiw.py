@@ -68,6 +68,35 @@ class CoverageTest(unittest.TestCase):
             self.assertEqual(lead["state"],"candidate-only")
             self.assertIn("bibliographic-or-quotation-witness",lead["review_flags"])
 
+    def test_supplement_text_only_and_alignment(self):
+        from publish_eiw_supplement import prepare
+        folder = Path(__file__).resolve().parent / 'eiw_translations'
+        records, payloads = prepare(folder)
+        self.assertEqual(len(records), 4)
+        self.assertTrue(all(not path.endswith('.pdf') for path in payloads))
+        self.assertEqual({r['variants']['licence_tier'] for r in records}, {'A', 'B'})
+        # Preserve the independently identified unmatched lines.
+        ar = {line.split('\t')[0] for line in (folder/'banat-suad/ar/readings.tsv').read_text().splitlines()}
+        en = {line.split('\t')[0] for line in (folder/'banat-suad/en/readings.tsv').read_text().splitlines()}
+        self.assertEqual((len(ar & en), ar-en, en-ar), (57, {'extra-3'}, {'43'}))
+
+    def test_reviewed_editions_fail_closed(self):
+        from eiw_reviewed_editions import prepare_reviewed
+        import tempfile
+        receipt = Path(__file__).resolve().parent / 'eiw_reviewed_editions.json'
+        review = json.loads(receipt.read_text())
+        self.assertEqual(len(review['editions']), 11)
+        self.assertEqual(len({x['file'] for x in review['editions']}), 11)
+        self.assertTrue(all(x['work'] not in review['withheld'] for x in review['editions']))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                prepare_reviewed(receipt, tmp, fetcher=lambda _: b'not the verified text')
+            review['editions'][0]['licence'] = 'CC-BY-ND-4.0'
+            bad = Path(tmp)/'bad.json'
+            bad.write_text(json.dumps(review))
+            with self.assertRaisesRegex(ValueError, 'not cleared'):
+                prepare_reviewed(bad, tmp, fetcher=lambda _: self.fail('unexpected download'))
+
     def test_actual_snapshot_if_present(self):
         folder=Path('eiw')
         if not (folder/'coverage.html').exists(): self.skipTest('live snapshot not cached')
