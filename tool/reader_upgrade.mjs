@@ -105,9 +105,9 @@ const site = origin + scope;
 const profile = await mkdtemp(resolve(tmpdir(), 'folio-upgrade-'));
 const errors = [];
 let context;
-async function launchReader() {
+async function launchReader(locale = 'en-US') {
   context = await chromium.launchPersistentContext(profile, {
-    locale: 'en-US', viewport: {width: 1260, height: 900}, offline: offlineOnly,
+    locale, viewport: {width: 1260, height: 900}, offline: offlineOnly,
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--disable-background-networking', '--disable-extensions', '--disable-sync'],
   });
@@ -118,7 +118,7 @@ try {
   await launchReader();
   const monitor = await context.newPage();
   await monitor.goto(origin + '/monitor');
-  async function openReader() {
+  async function openReader(filter = /Filter library/) {
     const p = await context.newPage();
     const response = await p.goto(site, {waitUntil: 'domcontentloaded'});
     if (offlineOnly) assert.equal(response.fromServiceWorker(), true);
@@ -130,7 +130,7 @@ try {
     assert.equal(served, offlineOnly ? 'second' : 'first');
     await p.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
     await p.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
-    await p.getByRole('textbox', {name: /Filter library/}).waitFor({state: 'attached'});
+    await p.getByRole('textbox', {name: filter}).waitFor({state: 'attached'});
     return p;
   }
   async function tap(p, name, role = 'button') {
@@ -276,6 +276,23 @@ try {
   await launchReader();
   await checkOfflineReader();
   console.log('New browser process reopened the updated reader and saved text offline');
+  // Exercise actual Flutter asset resolution and translation after a cold
+  // offline restart. Older published shells can still be replayed as well.
+  if (newBuild.worker.includes('./assets/ui-de.json')) {
+    for (const [locale, filter] of [
+      ['de-DE', /Bibliothek filtern/], ['fr-FR', /Filtrer la bibliothèque/],
+    ]) {
+      await context.close();
+      await launchReader(locale);
+      const translated = await openReader(filter);
+      const loaded = await translated.evaluate(() => performance.getEntriesByType('resource')
+        .map(r => new URL(r.name).pathname.split('/').pop())
+        .filter(name => /^ui-(de|fr)\.json$/.test(name)));
+      assert.deepEqual(loaded, ['ui-' + locale.slice(0, 2) + '.json']);
+      assert.deepEqual(errors, []);
+      console.log('Offline library translated using only', locale);
+    }
+  }
 } finally {
   server.close();
   server.closeAllConnections();
