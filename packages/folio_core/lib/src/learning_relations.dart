@@ -34,7 +34,9 @@ final Map<(String, String), List<LearningLink>> _learningLinksIndex = () {
     (index[left] ??= []).add(link);
     if (right != left) (index[right] ??= []).add(link);
   }
-  return {for (final entry in index.entries) entry.key: List.unmodifiable(entry.value)};
+  return {
+    for (final entry in index.entries) entry.key: List<LearningLink>.unmodifiable(entry.value),
+  };
 }();
 
 extension LearningLinks on LearningKey {

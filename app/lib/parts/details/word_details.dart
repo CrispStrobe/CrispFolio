@@ -68,8 +68,8 @@ class _WordDetailsState extends State<_WordDetails> {
   late final Pack _pack = widget.detail.pack;
   late List<Map<String, String>> _parts;
   late List<ArabicLexeme?> _lexemes;
-  late List<ArabicCandidateEvidence?> _evidence;
-  late List<ArabicWordAnalysis?> _morphs;
+  late List<({String? lemma, String? root})?> _evidence;
+  late List<ArabicMorph?> _morphs;
   late Future<List<Json>> _entries;
   List<PackInfo>? _dictionaries;
 

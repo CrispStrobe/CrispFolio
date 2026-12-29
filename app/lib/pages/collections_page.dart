@@ -301,10 +301,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
   _Listed? _cachedAll;
   List<CatalogueEntry> _cachedCatEntries = const [];
   List<MapEntry<String, int>> _cachedLanguages = const [];
+  Map<String, int> _cachedLangCounts = const {};
 
-  (List<CatalogueEntry>, List<MapEntry<String, int>>) _scopeData(_Listed all) {
+  (List<CatalogueEntry>, List<MapEntry<String, int>>, Map<String, int>) _scopeData(_Listed all) {
     if (_cachedRestricted == _restricted && identical(_cachedAll, all)) {
-      return (_cachedCatEntries, _cachedLanguages);
+      return (_cachedCatEntries, _cachedLanguages, _cachedLangCounts);
     }
     final catEntries = widget.collection != null
         ? const <CatalogueEntry>[]
@@ -335,11 +336,12 @@ class _CollectionsPageState extends State<CollectionsPage> {
     _cachedAll = all;
     _cachedCatEntries = catEntries;
     _cachedLanguages = languages;
-    return (catEntries, languages);
+    _cachedLangCounts = langCounts;
+    return (catEntries, languages, langCounts);
   }
 
   Widget _body(BuildContext context, _Listed all) {
-    final (catEntries, languages) = _scopeData(all);
+    final (catEntries, languages, langCounts) = _scopeData(all);
 
     final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
         ? null
