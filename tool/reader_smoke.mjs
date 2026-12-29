@@ -72,6 +72,11 @@ try {
   const home = await tree();
   const sections = ['Browse', 'Downloaded and recent', 'Dictionaries and notes'].map(v => home.indexOf(v));
   assert.ok(sections[0] >= 0 && sections[0] < sections[1] && sections[1] < sections[2]);
+  await filter(/Filter library/, 'chainbank');
+  await expectText('Arabic ChainBank 1.3');
+  await expectText('Arabic WordNet 4.1');
+  await tap(/^Clear$/);
+  console.log('Arabic downloads found by source name');
   const installLane = async () => {
     await filter(/Filter library/, 'lane');
     await tap(/^Download Lane/);
@@ -123,7 +128,13 @@ try {
   await page.keyboard.type('nlp-ar-v3-tafsir-encoder', {delay: 75});
   await expectText('CrispNLP v3 (Qurʾanic Arabic, contextual)');
   await expectText('Requires the CrispNLP helper');
-  console.log('Model search and contextual Arabic helper requirement passed');
+  for (const [variant, label] of [['library', '31 books'], ['broader', 'broader books']]) {
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('nlp-he-v3-biblical-' + variant, {delay: 65});
+    await expectText('CrispNLP v3 (Biblical Hebrew, ' + label + ')');
+    await expectText('Requires the CrispNLP helper');
+  }
+  console.log('Arabic and Biblical Hebrew model search and helper requirements passed');
   // Reading an installed dictionary can happen entirely on the main thread.
   // Check persistence separately from the worker needed to download a pack.
   await page.goto(site, {waitUntil: 'domcontentloaded'});

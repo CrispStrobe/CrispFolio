@@ -78,6 +78,31 @@ void main() {
     expect(editionPassages(a, 0, b('two')), isNull);
   });
 
+  test('Perseus editions share unique numbered addresses within one CTS work', () {
+    final gr = _pack('tlg0059.tlg001.perseus-grc1', ['2a', 'p1', '1.head1', '2b']);
+    final en = _pack('tlg0059.tlg001.perseus-eng2', ['p1', '2a', '1.head1', '2b', '2b']);
+    expect(editionPassages(gr, 0, en)!.passages, [1]);
+    for (final p in [1, 2, 3]) {
+      expect(editionPassages(gr, p, en), isNull);
+    }
+    expect(editionPassages(gr, 0, _pack('tlg0059.tlg002.perseus-eng2', ['2a'])), isNull);
+  });
+
+  test('chapter groups require consistent depths and unique children', () {
+    const work = 'tlg0086.tlg009.perseus-';
+    final a = _pack('${work}grc2', ['1.1', '1.2', '1.3']);
+    final b = _pack('${work}eng2', ['1.1.1', '1.1.2', '1.3.1']);
+    expect(editionPassages(a, 0, b)!.passages, [0, 1]);
+    expect(editionPassages(b, 1, a)!.passages, [0]);
+    expect(editionPassages(b, 1, a)!.exact, isFalse);
+    expect(editionPassages(a, 1, b), isNull);
+    final mixed = _pack('${work}eng2', ['1.1.1', '1.1.2', '1.2']);
+    expect(editionPassages(a, 0, mixed), isNull);
+    final duplicate = _pack('${work}eng2', ['1.1.1', '1.1.1', '1.1.2']);
+    expect(editionPassages(duplicate, 2, a), isNull);
+    expect(editionPassages(a, 0, duplicate), isNull);
+  });
+
   // Optional local audit. Supply one pack reference per line, in reading order.
   final dir = Platform.environment['FOLIO_HERODOTUS_REFS'];
   if (dir != null) {

@@ -19,6 +19,16 @@
       "coverage": "Hayduck 1901, Greek commentary on Ethics V; original First1K witness, not VN corrections",
       "reader_id": "tlg4034.tlg006.1st1k-grc1",
       "url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg4034/tlg006"
+    },
+    {
+      "status": "link-only-export-pending",
+      "language": "grc",
+      "licence": "CC-BY-4.0",
+      "coverage": "Humanitext Project, direct transcription of Hayduck 1901 pp. 1–72 from print images",
+      "url": "https://reader.humanitext.ai/en/library/tlg4034.tlg006.humanitext-grc1",
+      "terms": "https://reader.humanitext.ai/en/terms",
+      "checked": "2026-12-29",
+      "action": "Obtain an authorized export, verify attribution, page locators, input bytes and modifications before release. Direct access returned HTTP 403."
     }
   ],
   "itinerarium-mentis-in-deum:en": [
@@ -131,12 +141,13 @@
       "status": "independent-hf-partial-verified",
       "language": "grc",
       "licence": "CC-BY-4.0",
-      "coverage": "13 selected propositions (one partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane.",
+      "coverage": "13 selected propositions (12, 57 and 171 partial); independent Greek Creuzer 1822, Wroot encoding; exact HF bytes and release audit independently read back",
       "url": "https://neoplatonism.org/text/proclus-elements-creuzer-1822/",
       "tier": "A",
-      "hf_revision": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+      "hf_revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1",
       "path": "authors/proclus/elementatio-theologica-proclus/creuzer-1822-wroot/grc-tei.xml",
-      "sha256": "ad6d67cbbcee4fa345d92e072e23d74203acd0b9ee85554398c148ca83376ac7"
+      "sha256": "ad6d67cbbcee4fa345d92e072e23d74203acd0b9ee85554398c148ca83376ac7",
+      "reader_id": "neoplatonic.elements-creuzer"
     }
   ],
   "proclus-in-platonis-cratylum:en": [
@@ -144,12 +155,13 @@
       "status": "independent-hf-partial-verified",
       "language": "en",
       "licence": "LicenseRef-Public-Domain",
-      "coverage": "Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back. Separate VN-03/09 reader lane.",
+      "coverage": "Taylor 1804 independent extract, 273 paragraphs and 121 associated notes; not complete commentary; exact HF bytes and release audit independently read back",
       "url": "https://plato-scroll.com/s/taylor-plato-notes-2/",
       "tier": "A",
-      "hf_revision": "0e4e12ef426368615ae9f7b24fa078d303dd197d",
+      "hf_revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1",
       "path": "authors/proclus/proclus-in-platonis-cratylum/commentary-editions/en-tei.xml",
-      "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55"
+      "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55",
+      "reader_id": "neoplatonic.cratylus-taylor"
     }
   ],
   "de-fide-catholica:la": [
@@ -218,15 +230,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. I (1871), dialogue pp. 117–199; pinned Wikisource revisions, 882 reading paragraphs, reference-token coverage 99.99%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274437",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-alcibiades-1/azcarate-wikisource/es-tei.xml",
-      "sha256": "00548b06d68ae8989ede828cfac8eb5a2146175459e4190af92610f674b4f3da"
+      "sha256": "00548b06d68ae8989ede828cfac8eb5a2146175459e4190af92610f674b4f3da",
+      "reader_id": "vn-spanish-wikisource.plato-alcibiades-1",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-alcibiades-2:es": [
@@ -238,15 +252,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. XI (1872), dialogue pp. 39–62; pinned Wikisource revisions, 364 reading paragraphs, reference-token coverage 99.59%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. XI (1872), dialogue pp. 39–62; pinned Wikisource revisions, 364 reading paragraphs, reference-token coverage 99.59%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1633125",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-alcibiades-2/azcarate-wikisource/es-tei.xml",
-      "sha256": "64ecb0bb92e548713d2885298d69bd72d8e7dd41fb26cdaed9871b373da70b54"
+      "sha256": "64ecb0bb92e548713d2885298d69bd72d8e7dd41fb26cdaed9871b373da70b54",
+      "reader_id": "vn-spanish-wikisource.plato-alcibiades-2",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-cleitophon:es": [
@@ -258,15 +274,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. XI (1872), dialogue pp. 195–201; pinned Wikisource revisions, 15 reading paragraphs, reference-token coverage 99.86%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. XI (1872), dialogue pp. 195–201; pinned Wikisource revisions, 15 reading paragraphs, reference-token coverage 99.86%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Source header says 1871, but print comparison identifies volume XI (1872), pp. 195–201. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274326",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-cleitophon/azcarate-wikisource/es-tei.xml",
-      "sha256": "581f72ec8cf73a6f1d611c7064c2bd2b979c0f878cdea53c1fd320601a9e7273"
+      "sha256": "581f72ec8cf73a6f1d611c7064c2bd2b979c0f878cdea53c1fd320601a9e7273",
+      "reader_id": "vn-spanish-wikisource.plato-cleitophon",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-crito:es": [
@@ -278,15 +296,17 @@
       "url": "https://es.wikisource.org/wiki/Crit%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. I (1871), dialogue pp. 91–110; pinned Wikisource revisions, 217 reading paragraphs, reference-token coverage 99.60%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. I (1871), dialogue pp. 91–110; pinned Wikisource revisions, 217 reading paragraphs, reference-token coverage 99.60%; not independent gold. HF readback verified. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274327",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-crito/azcarate-wikisource/es-tei.xml",
-      "sha256": "80f4eaa06fd4866bb6c90eaa99960f087ff2864072fabfb48e78340c4dbd2fcd"
+      "sha256": "80f4eaa06fd4866bb6c90eaa99960f087ff2864072fabfb48e78340c4dbd2fcd",
+      "reader_id": "vn-spanish-wikisource.plato-crito",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-euthyphro:es": [
@@ -298,15 +318,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF/reader verification pending. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. I (1871), dialogue pp. 9–39; pinned Wikisource revisions, 496 reading paragraphs, reference-token coverage 99.58%; not independent gold. HF readback verified. Proofread, not validated, Wikisource scan-page transcriptions; historical Argumento and dialogue included; page divisions retained, not automatic OCR. One malformed speaker template on scan page 80 normalized without changing words; one source correction template uses original punctuation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274746",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-euthyphro/azcarate-wikisource/es-tei.xml",
-      "sha256": "c761d7f97e41eb5909c18148a8b8d4bc4a17f72a3da68873acba304e6834769e"
+      "sha256": "c761d7f97e41eb5909c18148a8b8d4bc4a17f72a3da68873acba304e6834769e",
+      "reader_id": "vn-spanish-wikisource.plato-euthyphro",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-ion:es": [
@@ -318,15 +340,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. II (1871), dialogue pp. 187–210; pinned Wikisource revisions, 171 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274335",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-ion/azcarate-wikisource/es-tei.xml",
-      "sha256": "485efd55f95affe5aab7613b91d45c36ab9f0c980afd687e57d9e89d2bb8d656"
+      "sha256": "485efd55f95affe5aab7613b91d45c36ab9f0c980afd687e57d9e89d2bb8d656",
+      "reader_id": "vn-spanish-wikisource.plato-ion",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-laches:es": [
@@ -338,15 +362,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. I (1871), dialogue pp. 259–299; pinned Wikisource revisions, 255 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274336",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-laches/azcarate-wikisource/es-tei.xml",
-      "sha256": "7a360f5bd80ebb02344250f1dcfda1976e205cb4afde22f2d6f7c6292934ab4a"
+      "sha256": "7a360f5bd80ebb02344250f1dcfda1976e205cb4afde22f2d6f7c6292934ab4a",
+      "reader_id": "vn-spanish-wikisource.plato-laches",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-phaedrus:es": [
@@ -358,15 +384,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. II (1871), dialogue pp. 261–349; pinned Wikisource revisions, 799 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. II (1871), dialogue pp. 261–349; pinned Wikisource revisions, 799 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1274333",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-phaedrus/azcarate-wikisource/es-tei.xml",
-      "sha256": "ff8519a66bc86e10cf6c8864b3f137ee72e4ac6929083f6780f6b28b6ed158dc"
+      "sha256": "ff8519a66bc86e10cf6c8864b3f137ee72e4ac6929083f6780f6b28b6ed158dc",
+      "reader_id": "vn-spanish-wikisource.plato-phaedrus",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "plato-philebus:es": [
@@ -378,15 +406,17 @@
       "url": "https://es.wikisource.org/wiki/Autor:Plat%C3%B3n"
     },
     {
-      "status": "independent-locally-validated",
+      "status": "independent-hf-verified",
       "language": "es",
       "licence": "CC-BY-SA-4.0",
       "tier": "B",
-      "coverage": "Azcárate vol. III (1871), dialogue pp. 19–141; pinned Wikisource revisions, 2296 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF/reader verification pending. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
+      "coverage": "Azcárate vol. III (1871), dialogue pp. 19–141; pinned Wikisource revisions, 2296 reading paragraphs, reference-token coverage 100.00%; not independent gold. HF readback verified. Standalone dialogue body; historical translator Argumento and print notes not included unless present in source. No independent page validation. Historical transcription; no inferred Greek alignment or translation gold. Wiki layout removed, source notes retained when supplied.",
       "url": "https://es.wikisource.org/w/index.php?oldid=1633118",
       "registry": "tool/vn_spanish_works.json",
       "path": "authors/plato/works/plato-philebus/azcarate-wikisource/es-tei.xml",
-      "sha256": "6b8c6c1f2631e1a3098371d5e5712b21684d996f964e7d9e428b025051c98137"
+      "sha256": "6b8c6c1f2631e1a3098371d5e5712b21684d996f964e7d9e428b025051c98137",
+      "reader_id": "vn-spanish-wikisource.plato-philebus",
+      "hf_revision": "e26ce106939007233e729e1b2820de901bcc96fc"
     }
   ],
   "elementatio-theologica-proclus:la": [
@@ -395,6 +425,90 @@
       "language": "la",
       "licence": null,
       "coverage": "Independent medieval Moerbeke Latin needed; modern Meiner Berthold edition rights and 1–34 vs 1–65 scope unresolved. Seek historical print or independently licensed medieval transcription, not the held VN composite."
+    }
+  ],
+  "michael-in-ethica-v:en": [
+    {
+      "status": "link-only-export-pending",
+      "language": "en",
+      "licence": "CC-BY-4.0",
+      "coverage": "Humanitext Reader, provisional AI translation, 1,059 aligned English sentences reported",
+      "url": "https://reader.humanitext.ai/en/library/tlg4034.tlg006.humanitext-grc1",
+      "terms": "https://reader.humanitext.ai/en/terms",
+      "checked": "2026-12-29",
+      "action": "Obtain an authorized export, verify attribution, page locators, input bytes and modifications before release. Direct access returned HTTP 403."
+    }
+  ],
+  "sententia-libri-de-anima:en": [
+    {
+      "status": "historical-print-ocr-only",
+      "language": "la",
+      "coverage": "Independent Latin base for De anima, Parma, Opera omnia 20, pp. 1–144. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file",
+      "url": "https://archive.org/details/sanctithomaeaqui20thom/page/1/mode/1up",
+      "checked": "2026-12-29",
+      "role": "historical-latin-base-only",
+      "volume": 20,
+      "printed_pages": [
+        1,
+        144
+      ],
+      "scan_leaves": [
+        15,
+        158
+      ],
+      "ocr_url": "https://archive.org/download/sanctithomaeaqui20thom/sanctithomaeaqui20thom_djvu.txt",
+      "ocr_sha256": "50af12d01fefd96d8893e611b63c49b2f4f04af0eeeb383bc76550b88b4b5c30",
+      "scan_metadata_sha256": "2be3ca03392a9efee776d31a241b3be9cee934dbbccacfa28fbb324f41601bb2",
+      "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+      "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+    }
+  ],
+  "sententia-libri-de-sensu-et-sensato:en": [
+    {
+      "status": "historical-print-ocr-only",
+      "language": "la",
+      "coverage": "Independent Latin base for De sensu et sensato, Parma, Opera omnia 20, pp. 145–196. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file. De memoria starts separately at p. 197",
+      "url": "https://archive.org/details/sanctithomaeaqui20thom/page/145/mode/1up",
+      "checked": "2026-12-29",
+      "role": "historical-latin-base-only",
+      "volume": 20,
+      "printed_pages": [
+        145,
+        196
+      ],
+      "scan_leaves": [
+        159,
+        210
+      ],
+      "ocr_url": "https://archive.org/download/sanctithomaeaqui20thom/sanctithomaeaqui20thom_djvu.txt",
+      "ocr_sha256": "50af12d01fefd96d8893e611b63c49b2f4f04af0eeeb383bc76550b88b4b5c30",
+      "scan_metadata_sha256": "2be3ca03392a9efee776d31a241b3be9cee934dbbccacfa28fbb324f41601bb2",
+      "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+      "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
+    }
+  ],
+  "sententia-libri-ethicorum:en": [
+    {
+      "status": "historical-print-ocr-only",
+      "language": "la",
+      "coverage": "Independent Latin base for Ethica Nicomachea, Parma, Opera omnia 21, pp. 1–363. PIMS Toronto scan. OCR has substantial transcription errors. No replacement English translation or reader file",
+      "url": "https://archive.org/details/sanctithomaeaqu21thom/page/1/mode/1up",
+      "checked": "2026-12-29",
+      "role": "historical-latin-base-only",
+      "volume": 21,
+      "printed_pages": [
+        1,
+        363
+      ],
+      "scan_leaves": [
+        17,
+        391
+      ],
+      "ocr_url": "https://archive.org/download/sanctithomaeaqu21thom/sanctithomaeaqu21thom_djvu.txt",
+      "ocr_sha256": "e20d6e810f9ecf5c29727949d87cde6a0fbdaca2f08b38d67541d5a15b23170b",
+      "scan_metadata_sha256": "86ac94c2be66f95447f8ecfeab58be96f6610d40d6d0dde541519d4048a7e828",
+      "locator_reference": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/thomas-aquinas-st",
+      "action": "Check the separate digital terms and transcribe against print before reuse. Preserve the VN translation hold and the separate modern critical edition review."
     }
   ]
 }

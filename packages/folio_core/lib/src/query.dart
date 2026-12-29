@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'fold.dart';
+import 'judaeo_arabic.dart';
 import 'pack.dart';
 import 'similar.dart';
 import 'speakers.dart';
@@ -325,7 +326,9 @@ class _Test {
 
   _BoundTest bind(Pack pack) {
     if (layer == null) {
-      final folded = [for (final v in values) _fold(v, pack.info.language)];
+      final folded = {
+        for (final v in values) ...judaeoArabicSearchForms(v, targetLanguage: pack.info.language),
+      }.toList();
       return _BoundTest(
         pack,
         [

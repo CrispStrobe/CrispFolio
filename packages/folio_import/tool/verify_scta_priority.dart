@@ -23,7 +23,7 @@ Future<void> main(List<String> args) async {
       id: id,
       title: id,
       language: entry['path'].toString().split('/').last.split('-').first,
-      licence: Licence.parse(entry['licence']),
+      licence: Licence.parse(entry['licence'] as String),
       attribution: 'Source attribution is retained in the receipt',
       source: 'https://scta.info',
     );

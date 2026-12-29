@@ -31,7 +31,10 @@ class _RowStyle {
     // Two columns on a phone need smaller letters.
     size = shelf.textSize * (narrow && columns ? 0.82 : 1);
     small = size * 0.92;
-    sourceStyle = readingStyle(context, pack.info.language, size);
+    showJudaeoArabicScript = shelf.showJudaeoArabicScript;
+    String scriptLanguage(String language) =>
+        showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
+    sourceStyle = readingStyle(context, scriptLanguage(pack.info.language), size);
     // The number stands on the first line, however high the script makes it.
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
     rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
@@ -86,7 +89,7 @@ class _RowStyle {
     }
     final below = view != ReadingView.columns;
     for (final p in [?beside, ...extraColumns]) {
-      final base = readingStyle(context, p.info.language, small);
+      final base = readingStyle(context, scriptLanguage(p.info.language), small);
       otherStyles[p] = below ? base.copyWith(color: variant) : base;
       otherTitleStyles[p] = readingStyle(
         context,
@@ -137,6 +140,7 @@ class _RowStyle {
       showEdition,
       showPlaces,
       showTransliteration,
+      showJudaeoArabicScript,
       showGlosses,
       scoreColors,
       scoreLabels,
@@ -159,17 +163,20 @@ class _RowStyle {
       isSource ? sourceIsArabic : (otherIsArabic[pack] ?? isArabic(pack.info.language));
 
   TextStyle styleOf(BuildContext context, Pack pack, bool isSource, {required bool verse}) {
+    final displayLanguage = showJudaeoArabicScript && isJudaeoArabic(pack.info.language)
+        ? 'ar'
+        : pack.info.language;
     if (verse) {
       final cached = isSource ? sourceVerseStyle : otherVerseStyles[pack];
       if (cached != null) return cached;
-      final base = readingStyle(context, pack.info.language, isSource ? size : small, verse: true);
+      final base = readingStyle(context, displayLanguage, isSource ? size : small, verse: true);
       return !isSource && !columns
           ? base.copyWith(color: theme.colorScheme.onSurfaceVariant)
           : base;
     }
     return isSource
         ? sourceStyle
-        : (otherStyles[pack] ?? readingStyle(context, pack.info.language, small));
+        : (otherStyles[pack] ?? readingStyle(context, displayLanguage, small));
   }
 
   TextStyle titleStyleOf(BuildContext context, Pack pack, bool isSource) => isSource
@@ -613,6 +620,7 @@ class _RowState extends State<_Row> {
       caseEndings: verse || rs.showCaseEndings,
       edition: rs.hasEditionOf(pack, isSource),
       diplomatic: rs.isDiplomaticOf(pack, isSource),
+      judaeoArabicScript: rs.showJudaeoArabicScript,
       places: rs.showPlaces,
       suggestedLines: rs.showPlaces ? _suggestedLines(pack, passage) : const [],
       citations: isSource ? widget.citations : const [],

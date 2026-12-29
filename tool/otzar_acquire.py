@@ -78,6 +78,27 @@ def source_paths(paths):
             if c:out.add(c)
     return out
 
+def registered_source_paths(paths):
+    """Only accepted, hash-pinned registry rows reserve an edition path.
+
+    A source URL in an audit, held/unacquired list, or rights citation is not
+    evidence that an edition has been acquired. The exact payload path and
+    digest are mandatory, even for an unpublished pending registry.
+    """
+    out=set()
+    for path in paths:
+        if not path.exists(): continue
+        data=json.loads(path.read_text())
+        if not isinstance(data,dict): continue
+        for row in data.get("works",[]):
+            if (isinstance(row,dict) and isinstance(row.get("path"),str)
+                    and row["path"].startswith("authors/")
+                    and re.fullmatch(r"[a-f0-9]{64}",row.get("sha256") or "")
+                    and isinstance(row.get("bytes"),int) and row["bytes"]>0):
+                source=canonical(row.get("source_url"))
+                if source:out.add(source)
+    return out
+
 def catalog_coverage(page, books, local, remote, pending):
     links={unquote(urlsplit(html.unescape(u)).path[1:]).replace("_"," ")
            for u in re.findall(r'href="(https://www.sefaria.org/[^"]+)"',page)}
@@ -162,8 +183,8 @@ def stage(inputs,output,repo,batch=None):
     exclusions={(r["title"],r["version"]):r["reason"] for r in review["hold"]}
     books=json.loads((inputs/"sefaria-books.json").read_text())["books"]
     remote=source_paths([inputs/"sources.jsonl",inputs/"variants.jsonl"])
-    local=source_paths(p for p in repo.glob("*.json") if p.name not in {stem+"editions.json",stem+"coverage.json"})
-    pending=source_paths([inputs/"tc.json"])
+    local=registered_source_paths(p for p in repo.glob("*editions.json") if p.name not in {stem+"editions.json","torahcloud_editions.json"})
+    pending=registered_source_paths([inputs/"tc.json"])
     coverage=catalog_coverage((inputs/"otzar.html").read_text(),books,local,remote,pending)
     d=json.loads((inputs/"dicta.json").read_text())
     coverage["dicta_manifest"]={"records":len(d),"paired_urls":sum(bool(x.get("textFileURL") and x.get("nikudMetegFileURL")) for x in d),"category_counts":dict(Counter(x["categoryEnglish"] for x in d))}

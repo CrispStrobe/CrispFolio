@@ -57,9 +57,36 @@ ImportResult importVeteraSections(String source, PackInfo info, {required String
     }
 
     read(section);
-    final reading = buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    String readingText() => buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    var reading = readingText();
+    final headingOnly = reading.isEmpty;
+    // A structural division can start immediately with its first child.
+    // Frassen V, for example, has only an editor's footnote in the parent
+    // body. Preserve its attested heading as an anchor, never the footnote.
+    if (reading.isEmpty &&
+        parent != null &&
+        section.descendantElements.any((e) => e.localName == 'note') &&
+        parent.childElements.any(
+          (e) =>
+              e.localName == 'div' &&
+              e.childElements.any((d) => d.localName == 'div' && d.getAttribute('type') == kind),
+        )) {
+      final heading = parent.childElements.where((e) => e.localName == 'head').singleOrNull;
+      if (heading != null) {
+        read(heading);
+        reading = readingText();
+        result.warn('Heading-only structural section $ref');
+      }
+    }
     if (reading.isEmpty) throw const FormatException('Empty commentary section');
+    final caution = veteraSectionCaution(info, ref);
+    if (caution != null) result.warn('$ref · $caution');
+    final first = result.pack.tokenCount;
     addPassage(result.pack, ref, reading);
+    if (headingOnly) {
+      if (first == result.pack.tokenCount) throw const FormatException('Empty structural heading');
+      result.pack.annotations.add(Annotation('head', first, result.pack.tokenCount));
+    }
   }
   if (seen.isEmpty) throw const FormatException('No commentary sections');
   return result;

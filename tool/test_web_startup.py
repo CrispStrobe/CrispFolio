@@ -27,10 +27,49 @@ class StartupTest(unittest.TestCase):
         self.assertIn('href="assets/FontManifest.json"', text)
         self.assertNotIn(".wasm", text)
 
+    def test_only_complete_wasm_builds_hint_the_support_module(self):
+        (self.site / "assets/face A.ttf").touch()
+        (self.site / "main.dart.js").touch()
+        for module, wasm in [(False, False), (False, True), (True, False), (True, True)]:
+            with self.subTest(module=module, wasm=wasm):
+                self.html.write_text(MARKER)
+                for name, present in [("main.dart.mjs", module), ("main.dart.wasm", wasm)]:
+                    path = self.site / name
+                    if present:
+                        path.touch()
+                    else:
+                        path.unlink(missing_ok=True)
+                optimize(self.site)
+                html = self.html.read_text()
+                hint = '<link rel="modulepreload" href="main.dart.mjs" crossorigin>'
+                self.assertEqual(html.count(hint), int(module and wasm))
+                if module and wasm:
+                    self.assertLess(html.index(hint), html.index("FontManifest.json"))
+                self.assertNotIn(".wasm", html)
+                self.assertNotIn("main.dart.js", html)
+
     def test_missing_font_does_not_leave_partial_html(self):
         with self.assertRaises(ValueError):
             optimize(self.site)
         self.assertEqual(self.html.read_text(), MARKER)
+
+    def test_offline_renderers_cover_normal_and_fallback_engines(self):
+        template = Path(__file__).resolve().parents[1] / "app" / "web"
+        bootstrap = (template / "flutter_bootstrap.js").read_text()
+        self.assertNotIn("enableWimp", bootstrap)
+        self.assertNotIn("preferWebParagraph", bootstrap)
+        (self.site / "sw.js").write_bytes((template / "sw.js").read_bytes())
+        required = ("skwasm", "skwasm_heavy", "canvaskit", "chromium/canvaskit")
+        optional = ("wimp", "webparagraph/canvaskit")
+        for stem in required + optional:
+            for ext in ("js", "wasm"):
+                path = self.site / "canvaskit" / f"{stem}.{ext}"
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.touch()
+        urls = write_service_worker(self.site, "test")
+        self.assertCountEqual([u for u in urls if u.startswith("./canvaskit/")],
+                              [f"./canvaskit/{stem}.{ext}" for stem in required
+                               for ext in ("js", "wasm")])
 
     def test_service_worker_stamps_version_and_skips_optional_corpora(self):
         sw = self.site / "sw.js"

@@ -2,6 +2,35 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Historical transcription differs from checked source":
+      "La transcription historique diffère de la source vérifiée.",
+  "Invalid Early Islamic Works reading row":
+      "Ligne de texte invalide dans Early Islamic Works.",
+  "Incomplete Early Islamic Works reading":
+      "Le texte issu d’Early Islamic Works est incomplet.",
+  "Early Islamic Works catalogue changed":
+      "Le catalogue d’Early Islamic Works a changé.",
+  "Invalid Early Islamic Works catalogue row":
+      "Entrée invalide dans le catalogue d’Early Islamic Works.",
+  "Incomplete catalogue":
+      "Le catalogue est incomplet.",
+  "Invalid principal forms header": "En-tête des formes principales incorrect",
+  "Invalid principal form or duplicate identifier":
+      "Forme principale incorrecte ou identifiant en double",
+  "Empty or non-Arabic form": "Forme vide ou non arabe",
+  "Empty principal forms": "Aucune forme principale",
+  "Forms and dictionary disagree": "Les formes ne correspondent pas au dictionnaire",
+  "Missing parent in dictionary": "Entrée de base absente du dictionnaire",
+  "Unsupported compact licence for {0}":
+      "Licence non prise en charge pour le dictionnaire compact {0}",
+  "Download failed for {0} (HTTP {1})": "Échec du téléchargement de {0} (HTTP {1})",
+  "Oversized file {0}": "Fichier {0} trop volumineux",
+  "Truncated file {0}": "Fichier {0} tronqué",
+  "Dictionary is not installed: {0}": "Le dictionnaire {0} n’est pas installé",
+  "Missing or truncated data for {0}": "Données absentes ou tronquées pour {0}",
+  "Stored data changed for {0}": "Les données enregistrées de {0} ont changé",
+  "Range outside {0}": "Plage en dehors de {0}",
+  "Expected ChainBank v1.3 and a valid page": "ChainBank v1.3 et une page valide sont requis",
   "ReF: diplomatic German theology and mysticism excerpts":
       "ReF · Extraits diplomatiques de théologie et de mystique allemandes",
   "Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther": "Leçons de manuscrits et d’imprimés anciens, notamment de Seuse, Tauler, Merswin, Bucer et Luther",
@@ -10,7 +39,8 @@ const frenchMessages = {
   "1901 English translations, including the Sixty-Seven Articles, letters and disputation":
       "Traductions anglaises de 1901, dont les soixante-sept articles, des lettres et la dispute",
   "Plato · Spanish Wikisource": "Platon · Wikisource en espagnol",
-  "Historical translations by Patricio de Azcárate, optional Tier B.": "Traductions historiques de Patricio de Azcárate, en option au niveau B.",
+  "Historical translations by Patricio de Azcárate, optional Tier B.":
+      "Traductions historiques de Patricio de Azcárate, en option au niveau B.",
   "Invalid review preferences": "Préférences de révision non valides",
   "Compact asset is not Tier A: {0}": "Le fichier compact ne relève pas du niveau A : {0}",
   "Incomplete reviewed file list: {0}": "Liste des fichiers vérifiés incomplète : {0}",
@@ -100,6 +130,7 @@ const frenchMessages = {
   "Wrong commentary witness language": "Langue de l’édition du commentaire incorrecte",
   "Missing or repeated commentary section ID":
       "Identifiant de section manquant ou répété dans le commentaire",
+  "Empty structural heading": "Titre de section vide",
   "Empty commentary section": "Section de commentaire vide",
   "No commentary sections": "Aucune section de commentaire",
   "Provisional AI working translation": "Traduction de travail provisoire par IA",
@@ -231,6 +262,8 @@ const frenchMessages = {
       'Installer crisp-arud dans le PATH ou définir CRISP_ARUD_EXECUTABLE avec son chemin absolu.',
   'CrispNLP v3 (Arabic)': 'CrispNLP v3 (arabe)',
   'CrispNLP v3 (Biblical Hebrew)': 'CrispNLP v3 (hébreu biblique)',
+  'CrispNLP v3 (Biblical Hebrew, broader books)': 'CrispNLP v3 (hébreu biblique, corpus élargi)',
+  'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (hébreu biblique, 31 livres)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (arabe coranique)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',
@@ -242,6 +275,32 @@ const frenchMessages = {
       'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
+  "Invalid learner index": "Index des profils d’apprentissage non valide",
+  "Unverified Dodson XML": "Impossible de vérifier le fichier XML du lexique de Dodson.",
+  "Incomplete Dodson entry: {0}": "Entrée incomplète du lexique de Dodson : {0}",
+  "Incomplete Dodson lexicon": "Le lexique de Dodson est incomplet.",
+  "Invalid GLTP vocabulary row at line {0}": "Entrée de vocabulaire GLTP incorrecte à la ligne {0}",
+  "Unexpected GLTP vocabulary header": "En-tête inattendu dans la liste de vocabulaire GLTP",
+  "Unexpected GLTP vocabulary separator": "Séparateur inattendu dans la liste de vocabulaire GLTP",
+  "Michael of Ephesus · First1K": "Michel d’Éphèse · First1K",
+  "Michael of Ephesus · Hayduck": "Michel d’Éphèse · Hayduck",
+  "Aristotle": "Aristote",
+  "Proclus and the Liber de causis": "Proclus et le Liber de causis",
+  "Greek, Arabic and Latin selections with historical English translations by Thomas Taylor":
+      "Extraits grecs, arabes et latins et traductions anglaises historiques de Thomas Taylor",
+  "Parallel proposition": "Proposition parallèle",
+  "Source correspondence": "Source correspondante",
+  "Compare passages": "Passages à comparer",
+  "Historical extract · provisional correspondence":
+      "Extrait historique · correspondance provisoire",
+  "Creuzer proof differs from the checked selection":
+      "La démonstration grecque diffère de la sélection vérifiée",
+  "Unknown historical witness": "Témoin historique inconnu",
+  "Mismatched witness language": "Langue du témoin incohérente",
+  "Wrong TEI language": "Langue TEI incorrecte",
+  "Missing or duplicate historical reference": "Référence historique absente ou répétée",
+  "Empty proposition": "Proposition vide",
+  "Empty historical witness": "Témoin historique vide",
   'Source-declared references': 'Références déclarées par la source',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
@@ -502,7 +561,7 @@ const frenchMessages = {
   'Translations of the earliest Fathers from the Bibliothek der Kirchenväter: Clement of Rome, Ignatius, Hermas, Justin and other apologists': 'Traductions allemandes des plus anciens Pères, tirées de la Bibliothek der Kirchenväter : Clément de Rome, Ignace, Hermas, Justin et d’autres apologistes',
   'Church Fathers in German, from Scans':
       'Pères de l’Église en allemand, d’après des numérisations',
-  'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies': 'Traductions allemandes de la Bibliothek der Kirchenväter (1869–1888, 1924), lues par machine : les Pères apostoliques, Tatien, Théophile, Minucius Felix, Irénée, Clément d’Alexandrie, Tertullien, Origène, Cyprien, Lactance, Hilaire, Eusèbe, Épiphane, Athanase, Cyrille de Jérusalem, Macaire d’Égypte, Basile, Grégoire de Nazianze, Grégoire de Nysse, Jean Chrysostome, Ambroise, Jérôme, Rufin, Sulpice Sévère, Augustin, Jean Cassien, Cyrille d’Alexandrie, Vincent de Lérins, Théodoret, Salvien, Zénon de Vérone, Pierre Chrysologue, Léon le Grand et d’autres papes, Grégoire le Grand, Jean Damascène, Denys l’Aréopagite, Éphrem et d’autres poètes syriaques, ainsi que sept liturgies anciennes',
+  'Translations from the Bibliothek der Kirchenväter (1869–1888 and 1911–1928), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, the Persian martyrs, and seven old liturgies': 'Traductions allemandes de la Bibliothek der Kirchenväter (1869–1888 et 1911–1928), lues par machine : les Pères apostoliques, Tatien, Théophile, Minucius Felix, Irénée, Clément d’Alexandrie, Tertullien, Origène, Cyprien, Lactance, Hilaire, Eusèbe, Épiphane, Athanase, Cyrille de Jérusalem, Macaire d’Égypte, Basile, Grégoire de Nazianze, Grégoire de Nysse, Jean Chrysostome, Ambroise, Jérôme, Rufin, Sulpice Sévère, Augustin, Jean Cassien, Cyrille d’Alexandrie, Vincent de Lérins, Théodoret, Salvien, Zénon de Vérone, Pierre Chrysologue, Léon le Grand et d’autres papes, Grégoire le Grand, Jean Damascène, Denys l’Aréopagite, Éphrem et d’autres poètes syriaques, les martyrs perses, ainsi que sept liturgies anciennes',
   'Ancient and Medieval Works in French (Wikisource)':
       'Œuvres antiques et médiévales en français (Wikisource)',
   'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others, with manuscript transcriptions and editions including Porete’s Mirouer des simples ames, La Coche, the Livre des esperitz, the Chanson de Roland and La Grivoise du temps': 'Traductions anciennes de Platon, Aristote, Xénophon, des Vies de Plutarque, d’Hérodote, Homère, des dramaturges grecs, de Plotin, Galien, Virgile, Ovide, Horace, Lucrèce, Tacite, du Coran, d’Ibn Battûta, du Rig-Véda, de l’Edda et d’autres, avec des transcriptions et éditions de manuscrits dont le Mirouer des simples ames de Porete, La Coche, le Livre des esperitz, la Chanson de Roland et La Grivoise du temps',

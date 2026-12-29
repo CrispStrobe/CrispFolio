@@ -188,7 +188,7 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
   For the [French volumes](SOURCES.md#french-philosophy-and-theology-wikisource): Bayle's *Dictionnaire*, 7 of 16 volumes of which are proofread, needs its remarks and columns kept apart; look again in a later dump
   for the volumes that the volunteers have not finished. For the German volumes, find the 158 formulas that
   [the archive left empty](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv) in the scans.
-- **German.** Bring in [more volumes of the 1869–1888 *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; seventy are in.
+- **German.** Bring in [more volumes of the *Bibliothek der Kirchenväter*](SOURCES.md#worth-adding) from their scans; seventy-four are in. Next come three books in roman type: the Syriac *Didascalia* (Johannes Flemming, 1904), the *Didache* with the two letters of Clement (Rudolf Knopf, 1920) and three works of Hippolytus from the Georgian (G. Nathanael Bonwetsch, 1904). Of the newer series, only volumes whose translator is known to have died before 1956.
   Label machine readings, review common errors such as `mebr` for `mehr`,
   separate notes and running heads, and export chapters to TEI. Check
   translator dates and pair church histories and councils with their Greek texts (ECC-02).

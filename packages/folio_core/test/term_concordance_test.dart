@@ -112,4 +112,50 @@ void main() {
       expect(roundTrip.attestationsFor('active-intellect', language: 'la').single.ref, '1.2');
     },
   );
+
+  test('real jrb tags preserve source script and rank direct spelling over conversion', () {
+    final terms = TerminologyConcordance();
+    final concept = terms.lookup('intellectus agens').single;
+    final result = terms.extractAttestations([
+      _pack('guide', 'Guide', 'jrb-Hebr', '2.4', 'פי אלעקל אלפעאל ואלנבוה'),
+    ], concept).single;
+    expect(result.language, 'jrb-Hebr');
+    expect(result.matchedForm, 'אלעקל אלפעאל');
+    expect(result.note, isEmpty);
+    terms.addAttestation(result);
+    expect(terms.attestationsFor(concept.id, language: 'jrb'), [result]);
+    expect(terms.attestationsFor(concept.id, language: 'ar'), isEmpty);
+  });
+
+  test('unlisted script variants are candidates and retain their actual source spelling', () {
+    final terms = TerminologyConcordance();
+    final concept = terms.lookup('causa prima').single;
+    final result = terms.extractAttestations([
+      _pack('cause', 'Cause', 'jrb', '7', 'אלסבב אלאול'),
+    ], concept).single;
+    expect(result.matchedForm, 'אלסבב אלאול');
+    expect(result.status, TermReviewStatus.candidate);
+    expect(result.note, contains('script key'));
+  });
+
+  test('match whole words and keep late pointed forms in their source excerpt', () {
+    final terms = TerminologyConcordance();
+    final concept = terms.lookup('intellectus agens').single;
+    const source = 'Intelléctus  AGĒNS';
+    final passage = "${'📚 scholium ' * 60}($source), ${'de anima ' * 60}";
+    final matches = terms.extractAttestations([
+      _pack('prefix', 'A', 'lat', '1', 'praeintellectus agens'),
+      _pack('suffix', 'B', 'la', '2', 'intellectus agensque'),
+      _pack('stop', 'C', 'la', '3', 'Intellectus. Agens'),
+      _pack('actual', 'D', 'la', '4', passage),
+    ], concept);
+    final hit = matches.single;
+    expect(hit.editionId, 'actual');
+    expect(hit.matchedForm, source);
+    expect(hit.passageExcerpt, contains(source));
+    expect(hit.passageExcerpt, startsWith('…'));
+    expect(hit.passageExcerpt, endsWith('…'));
+    expect(hit.passageExcerpt.runes, isNot(contains(0xfffd)));
+    expect(hit.passageExcerpt.length, lessThanOrEqualTo(242));
+  });
 }

@@ -748,6 +748,8 @@ def main() -> int:
         restore(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_vn_spanish import restore as restore_vn_spanish
     restore_vn_spanish(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_hymns import restore as restore_mtp_hymns
+    restore_mtp_hymns(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.

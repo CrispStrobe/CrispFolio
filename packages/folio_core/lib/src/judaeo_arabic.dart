@@ -9,6 +9,11 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'fold.dart';
+
+/// Whether [language] is Judaeo-Arabic (`jrb`, with optional subtags).
+bool isJudaeoArabic(String language) => language.split('-').first == 'jrb';
+
 /// Direction of a Judaeo-Arabic script conversion.
 enum JudaeoArabicDirection {
   /// Hebrew-script Judaeo-Arabic → Arabic script.
@@ -44,6 +49,9 @@ class ScriptAmbiguity {
 
   /// All plausible target readings (always includes [chosen] first).
   final List<String> alternatives;
+
+  /// Human-readable summary such as `צ → ص / ض`.
+  String get summary => '$sourceText → ${alternatives.join(' / ')}';
 }
 
 /// One reversible segment mapping an exact slice of [source] to a slice of
@@ -86,8 +94,13 @@ class ReversibleScriptView {
   final List<ScriptSegment> segments;
   final List<ScriptAmbiguity> ambiguities;
 
+  bool get hasAmbiguities => ambiguities.isNotEmpty;
+
   /// Restores the exact original source code points from [segments].
   String restoreSource() => [for (final s in segments) s.sourceSlice].join();
+
+  /// Alias for [restoreSource].
+  String restore() => restoreSource();
 
   /// Maps a rendered offset back to the exact enclosing [ScriptSegment].
   ScriptSegment? segmentAtRendered(int offset) {
@@ -101,11 +114,11 @@ class ReversibleScriptView {
 /// Converts Hebrew-script Judaeo-Arabic to Arabic script reversibly.
 ///
 /// Dotted Judaeo-Arabic diacritics (upper dot U+05C4, rafe U+05BF, geresh
-/// U+05F3, dot above U+0307, diaeresis U+0308 for `ה̈` → `ة`) are mapped
-/// unambiguously; undotted polyvalent letters (`ג`, `ד`, `כ`/`ך`, `צ`/`ץ`, `ט`,
-/// `ת`, word-final `ה`) are flagged in [ReversibleScriptView.ambiguities].
-/// Non-Hebrew segments (Arabic, Latin, numbers, punctuation, whitespace) and
-/// marks are passed through intact.
+/// U+05F3, dot above U+0307, diaeresis U+0308 for `ה̈` → `ة`, shin/sin dots
+/// U+05C1/U+05C2) are mapped unambiguously; undotted polyvalent letters
+/// (`ג`, `ד`, `כ`/`ך`, `צ`/`ץ`, `ט`, `ת`, word-final `ה`) are flagged in
+/// [ReversibleScriptView.ambiguities]. Non-Hebrew segments (Arabic, Latin,
+/// numbers, punctuation, whitespace) and marks are passed through intact.
 ReversibleScriptView judaeoArabicToArabic(String source) {
   final out = StringBuffer();
   final segments = <ScriptSegment>[];
@@ -136,6 +149,8 @@ ReversibleScriptView judaeoArabicToArabic(String source) {
     var j = i + 1;
     var hasDot = false;
     var hasDiaeresis = false;
+    var shinDot = false;
+    var sinDot = false;
     final preservedMarks = StringBuffer();
     while (j < source.length) {
       final u = source.codeUnitAt(j);
@@ -144,6 +159,12 @@ ReversibleScriptView judaeoArabicToArabic(String source) {
         j++;
       } else if (u == 0x0308) {
         hasDiaeresis = true;
+        j++;
+      } else if (u == 0x05C1) {
+        shinDot = true;
+        j++;
+      } else if (u == 0x05C2) {
+        sinDot = true;
         j++;
       } else if (_isHebrewMark(u)) {
         preservedMarks.writeCharCode(u);
@@ -158,6 +179,8 @@ ReversibleScriptView judaeoArabicToArabic(String source) {
       ch,
       dotted: hasDot,
       diaeresis: hasDiaeresis,
+      shinDot: shinDot,
+      sinDot: sinDot,
       wordFinal: isWordFinal,
     );
     final rendered = '$chosen$preservedMarks';
@@ -197,7 +220,7 @@ ReversibleScriptView judaeoArabicToArabic(String source) {
   );
 }
 
-/// Converts Arabic-script text to Classical Judaeo-Arabic in Hebrew script
+/// Converts Arabic script to Hebrew-script Judaeo-Arabic (Blau standard)
 /// reversibly, preserving final Hebrew letterforms (`ך`, `ם`, `ן`, `ף`, `ץ`),
 /// Arabic diacritics (harakat), and mixed-script text.
 ///
@@ -306,6 +329,108 @@ Set<String> judaeoArabicSearchKeys(String query) {
   return keys;
 }
 
+final _wildcardPattern = RegExp('[*?]');
+
+String _foldPreservingWildcards(String value, String language) =>
+    value.splitMapJoin(_wildcardPattern, onNonMatch: (s) => fold(s, language));
+
+bool _containsArabic(String s) {
+  for (var i = 0; i < s.length; i++) {
+    if (_isArabicLetter(s.codeUnitAt(i))) return true;
+  }
+  return false;
+}
+
+bool _containsHebrew(String s) {
+  for (var i = 0; i < s.length; i++) {
+    if (_isHebrewLetter(s.codeUnitAt(i))) return true;
+  }
+  return false;
+}
+
+/// Generates folded cross-script search forms for [Query] execution between
+/// Arabic and Judaeo-Arabic editions.
+///
+/// - On a `jrb` pack, Arabic-script queries expand to folded Hebrew-script
+///   Judaeo-Arabic forms (covering classical `ג` and Maghrebi `ע` for `غ`,
+///   final `ء` elision, and `ة` as `ה`/`ת`).
+/// - On an Arabic-family pack, Hebrew-script Judaeo-Arabic queries expand up to
+///   [maxVariants] folded Arabic-script candidates while retaining the folded
+///   Hebrew query so embedded Hebrew quotations remain searchable.
+List<String> judaeoArabicSearchForms(
+  String query, {
+  required String targetLanguage,
+  int maxVariants = 16,
+}) {
+  final baseFold = _foldPreservingWildcards(query, targetLanguage);
+  if (isJudaeoArabic(targetLanguage) && _containsArabic(query)) {
+    final variants = <String>{baseFold};
+    final options = <List<String>>[];
+    final view = arabicToJudaeoArabic(query, dotted: false);
+    for (var i = 0; i < view.segments.length; i++) {
+      final seg = view.segments[i];
+      if (seg.sourceSlice.isEmpty) continue;
+      final cu = seg.sourceSlice.codeUnitAt(0);
+      if (cu == 0x063A) {
+        options.add(const ['ג', 'ע']);
+      } else if (cu == 0x0621 && i == view.segments.length - 1) {
+        options.add(const ['', 'א']);
+      } else if (cu == 0x0629) {
+        options.add(const ['ה', 'ת']);
+      } else if (_isArabicMark(cu)) {
+        continue;
+      } else {
+        options.add([_foldPreservingWildcards(seg.renderedSlice, 'jrb')]);
+      }
+    }
+    _expand(options, maxVariants, (s) => variants.add(_foldPreservingWildcards(s, 'jrb')));
+    return variants.toList(growable: false);
+  }
+
+  if (familyOf(targetLanguage) == 'arabic' && _containsHebrew(query)) {
+    final variants = <String>{baseFold};
+    final view = judaeoArabicToArabic(query);
+    final ambByOffset = {for (final a in view.ambiguities) a.sourceOffset: a.alternatives};
+    final options = <List<String>>[];
+    for (final seg in view.segments) {
+      if (seg.sourceSlice.isNotEmpty && _isHebrewMark(seg.sourceSlice.codeUnitAt(0))) continue;
+      final alts = ambByOffset[seg.sourceStart];
+      if (alts != null && alts.length > 1) {
+        final distinct = <String>{
+          for (final alt in alts) _foldPreservingWildcards(alt, targetLanguage),
+        }.toList();
+        options.add(distinct);
+      } else {
+        options.add([_foldPreservingWildcards(seg.renderedSlice, targetLanguage)]);
+      }
+    }
+    _expand(options, maxVariants, (s) => variants.add(_foldPreservingWildcards(s, targetLanguage)));
+    return variants.toList(growable: false);
+  }
+
+  return [baseFold];
+}
+
+void _expand(List<List<String>> slots, int limit, void Function(String) emit) {
+  var emitted = 0;
+  final parts = List<String>.filled(slots.length, '');
+  void walk(int idx) {
+    if (emitted >= limit) return;
+    if (idx == slots.length) {
+      emit(parts.join());
+      emitted++;
+      return;
+    }
+    for (final choice in slots[idx]) {
+      parts[idx] = choice;
+      walk(idx + 1);
+      if (emitted >= limit) return;
+    }
+  }
+
+  walk(0);
+}
+
 bool _isHebrewLetter(int u) => u >= 0x05D0 && u <= 0x05EA;
 bool _isHebrewMark(int u) => (u >= 0x0591 && u <= 0x05C7) || u == 0x0307 || u == 0x0308;
 bool _isArabicLetter(int u) =>
@@ -316,6 +441,8 @@ bool _isArabicMark(int u) => (u >= 0x064B && u <= 0x065F) || u == 0x0670 || u ==
   String ch, {
   required bool dotted,
   required bool diaeresis,
+  required bool shinDot,
+  required bool sinDot,
   required bool wordFinal,
 }) {
   return switch (ch) {
@@ -324,7 +451,7 @@ bool _isArabicMark(int u) => (u >= 0x064B && u <= 0x065F) || u == 0x0670 || u ==
     'ג' => dotted ? ('غ', const ['غ', 'ج']) : ('ج', const ['ج', 'غ']),
     'ד' => dotted ? ('ذ', const ['ذ']) : ('د', const ['د', 'ذ']),
     'ה' =>
-      diaeresis
+      diaeresis || dotted
           ? ('ة', const ['ة'])
           : wordFinal
           ? ('ه', const ['ه', 'ة'])
@@ -339,12 +466,12 @@ bool _isArabicMark(int u) => (u >= 0x064B && u <= 0x065F) || u == 0x0670 || u ==
     'מ' || 'ם' => ('م', const ['م']),
     'נ' || 'ן' => ('ن', const ['ن']),
     'ס' => ('س', const ['س']),
-    'ע' => ('ع', const ['ع']),
+    'ע' => dotted ? ('غ', const ['غ']) : ('ع', const ['ع']),
     'פ' || 'ף' => ('ف', const ['ف']),
     'צ' || 'ץ' => dotted ? ('ض', const ['ض']) : ('ص', const ['ص', 'ض']),
     'ק' => ('ق', const ['ق']),
     'ר' => ('ر', const ['ر']),
-    'ש' => ('ش', const ['ش']),
+    'ש' => sinDot ? ('س', const ['س']) : ('ش', const ['ش']),
     'ת' => dotted ? ('ث', const ['ث']) : ('ت', const ['ت', 'ث']),
     _ => (ch, [ch]),
   };

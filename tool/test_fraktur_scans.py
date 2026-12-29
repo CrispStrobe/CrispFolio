@@ -9,7 +9,9 @@ from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fraktur_scans'))
 import chap  # noqa: E402
 import greek  # noqa: E402
+import hanging  # noqa: E402
 import hocr  # noqa: E402
+import italic  # noqa: E402
 import roman  # noqa: E402
 import scan  # noqa: E402
 import tall  # noqa: E402
@@ -570,6 +572,72 @@ class FrakturScans(unittest.TestCase):
         page = '<pagequality level="%d" user="" />\'\'\'Das\'\'\' Thal, die Eßluſt'
         self.assertEqual(wikisource_words.words(page % 3), ['Das', 'Thal', 'die', 'Eßlust'])
         self.assertIsNone(wikisource_words.words(page % 1))
+
+    def test_a_second_reading_mends_the_first(self):
+        W = lambda *t, y=100: [(100 + 200 * i, y, 280 + 200 * i, y + 40, x) for i, x in enumerate(t)]
+        sure = {'fremde', 'Lehre', 'vergehen'}.__contains__
+        got = roman.letters(W('die', 'iremde', 'Lehre.'), W('die', 'fremde', 'Lehre.'), sure, sure)
+        self.assertEqual([w[4] for w in got], ['die', 'fremde', 'Lehre.'])
+        # a word divided between two lines
+        two = [(900, 100, 1000, 140, 'ver-'), (100, 170, 280, 210, 'zehen')]
+        got = roman.divided(
+            two, roman.collections.defaultdict(list, {3: [(900, 100, 1000, 140, 'ver-')], 4: [(100, 170, 280, 210, 'gehen')]}), sure, sure
+        )
+        self.assertEqual([w[4] for w in got], ['ver-', 'gehen'])
+        # stains: marks before a small letter that the other reading lacks
+        got = roman.specks(W('der.', 'Geist:', 'ward', 'müde.'), W('der', 'Geist', 'ward', 'müde.'))
+        self.assertEqual([w[4] for w in got], ['der', 'Geist', 'ward', 'müde.'])
+        got = roman.commas(W('Er', 'ging,', 'Dann', 'kam,', 'wer', 'rief,', 'Paulus'), W('Er', 'ging.', 'Dann', 'kam,', 'wer', 'rief,', 'Paulus'))
+        self.assertEqual(got, ['Er', 'ging.', 'Dann', 'kam,', 'wer', 'rief,', 'Paulus'])
+
+    def test_a_name_in_spaced_letters(self):
+        W = [(100 + 60 * i, 100, 150 + 60 * i, 140, x) for i, x in enumerate(('M', 'a', 'rkion', 'sagt'))]
+        self.assertEqual([w[4] for w in roman.spaced(W, {'Markion', 'sagt'}.__contains__)], ['Markion', '', '', 'sagt'])
+
+    def test_numbers_of_lines_in_verses(self):
+        w = {'id': 'x', 'starts': [[1, 5, 'Lied', 0, 10]], 'end': 5, 'volume': 'v', 'lines': True}
+        with mock.patch.object(tei, 'stream', lambda v, a, z, **k: ([(a, 'p', 'Lob sei dir, (5) der du kamst, (10) und Dank.')], [])):
+            self.assertEqual(tei.speeches('v', w)[0][3], [(None, ['Lob sei dir, der du kamst, und Dank.'])])
+
+    def test_the_margin_with_the_numbers_of_stanzas(self):
+        row = lambda y, *W: (None, (W[0][0], y, 900, y + 40), [(None, (x, y, x + (150 if t[0].isalpha() else 40), y + 40), t) for x, t in W])
+        L = [row(300 + 60 * i, (200, 'und'), (380, 'weiter')) for i in range(8)]
+        L[3] = row(480, (130, '2.'), (200, 'Der'), (380, 'Herr'))
+        with mock.patch.object(hanging, 'ink', lambda im, k, x0, y0, x1, y1: 99 * (y0 > 470 and y1 < 530 and x1 > 150)):
+            self.assertEqual(hanging.margin(L, None, 1, 115), ([3], 200))
+
+    def test_the_sign_of_a_paragraph(self):
+        W = lambda *t: [(None, (900 + 60 * i, 300, 940 + 60 * i, 340), x) for i, x in enumerate(t)]
+        for t, number in ((('$', '4.', '|'), '4'), (('§', '5.'), '5'), (('8', '3.'), '3'), (('Ss', '1:'), '1'), (('$:2,', ';'), '2'), (('§',), '')):
+            self.assertEqual(italic.paragraph(W(*t)), number)
+        self.assertIsNone(italic.paragraph(W('werden,')))
+        self.assertIsNone(italic.paragraph([]))
+        # the notes at the foot stand in smaller type
+        L = [(None, (100, 0, 100 + n * 30, 40), W('x' * 30)) for n in (30, 30, 24, 24)]
+        self.assertEqual(italic.foot(L, 30, [False] * 4), 2)
+
+    def test_three_readings_vote_on_the_stops(self):
+        W = lambda *t: [(100 + 200 * i, 100, 280 + 200 * i, 140, x) for i, x in enumerate(t)]
+        for ours, first, third, right in (
+            ('kam;', 'kam,', 'kam:', 'kam,'),
+            ('kam.', 'kam,', 'kam,', 'kam,'),
+            ('kam.', 'kam,', 'kam.', 'kam.'),
+            ('kam.', 'kam.“', 'kam.‘', 'kam.“'),
+            ('Ich', '„Ich', '‚Ich', '„Ich'),
+            ('-Wort', 'Wort', 'Wort', 'Wort'),
+        ):
+            self.assertEqual(roman.votes(W('er', ours), W('er', first), W('er', third)), ['er', right])
+
+    def test_names_whose_marks_no_model_reads(self):
+        text = [line(300 + 70 * i, 'Da ſprach Schäpür, der Kö⸗' if i % 2 else 'nig, zu Schäpürs Leuten') for i in range(20)]
+        with (
+            mock.patch.object(scan, 'corrections', lambda f: {'v': {'Schäpür(s?)': r'Schâpûr\1'}} if f == 'names' else {}),
+            mock.patch.object(scan, 'norms', lambda *_: (28.0, 70, 25.0, 60)),
+            mock.patch.object(scan, 'place', lambda *_: __file__),
+            mock.patch.object(scan, 'even', lambda *_: (SIZE, text, 1)),
+        ):
+            rows, _ = scan.stream('v', 1, 1)
+        self.assertIn('Schâpûr, der König, zu Schâpûrs Leuten', ' '.join(t for _, _, t in rows))
 
     def test_the_works_name_their_volumes(self):
         d = tei.listed()

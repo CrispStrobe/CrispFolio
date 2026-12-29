@@ -7,13 +7,23 @@ const _yoga = {
   'mtp-sanskrit-b.bhoja.rajamartanda',
 };
 
+final _cts = RegExp(r'^((?:phi\d+\.phi\d+|tlg\d+\.tlg\d+))\.perseus-[a-z]{3}\d+$');
+final _numbered = RegExp(r'^\d+[A-Za-z]?(?:\.\d+[A-Za-z]?)*$');
+
+bool _sameCts(PackInfo a, PackInfo b) {
+  if (a.references != b.references || a.numbering != b.numbering) return false;
+  final work = _cts.firstMatch(a.id)?[1];
+  return work != null && work == _cts.firstMatch(b.id)?[1];
+}
+
 /// Only offer editions with a known common addressing scheme. The two
 /// Sanskrit commentaries share numbered base-text quotations only.
 bool canSwitchEdition(PackInfo a, PackInfo b) =>
     a.id != b.id &&
     (_histories.contains(a.id) && _histories.contains(b.id) ||
         _yoga.contains(a.id) && _yoga.contains(b.id) ||
-        sharesWrootChunks(a, b));
+        sharesWrootChunks(a, b) ||
+        _sameCts(a, b));
 
 final _repeated = RegExp(r'~[0-9]+$');
 final _sutra = RegExp(r'^ys\.[1-4]\.[1-9]\d*$');
@@ -25,6 +35,7 @@ final _section = RegExp(r'^([1-9]\.[1-9]\d*)[A-Z]?\.[1-9]\d*$');
 class _Addresses {
   _Addresses(Pack pack) {
     final id = pack.info.id;
+    final perseus = _cts.hasMatch(id);
     for (var i = 0; i < pack.passageCount; i++) {
       final ref = pack.refs[i];
       if (ref.isEmpty) continue;
@@ -42,10 +53,27 @@ class _Addresses {
           if (chapter == null) continue;
           (chapters[chapter] ??= []).add(i);
         }
+      } else if (perseus) {
+        if (!_numbered.hasMatch(ref)) continue;
+        final dot = ref.lastIndexOf('.');
+        levels.add(ref.split('.').length);
+        if (dot > 0) (chapters[ref.substring(0, dot)] ??= []).add(i);
       }
       // A repeated address cannot select a unique passage in either direction.
       unique[ref] = unique.containsKey(ref) ? -1 : i;
     }
+  }
+
+  final levels = <int>{};
+
+  /// Do not project a missing section to a parent in a mixed-depth edition.
+  bool oneLevelAbove(_Addresses other) =>
+      levels.length == 1 && other.levels.length == 1 && levels.single + 1 == other.levels.single;
+
+  List<int>? group(Pack pack, String key) {
+    final positions = chapters[key];
+    if (positions == null || positions.any((p) => unique[pack.refs[p]] != p)) return null;
+    return positions;
   }
 
   final unique = <String, int>{};
@@ -63,19 +91,27 @@ _Addresses _addresses(Pack pack) => _index[pack] ??= _Addresses(pack);
   int passage,
   Pack target,
 ) {
-  if (passage < 0 || passage >= source.passageCount || !canSwitchEdition(source.info, target.info))
+  if (passage < 0 ||
+      passage >= source.passageCount ||
+      !canSwitchEdition(source.info, target.info)) {
     return null;
+  }
   final ref = source.refs[passage];
-  if (_addresses(source).unique[ref] != passage) return null;
-  final other = _addresses(target);
-  if (source.info.id == _macaulay) {
-    final group = other.chapters[ref];
-    if (group == null || group.any((i) => other.unique[target.refs[i]] != i)) return null;
+  final here = _addresses(source), other = _addresses(target);
+  if (here.unique[ref] != passage) return null;
+  if (source.info.id == _macaulay || here.oneLevelAbove(other)) {
+    final group = other.group(target, ref);
+    if (group == null) return null;
     return (reference: ref, passages: List<int>.unmodifiable(group), exact: false);
   }
-  final exact = target.info.id != _macaulay;
-  final key = exact ? ref : _section.firstMatch(ref)!.group(1)!;
+  var key = ref;
+  if (target.info.id == _macaulay || other.oneLevelAbove(here)) {
+    key = target.info.id == _macaulay
+        ? _section.firstMatch(ref)!.group(1)!
+        : ref.substring(0, ref.lastIndexOf('.'));
+    if (here.group(source, key) == null) return null;
+  }
   final hit = other.unique[key];
   if (hit == null || hit < 0) return null;
-  return (reference: key, passages: [hit], exact: exact);
+  return (reference: key, passages: [hit], exact: key == ref);
 }

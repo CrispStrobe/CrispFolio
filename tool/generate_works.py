@@ -1494,8 +1494,12 @@ def sefaria_vocalized():
 
 def sefaria_files(collection, snapshot='sefaria_bible_works'):
     data = json.loads(read(f'{HERE}/tool/{snapshot}.json'))
+    rights = runpy.run_path(f'{HERE}/tool/judaica_rights_holds.py')
+    holds = rights['holds'](f'{HERE}/tool')
     for w in data['works']:
         if w['collection'] != collection:
+            continue
+        if rights['direct_held'](holds, f"{collection}.{w['id']}", w):
             continue
         w['files'] = {code: {**data.get('usual', {}), **f} for code, f in w['files'].items()}
         # Beside a file without a name, there is only the text that it explains, for the places.
@@ -1697,9 +1701,9 @@ def mtp_editions(*modules):
 COLLECTIONS = {
     **({'mtp-classics-a': lambda: mtp_editions('publish_mtp_macaulay')}
        if os.path.exists(HERE + '/tool/mtp_macaulay_revision.json') else {}),
-    **({'mtp-sanskrit-a': lambda: mtp_editions('mirror_mtp_ambuda', 'mirror_mtp_shankara', 'mirror_mtp_venkatesha')}
+    **({'mtp-sanskrit-a': lambda: mtp_editions('mirror_mtp_ambuda', 'mirror_mtp_shankara', 'mirror_mtp_venkatesha', 'mirror_mtp_hymns')}
        if any(os.path.exists(HERE + '/tool/mtp_' + batch + '_revision.json')
-              for batch in ('ambuda_a01', 'shankara_a01', 'venkatesha_a01')) else {}),
+              for batch in ('ambuda_a01', 'shankara_a01', 'venkatesha_a01', 'hymns_a01')) else {}),
     **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit')}
        if os.path.exists(HERE + '/tool/mtp_sarit_b01_revision.json') else {}),
     'arabic-vocalized': arabic_vocalized,
@@ -1711,6 +1715,7 @@ COLLECTIONS = {
     'vetera-library-b': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-b'),
     'reformed-library-a': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-a'),
     'reformed-library-b': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-b'),
+    'neoplatonic': lambda: runpy.run_path(HERE + '/tool/neoplatonic_index.py')['rows'](),
     **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),
     **({'vn-spanish-wikisource': lambda: runpy.run_path(HERE + '/tool/vn_spanish_index.py')['rows']()}

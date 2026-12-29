@@ -1,7 +1,7 @@
 {
   "checked": "2026-12-28",
   "hf_revision": "5b80c02da41c3074e8b9d6c62952dbba4d87b460",
-  "status": "active-exposure-confirmed; quarantine pending",
+  "status": "quarantined",
   "records": [
     {
       "id": "proclus/elementatio-theologica-proclus/vetera-novis/grc-tei",
@@ -20,5 +20,30 @@
       "manifest": true
     }
   ],
-  "action": "Run python tool/vn_legacy_holds.py --publish with existing HF secret in next VN publication job; verify current raw paths and catalog/manifest absence. Preserve all history and independent replacements; no rights clearance implied."
+  "action": "Both held raw paths and active catalogue records were removed. Retain the immutable historical receipts and exclude both identities from reacquisition and reader offers.",
+  "verified": "2026-12-29",
+  "quarantine_revision": "d1ef189a2ae83bb7ec3fbb96f3214461e62f191e",
+  "run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291",
+  "quarantine": {
+    "checked": "2026-12-29",
+    "run": 52407236291,
+    "prior_revision": "53879f98fbbf37d88e2d05e9874eb2b66d1fc68d",
+    "hf_revision": "d1ef189a2ae83bb7ec3fbb96f3214461e62f191e",
+    "audit": "audit/vn-legacy-hold-242b18cf2ebb15eff47f7c329b317f0b102d6ccdb59a4751bd27842842563457.json",
+    "verified": "Independent HF file lookup returned both paths missing. Audit bytes matched. Compared complete sources, variants and manifest to the parent after removing the two held identities and their otherwise unused sources. All other records were identical.",
+    "counts_before_after": {
+      "sources": [
+        4472,
+        4470
+      ],
+      "variants": [
+        4973,
+        4971
+      ],
+      "manifest": [
+        4973,
+        4971
+      ]
+    }
+  }
 }

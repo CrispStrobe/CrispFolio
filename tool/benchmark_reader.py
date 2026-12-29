@@ -60,6 +60,22 @@ def measure_page(page, url, mobile, commit, lookup_only):
     download = button("Download al-Munqidh")
     download.wait_for(state="visible")
     result = {"mobile": mobile, "cold_ms": elapsed(start)}
+    # Snapshot before downloading any book. Worker and renderer files do not
+    # identify the application entry point.
+    result["startup"] = page.evaluate("""() => {
+      const all = performance.getEntriesByType('resource');
+      const files = all.filter(r => ['main.dart.wasm','main.dart.js','main.dart.mjs',
+        'flutter_bootstrap.js','skwasm.wasm','skwasm_heavy.wasm','canvaskit.wasm']
+        .includes(new URL(r.name).pathname.split('/').pop()));
+      return {
+        navigation_ms: Math.round(performance.getEntriesByType('navigation')[0].responseEnd),
+        requests: all.length,
+        encoded_bytes: all.reduce((n,r) => n + r.encodedBodySize, 0),
+        files: files.map(r => ({file: new URL(r.name).pathname.split('/').pop(),
+          start_ms: Math.round(r.startTime), end_ms: Math.round(r.responseEnd),
+          bytes: r.encodedBodySize, via: r.initiatorType})),
+      };
+    }""")
     start = tap(download)
     button(r"Details of 1\.1$").wait_for(state="visible")
     result["open_ms"] = elapsed(start)

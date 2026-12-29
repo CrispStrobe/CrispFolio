@@ -16,10 +16,10 @@ HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "
 # These generated works carry path|revision|digest. HQ rows use a different
 # order. Keep the two formats explicit so a missing digest cannot pass.
 WITNESS_PREFIXES = (
-    "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-", "vn-independent-replacements.", "vn-spanish-wikisource.",
+    "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-",
+    "neoplatonic.", "vn-independent-replacements.", "vn-spanish-wikisource.",
     "reformed-library-", "ref-transcriptions.", "zwingli-oll.",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
-    "ref-transcriptions.", "zwingli-oll.",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
     "lta-annotated.", "medieval-tei-research.lta-", "author-expansion.", "otzar-",
 )
@@ -29,7 +29,7 @@ CHECK_LICENCE = HQ | DIGEST_FIRST | {
     "reformed_library_a", "reformed_library_b", "ref_transcriptions", "zwingli_oll",
     "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
     "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated",
-    "vn_independent_replacements", "vn_spanish_wikisource", "ref_transcriptions", "zwingli_oll",
+    "neoplatonic", "vn_independent_replacements", "vn_spanish_wikisource",
 }
 
 

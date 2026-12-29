@@ -642,7 +642,15 @@ void main() {
 
   test('the library of Sefaria has works of one file or of many', () async {
     final law = await worksOf(named('hebrew-law'));
-    expect(law, hasLength(184));
+    expect(law, hasLength(180));
+    // Keep editions pending rights review out of the reader and commentary list.
+    const held = {
+      'hebrew-law.ben-ish-hai-laws',
+      'hebrew-law.biur-halacha',
+      'hebrew-law.mateh-efrayim',
+      'hebrew-law.shev-shmateta',
+    };
+    expect(law.map((work) => work.id).where(held.contains), isEmpty);
     final tur = law.singleWhere((w) => w.id == 'hebrew-law.tur-orach-chayim');
     final one = await named('hebrew-law').entry(tur).build((uri, {range}) async {
       expect(uri.path, contains('/Tur/Hebrew/Orach%20Chaim'));
@@ -874,7 +882,7 @@ void main() {
             ].single,
           ).length,
       ],
-      [16, 14, 8, 16],
+      [15, 14, 8, 16],
     );
     // Those that are placed by the text beside them stand beside it, and no others.
     final parts = [
@@ -892,7 +900,6 @@ void main() {
         for (final w in law)
           if (RegExp(r'^=.*\|[^=|]+=Halakhah/(?:Shulchan%20Arukh|Tur)/').hasMatch(w.place) ||
               // These have the numbers of the sections themselves.
-              w.id == 'hebrew-law.biur-halacha' ||
               RegExp(
                 r'^hebrew-law\.(?:bach|beit-yosef|drisha|prisha)-choshen-mishpat$',
               ).hasMatch(w.id) ||
@@ -1976,10 +1983,13 @@ void main() {
       expect(path, endsWith('-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
-      await expectLater(entry.build((uri, {range}) async {
-        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
-        return utf8.encode('wrong source');
-      }), throwsFormatException);
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
     }
   });
 
@@ -1996,10 +2006,13 @@ void main() {
       expect(path, endsWith('-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
-      await expectLater(entry.build((uri, {range}) async {
-        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
-        return utf8.encode('wrong source');
-      }), throwsFormatException);
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('wrong source');
+        }),
+        throwsFormatException,
+      );
     }
   });
 

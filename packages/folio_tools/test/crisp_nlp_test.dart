@@ -15,6 +15,8 @@ void main() {
       'components',
       'distilled',
       'biblical',
+      'biblical-broader',
+      'biblical-library',
     ]);
     expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
       null,
@@ -35,6 +37,38 @@ void main() {
     expect(model.address, endsWith('/hebrew-biblical/he_v3_biblical-q8_0.gguf'));
     expect(crispNlpFor('he'), isNot(same(model)));
     expect(crispNlpOptions('he'), contains(model));
+  });
+
+  test('broader Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-BROADER')!;
+    expect(model.id, 'nlp-he-v3-biblical-broader');
+    expect(model.language, 'he');
+    expect(model.sha256, '00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      'a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader/he_v3_biblical-broader-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('31-book Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-LIBRARY')!;
+    expect(model.id, 'nlp-he-v3-biblical-library');
+    expect(model.language, 'he');
+    expect(model.sha256, '6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library/he_v3_biblical-library-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
   });
 
   test('Qurʾanic Arabic is a distinct optional Arabic model', () {

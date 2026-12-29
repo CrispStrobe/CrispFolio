@@ -1,0 +1,695 @@
+[
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-euthyphro-burnet",
+    "title": "Euthyphro",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg001/tlg0059.tlg001.perseus-grc1.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations. The GLTP XML header names 1906 while the current Perseus header for this identifier says 1905. Exact print impression unresolved.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/euthyphro.txt",
+        "blob": "a2835a57cb0f7d832520645f7ad9adeeb26c9045",
+        "bytes": 64543,
+        "sha256": "fb213beb295486cdb6897d48faa1a1ab0c844c1bd2167bf73958572aba081321",
+        "rows": 674,
+        "filename": "euthyphro.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-apology-burnet",
+    "title": "Apology",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations. The GLTP XML header names 1906 while the current Perseus header for this identifier says 1905. Exact print impression unresolved.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/apology.txt",
+        "blob": "c504e0be1788e7213d1195511e0592dbdd05a200",
+        "bytes": 109819,
+        "sha256": "ef73d4debc3f3717b253e244e6cf4e520f4d84a99f28d9a65ceccb588d6483ce",
+        "rows": 535,
+        "filename": "apology.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-crito-burnet",
+    "title": "Crito",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg003/tlg0059.tlg003.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations. The GLTP XML header names 1906 while the current Perseus header for this identifier says 1905. Exact print impression unresolved.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/crito.txt",
+        "blob": "50120633f615c185844370aa0b2cc953b56ed19d",
+        "bytes": 52055,
+        "sha256": "f2814a82bb8751610a5de0b1efbd7be9e76e7f910e2b3fb209c30b6604d7aff4",
+        "rows": 381,
+        "filename": "crito.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-phaedo-burnet",
+    "title": "Phaedo",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg004/tlg0059.tlg004.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg004/tlg0059.tlg004.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations. The GLTP XML header names 1906 while the current Perseus header for this identifier says 1905. Exact print impression unresolved.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/phaedo.txt",
+        "blob": "3d4f2d23d9d144248da6b92030a85f6a1a71d1f5",
+        "bytes": 276084,
+        "sha256": "1419c92da97b1cac8f43920fe24d1cc210c2fe7f89fdf14a1860a4b8db7293eb",
+        "rows": 1137,
+        "filename": "phaedo.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-symposium-burnet",
+    "title": "Symposium",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg011/tlg0059.tlg011.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/symposium.txt",
+        "blob": "ccaa28e8cf759e9698833eba942c7b86e5314f7a",
+        "bytes": 217309,
+        "sha256": "ab4d27f053722120042b1020aa371217bff47a6edfac1cb64fbf7f0b9d380628",
+        "rows": 1115,
+        "filename": "symposium.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-meno-burnet",
+    "title": "Meno",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg024/tlg0059.tlg024.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/meno.txt",
+        "blob": "3387ff42af99f81273dbd9e473571e5a1a59d01c",
+        "bytes": 127047,
+        "sha256": "412fa10143e85351e85476e1b027a970a5ffd4bf37bfb4c31e3a8af3472e4c71",
+        "rows": 1528,
+        "filename": "meno.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-ion-burnet",
+    "title": "Ion",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg027/tlg0059.tlg027.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg027/tlg0059.tlg027.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/ion.txt",
+        "blob": "a68339c24ae94c09c6c6ad3d123458b871c218c8",
+        "bytes": 49150,
+        "sha256": "cd46eb94d559b592c4bda3e025e1d859c780dba8043f8a4f2f0515575a18b990",
+        "rows": 479,
+        "filename": "ion.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/plato-texts",
+    "id": "gltp-plato-republic-burnet",
+    "title": "Republic",
+    "author": "Plato",
+    "edition": "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)",
+    "credit": "John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.thebritishacademy.ac.uk/documents/5271/14p445.pdf",
+    "base_source": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/orig/perseus/tlg030/tlg0059.tlg030.perseus-grc2.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml",
+    "note": "Burnet (1863–1928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations.",
+    "language": "grc",
+    "source_revision": "3b482c7af8a43444a6e0316f8cb7044a18dbd094",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/plato-texts/blob/3b482c7af8a43444a6e0316f8cb7044a18dbd094/README.md",
+    "readme_blob": "41b64162882fba9da1ddd88ea07e4bad013689d3",
+    "files": [
+      {
+        "path": "text/republic.txt",
+        "blob": "4b4080ae31709994203b367cb009336531a40bfc",
+        "bytes": 1112022,
+        "sha256": "04e961b885f9f76b5ab723405f3190f935159a48793fc571c2e4639672a079fe",
+        "rows": 6555,
+        "filename": "republic.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/enchiridion",
+    "id": "gltp-epictetus-handbook-schenkl",
+    "title": "Enchiridion (Schenkl)",
+    "author": "Epictetus",
+    "edition": "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition",
+    "credit": "Heinrich Schenkl (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.biographien.ac.at/oebl/oebl_S/Schenkl_Heinrich_1859_1919.xml",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0557/tlg002/tlg0557.tlg002.perseus-grc2.xml",
+    "note": "Heinrich Schenkl (1859–1919). Manually segmented Greek text. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",
+    "language": "grc",
+    "source_revision": "308330bd21abec1bce322cf8e955e4ea79f63777",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/enchiridion/blob/308330bd21abec1bce322cf8e955e4ea79f63777/README.md",
+    "readme_blob": "40d24360e9297057e04dbee7e0537a8a6ad110f1",
+    "files": [
+      {
+        "path": "text/enchiridion.txt",
+        "blob": "1281f08fa0115acb14d7f0896e49e7800fefcf40",
+        "bytes": 60241,
+        "sha256": "7dd73037849fe6670bd0a41c584c32253d3eac8c2a6e1e7c0c1880561847bd3d",
+        "rows": 104,
+        "filename": "enchiridion.txt"
+      }
+    ]
+  },
+  {
+    "repo": "jtauber/enchiridion",
+    "id": "gltp-epictetus-handbook-long",
+    "title": "Enchiridion (Long)",
+    "author": "Epictetus",
+    "edition": "George Long, George Bell and Sons, 1890, GLTP reference-text edition",
+    "credit": "George Long (trans.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.loc.gov/item/20007819/",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng3.xml",
+    "note": "George Long (1800–1879). Manually segmented English translation. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",
+    "language": "en",
+    "source_revision": "308330bd21abec1bce322cf8e955e4ea79f63777",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/enchiridion/blob/308330bd21abec1bce322cf8e955e4ea79f63777/README.md",
+    "readme_blob": "40d24360e9297057e04dbee7e0537a8a6ad110f1",
+    "files": [
+      {
+        "path": "text/EN_long.txt",
+        "blob": "6f1dd901dd058999c0703bb2cf137a25d3b35895",
+        "bytes": 43469,
+        "sha256": "d49f0e66576519e698030011e75f38fd33569cbc251b1eeaeae2d4f431507bc3",
+        "rows": 94,
+        "filename": "EN_long.txt"
+      }
+    ],
+    "translator": "George Long"
+  },
+  {
+    "repo": "jtauber/enchiridion",
+    "id": "gltp-epictetus-handbook-higginson",
+    "title": "Enchiridion (Higginson)",
+    "author": "Epictetus",
+    "edition": "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition",
+    "credit": "Thomas Wentworth Higginson (trans.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",
+    "evidence": "https://www.deutsche-biographie.de/12144130X.html",
+    "base_licence_evidence": "https://github.com/PerseusDL/canonical-greekLit/blob/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng4.xml",
+    "note": "Thomas Wentworth Higginson (1823–1911). Manually segmented English translation. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",
+    "language": "en",
+    "source_revision": "308330bd21abec1bce322cf8e955e4ea79f63777",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/jtauber/enchiridion/blob/308330bd21abec1bce322cf8e955e4ea79f63777/README.md",
+    "readme_blob": "40d24360e9297057e04dbee7e0537a8a6ad110f1",
+    "files": [
+      {
+        "path": "text/EN_higginson.txt",
+        "blob": "3003f72c83fdc54f457e1b69aa99236c68bd865e",
+        "bytes": 36890,
+        "sha256": "98be79d9e190a6c39eefa6d9c916208d47ca282743eb1920b4d9e1f0d8d8aa02",
+        "rows": 93,
+        "filename": "EN_higginson.txt"
+      }
+    ],
+    "translator": "Thomas Wentworth Higginson"
+  },
+  {
+    "repo": "fhardison/rouse-a-greek-boy-at-home",
+    "id": "gltp-rouse-greek-boy-1909",
+    "title": "A Greek Boy at Home",
+    "author": "William Henry Denham Rouse",
+    "edition": "London, Blackie, 1909. Binns transcription formatted by Hardison",
+    "credit": "W. H. D. Rouse, Nathan Binns, Fletcher Hardison, Dave Maddock and Christoph Jasinski",
+    "evidence": "https://archive.org/details/greekboyathomest01rousuoft",
+    "note": "Rouse (1863–1950). Independent OCR by Nathan Binns in the repository’s reference-text version. Source formatting, notes and inline markers retained. Separate corrected Markdown witness excluded.",
+    "language": "grc",
+    "source_revision": "bcf0a64c868995d25a616332061a9366fd8d34a9",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/fhardison/rouse-a-greek-boy-at-home/blob/bcf0a64c868995d25a616332061a9366fd8d34a9/README.md",
+    "readme_blob": "30c1d6ad581929a337e7eb18226d2d730fa9ef6c",
+    "files": [
+      {
+        "path": "src/rouse_text.txt",
+        "blob": "997419b4accce4d02444371340134fc29c4e6ee1",
+        "bytes": 380805,
+        "sha256": "120832ae02dd212dfb90de972a4baf907019a06e5f771fd10854749e97afc401",
+        "rows": 2835,
+        "filename": "rouse_text.txt"
+      }
+    ],
+    "format": "ref-text-spaced",
+    "passages": 2128
+  },
+  {
+    "repo": "IvyJL/colson-stories",
+    "id": "gltp-colson-stories-1908",
+    "title": "Stories and Legends (selected readings)",
+    "author": "Francis Henry Colson",
+    "edition": "1908 as identified by the GLTP project. Partial transcription",
+    "credit": "F. H. Colson, Ivy Livingston and Miriam Kamil",
+    "evidence": "https://en.wikisource.org/wiki/Author:Francis_Henry_Colson",
+    "base_source": "https://greek-learner-texts.org/texts/",
+    "note": "Colson (1857–1943). Partial witness with 29 readings (1–28 and 30), preserved line markup and hyphens. File 17 repeats the source labels of file 1. No vocabulary or exercises. Upstream identifies a Google Books scan without a stable scan ID.",
+    "language": "grc",
+    "source_revision": "b8353dd41539997c34dc402ad6b2b8a3213d3303",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/IvyJL/colson-stories/blob/b8353dd41539997c34dc402ad6b2b8a3213d3303/README.md",
+    "readme_blob": "2d8594943412d6b1dddafcba6ca2d607091697f9",
+    "files": [
+      {
+        "path": "text/colson.01.01.txt",
+        "blob": "105a78d17cb04556da1c61cda08be03bc613a86f",
+        "bytes": 1036,
+        "sha256": "d74ff4b17ee3de00607a6430590fe8796e105e41e79c55cb953b3787a81bbbcf",
+        "rows": 2,
+        "filename": "colson.01.01.txt"
+      },
+      {
+        "path": "text/colson.01.02.txt",
+        "blob": "b343196244862ceb0e21c5c834e3308899b77021",
+        "bytes": 736,
+        "sha256": "719f05f87347d95ab5da90363c391fa7d8a8d53fc1fec763890b4396b788b3b1",
+        "rows": 2,
+        "filename": "colson.01.02.txt"
+      },
+      {
+        "path": "text/colson.01.03.txt",
+        "blob": "a28716c95cc3312c1b5c0ec4a7f0bf3d568a5a34",
+        "bytes": 893,
+        "sha256": "884df4de77df7633172f4ea16bb8f10bff119aea5949405ad62c141d310d5ea6",
+        "rows": 2,
+        "filename": "colson.01.03.txt"
+      },
+      {
+        "path": "text/colson.01.04.txt",
+        "blob": "a1e8c85327030770b1130084e3c470492654a05c",
+        "bytes": 524,
+        "sha256": "26671fa1b7d303696fa76d52c2c4a7a0d6f586af91e14a24190448a76a7db765",
+        "rows": 2,
+        "filename": "colson.01.04.txt"
+      },
+      {
+        "path": "text/colson.01.05.txt",
+        "blob": "7fcd8af9e446fce2a7cb9e4e4c40d773fe6015f1",
+        "bytes": 845,
+        "sha256": "7dd1f89649fb3c10150cd17b9e5c5cad2ee1c3d0d6bead5d18f956ac8c797c55",
+        "rows": 2,
+        "filename": "colson.01.05.txt"
+      },
+      {
+        "path": "text/colson.01.06.txt",
+        "blob": "073b1578f467b8bfd5ea526f9a0427389dd37903",
+        "bytes": 883,
+        "sha256": "2e0c9a8e66b5af21c2f1b43abf449aaa812bd8ce8fe47c73a9b4731e226857d1",
+        "rows": 2,
+        "filename": "colson.01.06.txt"
+      },
+      {
+        "path": "text/colson.01.07.txt",
+        "blob": "961f4db855a94f381fd37624ce6e5f9c590091e0",
+        "bytes": 731,
+        "sha256": "b93d9b5ef971f0f9070fea38eb9590c39b8d4dda763fc02a856b17bac13296b4",
+        "rows": 2,
+        "filename": "colson.01.07.txt"
+      },
+      {
+        "path": "text/colson.01.08.txt",
+        "blob": "5f3d7ac922cc2173ffe0d58a677bf5078482f80c",
+        "bytes": 461,
+        "sha256": "08585e1d1fefcac794e020d4c6cdb3cc327bf0afb1dec1689266ebf9f18a90e7",
+        "rows": 2,
+        "filename": "colson.01.08.txt"
+      },
+      {
+        "path": "text/colson.01.09.txt",
+        "blob": "9a6a0f7583e0a3414433e90fe2b10ec05fe41c0e",
+        "bytes": 826,
+        "sha256": "10051eadc1700b92bd8db998f5a38aaf308f61c3e207088c219a4a8c3dad60f2",
+        "rows": 2,
+        "filename": "colson.01.09.txt"
+      },
+      {
+        "path": "text/colson.01.10.txt",
+        "blob": "0039eb067560c35813cfee04d8fc88672a419f5a",
+        "bytes": 701,
+        "sha256": "c33c561019c98e87a25ade913f25c1f2f407fac10b19df54c4be85a1723abd24",
+        "rows": 2,
+        "filename": "colson.01.10.txt"
+      },
+      {
+        "path": "text/colson.01.11.txt",
+        "blob": "0514a89c450a5123810b7891a068a4f974c6189e",
+        "bytes": 783,
+        "sha256": "f5437ef0bea07b839bc19cc542a30e7f6e162bb250b23f06603b5152fd06f52a",
+        "rows": 2,
+        "filename": "colson.01.11.txt"
+      },
+      {
+        "path": "text/colson.01.12.txt",
+        "blob": "60020787e28b344365d7ca58a5c13fb1ae20b9ee",
+        "bytes": 816,
+        "sha256": "6b646f0ede28cd54bc70fb630d3c7f1773021d9d89ed2c910a4414941bde860f",
+        "rows": 2,
+        "filename": "colson.01.12.txt"
+      },
+      {
+        "path": "text/colson.01.13.txt",
+        "blob": "11b906a07655a858720b296ce371e2d2ee22c748",
+        "bytes": 958,
+        "sha256": "5a8d0ec9a4ee08f8986ad8fcf44ae4444f85095c8705b205ec3e95661fa1fd65",
+        "rows": 2,
+        "filename": "colson.01.13.txt"
+      },
+      {
+        "path": "text/colson.01.14.txt",
+        "blob": "8b68f8c0295655e04132bfac59120d837f11c4a1",
+        "bytes": 559,
+        "sha256": "234a03bc937c0f8e0ba4e4975acc569ac0d2852080cf3acf74dfbe3a250b68eb",
+        "rows": 2,
+        "filename": "colson.01.14.txt"
+      },
+      {
+        "path": "text/colson.01.15.txt",
+        "blob": "de5f3dacd9cedb6da394f4f0140c7587f40c897b",
+        "bytes": 684,
+        "sha256": "12c82a562b6aa775b234e0e7ab6b996ed784770070f9d05b2849b98534c0eed0",
+        "rows": 2,
+        "filename": "colson.01.15.txt"
+      },
+      {
+        "path": "text/colson.01.16.txt",
+        "blob": "33ccc2917af100676aa2433e3a508ebf075c598e",
+        "bytes": 641,
+        "sha256": "b3c8dce4d546c46059b8e5e71315937b947f419cfe7316895ec5c04a59a027e8",
+        "rows": 2,
+        "filename": "colson.01.16.txt"
+      },
+      {
+        "path": "text/colson.01.17.txt",
+        "blob": "8e447f4a7d908ac45ccd76bfa1ba5c2b20c55ba3",
+        "bytes": 566,
+        "sha256": "57aa44a86d8d588d4ac8656fb428b963dafb70f248ac1267436f355080dff5cd",
+        "rows": 2,
+        "filename": "colson.01.17.txt"
+      },
+      {
+        "path": "text/colson.01.18.txt",
+        "blob": "9705954d765c27e8b97b63e59d9ff05427202476",
+        "bytes": 883,
+        "sha256": "cc4af7ab0c29c906bde5bfc453513bbaa3e51c234845b3ec01b2a7e7f0879d41",
+        "rows": 2,
+        "filename": "colson.01.18.txt"
+      },
+      {
+        "path": "text/colson.01.19.txt",
+        "blob": "ea1a16b998ba7d5d850606da90b87366138ae9a9",
+        "bytes": 927,
+        "sha256": "ea048a8da66f9efa51c2b333b0892bfab1a15868645c3bbda826027b06e394d4",
+        "rows": 2,
+        "filename": "colson.01.19.txt"
+      },
+      {
+        "path": "text/colson.01.20.txt",
+        "blob": "d7e8ae496ac7f2587ceb572879d76691b06160cc",
+        "bytes": 831,
+        "sha256": "14b125427766baa9f79d938acaafaf887c6494e351a6101b9a859846923ab00a",
+        "rows": 2,
+        "filename": "colson.01.20.txt"
+      },
+      {
+        "path": "text/colson.01.21.txt",
+        "blob": "ab0321a78fac4aaf0b5cb1eaf06a41fb8f83a677",
+        "bytes": 489,
+        "sha256": "2288f45dc06b267437ba32d2e0e80349dda59367ac0f9e7f24c698523d490998",
+        "rows": 2,
+        "filename": "colson.01.21.txt"
+      },
+      {
+        "path": "text/colson.01.22.txt",
+        "blob": "ad3d91325f5378cc0951db18e2f861f2c5bd80d9",
+        "bytes": 598,
+        "sha256": "bd38098f0e07a634279940946c89982f721cc9e490a072ba086dff7cf500290e",
+        "rows": 2,
+        "filename": "colson.01.22.txt"
+      },
+      {
+        "path": "text/colson.01.23.txt",
+        "blob": "e945a86c46b9d55c744355be89fde517728adcd0",
+        "bytes": 875,
+        "sha256": "e32b4c253984650995bf739b71e956b7412d2ae9e645b2d2e29d4484b04b79b8",
+        "rows": 2,
+        "filename": "colson.01.23.txt"
+      },
+      {
+        "path": "text/colson.01.24.txt",
+        "blob": "a53967649d4de31d057aacf991d3666563067b25",
+        "bytes": 861,
+        "sha256": "e12b330dae5d7a61246195c70e009d45cbffece6a16d265953a75712b6c1b026",
+        "rows": 2,
+        "filename": "colson.01.24.txt"
+      },
+      {
+        "path": "text/colson.01.25.txt",
+        "blob": "d55b395157198e2b3b3cf4da71f9c2c03400c321",
+        "bytes": 990,
+        "sha256": "c5edab070a9d14599b12e3670d4c58bcbf1125471a8904b18928348bf7ecad22",
+        "rows": 2,
+        "filename": "colson.01.25.txt"
+      },
+      {
+        "path": "text/colson.01.26.txt",
+        "blob": "381652d46d01d45b4714920db7292aec6a2fc017",
+        "bytes": 631,
+        "sha256": "b4a974a2c2e374dd5c91fa6c2368f7a33e4ba8df21f677a0412f2121b1d8396a",
+        "rows": 2,
+        "filename": "colson.01.26.txt"
+      },
+      {
+        "path": "text/colson.01.27.txt",
+        "blob": "478c75b12237976dd7dda797bec0253a01519797",
+        "bytes": 774,
+        "sha256": "33fd8d19efee6d898a894f026b6635d35100aaeb98208493eda4a50e7a00f6cd",
+        "rows": 2,
+        "filename": "colson.01.27.txt"
+      },
+      {
+        "path": "text/colson.01.28.txt",
+        "blob": "421fa213d26ce6aee1e8a7520da20a2d0aa94d10",
+        "bytes": 742,
+        "sha256": "2ef78f0efbd2e124fb33a8594b55407af6415873555107f01063652d8958db91",
+        "rows": 2,
+        "filename": "colson.01.28.txt"
+      },
+      {
+        "path": "text/colson.01.30.txt",
+        "blob": "bf9fd30e04aa84b13f546148073bcc830c96949c",
+        "bytes": 828,
+        "sha256": "9d4bb95cd9d07b607520eaf4b3d476a2b2ab43f02c5ea3471585571e9e56860e",
+        "rows": 2,
+        "filename": "colson.01.30.txt"
+      }
+    ]
+  },
+  {
+    "repo": "sleeptillseven/stoffel-an-epitome-of-the-new-testament",
+    "id": "gltp-stoffel-epitome",
+    "title": "An Epitome of the New Testament",
+    "author": "Nicholas Joseph Stoffel",
+    "edition": "Notre Dame, University Press, preface dated May 1900. GLTP transcription",
+    "credit": "Nicholas Joseph Stoffel and Christoph Jasinski (GLTP transcription)",
+    "evidence": "https://archive.org/details/epitometeskaines00stof",
+    "base_source": "https://archivesspace.library.nd.edu/repositories/2/archival_objects/2316409",
+    "note": "Stoffel (1854–1902). Upstream cites two scans. The 1900 issue is identified by the first scan. Exact source impression for individual rows unresolved. Corrected reader with English preface and headings, repeated source labels retained. A pedagogical adaptation of the New Testament.",
+    "language": "grc",
+    "source_revision": "b9dd2ea87cd8451c92392d481c622c012d5fe969",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/sleeptillseven/stoffel-an-epitome-of-the-new-testament/blob/b9dd2ea87cd8451c92392d481c622c012d5fe969/README.md",
+    "readme_blob": "e36dbb99816548b27b43dbfb42dcab41e653cb38",
+    "files": [
+      {
+        "path": "text/stoffel-epitome-introduction.txt",
+        "blob": "47b15438cbeba71fb989ea62eb80339af45ef1b2",
+        "bytes": 1988,
+        "sha256": "07f67dfe255d9c875ed72746e298d8d25e1c23001a4571142598f31132ffbb78",
+        "rows": 11,
+        "filename": "stoffel-epitome-introduction.txt"
+      },
+      {
+        "path": "text/stoffel-epitome-main.txt",
+        "blob": "a21c2415a9d9db2a6d6ef15a46b18a771168c0cf",
+        "bytes": 303187,
+        "sha256": "96e938d4dd244d06a99a1263f458d42ac96fbed7f323d58c072f7a99ca2029bb",
+        "rows": 1014,
+        "filename": "stoffel-epitome-main.txt"
+      }
+    ]
+  },
+  {
+    "repo": "sleeptillseven/stoffel-an-epitome-of-the-new-testament",
+    "id": "gltp-stoffel-epitome-vocabulary",
+    "title": "An Epitome of the New Testament (Greek–English vocabulary)",
+    "author": "Nicholas Joseph Stoffel",
+    "edition": "Notre Dame, University Press, preface dated May 1900. GLTP transcription",
+    "credit": "Nicholas Joseph Stoffel and Christoph Jasinski (GLTP transcription)",
+    "evidence": "https://archive.org/details/epitometeskaines00stof",
+    "base_source": "https://archivesspace.library.nd.edu/repositories/2/archival_objects/2316409",
+    "note": "Stoffel (1854–1902). Upstream cites two scans. The 1900 issue is identified by the first scan. Exact source impression for individual rows unresolved. 2,497 Greek vocabulary rows with English explanations. One entry, Ῥώμη, has no supplied gloss. Vocabulary proofreading status unspecified. Preserve compound headwords and spelling as supplied.",
+    "language": "grc",
+    "source_revision": "b9dd2ea87cd8451c92392d481c622c012d5fe969",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/sleeptillseven/stoffel-an-epitome-of-the-new-testament/blob/b9dd2ea87cd8451c92392d481c622c012d5fe969/README.md",
+    "readme_blob": "e36dbb99816548b27b43dbfb42dcab41e653cb38",
+    "files": [
+      {
+        "path": "text/stoffel-epitome-vocabulary.md",
+        "blob": "aa2d2ec93c5a3bccd8c861360a01113c3d03d954",
+        "bytes": 441490,
+        "sha256": "66a8e75d37efe14268288896f25a2ed65fed2d0177b102fc591642e74571ba22",
+        "rows": 2499,
+        "filename": "stoffel-epitome-vocabulary.md"
+      }
+    ],
+    "format": "vocabulary-markdown",
+    "passages": 2497
+  },
+  {
+    "repo": "sleeptillseven/edwards-salamis-in-easy-attic-greek",
+    "id": "gltp-edwards-salamis-1913",
+    "title": "Salamis in Easy Attic Greek",
+    "author": "Herodotus",
+    "edition": "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913",
+    "credit": "G. M. Edwards (adaptation, introduction and preface), Christoph Jasinski (GLTP transcription)",
+    "evidence": "https://openlibrary.org/authors/OL5868788A/G._M._Edwards?mode=all",
+    "base_source": "https://archive.org/details/salamisineasyatt00edwa",
+    "note": "Edwards (1857–1924). Corrected English preface and introduction followed by all 22 chapters of the Greek adaptation with English headings. The preface repeats text.2 and text.3, so keep line positions. Excludes notes, vocabulary, illustrations, map and raw OCR.",
+    "language": "grc",
+    "source_revision": "6937f4f8041ebde30628138297d744f39555bf5b",
+    "licence": "CC-BY-SA-4.0",
+    "tier": "B",
+    "licence_evidence": "https://github.com/sleeptillseven/edwards-salamis-in-easy-attic-greek/blob/6937f4f8041ebde30628138297d744f39555bf5b/README.md",
+    "readme_blob": "517539f1b6e51fa696ff323ae2eb3b638cce1122",
+    "files": [
+      {
+        "path": "text/edwards-salamis-preface.txt",
+        "blob": "1fd733d87dc93e17b608aa59e66e99589454f5bb",
+        "bytes": 572,
+        "sha256": "deee32dd3ee1d2fb895648c18360654da4152446e484b0d5432f3e02f0b77841",
+        "rows": 6,
+        "filename": "edwards-salamis-preface.txt"
+      },
+      {
+        "path": "text/edwards-salamis-introduction.txt",
+        "blob": "e95be3b4b9f44d8917311c2a44de349de9fbcbcc",
+        "bytes": 14461,
+        "sha256": "bdded4020fbd2630cc6219c0d9a0ca4e805e806878d1ed824b111da42783ec52",
+        "rows": 26,
+        "filename": "edwards-salamis-introduction.txt"
+      },
+      {
+        "path": "text/edwards-salamis-main.txt",
+        "blob": "a371d5dc34a6a0b6c8f6b69f8e7c8249d5d606a4",
+        "bytes": 66891,
+        "sha256": "8c4336c1899aa6e8f362cf7f045a8818c981262a369821bec7f3227acb42aee3",
+        "rows": 89,
+        "filename": "edwards-salamis-main.txt"
+      }
+    ]
+  }
+]

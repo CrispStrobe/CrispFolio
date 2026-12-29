@@ -36,3 +36,7 @@ The seven linked SARIT files below were inspected at commit `1eac9ee0b055c8d1114
 Run the adjacent Ambuda and Śaṅkara mirror scripts with `--output` pointing to an empty staging directory. Optional `--cache` accepts a directory containing the two named publisher downloads. They select only registered members, enforce the edition and rights checks, and stop on mismatching member bytes. The archive digests describe the discovery snapshot. An unrelated archive update can leave every selected member intact.
 
 For additional SARIT witnesses, retrieve the linked pinned XML and compare the header's title, credits, availability and source description with the body. Count elements inside the TEI body, excluding markup in comments. Preserve the deposited bytes and document any extraction separately. New witnesses need their own registry, attribution and revision receipt. A change to a previously released registry would invalidate its existing receipt.
+
+## Additional hymns
+
+Four Śrīveṅkaṭeśa hymns from the 1943 Tirupati edition and 35 hymns traditionally attributed to Śaṅkara from volumes 17 and 18 of the 1910 Sri Vani Vilas edition extend the initial 50. All selected files are first-pass proofing exports with matching CC0 declarations. The latter selection keeps 35 of 62 candidates after checking proof status, script, colophon, edition metadata and markup. It retains explicit original and corrected reading pairs. Other candidates remain outside the reader. Consult `tool/mtp_hymns_a01.json` and `tool/mtp_venkatesha_a01.json` for the individual witnesses.

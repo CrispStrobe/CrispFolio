@@ -63,7 +63,10 @@ import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
+import 'mtp_classics_a.g.dart' deferred as mtp_classics_a;
+import 'mtp_sanskrit_a.g.dart' deferred as mtp_sanskrit_a;
 import 'mtp_sanskrit_b.g.dart' deferred as mtp_sanskrit_b;
+import 'neoplatonic.g.dart' deferred as neoplatonic;
 import 'openmgh.g.dart' deferred as openmgh;
 import 'otzar_dicta.g.dart' deferred as otzar_dicta;
 import 'otzar_etext_a.g.dart' deferred as otzar_etext_a;
@@ -108,6 +111,7 @@ import 'vetera_library_b.g.dart' deferred as vetera_library_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'vn_independent_replacements.g.dart' deferred as vn_independent_replacements;
+import 'vn_spanish_wikisource.g.dart' deferred as vn_spanish_wikisource;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
 import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
@@ -115,9 +119,9 @@ import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 import 'zwingli_oll.g.dart' deferred as zwingli_oll;
 
-const hasMtpClassicsA = false;
+const hasMtpClassicsA = true;
 
-const hasMtpSanskritA = false;
+const hasMtpSanskritA = true;
 
 const hasMtpSanskritB = true;
 
@@ -127,7 +131,7 @@ const hasAuthorExpansion = true;
 
 const hasVnIndependentReplacements = true;
 
-const hasVnSpanishWikisource = false;
+const hasVnSpanishWikisource = true;
 
 const hasRefTranscriptions = true;
 
@@ -136,6 +140,12 @@ const hasZwingliOll = true;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'mtp-classics-a':
+      await mtp_classics_a.loadLibrary();
+      return mtp_classics_a.rows;
+    case 'mtp-sanskrit-a':
+      await mtp_sanskrit_a.loadLibrary();
+      return mtp_sanskrit_a.rows;
     case 'mtp-sanskrit-b':
       await mtp_sanskrit_b.loadLibrary();
       return mtp_sanskrit_b.rows;
@@ -166,9 +176,15 @@ Future<String> rowsOf(String collection) async {
     case 'reformed-library-b':
       await reformed_library_b.loadLibrary();
       return reformed_library_b.rows;
+    case 'neoplatonic':
+      await neoplatonic.loadLibrary();
+      return neoplatonic.rows;
     case 'vn-independent-replacements':
       await vn_independent_replacements.loadLibrary();
       return vn_independent_replacements.rows;
+    case 'vn-spanish-wikisource':
+      await vn_spanish_wikisource.loadLibrary();
+      return vn_spanish_wikisource.rows;
     case 'vetera-commentaries-a':
       await vetera_commentaries_a.loadLibrary();
       return vetera_commentaries_a.rows;

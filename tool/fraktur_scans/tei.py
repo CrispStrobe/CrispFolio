@@ -24,6 +24,7 @@ tool/german_scans_works.json says where a work stands and how it is numbered:
     margin    the numbers of the sections stand in the margin; in by_hand/lines.json they are written into the lines, `⟦3⟧`
     psalms    a commentary on the psalms: chapters are psalms and sections verses
     translator  if the work has another than its volume
+    lines     every fifth line of the original is numbered in the text, `(5)`; these numbers are left out
     spelled   the chapters are counted in words, before this noun: `Vierte Frage`
 """
 
@@ -49,7 +50,7 @@ def heading(t):
     """Without the words `Frage` and `Antwort`, which stand in every heading of a catechism."""
     t = re.sub(r'^\W*F\w{0,2}rage\. ', '', re.sub(r'(?:^|(?<=[.?!“]))\s*A\w{0,2}ntwort\.$', '', clean(t)))
     t = re.sub(r'\bMartyr er', 'Martyrer', t)
-    return t if re.search('[a-zäöü]{2}', t) else ''
+    return t if re.search('[a-zß-ÿ]{2}', t) else ''
 
 
 def escape(t):
@@ -460,6 +461,8 @@ def speeches(v, w):
             at = T[i].index(start)
             out.append((n, a, title, [(None, T[:i] + [T[i][:at]])]))
             n, T = m, [T[i][at:]] + T[i + 1 :]
+        if w.get('lines'):  # `(5)`: every fifth line of the original is numbered
+            T = [re.sub(r' ?\(\d{1,2}[05]\)[.,]?(?= |$)|^\(\d?\d?[05]\)[.,]? ?| ?\(5\)(?= |$)', '', t) for t in T]
         if w.get('margin'):
             S = beside(T)
         elif w.get('mark'):

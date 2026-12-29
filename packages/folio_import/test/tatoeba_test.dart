@@ -26,6 +26,30 @@ ImportResult imported({int limit = 20000}) => importTatoeba(
 );
 
 void main() {
+  test('Arabic examples are optional downloads from a pinned, credited snapshot', () {
+    for (final language in ['en', 'de']) {
+      final id = 'tatoeba-ar-$language';
+      final entry = entryOf(id);
+      final info = entry.info();
+      expect(entry.canBuild, isFalse);
+      expect(entry.made!.host, 'huggingface.co');
+      expect(entry.made!.pathSegments, [
+        'datasets',
+        'cstr',
+        'crispfolio-sources',
+        'resolve',
+        matches(RegExp(r'^[0-9a-f]{40}$')),
+        'packs',
+        '$id.folio.gz',
+      ]);
+      expect(info.language, 'ar');
+      expect(info.revision, '2026-12-26');
+      expect(info.licence.id, 'CC-BY-2.0-FR');
+      expect(info.licence.distribution, Distribution.download);
+      expect(info.attribution, contains('CC0'));
+    }
+  });
+
   test('linked sentences become two passages each', () {
     final r = imported();
     final p = Pack.open(r.pack.build());

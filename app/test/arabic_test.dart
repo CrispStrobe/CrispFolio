@@ -4,6 +4,7 @@ import 'package:crispfolio/data/arabic_letters.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/search_page.dart';
+import 'package:crispfolio/parts/arabic_dictionary.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -42,6 +43,18 @@ void main() {
   String written(WidgetTester tester) =>
       tester.widget<TextField>(find.byType(TextField)).controller!.text;
 
+  testWidgets('filtering by compact dictionary opens the matching library section', (tester) async {
+    await show(tester, await shelf([]), desktop);
+    await tester.enterText(find.byType(TextField).first, 'ChainBank');
+    await tester.pumpAndSettle();
+    expect(find.text('Dictionaries and notes'), findsOneWidget);
+    expect(find.textContaining('Arabic ChainBank 1.3'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'unrelatedterm');
+    await tester.pumpAndSettle();
+    expect(find.byType(ArabicDictionaryDownloads), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Lane refreshes while the selected word stays open', (tester) async {
     final s = await shelf([importPlain('الرحمن', info('mercy', 'ar', 'plain'))]);
     final pack = await s.open('mercy');
@@ -74,6 +87,13 @@ void main() {
       );
     }
     expect(find.textContaining('[thus generally written] first', findRichText: true), findsNothing);
+    // Offline concordance should not start a library scan on the first tap.
+    expect(find.byType(ArabicDictionary), findsNothing);
+    await tapVisible(tester, find.text('Arabic dictionaries and examples'));
+    expect(find.byType(ArabicDictionary), findsOneWidget);
+    expect(find.text('Manage Arabic downloads'), findsOneWidget);
+    await tapVisible(tester, find.text('Arabic dictionaries and examples'));
+    expect(find.byType(ArabicDictionary), findsNothing);
     expect(find.text('Possible root'), findsNothing);
     expect(find.text('Translate'), findsNothing);
     await tapVisible(tester, find.byTooltip('Customize study pane'));
@@ -82,6 +102,7 @@ void main() {
     await tapVisible(tester, find.text('Hidden').last);
     await tapVisible(tester, find.text('Save'));
     expect(s.studyLayouts['word']!.keys.first, 'word');
+    expect(s.studyLayouts['word']!['arabic-dictionaries'], 'closed');
     expect(s.studyLayouts['word']!['articles'], 'hidden');
     expect(find.textContaining('[thus generally written]', findRichText: true), findsNothing);
     await tapVisible(tester, find.byTooltip('Customize study pane'));
@@ -136,9 +157,7 @@ void main() {
         .ignore();
     await tester.pumpAndSettle();
     final study = find.text('Word study');
-    await tester.ensureVisible(study);
-    await tester.tap(study);
-    await tester.pumpAndSettle();
+    await tapVisible(tester, study);
     final dialog = find.byType(AlertDialog);
     Finder inDialog(Finder finder) => find.descendant(of: dialog, matching: finder);
     expect(inDialog(find.text('1 occurrences in this text')), findsOneWidget);
@@ -146,14 +165,10 @@ void main() {
     expect(inDialog(find.text('ن ب أ')), findsOneWidget);
     expect(inDialog(find.text('ن ب و')), findsOneWidget);
     final entries = inDialog(find.text('Dictionary articles'));
-    await tester.ensureVisible(entries);
-    await tester.tap(entries);
-    await tester.pumpAndSettle();
+    await tapVisible(tester, entries);
     expect(inDialog(find.textContaining('النبأ: الخبر', findRichText: true)), findsOneWidget);
     final relative = inDialog(find.widgetWithText(ActionChip, 'نَبِيّ'));
-    await tester.ensureVisible(relative);
-    await tester.tap(relative);
-    await tester.pumpAndSettle();
+    await tapVisible(tester, relative);
     expect(search, '"نَبِيّ"');
   });
 
