@@ -34,8 +34,7 @@ hashes at [revision 4948707a](https://huggingface.co/datasets/cstr/crispfolio-so
 Each reader entry credits the original edition. The catalogue at that revision
 came from a fresh crawl and has 4,052 records. Compared with the bundled
 4,053-record index it lacks `schoyen-ms-2980-quran` and differs on nine other
-Quran manuscript records and one work. Keep the existing reader metadata
-pin until the complete reviewed snapshot matches byte for byte.
+Quran manuscript records and one work. The second publication below now provides the complete reviewed snapshot.
 
 Track the [historical translations and Leiden scan](https://github.com/CrispStrobe/CrispFolio/actions/runs/52415934654)
 separately. Outstanding checks are in [the plan](../PLAN.md#early-islamic-works).
@@ -68,3 +67,20 @@ storage. One publication job now includes the reviewed frozen metadata snapshot,
 the eleven new Arabic sources and the four checked historical reading variants.
 The publisher verifies the immutable source and metadata hashes before commit,
 takes a parent-revision lease, and verifies all public payloads after upload.
+
+## Verified second publication
+
+[Publication run 52462029903](https://github.com/CrispStrobe/CrispFolio/actions/runs/52462029903)
+succeeded. Its public immutable
+[HF revision 124ccde4](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/124ccde40b3fb6f51571eed526ebfb6fefcdcbf5)
+contains 83 verified payloads, including the 4,053-record reviewed catalogue
+under `catalog/early-islamic-works/6af21622af23d773/`, 15 original Arabic
+OpenITI texts, four historical variants (CSV and original TSV), and the poem
+alignment. A separate public-download check reproduced all 48 digests for
+the nine frozen metadata files, 22 new Arabic text/version metadata files and
+17 supplement files (2,625,099 bytes). The four initial Arabic texts were also
+independently verified at their original immutable revision. All 20 reader
+offers now use the verified HF revision, including the catalogue index, with
+unchanged byte and SHA guards. No PDF was included. Six offline Python tests
+passed; the live-source-only test was skipped because no fresh crawl was needed.
+Dart catalogue files were formatted, not tested in a complete Flutter build.
