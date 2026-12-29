@@ -25,15 +25,6 @@ class CatalogAudit(unittest.TestCase):
                   if key in expected or key.startswith('mtp-sanskrit-')}
         self.assertEqual(actual, expected)
 
-    def test_spiritual_texts_use_their_own_pins_and_complete_file_terms(self):
-        import spiritual_texts as s
-        expected = {r[0]: (*r[6].split('|'), s.LIC) for r in s.rows()}
-        actual = {key: (path, rev, digest, licence)
-                  for rev, key, path, digest, licence in verify_catalog.entries()
-                  if key.startswith("spiritual-texts.")}
-        self.assertIn("spiritual-texts.pg2526", expected)
-        self.assertEqual(actual, expected)
-
     def test_entries_resolve_to_pins(self):
         rows = list(verify_catalog.entries())
         self.assertTrue(rows)
@@ -87,13 +78,36 @@ class CatalogAudit(unittest.TestCase):
     def test_both_lta_collections_match_their_publication_receipts(self):
         rows = {key: (rev, path, digest, licence)
                 for rev, key, path, digest, licence in verify_catalog.entries()}
-        for name, prefix in [('medieval_priority', 'medieval-tei-research.lta-'),
-                             ('medieval_lta_expansion', 'lta-annotated.')]:
-            receipt = json.loads(Path(f'tool/{name}_published.json').read_text())
-            expected = {item['id']: (receipt['revision'], item['path'], item['sha256'], item['licence'])
-                        for item in receipt['files'] if item['id'].startswith(prefix)}
-            self.assertTrue(expected)
+        for prefix, batches in [
+            ('medieval-tei-research.lta-', ['medieval_priority']),
+            ('lta-annotated.', ['medieval_lta_expansion', 'medieval_lta_monastic']),
+        ]:
+            expected = {}
+            for name in batches:
+                receipt = json.loads(Path(f'tool/{name}_published.json').read_text())
+                batch = {item['id']: (receipt['revision'], item['path'], item['sha256'], item['licence'])
+                         for item in receipt['files'] if item['id'].startswith(prefix)}
+                self.assertTrue(batch, name)
+                self.assertFalse(expected.keys() & batch.keys(), name)
+                expected.update(batch)
             self.assertEqual({k: v for k, v in rows.items() if k.startswith(prefix)}, expected)
+
+    def test_spiritual_texts_match_pinned_registry_and_mirror_terms(self):
+        import spiritual_texts as texts
+        expected = {}
+        for registry in (texts.REG, texts.YOGA):
+            raw, works = texts.registry(registry)
+            pin = json.loads(registry.with_name(registry.stem + '_revision.json').read_text())
+            self.assertEqual(texts.sha(raw), pin['registry_sha256'])
+            for work in works:
+                variant = texts.record(work)['variants']
+                key = 'spiritual-texts.pg' + work['pg']
+                self.assertNotIn(key, expected)
+                expected[key] = (pin['revision'], variant['path'], work['sha256'], variant['licence'])
+        actual = {key: (rev, path, digest, licence)
+                  for rev, key, path, digest, licence in verify_catalog.entries()
+                  if key.startswith('spiritual-texts.')}
+        self.assertEqual(actual, expected)
 
     def test_vetera_reader_matches_all_pinned_releases(self):
         from vetera_library_index import rows

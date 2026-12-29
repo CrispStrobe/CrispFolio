@@ -86,11 +86,11 @@ def entries():
                 raise ValueError(f"missing licence {key}")
             licence = cells[7] if check_licence else None
             if name == "spiritual_texts":
-                # Reader metadata describes the historical work. HF stores
-                # the complete digital file, including its distribution terms.
-                from spiritual_texts import LIC
-                if licence != "LicenseRef-Public-Domain":
-                    raise ValueError(f"unexpected underlying licence {key}")
+                # The reader labels the historical edition, while the mirror
+                # records the full terms of the distributed Gutenberg file.
+                from spiritual_texts import LIC, TERMS
+                if licence != "LicenseRef-Public-Domain" or len(cells) < 9 or TERMS not in cells[8]:
+                    raise ValueError(f"invalid edition or missing Gutenberg terms {key}")
                 licence = LIC
             yield rev, key, path, extra[0] if extra else None, licence
 
