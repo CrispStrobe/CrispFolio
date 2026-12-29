@@ -55,7 +55,7 @@ class PassageNlp extends StatelessWidget {
 class _Prediction extends StatefulWidget {
   const _Prediction(this.source, this.model, {super.key, this.sentenceWords});
   final List<Widget> Function(List<Json>? tokens)? sentenceWords;
-  bool get sentence => sentenceWords != null;
+  bool get sentence => sentenceWords != null || model.language == 'ar';
   final PassageNlp source;
   final CrispNlpModel model;
 
@@ -212,13 +212,24 @@ class _PredictionState extends State<_Prediction> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 6),
-          if (selected != null)
-            SelectableText(_describe(selected, tokens[selected], tokens))
-          else
-            SelectableText(
-              [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
-                  .join('\n'),
+          if (model.language == 'ar')
+            Text(
+              tr(
+                'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.',
+              ),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
+          if (selected != null) ...[
+            SelectableText(_describe(selected, tokens[selected], tokens)),
+            if (model.language == 'ar' && tokens.length > 1)
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(tr('Syntax')),
+                expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [_allTokens(tokens)],
+              ),
+          ] else
+            _allTokens(tokens),
           if (_tags.isNotEmpty)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
@@ -246,6 +257,10 @@ class _PredictionState extends State<_Prediction> {
     );
   }
 
+  Widget _allTokens(List<Json> tokens) => SelectableText(
+    [for (final (i, token) in tokens.indexed) _describe(i, token, tokens)].join('\n'),
+  );
+
   // Match by source byte range, even if a spelling occurs twice. Keep
   // the full passage prediction when the two tokenizations disagree.
   int? _selected(List<Json> tokens) {
@@ -265,8 +280,8 @@ class _PredictionState extends State<_Prediction> {
     final parts = (token['segments']! as List<Object?>).cast<String>();
     final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
-    final unknown = token['dep'] == 'other' && familyOf(widget.source.language) == 'latin';
-    final hint = unknown ? latinRelationHint(tokens, index) : null;
+    final unknown = token['dep'] == 'other' && widget.sentence;
+    final hint = unknown && widget.model.language == 'la' ? latinRelationHint(tokens, index) : null;
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)

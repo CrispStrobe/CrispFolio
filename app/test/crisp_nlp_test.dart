@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crispfolio/data/model_catalogue.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:folio_core/folio_core.dart';
@@ -37,7 +38,67 @@ class _CliticModels extends FakeModels {
   }
 }
 
+class _ArabicBrowserModels extends FakeModels {
+  @override
+  bool canHold(LocalModel model) => browserModelRequirement(model, 1) == null;
+
+  @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) async {
+    expect(model.language, 'ar');
+    return parseCrispNlp(
+      text,
+      jsonEncode({
+        'text': text,
+        'tokens': [
+          for (final (i, start) in [0, 9].indexed)
+            {
+              'start': start,
+              'end': start + 8,
+              'text': 'الحق',
+              'pos': 'NOUN',
+              'segments': [],
+              'dep': i == 0 ? 'root' : 'nmod',
+              'head': 0,
+            },
+        ],
+      }),
+    );
+  }
+}
+
 void main() {
+  testWidgets('browser Arabic shows the selected occurrence and the complete syntax', (
+    tester,
+  ) async {
+    final book = Pack.open(
+      (PackBuilder(info('book', 'ar', 'plain'))
+            ..passage('1.8')
+            ..token('الحق', after: ' ')
+            ..token('الحق', after: ''))
+          .build(),
+    );
+    final shelf = await shelfWith([], models: _ArabicBrowserModels());
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PassageNlp(book, 0, selectedToken: 1))),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, isEmpty);
+    await tester.tap(find.textContaining('Download CrispNLP v3'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2. الحق', findRichText: true), findsOneWidget);
+    expect(find.textContaining('→ 1. الحق', findRichText: true), findsOneWidget);
+    await tester.ensureVisible(find.text('Syntax'));
+    await tester.tap(find.text('Syntax'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2. الحق', findRichText: true), findsNWidgets(2));
+    expect(book.passageText(0), 'الحق الحق');
+  });
+
   testWidgets('a passage prediction needs consent and preserves the edition', (tester) async {
     final shelf = await shelfWith([latin()]);
     final book = await shelf.open('vulgate');

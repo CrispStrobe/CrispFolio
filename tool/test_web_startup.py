@@ -66,6 +66,31 @@ class StartupTest(unittest.TestCase):
         (self.site / "sw.js").write_bytes(template.read_bytes())
         self.assertIn("./assets/" + italic["asset"], write_service_worker(self.site, "test"))
 
+    def test_script_fallbacks_are_installed_offline_outside_the_startup_manifest(self):
+        from web_startup import SCRIPT_FACES
+        root = Path(__file__).resolve().parents[1]
+        loader = (root / "app/lib/theme.dart").read_text()
+        manifest = self.site / "assets/FontManifest.json"
+        faces = json.loads(manifest.read_text())
+        (self.site / "assets/face A.ttf").touch()
+        scripts = [{"family": family, "fonts": [{"asset": path}]}
+                   for family, path in SCRIPT_FACES.items()]
+        manifest.write_text(json.dumps(faces + scripts))
+        with self.assertRaisesRegex(ValueError, "missing script font"):
+            optimize(self.site)
+        for family, asset in SCRIPT_FACES.items():
+            self.assertIn(f"'{family}': '{asset}'", loader)
+            path = self.site / "assets" / asset
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        optimize(self.site)
+        self.assertEqual(json.loads(manifest.read_text()), faces)
+        (self.site / "sw.js").write_bytes((root / "app/web/sw.js").read_bytes())
+        urls = write_service_worker(self.site, "scripts")
+        for asset in SCRIPT_FACES.values():
+            self.assertNotIn(asset, self.html.read_text())
+            self.assertIn("./assets/" + asset, urls)
+
     def test_only_complete_wasm_builds_hint_the_support_module(self):
         (self.site / "assets/face A.ttf").touch()
         (self.site / "main.dart.js").touch()

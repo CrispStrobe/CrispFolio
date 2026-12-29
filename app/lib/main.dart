@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -74,6 +76,7 @@ Future<void> main() async {
   final shelf = Shelf(await openStorage(), secrets: openSecretStore());
   await shelf.load();
   runApp(FolioApp(shelf: shelf));
+  if (deferScriptFonts) unawaited(loadFallbackScripts());
 }
 
 class FolioApp extends StatefulWidget {

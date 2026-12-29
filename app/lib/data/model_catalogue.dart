@@ -8,7 +8,14 @@ import 'word_alignment.dart' show hasNeuralEvidence, neuralEvidenceSource;
 enum BrowserModelRequirement { nativeHelper, translationConversion, extraWorkers, modelTooLarge }
 
 BrowserModelRequirement? browserModelRequirement(LocalModel model, int workers) {
-  if (model is CrispNlpModel && const {'nlp-la-v3', 'nlp-la-v3-distilled'}.contains(model.id)) {
+  if (model is CrispNlpModel &&
+      const {
+        'nlp-la-v3',
+        'nlp-la-v3-distilled',
+        'nlp-ar-v3',
+        'nlp-ar-v3-distilled',
+        'nlp-ar-v3-continued',
+      }.contains(model.id)) {
     return null;
   }
   if (model is CrispNlpModel || model.native != null) return BrowserModelRequirement.nativeHelper;

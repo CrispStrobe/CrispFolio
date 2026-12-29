@@ -256,6 +256,12 @@ try {
     const servedCommit = await offline.evaluate(async () =>
       (await (await fetch('version.json')).json()).commit);
     assert.equal(servedCommit, newBuild.commit);
+    // The app must restore mixed-script fallbacks even after an offline restart.
+    await offline.waitForFunction(() => {
+      const loaded = performance.getEntriesByType('resource').map(r => new URL(r.name).pathname);
+      return ['NotoSansSyriac.ttf', 'NotoSansThai.ttf', 'NotoSansCoptic-Regular.ttf']
+        .every(name => loaded.some(path => path.endsWith('/' + name)));
+    });
     // The italic face is loaded on demand, even on a first visit to tafsir
     // after an offline restart. Verify the browser can decode the cached font.
     assert.equal(await offline.evaluate(async () => {
