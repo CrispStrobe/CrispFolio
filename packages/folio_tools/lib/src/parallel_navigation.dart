@@ -155,8 +155,13 @@ int? sequenceMatch(List<int> a, int passage, List<int> b) {
 class ParallelIndex {
   ParallelIndex(this.source, this.target);
   final Pack source, target;
-  late final _reference = source.info.references == 'bible' && target.info.references == 'bible';
-  late final _shared =
+  late final _vn = isVeteraSectionPair(source.info, target.info);
+  late final _reference =
+      !_vn && source.info.references == 'bible' && target.info.references == 'bible';
+
+  /// An omitted editorial address must stay unmapped, including in refinement.
+  late final usesEditorialAddresses =
+      _vn ||
       sharesWrootChunks(source.info, target.info) ||
       hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
   late final _editorialPair = isRegisteredEditorialPair(source, target);
@@ -191,6 +196,14 @@ class ParallelIndex {
     return null;
   }
 
+  /// Target passage for this address, with no guesses outside it.
+  int? editorialPassage(int passage) {
+    if (!usesEditorialAddresses || passage < 0 || passage >= source.passageCount) return null;
+    if (_vn) return veteraSectionAt(source, passage, target);
+    final ref = source.refs[passage];
+    return target.find(ref).where((p) => target.refs[p] == ref).singleOrNull;
+  }
+
   ParallelSuggestions at(int passage) {
     const none = (method: 'none', choices: <ParallelPreview>[]);
     if (passage < 0 ||
@@ -210,12 +223,16 @@ class ParallelIndex {
       }
       return (method: 'reference', choices: choices);
     }
-    if (_shared) {
-      final ref = source.refs[passage];
-      final exact = target.find(ref).where((p) => target.refs[p] == ref).toList();
-      if (exact.length != 1) return none;
-      final p = exact.single, a = target.start(exact.single), b = target.end(exact.single);
+    if (usesEditorialAddresses) {
+      final p = editorialPassage(passage);
+      if (p == null) return none;
+      final a = target.start(p), b = target.end(p);
       if (b <= a) return none;
+      // A VN section can be an entire dialogue. Its opening is the only
+      // supplied address. Do not invent several locations around its middle.
+      if (_vn) {
+        return (method: 'address', choices: [(passage: p, token: a, text: _preview(target, p, a))]);
+      }
       final sentence = _sentencePosition(source, passage, target, p, token.floor());
       final estimate = sentence ?? (a + b - 1) ~/ 2;
       final points = <int>{estimate};
@@ -277,7 +294,8 @@ class ParallelIndex {
   ParallelSuggestions? betweenLinks(int i, (int, int) left, (int, int) right) {
     final (a, b) = left;
     final (c, d) = right;
-    if (a < 0 ||
+    if (usesEditorialAddresses ||
+        a < 0 ||
         a >= i ||
         i >= c ||
         c >= source.passageCount ||

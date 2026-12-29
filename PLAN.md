@@ -296,17 +296,15 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
   Verify Volkmann 1883 and the historical English editions independently.
   Resolve the conflicting Dodds coverage for propositions 66–211. Keep the
   two legacy holds and retain share-alike terms on derived transcriptions.
-- **VN-05–08/10** Review the remaining English candidates, Frassen
-  metadata and Portuguese attribution gaps. Resolve the six base-edition
-  holds before deriving further companion texts. Review the [387 structural
-  matches](tool/vetera_library_releases/20261229-b04-alignment.json) before
-  using them to evaluate translations.
+- **VN-05–08/10** Verify the [B05 and B06 publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410527497) and pin the 50 English editions only after independent readback. [Parallel reading](docs/VETERA-LICENSING.md#parallel-reading) uses exact section IDs. Keep heading-only links out of inferred sentence and word matches. Review the [387 B04 structural matches](tool/vetera_library_releases/20261229-b04-alignment.json) before using them to evaluate translations.
+- **VN-06** Prioritize the 25 Aristotle, 20 Plato and 12 other non-scriptural texts among the 130 uninspected English entries. Identify the [73 biblical editions](docs/VN-SCRIPTURE-COVERAGE.md) and check verse boundaries before duplicating existing independent coverage. Resolve the Frassen metadata and Portuguese attribution gaps. Retain the six base-edition holds.
+- **VN-08/12** Keep the [two quarantined Proclus objects](tool/vn_legacy_exposure.json) out of future publications. Active removal and the complete parent comparison passed. Preserve historical receipts.
+- **VN-09/11** Extend [eight Greek print comparisons](docs/VN-GREEK-PRINT.md) to independent samples and review residual First1K differences.
+
 - **VN-12** Review the [withheld editions](docs/VN-WITHHELD-EDITIONS.md)
   against independent sources. Keep rights holds separate from incomplete
   exports and exclude unverified supplementary text.
-- Review the 18 witnesses in [the third publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402260579)
-  against the new receipt. Preserve edition and partial coverage labels and
-  review the 463 structural links before suggesting translations.
+- Review the 463 B03 structural links before suggesting translations. B03 and B04 passed independent HF readback, covering 63 pinned witnesses and 52 original-language views across the first four batches.
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
@@ -503,4 +501,4 @@ Use free tiers and minimal CI. Work in small locally validated batches; do not o
   manuscript readings. Recheck access for ReM M340 and corpus XML.
 
 - Keep the three partial Latin witnesses explicitly labelled in the reader.
-- Verify the independent Spanish translations against a published receipt before enabling downloads.
+- Compare the [nine pinned Spanish dialogues](docs/VN-SPANISH-WIKISOURCE.md) with print, starting with the two scan-page dialogues.

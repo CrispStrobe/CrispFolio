@@ -137,10 +137,17 @@ def verify_remote(registry,rev,root=ROOT):
         if any(a[f]!=actual[f] for f in ('shared','left_only','right_only','ordered')):raise ValueError('old VN alignment differs')
     existing=pins(root)
     if h in existing and existing[h]!=rev:raise ValueError('refusing to alter existing immutable pin')
-    existing[h]=rev
-    pin=root/PIN.name;tmp=pin.with_suffix('.tmp')
-    tmp.write_text(json.dumps({'schema':1,'releases':[{'registry_sha256':k,'hf_revision':v} for k,v in sorted(existing.items())]},indent=2)+'\n')
-    tmp.replace(pin)
+    if h not in existing:
+        pin=root/PIN.name
+        obj=json.loads(pin.read_bytes()) if pin.exists() else {'schema':1,'releases':[]}
+        obj['releases'].append({
+            'registry_sha256':h, 'hf_revision':rev,
+            'verification':'Independent immutable readback of audit, raw TEI, catalogues, manifest, original digests and section IDs',
+        })
+        obj['releases'].sort(key=lambda entry:entry['registry_sha256'])
+        tmp=pin.with_suffix('.tmp')
+        tmp.write_text(json.dumps(obj,indent=2)+'\n')
+        tmp.replace(pin)
     print('Independently verified',count,'VN witnesses at',rev)
 
 if __name__=='__main__':

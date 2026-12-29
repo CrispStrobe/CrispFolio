@@ -9,12 +9,22 @@ import 'numbering.dart';
 import 'pack.dart';
 import 'transliterate.dart';
 import 'unicode.dart';
+import 'vetera_sections.dart';
 import 'word_numbers.dart';
 
 /// Whether the passages of the two texts correspond, so that they can stand
 /// side by side. One may hold only a part of the other, such as one gospel. If
 /// not, a [TextMatcher] can divide the translation anew.
 bool dividedAlike(Pack a, Pack b) {
+  if (isVeteraSectionPair(a.info, b.info)) {
+    // Even a short excerpt may stand alongside its original. Only the exact
+    // intersection is shown, regardless of section lengths or order.
+    if (!sharesVeteraSections(a.info, b.info)) return false;
+    for (var p = 0; p < a.passageCount; p++) {
+      if (veteraSectionAt(a, p, b) != null) return true;
+    }
+    return false;
+  }
   // Each volume of Migne numbers its paragraphs for itself. Only the columns say what belongs together there, as
   // [FacingColumns] has it.
   if (sameVolume(a.info.id).contains(b.info.id) || sameVolume(b.info.id).contains(a.info.id)) {

@@ -35,7 +35,7 @@ Digest _signature(Pack source, Pack target, Uint8List rows) => sha256.convert([
       target.tokenCount == 0 ||
       count > 4096 ||
       index._reference ||
-      index._shared ||
+      index.usesEditorialAddresses ||
       index._editorialPair) {
     return (result: index.at(passage), replacement: null);
   }
