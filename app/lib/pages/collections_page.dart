@@ -86,7 +86,7 @@ class CollectionsPage extends StatefulWidget {
 typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
-  late Future<_Listed> _all;
+  late Future<SourceIndexes> _all;
   bool? _restricted;
 
   @override
@@ -95,7 +95,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final restricted = storeBuild || ShelfScope.of(context).forStore;
     if (_restricted != restricted) {
       _restricted = restricted;
-      _all = _load(restricted);
+      _all = SourceIndexes.load(
+        widget.collection == null ? collectionsHere : [widget.collection!],
+        forStore: restricted,
+      );
     }
   }
 
@@ -110,26 +113,6 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// The first letter of the authors to show.
   String? _letter;
-
-  /// Each index is a file of its own on the web, so they come side by side.
-  Future<_Listed> _load(bool restricted) async {
-    final loaded = await Future.wait([
-      for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
-        worksOf(c).then(
-          (works) => (
-            c,
-            [
-              for (final w in works)
-                if (c.entry(w).info().licence.availableInCorpus(forStore: restricted)) w,
-            ],
-          ),
-        ),
-    ]);
-    return [
-      for (final item in loaded)
-        if (item.$2.isNotEmpty) item,
-    ];
-  }
 
   @override
   void dispose() {
@@ -285,7 +268,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                       explain(error),
                       icon: Icons.error_outline,
                     ),
-                    AsyncSnapshot(:final data?) => _body(context, data),
+                    AsyncSnapshot(:final data?) => _body(context, data, s.connectionState != ConnectionState.done),
                     _ => const Center(child: CircularProgressIndicator()),
                   },
                 ),
@@ -340,7 +323,20 @@ class _CollectionsPageState extends State<CollectionsPage> {
     return (catEntries, languages, langCounts);
   }
 
-  Widget _body(BuildContext context, _Listed all) {
+  Widget _body(BuildContext context, SourceIndexes indexes, bool loading) {
+    final all = indexes.available;
+    final incomplete = indexes.missing.isNotEmpty;
+    final warning = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(children: [
+        Expanded(child: Text(tr('Unavailable source lists: {0}', [grouped(indexes.missing.length)]))),
+        TextButton(
+          onPressed: loading ? null : () => setState(() => _all = indexes.retry()),
+          child: Text(tr('Retry')),
+        ),
+      ]),
+    );
+    if (incomplete && widget.collection != null) return Center(child: warning);
     final (catEntries, languages, langCounts) = _scopeData(all);
 
     final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
@@ -466,8 +462,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (incomplete) warning,
         filterBar,
-        Expanded(child: _list(context, all, catEntries)),
+        Expanded(child: _list(context, indexes, catEntries)),
       ],
     );
   }
@@ -595,9 +592,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
-  Widget _list(BuildContext context, _Listed all, List<CatalogueEntry> catEntries) {
+  Widget _list(BuildContext context, SourceIndexes indexes, List<CatalogueEntry> catEntries) {
+    final all = indexes.available;
     const sides = EdgeInsets.symmetric(horizontal: 20);
     if (widget.collection == null && _byAuthor) {
+      if (indexes.missing.isNotEmpty) {
+        return _authors(context, indexes.partialCorpus, all, catEntries);
+      }
       return Later<Corpus<CorpusText>>(
         corpusFor(ShelfScope.of(context)),
         (corpus) => _authors(context, corpus, all, catEntries),

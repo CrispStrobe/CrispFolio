@@ -273,7 +273,7 @@ class _ReaderState extends State<_Reader> {
       // offering to overwrite an unrelated session from its reader menu.
       await _shelf!.sessions.setActiveSession(null);
       if (!mounted) return;
-      _restored = item;
+      setState(() => _restored = item);
       _clearTokenReveal();
       if (_scroll.hasClients) _scroll.jumpTo(0);
       if (result.opened.any((p) => Shelf.isMachine(p.info.id))) _warn();

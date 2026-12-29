@@ -38,6 +38,29 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  test('retry restores missing indexes in order, preserving successful and empty lists', () async {
+    final sources = collectionsHere.take(3).toList();
+    final calls = <Collection>[];
+    final first = await SourceIndexes.load(
+      sources,
+      forStore: false,
+      read: (source) async {
+        calls.add(source);
+        if (source == sources.first && calls.length == 1) throw StateError('offline');
+        if (source == sources.last) return [];
+        return [Work('${source.id}\tla\t1\tTest author\tTest work\t\t\tCC-BY-4.0')];
+      },
+    );
+    expect(first.missing, [sources.first]);
+    expect(first.available.single.$1, sources[1]);
+    expect(first.partialCorpus.authors.any((a) => a.author == 'Test author'), isTrue);
+    final second = await first.retry();
+    expect(second.missing, isEmpty);
+    expect(second.available.map((e) => e.$1), sources.take(2));
+    expect(calls, [...sources, sources.first]);
+    expect(first.missing, [sources.first]);
+  });
+
   test('direct readings follow catalogue type and store restrictions', () async {
     final full = await shelfWith([], forStore: false);
     final store = await shelfWith([], forStore: true);

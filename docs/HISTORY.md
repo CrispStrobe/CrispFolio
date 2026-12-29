@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- Added searchable reading workspaces to Sessions. Reopening a saved layout keeps
+  it separate from the last active session. Edition selectors support keyboard
+  traversal, touch scrolling and enlarged text.
+- Browse keeps available sources and authors visible when a deferred index fails.
+  Retry loads only the missing lists. The offline reader now includes Arabic
+  typing suggestions, the metre font and query-aware scan and OCR loaders.
+- Integrated the Arabic sentence view and reuse of the last requested passage
+  analysis, along with historical alignment stress tests and snapshot checks.
+
 - **ARI-07, COR-01 & main CI health · TEI P5 validation, verified-only TMX, correction review, and HF readback.**
   Fixed TEI P5 schema edge cases in [`tei.dart`](../packages/folio_tools/lib/src/export/tei.dart)
   (declaring all edition languages in `<langUsage>`, omitting empty `<standOff>`, and emitting

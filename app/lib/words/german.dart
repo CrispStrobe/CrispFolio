@@ -845,6 +845,7 @@ const german = {
   'Swap columns': 'Spalten tauschen',
   'Download and compare': 'Herunterladen und vergleichen',
   'Download and read': 'Herunterladen und lesen',
+  'Unavailable source lists: {0}': 'Nicht verfügbare Quellenlisten: {0}',
   'Retry': 'Erneut versuchen',
   'First letter': 'Anfangsbuchstabe',
   'All authors': 'Alle Autoren',

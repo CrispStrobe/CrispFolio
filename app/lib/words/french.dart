@@ -841,6 +841,7 @@ const french = {
   'Swap columns': 'Permuter les colonnes',
   'Download and compare': 'Télécharger et comparer',
   'Download and read': 'Télécharger et lire',
+  'Unavailable source lists: {0}': 'Listes de sources indisponibles : {0}',
   'Retry': 'Réessayer',
   'First letter': 'Première lettre',
   'All authors': 'Tous les auteurs',

@@ -41,7 +41,7 @@ Active, scoped work ahead for CrispFolio.
 ### Study Pane, Workspaces & Facsimiles
 
 - [ ] **PANE-02** Accessibility & preset review: audit word, passage, and open-text defaults with large text and screen readers across all five presets, keeping direct access to citations, variants, and chapter commentary while clearly distinguishing manual corrections, editorial readings, and predictions.
-- [ ] **PAR-01** Named workspaces: reconcile workspace UI controls with library sessions and verify independent live scroll panes in unequal editions (`StudySession.paneRefs`, `refFor`, `withPaneRef`, and `StudySession.multilingualPhilosophyPilot` for Arabic/Hebrew/Latin/English are shipped).
+- [ ] **PAR-01** Named workspaces: verify independent live scroll positions in unequal editions, including reopening from Sessions and restoring each visible pane after changing the primary edition.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
 - [ ] **MED-32** Verify citation links and highlighted scan regions against real IIIF v2/v3 manuscript manifests on physical displays.
@@ -84,7 +84,6 @@ Active, scoped work ahead for CrispFolio.
   - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
   - Separate works and translators across evaluation splits. Freeze development thresholds, preserve one-to-many and unaligned cases and report precision, recall and coverage on physical devices.
   - Review the English *Bellum Alexandrinum* edition at its pinned revision for publication. Keep the [Scaife segment links](https://atlas.perseus.tufts.edu/text-alignments/) separate from independently reviewed word alignments.
-- [x] **ARI-07** Shipped TEI P5 schema compliance fixes & validator (`validateTeiExport` in `packages/folio_tools/lib/src/export/tei_validate.dart`), verified-only TMX guards (`estimatedAlignments`, `excludeEstimated`, and row-level estimated-alignment exclusion in `export.dart`), and structured correction review (`reviewCorrections` / `summarizeCorrections` in `corrections.dart`), verified in `ari07_tei_tmx_corrections_test.dart` and `editorial_alignment_test.dart`.
 - [ ] **Translation & semantic search benchmarks:** Run `packages/folio_tools/tool/compare_translations.dart` (doubt checks + chrF) on texts with printed translations; generate and publish semantic search indexes for additional Bible editions via `tool/publish_assets.py`.
 
 ### Scripture & Comparative Reading (`PARITY-01`–`08`)
@@ -158,7 +157,6 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
 ### Core Inventory & Cross-Tradition (`COR`, `SCH-01`, `STEIN-01`)
 
-- [x] **COR-01** Shipped automated inventory drift checker with live HF readback verification (`tool/check_inventory_drift.py --verify-hf --hf-sample N` + offline mock-fetcher tests in `tool/test_inventory_drift.py`), verifying 120 registries / 25,610 rows, Tier A store-safe licence rules, rights holds, SHA-256 digests, pinned HF revisions, retention of the pointed Hebrew baseline, and HTTP/SHA-256 readback of pinned HF assets.
 - [ ] **COR-02** Acquire edited Judaeo-Arabic originals and medieval Hebrew translations (Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi, Ibn Tibbon family, Ibn Falaquera, Gersonides, Narboni, cleared Geniza transcriptions).
 - [ ] **COR-03** Acquire structured fiqh across five schools (Ḥanafī, Mālikī, Šāfiʿī, Ḥanbalī, Ǧaʿfarī) and philosophical/kalām/mystical prose (Ibn Sīnā, Ibn Rušd, al-Ġazālī, al-Suhrawardī, Ibn ʿArabī, Mullā Ṣadrā); seek edition grants for Maqraah primers & Perowne Āǧurrūmiyya and verify Sanadset rights/mark provenance.
 - [ ] **SCH-01** Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for Maimonides’ *Guide* and its five commentaries in both directions, showing gaps and labelling unreviewed links.

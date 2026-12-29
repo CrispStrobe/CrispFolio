@@ -15,6 +15,56 @@ final List<Collection> collectionsHere = [
     if (!kIsWeb || c.inBrowsers) c,
 ];
 
+/// A page-local snapshot. Keep successful indexes (including empty ones)
+/// during a retry, but never share partial results with the global corpus.
+class SourceIndexes {
+  SourceIndexes._(this._entries, this._forStore, this._read);
+
+  final Map<Collection, List<Work>?> _entries;
+  final bool _forStore;
+  final Future<List<Work>> Function(Collection) _read;
+
+  late final available = [
+    for (final entry in _entries.entries)
+      if (entry.value case final works? when works.isNotEmpty) (entry.key, works),
+  ];
+  late final missing = [for (final e in _entries.entries) if (e.value == null) e.key];
+
+  static Future<SourceIndexes> load(
+    Iterable<Collection> sources, {
+    required bool forStore,
+    Future<List<Work>> Function(Collection) read = worksOf,
+  }) => SourceIndexes._({for (final c in sources) c: null}, forStore, read).retry();
+
+  Future<SourceIndexes> retry() async {
+    final entries = Map.of(_entries);
+    await Future.wait(missing.map((c) async {
+      final List<Work> works;
+      try {
+        works = await _read(c);
+      } on Object {
+        // Deferred libraries on the web may throw an Error while offline.
+        return;
+      }
+      entries[c] = [
+        for (final w in works)
+          if (c.entry(w).info().licence.availableInCorpus(forStore: _forStore)) w,
+      ];
+    }));
+    return SourceIndexes._(entries, _forStore, _read);
+  }
+
+  /// Browsing authors should not trigger another download of missing indexes.
+  late final partialCorpus = corpusOf([
+    for (final e in catalogue)
+      if (const {'bible', 'plain'}.contains(cachedEntryInfo(e).references) &&
+          cachedEntryInfo(e).licence.availableInCorpus(forStore: _forStore))
+        CorpusText.single(e),
+    for (final (source, works) in available)
+      for (final work in works) CorpusText.of(source, work),
+  ]);
+}
+
 typedef CorpusWork = WorkGroup<CorpusText>;
 
 /// By whether only texts for the store are in it. What is loaded is kept, not its future: one from
