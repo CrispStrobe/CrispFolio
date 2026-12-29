@@ -94,7 +94,7 @@ The [edition-level withholding register](VN-WITHHELD-EDITIONS.md) and its machin
 
 ## Historical and scholastic English editions
 
-[One publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410527497) covers the following 50 approved editions. Both registries preserve source credits, licence review and digests for each export.
+[One publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410527497) published all 50 approved English editions. Independent readback checked all 61,473,560 bytes, both release audits, four catalogue tables and the manifest at each revision. All 4,173 section IDs matched the older originals in order. Both registries preserve source credits, licence review and digests for each export.
 
 | Registry | Inspected | Tier A | Tier B | TEI bytes | Corresponding section IDs |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -105,11 +105,27 @@ B05 includes historical translations of Augustine, Bernard, Boethius, Albinus, A
 
 B06 includes ten volumes of Frassen, the four Ferrariensis commentaries, both Boethius commentaries on the *Isagoge*, Franzelin, Aquinas, Cajetan, Torquemada, Álvarez and Peter Damian. Keep component credits in mixed CC0 and CC BY works. These 20 CC0 and 12 CC BY translations remain provisional. Nine other editions are on hold, one export was malformed and access to one was denied. Preserve unresolved base-edition holds separately.
 
+### Pinned revisions on 29 December 2026
+
+- [B05 on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/813e514de9a15d12e426a5393eaf49ff55d06f38) adds 17 historical translations and one provisional working translation.
+- [B06 on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/852b196847489b62be2bd0b724766186271a9d91) adds 32 provisional working translations. The Latin originals for the four Ferrariensis volumes were already available alongside their Spanish translations.
+- Both releases preserve the [original files](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e438e02337a12158049d72d64e626a657f250efc) and their licences. The 50 translations require 44 additional original-language views. The other six reuse existing views.
+
+| Multilingual catalogue through B06 | Tier A | Tier B | Total |
+| --- | ---: | ---: | ---: |
+| Published TEI files | 104 | 9 | 113 |
+| Section views of earlier originals | 75 | 21 | 96 |
+| Reader offers | 179 | 30 | 209 |
+
+The [section audit](../tool/review_vn_sections.py) checked 8,531 shared IDs across 107 translation and original pairs. It flagged four Latin sections and the Frassen heading discussed below. The nine independent Spanish Plato dialogues and the separate paired Greek commentary collection are outside this table.
+
 ### Parallel reading
 
 The reader requires an exact immutable source identity and a unique section identifier shared by both editions. A heading can be opened even when the translation has no body text, as in Frassen V, section 7127. Such a heading supplies no evidence for inferred sentence or word matches. Navigation opens the beginning of a section. No interpolation across missing sections is allowed.
 
-To reproduce the catalogue smoke test, place each original HF path below its revision in a local mirror. Run `dart run packages/folio_tools/tool/vn_parallel_smoke.dart MIRROR`. Through B04, 154 packs including the paired commentaries gave 17,094 exact matches in 170 directed edition pairs. The reader declined 384 unmatched sections in partial witnesses. These counts measure addressability. They establish no translation accuracy.
+To reproduce the catalogue smoke test, place each original HF path below its revision in a local mirror. Run `dart run packages/folio_tools/tool/vn_parallel_smoke.dart MIRROR`.
+
+The B06 check opened all 209 multilingual offers and 39 paired commentary packs across 121 works. These 248 imports produced 24,898 passages and 30,728,331 tokens. The test exercised 282 directed edition pairs, including 24 translation-to-translation directions. It found 26,494 exact section correspondences and correctly left 384 gaps unmatched. Each direction counts separately. These results measure navigation and establish no translation accuracy.
 
 ### When a shared section contains different material
 
