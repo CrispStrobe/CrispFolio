@@ -111,20 +111,28 @@ def measure_page(page, url, mobile, commit, lookup_only):
         choose.wait_for(state="visible")
         result["choices_ms"] = elapsed(start)
         start = tap(choose)
-        page.wait_for_function("""async () => new Promise((ok, fail) => {
+        # Await the resolved IndexedDB read on each attempt. A Promise is
+        # truthy even when the transaction ultimately finds no choice yet.
+        deadline = time.monotonic() + 30
+        while not page.evaluate("""() => new Promise((ok, fail) => {
           const open = indexedDB.open('crispfolio');
-          open.onerror = fail;
+          open.onerror = () => fail(open.error);
           open.onsuccess = () => {
             const db = open.result;
             const req = db.transaction('files').objectStore('files').get('choices.json');
-            req.onerror = fail;
+            db.close();
+            req.onerror = () => fail(req.error);
             req.onsuccess = () => {
-              const text = new TextDecoder().decode(req.result);
-              db.close();
-              ok(text.includes('munqidh') && text.includes('النُّبُوَّةِ'));
+              try {
+                const choices = req.result ? JSON.parse(new TextDecoder().decode(req.result)) : {};
+                ok(choices.munqidh?.some(row => row[3].normalize() === 'النُّبُوَّةِ'.normalize()) ?? false);
+              } catch (error) { fail(error); }
             };
           };
-        })""", polling=100)
+        })"""):
+            if time.monotonic() >= deadline:
+                raise TimeoutError("The chosen al-Munqidh reading was not saved")
+            page.wait_for_timeout(100)
         result["save_ms"] = elapsed(start)
     result["js_heap_bytes"] = page.evaluate("performance.memory?.usedJSHeapSize")
     # Do not mistake a fetched worker, renderer or failed Wasm load for the app.
