@@ -715,12 +715,8 @@ class _InterlinearGrid extends MultiChildRenderObjectWidget {
   final TextDirection columnDirection;
 
   @override
-  _RenderInterlinearGrid createRenderObject(BuildContext context) => _RenderInterlinearGrid(
-    lineCounts: lineCounts,
-    highlightColors: highlightColors,
-    direction: direction,
-    columnDirection: columnDirection,
-  );
+  _RenderInterlinearGrid createRenderObject(BuildContext context) =>
+      _RenderInterlinearGrid(lineCounts, highlightColors, direction, columnDirection);
 
   @override
   void updateRenderObject(BuildContext context, _RenderInterlinearGrid renderObject) {
@@ -741,15 +737,12 @@ class _RenderInterlinearGrid extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _InterlinearGridParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _InterlinearGridParentData> {
-  _RenderInterlinearGrid({
-    required List<int> lineCounts,
-    required List<Color?> highlightColors,
-    required TextDirection direction,
-    required TextDirection columnDirection,
-  }) : _lineCounts = lineCounts,
-       _highlightColors = highlightColors,
-       _direction = direction,
-       _columnDirection = columnDirection;
+  _RenderInterlinearGrid(
+    this._lineCounts,
+    this._highlightColors,
+    this._direction,
+    this._columnDirection,
+  );
 
   static const _spacing = 6.0;
   static const _runSpacing = 10.0;
