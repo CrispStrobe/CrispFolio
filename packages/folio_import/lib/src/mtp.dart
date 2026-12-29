@@ -152,6 +152,20 @@ ImportResult _cowell(String source, PackInfo info) {
 /// unnumbered prose must never acquire a fabricated book or section number.
 ImportResult importMtp(String source, PackInfo info) {
   if (info.id == 'tlg0016.tlg001.macaulay-eng1') {
+    // The pinned TEI runs 7.34 and 7.35 together. Both Godley texts
+    // start 7.35 at Xerxes' response. Preserve the upstream file and notes.
+    if (info.revision == '53879f98fbbf37d88e2d05e9874eb2b66d1fc68d') {
+      const boundary = 'and broke it up. Then when Xerxes heard it he was exceedingly enraged';
+      if (source.contains('xml:id="ref-7.35"') || boundary.allMatches(source).length != 1) {
+        throw const FormatException('Unexpected Macaulay 7.35 boundary');
+      }
+      source = source.replaceFirst(
+        boundary,
+        'and broke it up.</p></div>'
+        '<div type="section" n="35" xml:id="ref-7.35"><p>'
+        'Then when Xerxes heard it he was exceedingly enraged',
+      );
+    }
     return importTei(source, info, cited: true);
   }
   if (info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell' ||
