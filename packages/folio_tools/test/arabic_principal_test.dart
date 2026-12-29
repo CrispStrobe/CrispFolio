@@ -178,6 +178,22 @@ void main() {
 
     final lex = Platform.environment['FOLIO_CHAINBANK_LEX'];
     if (lex != null) {
+      test('all numbered source IDs are reachable without typing the ordinal', () async {
+        var count = 0;
+        for (final line in await File(lex).readAsLines()) {
+          if (!line.startsWith('entry\t')) continue;
+          final fields = line.split('\t');
+          if (!fields[2].contains('_')) continue;
+          final word = fields[2].split('_').first;
+          final page = await table.lookup(pack, word, fold: false, limit: 100);
+          final item = page.entries.singleWhere((e) => e['id'] == fields[1]);
+          expect(arabicDisplayLemma(item), word);
+          expect(item['lemma'], fields[2]);
+          count++;
+        }
+        expect(count, 256);
+      });
+
       test('every verb keeps its evidence and at least one choice when supported', () async {
         var verbs = 0, supported = 0, edges = 0, before = 0, after = 0, changed = 0;
         for (final row in await File(lex).readAsLines()) {
@@ -261,10 +277,40 @@ void main() {
           reason: lemma,
         );
       }
-      // The pinned release excludes numbered stems. Do not silently
-      // attach the plural of a noun to its unnumbered adjective.
-      final road = (await table.lookup(pack, 'طُرُقٌ', fold: false)).entries;
-      expect(road.where((e) => e['lemma'] == 'طَرِيق' && e['pos'] == 'adj'), isEmpty);
+    });
+
+    test('numbered senses remain distinct and only the road noun gets Lane’s plural', () async {
+      final senses = (await table.lookup(pack, 'طَرِيق', fold: false)).entries;
+      expect(senses.map((x) => x['lemma']), unorderedEquals(['طَرِيق', 'طَرِيق_1', 'طَرِيق_2']));
+      final road = senses.singleWhere((e) => e['lemma'] == 'طَرِيق_1');
+      expect(table.formsFor(road)['plural'], ['طُرُقٌ']);
+      expect(arabicPluralEvidence(road), contains('Lane'));
+      expect(table.formsFor({...road, 'root': 'wrong'}), isEmpty);
+      expect(
+        table.formsFor({
+          ...road,
+          'source': <String, Object?>{'id': chainBankId},
+        }),
+        isEmpty,
+      );
+      for (final other in senses.where((e) => e != road)) {
+        expect(table.formsFor(other), isEmpty);
+      }
+      final exact = (await table.lookup(pack, 'طُرُقٌ', fold: false)).entries.single;
+      expect(exact['id'], road['id']);
+      expect(exact['match'], 'editorial');
+      expect(
+        (await table.lookup(pack, 'طرق', fold: false)).entries.where((e) => e['id'] == road['id']),
+        isEmpty,
+      );
+      final folded = await table.lookup(pack, 'طرق', limit: 100);
+      expect(folded.entries.singleWhere((e) => e['id'] == road['id'])['match'], 'editorial-folded');
+      for (var i = 0; i < folded.total; i++) {
+        expect(
+          (await table.lookup(pack, 'طرق', limit: 1, offset: i)).entries.single,
+          folded.entries[i],
+        );
+      }
     });
 
     test('learner suggestions come only from the same direct source links', () async {

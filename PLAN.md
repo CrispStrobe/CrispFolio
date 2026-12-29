@@ -128,8 +128,9 @@ existing lexical packs or the classical Arabic ranker.
   Keep desktop installations compatible with the original compact release.
 - Check the [short maṣdar lists](docs/ARABIC-LEXICAL-SOURCES.md#learner-display)
   against independent evidence. Review the 47 lexical preferences and
-  distinguish mīm verbal nouns from places and times. Resolve the two
-  numbered طَرِيق noun senses before attaching طُرُقٌ to either.
+  distinguish mīm verbal nouns from places and times. Check numbered senses
+  separately. The [road entry](docs/ARABIC-LEXICAL-SOURCES.md#learner-display)
+  has independent plural evidence. Keep the broader method sense separate.
 - Review generated weak verb and plural alternatives with a speaker and
   independently check direct maṣdar candidates against lexicalized nouns.
   Of 11,320 verbs, 9,010 have three generated inflections, 5,668 a possible

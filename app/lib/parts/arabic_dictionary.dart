@@ -228,7 +228,7 @@ class _SourceResultsState extends State<_SourceResults> {
     final e = reading.entry;
     final gloss = (e['definitions'] as List<Object?>).cast<CompactLexicalJson>().firstOrNull;
     final sense = gloss?['text'] ?? trGrammar(explainWordClass(e['pos'] as String));
-    return "$number / $total · ${e['lemma']} · $sense";
+    return "$number / $total · ${arabicDisplayLemma(e)} · $sense";
   }
 
   void _move(int step) => setState(() {
@@ -345,7 +345,7 @@ class _Reading extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               SelectableText(
-                e['lemma'] as String,
+                arabicDisplayLemma(e),
                 style: theme.headlineSmall,
                 textDirection: TextDirection.rtl,
               ),
@@ -355,7 +355,7 @@ class _Reading extends StatelessWidget {
             ],
           ),
           if (generated) Text(tr('Matched a generated form'), style: theme.labelMedium),
-          if (e['match'] == 'folded' || e['match'] == 'generated-folded')
+          if ((e['match'] as String).endsWith('folded'))
             Text(tr('Diacritics ignored'), style: theme.labelMedium),
           for (final d in definitions)
             SelectableText(
@@ -373,6 +373,7 @@ class _Reading extends StatelessWidget {
                 if (verb) _Form(tr('Possible maṣdar'), arabicMasdarDisplay(e, reading.masdars)),
               ],
             ),
+          if (arabicPluralEvidence(e) case final credit?) Credit(credit),
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: Text(tr('Source evidence'), style: theme.labelMedium),
@@ -380,6 +381,7 @@ class _Reading extends StatelessWidget {
               SelectableText(
                 [
                   e['reference'],
+                  if (arabicDisplayLemma(e) != e['lemma']) e['lemma'],
                   e['id'],
                   if (e['pattern'] != '') e['pattern'],
                   for (final m in reading.masdars)

@@ -4,6 +4,34 @@ import 'package:folio_core/folio_core.dart';
 
 const chainBankId = 'arabic-chainbank-v1.3';
 
+// The ordinal is part of ChainBank's source identifier, not the spelling.
+// Scope editorial forms to the exact CSV and source entry. The separate
+// adjective and the broader method/way sense do not inherit this plural.
+const _chainCsv = 'bcf3a4f15f7ea5edba24ade243196ecd04dd3b80afaadaaf80464571e6e38e7c';
+const _road = 'cb-e786c2d21f197e518a2edfd8c61f5255';
+const _roads = 'طُرُقٌ';
+
+/// Hide the source ordinal in the headword, keeping it in the evidence.
+String arabicDisplayLemma(CompactLexicalJson entry) {
+  final lemma = entry['lemma'] as String;
+  final source = entry['source'] as CompactLexicalJson?;
+  if (source?['id'] != chainBankId || source?['sha256'] != _chainCsv) return lemma;
+  return lemma.replaceFirst(RegExp(r'_[123]$'), '');
+}
+
+String? arabicPluralEvidence(CompactLexicalJson entry) {
+  if (entry['id'] != _road ||
+      entry['lemma'] != 'طَرِيق_1' ||
+      entry['pos'] != 'noun' ||
+      entry['root'] != 'طرق' ||
+      entry['reference'] != 'chainbank_v1.3.csv:36131') {
+    return null;
+  }
+  final source = entry['source'] as CompactLexicalJson?;
+  if (source?['id'] != chainBankId || source?['sha256'] != _chainCsv) return null;
+  return 'Lane, Arabic-English Lexicon · طَرِيق · $_roads';
+}
+
 /// The host authenticates the TSV with the matching compact dictionary.
 /// Retain one row per entry and only one reverse index, even for many vowels.
 class ArabicPrincipalForms {
@@ -52,6 +80,11 @@ class ArabicPrincipalForms {
       fields.skip(2).where((s) => s.isNotEmpty).expand((s) => s.split('|'));
 
   Map<String, List<String>> formsFor(CompactLexicalJson entry) {
+    if (arabicPluralEvidence(entry) != null) {
+      return const {
+        'plural': [_roads],
+      };
+    }
     final fields = _byId[entry['id']]?.split('\t');
     if (fields == null) return const {};
     if (fields[1] != entry['lemma'] ||
@@ -94,12 +127,33 @@ class ArabicPrincipalForms {
       throw ArgumentError('Expected ChainBank v1.3 and a valid page');
     }
     final ids = parents(word, fold: fold);
-    if (ids.isEmpty) return pack.lookupPage('ar', word, fold: fold, offset: offset, limit: limit);
-    final direct = await pack.lookup('ar', word, fold: fold);
+    final numbered = <CompactLexicalJson>[];
+    if (pack.source.sha256 == _chainCsv && isArabicWord(word) && !word.contains('_')) {
+      // Some groups have _2 or _3 with no _1. Never stop at the first gap.
+      for (var n = 1; n <= 3; n++) {
+        numbered.addAll(
+          await pack.lookup('ar', '${word}_$n', field: CompactLexicalQuery.lemma, fold: fold),
+        );
+      }
+    }
+    final road =
+        pack.source.sha256 == _chainCsv &&
+        (word == _roads || fold && compactLexicalFold('ar', word) == 'طرق');
+    if (ids.isEmpty && numbered.isEmpty && !road) {
+      return pack.lookupPage('ar', word, fold: fold, offset: offset, limit: limit);
+    }
+    final direct = [...await pack.lookup('ar', word, fold: fold), ...numbered];
     final byId = {for (final e in direct) e['id'] as String: e};
+    if (road && !byId.containsKey(_road)) {
+      final item = await pack.entryById(_road);
+      if (item != null && arabicPluralEvidence(item) != null) {
+        byId[_road] = {...item, 'match': word == _roads ? 'editorial' : 'editorial-folded'};
+      }
+    }
     final ordered = <String>{
       for (final entry in byId.entries)
         if (entry.value['match'] == 'exact') entry.key,
+      if (byId[_road]?['match'] == 'editorial') _road,
       for (final e in ids.entries)
         if (e.value) e.key,
       ...byId.keys,

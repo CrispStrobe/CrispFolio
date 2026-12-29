@@ -89,10 +89,20 @@ of evidence and presentation choices. They give no estimate of linguistic
 accuracy.
 
 A small hand-written check found the expected three inflections together for
-16 of 16 verbs and the expected plural for 11 of 12 nouns. The missing
-**طَرِيق → طُرُقٌ** has two numbered noun entries. The unnumbered adjective
-cannot establish either noun’s identity. Keep this gap open until a source
-supports the individual senses.
+16 of 16 verbs and the expected plural for 11 of 12 nouns in the generated
+table. The reader now supplies the twelfth from independent evidence.
+[Lane, Arabic-English Lexicon, طرق](https://www.laneslexicon.com/word/طريق/n26661)
+attests **طَرِيق → طُرُقٌ** for a road. The reader associates this fact with
+the road/way noun in ChainBank row 36131 only, checking the source digest,
+entry ID, reference, vocalized lemma, root and word class. The broader
+method/way entry in row 36132 and the adjective receive no inferred plural.
+This is a regression sample after a targeted correction. The Camel Morph
+table and its coverage counts have not changed.
+
+All 256 headwords with numeric suffixes can be found by their written forms.
+The reader checks the three possible ordinal suffixes against the pinned
+lemma index, including groups with gaps. Source evidence preserves the
+original numbered headword. Exact spelling still requires the vowel marks.
 
 To repeat the full sweep, also set `FOLIO_CHAINBANK_LEX` to the absolute path
 of the `chainbank.lex` produced by [CrispNLP’s importer](https://github.com/CrispStrobe/CrispNLP/blob/79e71c504c8f057e6dc34fb2c890e1d780b707e0/scripts/import-lexicon.py)
