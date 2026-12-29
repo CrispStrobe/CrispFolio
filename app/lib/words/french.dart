@@ -2068,4 +2068,9 @@ const french = {
   'Script variants': 'Variantes d’écriture',
   'Title variants': 'Variantes de titre',
   'Additional witnesses': 'Témoins supplémentaires',
+  'Provider access': 'Accès fournisseur',
+  'Local edition · no remote provider grant required':
+      'Édition locale · aucune autorisation de fournisseur distant requise',
+  'Remote providers require an active reviewed edition grant':
+      'Les fournisseurs distants nécessitent une autorisation d’édition vérifiée et active',
 };

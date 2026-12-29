@@ -27,14 +27,33 @@ final List<Command> _textCommands = [
   Command(
     'usage',
     'edition_usage',
-    'Screen usage rights from installed edition metadata, without sending or returning text.',
-    const [_text],
+    'Screen usage rights and edition-specific provider grant status from metadata, without sending or returning text.',
+    const [
+      _text,
+      Param(
+        'provider',
+        'Optional provider ID to screen against reviewed edition-specific grants (default: local)',
+      ),
+    ],
     (library, a) async {
+      final textId = a['text'] as String;
+      final providerId = (a['provider'] as String? ?? 'local').trim();
       final provider = LocalPassageProvider(list: () => library.packs, open: library.open);
-      if (!library.packs.any((p) => p.id == a['text'])) {
+      if (!library.packs.any((p) => p.id == textId)) {
         throw UserError('No such installed edition');
       }
-      return (await provider.usage(a['text'] as String)).toJson();
+      final report = (await provider.usage(textId)).toJson();
+      final now = DateTime.now().toUtc();
+      final permission = providerId.isEmpty || providerId == 'local'
+          ? ProviderPermissionDecision(
+              provider: 'local',
+              edition: textId,
+              status: ProviderPermissionStatus.active,
+              reason: 'Installed local edition requires no remote provider grant.',
+              checkedAt: now,
+            )
+          : ProviderPermissionRegistry().evaluate(providerId, textId, now: now);
+      return {...report, 'providerPermission': permission.toJson()};
     },
     (r) => const JsonEncoder.withIndent('  ').convert(r),
   ),

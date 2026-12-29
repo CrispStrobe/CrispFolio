@@ -2077,4 +2077,9 @@ const german = {
   'Script variants': 'Schriftvarianten',
   'Title variants': 'Titelvarianten',
   'Additional witnesses': 'Weitere Zeugen',
+  'Provider access': 'Anbieterzugang',
+  'Local edition · no remote provider grant required':
+      'Lokale Ausgabe · keine Freigabe eines externen Anbieters erforderlich',
+  'Remote providers require an active reviewed edition grant':
+      'Externe Anbieter erfordern eine aktive geprüfte Ausgabenfreigabe',
 };

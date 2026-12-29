@@ -2884,6 +2884,21 @@ void main() {
       expect(cmd.show(bare), contains('Ambiguous bare short author name'));
     },
   );
+
+  test('PARITY-01 usage screens local vs ungranted remote providers fail-closed', () async {
+    final cmd = commands.firstWhere((c) => c.name == 'usage');
+    final localUsage = await cmd.run(_library, {'text': 'gnt'});
+    final localPerm = localUsage['providerPermission']! as Map<String, Object?>;
+    expect(localPerm['provider'], 'local');
+    expect(localPerm['allowed'], isTrue);
+    expect(localPerm['status'], 'active');
+
+    final remoteUsage = await cmd.run(_library, {'text': 'gnt', 'provider': 'remote-api'});
+    final remotePerm = remoteUsage['providerPermission']! as Map<String, Object?>;
+    expect(remotePerm['provider'], 'remote-api');
+    expect(remotePerm['allowed'], isFalse);
+    expect(remotePerm['status'], 'missing');
+  });
 }
 
 /// Has a model that says the words backwards.

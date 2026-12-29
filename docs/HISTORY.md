@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **PARITY-01 & PARITY-04 · Provider permission grants, compliance reporting, and cached/offline passage requests.**
+  Implemented edition-specific reviewed [`ProviderGrant`](../packages/folio_core/lib/src/passage_provider.dart),
+  `ProviderPermissionRegistry` (expiry, immediate revocation, and soon-expiring compliance reports),
+  fail-closed `AuthorizedPassageProvider`, strict response validation (`validatePassageResponse`),
+  and TTL/grant-expiry-bounded `CachedPassageProvider` enforcing offline-only mode and immediate
+  invalidation on revocation; extended `folio usage` with optional `--provider` fail-closed grant
+  screening and surfaced provider-access requirements in [`offers.dart`](../app/lib/parts/offers.dart)
+  (EN/DE/FR); verified missing/unreviewed/expired/revoked permissions, incomplete responses,
+  cross-chapter gaps, offline policy, expired caches, and server-side-credential HTTP fixture tests
+  in [`reading_parity_test.dart`](../packages/folio_core/test/reading_parity_test.dart) and
+  [`passage_provider_http_test.dart`](../packages/folio_tools/test/passage_provider_http_test.dart).
+
 - **SCH-04 · Four-level scholarly identity, script/title variants, and short-name guards.**
   Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
   [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
