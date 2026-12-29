@@ -216,6 +216,21 @@ class CatalogAudit(unittest.TestCase):
                 path, digest, rev = record[6].split("|")
                 self.assertEqual(rows[record[0]], (rev, path, digest, record[7]))
 
+    def test_public_domain_spelling_applies_only_to_scta(self):
+        rev, path, digest = "a" * 40, "authors/a", "1" * 64
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d)
+            (cache / rev).write_text(json.dumps(dict(path=path, sha256=digest, licence="public_domain")))
+            row = (rev, "scta.selection", path, digest, "LicenseRef-Public-Domain")
+            with patch.object(verify_catalog, "entries", return_value=[row]):
+                verify_catalog.audit(cache)
+            for other in [(rev, "other", path, digest, row[-1]),
+                          (rev, row[1], path, digest, "CC0-1.0"),
+                          (rev, row[1], path, "2" * 64, row[-1])]:
+                with patch.object(verify_catalog, "entries", return_value=[other]):
+                    with self.assertRaisesRegex(SystemExit, "differs"):
+                        verify_catalog.audit(cache)
+
     def test_catalogue_rejects_mismatched_pin_data(self):
         rev, path = "a" * 40, "authors/a"
         with tempfile.TemporaryDirectory() as d:

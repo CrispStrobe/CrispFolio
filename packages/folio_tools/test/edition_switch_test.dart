@@ -139,6 +139,17 @@ void main() {
     expect(editionPassages(en, 2, sa), isNull);
     expect(editionPassages(sa, 2, en), isNull);
   });
+  test('Cowell stanzas switch with the corresponding English interpretation', () {
+    final en = _pack(cowell, ['1.8', '9.42a', '9.42b', '11.29', '11.30', '12.71']);
+    final abt = _pack('$cowell-sa', ['1.8', '9.42b', '11.29', '11.30', '12.71']);
+    expect(editionPassages(en, 0, abt)!.passages, [0]);
+    expect(editionPassages(en, 1, abt), isNull);
+    expect(editionPassages(en, 2, abt)!.passages, [1]);
+    expect(editionPassages(en, 3, abt)!.passages, [3]);
+    expect(editionPassages(abt, 2, en)!.passages, [4]);
+    expect(editionPassages(abt, 4, en)!.passages, [5]);
+    expect(editionPassages(abt, 0, _pack(sanskrit, ['1.8'])), isNull);
+  });
   final bcStage = Platform.environment['FOLIO_BUDDHACARITA_STAGE'];
   if (bcStage != null) {
     test(
@@ -160,25 +171,42 @@ void main() {
         expect(en.passageCount, 1037);
         expect(en.info.translator, 'Edward Byles Cowell');
         expect(en.info.licence.id, 'CC-BY-SA-3.0');
-        var hits = 0;
-        for (var i = 0; i < en.passageCount; i++) {
-          final hit = editionPassages(en, i, sa);
-          if (hit == null) continue;
-          hits++;
-          expect(editionPassages(sa, hit.passages.single, en)!.passages, [i]);
+        final abt = await load('$cowell-sa');
+        expect(abt.passageCount, 1037);
+        expect(abt.info.language, 'sa');
+        expect(abt.info.licence.id, 'CC-BY-SA-3.0');
+        expect(abt.passageText(abt.findExact('11.30')!), contains('aṁgāra'));
+        for (final (left, right, total) in [(en, sa, 1013), (abt, sa, 1013), (en, abt, 1037)]) {
+          var hits = 0;
+          for (var i = 0; i < left.passageCount; i++) {
+            final hit = editionPassages(left, i, right);
+            if (hit == null) continue;
+            hits++;
+            expect(editionPassages(right, hit.passages.single, left)!.passages, [i]);
+            if (left == en && right == abt) {
+              expect(
+                editionPassages(abt, hit.passages.single, sa)?.reference,
+                editionPassages(en, i, sa)?.reference,
+              );
+            }
+          }
+          expect(hits, total);
         }
-        expect(hits, 1009);
         for (final (source, target) in [
           ('1.25', '1.9'),
           ('9.42a', '9.42'),
           ('9.42b', '9.52'),
           ('11.29', '11.30'),
           ('12.55', '12.57'),
+          ('4.87', '4.87'),
+          ('10.33', '10.33'),
+          ('12.89', '12.92'),
+          ('14.22', '14.21'),
           ('14.32', '14.31'),
         ]) {
           expect(editionPassages(en, en.findExact(source)!, sa)!.reference, target);
         }
-        for (final source in ['1.8', '10.33', '12.71', '14.21']) {
+        for (final source in ['1.8', '12.71', '14.21']) {
           expect(editionPassages(en, en.findExact(source)!, sa), isNull);
         }
       },

@@ -62,11 +62,12 @@ Both variants passed full immutable HF readback. The reader offers only the TEI.
 
 ## Verified reader catalogue · 29 December 2026
 
-All 114 pinned reader files (4,423,271 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
+All 115 pinned reader files (4,634,406 bytes) passed independent HTTP download and SHA-256 checks. The ZIP is a second archival variant of Herodotus, counted once in the reader.
 
 | Edition | Reader texts | Immutable HF revision |
 |---|---:|---|
 | [Buddhacarita Sanskrit](MTP-INDIC-REVIEW.md#buddhacarita-in-sanskrit-and-english) | 1 | c648de6fdd6fa63c507e2b52744348be9e38d445 |
+| Buddhacarita Cowell Sanskrit | 1 | bc01fb4f242c467aa68ea4058e2c6758a49e474b |
 | Buddhacarita English | 1 | 658e8c03b2203e419b04701ad0507fa9aa4ccdfd |
 | SARIT philosophy | 3 | 8bb0e6eccfe2a68d685b0c623ee83b7cc4b1011b |
 | Macaulay | 1 | 53879f98fbbf37d88e2d05e9874eb2b66d1fc68d |
@@ -81,4 +82,4 @@ Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskr
 
 ### Upaniṣad extension
 
-Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and five Tier B editions including the Buddhacarita pair. Each batch has its own immutable revision and registry digest.
+Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and six Tier B editions including three Buddhacarita witnesses. Each batch has its own immutable revision and registry digest.

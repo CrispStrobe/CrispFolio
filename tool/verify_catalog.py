@@ -116,7 +116,12 @@ def audit(cache):
             local.write_bytes(data)
         for key, path, digest, licence in records:
             item = index.get(path)
-            if not item or (digest and item["sha256"] != digest) or (licence and item["licence"] != licence):
+            published = item.get("licence") if item else None
+            # Mirror the SCTA importer’s explicit spelling conversion in
+            # integrate_doctrina.scta_pins. Other licence names must match exactly.
+            if key.startswith("scta.") and published == "public_domain":
+                published = "LicenseRef-Public-Domain"
+            if not item or (digest and item["sha256"] != digest) or (licence and published != licence):
                 failures.append(f"{key} differs from {rev}/{path}")
     if failures:
         raise SystemExit("\n".join(failures))

@@ -64,20 +64,32 @@ Run `python tool/mirror_mtp_shankara.py --batch a02 --verify-revision bb1eaf862a
 
 ## Buddhacarita in Sanskrit and English
 
-Both editions are optional Tier B downloads. Open both in **Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts**. Choose **Switch edition at this passage** on a matched verse. Numbers belong to their respective editions. The comparison shows both numbers when they differ.
+All three editions are optional Tier B downloads. Open two or three in **Sanskrit philosophy and poetry · SARIT and Ancient Buddhist Texts**. Choose **Switch edition at this passage** on a matched verse. Numbers belong to their respective editions. The comparison shows both numbers when they differ.
 
 * [SARIT Sanskrit](../tool/mtp_sarit_b02.json) retains Peter Schreiner’s unmodified IAST TEI under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The base is E. H. Johnston’s 1935 edition with variants from Cowell. The file is incomplete at the beginning and stops at 14.31. It has 1,011 double-bar addresses, eight Cowell-only groups and a terminal note group. The reader keeps all 13 notes, sandhi markers, lacunae and inline variants. A single bar followed by a Cowell number does not create a base-edition address. There is no interpolation across the jump from 1.24 to 1.40.
 * [English extraction](../tool/mtp_cowell.json) takes the 1,037 numbered English paragraphs from [Ancient Buddhist Texts](https://ancient-buddhist-texts.net/Texts-and-Translations/Buddhacarita/index.htm). The [publisher’s notice](https://ancient-buddhist-texts.net/Miscellaneous/Copyright-Notice.htm) identifies Cowell’s work as public domain. The digital presentation credits Ānandajoti Bhikkhu. The adapted file retains [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) for the added editorial work. It excludes the introduction, notes, layout, fonts, images and the later continuation from Tibetan and Chinese. It stops before the second paragraph numbered 32 in Book XIV. In Book IX, the two runs of 42–51 have suffixes a and b. Printed numbers remain visible.
 
+* [Cowell Sanskrit](../tool/mtp_cowell_sa.json) extracts the Sanskrit paired with the English paragraphs in the same bilingual EPUB. It credits Peter Schreiner’s electronic database and Ānandajoti Bhikkhu’s edition. The digital adaptation retains CC BY-SA 3.0. It keeps the supplementary opening verses. It omits the separate unnumbered interpolation before 12.89 and preserves the printed labels even when they occur at the half-verse. The 1,037 Sanskrit addresses are checked against the bilingual edition’s numbered English paragraphs. The coal and dream comparisons at 11.29 and 11.30 switch in reverse order.
+
 The English extraction tests the adjacent Sanskrit against the proposed SARIT address. An explicit alternative number takes precedence. The comparison strips editorial markers, folds diacritics and requires a character sequence similarity of at least 0.75. This threshold filters structural candidates only. It is not a calibrated probability. The SARIT note at 11.29 identifies the reversal at 11.29–30. The importer checks the coal and dream comparisons and switches these two targets accordingly. No nearest-neighbour fallback is allowed.
 
-Of 1,009 reversible links, 835 have identical addresses and 174 have different addresses. Unmatched English paragraphs remain readable. They are 1.5–24, 1.44–45, 4.87, 10.33, 12.71, 12.89 and 14.21–22. This comparison does not certify translation accuracy.
+The automatic check produced 1,009 links to SARIT. Four additional whole-verse matches are recorded separately for the reviewed Cowell releases.
+
+| Cowell | SARIT | Evidence |
+|---|---|---|
+| 4.87 | 4.87 | The second half follows the Cowell variants in the apparatus. |
+| 10.33 | 10.33 | The two half-verses are exchanged, as noted in SARIT. |
+| 12.89 | 12.92 | The bilingual edition identifies the corresponding verse after a separate interpolation. |
+| 14.22 | 14.21 | The main Sanskrit follows the Cowell-only material within the same group. |
+
+Both Cowell editions now have 1,013 links to SARIT. The remaining 24 passages have no whole-verse match in the SARIT reader. They are 1.5–24, 1.44–45, 12.71 and 14.21. In particular, 12.71 combines parts of two verses and 14.21 appears only within a larger group. Switch directly between the paired Cowell editions to read all 1,037 passages. Structural correspondence does not certify translation accuracy.
 
 To reproduce the files, run the following from the repository root.
 
 ```sh
 python tool/mirror_mtp_sarit.py --batch b02 --output STAGE
 python tool/mirror_mtp_cowell.py --output STAGE
+python tool/mirror_mtp_cowell.py --sanskrit --output STAGE
 FOLIO_BUDDHACARITA_STAGE=STAGE python -m unittest discover -s tool -p 'test_mtp*.py'
 FOLIO_BUDDHACARITA_STAGE=STAGE dart test packages/folio_tools/test/edition_switch_test.dart
 ```
