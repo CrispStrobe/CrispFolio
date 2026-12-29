@@ -2,6 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Unverified teaching reader: {0}": "Das Lesebuch {0} konnte nicht verifiziert werden.",
+  "Invalid reader reference in {0}": "Ungültige Stellenangabe im Lesebuch {0}.",
+  "Incomplete reader: {0}": "Das Lesebuch {0} ist unvollständig.",
   'This edition is missing from the catalogue.': 'Diese Ausgabe fehlt im Katalog.',
   "Herodotus · Macaulay": "Herodot · Macaulay",
   "Historical English translation with section references and translator’s notes.":

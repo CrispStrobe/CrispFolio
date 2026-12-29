@@ -3,6 +3,33 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  if (!storeBuild)
+    "First Greek Reader: easy selections adapted from Xenophon and Thucydides (readings only)": "Premier livre de lecture grecque, extraits faciles adaptés de Xénophon et de Thucydide (textes de lecture uniquement)",
+  if (!storeBuild)
+    "First Greek Reader, with Notes and Vocabulary (readings only)":
+        "Premier livre de lecture grecque avec notes et vocabulaire (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A Greek Boy at Home (readings only)":
+        "Un enfant grec à la maison (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A Greek Reader (readings only)": "Livre de lecture grecque (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A First Greek Reading Book: tales, anecdotes, fables, mythology, Grecian history (readings only)": "Premier livre de lecture grecque, contes, anecdotes, fables, mythologie et histoire grecque (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1872":
+        "Transcription Exocortex avec lien vers le fac-similé de 1872",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1873":
+        "Transcription Exocortex avec lien vers le fac-similé de 1873",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1882":
+        "Transcription Exocortex avec lien vers le fac-similé de 1882",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1907":
+        "Transcription Exocortex avec lien vers le fac-similé de 1907",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1909":
+        "Transcription Exocortex avec lien vers le fac-similé de 1909",
   "Constitution of Medina": "Constitution de Médine",
   "Farewell Sermon": "Sermon d’adieu",
   "Bānat Suʿād": "Bānat Suʿād · Suʿād est partie",
