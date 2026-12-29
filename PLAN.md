@@ -84,7 +84,7 @@ Active, scoped work ahead for CrispFolio.
 ### Scripture & Comparative Reading (`PARITY-01`–`08`)
 
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
-- [ ] **PARITY-02 (P0)** Plan continuity: verify reading-plan round trips between phone and desktop (large type, interrupted saves, replacement editions, cancellation safety).
+- [x] **PARITY-02 (P0)** Plan continuity: hardened `ReadingPlanDialog` with `AlertDialog(scrollable: true)`, expanded duration dropdown, and `PopScope(canPop: !_loading)` mid-save cancellation guard, and verified narrow-phone large-type (1.8×) ↔ desktop round trips, interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation safety in `app/test/reading_plan_test.dart`.
 - [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review; link reviewed topics from related passages distinguishing quotation, reception, and shared topic.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
