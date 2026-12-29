@@ -1,6 +1,6 @@
 # Learn pronunciation
 
-Choose **Device pronunciation** for a word, then select an identified device voice. The app supplies only the chosen lemma to speech synthesis. A language or locale offered by a system voice does not establish a historical pronunciation tradition. No licensed recordings or voice models ship with these adapters.
+Choose **Device pronunciation** for a word, then select an identified device voice. The chooser identifies synthetic speech. Playback requires the app to be in the foreground when the user confirms the choice. The adapter checks the current offline voice list again before sending the chosen lemma. A removed voice causes playback to fail without selecting another voice. A language or locale offered by a system voice does not establish a historical pronunciation tradition. No licensed recordings or voice models ship with these adapters.
 
 ## Apple platforms
 

@@ -11,6 +11,7 @@ import 'passage_token_anchor.dart';
 import 'unicode.dart';
 
 part 'learning_practice.dart';
+part 'learning_progress.dart';
 part 'learning_relations.dart';
 
 enum LearningSkill {
@@ -675,6 +676,9 @@ class LearningReview {
   LearningReview({required this.due});
   DateTime due;
   int successes = 0, failures = 0, assisted = 0, selfAssessed = 0, streak = 0;
+  // Observed only since this counter was introduced. Never infer delayed recall
+  // from a streak, an imported interval or an aggregate count of successes.
+  int delayedAttempts = 0, delayedCorrect = 0;
   int? lastDay;
   DateTime? lastAttempt;
   double easinessFactor = 2.5;
@@ -696,6 +700,14 @@ class LearningReview {
       throw ArgumentError('Review time precedes last attempt');
     }
     final first = lastDay != today;
+    if (lastAttempt != null &&
+        first &&
+        !now.isBefore(due) &&
+        now.difference(lastAttempt!) >= const Duration(hours: 24) &&
+        outcome != LearningOutcome.selfAssessed) {
+      delayedAttempts++;
+      if (outcome == LearningOutcome.correct) delayedCorrect++;
+    }
     lastDay = today;
     lastAttempt = now;
     switch (outcome) {
@@ -737,6 +749,10 @@ class LearningReview {
     'self_assessed': selfAssessed,
     'streak': streak,
     'ease': easinessFactor,
+    if (delayedAttempts > 0) ...{
+      'delayed_attempts': delayedAttempts,
+      'delayed_correct': delayedCorrect,
+    },
     'last_day': lastDay,
     'last': lastAttempt?.toIso8601String(),
   };
@@ -753,12 +769,17 @@ class LearningReview {
       ..failures = count('failures')
       ..assisted = count('assisted')
       ..selfAssessed = count('self_assessed')
+      ..delayedAttempts = json.containsKey('delayed_attempts') ? count('delayed_attempts') : 0
+      ..delayedCorrect = json.containsKey('delayed_correct') ? count('delayed_correct') : 0
       ..streak = count('streak')
       ..easinessFactor = (json['ease'] as num?)?.toDouble() ?? 2.5
       ..lastDay = json['last_day'] as int?
       ..lastAttempt = json['last'] == null ? null : DateTime.parse(json['last'] as String).toUtc();
     if ((review.lastAttempt != null && review.lastDay != _day(review.lastAttempt!)) ||
         review.streak > review.successes ||
+        review.delayedCorrect > review.delayedAttempts ||
+        review.delayedCorrect > review.successes ||
+        review.delayedAttempts - review.delayedCorrect > review.failures + review.assisted ||
         !review.easinessFactor.isFinite ||
         review.easinessFactor < 1.3) {
       throw const FormatException('Invalid review evidence');
@@ -890,12 +911,15 @@ class LearningProfile {
     for (final skill in LearningSkill.values) {
       var scheduled = 0, due = 0, mastered = 0, correct = 0, missed = 0;
       var assisted = 0, selfAssessed = 0;
+      var delayedAttempts = 0, delayedCorrect = 0;
       for (final review in bySkill[skill.name] ?? const <LearningReview>[]) {
         scheduled++;
         if (!review.due.isAfter(now)) due++;
         if (review.mastered) mastered++;
         correct += review.successes;
         missed += review.failures;
+        delayedAttempts += review.delayedAttempts;
+        delayedCorrect += review.delayedCorrect;
         assisted += review.assisted;
         selfAssessed += review.selfAssessed;
       }
@@ -907,6 +931,8 @@ class LearningProfile {
         'incorrect': missed,
         'assisted': assisted,
         'self_assessed': selfAssessed,
+        'delayed_attempts': delayedAttempts,
+        'delayed_correct': delayedCorrect,
       };
     }
     return {'skills': skills, 'declared': _declared.length};
@@ -968,6 +994,31 @@ class LearningProfile {
     }
     return profile;
   }
+
+  /// Isolated copy for local edits. External input must still use fromJson.
+  /// Avoid sorting and reparsing every lexical ID and date on each grade.
+  LearningProfile copyForEdit() {
+    final copy = LearningProfile().._preferences = _preferences;
+    copy._declared.addAll(_declared);
+    copy._saved.addAll(_saved);
+    copy._mnemonics.addAll(_mnemonics);
+    for (final entry in _reviews.entries) {
+      final r = entry.value;
+      copy._reviews[entry.key] = LearningReview(due: r.due)
+        ..successes = r.successes
+        ..failures = r.failures
+        ..assisted = r.assisted
+        ..selfAssessed = r.selfAssessed
+        ..delayedAttempts = r.delayedAttempts
+        ..delayedCorrect = r.delayedCorrect
+        ..streak = r.streak
+        ..easinessFactor = r.easinessFactor
+        ..lastDay = r.lastDay
+        ..lastAttempt = r.lastAttempt;
+    }
+    return copy;
+  }
+
   LearningProfile();
 
   static bool _validKey(String raw) {

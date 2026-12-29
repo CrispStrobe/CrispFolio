@@ -131,7 +131,7 @@ class LearningProfiles {
     LearningSession? Function()? checkpoint,
   }) => _serialLearning(() async {
     final current = await openLearningProfile();
-    final next = edit(LearningProfile.fromJson(current.toJson()));
+    final next = edit(current.copyForEdit());
     final session = checkpoint == null ? _session : checkpoint();
     await _save(_profilePath(_learner), {...next.toJson(), 'session': ?session?.toJson()});
     _session = session;

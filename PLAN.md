@@ -485,15 +485,15 @@ licence checks and reproducible measurements. Keep private progress local.
 
 | ID | Next verification |
 | --- | --- |
-| LEARN-01 | Check ambiguous authors against authority records before joining different editions. |
-| LEARN-02 | Test schedule import in additional Anki GUI releases. Leave FSRS state and review histories in Anki. |
-| LEARN-03 | Measure review latency and retention on memory-constrained devices. |
-| LEARN-04 | Check selection, word details and parallel overlays with VoiceOver and TalkBack. |
-| LEARN-05 | Review further derivatives and cognates against independent lexical senses. Keep spelling matches separate. |
-| LEARN-06 | Extend curated grammar sequences and validate the teaching value of cloze, syntax and inflection exercises. |
-| LEARN-07 | Test Apple builds, offline playback, backgrounding and voice changes on a handset. Identify synthetic pronunciations. |
-| LEARN-08 | Pinned 16 more GLTP editions and Dodson after HF verification. Check the Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending rights review. |
-| LEARN-09 | Session recovery, assisted reveals, folder and IndexedDB restarts and 10,000-card learner switching tested. Measure latency on a low-memory handset and verify OS process eviction. |
+| LEARN-01 | Author selection checks edition IDs and reviewed credits for Plato, Epictetus and Rouse. Extend the authority register before grouping further homonyms. |
+| LEARN-02 | Leave FSRS state and review histories in Anki. Verify schedule transfer with desktop GUIs and changes in local day boundaries. |
+| LEARN-03 | WordUniverse review boxes and observed delayed recall are available. Measure sustained review latency and retention on low-memory devices. |
+| LEARN-04 | Quiz prompts and reveals have live semantics. Validate selection, word details and parallel overlays with VoiceOver and TalkBack. |
+| LEARN-05 | 31 cited lexical links across four languages. Review further sense-specific evidence and keep spelling-only matches separate. |
+| LEARN-06 | Two guided sequences filter eight skills by playable evidence, saved words and due dates. Evaluate teaching outcomes on independent learners. |
+| LEARN-07 | Synthetic voice labels, foreground guard and offline voice recheck implemented. Test Apple builds, backgrounding and audible playback on handsets. |
+| LEARN-08 | Five more noncommercial readers pinned after HF readback. Hold the conflicting Exocortex Morice and Colson copies. Verify the Moss appendix, Souter 1916 and Blass tables. Hold Nunn and Metzger pending rights evidence. |
+| LEARN-09 | Restart recovery and 10,000-card isolation tested. Typed copies reduce edit overhead. Measure end-to-end saves and OS eviction on hardware. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
