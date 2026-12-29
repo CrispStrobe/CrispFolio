@@ -485,15 +485,15 @@ licence checks and reproducible measurements. Keep private progress local.
 
 | ID | Next verification |
 | --- | --- |
-| LEARN-01 | Check ambiguous authors against authority records before joining different editions. |
-| LEARN-02 | Test schedule import in additional Anki GUI releases. Leave FSRS state and review histories in Anki. |
-| LEARN-03 | Measure review latency and retention on memory-constrained devices. |
-| LEARN-04 | Check selection, word details and parallel overlays with VoiceOver and TalkBack. |
-| LEARN-05 | Review further derivatives and cognates against independent lexical senses. Keep spelling matches separate. |
-| LEARN-06 | Extend curated grammar sequences and validate the teaching value of cloze, syntax and inflection exercises. |
-| LEARN-07 | Test Apple builds, offline playback, backgrounding and voice changes on a handset. Identify synthetic pronunciations. |
-| LEARN-08 | Pinned 16 more GLTP editions and Dodson after HF verification. Check the Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending rights review. |
-| LEARN-09 | Session recovery, assisted reveals, folder and IndexedDB restarts and 10,000-card learner switching tested. Measure latency on a low-memory handset and verify OS process eviction. |
+| LEARN-01 | Author selection checks edition IDs and reviewed credits for Plato, Epictetus and Rouse. Extend the authority register before grouping further homonyms. |
+| LEARN-02 | Leave FSRS state and review histories in Anki. Verify schedule transfer with desktop GUIs and changes in local day boundaries. |
+| LEARN-03 | WordUniverse review boxes and observed delayed recall are available. Measure sustained review latency and retention on low-memory devices. |
+| LEARN-04 | Quiz prompts and reveals have live semantics. Validate selection, word details and parallel overlays with VoiceOver and TalkBack. |
+| LEARN-05 | 31 cited lexical links across four languages. Review further sense-specific evidence and keep spelling-only matches separate. |
+| LEARN-06 | Two guided sequences filter eight skills by playable evidence, saved words and due dates. Evaluate teaching outcomes on independent learners. |
+| LEARN-07 | Synthetic voice labels, foreground guard and offline voice recheck implemented. Test Apple builds, backgrounding and audible playback on handsets. |
+| LEARN-08 | Five more noncommercial readers pinned after HF readback. Hold the conflicting Exocortex Morice and Colson copies. Verify the Moss appendix, Souter 1916 and Blass tables. Hold Nunn and Metzger pending rights evidence. |
+| LEARN-09 | Restart recovery and 10,000-card isolation tested. Typed copies reduce edit overhead. Measure end-to-end saves and OS eviction on hardware. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
@@ -563,3 +563,5 @@ Use free tiers and minimal CI. Work in small locally validated batches; do not o
 - **OTZ-04/07 recursive alternatives:** Four further independently licensed Hebrew Wikisource editions (Ben Ish Hai, Shev Shmateta, Par Echad and Torat HaOlah), 464 pinned leaves, 689,478 Hebrew-script words, 8,956 actual reader passages, staged Tier B. See [recursive review](docs/OTZAR_RECURSIVE.md). Publish only after the concurrent 66-edition Otzar bundle has completed; require full immutable readback and receiver pins. Do not reactivate held Sefaria witnesses.
 
 - **OTZ-04/07 next section sources:** Hebrew Neubauer Tobit (13 source chapters) and Gorfinkle English Eight Chapters (8 chapters, introduction, foreword and distinct scholarly notes); 698 actual reader passages, direct Tier B Wikisource. Source selectors are pinned and checked, including host and layout. Publish as one leased batch with the additional exact legacy Hebrew Eight Chapters rights hold. Complete Biur Halacha leaf audit separately.
+
+- **OTZ-04/07 Biur Halacha:** 526 source index links audited; 524 text-bearing simanim, 2 exact navigation-only placeholders excluded, 472,513 Hebrew-script words, 5,338 reader passages, Tier B CC BY-SA. Publish only after immutable readback and generate pinned reader row. [Coverage audit](docs/OTZAR_READER_COVERAGE.md) separates exact HF paths and generated direct readers; target unreconciled titles first and recheck rights per edition.

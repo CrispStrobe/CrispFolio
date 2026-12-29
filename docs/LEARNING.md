@@ -30,11 +30,37 @@ folio learn-tsv sblgnt
 
 The relevant MCP tools are `learning_deck`, `learning_coverage`, `learning_sections`, `learning_preferences`, `learning_review`, `learning_answer` and `learning_tsv`. The review result contains the answer key for a caller to conduct the exercises; do not expose it before a learner's answer. The CLI answer command supports contextual exercises via the exact `--context` ID from the review result. Add other installed editions via `--editions=ID1,ID2`; coverage includes each edition separately. The GUI independently scores contextual exercises.
 
+## Guided practice and delayed recall
+
+[Focused verification](https://github.com/CrispStrobe/CrispFolio/actions/runs/52469300279) passed 26 learning-core tests and 22 Flutter tests including the menu, accessible prompt, recovery and speech adapters. Screen-reader and audio checks on physical devices remain open.
+
+Open the **Learn** menu after selecting an annotated text, then choose **Guided practice**.
+The vocabulary sequence moves from recognition to production, spelling in context and diacritics.
+The grammar sequence starts with parsing and moves to inflection, principal parts and syntax.
+Only steps with playable due or new cards appear. Saved-word filters, selected passages and
+the new-card limit still apply. Choosing a step starts a review without changing the default skill.
+
+Five review boxes show all scheduled cards in the default skill across the active learner's
+editions. The mapping adapts [WordUniverse SriService](https://github.com/CrispStrobe/WordUniverse/blob/1a22b8effbd65f4093481159ee28d970c6f4527c/lib/core/services/sri_service.dart).
+Box one covers a zero streak, boxes two and three cover one and two successful days, box four
+covers three or four, and box five requires measured mastery. They do not reschedule cards.
+
+Delayed recall counts a due review at least 24 hours after the last attempt. The numerator
+counts unaided correct responses. The denominator also includes wrong and revealed answers.
+First encounters, early reviews, short retries and self-assessments are excluded. The profile
+stores two counters per card without a response log. Older profiles start with no observations.
+The CLI and MCP report them as `delayed_correct` and `delayed_attempts` in the per-skill summary.
+
+The [copy benchmark](../tool/benchmark_profile_copy.dart) compares nine copies of a synthetic
+10,000-card profile after checking serialized equality. On this Linux host with Dart 3.14.5 AOT,
+median copy time was 81.8 ms through JSON and 1.0 ms using typed copies. This excludes saving,
+rendering and device-specific delays. Imported JSON still undergoes full validation.
+
 ## Study scopes and practice
 
 **Study a passage** accepts the reader's references, including books, chapters and ranges. Separate multiple selections with a semicolon or newline. Overlapping passages count once. An unresolved reference leaves the existing selection intact. **Compare sections** groups the current selection by one, two or three dot-separated reference components. Tap a group to study it. The numbers represent book and chapter only for editions using that reference scheme.
 
-**Study a collection** can select all installed learning texts with the same named author as the current edition. **Save word** adds an exact identity to a private list, independently of enrolment and mastery. Use **Saved words only** to restrict both the visible vocabulary and new or due exercises. Search the vocabulary by lemma or meaning to reach entries beyond the first 50.
+**Study a collection** offers author selection for installed, annotated editions with the same reviewed Wikidata identity. The [edition map](../packages/folio_core/lib/src/learning_progress.dart) covers eight [Plato](https://www.wikidata.org/wiki/Q859), three [Epictetus](https://www.wikidata.org/wiki/Q183144) and three [Rouse](https://www.wikidata.org/wiki/Q7945630) witnesses. Matching display names alone cannot trigger author selection. Other annotated editions remain individually selectable. **Save word** adds an exact identity to a private list, independently of enrolment and mastery. Use **Saved words only** to restrict both the visible vocabulary and new or due exercises. Search the vocabulary by lemma or meaning to reach entries beyond the first 50.
 
 Readiness ranks by the sum of tested mastery and declared knowledge over **all** selected tokens. The measured percentage includes only mastered tokens. No analysis yields an unavailable score. **Study next** lists frequent unmastered, undeclared lemmas. Overlap counts identical lexical IDs and the tokens covered on each side. The same spelling alone cannot establish identity across editions.
 
@@ -42,7 +68,7 @@ The form drills adapt WordUniverse’s `buildConjugationChallenges` under the sa
 
 Syntax questions ask for the edition's relation label with the governor shown or the exact subject form from a single local MACULA pointer. Multiple subjects, self-links and cross-passage pointers are skipped. The subject must also be within 20 tokens. The CLI reports `task` to distinguish the two questions.
 
-**Word relationships** link to 22 individually cited analyses in [learning_relations.dart](../packages/folio_core/lib/src/learning_relations.dart). There are 12 derivations, six compound components and four cross-language cognates. The underlying entries are identified by Strong numbers or specific Wiktionary revisions. These are selected factual references to consult, with no imported dictionary definitions. A match requires the same language and exact canonically composed lemma. A link does not assert a token sense, change a score or transfer progress.
+**Word relationships** link to 31 individually cited analyses in [learning_relations.dart](../packages/folio_core/lib/src/learning_relations.dart). There are 16 derivations, seven compound components and eight cross-language cognates. The underlying entries are identified by Strong numbers or Wiktionary entries. These are selected factual references to consult, with no imported dictionary definitions. A match requires the same language and exact canonically composed lemma. A link does not assert a token sense, change a score or transfer progress.
 
 ### Reproduce the full-text check
 
@@ -63,7 +89,7 @@ The same run generated 15,347 inflection, 287 principal-part and 3,345 syntax pr
 | Alexander Souter, *A Pocket Lexicon*, Clarendon 1916 | [1916 catalogue record](https://openlibrary.org/books/OL14523509M/A_pocket_lexicon_to_the_Greek_New_Testament); [1929 historical edition labeled public domain](https://www.gospelstudies.org.uk/biblicalstudies/book_pocket-greek-lexicon_souter.html). Distinguish the editions. Original print promising; no verified structured e-text of the 1916 edition or digitization grant yet. Hold acquisition until a quality transcription and its source licence can be verified. |
 | Moss, *A First Greek Reader*, Exocortex witness | [Pinned transcription](https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/readers/moss-first-greek-reader/index.html) and [repository licence](https://github.com/exocortex-ancientgreek/exocortex-greek-readers#licence): CC BY-NC 4.0 digital layer, **Tier B only**. Headings and 2,060 source-numbered lines across 145 sections extracted; 191,045 bytes of TSV, SHA-256 `2da604c635f890ad91bb1dc54245ebc7d669370de1eaa71f2e1b62010bff7811`. Linked scan [IA](https://archive.org/details/firstgreekreader00mossrich) is catalogued Boston, J. Allyn, 1886 (copyright notice 1885), not the assumed 1893 edition. The upstream transcription does not identify its exact impression beyond that scan reference; do not silently relabel as 1893. Digital witness contains readings, not original notes and vocabulary. Upstream describes double OCR with manual collation and warns about residual errors: not critical-editing or independent diacritic gold. |
 | Nunn, *Short Syntax*, Cambridge 1920 | [1912](https://openlibrary.org/books/OL24178135M/A_short_syntax_of_New_Testament_Greek) and [1924 fourth edition](https://openlibrary.org/show-records/ia%3Ashortsyntaxofnew0000nunn_m9o0) are distinct. 1920 commercial electronic edition is not a reusable grant. [Death notice](https://www.thegazette.co.uk/London/issue/42912/page/1159/data.pdf) gives 5 January 1962. Withhold under the [UK life plus 70 term](https://www.gov.uk/copyright/how-long-copyright-lasts) through 2032 absent an independent permission. Check exact impression, appendix and digitization rights separately. |
-| Blass, *Grammar of New Testament Greek*, trans. H. St John Thackeray, Macmillan 1898 | [Wikimedia historical scan labeled PD](https://commons.wikimedia.org/wiki/File:Grammar_of_New_Testament_Greek_(IA_grammarofnewtest00blasrich).pdf); author/editor and translation dates are given. Eligible historical print candidate, but no checked e-text or exact table extraction yet. Hold until transcription and verb-table references verified. |
+| Blass, *Grammar of New Testament Greek*, trans. H. St John Thackeray, Macmillan 1898 | [Wikimedia historical scan labeled PD](https://commons.wikimedia.org/wiki/File:Grammar_of_New_Testament_Greek_(IA_grammarofnewtest00blasrich).pdf); author/editor and translation dates are given. A [second catalogue record](https://archive.org/details/grammarofnewtest00blas) also gives London, Macmillan, 1898. It does not independently confirm the translator or validate Greek OCR. No checked e-text or exact table extraction yet. Hold until transcription and verb-table references verified. |
 | Metzger, *Lexical Aids*, Princeton 1946 | [Original publication record](https://doi.org/10.1093/jaarel/XV.3.189-b). The author’s later edition carries copyright notices including 1946. Do not equate public-domain claim in the US with worldwide clearance; later editions prohibited. Hold pending specific rights evidence; use independent frequency/gloss data. |
 | Greek Learner Texts Project | [Source inventory](https://greek-learner-texts.org/texts/) identifies pedagogical readers, early Christian corpus and annotated Susanna. Review individual repo and base edition/transcription grants; do not infer openness from the project description or incorrectly promote NC/SA text. |
 
@@ -128,3 +154,45 @@ new review. No grades are applied during reconstruction.
 ### Private review preferences
 
 Review skill, new-card quota (0 for due reviews only, or 3/5/8/12) and multiple-choice preference persist in the existing version-1 private JSON profile. Older exported profiles load with defaults; malformed preferences fail closed rather than changing progress. The Flutter page reads and writes settings through the same profile store. CLI/MCP `learn-preferences` updates an explicit profile JSON without mutating the library, and `learn-review` (and `learn-answer` skill default) use the saved preferences unless overridden. Choose **Switch learner** to create or open a named local profile. The original slot keeps its v1 file. A separate local index stores names, active slot and overlay preferences. Export transfers only the active learner's profile and never the index. The app displays the next local review time after grading. A correct answer on an already due same-day retry removes the card until midnight UTC without awarding distinct-day evidence. Clock rollback fails closed.
+
+## Five additional teaching editions
+
+[HF files](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/6ddf0c138650867e0f6bc6dcecba6fe0a94c5f9e/learning/tier-b)
+and [edition register](../tool/learning_readers.json). The [readback receipt](../tool/learning_readers_receipt.json) covers all 15 files. These are optional noncommercial
+transcriptions by [Exocortex](https://github.com/exocortex-ancientgreek/exocortex-greek-readers/blob/39dfc14a1d9f89698accaf2d3d3659a5d6bcf2f4/README.md#licence)
+under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The linked scans
+date from 1872–1909 and the named editors died by 1950. Each digital page independently
+states its licence and names a scan. The dates below describe those scans. The extraction
+includes reading lines and headings only. It preserves visible hyphens and gaps in line
+numbers. OCR with manual collation can contain errors. No lemmata or translations were inferred.
+
+| Editor | Linked scan | Sections | Digital lines |
+|---|---|---:|---:|
+| Edward Gustin Coy (d. 1904) | [First Greek Reader: easy selections adapted from Xenophon and Thucydides (1882)](https://archive.org/details/firstgreekreade00coygoog) | 163 | 2270 |
+| John Eyton Bickersteth Mayor (d. 1910) | [First Greek Reader, with Notes and Vocabulary (1873)](https://archive.org/details/firstgreekreade00mayogoog) | 180 | 4691 |
+| William Henry Denham Rouse (d. 1950) | [A Greek Boy at Home: a story written in Greek (1909)](https://archive.org/details/greekboyathomest01rousuoft) | 105 | 4067 |
+| William Henry Denham Rouse (d. 1950) | [A Greek Reader (1907)](https://archive.org/details/greekreader00rousuoft) | 620 | 3717 |
+| William Smith (d. 1893) | [A First Greek Reading Book: tales, anecdotes, fables, mythology, Grecian history (1872)](https://archive.org/details/firstgreekreadin00smituoft) | 89 | 2612 |
+
+Rebuild with `python tool/build_learning_readers.py /tmp/readers`. From `packages/folio_import`
+run `TEACHING_READERS=/tmp/readers dart test test/teaching_readers_test.dart`. The app checks
+each TSV length, digest and reference order before installation. Store builds exclude the set.
+
+The additional Exocortex Morice transcription has 3,127 numbered rows but only 3,056 distinct
+IDs, against 3,178 advertised lines. Hold this witness for collation. The existing GLTP
+Morice text is a separate transcription. Hold the Exocortex Colson copy because its linked
+scan describes a 1965 edition and the credit differs. Do not equate it with the 1908 GLTP edition.
+
+### Independent Rouse comparison
+
+The two witnesses of *A Greek Boy at Home* share the 1909 scan reference. Their digital
+licences, line references and editorial choices remain separate. The [comparison tool](../tool/check_learning_rouse.py)
+takes GLTP `rouse_text.txt` and Exocortex `readings.tsv` and checks both digests. It counts
+five-word Greek sequences occurring once per witness, preserving accents and case after NFC
+composition and ignoring punctuation. Windows never cross source rows.
+
+The 9,444 shared windows support 2,944 candidate row pairs across 2,929 Exocortex lines and
+1,461 GLTP rows. Of those pairs, 2,907 share a section number. The separate GLTP appendix
+heading accounts for 36 shifted pairs in Exocortex sections 86–88. A single section 83 to 75
+match needs inspection. These counts describe textual overlap. They do not measure OCR accuracy
+or establish interchangeable row identifiers. No mixed-licence text is produced.
