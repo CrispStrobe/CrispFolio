@@ -655,7 +655,7 @@ const germanMessages = {
   'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
   'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds': 'CC-BY-SA-4.0-Werke von Vetera Novis, überwiegend griechische philosophische Texte; nur zum Herunterladen und nicht in Store-Ausgaben',
   'SCTA: scholastic commentaries': 'SCTA: scholastische Kommentare',
-  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)': 'Lateinische scholastische Kommentare, Quästionen und Traktate aus dem Scholastic Commentaries and Texts Archive (SCTA)',
+  'Scholastic commentaries, questions and treatises in Latin, Spanish and German from the Scholastic Commentaries and Texts Archive (SCTA)': 'Scholastische Kommentare, Quästionen und Traktate auf Latein, Spanisch und Deutsch aus dem Scholastic Commentaries and Texts Archive (SCTA)',
 
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Edition Deutscher Idealismus',

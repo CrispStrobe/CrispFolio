@@ -126,7 +126,6 @@ Completed plan items and lanes, newest first.
   Bellum Alexandrinum retrieval selected 41/48 and 44/48 held-out targets,
   vs 10/48 length-only in each direction. No production default changes,
   text/link uploads, or new reader pins; references are not sentence gold.
->>>>>>> origin/main
 
 - **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
   Shared encoder passes for seven extraction methods; local AOT completed
