@@ -35,7 +35,8 @@ Active, scoped work ahead for CrispFolio.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [ ] Measure article selection across dictionaries and target languages. Review remaining Vulgate forms such as *assumpsit*, *afflictionem* and *habitaculum*.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
-- [ ] Extend the [optional Latin vowel preview](docs/LATIN_WORDS.md#checking-the-preview) with licensed stem quantities and contextual evidence. Check Greek names and variable final vowels on fresh prose and verse. Compare both precision and recall with the current shared-mark baseline.
+- [x] Add 628 D’Ooge vocabulary prefixes to the [optional Latin vowel preview](docs/LATIN_WORDS.md#checking-the-preview), distinguish genitive endings from stems and compare precision and recall on separate verse and prose.
+- [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
 - [ ] Add and verify reader catalogue pins when the [21 Radak witnesses](docs/OTZAR_RADAK.md) and 144 historical author files are ready.
 
 ### Study Pane, Workspaces & Facsimiles

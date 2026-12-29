@@ -318,8 +318,15 @@ List<LatinReading> latinReadings(String word) {
               const {'do', 'circumdo', 'pessumdo', 'venumdo', 'satisdo'}.contains(entry.lemma) &&
               suffix.startsWith('ā') &&
               suffix != 'ās';
+          // Only the inflection table distinguishes serv-ōrum from
+          // nemor-um. The surface spelling alone cannot tell them apart.
+          final endingForm = switch (suffix) {
+            'orum' => 'ōrum',
+            'arum' => 'ārum',
+            _ => shortA ? 'a${suffix.substring(1)}' : suffix,
+          };
           final reading = (
-            form: entry.stem + (shortA ? 'a${suffix.substring(1)}' : suffix),
+            form: entry.stem + endingForm,
             lemma: entry.lemma,
             pos: label.pos,
             features: label.features,

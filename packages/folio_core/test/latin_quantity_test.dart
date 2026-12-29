@@ -4,6 +4,21 @@ import 'package:test/test.dart';
 String preview(String source) => latinQuantityConsensus(source, latinReadings(source));
 
 void main() {
+  test('dictionary prefixes require the right part of speech and tense', () {
+    String display(String word, String lemma, String pos, String features) =>
+        latinQuantityForm(word, (form: word, lemma: lemma, pos: pos, features: features));
+    expect(preview('Insulam'), 'Īnsulam');
+    expect(display('insulam', 'insula', 'adv', ''), 'insulam');
+    expect(display('insulam', 'insula', 'noun', ''), 'īnsulam');
+    expect(display('ponit', 'pono', 'verb', 'Tense=Pres'), 'pōnit');
+    expect(display('ponit', 'pono', 'verb', ''), 'ponit');
+    expect(display('positus', 'pono', 'verb', 'VerbForm=Part|Tense=Perf'), 'positus');
+    expect(display('accepit', 'accipio', 'verb', 'Tense=Perf|Voice=Act'), 'accēpit');
+    expect(display('Vobis', 'vos', 'pron', ''), 'Vōbīs');
+    expect(display('Uobis', 'vos', 'pron', ''), 'Uōbīs');
+    expect(display('teipsum', 'tu', 'pron', ''), 'teipsum');
+  });
+
   test('short a in do and the homographs of dico do not inherit regular marks', () {
     for (final word in ['dabat', 'dabis', 'dabit', 'damus', 'circumdabat']) {
       expect(preview(word), word);
@@ -31,6 +46,13 @@ void main() {
       expect(latinQuantityConsensus(word, readings), short);
       expect(latinQuantityConsensus(word, readings.reversed.toList()), short);
     }
+  });
+
+  test('genitive plurals distinguish the stem from the ending', () {
+    expect(preview('nemorum'), 'nemorum');
+    expect(preview('arborum'), 'arborum');
+    expect(preview('terrarum'), 'terrārum');
+    expect(preview('servorum'), 'servōrum');
   });
 
   test('retain spelling, case, punctuation, ligatures and editorial marks', () {

@@ -61,8 +61,13 @@ and perfect *lēgimus* both fit. An ablative *terrā* can also appear beside
 nominative *terra*. The order of the suggestions does not resolve a
 difference in quantity.
 
-The display uses inflectional quantities, a small list of lemma-specific
-stems and selected case endings. See Allen and Greenough on
+The display uses inflectional quantities, selected case endings, personal
+pronouns and lemma-specific stems. A generated table adds 628 marked
+prefixes from the Latin–English vocabulary of Benjamin L. D’Ooge’s
+*Latin for Beginners*. It separates present and perfect stems, checks
+the part of speech and excludes known ambiguous headwords. A prefix
+must match the spelling of the inflected form. For genitive plurals the
+inflection table distinguishes *serv-ōrum* from *nemor-um*. See Allen and Greenough on
 [perfect stems](https://dcc.dickinson.edu/grammar/latin/perfect-stem) and
 [final syllables](https://dcc.dickinson.edu/grammar/latin/quantity-final-syllables).
 The reader retains existing marks and letter case and skips incompatible
@@ -77,14 +82,17 @@ verse scanner and its separate learned hints are unchanged.
 
 ### Checking the preview
 
-Use local copies of the three [Hypotactic books](HEXAMETER.md#latin-quantity-review)
+Use local copies of the [Hypotactic books](HEXAMETER.md#latin-quantity-review)
 by David Chamberlain (CC BY 4.0) and the [Gutenberg edition of D’Ooge’s
 Latin for Beginners](https://www.gutenberg.org/ebooks/18251).
 The scripts check the input hashes. Keep the samples outside the repository.
 
 ```sh
 python3 tool/latin_quantity_sample.py silius2.html thebaid2.html juvenal2.html > /tmp/quantity.jsonl
-dart tool/latin_quantity_eval.dart /tmp/quantity.jsonl pg18251.txt
+python3 tool/latin_quantity_sample.py silius3.html thebaid3.html juvenal3.html vflaccus3.html > /tmp/verse3.jsonl
+python3 tool/latin_prose_sample.py pg18251.txt > /tmp/lentulus.jsonl
+python3 tool/latin_stem_lengths.py pg18251.txt
+dart tool/latin_quantity_eval.dart /tmp/quantity.jsonl pg18251.txt /tmp/verse3.jsonl /tmp/lentulus.jsonl
 ```
 
 The verse sample counts explicit long vowels and single-vowel short
@@ -95,17 +103,29 @@ macrons before analysis and compares only the shared preview. Missing
 marks in the prose edition can reflect editorial practice. Neither
 sample measures the accuracy of choosing one grammatical reading.
 
-| Sample | Evaluated positions | Long in source | Marks added | Matching marks | Source long vowels recovered |
-|---|---:|---:|---:|---:|---:|
-| Verse | 14,985 | 6,453 | 2,016 | 2,007 (99.6%) | 31.1% |
-| Prose | 3,151 | 746 | 247 | 239 (96.8%) | 32.0% |
+The second verse set uses book 3 of each author listed above. The
+second prose set uses the narrative and letters in lessons LXI–LXVIII,
+excluding the school dialogue. Neither passage set supplied the stem
+table. Both prose sets share an editor and vocabulary with that table,
+so their scores may overstate performance on other authors.
 
-These are development checks. The first run exposed errors in forms of
-*dō* and two verbs written *dico*. The table reports the rerun after
-corrections. Disagreements remain, including final *-ō* in verse and
-Greek names mistaken for Latin accusatives. About two thirds of source
-macrons are missing. Keep the preview optional and test any new rules
-on separate material before expanding their use.
+The baseline uses the preview from `086bc130`. The first run with the
+vocabulary and pronoun changes preceded review of the second samples.
+After review we corrected the handling of genitive plurals. The final
+column therefore represents a development rerun. Each cell gives
+matching marks over marks added, then agreement and the percentage
+of source macrons recovered.
+
+| Sample | Positions | Long | Baseline | First run | After review |
+|---|---:|---:|---:|---:|---:|
+| Verse 2 | 14,985 | 6,453 | 2,007/2,016 (99.6%, 31.1%) | 2,444/2,454 (99.6%, 37.9%) | 2,438/2,448 (99.6%, 37.8%) |
+| Prose LIII–LX | 3,151 | 746 | 239/247 (96.8%, 32.0%) | 375/386 (97.2%, 50.3%) | 375/386 (97.2%, 50.3%) |
+| Verse 3 | 23,493 | 9,868 | 3,116/3,144 (99.1%, 31.6%) | 3,718/3,746 (99.3%, 37.7%) | 3,703/3,725 (99.4%, 37.5%) |
+| Prose LXI–LXVIII | 4,313 | 1,182 | 415/427 (97.2%, 35.1%) | 623/643 (96.9%, 52.7%) | 622/641 (97.0%, 52.6%) |
+
+Some disagreements involve Greek names treated as Latin accusatives
+and variable final *-ō* in verse. The preview still misses many long
+vowels, particularly when analyses disagree.
 
 ## Sentence study
 

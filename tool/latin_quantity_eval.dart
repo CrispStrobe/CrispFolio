@@ -35,11 +35,15 @@ void main(List<String> args) {
     differences.clear();
   }
 
-  for (final line in File(args[0]).readAsLinesSync()) {
-    final row = jsonDecode(line) as Map<String, dynamic>;
-    check(row['form'] as String, row['index'] as int, row['mark'] as String);
+  void sample(String path, String label) {
+    for (final line in File(path).readAsLinesSync()) {
+      final row = jsonDecode(line) as Map<String, dynamic>;
+      check(row['form'] as String, row['index'] as int, row['mark'] as String);
+    }
+    report(label);
   }
-  report('Verse');
+
+  sample(args[0], 'Verse');
   final bytes = File(args[1]).readAsBytesSync();
   if (sha256.convert(bytes).toString() !=
       '4502c4abc390948867b32fbd1257e0f609fc8a9b1eda65bbdde824ee8a11bf12') {
@@ -67,4 +71,7 @@ void main(List<String> args) {
     }
   }
   report('Prose');
+  for (final path in args.skip(2)) {
+    sample(path, path);
+  }
 }

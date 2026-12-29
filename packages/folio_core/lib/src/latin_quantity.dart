@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'latin_stem_lengths.g.dart';
 import 'latin_verbs.dart';
 
 // Partial quantities only. A long syllable by position does not establish
@@ -100,11 +101,16 @@ String latinQuantityForm(String word, LatinReading reading) {
   overlay(form);
   final f = reading.features.split('|').toSet();
   final lemma = reading.lemma;
+  String? stem(String type) => latinStemLengths['$type:${fold(lemma, 'la')}'];
   if (reading.pos == 'verb') {
     if (!f.contains('VerbForm=Part') &&
         f.contains('Voice=Act') &&
         f.any(const {'Tense=Perf', 'Tense=Pqp', 'Tense=FutPerf'}.contains)) {
-      overlay(_perfectStems[lemma]);
+      overlay(_perfectStems[lemma] ?? stem('perfect'));
+    } else if (f.contains('Tense=Pres') ||
+        f.contains('Tense=Imp') ||
+        (f.contains('Tense=Fut') && !f.contains('VerbForm=Part'))) {
+      overlay(stem('verb'));
     }
     // Dīcere and dicāre share a citation form in the folded index.
     if (lemma == 'dico' &&
@@ -117,7 +123,27 @@ String latinQuantityForm(String word, LatinReading reading) {
     if (lemma == 'duco') overlay('dūc');
     if (lemma == 'scribo') overlay('scrīb');
   } else {
-    overlay(_longStems[lemma]);
+    overlay(_longStems[lemma] ?? stem(reading.pos));
+    if (reading.pos == 'pron') {
+      overlay(
+        const {
+          'me': 'mē',
+          'te': 'tē',
+          'se': 'sē',
+          'sese': 'sēsē',
+          'tu': 'tū',
+          'nos': 'nōs',
+          'uos': 'vōs',
+          'nobis': 'nōbīs',
+          'uobis': 'vōbīs',
+          'qui': 'quī',
+          'quo': 'quō',
+          'quos': 'quōs',
+          'quas': 'quās',
+        }[plain],
+      );
+    }
+    if (reading.pos == 'prep' && (plain == 'a' || plain == 'e')) mark(0);
   }
   final last = plain.length - 1;
   if (f.contains('Number=Sing')) {
@@ -133,9 +159,6 @@ String latinQuantityForm(String word, LatinReading reading) {
     if ((f.contains('Case=Nom') || f.contains('Case=Voc')) && plain.endsWith('i')) mark(last);
     if ((f.contains('Case=Abl') || f.contains('Case=Dat')) && plain.endsWith('is')) mark(last - 1);
     if (f.contains('Case=Acc') && (plain.endsWith('as') || plain.endsWith('os'))) mark(last - 1);
-    if (f.contains('Case=Gen') && (plain.endsWith('arum') || plain.endsWith('orum'))) {
-      mark(last - 3);
-    }
     if (plain.endsWith('es') &&
         (f.contains('Case=Nom') || f.contains('Case=Acc') || f.contains('Case=Voc'))) {
       mark(last - 1);
