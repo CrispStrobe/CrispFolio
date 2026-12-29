@@ -3,48 +3,59 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
-  "Constitution of Medina":
-      "Gemeindeordnung von Medina",
-  "Farewell Sermon":
-      "Abschiedspredigt",
-  "Bānat Suʿād":
-      "Bānat Suʿād · Suʿād ist fort",
+  "Constitution of Medina": "Gemeindeordnung von Medina",
+  "Farewell Sermon": "Abschiedspredigt",
+  "Bānat Suʿād": "Bānat Suʿād · Suʿād ist fort",
   "Early Islamic Works: authors, works, manuscripts and evidence":
       "Early Islamic Works · Autoren, Werke, Handschriften und Zeugnisse",
-  "Catalogue snapshot 2026-12-29":
-      "Katalogstand vom 29.12.2026",
-  if (!storeBuild) "EIW/OpenITI Ibn Hishām recension, EIW row order":
-      "EIW/OpenITI · Fassung des Ibn Hishām, Zeilenfolge nach EIW",
-  "Greek–English Lexicon of the New Testament": "Griechisch-englisches Wörterbuch zum Neuen Testament",
-  "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML": "Dodson 2010, Sandborg-Petersen 2012, XML von Biblical Humanities",
+  "Catalogue snapshot 2026-12-29": "Katalogstand vom 29.12.2026",
+  if (!storeBuild)
+    "EIW/OpenITI Ibn Hishām recension, EIW row order":
+        "EIW/OpenITI · Fassung des Ibn Hishām, Zeilenfolge nach EIW",
+  "Greek–English Lexicon of the New Testament":
+      "Griechisch-englisches Wörterbuch zum Neuen Testament",
+  "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML":
+      "Dodson 2010, Sandborg-Petersen 2012, XML von Biblical Humanities",
   if (!storeBuild) ...{
     "Euthyphro": "Euthyphron",
-    "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)": "John Burnet, Platonis Opera 1, Oxford 1906 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)":
+        "John Burnet, Platonis Opera 1, Oxford 1906 (Kopfzeile der GLTP-Quelle)",
     "Apology": "Apologie des Sokrates",
     "Crito": "Kriton",
     "Phaedo": "Phaidon",
     "Symposium": "Symposion",
-    "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)": "John Burnet, Platonis Opera 2, Oxford 1910 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)":
+        "John Burnet, Platonis Opera 2, Oxford 1910 (Kopfzeile der GLTP-Quelle)",
     "Meno": "Menon",
-    "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)": "John Burnet, Platonis Opera 3, Oxford 1903 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)":
+        "John Burnet, Platonis Opera 3, Oxford 1903 (Kopfzeile der GLTP-Quelle)",
     "Ion": "Ion",
     "Republic": "Der Staat",
-    "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)": "John Burnet, Platonis Opera 4, Oxford 1905 (Kopfzeile der GLTP-Quelle)",
+    "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)":
+        "John Burnet, Platonis Opera 4, Oxford 1905 (Kopfzeile der GLTP-Quelle)",
     "Enchiridion (Schenkl)": "Handbüchlein (Schenkl)",
-    "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition": "Heinrich Schenkl, Teubner, 1916, GLTP-Ausgabe mit Stellenangaben",
+    "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition":
+        "Heinrich Schenkl, Teubner, 1916, GLTP-Ausgabe mit Stellenangaben",
     "Enchiridion (Long)": "Handbüchlein (Long)",
-    "George Long, George Bell and Sons, 1890, GLTP reference-text edition": "George Long, George Bell and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
+    "George Long, George Bell and Sons, 1890, GLTP reference-text edition":
+        "George Long, George Bell and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
     "Enchiridion (Higginson)": "Handbüchlein (Higginson)",
-    "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition": "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
+    "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition":
+        "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP-Ausgabe mit Stellenangaben",
     "A Greek Boy at Home": "Ein griechischer Junge zu Hause",
-    "London, Blackie, 1909. Binns transcription formatted by Hardison": "London, Blackie, 1909. Transkription von Binns, formatiert von Hardison",
+    "London, Blackie, 1909. Binns transcription formatted by Hardison":
+        "London, Blackie, 1909. Transkription von Binns, formatiert von Hardison",
     "Stories and Legends (selected readings)": "Geschichten und Sagen (Auswahl)",
-    "1908 as identified by the GLTP project. Partial transcription": "1908 nach Angaben des GLTP. Teiltranskription",
+    "1908 as identified by the GLTP project. Partial transcription":
+        "1908 nach Angaben des GLTP. Teiltranskription",
     "An Epitome of the New Testament": "Abriss des Neuen Testaments",
-    "Notre Dame, University Press, preface dated May 1900. GLTP transcription": "Notre Dame, University Press, Vorwort vom Mai 1900. GLTP-Transkription",
-    "An Epitome of the New Testament (Greek–English vocabulary)": "Abriss des Neuen Testaments (griechisch-englisches Vokabular)",
+    "Notre Dame, University Press, preface dated May 1900. GLTP transcription":
+        "Notre Dame, University Press, Vorwort vom Mai 1900. GLTP-Transkription",
+    "An Epitome of the New Testament (Greek–English vocabulary)":
+        "Abriss des Neuen Testaments (griechisch-englisches Vokabular)",
     "Salamis in Easy Attic Greek": "Salamis in einfachem Attisch",
-    "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913": "Bearbeitet von Gerald Maclean Edwards, Cambridge University Press 1913",
+    "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913":
+        "Bearbeitet von Gerald Maclean Edwards, Cambridge University Press 1913",
     "The Greek War of Independence (1821–1827)": "Der griechische Unabhängigkeitskrieg (1821–1827)",
     "London, Swan Sonnenschein, 1906; GLTP corrected OCR":
         "London, Swan Sonnenschein, 1906 · korrigierte GLTP-Texterkennung",

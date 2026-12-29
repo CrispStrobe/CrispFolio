@@ -61,4 +61,31 @@ void main() {
     expect(bilingualConcordance([(a, no)], 'علم'), isEmpty);
     expect(bilingualConcordance([(a, b)], ''), isEmpty);
   });
+  test('streamed pairs cap evidence but not counts, and capture stale-safe anchors', () {
+    final a = _pack('g', 'grc', [('λόγος', 'λόγος', ''), ('λόγου', 'λόγος', '')]);
+    final b = _pack('l', 'la', [('verbum', 'verbum', '1')], source: 'g');
+    final c = _pack('l2', 'la', [('verbum', 'verbum', '2')], source: 'g');
+    final search = BilingualConcordance('λογος', examplesPerRendering: 1)
+      ..add(a, b)
+      ..add(a, c)
+      ..add(a, b);
+    expect(search.pairsSearched, 2);
+    expect(search.results.single.sure, 2);
+    final example = search.results.single.examples.single;
+    expect(example.sourceAnchor?.resolve(a), 0);
+    expect(example.targetAnchor?.resolve(b), 0);
+    final changed = _pack('g', 'grc', [('ἄλλος', 'ἄλλος', ''), ('λόγου', 'λόγος', '')]);
+    expect(example.sourceAnchor?.resolve(changed), isNull);
+  });
+
+  test('reverse explicit links override generic links to a different edition', () {
+    final a = _pack('g', 'grc', [('λόγος', 'λόγος', '1')], source: 'l');
+    final b = Pack.open(
+      (PackBuilder(_pack('l', 'la', []).info)
+            ..passage('1')
+            ..token('verbum', layers: {wordLinkLayer('grc'): '0'}))
+          .build(),
+    );
+    expect(bilingualConcordance([(a, b)], 'λογος').single.rendering, 'verbum');
+  });
 }

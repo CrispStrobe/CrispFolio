@@ -1326,9 +1326,8 @@ class _ReaderState extends State<_Reader> {
             Icons.school_outlined,
             tr('Learn vocabulary'),
             () => unawaited(
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => LearnPage(initialPack: _pack))),
             ),
           ),
           (
@@ -1371,9 +1370,8 @@ class _ReaderState extends State<_Reader> {
           Icons.topic_outlined,
           tr('Comparative reading topics'),
           () => unawaited(
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => const ThematicDossierPage())),
           ),
         ),
         if (_info.id.startsWith('sefaria.bavli.'))
@@ -1409,9 +1407,7 @@ class _ReaderState extends State<_Reader> {
               unawaited(
                 Navigator.push(
                   context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => EiwWitnessPage(reference: keys.first),
-                  ),
+                  MaterialPageRoute<void>(builder: (_) => EiwWitnessPage(reference: keys.first)),
                 ),
               );
             },
@@ -1769,9 +1765,8 @@ class _ReaderState extends State<_Reader> {
               Expanded(
                 child: Text(
                   tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
               IconButton(

@@ -2439,7 +2439,8 @@ void main() {
     expect(tosefta.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
     expect(named('tosefta').entry(tosefta.first).info().licence.storeSafe, isTrue);
     final classics = await worksOf(named('sefaria-classics'));
-    expect(classics, hasLength(10));
+    expect(classics, hasLength(9));
+    expect(classics.map((w) => w.id), isNot(contains('sefaria-classics.eight-chapters')));
     expect(classics.every((w) => w.language == 'he'), isTrue);
     expect(classics.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
     expect(named('sefaria-classics').entry(classics.first).info().licence.storeSafe, isTrue);

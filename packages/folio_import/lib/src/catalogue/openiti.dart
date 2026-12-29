@@ -37,7 +37,7 @@ CatalogueEntry _openItiReading({
       language: 'ar',
       edition: editionLabel ?? 'OpenITI · $file',
       revision: revision,
-      notes: [if (sourceReview != null) sourceReview],
+      notes: [?sourceReview],
       licence: Licence.parse('CC-BY-NC-SA-4.0'),
       attribution: 'OpenITI · $file · CC BY-NC-SA 4.0 · mARkdown → CrispFolio',
       source: 'https://github.com/OpenITI/$repo/blob/$revision/data/$writer/$writer.$work/$file',

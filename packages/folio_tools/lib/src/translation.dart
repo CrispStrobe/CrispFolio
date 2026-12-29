@@ -300,3 +300,22 @@ Uint8List? withLinksOf(Uint8List now, Uint8List linked, String source) {
 
 /// Id of the copy of [translation] that is divided like [source].
 String matchedId(String source, String translation) => '$translation-as-$source';
+
+/// Safe discovery of stored bilingual evidence in installed editions.
+/// A direct edition link is explicit. Language-wide links or Strong numbers
+/// only apply to the same work/reference system, not arbitrary numbered texts.
+bool storedConcordancePair(
+  PackInfo source,
+  Set<String> sourceLayers,
+  PackInfo target,
+  Set<String> targetLayers,
+) {
+  if (source.id == target.id || source.language == target.language) return false;
+  if (targetLayers.contains(linkLayer(source.id)) || sourceLayers.contains(linkLayer(target.id))) {
+    return true;
+  }
+  return sameWork(source, target) &&
+      (targetLayers.contains(wordLinkLayer(source.language)) ||
+          sourceLayers.contains(wordLinkLayer(target.language)) ||
+          (sourceLayers.contains('strong') && targetLayers.contains('strong')));
+}

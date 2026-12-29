@@ -7,8 +7,8 @@ import 'package:test/test.dart';
 void main() {
   final readings = catalogue.where((entry) => entry.ticket.startsWith('openiti-'));
   test('OpenITI readings are optional non-store downloads', () {
-    expect(readings, hasLength(40));
-    expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(15));
+    expect(readings, hasLength(95));
+    expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(70));
     var reviewed = 0;
     for (final entry in readings) {
       final info = entryOf(entry.ticket).info();
@@ -26,7 +26,7 @@ void main() {
         expect(info.title, contains(' · '));
       }
     }
-    expect(reviewed, 11);
+    expect(reviewed, 66);
   });
 
   test('OpenITI paths identify the cited revision and reject substituted bytes', () async {
@@ -38,12 +38,12 @@ void main() {
           calls++;
           if (entry.ticket.startsWith('openiti-eiw-')) {
             expect(uri.host, 'huggingface.co');
+            final revision = info.notes.isEmpty
+                ? '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5'
+                : 'b7d72852c06d0a4909cdd723cf2bb2a4304a8fba';
             expect(
               uri.path,
-              startsWith(
-                '/datasets/cstr/crispfolio-sources/resolve/'
-                '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5/authors/',
-              ),
+              startsWith('/datasets/cstr/crispfolio-sources/resolve/$revision/authors/'),
             );
             expect(uri.path, matches(RegExp(r'/eiw-openiti-[0-9a-f]{12}/original.txt$')));
             expect(

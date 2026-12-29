@@ -115,8 +115,9 @@ class TextAligner {
     if (_sentences[texts] case final sentences?) {
       for (final s in sentences) {
         if (vn && !veteraReadingSpan(source, s.from, s.to, translation, s.start, s.end)) continue;
-        if (recension && !sourceRecensionSpan(source, s.from, s.to, translation, s.start, s.end))
+        if (recension && !sourceRecensionSpan(source, s.from, s.to, translation, s.start, s.end)) {
           continue;
+        }
         pair([for (var t = s.from; t < s.to; t++) t], s.start, s.end);
       }
       return;
