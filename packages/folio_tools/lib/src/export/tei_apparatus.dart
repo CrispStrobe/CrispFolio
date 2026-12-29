@@ -113,12 +113,17 @@ class _TeiApparatus {
     return id;
   }();
 
+  static final _invalidIdChar = RegExp(
+    r'[^A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u0391-\u03A9\u03B1-\u03C9._-]',
+  );
+  static final _invalidIdStart = RegExp('[0-9.-]');
+
   static String _plainId(String id) {
     final plain = id.replaceAllMapped(
-      RegExp(r'[^A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u0391-\u03A9\u03B1-\u03C9._-]'),
+      _invalidIdChar,
       (m) => '_${m[0]!.codeUnitAt(0).toRadixString(16)}_',
     );
-    return plain.startsWith(RegExp('[0-9.-]')) ? 'w$plain' : plain;
+    return plain.startsWith(_invalidIdStart) ? 'w$plain' : plain;
   }
 
   String _pointers(Iterable<String> states) =>
@@ -229,7 +234,8 @@ class _TeiApparatus {
     _ => '',
   };
 
-  static String _oneWord(String s) => s.trim().replaceAll(RegExp(r'\s+'), '-');
+  static final _ws = RegExp(r'\s+');
+  static String _oneWord(String s) => s.trim().replaceAll(_ws, '-');
 
   VariantReading? _shown(VariationPlace p) =>
       p.readings.where((r) => r.shown && r.isText).firstOrNull;

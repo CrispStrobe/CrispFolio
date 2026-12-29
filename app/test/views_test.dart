@@ -96,8 +96,9 @@ void main() {
 
       await choose(tester, 'Word by word');
       expect(find.byType(InterlinearText), findsNWidgets(3));
-      expect(find.text('logos'), findsOneWidget);
-      expect(at(tester, 'Wort').top, greaterThan(tester.getRect(find.text('logos')).bottom));
+      final logosRects = interlinearRects(tester, 'logos');
+      expect(logosRects, hasLength(1));
+      expect(at(tester, 'Wort').top, greaterThan(logosRects.single.bottom));
 
       await choose(tester, 'Text');
       expect(find.textContaining('Wort', findRichText: true), findsNothing);
@@ -157,11 +158,11 @@ void main() {
     shelf.views = {'de': ReadingView.words};
     await show(tester, shelf, phone);
     await tapVisible(tester, find.text('Title of de'));
-    expect(find.text('ἀρχῇ²'), findsOneWidget);
-    expect(find.text('archē'), findsOneWidget);
+    expect(interlinearRects(tester, 'ἀρχῇ²'), hasLength(1));
+    expect(interlinearRects(tester, 'archē'), hasLength(1));
     await toggleOption(tester, 'Transliteration');
-    expect(find.text('ἀρχῇ²'), findsOneWidget);
-    expect(find.text('archē'), findsNothing);
+    expect(interlinearRects(tester, 'ἀρχῇ²'), hasLength(1));
+    expect(interlinearRects(tester, 'archē'), isEmpty);
   });
 
   testWidgets('closing the choice changes nothing', (tester) async {
@@ -373,12 +374,12 @@ void main() {
       ),
     );
     await display(false);
-    expect(find.text('verbum', findRichText: true), findsNothing);
+    expect(interlinearRects(tester, 'verbum'), isEmpty);
     await display(true);
-    expect(find.text('verbum', findRichText: true), findsOneWidget);
+    expect(interlinearRects(tester, 'verbum'), hasLength(1));
     await tester.pumpWidget(const SizedBox.shrink());
     await display(false);
-    expect(find.text('verbum', findRichText: true), findsNothing);
+    expect(interlinearRects(tester, 'verbum'), isEmpty);
     expect(tester.takeException(), isNull);
   });
 
@@ -404,9 +405,9 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('ἐν'));
-    await tester.tap(find.text('archē'));
-    await tester.tap(find.text('λόγος.'));
+    await tapInterlinear(tester, 'ἐν');
+    await tapInterlinear(tester, 'archē');
+    await tapInterlinear(tester, 'λόγος.');
     expect(tapped, [0, 1, 2]);
   });
 }

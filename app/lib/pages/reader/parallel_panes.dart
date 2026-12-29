@@ -254,10 +254,12 @@ class _ParallelPane extends StatefulWidget {
 
 class _ParallelPaneState extends State<_ParallelPane> {
   static const _readingLine = .14;
+  static const _maxPassageTextCache = 256;
   final _scroll = ScrollController();
   final _center = GlobalKey(), _viewport = GlobalKey();
   final _rows = <int, GlobalKey>{}, _texts = <int, GlobalKey>{};
   final _offsets = <int, PassageTextOffsets>{};
+  final _passageTexts = <int, String>{};
   bool _user = false, _programmatic = false;
   int _interaction = 0;
   Timer? _reportTimer;
@@ -277,6 +279,12 @@ class _ParallelPaneState extends State<_ParallelPane> {
   @override
   void didUpdateWidget(covariant _ParallelPane oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack)) {
+      _rows.clear();
+      _texts.clear();
+      _offsets.clear();
+      _passageTexts.clear();
+    }
     if (oldWidget.continuous && !widget.continuous) {
       _reportTimer?.cancel();
       _reportTimer = null;
@@ -290,6 +298,7 @@ class _ParallelPaneState extends State<_ParallelPane> {
       _rows.clear();
       _texts.clear();
       _offsets.clear();
+      _passageTexts.clear();
     }
     final serial = widget.jump, interaction = ++_interaction;
     bool current() => widget.jump == serial && _interaction == interaction && _scroll.hasClients;
@@ -334,13 +343,30 @@ class _ParallelPaneState extends State<_ParallelPane> {
     return found;
   }
 
+  String _passageText(int p) {
+    if (_offsets[p] case final cached?) return cached.text;
+    final existing = _passageTexts[p];
+    if (existing != null) return existing;
+    if (_passageTexts.length >= _maxPassageTextCache) _prune();
+    if (_passageTexts.length >= _maxPassageTextCache) {
+      _passageTexts.remove(_passageTexts.keys.first);
+    }
+    return _passageTexts[p] = widget.pack.passageText(p);
+  }
+
   void _prune() {
-    for (final p in _rows.keys.toList()) {
-      if (_rows[p]?.currentContext == null) {
-        _rows.remove(p);
-        _texts.remove(p);
-        _offsets.remove(p);
+    List<int>? stale;
+    for (final entry in _rows.entries) {
+      if (entry.value.currentContext == null) {
+        (stale ??= <int>[]).add(entry.key);
       }
+    }
+    if (stale == null) return;
+    for (final p in stale) {
+      _rows.remove(p);
+      _texts.remove(p);
+      _offsets.remove(p);
+      _passageTexts.remove(p);
     }
   }
 
@@ -483,7 +509,7 @@ class _ParallelPaneState extends State<_ParallelPane> {
         Text(widget.pack.refs[p], style: Theme.of(context).textTheme.labelSmall),
         const SizedBox(height: 4),
         Text(
-          _offsets[p]?.text ?? widget.pack.passageText(p),
+          _passageText(p),
           key: _texts.putIfAbsent(p, () => GlobalKey()),
           textDirection: widget.pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: Theme.of(context).textTheme.bodyLarge,

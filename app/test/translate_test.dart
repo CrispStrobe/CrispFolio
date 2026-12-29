@@ -32,7 +32,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Word by word').last);
     await tester.pumpAndSettle();
-    expect(find.text('ektisen'), findsNWidgets(2));
+    expect(interlinearRects(tester, 'ektisen'), hasLength(2));
     await tapVisible(tester, find.byTooltip('Choose word aligner'));
     expect(find.text('awesome-align-co (mBERT)'), findsOneWidget);
     await tapVisible(tester, find.byTooltip('Matching method'));
@@ -44,10 +44,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Link the words').last);
     await tester.pumpAndSettle();
-    expect(find.text('schuf', findRichText: true), findsNWidgets(2));
+    expect(interlinearRects(tester, 'schuf'), hasLength(2));
 
-    await tester.tap(find.text('ektisen').first);
-    await tester.pumpAndSettle();
+    await tapInterlinear(tester, 'ektisen');
     final beside = tester.widget<PassageText>(find.byType(PassageText).first);
     expect(beside.pack.text(beside.counterparts.single, beside.counterparts.single + 1), 'schuf');
 
@@ -55,7 +54,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Transliteration').last);
     await tester.pumpAndSettle();
-    expect(find.text('ektisen'), findsNothing);
+    expect(interlinearRects(tester, 'ektisen'), isEmpty);
   });
 
   for (final (name, size) in [('a phone', const Size(360, 640)), ('a desktop', desktop)]) {
@@ -87,7 +86,7 @@ void main() {
       }
 
       expect(await links(), {1});
-      await tap(find.text('ektisen').first);
+      await tapInterlinear(tester, 'ektisen');
       await tap(find.text('Correct the link'));
       expect(tester.getSize(find.widgetWithText(FilterChip, 'Gott')).height, greaterThan(40));
       await tap(find.widgetWithText(FilterChip, 'Gott'));

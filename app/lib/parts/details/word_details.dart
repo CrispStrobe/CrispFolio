@@ -1525,6 +1525,20 @@ class _WordDetailsState extends State<_WordDetails> {
   }
 }
 
+const _noteTypes = {
+  'note',
+  'reading',
+  'alternative',
+  'deleted',
+  'added',
+  'supplied',
+  'unclear',
+  'gap',
+  'tatoeba',
+  'wordnet',
+  Doubt.mark,
+};
+
 Map<String, String> get _noteTitles => {
   'note': tr('Note'),
   'reading': tr('Reading'),

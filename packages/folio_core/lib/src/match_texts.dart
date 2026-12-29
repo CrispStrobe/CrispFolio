@@ -71,21 +71,53 @@ bool dividedAlike(Pack a, Pack b) {
 /// What names and numbers have in common in two languages, once written in the
 /// same letters: `Φίλιππος` and `Philip` give `filip`. Null for short words.
 String? likeKey(String word, String language) {
-  if (RegExp(r'^\d+$').hasMatch(word)) return word;
-  final latin = String.fromCharCodes(
-    decompose(
-      (transliterate(word, language) ?? word).toLowerCase(),
-    ).where((r) => r >= 0x61 && r <= 0x7A),
-  );
-  if (latin.length < 5) return null;
-  final plain = latin
-      .replaceAll('ph', 'f')
-      .replaceAll('th', 't')
-      .replaceAll('ch', 'k')
-      .replaceAll(RegExp('[cq]'), 'k')
-      .replaceAll(RegExp('[jy]'), 'i')
-      .replaceAll(RegExp('[wv]'), 'u');
-  return plain.length > 5 ? plain.substring(0, 5) : plain;
+  if (word.isNotEmpty) {
+    var allDigits = true;
+    for (var i = 0; i < word.length; i++) {
+      final c = word.codeUnitAt(i);
+      if (c < 0x30 || c > 0x39) {
+        allDigits = false;
+        break;
+      }
+    }
+    if (allDigits) return word;
+  }
+  final latin = <int>[];
+  for (final r in decompose((transliterate(word, language) ?? word).toLowerCase())) {
+    if (r >= 0x61 && r <= 0x7A) latin.add(r);
+  }
+  final len = latin.length;
+  if (len < 5) return null;
+  final out = Uint8List(5);
+  var outLen = 0;
+  for (var i = 0; i < len && outLen < 5;) {
+    final c = latin[i];
+    if (i + 1 < len && latin[i + 1] == 0x68) {
+      if (c == 0x70) {
+        out[outLen++] = 0x66; // ph -> f
+        i += 2;
+        continue;
+      }
+      if (c == 0x74) {
+        out[outLen++] = 0x74; // th -> t
+        i += 2;
+        continue;
+      }
+      if (c == 0x63) {
+        out[outLen++] = 0x6B; // ch -> k
+        i += 2;
+        continue;
+      }
+    }
+    out[outLen++] = switch (c) {
+      0x63 || 0x71 => 0x6B, // c, q -> k
+      0x6A || 0x79 => 0x69, // j, y -> i
+      0x77 || 0x76 => 0x75, // w, v -> u
+      _ => c,
+    };
+    i++;
+  }
+  return String.fromCharCodes(out, 0, outLen);
 }
 
 /// A sentence, or part of one, as token positions, and how many letters it has.
