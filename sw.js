@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.2.0+2-b4c41834';
+const CACHE_VERSION = '0.2.0+2-7a3d6ea0';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -10,7 +10,10 @@ const PRECACHE_URLS = [
   "./assets/AssetManifest.bin.json",
   "./assets/FontManifest.json",
   "./assets/NOTICES",
+  "./assets/assets/crispfolio.txt",
   "./assets/assets/drey_proof.json",
+  "./assets/assets/eiw_evidence_links.json",
+  "./assets/assets/eiw_quran_coverage.json.gz",
   "./assets/assets/engines.txt",
   "./assets/assets/fonts/AlegreyaSans-Bold.ttf",
   "./assets/assets/fonts/AlegreyaSans-Medium.ttf",
@@ -50,10 +53,6 @@ const PRECACHE_URLS = [
   "./canvaskit/skwasm.wasm",
   "./canvaskit/skwasm_heavy.js",
   "./canvaskit/skwasm_heavy.wasm",
-  "./canvaskit/webparagraph/canvaskit.js",
-  "./canvaskit/webparagraph/canvaskit.wasm",
-  "./canvaskit/wimp.js",
-  "./canvaskit/wimp.wasm",
   "./favicon.png",
   "./flutter.js",
   "./flutter_bootstrap.js",
@@ -100,7 +99,9 @@ self.addEventListener('install', event => {
       while (queue.length && !failure) {
         const path = queue.shift();
         try {
-          await cache.add(new Request(path, {cache: 'reload'}));
+          // Revalidate the HTTP cache, including assets the page just loaded.
+          // An unchanged response can reuse its body after a 304.
+          await cache.add(new Request(path, {cache: 'no-cache'}));
         } catch (error) {
           failure = error;
         }
