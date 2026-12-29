@@ -91,3 +91,29 @@ const statisticalEvidence =
       ('grc', 'pt'): (pairs: 183, accepted: 1376, proposed: 4145, found: 1188, requiredLinks: 3028),
       ('pt', 'grc'): (pairs: 183, accepted: 1176, proposed: 3595, found: 1034, requiredLinks: 3028),
     };
+
+/// Raw softmax scores at .001, not the fused reader link pipeline. The evidence
+/// is specific to the model digest, matching method and tested direction.
+const rawNeuralEvidence =
+    <(String, String), ({int pairs, int accepted, int proposed, int found, int requiredLinks})>{
+      ('en', 'es'): (pairs: 24, accepted: 391, proposed: 424, found: 391, requiredLinks: 483),
+      ('en', 'it'): (pairs: 24, accepted: 404, proposed: 420, found: 404, requiredLinks: 520),
+      ('en', 'pt'): (pairs: 24, accepted: 357, proposed: 389, found: 357, requiredLinks: 431),
+    };
+
+const neuralEvidenceSource =
+    'https://github.com/CrispStrobe/CrispFolio/blob/main/docs/ALIGNMENT_BENCHMARKS.md#modern-multilingual-xl-wa-and-existing-awesome-align-model';
+
+({int pairs, int accepted, int proposed, int found, int requiredLinks})? neuralEvidenceFor(
+  WordLinkModel model,
+  PackInfo source,
+  PackInfo target,
+  WordMatching method,
+) {
+  if (model.id != 'links-awesome' ||
+      model.sha256 != '865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109' ||
+      method != WordMatching.softmax) {
+    return null;
+  }
+  return rawNeuralEvidence[(source.language, target.language)];
+}

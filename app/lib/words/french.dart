@@ -173,6 +173,8 @@ const french = {
   "No independent evaluation is available for this language direction.":
       "Aucune évaluation indépendante n’est disponible dans ce sens de traduction.",
   "The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.": "L’outil a appris sur {0} paires de phrases. Les annotations humaines ont servi uniquement à l’évaluation. Ces résultats ne prédisent pas la précision pour ce passage.",
+  "Raw softmax model scores at threshold 0.001 on {0} held-out XL-WA sentence pairs: {1}/{2} accepted links, {3}/{4} reference links recovered. Experimental modern-language evidence, not the accuracy of this passage or full reader links.": "Scores bruts du modèle softmax au seuil de 0,001 sur {0} paires de phrases XL-WA réservées au test : {1}/{2} liens admis, {3}/{4} liens de référence retrouvés. Résultats expérimentaux pour des langues modernes, non une mesure de la précision de ce passage ou de l’alignement complet du lecteur.",
+  "Raw model scores on 72 held-out XL-WA sentence pairs (English to Spanish, Italian and Portuguese); experimental, not full reader alignment accuracy.": "Scores bruts du modèle sur 72 paires de phrases XL-WA réservées au test (anglais vers espagnol, italien et portugais) ; expérimental, non une mesure de l’alignement complet du lecteur.",
   "Proposed links accepted by annotators": "Liens proposés admis par les annotations",
   "Definite reference links recovered": "Liens de référence certains retrouvés",
   "Scroll options": "Options de défilement",

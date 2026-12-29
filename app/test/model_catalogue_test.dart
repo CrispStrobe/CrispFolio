@@ -92,6 +92,9 @@ void main() {
     expect(entries['meaning']!.alignment, AlignmentKind.neural);
     expect(entries['links']!.alignment, AlignmentKind.supervised);
     expect(entries['links-awesome']!.toJson()['experimentalOutsidePairs'], isTrue);
+    expect(entries['links-awesome']!.evidence, contains('72 held-out XL-WA sentence pairs'));
+    expect(entries['links-awesome']!.evidenceSource, contains('ALIGNMENT_BENCHMARKS.md'));
+    expect(entries['links-awesome']!.pairs, isNot(contains(('en', 'es'))));
     expect(entries['links']!.pairs, contains(('en', 'grc')));
     expect(entries['links']!.pairs, isNot(contains(('la', 'la'))));
     expect(entries['arabic-german']!.pairs, {('ar', 'de')});

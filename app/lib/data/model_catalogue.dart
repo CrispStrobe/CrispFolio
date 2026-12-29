@@ -278,6 +278,10 @@ CatalogueModel _localEntry(LocalModel model) {
       'Held-out POS and span scores on the treebanks and model revisions listed in the report.',
       '${_source}docs/crispnlp.md',
     ),
+    WordLinkModel(id: 'links-awesome') => (
+      'Raw model scores on 72 held-out XL-WA sentence pairs (English to Spanish, Italian and Portuguese); experimental, not full reader alignment accuracy.',
+      '${_source}docs/ALIGNMENT_BENCHMARKS.md#modern-multilingual-xl-wa-and-existing-awesome-align-model',
+    ),
     MarkModel(id: 'marks-arabic') => ('Word confidence calibrated on WikiNews.', null),
     MarkModel(id: 'marks-hebrew') => (
       'Word confidence calibrated on the Nakdimon test texts.',

@@ -176,6 +176,8 @@ const german = {
   "No independent evaluation is available for this language direction.":
       "Für diese Sprachrichtung liegt keine unabhängige Auswertung vor.",
   "The aligner learned from {0} paired sentences. Human annotations were used only for scoring. These results cannot predict the accuracy of this passage.": "Das Verfahren lernte aus {0} Satzpaaren. Die manuell erstellten Zuordnungen dienten nur der Auswertung. Daraus lässt sich die Genauigkeit für diese Stelle nicht ableiten.",
+  "Raw softmax model scores at threshold 0.001 on {0} held-out XL-WA sentence pairs: {1}/{2} accepted links, {3}/{4} reference links recovered. Experimental modern-language evidence, not the accuracy of this passage or full reader links.": "Rohe Softmax-Modellwerte bei Schwelle 0,001 für {0} zurückgehaltene XL-WA-Satzpaare: {1}/{2} Vorschläge bestätigt, {3}/{4} Referenzzuordnungen wiedergefunden. Experimentelle Ergebnisse zu modernen Sprachen, keine Aussage zur Genauigkeit dieser Stelle oder der gesamten Leser-Zuordnung.",
+  "Raw model scores on 72 held-out XL-WA sentence pairs (English to Spanish, Italian and Portuguese); experimental, not full reader alignment accuracy.": "Rohe Modellwerte für 72 zurückgehaltene XL-WA-Satzpaare (Englisch nach Spanisch, Italienisch und Portugiesisch); experimentell, keine Messung der gesamten Leser-Zuordnung.",
   "Proposed links accepted by annotators": "Vorschläge mit Entsprechung in den Annotationen",
   "Definite reference links recovered": "Wiedergefundene eindeutige Zuordnungen",
   "Scroll options": "Scrolloptionen",
