@@ -219,12 +219,26 @@ TEI export with distinct references.
 ### Independent panes, sentence proposals and lexical evidence
 
 The reader can open two independent, lazily rendered edition panes from
-**Compare with an installed text**. Locking follows the last manually scrolled
-pane at scroll end, not at every pixel. Only an editorial/reference match or a
-supported sentence proposal moves the other pane; an unsupported position is
-reported and left alone. Citations and same-language witness collation can be
-opened directly from either pane. The existing detailed reader remains the
-place for word confidence, manual correction and interlinear annotations.
+**Compare with an installed text**. The lock follows the last manually
+scrolled pane at scroll end, or, with **Follow visible words while scrolling**,
+during scrolling. The source position uses the rendered paragraph's UTF-16
+token range at a reading line 14% down the viewport (also for RTL text); the
+target reveals the actual rendered token or, for passage-only evidence, the
+passage. Updates are throttled to 80 ms, coalesced after layout, and guarded
+against programmatic feedback and stale jumps. Only unambiguous stored sure
+word links (not necessarily independently reviewed), an explicit saved passage
+link, editorial/reference matches or supported sentence proposals are used by
+default. **Allow estimated paragraph alignment** adds structural, lexical
+landmark and passage-length sequence estimates, not the unrestricted
+whole-text proportional fallback. The visible token rather than the passage
+midpoint determines the structural estimate. Missing or ambiguous chapter
+groups remain unmapped in either direction; registered editorial chapter bounds
+are preserved. These positions are explicitly labeled estimates, not new word
+links. An unsupported position leaves the other pane alone. Citations and
+same-language witness collation can be opened directly from either pane. The
+existing detailed reader remains the place for word confidence, manual
+correction and interlinear annotations. Physical-device responsiveness and
+independent translation accuracy still require measurement.
 
 **Refine sentence suggestions** runs the existing sentence matcher within a
 bounded window (at most 6,000 tokens per edition). Registered chapter pairs

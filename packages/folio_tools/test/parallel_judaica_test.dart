@@ -7,6 +7,7 @@ import 'package:folio_tools/folio_tools.dart' show MemoryLibrary, commands;
 import 'package:folio_tools/src/parallel_history.dart';
 import 'package:folio_tools/src/parallel_navigation.dart';
 import 'package:folio_tools/src/parallel_refinement.dart';
+import 'package:folio_tools/src/parallel_scroll.dart';
 import 'package:test/test.dart';
 
 // Registry identities with synthetic content. No edition text is copied here.
@@ -170,8 +171,12 @@ void main() {
   });
 
   test('German split passages never get a positional fallback', () {
-    final he = _pack(
+    final held = _pack(
       ('judaica-etext-b.sefaria-tc-82de9f9df26c-he', 'Midrash Rabbah -- TE', 'he'),
+      ['48.19', '48.20'],
+    );
+    final en = _pack(
+      ('judaica-etext-a.sefaria-tc-2334e65626ac-en', 'The Sefaria Midrash Rabbah, 2022', 'en'),
       ['48.19', '48.20'],
     );
     final de = _pack(
@@ -182,12 +187,21 @@ void main() {
       ),
       ['48.19', '48.20', '48.21'],
     );
-    for (final (x, y) in [(he, de), (de, he)]) {
+    for (final (x, y) in [(en, de), (de, en)]) {
       expect(suggestParallel(x, 0, y).method, 'source-ref');
       expect(suggestParallel(x, 1, y).choices, isEmpty);
       expect(refinementWindow(x, 1, y), isNull);
+      final scroll = ParallelScrollIndex(x, y);
+      expect(scroll.at(0, x.start(0))?.method, 'source-ref');
+      expect(scroll.at(1, x.start(1), allowEstimated: true), isNull);
     }
-    expect(suggestParallel(de, 2, he).choices, isEmpty);
+    expect(suggestParallel(de, 2, en).choices, isEmpty);
+    // Main quarantined the TE witness; its formerly reviewed route must not
+    // survive or be recreated by opt-in structural scrolling.
+    for (final (x, y) in [(held, de), (de, held)]) {
+      expect(suggestParallel(x, 0, y).choices, isEmpty);
+      expect(ParallelScrollIndex(x, y).at(0, x.start(0), allowEstimated: true), isNull);
+    }
   });
 
   test('different paragraph divisions require the entire reviewed group in order', () {

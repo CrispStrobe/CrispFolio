@@ -48,3 +48,5 @@ export 'src/parallel_history.dart';
 export 'src/parallel_refinement.dart';
 
 export 'src/library_concordance.dart';
+
+export 'src/parallel_scroll.dart';
