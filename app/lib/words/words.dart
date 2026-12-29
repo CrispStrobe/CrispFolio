@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:folio_core/folio_core.dart' as core;
 import 'package:folio_tools/folio_tools.dart' show languageNames;
@@ -81,24 +84,51 @@ class _LanguageTables {
   );
 }
 
-final _tables = {
-  'de': _LanguageTables(
-    words: german,
-    messages: germanMessages,
-    titles: germanTitles,
-    grammar: germanGrammar,
-    thousands: '.',
+// Native builds and flutter run keep synchronous tables. Release web builds
+// generate one offline asset per language from the same Dart constants.
+const _separate = bool.fromEnvironment('FOLIO_WEB_LANGUAGES');
+final _tables = _separate
+    ? <String, _LanguageTables>{}
+    : {
+        'de': _LanguageTables(
+          words: german,
+          messages: germanMessages,
+          titles: germanTitles,
+          grammar: germanGrammar,
+          thousands: '.',
+          decimalMark: ',',
+        ),
+        'fr': _LanguageTables(
+          words: french,
+          messages: frenchMessages,
+          titles: frenchTitles,
+          grammar: frenchGrammar,
+          thousands: '\u202F',
+          decimalMark: ',',
+        ),
+      };
+
+bool languageReady(String code) => code == 'en' || _tables.containsKey(code);
+
+/// Validate the whole table before making any translations visible. A failed
+/// request leaves the previous locale intact and can be retried from the menu.
+Future<void> prepareLanguage(String code) async {
+  if (languageReady(code)) return;
+  if (code != 'fr' && code != 'de') throw ArgumentError.value(code);
+  final raw = await rootBundle.loadString('ui-$code.json', cache: false);
+  final data = jsonDecode(raw) as Map<String, Object?>;
+  if (data['language'] != code) throw const FormatException('Wrong UI language');
+  Map<String, String> table(String key) =>
+      Map<String, String>.from(data[key] as Map<String, Object?>);
+  _tables[code] = _LanguageTables(
+    words: table('words'),
+    messages: table('messages'),
+    titles: table('titles'),
+    grammar: table('grammar'),
+    thousands: code == 'de' ? '.' : '\u202F',
     decimalMark: ',',
-  ),
-  'fr': _LanguageTables(
-    words: french,
-    messages: frenchMessages,
-    titles: frenchTitles,
-    grammar: frenchGrammar,
-    thousands: '\u202F',
-    decimalMark: ',',
-  ),
-};
+  );
+}
 
 /// Scoped localisation and pluralisation for the active app [language].
 ///
@@ -120,8 +150,8 @@ class FolioWords {
 
   static FolioWords _for(String language) => switch (language) {
     'en' => _en,
-    'de' => _de,
-    'fr' => _fr,
+    'de' => languageReady('de') ? _de : _en,
+    'fr' => languageReady('fr') ? _fr : _en,
     _ => FolioWords(language),
   };
 

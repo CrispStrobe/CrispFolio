@@ -82,7 +82,7 @@ void main() {
   test(
     'Reformed library enforces Tier A/B separation, witness pins and fail-closed digests',
     () async {
-      for (final (tier, expectedCount) in [('a', 184), ('b', 7)]) {
+      for (final (tier, expectedCount) in [('a', 304), ('b', 7)]) {
         final collection = named('reformed-library-$tier');
         final works = await worksOf(collection);
         expect(works, hasLength(expectedCount), reason: collection.id);

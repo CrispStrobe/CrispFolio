@@ -551,25 +551,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
             StudySection('wroot-source-index', tr('Source citation and authority index'), [
               _WrootSources(key: ValueKey(_ref), chunk: _ref, language: info.language),
             ]),
-          if (!_isRange &&
-              shelf.packs.any(
-                (p) =>
-                    p.id != info.id &&
-                    p.references != 'lexicon' &&
-                    servesLanguage(p.language, info.language),
-              ))
-            StudySection.lazy(
-              'quotation-candidates',
-              tr('Quotation candidates'),
-              available: show(_StudyTask.notes) || show(_StudyTask.readings),
-              builder: () => [
-                _QuotationCandidates(
-                  key: ValueKey('${info.id}:${widget.detail.passage}'),
-                  citing: _pack,
-                  passage: widget.detail.passage,
-                ),
-              ],
-            ),
           StudySection.lazy(
             'readings',
             tr('Readings'),
@@ -970,6 +951,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
               if (!_isRange && show(_StudyTask.related)) ...[
                 _CrossReferences(_pack, passage),
                 _PassageCitations(_pack, passage),
+                _QuotationCandidates(_pack, passage),
                 _CitingArticles(_pack, passage),
               ],
               if (show(_StudyTask.related) && from < _pack.end(lastPassage))
@@ -1913,184 +1895,6 @@ class PassagePlaces extends StatelessWidget {
       children: [
         for (final entry in entries)
           Padding(padding: const EdgeInsets.only(bottom: 8), child: SelectableText(entry)),
-      ],
-    );
-  }
-}
-
-/// Interactive single-passage quotation candidate detector with explicit
-/// reviewed vs. automatic candidate status badges (`SCH-05`).
-class _QuotationCandidates extends StatefulWidget {
-  const _QuotationCandidates({required this.citing, required this.passage, super.key});
-
-  final Pack citing;
-  final int passage;
-
-  @override
-  State<_QuotationCandidates> createState() => _QuotationCandidatesState();
-}
-
-class _QuotationCandidatesState extends State<_QuotationCandidates> {
-  final _reviewOverrides = <String, QuotationReviewStatus>{};
-  List<({QuotationCandidate candidate, String sourceTitle})>? _hits;
-  bool _loading = true;
-  int _generation = 0;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_hits == null && _loading) _scan();
-  }
-
-  @override
-  void didUpdateWidget(_QuotationCandidates old) {
-    super.didUpdateWidget(old);
-    if (old.citing.info.id != widget.citing.info.id || old.passage != widget.passage) {
-      _hits = null;
-      _loading = true;
-      _scan();
-    }
-  }
-
-  Future<void> _scan() async {
-    final gen = ++_generation;
-    final shelf = ShelfScope.read(context);
-    final citingInfo = widget.citing.info;
-    final targets = [
-      for (final p in shelf.packs)
-        if (p.id != citingInfo.id &&
-            p.references != 'lexicon' &&
-            servesLanguage(p.language, citingInfo.language))
-          p,
-    ].take(12);
-    final found = <({QuotationCandidate candidate, String sourceTitle})>[];
-    for (final target in targets) {
-      try {
-        final source = await shelf.openTransient(target.id);
-        if (!mounted || gen != _generation) return;
-        for (final c in extractPassageQuotationCandidates(
-          widget.citing,
-          widget.passage,
-          source,
-          minSharedTokens: 4,
-          maxCandidates: 5,
-        )) {
-          found.add((candidate: c, sourceTitle: target.shownTitle));
-        }
-      } catch (_) {
-        // Skip unreadable or evicted packs without disrupting study pane.
-      }
-    }
-    found.sort((a, b) => b.candidate.sharedTokens.compareTo(a.candidate.sharedTokens));
-    if (!mounted || gen != _generation) return;
-    setState(() {
-      _hits = found.take(12).toList(growable: false);
-      _loading = false;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_loading) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
-        child: LinearProgressIndicator(),
-      );
-    }
-    final hits = _hits ?? const [];
-    if (hits.isEmpty) return const SizedBox.shrink();
-    final scheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionTitle(tr('Quotation candidates')),
-        for (final item in hits)
-          Builder(
-            builder: (context) {
-              final c = item.candidate;
-              final status = _reviewOverrides[c.pairKey] ?? c.status;
-              final (badgeText, badgeBg, badgeFg) = switch (status) {
-                QuotationReviewStatus.verified => (
-                  tr('Reviewed'),
-                  scheme.primaryContainer,
-                  scheme.onPrimaryContainer,
-                ),
-                QuotationReviewStatus.editorial => (
-                  tr('Editorial'),
-                  scheme.secondaryContainer,
-                  scheme.onSecondaryContainer,
-                ),
-                QuotationReviewStatus.candidate || QuotationReviewStatus.rejected => (
-                  tr('Candidate'),
-                  scheme.surfaceContainerHighest,
-                  scheme.onSurfaceVariant,
-                ),
-              };
-              final isReviewed = status == QuotationReviewStatus.verified;
-              return Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: badgeBg,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            badgeText,
-                            style: textTheme.labelSmall?.copyWith(color: badgeFg),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () => openReader(context, c.sourceEditionId, ref: c.sourceRef),
-                          child: Text(
-                            '${item.sourceTitle} · ${c.sourceRef}',
-                            style: textTheme.labelLarge?.copyWith(color: scheme.primary),
-                          ),
-                        ),
-                        Text(
-                          '${(c.confidence * 100).round()}%',
-                          style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    SelectableText('“${c.sourceExcerpt}”', style: textTheme.bodyMedium),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${c.sourceAttribution} · ${c.sourceLicence}',
-                      style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () => setState(() {
-                          _reviewOverrides[c.pairKey] = isReviewed
-                              ? QuotationReviewStatus.candidate
-                              : QuotationReviewStatus.verified;
-                        }),
-                        child: Text(isReviewed ? tr('Reset to suggestion') : tr('Mark reviewed')),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
       ],
     );
   }

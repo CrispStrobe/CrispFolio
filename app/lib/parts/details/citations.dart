@@ -178,3 +178,197 @@ class _CitationTileState extends State<_CitationTile> {
     );
   }
 }
+
+/// Surfaces reviewed, editorial, and automatically detected quotation
+/// candidates for a passage in the reader detail panel (`SCH-05`), clearly
+/// distinguishing reviewed citations from unreviewed lexical candidates.
+class _QuotationCandidates extends StatefulWidget {
+  const _QuotationCandidates(this.pack, this.passage);
+
+  final Pack pack;
+  final int passage;
+
+  @override
+  State<_QuotationCandidates> createState() => _QuotationCandidatesState();
+}
+
+class _QuotationCandidatesState extends State<_QuotationCandidates> {
+  Future<List<QuotationCandidate>>? _candidates;
+  int? _packCount;
+
+  void _refresh(Shelf shelf) {
+    _packCount = shelf.packs.length;
+    final explicit = explicitPassageQuotations(widget.pack, widget.passage);
+    final peers = [
+      for (final p in shelf.packs)
+        if (p.id != widget.pack.info.id &&
+            !Shelf.isMachine(p.id) &&
+            p.references != 'lexicon' &&
+            servesLanguage(p.language, widget.pack.info.language))
+          p,
+    ].take(6).toList();
+    if (explicit.isEmpty && peers.isEmpty) {
+      _candidates = SynchronousFuture(const <QuotationCandidate>[]);
+      return;
+    }
+    _candidates = () async {
+      final byKey = <String, QuotationCandidate>{for (final q in explicit) q.pairKey: q};
+      for (final info in peers) {
+        final peer = await openOnce(shelf, info.id);
+        final hits = extractPassageQuotationCandidates(
+          widget.pack,
+          widget.passage,
+          peer,
+          minSharedTokens: 4,
+          maxCandidates: 4,
+        );
+        for (final hit in hits) {
+          final existing = byKey[hit.pairKey];
+          if (existing == null ||
+              (existing.status == QuotationReviewStatus.candidate &&
+                  hit.status != QuotationReviewStatus.candidate)) {
+            byKey[hit.pairKey] = hit;
+          }
+        }
+      }
+      final merged = byKey.values.toList()
+        ..sort((a, b) {
+          int rank(QuotationReviewStatus s) => switch (s) {
+            QuotationReviewStatus.verified => 0,
+            QuotationReviewStatus.editorial => 1,
+            QuotationReviewStatus.candidate => 2,
+            QuotationReviewStatus.rejected => 3,
+          };
+          final r = rank(a.status).compareTo(rank(b.status));
+          return r != 0 ? r : b.sharedTokens.compareTo(a.sharedTokens);
+        });
+      return merged.take(8).toList();
+    }();
+  }
+
+  @override
+  void didUpdateWidget(_QuotationCandidates oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.passage != widget.passage) {
+      _refresh(ShelfScope.read(context));
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final shelf = ShelfScope.of(context);
+    if (shelf.packs.length != _packCount) _refresh(shelf);
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<QuotationCandidate>>(
+    future: _candidates,
+    builder: (context, snapshot) {
+      final items = snapshot.data ?? const <QuotationCandidate>[];
+      if (items.isEmpty) return const SizedBox.shrink();
+      final shelf = ShelfScope.of(context);
+      final theme = Theme.of(context);
+      final colors = theme.colorScheme;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionTitle(tr('Quotation candidates')),
+          for (final item in items) _tile(context, shelf, theme, colors, item),
+        ],
+      );
+    },
+  );
+
+  Widget _tile(
+    BuildContext context,
+    Shelf shelf,
+    ThemeData theme,
+    ColorScheme colors,
+    QuotationCandidate item,
+  ) {
+    final info = shelf.packs.where((p) => p.id == item.sourceEditionId).firstOrNull;
+    final header = info == null
+        ? [if (item.sourceRef.isNotEmpty) item.sourceRef, item.sourceEditionId].join(' · ')
+        : '${shownRef(item.sourceRef, info.references)} · ${info.shownTitle}';
+    final (badgeLabel, badgeBg, badgeFg) = switch (item.status) {
+      QuotationReviewStatus.verified => (
+        tr('Reviewed'),
+        colors.primaryContainer,
+        colors.onPrimaryContainer,
+      ),
+      QuotationReviewStatus.editorial => (
+        tr('Editorial'),
+        colors.secondaryContainer,
+        colors.onSecondaryContainer,
+      ),
+      QuotationReviewStatus.candidate || QuotationReviewStatus.rejected => (
+        tr('Candidate'),
+        colors.tertiaryContainer,
+        colors.onTertiaryContainer,
+      ),
+    };
+    final meta = [
+      if (item.sourceAttribution.isNotEmpty) item.sourceAttribution,
+      if (item.sourceLicence.isNotEmpty) item.sourceLicence,
+    ].join(' · ');
+
+    final body = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  header,
+                  style: theme.textTheme.bodySmall?.copyWith(color: colors.primary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 8),
+              DecoratedBox(
+                decoration: BoxDecoration(color: badgeBg, borderRadius: BorderRadius.circular(10)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  child: Text(
+                    badgeLabel,
+                    style: theme.textTheme.labelSmall?.copyWith(color: badgeFg),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (item.citingExcerpt.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Text(
+                '“${item.citingExcerpt}”',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textDirection: widget.pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                style: readingStyle(context, widget.pack.info.language, shelf.textSize * 0.88),
+              ),
+            ),
+          if (meta.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                meta,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (info == null || item.sourceRef.isEmpty) return body;
+    return InkWell(
+      onTap: () => openReader(context, item.sourceEditionId, ref: item.sourceRef),
+      child: body,
+    );
+  }
+}

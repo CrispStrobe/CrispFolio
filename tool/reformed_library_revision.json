@@ -8,6 +8,10 @@
     {
       "registry_sha256": "7f32cd111f966b215cd1ee024608d19eb4c2ef52bbaf4a2b6dae6beb823c2715",
       "hf_revision": "01a9f4e44941073eed2380199bf452d826b9dac3"
+    },
+    {
+      "registry_sha256": "d32db1113ab21102ad1f090f99e189c653fe70034cf36c7f9881abecc69b6dae",
+      "hf_revision": "08f88beae6f8849b2289a966dd4a6acaf74f10c4"
     }
   ]
 }

@@ -4,18 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
-- **PARITY-02 & SCH-05 · Reading-plan continuity and reader quotation candidate badges.**
+- **PARITY-02 · Reading-plan continuity, large-type layout, and cancellation safety.**
   Hardened [`ReadingPlanDialog`](../app/lib/pages/reading_plan_dialog.dart) with `AlertDialog(scrollable: true)`,
   expanded duration picker, and `PopScope(canPop: !_loading)` mid-save cancellation protection,
   and verified narrow-phone large-type (1.8×, EN/DE) ↔ desktop export/import round trips,
   interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation
-  safety in [`reading_plan_test.dart`](../app/test/reading_plan_test.dart). Added fast single-passage
-  [`extractPassageQuotationCandidates`](../packages/folio_core/lib/src/quotation_candidates.dart)
-  and the lazy `Quotation candidates` study section in
-  [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) surfacing `Candidate`,
-  `Reviewed`, and `Editorial` badges, excerpts, attribution/licence, in-session review toggles,
-  and source jump links (EN/DE/FR), verified in [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
+  safety in [`reading_plan_test.dart`](../app/test/reading_plan_test.dart).
 
+- **[Reformed & Puritan Library Wave 3](REFORMED_SOURCES.md#wave-3-tier-a-expansion-reformed-library-a-120-works---304-tier-a-total).** Added 120 individually CC0-verified EEBO-TCP and Evans-TCP commentaries and classics (Matthew Poole *Annotations* Vols. 1–2, John Trapp 5 vols., Thomas Manton *190 Sermons on Psalm 119* and Vols. 2 & 4, Robert Leighton *1 Peter* Vols. 1–2, John Owen 8 more, Richard Baxter 8 more, John Calvin 1561 Norton *Institution*, John Foxe *Actes and Monuments* 1583, William Perkins 6 more, Anthony Burgess 5, Jonathan Edwards 4 more, Philip Doddridge *Rise and Progress*, Thomas Halyburton *Memoirs*, Henry Scougal, John Brown of Wamphray, Patrick Gillespie, and more). Published and independently SHA-256 readback-verified all 120 Tier A TEI witnesses (134,946,277 bytes, 21,030,579 words) at HF revision `08f88beae6f8849b2289a966dd4a6acaf74f10c4` ([run #52516121084](https://github.com/CrispStrobe/CrispFolio/actions/runs/52516121084)); Dart smoke passed 120/120 packs (43,689 passages, 21,081,613 tokens), bringing the combined Reformed library to 311 works (304 Tier A + 7 Tier B, 54.5M words).
 - **[Latin vowel preview](LATIN_WORDS.md#checking-the-preview).** Added 628 D’Ooge vocabulary prefixes, separated genitive endings from stems and measured precision and recall on independent verse and prose samples.
 
 - **Manuscript citations and reception.** Linked apparatus citations to regions of IIIF scans, added 14 reviewed work relationships to the reception panel, and exposed quotations, shelfmarks and reception through the command line and MCP.

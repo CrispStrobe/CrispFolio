@@ -1,0 +1,558 @@
+/// Page-synchronized diplomatic and normalized text with reversible character
+/// offsets to ALTO/PAGE scan regions and reviewed early-print expansion
+/// provenance (`SCH-07`).
+///
+/// Pure Dart, no `dart:io`.
+library;
+
+import 'dart:math' as math;
+
+import 'edition.dart';
+import 'manuscript_apparatus.dart';
+import 'pack.dart';
+
+/// Pixel bounding box on a page scan (`x, y, width, height`).
+typedef ScanRegionBox = ({double x, double y, double width, double height});
+
+/// Provenance status of a token's normalization or abbreviation expansion.
+enum ExpansionProvenance {
+  /// Diplomatic and normalized forms are identical.
+  unchanged,
+
+  /// Expanded or normalized via a reviewed rule table or verified editorial
+  /// annotation linked to a source register.
+  reviewed,
+
+  /// Supplied by an edition's `edition` layer or TEI `<choice><abbr>/<expan>`
+  /// apparatus annotation.
+  editorial,
+
+  /// Produced by an unreviewed heuristic/automatic expansion rule.
+  automatic,
+}
+
+/// One synchronized token linking exact UTF-16 character offsets in the
+/// diplomatic view, exact UTF-16 character offsets in the normalized/expanded
+/// view, expansion provenance, and its ALTO/PAGE or IIIF scan region (`SCH-07`).
+class DiplomaticTokenSync {
+  const DiplomaticTokenSync({
+    required this.tokenIndex,
+    required this.passageIndex,
+    required this.ref,
+    required this.diplomatic,
+    required this.normalized,
+    required this.diplomaticStart,
+    required this.diplomaticEnd,
+    required this.normalizedStart,
+    required this.normalizedEnd,
+    required this.provenance,
+    this.expansionReason = '',
+    this.expansionSource = '',
+    this.folio = '',
+    this.altoRegionId = '',
+    this.scanRegion,
+  });
+
+  final int tokenIndex;
+  final int passageIndex;
+  final String ref;
+  final String diplomatic;
+  final String normalized;
+
+  /// Inclusive start / exclusive end UTF-16 offsets in [DiplomaticPageSync.diplomaticText].
+  final int diplomaticStart;
+  final int diplomaticEnd;
+
+  /// Inclusive start / exclusive end UTF-16 offsets in [DiplomaticPageSync.normalizedText].
+  final int normalizedStart;
+  final int normalizedEnd;
+
+  final ExpansionProvenance provenance;
+  final String expansionReason;
+  final String expansionSource;
+  final String folio;
+  final String altoRegionId;
+  final ScanRegionBox? scanRegion;
+
+  /// Whether this token differs between diplomatic and normalized layers.
+  bool get isExpanded => provenance != ExpansionProvenance.unchanged;
+
+  Map<String, Object?> toJson() => {
+    'tokenIndex': tokenIndex,
+    'passageIndex': passageIndex,
+    'ref': ref,
+    'diplomatic': diplomatic,
+    'normalized': normalized,
+    'diplomaticSpan': [diplomaticStart, diplomaticEnd],
+    'normalizedSpan': [normalizedStart, normalizedEnd],
+    'provenance': provenance.name,
+    if (expansionReason.isNotEmpty) 'expansionReason': expansionReason,
+    if (expansionSource.isNotEmpty) 'expansionSource': expansionSource,
+    if (folio.isNotEmpty) 'folio': folio,
+    if (altoRegionId.isNotEmpty) 'altoRegionId': altoRegionId,
+    if (scanRegion case final box?)
+      'scanRegion': {'x': box.x, 'y': box.y, 'width': box.width, 'height': box.height},
+  };
+}
+
+/// Page- or passage-level synchronization table between diplomatic text,
+/// normalized/expanded text, and ALTO/PAGE or IIIF scan geometry (`SCH-07`).
+class DiplomaticPageSync {
+  const DiplomaticPageSync({
+    required this.editionId,
+    required this.folio,
+    required this.image,
+    required this.width,
+    required this.height,
+    required this.firstPassage,
+    required this.lastPassage,
+    required this.diplomaticText,
+    required this.normalizedText,
+    required this.tokens,
+  });
+
+  final String editionId;
+  final String folio;
+  final String image;
+  final double? width;
+  final double? height;
+  final int firstPassage;
+  final int lastPassage;
+
+  /// Exact diplomatic transcription preserving original spelling and signs.
+  final String diplomaticText;
+
+  /// Normalized/expanded reading text with reversible token offsets.
+  final String normalizedText;
+
+  /// Ordered token synchronization entries covering [firstPassage]..[lastPassage].
+  final List<DiplomaticTokenSync> tokens;
+
+  int get expandedCount => tokens.where((t) => t.isExpanded).length;
+
+  int get reviewedExpansionCount =>
+      tokens.where((t) => t.provenance == ExpansionProvenance.reviewed).length;
+
+  /// Finds the token containing diplomatic UTF-16 [offset], or `null` if
+  /// [offset] is out of range or falls outside any token span.
+  DiplomaticTokenSync? diplomaticOffsetToToken(int offset) =>
+      _findByOffset(offset, diplomatic: true);
+
+  /// Finds the token containing normalized UTF-16 [offset], or `null` if
+  /// [offset] is out of range or falls outside any token span.
+  DiplomaticTokenSync? normalizedOffsetToToken(int offset) =>
+      _findByOffset(offset, diplomatic: false);
+
+  DiplomaticTokenSync? _findByOffset(int offset, {required bool diplomatic}) {
+    if (offset < 0 || tokens.isEmpty) return null;
+    var lo = 0, hi = tokens.length - 1;
+    while (lo <= hi) {
+      final mid = (lo + hi) >> 1;
+      final t = tokens[mid];
+      final start = diplomatic ? t.diplomaticStart : t.normalizedStart;
+      final end = diplomatic ? t.diplomaticEnd : t.normalizedEnd;
+      if (offset < start) {
+        hi = mid - 1;
+      } else if (offset >= end) {
+        lo = mid + 1;
+      } else {
+        return t;
+      }
+    }
+    return null;
+  }
+
+  /// Maps a diplomatic character slice `[start, end)` to the exact covering
+  /// range in [normalizedText].
+  ({int start, int end})? mapDiplomaticRangeToNormalized(int start, int end) =>
+      _mapRange(start, end, diplomaticToNormalized: true);
+
+  /// Maps a normalized character slice `[start, end)` back to the exact
+  /// covering range in [diplomaticText].
+  ({int start, int end})? mapNormalizedRangeToDiplomatic(int start, int end) =>
+      _mapRange(start, end, diplomaticToNormalized: false);
+
+  ({int start, int end})? _mapRange(int start, int end, {required bool diplomaticToNormalized}) {
+    if (tokens.isEmpty || start < 0 || end < start) return null;
+    final queryEnd = end == start ? start + 1 : end;
+    int? outStart, outEnd;
+    for (final t in tokens) {
+      final srcStart = diplomaticToNormalized ? t.diplomaticStart : t.normalizedStart;
+      final srcEnd = diplomaticToNormalized ? t.diplomaticEnd : t.normalizedEnd;
+      if (srcEnd <= start) continue;
+      if (srcStart >= queryEnd) break;
+      final dstStart = diplomaticToNormalized ? t.normalizedStart : t.diplomaticStart;
+      final dstEnd = diplomaticToNormalized ? t.normalizedEnd : t.diplomaticEnd;
+      outStart = outStart == null ? dstStart : math.min(outStart, dstStart);
+      outEnd = outEnd == null ? dstEnd : math.max(outEnd, dstEnd);
+    }
+    if (outStart == null || outEnd == null) return null;
+    return (start: outStart, end: outEnd);
+  }
+
+  /// Computes the union scan bounding box covering all tokens overlapping
+  /// diplomatic offsets `[start, end)`, or `null` if none carry scan geometry.
+  ScanRegionBox? scanRegionForDiplomatic(int start, int end) =>
+      _unionScanRegion(start, end, diplomatic: true);
+
+  /// Computes the union scan bounding box covering all tokens overlapping
+  /// normalized offsets `[start, end)`, or `null` if none carry scan geometry.
+  ScanRegionBox? scanRegionForNormalized(int start, int end) =>
+      _unionScanRegion(start, end, diplomatic: false);
+
+  ScanRegionBox? _unionScanRegion(int start, int end, {required bool diplomatic}) {
+    if (tokens.isEmpty || start < 0 || end < start) return null;
+    final queryEnd = end == start ? start + 1 : end;
+    double? minX, minY, maxX, maxY;
+    for (final t in tokens) {
+      final s = diplomatic ? t.diplomaticStart : t.normalizedStart;
+      final e = diplomatic ? t.diplomaticEnd : t.normalizedEnd;
+      if (e <= start) continue;
+      if (s >= queryEnd) break;
+      final box = t.scanRegion;
+      if (box == null) continue;
+      minX = minX == null ? box.x : math.min(minX, box.x);
+      minY = minY == null ? box.y : math.min(minY, box.y);
+      maxX = maxX == null ? box.x + box.width : math.max(maxX, box.x + box.width);
+      maxY = maxY == null ? box.y + box.height : math.max(maxY, box.y + box.height);
+    }
+    if (minX == null || minY == null || maxX == null || maxY == null) return null;
+    return (x: minX, y: minY, width: maxX - minX, height: maxY - minY);
+  }
+
+  /// Returns every token whose ALTO/PAGE or IIIF scan bounding box contains
+  /// pixel point `(x, y)` (expanded by optional [tolerance]).
+  List<DiplomaticTokenSync> tokensAtScanPoint(double x, double y, {double tolerance = 0.0}) {
+    final out = <DiplomaticTokenSync>[];
+    for (final t in tokens) {
+      final box = t.scanRegion;
+      if (box == null) continue;
+      if (x >= box.x - tolerance &&
+          x <= box.x + box.width + tolerance &&
+          y >= box.y - tolerance &&
+          y <= box.y + box.height + tolerance) {
+        out.add(t);
+      }
+    }
+    return out;
+  }
+
+  Map<String, Object?> toJson() => {
+    'editionId': editionId,
+    if (folio.isNotEmpty) 'folio': folio,
+    if (image.isNotEmpty) 'image': image,
+    if (width != null) 'width': width,
+    if (height != null) 'height': height,
+    'firstPassage': firstPassage,
+    'lastPassage': lastPassage,
+    'diplomaticText': diplomaticText,
+    'normalizedText': normalizedText,
+    'expandedCount': expandedCount,
+    'reviewedExpansionCount': reviewedExpansionCount,
+    'tokens': [for (final t in tokens) t.toJson()],
+  };
+}
+
+/// Synchronizes diplomatic text, normalized/expanded text, and ALTO/PAGE/IIIF
+/// scan regions across passages `[firstPassage]..[lastPassage]` of [pack].
+///
+/// Reviewed [reviewedRules] (when supplied) take precedence over automatic
+/// guesses and record [ExpansionProvenance.reviewed] with [expansionSource].
+/// Existing TEI `<expan>` annotations and the pack's `edition` layer are
+/// preserved with explicit provenance without mutating diplomatic base text.
+DiplomaticPageSync synchronizeDiplomaticPassages(
+  Pack pack,
+  int firstPassage,
+  int lastPassage, {
+  List<AbbreviationRule> reviewedRules = const [],
+  String expansionSource = '',
+  String folio = '',
+  String image = '',
+  double? width,
+  double? height,
+}) {
+  if (pack.passageCount == 0 ||
+      firstPassage < 0 ||
+      lastPassage < firstPassage ||
+      lastPassage >= pack.passageCount) {
+    return DiplomaticPageSync(
+      editionId: pack.info.id,
+      folio: folio,
+      image: image,
+      width: width,
+      height: height,
+      firstPassage: firstPassage,
+      lastPassage: lastPassage,
+      diplomaticText: '',
+      normalizedText: '',
+      tokens: const [],
+    );
+  }
+
+  final text = pack.layer('text')!;
+  final after = pack.layer('after')!;
+  final edition = pack.layer(editionLayer);
+  final defaultSource = expansionSource.isNotEmpty
+      ? expansionSource
+      : (pack.info.edition?.isNotEmpty == true ? pack.info.edition! : pack.info.title);
+
+  // Pre-index line geometry and expansion annotations covering the token slice.
+  final sliceStart = pack.start(firstPassage);
+  final sliceEnd = pack.end(lastPassage);
+  final lineByToken = <int, ({String region, ScanRegionBox? box})>{};
+  final expanByToken = <int, Annotation>{};
+  for (final a in pack.annotations) {
+    if (a.end <= sliceStart || a.start >= sliceEnd) continue;
+    if (a.type == 'line') {
+      final box = _boxFromLineAnnotation(a.data);
+      final region = a.data['region'] ?? '';
+      if (box != null || region.isNotEmpty) {
+        final lo = math.max(a.start, sliceStart);
+        final hi = math.min(a.end, sliceEnd);
+        for (var t = lo; t < hi; t++) {
+          lineByToken[t] = (region: region, box: box);
+        }
+      }
+    } else if (a.type == 'alternative' && a.data['kind'] == 'expansion') {
+      final lo = math.max(a.start, sliceStart);
+      final hi = math.min(a.end, sliceEnd);
+      for (var t = lo; t < hi; t++) {
+        expanByToken.putIfAbsent(t, () => a);
+      }
+    }
+  }
+
+  final dipBuf = StringBuffer();
+  final normBuf = StringBuffer();
+  final synced = <DiplomaticTokenSync>[];
+  var resolvedFolio = folio;
+
+  for (var p = firstPassage; p <= lastPassage; p++) {
+    if (p > firstPassage) {
+      dipBuf.write('\n');
+      normBuf.write('\n');
+    }
+    final lead = pack.lead(p);
+    if (lead.isNotEmpty) {
+      dipBuf.write(lead);
+      normBuf.write(lead);
+    }
+    final anchor = folioAnchorAt(pack, p);
+    final passageFolio = anchor.folio.isNotEmpty
+        ? anchor.folio
+        : (folio.isNotEmpty ? folio : anchor.page);
+    if (resolvedFolio.isEmpty && passageFolio.isNotEmpty) {
+      resolvedFolio = passageFolio;
+    }
+    final fallbackBox = anchor.iiifRegion;
+    final pStart = pack.start(p), pEnd = pack.end(p);
+    for (var t = pStart; t < pEnd; t++) {
+      final raw = text.value(t);
+      final trailing = after.value(t);
+      final (:form, :provenance, :reason, :source) = _resolveNormalizedToken(
+        raw: raw,
+        editionForm: edition?.value(t) ?? '',
+        expanAnnotation: expanByToken[t],
+        reviewedRules: reviewedRules,
+        defaultSource: defaultSource,
+      );
+
+      final dStart = dipBuf.length;
+      dipBuf.write(raw);
+      final dEnd = dipBuf.length;
+
+      final nStart = normBuf.length;
+      normBuf.write(form);
+      final nEnd = normBuf.length;
+
+      final lineGeo = lineByToken[t];
+      synced.add(
+        DiplomaticTokenSync(
+          tokenIndex: t,
+          passageIndex: p,
+          ref: pack.refs[p],
+          diplomatic: raw,
+          normalized: form,
+          diplomaticStart: dStart,
+          diplomaticEnd: dEnd,
+          normalizedStart: nStart,
+          normalizedEnd: nEnd,
+          provenance: provenance,
+          expansionReason: reason,
+          expansionSource: source,
+          folio: passageFolio,
+          altoRegionId: lineGeo?.region ?? '',
+          scanRegion: lineGeo?.box ?? fallbackBox,
+        ),
+      );
+
+      if (trailing.isNotEmpty) {
+        final isLastTokenOfPassage = t == pEnd - 1;
+        final trimmed = isLastTokenOfPassage ? trailing.trimRight() : trailing;
+        if (trimmed.isNotEmpty) {
+          dipBuf.write(trimmed);
+          normBuf.write(trimmed);
+        }
+      }
+    }
+  }
+
+  return DiplomaticPageSync(
+    editionId: pack.info.id,
+    folio: resolvedFolio,
+    image: image,
+    width: width,
+    height: height,
+    firstPassage: firstPassage,
+    lastPassage: lastPassage,
+    diplomaticText: dipBuf.toString(),
+    normalizedText: normBuf.toString(),
+    tokens: List<DiplomaticTokenSync>.unmodifiable(synced),
+  );
+}
+
+/// Synchronizes all pages of [pack] from its `page` annotations (or a single
+/// page covering the whole pack when no `page` annotations are present).
+List<DiplomaticPageSync> synchronizeDiplomaticPages(
+  Pack pack, {
+  List<AbbreviationRule> reviewedRules = const [],
+  String expansionSource = '',
+}) {
+  if (pack.passageCount == 0) return const [];
+  final pages = [
+    for (final a in pack.annotations)
+      if (a.type == 'page' && a.start < pack.tokenCount) a,
+  ]..sort((a, b) => a.start.compareTo(b.start));
+
+  if (pages.isEmpty) {
+    return [
+      synchronizeDiplomaticPassages(
+        pack,
+        0,
+        pack.passageCount - 1,
+        reviewedRules: reviewedRules,
+        expansionSource: expansionSource,
+      ),
+    ];
+  }
+
+  final out = <DiplomaticPageSync>[];
+  for (var i = 0; i < pages.length; i++) {
+    final ann = pages[i];
+    final firstPassage = pack.passageOf(ann.start);
+    final nextStart = i + 1 < pages.length ? pages[i + 1].start : pack.tokenCount;
+    final lastToken = (nextStart - 1).clamp(ann.start, pack.tokenCount - 1);
+    final lastPassage = pack.passageOf(lastToken);
+    final width = _positiveDouble(ann.data['width']);
+    final height = _positiveDouble(ann.data['height']);
+    out.add(
+      synchronizeDiplomaticPassages(
+        pack,
+        firstPassage,
+        lastPassage,
+        reviewedRules: reviewedRules,
+        expansionSource: expansionSource,
+        folio: ann.data['n'] ?? '${i + 1}',
+        image: ann.data['image'] ?? '',
+        width: width,
+        height: height,
+      ),
+    );
+  }
+  return List<DiplomaticPageSync>.unmodifiable(out);
+}
+
+({String form, ExpansionProvenance provenance, String reason, String source})
+_resolveNormalizedToken({
+  required String raw,
+  required String editionForm,
+  required Annotation? expanAnnotation,
+  required List<AbbreviationRule> reviewedRules,
+  required String defaultSource,
+}) {
+  // 1. Explicit reviewed abbreviation table rules (linked to a source register).
+  if (reviewedRules.isNotEmpty) {
+    var current = raw;
+    final reasons = <String>[];
+    for (final rule in reviewedRules) {
+      final next = rule.apply(current);
+      if (next != current) {
+        current = next;
+        reasons.add(rule.reason);
+      }
+    }
+    if (current != raw) {
+      return (
+        form: current,
+        provenance: ExpansionProvenance.reviewed,
+        reason: reasons.join('; '),
+        source: defaultSource,
+      );
+    }
+  }
+
+  // 2. TEI/editorial <choice><abbr>/<expan> annotation.
+  if (expanAnnotation != null) {
+    final expanded = (expanAnnotation.data['text'] ?? '').trim();
+    if (expanded.isNotEmpty && expanded != raw) {
+      final status = (expanAnnotation.data['status'] ?? '').toLowerCase();
+      final provenance = switch (status) {
+        'reviewed' || 'verified' => ExpansionProvenance.reviewed,
+        'automatic' || 'candidate' => ExpansionProvenance.automatic,
+        _ => ExpansionProvenance.editorial,
+      };
+      final source = (expanAnnotation.data['source'] ?? '').isNotEmpty
+          ? expanAnnotation.data['source']!
+          : defaultSource;
+      return (
+        form: expanded,
+        provenance: provenance,
+        reason: expanAnnotation.data['reason'] ?? 'TEI <expan>',
+        source: source,
+      );
+    }
+  }
+
+  // 3. Pack's `edition` layer (pre-computed editorial/normalized reading).
+  if (editionForm.isNotEmpty && editionForm != raw) {
+    return (
+      form: editionForm,
+      provenance: ExpansionProvenance.editorial,
+      reason: 'edition layer',
+      source: defaultSource,
+    );
+  }
+
+  return (form: raw, provenance: ExpansionProvenance.unchanged, reason: '', source: '');
+}
+
+ScanRegionBox? _boxFromLineAnnotation(Map<String, String> data) {
+  final bbox = data['bbox'];
+  if (bbox != null && bbox.isNotEmpty) {
+    final parsed = parseIiifRegion(bbox);
+    if (parsed != null) return parsed;
+  }
+  final poly = data['polygon'] ?? data['baseline'];
+  if (poly == null || poly.trim().isEmpty) return null;
+  double? minX, minY, maxX, maxY;
+  for (final pair in poly.trim().split(RegExp(r'\s+'))) {
+    final parts = pair.split(',');
+    if (parts.length != 2) continue;
+    final x = double.tryParse(parts[0]);
+    final y = double.tryParse(parts[1]);
+    if (x == null || y == null || !x.isFinite || !y.isFinite) continue;
+    minX = minX == null ? x : math.min(minX, x);
+    minY = minY == null ? y : math.min(minY, y);
+    maxX = maxX == null ? x : math.max(maxX, x);
+    maxY = maxY == null ? y : math.max(maxY, y);
+  }
+  if (minX == null || minY == null || maxX == null || maxY == null) return null;
+  final w = maxX - minX, h = maxY - minY;
+  if (w <= 0 || h <= 0) return null;
+  return (x: minX, y: minY, width: w, height: h);
+}
+
+double? _positiveDouble(String? raw) {
+  final n = double.tryParse(raw ?? '');
+  return n != null && n.isFinite && n > 0 ? n : null;
+}

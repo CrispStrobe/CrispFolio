@@ -22,10 +22,13 @@ Future<void> main(List<String> args) async {
     final word = words.value(t).toLowerCase();
     counts.update(word, (n) => n + 1, ifAbsent: () => 1);
   }
-  var hit = 0, forms = 0, multiple = 0;
+  var hit = 0, forms = 0, multiple = 0, hints = 0, links = 0;
   final missing = <String>[];
   for (final MapEntry(key: word, value: count) in counts.entries) {
     final readings = latinReadings(word);
+    final hint = latinReadingHint([word, for (final r in readings) r.lemma], 'de');
+    if (hint != null) hints += count;
+    if (hint?.article != null) links += count;
     if (readings.isEmpty) {
       missing.add(word);
     } else {
@@ -34,6 +37,7 @@ Future<void> main(List<String> args) async {
       if (readings.length > 1) multiple += count;
     }
   }
+  stdout.writeln('Tokens with hints $hints and Georges links $links of ${book.tokenCount}');
   missing.sort((a, b) => counts[b]!.compareTo(counts[a]!));
   stdout.writeln(
     'Tokens with candidates $hit/${book.tokenCount} · distinct forms $forms/${counts.length} · multiple candidates $multiple',

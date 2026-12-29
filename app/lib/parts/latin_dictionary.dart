@@ -1,8 +1,10 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/catalogue_cache.dart';
+import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../words/words.dart';
 import 'offers.dart';
@@ -96,71 +98,41 @@ class LatinDictionaryDownloads extends StatelessWidget {
   }
 }
 
-/// Short, independently written reading hints for common vocabulary. These
-/// are neither downloaded dictionary articles nor contextual translations.
-const _glosses = <String, (String, String, String)>{
-  'principium': ('beginning, origin', 'Anfang, Ursprung', 'début, origine'),
-  'creo': ('create, bring into being', 'erschaffen, hervorbringen', 'créer, faire naître'),
-  'deus': ('god, deity', 'Gott, Gottheit', 'dieu, divinité'),
-  'caelum': ('sky, heaven', 'Himmel', 'ciel'),
-  'coelum': ('sky, heaven', 'Himmel', 'ciel'),
-  'terra': ('earth, land', 'Erde, Land', 'terre, sol'),
-  'sum': ('be, exist', 'sein, existieren', 'être, exister'),
-  'inanis': ('empty, vain', 'leer, nichtig', 'vide, vain'),
-  'vacuus': ('empty, unoccupied', 'leer, unbesetzt', 'vide, inoccupé'),
-  'tenebrae': ('darkness', 'Finsternis', 'ténèbres'),
-  'facies': ('face, surface', 'Gesicht, Oberfläche', 'visage, surface'),
-  'abyssus': ('depths, abyss', 'Tiefe, Abgrund', 'profondeurs, abîme'),
-  'spiritus': ('breath, spirit', 'Atem, Geist', 'souffle, esprit'),
-  'fero': ('carry, bear', 'tragen, bringen', 'porter, apporter'),
-  'aqua': ('water', 'Wasser', 'eau'),
-  'dico': ('say, speak', 'sagen, sprechen', 'dire, parler'),
-  'fio': ('become, happen', 'werden, geschehen', 'devenir, arriver'),
-  'lux': ('light', 'Licht', 'lumière'),
-  'lumen': ('light, lamp', 'Licht, Leuchte', 'lumière, lampe'),
-  'video': ('see, perceive', 'sehen, wahrnehmen', 'voir, apercevoir'),
-  'bonus': ('good', 'gut', 'bon'),
-  'divido': ('divide, separate', 'teilen, trennen', 'diviser, séparer'),
-  'appello': ('call, name', 'nennen, anreden', 'appeler, nommer'),
-  'dies': ('day', 'Tag', 'jour'),
-  'nox': ('night', 'Nacht', 'nuit'),
-  'facio': ('do, make', 'tun, machen', 'faire, réaliser'),
-  'vesper': ('evening', 'Abend', 'soir'),
-  'mane': ('in the morning', 'am Morgen', 'le matin'),
-  'unus': ('one', 'eins, ein', 'un'),
-  'firmamentum': ('support, firmament', 'Stütze, Himmelsgewölbe', 'appui, firmament'),
-  'verbum': ('word', 'Wort', 'mot, parole'),
-  'vita': ('life', 'Leben', 'vie'),
-  'homo': ('human being', 'Mensch', 'être humain'),
-  'mundus': ('world', 'Welt', 'monde'),
-  'dominus': ('master, lord', 'Herr', 'maître, seigneur'),
-  'pater': ('father', 'Vater', 'père'),
-  'filius': ('son', 'Sohn', 'fils'),
-  'amo': ('love', 'lieben', 'aimer'),
-  'lego': ('read, gather', 'lesen, sammeln', 'lire, recueillir'),
-  'scribo': ('write', 'schreiben', 'écrire'),
-  'do': ('give', 'geben', 'donner'),
-  'venio': ('come', 'kommen', 'venir'),
-  'et': ('and, also', 'und, auch', 'et, aussi'),
-  'in': ('in, into', 'in, hinein', 'dans, en'),
-  'autem': ('but, however', 'aber, jedoch', 'mais, cependant'),
-  'super': ('above, over', 'über, oberhalb', 'au-dessus de, sur'),
-  'non': ('not', 'nicht', 'ne … pas'),
-};
+/// Opening the external dictionary is always an explicit action.
+/// Only the numeric article fragment is added to the fixed site address.
+class LatinHintLine extends StatelessWidget {
+  const LatinHintLine(this.hint, {super.key, this.standalone = false});
 
-final _index = {for (final entry in _glosses.entries) fold(entry.key, 'la'): entry};
+  final LatinHint hint;
+  final bool standalone;
 
-String? latinHint(Iterable<String> lemmas) {
-  for (final lemma in lemmas) {
-    final entry = _index[fold(lemma, 'la')];
-    if (entry == null) continue;
-    final (en, de, fr) = entry.value;
-    final gloss = switch (appLanguage) {
-      'de' => de,
-      'fr' => fr,
-      _ => en,
-    };
-    return '${entry.key} · $gloss';
+  @override
+  Widget build(BuildContext context) {
+    final prefix = standalone ? "${trLanguage('la')} · " : '';
+    return Wrap(
+      spacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          '$prefix${hint.lemma} · ${hint.gloss}',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        if (hint.article case final id?)
+          TextButton.icon(
+            icon: const Icon(Icons.open_in_new, size: 16),
+            label: const Text('Georges (de)'),
+            onPressed: () async {
+              final address = Uri.https(
+                'poliorcetes.github.io',
+                '/Georges-Lateinisch-Deutsch/',
+              ).replace(fragment: 'georges_$id');
+              if (!await launchUrl(address, mode: LaunchMode.externalApplication) &&
+                  context.mounted) {
+                ShelfScope.of(context).notices.say(address.toString(), kind: NoticeKind.error);
+              }
+            },
+          ),
+      ],
+    );
   }
-  return null;
 }

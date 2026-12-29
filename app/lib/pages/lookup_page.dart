@@ -1,4 +1,4 @@
-import 'package:folio_core/folio_core.dart' show isArabicWord, latinReadings;
+import 'package:folio_core/folio_core.dart' show isArabicWord, latinReadingHint, latinReadings;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -103,7 +103,7 @@ class _LookupPageState extends State<LookupPage> {
     final arabic = !_isOnline && _local.isEmpty && _asked != null && isArabicWord(_asked!);
     final showLatin = !_isOnline && _local.isEmpty && !arabic;
     final hint = showLatin && _asked != null
-        ? latinHint([_asked!, for (final r in latinReadings(_asked!)) r.lemma])
+        ? latinReadingHint([_asked!, for (final r in latinReadings(_asked!)) r.lemma], appLanguage)
         : null;
     final languages = <String>{for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
     return PageFrame(
@@ -200,7 +200,7 @@ class _LookupPageState extends State<LookupPage> {
           ),
         ),
         if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
-        if (hint != null) Text('${trLanguage('la')} · $hint'),
+        if (hint != null) LatinHintLine(hint, standalone: true),
         if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),
         if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
         if (!_isOnline && installed.isEmpty && !arabic && _asked != null && hint == null)

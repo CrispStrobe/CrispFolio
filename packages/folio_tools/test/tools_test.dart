@@ -1336,6 +1336,7 @@ void main() {
       'quotations': {'text': 'gnt', 'source': 'gnt'},
       'shelfmarks': {'references': 'SCTA|Paris, BnF, MS lat. 15880|w1;DRCS|BnF lat. 15880|w2'},
       'reception': {'query': 'Dux neutrorum'},
+      'diplomatic': {'text': 'gnt', 'ref': 'John.1.1'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},

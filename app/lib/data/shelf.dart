@@ -1002,7 +1002,7 @@ class Shelf extends ChangeNotifier
         ).catchError((Object _) {}),
       );
     }
-    speak();
+    await _speak();
   }
 
   /// The effective UI language code (`en`, `de`, or `fr`).
@@ -1010,10 +1010,27 @@ class Shelf extends ChangeNotifier
       ? language!
       : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
 
+  int _languageRequest = 0;
+
   /// Sets the language of the app, as chosen or as on the device.
-  void speak() {
-    appLanguage = activeLanguage;
-    appearance.update(theme, activeLanguage);
+  void speak() => unawaited(_speak());
+
+  Future<void> _speak() async {
+    final request = ++_languageRequest;
+    final code = activeLanguage;
+    if (!languageReady(code)) {
+      try {
+        await prepareLanguage(code);
+      } catch (error) {
+        if (request != _languageRequest) return;
+        appearance.update(theme, appLanguage);
+        notices.say(explain(error), kind: NoticeKind.error);
+        return;
+      }
+      if (request != _languageRequest) return;
+    }
+    appLanguage = code;
+    appearance.update(theme, code);
     library.notify();
     marksNotifier.notify();
     notifyListeners();
@@ -1420,7 +1437,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> saveSettings({bool quiet = false}) {
-    appearance.update(theme, activeLanguage);
+    appearance.update(theme, languageReady(activeLanguage) ? activeLanguage : appLanguage);
     if (!quiet) notifyListeners();
     return _save('settings.json', {
       'theme': theme.name,
@@ -2268,6 +2285,7 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    _languageRequest++;
     // Disposing a shelf must never open a model store just to close it.
     if (_openedModels case Closeable store) unawaited(store.close());
     for (final t in [

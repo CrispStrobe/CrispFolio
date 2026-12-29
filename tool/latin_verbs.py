@@ -220,6 +220,8 @@ def entries(lines):
     yield ("pharisae", "pharisae", "", ""), "N", "21", "M", "D"
     yield ("simil", "simil", "", ""), "N", "11", "F", "F"
     yield ("basis", "bas", "", ""), "N", "33", "F", "B"
+    yield ("huiusmodi", "", "", ""), "ADJ", "99", "POS", "D"
+    yield ("gazophylaci", "gazophylaci", "", ""), "N", "22", "N", "E"
     yield ("hujuscemodi", "", "", ""), "ADJ", "99", "POS", "D"
 
 

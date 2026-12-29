@@ -428,11 +428,15 @@ class _WordDetailsState extends State<_WordDetails> {
     final shownHeadline = hasDiff && _shelf.showEdition ? editionText : diplomatic;
     final isLatin = familyOf(info.language) == 'latin';
     final hint = isLatin && _parts.length == 1 && _parts.single['gloss'] == null
-        ? latinHint([
-            ?_parts.single['lemma'],
-            _parts.single['text']!,
-            for (final reading in _latin) reading.lemma,
-          ])
+        ? latinReadingHint([
+            if (!_guessed(_parts.single) && _parts.single['lemma'] != null)
+              _parts.single['lemma']!
+            else ...[
+              _parts.single['text']!,
+              for (final reading in _latin) reading.lemma,
+              ?_parts.single['lemma'],
+            ],
+          ], appLanguage)
         : null;
     const bavli = 'sefaria.bavli.';
     final daf = info.id.startsWith(bavli)
@@ -450,7 +454,7 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
-        if (hint != null) Text(hint, style: theme.textTheme.titleMedium),
+        if (hint != null) LatinHintLine(hint),
         if (isLatin) const LatinDictionaryDownloads(),
         if (hasDiff)
           Padding(
