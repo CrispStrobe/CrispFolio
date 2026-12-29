@@ -152,26 +152,42 @@ Plan? _chaptersPlan(Pack a, Pack b) {
   ];
   final left = sizes(a, x), right = sizes(b, y);
   var plan = divisionPlan(left, right, chapterRuns: true);
-  var skipA = 0, skipB = 0;
-  // A translation may omit an introductory chapter. Require a close fit.
+  // Keep the original passage intervals when removing a heading. Rebuilding
+  // ranges from the remaining starts would absorb the gap into its neighbour.
   if (plan == null && (x.length - y.length).abs() == 1) {
-    skipA = x.length > y.length ? 1 : 0;
-    skipB = 1 - skipA;
-    plan = divisionPlan(left.sublist(skipA), right.sublist(skipB), chapterRuns: true);
-    if (plan == null || plan.distance > .03) return null;
+    final longer = x.length > y.length ? x : y;
+    final lengths = x.length > y.length ? left : right;
+    var best = double.infinity, second = double.infinity, gap = -1;
+    // Only the historical introductory omission also searches for moves.
+    // Other trials preserve order, bounding the whole search to quadratic work.
+    final limit = longer.length <= 101 ? longer.length : 1;
+    for (var i = 0; i < limit; i++) {
+      final reduced = [...lengths]..removeAt(i);
+      final candidate = divisionPlan(
+        x.length > y.length ? reduced : left,
+        x.length > y.length ? right : reduced,
+        chapterRuns: i == 0,
+        orderedOnly: i != 0,
+      );
+      if (candidate == null) continue;
+      if (candidate.distance < best) {
+        second = best;
+        best = candidate.distance;
+        plan = candidate;
+        gap = i;
+      } else {
+        second = math.min(second, candidate.distance);
+      }
+    }
+    if (gap < 0 || best > .03 || second - best < .005) return null;
+    longer.removeAt(gap);
   }
   if (plan == null) return null;
   return (
     method: plan.method,
     distance: plan.distance,
     blocks: [
-      for (final p in plan.blocks)
-        (
-          a: x[p.a + skipA].$1,
-          b: x[p.b + skipA - 1].$2,
-          c: y[p.c + skipB].$1,
-          d: y[p.d + skipB - 1].$2,
-        ),
+      for (final p in plan.blocks) (a: x[p.a].$1, b: x[p.b - 1].$2, c: y[p.c].$1, d: y[p.d - 1].$2),
     ],
   );
 }

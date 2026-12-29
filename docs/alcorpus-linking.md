@@ -176,3 +176,7 @@ When the only suggestion is based on whole-text position, two saved links can na
 ### Moved groups of chapters
 
 For 6–40 corresponding leaf headings the reader also checks whether a contiguous group of chapters moved past another group. It compares normalized chapter token totals, so the two editions can divide the prose into different numbers of paragraphs. Printed order retains priority. A group move must have total variation distance at most 0.025 and beat competing accepted moves by at least 0.005. This is a structural suggestion only.
+
+### A missing chapter
+
+If the usual division and split checks fail and one edition has exactly one more leaf heading, the reader tries leaving out each chapter in turn for up to 101 headings. Interior and final omissions require the remaining chapters to stay in order. Only an introductory omission can also include a move. The best accepted fit must have distance at most 0.03 and lead its nearest alternative by at least 0.005. The omitted chapter has no automatic match, and reverse previews exclude its passages. Larger works retain the introductory check only.

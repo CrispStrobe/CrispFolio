@@ -10,7 +10,12 @@ typedef Plan = ({List<Division> blocks, double distance, String method});
 
 /// All intervals are half-open. Prefer the printed order unless a
 /// relocation has a clear advantage. Limit the search on large inputs.
-Plan? divisionPlan(List<int> source, List<int> target, {bool chapterRuns = false}) {
+Plan? divisionPlan(
+  List<int> source,
+  List<int> target, {
+  bool chapterRuns = false,
+  bool orderedOnly = false,
+}) {
   final n = source.length, m = target.length;
   if (math.min(n, m) < 4 || (n - m).abs() > 1 || [...source, ...target].any((v) => v <= 0)) {
     return null;
@@ -40,7 +45,7 @@ Plan? divisionPlan(List<int> source, List<int> target, {bool chapterRuns = false
     final direct = fit([for (var i = 0; i < n; i++) (a: i, b: i + 1, c: i, d: i + 1)], 'ordered');
     if (direct != null) return direct;
   }
-  if (math.max(n, m) > 100) return null;
+  if (orderedOnly || math.max(n, m) > 100) return null;
   Plan? best;
   var second = double.infinity;
   void consider(Plan? p) {
