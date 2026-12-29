@@ -649,6 +649,7 @@ class _WordDetailsState extends State<_WordDetails> {
           ],
           first:
               _latin.isNotEmpty ||
+                  (_arabic && _parts.any((p) => p['camelCandidates'] != null)) ||
                   _parts.any((p) => !_guessed(p) && (p['lemma'] != null || p['morph'] != null))
               ? 'word'
               : null,
@@ -887,12 +888,25 @@ class _WordDetailsState extends State<_WordDetails> {
     );
     final useContext = _contextual && contextual >= 0 && chosen == null;
     if (useContext) candidates.insert(0, candidates.removeAt(contextual));
-    final preview = candidates
-        .map((c) => c['diac'])
-        .whereType<String>()
-        .where((form) => form != source && sameArabicLetters(source, form))
-        .firstOrNull;
+    // Display the morphological features of the same spelling as the
+    // preview, even if a higher-ranked candidate changed the source letters.
+    final example = candidates.where((c) {
+      final form = c['diac'];
+      return form is String && form != source && sameArabicLetters(source, form);
+    }).firstOrNull;
+    final preview = example?['diac'] as String?;
     const previewCount = 6;
+    String features(Json candidate) => [
+      if (candidate['pos'] case final String pos) trGrammar(explainWordClass(pos)),
+      if (candidate['gen'] == 'm') trGrammar('masculine'),
+      if (candidate['gen'] == 'f') trGrammar('feminine'),
+      if (candidate['num'] == 's') trGrammar('singular'),
+      if (candidate['num'] == 'd') trGrammar('dual'),
+      if (candidate['num'] == 'p') trGrammar('plural'),
+      if (candidate['cas'] == 'n') trGrammar('nominative'),
+      if (candidate['cas'] == 'a') trGrammar('accusative'),
+      if (candidate['cas'] == 'g') trGrammar('genitive'),
+    ].join(' · ');
     Widget reading(Json candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
@@ -924,19 +938,7 @@ class _WordDetailsState extends State<_WordDetails> {
           style: style,
         ),
       ),
-      subtitle: Text(
-        [
-          if (candidate['pos'] case final String pos) trGrammar(explainWordClass(pos)),
-          if (candidate['gen'] == 'm') trGrammar('masculine'),
-          if (candidate['gen'] == 'f') trGrammar('feminine'),
-          if (candidate['num'] == 's') trGrammar('singular'),
-          if (candidate['num'] == 'd') trGrammar('dual'),
-          if (candidate['num'] == 'p') trGrammar('plural'),
-          if (candidate['cas'] == 'n') trGrammar('nominative'),
-          if (candidate['cas'] == 'a') trGrammar('accusative'),
-          if (candidate['cas'] == 'g') trGrammar('genitive'),
-        ].join(' · '),
-      ),
+      subtitle: Text(features(candidate)),
     );
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
@@ -955,6 +957,20 @@ class _WordDetailsState extends State<_WordDetails> {
                     Text(latin, textDirection: TextDirection.ltr),
               ],
             ),
+          if (example != null) ...[
+            if (example['lex'] case final String lemma when lemma.isNotEmpty)
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(tr('Possible lemma (CAMeL Morph)')),
+                  Text(lemma, textDirection: TextDirection.rtl, style: style),
+                  if (camelRoot(example['root']) case final root?)
+                    Text(root.split('').join(' '), textDirection: TextDirection.rtl, style: style),
+                ],
+              ),
+            if (features(example).isNotEmpty) Text(features(example)),
+          ],
           if (useContext)
             Text(tr('CAMeLBERT-CA suggestion (experimental)'))
           else

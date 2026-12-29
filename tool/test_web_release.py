@@ -30,7 +30,7 @@ class WebReleaseTest(unittest.TestCase):
         self.verify()
         with self.assertRaisesRegex(ValueError, 'revision'):
             self.verify('stale')
-        for name in ('assets/ui-de.json', 'assets/ui-fr.json', 'latin_worker.mjs', 'crispnlp/crispnlp.wasm', 'worker.wasm', 'main.dart.js_1.part.js', 'model-inventory.json'):
+        for name in ('assets/ui-de.json', 'assets/ui-fr.json', 'crisp_nlp_worker.mjs', 'crispnlp/crispnlp.wasm', 'worker.wasm', 'main.dart.js_1.part.js', 'model-inventory.json'):
             path = self.site / name
             saved = path.read_bytes()
             path.write_bytes(b'other')

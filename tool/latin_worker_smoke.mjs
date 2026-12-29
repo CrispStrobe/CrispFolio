@@ -19,7 +19,7 @@ try {
     const data = (await readFile(join(folder, id + '.gguf'))).toString('base64');
     const text = 'In principio creavit Deus cælum et terram.';
     const [ok, output] = await page.evaluate(({data, hash, text}) => new Promise((resolve, reject) => {
-      const worker = new Worker('latin_worker.mjs', {type: 'module'});
+      const worker = new Worker('crisp_nlp_worker.mjs', {type: 'module'});
       const timer = setTimeout(() => reject(Error('Worker timed out')), 20000);
       worker.onerror = e => reject(Error(e.message));
       worker.onmessage = e => {
@@ -27,7 +27,7 @@ try {
         worker.terminate();
         resolve(e.data);
       };
-      worker.postMessage([Uint8Array.from(atob(data), c => c.charCodeAt(0)), hash, text]);
+      worker.postMessage([Uint8Array.from(atob(data), c => c.charCodeAt(0)), hash, text, 'la']);
     }), {data, hash, text});
     assert.ok(ok, output);
     const doc = JSON.parse(output);

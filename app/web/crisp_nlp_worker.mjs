@@ -2,14 +2,15 @@
 // and terminates the worker after a result, error or cancellation.
 import createModule from './crispnlp/crispnlp.mjs';
 
-self.onmessage = async ({ data: [bytes, expected, text] }) => {
+self.onmessage = async ({ data: [bytes, expected, text, language] }) => {
   try {
+    if (language !== 'ar' && language !== 'la') throw Error('Unsupported CrispNLP language.');
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
     if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== expected) {
       throw Error('CrispNLP model checksum mismatch.');
     }
     const engine = await createModule();
-    const path = '/latin.gguf';
+    const path = '/model.gguf';
     engine.FS.writeFile(path, bytes);
     const error = engine._malloc(1024);
     function call(name, types, args) {
@@ -19,7 +20,8 @@ self.onmessage = async ({ data: [bytes, expected, text] }) => {
       return result;
     }
     const handle = call('crispembed_nlp_init', ['string', 'string', ...Array(6).fill('number')],
-      ['la', path, 0, 0, 0, 0, 0, 1]);
+      [language, path, 0, 0, 0, 0, 0, 1]);
+    engine.FS.unlink(path);
     const output = call('crispembed_arabic_process', ['number', 'string'], [handle, text]);
     self.postMessage([true, engine.UTF8ToString(output)]);
   } catch (e) {

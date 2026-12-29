@@ -112,10 +112,16 @@ void main() {
       BrowserModelRequirement.translationConversion,
     );
     expect(
-      browserModelRequirement(entries['nlp-ar-v3']!.local!, 2),
+      browserModelRequirement(entries['nlp-ar-v3-tafsir-encoder']!.local!, 2),
       BrowserModelRequirement.nativeHelper,
     );
-    for (final id in ['nlp-la-v3', 'nlp-la-v3-distilled']) {
+    for (final id in [
+      'nlp-la-v3',
+      'nlp-la-v3-distilled',
+      'nlp-ar-v3',
+      'nlp-ar-v3-distilled',
+      'nlp-ar-v3-continued',
+    ]) {
       expect(browserModelRequirement(entries[id]!.local!, 1), isNull);
     }
     final platforms = entries['lector-2b-v1-q4_k']!.toJson()['platforms'] as Map;
