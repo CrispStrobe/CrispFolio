@@ -774,3 +774,68 @@ dart compile exe tool/benchmark_mutual_retrieval.dart -o /tmp/mutual-retrieval
 /tmp/mutual-retrieval pud-validation /tmp/pud-validation.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/pud-validation-vectors.jsonl
 /tmp/mutual-retrieval pud-validation /tmp/pud-validation.json /tmp/pud-validation-vectors.jsonl --vectors > /tmp/pud-validation-receipt.json
 ```
+
+### Nontruncating Cicero window pooling (Dec 29)
+
+[Receipt](benchmarks/cicero-window-pooling.json) compares the original E5
+256-token truncation policy with greedy nonoverlapping prompt-inclusive
+windows (word-weighted normalized means). The original deterministic
+48-section panel and its disjoint 56-section complement are scored in
+separate candidate pools. All 104 eligible editorial reference pairs are
+represented, not manually adjudicated word alignments. The comparison
+changes only long inputs (9/96 and 17/112 respectively); each short input
+retains its exact original embedding. No Cicero parameter fitting.
+
+| Panel / direction | Top-1 original → pooled | Reciprocal CSLS correct / accepted, original → pooled | Missing candidates accepted, original → pooled |
+|---|---:|---:|---:|
+| 48, Latin → English | 29 → 25 | 35/36 → 32/32 | 2/10 → 1/10 |
+| 48, English → Latin | 39 → 39 | 35/36 → 32/32 | 1/10 → 1/10 |
+| 56, Latin → English | 37 → 30 | 42/43 → 41/41 | 1/12 → 0/12 |
+| 56, English → Latin | 49 → 47 | 42/43 → 41/41 | 1/12 → 1/12 |
+
+Pooling eliminated all truncation but reduced raw retrieval accuracy,
+especially Latin → English. Reciprocal CSLS with zero margin produced
+no incorrect closed-pool accepted pairs after pooling, at the cost of
+fewer correct accepts; the missing-candidate stress still allows false
+accepts. Frozen Balex cosine margins also lose correct forward accepts.
+This does not justify replacing the default model or enabling word-level
+confidence. Next assess local-window matching rather than averaging
+entire long inputs, with an untouched work and explicit missing-target risk.
+
+```sh
+dart compile exe tool/benchmark_cicero_pooling.dart -o /tmp/cicero-pooling
+/tmp/cicero-pooling /tmp/cicero-local.json /path/to/e5-small-q8_0.gguf pilot
+/tmp/cicero-pooling /tmp/cicero-local.json /path/to/e5-small-q8_0.gguf complement
+```
+
+### Reader span evaluation with cached E5 vectors (Dec 29)
+
+[Receipt](benchmarks/balex-span-semantic-cache.json) completes the four
+previously measured statistical-only scenarios with the same fixed
+model-assisted TextMatcher. Run encoding and scoring in separate processes:
+no encoder model remains loaded beside the matcher. The cache binds the
+input and model hashes, prompt and ordered unique reader sentence pieces;
+centering is recomputed separately on the actual source and target. All
+525 distinct-per-scenario vectors were encoded without truncation. No
+source text or vectors are committed.
+
+| Split / scenario | Statistical region F1 | E5 region F1 | E5-supported precision / recall | Missing source / target tokens wrongly linked (statistical → E5 → supported) |
+|---|---:|---:|---:|---:|
+| Development intact | 86.4% | 87.5% | 96.1% / 24.2% | 0/0 → 0/0 → 0/0 |
+| Development omissions | 55.5% | 85.6% | 97.8% / 38.3% | 58/92 → 29/16 → 12/0 |
+| Test intact | 75.8% | 76.1% | 99.7% / 23.4% | 0/0 → 0/0 → 0/0 |
+| Test omissions | 63.8% | 72.4% | 99.6% / 26.7% | 33/86 → 44/31 → 0/0 |
+
+Semantic support is a much more conservative region subset, not a
+calibrated probability. It did not universally reject missing material
+(12 development source tokens remained linked) and excludes most correct
+region area. The matcher calls both omission scenarios reliable even with
+wrongly linked material; this is not reliable omission detection. Keep
+navigation separate from confidence and test an explicit omission gate on
+independent works and untouched groups before changing reader defaults.
+
+```sh
+dart compile exe tool/benchmark_balex_spans.dart -o /tmp/balex-spans
+/tmp/balex-spans /tmp/balex-local.json /path/to/e5-small-q8_0.gguf test gaps --encode-out=/tmp/balex-span-vectors.jsonl
+/tmp/balex-spans /tmp/balex-local.json /tmp/balex-span-vectors.jsonl test gaps --vectors
+```
