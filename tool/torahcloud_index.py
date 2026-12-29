@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 
+from tc_rights import effective
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -18,8 +20,13 @@ def _verified_rows(root, registry_name, receipt_name):
     if (pin.get("registry_sha256") != hashlib.sha256(registry).hexdigest()
             or not re.fullmatch(r"[a-f0-9]{40}", pin.get("revision", ""))):
         raise ValueError("unverified Judaica registry receipt: " + registry_name)
-    for r in json.loads(registry)["works"]:
-        yield r, pin["revision"]
+    data = json.loads(registry)
+    if registry_name in {"tc_supplement.json", "chabadtext_witnesses.json"}:
+        expected = len(data["works"]) + len(data.get("attachments", [])) + 6
+        if pin.get("verified_files") != expected:
+            raise ValueError("incomplete verified publication: " + registry_name)
+    for r in data["works"]:
+        yield effective(r) if registry_name == "torahcloud_editions.json" else r, pin["revision"]
 
 
 def rows(collection, root=ROOT):
@@ -27,7 +34,9 @@ def rows(collection, root=ROOT):
         raise ValueError("unknown Judaica tier")
     tier = collection[-1].upper()
     receipts = (("torahcloud_editions.json", "torahcloud_revision.json"),
-                ("judaica_witnesses.json", "judaica_witnesses_revision.json"))
+                ("judaica_witnesses.json", "judaica_witnesses_revision.json"),
+                ("chabadtext_witnesses.json", "chabadtext_witnesses_revision.json"),
+                ("tc_supplement.json", "tc_supplement_revision.json"))
     seen = set()
     for registry_name, receipt_name in receipts:
         for r, revision in _verified_rows(root, registry_name, receipt_name):

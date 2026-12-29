@@ -39,6 +39,7 @@ import 'marks.dart';
 import 'mcp.dart' show currentCancellationToken, isRequestCancelled, reportProgress;
 import 'meaning.dart';
 import 'models.dart';
+import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
 import 'parallels.dart';
 import 'translation.dart';
 import 'whole_texts.dart';

@@ -432,9 +432,9 @@ Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count i
   passage meaning for the nine structurally matched pairs before suggesting
   parallel reading.
 
-- TC-04/05/06/08 follow-up (2026-12-29). Check the official ChabadText offline archive separately from the live site. Acquire Dicta’s Panim Yafot (Genesis) and five Siftei Kohen volumes as explicitly labelled OCR and generated niqqud through the optional OTZ-03 reader. Check each release against current HF and GitHub work. Add conservative bidirectional reference navigation in the reader, including Kaufmann–Romm lexical candidates, tractate references, and a passage-level review of the 17 Alnakawa and Rosanes overlaps. Suppress unsupported matches and retain the existing immutable receipts.
-- Review the eight remaining holds and validate the 1,764 lexical candidates
-  against passage meaning. Preserve repeated labels in the Kaufmann text.
+- TC-04/05/06/08 (29 December 2026). [Independent editions and passage evidence](docs/TORAHCLOUD_WITNESSES.md#reader-update-of-29-december-2026). Eleven Chabad editions and twelve separate [Dicta OCR variants](docs/TORAHCLOUD_DICTA_OCR.md) verified and pinned. The 31-edition supplement has its own publication gate. Preserve the existing 405 download pins and apply the 135 corrected source credits.
+- Reader navigation now respects exact edition pairs, duplicate and missing addresses, exclusions, limited review decisions, and many-to-one paragraph groups. Prioritize independent review of the 1,764 Kaufmann–Romm lexical candidates, 46 Torah Ohr candidates and 29 Derekh groups. The six selected Alnakawa and Rosanes parallels remain provisional.
+- Review archived ChabadText licence notices and attribution history for the 79 target pages. Seek independently cleared, proofread Hebrew Paaneach Raza and Panim Yafot. Collate the six additional Warsaw Yalkut Reuveni paragraphs, including the three uncertain source abbreviations, before release.
 
 ## Corpus-based learning and vocabulary
 

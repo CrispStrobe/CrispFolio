@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "review": "Model-assisted comparison. No gold or human validation.",
+  "edition_sha256": {
+    "wiki-he-derech-mitzvotecha": "cc05ea84ba9b9ca72da8837cf6aab966af2263122f97a927e8744e31ebfc8f05",
+    "sefaria-tc-544f70072486-he": "52bbf411c83f3c79c5ea06de36768e1ab2698e40fc4b8e9d9ad70342afeab37e",
+    "sefaria-tc-7ae771c3e65b-he": "529cff99fb16b25a76571ff778fd64d7d834d4c4fe9a9dc15262c7c0036b980d",
+    "sefaria-tc-d9780abbe707-en": "a22b9c6c6d76c00894cbb7382b2e2cb08688c47326a5683144098e1b6a619a66"
+  },
+  "derekh": {
+    "kehot_id": "sefaria-tc-544f70072486-he",
+    "wiki_id": "wiki-he-derech-mitzvotecha",
+    "spans": [
+      {
+        "kehot": "The commandment of procreation.1",
+        "wiki_first": "Procreation.Procreation.1",
+        "wiki_last": "Procreation.Procreation.7",
+        "paragraphs": 7,
+        "kehot_letters": 3580,
+        "wiki_letters": 3959,
+        "ordered_letters": 3563
+      },
+      {
+        "kehot": "The commandment of procreation.2",
+        "wiki_first": "Procreation.Procreation.8",
+        "wiki_last": "Procreation.Procreation.16",
+        "paragraphs": 9,
+        "kehot_letters": 4574,
+        "wiki_letters": 5356,
+        "ordered_letters": 4555
+      },
+      {
+        "kehot": "The commandment of procreation.3",
+        "wiki_first": "Procreation.Procreation.17",
+        "wiki_last": "Procreation.Procreation.17",
+        "paragraphs": 1,
+        "kehot_letters": 454,
+        "wiki_letters": 521,
+        "ordered_letters": 452
+      },
+      {
+        "kehot": "The commandment of procreation.4",
+        "wiki_first": "Procreation.Procreation.18",
+        "wiki_last": "Procreation.Procreation.28",
+        "paragraphs": 11,
+        "kehot_letters": 5705,
+        "wiki_letters": 6347,
+        "ordered_letters": 5693
+      },
+      {
+        "kehot": "The commandment of procreation.5",
+        "wiki_first": "Procreation.Procreation.29",
+        "wiki_last": "Procreation.Procreation.33",
+        "paragraphs": 5,
+        "kehot_letters": 2227,
+        "wiki_letters": 2565,
+        "ordered_letters": 2221
+      },
+      {
+        "kehot": "The commandment of procreation.6",
+        "wiki_first": "Procreation.Procreation.34",
+        "wiki_last": "Procreation.Procreation.34",
+        "paragraphs": 1,
+        "kehot_letters": 155,
+        "wiki_letters": 170,
+        "ordered_letters": 155
+      },
+      {
+        "kehot": "The commandment of circumcision.1",
+        "wiki_first": "Circumcision.Circumcision.1",
+        "wiki_last": "Circumcision.Circumcision.2",
+        "paragraphs": 2,
+        "kehot_letters": 548,
+        "wiki_letters": 643,
+        "ordered_letters": 548
+      },
+      {
+        "kehot": "The commandment of circumcision.2",
+        "wiki_first": "Circumcision.Circumcision.3",
+        "wiki_last": "Circumcision.Circumcision.3",
+        "paragraphs": 1,
+        "kehot_letters": 541,
+        "wiki_letters": 580,
+        "ordered_letters": 540
+      },
+      {
+        "kehot": "The commandment of circumcision.3",
+        "wiki_first": "Circumcision.חלק ראשון.2",
+        "wiki_last": "Circumcision.חלק ראשון.4",
+        "paragraphs": 3,
+        "kehot_letters": 2187,
+        "wiki_letters": 2397,
+        "ordered_letters": 2182
+      },
+      {
+        "kehot": "The commandment of circumcision.4",
+        "wiki_first": "Circumcision.חלק ראשון.6",
+        "wiki_last": "Circumcision.חלק ראשון.10",
+        "paragraphs": 5,
+        "kehot_letters": 3186,
+        "wiki_letters": 3586,
+        "ordered_letters": 3172
+      },
+      {
+        "kehot": "The commandment of circumcision.5",
+        "wiki_first": "Circumcision.חלק ראשון.12",
+        "wiki_last": "Circumcision.חלק ראשון.12",
+        "paragraphs": 1,
+        "kehot_letters": 1982,
+        "wiki_letters": 2159,
+        "ordered_letters": 1967
+      },
+      {
+        "kehot": "The commandment of circumcision.6",
+        "wiki_first": "Circumcision.חלק ראשון.14",
+        "wiki_last": "Circumcision.חלק ראשון.19",
+        "paragraphs": 6,
+        "kehot_letters": 5187,
+        "wiki_letters": 5702,
+        "ordered_letters": 5173
+      },
+      {
+        "kehot": "The commandment of circumcision.7",
+        "wiki_first": "Circumcision.חלק ראשון.21",
+        "wiki_last": "Circumcision.חלק ראשון.25",
+        "paragraphs": 5,
+        "kehot_letters": 2982,
+        "wiki_letters": 3292,
+        "ordered_letters": 2971
+      },
+      {
+        "kehot": "The commandment of circumcision.9",
+        "wiki_first": "Circumcision.חלק ראשון.29",
+        "wiki_last": "Circumcision.חלק ראשון.29",
+        "paragraphs": 1,
+        "kehot_letters": 651,
+        "wiki_letters": 706,
+        "ordered_letters": 645
+      },
+      {
+        "kehot": "The commandment of circumcision.11",
+        "wiki_first": "Circumcision.חלק ראשון.30",
+        "wiki_last": "Circumcision.חלק ראשון.30",
+        "paragraphs": 1,
+        "kehot_letters": 140,
+        "wiki_letters": 152,
+        "ordered_letters": 140
+      },
+      {
+        "kehot": "The commandment of circumcision.12",
+        "wiki_first": "Circumcision.חלק שני.2",
+        "wiki_last": "Circumcision.חלק שני.4",
+        "paragraphs": 3,
+        "kehot_letters": 1649,
+        "wiki_letters": 1891,
+        "ordered_letters": 1648
+      },
+      {
+        "kehot": "The commandment of circumcision.14",
+        "wiki_first": "Circumcision.חלק שני.7",
+        "wiki_last": "Circumcision.חלק שני.7",
+        "paragraphs": 1,
+        "kehot_letters": 233,
+        "wiki_letters": 291,
+        "ordered_letters": 230
+      },
+      {
+        "kehot": "The commandment of circumcision.16",
+        "wiki_first": "Circumcision.חלק שני.8",
+        "wiki_last": "Circumcision.חלק שני.12",
+        "paragraphs": 5,
+        "kehot_letters": 2344,
+        "wiki_letters": 2655,
+        "ordered_letters": 2339
+      },
+      {
+        "kehot": "The commandment of circumcision.17",
+        "wiki_first": "Circumcision.חלק שני.14",
+        "wiki_last": "Circumcision.חלק שני.17",
+        "paragraphs": 4,
+        "kehot_letters": 2611,
+        "wiki_letters": 3143,
+        "ordered_letters": 2608
+      },
+      {
+        "kehot": "The commandment of circumcision.18",
+        "wiki_first": "Circumcision.חלק שני.19",
+        "wiki_last": "Circumcision.חלק שני.20",
+        "paragraphs": 2,
+        "kehot_letters": 614,
+        "wiki_letters": 679,
+        "ordered_letters": 611
+      },
+      {
+        "kehot": "The commandment of circumcision.19",
+        "wiki_first": "Circumcision.חלק שני.21",
+        "wiki_last": "Circumcision.חלק שני.21",
+        "paragraphs": 1,
+        "kehot_letters": 248,
+        "wiki_letters": 279,
+        "ordered_letters": 248
+      },
+      {
+        "kehot": "The commandment of circumcision.20",
+        "wiki_first": "Circumcision.חלק שני.22",
+        "wiki_last": "Circumcision.חלק שני.25",
+        "paragraphs": 4,
+        "kehot_letters": 1937,
+        "wiki_letters": 2302,
+        "ordered_letters": 1937
+      },
+      {
+        "kehot": "The commandment of circumcision.22",
+        "wiki_first": "Circumcision.חלק שני.29",
+        "wiki_last": "Circumcision.חלק שני.29",
+        "paragraphs": 1,
+        "kehot_letters": 1211,
+        "wiki_letters": 1489,
+        "ordered_letters": 1207
+      },
+      {
+        "kehot": "The commandment of circumcision.24",
+        "wiki_first": "Circumcision.הערות המחבר.1",
+        "wiki_last": "Circumcision.הערות המחבר.2",
+        "paragraphs": 2,
+        "kehot_letters": 798,
+        "wiki_letters": 916,
+        "ordered_letters": 798
+      },
+      {
+        "kehot": "The commandment of circumcision.25",
+        "wiki_first": "Circumcision.הערות המחבר.3",
+        "wiki_last": "Circumcision.הערות המחבר.3",
+        "paragraphs": 1,
+        "kehot_letters": 61,
+        "wiki_letters": 73,
+        "ordered_letters": 61
+      },
+      {
+        "kehot": "Not to eat the sciatic nerve.1",
+        "wiki_first": "Prohibition of the sciatic nerve.Prohibition of the sciatic nerve.1",
+        "wiki_last": "Prohibition of the sciatic nerve.Prohibition of the sciatic nerve.5",
+        "paragraphs": 5,
+        "kehot_letters": 986,
+        "wiki_letters": 1107,
+        "ordered_letters": 981
+      },
+      {
+        "kehot": "Not to eat the sciatic nerve.2",
+        "wiki_first": "Prohibition of the sciatic nerve.חלק ראשון.2",
+        "wiki_last": "Prohibition of the sciatic nerve.חלק ראשון.6",
+        "paragraphs": 5,
+        "kehot_letters": 3470,
+        "wiki_letters": 3877,
+        "ordered_letters": 3442
+      },
+      {
+        "kehot": "Not to eat the sciatic nerve.3",
+        "wiki_first": "Prohibition of the sciatic nerve.חלק שני.2",
+        "wiki_last": "Prohibition of the sciatic nerve.חלק שני.8",
+        "paragraphs": 7,
+        "kehot_letters": 4292,
+        "wiki_letters": 4968,
+        "ordered_letters": 4267
+      },
+      {
+        "kehot": "Not to eat the sciatic nerve.4",
+        "wiki_first": "Prohibition of the sciatic nerve.חלק שני.9",
+        "wiki_last": "Prohibition of the sciatic nerve.חלק שני.9",
+        "paragraphs": 1,
+        "kehot_letters": 187,
+        "wiki_letters": 221,
+        "ordered_letters": 187
+      }
+    ],
+    "wiki_paragraphs": 101,
+    "singleton_count": 11,
+    "scope": "Explicit lexical groups in three chapters. Only singletons are 1:1. Final letters folded and all non-Hebrew characters removed for comparison."
+  },
+  "torah_ohr": {
+    "he_id": "sefaria-tc-7ae771c3e65b-he",
+    "en_id": "sefaria-tc-d9780abbe707-en",
+    "candidates": [
+      "Bereshit.1.1",
+      "Bereshit.1.2",
+      "Bereshit.1.3",
+      "Bereshit.1.4",
+      "Bereshit.1.5",
+      "Bereshit.1.6",
+      "Bereshit.1.7",
+      "Bereshit.1.8",
+      "Bereshit.1.9",
+      "Bereshit.1.10",
+      "Bereshit.1.11",
+      "Bereshit.1.12",
+      "Bereshit.1.13",
+      "Bereshit.1.14",
+      "Bereshit.2.1",
+      "Bereshit.2.2",
+      "Bereshit.2.3",
+      "Bereshit.2.4",
+      "Bereshit.2.5",
+      "Bereshit.2.6",
+      "Bereshit.2.7",
+      "Bereshit.2.8",
+      "Bereshit.2.9",
+      "Bereshit.2.10",
+      "Bereshit.2.11",
+      "Bereshit.2.12",
+      "Bereshit.2.13",
+      "Bereshit.2.14",
+      "Bereshit.2.15",
+      "Bereshit.2.16",
+      "Bereshit.2.17",
+      "Bereshit.2.18",
+      "Bereshit.2.19",
+      "Bereshit.2.20",
+      "Bereshit.2.21",
+      "Bereshit.2.23",
+      "Bereshit.2.24",
+      "Bereshit.2.25",
+      "Bereshit.2.26",
+      "Bereshit.2.27",
+      "Bereshit.2.28",
+      "Miketz.8.1",
+      "Vaera.1.6",
+      "Vaera.4.1",
+      "Yitro.1.11",
+      "Megillat Esther.4.2"
+    ],
+    "held": {
+      "Bereshit.2.22": {
+        "count": 1,
+        "reason": "English appends the beginning of the next passage and an editorial comment."
+      },
+      "Lech Lecha.6": {
+        "count": 84,
+        "reason": "84 English segments for three Hebrew segments. Subdivision differs."
+      },
+      "Vayeshev.1": {
+        "count": 19,
+        "reason": "English 15–17 repeat 12–14. The citation in 3 differs and 10 extends or reverses the contrast. Hold the discourse."
+      },
+      "Vayechi.4": {
+        "count": 39,
+        "reason": "39 English segments for 21 Hebrew segments, including a summary and a separator."
+      },
+      "Vaera.1.5": {
+        "count": 1,
+        "reason": "The Zohar reference to absence among her children is recast as a child ascending."
+      },
+      "Vaera.1.8": {
+        "count": 1,
+        "reason": "Reordered and repeated English clauses about a dwelling in the lower worlds."
+      },
+      "Megillat Esther.4.1": {
+        "count": 1,
+        "reason": "Sins become troubles in the English question about barriers."
+      }
+    },
+    "scope": "Passage boundary comparison only. The English community text is partial and unreviewed as a translation."
+  }
+}
