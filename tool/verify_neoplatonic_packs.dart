@@ -41,6 +41,17 @@ Future<void> main(List<String> args) async {
       if (notes.map((a) => pack.refs[pack.passageOf(a.start)]).join(',') != '12,57,171') {
         throw StateError('Misplaced Creuzer supplement');
       }
+      const citations = {'12': '22, ll. 10–22', '57': '92, ll. 1–4', '171': '256, ll. 1–2'};
+      for (final note in notes) {
+        final index = pack.passageOf(note.start);
+        final expected = citations[pack.refs[index]]!;
+        if (!note.data['n']!.contains(expected) ||
+            !note.data['source']!.contains(expected) ||
+            !note.data['n']!.contains('awaiting review') ||
+            pack.passageText(index).contains(note.data['text']!)) {
+          throw StateError('Invalid Creuzer supplement at $expected');
+        }
+      }
     }
     if (w.id == 'neoplatonic.timaeus-taylor') {
       for (final line in neoplatonicTimaeusRows.trim().split('\n')) {

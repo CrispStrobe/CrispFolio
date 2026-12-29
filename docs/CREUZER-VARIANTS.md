@@ -11,6 +11,26 @@ Review of 29 December 2026. The [Wroot selection](https://neoplatonism.org/text/
 
 The [boundary register](../tool/creuzer_boundaries.json) covers all 13 propositions and 20 archival pages. This checks the beginning and end of the Greek body. It does not certify every internal reading, accent or apparatus note. No Dodds text was used to complete or evaluate 171.
 
+## Second image check and proof alignment
+
+The [line map](../tool/creuzer_lines.json) aligns 394 Wroot proof words and
+153 supplementary words with 64 distinct lines across six pages. Counts
+exclude the propositions’ opening statements. The two components share
+line 10 on page 22. Offsets restart at zero for each component. A divided
+word counts once, on the line where it begins.
+
+| Proof | Wroot portion | Separate reader note | Second visual check |
+| --- | --- | --- | --- |
+| 12 | 20.22 and 22.1–10 | 22.10–22 | The print has πω after γάρ and no article between δὲ and ἀγαθόν in line 20. Line 6 has πρωτίσης, while line 10 has πρωτίστης. Keep the distinction. |
+| 57 | 90.2–24 | 92.1–4 | The elevated points follow αἴτιον and the second ἐκεῖθεν. The division εἶ-δος crosses lines 3–4. |
+| 171 | 254.8–19 | 256.1–2 | The subscript in διῃρημένου appears consistent with the scan but remains faint. Two raised numbers refer to the apparatus. |
+
+The line readings reconstruct printed divisions using the digital wording.
+They retain normalized punctuation and omit apparatus calls. This second
+AI-assisted pass left the text unchanged. Independent human review is still
+needed, especially for small diacritics. Newly built reader packs show the
+supplementary page and line range in the note label.
+
 ## Comparison with Dodds
 
 This check uses the [existing pinned Greek sample](../tool/neoplatonic_greek_sample.json) within the stated 1–65 scope. All three normalized lemmas agree. Each row compares the Wroot proof with the closest Dodds prefix, then measures full proof differences before and after the readings from print.
@@ -25,13 +45,13 @@ The final 31 words of 57 agree exactly after normalization. Four of the seven ot
 
 ## Provenance and reproduction
 
-The continuations are AI-assisted visual transcriptions of public-domain Greek print, with line-end hyphenation removed and note markers omitted. Small accents and the reading πω on p. 22 deserve a second check. The Wroot component retains the Wilson Pruitt / Wroot Press CC BY 4.0 attribution and notice of changes in any combined edition. The supplement is separate from the comparison with Dodds. Human review remains pending.
+The continuations are AI-assisted visual transcriptions of public-domain Greek print, with line-end hyphenation removed and note markers omitted. The Wroot component retains the Wilson Pruitt / Wroot Press CC BY 4.0 attribution and notice of changes in any combined edition. The supplement is separate from the comparison with Dodds. Human review remains pending.
 
-Use the [Internet Archive item](https://archive.org/details/creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822) JP2 ZIP. Extract the 20 members identified in the boundary register as `leafN.jp2` in a scratch directory. The supplementary endings occur on leaves 37, 107 and 271. The digests cover the uncompressed JP2 files. Viewer JPEG derivatives have different hashes.
+Use the [pinned Wroot export](https://pub-f3e5babb712240c981d8afc263f23ecf.r2.dev/neoplatonism/neoplatonism-2026-09-29.json) and the [Internet Archive item](https://archive.org/details/creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822) JP2 ZIP. Extract the 20 members identified in the boundary register as `leafN.jp2` in a scratch directory. The supplementary endings occur on leaves 37, 107 and 271. The digests cover the uncompressed JP2 files. Viewer JPEG derivatives have different hashes.
 
 ```sh
-python tool/verify_creuzer_variants.py /path/to/neoplatonism.json /path/to/elements-grc.xml --scans /path/to/scratch
+python tool/verify_creuzer_variants.py /path/to/neoplatonism.json --scans /path/to/scratch
 python -m unittest discover -s tool -p test_creuzer_variants.py -v
 ```
 
-Omit `--scans` to rerun just the textual checks. The output reports whether scan digests were verified. Each append requires the original proposition identifier, locator and proof digest. It rejects altered or already supplemented text.
+The optional second positional argument selects the earlier comparison using a locally held Dodds file. Omit `--scans` to rerun just the textual checks. The output reports whether scan digests were verified. Each append requires the original proposition identifier, locator and proof digest. It rejects altered or already supplemented text.

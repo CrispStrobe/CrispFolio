@@ -7,8 +7,9 @@ import 'package:test/test.dart';
 void main() {
   final readings = catalogue.where((entry) => entry.ticket.startsWith('openiti-'));
   test('OpenITI readings are optional non-store downloads', () {
-    expect(readings, hasLength(29));
-    expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(4));
+    expect(readings, hasLength(40));
+    expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(15));
+    var reviewed = 0;
     for (final entry in readings) {
       final info = entryOf(entry.ticket).info();
       expect(info.licence.id, 'CC-BY-NC-SA-4.0');
@@ -16,8 +17,16 @@ void main() {
       expect(info.licence.storeSafe, isFalse);
       expect(info.rightToLeft, isTrue);
       expect(entry.made, isNull);
-      expect(info.title, contains(' · '));
+      if (entry.ticket.startsWith('openiti-eiw-') && info.notes.isNotEmpty) {
+        reviewed++;
+        expect(info.title, isNotEmpty);
+        expect(info.edition, isNotEmpty);
+        expect(info.edition, isNot(startsWith('OpenITI · ')));
+      } else {
+        expect(info.title, contains(' · '));
+      }
     }
+    expect(reviewed, 11);
   });
 
   test('OpenITI paths identify the cited revision and reject substituted bytes', () async {
@@ -33,7 +42,7 @@ void main() {
               uri.path,
               startsWith(
                 '/datasets/cstr/crispfolio-sources/resolve/'
-                '4948707af39b4c7b667b7c354fc3004e37c656d8/authors/',
+                '124ccde40b3fb6f51571eed526ebfb6fefcdcbf5/authors/',
               ),
             );
             expect(uri.path, matches(RegExp(r'/eiw-openiti-[0-9a-f]{12}/original.txt$')));
@@ -44,7 +53,9 @@ void main() {
                 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/',
               ),
             );
-            expect(info.edition, endsWith(Uri.parse(info.source).pathSegments.last));
+            final file = Uri.parse(info.source).pathSegments.last;
+            expect(info.attribution, contains('OpenITI · $file ·'));
+            if (info.notes.isEmpty) expect(info.edition, endsWith(file));
           } else {
             expect(uri.host, 'raw.githubusercontent.com');
             expect(uri.pathSegments[2], matches(RegExp(r'^[a-f0-9]{40}$')));

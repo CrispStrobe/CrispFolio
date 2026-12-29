@@ -1,0 +1,31 @@
+{
+  "method": "AI-assisted visual collation of Greek proof bodies only. Count Greek body lines from 1, omitting headings and apparatus. Ends are exclusive whitespace word offsets within each component. A divided word belongs to its first line. The final fragment on the next line may have no new word. Independent human review pending.",
+  "benchmark_gold": false,
+  "proofs": {
+    "12": {
+      "base": [
+        {"page": 20, "first": 22, "ends": [8]},
+        {"page": 22, "first": 1, "ends": [18, 29, 41, 52, 62, 72, 79, 89, 97, 102], "splits": {"71": "ἐξήρ", "88": "τἀ"}}
+      ],
+      "supplement": [
+        {"page": 22, "first": 10, "ends": [4, 13, 18, 27, 35, 45, 56, 66, 74, 83, 93, 102, 104], "splits": {"12": "δευ", "55": "ἀγα", "65": "δυ", "73": "μάλι"}}
+      ]
+    },
+    "57": {
+      "base": [
+        {"page": 90, "first": 2, "ends": [5, 15, 16, 25, 36, 46, 54, 62, 71, 81, 85, 92, 102, 110, 121, 131, 137, 148, 158, 166, 176, 185, 187], "splits": {"80": "προτέ"}}
+      ],
+      "supplement": [
+        {"page": 92, "first": 1, "ends": [11, 21, 30, 31], "splits": {"29": "εἶ"}}
+      ]
+    },
+    "171": {
+      "base": [
+        {"page": 254, "first": 8, "ends": [4, 13, 24, 33, 42, 47, 57, 66, 76, 86, 94, 105], "splits": {"23": "ἐνερ"}}
+      ],
+      "supplement": [
+        {"page": 256, "first": 1, "ends": [10, 18]}
+      ]
+    }
+  }
+}

@@ -332,8 +332,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-10 | Generalize alignment of editions and translations using stable source sections. | Separate structural correspondences, source-attested commentary links and inferred lexical/sentence links; support arbitrary languages and abstention. |
 | VN-11 | Evaluate Greek/Latin transcription and English translation quality on independent witnesses. | Independent historical editions, coverage, discrepancy and reviewed samples; no use of VN AI translations as independent gold. |
 
-- **VN-03/08/09/11** Review the three provisional [Creuzer continuations](docs/CREUZER-VARIANTS.md)
-  against pages 22, 92 and 256, then collate the Greek proof texts.
+- **VN-03/08/09/11** Rechecked the [Creuzer continuations](docs/CREUZER-VARIANTS.md) and aligned 547 Greek proof words with 64 print lines. Seek independent human review of diacritics, especially 256.2.
   Review the 187 provisional Cratylus groups, omissions and transpositions
   before using any correspondence in an evaluation.
   Verify Volkmann 1883 and the historical English editions independently.

@@ -8,6 +8,23 @@ import verify_catalog
 
 
 class CatalogAudit(unittest.TestCase):
+    def test_mtp_reader_pins_match_receipts_even_with_classical_work_ids(self):
+        import mirror_mtp_ambuda, mirror_mtp_hymns, mirror_mtp_sarit
+        import mirror_mtp_shankara, mirror_mtp_venkatesha, publish_mtp_macaulay
+
+        expected = {}
+        for module in (mirror_mtp_ambuda, mirror_mtp_hymns, mirror_mtp_sarit,
+                       mirror_mtp_shankara, mirror_mtp_venkatesha, publish_mtp_macaulay):
+            for cells in module.rows():
+                path, revision, digest = cells[6].split('|')
+                self.assertNotIn(cells[0], expected)
+                expected[cells[0]] = (revision, path, digest, cells[7])
+        self.assertIn('tlg0016.tlg001.macaulay-eng1', expected)
+        actual = {key: (rev, path, digest, licence)
+                  for rev, key, path, digest, licence in verify_catalog.entries()
+                  if key in expected or key.startswith('mtp-sanskrit-')}
+        self.assertEqual(actual, expected)
+
     def test_entries_resolve_to_pins(self):
         rows = list(verify_catalog.entries())
         self.assertTrue(rows)
