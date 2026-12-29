@@ -56,4 +56,51 @@ void main() {
       expect(() => readDiagnosticVectors(file, texts, identity), throwsArgumentError);
     },
   );
+  test('resume validates completed prefix and discards only a torn last record', () {
+    final dir = Directory.systemTemp.createTempSync('folio-vector-resume-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/vectors.jsonl');
+    const texts = ['one', 'two', 'three'];
+    final identity = vectorIdentity(texts, inputSha: 'input', modelSha: 'model', prompt: 'query: ');
+    ({Float32List vector, bool truncated}) encode(String text) =>
+        (vector: Float32List.fromList([texts.indexOf(text) + 1.0, 1]), truncated: false);
+    writeDiagnosticVectors(file, texts, identity, encode);
+    final complete = file.readAsStringSync();
+    final prefix = '${complete.split('\n').take(2).join('\n')}\n';
+    final broken = '$prefix{"index":1,"vector":';
+    file.writeAsStringSync(broken);
+    final calls = <String>[];
+    resumeDiagnosticVectors(file, texts, identity, (text) {
+      calls.add(text);
+      return encode(text);
+    });
+    expect(calls, ['two', 'three']);
+    expect(file.readAsStringSync(), complete);
+    expect(readDiagnosticVectors(file, texts, identity).vectors.length, 3);
+    resumeDiagnosticVectors(file, texts, identity, (_) => throw StateError('already complete'));
+    expect(file.readAsStringSync(), complete);
+    for (final invalid in ['${prefix}bad record\n', '${complete}unexpected']) {
+      file.writeAsStringSync(invalid);
+      expect(() => resumeDiagnosticVectors(file, texts, identity, encode), throwsA(anything));
+      expect(file.readAsStringSync(), invalid);
+    }
+    file.writeAsStringSync(broken);
+    expect(
+      () => resumeDiagnosticVectors(file, texts, {...identity, 'modelSha256': 'wrong'}, encode),
+      throwsArgumentError,
+    );
+    expect(file.readAsStringSync(), broken);
+    expect(
+      () => resumeDiagnosticVectors(
+        file,
+        texts,
+        identity,
+        (text) => (vector: encode(text).vector, truncated: true),
+        requireUntruncated: (_) => true,
+      ),
+      throwsArgumentError,
+    );
+    // No new invalid complete line is accepted.
+    expect(file.readAsStringSync(), prefix);
+  });
 }
