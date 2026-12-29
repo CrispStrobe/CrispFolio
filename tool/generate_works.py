@@ -1722,6 +1722,8 @@ COLLECTIONS = {
     'neoplatonic': lambda: runpy.run_path(HERE + '/tool/neoplatonic_index.py')['rows'](),
     **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),
+    **({'spiritual-texts': lambda: runpy.run_path(HERE + '/tool/spiritual_texts.py')['rows']()}
+       if os.path.exists(HERE + '/tool/spiritual_texts.json') else {}),
     **({'vn-spanish-wikisource': lambda: runpy.run_path(HERE + '/tool/vn_spanish_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_spanish_revision.json') else {}),
     'vetera-commentaries-a': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-a'),
@@ -1871,6 +1873,7 @@ def write_library():
 
         f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
         f.write(f"\nconst hasVnIndependentReplacements = {str(bool(parts.get('vn-independent-replacements'))).lower()};\n")
+        f.write(f"\nconst hasSpiritualTexts = {str(bool(parts.get('spiritual-texts'))).lower()};\n")
         f.write(f"\nconst hasVnSpanishWikisource = {str(bool(parts.get('vn-spanish-wikisource'))).lower()};\n")
 
         f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
