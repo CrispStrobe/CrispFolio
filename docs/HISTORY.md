@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Latin vocabulary and dictionary updates](LATIN_WORDS.md#medieval-latin).** Expanded lower-frequency nouns, ordinal numbers, pronominal adjectives and irregular verbs. Verified 16 Whitaker headwords against the pinned source and compared PROIEL and Index Thomisticus results.
+
+- **Manuscript research.** Added a multi-witness selector and IIIF canvas badges in the apparatus, a quotation candidate detector with span evaluation and a shelfmark reconciliation library that retains conflicts.
+
+- **[Latin sentence ranking](LATIN_WORDS.md#contextual-ranking-in-sentence-study).** Added syntax and agreement ranking with alternative readings, edition tags and tokenization safeguards.
+- **[Alignment baselines](ALIGNMENT_BENCHMARKS.md).** Across 320 Latin prose pairs, first choices matched 127/146 forward and 129/146 reverse. The earlier threshold accepted 80/82 correct on new forward test queries. In omission tests the closed-set choice accepted all 24 missing targets on both panels, prompting a separate validation of abstention.
+
 - **[ARI-06 untouched omission validation](ALIGNMENT_BENCHMARKS.md#frozen-omission-risk-objective-untouched-pud-documents).**
   Frozen development-only selection with explicit missing-target risk cap;
   100 new PUD documents disjoint from both earlier samples. 480 verified
