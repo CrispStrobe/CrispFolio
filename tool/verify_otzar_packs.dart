@@ -66,7 +66,9 @@ Future<void> main(List<String> args) async {
       final refs = List.generate(pack.refs.length, (i) => pack.refs[i]).toSet();
       final allowed = <String>{};
       final required = <String>{};
-      final letters = RegExp(r'[\u05d0-\u05ea]');
+      final letters = r['language'] == 'en'
+          ? RegExp(r'[A-Za-z]')
+          : RegExp(r'[\u05d0-\u05ea]');
       for (final key in keys) {
         final blocks = text[key] as List;
         for (final (i, block) in blocks.indexed) {

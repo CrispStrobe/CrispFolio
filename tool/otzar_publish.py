@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from otzar_acquire import (sha, dump, get, verified_sefaria, dicta_payload, safe_pages,
                            pair_info, canonical, edition_source_paths, DICTA_GRANT, DICTA_MANIFEST, LICENSES)
 from otzar_wikisource import (LICENSE as WIKI_LICENCE, EVIDENCE as WIKI_EVIDENCE, PBY_BASE, PBY_LICENSE,
-    page_url, history_url, verify_rights, fetch_payload, fetch_pby)
+    page_url, history_url, verify_rights, fetch_payload, fetch_pby, HOST, WIKI_HOSTS, minimum_words)
 from otzar_sefaria_live import validate_live, fetch_live
 ROOT=Path(__file__).resolve().parent
 REG=ROOT/"otzar_editions.json"
@@ -44,10 +44,12 @@ def validate(r):
         validate_live(r)
     elif r["provider"]=="wikisource":
         if r["licence"]!=WIKI_LICENCE or r["rights_evidence"]!=WIKI_EVIDENCE or not r["pages"] or r["quality"]!="transcription":raise ValueError("ineligible Wikisource transcription")
-        if r["source_url"]!=page_url(r["index_title"],r["index_revision"]):raise ValueError("unverified index pin")
+        host=r.get("wiki_host",HOST)
+        if WIKI_HOSTS.get(r["language"])!=host:raise ValueError("unapproved Wikisource host/language")
+        if r["source_url"]!=page_url(r["index_title"],r["index_revision"],host):raise ValueError("unverified index pin")
         if len({p["key"] for p in r["pages"]})!=len(r["pages"]):raise ValueError("duplicate reference key")
         for p in r["pages"]:
-            if (not isinstance(p["revision"],int) or p["revision"]<1 or p["url"]!=page_url(p["title"],p["revision"]) or p["history"]!=history_url(p["title"]) or not re.fullmatch(r"[a-f0-9]{64}",p["sha256"]) or p["words"]<20 or p["blocks"]<1):raise ValueError("unverified page pin")
+            if (not isinstance(p["revision"],int) or p["revision"]<1 or p["url"]!=page_url(p["title"],p["revision"],host) or p["history"]!=history_url(p["title"],host) or not re.fullmatch(r"[a-f0-9]{64}",p["sha256"]) or p["words"]<minimum_words(p.get("selection")) or p["blocks"]<1):raise ValueError("unverified page pin")
     elif r["provider"]=="pby":
         if (r["licence"]!="LicenseRef-Public-Domain" or not r["source_url"].startswith(PBY_BASE+"/txt/") or r["rights_evidence"]!=PBY_LICENSE or not r["reader_registered"] or r["edition_year"]>1930 or not r["edition_review"]):raise ValueError("unverified PBY mirror")
     else:raise ValueError("unknown source")
@@ -57,7 +59,7 @@ def verify_bytes(r,raw):
 
 def download(rows,output):
     pairs={}
-    if any(r["provider"]=="wikisource" for r in rows):verify_rights()
+    for host in {r.get("wiki_host",HOST) for r in rows if r["provider"]=="wikisource"}:verify_rights(host)
     author_checks={}
     for r in rows:
         if r.get("author_evidence"):
@@ -103,7 +105,7 @@ def records(r):
     directory=f"authors/{a}/works/{w}"; ident=f"{a}/{w}/{s}/{v}"
     dicta=r["provider"]=="dicta"
     provider=r["provider"]
-    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":"Hebrew Wikisource","pby":"Project Ben-Yehuda"}[provider]
+    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":("English Wikisource" if r["language"]=="en" else "Hebrew Wikisource"),"pby":"Project Ben-Yehuda"}[provider]
     url="https://library.dicta.org.il/book/"+r["provider_id"] if dicta else r["source_url"]
     source_credit=(f"{r['author_name']}; {r['title']}; {r['version']}; Dicta – Israel Center for Text Analysis; CC BY-SA 4.0; {url}" if dicta else r["credit"])
     return {
@@ -170,7 +172,15 @@ def prepare(rows,output,remote,commit_dir,registry=REG):
     tables={t:read_table(remote(f"catalog/{t}.jsonl")) for t in TABLES}
     manifest=read_table(remote("manifest.jsonl"))
     merge(tables,manifest,rows)
-    apply_quality_corrections(tables,manifest,json.loads(registry.read_bytes()).get("quality_corrections",[]))
+    metadata=json.loads(registry.read_bytes())
+    apply_quality_corrections(tables,manifest,metadata.get("quality_corrections",[]))
+    if metadata.get("rights_holds"):
+        # The exact holds are embedded in the immutable acquisition audit.
+        from otzar_bundle import apply_rights_holds
+        approved={r["reader_id"]:r for r in json.loads((ROOT/"judaica_rights_holds.json").read_bytes())["items"]}
+        if any(approved.get(h["reader_id"])!=h for h in metadata["rights_holds"]["items"]):
+            raise ValueError("unapproved publication rights hold")
+        apply_rights_holds(tables,manifest,metadata["rights_holds"])
     out={f"catalog/{t}.jsonl":table_bytes(tables[t]) for t in TABLES}
     out["manifest.jsonl"]=table_bytes(manifest)
     audit=registry.read_bytes();out["audit/otzar_independent_"+sha(audit)+".json"]=audit
