@@ -188,3 +188,59 @@ MutualGate? chooseMutualGate(
   }
   return choice;
 }
+
+/// Freeze omission-specific selection on development data. A high overall
+/// precision must not hide false links to absent translations. Maximize the
+/// number of correct proposals, then precision, then prefer reciprocity.
+/// No qualifying gate means abstention, not fallback to a closed-set gate.
+MutualGate? chooseOmissionRiskGate(
+  Map<SemanticScoreMode, List<MutualObservation>> development, {
+  int minimum = 30,
+  double precision = .9,
+  double maximumMissingAcceptance = .05,
+}) {
+  if (minimum < 1 ||
+      !precision.isFinite ||
+      precision <= 0 ||
+      precision > 1 ||
+      !maximumMissingAcceptance.isFinite ||
+      maximumMissingAcceptance < 0 ||
+      maximumMissingAcceptance > 1 ||
+      development.length != SemanticScoreMode.values.length ||
+      !SemanticScoreMode.values.every(development.containsKey) ||
+      development.values.any((r) => r.isEmpty || r.length != development.values.first.length)) {
+    throw ArgumentError('Invalid omission development gate');
+  }
+  final absent = development.values.first.where((r) => r.rank == 0).length;
+  if (absent == 0 ||
+      absent == development.values.first.length ||
+      development.values.any((r) => r.where((o) => o.rank == 0).length != absent)) {
+    throw ArgumentError('Need matching nonempty present and absent development references');
+  }
+  MutualGate? choice;
+  var bestCorrect = -1;
+  var bestPrecision = -1.0;
+  for (final mode in SemanticScoreMode.values) {
+    for (final reciprocal in [true, false]) {
+      for (final margin in mutualMargins) {
+        final gate = (mode: mode, reciprocal: reciprocal, margin: margin);
+        final metrics = gateMetrics(development, gate);
+        final accepted = metrics['accepted'] as int;
+        final correct = metrics['correct'] as int;
+        final p = metrics['precision'] as double;
+        final missing = metrics['unmatchedAccepted'] as int;
+        if (accepted < minimum || p < precision || missing / absent > maximumMissingAcceptance) {
+          continue;
+        }
+        if (correct > bestCorrect ||
+            correct == bestCorrect &&
+                (p > bestPrecision || p == bestPrecision && reciprocal && !choice!.reciprocal)) {
+          choice = gate;
+          bestCorrect = correct;
+          bestPrecision = p;
+        }
+      }
+    }
+  }
+  return choice;
+}

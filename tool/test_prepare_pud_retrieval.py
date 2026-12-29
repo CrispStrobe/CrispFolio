@@ -1,6 +1,6 @@
 """Small synthetic fixtures; no licensed PUD text is stored in this repo."""
 import unittest
-from prepare_pud_retrieval import parse_pud, prepare
+from prepare_pud_retrieval import parse_pud, prepare, prepare_validation
 
 def block(ref, text):
     return f"# newdoc id = {ref[:-3]}\n# sent_id = {ref}\n# text = {text}\n1\tX\t_\t_\t_\t_\t0\troot\t_\t_\n\n"
@@ -33,6 +33,28 @@ class PreparePudTest(unittest.TestCase):
         tables["ar"].pop(a)
         with self.assertRaises(ValueError):
             prepare(tables)
+
+    def test_validation_excludes_all_sampled_documents_and_text_repeats(self):
+        refs = [f"{g}01{i:03}{j:03}" for g in "nw" for i in range(1, 25) for j in (1, 2)]
+        tables = {l: {r: f"{l} reference {r}" for r in refs} for l in ("ar", "de", "en")}
+        pilot = prepare(tables, per_genre_dev=3, per_genre_test=6)
+        validated = prepare_validation(tables, 3, 6, 4)
+        self.assertEqual(pilot["development"], validated["development"])
+        self.assertEqual(validated["pilotTestRefs"], [r["ref"] for r in pilot["test"]])
+        self.assertEqual(len(validated["test"]), 8)
+        prior = pilot["development"] + pilot["test"]
+        self.assertFalse({r["ref"][:-3] for r in prior} & {r["ref"][:-3] for r in validated["test"]})
+        # Replace both rows in a validation document with a pilot sentence.
+        vdoc = validated["test"][0]["ref"][:-3]
+        for ref in tables["de"]:
+            if ref.startswith(vdoc):
+                tables["de"][ref] = pilot["test"][0]["texts"]["de"]
+        validated = prepare_validation(tables, 3, 6, 4)
+        self.assertFalse(any(r["ref"].startswith(vdoc) for r in validated["test"]))
+        self.assertEqual(validated, prepare_validation(
+            {l: dict(reversed(list(t.items()))) for l, t in tables.items()}, 3, 6, 4))
+        with self.assertRaises(ValueError):
+            prepare_validation(tables, 3, 6, 100)
 
 if __name__ == "__main__":
     unittest.main()

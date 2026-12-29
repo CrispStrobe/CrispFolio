@@ -16,23 +16,34 @@ import 'semantic_vector_cache.dart';
 
 const pudBytes = 85292;
 const pudSha = '661d6c5f6bd9a90b3ec66f97ef808affadef39f96ea6d8e3e4d0c1ec3da3b0fb';
+const validationBytes = 75460;
+const validationSha = '2d7ee5469ca2bdcfcfc3b73b199b448659fde09b1eb26525aadee36727cf2922';
 const balexBytes = 190373;
 const balexSha = 'c04d34a479723ce8aac67b768a4e8b7fb8ce9f27a0daf2d8f04a62fa92869f06';
 
 void main(List<String> args) {
   if (args.length < 3 ||
       args.length > 4 ||
-      !const ['pud', 'balex'].contains(args[0]) ||
+      !const ['pud', 'balex', 'pud-validation'].contains(args[0]) ||
       (args.length == 4 && args[3] != '--vectors' && !args[3].startsWith('--encode-out='))) {
     stderr.writeln(
-      'Usage: benchmark_mutual_retrieval.dart <pud|balex> <verified local JSON> <E5-small GGUF|local vector cache> [--encode-out=path|--vectors]',
+      'Usage: benchmark_mutual_retrieval.dart <pud|balex|pud-validation> <verified local JSON> <E5-small GGUF|local vector cache> [--encode-out=path|--vectors]',
     );
     exitCode = 64;
     return;
   }
-  final pud = args[0] == 'pud';
-  final inputBytes = pud ? pudBytes : balexBytes;
-  final inputSha = pud ? pudSha : balexSha;
+  final validation = args[0] == 'pud-validation';
+  final pud = args[0] != 'balex';
+  final inputBytes = validation
+      ? validationBytes
+      : pud
+      ? pudBytes
+      : balexBytes;
+  final inputSha = validation
+      ? validationSha
+      : pud
+      ? pudSha
+      : balexSha;
   final languages = pud ? ['ar', 'de', 'en'] : ['la', 'en'];
   final input =
       jsonDecode(utf8.decode(xlwa.checked(args[1], inputBytes, inputSha))) as Map<String, dynamic>;
@@ -69,12 +80,21 @@ void main(List<String> args) {
     return raw;
   }
 
-  final dev = split('development', 60), test = split('test', 120);
+  final dev = split('development', 60), test = split('test', validation ? 100 : 120);
   String group(Map<String, dynamic> r) =>
       pud ? (r['ref'] as String).substring(0, 6) : (r['ref'] as String).split('.').first;
   final devGroups = dev.map(group).toSet();
   if (test.any((r) => devGroups.contains(group(r)))) {
     throw ArgumentError('Cross-split documents or chapters');
+  }
+  if (validation) {
+    final priorDocs = (input['pilotTestRefs'] as List)
+        .cast<String>()
+        .map((r) => r.substring(0, 6))
+        .toSet();
+    if (priorDocs.length != 120 || test.any((r) => priorDocs.contains(group(r)))) {
+      throw ArgumentError('Validation reuses pilot documents');
+    }
   }
   List<GoldSentence> pair(List<Map<String, dynamic>> rows, String a, String b) => [
     for (final r in rows)
@@ -189,6 +209,7 @@ void main(List<String> args) {
       final ratio = lengthRatio(d, reverse: reverse);
       final od = omitted(d, reverse), ot = omitted(t, reverse);
       final openGate = chooseMutualGate(od);
+      final riskGate = validation ? chooseOmissionRiskGate(od) : null;
       Map<String, Object?>? selected(
         MutualGate? g,
         Map<SemanticScoreMode, List<MutualObservation>> devRows,
@@ -253,6 +274,9 @@ void main(List<String> args) {
               ],
           },
           'devSelectedGate': selected(openGate, od, ot),
+          if (validation) 'riskSelectedGate': selected(riskGate, od, ot),
+          if (validation)
+            'riskGateOnIntactPool': riskGate == null ? null : gateMetrics(tv, riskGate),
         },
       };
     }
@@ -277,6 +301,12 @@ void main(List<String> args) {
       'inputBytes': inputBytes,
       'inputSha256': inputSha,
       'inputs': input['inputs'],
+      if (validation)
+        'validationProtocol':
+            'Exclude all pilot and development documents; 50 news + 50 Wikipedia; 20% omitted; risk objective frozen before validation scores',
+      if (validation)
+        'riskSelection':
+            'Development only: at least 30 accepted, precision >= 90%, missing-target acceptance <= 5%; maximize correct, then precision, then reciprocal; no fallback or reader default',
       'developmentRows': dev.length,
       'testRows': test.length,
       'model': encoder.repository,
