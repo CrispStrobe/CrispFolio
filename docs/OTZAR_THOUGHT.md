@@ -50,3 +50,7 @@ registry. This replaces the earlier sequential job dependency.
 ### Publication retry
 
 The combined run [52462489780](https://github.com/CrispStrobe/CrispFolio/actions/runs/52462489780) passed preflight and tests but stopped on a source HTTP error before HF upload. The exact Wikisource revision 952872 subsequently returned successfully and matched its registered normalized SHA-256. Requests now share a process-wide rate and concurrency limit with bounded retries for transient errors; permanent errors and content drift still fail closed. No mutable source fallback.
+
+### Legacy Hebrew Eight Chapters rights hold
+
+The older `sefaria-classics.eight-chapters` offer used a historic PD licence inferred from the author. The exact live Sefaria Hebrew Wikisource version points to Hebrew Wikisource revision 1356684, which explicitly credits external Daat text and notes. The existing HF payload (95,575 bytes; SHA-256 1e648d203d6ea26be7998cb027ba1c23535f882372dab16060763ef8800455da) was independently rehashed at revision 84a2cb41a89dd5444d6227a3e72b358062667895. The generated legacy reader excludes this exact variant; the separately licensed Gorfinkle Hebrew witness remains available. HF metadata-only quarantine preflight passes; apply the additional hold in the next leased publication, without modifying original bytes, historical licence claims or old receipts.

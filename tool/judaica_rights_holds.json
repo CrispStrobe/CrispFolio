@@ -199,6 +199,22 @@
       "sha256": "d9a530bbf4d61b7aa630fc112a7b49af428c25498485084abb83c12a83882a7b",
       "claimed_licence": "LicenseRef-Public-Domain",
       "status": "hold"
+    },
+    {
+      "kind": "pinned",
+      "reader_id": "sefaria-classics.eight-chapters",
+      "title": "Eight Chapters",
+      "version": "Wikisource",
+      "source": "https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%A0%D7%94_%D7%A4%D7%A8%D7%A7%D7%99%D7%9D_%D7%9C%D7%A8%D7%9E%D7%91%22%D7%9D",
+      "path": "authors/moses-maimonides/works/eight-chapters/sefaria-wikisource/he-json.json",
+      "sha256": "1e648d203d6ea26be7998cb027ba1c23535f882372dab16060763ef8800455da",
+      "claimed_licence": "LicenseRef-Public-Domain",
+      "status": "hold",
+      "legacy_catalog_source": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Rishonim/Eight%20Chapters/Hebrew/Wikisource.json",
+      "legacy_credit": "Moses Maimonides, Eight Chapters, Wikisource; via Sefaria, public domain, https://www.sefaria.org",
+      "provenance_evidence": "https://www.sefaria.org/api/texts/versions/Eight_Chapters",
+      "additional_source": "https://he.wikisource.org/w/index.php?oldid=1356684",
+      "review": "Exact live Hebrew Wikisource version has Sefaria PD label. Direct historical revision attributes the digital text and notes to Daat, not independently cleared. Existing Gorfinkle Hebrew witness remains separate."
     }
   ]
 }

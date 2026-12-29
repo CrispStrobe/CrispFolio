@@ -39,6 +39,17 @@ class BundleTest(unittest.TestCase):
         snap=copy.deepcopy((tables,manifest));apply_rights_holds(tables,manifest,{"items":[h]});self.assertEqual((tables,manifest),snap)
         bad=dict(h,sha256="0"*64)
         with self.assertRaises(ValueError):apply_rights_holds(tables,manifest,{"items":[bad]})
+    def test_legacy_provenance_requires_exact_catalog_identity(self):
+        h=next(h for h in json.loads((ROOT/"judaica_rights_holds.json").read_bytes())["items"] if h.get("legacy_catalog_source"))
+        k="a/b/c/he-json"
+        v=dict(id=k,path=h["path"],sha256=h["sha256"],licence=h["claimed_licence"],credit=h["legacy_credit"],source_url=h["legacy_catalog_source"])
+        s=dict(id="a/b/c",licence=h["claimed_licence"],rights={"pass":True},url=h["legacy_catalog_source"],credit=h["legacy_credit"],edition=h["version"])
+        tables={"variants":{k:v},"sources":{s["id"]:s}}
+        manifest={k:{"variant":copy.deepcopy(v),"source":copy.deepcopy(s)}}
+        apply_rights_holds(tables,manifest,{"items":[h]})
+        self.assertFalse(s["rights"]["pass"])
+        for f in ("legacy_catalog_source","legacy_credit","provenance_evidence"):
+            with self.assertRaises(ValueError):apply_rights_holds(tables,manifest,{"items":[dict(h,**{f:""})]})
     def test_independent_receipts_only_after_complete_bundle(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);regs=[]
