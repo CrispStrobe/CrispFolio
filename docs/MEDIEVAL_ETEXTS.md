@@ -721,9 +721,14 @@ tracks (3,171,981 bytes XML; 835,730 bytes gzip). Modern critical readings and
 provisional collations require scholarly checking. The remaining 49 are held for
 source-edition/provenance or OCR review, not rejected solely for their site licence.
 The live export's generation date changes; publication uses the exact reviewed
-compressed files, not a mutable live fallback. Reader availability requires HF
-catalogue and byte verification. No source XML is stored on the application main
-branch.
+compressed files, not a mutable live fallback. All eleven selections are now
+published at HF revision `b301fcce3887a985ce3d57c1ee50253cd07c84cd`.
+The [publication receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b301fcce3887a985ce3d57c1ee50253cd07c84cd/audit/medieval_c5582e91f68b7984686b0ba5062809149220fac1567f68b69a90fb73d9e42df9.json)
+matches the reviewed catalogue, manifest, compressed and uncompressed bytes, and
+edition-specific grants. The [reader pins](../tool/medieval_textor_published.json)
+preserve that revision and compressed SHA-256 for each rendition. The medieval
+research collection contains 60 entries, including eleven Textor witnesses. No
+source XML is stored on the application main branch.
 
 ### Independent candidates for previously withheld SCTA works
 

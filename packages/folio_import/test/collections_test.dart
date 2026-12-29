@@ -2195,15 +2195,16 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(
-        textorCount,
-        anyOf(0, 11),
-      ); // Staged metadata is not exposed until verified publication.
-      expect(works, hasLength(store ? 13 : 49 + textorCount));
+      expect(textorCount, store ? 0 : 11);
+      expect(works, hasLength(store ? 13 : 60));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
         expect(entry.info().licence.openCorpus, isTrue);
+        final textor = work.id.startsWith('medieval-tei-research.textor-');
+        if (textor) {
+          expect(work.place, contains('|'));
+        }
         if (work.place.contains('|')) {
           final [path, revision, digest] = work.place.split('|');
           if (work.id.startsWith('medieval-tei.leipzig-')) {
@@ -2211,9 +2212,10 @@ void main() {
           }
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
-          final textor = work.id.startsWith('medieval-tei-research.textor-');
           expect(path, endsWith(textor ? '-tei.xml.gz' : '-tei.xml'));
           if (textor) {
+            expect(revision, 'b301fcce3887a985ce3d57c1ee50253cd07c84cd');
+            expect(digest, matches(RegExp(r'^[0-9a-f]{64}$')));
             expect(entry.info().licence.id, 'CC-BY-NC-SA-4.0');
             expect(work.language, 'la');
           } else if (work.id.startsWith('medieval-tei-research.lta-')) {
@@ -2241,6 +2243,40 @@ void main() {
       }
     }
   });
+  test('Textor verifies compressed bytes and separates original documents', () async {
+    final collection = named('medieval-tei-research');
+    final work = (await worksOf(
+      collection,
+    )).singleWhere((w) => w.id == 'medieval-tei-research.textor-dante-epistole');
+    final [path, revision, _] = work.place.split('|');
+    const xml =
+        '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+        '<TEI><text><body><div n="1"><p>Prima epistola.</p></div></body></text></TEI>'
+        '<TEI><text><body><div n="1"><p>Secunda epistola.</p></div></body></text></TEI>'
+        '</teiCorpus>';
+    final bytes = Uint8List.fromList(gzip.encode(utf8.encode(xml)));
+    final cells = work.row.split('\t');
+    cells[6] = '$path|$revision|${sha256.convert(bytes)}';
+    final entry = collection.entry(Work(cells.join('\t')));
+    final pack = Pack.open(
+      (await entry.build((uri, {range}) async {
+        expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+        return bytes;
+      })).pack.build(),
+    );
+    expect(pack.info.revision, revision);
+    expect(pack.passageCount, 2);
+    expect(refsOf(pack).toSet(), hasLength(2));
+    // A different, well-formed gzip edition still fails the compressed hash.
+    await expectLater(
+      entry.build(
+        (uri, {range}) async =>
+            Uint8List.fromList(gzip.encode(utf8.encode(xml.replaceFirst('Prima', 'Alia')))),
+      ),
+      throwsFormatException,
+    );
+  });
+
   test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
     for (final id in ['openmgh', 'salamanca']) {
       final collection = named(id);
