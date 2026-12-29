@@ -75,7 +75,7 @@ The [generated rules](../tool/generate_judaica_navigation.py) describe 266 eligi
 
 | Evidence | Reader behaviour |
 | --- | --- |
-| [Supplement](../tool/tc_supplement_paths.json) | 9,213 literal addresses in 24 pairs after 51 exclusions. The Noam Elimelekh rights hold excludes 196 additional links from navigation, leaving 9,017 eligible addresses across 23 pairs. Only four audited pairs have identical populated address sets. A German division at Bereshit Rabbah 48.20 is excluded in both comparisons. |
+| [Supplement](../tool/tc_supplement_paths.json) | 9,213 literal addresses in 24 pairs after 51 exclusions. After both rights hold lists, 6,550 eligible addresses remain across 20 pairs. Only four audited pairs have identical populated address sets. A German division at Bereshit Rabbah 48.20 is excluded in both comparisons. |
 | [Alnakawa and Rosanes](../tool/judaica_passage_review.json) | Six candidates among 17 overlaps. The remaining 11 receive no automatic link. |
 | [Chabad](../tool/chabad_passage_review.json) | Four exact-schema pairs allow 1,672 source references. Torah Ohr allows 46 of 192 English sections. Derekh matches 29 Kehot passages to 101 Wikisource paragraphs, including 11 one-to-one groups. Only intact ordered groups can open. Group links stay out of automatic sentence refinement. |
 | Kaufmann and Romm | Only 1,764 explicitly listed same-reference lexical candidates. No interpolation between them. |
@@ -129,3 +129,42 @@ python tool/chabadtext_local.py /path/to/text.zim ~/ChabadText-private
 Open the three resulting `.folio` files through local import. The importer checks all 79 archived revisions, including the eight that differ from the live inventory. It records source and history URLs in each pack. Torat Chaim covers eight articles, Sha’arei Orah seven and Derech Mitzvotecha 64. These are selected articles. Plain text extraction omits tables, superscripts and layout. References use the article title and local paragraph number.
 
 Keep these files private. The archived GFDL footer differs from the live contribution terms, and imported material can carry separate conditions. The importer assigns unknown distribution rights, adds no catalogue entries and sends no text to HF.
+
+### Bible links
+
+Select an installed Bible and an installed commentary in Compare, in either
+order. The reader keeps the original commentary address and converts Bible
+numbering for the selected edition. The same relation supplies both directions.
+
+| Evidence | What the link means |
+| --- | --- |
+| Commentary address | A native commentary verse or range, or one of the fifteen edition-specific mappings above. |
+| Explicit citation | The passage names the book and gives chapter and verse in Hebrew numerals. This also feeds inline citations. |
+| Via a note | A note quotes this paragraph and cites the verse. This is provisional. The reader can use the generated addresses offline without installing the notes. |
+
+Against the 23,213 passages in the WLC import, the two Hebrew Kehot reference
+volumes yield 9,933 distinct note–verse pairs covering 2,519 verses. Joining
+only notes with a unique quotation match yields the following deduplicated
+paragraph–verse pairs, covering 1,803 distinct verses in total.
+
+| Work | Note–verse pairs | Paragraph–verse pairs | Linked paragraphs |
+| --- | ---: | ---: | ---: |
+| Likkutei Torah | 7,338 | 3,018 | 1,721 |
+| Torah Ohr | 2,595 | 1,287 | 854 |
+
+The three Hebrew base texts yielded no direct matches under this syntax.
+Derekh Mitzvotecha has no matching note volume here. No position-based
+suggestions fill these gaps. The parser does not resolve implicit books,
+שם, unmarked quotations or the full extent of Hebrew ranges. The counts
+measure address resolution and round trips, not the accuracy of interpreting
+a citation as the subject of a commentary.
+
+Use the local payloads at the paths in the Chabad witness registry and
+[MACULA Hebrew WLC](https://media.githubusercontent.com/media/Clear-Bible/macula-hebrew/main/WLC/tsv/macula-hebrew.tsv).
+The verifier checks both the TSV digest and pinned source digests.
+Run from the repository root. Append `--write-citations` to regenerate the
+address table, then run again without that flag to check every projected edge.
+
+```sh
+dart tool/verify_judaica_navigation.dart --commentary-only /path/to/payloads /path/to/macula-hebrew.tsv
+```
