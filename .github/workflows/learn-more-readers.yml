@@ -1,0 +1,35 @@
+name: Publish four reviewed readers and check Anki calendar boundaries
+on:
+  push:
+    branches: [learn-more-readers-20261229]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild reviewed readers and check all digests
+        run: |
+          python -m pip install -q huggingface_hub==0.36.0
+          python tool/build_learning_readers.py "$RUNNER_TEMP/readers"
+          python tool/publish_learning_readers.py "$RUNNER_TEMP/readers"
+      - name: Publish missing artifacts and verify immutable readback
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tool/publish_learning_readers.py "$RUNNER_TEMP/readers" --publish
+      - name: Check both official Anki backends
+        if: always()
+        run: |
+          for version in 25.9.2 26.11; do
+            python -m venv "$RUNNER_TEMP/anki$version"
+            py="$RUNNER_TEMP/anki$version/bin/python"
+            "$py" -m pip install -q "anki==$version"
+            TZ=Europe/Berlin "$py" -m unittest discover -v -s tool -p test_learning_anki.py
+          done
