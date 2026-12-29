@@ -1803,3 +1803,99 @@ dart run tool/benchmark_causis.dart /tmp/causis/encoding.json /tmp/causis/chapte
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_streaming_csls.py /tmp/tatoeba/qualification.json /tmp/qual-query.jsonl --dart-matrices /tmp/csls-matrices.json
 dart run tool/verify_dart_csls.dart /tmp/csls-matrices.json
 ```
+
+
+### ARI-06: parallel historical editions under synthetic disorder
+
+The local-only `tool/prepare_parallel_stress.py` / `tool/benchmark_parallel_stress.dart`
+diagnostic consumes local downloads of immutable edition inputs and checks byte
+counts, SHA-256, reference counts and (for Alcorpus) the source TEI grant.
+Ugarit annotations are CC BY-SA; the underlying historical editions are
+not newly cleared for redistribution. No source text, synthetic text, model
+vectors or new reader assets are committed.
+
+| Pair | Witness | Sample / available |
+| --- | --- | ---: |
+| Greek–German | Aristotle, *Poetics*, Kassel / Gudemann 1921 | 8 / 32 columns |
+| Greek–English | Aristotle, *On Memory*, Ross / Beare 1908 | 9 / 9 columns |
+| Arabic–Latin | Averroes, *Middle Commentary on De interpretatione*, Alcorpus v0.4.0 | 12 / 96 numbered paragraphs |
+| Greek–Latin | Ugarit Greek–Latin gold-standard sentence pairs | 24 / 100 rows |
+
+References are used only to compute evaluation edges, never by the similarity
+model or retrieval/path decisions. The first three panels have edition-address
+proxies, not independent gold word or sentence correspondences. The Ugarit
+panel uses independently annotated sentence pairs but this test does not
+evaluate their word links. Select evenly spaced indices, including the first
+and last, before encoding. Do not select by similarity or by passage length.
+
+Ten fixed scenarios per panel: intact, source/target periodic omissions,
+contiguous target omission, adjacent swaps, deterministic SHA-index global
+permutation, target damage, both-side damage, combined omission/permutation/
+target damage, and a disjoint excerpt. Within selected units 2, 5, 8, …, delete every fifth canonical word and the
+last Unicode scalar of retained words at original positions 3, 10, 17, …
+when they contain at least three Unicode scalars. Encode the damaged text, not simulated
+scores. This is a deliberately synthetic test of missing or noisy units, not
+evidence of naturally missing translations; the same original pairs are
+reused across all scenarios.
+
+The pinned multilingual E5-small MIT GGUF encodes 24-word non-overlapping
+windows (stride 24 to bound local cost). Balanced best-window cosine is
+scored with CSLS k=10. Compare the existing monotone gap path
+(max group 2, min score .01, extra unit penalty .0025), strict reciprocal
+top-one, and both with the prior Caesar diagnostic support rule (absolute
+cosine .72, every-member window coverage .25, outside contrast .01).
+The rule is reused without a threshold sweep, but this different window
+stride and retrieval use are not an independent qualification of the
+earlier overlapping-window method. No new end-user confidence or default.
+
+Reproduce with the files at the exact URLs in the aggregate receipt, named as
+expected by the preparer; all source files and vector caches must remain local.
+Use the registered E5-small model and normal Dart workspace dependencies:
+
+```sh
+python tool/prepare_parallel_stress.py /tmp/local-editions /tmp/parallel-panels.json
+dart compile exe tool/benchmark_parallel_stress.dart -o /tmp/parallel-stress
+/tmp/parallel-stress /tmp/parallel-panels.json /tmp/parallel-vectors.jsonl encode /path/to/e5.gguf
+/tmp/parallel-stress /tmp/parallel-panels.json /tmp/parallel-vectors.jsonl score > /tmp/parallel-stress.json
+```
+
+[Aggregate receipt](benchmarks/parallel-stress.json): 989 unique normalized
+384-dimensional vectors, zero truncated windows, 40 scenarios (405 repeated
+positive reference edges, not 405 independent gold passages). Two additional
+diagnostics on the identical vectors compare raw-cosine reciprocal links and
+the intersection of raw and CSLS reciprocal links, without threshold fitting.
+The full encoding used code at `61f4802`; after the concurrent XLM-R
+encoder change, 12 sampled windows across the four panels were re-encoded
+at `448643f` and every vector component matched exactly. The small model
+is BERT with no explicit positional offset; E5-base is a separate model.
+
+| Policy | Correct / accepted | Precision | Recall | Wrong | Disjoint false links |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Monotone gap path | 280 / 307 | 91.2% | 69.1% | 27 | 10 |
+| Strict reciprocal CSLS | 335 / 358 | 93.6% | 82.7% | 23 | 8 |
+| Raw cosine reciprocal | 224 / 256 | 87.5% | 55.3% | 32 | 7 |
+| Raw/CSLS intersection | 224 / 244 | 91.8% | 55.3% | 20 | 7 |
+| Supported monotone path | 91 / 91 | 100% | 22.5% | 0 | 0 |
+| Supported reciprocal CSLS | 104 / 106 | 98.1% | 25.7% | 2 | 2 |
+
+| Panel | CSLS intact correct / gold | Global permutation | Both corrupted | Mixed correct / gold |
+| --- | ---: | ---: | ---: | ---: |
+| *Poetics* | 8/8 | 8/8 | 2/8 | 1/4 |
+| *On Memory* | 3/9 | 3/9 | 2/9 | 2/4 |
+| Averroes | 12/12 | 12/12 | 12/12 | 6/6 |
+| Ugarit Greek–Latin | 23/24 | 23/24 | 21/24 | 12/12 |
+
+On global permutation, strict reciprocal CSLS recovers 46/53 gold edges
+with one false edge, versus 20/53 with one false edge for the ordered
+path. In the mixed condition it recovers 21/26 with four false edges
+versus the ordered path's 10/26 with seven false edges. The Greek–German
+corruption failure (8/8 intact, 1/8 target-damaged, 2/8 both-damaged) and
+low Greek–English recall warn against generalising from the strong
+Arabic–Latin results. All four disjoint controls combined have eight false
+links under reciprocal CSLS. The prior support gate is too restrictive for
+the Greek–German and Greek–English pools (zero accepted links), and still
+fails the disjoint test for Greek–Latin reciprocal retrieval. No policy is
+qualified here: no reader change, no new translation claims, no tuning on
+these panels. Next test independent works and translators, alternate
+encoders and robust window aggregation on separate development data;
+then freeze a gate and evaluate a genuinely untouched qualification set.
