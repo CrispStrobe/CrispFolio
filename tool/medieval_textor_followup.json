@@ -4,13 +4,14 @@
   "source_audit": "medieval_textor_audit.json",
   "source_receipt_revision": "b301fcce3887a985ce3d57c1ee50253cd07c84cd",
   "source_receipt": "audit/medieval_c5582e91f68b7984686b0ba5062809149220fac1567f68b69a90fb73d9e42df9.json",
-  "scope": "All initially withheld Textor witnesses. This is a separate follow-up ledger, not a change to the immutable publication receipt or an admission list. Alternatives are existing published same-work editions, not new imports or passage alignments. Remote path and byte counts were rechecked; SHA-256 values are from the existing MGH edition registry.",
+  "scope": "All 49 initially withheld Textor witnesses, re-reviewed using the exact 60 archived TEI exports whose SHA-256 values match the immutable initial audit. Original textor_decision and hashes retained. Source alternatives are now identified from the Textor introductions as the same edited openMGH bases, not independent editions or independently aligned passages. Remote paths and byte counts rechecked; SHA-256 values from the existing MGH registry. Staged approval is not a reader offer or proof of publication.",
   "summary": {
-    "hold-ocr-review": 38,
-    "existing-tier-a-alternative": 4,
-    "review-named-digital-edition": 4,
-    "identify-source-edition": 2,
-    "hold-upstream-provenance": 1
+    "hold-ocr-review": 29,
+    "proofread-ocr-rights-review": 7,
+    "existing-tier-a-source": 5,
+    "hold-modern-base-rights": 5,
+    "approved-pending-publication": 1,
+    "hold-upstream-provenance": 2
   },
   "editions": [
     {
@@ -26,15 +27,15 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "36181957702231becb599252989f5ee682d6b56a37ae89151970473cd9abb10d",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Hampe, MGH Epistolae selectae 4 (1926), pp. 1–115. Hampe died 1936. Provider describes complete proofreading against print images. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "alberto-de-bezanis-cronica",
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "012fd3287f2dba036e4accf64281c5e92a2e7b5aa8c972f510eff08590a88401",
       "textor_status": "withheld",
-      "priority": "existing-tier-a-alternative",
+      "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000757",
         "title": "Alberti de Bezanis abbatis S. Laurentii Cremonensis Cronica pontificum et imperatorum",
@@ -46,9 +47,9 @@
         "bytes": 508614,
         "sha256": "83489a581d34c606d818398e1916f7f68c0026718bd6453921f5332984c942b2",
         "remote_path_and_size_verified": true,
-        "relation": "same-work-different-edition"
+        "relation": "same-base-edition-derivative"
       },
-      "notes": "Historical MGH edition; coverage before Honorius II and Henry V is fragmentary. Not the modern Textor edition.",
+      "notes": "The exact archived Textor introduction identifies the 1908 openMGH CC BY 4.0 TEI as its base. Historical coverage before Honorius II and Henry V is fragmentary; Textor adds markup, not an independent base edition. Retain the original Tier A source and withhold the Textor derivative for now.",
       "evidence_urls": [
         "https://geschichtsquellen.de/werk/651"
       ]
@@ -58,16 +59,16 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "df898efb8154d052e5b08df4cec22fb043a768c620a2dafb0b968b1387ea4c48",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Lappenberg, MGH SS 16 (1859), pp. 283–374. Provider describes complete proofreading against print images. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "andrea-dandolo-chronica-brevis",
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "9848ca5745d0e5be15fe89176bb81ed559d99f8a903b460939473c804664548e",
       "textor_status": "withheld",
-      "priority": "review-named-digital-edition",
-      "notes": "Named digital editor, but related Aracne edition states coordination with ALIM; check source text provenance and independent rights before clearing.",
+      "priority": "hold-modern-base-rights",
+      "notes": "The archived introduction identifies Pastorello's 1938–1958 Rerum Italicarum Scriptores edition, pp. 351–373; includes synthesized notes from that edition. Pastorello died 1971. No underlying redistribution grant confirmed.",
       "evidence_urls": [
         "https://www.detail-aracne.it/exist/apps/aracne/sites/ara23/index.html"
       ]
@@ -77,16 +78,16 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "d730485daaf6e89802d5f947e5ac08b6351472b79370b2ede2fe4b2898ee9ea3",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Pertz, pp. 684–687. Provider describes complete proofreading against print images. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "annales-brunwilarenses-pertz",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "b32f9419e868444d4e61cdc2ab528ac97728612a90df671a9d36ef9b21770887",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Pertz, pp. 724–728. Provider describes complete proofreading against print images. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "annales-forolivienses",
@@ -101,16 +102,16 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "63dbacb888fa5af2d0959d5c3cadaf02fb483e5bafc3ea0276a3cba1214f3b94",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Pertz, pp. 13–14, including associated Notae. Provider describes complete proofreading against print images. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "annales-herbipolenses-pertz",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "7958a7be33a55f522cd0f6e342286c28a1ed33628929827df3939dacd716029b",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Pertz, pp. 1–12. Provider describes complete proofreading against print images. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "annales-sancti-pantaleonis-coloniensis",
@@ -125,8 +126,8 @@
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "d351d62da1ec769414863a34b919f538820a535e4e54c584a08adbcdd1e78ff7",
       "textor_status": "withheld",
-      "priority": "identify-source-edition",
-      "notes": "Catalogue identifies the Pontieri 1928 edition and editor lifespan 1896–1980. Do not infer public domain in Germany from publication year alone.",
+      "priority": "hold-modern-base-rights",
+      "notes": "The introduction identifies Pontieri's 1925–1928 edition, pp. 115–120, including apparatus; Pontieri died 1980. No confirmed underlying redistribution grant.",
       "evidence_urls": [
         "https://oseegenius.pul.it/pul/resource?dcnr=8&uri=21187&v=l",
         "https://pul-vc.atcult.it/pul/download?format=pdf&id=93027"
@@ -153,8 +154,21 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "9b6dc1391a50a60b2dfb246f0b00b100897cd8a284690eb280f9c3edfedac1d1",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "existing-tier-a-source",
+      "notes": "The exact archived introduction identifies Seyffert's 1996 MGH SS rer. Germ. 65 openMGH TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now.",
+      "alternative": {
+        "reader_id": "openmgh.bsb00000713",
+        "title": "Ad Heinricum IV librorum VII",
+        "edition": "MGH SS rer. Germ. 65 · 1996",
+        "licence": "CC-BY-4.0",
+        "tier": "A",
+        "revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "path": "authors/benzo-of-alba/works/openmgh-bsb00000713/openmgh/la-tei.xml",
+        "bytes": 646220,
+        "sha256": "4c7b6815fd5703ecdb99b315f50f22eccbd26e9d3561c93863b94c9bcf7a45ad",
+        "remote_path_and_size_verified": true,
+        "relation": "same-base-edition-derivative"
+      }
     },
     {
       "id": "borselli-cronica-civitatis-bononie",
@@ -176,13 +190,14 @@
       "id": "castellano-venetiane-pacis",
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "e6847648f7e6b92cc0effce126e32f808d9d81dabf10c29c4a8e51527f82cc82",
-      "textor_status": "withheld",
-      "priority": "review-named-digital-edition",
-      "notes": "Named digital editor; Aracne edition states coordination with ALIM. Poeti d’Italia offers an alternative with Hortis 1911 as base edition, but digital transcription rights must be checked.",
+      "textor_status": "approved-pending-publication",
+      "priority": "approved-pending-publication",
+      "notes": "Exact archived introduction identifies Monticolo 1900–1901, pp. 485–519; Vescovo's corrected digital edition is explicitly CC BY-NC-SA 4.0. Both books, 1,233 numbered verses. See separate second audit; no reader activation before verified HF publication.",
       "evidence_urls": [
         "https://www.detail-aracne.it/exist/apps/aracne/sites/ara81/index.html",
         "https://www.poetiditalia.it/testo/testo/ordinata/pf150301"
-      ]
+      ],
+      "second_audit": "medieval_textor_second_audit.json"
     },
     {
       "id": "chronica-monasterii-casinensis",
@@ -237,7 +252,7 @@
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "e52d8c433b2873d3333b542dba75d08f115e5b9cca3189175180e1ee572c4b33",
       "textor_status": "withheld",
-      "priority": "existing-tier-a-alternative",
+      "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000726",
         "title": "Iohannis Codagnelli Annales Placentini",
@@ -249,9 +264,9 @@
         "bytes": 455594,
         "sha256": "fe46118820649c8b2d8a8447c910a604f21e842c38e6b1aea41838398d037cca",
         "remote_path_and_size_verified": true,
-        "relation": "same-work-different-edition"
+        "relation": "same-base-edition-derivative"
       },
-      "notes": "Distinct historical MGH edition. Compare coverage and readings before any edition alignment."
+      "notes": "The exact archived introduction identifies the 1901 openMGH CC BY 4.0 TEI as its base. Textor markup is a derivative, not an independent edition. Retain the original Tier A source and withhold the Textor derivative for now."
     },
     {
       "id": "collenuccio-compendio",
@@ -274,8 +289,8 @@
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "26d6ed8f8dbec0ba8b8eb56d1d5b43722979ac5892bff6ea726cdcffde455f0e",
       "textor_status": "withheld",
-      "priority": "review-named-digital-edition",
-      "notes": "Named editor has published critical-edition research. Confirm relation to printed critical edition and rights grant for the Textor text, including any inherited third-party material.",
+      "priority": "hold-modern-base-rights",
+      "notes": "The introduction describes conversion of the entire 2013 Euno print volume from PDF, with the editor's authorization for the digital edition. No independent publisher/rightsholder grant for third-party redistribution confirmed; retain hold.",
       "evidence_urls": [
         "https://iris.unipa.it/handle/10447/680103",
         "https://iris.unipa.it/handle/10447/680512"
@@ -294,8 +309,8 @@
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "1c59a0db33a7a5f084a27cc5ebd28d4b47e5159cd73b3e0c729fc1ea648f2ff1",
       "textor_status": "withheld",
-      "priority": "review-named-digital-edition",
-      "notes": "Named editor of related Aracne digital edition and 2021 SISMEL critical print edition, books XXII–XXXI. Verify the Textor witness separately; neither public access nor shared editor alone establishes rights in the print edition.",
+      "priority": "hold-modern-base-rights",
+      "notes": "The introduction identifies conversion of books XXII–XXXI from Sara Crea's 2021 SISMEL printed edition. No independently confirmed redistribution permission for the base edition.",
       "evidence_urls": [
         "https://www.detail-aracne.it/exist/apps/aracne/sites/ara33/index.html",
         "https://www.sismel.it/pubblicazioni/1865-chronicon-libri-xxii-xxxi"
@@ -306,8 +321,8 @@
       "textor_decision": "hold-provenance-review",
       "textor_source_sha256": "69dbf81e298ee3e1256f00cf03d26b32cc97fbb6651177437b361a3664a6d9e1",
       "textor_status": "withheld",
-      "priority": "identify-source-edition",
-      "notes": "BnF catalogue identifies a 1975 critical edition by Giovanna Petti Balbi. Exact Textor base edition still needs identification; no editor/DOI in the audited header.",
+      "priority": "hold-modern-base-rights",
+      "notes": "The introduction identifies extraction from a digital copy of Petti Balbi's 1975 edition and acknowledges possible typos. Modern edition rights unresolved.",
       "evidence_urls": [
         "https://catalogue.bnf.fr/ark:/12148/cb36674513c"
       ]
@@ -405,7 +420,7 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "af244a4d92236b41b7239061c9cc7e76762ba4a1f49d3e65aa32d8c18d6ad49d",
       "textor_status": "withheld",
-      "priority": "existing-tier-a-alternative",
+      "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000746",
         "title": "Ottonis episcopi Frisingensis Chronica sive Historia de duabus civitatibus",
@@ -417,16 +432,16 @@
         "bytes": 1963989,
         "sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7",
         "remote_path_and_size_verified": true,
-        "relation": "same-work-different-edition"
+        "relation": "same-base-edition-derivative"
       },
-      "notes": "Historical MGH edition; distinct from the Textor version flagged as OCR."
+      "notes": "The exact archived introduction identifies the 1912 openMGH CC BY 4.0 TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now."
     },
     {
       "id": "ottone-san-biagio-chronica",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "daae191516b899b6d809bb526853c740f3816c2ed9215452caf7efd695cf3f64",
       "textor_status": "withheld",
-      "priority": "existing-tier-a-alternative",
+      "priority": "existing-tier-a-source",
       "alternative": {
         "reader_id": "openmgh.bsb00000702",
         "title": "Ottonis de Sancto Blasio Chronica",
@@ -438,9 +453,9 @@
         "bytes": 400096,
         "sha256": "20ef59f39fc289d800b27993975732b835c01133a51569fb3f8353baf5e9e52f",
         "remote_path_and_size_verified": true,
-        "relation": "same-work-different-edition"
+        "relation": "same-base-edition-derivative"
       },
-      "notes": "Historical MGH edition; distinct from the Textor version flagged as OCR."
+      "notes": "The exact archived introduction identifies the 1912 openMGH CC BY 4.0 TEI as its base. OCR refers to matching facsimile images to the edited text, not OCR transcription. Retain the original Tier A source and withhold the Textor derivative for now."
     },
     {
       "id": "palmieri-annales",
@@ -456,7 +471,7 @@
       "textor_source_sha256": "ac4fde34c2d4efbe0d717bacf6abbe2876465d2177587094fac14e69e711c62f",
       "textor_status": "withheld",
       "priority": "hold-upstream-provenance",
-      "notes": "Resolve source transcription and inherited rights; ALIM attribution is not an independent reuse grant."
+      "notes": "Archived introduction identifies ALIM 2018 encoding of Previtera's 1943 edition. OCR flag is not sufficient evidence of text quality; verify underlying rights."
     },
     {
       "id": "rainerius-de-perusio-ars-notaria",
@@ -471,16 +486,16 @@
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "797c78827c3dd888d89cdd561e5f61e3d0f28119616bedcd939a6669e26f6ac3",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "proofread-ocr-rights-review",
+      "notes": "Schmeidler, 1930; two aligned redactions, provider describes complete proofreading against print images. Schmeidler died 1959; edition rights separately unresolved. This is provider-declared corrected text, not independently collated or raw OCR. Confirm exact upstream digital-source terms before redistribution."
     },
     {
       "id": "valla-antidotum-in-facium",
       "textor_decision": "hold-source-licence-or-ocr-review",
       "textor_source_sha256": "556af8bf3aa593d0e7afe77af7d8563e5ba615a87de23105663ba97f8c2eb479",
       "textor_status": "withheld",
-      "priority": "hold-ocr-review",
-      "notes": "Prefer independently licensed edited e-text. Establish source edition and transcription rights, then check against independent samples before import."
+      "priority": "hold-upstream-provenance",
+      "notes": "Archived introduction identifies ALIM encoding of Regoliosi's 1981 edition; OCR refers to image linking. Verify underlying rights."
     }
   ]
 }

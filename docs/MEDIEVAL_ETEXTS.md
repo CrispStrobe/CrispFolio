@@ -733,8 +733,10 @@ source XML is stored on the application main branch.
 ### Follow-up on the 49 withheld Textor witnesses
 
 The [follow-up ledger](../tool/medieval_textor_followup.json) accounts for all
-49, without changing their decisions or the immutable initial publication receipt.
-Four have independent Tier A edited TEI witnesses already in the reader:
+49, retaining the initial decisions and immutable publication receipt. The
+60 cached source exports were recovered and all match their original audit
+SHA-256 digests. The exact introductions now establish five existing Tier A
+openMGH sources as the **same base editions** used by Textor:
 
 | Textor work | Existing openMGH reader ID | Edition |
 | --- | --- | --- |
@@ -742,27 +744,34 @@ Four have independent Tier A edited TEI witnesses already in the reader:
 | Johannes Codagnellus, Annales Placentini | `openmgh.bsb00000726` | 1901 |
 | Otto of Freising, Chronica | `openmgh.bsb00000746` | 1912 |
 | Otto of St. Blasien, Chronica | `openmgh.bsb00000702` | 1912 |
+| Benzo of Alba, Ad Heinricum IV | `openmgh.bsb00000713` | 1996 |
 
-All four are CC BY 4.0, with their edition-registry SHA-256 digests and pinned HF
-paths recorded in the ledger. All four remote paths and sizes were rechecked at
-the existing openMGH revision. They are distinct editions of the same works,
-not substitutes for a particular critical reading or pre-aligned parallel texts.
-For Bezanis, the [historical edition catalogue](https://geschichtsquellen.de/werk/651)
-also notes fragmentary coverage before the early twelfth century.
+These are CC BY 4.0, with pinned paths and registry SHA-256 digests recorded
+in the ledger. Remote paths and sizes were rechecked. The OCR descriptions
+for Benzo and both Ottos concern facsimile mapping rather than transcription.
+Textor derivatives may add useful markup, but are not independent base
+editions; no new parallel-text alignment or publication is implied.
 
-Of the other 45 witnesses, prioritize four named-editor TEI editions with DOI
-records and no automatically detected OCR/ALIM provenance flags: Andrea Dandolo,
-Castellano da Bassano, the anonymous Cronica Sicilie and Francesco Pipino
-(books XXII–XXXI). Related digital or print edition sources are recorded in the
-ledger: coordination with ALIM for Dandolo and Castellano, and the modern
-critical-edition history for Cronica Sicilie and Pipino. Those findings require
-verification of the exact archived Textor source, not a blanket grant. For two
-further entries (Annales Siculi and Annales Genuenses), establish the base edition
-before proceeding; 38 need OCR/source-licence review and one upstream-provenance
-review. Prefer independently licensed edited TEI wherever available.
+**Second batch:** Castellano da Bassano's *Poema Venetiane pacis* explicitly
+credits Michele Vescovo and uses Monticolo's historical 1900–1901 base.
+The [second audit](../tool/medieval_textor_second_audit.json) approves one
+Latin reading under CC BY-NC-SA 4.0 (Tier B). Both books (717 + 516 numbered
+verses; 35 page markers) passed structural checks; local reader import
+produced 1,298 passages and 8,561 tokens. Independent print collation has
+not been performed. The [separate publisher](../tool/mirror_textor_second.py)
+checks the source hash, complete numbering, grant and manifest/receipt
+consistency. The reader offer must stay inactive until the exact published
+HF revision and payload are read back and verified.
 
-This follow-up introduces no new source payloads, reader entries or rights
-clearances. Source exports could not be retrieved in the follow-up environment.
+Five named editions remain withheld because underlying modern-base rights
+are unresolved: Dandolo, Cronica Sicilie (editor-authorized digital edition,
+but publisher rights not confirmed), Pipino, Annales Siculi and Annales
+Genuenses. Seven other witnesses are described by the provider as fully
+proofread against print rather than raw OCR; retain their rights/quality
+review (including Schmeidler's 1930 edition). Confirm exact upstream source
+terms, not simply the Textor header grant. Pontano and Valla have unresolved
+ALIM provenance; the other 29 require further OCR/source review. No held
+edition is reintroduced merely because an OCR flag is corrected.
 
 ### Independent candidates for previously withheld SCTA works
 
