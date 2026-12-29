@@ -1,10 +1,12 @@
 import 'dart:convert';
 
-import 'package:archive/archive.dart';
-import 'package:flutter/material.dart';
+import 'package:archive/archive.dart' show GZipDecoder;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../words/words.dart' show tr, grouped;
 
 class EiwWitnessPage extends StatefulWidget {
   const EiwWitnessPage({super.key, required this.reference});
@@ -16,9 +18,7 @@ class EiwWitnessPage extends StatefulWidget {
 
 class _EiwWitnessPageState extends State<EiwWitnessPage> {
   late final Future<QuranWitnessIndex> data = _load();
-  late final TextEditingController reference = TextEditingController(
-    text: widget.reference,
-  );
+  late final TextEditingController reference = TextEditingController(text: widget.reference);
   final year = TextEditingController();
   String script = '', material = '', region = '';
   bool earliest = false, showCoverage = false;
@@ -49,7 +49,7 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
       value: current,
       isExpanded: true,
       items: [
-        DropdownMenuItem(value: '', child: Text('All $label')),
+        DropdownMenuItem(value: '', child: Text(label)),
         for (final v in options)
           DropdownMenuItem(
             value: v,
@@ -64,16 +64,16 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Quran manuscript witnesses')),
+    appBar: AppBar(title: Text(tr('Quran manuscript witnesses'))),
     body: FutureBuilder<QuranWitnessIndex>(
       future: data,
       builder: (context, snapshot) {
-        if (snapshot.hasError)
-          return Center(
-            child: Text('Could not load catalogue: ${snapshot.error}'),
-          );
-        if (!snapshot.hasData)
+        if (snapshot.hasError) {
+          return Center(child: Text(tr('Catalogue unavailable.')));
+        }
+        if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
+        }
         final index = snapshot.data!;
         final by = int.tryParse(year.text.trim());
         final selected = index.select(
@@ -93,23 +93,23 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'Catalogue coverage, not collated readings. Dates are catalogue estimates; radiocarbon may date material rather than writing. Partial and conservative ranges are retained; outer limits and writing exercises are excluded from counts.',
+            Text(
+              tr(
+                'Coverage follows the catalogue. It does not establish a reading. Radiocarbon can date the material. The writing may be later. Counts include partial and conservative ranges and exclude outer bounds and writing exercises.',
+              ),
             ),
             TextButton(
               onPressed: () => launchUrl(
                 Uri.parse('https://islamicworks.vercel.app/about#licence'),
                 mode: LaunchMode.externalApplication,
               ),
-              child: const Text(
-                'Early Islamic Works · CC BY 4.0 · snapshot 2026-12-29',
-              ),
+              child: const Text('Early Islamic Works · CC BY 4.0 · snapshot 2026-12-29'),
             ),
             TextField(
               controller: reference,
               decoration: InputDecoration(
-                labelText: 'Sūra:āya',
-                errorText: rows == null ? 'Invalid reference' : null,
+                labelText: tr('Sūra and verse'),
+                errorText: rows == null ? tr('Enter a valid verse, for example 1:3.') : null,
               ),
               onChanged: (_) => setState(() {}),
             ),
@@ -117,44 +117,48 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
               controller: year,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: 'Written by CE year (optional)',
-                errorText: year.text.isNotEmpty && by == null
-                    ? 'Enter a year'
-                    : null,
+                labelText: tr('Dated by year CE (optional)'),
+                errorText: year.text.trim().isNotEmpty && by == null ? tr('Enter a year') : null,
               ),
               onChanged: (_) => setState(() {}),
             ),
             SwitchListTile(
-              title: const Text('Use earliest possible dating'),
+              title: Text(tr('Use earliest possible dating')),
               value: earliest,
               onChanged: (v) => setState(() => earliest = v),
             ),
             filter(
-              'scripts',
+              tr('All scripts'),
               script,
               index.witnesses.expand((m) => m.script),
               (v) => script = v,
             ),
             filter(
-              'materials',
+              tr('All materials'),
               material,
               index.witnesses.map((m) => m.material),
               (v) => material = v,
             ),
             filter(
-              'holding regions',
+              tr('All holding regions'),
               region,
               index.witnesses.map((m) => m.region),
               (v) => region = v,
             ),
             SwitchListTile(
-              title: const Text('Show coverage by sūra'),
+              title: Text(tr('Show coverage by sūra')),
               value: showCoverage,
               onChanged: (v) => setState(() => showCoverage = v),
             ),
-            if (showCoverage) ...[
+            if (year.text.trim().isNotEmpty && by == null)
+              const SizedBox.shrink()
+            else if (showCoverage) ...[
               Text(
-                '${counts.where((n) => n > 0).length} of 6,236 verses covered by ${selected.length} catalogued witnesses',
+                tr('Verses covered · {0} / {1} · Manuscripts in filter · {2}', [
+                  grouped(counts.where((n) => n > 0).length),
+                  grouped(counts.length),
+                  grouped(selected.length),
+                ]),
               ),
               for (final s in suras)
                 Builder(
@@ -163,12 +167,8 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
                     final group = counts.skip(start).take(s.verses).toList();
                     final covered = group.where((n) => n > 0).length;
                     return ListTile(
-                      title: Text(
-                        '${s.number}. ${s.name} — $covered/${s.verses}',
-                      ),
-                      subtitle: LinearProgressIndicator(
-                        value: covered / s.verses,
-                      ),
+                      title: Text('${s.number}. ${s.name} — $covered/${s.verses}'),
+                      subtitle: LinearProgressIndicator(value: covered / s.verses),
                       onTap: () => setState(() {
                         reference.text = '${s.number}:1';
                         showCoverage = false;
@@ -176,20 +176,30 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
                     );
                   },
                 ),
-            ] else ...[
+            ] else if (rows != null) ...[
               Text(
-                '${rows?.length ?? 0} counted witnesses for ${reference.text}',
+                tr('Manuscripts covering {0} · {1}', [reference.text, grouped(rows.length)]),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              for (final m in rows ?? const <QuranWitness>[])
+              for (final m in rows)
                 ListTile(
                   title: Text(m.name),
                   subtitle: Text(
-                    '${m.date} · ${m.precision} · ${m.script.join(", ")} · ${m.material} · ${m.region}',
+                    [
+                      m.date,
+                      switch (m.precision) {
+                        'exact' => tr('Exact range'),
+                        'partial' => tr('Partial range'),
+                        'conservative' => tr('Conservative range'),
+                        _ => m.precision,
+                      },
+                      m.script.join(', '),
+                      m.material,
+                      m.region,
+                    ].where((value) => value.isNotEmpty).join(' · '),
                   ),
                   trailing: const Icon(Icons.open_in_new),
-                  onTap: () =>
-                      launchUrl(m.source, mode: LaunchMode.externalApplication),
+                  onTap: () => launchUrl(m.source, mode: LaunchMode.externalApplication),
                 ),
             ],
           ],

@@ -12,7 +12,6 @@ from pathlib import Path
 import re
 from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
-from lxml import html
 
 BASE = 'https://islamicworks.vercel.app/'
 LICENCE = 'CC-BY-4.0'
@@ -59,6 +58,7 @@ def links(node):
             for x in node.xpath('.//a[@href]') if x.get('href').startswith(('https://','http://','works/','texts/','authors/','suras/','evidence/')) and x.text_content().strip()]
 
 def pages(folder, key):
+    from lxml import html
     page=html.parse(str(folder/(key+'.html')))
     yield page
     rest=page.xpath('//*[@data-rest]/@data-rest')
@@ -66,6 +66,7 @@ def pages(folder, key):
         yield html.parse(str(folder/(key+'-rest.html')))
 
 def snapshot(folder):
+    from lxml import html
     about=(folder/'about.html').read_text()
     if 'Creative Commons Attribution 4.0 International' not in about or 'not covered by this licence' not in about:
         raise ValueError('licence statement changed')
@@ -113,6 +114,7 @@ def snapshot(folder):
     return records,cov,counts
 
 def acquire(folder):
+    from lxml import html
     folder.mkdir(parents=True,exist_ok=True)
     for key,page in PAGES.items():
         b=fetch(BASE+page); (folder/(key+'.html')).write_bytes(b)

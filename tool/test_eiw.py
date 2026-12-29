@@ -19,6 +19,23 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(coverage(cov,script='Hijazi')[0][:5],[1,1,1,1,0])
         self.assertEqual(coverage(cov,region='FR')[0][:5],[0,0,0,1,1])
 
+    def test_offline_reader_snapshot(self):
+        path = Path(__file__).resolve().parents[1] / "app/assets/eiw_quran_coverage.json.gz"
+        with gzip.open(path, "rt", encoding="utf-8") as source:
+            data = json.load(source)
+        self.assertEqual((data["credit"], data["licence"]), ("Early Islamic Works", "CC-BY-4.0"))
+        self.assertEqual((len(data["v"]), sum(data["v"])), (114, 6236))
+        self.assertEqual(len(data["mss"]), len({m["id"] for m in data["mss"]}))
+        for witness in data["mss"]:
+            self.assertRegex(witness["id"], r"^[a-z0-9][a-z0-9-]*$")
+            self.assertLessEqual(witness["early"], witness["late"])
+            for first, last in witness["r"]:
+                self.assertTrue(0 <= first <= last < 6236)
+        counts, selected = coverage(data)
+        self.assertEqual(sum(n > 0 for n in counts), 6236)
+        self.assertEqual(counts[2], sum(any(a <= 2 <= b for a, b in m["r"]) for m in selected))
+        self.assertTrue(all(not m.get("pen") and m["p"] in COUNTED for m in selected))
+
     def test_actual_snapshot_if_present(self):
         folder=Path('eiw')
         if not (folder/'coverage.html').exists(): self.skipTest('live snapshot not cached')
