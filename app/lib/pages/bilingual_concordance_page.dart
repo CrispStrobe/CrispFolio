@@ -97,11 +97,7 @@ class _LibraryConcordancePageState extends State<LibraryConcordancePage> {
 
   String _edition(Shelf shelf, String id) {
     final info = shelf.packById(id);
-    return [
-      if (info != null) info.shownTitle,
-      if (info?.shownEdition case final edition?) edition,
-      id,
-    ].join(' · ');
+    return [?info?.shownTitle, ?info?.shownEdition, id].join(' · ');
   }
 
   @override
