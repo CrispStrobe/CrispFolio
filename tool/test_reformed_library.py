@@ -113,6 +113,30 @@ class ReformedLibraryTests(unittest.TestCase):
             self.assertEqual(tier(w['licence']), 'B')
             self.assertFalse(w['commercial_training_candidate'])
 
+    def test_wave2_tcp_cc0_gate_and_cross_wave_uniqueness(self):
+        import reformed_library_wave2 as rl2
+
+        with self.assertRaises(ValueError):
+            rl2.verify_tcp_cc0('N00001', b'<TEI><availability>All rights reserved.</availability></TEI>')
+        rl2.verify_tcp_cc0(
+            'N00001',
+            b'<TEI><availability>Creative Commons 0 1.0 Universal</availability></TEI>',
+        )
+        if not rl2.REGISTRY_WAVE2.is_file():
+            return
+        w1 = json.loads(rl.REGISTRY.read_text(encoding='utf-8'))['works']
+        w2 = json.loads(rl2.REGISTRY_WAVE2.read_text(encoding='utf-8'))['works']
+        self.assertEqual(len(w2), 119)
+        for w in w2:
+            self.assertEqual(w['tier'], 'A')
+            self.assertEqual(tier(w['licence']), 'A')
+        slugs1 = {w['slug'] for w in w1}
+        slugs2 = {w['slug'] for w in w2}
+        self.assertEqual(slugs1 & slugs2, set())
+        paths1 = {rl.catalog_record(w)['variants']['path'] for w in w1}
+        paths2 = {rl.catalog_record(w)['variants']['path'] for w in w2}
+        self.assertEqual(paths1 & paths2, set())
+
 
 if __name__ == '__main__':
     unittest.main()
