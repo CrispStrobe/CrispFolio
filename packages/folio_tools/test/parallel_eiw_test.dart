@@ -44,7 +44,8 @@ void main() {
   test('actual source pairs and both omissions survive import and navigation', () async {
     final arabic = await _reading('ar'), english = await _reading('en');
     final edges =
-        (jsonDecode(_fixtureFile('alignment.json').readAsStringSync()) as Map<String, dynamic>)['edges']
+        (jsonDecode(_fixtureFile('alignment.json').readAsStringSync())
+                as Map<String, dynamic>)['edges']
             as List<dynamic>;
     expect(edges.length, 59);
     expect(isSameWork(arabic.info, english.info), isTrue);

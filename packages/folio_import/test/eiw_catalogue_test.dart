@@ -18,8 +18,7 @@ void main() {
             as Map<String, dynamic>;
     final editions = (receipt['editions'] as List<dynamic>).cast<Map<String, dynamic>>();
     final pins =
-        jsonDecode(_metadata('eiw_reader_pins.json').readAsStringSync())
-            as Map<String, dynamic>;
+        jsonDecode(_metadata('eiw_reader_pins.json').readAsStringSync()) as Map<String, dynamic>;
     final cache = Platform.environment['EIW_TEST_CACHE'];
     for (final (index, m) in editions.indexed) {
       final id = 'openiti-eiw-${m['work']}';
