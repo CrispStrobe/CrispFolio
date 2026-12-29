@@ -410,6 +410,31 @@ class ParallelIndex {
     return prediction == null ? none : _render(prediction);
   }
 
+  /// True for the explicitly supported reference/edition routes. Scrolling
+  /// need not run an expensive generic alignment merely to abstain.
+  bool get hasReferenceEvidence =>
+      _judaica || _reference || usesEditorialAddresses || _editorialPair;
+
+  /// Optional structural estimate for a visible token, not a stored word link.
+  /// Preserve the same moved/omitted chapter boundaries as passage previews.
+  /// Never use the unbounded whole-text proportional fallback.
+  ({int token, String method})? estimatedScrollPosition(int token) {
+    if (hasReferenceEvidence || token < 0 || token >= source.tokenCount || target.tokenCount == 0) {
+      return null;
+    }
+    final prediction = _predict(source.passageOf(token), visible: token);
+    if (prediction == null) return null;
+    final (method, at, first, last) = prediction;
+    if (!const {'structure', 'lexical', 'sequence'}.contains(method) ||
+        at < 0 ||
+        at >= target.tokenCount) {
+      return null;
+    }
+    final passage = target.passageOf(at);
+    if (passage < first || passage >= last) return null;
+    return (token: at, method: method);
+  }
+
   /// Use an explicit word position (rather than a passage midpoint) when an
   /// editorial chapter map is available. Other pairs keep their existing
   /// passage-level behavior; this is not a continuous word-alignment claim.
@@ -473,9 +498,9 @@ class ParallelIndex {
     return _render(('anchors', token, b + 1, d));
   }
 
-  _Prediction? _predict(int passage) {
+  _Prediction? _predict(int passage, {int? visible}) {
     if (source.end(passage) <= source.start(passage)) return null;
-    final token = (source.start(passage) + source.end(passage)) / 2;
+    final token = visible?.toDouble() ?? (source.start(passage) + source.end(passage)) / 2;
     final plan = _plan;
     var x = 0, y = 0, end = source.tokenCount, stop = target.tokenCount;
     var first = 0, last = target.passageCount;
@@ -515,6 +540,7 @@ class ParallelIndex {
         stop = target.end(candidate);
       }
     }
+    if (end <= x || stop <= y) return null;
     final estimate = math.min(stop - 1, y + ((token - x) * (stop - y) / (end - x)).round());
     return (method, estimate, first, last);
   }

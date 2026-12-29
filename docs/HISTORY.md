@@ -27,6 +27,12 @@ Completed plan items and lanes, newest first.
   and bilingual concordance passed all 14 targeted tests. Anki day boundaries
   were checked in Berlin and New York with versions 25.9.2 and 26.11.
 
+- **[ARI-04 · Independent pane synchronization](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).**
+  Linked panes follow the visible word using stored links and saved
+  or editorial references. Estimated paragraph matching is optional.
+  Omitted chapters stay unlinked. Position checks cover Arabic text,
+  UTF-16 offsets and changes of scroll direction.
+
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237
   deployed files and 83 model entries. Chromium opened Lane with the

@@ -93,3 +93,5 @@ export 'src/passage_provider.dart';
 export 'src/read_along.dart';
 export 'src/manuscript_apparatus.dart';
 export 'src/term_concordance.dart';
+
+export 'src/passage_text_offsets.dart';

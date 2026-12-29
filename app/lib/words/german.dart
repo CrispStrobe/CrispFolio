@@ -172,6 +172,16 @@ const german = {
   "No supported counterpart at this position.":
       "Keine hinreichend belegte Entsprechung an dieser Stelle.",
   "Each pane can scroll independently.": "Jeder Lesebereich lässt sich unabhängig scrollen.",
+  "Scroll options": "Scrolloptionen",
+  "Allow estimated paragraph alignment": "Geschätzte Absatzzuordnung zulassen",
+  "Estimated position from paragraph alignment. Not independently verified.":
+      "Geschätzte Position anhand der Absatzzuordnung. Nicht unabhängig geprüft.",
+  "Follow visible words while scrolling": "Sichtbaren Wörtern beim Scrollen folgen",
+  "Synchronized by stored word link. Not independently verified.":
+      "Nach gespeicherter Wortverknüpfung synchronisiert. Nicht unabhängig geprüft.",
+  "Synchronized by saved passage link.": "Nach gespeicherter Stellenverknüpfung synchronisiert.",
+  "Estimated position within corresponding chapter.":
+      "Geschätzte Position im entsprechenden Kapitel.",
   "Synchronize after scrolling": "Nach dem Scrollen synchronisieren",
   "Independent parallel panes": "Unabhängige parallele Lesebereiche",
   "Already downloaded or in the queue": "Bereits heruntergeladen oder in der Warteschlange",
@@ -778,8 +788,10 @@ const german = {
   'Possible commentary link from a matching Hebrew quotation.':
       'Mögliche Kommentarstelle anhand eines übereinstimmenden hebräischen Zitats.',
   'Commentary on this verse or range.': 'Kommentar zu diesem Vers oder Abschnitt.',
-  'A linked note cites this verse. The paragraph match is provisional.': 'Eine verknüpfte Anmerkung zitiert diesen Vers. Die Zuordnung zum Absatz ist vorläufig.',
-  'Explicit Bible citation. The passage may discuss another subject.': 'Ausdrücklicher Bibelverweis. Die Stelle kann ein anderes Thema behandeln.',
+  'A linked note cites this verse. The paragraph match is provisional.':
+      'Eine verknüpfte Anmerkung zitiert diesen Vers. Die Zuordnung zum Absatz ist vorläufig.',
+  'Explicit Bible citation. The passage may discuss another subject.':
+      'Ausdrücklicher Bibelverweis. Die Stelle kann ein anderes Thema behandeln.',
   'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
   'Same source reference. The wording may differ.':
       'Gleiche Stellenangabe. Der Wortlaut kann abweichen.',
