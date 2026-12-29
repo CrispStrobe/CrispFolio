@@ -8,6 +8,7 @@ List<String> _teiHead(
   bool comparison = false,
 }) {
   final info = texts.first.info;
+  final languages = {for (final t in texts) t.info.language};
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<TEI xmlns="http://www.tei-c.org/ns/1.0"$type><teiHeader><fileDesc>',
@@ -23,7 +24,7 @@ List<String> _teiHead(
     else
       '<sourceDesc>${[for (final c in credits) '<p>${_x(c)}</p>'].join()}</sourceDesc>',
     '</fileDesc>${apparatus?.encoding ?? ''}<profileDesc>${apparatus?.profile.join() ?? ''}'
-        '<langUsage><language ident="${_attribute(info.language)}"/></langUsage>'
+        '<langUsage>${[for (final l in languages) '<language ident="${_attribute(l)}"/>'].join()}</langUsage>'
         '</profileDesc></teiHeader>',
     ...?apparatus?.apart,
   ];
@@ -114,11 +115,12 @@ String _tei(
                 '${_teiPassage(primary, p, marks: marks, caseEndings: caseEndings, edition: edition, apparatus: apparatus, pages: pagesByPassage[p] ?? const <Annotation>[])}'
                 '</ab>',
       ].join('\n');
+      if (inner.trim().isEmpty) return '<gap reason="omitted"/>';
       return isEpidoc
           ? '<div type="edition" xml:lang="${_attribute(primary.info.language)}">\n$inner\n</div>'
           : inner;
     }
-    return [
+    final inner = [
       for (final r in rows)
         if (text == 0)
           '<ab n="${_attribute(r.ref)}">${[
@@ -127,6 +129,7 @@ String _tei(
         else if (r.others[text - 1].isNotEmpty)
           '<ab n="${_attribute(r.ref)}">${_x(r.others[text - 1])}</ab>',
     ].join('\n');
+    return inner.trim().isEmpty ? '<gap reason="omitted"/>' : inner;
   }
 
   String one(int i) =>
@@ -204,6 +207,7 @@ String _comparisonTei(
       }
     }
   }
+  final hasLinks = groups.any((g) => g.isNotEmpty);
   return [
     ..._teiHead(
       texts,
@@ -211,16 +215,18 @@ String _comparisonTei(
       apparatus: apparatus,
       comparison: true,
     ),
-    '<standOff>',
-    for (var i = 1; i < texts.length; i++)
-      if (groups[i - 1].isNotEmpty)
-        '<linkGrp type="${registeredEditorialAlignment(primary, texts[i]) != null ? 'chapter-estimate' : 'comparison'}">'
-            '${groups[i - 1].join('\n')}</linkGrp>',
-    '</standOff>',
+    if (hasLinks) ...[
+      '<standOff>',
+      for (var i = 1; i < texts.length; i++)
+        if (groups[i - 1].isNotEmpty)
+          '<linkGrp type="${registeredEditorialAlignment(primary, texts[i]) != null ? 'chapter-estimate' : 'comparison'}">'
+              '${groups[i - 1].join('\n')}</linkGrp>',
+      '</standOff>',
+    ],
     '<text><group>',
     for (final (i, text) in texts.indexed)
       '<text xml:id="edition$i" xml:lang="${_attribute(text.info.language)}" n="${_attribute(text.info.id)}"><body>\n'
-          '${bodies[i].join('\n')}\n</body></text>',
+          '${bodies[i].isEmpty ? '<gap reason="omitted"/>' : bodies[i].join('\n')}\n</body></text>',
     '</group></text>',
     '</TEI>',
     '',

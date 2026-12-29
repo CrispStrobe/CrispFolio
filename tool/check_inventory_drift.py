@@ -18,18 +18,26 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 FLOATING_HF = re.compile(r"huggingface\.co/datasets/[^/]+/[^/]+/resolve/main/")
+PINNED_HF = re.compile(r"^https://huggingface\.co/datasets/[^/]+/[^/]+/resolve/[0-9a-f]{40}/.+$")
 TIER_A_FORBIDDEN = re.compile(r"(?:^|-)(?:NC|SA|ND|GPL|LGPL|AGPL|ARR)(?:-|$)", re.IGNORECASE)
 TIER_A_FILE = re.compile(r"_a(?:_\d+)?\.g\.dart$")
 ROW_BLOCK_RE = re.compile(r"const\s+\w+\s*=\s*r?'''(.*?)'''", re.DOTALL)
+HF_DEFAULT_DATASET = "cstr/crispfolio-sources"
+
+# Fetcher returns (http_status, content_type, sha256_hex, byte_length).
+ReadbackFetcher = Callable[[str, float], tuple[int, str, str, int]]
 
 
 def extract_tsv_rows(dart_source: str) -> list[list[str]]:
@@ -178,8 +186,35 @@ def _walk_pin_json(
     filename: str,
     errors: list[dict[str, str]],
     stats: dict[str, int],
+    hf_targets: list[dict[str, str]] | None = None,
 ) -> None:
     if isinstance(node, dict):
+        if hf_targets is not None:
+            url_val = next(
+                (
+                    str(node[k]).strip()
+                    for k in ("url", "hf_url", "download_url", "pack_url")
+                    if isinstance(node.get(k), str) and PINNED_HF.match(str(node[k]).strip())
+                ),
+                "",
+            )
+            if url_val:
+                sha_val = next(
+                    (
+                        str(node[k]).strip().lower()
+                        for k in ("sha256", "pack_sha256", "source_sha256", "digest")
+                        if isinstance(node.get(k), str) and HEX64.match(str(node[k]).strip().lower())
+                    ),
+                    "",
+                )
+                hf_targets.append(
+                    {
+                        "file": filename,
+                        "id": str(node.get("id") or node.get("reader_id") or ""),
+                        "url": url_val,
+                        "sha256": sha_val,
+                    }
+                )
         for key, value in node.items():
             k = str(key).lower()
             if isinstance(value, str):
@@ -205,10 +240,10 @@ def _walk_pin_json(
                         }
                     )
             else:
-                _walk_pin_json(value, filename, errors, stats)
+                _walk_pin_json(value, filename, errors, stats, hf_targets)
     elif isinstance(node, list):
         for item in node:
-            _walk_pin_json(item, filename, errors, stats)
+            _walk_pin_json(item, filename, errors, stats, hf_targets)
 
 
 def check_pin_manifests(tool_dir: Path) -> tuple[dict[str, int], list[dict[str, str]]]:
@@ -239,40 +274,221 @@ def check_pin_manifests(tool_dir: Path) -> tuple[dict[str, int], list[dict[str, 
     return stats, errors
 
 
-def run_drift_check(root: Path) -> dict[str, Any]:
-    """Runs all offline COR-01 inventory drift checks under `root`."""
+def collect_hf_readback_targets(root: Path, max_targets: int = 0) -> list[dict[str, str]]:
+    """Collects pinned Hugging Face URLs and expected SHA-256 digests under `root`."""
+    tool_dir = root / "tool"
+    works_dir = root / "packages" / "folio_import" / "lib" / "src" / "works"
+    collected: dict[str, dict[str, str]] = {}
+
+    # 1. Explicit pinned HF URLs from tool/*_pins.json and tool/*_release.json.
+    for path in sorted({*tool_dir.glob("*_pins.json"), *tool_dir.glob("*_release.json")}):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        found: list[dict[str, str]] = []
+        _walk_pin_json(data, path.name, [], {"digests_checked": 0}, found)
+        for target in found:
+            collected.setdefault(target["url"], target)
+
+    # 2. Pipe-encoded path|40-hex-commit|64-hex-sha256 specs in works/*.g.dart.
+    if works_dir.exists():
+        for path in sorted(works_dir.glob("*.g.dart")):
+            for cols in extract_tsv_rows(path.read_text(encoding="utf-8")):
+                if len(cols) < 7:
+                    continue
+                spec = cols[6].strip()
+                if "|" not in spec or spec.startswith("http"):
+                    continue
+                parts = [p.strip() for p in spec.split("|")]
+                if len(parts) >= 3 and HEX40.match(parts[-2]) and HEX64.match(parts[-1].lower()):
+                    rel = parts[0].lstrip("/")
+                    rev = parts[-2]
+                    sha = parts[-1].lower()
+                    url = f"https://huggingface.co/datasets/{HF_DEFAULT_DATASET}/resolve/{rev}/{rel}"
+                    collected.setdefault(
+                        url,
+                        {
+                            "file": path.name,
+                            "id": cols[0].strip(),
+                            "url": url,
+                            "sha256": sha,
+                        },
+                    )
+
+    ordered = [collected[u] for u in sorted(collected)]
+    if max_targets > 0 and len(ordered) > max_targets:
+        # Deterministic evenly spaced sample across all sorted pinned URLs.
+        step = len(ordered) / max_targets
+        return [ordered[int(i * step)] for i in range(max_targets)]
+    return ordered
+
+
+def _default_hf_fetcher(url: str, timeout: float) -> tuple[int, str, str, int]:
+    req = urllib.request.Request(url, headers={"User-Agent": "CrispFolio-COR01-DriftCheck/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = int(getattr(resp, "status", 200))
+            content_type = str(resp.headers.get("Content-Type", ""))
+            digest = hashlib.sha256()
+            total = 0
+            while True:
+                chunk = resp.read(65536)
+                if not chunk:
+                    break
+                digest.update(chunk)
+                total += len(chunk)
+            return status, content_type, digest.hexdigest(), total
+    except urllib.error.HTTPError as exc:
+        return int(exc.code), str(exc.headers.get("Content-Type", "")), "", 0
+
+
+def verify_hf_readback(
+    targets: list[dict[str, str]],
+    *,
+    timeout: float = 20.0,
+    fetcher: ReadbackFetcher | None = None,
+) -> tuple[dict[str, int], list[dict[str, str]]]:
+    """Verifies pinned Hugging Face URLs return valid bytes matching recorded SHA-256."""
+    fetch = fetcher or _default_hf_fetcher
+    errors: list[dict[str, str]] = []
+    verified = 0
+    for target in targets:
+        url = target["url"]
+        expected_sha = target.get("sha256", "").lower()
+        try:
+            status, content_type, actual_sha, size = fetch(url, timeout)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(
+                {
+                    "code": "hf_readback_request_error",
+                    "file": target["file"],
+                    "id": target["id"],
+                    "detail": f"Request failed for {url}: {exc}",
+                }
+            )
+            continue
+
+        if status != 200:
+            errors.append(
+                {
+                    "code": "hf_readback_http_error",
+                    "file": target["file"],
+                    "id": target["id"],
+                    "detail": f"HTTP {status} reading pinned HF asset {url}",
+                }
+            )
+            continue
+        if "text/html" in content_type.lower() and not url.lower().endswith((".html", ".htm")):
+            errors.append(
+                {
+                    "code": "hf_readback_html_error",
+                    "file": target["file"],
+                    "id": target["id"],
+                    "detail": f"Unexpected HTML response ({content_type}) for {url}",
+                }
+            )
+            continue
+        if size <= 0:
+            errors.append(
+                {
+                    "code": "hf_readback_empty",
+                    "file": target["file"],
+                    "id": target["id"],
+                    "detail": f"Empty response reading pinned HF asset {url}",
+                }
+            )
+            continue
+        if expected_sha and actual_sha.lower() != expected_sha:
+            errors.append(
+                {
+                    "code": "hf_readback_sha256_mismatch",
+                    "file": target["file"],
+                    "id": target["id"],
+                    "detail": f"SHA-256 mismatch for {url}: expected {expected_sha}, got {actual_sha}",
+                }
+            )
+            continue
+        verified += 1
+
+    return {"hf_targets_checked": len(targets), "hf_targets_verified": verified}, errors
+
+
+def run_drift_check(
+    root: Path,
+    *,
+    verify_hf: bool = False,
+    hf_sample: int = 10,
+    hf_timeout: float = 20.0,
+    fetcher: ReadbackFetcher | None = None,
+) -> dict[str, Any]:
+    """Runs offline COR-01 inventory drift checks and optional live HF readback."""
     tool_dir = root / "tool"
     works_dir = root / "packages" / "folio_import" / "lib" / "src" / "works"
     holds = load_rights_holds(tool_dir)
     reg_summary, reg_errors = check_works_registries(works_dir, holds)
     pin_summary, pin_errors = check_pin_manifests(tool_dir)
-    all_errors = [*reg_errors, *pin_errors]
+    hf_summary = {"hf_targets_checked": 0, "hf_targets_verified": 0}
+    hf_errors: list[dict[str, str]] = []
+    if verify_hf:
+        targets = collect_hf_readback_targets(root, max_targets=hf_sample)
+        hf_summary, hf_errors = verify_hf_readback(targets, timeout=hf_timeout, fetcher=fetcher)
+    all_errors = [*reg_errors, *pin_errors, *hf_errors]
     return {
         "ok": len(all_errors) == 0,
         "rights_holds_loaded": len(holds),
         **reg_summary,
         **pin_summary,
+        **hf_summary,
         "error_count": len(all_errors),
         "errors": all_errors,
     }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Offline COR-01 inventory drift checker.")
+    parser = argparse.ArgumentParser(description="COR-01 inventory drift & HF readback checker.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--json", action="store_true", help="Print full JSON report")
+    parser.add_argument(
+        "--verify-hf",
+        action="store_true",
+        help="Verify pinned Hugging Face URLs and SHA-256 digests over HTTP",
+    )
+    parser.add_argument(
+        "--hf-sample",
+        type=int,
+        default=10,
+        help="Deterministic sample size for --verify-hf (0 checks all pinned URLs)",
+    )
+    parser.add_argument(
+        "--hf-timeout",
+        type=float,
+        default=20.0,
+        help="Per-request HTTP timeout in seconds for --verify-hf",
+    )
     args = parser.parse_args(argv)
 
-    report = run_drift_check(args.root)
+    report = run_drift_check(
+        args.root,
+        verify_hf=args.verify_hf,
+        hf_sample=args.hf_sample,
+        hf_timeout=args.hf_timeout,
+    )
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         status = "PASS" if report["ok"] else "FAIL"
+        hf_note = (
+            f", {report['hf_targets_verified']}/{report['hf_targets_checked']} HF readbacks"
+            if args.verify_hf
+            else ""
+        )
         print(
             f"COR-01 inventory drift check: {status} "
             f"({report['registry_files']} registries, {report['total_work_rows']} rows, "
             f"{report['pin_files']} pin/release manifests, {report['digests_checked']} digests, "
-            f"{report['pointed_hebrew_records']} pointed Hebrew, {report['rights_holds_loaded']} holds)"
+            f"{report['pointed_hebrew_records']} pointed Hebrew, {report['rights_holds_loaded']} holds"
+            f"{hf_note})"
         )
         for err in report["errors"][:30]:
             print(f"  [{err['code']}] {err['file']} ({err['id']}): {err['detail']}")

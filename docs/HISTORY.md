@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **ARI-07, COR-01 & main CI health · TEI P5 validation, verified-only TMX, correction review, and HF readback.**
+  Fixed TEI P5 schema edge cases in [`tei.dart`](../packages/folio_tools/lib/src/export/tei.dart)
+  (declaring all edition languages in `<langUsage>`, omitting empty `<standOff>`, and emitting
+  `<gap reason="omitted"/>` rather than empty `<body>`), added [`validateTeiExport`](../packages/folio_tools/lib/src/export/tei_validate.dart),
+  strengthened TMX verified-only guards in [`export.dart`](../packages/folio_tools/lib/src/export.dart)
+  (`estimatedAlignments`, `excludeEstimated`, and row-level estimated-alignment filtering), and added
+  [`reviewCorrections`](../packages/folio_tools/lib/src/corrections.dart) / `summarizeCorrections`
+  for automated `misreadLayer` and editorial `proofread-revision` audits. Wired live Hugging Face
+  HTTP/SHA-256 readback (`--verify-hf`, `--hf-sample`, `--hf-timeout`) into
+  [`check_inventory_drift.py`](../tool/check_inventory_drift.py) with offline mock-fetcher tests in
+  [`test_inventory_drift.py`](../tool/test_inventory_drift.py). Also repaired 5 `dart analyze --fatal-infos`
+  issues and 3 formatting diffs on `main` (`verify_dart_csls.dart`, `benchmark_causis.dart`,
+  `crisp_nlp_test.dart`, `xlmr_offset_fixture.dart`, `collections_test.dart`, `encode_tatoeba_retrieval.dart`).
+
 - **REL-03 · [CrispFolio v0.3.0](https://github.com/CrispStrobe/CrispFolio/releases/tag/v0.3.0).**
   Published 12 downloads from tag `59e0f4cf` and [SHA256SUMS.txt](https://github.com/CrispStrobe/CrispFolio/releases/download/v0.3.0/SHA256SUMS.txt).
   Downloaded each archive independently, verified its contents and compared all digests with GitHub.
