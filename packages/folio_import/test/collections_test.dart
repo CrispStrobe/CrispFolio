@@ -82,7 +82,7 @@ void main() {
   test(
     'Reformed library enforces Tier A/B separation, witness pins and fail-closed digests',
     () async {
-      for (final (tier, expectedCount) in [('a', 304), ('b', 7)]) {
+      for (final (tier, expectedCount) in [('a', 350), ('b', 7)]) {
         final collection = named('reformed-library-$tier');
         final works = await worksOf(collection);
         expect(works, hasLength(expectedCount), reason: collection.id);
@@ -2195,8 +2195,8 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, store ? 0 : 30);
-      expect(works, hasLength(store ? 13 : 79));
+      expect(textorCount, store ? 0 : 43);
+      expect(works, hasLength(store ? 13 : 92));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2217,25 +2217,41 @@ void main() {
             expect(
               revision,
               const {
-                    'medieval-tei-research.textor-alberto-de-bezanis-cronica',
-                    'medieval-tei-research.textor-annales-fuldenses',
-                    'medieval-tei-research.textor-annales-regni-francorum',
-                    'medieval-tei-research.textor-benzone-alba-ad-heinricum',
-                    'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-i-basso',
-                    'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-iv-piavento',
-                    'medieval-tei-research.textor-boncompagno-da-signa-liber-x-tabularum',
-                    'medieval-tei-research.textor-boncompagno-da-signa-notule-auree',
-                    'medieval-tei-research.textor-boncompagno-da-signa-palma',
-                    'medieval-tei-research.textor-boncompagno-da-signa-tractatus-virtutum-siena',
-                    'medieval-tei-research.textor-codagnello-annales-placentini',
-                    'medieval-tei-research.textor-cronache-bavaresi-del-xiv-secolo',
-                    'medieval-tei-research.textor-erchemperto-historia-langobardorum-beneventanorum',
-                    'medieval-tei-research.textor-grassis-oratio',
-                    'medieval-tei-research.textor-mattia-di-neuenburg-chronica',
-                    'medieval-tei-research.textor-ottone-frisinga-chronica',
-                    'medieval-tei-research.textor-ottone-san-biagio-chronica',
-                    'medieval-tei-research.textor-patrizi-de-gerendo-magistratu',
+                    'medieval-tei-research.textor-annales-mettenses-priores',
+                    'medieval-tei-research.textor-annales-quedlinburgenses',
+                    'medieval-tei-research.textor-annales-xantenses-et-vedastini',
+                    'medieval-tei-research.textor-carmen-de-bello-saxonico',
+                    'medieval-tei-research.textor-ebendorfer-chronica-austriae',
+                    'medieval-tei-research.textor-ebendorfer-chronica-pontificum-romanorum',
+                    'medieval-tei-research.textor-enrico-taube-chronica',
+                    'medieval-tei-research.textor-giovanni-di-winterthur-chronica',
+                    'medieval-tei-research.textor-levold-northof-chronica-comitum-de-marka',
+                    'medieval-tei-research.textor-liutprando-cremona-opera',
+                    'medieval-tei-research.textor-lorenzo-amalfi-opera',
+                    'medieval-tei-research.textor-ottone-frisinga-gesta-friderici',
+                    'medieval-tei-research.textor-thietmar-merseburg-chronicon',
                   }.contains(work.id)
+                  ? '404b428d970a667676d0bf4b6fe56fef23f729d7'
+                  : const {
+                      'medieval-tei-research.textor-alberto-de-bezanis-cronica',
+                      'medieval-tei-research.textor-annales-fuldenses',
+                      'medieval-tei-research.textor-annales-regni-francorum',
+                      'medieval-tei-research.textor-benzone-alba-ad-heinricum',
+                      'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-i-basso',
+                      'medieval-tei-research.textor-boncompagno-da-signa-boncompagnus-iv-piavento',
+                      'medieval-tei-research.textor-boncompagno-da-signa-liber-x-tabularum',
+                      'medieval-tei-research.textor-boncompagno-da-signa-notule-auree',
+                      'medieval-tei-research.textor-boncompagno-da-signa-palma',
+                      'medieval-tei-research.textor-boncompagno-da-signa-tractatus-virtutum-siena',
+                      'medieval-tei-research.textor-codagnello-annales-placentini',
+                      'medieval-tei-research.textor-cronache-bavaresi-del-xiv-secolo',
+                      'medieval-tei-research.textor-erchemperto-historia-langobardorum-beneventanorum',
+                      'medieval-tei-research.textor-grassis-oratio',
+                      'medieval-tei-research.textor-mattia-di-neuenburg-chronica',
+                      'medieval-tei-research.textor-ottone-frisinga-chronica',
+                      'medieval-tei-research.textor-ottone-san-biagio-chronica',
+                      'medieval-tei-research.textor-patrizi-de-gerendo-magistratu',
+                    }.contains(work.id)
                   ? 'f8b561983712ce52f11e0f7c4c0444aaeae9e581'
                   : work.id == 'medieval-tei-research.textor-castellano-venetiane-pacis'
                   ? 'a9875db4059a596cf291aedd8eb2df94b96674ed'

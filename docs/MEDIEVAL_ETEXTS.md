@@ -871,8 +871,7 @@ No openMGH edition is replaced. Four pairs are withheld because of missing
 reference pages or lower token agreement. Ten other exact exports are held
 pending edition-specific upstream grants and/or OCR review (including four
 Cotta-Schönberg Piccolomini texts and two critical doctoral editions).
-The 13 approved witnesses are locally staged, not reader-active; publication
-and immutable HF read-back are required for reader activation.
+All 13 approved witnesses were published at HF revision `404b428d970a667676d0bf4b6fe56fef23f729d7`. Independent read-back verified the receipt and all compressed/uncompressed SHA-256 digests (2,284,499 compressed bytes). The 13 pinned reader offers bring Textor to 43 research-only witnesses.
 
 The [further audit](../tool/medieval_textor_further_audit.json) reviews another
 16 exact exports (11 compared with openMGH, five direct OCR polemical texts).
@@ -887,3 +886,35 @@ Humbert of Silva Candida, Honorius of Autun, Gerhoch of Reichersberg, Manegold
 of Lautenbach and the York tracts are not cleared on the strength of the
 Textor licence alone: they explicitly derive from OCR of dMGH print images
 with automatically reconstructed critical apparatus.
+
+### Continuous comparison and recovered witnesses
+
+The earlier page-based comparison can underestimate agreement when an edition
+moves a broken word across a page marker or omits a page marker while retaining
+the text. The new [continuous comparator](../tool/compare_textor_continuous.py)
+uses unique five-token anchors in monotone order, bounded exact gap alignment,
+and separately counts character-identical split/join variation. It verifies
+both directions of reading coverage and each unmatched-marker page group.
+Explicit named reference-work divisions may be selected only if unique and in
+source order. Missing text and reordering are not treated as formatting.
+
+The [recovered audit](../tool/medieval_textor_recovered_audit.json) re-examines
+ten held exports against the exact earlier checksums. Nine pass: Cosmas of
+Prague, Wipo, Gregory of Tours, the Kölner Weltchronik, Ruotger, Arnulf of Milan,
+Eugippius, Ratpert and the Vita sancti Heinrici. Across these nine,
+259,425 of 259,470 reference reading tokens agree exactly or by a verified
+split/join (99.9827%). A substantial omission remains in the Gesta Federici in
+Lombardia even after explicitly excluding the separately titled expeditione sacra, so it remains
+held. The earlier audits remain immutable. These are annotated Tier B
+derivatives rather than independent corrected texts. Nine recovered and two
+previously staged witnesses are ready for a consolidated free-tier publication.
+
+The [targeted acquisition queue](../tool/medieval_textor_candidate_queue.json)
+lists 81 new catalogue leads in legal history, theology, philosophy, the
+Huillard-Bréholles and Winkelmann document series, and medieval chronicles.
+Attempts encountered HTTP failures or timeouts; no exact export was
+successfully obtained in that sweep. Acquisition paused rather than repeatedly
+requesting a failing endpoint. These are not cleared reader offers.
+The official openMGH downloadable-volume list matches the 153 registered
+openMGH volume IDs exactly, checked 2026-12-29. Existing work-within-volume
+entries already expose separately named works in collected volumes.
