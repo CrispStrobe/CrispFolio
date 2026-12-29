@@ -151,6 +151,7 @@ class Shelf extends ChangeNotifier
   late final scans = LocalScans(_storage);
 
   late final _study = LearningProfiles(_storage, notifyListeners);
+  LearningProfiles get study => _study;
   LearningProfile? get learningProfile => _study.learningProfile;
   List<String> get learningProfiles => _study.learningProfiles;
   String get activeLearner => _study.activeLearner;

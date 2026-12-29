@@ -1898,6 +1898,10 @@ const french = {
   "Install or import a text to start learning.": "Installez ou importez un texte pour commencer.",
   "Study the whole edition": "Étudier toute l’édition",
   "Study a passage": "Étudier un passage",
+  "Resume review": "Reprendre la révision",
+  "Discard review": "Abandonner la révision",
+  "Review unavailable. Check the installed editions or start a new session.":
+      "Révision indisponible. Vérifiez les éditions installées ou commencez une nouvelle session.",
   "Start review session": "Commencer la révision",
   "No playable reviews due in this scope.": "Aucune révision disponible dans cette sélection.",
   "Measured vocabulary coverage": "Couverture lexicale mesurée",

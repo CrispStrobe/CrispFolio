@@ -1905,6 +1905,10 @@ const german = {
       "Installieren oder importieren Sie einen Text zum Lernen.",
   "Study the whole edition": "Ganze Ausgabe lernen",
   "Study a passage": "Textstelle lernen",
+  "Resume review": "Lerneinheit fortsetzen",
+  "Discard review": "Lerneinheit verwerfen",
+  "Review unavailable. Check the installed editions or start a new session.":
+      "Lerneinheit nicht verfügbar. Installierte Ausgaben prüfen oder eine neue Einheit starten.",
   "Start review session": "Lerneinheit starten",
   "No playable reviews due in this scope.": "Keine geeigneten fälligen Übungen in diesem Bereich.",
   "Measured vocabulary coverage": "Gemessene Wortschatzabdeckung",

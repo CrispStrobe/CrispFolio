@@ -41,6 +41,29 @@ Future<void> openStudy(WidgetTester tester, Shelf shelf, {Pack? initial}) async 
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('restart resumes the second question without losing revealed state', (tester) async {
+    final files = MemoryStorage();
+    final first = await shelfWith([greek()], storage: files);
+    await openStudy(tester, first, initial: await first.open('gnt'));
+    await tapVisible(tester, find.text('Start review session'));
+    await tester.enterText(find.byKey(const ValueKey('learning-answer')), 'word');
+    await tapVisible(tester, find.text('Check'));
+    await tapVisible(tester, find.text('Show answer'));
+    await tester.pumpWidget(const SizedBox.shrink());
+    first.dispose();
+
+    final second = await shelfWith([], storage: files);
+    await openStudy(tester, second);
+    await tapVisible(tester, find.text('Resume review · 2/4'));
+    expect(second.study.pendingSession!.correct, 1);
+    expect(find.byKey(const ValueKey('learning-answer')), findsNothing);
+    await tapVisible(tester, find.text('Continue (assisted)'));
+    expect(second.study.pendingSession!.cursor, 2);
+    expect(second.study.pendingSession!.correct, 1);
+  });
+
   test('legacy progress, named profiles and overlay survive independent shelf loads', () async {
     final store = MemoryStorage();
     const key = LearningKey('grc', 'λόγος', 'G3056');
