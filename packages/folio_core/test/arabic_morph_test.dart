@@ -74,6 +74,28 @@ void main() {
     expect(arabicLexeme('النب'), isNull);
   });
 
+  test('Lane nouns preserve weak and doubled roots and group broken plurals', () {
+    for (final (word, headword, root, gender, number) in [
+      ('وَالرِّسَالَةِ', 'رِسَالَة', 'رسل', 'Fem', 'Sing'),
+      ('الرَّسُولِ', 'رَسُول', 'رسل', 'Masc', 'Sing'),
+      ('الضلالة', 'ضَلَالَة', 'ضلل', 'Fem', 'Sing'),
+      ('باليقين', 'يَقِين', 'يقن', 'Masc', 'Sing'),
+      ('الحقائق', 'حَقِيقَة', 'حقق', 'Fem', 'Plur'),
+      ('براهين', 'بُرْهَان', 'برهن', 'Masc', 'Plur'),
+      ('وَبِالْبَرَاهِينِ', 'بُرْهَان', 'برهن', 'Masc', 'Plur'),
+      ('الأدلّة', 'دَلِيل', 'دلل', 'Masc', 'Plur'),
+      ('الدلائل', 'دَلِيل', 'دلل', 'Masc', 'Plur'),
+    ]) {
+      expect(arabicLexeme(word)?.headword, headword, reason: word);
+      final analysis = analyzeArabicWord(word)!;
+      expect(analysis.root, root, reason: word);
+      expect(analysis.features, containsAll(['Gender=$gender', 'Number=$number']), reason: word);
+    }
+    expect(analyzeArabicWord('براهين')!.proclitics, isEmpty);
+    expect(analyzeArabicWord('وبالبراهين')!.proclitics, ['و', 'ب', 'ال']);
+    expect(arabicLexeme('البره'), isNull);
+  });
+
   test('recognises closed-class particles and returns null for non-Arabic tokens', () {
     final prep = analyzeArabicWord('فِي')!;
     expect(prep.pos, 'ADP');

@@ -2,6 +2,24 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "A prophet.": "Ein Prophet.",
+  "Prophecy or prophethood, the office or gift of a prophet.":
+      "Prophetie oder Prophetentum, das Amt oder die Gabe eines Propheten.",
+  "News or tidings. The derived verbs نَبَّأَ and أَنْبَأَ mean “to inform”.":
+      "Nachricht oder Kunde. Die abgeleiteten Verben نَبَّأَ und أَنْبَأَ bedeuten „mitteilen“.",
+  "A message, a letter or a treatise.": "Eine Botschaft, ein Brief oder eine Abhandlung.",
+  "To send or dispatch.": "Senden oder entsenden.",
+  "A messenger or envoy.": "Ein Bote oder Gesandter.",
+  "Error or departure from the right path.": "Irrtum oder Abweichen vom rechten Weg.",
+  "To go astray or lose the way.": "Irregehen oder den Weg verlieren.",
+  "Certainty, knowledge free from doubt.": "Gewissheit, Wissen ohne Zweifel.",
+  "To be certain of something.": "Einer Sache gewiss sein.",
+  "The true nature or essence of a thing.": "Die wahre Natur oder das Wesen einer Sache.",
+  "To be true or established.": "Wahr sein oder feststehen.",
+  "A proof or logical demonstration.": "Ein Beweis oder eine logische Herleitung.",
+  "To demonstrate or establish by proof.": "Durch einen Beweis darlegen.",
+  "A guide, an indication or evidence.": "Ein Wegweiser, ein Hinweis oder ein Beleg.",
+  "To point out or show the way.": "Auf etwas hinweisen oder den Weg zeigen.",
   "Theology, letters and spiritual writings": "Theologie, Briefe und geistliche Schriften",
   "Latin and French editions, historical English translations and selections.":
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",

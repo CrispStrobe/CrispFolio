@@ -1143,7 +1143,7 @@ class _WordDetailsState extends State<_WordDetails> {
             if (entry?.headword ?? (byForm ? null : part['lemma']) case final headword?)
               arabic(headword),
             if (entry != null) ...[
-              Text(tr(entry.gloss), style: theme.textTheme.bodyLarge),
+              Text(trMessage(entry.gloss), style: theme.textTheme.bodyLarge),
               Wrap(
                 spacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -1153,7 +1153,7 @@ class _WordDetailsState extends State<_WordDetails> {
                   arabic(entry.rootWord),
                 ],
               ),
-              Text(tr(entry.rootGloss), style: theme.textTheme.bodyMedium),
+              Text(trMessage(entry.rootGloss), style: theme.textTheme.bodyMedium),
               if (!_shelf.has('lane-ar'))
                 _dictionaryLink(
                   "Lane’s Arabic–English Lexicon",
@@ -1422,11 +1422,11 @@ class _WordDetailsState extends State<_WordDetails> {
                   textDirection: _pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                   style: readingStyle(context, language, 24),
                 ),
-                if (entry != null) Text(tr(entry.gloss)),
+                if (entry != null) Text(trMessage(entry.gloss)),
                 if (_arabic) ...[
                   if (entry != null) ...[
                     _studyRoot(context, entry.root, tr('Root in Lane'), vocalized: entry.rootWord),
-                    Text(tr(entry.rootGloss)),
+                    Text(trMessage(entry.rootGloss)),
                     for (final key in [ArabicKey.headword, ArabicKey.lexiconRoot])
                       if (key.at(_pack, widget.detail.word!.$2 + index) case final value?)
                         _arabicLink(

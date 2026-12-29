@@ -222,6 +222,91 @@ const _prophet = (
   laneHeadword: 'نبي',
 );
 
+// Short study glosses for al-Munqidh. Headwords checked against the
+// Alpheios Lane entries, s.v. رسل، ضل، يقن، حق، برهن، دل. Expand doubled
+// radicals in the analysis. Lane redirects برهان under بره to برهن.
+const _message = (
+  headword: 'رِسَالَة',
+  root: 'رسل',
+  rootWord: 'أَرْسَلَ',
+  pos: 'NOUN',
+  gloss: 'A message, a letter or a treatise.',
+  rootGloss: 'To send or dispatch.',
+  laneHeadword: 'رسالة',
+);
+
+const _messenger = (
+  headword: 'رَسُول',
+  root: 'رسل',
+  rootWord: 'أَرْسَلَ',
+  pos: 'NOUN',
+  gloss: 'A messenger or envoy.',
+  rootGloss: 'To send or dispatch.',
+  laneHeadword: 'رسول',
+);
+
+const _error = (
+  headword: 'ضَلَالَة',
+  root: 'ضلل',
+  rootWord: 'ضَلَّ',
+  pos: 'NOUN',
+  gloss: 'Error or departure from the right path.',
+  rootGloss: 'To go astray or lose the way.',
+  laneHeadword: 'ضلالة',
+);
+
+const _certainty = (
+  headword: 'يَقِين',
+  root: 'يقن',
+  rootWord: 'أَيْقَنَ',
+  pos: 'NOUN',
+  gloss: 'Certainty, knowledge free from doubt.',
+  rootGloss: 'To be certain of something.',
+  laneHeadword: 'يقين',
+);
+
+const _reality = (
+  headword: 'حَقِيقَة',
+  root: 'حقق',
+  rootWord: 'حَقَّ',
+  pos: 'NOUN',
+  gloss: 'The true nature or essence of a thing.',
+  rootGloss: 'To be true or established.',
+  laneHeadword: 'حقيقة',
+);
+
+const _proof = (
+  headword: 'بُرْهَان',
+  root: 'برهن',
+  rootWord: 'بَرْهَنَ',
+  pos: 'NOUN',
+  gloss: 'A proof or logical demonstration.',
+  rootGloss: 'To demonstrate or establish by proof.',
+  laneHeadword: 'برهان',
+);
+
+const _guide = (
+  headword: 'دَلِيل',
+  root: 'دلل',
+  rootWord: 'دَلَّ',
+  pos: 'NOUN',
+  gloss: 'A guide, an indication or evidence.',
+  rootGloss: 'To point out or show the way.',
+  laneHeadword: 'دليل',
+);
+
+const _pluralNouns = {
+  'انبياء',
+  'نبيون',
+  'نبيين',
+  'رسايل',
+  'ضلالات',
+  'حقايق',
+  'براهين',
+  'ادلة',
+  'دلايل',
+};
+
 // Lane, Arabic–English Lexicon, s.v. نبأ, records the hamzated and
 // assimilated forms. The alternative derivation of نَبِيّ is from نبو
 // (“elevation”). Keep that distinction when interpreting this root.
@@ -233,6 +318,19 @@ const _lexemes = <String, ArabicLexeme>{
   'انبياء': _prophet,
   'نبيون': _prophet,
   'نبيين': _prophet,
+  'رسالة': _message,
+  'رسايل': _message,
+  'رسول': _messenger,
+  'ضلالة': _error,
+  'ضلالات': _error,
+  'يقين': _certainty,
+  'حقيقة': _reality,
+  'حقايق': _reality,
+  'برهان': _proof,
+  'براهين': _proof,
+  'دليل': _guide,
+  'ادلة': _guide,
+  'دلايل': _guide,
 };
 
 final _arabicNonLetters = RegExp(r'[^\u0621-\u064A]');
@@ -343,6 +441,7 @@ ArabicMorph? analyzeArabicWord(String word) {
     pos = 'NOUN';
     stem = stem.substring(2);
   } else if (stem.length >= 4 &&
+      !_lexemes.containsKey(stem) &&
       (stem.startsWith('ب') || stem.startsWith('ل') || stem.startsWith('ك'))) {
     // Only strip bare single-letter preposition when the stem is >= 4 chars
     // and the remainder is a known noun/root shape (e.g. باسم, لرب, ككتاب).
@@ -390,8 +489,8 @@ ArabicMorph? analyzeArabicWord(String word) {
       pos: entry.pos,
       features: [
         ...features,
-        stem == 'نبوة' || stem == 'نبوءة' ? 'Gender=Fem' : 'Gender=Masc',
-        const {'انبياء', 'نبيون', 'نبيين'}.contains(stem) ? 'Number=Plur' : 'Number=Sing',
+        entry.headword.endsWith('ة') ? 'Gender=Fem' : 'Gender=Masc',
+        _pluralNouns.contains(stem) ? 'Number=Plur' : 'Number=Sing',
       ],
     );
   }
