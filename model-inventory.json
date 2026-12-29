@@ -5480,7 +5480,9 @@
       "licence": "BSD-3-Clause",
       "revision": "6cba192511c60c3299235ea8767c23cc87efeb61",
       "sha256": "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109",
-      "notes": "The reader allows experimental use outside the listed pairs."
+      "notes": "The reader allows experimental use outside the listed pairs.",
+      "evaluation": "Raw model scores on 72 held-out XL-WA sentence pairs (English to Spanish, Italian and Portuguese); experimental, not full reader alignment accuracy.",
+      "evaluationSource": "https://github.com/CrispStrobe/CrispFolio/blob/61adba0f837f27ac23e2bcfa7779be1f21bbcbbb/docs/ALIGNMENT_BENCHMARKS.md#modern-multilingual-xl-wa-and-existing-awesome-align-model"
     },
     {
       "id": "marks-arabic",
