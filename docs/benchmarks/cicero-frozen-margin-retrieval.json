@@ -1,0 +1,93 @@
+{
+  "repository": "https://github.com/PerseusDL/canonical-latinLit",
+  "revision": "b90cd90b1721c76bbf692540a9d006a2373c1e8a",
+  "licence": "CC-BY-SA-4.0",
+  "inputSha256": "0a580fc329052ed98333aa6cb4e56f9d6217d5cf7a99c308df3a91916ef3b82b",
+  "edition": "W. A. Falconer, 1923 printing, 1927 reprint",
+  "rows": 104,
+  "sampleRows": 48,
+  "model": "cstr/multilingual-e5-small-GGUF",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "modelLicence": "MIT",
+  "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+  "prompt": "query: ",
+  "uniqueTextsEncoded": 96,
+  "textsTruncatedAt256": 9,
+  "selection": "48 deterministic evenly-spaced Cicero sections, frozen published Balex margins; length ratio from all 174 Balex development rows. Editorial section reference proxy, no Cicero tuning; no positional clues.",
+  "results": [
+    {
+      "direction": "forward",
+      "test": {
+        "queries": 48,
+        "accepted": 48,
+        "correct": 29,
+        "precision": 0.6041666666666666,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.6900796772671774
+      },
+      "pilotFrozenMargin": 0.005,
+      "testAtPilotFrozenMargin": {
+        "queries": 48,
+        "accepted": 33,
+        "correct": 27,
+        "precision": 0.8181818181818182,
+        "coverage": 0.6875,
+        "meanReciprocalRank": 0.6900796772671774
+      },
+      "fullFrozenMargin": 0.01,
+      "testAtFullFrozenMargin": {
+        "queries": 48,
+        "accepted": 25,
+        "correct": 23,
+        "precision": 0.92,
+        "coverage": 0.5208333333333334,
+        "meanReciprocalRank": 0.6900796772671774
+      },
+      "lengthOnly": {
+        "queries": 48,
+        "accepted": 48,
+        "correct": 4,
+        "precision": 0.08333333333333333,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.2820433413264295
+      }
+    },
+    {
+      "direction": "reverse",
+      "test": {
+        "queries": 48,
+        "accepted": 48,
+        "correct": 39,
+        "precision": 0.8125,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.8829365079365079
+      },
+      "pilotFrozenMargin": 0.0,
+      "testAtPilotFrozenMargin": {
+        "queries": 48,
+        "accepted": 48,
+        "correct": 39,
+        "precision": 0.8125,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.8829365079365079
+      },
+      "fullFrozenMargin": 0.005,
+      "testAtFullFrozenMargin": {
+        "queries": 48,
+        "accepted": 33,
+        "correct": 33,
+        "precision": 1.0,
+        "coverage": 0.6875,
+        "meanReciprocalRank": 0.8829365079365079
+      },
+      "lengthOnly": {
+        "queries": 48,
+        "accepted": 48,
+        "correct": 4,
+        "precision": 0.08333333333333333,
+        "coverage": 1.0,
+        "meanReciprocalRank": 0.2799121391952274
+      }
+    }
+  ]
+}

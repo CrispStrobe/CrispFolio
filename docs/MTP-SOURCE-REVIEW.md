@@ -91,3 +91,9 @@ Run `python -I tool/generate_works.py . mtp-classics-a mtp-sanskrit-a mtp-sanskr
 ### Upaniṣad extension
 
 Nine [further CC0 texts](MTP-INDIC-REVIEW.md#additional-upaniṣads--29-december-2026) add 90,840 bytes. The two Upaniṣad batches restore 38 distinct witnesses. The ten further Śaṅkara-attributed texts add 228,953 bytes. The reader now offers 109 Tier A editions and six Tier B editions including three Buddhacarita witnesses. Each batch has its own immutable revision and registry digest.
+
+### Lysias and place annotations
+
+The 34 Lysias works already in the Perseus collection have 1,116 matching numbered Greek and English sections. Each section switched to a unique target and back in the reader importer. This verifies addresses only. The existing territorial review for Lamb still applies. No additional copy is offered.
+
+To reproduce, place the 68 XML files from the pinned Perseus collection under one directory using their source filenames. Set `FOLIO_LYSIAS_STAGE` to that directory and run `dart test packages/folio_tools/test/edition_switch_test.dart`. The Places panel in passage notes and comparison previews reads gazetteer annotations from rebuilt packs.

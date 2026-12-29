@@ -9,6 +9,7 @@ const germanMessages = {
       "Versnummer in der Ambuda-Ausgabe fehlt oder ist nicht eindeutig",
   "Expected rows": "Zeilen erwartet",
   "Empty dataset": "Leerer Datensatz",
+  "Unexpected Macaulay 7.35 boundary": "Unerwartete Abschnittsgrenze bei Macaulay 7.35",
   "Unexpected Yoga book boundary": "Unerwartete Buchgrenze in der Yoga-Ausgabe",
   "Unexpected Yoga sūtra sequence": "Unerwartete Folge von Yoga-Sūtras",
   "Incomplete Yoga edition": "Unvollständige Yoga-Ausgabe",

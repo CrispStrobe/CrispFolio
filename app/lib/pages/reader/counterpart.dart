@@ -545,7 +545,8 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
       (match.reference.startsWith('ys.') ||
           (source.info.id.startsWith('tlg0016.tlg001.') &&
               (const {'1.p1', '1.1.pr', '1.1.0'}.contains(match.reference) ||
-                  (source.info.id.contains('.perseus-') && target.info.id.contains('.perseus-')))) ||
+                  (source.info.id.contains('.perseus-') &&
+                      target.info.id.contains('.perseus-')))) ||
           source.info.id.startsWith('mtp-sanskrit-b.asvaghosa.buddhacarita'));
   final first = target.refs[parts.first];
   final last = parts.length > 1 ? target.refs[parts.last] : null;
@@ -576,6 +577,7 @@ Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int 
             for (final p in positions) ...[
               const SizedBox(height: 12),
               SelectableText('${pack.refs[p]}  ${pack.passageText(p)}'),
+              PassagePlaces(pack, p, p),
               for (final note in pack.annotationsOf(p))
                 if (note.type == 'note' && note.data['text']?.isNotEmpty == true)
                   ExpansionTile(
