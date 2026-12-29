@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../words/words.dart';
 
@@ -597,6 +598,12 @@ class _FacsimilePageState extends State<_FacsimilePage> {
   @override
   Widget build(BuildContext context) {
     FolioWords.of(context);
+    if (ShelfScope.maybeOf(context)?.offlineOnly ?? false) {
+      return PageFrame(
+        title: widget.entry.shelfmark,
+        children: [Message(tr('Offline-only mode is enabled'), icon: Icons.cloud_off)],
+      );
+    }
     return PageFrame(
       title: widget.entry.shelfmark,
       children: [

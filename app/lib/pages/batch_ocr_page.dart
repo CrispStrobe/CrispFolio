@@ -200,6 +200,10 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
   Future<void> _start() async {
     if (_running || _files.isEmpty || _saving) return;
     final shelf = ShelfScope.of(context);
+    if (shelf.offlineOnly) {
+      setState(() => _error = tr('Offline-only mode is enabled'));
+      return;
+    }
     final service = shelf.service;
     if (service == null || !service.supportsLlmOcr) return;
     final ocr = shelf.llmOcrModel, review = shelf.llmReviewModel;

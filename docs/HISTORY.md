@@ -4,6 +4,22 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **PARITY-08 & PARITY-06 · Offline-only network audit, portable attributed links, and PR #261 integration.**
+  Audited all outbound network paths in `app/lib/` and closed remaining `offlineOnly` bypasses across
+  [`CompactDictionaries`](../app/lib/data/compact_dictionaries.dart), remote `TranslationService`
+  in [`shelf.dart`](../app/lib/data/shelf.dart) (`machinesFor`/`translateInto`),
+  [`FolioScanView`](../app/lib/parts/folio_scan.dart), [`MedievalSourcesPage`](../app/lib/pages/medieval_sources_page.dart),
+  [`DafPage`](../app/lib/pages/daf_page.dart)/`dafWord`, [`ProofreadPage`](../app/lib/pages/proofread_page.dart)/`ScanProofView`,
+  [`ContributePage`](../app/lib/pages/contribute_page.dart), and [`BatchOcrPage`](../app/lib/pages/batch_ocr_page.dart);
+  added [`EditionCitation.portableLink`](../packages/folio_core/lib/src/edition_citation.dart),
+  `attributedLink`, and `parsePortableLink`; and verified zero-HTTP-request offline compliance and
+  zoomed narrow-phone link navigation in [`offline_privacy_and_navigation_test.dart`](../app/test/offline_privacy_and_navigation_test.dart)
+  and [`reading_parity_test.dart`](../packages/folio_core/test/reading_parity_test.dart). Also
+  integrated PR #261 (`feature/ari06-gap-path-20261229`) and `research/ari06-latin-window-contrast-20261229`,
+  compacted `docs/benchmarks/xenophon-gap-path.json` (564 KB → 372 KB) to pass `licence_check.dart`,
+  and fixed `curly_braces_in_flow_control_structures` in `reference.dart` plus Dart formatting in
+  `french.dart`/`german.dart`.
+
 - **[ARI-06 contrastive member-window support](ALIGNMENT_BENCHMARKS.md#absolute-and-contrastive-member-window-support-dec-29).** Preserved the rich exact gap solver and added block-size-aware raw cosine and outside-competitor evidence. 351 Caesar development and 307 Tacitus qualification windows verified; six expanded development policies qualify, frozen qualification 103/103 correct, no absent-unit links or disjoint false edges, versus prior 94/94. One empty overlap still disqualifies; no new default or publisher.
 
 - **[Pages release d6f82819](https://github.com/CrispStrobe/CrispFolio/actions/runs/52538416006).**

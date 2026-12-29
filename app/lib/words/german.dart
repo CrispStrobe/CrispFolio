@@ -1423,8 +1423,10 @@ const german = {
   'Previous sentence': 'Vorheriger Satz',
   'Next sentence': 'Nächster Satz',
   'Sentence {0} of {1}': 'Satz {0} von {1}',
-  'For more English glosses, download Whitaker’s WORDS.': 'Für weitere englische Glossen laden Sie Whitaker’s WORDS herunter.',
-  'Could not open Whitaker’s WORDS. Built-in glosses are still available.': 'Whitaker’s WORDS konnte nicht geöffnet werden. Die integrierten Glossen bleiben verfügbar.',
+  'For more English glosses, download Whitaker’s WORDS.':
+      'Für weitere englische Glossen laden Sie Whitaker’s WORDS herunter.',
+  'Could not open Whitaker’s WORDS. Built-in glosses are still available.':
+      'Whitaker’s WORDS konnte nicht geöffnet werden. Die integrierten Glossen bleiben verfügbar.',
   'Offline suggestions may have several readings. Glosses suggest one meaning. Punctuation separates sentences within this passage.': 'Die Offline-Analyse kann mehrere Lesarten liefern. Glossen geben eine mögliche Bedeutung an. Satzzeichen trennen die Sätze innerhalb dieser Stelle.',
   'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP schätzt die Satzstruktur aus dem Kontext. Die Pfeile zeigen zum übergeordneten Wort. Diese Zuordnungen können falsch sein.',
   'Hide predicted syntax': 'Vorgeschlagene Satzstruktur ausblenden',

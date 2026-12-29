@@ -535,7 +535,7 @@ class _FolioScanViewState extends State<FolioScanView> {
           ? builder(page, bytes)
           : bytes != null
           ? MemoryImage(bytes)
-          : page.imageUrl == null
+          : page.imageUrl == null || (shelf?.offlineOnly ?? false)
           ? null
           : NetworkImage(page.imageUrl.toString());
       return image == null

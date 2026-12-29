@@ -87,9 +87,9 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PARITY-01 (P0)** Obtain written permission for each edition and verify its terms before enabling remote access.
 - [ ] **PARITY-03 (P1)** Have a second reader verify all 15 topic anchors against full editions.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
-- [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
+- [ ] **PARITY-06 (P1)** Navigation: shipped portable attributed link generation/parsing (`EditionCitation.portableLink`, `attributedLink`, `parsePortableLink`) and automated zoomed narrow-phone chapter navigation tests (`app/test/offline_privacy_and_navigation_test.dart`). Remaining: verify physical-device pinch-zoom/touch gestures and screen-reader inline previews on live releases.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Audit browser and native network traffic in offline-only mode. Check downloads, model and font requests, semantic indexes and external lookups. Keep reminders opt-in and device-local.
+- [x] **PARITY-08 (P2)** Privacy: audited all app network paths and closed remaining `offlineOnly` bypasses across `CompactDictionaries`, `machinesFor`/`translateInto`, `FolioScanView`, `MedievalSourcesPage`, `DafPage`/`dafWord`, `ProofreadPage`/`ScanProofView`, `ContributePage`, and `BatchOcrPage`, verified with zero-HTTP-request regression tests in `app/test/offline_privacy_and_navigation_test.dart`. Reminders remain opt-in and device-local.
 
 ---
 

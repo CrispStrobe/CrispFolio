@@ -16,9 +16,10 @@ const _chunkSize = 256 * 1024;
 /// Only [install] accesses the network. A completed installation is marked
 /// ready after its stored bytes, source identity and all notices pass review.
 class CompactDictionaries implements CompactLexicalLibrary {
-  CompactDictionaries(this._storage);
+  CompactDictionaries(this._storage, {this.isOffline});
 
   final Storage _storage;
+  final bool Function()? isOffline;
   final _opened = <String, _Snapshot>{};
   final _pending = <String, Future<void>>{};
 
@@ -61,6 +62,9 @@ class CompactDictionaries implements CompactLexicalLibrary {
       if (await _ready(bundle)) {
         await _snapshot(bundle);
         return;
+      }
+      if (isOffline?.call() ?? false) {
+        throw UserError('Offline-only mode is enabled');
       }
 
       final network = client ?? http.Client();
