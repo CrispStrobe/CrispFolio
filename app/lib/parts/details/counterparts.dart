@@ -3,14 +3,7 @@ part of '../details.dart';
 /// The words that render a word in the text beside it, or that it renders.
 /// Where a program linked the wrong ones, a tap on the right ones corrects it.
 class _Counterparts extends StatefulWidget {
-  const _Counterparts(
-    this.pack,
-    this.from,
-    this.to,
-    this.other, {
-    super.key,
-    required this.onChanged,
-  });
+  const _Counterparts(this.pack, this.from, this.to, this.other, {required this.onChanged});
 
   /// The word [from] to [to] of [pack].
   final Pack pack;
@@ -35,8 +28,18 @@ class _CounterpartsState extends State<_Counterparts> {
   @override
   void didUpdateWidget(_Counterparts old) {
     super.didUpdateWidget(old);
+    final changed =
+        !identical(old.pack, widget.pack) ||
+        !identical(old.other, widget.other) ||
+        old.from != widget.from ||
+        old.to != widget.to;
     if (!identical(old.pack, widget.pack)) _pack = widget.pack;
     if (!identical(old.other, widget.other)) _other = widget.other;
+    if (changed) {
+      _marked = null;
+      _all = false;
+      _busy = false;
+    }
   }
 
   /// As many words as fit on a page or two. Beyond, only the neighbourhood is
@@ -205,7 +208,7 @@ class _CounterpartsState extends State<_Counterparts> {
 
 /// How the text beside it renders a word throughout, counted when a reader asks for it.
 class _Renderings extends StatefulWidget {
-  const _Renderings(this.pack, this.token, this.other, {super.key});
+  const _Renderings(this.pack, this.token, this.other);
 
   final Pack pack;
   final int token;
@@ -219,30 +222,49 @@ class _RenderingsState extends State<_Renderings> {
   Renderings? _found;
   bool _open = false, _busy = false;
   double _part = 0;
+  int _run = 0;
 
   /// The rendering whose places are shown.
   String? _chosen;
 
   static const _shown = 12;
 
+  @override
+  void didUpdateWidget(_Renderings old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.pack, widget.pack) ||
+        old.token != widget.token ||
+        !identical(old.other, widget.other)) {
+      _run++;
+      _found = null;
+      _open = false;
+      _busy = false;
+      _part = 0;
+      _chosen = null;
+    }
+  }
+
   Future<void> _count() async {
     _busy = true;
+    final run = ++_run;
     // Others get their turn between the steps, so that the page can be scrolled meanwhile. A bar that moves all the
     // time would have it painted more than counted.
     final watch = Stopwatch()..start(), shown = Stopwatch()..start();
     await Future<void>.delayed(Duration.zero);
+    if (!mounted || run != _run) return;
     late Renderings last;
     for (final r in Renderings.count(widget.pack, widget.token, widget.other)) {
       last = r;
       if (watch.elapsedMilliseconds < 25) continue;
       await Future<void>.delayed(Duration.zero);
-      if (!mounted) return;
+      if (!mounted || run != _run) return;
       if (shown.elapsedMilliseconds > 500) {
         setState(() => _part = r.looked / r.occurrences);
         shown.reset();
       }
       watch.reset();
     }
+    if (!mounted || run != _run) return;
     setState(() => _found = last);
   }
 

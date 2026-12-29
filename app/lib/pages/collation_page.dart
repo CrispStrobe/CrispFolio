@@ -20,23 +20,30 @@ import 'reader_page.dart';
 /// its own `edition` layer.
 const _selfEditionChoice = ':edition';
 
+String _baseLanguage(String language) {
+  final dash = language.indexOf('-');
+  return dash < 0 ? language : language.substring(0, dash);
+}
+
+bool _isWitness(PackInfo p, PackInfo pack, String packLanguage) =>
+    p.id != pack.id &&
+    p.references != 'lexicon' &&
+    p.references != 'forms' &&
+    p.references != crossReferences &&
+    (p.references == 'commentary') == (pack.references == 'commentary') &&
+    _baseLanguage(p.language) == packLanguage &&
+    !Shelf.isMachine(p.id);
+
 /// The texts on [shelf] that can be another witness of the work in [pack]: those
 /// in its language. A translation has other words everywhere.
 List<PackInfo> _witnesses(Shelf shelf, PackInfo pack) {
-  String language(PackInfo p) => p.language.split('-').first;
+  final packLanguage = _baseLanguage(pack.language);
   // The likeliest first, since the first is compared at once.
   int distance(PackInfo p) =>
       (p.author == pack.author ? 0 : 2) + (p.references == pack.references ? 0 : 1);
   return [
     for (final p in shelf.packs)
-      if (p.id != pack.id &&
-          p.references != 'lexicon' &&
-          p.references != 'forms' &&
-          p.references != crossReferences &&
-          (p.references == 'commentary') == (pack.references == 'commentary') &&
-          language(p) == language(pack) &&
-          !Shelf.isMachine(p.id))
-        p,
+      if (_isWitness(p, pack, packLanguage)) p,
   ]..sort((a, b) {
     final d = distance(a) - distance(b);
     return d != 0 ? d : a.shownTitle.compareTo(b.shownTitle);
@@ -45,10 +52,11 @@ List<PackInfo> _witnesses(Shelf shelf, PackInfo pack) {
 
 /// Whether [pack] can be collated either against its own `edition` layer, against a manuscript or a
 /// stage of which it tells, or against another installed literary text on [shelf].
-bool canCollate(Shelf shelf, Pack pack) =>
-    pack.layerNames.contains(editionLayer) ||
-    TextStates.mayBeIn(pack) ||
-    _witnesses(shelf, pack.info).isNotEmpty;
+bool canCollate(Shelf shelf, Pack pack) {
+  if (pack.layerNames.contains(editionLayer) || TextStates.mayBeIn(pack)) return true;
+  final info = pack.info, packLanguage = _baseLanguage(info.language);
+  return shelf.packs.any((p) => _isWitness(p, info, packLanguage));
+}
 
 /// Compares two witnesses or editions of a work (or a pack's diplomatic text
 /// against its `edition` layer) word by word using [collateWitnesses].
@@ -86,13 +94,57 @@ class _CollationPageState extends State<CollationPage> {
   /// Counts the comparisons, so that one that was left stops.
   int _turn = 0;
 
-  List<({String id, String label})> _choices(Shelf shelf) => [
-    if (widget.pack.layerNames.contains(editionLayer))
-      (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
-    for (final p in _witnesses(shelf, widget.pack.info)) (id: p.id, label: p.shownTitle),
-    for (final s in TextStates.of(widget.pack).states.values)
-      (id: stateId(widget.pack.info.id, s.id), label: stateLabel(s.id, s.label)),
-  ];
+  (Pack, List<PackInfo>, String, List<({String id, String label})>)? _optionsCache;
+  (CollationReport?, bool, CollationKind?, List<CollationFlag>, List<CollationKind>)? _viewCache;
+
+  List<({String id, String label})> _choices(Shelf shelf) {
+    final pack = widget.pack, packs = shelf.packs, language = appLanguage;
+    if (_optionsCache case (final cachedPack, final cachedPacks, final cachedLanguage, final cached)
+        when identical(cachedPack, pack) &&
+            identical(cachedPacks, packs) &&
+            cachedLanguage == language) {
+      return cached;
+    }
+    final options = [
+      if (pack.layerNames.contains(editionLayer))
+        (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
+      for (final p in _witnesses(shelf, pack.info)) (id: p.id, label: p.shownTitle),
+      for (final s in TextStates.of(pack).states.values)
+        (id: stateId(pack.info.id, s.id), label: stateLabel(s.id, s.label)),
+    ];
+    _optionsCache = (pack, packs, language, options);
+    return options;
+  }
+
+  ({List<CollationFlag> visible, List<CollationKind> activeKinds}) _viewFor(
+    CollationReport? report,
+  ) {
+    final cached = _viewCache;
+    if (cached != null &&
+        identical(cached.$1, report) &&
+        cached.$2 == _showSpelling &&
+        cached.$3 == _kind) {
+      return (visible: cached.$4, activeKinds: cached.$5);
+    }
+    final visible = report == null
+        ? const <CollationFlag>[]
+        : _showSpelling && _kind == null
+        ? report.flags
+        : [
+            for (final f in report.flags)
+              if ((_showSpelling || f.kind != CollationKind.spelling) &&
+                  (_kind == null || f.kind == _kind))
+                f,
+          ];
+    final activeKinds = report == null
+        ? const <CollationKind>[]
+        : [
+            for (final k in CollationKind.values)
+              if ((report.counts[k] ?? 0) > 0 && (_showSpelling || k != CollationKind.spelling)) k,
+          ];
+    _viewCache = (report, _showSpelling, _kind, visible, activeKinds);
+    return (visible: visible, activeKinds: activeKinds);
+  }
 
   @override
   void didChangeDependencies() {
@@ -278,18 +330,7 @@ class _CollationPageState extends State<CollationPage> {
                   builder: (context) {
                     final data = _result, report = data?.report;
                     final isSelf = _choice == _selfEditionChoice;
-                    final visible = [
-                      for (final f in report?.flags ?? const <CollationFlag>[])
-                        if ((_showSpelling || f.kind != CollationKind.spelling) &&
-                            (_kind == null || f.kind == _kind))
-                          f,
-                    ];
-                    final activeKinds = [
-                      for (final k in CollationKind.values)
-                        if ((report?.counts[k] ?? 0) > 0 &&
-                            (_showSpelling || k != CollationKind.spelling))
-                          k,
-                    ];
+                    final (:visible, :activeKinds) = _viewFor(report);
 
                     return ListView.builder(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),

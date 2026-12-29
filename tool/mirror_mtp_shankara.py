@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage individually reviewed Ambuda Śaṅkara-attributed treatises as unmodified Devanagari TEI."""
+"""Stage individually reviewed Ambuda Śaṅkara-attributed works as unmodified Devanagari TEI."""
 import argparse
 import io
 import json
@@ -121,6 +121,11 @@ def validate(r, raw, prefix=PREFIX):
         counts = {tag: len(list(body.iter(Q(tag)))) for tag in ("supplied", "choice", "quote")}
         if counts != r["editorial"]:
             raise ValueError("Editorial extent changed")
+        for name, stem in (("p", "p"), ("lg", "")):
+            nodes = list(body.iter(Q(name)))
+            if nodes != body.findall(Q(name)) or any(
+                    node.get("n") != f"{stem}{i}" for i, node in enumerate(nodes, 1)):
+                raise ValueError("Unexpected Ambuda passage addresses")
         for node in body.iter(Q("supplied")):
             if len(node) or not re.fullmatch(r"[।॥०-९\s]+", node.text or ""):
                 raise ValueError("Unreviewed supplied reading")

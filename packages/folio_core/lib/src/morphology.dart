@@ -1,5 +1,8 @@
 import 'universal.dart';
 
+const _morphCacheLimit = 1024;
+final _morphCache = <(String, String), String?>{};
+
 /// Explains a morphology code in words, or returns null if any part of it is
 /// unknown. Four schemes occur in the texts:
 ///
@@ -7,13 +10,19 @@ import 'universal.dart';
 /// * Septuagint (CCAT): `3AAI-S--`
 /// * Hebrew and Aramaic (Open Scriptures): `Vqp3ms`, `Ncfsa`
 /// * Universal Dependencies, any language: `Case=Nom|Number=Sing`
-String? explainMorphology(String code, String language) => switch (language) {
-  _ when code.contains('=') => explainFeatures(code),
-  'grc' => _ccat(code) ?? _robinson(code),
-  'hbo' => _hebrew(code, _hebrewStems),
-  'arc' => _hebrew(code, _aramaicStems),
-  _ => null,
-};
+String? explainMorphology(String code, String language) {
+  if (code.contains('=')) return explainFeatures(code);
+  final key = (code, language);
+  if (_morphCache.containsKey(key)) return _morphCache[key];
+  final result = switch (language) {
+    'grc' => _ccat(code) ?? _robinson(code),
+    'hbo' => _hebrew(code, _hebrewStems),
+    'arc' => _hebrew(code, _aramaicStems),
+    _ => null,
+  };
+  if (_morphCache.length >= _morphCacheLimit) _morphCache.clear();
+  return _morphCache[key] = result;
+}
 
 const _persons = {'1': '1st person', '2': '2nd person', '3': '3rd person'};
 const _numbers = {'S': 'singular', 'P': 'plural', 'D': 'dual'};
@@ -59,6 +68,7 @@ String shortMorphology(String code) => !code.contains('=')
     : [for (final f in code.split('|')) f.substring(f.indexOf('=') + 1)].join('.');
 
 final _verb = RegExp(r'^2?([PIFARL])([AMPEDON])([ISOMNP])$');
+final _finite = RegExp(r'^([123])([SPD])$');
 final _nominal = RegExp(r'^([123])?([SP])?([NGDAV])([SPD])([MFN])?$');
 
 String? _robinson(String code) {
@@ -74,12 +84,11 @@ String? _robinson(String code) {
     next = 2;
     if (parts.length > 2) {
       final ending = parts[2];
-      final finite = RegExp(r'^([123])([SPD])$').firstMatch(ending);
-      final nominal = _nominal.firstMatch(ending);
+      final finite = _finite.firstMatch(ending);
       if (finite != null) {
         out.add('${_persons[finite[1]]} ${_numbers[finite[2]]}');
         next = 3;
-      } else if (nominal != null) {
+      } else if (_nominal.firstMatch(ending) case final nominal?) {
         out.add(_declension(nominal));
         next = 3;
       }
@@ -205,10 +214,10 @@ String? _hebrew(String code, Map<String, String> stems) {
   // Demonstratives leave the person open: `Pdxms`.
   if (rest.startsWith('x') && rest.length == 3 && code[0] == 'P') rest = rest.substring(1);
   if (rest.isEmpty) return out.join(', ');
-  final finite = _semiticFinite.firstMatch(rest), nominal = _semiticNominal.firstMatch(rest);
+  final finite = _semiticFinite.firstMatch(rest);
   if (finite != null) {
     out.add('${_persons[finite[1]]} ${_semiticGenders[finite[2]]} ${_semiticNumbers[finite[3]]}');
-  } else if (nominal != null) {
+  } else if (_semiticNominal.firstMatch(rest) case final nominal?) {
     final ending = [
       ?_semiticGenders[nominal[1]],
       ?_semiticNumbers[nominal[2]],

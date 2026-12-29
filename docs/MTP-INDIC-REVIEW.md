@@ -46,3 +46,17 @@ Four Śrīveṅkaṭeśa hymns from the 1943 Tirupati edition and 35 hymns tradi
 The [second CC0 batch](../tool/mtp_ambuda_a02.json) adds six texts from the 1938 Adyar edition and three from the 1948 Nirṇaya Sāgar edition. The nine transcriptions are Advaita, Allā, Kālikā, Śrīvidyātāraka, Vajrasūcikā, Tripurā, Nārāyaṇātharvaśira, Vaṭuka and Nīlarudra. Allā follows the title in this digital edition. The catalogue category implies no judgment about a work’s date or traditional authority.
 
 All nine are first-pass proofing exports. Together they retain nine editorial correction pairs. The reader fetches the original files unchanged from [HF revision 3141b87](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/3141b87a16f4ced4cb097ee2f481775aef0644a3). The [remaining 39 candidates](../tool/mtp_ambuda_holds.json) need collation or further review. No held file is offered. Run `python tool/mirror_mtp_ambuda.py --batch a02 --verify-revision 3141b87a16f4ced4cb097ee2f481775aef0644a3` to verify the complete batch again.
+
+## Additional works attributed to Śaṅkara · 29 December 2026
+
+The [second Śaṅkara batch](../tool/mtp_shankara_a02.json) includes ten more first-pass Sanskrit transcriptions from the Sri Vani Vilas Press edition (1910, volumes 15–18). Ambuda declares CC0 separately in the XML and download metadata. Attribution follows the edition. The texts have not received independent collation.
+
+| Works | Explicit addresses |
+|---|---|
+| Aparokṣānubhūti, Ekaślokī, Tattvopadeśa, Praśnottararatnamālikā | 144, 1, 87 and 67 stanzas |
+| Subrahmaṇyabhujaṅga, Annapūrṇāṣṭaka, Yamunāṣṭaka (1), Śivānandalaharī, Śivapādādikeśāntavarṇanastotra | 33, 12, 8, 100 and 41 stanzas |
+| Pañcīkaraṇa | Eight prose paragraphs, p1 through p8 |
+
+Each numbered verse group opens as one passage. These local addresses do not establish correspondence to a translation. Earlier packs retain their original anchors. The XML preserves editorial alternatives. This batch admits supplied spacing, punctuation and Devanagari numerals. Nine other first-pass candidates remain outside the selection because of missing colophons, notes, unclear readings or mixed script.
+
+Run `python tool/mirror_mtp_shankara.py --batch a02 --verify-revision bb1eaf862a2ac6b7e3a633ce8a2b2d26bd3b23d7` to check the immutable files, registry, catalogue and manifest.

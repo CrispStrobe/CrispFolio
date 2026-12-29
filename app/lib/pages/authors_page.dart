@@ -109,21 +109,43 @@ class AuthorPage extends StatefulWidget {
   State<AuthorPage> createState() => _AuthorPageState();
 }
 
+typedef _IndexedWork = ({CorpusWork work, List<String> names});
+
 class _AuthorPageState extends State<AuthorPage> {
   String _query = '';
+  (AuthorGroup<CorpusText>, String, List<_IndexedWork>)? _indexCache;
+
+  List<_IndexedWork> _indexedWorks() {
+    final author = widget.author, language = appLanguage;
+    if (_indexCache case (final cachedAuthor, final cachedLanguage, final indexed)
+        when identical(cachedAuthor, author) && cachedLanguage == language) {
+      return indexed;
+    }
+    final indexed = [
+      for (final w in author.works)
+        (
+          work: w,
+          names: [
+            plainName(w.shownTitle),
+            for (final t in w.translators) plainName(t),
+            for (final t in w.variants) plainName(t.facts.title),
+          ],
+        ),
+    ];
+    _indexCache = (author, language, indexed);
+    return indexed;
+  }
 
   @override
   Widget build(BuildContext context) {
     final words = FolioWords.of(context), works = widget.author.works;
     final query = plainName(_query);
-    final found = [
-      for (final w in works)
-        if (query.isEmpty ||
-            plainName(w.shownTitle).contains(query) ||
-            w.translators.any((t) => plainName(t).contains(query)) ||
-            w.variants.any((t) => plainName(t.facts.title).contains(query)))
-          w,
-    ];
+    final found = query.isEmpty
+        ? works
+        : [
+            for (final entry in _indexedWorks())
+              if (entry.names.any((n) => n.contains(query))) entry.work,
+          ];
     return Scaffold(
       appBar: AppBar(title: Text(shownAuthor(widget.author.author))),
       bottomNavigationBar: const StatusBar(),
@@ -168,14 +190,39 @@ class _AuthorPageState extends State<AuthorPage> {
 }
 
 /// A work in all its languages, editions and translations.
-class WorkPage extends StatelessWidget {
+class WorkPage extends StatefulWidget {
   const WorkPage(this.work, {super.key});
 
   final CorpusWork work;
 
   @override
+  State<WorkPage> createState() => _WorkPageState();
+}
+
+class _WorkPageState extends State<WorkPage> {
+  Shelf? _shelf;
+  CorpusWork? _work;
+  Future<List<(CorpusWork, CorpusText?)?>>? _related;
+  Future<Corpus<CorpusText>>? _corpus;
+
+  void _syncFutures(Shelf shelf) {
+    final work = widget.work;
+    if (identical(_shelf, shelf) && identical(_work, work)) return;
+    _shelf = shelf;
+    _work = work;
+    _related = work.relatedIds.isNotEmpty
+        ? Future.wait<(CorpusWork, CorpusText?)?>([
+            for (final id in work.relatedIds) knownText(shelf, id),
+          ])
+        : null;
+    _corpus = work.book != null ? corpusFor(shelf) : null;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
+    final work = widget.work;
+    _syncFutures(shelf);
     return PageFrame(
       title: work.shownTitle,
       children: [
@@ -183,9 +230,9 @@ class WorkPage extends StatelessWidget {
         if (work.author != work.title && work.author.isNotEmpty)
           Text(shownAuthor(work.author), style: Theme.of(context).textTheme.titleMedium),
         WorkTexts(work),
-        if (work.relatedIds.isNotEmpty)
-          FutureBuilder(
-            future: Future.wait([for (final id in work.relatedIds) knownText(shelf, id)]),
+        if (_related case final related?)
+          FutureBuilder<List<(CorpusWork, CorpusText?)?>>(
+            future: related,
             builder: (context, snapshot) {
               final texts = snapshot.data?.map((row) => row?.$2).whereType<CorpusText>().toList();
               if (texts == null || texts.isEmpty) return const SizedBox.shrink();
@@ -199,9 +246,9 @@ class WorkPage extends StatelessWidget {
             },
           ),
         // Whoever looks for a translation of Genesis finds it in a Bible.
-        if (work.book != null)
-          FutureBuilder(
-            future: corpusFor(shelf),
+        if (_corpus case final corpusFuture?)
+          FutureBuilder<Corpus<CorpusText>>(
+            future: corpusFuture,
             builder: (context, corpus) =>
                 switch (corpus.data?.authors.firstOrNull?.works.firstOrNull) {
                   final bible? when bible.title == bibleAuthor => Column(

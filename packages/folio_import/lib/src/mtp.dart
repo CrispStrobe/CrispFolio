@@ -4,11 +4,47 @@ import 'package:xml/xml.dart';
 import 'report.dart';
 import 'tei.dart';
 
+// These editions have a single series of numbered verse groups or prose
+// paragraphs. Keep the existing line addresses of previously shipped packs.
+const _numberedAmbuda = {
+  'mtp-sanskrit-a.shankara.subrahmanyabhujangam',
+  'mtp-sanskrit-a.shankara.annapurnashtakam',
+  'mtp-sanskrit-a.shankara.yamunashtakam-1',
+  'mtp-sanskrit-a.shankara.shivanandalahari',
+  'mtp-sanskrit-a.shankara.shivapadadikeshantavarnanastotram',
+  'mtp-sanskrit-a.shankara.aparokshanubhuti',
+  'mtp-sanskrit-a.shankara.ekashloki',
+  'mtp-sanskrit-a.shankara.pancikaranam',
+  'mtp-sanskrit-a.shankara.tattvopadesha',
+  'mtp-sanskrit-a.shankara.prashnottararatnamalika',
+};
+
+void _groupVerses(XmlElement text) {
+  final groups = text.descendantElements.where((e) => e.localName == 'lg').toList();
+  final seen = <String>{};
+  for (final group in groups) {
+    final n = group.getAttribute('n');
+    if (n == null || !RegExp(r'^[1-9]\d*$').hasMatch(n) || !seen.add(n)) {
+      throw const FormatException('Missing or ambiguous Ambuda verse number');
+    }
+    // A TEI line group is one addressable stanza here. Leave the line
+    // elements inside it so the TEI importer retains all editorial markup.
+    group.replace(
+      XmlElement(XmlName('ab'), [
+        XmlAttribute(XmlName('n'), n),
+      ], group.children.map((node) => node.copy())),
+    );
+  }
+}
+
 /// Retain translator notes and canonical divisions. The preface and other
 /// unnumbered prose must never acquire a fabricated book or section number.
 ImportResult importMtp(String source, PackInfo info) {
   if (info.id == 'tlg0016.tlg001.macaulay-eng1') {
     return importTei(source, info, cited: true);
+  }
+  if (_numberedAmbuda.contains(info.id)) {
+    return importTei(source, info, cited: true, prepare: _groupVerses);
   }
   final patanjali = info.id == 'mtp-sanskrit-b.patanjali.yogasutra-with-bhasya';
   final bhoja = info.id == 'mtp-sanskrit-b.bhoja.rajamartanda';

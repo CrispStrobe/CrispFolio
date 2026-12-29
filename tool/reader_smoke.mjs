@@ -132,6 +132,7 @@ try {
     ['library', '31 books'],
     ['library-names', '31 books, names'],
     ['broader', 'broader books'],
+    ['expanded', 'expanded POS'],
   ]) {
     await page.keyboard.press('Control+a');
     await page.keyboard.type('nlp-he-v3-biblical-' + variant, {delay: 65});

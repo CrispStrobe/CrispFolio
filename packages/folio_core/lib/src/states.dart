@@ -47,12 +47,26 @@ class TextState {
 
   String get sign => siglum ?? id;
 
+  static final _letterOrNumber = RegExp(r'[\p{L}\p{N}]', unicode: true);
+
+  static bool _startsWithSign(String name, String sign) {
+    if (!name.startsWith(sign)) return false;
+    if (name.length == sign.length) return true;
+    final next = name.codeUnitAt(sign.length);
+    if (next < 0x80) {
+      final isAsciiAlnum =
+          (next >= 0x30 && next <= 0x39) ||
+          (next >= 0x41 && next <= 0x5A) ||
+          (next >= 0x61 && next <= 0x7A);
+      return !isAsciiAlnum;
+    }
+    return _letterOrNumber.matchAsPrefix(name, sign.length) == null;
+  }
+
   /// Sign and name in one line: `M · Codex Mediceus`. Some names begin with the sign.
   String get label => switch (name) {
     null => sign,
-    final name
-        when RegExp('^${RegExp.escape(sign)}(?![\\p{L}\\p{N}])', unicode: true).hasMatch(name) =>
-      name,
+    final name when _startsWithSign(name, sign) => name,
     final name => '$sign · $name',
   };
 
@@ -169,7 +183,7 @@ class VariationPlace {
   /// The words of [pack] that stand here.
   String wordsOf(Pack pack) {
     if (end <= start) return '';
-    final text = pack.text(start, end), last = pack.layer('text')!.value(end - 1);
+    final text = pack.text(start, end), last = pack._textLayer!.value(end - 1);
     final whole = text.lastIndexOf(last) + last.length;
     final first = (from ?? 0).clamp(0, whole);
     return text.substring(first, (to ?? whole).clamp(first, whole));
@@ -244,7 +258,7 @@ class TextStates {
       : _statesOf(pack);
 
   /// Whether there may be states in [pack]. Which ones, it takes longer to find.
-  static bool mayBeIn(Pack pack) =>
+  static bool mayBeIn(Pack pack) => _mayBeIn[pack] ??=
       pack.info.references != 'commentary' &&
       (pack.states.isNotEmpty ||
           pack.annotations.any(
@@ -255,6 +269,7 @@ class TextStates {
 
   /// It takes a moment to find them in a long text, and a page may ask often.
   static final _known = Expando<TextStates>();
+  static final _mayBeIn = Expando<bool>();
 
   /// What [state] has at [place], and how we know it.
   (VariantReading?, StateBasis) readingOf(String state, VariationPlace place) {
@@ -358,7 +373,7 @@ class TextStates {
   List<StateRun> textOf(Pack pack, int passage, String state) {
     final start = pack.start(passage), end = pack.end(passage);
     final written = StringBuffer(pack.lead(passage)), at = <int>[], ends = <int>[];
-    final words = pack.layer('text')!, after = pack.layer('after')!;
+    final words = pack._textLayer!, after = pack._afterLayer!;
     for (var t = start; t < end; t++) {
       at.add(written.length);
       written.write(words.value(t));
@@ -516,9 +531,11 @@ class TextStates {
   }
 }
 
+final _stateSpaces = RegExp(r'\s+');
+
 /// The words of [runs] one after the other, with single spaces.
 String stateText(Iterable<StateRun> runs) =>
-    runs.map((r) => r.text).join().replaceAll(RegExp(r'\s+'), ' ').trim();
+    runs.map((r) => r.text).join().replaceAll(_stateSpaces, ' ').trim();
 
 /// [stateText] with signs: `⟨?words⟩` where the edition does not say what the state has, `⟨…⟩` for a gap.
 String markedStateText(Iterable<StateRun> runs) => stateText([
