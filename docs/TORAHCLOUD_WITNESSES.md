@@ -98,12 +98,12 @@ Open the Hebrew base text and select the corresponding *Sources and References* 
 
 | Hebrew text | Notes linked | Distinct paragraphs | Notes left unlinked |
 | --- | ---: | ---: | ---: |
-| Likkutei Torah | 9,726 | 3,141 | 12,743 |
-| Torah Ohr | 3,571 | 1,607 | 4,068 |
+| Likkutei Torah | 10,144 | 3,141 | 12,325 |
+| Torah Ohr | 3,732 | 1,607 | 3,907 |
 
 The base text groups paragraphs by discourse, while the reference volumes group notes by page. Matching numbers can point to unrelated material. The [auditor](../tool/audit_chabad_notes.py) instead looks for a note’s full bold opening quotation within the named section. It requires at least three words and ten Hebrew letters after normalization. The first pass requires a unique paragraph. A different nearby quotation on the same source page must support the order. The auditor rejects conflicting nearby matches. Two explicitly listed heading variants cover Shemini Atzeret and Megillat Esther.
 
-The [report](../tool/chabad_notes_review.json) counts abstentions by reason. The index contains address pairs only. A second pass recovers 289 Likkutei Torah and 57 Torah Ohr notes with repeated quotations. Both immediately adjacent notes must already have independent links to the same paragraph on the same source page. Each of the three distinct quotations must occur exactly once in that paragraph, in order without overlap. Recovered links cannot support further matches.
+The [report](../tool/chabad_notes_review.json) counts abstentions by reason. The index contains address pairs only. A second pass checks runs of one to three consecutive notes between independently accepted anchors on the same page. It considers complete repeated quotations and two-word quotations of at least ten Hebrew letters. The anchors must point to a single paragraph or adjacent numbered paragraphs within the same discourse. Every quotation including both anchors must occur exactly once in this window, in order without overlap. Recovered links cannot support further matches. This adds 579 candidates beyond the previous single-note rule and preserves all 13,297 earlier links.
 
 The reader requires the registered Hebrew editions and unambiguous populated addresses. Reversibility verifies the lookup mechanics. Scholarly validation of these candidate links is pending. Sentence refinement and automatic scrolling remain disabled for commentary links.
 
@@ -111,6 +111,8 @@ Run from the repository root with the four files under their original dataset pa
 
 ```sh
 python tool/audit_chabad_notes.py PAYLOAD_ROOT
+# Optional independent HTML check with lxml 6.1.1
+python tool/check_chabad_quotes.py PAYLOAD_ROOT
 dart run tool/verify_judaica_navigation.dart --commentary-only PAYLOAD_ROOT
 ```
 
