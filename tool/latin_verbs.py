@@ -142,6 +142,18 @@ def features(pos, tags, kind):
     return "|".join(parts)
 
 
+# Less frequent WORDS records attested in Vulgate coverage review.
+# Keep the original ranking and limit the exception by part of speech.
+BIBLICAL_F = {
+    "N": {
+        "adflictio", "afflictio", "aggaeus", "azotus", "baculus", "botrus",
+        "buccella", "contritio", "dilectio", "habitaculum", "hebdomada",
+        "incredulitas",
+    },
+    "ADJ": {"azymus", "leviticus", "muratus", "occidentalis", "odibilis"},
+}
+
+
 def entries(lines):
     for line in lines:
         fields = line[76:100].split()
@@ -149,13 +161,15 @@ def entries(lines):
             continue
         pos = fields[0]
         freq = line[106]
-        if freq not in "ABCDE":
+        if freq not in "ABCDEF" or (freq == "F" and pos not in BIBLICAL_F):
             continue
         stems = tuple(line[i : i + 19].strip().lower() for i in range(0, 76, 19))
         if pos not in SLOTS:
             yield stems, pos, "", "", freq
             continue
         code, kind = "".join(fields[1:3]), fields[3]
+        if freq == "F" and lemma_for(stems, pos, code, kind) not in BIBLICAL_F[pos]:
+            continue
         # ORD records carry the ordinal in slot one. Mixed numeral
         # records use slot two, and slot four for the adverbial stem.
         if pos == "NUM" and kind in ("X", "ORD"):
@@ -286,6 +300,12 @@ def generate(lines, rules):
                     attrs = features(category, tags, kind)
                     if attrs is not None:
                         forms[stem].add((ending, attrs))
+        # Assimilated spelling of adsumo. Retain the attested article key
+        # and the exact paradigm. Do not rewrite unrelated ass- words.
+        if pos == "V" and lemma == "adsumo":
+            for stem, variants in list(forms.items()):
+                if stem.startswith("adsum"):
+                    forms["as" + stem[2:]].update(variants)
         # Only selected fourth-declension nouns take -ubus.
         if pos == "N" and code == "41" and lemma in {"tribus", "arcus", "lacus", "artus", "quercus"}:
             for case in ("DAT", "ABL"):

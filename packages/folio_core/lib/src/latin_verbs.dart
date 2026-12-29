@@ -14,6 +14,20 @@ typedef _Stem = ({String stem, String lemma, int frequency, int table});
 class _Bucket {
   _Bucket(this.rows);
   final String rows;
+  // German dictionaries often cite verbs by the infinitive. Only build
+  // this reverse index on a dictionary request, never during tokenization.
+  late final byLemma = _groupByLemma();
+
+  Map<String, List<_Stem>> _groupByLemma() {
+    final groups = <String, List<_Stem>>{};
+    for (final entries in index.values) {
+      for (final entry in entries) {
+        (groups[fold(entry.lemma, 'la')] ??= []).add(entry);
+      }
+    }
+    return groups;
+  }
+
   late final index = _expand();
 
   Map<String, List<_Stem>> _expand() {
@@ -394,6 +408,35 @@ List<LatinReading> latinReadings(String word) {
   }
 
   return readings.keys.toList()..sort((a, b) => priority(a).compareTo(priority(b)));
+}
+
+/// Possible citation forms for a dictionary that indexes Latin verbs
+/// by present infinitive. Prefer the active, or passive for deponents.
+/// Only use stems and endings from the same WORDS paradigm.
+Iterable<String> latinInfinitives(String lemma) sync* {
+  final key = fold(lemma, 'la');
+  if (key.isEmpty || key.length > 48) return;
+  final candidates = <String, int>{};
+  for (final initial in {key[0], if (key == 'sum') ' '}) {
+    for (final entry in _buckets[initial]?.byLemma[key] ?? const <_Stem>[]) {
+      for (final forms in _tables[entry.table].values) {
+        for (final (suffix, id) in forms) {
+          final label = _labels[id];
+          if (label.pos != 'verb' || !label.features.startsWith('Tense=Pres|VerbForm=Inf|')) {
+            continue;
+          }
+          if (label.features.endsWith('Voice=Pass') && !key.endsWith('or')) continue;
+          final form = entry.stem + suffix;
+          candidates.update(
+            form,
+            (n) => n < entry.frequency ? n : entry.frequency,
+            ifAbsent: () => entry.frequency,
+          );
+        }
+      }
+    }
+  }
+  yield* candidates.keys.toList()..sort((a, b) => candidates[a]!.compareTo(candidates[b]!));
 }
 
 /// Preserve the original dictionary-backed active indicative query.

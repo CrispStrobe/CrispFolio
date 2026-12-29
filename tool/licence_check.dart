@@ -430,7 +430,7 @@ void main(List<String> arguments) {
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
       // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
-          '199febc3da444d8877e367764084c93f4c3f8ae468bade37cdc9cdfb71c29b99') {
+          '5833aeb3ef50cd67f8f5eda20a4216f0bc9dfaedf8ee2bed26f927514fd16a45') {
         problems.add('$path: review regenerated Latin data and its licence');
       }
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {

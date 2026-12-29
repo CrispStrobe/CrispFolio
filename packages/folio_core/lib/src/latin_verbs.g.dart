@@ -1610,6 +1610,8 @@ adflictatio E10
 adflictation E9=adflictatio
 adflictator E5
 adflictāv A7=adflicto
+adflictio F10
+adfliction F9=adflictio
 adflig A19o
 adflix A7=adfligo
 adflu B19o
@@ -3103,6 +3105,8 @@ afflictatio E10
 afflictation E9=afflictatio
 afflictator E5
 afflictāv A7=afflicto
+afflictio F10
+affliction F9=afflictio
 afflig A19o
 afflix A7=affligo
 afflu B19o
@@ -3173,6 +3177,7 @@ ageri E2us
 aget E6o
 agetat E8=ageto
 agetāv E7=ageto
+aggae F2us
 aggaud E12eo
 aggem E19o
 aggener E6o
@@ -5774,6 +5779,9 @@ assult C6o
 assult E3us
 assultat C8=assulto
 assultāv C7=assulto
+assum A19=adsumo
+assumps A7=adsumo
+assumpt A8=adsumo
 assumptio C10
 assumption C9=assumptio
 assumptiv E4us
@@ -6410,11 +6418,13 @@ axill E11a
 axis B15
 axungi E11a
 azimuth E18um
+azot F48us
 azur E11a
 azur E18um
 azure C4us
 azuri E18um
 azym E18um
+azym F4us
 
 b D103us
 baal E13
@@ -6454,6 +6464,7 @@ bacterial E16is
 bactericid E4us
 bacteriolog E2us
 bacul C18um
+bacul F2us
 badi E4us
 baet E19o
 baetic D11a
@@ -7102,6 +7113,8 @@ boton E14=boto
 boton E6o
 botonat E8=botono
 botonāv E7=botono
+botr F3us
+botr F48us
 botronat E3us
 botul D2us
 botulism E2us
@@ -7228,6 +7241,7 @@ bubulin E4us
 bucal E45e
 bucale E22
 bucc B11a
+buccell F11a
 buccellat C18um
 buccin C11a
 buccin E6o
@@ -13187,6 +13201,8 @@ contristation E9=contristatio
 contristāv B7=contristo
 contrit B8=contero
 contrit C4us
+contritio F10
+contrition F9=contritio
 contriv B7=contero
 controvers C4us
 controvers E8=controverto
@@ -16541,6 +16557,8 @@ dilect B3us
 dilect C4us
 dilect B8=diligo
 dilecti C30=dilectus
+dilectio F10
+dilection F9=dilectio
 dilectissi C31=dilectus
 dilex B7=diligo
 dilexio D10
@@ -21747,6 +21765,7 @@ habit A8=habeo
 habit A6o
 habit B3us
 habitabil D16is
+habitacul F18um
 habitans E53
 habitant E62=habitans
 habitat A8=habito
@@ -21880,6 +21899,7 @@ haustr E18um
 haut C20
 he E13
 heb C12eo
+hebdomad F11a
 hebdomad C9=hebdomas
 hebdomas C10
 heben D95us
@@ -23471,6 +23491,8 @@ increbresc D19o
 increbru D7=increbresco
 incredibil B16is
 incredul D4us
+incredulitas F10
+incredulitat F9=incredulitas
 increment D18um
 incrementabiliter E20
 increp B6o
@@ -26364,6 +26386,7 @@ levit D72a
 levitas D10
 levitat D9=levitas
 leviter C20
+levitic F4us
 leuncul E2us
 lex A10
 lexical E16is
@@ -28463,6 +28486,7 @@ mur A2us
 mur B62=mus
 muraen D11a
 mural D16is
+murat F4us
 mureleg E2us
 muren D11a
 murex D15
@@ -29797,6 +29821,7 @@ occidens C15
 occidens E43
 occident E44=occidens
 occident C54=occidens
+occidental F16is
 occidio D10
 occidion D9=occidio
 occidu D4us
@@ -29908,6 +29933,7 @@ odi C24=odeo
 odi C25=odeo
 odi C33o
 odi A46um
+odibil F16is
 odios C4us
 odiose D20
 odiosi C30=odiosus

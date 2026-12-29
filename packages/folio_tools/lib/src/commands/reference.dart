@@ -68,15 +68,38 @@ Future<Json> _define(Library library, Json a) async {
   final entries = {for (final word in words) word: <Json>[]};
   // A text with its own lemmatization supplies an explicit fallback order.
   // For a standalone Latin lookup, preserve homographs and mark inferred keys.
+  late final readings = latinReadings(words.first);
   late final latin = {
-    for (final reading in latinReadings(words.first))
+    for (final reading in readings)
       if (fold(reading.lemma, 'la') != fold(words.first, 'la'))
         fold(reading.lemma, 'la'): reading.lemma,
   }.values;
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
     final infer = fallbacks == null && familyOf(info.language) == 'latin';
-    for (final word in infer ? words.followedBy(latin) : words) {
+    final keys = {...words, if (infer) ...latin};
+    if (infer) {
+      // Prefer the spelling used by each dictionary. An inflected
+      // assum- form has adsumo as its WORDS key.
+      final folded = keys.map((key) => fold(key, 'la')).toSet();
+      void suggest(String key) {
+        if (folded.add(fold(key, 'la'))) keys.add(key);
+      }
+
+      if (folded.contains('adsumo') &&
+          !folded.contains('assumo') &&
+          _definitionPassages(pack, 'adsumo').isEmpty) {
+        suggest('assumo');
+      }
+      if (info.id == 'wikt-la-de') {
+        for (final lemma in readings.where((r) => r.pos == 'verb').map((r) => r.lemma).toSet()) {
+          for (final form in latinInfinitives(lemma)) {
+            suggest(form);
+          }
+        }
+      }
+    }
+    for (final word in keys) {
       final found = _definitionPassages(pack, word).toList();
       if (found.isEmpty) continue;
       final rows = <Json>[];

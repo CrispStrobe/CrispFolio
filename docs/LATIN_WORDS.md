@@ -14,7 +14,8 @@ The upstream permission for program and data is in [NOTICE](../NOTICE).
 Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN /path/to/INFLECTS.LAT`.
 The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
-a small supplement of biblical forms. The generated index has 42,779
+a small supplement of biblical forms. The supplement includes 17 reviewed
+class F headwords and the assimilated stems of *adsumo*. The generated index has 42,805
 stem records, 157 inflection tables and 480 grammatical labels. The
 reader loads stem groups by initial letter on demand.
 
@@ -50,6 +51,44 @@ If token boundaries disagree, the full passage prediction stays visible.
 The MIT models registered in the app supply contextual word classes and
 dependencies. The optional [Latin charter layers](https://github.com/CrispStrobe/CrispNLP#use-corpus-specific-pos-lemma-and-morphology)
 use share-alike data and are outside the store build.
+
+## Checking dictionary articles
+
+On a word without a supplied lemma, the reader looks for the surface
+spelling and available dictionary headwords. It keeps exact hits first
+and labels inferred matches. *Assumpsit* links to *adsumo* in WORDS
+and can reach *assumo* when a dictionary uses that spelling. German
+Wiktionary often cites verbs by infinitive. The lookup derives *creare*
+from the conjugation tables while the grammar panel keeps *creo*.
+An explicit list of fallback keys still takes precedence.
+
+The following 24-form check uses the reader’s `define` command with
+one installed pack at a time. It compares folded headwords, allowing
+listed spelling and citation variants. It does not evaluate definitions
+or choose the correct sense in context. The sample targets known gaps
+and Genesis vocabulary. It cannot estimate whole-dictionary coverage.
+
+| Dictionary | Expected headword first | Anywhere in results |
+|---|---:|---:|
+| Whitaker’s WORDS | 22/24 | 24/24 |
+| Lewis and Short | 22/24 | 24/24 |
+| English Wiktionary | 23/24 | 24/24 |
+| German Wiktionary | 15/24 | 15/24 |
+
+For example, *principio* is itself a headword in some dictionaries.
+Its exact article can precede *principium*. Before the spelling and
+infinitive lookups, English Wiktionary found 23 expected headwords and
+German Wiktionary found 11 with the expanded morphology index.
+
+Place the verified `DICTLINE.GEN` and the three original compressed
+catalogue downloads in one local directory. Run
+`dart tool/latin_articles.dart /path/to/directory`. The tool verifies
+the inputs and prints unexpected headwords. These optional downloads
+are separate from the store build.
+
+- [Lewis and Short](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs/lewis-short.folio.gz)
+- [English Wiktionary](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/packs/wikt-la.folio.gz)
+- [German Wiktionary](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/packs/wikt-la-de.folio.gz)
 
 ## Vowel length
 
@@ -148,11 +187,14 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 599,574 of 612,221 tokens (97.9%) and 41,440 of
-46,396 distinct forms. Of all tokens, 302,551 had multiple candidates.
+yielded candidates for 600,136 of 612,221 tokens (98.0%) and 41,543 of
+46,396 distinct forms. Of all tokens, 302,861 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
-*unicuique* and *ejusdem* added 2,493 covered tokens since a42f98df. Remaining misses include proper names,
+*unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
+The new entries for *afflictio*, *habitaculum* and other class F words,
+together with *assumpsit* and related forms, added another 562 tokens
+across 103 forms. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
@@ -162,10 +204,10 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,791 / 14,091 | 97.9% |
-| First lemma matches | 12,534 / 14,091 | 89.0% |
-| Any lemma matches | 13,334 / 14,091 | 94.6% |
-| One candidate matches lemma and every selected annotation | 6,304 / 9,834 | 64.1% |
+| At least one candidate | 13,794 / 14,091 | 97.9% |
+| First lemma matches | 12,536 / 14,091 | 89.0% |
+| Any lemma matches | 13,336 / 14,091 | 94.6% |
+| One candidate matches lemma and every selected annotation | 6,306 / 9,834 | 64.1% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values

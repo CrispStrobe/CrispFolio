@@ -36,6 +36,52 @@ void main() {
     expect((await define('creavit', fallbacks: 'Deus')).single['text'], 'God');
   });
 
+  test('each Latin dictionary can use its own citation spelling', () async {
+    Pack articles(String id, List<String> heads) {
+      final pack = PackBuilder(entryOf(id).info());
+      for (final head in heads) {
+        pack.passage(head);
+        pack.token(head, layers: {'lemma': head});
+        pack.token('definition');
+      }
+      return Pack.open(pack.build());
+    }
+
+    final shelf = MemoryLibrary([
+      articles('wikt-la-de', ['creare', 'dicere', 'ferre', 'facere', 'loqui']),
+      articles('wikt-la', ['assumo', 'creo']),
+      articles('whitaker-la', ['adsumo', 'creo']),
+    ]);
+    Future<List<Json>> lookup(String word, {String? fallbacks}) async {
+      final result = await commands.singleWhere((c) => c.name == 'define')(shelf, {
+        'word': word,
+        'language': 'la',
+        'fallbacks': ?fallbacks,
+      });
+      return (result['entries'] as List).cast<Json>();
+    }
+
+    for (final (word, head) in [
+      ('creavit', 'creare'),
+      ('dixitque', 'dicere'),
+      ('ferebatur', 'ferre'),
+      ('fecerunt', 'facere'),
+      ('loquitur', 'loqui'),
+    ]) {
+      final german = (await lookup(word)).singleWhere((r) => r['dictionary'] == 'wikt-la-de');
+      expect(german['headword'], head);
+      expect(german['possibleMatch'], true);
+    }
+    final hits = await lookup('assumpsit');
+    expect(hits.map((e) => e['headword']), unorderedEquals(['adsumo', 'assumo']));
+    expect(hits.every((e) => e['possibleMatch'] == true), isTrue);
+    expect((await lookup('assumo')).where((e) => e['headword'] == 'assumo'), hasLength(1));
+    expect((await lookup('creavit', fallbacks: 'creo')).map((e) => e['headword']), [
+      'creo',
+      'creo',
+    ]);
+  });
+
   test('folded homographs preserve all senses, most frequent first', () async {
     for (final word in ['cælum', 'caelum', 'CAELVM']) {
       expect((await define(word)).map((row) => row['text']), ['sky', 'chisel']);

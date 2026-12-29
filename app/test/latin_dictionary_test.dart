@@ -1,5 +1,6 @@
 import 'package:crispfolio/parts/latin_dictionary.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
 import 'support.dart';
@@ -28,6 +29,22 @@ void main() {
     expect(find.textContaining("Whitaker's WORDS"), findsOneWidget);
     expect(find.textContaining('Wiktionary'), findsNothing);
     expect(shelf.has('whitaker-la'), isFalse);
+  });
+
+  testWidgets('Genesis links a finite verb to a German infinitive article', (tester) async {
+    final dictionary = PackBuilder(entryOf('wikt-la-de').info())
+      ..passage('creare')
+      ..token('creare', layers: {'lemma': 'creare'})
+      ..token('erschaffen');
+    final shelf = await shelfWith([
+      importVerseLines('In principio creavit Deus.', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+      ImportResult(dictionary),
+    ], forStore: false);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'creavit');
+    expect(find.text('creāvit · from creo'), findsOneWidget);
+    expect(find.textContaining('erschaffen', findRichText: true), findsWidgets);
+    expect((await shelf.open('vulgata')).passageText(0), 'In principio creavit Deus.');
   });
 
   testWidgets('a previous WORDS download can be updated in place once', (tester) async {
