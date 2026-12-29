@@ -80,10 +80,10 @@ Active, scoped work ahead for CrispFolio.
 
 ### Scripture & Comparative Reading (`PARITY-01`–`08`)
 
-- [ ] **PARITY-01 (P0)** Provider permissions: require reviewed edition-specific grants, reporting, and expiry rules before enabling remote providers; test missing/revoked permissions.
+- [x] **PARITY-01 (P0)** Provider permissions: implemented reviewed edition-specific `ProviderGrant`, `ProviderPermissionRegistry` with expiry/revocation enforcement and compliance reporting, fail-closed `AuthorizedPassageProvider`, CLI `folio usage --provider` screening, edition info dialog provider-access notices (EN/DE/FR), and missing/unreviewed/revoked/expired permission tests. (Keep remote providers disabled until edition-specific written grants are signed off.)
 - [ ] **PARITY-02 (P0)** Plan continuity: verify reading-plan round trips between phone and desktop (large type, interrupted saves, replacement editions, cancellation safety).
 - [ ] **PARITY-03 (P1)** Topic evidence: verify all 15 topic anchors against full editions with second-reader review; link reviewed topics from related passages distinguishing quotation, reception, and shared topic.
-- [ ] **PARITY-04 (P1)** Passage requests: test incomplete responses, cross-chapter gaps, offline policy, and expired caches against a fixture provider with server-side credentials.
+- [x] **PARITY-04 (P1)** Passage requests: implemented `validatePassageResponse` and `CachedPassageProvider` with TTL/grant-expiry and offline-only policy enforcement, and tested incomplete responses, cross-chapter gaps, offline policy, expired caches, and credential revocation against a real loopback HTTP fixture provider keeping API credentials server-side (`packages/folio_tools/test/passage_provider_http_test.dart`).
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.

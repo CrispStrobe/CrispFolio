@@ -413,6 +413,12 @@ Future<void> showAbout(
                   }),
                   '${trMessage(e.value.status.name)} · ${trMessage(e.value.reason)}',
                 ),
+              line(
+                tr('Provider access'),
+                pack != null
+                    ? tr('Local edition · no remote provider grant required')
+                    : tr('Remote providers require an active reviewed edition grant'),
+              ),
               Text(
                 tr(
                   'Licence metadata only; check edition, territory and provider terms separately.',
