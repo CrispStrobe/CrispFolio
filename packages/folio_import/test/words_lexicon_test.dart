@@ -109,7 +109,7 @@ void main() {
   test('derived WORDS articles preserve cardinal, ordinal, adverb and compound keys', () {
     String row(String stems, String tags, String gloss) {
       final fields = stems.split(' ').map((s) => s.padRight(19)).join().padRight(76);
-      return '${fields}${tags.padRight(24)}X X X A O $gloss';
+      return '$fields${tags.padRight(24)}X X X A O $gloss';
     }
 
     final result = importWordsLexicon(
