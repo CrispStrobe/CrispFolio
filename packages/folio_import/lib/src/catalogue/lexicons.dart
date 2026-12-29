@@ -177,6 +177,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
+  _dodsonLexicon,
   _perseusLexicon(
     31,
     'lsj-full',
