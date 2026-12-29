@@ -81,6 +81,8 @@ class CatalogAudit(unittest.TestCase):
 
     def test_published_editions_match_their_receipts(self):
         from otzar_index import BATCHES
+        from judaica_rights_holds import holds, pinned_held
+        held = holds(Path("tool"))
 
         rows = list(verify_catalog.entries())
         for prefix, batches in [
@@ -101,6 +103,10 @@ class CatalogAudit(unittest.TestCase):
                     published = json.loads(Path(f"tool/{batch}_published.json").read_text())
                     revision, items = published["revision"], published["files"]
                 for item in items:
+                    if prefix == "otzar-":
+                        typ = "otzar-dicta" if item["provider"] == "dicta" else "otzar-etext-" + item["tier"].lower()
+                        if pinned_held(held, typ + "." + item["id"], item):
+                            continue
                     if existing := item.get("reader_registered"):
                         # A separately catalogued edition must have identical bytes.
                         name = existing.split(".", 1)[0].replace("-", "_")

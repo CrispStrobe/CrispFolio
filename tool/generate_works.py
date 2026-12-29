@@ -1494,8 +1494,12 @@ def sefaria_vocalized():
 
 def sefaria_files(collection, snapshot='sefaria_bible_works'):
     data = json.loads(read(f'{HERE}/tool/{snapshot}.json'))
+    rights = runpy.run_path(f'{HERE}/tool/judaica_rights_holds.py')
+    holds = rights['holds'](f'{HERE}/tool')
     for w in data['works']:
         if w['collection'] != collection:
+            continue
+        if rights['direct_held'](holds, f"{collection}.{w['id']}", w):
             continue
         w['files'] = {code: {**data.get('usual', {}), **f} for code, f in w['files'].items()}
         # Beside a file without a name, there is only the text that it explains, for the places.

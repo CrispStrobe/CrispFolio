@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -26,6 +27,8 @@ def rows(collection, root=ROOT):
     if collection not in ("judaica-etext-a", "judaica-etext-b"):
         raise ValueError("unknown Judaica tier")
     tier = collection[-1].upper()
+    rights = runpy.run_path(str(ROOT / "tool" / "judaica_rights_holds.py"))
+    held = rights["holds"](root / "tool")
     receipts = (("torahcloud_editions.json", "torahcloud_revision.json"),
                 ("judaica_witnesses.json", "judaica_witnesses_revision.json"))
     seen = set()
@@ -36,6 +39,8 @@ def rows(collection, root=ROOT):
             if r["id"] in seen:
                 raise ValueError("duplicate Judaica reader id")
             seen.add(r["id"])
+            if rights["pinned_held"](held, collection + "." + r["id"], r):
+                continue
             provider = {"kaufmann-docx": "independent original DOCX-derived witness",
                         "wikisource-he": "revision-pinned Hebrew Wikisource witness",
                         "sefaria-exact": ("independent unreviewed Sefaria community translation" if r.get("quality") == "unreviewed-community-translation" else "independent Sefaria edition")}.get(r.get("kind"), "independent Sefaria edition")
