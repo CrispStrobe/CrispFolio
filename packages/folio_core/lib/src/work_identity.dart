@@ -11,6 +11,7 @@ import 'facing_columns.dart';
 import 'pack.dart';
 import 'refs.dart';
 import 'vetera_sections.dart';
+import 'source_recensions.dart';
 import 'work_parts.dart';
 import 'work_titles.dart';
 
@@ -975,6 +976,7 @@ String workKeyOf(PackInfo info) => _keyOf(factsOf(info), authorGroupOf(info), _W
 /// return `false` so the reader never offers to align them against each other.
 bool isSameWork(PackInfo a, PackInfo b) {
   if (a.id == b.id) return true;
+  if (isSourceRecensionPair(a, b)) return sharesSourceRecension(a, b);
   if (isVeteraSectionPair(a, b)) return sameVeteraWork(a, b);
   // A Bible holds each of its books.
   if (a.references == 'bible' && b.references == 'bible') return true;

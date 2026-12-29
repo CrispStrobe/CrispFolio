@@ -262,12 +262,14 @@ class ParallelIndex {
   late final _judaica = sharesJudaicaWork(source.info, target.info);
   late final _rule = _judaicaRule(source.info, target.info);
   late final _vn = isVeteraSectionPair(source.info, target.info);
+  late final _recension = isSourceRecensionPair(source.info, target.info);
   late final _reference =
       !_vn && source.info.references == 'bible' && target.info.references == 'bible';
 
   /// An omitted editorial address must stay unmapped, including in refinement.
   late final usesEditorialAddresses =
       _vn ||
+      _recension ||
       sharesWrootChunks(source.info, target.info) ||
       hasBekkerColumns(source) && hasBekkerColumns(target) && sameWork(source.info, target.info);
   late final _editorialPair = !_judaica && isRegisteredEditorialPair(source, target);
@@ -306,6 +308,7 @@ class ParallelIndex {
   int? editorialPassage(int passage) {
     if (!usesEditorialAddresses || passage < 0 || passage >= source.passageCount) return null;
     if (_vn) return veteraSectionAt(source, passage, target);
+    if (_recension) return sourceRecensionAt(source, passage, target);
     final ref = source.refs[passage];
     return target.find(ref).where((p) => target.refs[p] == ref).singleOrNull;
   }
@@ -356,6 +359,12 @@ class ParallelIndex {
       if (b <= a) return none;
       // A VN section can be an entire dialogue. Its opening is the only
       // supplied address. Do not invent several locations around its middle.
+      if (_recension) {
+        return (
+          method: 'recension-ref',
+          choices: [(passage: p, token: a, text: _preview(target, p, a))],
+        );
+      }
       if (_vn) {
         return (method: 'address', choices: [(passage: p, token: a, text: _preview(target, p, a))]);
       }
@@ -418,7 +427,7 @@ class ParallelIndex {
 
   /// Interpolate only inside the open interval between confirmed passages.
   ParallelSuggestions? betweenLinks(int i, (int, int) left, (int, int) right) {
-    if (_judaica) return null;
+    if (_judaica || _recension) return null;
     final (a, b) = left;
     final (c, d) = right;
     if (usesEditorialAddresses ||

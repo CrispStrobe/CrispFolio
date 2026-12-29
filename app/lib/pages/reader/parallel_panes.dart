@@ -47,19 +47,25 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
               'address',
               'sentence',
               'source-ref',
+              'recension-ref',
               'lexical-ref',
               'review-candidate',
             }.contains(suggestions?.method)
             ? suggestions?.choices.firstOrNull
             : null);
     if (hit == null) {
-      _notice = tr('No supported counterpart at this position.');
+      _notice = tr(
+        isSourceRecensionPair(pack.info, target.info)
+            ? 'No source-paired line in this recension.'
+            : 'No supported counterpart at this position.',
+      );
       return;
     }
     _notice = refined != null
         ? tr('Synchronized by proposed sentence match.')
         : switch (suggestions?.method) {
             'source-ref' => tr('Same source reference. The wording may differ.'),
+            'recension-ref' => tr('Source-paired lines from different recensions.'),
             'lexical-ref' => tr(
               'Same reference and similar Hebrew wording. Please check the passage.',
             ),

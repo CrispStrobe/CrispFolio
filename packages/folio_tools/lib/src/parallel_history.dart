@@ -2,6 +2,7 @@
 library;
 
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
@@ -85,7 +86,9 @@ class ParallelHistory {
   ParallelSuggestions refine(Pack a, int i, Pack b, ParallelSuggestions base) {
     if (base.method != 'position') return base;
     // An older positional result must not override an abstention.
-    if (sharesJudaicaWork(a.info, b.info)) return suggestParallel(a, i, b);
+    if (sharesJudaicaWork(a.info, b.info) || isSourceRecensionPair(a.info, b.info)) {
+      return suggestParallel(a, i, b);
+    }
     if (_links.length < 2) return base;
     final anchors = <(int, int)>[];
     for (final (x, y) in _links) {

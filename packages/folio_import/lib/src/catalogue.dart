@@ -35,6 +35,7 @@ part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
 part 'catalogue/eiw.dart';
+part 'catalogue/eiw_openiti.g.dart';
 part 'catalogue/transmission.dart';
 part 'catalogue/ocp.dart';
 part 'catalogue/ocp.g.dart';

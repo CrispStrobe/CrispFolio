@@ -2,6 +2,7 @@ import 'line_groups.dart';
 import 'numbering.g.dart';
 import 'pack.dart';
 import 'vetera_sections.dart';
+import 'source_recensions.dart';
 
 /// How an edition counts biblical verses, compared with the Hebrew and Greek
 /// texts. English Bibles, for example, begin Malachi 4 where the Hebrew has
@@ -102,6 +103,9 @@ List<int> _computeAlongside(Pack pack, int passage, Pack other) {
 
 /// [alongside] as the references of the two passages have it.
 List<int> besideByNumber(Pack pack, int passage, Pack other) {
+  if (isSourceRecensionPair(pack.info, other.info)) {
+    return [?sourceRecensionAt(pack, passage, other)];
+  }
   if (isVeteraSectionPair(pack.info, other.info)) {
     return [?veteraSectionAt(pack, passage, other)];
   }
