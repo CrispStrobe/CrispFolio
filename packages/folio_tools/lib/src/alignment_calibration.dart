@@ -262,3 +262,54 @@ AlignmentThresholdResult? chooseAlignmentThreshold(
   }
   return best;
 }
+
+/// Edition-local reviewed reference rows with explicit sure/possible pair sets.
+/// This transport is intended for local licensed benchmark conversion only.
+/// Reject ambiguous references, duplicate pairs and non-integer coordinates.
+List<GoldSentence> parseAlignmentGoldJson(String text) {
+  final decoded = jsonDecode(text);
+  if (decoded is! List || decoded.isEmpty) throw const FormatException('Expected rows');
+  final refs = <String>{};
+  final out = <GoldSentence>[];
+  for (final (i, row) in decoded.indexed) {
+    Never invalid(String why) => throw FormatException('Row ${i + 1}: $why');
+    if (row is! Map ||
+        row.length != 5 ||
+        !const ['ref', 'source', 'target'].every((key) => row[key] is String) ||
+        row['sure'] is! List ||
+        row['possible'] is! List) {
+      invalid('Unexpected keys or values');
+    }
+    final ref = row['ref'] as String,
+        source = row['source'] as String,
+        target = row['target'] as String;
+    if (ref.isEmpty || !refs.add(ref)) invalid('Empty or repeated reference');
+    final n = alignmentTokens(source).length, m = alignmentTokens(target).length;
+    if (n == 0 || m == 0) invalid('Empty text');
+    final seen = <(int, int)>{};
+    Set<(int, int)> pairs(List<dynamic> values) {
+      final result = <(int, int)>{};
+      for (final value in values) {
+        if (value is! List || value.length != 2 || value[0] is! int || value[1] is! int) {
+          invalid('Malformed coordinates');
+        }
+        final a = value[0] as int, b = value[1] as int;
+        if (a < 0 || b < 0 || a >= n || b >= m) invalid('Link outside text');
+        if (!seen.add((a, b))) invalid('Duplicate or conflicting link');
+        result.add((a, b));
+      }
+      return Set.unmodifiable(result);
+    }
+
+    out.add(
+      GoldSentence(
+        ref: ref,
+        source: source,
+        target: target,
+        sure: pairs(row['sure'] as List),
+        possible: pairs(row['possible'] as List),
+      ),
+    );
+  }
+  return List.unmodifiable(out);
+}
