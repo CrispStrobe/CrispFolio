@@ -118,6 +118,7 @@ const frenchMessages = {
   "Wrong commentary witness language": "Langue de l’édition du commentaire incorrecte",
   "Missing or repeated commentary section ID":
       "Identifiant de section manquant ou répété dans le commentaire",
+  "Empty structural heading": "Titre de section vide",
   "Empty commentary section": "Section de commentaire vide",
   "No commentary sections": "Aucune section de commentaire",
   "Provisional AI working translation": "Traduction de travail provisoire par IA",

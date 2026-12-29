@@ -30,6 +30,7 @@ const french = {
   "Cognate": "Mot apparenté",
   "Which word is the subject of the marked form?": "Quel mot est le sujet de la forme marquée ?",
   "Search as root": "Rechercher comme racine",
+  "Manage Arabic downloads": "Gérer les téléchargements en arabe",
   "Arabic dictionaries and examples": "Dictionnaires et exemples arabes",
   "Roots, glosses and generated forms": "Racines, gloses et formes générées",
   "AI-assisted definitions, unreviewed": "Définitions assistées par IA, non vérifiées",

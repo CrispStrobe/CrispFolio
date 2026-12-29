@@ -29,7 +29,14 @@ Files are installed under `$FOLIO_HOME/lexical/v2/` (default `~/.crispfolio`). T
 ## Reader release
 
 Under **Dictionaries → On this device**, expand **Arabic dictionaries and examples**.
-The same controls appear in the Library and in Arabic word study. Download ChainBank
+The Library filter also accepts source names such as ChainBank. Select an Arabic
+word and expand **Arabic dictionaries and examples** for its forms and citations.
+Use **Manage Arabic downloads** inside that section to install or remove sources.
+Under **Customize study pane**, move the section, hide it, or keep it expanded.
+It starts collapsed so a word selection can show the installed dictionary article
+before a search for examples runs across the library.
+
+Download ChainBank
 for forms and roots, Arabic WordNet for modern senses, and either or both
 Tatoeba languages for linked sentences. All four downloads are optional.
 The lookup itself makes no network requests. Desktop installations using

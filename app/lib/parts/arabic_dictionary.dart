@@ -33,7 +33,8 @@ void _notices(BuildContext context, ArabicStudy study, CompactLexicalAsset a) {
 /// Compact lexica have their own storage and receipts. Linked sentences are
 /// ordinary reading packs, managed by the regular download controls.
 class ArabicDictionaryDownloads extends StatelessWidget {
-  const ArabicDictionaryDownloads({super.key, this.expanded = false});
+  const ArabicDictionaryDownloads({super.key, this.expanded = false, this.title});
+  final String? title;
   final bool expanded;
 
   @override
@@ -45,7 +46,7 @@ class ArabicDictionaryDownloads extends StatelessWidget {
       builder: (context, _) => ExpansionTile(
         tilePadding: EdgeInsets.zero,
         initiallyExpanded: expanded,
-        title: Text(tr('Arabic dictionaries and examples')),
+        title: Text(title ?? tr('Arabic dictionaries and examples')),
         leading: const Icon(Icons.menu_book_outlined),
         children: [
           if (!study.loaded && study.error == null) const LinearProgressIndicator(),

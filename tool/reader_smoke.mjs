@@ -72,6 +72,11 @@ try {
   const home = await tree();
   const sections = ['Browse', 'Downloaded and recent', 'Dictionaries and notes'].map(v => home.indexOf(v));
   assert.ok(sections[0] >= 0 && sections[0] < sections[1] && sections[1] < sections[2]);
+  await filter(/Filter library/, 'chainbank');
+  await expectText('Arabic ChainBank 1.3');
+  await expectText('Arabic WordNet 4.1');
+  await tap(/^Clear$/);
+  console.log('Arabic downloads found by source name');
   const installLane = async () => {
     await filter(/Filter library/, 'lane');
     await tap(/^Download Lane/);

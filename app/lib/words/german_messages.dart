@@ -116,6 +116,7 @@ const germanMessages = {
   "Wrong commentary witness language": "Falsche Sprache der Kommentarausgabe",
   "Missing or repeated commentary section ID":
       "Fehlende oder doppelte Abschnittskennung im Kommentar",
+  "Empty structural heading": "Leere Abschnittsüberschrift",
   "Empty commentary section": "Leerer Kommentarabschnitt",
   "No commentary sections": "Keine Kommentarabschnitte",
   "Provisional AI working translation": "Vorläufige KI-Arbeitsübersetzung",

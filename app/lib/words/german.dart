@@ -30,6 +30,7 @@ const german = {
   "Cognate": "Verwandtes Wort",
   "Which word is the subject of the marked form?": "Welches Wort ist das Subjekt der markierten Form?",
   "Search as root": "Als Wurzel suchen",
+  "Manage Arabic downloads": "Arabische Downloads verwalten",
   "Arabic dictionaries and examples": "Arabische Wörterbücher und Beispiele",
   "Roots, glosses and generated forms": "Wurzeln, Glossen und generierte Formen",
   "AI-assisted definitions, unreviewed": "Mit KI erstellte Definitionen, ungeprüft",
