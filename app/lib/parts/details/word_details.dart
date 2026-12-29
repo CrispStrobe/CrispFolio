@@ -3,7 +3,6 @@ part of '../details.dart';
 class _WordDetails extends StatefulWidget {
   const _WordDetails(
     this.detail, {
-    super.key,
     required this.beside,
     required this.onLinked,
     required this.onSearch,
@@ -1541,7 +1540,7 @@ Map<String, String> get _noteTitles => {
 };
 
 class _Usage extends StatefulWidget {
-  const _Usage({super.key, required this.pack, required this.token, required this.byForm});
+  const _Usage({required this.pack, required this.token, required this.byForm});
 
   final Pack pack;
   final int token;
