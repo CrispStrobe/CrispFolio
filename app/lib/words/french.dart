@@ -87,6 +87,7 @@ const french = {
   "About {0} min at 180 words per minute": "Environ {0} min à 180 mots par minute",
   "Edition note {0}": "Note de l’édition {0}",
   "Same reference \u00b7 unreviewed": "Même référence · à vérifier",
+  "Different numbering \u00b7 unreviewed": "Numérotation différente · à vérifier",
   "Same chapter \u00b7 unreviewed": "Même chapitre · à vérifier",
   "Open at {0}": "Ouvrir au passage {0}",
   "Due reviews only": "Révisions dues uniquement",

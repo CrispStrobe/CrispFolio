@@ -89,6 +89,7 @@ const german = {
   "About {0} min at 180 words per minute": "Etwa {0} Min. bei 180 Wörtern pro Minute",
   "Edition note {0}": "Anmerkung der Ausgabe {0}",
   "Same reference \u00b7 unreviewed": "Gleiche Stellenangabe · ungeprüft",
+  "Different numbering \u00b7 unreviewed": "Abweichende Zählung · ungeprüft",
   "Same chapter \u00b7 unreviewed": "Gleiches Kapitel · ungeprüft",
   "Open at {0}": "Bei {0} öffnen",
   "Due reviews only": "Nur fällige Wiederholungen",

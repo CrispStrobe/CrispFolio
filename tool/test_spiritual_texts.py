@@ -39,3 +39,18 @@ class TestSpiritualTexts(unittest.TestCase):
             files['manifest.jsonl'] = b''
             with self.assertRaises(KeyError):
                 verify_release(files.__getitem__)
+
+    def test_johnston_requires_a_separate_matching_pin(self):
+        import json
+        import tempfile
+        raw, (r,) = s.registry(s.YOGA)
+        self.assertEqual((r['pg'], r['language'], r['bytes']), ('2526', 'en', 200113))
+        with tempfile.TemporaryDirectory() as d:
+            pin = Path(d)/'pin.json'
+            pin.write_text(json.dumps(dict(revision='a'*40, registry_sha256=s.sha(s.REG.read_bytes()))))
+            with self.assertRaises(ValueError):
+                list(s.batch_rows(s.YOGA, pin))
+            pin.write_text(json.dumps(dict(revision='a'*40, registry_sha256=s.sha(raw))))
+            row, = s.batch_rows(s.YOGA, pin)
+            self.assertEqual(row[0], 'spiritual-texts.pg2526')
+            self.assertEqual(row[6], '|'.join((s.record(r)['variants']['path'], 'a'*40, r['sha256'])))

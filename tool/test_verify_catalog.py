@@ -94,14 +94,16 @@ class CatalogAudit(unittest.TestCase):
 
     def test_spiritual_texts_match_pinned_registry_and_mirror_terms(self):
         import spiritual_texts as texts
-        raw, works = texts.registry()
-        pin = json.loads(texts.PIN.read_text())
-        self.assertEqual(texts.sha(raw), pin['registry_sha256'])
         expected = {}
-        for work in works:
-            variant = texts.record(work)['variants']
-            expected['spiritual-texts.pg' + work['pg']] = (
-                pin['revision'], variant['path'], work['sha256'], variant['licence'])
+        for registry in (texts.REG, texts.YOGA):
+            raw, works = texts.registry(registry)
+            pin = json.loads(registry.with_name(registry.stem + '_revision.json').read_text())
+            self.assertEqual(texts.sha(raw), pin['registry_sha256'])
+            for work in works:
+                variant = texts.record(work)['variants']
+                key = 'spiritual-texts.pg' + work['pg']
+                self.assertNotIn(key, expected)
+                expected[key] = (pin['revision'], variant['path'], work['sha256'], variant['licence'])
         actual = {key: (rev, path, digest, licence)
                   for rev, key, path, digest, licence in verify_catalog.entries()
                   if key.startswith('spiritual-texts.')}
