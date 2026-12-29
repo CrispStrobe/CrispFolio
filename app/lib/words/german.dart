@@ -497,6 +497,7 @@ const german = {
   "Best match for each translated word": "Bester Treffer je Zielwort",
   "Unsupported language pair": "Sprachpaar nicht unterstützt",
   "Experimental for this language pair": "Für dieses Sprachpaar experimentell",
+  "Go to study section": "Zum Studienabschnitt",
   "Customize study pane": "Studienbereich anpassen",
   "Expanded": "Aufgeklappt",
   "Collapsed": "Eingeklappt",

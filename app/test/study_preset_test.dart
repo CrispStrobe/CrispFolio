@@ -154,6 +154,101 @@ void main() {
     expect(again.studyLayouts['manuscript/passage'], isNull);
   });
 
+  testWidgets('jump menu visits visible sections in saved order without changing defaults', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    final layout = {'articles': 'open', 'sources': 'hidden', 'guesses': 'closed'};
+    shelf.studyLayouts['word'] = {...layout};
+    var builds = 0;
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: StudySections('word', [
+                StudySection.lazy(
+                  'guesses',
+                  'Suggested analyses',
+                  available: true,
+                  builder: () {
+                    builds++;
+                    return const [Text('Possible root')];
+                  },
+                ),
+                const StudySection('sources', 'More dictionaries', [Text('External source')]),
+                const StudySection('sentence', 'Translation', []),
+                const StudySection('articles', 'Dictionary articles', [
+                  SizedBox(height: 1100, child: Text('Lane')),
+                ]),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+    final menu = find.byTooltip('Go to study section');
+    await tapVisible(tester, menu);
+    final items = find.byWidgetPredicate((w) => w is PopupMenuItem);
+    expect(items, findsNWidgets(2));
+    expect(
+      find.descendant(of: items.first, matching: find.text('Dictionary articles')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: items.last, matching: find.text('Suggested analyses')),
+      findsOneWidget,
+    );
+    expect(builds, 0);
+    await tapVisible(tester, items.last);
+    expect(find.text('Possible root').hitTestable(), findsOneWidget);
+    expect(FocusManager.instance.primaryFocus?.context, isNotNull);
+    expect(
+      find.ancestor(
+        of: find.text('Possible root'),
+        matching: find.byElementPredicate((e) => e == FocusManager.instance.primaryFocus?.context),
+      ),
+      findsOneWidget,
+    );
+    expect(shelf.studyLayouts['word'], layout);
+    expect(find.text('External source'), findsNothing);
+    await tapVisible(tester, find.text('Suggested analyses'));
+    expect(find.text('Possible root'), findsNothing);
+    await tapVisible(tester, menu);
+    await tapVisible(tester, items.first);
+    expect(find.text('Lane'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('single and fully hidden sections retain an accessible customize control', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(
+          home: Scaffold(
+            body: StudySections('word', [
+              StudySection('articles', 'Dictionary articles', [Text('Lane')]),
+            ]),
+          ),
+        ),
+      ),
+    );
+    expect(find.byTooltip('Go to study section'), findsNothing);
+    shelf.studyLayouts['word'] = {'articles': 'hidden'};
+    await shelf.saveSettings();
+    await tester.pumpAndSettle();
+    expect(find.text('Lane'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Customize study pane'));
+    await tapVisible(tester, find.text('Reset'));
+    expect(find.text('Lane'), findsOneWidget);
+  });
+
   testWidgets('lazy sections defer building while hidden or collapsed until expanded', (
     tester,
   ) async {

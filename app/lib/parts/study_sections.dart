@@ -35,38 +35,69 @@ class StudySection {
   final bool collapsed;
 
   bool get isAvailable => _available ?? children.isNotEmpty;
-  bool get isLazy => _builder != null;
 
   List<Widget> buildChildren() => _builder != null ? _builder() : children;
 }
 
-class _LazyExpansionTile extends StatefulWidget {
-  const _LazyExpansionTile({required this.title, required this.buildChildren});
+class _SectionBody extends StatefulWidget {
+  const _SectionBody(this.section, this.collapsed, {required super.key});
 
-  final String title;
-  final List<Widget> Function() buildChildren;
+  final StudySection section;
+  final bool collapsed;
 
   @override
-  State<_LazyExpansionTile> createState() => _LazyExpansionTileState();
+  State<_SectionBody> createState() => _SectionBodyState();
 }
 
-class _LazyExpansionTileState extends State<_LazyExpansionTile> {
-  bool _expanded = false;
+class _SectionBodyState extends State<_SectionBody> {
+  final _expansion = ExpansibleController();
+  final _focus = FocusNode(skipTraversal: true);
 
   @override
-  Widget build(BuildContext context) => ExpansionTile(
-    tilePadding: EdgeInsets.zero,
-    title: Text(widget.title),
-    onExpansionChanged: (open) {
-      if (open && !_expanded) setState(() => _expanded = true);
-    },
-    children: _expanded ? widget.buildChildren() : const [],
+  void dispose() {
+    _expansion.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  void reveal() {
+    // The user's default remains collapsed on the next visit.
+    if (widget.collapsed) _expansion.expand();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _focus.requestFocus();
+      Scrollable.ensureVisible(
+        context,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+      );
+    });
+  }
+
+  Widget _body(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: widget.section.buildChildren(),
+  );
+
+  @override
+  Widget build(BuildContext context) => Focus(
+    focusNode: _focus,
+    child: widget.collapsed
+        ? ExpansionTile(
+            controller: _expansion,
+            tilePadding: EdgeInsets.zero,
+            title: Text(widget.section.title),
+            // ExpansionTile mounts this builder only when the body opens.
+            children: [Builder(builder: _body)],
+          )
+        : _body(context),
   );
 }
 
 /// Stable section IDs keep preferences independent of language and edition.
 /// Sections absent for a particular selection keep their previous settings.
-class StudySections extends StatelessWidget {
+class StudySections extends StatefulWidget {
   const StudySections(this.scope, this.sections, {super.key, this.focused = false, this.first});
   final String scope;
   final List<StudySection> sections;
@@ -74,7 +105,17 @@ class StudySections extends StatelessWidget {
   final String? first;
 
   @override
+  State<StudySections> createState() => _StudySectionsState();
+}
+
+typedef _Target = (StudyPreset, String, String, String);
+
+class _StudySectionsState extends State<StudySections> {
+  final _targets = <_Target, GlobalKey<_SectionBodyState>>{};
+
+  @override
   Widget build(BuildContext context) {
+    final StudySections(:scope, :sections, :focused, :first) = widget;
     final shelf = ShelfScope.of(context);
 
     final available = {
@@ -97,7 +138,6 @@ class StudySections extends StatelessWidget {
 
     final active = layout(shelf.studyPreset);
     final ids = active.keys;
-    String mode(String id) => active[id]!;
     if (focused) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -260,38 +300,44 @@ class StudySections extends StatelessWidget {
       await shelf.saveSettings();
     }
 
+    final visible = {
+      for (final id in ids)
+        if (active[id] != 'hidden') id: (shelf.studyPreset, scope, id, active[id]!),
+    };
+    _targets.removeWhere((key, _) => visible[key.$3] != key);
+    for (final key in visible.values) {
+      _targets.putIfAbsent(key, () => GlobalKey<_SectionBodyState>());
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: IconButton(
-            visualDensity: VisualDensity.compact,
-            tooltip: tr('Customize study pane'),
-            icon: const Icon(Icons.tune, size: 18),
-            onPressed: customize,
-          ),
-        ),
-        for (final id in ids)
-          if (mode(id) != 'hidden')
-            KeyedSubtree(
-              key: ValueKey((shelf.studyPreset, scope, id, mode(id))),
-              child: mode(id) == 'closed'
-                  ? available[id]!.isLazy
-                        ? _LazyExpansionTile(
-                            title: available[id]!.title,
-                            buildChildren: available[id]!.buildChildren,
-                          )
-                        : ExpansionTile(
-                            tilePadding: EdgeInsets.zero,
-                            title: Text(available[id]!.title),
-                            children: available[id]!.children,
-                          )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: available[id]!.buildChildren(),
-                    ),
+        Wrap(
+          alignment: WrapAlignment.end,
+          children: [
+            if (visible.length > 1)
+              PopupMenuButton<_Target>(
+                tooltip: tr('Go to study section'),
+                icon: const Icon(Icons.format_list_bulleted, size: 20),
+                onSelected: (key) => _targets[key]?.currentState?.reveal(),
+                itemBuilder: (_) => [
+                  for (final entry in visible.entries)
+                    PopupMenuItem(value: entry.value, child: Text(available[entry.key]!.title)),
+                ],
+              ),
+            IconButton(
+              tooltip: tr('Customize study pane'),
+              icon: const Icon(Icons.tune, size: 20),
+              onPressed: customize,
             ),
+          ],
+        ),
+        for (final entry in visible.entries)
+          _SectionBody(
+            available[entry.key]!,
+            active[entry.key] == 'closed',
+            key: _targets[entry.value]!,
+          ),
       ],
     );
   }
