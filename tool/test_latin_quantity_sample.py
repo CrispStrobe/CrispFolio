@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from latin_quantity_sample import BOOKS, sample
+import latin_prose_sample as prose
 
 
 class QuantitySampleTest(unittest.TestCase):
@@ -14,7 +15,7 @@ class QuantitySampleTest(unittest.TestCase):
             book.write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError, 'Unexpected edition'):
                 list(sample([book]))
-            with self.assertRaisesRegex(ValueError, 'Not a latin_quantity book'):
+            with self.assertRaisesRegex(ValueError, 'Not a latin_quantity or latin_evidence book'):
                 list(sample([Path(folder) / 'aen6.html']))
 
     def test_keeps_token_evidence_once_per_line(self):
@@ -28,9 +29,50 @@ class QuantitySampleTest(unittest.TestCase):
         with TemporaryDirectory() as folder:
             book = Path(folder) / 'example.html'
             book.write_bytes(data)
-            with patch.dict(BOOKS['latin_quantity'], example=hashlib.sha256(data).hexdigest()):
-                self.assertEqual(list(sample([book])), [
+            for split in ('latin_quantity', 'latin_evidence'):
+                with patch.dict(BOOKS[split], example=hashlib.sha256(data).hexdigest()):
+                    rows = list(sample([book]))
+                self.assertEqual(rows, [
                     dict(form='regina', index=1, mark='ē'),
                     dict(form='regina', index=3, mark='ĭ'),
                     dict(form='regina', index=5, mark='ă'),
                 ] * 5)
+
+
+class ProseSampleTest(unittest.TestCase):
+    def test_requires_pinned_gutenberg_edition(self):
+        with TemporaryDirectory() as folder:
+            text = Path(folder) / 'book.txt'
+            text.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'Gutenberg 18251'):
+                list(prose.sample(text))
+
+    def test_story_only_and_plain_unmarked_vowels(self):
+        text = """LESSON LXI
+
+LXI. PUBLIUS IS BORN NEAR POMPEII
+
+Māre[1].
+
+    [Footnote 1: Sea.]
+
+LXVI. A HEADING
+
+SCENE IN SCHOOL
+
+DISCIPULĪ. Salvē.
+
+LXVII. PUBLIUS GOES TO ROME
+
+Ā tē.
+
+LXIX. PUBLIUS JOINS
+
+Ignored.
+"""
+        self.assertEqual(list(prose.observations(text)), [
+            dict(form='mare', index=1, mark='ā'),
+            dict(form='mare', index=3, mark='e'),
+            dict(form='a', index=0, mark='ā'),
+            dict(form='te', index=1, mark='ē'),
+        ])

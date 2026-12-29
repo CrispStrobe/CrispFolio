@@ -3,7 +3,8 @@
 Example: python3 tool/latin_quantity_sample.py silius2.html thebaid2.html juvenal2.html
 Each JSON line records a plain form, zero-based letter index and macron or
 breve letter. Keep token frequency and disagreements. Deduplicate valid lines
-within this sample. The books are outside the latin_evidence training split.
+within this sample. The latin_quantity and latin_evidence book sets are
+both outside the training splits used by latin_evidence.py.
 
 Derived from David Chamberlain, https://hypotactic.com/latin/ (CC BY 4.0).
 Retain attribution and transformation notes with any redistributed sample.
@@ -21,9 +22,10 @@ from prepare_caesura import BOOKS, key, reference
 def sample(paths):
     seen = set()
     for path in paths:
-        expected = BOOKS['latin_quantity'].get(path.stem)
+        expected = (BOOKS['latin_quantity'].get(path.stem)
+                    or BOOKS['latin_evidence'].get(path.stem))
         if expected is None:
-            raise ValueError(f'Not a latin_quantity book: {path}')
+            raise ValueError(f'Not a latin_quantity or latin_evidence book: {path}')
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f'Unexpected edition: {path}')
