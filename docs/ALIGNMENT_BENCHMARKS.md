@@ -1347,3 +1347,86 @@ Reproduce from the pinned TEI files with
 expanded development and frozen qualification runs, without it for
 the initial development grid. Qualification requires the exact
 development receipt as a final positional argument before `--contrast`.
+
+### Independent span and natural-omission scoring
+
+`tool/semantic_span_gold_eval.py` is a standard-library-only, local evaluator
+for independently annotated passage units. It is not an encoder, annotation
+project, or new qualification result. In particular, Arabic/Latin
+translation gaps cannot be established just by absence of an editorial
+address, a low embedding score, or an unannotated token. This tool keeps
+confirmed absence distinct from partial translation and unreviewed material.
+
+Gold manifest (`span-gold-v1`):
+
+- `work` and `translator`: canonical identifiers (use the same IDs across
+  different spellings or editions of the same work/person); `split` is
+  `development` or `qualification`.
+- `annotationSource`, `annotationRevision`, `annotationLicence`: identify
+  the independent review and its edition-specific grant. The tool checks
+  their presence, not the truth of rights or annotation claims.
+- `reviewScope`: `exhaustive-within-reviewed-units`. Only use this scope if
+  the reviewer actually assessed all potentially corresponding units in
+  the supplied excerpt. Incomplete review must be marked `unknown`.
+- `source` and `target`: `edition`, `language`, `licence`, `revision`,
+  `segmentationSha256` (digest of the ordered model input, including its
+  stable unit IDs and exact texts), and ordered `units` of `{id, status}`.
+  Status is `covered`, `partial`, `absent` (reviewed, no counterpart in the
+  excerpt) or `unknown`. A `covered` or `partial` unit must have at least
+  one positive link; `absent` and `unknown` cannot have a positive link in
+  this schema. Split partially assessed units or hold them as unknown;
+  do not call a missing annotation an omission.
+- `sure` and `possible`: arrays of `[sourceId, targetId]`, with possible
+  meaning possible-only (disjoint from sure). Multiple links on either
+  side are allowed, including crossing links; no requirement that the
+  gold follows a monotone alignment or is one-to-one.
+
+Prediction manifest (`span-predictions-v1`): `policySha256` is the hash of
+an exact frozen policy file (include the scorer/model revision, settings,
+segmentation rules and fixed thresholds); `sourceSegmentationSha256` and
+`targetSegmentationSha256` must match the gold manifest's two identities.
+Supply either `edges` (explicit ID pairs, including an empty list to
+abstain) or `blocks` (rectangles with integer `from`, `to`, `start`, `end`
+using zero-based, half-open indices in the model's original ordered units,
+as in `GapBlock`). A 2:2 rectangle claims all four possible edges; it does
+not get credit merely for overlapping two correct diagonal links. Invalid,
+duplicate or overlapping claims fail closed; rectangle expansion is capped
+at one million edges. Keep the gold manifest out of the model input.
+
+Metrics: sure recall, judged precision (sure plus possible-only accepted
+links), conservative precision lower bound over *all* accepts, unjudged
+accepts and judged coverage. An edge involving a confirmed absent unit
+counts as false even when its opposite is unknown; otherwise unreviewed
+endpoints are not silently treated as negatives. Report each direction's
+covered, partial, absent and unknown units with linked/supported counts.
+Undefined ratios are JSON `null`, not perfect precision or zero recall.
+All outputs are aggregate receipts, without passage text or link IDs.
+Do not choose a threshold using qualification results. Exact work/translator
+identity and disjoint segmentation hashes are necessary checks, not proof
+that two samples are intellectually independent or that no text overlaps.
+
+Run once on development and save its receipt before producing qualification
+predictions:
+
+```sh
+python tool/semantic_span_gold_eval.py /tmp/development-gold.json \
+  /tmp/development-predictions.json --policy /tmp/frozen-policy.json \
+  > /tmp/development-receipt.json
+python tool/semantic_span_gold_eval.py /tmp/qualification-gold.json \
+  /tmp/qualification-predictions.json --policy /tmp/frozen-policy.json \
+  --development-gold /tmp/development-gold.json \
+  --development-predictions /tmp/development-predictions.json \
+  --development-receipt /tmp/development-receipt.json
+```
+
+Qualification verifies the supplied policy bytes and exact reproducible
+prior receipt, checks split identities, and binds all input hashes. It
+cannot prove when the receipt was produced or that predictions did not
+consult the gold; those remain external protocol requirements. No reader
+threshold is promoted automatically. The eight synthetic regression tests
+cover unknown versus absent, partial coverage, rectangle false claims,
+undefined ratios, invalid labels/links, split leakage, and receipt tampering.
+Next: obtain independently reviewed natural-omission span annotations
+for held-out Latin and Arabic texts (not new artificial chapter deletions),
+rights-audit each witness, and run frozen model predictions on their exact
+segmentation. No historical qualification is claimed by this addition.
