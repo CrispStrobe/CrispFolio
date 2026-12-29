@@ -180,7 +180,7 @@ def prepare(rows,output,remote,commit_dir,registry=REG):
         p=commit_dir/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
     return out
 
-def publish(rows,output,commit_dir,registry=REG):
+def publish(rows,output,commit_dir,registry=REG,*,prepare_files=prepare):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError
     api=HfApi(token=os.environ["HF_TOKEN"])
@@ -189,7 +189,7 @@ def publish(rows,output,commit_dir,registry=REG):
         def remote(path,revision=parent):
             return Path(hf_hub_download(REPO,path,repo_type="dataset",revision=revision,token=os.environ["HF_TOKEN"])).read_bytes()
         files=set(api.list_repo_files(REPO,repo_type="dataset",revision=parent))
-        out=prepare(rows,output,remote,commit_dir,registry)
+        out=prepare_files(rows,output,remote,commit_dir,registry)
         ops=[]
         for path,raw in out.items():
             if path in files:

@@ -11,6 +11,7 @@ import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/parsha.dart';
 import '../data/shelf.dart';
+import '../parts/arabic_dictionary.dart';
 import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -257,6 +258,11 @@ class _LibraryPageState extends State<LibraryPage> {
     final snap = _snapshot(shelf, locale);
     final allTexts = snap.allTexts;
     final texts = snap.texts;
+    final showArabicDictionaries =
+        q.isEmpty ||
+        '${tr('Arabic dictionaries and examples')} Arabic ChainBank Camel Morph WordNet Tatoeba العربية'
+            .toLowerCase()
+            .contains(q.toLowerCase());
     final otherTexts = snap.otherTexts;
     final browse = LayoutBuilder(
       builder: (context, constraints) {
@@ -469,7 +475,13 @@ class _LibraryPageState extends State<LibraryPage> {
                 shelf.sessions.favoriteAssets.isNotEmpty ||
                 shelf.sessions.downloadQueue.isNotEmpty))
           const SessionsTile(),
-        if (snap.resourceGroups.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
+        if (snap.resourceGroups.isNotEmpty || showArabicDictionaries)
+          SectionTitle(tr('Dictionaries and notes')),
+        if (showArabicDictionaries)
+          ArabicDictionaryDownloads(
+            key: ValueKey(('arabic-dictionaries', q.isNotEmpty)),
+            expanded: q.isNotEmpty,
+          ),
         for (final group in snap.resourceGroups)
           ExpansionTile(
             key: ValueKey((group.title, q.isNotEmpty)),

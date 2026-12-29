@@ -49,3 +49,25 @@ No reader pin is emitted until the remote publication and readback succeed.
 If a large individual pack fails remotely, retain raw data and implement
 logical subdivision that preserves source references rather than silently
 dropping the edition.
+
+
+## Reconciliation after hosted verification
+
+All 50 staged editions passed the hosted reader verification (73,396 passages).
+The original publication stopped safely before any write because the concurrently
+published TorahCloud batch contained Degel Machaneh Ephraim (Korets 1810) and
+Shivchei HaBesht (Kopyst 1815), with identical source URLs, licenses, sizes and
+SHA-256 hashes. Their immutable HF files were read back independently at
+e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf; the existing TC reader pins are retained.
+The spelling variant of Moses Hayyim Ephraim's author ID is reconciled through
+the identical authoritative Sefaria author topic, rather than inventing a
+second copy. The full excluded rows remain in the registry's reconciled_exact
+audit. 48 new Tier A editions remain (16,246,363 Hebrew-script words, 140,944,763
+bytes, 72,179 reader passages already verified by the hosted run).
+
+The replacement publisher preflights the current HF catalog before downloads
+and again under the commit lease, and folds the 48 new rabbinic and 18 thought
+editions into a single atomic publication. It retains existing immutable data,
+validates both known overlaps, applies the four guarded OCR labels, marks the
+six exact catalog rights holds, and only emits separate receipts after whole
+bundle byte-for-byte readback. The original fourth-only publisher is superseded.

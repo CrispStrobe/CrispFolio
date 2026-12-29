@@ -69,10 +69,75 @@ Additional holds: Frassen *Scotus Academicus* Spanish source bibliography repeat
 
 `tool/vetera_library_index.py --registry REGISTRY --revision HF_COMMIT` independently checks an immutable remote release, exact audit, source/variant/manifest records and TEI SHA-256 bytes, verifies original section views, and writes a release-specific pin. The generator skips any release without a valid matching pin. `tool/publish_vetera_library.py` restores each independently published receipt on catalogue rebuild, refuses partial or unknown audits, and never requires a queued subsequent batch to already exist.
 
-Run `python -I tool/generate_works.py SOURCES vetera-library-a vetera-library-b` after verification. `tool/test_vetera_library_index.py` tests the missing-pin gate, duplicate releases, damage and exact tier preservation. `packages/folio_import/tool/vn_library_pack_smoke.dart` receives a JSON list of actual local witness paths, languages, kinds, licences and expected source section IDs. The 64-witness run (36 reviewed new witnesses plus 28 original section-view witnesses, not all published) imported every source section in exact order: 7,612 passages and 10,188,544 tokens. Unit tests: 19 focused Python and three Dart. Structural alignment is not lexical alignment; no translation is treated as scholarly gold.
+After readback, synchronize the inventory, refresh the withholding register and build the reader catalogue. The offline check rejects unpinned publication claims and conflicting source credits, byte counts, section counts, licences or revisions. Holds and unrelated candidates keep their existing status.
+
+```sh
+python tool/vetera_library_index.py --sync-inventory
+python tool/vetera_library_index.py --check-inventory
+python tool/generate_vn_withheld.py
+python -I tool/generate_works.py SOURCES vetera-library-a vetera-library-b
+```
+
+`tool/test_vetera_library_index.py` tests the missing-pin gate, duplicate releases, damage and exact tier preservation. `packages/folio_import/tool/vn_library_pack_smoke.dart` receives a JSON list of actual local witness paths, languages, kinds, licences and expected source section IDs. The 64-witness run (36 reviewed new witnesses plus 28 original section-view witnesses, not all published) imported every source section in exact order: 7,612 passages and 10,188,544 tokens. Unit tests: 19 focused Python and three Dart. Structural alignment is not lexical alignment; no translation is treated as scholarly gold.
 
 ## Second release confirmed; withheld-edition register (VN-12)
 
 Job 52387525697 succeeded, and a separate run of the remote verifier independently checked all seven new witnesses and their catalogue/manifest/audit and older original section references at [HF a0661b23e0a4e301b41e8e18dff07d590e34b2db](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/a0661b23e0a4e301b41e8e18dff07d590e34b2db). Both releases are now pinned; 36 new witnesses (35 Tier A, one B) plus 28 distinct original section views yield 64 reader offers (60 A, four B).
 
-The [edition-level withholding register](VN-WITHHELD-EDITIONS.md) and its machine-readable companion `tool/vn_withheld_editions.json` preserve each exclusion, evidence and next action, not merely a work title. The earlier Michael of Ephesus commentary export block is reconciled for both languages. Existing independently licensed alternatives are distinguished from historical print/permission leads, and incomplete coverage from actual rights holds. The prior Dodds Greek payload has 211 propositions but source credit names only 1–65, so the complete raw reader offer is withheld pending a separate verified scope-limited witness; the Taylor composite remains excluded. Historical HF raw objects/receipts are unchanged; active catalogue exposure remains a separate remediation task.
+The [edition-level withholding register](VN-WITHHELD-EDITIONS.md) and its machine-readable companion `tool/vn_withheld_editions.json` preserve each exclusion, evidence and next action, not merely a work title. The earlier Michael of Ephesus commentary export block is reconciled for both languages. Existing independently licensed alternatives are distinguished from historical print/permission leads, and incomplete coverage from actual rights holds. The prior Dodds Greek payload has 211 propositions but source credit names only 1–65, so the complete raw reader offer is withheld pending a separate verified scope-limited witness; the Taylor composite remains excluded. The quarantine below preserves the historical receipts.
+
+## Published multilingual editions and independent Spanish witnesses
+
+[Batch three](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/22b86619d938f76a9a00659d67c31ba400098999) added 18 verified witnesses. [Batch four](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/a8bc601cc0a0d6154d0a2e401e31c196aeeb5bd4) added nine English working translations of Alan of Lille, Albertus Magnus and Aquinas. Independent verification covered the audit, each file, four catalogues, manifest, and all 387 section identifiers against the older Latin originals. Through B04 there are 63 new TEI files and 52 original-language section views, yielding 105 Tier A and ten Tier B reader offers. The nine [Azcárate dialogues](VN-SPANISH-WIKISOURCE.md) are separate Tier B witnesses.
+
+[Run 52407236291](https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291) also removed the two held Proclus files from the active dataset. [The quarantine receipt](../tool/vn_legacy_exposure.json) records the verified before and after counts and immutable audit. The Dodds attribution problem and the supplements to Taylor remain unresolved. Historical revisions retain their original bytes. Run `python tool/verify_vn_quarantine.py --online --cache CACHE` to compare repository metadata, catalogues and the audit without downloading held texts.
+
+## Historical and scholastic English editions
+
+[One publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410527497) published all 50 approved English editions. Independent readback checked all 61,473,560 bytes, both release audits, four catalogue tables and the manifest at each revision. All 4,173 section IDs matched the older originals in order. Both registries preserve source credits, licence review and digests for each export.
+
+| Registry | Inspected | Tier A | Tier B | TEI bytes | Corresponding section IDs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [B05](../tool/vetera_library_releases/20261229-b05.json) | 24 | 11 | 7 | 5,028,139 | 589 |
+| [B06](../tool/vetera_library_releases/20261229-b06.json) | 43 | 32 | 0 | 56,445,421 | 3,584 |
+
+B05 includes historical translations of Augustine, Bernard, Boethius, Albinus, Alcinous and Aristotle, plus a provisional *Liber de causis*. The seven Perseus-derived English witnesses retain share-alike terms from their own TEI headers, including Rackham's *Ethics* and six Plato dialogues. Five whole-dialogue matches establish only a common work boundary. Six other exports need clearer evidence of component rights or attribution.
+
+B06 includes ten volumes of Frassen, the four Ferrariensis commentaries, both Boethius commentaries on the *Isagoge*, Franzelin, Aquinas, Cajetan, Torquemada, Álvarez and Peter Damian. Keep component credits in mixed CC0 and CC BY works. These 20 CC0 and 12 CC BY translations remain provisional. Nine other editions are on hold, one export was malformed and access to one was denied. Preserve unresolved base-edition holds separately.
+
+### Pinned revisions on 29 December 2026
+
+- [B05 on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/813e514de9a15d12e426a5393eaf49ff55d06f38) adds 17 historical translations and one provisional working translation.
+- [B06 on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/852b196847489b62be2bd0b724766186271a9d91) adds 32 provisional working translations. The Latin originals for the four Ferrariensis volumes were already available alongside their Spanish translations.
+- Both releases preserve the [original files](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e438e02337a12158049d72d64e626a657f250efc) and their licences. The 50 translations require 44 additional original-language views. The other six reuse existing views.
+
+| Multilingual catalogue through B06 | Tier A | Tier B | Total |
+| --- | ---: | ---: | ---: |
+| Published TEI files | 104 | 9 | 113 |
+| Section views of earlier originals | 75 | 21 | 96 |
+| Reader offers | 179 | 30 | 209 |
+
+The [section audit](../tool/review_vn_sections.py) checked 8,531 shared IDs across 107 translation and original pairs. It flagged four Latin sections and the Frassen heading discussed below. The nine independent Spanish Plato dialogues and the separate paired Greek commentary collection are outside this table.
+
+### Parallel reading
+
+The reader requires an exact immutable source identity and a unique section identifier shared by both editions. A heading can be opened even when the translation has no body text, as in Frassen V, section 7127. Such a heading supplies no evidence for inferred sentence or word matches. Navigation opens the beginning of a section. No interpolation across missing sections is allowed.
+
+To reproduce the catalogue smoke test, place each original HF path below its revision in a local mirror. Run `dart run packages/folio_tools/tool/vn_parallel_smoke.dart MIRROR`.
+
+The B06 check opened all 209 multilingual offers and 39 paired commentary packs across 121 works. These 248 imports produced 24,898 passages and 30,728,331 tokens. The test exercised 282 directed edition pairs, including 24 translation-to-translation directions. It found 26,494 exact section correspondences and correctly left 384 gaps unmatched. Each direction counts separately. These results measure navigation and establish no translation accuracy.
+
+### When a shared section contains different material
+
+Run `python tool/review_vn_sections.py MIRROR` on the same revision-indexed files. It checks both digests, omits tagged notes, and compares each section with typical lengths for that particular pair. The report flags empty bodies, repeated text, extreme length ratios and possible later citations. These are review prompts. A quotation can be legitimate, and two texts of similar length can still disagree.
+
+Review of 4,358 shared sections in 57 pairs through B04 identified four exceptions in [the B03 revision](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/22b86619d938f76a9a00659d67c31ba400098999). The reader retains the complete files and exact section navigation. Both new and existing installations exclude these Latin sections from automatic sentence and word matching in either direction.
+
+| Latin edition | Section | Evidence |
+| --- | --- | --- |
+| Aristotle, *Meteorologica* | 72296 | The 47 Latin characters render the closing sentence of a 1,296-character Greek section. The beginning is absent. |
+| Dionysius, *De divinis nominibus* | 11055 | After the prayer ending *ab ore meo*, the paragraph continues with damaged commentary citing Aquinas. |
+| Dionysius, *De divinis nominibus* | 11107 | The paragraph ends in a truncated scholastic reference to the *Prima pars*. |
+| Dionysius, *De divinis nominibus* | 11159 | The discussion of peace continues with commentary citing *Summa theologiae* II–II, q. 29. The export places it in the same paragraph as the translation. |
+
+Compare the boundaries against the Leonine edition and PG 3 before proposing a separate corrected text. No automatic trimming has been applied.

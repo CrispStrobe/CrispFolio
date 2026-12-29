@@ -1017,52 +1017,6 @@
     },
     {
       "provider": "sefaria",
-      "id": "sefaria-otz-17e70a824ee8",
-      "title": "Degel Machaneh Ephraim",
-      "heTitle": "דגל מחנה אפרים",
-      "author": "moses-hayyim-ephraim-of-sudilkov",
-      "author_name": "Moses Hayyim Ephraim of Sudilkov",
-      "work": "degel-machaneh-ephraim",
-      "source_id": "sefaria-otz-17e70a824ee8",
-      "variant": "he-json",
-      "language": "he",
-      "export_language": "he",
-      "licence": "LicenseRef-Public-Domain",
-      "tier": "A",
-      "version": "Degel Machaneh Ephraim, Korets, 1810",
-      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Degel%20Machaneh%20Ephraim/Hebrew/Degel%20Machaneh%20Ephraim%2C%20Korets%2C%201810.json",
-      "api": "https://www.sefaria.org/api/texts/versions/Degel_Machaneh_Ephraim",
-      "source_license": "Public Domain",
-      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001129557 ",
-      "version_notes": "",
-      "categories": [
-        "Chasidut",
-        "Other Chasidut Works"
-      ],
-      "quality": "transcription",
-      "pointing_provenance": "source supplied; not independently reviewed",
-      "credit": "Moses Hayyim Ephraim of Sudilkov; Degel Machaneh Ephraim; Degel Machaneh Ephraim, Korets, 1810; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001129557 ; https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Degel%20Machaneh%20Ephraim/Hebrew/Degel%20Machaneh%20Ephraim%2C%20Korets%2C%201810.json",
-      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
-      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
-      "nonempty_segments": 875,
-      "empty_segments": 0,
-      "pointing": {
-        "hebrew_script_words": 158155,
-        "marked_vowel_words": 30,
-        "meteg_words": 0,
-        "cantillation_words": 0
-      },
-      "path": "authors/moses-hayyim-ephraim-of-sudilkov/works/degel-machaneh-ephraim/sefaria-otz-17e70a824ee8/he-json.json",
-      "bytes": 1392524,
-      "sha256": "3e70b422edef57f7c6a51811f617c52901558a381d8b446450a61d0d14c7e2cc",
-      "source_author_topics": [
-        "moshe-chaim-ephraim-of-sudilkov"
-      ],
-      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Degel_Machaneh_Ephraim",
-      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
-    },
-    {
-      "provider": "sefaria",
       "id": "sefaria-otz-ca2d174637ee",
       "title": "Teshuvot HaRosh",
       "heTitle": "תשובות הרא\"ש",
@@ -2215,52 +2169,6 @@
     },
     {
       "provider": "sefaria",
-      "id": "sefaria-otz-bbd5419edaf2",
-      "title": "Shivchei HaBesht",
-      "heTitle": "שבחי הבעש\"ט",
-      "author": "dov-ber-ben-samuel",
-      "author_name": "Dov Ber ben Samuel",
-      "work": "shivchei-habesht",
-      "source_id": "sefaria-otz-bbd5419edaf2",
-      "variant": "he-json",
-      "language": "he",
-      "export_language": "he",
-      "licence": "LicenseRef-Public-Domain",
-      "tier": "A",
-      "version": "Shivchei HaBesht, Kopyst 1815",
-      "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Shivchei%20HaBesht/Hebrew/Shivchei%20HaBesht%2C%20Kopyst%201815.json",
-      "api": "https://www.sefaria.org/api/texts/versions/Shivchei_HaBesht",
-      "source_license": "Public Domain",
-      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH002074799",
-      "version_notes": "",
-      "categories": [
-        "Chasidut",
-        "Other Chasidut Works"
-      ],
-      "quality": "transcription",
-      "pointing_provenance": "source supplied; not independently reviewed",
-      "credit": "Dov Ber ben Samuel; Shivchei HaBesht; Shivchei HaBesht, Kopyst 1815; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH002074799; https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Shivchei%20HaBesht/Hebrew/Shivchei%20HaBesht%2C%20Kopyst%201815.json",
-      "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
-      "scope": "Edition as supplied; no independent proofreading or completeness claim.",
-      "nonempty_segments": 342,
-      "empty_segments": 0,
-      "pointing": {
-        "hebrew_script_words": 53218,
-        "marked_vowel_words": 0,
-        "meteg_words": 0,
-        "cantillation_words": 0
-      },
-      "path": "authors/dov-ber-ben-samuel/works/shivchei-habesht/sefaria-otz-bbd5419edaf2/he-json.json",
-      "bytes": 470116,
-      "sha256": "e2addedab9e29c69257e6b22cb06555b1a89c2a4aa02d32b79a893eb9bf13b51",
-      "source_author_topics": [
-        "dov-ber-ben-samuel"
-      ],
-      "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Shivchei_HaBesht",
-      "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
-    },
-    {
-      "provider": "sefaria",
       "id": "sefaria-otz-984ab749bbfd",
       "title": "Yismach Moshe",
       "heTitle": "ישמח משה",
@@ -2334,6 +2242,116 @@
       "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Halakhot%20Ketanot/Hebrew/Krakow%2C%201897.json",
       "quality": "ocr",
       "evidence": "This text was digitized and released into the public domain by <a href=\"http://dicta.org.il\">Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew."
+    }
+  ],
+  "reconciled_exact": [
+    {
+      "row": {
+        "provider": "sefaria",
+        "id": "sefaria-otz-17e70a824ee8",
+        "title": "Degel Machaneh Ephraim",
+        "heTitle": "דגל מחנה אפרים",
+        "author": "moses-hayyim-ephraim-of-sudilkov",
+        "author_name": "Moses Hayyim Ephraim of Sudilkov",
+        "work": "degel-machaneh-ephraim",
+        "source_id": "sefaria-otz-17e70a824ee8",
+        "variant": "he-json",
+        "language": "he",
+        "export_language": "he",
+        "licence": "LicenseRef-Public-Domain",
+        "tier": "A",
+        "version": "Degel Machaneh Ephraim, Korets, 1810",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Degel%20Machaneh%20Ephraim/Hebrew/Degel%20Machaneh%20Ephraim%2C%20Korets%2C%201810.json",
+        "api": "https://www.sefaria.org/api/texts/versions/Degel_Machaneh_Ephraim",
+        "source_license": "Public Domain",
+        "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH001129557 ",
+        "version_notes": "",
+        "categories": [
+          "Chasidut",
+          "Other Chasidut Works"
+        ],
+        "quality": "transcription",
+        "pointing_provenance": "source supplied; not independently reviewed",
+        "credit": "Moses Hayyim Ephraim of Sudilkov; Degel Machaneh Ephraim; Degel Machaneh Ephraim, Korets, 1810; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH001129557 ; https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Degel%20Machaneh%20Ephraim/Hebrew/Degel%20Machaneh%20Ephraim%2C%20Korets%2C%201810.json",
+        "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+        "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+        "nonempty_segments": 875,
+        "empty_segments": 0,
+        "pointing": {
+          "hebrew_script_words": 158155,
+          "marked_vowel_words": 30,
+          "meteg_words": 0,
+          "cantillation_words": 0
+        },
+        "path": "authors/moses-hayyim-ephraim-of-sudilkov/works/degel-machaneh-ephraim/sefaria-otz-17e70a824ee8/he-json.json",
+        "bytes": 1392524,
+        "sha256": "3e70b422edef57f7c6a51811f617c52901558a381d8b446450a61d0d14c7e2cc",
+        "source_author_topics": [
+          "moshe-chaim-ephraim-of-sudilkov"
+        ],
+        "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Degel_Machaneh_Ephraim",
+        "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+      },
+      "existing_id": "moshe-chaim-ephraim-of-sudilkov/degel-machaneh-ephraim/sefaria-tc-9442aaea4502/he-json",
+      "existing_author": "moshe-chaim-ephraim-of-sudilkov",
+      "existing_path": "authors/moshe-chaim-ephraim-of-sudilkov/works/degel-machaneh-ephraim/sefaria-tc-9442aaea4502/he-json.json",
+      "existing_reader_id": "judaica-etext-a.sefaria-tc-9442aaea4502-he",
+      "reader_revision": "52cc4c4c212eced2d56160d4ec998df4f8bd17cd",
+      "checked_hf_revision": "e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf"
+    },
+    {
+      "row": {
+        "provider": "sefaria",
+        "id": "sefaria-otz-bbd5419edaf2",
+        "title": "Shivchei HaBesht",
+        "heTitle": "שבחי הבעש\"ט",
+        "author": "dov-ber-ben-samuel",
+        "author_name": "Dov Ber ben Samuel",
+        "work": "shivchei-habesht",
+        "source_id": "sefaria-otz-bbd5419edaf2",
+        "variant": "he-json",
+        "language": "he",
+        "export_language": "he",
+        "licence": "LicenseRef-Public-Domain",
+        "tier": "A",
+        "version": "Shivchei HaBesht, Kopyst 1815",
+        "source_url": "https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Shivchei%20HaBesht/Hebrew/Shivchei%20HaBesht%2C%20Kopyst%201815.json",
+        "api": "https://www.sefaria.org/api/texts/versions/Shivchei_HaBesht",
+        "source_license": "Public Domain",
+        "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH002074799",
+        "version_notes": "",
+        "categories": [
+          "Chasidut",
+          "Other Chasidut Works"
+        ],
+        "quality": "transcription",
+        "pointing_provenance": "source supplied; not independently reviewed",
+        "credit": "Dov Ber ben Samuel; Shivchei HaBesht; Shivchei HaBesht, Kopyst 1815; Sefaria and edition contributors; LicenseRef-Public-Domain; https://www.nli.org.il/he/books/NNL_ALEPH002074799; https://storage.googleapis.com/sefaria-export/json/Chasidut/Other%20Chasidut%20Works/Shivchei%20HaBesht/Hebrew/Shivchei%20HaBesht%2C%20Kopyst%201815.json",
+        "rights_evidence": "https://github.com/Sefaria/Sefaria-Project/blob/124cfe7f4e6993153ef2a16f745253d7abbff5c4/static/js/sefaria/sefaria.js#L1331-L1338",
+        "scope": "Edition as supplied; no independent proofreading or completeness claim.",
+        "nonempty_segments": 342,
+        "empty_segments": 0,
+        "pointing": {
+          "hebrew_script_words": 53218,
+          "marked_vowel_words": 0,
+          "meteg_words": 0,
+          "cantillation_words": 0
+        },
+        "path": "authors/dov-ber-ben-samuel/works/shivchei-habesht/sefaria-otz-bbd5419edaf2/he-json.json",
+        "bytes": 470116,
+        "sha256": "e2addedab9e29c69257e6b22cb06555b1a89c2a4aa02d32b79a893eb9bf13b51",
+        "source_author_topics": [
+          "dov-ber-ben-samuel"
+        ],
+        "author_evidence": "https://www.sefaria.org/api/v2/raw/index/Shivchei_HaBesht",
+        "discovery": "direct SeferFit Sefaria link; historical Hebrew edition review"
+      },
+      "existing_id": "dov-ber-ben-samuel/shivchei-habesht/sefaria-tc-445a754c0b3b/he-json",
+      "existing_author": "dov-ber-ben-samuel",
+      "existing_path": "authors/dov-ber-ben-samuel/works/shivchei-habesht/sefaria-tc-445a754c0b3b/he-json.json",
+      "existing_reader_id": "judaica-etext-a.sefaria-tc-445a754c0b3b-he",
+      "reader_revision": "52cc4c4c212eced2d56160d4ec998df4f8bd17cd",
+      "checked_hf_revision": "e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf"
     }
   ]
 }

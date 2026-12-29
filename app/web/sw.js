@@ -35,7 +35,9 @@ self.addEventListener('install', event => {
       while (queue.length && !failure) {
         const path = queue.shift();
         try {
-          await cache.add(new Request(path, {cache: 'reload'}));
+          // Revalidate the HTTP cache, including assets the page just loaded.
+          // An unchanged response can reuse its body after a 304.
+          await cache.add(new Request(path, {cache: 'no-cache'}));
         } catch (error) {
           failure = error;
         }

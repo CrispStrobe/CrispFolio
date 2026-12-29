@@ -35,3 +35,14 @@ The partial 800-word Kav HaYashar, modern annotated Maharal editions, unclear mo
 Five additional Tier B page-revision witnesses were locally staged and reader-verified: Sefat Yeter (partial 1–90), Ritva Haggadah commentary, Noam Elimelekh, Yahel Ohr, and Mateh Efrayim (partial). Together: 508,565 Hebrew-script words, 4,656,451 bytes, 11,371 actual reader passages, 113 source pages. Four punctuation-only source blocks in Yahel Ohr are omitted by the reader; every Hebrew-bearing block survives. Noam Elimelekh's explicitly unproofread OCR letters appendix is withheld.
 
 The expanded fifth batch now totals 18 variants (5 A, 13 B), 1,320,455 Hebrew-script words, 12,161,987 bytes, 19,775 reader passages, 201 pinned Wikisource text pages. These are additions to the same draft, not another CI job. See [replacement audit](../tool/otzar_replacement_audit.json). The original 13 edition pins remain unchanged; the combined registry requires a new readback receipt. No new HF revision or reader URLs claimed yet.
+
+
+## Consolidated publication
+
+The fourth hosted job passed reader verification but failed safe on two
+concurrent exact TC sources. Those two pre-existing reader pins and immutable
+HF bytes were verified independently. The fourth registry is now 48 new Tier A
+editions. The combined publisher performs one leased atomic commit for both
+batches, checks all current catalogue collisions before acquisition, and
+requires separate digest-pinned readback receipts before activating either
+registry. This replaces the earlier sequential job dependency.

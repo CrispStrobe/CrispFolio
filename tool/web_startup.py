@@ -1,4 +1,4 @@
-"""Start fetching Flutter's required fonts alongside the renderer and populate the PWA service worker in release builds."""
+"""Prepare startup resource hints and the offline shell for Flutter web releases."""
 
 import json
 import sys
@@ -13,9 +13,14 @@ SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 # Directories with large optional corpora or on-demand codecs are cached at
 # runtime on first fetch rather than eagerly precached on install.
 _SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs"}
-# These manifests are written after the worker. A reused build directory
-# may still have the previous release's copies.
+# Neither opt-in Flutter renderer is enabled in app/web/flutter_bootstrap.js.
+# Keep both files on the server for runtime fallback, outside the offline shell.
+_OPTIONAL_RENDERERS = {
+    "canvaskit/wimp.js", "canvaskit/wimp.wasm",
+    "canvaskit/webparagraph/canvaskit.js", "canvaskit/webparagraph/canvaskit.wasm",
+}
 _SKIP_PRECACHE_FILES = {
+    # These manifests are written after the worker, so stale copies can exist.
     "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
     # Large opt-in assets are cached at runtime on first fetch rather than
     # eagerly precached on install.
@@ -34,6 +39,11 @@ def optimize(site: Path) -> None:
     # Flutter loads these with fetch(), not CSS. Use matching request mode and
     # credentials so the renderer consumes each preload exactly once.
     hints = []
+    # Flutter awaits this small module before fetching the Wasm application.
+    # Let the browser parse it alongside flutter_bootstrap.js. Leave the large
+    # entry point and renderer choice to Flutter, including the JS fallback.
+    if (site / "main.dart.mjs").is_file() and (site / "main.dart.wasm").is_file():
+        hints.append('<link rel="modulepreload" href="main.dart.mjs" crossorigin>')
     for path in [manifest, *paths]:
         if not (site / path).is_file() or ".." in Path(path).parts:
             raise ValueError(f"Missing or invalid web asset {path!r}")
@@ -56,7 +66,8 @@ def write_service_worker(site: Path, version: str) -> list[str]:
         if not path.is_file():
             continue
         rel = path.relative_to(site)
-        if rel.parts[0] in _SKIP_PRECACHE_DIRS or rel.name in _SKIP_PRECACHE_FILES:
+        if (rel.parts[0] in _SKIP_PRECACHE_DIRS or rel.name in _SKIP_PRECACHE_FILES
+                or rel.as_posix() in _OPTIONAL_RENDERERS):
             continue
         # Pages can omit hidden directories even when Git tracks their contents.
         if any(part.startswith(".") for part in rel.parts) or rel.suffix in {".symbols", ".map"}:

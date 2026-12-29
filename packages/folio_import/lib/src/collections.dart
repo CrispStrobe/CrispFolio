@@ -25,6 +25,7 @@ import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'mishneh_torah_gaps.g.dart';
+import 'neoplatonic.dart';
 import 'ocr.dart';
 import 'persian.dart';
 import 'plato.dart';
@@ -229,7 +230,9 @@ class Collection {
             'vetera-library-b',
             'reformed-library-a',
             'reformed-library-b',
+            'neoplatonic',
             'vn-independent-replacements',
+            'vn-spanish-wikisource',
             'otzar-etext-a',
             'otzar-etext-b',
             'otzar-dicta',
@@ -773,7 +776,7 @@ const _wikisourceGermanCommit = 'b99645e3e9f14801fa5747924788b5a9cad5fba1';
 
 /// Where the German translations are, as tool/german_fathers_tei.py makes them.
 const _germanFathersCommit = 'c44e74ccf621bd2145ad1a9178f2115e14e41c0a';
-const _germanScansCommit = '4cda81b289f9a4f4d8954a5df548acf05c67c4dc';
+const _germanScansCommit = 'e571fac5fbf465462367e78c22221da1a7b3fd60';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -2041,7 +2044,7 @@ final List<Collection> collections = [
     id: 'german-fathers-scans',
     title: 'Church Fathers in German, from Scans',
     about:
-        'Translations from the Bibliothek der Kirchenväter (1869–1888, 1924), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies',
+        'Translations from the Bibliothek der Kirchenväter (1869–1888 and 1911–1928), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, the Persian martyrs, and seven old liturgies',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library',
@@ -2349,7 +2352,8 @@ final List<Collection> collections = [
     Collection(
       id: 'ref-transcriptions',
       title: 'ReF: diplomatic German theology and mysticism excerpts',
-      about: 'Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther',
+      about:
+          'Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther',
       licence: 'CC-BY-SA-4.0',
       credit: 'Referenzkorpus Frühneuhochdeutsch (ReF), v1.0.1',
       source: 'https://linguistics.rub.de/ref/',
@@ -2368,7 +2372,8 @@ final List<Collection> collections = [
     Collection(
       id: 'zwingli-oll',
       title: 'Zwingli and Swiss Reformation: selected historical translations',
-      about: '1901 English translations, including the Sixty-Seven Articles, letters and disputation',
+      about:
+          '1901 English translations, including the Sixty-Seven Articles, letters and disputation',
       licence: 'LicenseRef-Public-Domain',
       credit: 'Online Library of Liberty, Liberty Fund; Samuel Macauley Jackson (ed., 1901)',
       source: 'https://oll.libertyfund.org/titles/zwingli-selected-works-of-huldrich-zwingli',
@@ -2427,6 +2432,21 @@ final List<Collection> collections = [
     ],
     build: _medievalEtext,
   ),
+  Collection(
+    id: 'neoplatonic',
+    title: 'Proclus and the Liber de causis',
+    about:
+        'Greek, Arabic and Latin selections with historical English translations by Thomas Taylor',
+    licence: 'CC-BY-4.0',
+    licenceSummary: 'Public domain or CC BY 4.0 by edition',
+    credit: 'Plato Scroll and Wilson Pruitt / Wroot Press',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importNeoplatonic(source, info);
+    },
+  ),
   if (index.hasVnIndependentReplacements)
     Collection(
       id: 'vn-independent-replacements',
@@ -2437,6 +2457,24 @@ final List<Collection> collections = [
       source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
       notes: const [
         'Historical body texts; edition and coverage limits are stated separately. Not word-alignment gold.',
+      ],
+      build: (info, work, fetch) async {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importTei(source, info, paragraphs: true);
+      },
+    ),
+  if (index.hasVnSpanishWikisource)
+    Collection(
+      id: 'vn-spanish-wikisource',
+      title: 'Plato · Spanish Wikisource',
+      about: 'Historical translations by Patricio de Azcárate, optional Tier B.',
+      licence: 'CC-BY-SA-4.0',
+      credit: 'Patricio de Azcárate; Spanish Wikisource contributors, exact revision credits',
+      source: 'https://es.wikisource.org',
+      notes: const [
+        'Historical Spanish body, including notes and print-page locators where supplied. '
+            'Not independent translation or alignment gold. CC BY-SA digital witness.',
       ],
       build: (info, work, fetch) async {
         final source = await _verifiedWitness(work, fetch);

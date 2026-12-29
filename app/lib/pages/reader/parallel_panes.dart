@@ -41,16 +41,31 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
     final suggestions = refined == null ? _indices[side].atToken(token) : null;
     final hit =
         refined ??
-        (const {'reference', 'chapter', 'address', 'sentence'}.contains(suggestions?.method)
+        (const {
+              'reference',
+              'chapter',
+              'address',
+              'sentence',
+              'source-ref',
+              'lexical-ref',
+              'review-candidate',
+            }.contains(suggestions?.method)
             ? suggestions?.choices.firstOrNull
             : null);
     if (hit == null) {
       _notice = tr('No supported counterpart at this position.');
       return;
     }
-    _notice = refined == null
-        ? tr('Synchronized by editorial position.')
-        : tr('Synchronized by proposed sentence match.');
+    _notice = refined != null
+        ? tr('Synchronized by proposed sentence match.')
+        : switch (suggestions?.method) {
+            'source-ref' => tr('Same source reference. The wording may differ.'),
+            'lexical-ref' => tr(
+              'Same reference and similar Hebrew wording. Please check the passage.',
+            ),
+            'review-candidate' => tr('Possible parallel passage from a limited review.'),
+            _ => tr('Synchronized by editorial position.'),
+          };
     if (_positions[1 - side] != hit.passage) {
       _positions[1 - side] = _anchors[1 - side] = hit.passage;
       _jumps[1 - side]++;

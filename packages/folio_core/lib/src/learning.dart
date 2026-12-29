@@ -5,11 +5,24 @@ library;
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'morphology.dart';
 import 'pack.dart';
 import 'passage_token_anchor.dart';
 import 'unicode.dart';
 
-enum LearningSkill { recognition, production, spelling, morphology, diacritics }
+part 'learning_practice.dart';
+part 'learning_relations.dart';
+
+enum LearningSkill {
+  recognition,
+  production,
+  spelling,
+  morphology,
+  diacritics,
+  inflection,
+  principalParts,
+  syntax,
+}
 
 enum LearningOutcome { correct, incorrect, assisted, selfAssessed }
 
@@ -125,6 +138,7 @@ class LearningWord {
   );
 
   // A later gloss can win even after the bounded example list has filled.
+  final _syntax = <(String, String), LearningExample>{};
   final _glossSources = <String, LearningExample>{};
   LearningExample? get glossSource => _glossSources[gloss];
 
@@ -155,8 +169,8 @@ class LearningCoverage {
   );
   final int total, analysed, mastered, declared, learning, unknownTypes;
   int get unanalysed => total - analysed;
-  double? get fraction => total == 0 ? null : mastered / total;
-  double? get includingDeclared => total == 0 ? null : (mastered + declared) / total;
+  double? get fraction => analysed == 0 ? null : mastered / total;
+  double? get includingDeclared => analysed == 0 ? null : (mastered + declared) / total;
   Map<String, Object?> toJson() => {
     'tokens': total,
     'analysed': analysed,
@@ -174,6 +188,8 @@ class LearningCoverage {
 /// merged editions. Missing lemma tokens are in the denominator, not mastered.
 class LearningDeck extends LearningVocabulary {
   LearningDeck(this.pack, {Iterable<int>? passages}) {
+    final relation = pack.layer('relation');
+    final subject = pack.layer('subject');
     final selected = passages == null
         ? Iterable<int>.generate(pack.passageCount)
         : (passages.toSet().toList()..sort());
@@ -196,7 +212,15 @@ class LearningDeck extends LearningVocabulary {
         if (gloss.isNotEmpty) word.glosses.update(gloss, (n) => n + 1, ifAbsent: () => 1);
         if (form.isNotEmpty) word.forms.update(form, (n) => n + 1, ifAbsent: () => 1);
         if (root.isNotEmpty) word.roots.add(root);
+        final pointer = int.tryParse(subject?.value(t) ?? '');
+        final syntax =
+            pointer != null && pointer != t && pointer >= pack.start(p) && pointer < pack.end(p)
+            ? _subjectMarker
+            : relation?.value(t).trim() ?? '';
+        final newSyntax =
+            syntax.isNotEmpty && syntax != '_' && !word._syntax.containsKey((form, syntax));
         if (word.examples.length < 6 ||
+            newSyntax ||
             (tagged && existing == null) ||
             (gloss.isNotEmpty && !word._glossSources.containsKey(gloss))) {
           final example = LearningExample(
@@ -210,6 +234,7 @@ class LearningDeck extends LearningVocabulary {
             edition: pack.info.id,
           );
           if (word.examples.length < 6) word.examples.add(example);
+          if (newSyntax) word._syntax[(form, syntax)] = example;
           if (tagged && existing == null) word._inflections[formKey] = LearningInflection(example);
           if (gloss.isNotEmpty) word._glossSources.putIfAbsent(gloss, () => example);
         }
@@ -230,6 +255,8 @@ class LearningDeck extends LearningVocabulary {
     LearningSkill.diacritics => _diacriticExercises(),
     LearningSkill.spelling => _clozeExercises(),
     LearningSkill.morphology => _morphologyExercises(),
+    LearningSkill.inflection || LearningSkill.principalParts => _formExercises(this, skill),
+    LearningSkill.syntax => _syntaxExercises(this),
     _ => const [],
   };
 
@@ -362,6 +389,7 @@ class LearningDeck extends LearningVocabulary {
 abstract class LearningVocabulary {
   String get title;
   List<String> get editions;
+
   Pack? sourcePack(String id);
   Iterable<LearningExercise> contextualExercises(LearningSkill skill);
 
@@ -402,6 +430,7 @@ abstract class LearningVocabulary {
     LearningSkill skill = LearningSkill.recognition,
     int limit = 20,
     int newLimit = 5,
+    bool savedOnly = false,
   }) {
     if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
     final due = <LearningWord>[], fresh = <LearningWord>[];
@@ -417,6 +446,7 @@ abstract class LearningVocabulary {
       }
     }
     for (final word in words) {
+      if (savedOnly && !profile.saved(word.key)) continue;
       if (word.gloss.isEmpty || lemmaCounts[lemmaKey(word)] != 1) continue;
       if (skill == LearningSkill.production &&
           glossCounts[compose(word.gloss.trim()).toLowerCase()] != 1) {
@@ -464,6 +494,8 @@ abstract class LearningVocabulary {
     required LearningSkill skill,
     int limit = 20,
     int newLimit = 5,
+    bool savedOnly = false,
+    bool multipleChoice = true,
   }) {
     if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
     final due = <LearningExercise>[], fresh = <LearningExercise>[];
@@ -471,6 +503,7 @@ abstract class LearningVocabulary {
     LearningReview? review(LearningExercise e) =>
         profile.review(e.key, e.skill, contextId: e.contextId);
     for (final e in contextualExercises(skill)) {
+      if (savedOnly && !profile.saved(e.key)) continue;
       if (!seen.add(jsonEncode([e.key.id, e.contextId]))) continue;
       final r = review(e);
       if (r == null) {
@@ -486,7 +519,24 @@ abstract class LearningVocabulary {
       if (ease != 0) return ease;
       return a.contextId.compareTo(b.contextId);
     });
-    return [...due, ...fresh].take(limit).toList();
+    return [
+      for (final e in [...due, ...fresh].take(limit))
+        if (multipleChoice || e.options.isEmpty)
+          e
+        else
+          LearningExercise(
+            e.key,
+            e.skill,
+            e.prompt,
+            e.answer,
+            e.ref,
+            const [],
+            source: e.source,
+            askSubject: e.askSubject,
+            contextId: e.contextId,
+            edition: e.edition,
+          ),
+    ];
   }
 }
 
@@ -533,6 +583,8 @@ class LearningCollection extends LearningVocabulary {
   }
 
   final _decks = <String, LearningDeck>{};
+  LearningDeck? editionDeck(String id) => _decks[id];
+
   @override
   Pack? sourcePack(String id) => _decks[id]?.pack;
   @override
@@ -560,12 +612,14 @@ class LearningExercise {
     this.ref,
     this.options, {
     this.source,
+    this.askSubject = false,
     this.contextId = '',
     this.edition = '',
   });
   final LearningKey key;
   final LearningSkill skill;
   final LearningExample? source;
+  final bool askSubject;
   final String prompt, answer, ref, contextId, edition;
   final List<String> options;
 
@@ -656,8 +710,11 @@ class LearningReview {
             _ => math.min(30, (streak - 1) * easinessFactor.round()),
           };
           due = now.add(Duration(days: days));
+        } else if (!due.isAfter(now)) {
+          // A completed ten-minute retry exits today's queue. A same-day
+          // repeat never advances ease, streak or a future due date.
+          due = DateTime.utc(now.year, now.month, now.day + 1);
         }
-      // Repeated same-day successes cannot increase ease or postpone review.
       case LearningOutcome.incorrect:
         failures++;
         _adjustEase(1);
@@ -700,7 +757,8 @@ class LearningReview {
       ..easinessFactor = (json['ease'] as num?)?.toDouble() ?? 2.5
       ..lastDay = json['last_day'] as int?
       ..lastAttempt = json['last'] == null ? null : DateTime.parse(json['last'] as String).toUtc();
-    if (review.streak > review.successes ||
+    if ((review.lastAttempt != null && review.lastDay != _day(review.lastAttempt!)) ||
+        review.streak > review.successes ||
         !review.easinessFactor.isFinite ||
         review.easinessFactor < 1.3) {
       throw const FormatException('Invalid review evidence');
@@ -752,6 +810,16 @@ class LearningPreferences {
 class LearningProfile {
   final Map<String, LearningReview> _reviews = {};
   final Set<String> _declared = {};
+  final Set<String> _saved = {};
+  bool saved(LearningKey key) => _saved.contains(key.id);
+  void saveWord(LearningKey key, bool save) {
+    if (save) {
+      _saved.add(key.id);
+    } else {
+      _saved.remove(key.id);
+    }
+  }
+
   final Map<String, String> _mnemonics = {};
 
   LearningPreferences _preferences = const LearningPreferences();
@@ -814,13 +882,15 @@ class LearningProfile {
   /// A contextual card is counted separately from vocabulary recognition.
   Map<String, Object?> summary(DateTime now) {
     final skills = <String, Object?>{};
+    final bySkill = <String, List<LearningReview>>{};
+    for (final entry in _reviews.entries) {
+      final parts = jsonDecode(entry.key) as List;
+      (bySkill[parts[1] as String] ??= []).add(entry.value);
+    }
     for (final skill in LearningSkill.values) {
       var scheduled = 0, due = 0, mastered = 0, correct = 0, missed = 0;
       var assisted = 0, selfAssessed = 0;
-      for (final entry in _reviews.entries) {
-        final parts = jsonDecode(entry.key) as List;
-        if (parts[1] != skill.name) continue;
-        final review = entry.value;
+      for (final review in bySkill[skill.name] ?? const <LearningReview>[]) {
         scheduled++;
         if (!review.due.isAfter(now)) due++;
         if (review.mastered) mastered++;
@@ -846,6 +916,7 @@ class LearningProfile {
     'version': 1,
     'preferences': _preferences.toJson(),
     'declared': _declared.toList()..sort(),
+    if (_saved.isNotEmpty) 'saved': _saved.toList()..sort(),
     'mnemonics': {for (final key in _mnemonics.keys.toList()..sort()) key: _mnemonics[key]},
     'reviews': {for (final key in _reviews.keys.toList()..sort()) key: _reviews[key]!.toJson()},
   };
@@ -857,6 +928,14 @@ class LearningProfile {
       final preferences = json['preferences'];
       if (preferences is! Map) throw const FormatException('Invalid review preferences');
       profile._preferences = LearningPreferences.fromJson(Map<String, Object?>.from(preferences));
+    }
+    final saved = json['saved'] ?? const <Object>[];
+    if (saved is! List) throw const FormatException('Invalid saved vocabulary');
+    for (final value in saved) {
+      if (value is! String || !_validKey(value)) {
+        throw const FormatException('Invalid saved vocabulary');
+      }
+      profile._saved.add(value);
     }
     final declared = json['declared'] as List;
     final reviews = json['reviews'] as Map;
@@ -955,9 +1034,7 @@ List<String>? _learningTsvFields(String line) {
 String learningDeckTsv(LearningVocabulary deck, {bool stableIdentity = false}) {
   PackInfo? source(LearningWord word) {
     final edition = word.glossSource?.edition;
-    if (deck is LearningDeck) return deck.pack.info;
-    if (deck is LearningCollection) return deck._decks[edition]?.pack.info;
-    return null;
+    return edition == null ? null : deck.sourcePack(edition)?.info;
   }
 
   return [

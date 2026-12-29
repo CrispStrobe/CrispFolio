@@ -1,9 +1,12 @@
+import 'package:folio_core/folio_core.dart' show isArabicWord;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/arabic_study.dart' show arabicStudyTerm;
 import '../data/build.dart' show arabicVerseScanner;
 import '../data/shelf.dart';
+import '../parts/arabic_dictionary.dart';
 import '../parts/common.dart';
 import '../parts/crisp_nlp.dart';
 import '../parts/entries.dart';
@@ -47,12 +50,17 @@ class _LookupPageState extends State<LookupPage> {
   late bool _isOnline = widget.online;
   String _dictionary = 'DWB';
   late String _local = widget.dictionary ?? '';
+  bool _prefilled = false;
+  String? _asked;
   Future<List<Json>>? _result;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (widget.word != null && _result == null) _run();
+    if (widget.word != null && !_prefilled) {
+      _prefilled = true;
+      _run();
+    }
   }
 
   @override
@@ -66,6 +74,11 @@ class _LookupPageState extends State<LookupPage> {
     final word = _field.text.trim();
     if (word.isEmpty) return;
     final shelf = ShelfScope.of(context);
+    _asked = word;
+    if (!_isOnline && !shelf.packs.any((p) => p.references == 'lexicon')) {
+      setState(() => _result = null);
+      return;
+    }
     final answer = _isOnline
         ? runCommand(shelf, 'woerterbuch', {'word': word, 'dictionary': _dictionary})
         : runCommand(shelf, 'define', {
@@ -86,7 +99,8 @@ class _LookupPageState extends State<LookupPage> {
       _local = '';
       _result = null;
     }
-    final usable = _isOnline || installed.isNotEmpty;
+    final arabic = !_isOnline && _local.isEmpty && _asked != null && isArabicWord(_asked!);
+    final languages = <String>{for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
     return PageFrame(
       title: tr('Dictionaries'),
       children: [
@@ -96,6 +110,7 @@ class _LookupPageState extends State<LookupPage> {
           value: _isOnline,
           onChanged: (online) => setState(() {
             _isOnline = online;
+            _asked = null;
             _result = null;
           }),
         ),
@@ -126,6 +141,7 @@ class _LookupPageState extends State<LookupPage> {
             onChanged: (id) {
               setState(() {
                 _local = id!;
+                _asked = null;
                 _result = null;
               });
               _run();
@@ -150,37 +166,37 @@ class _LookupPageState extends State<LookupPage> {
           ),
           const SizedBox(height: 12),
         ],
-        if (usable)
-          Typed(
-            _field,
-            languages: _isOnline ? const [] : [for (final p in installed) p.language],
-            (direction) => TextField(
-              controller: _field,
-              textDirection: direction,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _run(),
-              decoration: InputDecoration(
-                labelText: tr('Word'),
-                helperText: _isOnline
-                    ? tr('Headword. Use * for any letters: vernunft*')
-                    : tr('Headword or Strong number, with or without accents: λογος, G3056'),
-                helperMaxLines: 2,
-                suffixIcon: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (!_isOnline)
-                      ?ScriptKeysButton.forLanguages(_field, installed.map((p) => p.language)),
-                    IconButton(
-                      tooltip: tr('Look up'),
-                      icon: const Icon(Icons.search),
-                      onPressed: _run,
-                    ),
-                  ],
-                ),
+        Typed(
+          _field,
+          languages: _isOnline ? const [] : languages,
+          (direction) => TextField(
+            controller: _field,
+            textDirection: direction,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _run(),
+            decoration: InputDecoration(
+              labelText: tr('Word'),
+              helperText: _isOnline
+                  ? tr('Headword. Use * for any letters: vernunft*')
+                  : tr('Headword or Strong number, with or without accents: λογος, G3056'),
+              helperMaxLines: 2,
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!_isOnline) ?ScriptKeysButton.forLanguages(_field, languages),
+                  IconButton(
+                    tooltip: tr('Look up'),
+                    icon: const Icon(Icons.search),
+                    onPressed: _run,
+                  ),
+                ],
               ),
             ),
-          )
-        else
+          ),
+        ),
+        if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),
+        if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
+        if (!_isOnline && installed.isEmpty && !arabic && _asked != null)
           Message(
             tr(
               'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries '
@@ -193,7 +209,9 @@ class _LookupPageState extends State<LookupPage> {
             result,
             explain: explain,
             (entries) => entries.isEmpty
-                ? Message(tr('Nothing found. Try the basic form of the word.'))
+                ? arabic
+                      ? const SizedBox.shrink()
+                      : Message(tr('Nothing found. Try the basic form of the word.'))
                 : _isOnline
                 ? Column(children: [for (final e in entries) _OnlineEntry(e)])
                 : Entries(entries, place: widget.place),

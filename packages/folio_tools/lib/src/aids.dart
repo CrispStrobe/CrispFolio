@@ -175,7 +175,8 @@ List<Aid> aidsFor(
     // enough: what they have of Liddell, Scott and Jones are the full articles.
     bool fitsLess(PackInfo d) => text.references == 'bible'
         ? d.id == 'lsj-full'
-        : const {'tbesg', 'lsj'}.contains(d.id) || d.id.startsWith('ubs-greek');
+        : const {'tbesg', 'lsj', 'dodson-greek-lexicon'}.contains(d.id) ||
+              d.id.startsWith('ubs-greek');
     int rank(PackInfo d) =>
         (readers.first == 'en' || explainsIn(d) == readers.first ? 0 : 2) + (fitsLess(d) ? 1 : 0);
     // The rest keeps the order of the catalogue, with the best first.

@@ -3,17 +3,65 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  "Constitution of Medina":
+      "Constitution de Médine",
+  "Farewell Sermon":
+      "Sermon d’adieu",
+  "Bānat Suʿād":
+      "Bānat Suʿād · Suʿād est partie",
+  "Early Islamic Works: authors, works, manuscripts and evidence":
+      "Early Islamic Works · Auteurs, œuvres, manuscrits et témoignages",
+  "Catalogue snapshot 2026-12-29":
+      "Catalogue du 29 décembre 2026",
+  if (!storeBuild) "EIW/OpenITI Ibn Hishām recension, EIW row order":
+      "EIW/OpenITI · Recension d’Ibn Hishām, ordre des vers selon EIW",
+  "Greek–English Lexicon of the New Testament": "Lexique grec-anglais du Nouveau Testament",
+  "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML": "Dodson 2010, Sandborg-Petersen 2012, XML de Biblical Humanities",
   if (!storeBuild) ...{
+    "Euthyphro": "Euthyphron",
+    "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)": "John Burnet, Platonis Opera 1, Oxford 1906 (en-tête de la source GLTP)",
+    "Apology": "Apologie de Socrate",
+    "Crito": "Criton",
+    "Phaedo": "Phédon",
+    "Symposium": "Le Banquet",
+    "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)": "John Burnet, Platonis Opera 2, Oxford 1910 (en-tête de la source GLTP)",
+    "Meno": "Ménon",
+    "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)": "John Burnet, Platonis Opera 3, Oxford 1903 (en-tête de la source GLTP)",
+    "Ion": "Ion",
+    "Republic": "La République",
+    "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)": "John Burnet, Platonis Opera 4, Oxford 1905 (en-tête de la source GLTP)",
+    "Enchiridion (Schenkl)": "Manuel (Schenkl)",
+    "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition": "Heinrich Schenkl, Teubner, 1916, édition GLTP avec références",
+    "Enchiridion (Long)": "Manuel (Long)",
+    "George Long, George Bell and Sons, 1890, GLTP reference-text edition": "George Long, George Bell and Sons, 1890, édition GLTP avec références",
+    "Enchiridion (Higginson)": "Manuel (Higginson)",
+    "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition": "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, édition GLTP avec références",
+    "A Greek Boy at Home": "Un enfant grec à la maison",
+    "London, Blackie, 1909. Binns transcription formatted by Hardison": "Londres, Blackie, 1909. Transcription de Binns mise en forme par Hardison",
+    "Stories and Legends (selected readings)": "Histoires et légendes (sélection)",
+    "1908 as identified by the GLTP project. Partial transcription": "1908 selon le GLTP. Transcription partielle",
+    "An Epitome of the New Testament": "Abrégé du Nouveau Testament",
+    "Notre Dame, University Press, preface dated May 1900. GLTP transcription": "Notre Dame, University Press, préface de mai 1900. Transcription du GLTP",
+    "An Epitome of the New Testament (Greek–English vocabulary)": "Abrégé du Nouveau Testament (vocabulaire grec-anglais)",
+    "Salamis in Easy Attic Greek": "Salamine en attique facile",
+    "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913": "Adaptation de Gerald Maclean Edwards, Cambridge University Press 1913",
     "The Greek War of Independence (1821–1827)": "La guerre d’indépendance grecque (1821–1827)",
-    "London, Swan Sonnenschein, 1906; GLTP corrected OCR": "Londres, Swan Sonnenschein, 1906 · OCR corrigée par le GLTP",
+    "London, Swan Sonnenschein, 1906; GLTP corrected OCR":
+        "Londres, Swan Sonnenschein, 1906 · OCR corrigée par le GLTP",
     "Stories in Attic Greek": "Récits en grec attique",
-    "London, Rivingtons, 1883; corrected GLTP transcription": "Londres, Rivingtons, 1883 · transcription corrigée du GLTP",
-    "Tales from Herodotus: with Attic Dialectical Forms": "Récits tirés d’Hérodote avec des formes du dialecte attique",
-    "Macmillan, London and New York, 1895; GLTP transcription": "Macmillan, Londres et New York, 1895 · transcription du GLTP",
-    "Formulae Colloquiorum Puerilium (Greek translation)": "Formulae Colloquiorum Puerilium (traduction grecque)",
-    "Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh": "Ruland, Augsbourg 1556 · édition pédagogique moderne de Fergus Walsh",
+    "London, Rivingtons, 1883; corrected GLTP transcription":
+        "Londres, Rivingtons, 1883 · transcription corrigée du GLTP",
+    "Tales from Herodotus: with Attic Dialectical Forms":
+        "Récits tirés d’Hérodote avec des formes du dialecte attique",
+    "Macmillan, London and New York, 1895; GLTP transcription":
+        "Macmillan, Londres et New York, 1895 · transcription du GLTP",
+    "Formulae Colloquiorum Puerilium (Greek translation)":
+        "Formulae Colloquiorum Puerilium (traduction grecque)",
+    "Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh":
+        "Ruland, Augsbourg 1556 · édition pédagogique moderne de Fergus Walsh",
     "1 Clement": "Première épître de Clément",
-    "Open Apostolic Fathers (2019), corrected Lake 1912–1913": "Open Apostolic Fathers (2019) · édition corrigée d’après Lake 1912–1913",
+    "Open Apostolic Fathers (2019), corrected Lake 1912–1913":
+        "Open Apostolic Fathers (2019) · édition corrigée d’après Lake 1912–1913",
     "2 Clement": "Deuxième épître de Clément",
     "Ignatius to the Ephesians": "Ignace aux Éphésiens",
     "Ignatius to the Magnesians": "Ignace aux Magnésiens",
@@ -168,6 +216,10 @@ const frenchTitles = {
   'Knesset protocols with syntax and named entities':
       'Procès-verbaux de la Knesset avec syntaxe et entités nommées',
   'Tatoeba English and German': 'Tatoeba, anglais et allemand',
+  'Tatoeba Arabic and German': 'Tatoeba, arabe et allemand',
+  'Tatoeba Arabic and English': 'Tatoeba, arabe et anglais',
+  'Tatoeba linked Arabic and German sentences': 'Phrases arabes et allemandes alignées de Tatoeba',
+  'Tatoeba linked Arabic and English sentences': 'Phrases arabes et anglaises alignées de Tatoeba',
   'Tatoeba: linked English and German sentences':
       'Tatoeba : phrases anglaises et allemandes alignées',
   'Masnavi-ye Maʿnavi, book 1': 'Masnavi-ye Maʿnavi, livre 1',

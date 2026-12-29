@@ -7,7 +7,8 @@ import 'package:test/test.dart';
 void main() {
   final readings = catalogue.where((entry) => entry.ticket.startsWith('openiti-'));
   test('OpenITI readings are optional non-store downloads', () {
-    expect(readings, hasLength(25));
+    expect(readings, hasLength(29));
+    expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(4));
     for (final entry in readings) {
       final info = entryOf(entry.ticket).info();
       expect(info.licence.id, 'CC-BY-NC-SA-4.0');
@@ -26,10 +27,30 @@ void main() {
       await expectLater(
         entry.build((uri, {range}) async {
           calls++;
-          expect(uri.host, 'raw.githubusercontent.com');
-          expect(uri.pathSegments[2], matches(RegExp(r'^[a-f0-9]{40}$')));
-          expect(info.source, 'https://github.com${uri.path.replaceFirst('AH/', 'AH/blob/')}');
-          expect(info.edition, endsWith(uri.pathSegments.last));
+          if (entry.ticket.startsWith('openiti-eiw-')) {
+            expect(uri.host, 'huggingface.co');
+            expect(
+              uri.path,
+              startsWith(
+                '/datasets/cstr/crispfolio-sources/resolve/'
+                '4948707af39b4c7b667b7c354fc3004e37c656d8/authors/',
+              ),
+            );
+            expect(uri.path, matches(RegExp(r'/eiw-openiti-[0-9a-f]{12}/original.txt$')));
+            expect(
+              info.source,
+              startsWith(
+                'https://github.com/OpenITI/RELEASE/blob/'
+                'cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/',
+              ),
+            );
+            expect(info.edition, endsWith(Uri.parse(info.source).pathSegments.last));
+          } else {
+            expect(uri.host, 'raw.githubusercontent.com');
+            expect(uri.pathSegments[2], matches(RegExp(r'^[a-f0-9]{40}$')));
+            expect(info.source, 'https://github.com${uri.path.replaceFirst('AH/', 'AH/blob/')}');
+            expect(info.edition, endsWith(uri.pathSegments.last));
+          }
           return Uint8List((entry.megabytes * 1000000).round());
         }),
         throwsA(isA<FormatException>().having((e) => e.message, 'error', contains(info.title))),

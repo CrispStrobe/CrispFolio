@@ -703,6 +703,8 @@ and distilled Hebrew, Persian and Latin. Use `CRISPNLP_REFINED=0` for the origin
 The models have different training coverage. Verify predictions on historical texts
 against the edition or a lexicon, particularly Hebrew outside parliamentary language.
 
+The [Biblical Hebrew models](docs/crispnlp.md#biblical-hebrew) offer separate downloads for biblical passages in the desktop app and CLI. Standard Hebrew remains the default.
+
 For Qurʾanic Arabic, choose the optional **CrispNLP v3 (Qurʾanic Arabic, contextual)** in the model picker or use `folio get nlp-ar-v3-tafsir-encoder` followed by `folio nlp ar-tafsir-encoder`. See the [contextual model setup and evaluation](docs/crispnlp.md#qurʾanic-arabic).
 
 ## Points and accents
@@ -779,6 +781,14 @@ them. Neither changes the text. To search Arabic texts, type Arabic in Latin let
 `mar7aba` or `marhaba` becomes مرحبا, and other spellings are offered.
 
 ## Arabic morphology and dictionaries
+
+For offline lookup, open **Dictionaries → On this device → Arabic dictionaries
+and examples**. Download ChainBank for roots, plural candidates, verb forms
+and possible maṣdars. Search **يستغفر** or **كُتُبٌ** and tap the root to browse
+related entries. Arabic WordNet 4.1 adds unreviewed modern definitions.
+Optional Arabic–English and Arabic–German Tatoeba packs supply credited
+examples. Tap a citation to open the passage. See the [coverage, source
+licences and offline checks](docs/ARABIC-LEXICAL-SOURCES.md#reader-release).
 
 Arabic readers can install **Lane’s Arabic–English Lexicon**, **Lisān al-ʿArab**,
 **Arabic ChainBank**, **Arabic WordNet**, and **Arabic

@@ -207,6 +207,7 @@ void main() {
   test('the works in the catalogue have their titles in German and French, and no others', () {
     // Names of works and editions, and what is written in other languages.
     const same = {
+      'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',
       'Open English WordNet', 'Hebrew Old Testament Text Project', 'Ganjoor',
@@ -291,6 +292,14 @@ void main() {
       'Yesod Mora VeSod HaTorah',
       'Yesod Mora; Hokhmat Yisra\'el, Jerusalem 1931',
       // Arabic titles, transliterations and stable edition identifiers.
+      'كتاب الأصل · Kitāb al-Aṣl',
+      'OpenITI · 0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
+      'الأم · al-Umm',
+      'OpenITI · 0204Shafici.Umm.JK000147-ara1',
+      'غريب الحديث · Ġarīb al-ḥadīṯ',
+      'OpenITI · 0224QasimIbnSallam.GharibHadith.JK000718-ara1',
+      'الرد على النصارى · al-Radd ʿalā l-Naṣārā',
+      'OpenITI · 0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
       'السياسة · al-Siyāsa',
       'OpenITI · 0428IbnSina.Siyasa.JK001313-ara1',
       'التعليقات · al-Taʿlīqāt',

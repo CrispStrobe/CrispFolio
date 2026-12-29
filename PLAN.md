@@ -1,5 +1,43 @@
 # Historical texts and scholarly reading
 
+## Early Islamic Works
+
+Follow the [acquisition and verification commands](docs/EARLY_ISLAMIC_WORKS.md).
+Check permissions for each edition, translation and image separately.
+
+- [ ] **EIW-01** Publish the reviewed snapshot with receipt prefix
+  `6af21622af23d773`. Compare its public files with the bundled index.
+  Resolve the Schøyen MS 2980 discrepancy and review ten changed records
+  before the next refresh. Recheck the advertised JSONL manifest.
+- [ ] **EIW-02** Review 17 proposed work matches, 30 author matches and 1,199
+  unresolved works. Audit the 799 OpenITI leads individually. Keep lost and
+  unresolved works in the metadata index.
+- [ ] **EIW-03** Collate independent Arabic witnesses and review further
+  editions before adding offers. Second review: 11 cleaned primary Arabic
+  texts (185,564 OpenITI tokens), six leads withheld with reasons; review
+  further leads and pin these offers after public HF verification.
+- [ ] **EIW-04** Extend passage evidence, split codices and diplomatic
+  collation to works beyond the Quran.
+- [ ] **EIW-05** Exercise the coverage page on a phone and in the published
+  reader. Check large type, screen readers, Eastern digits, offline access,
+  overlapping citations and filtered navigation to the first covered verse.
+- [ ] **EIW-06** Connect Bānat Suʿād to parallel reading. Show both unmatched
+  items and distinguish abridgements from exact pairs. Check additional
+  translations and verify the mirror revisions. Publish these independently
+  of blocked facsimile downloads.
+- [ ] **EIW-07** Defer the 435 MB Leiden Or. 298 mirror to separate
+  facsimile storage; keep the verified source link. The prior upload job
+  failed before publication (HTTP 403 on Wikimedia). Check line anchors for PERF 731, PERF 665 and Raqqāda before
+  promoting passage candidates. Record rights for each additional image.
+- [ ] **EIW-08** Review 154 proposed verse links to physical objects and
+  extend the review to hadith and other passages.
+- [ ] **EIW-09** Check quotation spans and recensions for al-Warrāq, al-Rassī
+  and al-Ǧāḥiẓ. Resolve bibliographic references separately from fragments.
+- [ ] **EIW-10** Add a catalogue timeline, map, AH and CE dates, and filters
+  for uncertain dates and preservation.
+- [ ] **EIW-11** Check the supplement hashes, pin verified revisions and test
+  an incremental update with existing downloads.
+
 ## Scholarly reader sprint
 
 Work in the order below. Use this file for priorities, the [field checklists](docs/PLAN.md)
@@ -7,6 +45,11 @@ for detailed procedures and [history](docs/HISTORY.md) for completed work. Move 
 verified item to history with its test evidence. Keep unfinished checks here.
 
 ### P0 · Release and reader checks
+
+- **REL-03** Include post-`b4c41834` additions in the next verified Pages
+  build. Check the Hebrew grammar, Kaufmann and early German editions, review
+  preferences and offline reading. Run the read-only Arabic check if the
+  timing script changes without an app release.
 
 - **REL-02** For each release run `python3 tool/web_release.py SITE --check COMMIT`
   and `node tool/reader_smoke.mjs SITE COMMIT` with the full commit ID and a
@@ -45,54 +88,50 @@ existing lexical packs or the classical Arabic ranker.
   text. Do not equate root-family membership with a specific sense.
   Reuse verified Camel Morph CC BY 4.0 noprob/proofing packs; no default SA
   disambiguator. Gate rollout on mobile, wasm and signed SDK qualification.
-- **AR-LEX-06/08/12** Audit historical dictionaries per digital edition and
-  preserve notices. Existing Arabic ChainBank CC BY 4.0 and Arabic Verb
-  Statistics CC BY 4.0 are Tier A; old OMW and Wiktionary/Lane digitizations
-  are Tier B. Arabic WordNet v4.1 now has a [pinned native converter with complete
-  upstream notices](https://github.com/CrispStrobe/CrispNLP/commit/28960df5e18572c162fb8c0b857f6d4914db1838):
-  184,238 senses, 120,630 synsets, 424,366 relation records; preserve both
-  Princeton 3.0 and 3.1 notices, label AI-assisted definitions unreviewed.
-  The Dart WN-LMF importer (`packages/folio_import/lib/src/wordnet.dart`) now
-  preserves `Sense`/`Synset`/`LexicalEntry` IDs, valid Collaborative Interlingual
-  Index (`ili`, ignoring placeholder `ili="in"`), lexicon/source/licence metadata,
-  unreviewed AI-assisted definition flags, and multilingual cross-link labels in
-  structured `wordnet` annotations. Compact data and publish a verified external
-  pack before catalogue promotion. Qabas ND is excluded. No new duplicate
-  source assets for the existing ChainBank. Distinguish translation language,
-  sense, provenance and licence.
-- **AR-LEX-07/11** Reuse concordance; return actual passages with edition,
-  reference, genre, century and tier; `packages/folio_import/lib/src/tatoeba.dart`
-  now parses detailed attributed exports (`sentences_detailed.csv` and
-  `sentences_CC0.tsv`), preserves both source and translation sentence IDs,
-  individual contributor credit and per-sentence licence in `tatoeba` annotations,
-  and supports fail-closed licence and attribution filtering; pin an attributed
-  EN-DE / AR export before promoting Arabic Tatoeba packs. Do not fabricate
-  examples or date a sense based solely on a modern morphology dictionary.
-- **AR-LEX-09/10/15** Check `tool/arabic_camelbert/README.md` before training
-  or quantization: the frozen encoder adds 1/49 development correct and
-  0/40 transfer correct versus its linear baseline; the all-feature transfer
-  model gains 1/40. Existing experiment uses NC-SA OpenITI labels, not Tier A.
-  Compare the current compact native model and deterministic candidates on
-  a fresh reviewed licensed panel before promoting a new encoder. Audit
-  training and teacher lineage separately; permit A-only new training.
+- **AR-LEX-06/08/12** Audit rights per digital edition and display the
+  language, source, sense and licence of each result. Keep the two Princeton
+  notices with WordNet. Mark AI-assisted definitions as unreviewed. Reuse
+  ChainBank and keep Qabas ND out of redistributed data.
+- **AR-LEX-07/11** Pin attributed Arabic and English–German example exports.
+  Check the author, licence and sentence ID on both sides. Show attested
+  passages with edition, reference, genre, century and tier. Keep dates of
+  attestations distinct from dates of dictionary publication.
+- **AR-LEX-09/10/15** Compare the compact native model and deterministic
+  candidates on a fresh reviewed panel before promoting a new encoder.
+  Check [the earlier trial](tool/arabic_camelbert/README.md) and audit
+  training and teacher lineage separately. Use Tier A data for new training.
+
 - **AR-LEX-13/14/16** Reuse shared transliteration, diacritics and reader
   learning UI. Preserve original spelling, DMG display and ambiguity;
   practice only explicitly evidenced or reference-validated forms.
   Generalize lexical queries to Greek, Hebrew, Latin and Persian rather
   than creating a second Arabic-only dictionary engine.
 
-- **AR-LEX-17** Connect the [CRLEX2 reader](packages/folio_core/lib/src/compact_lexical_pack.dart)
-  to local file storage and the existing word inspector. Verify the digest,
-  revision, licence and source notices before enabling a pack. Test missing
-  and truncated reads, cancellation on selection changes, distinct senses,
-  and exact and conservative form searches on real Arabic entries.
-  Compare cold memory with the native dictionary on a phone. Keep the packs
-  external and measure accuracy on independently reviewed words.
+- **AR-LEX-17** Compare cold memory with the native dictionary on a phone.
+  Check exact and conservative searches against independently reviewed
+  entries, including distinct senses and ambiguous spellings.
+- **AR-LEX-19** Exercise incomplete notices, interrupted installs, storage
+  limits and offline reopening in real IndexedDB and device storage.
+  Confirm removal and recovery across upgrades.
 
-- **AR-LEX-19** Integrate explicit installation and removal in Downloads.
-  Verify the immutable browser file before serving paged results to the
-  existing word inspector. Show each source separately. Exercise missing
-  notices, interrupted installs, storage limits and offline reopening.
+### AR-LEX-20 · Arabic dictionary in the reader
+
+- Check the [reader implementation](docs/ARABIC-LEXICAL-SOURCES.md#reader-release)
+  in the next deployed build and on Android and iOS hardware. Measure cold
+  open, memory, switching selections, narrow layouts and interrupted downloads.
+  Test **الكتب → كِتَاب** with and without **Exact spelling**, and check that
+  **علم** lets readers switch senses while the first citation stays near the
+  forms. Compare against the [offline tests](docs/ARABIC-LEXICAL-SOURCES.md#reader-release).
+  Keep desktop installations compatible with the original compact release.
+- Check the [short maṣdar lists](docs/ARABIC-LEXICAL-SOURCES.md#learner-display)
+  against independent evidence. Review the 47 lexical preferences and
+  distinguish mīm verbal nouns from places and times. Resolve the two
+  numbered طَرِيق noun senses before attaching طُرُقٌ to either.
+- Review generated weak verb and plural alternatives with a speaker and
+  independently check direct maṣdar candidates against lexicalized nouns.
+  Of 11,320 verbs, 9,010 have three generated inflections, 5,668 a possible
+  maṣdar, and 5,050 both. Extend classical coverage only with documented
+  evidence. Keep spelling matches in examples separate from sense assignments.
 
 ### P0 · Permanent reader checks
 
@@ -147,7 +186,6 @@ record unresolved gaps and repeat the journeys with real editions.
 | COR-02 | Acquire edited Judaeo-Arabic originals and Hebrew translations. Start with Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi and the Ibn Tibbon family. | Match version, language, script, translator, rights and source bytes. Check chapter navigation on real payloads. |
 | COR-03 | Acquire structured fiqh across five schools and philosophical prose. | Track uncovered schools and volumes. Verify imports, variant identities and work-specific redistribution rights before release. |
 | SCH-01 | Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for the *Guide* and its five commentaries. | Check both directions against the edition. Show gaps and leave unreviewed candidates labelled. |
-| SCH-02 | Reversible Judaeo-Arabic script view and cross-script search keys implemented in `packages/folio_core/lib/src/judaeo_arabic.dart` (`judaeoArabicToArabic`, `arabicToJudaeoArabic`, `judaeoArabicSearchKeys`; UI toggle integration remains). | Preserve source code points, final forms, marks and mixed text. Expose ambiguous conversions and test exact round trips. |
 | STEIN-01 | Index Steinschneider’s *Die hebräischen Übersetzungen des Mittelalters* by numbered entry and page. | Sample German, Hebrew and Arabic text against scans. Record printed page and scan leaf separately. Retain original OCR, corrections and evidence for each identified work, translation, manuscript and shelfmark. |
 | DIA-01 | Build independent Arabic and Hebrew evaluation sets. | Hold out authors and editions, flag near duplicates, separate sources and genres. Exclude OCR, predictions, modern introductions and Aramaic from Hebrew gold evaluation. |
 
@@ -162,13 +200,13 @@ record unresolved gaps and repeat the journeys with real editions.
 
 | Priority | ID | Scope |
 | --- | --- | --- |
-| P0 | SCH-03 | Evidence-backed terminology concordance across Arabic, Judaeo-Arabic, Hebrew, Greek and Latin implemented in `packages/folio_core/lib/src/term_concordance.dart` (pilots العقل الفعّال, אלעקל אלפעאל, השכל הפועל, νοῦς ποιητικός, intellectus agens with real pack attestation extraction, attribution, confidence and review status; UI browser remains). |
+| P0 | SCH-03 | Let readers browse the multilingual terminology concordance, inspect attributed matches and return to the exact passage. Distinguish automatic suggestions from reviewed equivalents. |
 | P0 | SCH-04 | Stable author, work, translation and edition IDs with script and title variants. |
 | P1 | SCH-05 | Citation and quotation candidates with source spans, review status and precision on held-out examples. |
 | P1 | SCH-06 | Reconcile manuscript shelfmarks and printed references, retaining conflicting identifications. |
 | P1 | SCH-07 | Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions. |
 | P1 | SCH-08 | Historical dictionaries with edition, lemma, sense, citation and licence. |
-| P2 | SCH-09 | Variant classification (omission, addition, substitution, orthography, expansion, correction, lacuna, unclear) implemented in `packages/folio_core/lib/src/manuscript_apparatus.dart`; transposition detection and UI filters remain. |
+| P2 | SCH-09 | Detect transpositions and add reader filters for manuscript variant types. Test overlapping readings and uncertain classifications. |
 | P2 | SCH-10 | Trace translation and reception through reviewed, citable relationships. |
 
 ## Release and evaluation
@@ -197,9 +235,9 @@ Start with [the e-text audit](docs/MEDIEVAL_ETEXTS.md) and [manuscript sources](
 
 | ID | Deliverable | How to check it |
 | --- | --- | --- |
-| MED-24 | Reichenau: all 237 eligible OCR/ALTO pairs pinned; [live review of 12 unpaired records](tool/reichenau_unpaired_review.json) found six parent records and six genuinely unpaired prints/volumes. | Run `python tool/audit_reichenau.py` (optional `--hf` immutable metadata audit); recheck the six prints for new transcription downloads. Never count parent records as additional texts. |
-| MED-36 | BLB [Reichenau ground-truth excerpts](https://zenodo.org/records/11046062): six text-only payloads published and SHA-256 verified; 2,207 page excerpts / 125,328 lines in three separately pinned Tier B reader partitions. | Run `python tool/verify_reichenau_ground_truth.py <download-directory>` against the six files in [HF revision 3337cd0](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/3337cd0b839c113415574d74e00b3faf8e927a68); verify PAGE/TEI identity and reader references. No images, no complete-work or held-out evaluation claims. |
-| MED-25 | [LTA expansion audit](tool/medieval_lta_expansion_audit.json): 52 downloaded editions individually reviewed; 49 Tier B editions published and independently SHA-256 verified at [HF dd6397e](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/dd6397e09e3e786c2adbfc58b77abeaab9578ba2); 3 upstream-rights holds. | Reader pinned to verified immutable receipt; all 49 local reader imports passed. Preserve automatic lemma status and analytical-edition limitations; identify remaining works and keep NC out of store exports. |
+| MED-24 | Recheck the six [unpaired Reichenau prints](tool/reichenau_unpaired_review.json) for new transcription downloads. | Run `python tool/audit_reichenau.py` and optionally `--hf`. Exclude parent catalogue records from work counts. |
+| MED-36 | Verify PAGE and TEI identity and reader references for the [six Reichenau excerpts](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/3337cd0b839c113415574d74e00b3faf8e927a68). | Run `python tool/verify_reichenau_ground_truth.py <download-directory>`. Keep these text-only excerpts separate from full works and held-out examples. |
+| MED-25 | Identify the remaining works in the [LTA audit](tool/medieval_lta_expansion_audit.json) and resolve three rights holds. | Preserve automatic lemma labels and analytical-edition limitations. Exclude NC material from store exports. |
 | MED-26 | Recheck the seven withheld [London witnesses](tool/medieval_priority_rights_audit.json) when new rights evidence appears. | Reconcile each TEI header with the repository terms before inclusion. |
 | MED-28 | Verify the eligible [SCTA](https://scta.info/) sections against immutable mirrors and extend the review to further offline-enabled works. | Preserve work, witness, paragraph and redaction IDs and source credit. Separate licences by component. Exclude full mixed-grant Plaoul files, download-disabled works, ND and unresolved grants. |
 | MED-29 | Cross-reference [DRCS](https://drcs.zahnd.be/) with SCTA, library shelfmarks and IIIF. Prioritise Hugh of Saint-Cher, Klapwell, Arnold of Seehusen, Marchia, Meyronnes and Ripa. | Track lost, anonymous, unedited, partially edited and published works separately. Verify uncertain matches by incipit and folios. |
@@ -221,7 +259,7 @@ See the [edition gap audit and rights leads](docs/AUTHOR_EXPANSION.md). Scope th
 | MED-43 | Tauler, Seuse and related vernacular mysticism. | Vetter and Bihlmeyer witnesses; PiK transmission links; audit TextGrid child transcription rights; MHG versus Latin translations separated. |
 | MED-44 | Zwingli, Bullinger and early Swiss Reformation. | Audit UZH Corpus Reformatorum text redistribution and e-rara text only; separate software licences from modern translations; preserve Latin/German, letters and disputations. |
 
-Priority continuation (2026-12-28): 13 already indexed SCTA texts reviewed for immutable pins, four additional explicitly licensed works/extracts (Peter of Candia, John of Jandun, Bullinger, Gerhard), 55 further Graz correspondence TEI letters; 72 published, independently verified text-only payloads. See the [component-specific audit](docs/AUTHOR_EXPANSION.md#priority-scta-and-graz-expansion-med-3744-staged-2026-12-28) and `tool/scta_priority_audit.json`. [One successful publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52405241179), immutable HF revision `7c6b2b889cd2d4875f7d4b0e86344f02fd663d76`, independent checksum read-back and reader pins. Hold conflicting/missing grants, metadata-only letters, and unmatched draft components. Continue remaining original-language Scotus/Ockham, Chartres, mystical texts, Hammer monographs and original Reformation confessions via independent edition-specific grants; no automatic ingestion of Reformed Confessions in Parallel.
+Continue original-language Scotus, Ockham, Chartres, mystical texts, Hammer monographs and Reformation confessions. Verify each grant independently. Hold conflicting grants, metadata-only letters and unmatched draft components. Consult the [component audit](docs/AUTHOR_EXPANSION.md).
 Keep editions with unresolved rights out of the catalogue.
 
 ### Scholarly reading
@@ -264,10 +302,10 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | --- | --- | --- |
 | ARI-02 | Review the remaining Taylor and Owen candidates. | Deduplicate against existing editions and verify licence, source and digest. |
 | ARI-03 | Obtain independent human reviews of projected Bekker positions across works. | Report exact matches, distances within five and ten words, omissions and abstentions. |
-| ARI-04 | Independent panes and scroll-end lock implemented; reconcile Isagoge, extend reviewed pairs, benchmark physical phone/tablet and continuous synchronization. | Keep each edition’s references and label estimated positions. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
-| ARI-05 | Pair-scoped bilingual concordance and multi-pair author-filter core implemented; extend search UI to installed library and pre-index large works. | Folded form/lemma lookup, distinct doubtful counts, exact attestations; test author filters and stable frequency sorting. |
-| ARI-06 | Bounded statistical/model sentence suggestions and digest-guarded local cache implemented; independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
-| ARI-07 | Comparative TEI preserves distinct edition-local refs and estimated links; validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
+| ARI-04 | Reconcile Isagoge, extend reviewed pairs, benchmark physical phone/tablet and continuous synchronization. | Keep each edition’s references and label estimated positions. Follow the [chapter checks](docs/ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics). |
+| ARI-05 | Extend search UI to installed library and pre-index large works. | Folded form/lemma lookup, distinct doubtful counts, exact attestations; test author filters and stable frequency sorting. |
+| ARI-06 | Independently evaluate semantic and word alignment in Greek/English, Latin/English, Arabic/English and further pairs. | Annotate omissions, false links, confidence calibration and both directions; verify annotation licences and preserve source offsets. |
+| ARI-07 | Validate against TEI schema and extend correction review and secondary apparatus exports. | Keep estimated rows out of verified TMX translation units. Include the source location and distinguish proposed changes from confirmed readings. |
 
 ### Greek commentary follow-up
 
@@ -276,7 +314,7 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-01 | Cross-check [the edition inventory](docs/VETERA-COMMENTARIES.md) against the earlier Greek corpus. | Document differences in attribution, corrections and book boundaries for each overlapping edition. |
 | VN-02 | Review future Greek edition changes against the pinned source register. | Keep historical witnesses and permissions separate. Verify links, licence, credit and exact bytes before replacing any file. |
 | VN-03 | Seek historical English editions for the 18 provisional translations. | Record the translator, source, terms and completeness. Evaluate section links independently of lexical alignment. |
-| VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Verify edition rights and secure independent publication of the historical Taylor extract before registration. |
+| VN-04 | Check the [source links](docs/VETERA_NOVIS_COMMENTARIES.md) against the original lemmas and review the 13 external references to Michael on *Ethics* V. | Record ambiguous and missing correspondences separately. Keep the independently published Taylor extract distinct from the withheld composite. |
 
 ### Vetera Novis full-catalogue follow-up (VN-05–11, 2026-12-28)
 
@@ -290,21 +328,22 @@ Use the [edition register and review notes](docs/ARISTOTLE_EDITIONS.md) to track
 | VN-10 | Generalize alignment of editions and translations using stable source sections. | Separate structural correspondences, source-attested commentary links and inferred lexical/sentence links; support arbitrary languages and abstention. |
 | VN-11 | Evaluate Greek/Latin transcription and English translation quality on independent witnesses. | Independent historical editions, coverage, discrepancy and reviewed samples; no use of VN AI translations as independent gold. |
 
-- **VN-05–08 first batch:** [licensing and inventory](docs/VETERA-LICENSING.md): 360 live works, 694 language entries, 29 individually reviewed and locally validated witnesses (28 Tier A, one Tier B; 31.2 MB). Initial run 52383042753 was cancelled before starting; direct HF write was denied. Republish through the dedicated VN-only concurrency group. No new reader URL until independent HF verification. 266 candidates remain, alongside rights holds, denied and incomplete entries; continue in bounded batches.
-- **VN-10 structural pilot:** 25 pairs with 2,998 matching ordered IDs verified against original HF SHA-256 receipts; 23 structurally complete and two partial; no lexical accuracy claim. VN-09 independent Greek source review rejects unproven SA-to-A promotion. VN-11 Deane Proslogium pilot: one normalized word edit across 1,356 words in four independent samples; more independent permissible witnesses and linguistic review required.
-
-- **VN-05–07/10 continuation:** first release (29/31.2 MB) published and SHA-256 read back at HF `52eae6068369245d9cabd7db4c1f30bf5e4bfa2b`, run `52385054410`. Independent remote Git object IDs and sizes match all 29 payloads, the release audit and 23 existing originals. Reader index has 52 pinned offers (48 Tier A, four Tier B), including 23 section views of existing originals, with unchanged licences. Batch two: seven locally cleared Tier A witnesses (9,279,834 bytes; 682 source sections), including Ritzenfeld Proclus Greek, William de la Mare Latin, four Ferrariensis Spanish volumes and Bernard Portuguese. Five translations match all 510 original sections. Job `52387525697` queued; no offers until publication/readback. One Frassen metadata conflict, two Portuguese attribution holds and one new access denial; 255 not-yet-inspected entries. Independent verifier, immutable multi-batch catalogue restore and multilingual section importer; 19 focused Python tests and three Dart tests passed; all 64 actual witnesses imported, 7,612 passages/10,188,544 tokens and exact source section IDs.
-
-- **VN-03/08/09/11 independent witness lane (claimed 2026-12-28):** page-checked Creuzer 1822 selected Greek propositions from Wroot Press's explicit per-witness export; review Volkmann 1883 and other direct historical transcriptions separately, with First1K-derived items retaining SA. Acquire Thomas Taylor historical English witnesses from Plato Scroll (Elements, Timaeus, Alcibiades and the already scoped Cratylus extract), distinguishing complete, excerpt and uncertain edition identity. Verify exact source and payload hashes, preserve locators and notes, match proposition IDs only where the numbering is attested, and publish via one small HF job. No VN draft translation as reference gold. Audit existing Dodds Elements payload: header states propositions 1–65, structure contains 211; hold unconfirmed 66–211 from further reuse and request precise rights evidence. Scope does not overlap the 29-witness VN-05–08 publication batch.
-
-- **Independent witness checkpoint:** [seven locally verified Tier A historical e-text witnesses](docs/NEOPLATONIC-WITNESSES.md), 3,431,274 bytes: Creuzer Greek (13 selected propositions), four Taylor English editions/extracts, Bardenhewer Arabic and Latin (eight propositions each); 13 Greek/English and eight Arabic/Latin structural links plus source-attested reception links. Exact input/output hashes and edition-specific licences pinned; four focused tests pass. Taylor source repeats 75 and omits 76; preserved with distinct internal locators. [One HF publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52386386285) is pending; readback and reader pins remain pending. Independent Greek sample (12, 56, 57, within declared Dodds rights): all 43 normalized lemma tokens agree; proof comparisons have 5, 9 and 38 word edits respectively (12 prefix only), not transcription error rates. Seven focused tests pass. The 146 out-of-scope Dodds propositions remain a rights hold, not a cleared benchmark.
+- **VN-03/08/09/11** Review the three provisional [Creuzer continuations](docs/CREUZER-VARIANTS.md)
+  against pages 22, 92 and 256, then collate the Greek proof texts.
+  Review the 187 provisional Cratylus groups, omissions and transpositions
+  before using any correspondence in an evaluation.
+  Verify Volkmann 1883 and the historical English editions independently.
+  Resolve the conflicting Dodds coverage for propositions 66–211. Keep the
+  two legacy holds and retain share-alike terms on derived transcriptions.
+- **VN-05–08/10** [B05 and B06](https://github.com/CrispStrobe/CrispFolio/actions/runs/52410527497) passed publication and independent readback. The six [multilingual releases](docs/VETERA-LICENSING.md#historical-and-scholastic-english-editions) supply 113 TEI files plus 96 original-language views. The 50 new English witnesses have 4,173 shared structural IDs, including one heading. Review the [four Latin exceptions](docs/VETERA-LICENSING.md#when-a-shared-section-contains-different-material) against print. Continue independent checks of translation accuracy before using any material for evaluation.
+- **VN-06** Prioritize the 25 Aristotle, 20 Plato and 12 other non-scriptural texts among the 130 uninspected English entries. Identify the [73 biblical editions](docs/VN-SCRIPTURE-COVERAGE.md) and check verse boundaries before duplicating existing independent coverage. Resolve the Frassen metadata and Portuguese attribution gaps. Retain the six base-edition holds.
+- **VN-08/12** Keep the [two quarantined Proclus objects](tool/vn_legacy_exposure.json) out of future publications. Active removal and the complete parent comparison passed. Preserve historical receipts.
+- **VN-09/11** Extend [eight Greek print comparisons](docs/VN-GREEK-PRINT.md) to independent samples and review residual First1K differences.
 
 - **VN-12** Review the [withheld editions](docs/VN-WITHHELD-EDITIONS.md)
   against independent sources. Keep rights holds separate from incomplete
   exports and exclude unverified supplementary text.
-- Check all 18 witnesses in [the third publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402260579)
-  against the new receipt. Preserve edition and partial coverage labels and
-  review the 463 structural links before suggesting translations.
+- Review the 463 B03 structural links before suggesting translations. B03 and B04 passed independent HF readback, covering 63 pinned witnesses and 52 original-language views across the first four batches.
 
 ### Church history and law (biblical study follow-up, 2026-12-27)
 
@@ -403,7 +442,7 @@ on free runners and avoid duplicate jobs for data-only changes.
 
 ## TorahCloud discovery and independently sourced Judaica (TC-01–08, 2026-12-28)
 
-Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, not a bulk text source. The live catalogue has 81 shelf entries (12 Chassidut, 17 Midrash, 4 Halakhah, 14 Jewish Thought, 11 Kabbalah, 6 Mishnah orders, 11 Musar, 6 Bavli orders); the orders are groups, not individual tractates. The [21 December 2026 licensing notice](https://torahcloud.org/license) distinguishes PD classical originals, unmodified upstream editions under their original terms, and TorahCloud's own AI-assisted translations, compiled edition, alignments, repairs and catalogues (CC BY-NC-SA 4.0). It prohibits bulk scraping of bundled assets and model training on TorahCloud content. Do not fetch or mirror those assets, import its alignments, or use its translations/catalogues for training. Treat original project material as link-only until explicit permission for the intended separate non-commercial distribution and acquisition method; never vendor it in Tier A. Do not copy its proprietary software or design.
+Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count individual tractates under grouped orders. Follow the [licensing notice](https://torahcloud.org/license). Link to original project material and source editions independently. Exclude bundled downloads, translations, alignments, repairs and catalogues from ingestion and training.
 
 | ID | Priority / deliverable | Acceptance |
 | --- | --- | --- |
@@ -421,41 +460,27 @@ Use [TorahCloud Books](https://torahcloud.org/books) as a discovery reference, n
   passage meaning for the nine structurally matched pairs before suggesting
   parallel reading.
 
-- TC-04/05 follow-on (claimed 2026-12-28): import the author-issued 2017 Kaufmann Mishnah independently as Tier B CC BY-SA 3.0, retain source-native numbering and duplicate occurrences, original DOCX and checksum; audit independently licensed Wikisource transcriptions (Kuntres HaHitpa'alut, Netzach Yisrael, Derech Mitzvotecha first). Keep the 324 published Sefaria pins unchanged, publish in a separate receipt and use one consolidated publisher. Hold unverified OCR, homonyms and mismatched licences; do not infer semantic alignment from source references.
-- TC-04/05/06/08 first-pass progress: 69 reader editions (2 A, 67 B: all 63 Kaufmann tractates, four cleared Wikisource titles/partial witnesses, two distinct historical Aderet Eliyahu editions) plus 23 original-source attachments verified locally. Superseded by the 81-edition published batch below.
-- TC-04/06 residual discovery follow-on (claimed 2026-12-28): verify and acquire Alnakawa's distinct Menorat HaMaor (Enelow 1929–1934, Sefaria PD), Parashat Derakhim (Jerusalem 2005, Sefaria CC BY-NC, Tier B), and explicitly partial CC0 community translations of these and Paaneach Raza/Chomat Anakh. Deduplicate revision-pinned Hebrew Wikisource Chomat Anakh verse pages and preserve editorial notes separately. Explore ChabadText Torat Chaim, Derech Mitzvotecha, Sha'arei Orah (CC BY-NC-SA 4.0); site serves an access challenge, defer until an authorized machine-readable export is available. Continue withholding unknown-licence Hebrew versions; coordinate Siftei Kohen OCR with OTZ-03. Reuse queued publisher only if safely possible; no extra CI for discovery.
-- TC-04/05/06/08 implementation complete for this batch: [PR #196](https://github.com/CrispStrobe/CrispFolio/pull/196) code and audit merged (`e49eeb040914f4fc6d98b017df9cb50d767ecaaa`); [PR #193](https://github.com/CrispStrobe/CrispFolio/pull/193) verified receipt and reader pins merged (`f37aba280affc6fc9998bdf9975c04007ddb9ac1`). [HF revision e0f17ffb](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e0f17ffb30d3973de8d2925b1138ec380753521b): 81 new reader editions (12 A, 69 B), 38 exact original-source attachments. Single publisher succeeded (full remote asset verification); independent registry hash, 81 catalogue/manifest records and 30 payload samples confirmed. Seven Python tests passed, real Dart import 81/81 = 14,939 passages, generated reader tables reproduced byte-for-byte; all 324 existing rows unchanged. Real Dart store-safety gate: 283 A / 122 B now active. No extra CI runs requested. [Second-pass evidence](docs/TORAHCLOUD_WITNESSES.md). Remaining work: ChabadText authorized export, unknown-licence Hebrew and OCR/facsimile holds and translation semantic review.
-- TC-04/05/06/08 follow-up (2026-12-29). Check the official ChabadText offline archive separately from the live site. Acquire Dicta’s Panim Yafot (Genesis) and five Siftei Kohen volumes as explicitly labelled OCR and generated niqqud through the optional OTZ-03 reader. Check each release against current HF and GitHub work. Add conservative bidirectional reference navigation in the reader, including Kaufmann–Romm lexical candidates, tractate references, and a passage-level review of the 17 Alnakawa and Rosanes overlaps. Suppress unsupported matches and retain the existing immutable receipts.
-- Verify the [publication receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401184211)
-  and all 69 reader pins before activating [#193](https://github.com/CrispStrobe/CrispFolio/pull/193).
-  Review the eight remaining holds and validate the 1,764 lexical candidates
-  against passage meaning.
+- TC-04/05/06/08 (29 December 2026). [Independent editions and passage evidence](docs/TORAHCLOUD_WITNESSES.md#reader-update-of-29-december-2026). Eleven Chabad editions and twelve separate [Dicta OCR variants](docs/TORAHCLOUD_DICTA_OCR.md) verified and pinned. The 31-edition supplement passed its separate HF readback and brings the active e-text count to 444 (310 A, 134 B). Keep the three TC rights holds in effect. Preserve the 402 other download pins and apply the 135 corrected source credits.
+- Reader navigation now respects exact edition pairs, duplicate and missing addresses, exclusions, limited review decisions, and many-to-one paragraph groups. Prioritize independent review of the 1,764 Kaufmann–Romm lexical candidates, 46 Torah Ohr candidates and 29 Derekh groups. The six selected Alnakawa and Rosanes parallels remain provisional.
+- TC-08 Hebrew commentary navigation (29 December 2026). [Quotation audit](tool/chabad_notes_review.json) links 9,437 Kehot notes on Likkutei Torah and 3,514 on Torah Ohr to 4,748 paragraphs. Bidirectional reader verification passed on all four pinned editions. Keep these links provisional. Next, independently sample quotations, including difficult abbreviated and repeated lemmata.
+- Review archived ChabadText licence notices and attribution history for the 79 target pages. Seek independently cleared, proofread Hebrew Paaneach Raza and Panim Yafot. Collate the six additional Warsaw Yalkut Reuveni paragraphs, including the three uncertain source abbreviations, before release.
 
 ## Corpus-based learning and vocabulary
 
-Use the [learning guide and rights register](docs/LEARNING.md) for existing
-behaviour, profile compatibility and evidence. Keep these tasks separate.
+The [learning guide](docs/LEARNING.md) covers review semantics, attribution,
+licence checks and reproducible measurements. Keep private progress local.
 
-| ID | Next work | Acceptance |
-| --- | --- | --- |
-| LEARN-01 | Add author, book, chapter and user-list scopes. | Preserve source glosses, IDs and rights. Test overlapping scopes and duplicate references. |
-| LEARN-02 | Exercise restart, clock changes, lapses and portable schedules. | Round-trip due dates, distinct-day evidence and old unqualified review records without assigning them a new sense. |
-| LEARN-03 | Compare section readiness and overlap in a large collection. | Show the most useful unknown lemmas with exact running-token denominators and separate declared knowledge. Measure peak memory. |
-| LEARN-04 | Check the vocabulary overlay on phones and with screen readers. | Preserve word selection, alignment cues, scroll position and offline settings in both reading modes. |
-| LEARN-05 | Add attested derivatives, compounds and cognates in Greek, Latin, Hebrew and Arabic. | Cite each relationship and distinguish root families from lexical senses and personal mnemonics. |
-| LEARN-06 | Extend cloze and tag exercises to principal parts, syntax and graded readings. | Verify each prompt against a cited edition and reject ambiguous alternatives. |
-| LEARN-07 | Test offline Android speech on a device and evaluate licensed historical pronunciations. | Test missing voices, changing locale and returning from background with networking disabled. Label modern synthetic voices and historical traditions separately. |
-| LEARN-08 | Verify the Moss impression and appendix. Check Souter 1916, Nunn 1920, Blass verb tables and independent bilingual readers. | Verify transcription rights, completeness, attribution and immutable publication receipts. Hold Metzger 1946 until territory-specific rights are documented. |
-| LEARN-09 | Add per-profile preferences and verify native and web persistence against the shared CLI. | Restore sessions offline, explain the next due date and keep private notes out of summaries. |
-
-- Verify independent licence and authorship evidence before including the
-  remaining historical teaching texts. Keep the 19 existing editions in Tier B.
-
-- Stable Anki note-level TSV interchange (custom first-field identity, quote handling, source licence/attribution, fail-closed re-enrollment) implemented; 12/12 local learning/CLI tests passed, store-build exclusion verified. Actual Anki `.apkg` schedule transfer remains open.
-
-- Reviewed namespace-qualified `learningSense` identity support and attested form/POS/morphology index (frequency, first edition/ref, late forms, CLI and reader) implemented. Local 14/14 learning + CLI tests, analyzer clean. No production sense mappings or inferred principal parts have been fabricated; curated grammars and reviewed mappings still require acquisition and validation. Targeted remote #52402931551 ran old PR head: package tests passed, Flutter analysis stopped on formatting-induced brace lints; app formatting restored to 100 columns locally, full Flutter/device rerun remains pending.
-
-- **LEARN-09 settings:** skill, review-only / new-card quota, and multiple-choice preference now persist with the private profile, with backward-compatible v1 loading and fail-closed validation; shared `learn-preferences` CLI/MCP and due queue defaults. 15/15 focused local learning/CLI tests, analyzer clean. Multiple user profile management and native/browser restart tests remain open.
+| ID | Next verification |
+| --- | --- |
+| LEARN-01 | Check ambiguous authors against authority records before joining different editions. |
+| LEARN-02 | Test schedule import in additional Anki GUI releases. Leave FSRS state and review histories in Anki. |
+| LEARN-03 | Measure review latency and retention on memory-constrained devices. |
+| LEARN-04 | Check selection, word details and parallel overlays with VoiceOver and TalkBack. |
+| LEARN-05 | Review further derivatives and cognates against independent lexical senses. Keep spelling matches separate. |
+| LEARN-06 | Extend curated grammar sequences and validate the teaching value of cloze, syntax and inflection exercises. |
+| LEARN-07 | Test Apple builds, offline playback, backgrounding and voice changes on a handset. Identify synthetic pronunciations. |
+| LEARN-08 | Check the Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending rights review. |
+| LEARN-09 | Test IndexedDB and device restarts, interrupted sessions and switching large profiles. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
@@ -477,7 +502,18 @@ Reconcile candidate titles with existing holdings. Verify each edition, volume, 
 - Continue individual rights and coverage reviews for edited philosophy,
   lexicography, responsa and early printed texts. Keep scans separate.
 
-- **OTZ-04/07 third acquisition (2026-12-29):** stage 106 exact Wikisource page revisions for *Riqmah*, *Mikhlol* and an explicitly partial *Shorashim* (all Tier B), plus the pinned public-domain Falaquera HF mirror (Tier A; existing direct reader retained). 3,721 new reader passages verified; source attribution and normalized-text hashes preserved. Gersonides Leipzig 1866 already present. Remaining holds recorded in the [source register](tool/otzar_alternative_sources.json); [batch audit](docs/OTZAR_ALTERNATIVES.md). [Single publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406354439) succeeded; all 10 files independently read back at HF revision `385334de6b332615478680f612e646b3e42aa78a`; previous 133 variants remain pinned.
+- **OTZ-04/07** Recheck the rights holds in the [source register](tool/otzar_alternative_sources.json). Keep the partial *Shorashim* coverage explicit and avoid duplicating Falaquera and Gersonides.
+
+- **OTZ-05** Verify the latest responsa, Musar and early Hasidism batch against its publication receipt. Preserve earlier pins. Check four OCR labels without changing text digests. Resolve unknown rights and the conflicting Wikisource grant separately.
+
+- **OTZ-04/05** Reconcile all original-language edition records under the Otzar Jewish Thought, Kabbalah, Musar and Reference categories against the latest exact HF paths and pending TC/OTZ registries. Explicit version/translation licence and author/attribution review before payload acquisition; distinguish held audit URLs from actually staged sources; pursue Tier B alternatives for withheld historical texts. Prioritize edited text over OCR; do not start a parallel HF write while OTZ batch four is pending.
+
+**OTZ-04/05 fifth acquisition recovery (2026-12-29):** 104 titles / 140 version records audited against HF `53879f98fbbf37d88e2d05e9874eb2b66d1fc68d`; 67 exact existing, 3 pending OTZ, 28 candidate, 42 unknown/conflicting. Six related Sefer Yetzirah titles checked separately. Abba Mari Pressburg 1838 payload independently hashed. 13 variants locally staged (5 A, 8 B; 811,890 Hebrew-script words, 8,404 source segments, 88 Wikisource pages) before the executor went offline. [Recovery evidence](tool/otzar_thought_recovery.json) records the exact eight live Munk Judaeo-Arabic Guide sections, digest and source metrics, plus the 12 remaining reviewed candidate editions; recover or revalidate their exact full registries before publication. [Recovery script](tool/otzar_sefaria_live_recovery.py) refuses drift and missing-text fallback; its remote copy still needs a fresh recovery run. [Reusable audit](tool/otzar_edition_audit.py) and held-URL deduplication regression tests committed. Hold dubious modern annotations, tiny Kav HaYashar excerpt and conflicting PD/Wikisource labels; investigate the existing Iggeret HaGra store classification. Do not start a parallel HF write while PR #200's [fourth publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52408417087) is pending. No new reader URL until actual readback receipt.
+
+
+**OTZ-04/05/06 update (2026-12-29):** recovered the full fifth registry, all original 13 exact payloads and 88 revision-pinned pages; subsequently folded in 5 independently licensed CC BY-SA 4.0 replacement witnesses (Sefat Yeter partial 1–90, Ritva Haggadah commentary, Noam Elimelekh, Yahel Ohr, Mateh Efrayim partial). The expanded single batch is 18 variants (5 A, 13 B), 1,320,455 Hebrew-script words, 12,161,987 bytes, 19,775 locally verified reader passages and 201 revision-pinned Wikisource text pages; 17 acquisition unit tests passed. Four punctuation-only blocks omitted from the reader but retained in source; explicit unproofread OCR appendix withheld. [Draft PR #206](https://github.com/CrispStrobe/CrispFolio/pull/206) contains the full review, strict live-version importer, and receipt-gated single publisher. All 50 fourth-batch payloads also passed local packing (73,396 reader passages), plus a sequential catalogue merge dry run through the third, fourth and fifth batches (no collisions; no data lost). PR #200's publisher completed reader verification but failed safely at the HF merge on a concurrent exact TC source. Reconciled two identical editions (Degel Machaneh Ephraim, Shivchei HaBesht) by exact metadata and independent immutable HF byte readback; existing reader pins retained. Consolidate the remaining 48 rabbinic and 18 thought editions (66 new, 17,566,818 Hebrew-script words, 91,954 reader passages previously verified) into one leased job on #206. The preflight checks the live catalogue before staged download and under the publication lease; separate receipts follow whole-bundle readback. The old #200 job is superseded. Apply the six exact catalog rights-hold annotations without altering original payload hashes or historical licence claims. Neither batch is advertised as HF-published before actual immutable readback.
+
+**OTZ-02/04/05, TC rights reconciliation:** [19 exact reader offers](tool/judaica_rights_holds.json) (13 direct, 6 HF-pinned) had PD labels and Wikisource source URLs. Withhold these offers from the generated reader pending edition-level reconciliation; this is a precaution, not a finding of infringement. Preserve original registries and historical HF receipt digests. The six old HF catalogue variants require a separate rights-status correction/independent replacement in the next leased catalogue publication, and prior immutable revisions remain historical. Obtain explicit edition-specific grants or exact independently sourced historical transcriptions; the new Tier B Iggeret HaGra alternative is ready pending verified publication. Five additional Tier B replacements are now staged in #206, not yet published. Remaining replacement discovery: Ben Ish Hai and Shev Shmateta need recursive chapter extraction (index pages are not text); Torat HaOlah (165 links), Biur Halacha (526), Par Echad (54) require page-level review; Beur HaGra explicitly cites Grimoar text, so retain rights hold; Tobit’s 2012 paratext needs edition-specific review. Keep Sefat Yeter and Mateh Efrayim partial. Do not silently restore held IDs or change prior digests.
 
 Keep CI small. Consolidate publication into one job per batch and check the
 published files against their receipts before enabling new downloads.
@@ -497,21 +533,17 @@ published files against their receipts before enabling new downloads.
 
 Use free tiers and minimal CI. Work in small locally validated batches; do not overwrite concurrent HF catalogue updates. Upload only cleared payloads with hashes/attribution, then independently read back all bytes at the resulting revision and pin reader offers. Record partial acceptance honestly; do not declare feature parity or scholarly quality without tests and independent review.
 
-- **VN-08/12 active HF exposure review:** Both already reader-withheld Proclus raw paths and their variant/manifest rows confirmed active at HF 5b80c02da41c3074e8b9d6c62952dbba4d87b460. Exact object IDs, sizes and paths recorded in tool/vn_legacy_exposure.json. Guard original and paired acquisition, catalogue rebuild and new section-view publication against held identities. Targeted atomic current-branch quarantine script python tool/vn_legacy_holds.py --publish verifies exact known byte digests, checks parent commit, removes only held raw/source/variant/manifest paths (preserving sources with other variants) and independently reads back active results. Run in next VN job using existing HF secret; no history rewrite or extra CI now. No claim that current active exposure has been removed.
+- **MTP-01/02/04** Verify the immutable SARIT and Macaulay receipts in
+  [PR #195](https://github.com/CrispStrobe/CrispFolio/pull/195). Review the
+  175 structural candidates before alignment. Preserve the missing 7.35
+  anchor. Reuse existing Perseus editions and check new titles in the reader
+  and SDK before enabling them.
 
-AR-LEX-19 final desktop download receipt: both real `folio get` source installs from the pinned HF dataset passed; all 13 downloaded files byte-for-byte identical to independent stage. Verified offline `استغفر` (one ChainBank lemma) and `عقل` (seven WordNet senses) from installed copies. Six additional reading-command/dictionary regression tests passed locally. [Source and usage audit](docs/ARABIC-LEXICAL-SOURCES.md) records exact terms, pins and next GUI work.
+### Follow-up on historical editions
 
-**MTP pilot checkpoint (2026-12-28):** Draft [PR #195](https://github.com/CrispStrobe/CrispFolio/pull/195) contains independent SARIT b01 (3 original Sanskrit TEI files, 793,165 bytes, CC BY-SA 3.0 Tier B) and Standard Ebooks Macaulay Herodotus b02 (all 9 books, preface, 1,454 linked notes, 1,533 explicit canonical section anchors; 7.35 absent as a source anchor; original archive and 1,837,393-byte derived TEI, CC0/historical PD Tier A). Full Git-blob and SHA-256 checks, local XML/text/notes coverage and staged catalogue readback; five focused unit tests pass. SARIT source-ID correspondence audit yields 175 unreviewed exact candidates, with unmatched/no-ID cases preserved. Reader catalogue comparison found existing Perseus Lysias 34 Greek + 34 English, Herodotus Greek/Godley English and 349 Plutarch variants; do not duplicate them. No protected MTP texts copied. Direct HF write rejected (payload limit); one bounded [SARIT publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403945199) queued; verify actual immutable revision and then publish Macaulay in the next consolidated job. Both reader-offer generators fail closed until receipt. Broad CI deferred while draft. Remaining: full edition-level comparison, more Tier A/B acquisitions (especially Upanisads/Sankara, Buddhist and Jain sources), reviewed multilingual alignments, reader integration/UI/SDK tests, independent model verification and linked rights-held register updates. Do not mark lanes done.
+- Acquire original-language Zwingli witnesses and complete German editions
+  with independently verified rights. Keep early prints distinct from
+  manuscript readings. Recheck access for ReM M340 and corpus XML.
 
-### AR-LEX-20 · Arabic dictionary in the reader (2026-12-29, in progress)
-
-- Extend the existing lookup and word detail screens and the Library download controls. Keep the two reviewed sources separate. Show exact and folded matches, paginated root families, unreviewed definitions, direct maṣdar candidates, and cited passages from installed texts. Add attributed Tatoeba Arabic pairs where the export and licence evidence permit.
-- Build a versioned external table of generated forms from the verified Camel Morph proofing database and matching ChainBank entries. Keep alternatives and explicit gaps, provide reverse lookup, retain both sets of notices, and preserve desktop compatibility with the first release. No network during lookup.
-- Test local and browser storage, interruption, cancellation, offline reopen, changed selections, rights gates, narrow layouts and app localization. Qualify handset performance separately. Publish new data only after validating the exact output. Recheck concurrent changes before integrating.
-
-
-- **MED-43/44 checkpoint (2026-12-28):** [ReF diplomatic transcriptions](docs/REF_TRANSCRIPTIONS.md): 17 edition-specific German witnesses (7,587 source reference blocks, 41 duplicate labels retained), including Seuse, Tauler, Merswin, Bucer, Luther, Neumarkt and pre-/post-Reformation devotional and polemical texts. The corpus grant is CC BY-SA 4.0 (Tier B). Extracted from the project's born-digital diplomatic reading-text PDFs, not OCR; only actual exported excerpts counted. Source and converted hashes, exact extent, full metadata, attribution and reader receipt gate in place. One publication workflow only; no scans. ReM M340 and corpus XML archives remain access-blocked here; Zwingli's historical 1901 public-domain English edition was then acquired from the official EPUB; five texts including all 67 articles staged in the same CI job. Continue the Scotist, nominalist, Chartres, Henry of Ghent and original Zwingli text lanes.
-
-- **MED-44 Zwingli:** [1901 OLL edition audit](docs/Zwingli_OLL.md): five historical English selections from the public-domain text and notes (not the 1972 introduction), 368 source paragraphs and 468 reader passages; all 67 consecutive articles resolved by explicit reader references. Two sole-author texts, one collective petition, one set of disputation proceedings, one council ordinance. Tier A; source/derivative hashes and receipt gate. Shared single publication run with ReF. Original-language editions still a separate rights/acquisition lane.
-
-- **MED-43/44 verified release:** ReF 17 texts at HF `094226faa55a86aa9bd9499e5a6a690be80343a8`; five historical Zwingli selections at HF `e32bae7736adff2257cb84bd42f738c44b33afed`. [The single publication job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401187399) passed, all 22 payloads and receipts independently checked locally, reader entries pinned. Original-language Zwingli acquisition and complete higher-quality medieval German editions remain open.
+- Keep the three partial Latin witnesses explicitly labelled in the reader.
+- Compare the [nine pinned Spanish dialogues](docs/VN-SPANISH-WIKISOURCE.md) with print, starting with the two scan-page dialogues.

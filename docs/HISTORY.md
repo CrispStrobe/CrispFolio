@@ -4,11 +4,87 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **Early Islamic Works publication.** Compared eight metadata files with
+  their published receipt and checked the four Arabic downloads against
+  the original source hashes. Pinned 25,669,053 bytes at revision
+  `4948707a`. Changed publication to use the reviewed metadata directory
+  after the [live listings diverged](EARLY_ISLAMIC_WORKS.md#reproduction-and-publication).
+- **Greek dictionary order.** Grouped Dodson with the New Testament
+  dictionaries. General Greek texts keep full LSJ ahead of specialist
+  biblical aids. Language preferences retain priority.
+
+- **[Early Islamic Works](EARLY_ISLAMIC_WORKS.md).** Preserved 4,053 records
+  from five listings, the checksum receipt and the searchable index. Matched
+  three work aliases and recorded 270 Fihrist references and seven collection
+  or fragment references. Verified the pinned editions of al-Aṣl, al-Umm,
+  Ġarīb al-ḥadīṯ and al-Rassī (2,769,836 source-reported tokens), translations
+  by Muir, Lane-Poole and Redhouse, 57 verse pairs for Bānat Suʿād and the
+  252-page Leiden Or. 298 scan.
+- **Quran manuscript coverage.** The offline index has 1,732 records with
+  1,679 eligible for counts. Added German and French filters and grouped
+  overlapping references to each physical object. The index accepts Arabic
+  and Persian digits. Coverage uses sorted ranges and counts each manuscript
+  once per verse. Checked all 6,236 verses, all receipt hashes and reproduction
+  of 154 links to 97 objects from 200 evidence records.
+- **German patristic texts.** Restored 16 works from the scan collection,
+  including alternate translations of Ephrem. Verified all 336 catalogue
+  paths and checked the 16 added XML files against the pinned source tree.
+  All 74 scan tests passed.
+- **Web startup.** Complete Wasm builds preload the Dart support module
+  while Flutter starts. Twelve web packaging tests and three offline cache
+  tests passed.
+
+- **[AR-LEX-20 · Arabic lookup](ARABIC-LEXICAL-SOURCES.md#reader-release).**
+  After a spelling and edition lemma miss, offer nominal matches for words
+  with the definite article. Show one selected reading per dictionary and
+  keep the first citation beside the morphology. Root families still show
+  four entries per page. The changes passed 35 headless Flutter tests on
+  top of `09ab87c9`. The package checks passed 53 direct Dart tests.
+  The Flutter tests installed and reopened the pinned ChainBank and WordNet
+  files offline, checked filtered pages, and exercised 320 and 390 logical
+  pixel widths. Physical device and linguistic review remain open.
+
+- **[Arabic dictionary controls](ARABIC-LEXICAL-SOURCES.md#reader-release).** Split Arabic dictionaries and examples from word analysis. Readers can move, hide or expand the section. The default defers concordance until expansion. Source searches open the download group. The package run on `0d8672e1` passed 821 tests with six skips, clean analysis and clean formatting across 767 Dart files.
+- **Offline install.** Excluded four optional renderer files from the initial cache while retaining the default and fallback engines. Three service worker tests and eleven web checks passed.
+
+- **AR-LEX-20 · Arabic dictionaries and examples.** Linked the reader to
+  [CrispNLP's portable exporter](https://github.com/CrispStrobe/CrispNLP/commit/706e7fe0342e3de8f2f759cd5d86c8438796a43b).
+  [Nine files verified](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406547740)
+  at HF `f6386aedea224dd6841c7654f9348eeb32c6523b`. The table covers 28,230
+  of 38,883 ChainBank IDs. All 57,851 generated field variants passed inverse
+  analysis. 22,730 credited Tatoeba pairs cover 21,796 distinct Arabic
+  sentences. Both compact sources passed Chromium IndexedDB cancellation,
+  retry, fresh offline reopening and removal with a local mirror. Direct Dart
+  checks passed for seven principal form tests, twelve example tests and
+  seventeen download tests. See [licences and limits](ARABIC-LEXICAL-SOURCES.md#reader-release).
+
+- **VN-05–08/10/12.** [The shared publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291) removed the two held Proclus files and their active catalogue entries. Both paths were independently confirmed absent. Pinned nine [English working translations](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/a8bc601cc0a0d6154d0a2e401e31c196aeeb5bd4) by contributors to Vetera Novis, with nine original Latin section views and 387 matching IDs. The translations remain provisional. Nine [Spanish Wikisource dialogues](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e26ce106939007233e729e1b2820de901bcc96fc) by Azcárate are available only in the open build. The separate VN Spanish releases remain held. Independent readback verified all 18 TEIs, audit files, catalogue and manifest tables, and the nine prior Latin originals.
+
+- **Integrated package checks.** The offline CPU run at `b813867e` passed 775 tests and skipped six. Package analysis passed and all 758 Dart files passed formatting. The 32 focused source checks covered edition receipts, historical correspondences, omitted readings and the commentary references. Both language files passed checks for the ten new labels and their placeholders.
+- **[Michael of Ephesus on Ethics V](VETERA_NOVIS_COMMENTARIES.md#michael-of-ephesus-on-ethics-v).** The open build links 76 First1K Greek lemma paragraphs to both Aristotle columns. The 13 Vetera Novis starts retain their own references, including two differences of line. The [Cratylus audit](NEOPLATONIC-WITNESSES.md) covers 199 of 228 Greek and 270 of 273 English body paragraphs in 187 provisional groups. Inspection of 20 scans identified a third Creuzer continuation at proposition 171. The 153 provisional words across all three notes stay separate from the source.
+- **Multilingual terminology.** Added lookup for editions tagged `jrb`, whole-word phrase matching and excerpts centred on the original spelling. A remote run on `5538eb1f` passed 758 tests with four skips. Analysis and formatting passed.
+- **[Learning profiles and review](LEARNING.md).** Added single- and multi-edition scopes, saved words, overlapping references, distinct-day scheduling, lapse and clock guards, and the [Anki bridge](LEARNING-ANKI.md). Coverage and overlays follow the selected profile. Exercises use 22 cited relationships, attested inflection, selected principal parts and dependency evidence. Added [speech adapters](LEARNING-SPEECH.md), edition registers and integrity checks for Moss, GLTP and Dodson.
+- **Biblical Hebrew and historical links.** Integrated [#201](https://github.com/CrispStrobe/CrispFolio/pull/201) and [#202](https://github.com/CrispStrobe/CrispFolio/pull/202). Verified both model files and seven sample editions byte for byte, including the three Hebrew grammar works, Kaufmann Berakhot, ReF F004, Zwingli and Creuzer. The combined package run passed 755 tests with four skips and clean analysis. All 22 focused source and catalogue checks passed.
+- **[Seven historical witnesses](NEOPLATONIC-WITNESSES.md).** The [release](https://github.com/CrispStrobe/CrispFolio/actions/runs/52386386285) at `6a0e6c7bdb36030f42cd098a82f91a151082cdf1` covered 3,431,274 verified bytes, 4,740 passages and 564,120 tokens. The reader links 13 Greek/English and eight Arabic/Latin propositions, eight primary and seven comparative references, 13 provisional Cratylus correspondences and 41 Timaeus anchors. Both Taylor 75 labels survive. Two [provisional Creuzer readings](CREUZER-VARIANTS.md) remain separate notes.
+- **[Hebrew grammar](OTZAR_ALTERNATIVES.md).** Verified 106 Wikisource revisions and 3,721 new passages from *Riqmah*, *Mikhlol* and partial *Shorashim*. All ten files in the [batch](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406354439) were checked at `385334de6b332615478680f612e646b3e42aa78a`. The previous 133 variants retained their pins.
+- **[SCTA and Graz](AUTHOR_EXPANSION.md).** The [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52405241179) verified 13 existing SCTA texts, four additional licensed items and 55 Graz letters at `7c6b2b889cd2d4875f7d4b0e86344f02fd663d76`.
+- **Medieval sources.** Pinned 237 Reichenau OCR/ALTO pairs. Twelve unmatched records comprised six parents and six unpaired prints. The six [text-only ground-truth files](https://zenodo.org/records/11046062) cover 2,207 page excerpts and 125,328 lines across three Tier B partitions. All 49 cleared [LTA editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/dd6397e09e3e786c2adbfc58b77abeaab9578ba2) passed import and checksum checks.
+- **[Vetera Novis review](VETERA-LICENSING.md).** The initial inventory counted 360 works and 694 language entries. The first 29 published files were verified at `52eae6068369245d9cabd7db4c1f30bf5e4bfa2b`. The structural pilot checked 2,998 section IDs across 25 pairs, two partial. The first 64 witnesses imported with 7,612 passages and 10,188,544 tokens. Nine additional English translations and nine independent Spanish dialogue editions were staged for review.
+- **[Arabic dictionaries](ARABIC-LEXICAL-SOURCES.md).** The two desktop installs matched all 13 files. Offline queries returned one ChainBank lemma for استغفر and seven Arabic WordNet senses for عقل. The WN-LMF importer retains sense IDs, multilingual labels, source rights and unreviewed definition flags. The example importer preserves both sentence IDs, credits and individual licences.
+- **Reader foundations.** Added a multilingual terminology registry, manuscript variant classification, independent parallel panes with end locking, bilingual concordance and author filters, cached alignment suggestions and edition-local TEI references.
+- **Classical and Sanskrit source audit.** The SARIT pilot staged three Sanskrit TEI files with 175 unreviewed structural candidates. The historical Macaulay translation includes nine books, the preface, 1,454 linked notes and 1,533 explicit anchors. Five focused tests passed.
+- **[Pages release b4c41834](https://github.com/CrispStrobe/CrispFolio/actions/runs/52404635818).** The release passed 510 Dart tests and 174 Flutter tests, with five Dart skips. Independently verified 223 published assets and 81 model entries. Lane opened on first selection and the interrupted upgrade recovered offline. The original timing script expected word buttons in parallel text. The [corrected check](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406147832) opened Word by word on the same live revision. First lookup took 75 ms on desktop and 102 ms in the mobile viewport in this Chromium run. A separate CPU run passed 732 tests with four skips and clean analysis and formatting.
+- **[Kaufmann and other Hebrew witnesses](TORAHCLOUD_WITNESSES.md).** Checked 81 new editions, 38 original-source attachments and 14,939 passages. The earlier 324 reader pins were preserved. Catalogue checks compare the separate receipts and verify mirrored text against the original reader pin.
+- **[Early German and Swiss editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401187399).** Verified 17 Tier B German excerpts with 7,587 source blocks and 41 repeated labels, plus five Tier A English selections from the 1901 edition with all 67 articles. The [third multilingual group](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402260579) verified 18 witnesses at `22b86619`.
+- **Learning profiles.** Added stable note identities and source rights in Anki TSV files, attested inflections, reviewed sense IDs and persistent review preferences shared with the command line.
+
 - **[Arabic lexical sources](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401911961).** The publisher verified all 13 files and 666 native queries. The desktop command `folio get arabic-chainbank-v1.3 arabic-wordnet-v4.1` verifies the files, notices and source identity before making them available. The paged lookup returned 19 ChainBank entries for غفر and seven WordNet senses for عقل.
 - **[Greek teaching editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/66a42196eb9a4911fad56a3f22ddbbc9df1e4715/learning/tier-b/gltp).** Registered 19 optional Tier B editions with 3,534 rows across 20 files. Added German and French titles, edition labels and import errors. Spelling exercises retain exact source forms and separate skill progress.
 
 ## 2026-12-28
 
+- **SCH-02: Reversible Judaeo-Arabic script view and cross-script search aids.** Added `judaeoArabicToArabic`, `arabicToJudaeoArabic`, and `judaeoArabicSearchForms` in `packages/folio_core/lib/src/judaeo_arabic.dart`, preserving source code points, final forms (`ך ם ן ף ץ`), combining marks, and mixed text with exact round-trip reconstruction (`restore() == source`) and explicit ambiguity reporting (`ג ד ט כ/ך צ/ץ ת`, word-final `ה`/`י`, plain `ש`). Wired non-exact cross-script Arabic↔Judaeo-Arabic search into `Query`, added the persisted **Arabic script view** reader option and `WordDetails` Arabic-script/ambiguity disclosure with EN/DE/FR localization, verified by `packages/folio_core/test/judaeo_arabic_test.dart` and `app/test/judaeo_arabic_test.dart`.
+- **Learn workspace & reader overlay widget tests.** Added `app/test/learn_page_test.dart` covering `/learn` route deep links, typed/assisted/multiple-choice review sessions, collection study, reading-readiness ranking, reader mastery overlay (`PassageText` & `InterlinearText` accessible labels), `WordDetails` jump to `LearnPage`, and EN/DE/FR narrow-phone rendering.
 - **[Reformed & Puritan Library and Cotton Mather’s *Biblia Americana*](REFORMED_SOURCES.md).** Audited all 58 Reformed Books Online exclusive PDFs individually (16 unconditional public domain and 1 CC BY 4.0 admitted; 37 CC BY-ND 4.0, 3 copyrighted/unstated, and 1 conditional PD held out), acquired 48 landmark Reformed & Puritan EEBO-TCP works directly under CC0 1.0, and added all 7 Mohr Siebeck Open Access volumes of Cotton Mather’s *Biblia Americana* (Vols. 1–5, 9–10; CC BY-SA 4.0 since 05/2026 with § 44b UrhG TDM reservation, strictly Tier B / `commercial_training_candidate: false`). Published and independently SHA-256 readback-verified all 72 TEI witnesses (65 Tier A in `reformed-library-a`, 7 Tier B in `reformed-library-b`; 76,372,110 bytes, 11,837,297 words) at HF revision `b9db52725ebdcfbdcf326e04d8820ea8a55b251b` ([run #52403061706](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403061706)); Dart smoke import passed 72/72 packs (41,007 passages, 11,907,527 tokens).
 - **Offline package checks.** At `d67da227` the CPU run passed 720 tests with three skips. Package analysis and formatting passed. Coverage included both directions of vocabulary review, late gloss attribution, contextual grading and stale IDs.
 - **[Judaica follow-up](https://github.com/CrispStrobe/CrispFolio/actions/runs/52400621446).** The publisher verified 97 files at `5b80c02d`. The 91 new reader variants retain a separate receipt from the original 42.
@@ -22,7 +98,6 @@ Completed plan items and lanes, newest first.
 - **Compact lexical reader.** The Dart reader uses a bounded 512 KiB cache and preserves the native Arabic folding rules. The initial comparison matched full native JSON on 96 queries each for ChainBank and WordNet. The compiled JavaScript fixture passed in Node.
 - **Independent editions.** The [first Judaica publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52385030599) verified 324 reader pins at `ddcf663e`. The [next 42 editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) at `0e4e12ef` passed digest checks and yielded 37,674 passages. The [correspondence and Latin publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52387680650) verified 42 files at `482889ba` with four Python and 74 Dart collection checks.
 - **[Pages release f5ae665f](https://github.com/CrispStrobe/CrispFolio/actions/runs/52388067950).** Verified 199 deployed assets and 81 model entries. The run passed 401 Dart tests and 166 Flutter tests, with three Dart skips.
-
 - **Far more Greek words linked with their Latin.** The list of the words that render each other is learned anew, from 144 volumes of the Patrologia Graeca instead of 45, and with the
   rarer renderings. Against links made by hand in the New Testament the app now finds 85.5 % (78.5 % with the old list, 64 % before the small words were linked), and 96 % of its links are right, as before.
   In works that the list was not learned from: Theodoret on Romans 70 % of the words instead of 59, Cosmas 51 instead of 42, Agathias 34 instead of 26.
@@ -458,7 +533,7 @@ Completed plan items and lanes, newest first.
 - **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
   Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
-- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, and seven old liturgies in German.** 320 works, 7,929,000 words, from [scans of the first *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, the Persian martyrs, and seven old liturgies in German.** 336 works, 8,157,000 words, from [scans of the *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
   read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
 - **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
   program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.

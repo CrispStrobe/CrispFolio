@@ -83,7 +83,10 @@ class ParallelHistory {
   /// Apply live confirmations after cache lookup. Never override editorial
   /// evidence, structural matches, omissions or a direct confirmation.
   ParallelSuggestions refine(Pack a, int i, Pack b, ParallelSuggestions base) {
-    if (base.method != 'position' || _links.length < 2) return base;
+    if (base.method != 'position') return base;
+    // An older positional result must not override an abstention.
+    if (sharesJudaicaWork(a.info, b.info)) return suggestParallel(a, i, b);
+    if (_links.length < 2) return base;
     final anchors = <(int, int)>[];
     for (final (x, y) in _links) {
       final (l, r) = x.$1 == a.info.id ? (x, y) : (y, x);

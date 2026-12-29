@@ -84,7 +84,15 @@ void main() {
     expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     // The Bible needs fewer words than Homer.
     expect(ids(_info('grc'), AidKind.dictionary).take(3), ['wikt-grc-de', 'lsj-full', 'wikt-grc']);
-    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(2), ['tbesg', 'lsj']);
+    expect(
+      ids(_info('grc'), AidKind.dictionary, ['en']),
+      containsAllInOrder(['lsj-full', 'wikt-grc', 'dodson-greek-lexicon']),
+    );
+    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(3), [
+      'tbesg',
+      'lsj',
+      'dodson-greek-lexicon',
+    ]);
     expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));

@@ -8,9 +8,9 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/src/tei.dart';
 
 Future<void> main(List<String> args) async {
-  final registry = jsonDecode(
-    File('tool/ref_transcriptions_audit.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
+  final registry =
+      jsonDecode(File('tool/ref_transcriptions_audit.json').readAsStringSync())
+          as Map<String, dynamic>;
   var passages = 0;
   for (final e in registry['editions'] as List<dynamic>) {
     final id = e['id'] as String;
@@ -28,9 +28,7 @@ Future<void> main(List<String> args) async {
       source: e['source_url'] as String,
     );
     final pack = Pack.open(importTei(utf8.decode(raw), info).pack.build());
-    if (pack.passageCount != e['blocks'] ||
-        pack.tokenCount < 1 ||
-        pack.info.licence.storeSafe) {
+    if (pack.passageCount != e['blocks'] || pack.tokenCount < 1 || pack.info.licence.storeSafe) {
       throw StateError('Invalid ReF pack: $id (${pack.passageCount}/${e['blocks']})');
     }
     for (final ref in [e['first'], e['last']]) {

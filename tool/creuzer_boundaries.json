@@ -1,0 +1,230 @@
+{
+  "criterion": "Visual comparison of Greek opening and closing boundaries and following printed proposition. This does not certify every internal token, punctuation or accent, or assess apparatus.",
+  "archive_id": "creuzer-initia-philosophiae-ac-theologiae-ex-platonicis-fontibus-ducta-gr-lat-t.-3-1822",
+  "source_sha256": "ad6d67cbbcee4fa345d92e072e23d74203acd0b9ee85554398c148ca83376ac7",
+  "checked_pages": {
+    "20": {
+      "leaf": 35,
+      "jp2_sha256": "ccd3cd444aca91136c0e09b7244eed5333e3cc987fe3d738cadfaabe84731c8e"
+    },
+    "22": {
+      "leaf": 37,
+      "jp2_sha256": "370650f28ad67814d3470ba6e69aba6f98a3a82fc0796256e9b8dbc8d1baaa62"
+    },
+    "88": {
+      "leaf": 103,
+      "jp2_sha256": "00f0a27cffb02872885b388e2ed226e81d2ebc6050916c4b31a771b1006944bb"
+    },
+    "90": {
+      "leaf": 105,
+      "jp2_sha256": "ab0f9dd806b216368f60fc9f2cc1ff0d3672cf83adf2d109020db9972a20f9d4"
+    },
+    "92": {
+      "leaf": 107,
+      "jp2_sha256": "7e79b629024469fef2336d851b24fc16dbd0d16732a336d00fc88be59a09a8d4"
+    },
+    "108": {
+      "leaf": 123,
+      "jp2_sha256": "cf4645c9dc2cb0fa38e3590dbc5f5ebccc08356ac1b9c9931dae545448e6104f"
+    },
+    "110": {
+      "leaf": 125,
+      "jp2_sha256": "3ee228eff9379fda1cb1c44559f93e363de5d84ffab325e8229d987b3a56b8c4"
+    },
+    "132": {
+      "leaf": 147,
+      "jp2_sha256": "4c7a449df91a417f1d8dbbf362a94a9d44525a7b1452cb11afe4ff1decfbc083"
+    },
+    "134": {
+      "leaf": 149,
+      "jp2_sha256": "80b589ef96afa47bcced8452d8e918d7f8a269be7b14009145a41df7075670be"
+    },
+    "182": {
+      "leaf": 197,
+      "jp2_sha256": "1e4fce2c52f8e5c68c7132d971defc84512222a4530224c2c7f1e5a4b04d53ab"
+    },
+    "184": {
+      "leaf": 199,
+      "jp2_sha256": "d61d19bdf22b655d4a0fbfcaf834dffe2a0e295fd54998745e4e1bb76f80a50a"
+    },
+    "204": {
+      "leaf": 219,
+      "jp2_sha256": "fa4c54c84b9f974e5bfb7e00e301bdb6263fce04a76daa014c0d4460b7cd0cd7"
+    },
+    "206": {
+      "leaf": 221,
+      "jp2_sha256": "0468c3c16d0e725e1445785443e16aa38702d45cf420c5e12df94be274769e3c"
+    },
+    "254": {
+      "leaf": 269,
+      "jp2_sha256": "3f89eb08e5b2daae3addcd83eb04c2cf2427436d83e9c7417a6ac6861fe26509"
+    },
+    "256": {
+      "leaf": 271,
+      "jp2_sha256": "4a3fcbac176a5921817ef3e64544b033a6f154e0838778939af1b77340a34d21"
+    },
+    "258": {
+      "leaf": 273,
+      "jp2_sha256": "bbfe66678d027c4a6dae2aa5477f4f15125b476a03f0ade748f07c8b50494d98"
+    },
+    "270": {
+      "leaf": 285,
+      "jp2_sha256": "0afbbc290faaaf48310f74b0577e5f4a699e787950ac25c70a5f1440046b3c46"
+    },
+    "272": {
+      "leaf": 287,
+      "jp2_sha256": "aa4ef4af894cb28975fcc5431595f811036342bc8bfb6da431e579887aa239b0"
+    },
+    "300": {
+      "leaf": 315,
+      "jp2_sha256": "c3e5f2097ae912c6ba37a7e5c5ea433e16c8d5f9ce9a8f76389a1070d6c03046"
+    },
+    "302": {
+      "leaf": 317,
+      "jp2_sha256": "7dc171565c4c14579beddf8483caf10a31e02c3b1015b4c91d58450b1a82a40e"
+    }
+  },
+  "propositions": [
+    {
+      "n": 12,
+      "pages_examined": [
+        20,
+        22
+      ],
+      "last_print_page": 22,
+      "missing_terminal_words": 104,
+      "proof_sha256": "19dc7e1049efcef195041e85f07965eb1f82a59f419d16d64e038b9b0149badf",
+      "notes": "Selected excerpt stops within Greek body line 10. The print ends on page 22, line 22, before 13."
+    },
+    {
+      "n": 56,
+      "pages_examined": [
+        88,
+        90
+      ],
+      "last_print_page": 88,
+      "missing_terminal_words": 0,
+      "proof_sha256": "9745c198437fceba68b63f679531eb00e55131773dc6897e1ef54d5b8c36abfb",
+      "notes": "The final Greek line on 88 matches the exported ending. Page 90 starts 57."
+    },
+    {
+      "n": 57,
+      "pages_examined": [
+        90,
+        92
+      ],
+      "last_print_page": 92,
+      "missing_terminal_words": 31,
+      "proof_sha256": "bbcde8ba0456d5f9e47f8aa862feb6032c84bf845f81459c2e1e9b30dc3ad76c",
+      "notes": "Page 90 boundary omits four printed lines before 58 on page 92."
+    },
+    {
+      "n": 70,
+      "pages_examined": [
+        108,
+        110
+      ],
+      "last_print_page": 110,
+      "missing_terminal_words": 0,
+      "proof_sha256": "352e70c0fb65f4c10ea747ef560ff6ab47f8ca546e361c851735a0d7f6040672",
+      "notes": "The selected text continues onto page 110 and ends immediately before 71."
+    },
+    {
+      "n": 87,
+      "pages_examined": [
+        132,
+        134
+      ],
+      "last_print_page": 132,
+      "missing_terminal_words": 0,
+      "proof_sha256": "d63b622722b5839ebcd0cfed0366b79f7e63b29784704b7e94f1729c157d1ff2",
+      "notes": "The last Greek line on page 132 matches the exported ending. Page 134 opens with 88."
+    },
+    {
+      "n": 88,
+      "pages_examined": [
+        134
+      ],
+      "last_print_page": 134,
+      "missing_terminal_words": 0,
+      "proof_sha256": "e8391b130b7e3b6b66c6ea273f0dc12887daf7944f8a823d6e4c4625297bd5e5",
+      "notes": "The text ends above 89 on the same page."
+    },
+    {
+      "n": 89,
+      "pages_examined": [
+        134
+      ],
+      "last_print_page": 134,
+      "missing_terminal_words": 0,
+      "proof_sha256": "277709fa9b4449f1bb09df182faf0fca1c77ca8bbfbd5f499436411358c6b096",
+      "notes": "The text ends above 90 on the same page."
+    },
+    {
+      "n": 123,
+      "pages_examined": [
+        182,
+        184
+      ],
+      "last_print_page": 184,
+      "missing_terminal_words": 0,
+      "proof_sha256": "d810f6b86cf59153e23edb8bb17a06db48824f5762ea753a14ded99ad2cfd177",
+      "notes": "The last two lines of the proof on page 184 are included before 124."
+    },
+    {
+      "n": 138,
+      "pages_examined": [
+        204,
+        206
+      ],
+      "last_print_page": 206,
+      "missing_terminal_words": 0,
+      "proof_sha256": "3410464714fc2268a90d0e500fc7c19aa0ac128909aba322736cf49d39aee26e",
+      "notes": "The proof concludes before 139 on page 206."
+    },
+    {
+      "n": 171,
+      "pages_examined": [
+        254,
+        256
+      ],
+      "last_print_page": 256,
+      "missing_terminal_words": 18,
+      "proof_sha256": "deb10620b9012326aed549ff5fda3175184c56db2f8d0946fe4c4074f8187158",
+      "notes": "The Greek body ending on page 254 omits two lines at the top of page 256, before 172."
+    },
+    {
+      "n": 173,
+      "pages_examined": [
+        256,
+        258
+      ],
+      "last_print_page": 258,
+      "missing_terminal_words": 0,
+      "proof_sha256": "6bb492a5a39775579c5efc7cea7e6bd9e7c291f58d46ec9ef59c3873c2776d12",
+      "notes": "The proof ends immediately before 174 on page 258."
+    },
+    {
+      "n": 180,
+      "pages_examined": [
+        270,
+        272
+      ],
+      "last_print_page": 270,
+      "missing_terminal_words": 0,
+      "proof_sha256": "c6c30e1be539bc492f5100d862428022dbb73d1047804ca2a31836290413f52a",
+      "notes": "The last Greek line on page 270 matches the export. Page 272 opens with 181."
+    },
+    {
+      "n": 201,
+      "pages_examined": [
+        300,
+        302
+      ],
+      "last_print_page": 300,
+      "missing_terminal_words": 0,
+      "proof_sha256": "7d16373a1aca2212b42d6eccb986d691b8026bb85b1b4915131e84e4c9408a12",
+      "notes": "The last Greek line on page 300 matches the export. Page 302 opens with 202."
+    }
+  ]
+}

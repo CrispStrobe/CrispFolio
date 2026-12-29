@@ -84,6 +84,20 @@
   ],
   "hf_parent_reviewed": "385334de6b332615478680f612e646b3e42aa78a",
   "staged": {
+    "editions": 48,
+    "tier_counts": {
+      "A": 48
+    },
+    "bytes": 140944763,
+    "quality_counts": {
+      "transcription": 45,
+      "ocr": 3
+    },
+    "hebrew_script_words": 16246363,
+    "nonempty_segments": 72180,
+    "reader_passages_verified_hosted": 72179
+  },
+  "original_staged": {
     "editions": 50,
     "tier_counts": {
       "A": 50
@@ -93,5 +107,21 @@
       "transcription": 47,
       "ocr": 3
     }
-  }
+  },
+  "reconciled_exact": [
+    {
+      "title": "Degel Machaneh Ephraim",
+      "existing_reader_id": "judaica-etext-a.sefaria-tc-9442aaea4502-he",
+      "existing_id": "moshe-chaim-ephraim-of-sudilkov/degel-machaneh-ephraim/sefaria-tc-9442aaea4502/he-json",
+      "sha256": "3e70b422edef57f7c6a51811f617c52901558a381d8b446450a61d0d14c7e2cc",
+      "verified_hf_revision": "e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf"
+    },
+    {
+      "title": "Shivchei HaBesht",
+      "existing_reader_id": "judaica-etext-a.sefaria-tc-445a754c0b3b-he",
+      "existing_id": "dov-ber-ben-samuel/shivchei-habesht/sefaria-tc-445a754c0b3b/he-json",
+      "sha256": "e2addedab9e29c69257e6b22cb06555b1a89c2a4aa02d32b79a893eb9bf13b51",
+      "verified_hf_revision": "e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf"
+    }
+  ]
 }

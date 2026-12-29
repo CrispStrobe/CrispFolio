@@ -1,0 +1,33 @@
+import json,unittest
+from pathlib import Path
+from judaica_rights_holds import holds,direct_held,pinned_held
+from otzar_index import rows as otzar_rows
+from torahcloud_index import rows as tc_rows
+
+ROOT=Path(__file__).resolve().parent
+WORKS=ROOT.parent/'packages/folio_import/lib/src/works'
+
+class SourceRightsHoldTest(unittest.TestCase):
+    def test_exact_identity_and_no_generated_exposure(self):
+        held=holds(ROOT)
+        self.assertEqual(len(held),19)
+        direct=json.loads((ROOT/'sefaria_library_works.json').read_text())['works']
+        pins=[r for name in ('otzar_editions','otzar_followup_editions','torahcloud_editions')
+              for r in json.loads((ROOT/(name+'.json')).read_text())['works']]
+        for rid,h in held.items():
+            collection,key=rid.split('.',1)
+            if h['kind']=='direct':
+                r=next(r for r in direct if r['id']==key and r['collection']==collection)
+                self.assertTrue(direct_held(held,rid,r))
+                with self.assertRaises(ValueError):direct_held(held,rid,dict(r,files={'':{'path':'changed'}}))
+            else:
+                r=next(r for r in pins if r['id']==key)
+                self.assertTrue(pinned_held(held,rid,r))
+                with self.assertRaises(ValueError):pinned_held(held,rid,dict(r,sha256='0'*64))
+            path=WORKS/(collection.replace('-','_')+'.g.dart')
+            self.assertFalse(any(l.startswith(rid+'\t') for l in path.read_text().splitlines()),rid)
+        actual={r[0] for r in otzar_rows('otzar-etext-a')}|{r[0] for r in tc_rows('judaica-etext-a')}
+        self.assertFalse(actual & held.keys())
+        self.assertTrue(actual)
+
+if __name__=='__main__':unittest.main()

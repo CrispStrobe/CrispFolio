@@ -1397,6 +1397,23 @@ class _ReaderState extends State<_Reader> {
                 if (target != null) _jump(target);
               },
             ),
+        if (isQuran(_pack) || isTafsir(_pack))
+          (
+            Icons.history_edu,
+            tr('Quran manuscript witnesses'),
+            () {
+              final keys = verseKeys(_pack.refs[controller.current.value]);
+              if (keys.isEmpty) return;
+              unawaited(
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => EiwWitnessPage(reference: keys.first),
+                  ),
+                ),
+              );
+            },
+          ),
         if (isTafsir(_pack) || isQuran(_pack))
           (
             Icons.menu_book,

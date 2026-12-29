@@ -1,3 +1,4 @@
+import 'vn_ethics.g.dart';
 import 'vn_links.g.dart';
 
 /// A source-declared link to a commentary section in Vetera Novis.
@@ -83,4 +84,47 @@ List<VeteraCommentaryLink> veteraPrimaryLinks(String editionId, String sectionRe
             link.localRef == sectionRef)
           link,
   ];
+}
+
+/// The Hayduck paragraph belongs to the independent First1K Greek edition.
+/// The English Aristotle Reader can support only the column, never a line.
+class EthicsLemmaLink {
+  const EthicsLemmaLink(this.id, this.ref, this.printed, this.line, this.vnSection);
+
+  static const michael = 'tlg4034.tlg006.1st1k-grc1';
+  static const greek = 'tlg0086.tlg010.reader-grc';
+  static const english = 'tlg0086.tlg010.reader-eng';
+
+  final String id, ref, printed, line;
+  final int? vnSection;
+
+  String get language => id == english ? 'en' : 'grc';
+  String get title => id == michael ? 'Michael of Ephesus · Hayduck' : 'Aristotle';
+  String get collection => id == michael ? 'first1k' : 'aristotle';
+}
+
+final _ethics = _indexEthics();
+
+Map<(String, String), List<EthicsLemmaLink>> _indexEthics() {
+  final index = <(String, String), List<EthicsLemmaLink>>{};
+  for (final row in ethicsLemmaRows.trim().split('\n')) {
+    final [paragraph, printed, line, section] = row.split('\t');
+    final column = _columnRef(line);
+    final vn = int.tryParse(section);
+    for (final reader in [EthicsLemmaLink.greek, EthicsLemmaLink.english]) {
+      (index[(reader, column)] ??= []).add(
+        EthicsLemmaLink(EthicsLemmaLink.michael, paragraph, printed, line, vn),
+      );
+      (index[(EthicsLemmaLink.michael, paragraph)] ??= []).add(
+        EthicsLemmaLink(reader, column, printed, line, vn),
+      );
+    }
+  }
+  return index;
+}
+
+/// Both directions involve First1K (CC BY-SA). Never offer it in the store build.
+List<EthicsLemmaLink> ethicsLemmaLinks(String id, String ref, {required bool forStore}) {
+  if (forStore) return const [];
+  return List.unmodifiable(_ethics[(id, ref)] ?? const <EthicsLemmaLink>[]);
 }

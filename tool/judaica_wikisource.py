@@ -14,8 +14,94 @@ import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor
-from lxml import html
+from html.parser import HTMLParser
+try:
+    from lxml import html as _lxml_html
+except ModuleNotFoundError:  # pragma: no cover - stdlib-only CI environment
+    _lxml_html = None
 from kaufmann_mishnah import dump, digest, pointing
+
+_VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"})
+
+
+class _StdNode:
+    __slots__ = ("tag", "attrib", "text", "tail", "children")
+
+    def __init__(self, tag, attrib=None):
+        self.tag = tag
+        self.attrib = dict(attrib or ())
+        self.text = None
+        self.tail = None
+        self.children = []
+
+    def get(self, key, default=None):
+        return self.attrib.get(key, default)
+
+    def __iter__(self):
+        return iter(self.children)
+
+    def __getitem__(self, item):
+        return self.children[item]
+
+    def __len__(self):
+        return len(self.children)
+
+    def xpath(self, expr):
+        if expr == '//*[contains(concat(" ",normalize-space(@class)," ")," mw-parser-output ")]':
+            out = []
+            def walk(n):
+                if "mw-parser-output" in (n.get("class") or "").split():
+                    out.append(n)
+                for c in n.children:
+                    walk(c)
+            walk(self)
+            return out
+        if expr == "./h2|./h3|./h4|./h5|./h6":
+            return [c for c in self.children if c.tag in ("h2", "h3", "h4", "h5", "h6")]
+        if expr == "./li":
+            return [c for c in self.children if c.tag == "li"]
+        raise NotImplementedError(expr)
+
+
+class _StdHTMLBuilder(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _StdNode("document")
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = _StdNode(tag.lower(), attrs)
+        self.stack[-1].children.append(node)
+        if node.tag not in _VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        node = _StdNode(tag.lower(), attrs)
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == t:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        parent = self.stack[-1]
+        if parent.children:
+            last = parent.children[-1]
+            last.tail = (last.tail or "") + data
+        else:
+            parent.text = (parent.text or "") + data
+
+
+def _parse_html(markup):
+    if _lxml_html is not None:
+        return _lxml_html.fromstring(markup)
+    parser = _StdHTMLBuilder()
+    parser.feed(markup)
+    parser.close()
+    return parser.root
 
 BASE="https://he.wikisource.org"
 API=BASE+"/w/api.php"
@@ -118,7 +204,7 @@ def clean_text(node):
     return "\n".join(line for line in lines if line)
 
 def render(parsed, spec, page_label):
-    doc=html.fromstring(parsed["text"])
+    doc=_parse_html(parsed["text"])
     roots=doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," mw-parser-output ")]')
     if len(roots)!=1: raise ValueError("missing/ambiguous rendered parser output")
     root=roots[0]

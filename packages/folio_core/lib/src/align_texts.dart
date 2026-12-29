@@ -6,6 +6,7 @@ import 'numbering.dart';
 import 'links.dart';
 import 'match_texts.dart';
 import 'pack.dart';
+import 'vetera_sections.dart';
 import 'word_numbers.dart';
 import 'words.dart';
 
@@ -108,8 +109,10 @@ class TextAligner {
       ));
     }
 
+    final vn = isVeteraSectionPair(source.info, translation.info);
     if (_sentences[texts] case final sentences?) {
       for (final s in sentences) {
+        if (vn && !veteraReadingSpan(source, s.from, s.to, translation, s.start, s.end)) continue;
         pair([for (var t = s.from; t < s.to; t++) t], s.start, s.end);
       }
       return;
@@ -117,6 +120,7 @@ class TextAligner {
     final links = helper && linkedByPeople(source, translation) ? _linksByWord(texts) : null;
     for (var p = 0; p < translation.passageCount; p++) {
       final tokens = _tokens(source, translation, p);
+      if (vn && tokens.isEmpty) continue;
       if (links != null) {
         final place = {for (final (i, t) in tokens.indexed) t: i};
         _given[_pairs.length] = [
@@ -141,7 +145,16 @@ class TextAligner {
 
   static List<int> _tokens(Pack source, Pack translation, int passage) => [
     for (final s in alongside(translation, passage, source))
-      for (var t = source.start(s); t < source.end(s); t++) t,
+      if (!isVeteraSectionPair(source.info, translation.info) ||
+          veteraReadingSpan(
+            source,
+            source.start(s),
+            source.end(s),
+            translation,
+            translation.start(passage),
+            translation.end(passage),
+          ))
+        for (var t = source.start(s); t < source.end(s); t++) t,
   ];
 
   /// Glosses are small translations of single words.

@@ -9,7 +9,132 @@ import argparse, html as escaping, json, re, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode, quote
+from html.parser import HTMLParser
 from otzar_acquire import get, sha, dump, marks
+
+try:
+    from lxml import html as _lxml_html
+except ModuleNotFoundError:  # pragma: no cover - stdlib-only CI environment
+    _lxml_html = None
+
+_VOID_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+})
+
+
+class _StdNode:
+    __slots__ = ("tag", "attrib", "text", "tail", "children", "parent")
+
+    def __init__(self, tag, attrib=None, parent=None):
+        self.tag = tag
+        self.attrib = dict(attrib or ())
+        self.text = None
+        self.tail = None
+        self.children = []
+        self.parent = parent
+
+    def get(self, key, default=None):
+        return self.attrib.get(key, default)
+
+    def getparent(self):
+        return self.parent
+
+    def drop_tree(self):
+        parent = self.parent
+        if parent is None:
+            return
+        idx = parent.children.index(self)
+        if self.tail:
+            if idx > 0:
+                prev = parent.children[idx - 1]
+                prev.tail = (prev.tail or "") + self.tail
+            else:
+                parent.text = (parent.text or "") + self.tail
+        parent.children.pop(idx)
+        self.parent = None
+
+    def text_content(self):
+        parts = []
+        if self.text:
+            parts.append(self.text)
+        for child in self.children:
+            parts.append(child.text_content())
+            if child.tail:
+                parts.append(child.tail)
+        return "".join(parts)
+
+    def __iter__(self):
+        return iter(self.children)
+
+    def _descendants(self):
+        out = []
+        def walk(node):
+            out.append(node)
+            for child in node.children:
+                walk(child)
+        walk(self)
+        return out
+
+    def xpath(self, expr):
+        nodes = self._descendants()
+        if "mw-editsection" in expr:
+            drop_classes = {"mw-editsection", "noprint", "flatToc", "mw-cite-backlink"}
+            return [
+                n for n in nodes
+                if n.tag in {"style", "script", "noscript"}
+                or (n.tag == "div" and n.get("id") == "toc")
+                or n.get("role") == "navigation"
+                or bool(drop_classes & set((n.get("class") or "").split()))
+            ]
+        if '" error "' in expr:
+            return [n for n in nodes if "error" in (n.get("class") or "").split()]
+        raise NotImplementedError(expr)
+
+
+class _StdHTMLBuilder(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _StdNode("document")
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = _StdNode(tag.lower(), attrs, parent=self.stack[-1])
+        self.stack[-1].children.append(node)
+        if node.tag not in _VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        node = _StdNode(tag.lower(), attrs, parent=self.stack[-1])
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == t:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        parent = self.stack[-1]
+        if parent.children:
+            last = parent.children[-1]
+            last.tail = (last.tail or "") + data
+        else:
+            parent.text = (parent.text or "") + data
+
+
+def _parse_html(markup):
+    if _lxml_html is not None:
+        return _lxml_html.fromstring(markup)
+    parser = _StdHTMLBuilder()
+    parser.feed(markup)
+    parser.close()
+    if len(parser.root.children) == 1 and not (parser.root.text and parser.root.text.strip()):
+        child = parser.root.children[0]
+        child.parent = None
+        return child
+    return parser.root
 
 HOST="he.wikisource.org"
 BASE=f"https://{HOST}/w/api.php?"
@@ -41,8 +166,7 @@ def source_page(title,rev=None):
     return p
 
 def extract(rendered):
-    from lxml import html
-    root=html.fromstring(rendered)
+    root=_parse_html(rendered)
     # CSS, navigation, edit controls and dynamically generated TOCs only.
     for el in root.xpath('//style|//script|//noscript|//div[@id="toc"]|//*[@role="navigation"]|//*[contains(concat(" ",normalize-space(@class)," ")," mw-editsection ") or contains(concat(" ",normalize-space(@class)," ")," noprint ") or contains(concat(" ",normalize-space(@class)," ")," flatToc ") or contains(concat(" ",normalize-space(@class)," ")," mw-cite-backlink ")]'):
         if el.getparent() is not None:el.drop_tree()
