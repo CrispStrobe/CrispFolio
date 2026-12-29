@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 external gold](ALIGNMENT_BENCHMARKS.md).** Verified 557 Ugarit
+  paired rows with 10,444 sure and 2,465 possible links; tested six directions,
+  proportional baseline and bidirectional agreement. Sure flags are not
+  calibrated; aggregate results only, no source payload distribution.
+
+
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237
   deployed files and 83 model entries. Chromium opened Lane with the

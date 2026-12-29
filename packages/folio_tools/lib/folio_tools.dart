@@ -6,6 +6,7 @@ export 'package:folio_translate/folio_translate.dart' show WordMatching;
 
 export 'src/aids.dart';
 export 'src/align_benchmark.dart';
+export 'src/ugarit_benchmark.dart';
 export 'src/analysis.dart';
 export 'src/arabic_principal.dart';
 export 'src/arabic_typing/latin_arabic.dart';
