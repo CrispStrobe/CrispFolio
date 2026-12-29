@@ -110,6 +110,10 @@ Map<String, List<LatinNameReading>> _index() {
     'Ammiud', 'Dathan', 'Abiron', 'Agag', 'Cariath', 'Ennom', 'Ziph',
     'Jesse', 'Thabor', 'Elioënai', 'Jeroham', 'Eliu', 'Naas', 'Machmas',
     'Sanaballat',
+    'Raphaël', 'Gabriel', 'Jobab', 'Hemor', 'Sela', 'Charmi', 'Enac', 'Enacim',
+    'Saraa', 'Gaal', 'Ceilam', 'Jerameel', 'Hanon', 'Ethai', 'Ethan', 'Sesac',
+    'Reblatha', 'Ozi', 'Phassur', 'Emmer', 'Ornan', 'Chamos', 'Sebeon', 'Rahuel',
+    'Jehus', 'Thamna', 'Jared', 'Edrai',
     'Topheth', 'Bani', 'Chusi', 'Soccoth', 'Gera', 'Isaar', 'Musi', 'Nahasson',
     'Enan', 'Modin', 'Salphaad', 'Ophir', 'Rabbath', 'Bosor', 'Rahab', 'Maresa', 'Vasthi',
   ]) {
@@ -178,8 +182,24 @@ Map<String, List<LatinNameReading>> _index() {
   add('Ismahelis', 'Ismahel', 'Gen');
   add('Ismaëlis', 'Ismaël', 'Gen');
   add('Ismaëlem', 'Ismaël', 'Acc');
-  add('Samuelem', 'Samuel', 'Acc');
-  add('Danielem', 'Daniel', 'Acc');
+  // Keep the uninflected forms above case-neutral, even where an
+  // author elsewhere uses third-declension endings for the same name.
+  for (final name in ['Samuel', 'Daniel']) {
+    add('${name}is', name, 'Gen');
+    add('${name}i', name, 'Dat');
+    add('${name}em', name, 'Acc');
+    add('${name}e', name, 'Abl');
+  }
+  add('Rachelis', 'Rachel', 'Gen');
+  add('Racheli', 'Rachel', 'Dat');
+  add('Michas', 'Michas', 'Nom');
+  add('Micham', 'Michas', 'Acc');
+  add('Michæ', 'Michas', 'Gen Dat');
+  add('Michæ', 'Micha', 'Gen Dat');
+  add('Barachias', 'Barachias', 'Nom');
+  add('Barachia', 'Barachias');
+  add('Barachiæ', 'Barachias', 'Gen Dat');
+  add('Barachian', 'Barachias', 'Acc');
   add('Sarviæ', 'Sarvia', 'Gen Dat');
   add('Davidi', 'David', 'Dat');
   add('Abrahæ', 'Abraham', 'Gen Dat');
@@ -247,6 +267,7 @@ Map<String, List<LatinNameReading>> _index() {
     'Ramath',
     'Mesopotami',
     'Rebecc',
+    'Li',
     'Susann',
     'Marth',
     'Cæsare',

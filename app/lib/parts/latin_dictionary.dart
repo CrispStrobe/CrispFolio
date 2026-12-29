@@ -109,14 +109,14 @@ class LatinHintLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final prefix = standalone ? "${trLanguage('la')} · " : '';
+    final text = hint.gloss.startsWith('${hint.lemma}, ')
+        ? hint.gloss
+        : '${hint.lemma} · ${hint.gloss}';
     return Wrap(
       spacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(
-          '$prefix${hint.lemma} · ${hint.gloss}',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        Text('$prefix$text', style: Theme.of(context).textTheme.titleMedium),
         if (hint.article case final id?)
           TextButton.icon(
             icon: const Icon(Icons.open_in_new, size: 16),

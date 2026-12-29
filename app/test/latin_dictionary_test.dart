@@ -6,6 +6,21 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('word study identifies inflected Daniel without a dictionary download', (
+    tester,
+  ) async {
+    const source = 'Dedit autem Deus Danieli gratiam';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'DAN 1:9', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/DAN.1.9');
+    await tapWord(tester, 'Danieli');
+    expect(find.text('Daniel, a personal name'), findsOneWidget);
+    expect(find.text('Georges (de)'), findsOneWidget);
+    expect(shelf.has('whitaker-la'), isFalse);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Genesis keeps both meanings of hæres available offline', (tester) async {
     const source = 'Mihi autem non dedisti semen, et ecce vernaculus meus, hæres meus erit.';
     final shelf = await shelfWith([

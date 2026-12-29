@@ -55,7 +55,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 228 headwords in
+Word study and **All dictionaries** offer hints for 266 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -156,7 +156,7 @@ so that *stercora* reaches the same dictionary article. The reader also
 recognizes *Cyri*, *Menelaum* and *Jasonis*. The last two have name
 hints without links to articles about Greek mythology.
 
-The **Georges (de)** button links to 198 distinct entries in the external German
+The **Georges (de)** button links to 223 distinct entries in the external German
 dictionary. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -171,10 +171,45 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 369,673 (60.4%), including
-333,042 (54.4%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 382,307 (62.4%), including
+342,571 (56.0%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
+
+### Biblical names
+
+Word and sentence study have 38 additional name hints in English,
+German and French. The name hints follow a supplied lemma and word
+class, or the first reading when the edition supplies neither.
+For example, *Danieli* in Daniel 1:9 leads to the dative of
+[*Daniel*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_014054).
+*Samuelis* leads to the genitive of
+[*Samuel*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_044726).
+The bare names do not acquire a case from the spelling alone.
+
+The hints give conventional names and short descriptions. They cannot
+identify a particular person in a passage. *Judæ* keeps both *Juda* and
+*Judas* unless the edition resolves the lemma. When the edition marks
+*maria* as a common noun, the reader suppresses the hint for Mary.
+A mistaken proper-name prediction can still lead to an inappropriate hint.
+
+The CoNLL-U mode of `tool/latin_coverage.dart` reports how often these
+hints appear in lexical order. The counts below use the r2.14 test
+files linked in the benchmark sections. The labels are used for scoring
+only. A lemma matches if any candidate name agrees after Latin folding.
+
+| Corpus | Hints shown | Tagged as proper names | Proper names with matching lemma |
+|---|---:|---:|---:|
+| PROIEL | 104 | 95 | 95 |
+| Index Thomisticus | 6 | 4 | 4 |
+| Perseus | 0 | 0 | 0 |
+
+All 11 word-class disagreements involve forms of *Iudaeus*. PROIEL
+labels five as nouns and four as adjectives. Index Thomisticus labels
+two as adjectives. The reader groups this term with names of peoples
+and gives both adjectival and nominal meanings. These counts do not
+measure whether the gloss fits a specific passage. The Perseus sample
+has no examples for evaluating this list.
 
 ## Sentence glosses
 
@@ -201,10 +236,13 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 358,304 | 58.5% |
-| Additional WORDS glosses | 220,255 | 36.0% |
-| Combined | 578,559 | 94.5% |
+| Built-in, first reading | 370,938 | 60.6% |
+| Additional WORDS glosses | 220,233 | 36.0% |
+| Combined | 591,171 | 96.6% |
 
+The built-in total includes 12,634 occurrences with a hint from the new
+biblical name list. WORDS fallbacks decreased by 22, so combined
+availability increased by 12,612 occurrences from 5cdef777.
 This measures availability using unannotated lexical order, before
 context ranking. Word study can match a hint on a later reading, which
 explains its higher built-in count. Percentages are rounded independently.
@@ -346,8 +384,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
-yielded candidates for 604,100 of 612,221 tokens (98.7%) and 42,050 of
-46,396 distinct forms. Of all tokens, 303,944 had multiple candidates.
+yielded candidates for 604,410 of 612,221 tokens (98.7%) and 42,093 of
+46,396 distinct forms. Of all tokens, 303,996 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -367,7 +405,11 @@ next group of names added 320 occurrences across 46 forms. We reran
 gloss count rose by 87. Compared with ebf003af, joined ordinals and
 the revisions for *heres*, *reperio* and *zelo* added 107 occurrences
 across 48 forms and 145 first-reading glosses. The latter include words
-that already had a reading. Remaining misses include proper names,
+that already had a reading. Adding inflected forms such as *Samuelis*,
+*Racheli* and *Liæ* and other biblical names covered a further 310
+occurrences across 43 forms. The recorded PROIEL, Index Thomisticus
+and Perseus comparison totals stayed unchanged.
+Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)

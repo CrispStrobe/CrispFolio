@@ -2,6 +2,50 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('oblique biblical names recover their dictionary entry and case', () {
+    for (final (word, lemma, grammar, article) in [
+      ('Samuelis', 'Samuel', 'Gen', '044726'),
+      ('Samuele', 'Samuel', 'Abl', '044726'),
+      ('Danieli', 'Daniel', 'Dat', '014054'),
+      ('Daniele', 'Daniel', 'Abl', '014054'),
+      ('Racheli', 'Rachel', 'Dat', null),
+      ('Liam', 'Lia', 'Acc', null),
+    ]) {
+      final readings = latinReadings(word);
+      expect(
+        readings.any((r) => r.lemma == lemma && r.features == 'Case=$grammar|Number=Sing'),
+        isTrue,
+        reason: word,
+      );
+      for (final language in ['en', 'de', 'fr']) {
+        final hint = latinWordHints(word, language, readings).single;
+        expect((hint.lemma, hint.article), (lemma, article), reason: word);
+        expect(hint.gloss, isNotEmpty);
+      }
+    }
+    for (final form in ['Samuel', 'Daniel', 'Raphael', 'Gabriel', 'Rachel']) {
+      expect(latinReadings(form).first.features, isEmpty, reason: form);
+    }
+    expect(latinReadings('Michæ').map((r) => r.lemma), containsAll(['Michas', 'Micha']));
+    expect(latinReadings('Barachian').first.features, 'Case=Acc|Number=Sing');
+  });
+
+  test('name glosses preserve competing names and follow supplied word classes', () {
+    final names = latinReadings('Iudae');
+    expect(
+      latinWordHints('Iudae', 'en', names).map((h) => h.lemma),
+      unorderedEquals(['Juda', 'Judas']),
+    );
+    expect(
+      latinWordHints('Iudae', 'de', names, lemma: 'Iudas', pos: 'name').single.gloss,
+      'Juda oder Judas',
+    );
+    expect(latinWordHints('Maria', 'en', latinReadings('Maria'), pos: 'noun'), isEmpty);
+    expect(latinNameHints([], 'fr', pos: 'name', lemma: 'Maria').single.gloss, 'Marie ou Myriam');
+    expect(latinWordHints('Moysen', 'de', latinReadings('Moysen')).single.article, '032239');
+    expect(latinWordHints('Ismahelis', 'en', latinReadings('Ismahelis')).single.article, '027780');
+  });
+
   test('inflected names preserve citation forms and shared cases', () {
     for (final (word, lemma, cases) in [
       ('Cyro', 'Cyrus', ['Dat', 'Abl']),

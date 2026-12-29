@@ -433,6 +433,9 @@ class _WordDetailsState extends State<_WordDetails> {
             appLanguage,
             _latin,
             lemma: _guessed(_parts.single) ? null : _parts.single['lemma'],
+            pos: _guessed(_parts.single) || _parts.single['pos'] == null
+                ? null
+                : wordClassOf(_parts.single['pos']!),
             predictedLemma: _guessed(_parts.single) ? _parts.single['lemma'] : null,
             morphology: _guessed(_parts.single) ? null : _parts.single['morph'],
           )

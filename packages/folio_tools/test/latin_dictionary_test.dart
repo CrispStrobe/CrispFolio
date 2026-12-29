@@ -37,6 +37,24 @@ void main() {
     return (result['entries'] as List).cast<Json>();
   }
 
+  test('sentence name glosses preserve ambiguous names and edition evidence', () {
+    final readings = latinReadings('Judæ');
+    final names = latinSentenceGloss('Judæ', 'en', readings)!;
+    expect(names.words, isFalse);
+    expect(names.text, contains('Judah or Judas'));
+    expect(names.text, contains('tribe'));
+    expect(
+      latinSentenceGloss('Judæ', 'en', readings, lemma: 'Judas', pos: 'name')?.text,
+      'Judah or Judas',
+    );
+    expect(latinSentenceGloss('Judæ', 'en', readings, lemma: 'unknown', pos: 'name'), isNull);
+    expect(latinSentenceGloss('maria', 'en', latinReadings('maria'), pos: 'noun'), isNull);
+    expect(
+      latinSentenceGloss('Danieli', 'fr', latinReadings('Danieli'))?.text,
+      'Daniel, nom de personne',
+    );
+  });
+
   test('sentence glosses match ranked lemmas, word class and frequency', () async {
     final pack = await lib.open('whitaker-la');
     final readings = latinReadings('silvam');
