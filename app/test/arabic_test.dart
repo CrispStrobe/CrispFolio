@@ -157,9 +157,7 @@ void main() {
         .ignore();
     await tester.pumpAndSettle();
     final study = find.text('Word study');
-    await tester.ensureVisible(study);
-    await tester.tap(study);
-    await tester.pumpAndSettle();
+    await tapVisible(tester, study);
     final dialog = find.byType(AlertDialog);
     Finder inDialog(Finder finder) => find.descendant(of: dialog, matching: finder);
     expect(inDialog(find.text('1 occurrences in this text')), findsOneWidget);
@@ -167,14 +165,10 @@ void main() {
     expect(inDialog(find.text('ن ب أ')), findsOneWidget);
     expect(inDialog(find.text('ن ب و')), findsOneWidget);
     final entries = inDialog(find.text('Dictionary articles'));
-    await tester.ensureVisible(entries);
-    await tester.tap(entries);
-    await tester.pumpAndSettle();
+    await tapVisible(tester, entries);
     expect(inDialog(find.textContaining('النبأ: الخبر', findRichText: true)), findsOneWidget);
     final relative = inDialog(find.widgetWithText(ActionChip, 'نَبِيّ'));
-    await tester.ensureVisible(relative);
-    await tester.tap(relative);
-    await tester.pumpAndSettle();
+    await tapVisible(tester, relative);
     expect(search, '"نَبِيّ"');
   });
 

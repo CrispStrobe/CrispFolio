@@ -47,6 +47,19 @@ the first compact release keep their original four-file ChainBank descriptor.
   Turn on **Exact spelling** to require the same sequence of characters,
   including vowel marks. Without it, the reader also checks a conservative
   folded index. Hamza seats, alif maqṣūra and tāʾ marbūṭa remain distinct.
+- Try **الكتب** or **وَبِالْكُتُبِ**. Only after the written form and any
+  edition lemmas fail, the reader tries **كتب**. It offers **كِتَاب** via
+  the plural index and omits the homographic verb from these suggestions.
+  The label distinguishes this inference from a supplied lemma. This rule
+  handles one definite article with an optional conjunction and preposition.
+  It requires at least three remaining Arabic letters. It never runs in
+  exact or root mode. A source may have no nominal match.
+- For an ambiguous spelling such as **علم**, use the numbered menu to switch
+  among the current page’s readings and the arrows to change pages. Each
+  source keeps its own selection. The first occurrence follows the primary
+  dictionary. **More examples** expands the other passages and their credits.
+  Examples always use the selected text’s original spelling or its folded
+  equivalent, even when an entry was suggested from a different spelling.
 - Tap an entry's root to browse its family. Use **Search as root** when
   entering a root directly. ChainBank supplies these relationships.
   With **غفر**, the 19 entries appear across five pages. WordNet entries
@@ -118,8 +131,11 @@ The Tatoeba publisher rotates export URLs. After rotation, use the two
 archived TSV gzip files under the matching review/sources directory and
 omit the first command. Keep the snapshot manifest with them. For the
 integration tests, also place the original four ChainBank files from
-the pinned release alongside the four generated files. Tests without these
-environment variables use small local fixtures.
+the pinned release alongside the four generated files. To include the
+WordNet paging test, place its dictionary, manifest, attribution and notices
+in `review/lexical/v2/arabic-wordnet-v4.1/`. The test uses the reader's
+verified installation path and a new storage adapter over the same files.
+Tests without these environment variables use small local fixtures.
 
 ```sh
 python3 tool/arabic_tatoeba.py exports review
@@ -128,8 +144,10 @@ python3 tool/build_arabic_forms.py --stage review --build
 export FOLIO_ARABIC_REVIEW="$PWD/review"
 export FOLIO_CHAINBANK_CLX="$FOLIO_ARABIC_REVIEW/lexical/v2/arabic-chainbank-v1.3/dictionary.clx"
 export FOLIO_CHAINBANK_FORMS="$(dirname "$FOLIO_CHAINBANK_CLX")/forms.tsv"
+dart test packages/folio_core/test/{arabic_article,arabic_morph,compact_lexical_pack}_test.dart
+dart test packages/folio_import/test/tatoeba_test.dart
 dart test packages/folio_tools/test/{arabic_principal,compact_lexical_examples,download}_test.dart
-(cd app && flutter test test/{compact_dictionaries,arabic_dictionary}_test.dart)
+(cd app && flutter test test/{compact_dictionaries,arabic_dictionary,arabic,arabic_upgrade,words}_test.dart)
 ```
 
 Browser checks in Chromium used a local HTTP mirror of the reviewed bytes

@@ -197,6 +197,18 @@ const _lexemes = <String, ArabicLexeme>{
 final _arabicNonLetters = RegExp(r'[^\u0621-\u064A]');
 final _nounPrefix = RegExp(r'^[وف]?(?:[بك]?ال|لل)');
 
+/// One possible nominal spelling after a definite article and any attached
+/// conjunction or preposition. Pass a conservatively folded Arabic token.
+/// Leave the letters of the stem untouched, including hamza seats and ى.
+String? arabicArticleCandidate(String folded) {
+  final prefix = _nounPrefix.matchAsPrefix(folded);
+  if (prefix == null || folded.length - prefix.end < 3 || _arabicNonLetters.hasMatch(folded)) {
+    return null;
+  }
+  final stem = folded.substring(prefix.end);
+  return _closedClass.containsKey('ال$stem') ? null : stem;
+}
+
 ArabicLexeme? _lexeme(String normalized) =>
     _lexemes[normalized] ?? _lexemes[normalized.replaceFirst(_nounPrefix, '')];
 

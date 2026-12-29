@@ -9,12 +9,14 @@ const german = {
   "Third level": "Dritte Ebene",
   "Study next": "Als Nächstes lernen",
   "Next review": "Nächste Wiederholung",
-  "Give the dependency label for the marked word and its head.": "Geben Sie die Abhängigkeitsrelation des markierten Wortes zu seinem Kopf an.",
+  "Give the dependency label for the marked word and its head.":
+      "Geben Sie die Abhängigkeitsrelation des markierten Wortes zu seinem Kopf an.",
   "Give the attested form for this slot.": "Geben Sie die für diese Position belegte Form an.",
   "Learner": "Lernprofil",
   "References or ranges": "Stellen oder Bereiche",
   "Separate selections with a semicolon.": "Trennen Sie die Angaben mit einem Semikolon.",
-  "Check the references. Selection unchanged.": "Prüfen Sie die Stellenangaben. Die Auswahl bleibt unverändert.",
+  "Check the references. Selection unchanged.":
+      "Prüfen Sie die Stellenangaben. Die Auswahl bleibt unverändert.",
   "selected passages": "ausgewählte Stellen",
   "Inflected forms": "Flexionsformen",
   "Principal parts": "Stammformen",
@@ -28,7 +30,8 @@ const german = {
   "Derived from": "Abgeleitet von",
   "Compound element": "Bestandteil des Kompositums",
   "Cognate": "Verwandtes Wort",
-  "Which word is the subject of the marked form?": "Welches Wort ist das Subjekt der markierten Form?",
+  "Which word is the subject of the marked form?":
+      "Welches Wort ist das Subjekt der markierten Form?",
   "Search as root": "Als Wurzel suchen",
   "Manage Arabic downloads": "Arabische Downloads verwalten",
   "Arabic dictionaries and examples": "Arabische Wörterbücher und Beispiele",
@@ -37,6 +40,8 @@ const german = {
   "Download ChainBank for roots and verb forms.":
       "Laden Sie ChainBank für Wurzeln und Verbformen herunter.",
   "No matching entries.": "Keine passenden Einträge.",
+  "Possible match without the article · {0}": "Möglicher Treffer ohne Artikel · {0}",
+  "More examples": "Weitere Beispiele",
   "Edition lemma · {0}": "Lemma der Ausgabe · {0}",
   "Unreviewed glosses. Generated forms and maṣdars are candidates.":
       "Ungeprüfte Glossen. Generierte Formen und Maṣdar-Angaben sind Vorschläge.",
@@ -284,6 +289,7 @@ const german = {
   "Follow the text": "Dem Text folgen",
   "Study preset": "Studienprofil",
   "Biblical studies": "Bibelwissenschaft",
+  "Quran manuscript witnesses": "Handschriftliche Textzeugen des Korans",
   "Quranic studies": "Koranwissenschaft",
   "Classical philology": "Klassische Philologie",
   "Historical texts": "Historische Texte",

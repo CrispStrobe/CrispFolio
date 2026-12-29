@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[AR-LEX-20 · Arabic lookup](ARABIC-LEXICAL-SOURCES.md#reader-release).**
+  After a spelling and edition lemma miss, offer nominal matches for words
+  with the definite article. Show one selected reading per dictionary and
+  keep the first citation beside the morphology. Root families still show
+  four entries per page. The changes passed 35 headless Flutter tests on
+  top of `09ab87c9`. The package checks passed 53 direct Dart tests.
+  The Flutter tests installed and reopened the pinned ChainBank and WordNet
+  files offline, checked filtered pages, and exercised 320 and 390 logical
+  pixel widths. Physical device and linguistic review remain open.
+
 - **[Arabic dictionary controls](ARABIC-LEXICAL-SOURCES.md#reader-release).** Split Arabic dictionaries and examples from word analysis. Readers can move, hide or expand the section. The default defers concordance until expansion. Source searches open the download group. The package run on `0d8672e1` passed 821 tests with six skips, clean analysis and clean formatting across 767 Dart files.
 - **Offline install.** Excluded four optional renderer files from the initial cache while retaining the default and fallback engines. Three service worker tests and eleven web checks passed.
 

@@ -98,6 +98,9 @@ existing lexical packs or the classical Arabic ranker.
 - Check the [reader implementation](docs/ARABIC-LEXICAL-SOURCES.md#reader-release)
   in the next deployed build and on Android and iOS hardware. Measure cold
   open, memory, switching selections, narrow layouts and interrupted downloads.
+  Test **الكتب → كِتَاب** with and without **Exact spelling**, and check that
+  **علم** lets readers switch senses while the first citation stays near the
+  forms. Compare against the [offline tests](docs/ARABIC-LEXICAL-SOURCES.md#reader-release).
   Keep desktop installations compatible with the original compact release.
 - Review generated weak verb and plural alternatives with a speaker and
   independently check direct maṣdar candidates against lexicalized nouns.

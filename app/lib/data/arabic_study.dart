@@ -141,6 +141,30 @@ class ArabicStudy extends ChangeNotifier {
   }
 
   static const pageSize = 4;
+
+  // A stripped spelling such as كتب can also be a verb. Filter before
+  // paginating, keeping only the requested nominal readings in memory.
+  static Future<CompactLexicalPage> _nominals(
+    int offset,
+    Future<CompactLexicalPage> Function(int start) fetch,
+  ) async {
+    final entries = <CompactLexicalJson>[];
+    var start = 0, total = 0;
+    while (true) {
+      final hits = await fetch(start);
+      for (final entry in hits.entries) {
+        if (entry['pos'] != 'noun' && entry['pos'] != 'adj') continue;
+        if (total >= offset && entries.length < pageSize) {
+          entries.add({...entry, 'articleSuggestion': true});
+        }
+        total++;
+      }
+      if (!hits.hasMore) break;
+      start += hits.entries.length;
+    }
+    return CompactLexicalPage(entries, total, offset);
+  }
+
   Future<ArabicPage> lookup(
     CompactLexicalAsset a,
     String word, {
@@ -153,24 +177,32 @@ class ArabicStudy extends ChangeNotifier {
     final forms = a.id != chainBankId
         ? null
         : await (_table ??= store.text(a, 'forms.tsv').then(ArabicPrincipalForms.parse));
-    var term = word;
-    Future<CompactLexicalPage> search() => forms != null && !root
-        ? forms.lookup(pack, term, fold: !exact, offset: offset, limit: pageSize)
+    Future<CompactLexicalPage> search(String query, {int? start, int limit = pageSize}) =>
+        forms != null && !root
+        ? forms.lookup(pack, query, fold: !exact, offset: start ?? offset, limit: limit)
         : pack.lookupPage(
             'ar',
-            term,
+            query,
             field: root ? CompactLexicalQuery.root : CompactLexicalQuery.form,
             fold: !exact,
-            offset: offset,
-            limit: pageSize,
+            offset: start ?? offset,
+            limit: limit,
           );
-    var page = await search();
+    var term = word;
+    var page = await search(word);
     if (!root && !exact) {
       for (final lemma in lemmas) {
         if (page.total > 0) break;
         if (lemma.isEmpty || lemma == word) continue;
-        term = lemma;
-        page = await search();
+        page = await search(lemma);
+        if (page.total > 0) term = lemma;
+      }
+      if (page.total == 0) {
+        final candidate = arabicArticleCandidate(compactLexicalFold('ar', word));
+        if (candidate != null) {
+          page = await _nominals(offset, (start) => search(candidate, start: start, limit: 64));
+          if (page.total > 0) term = candidate;
+        }
       }
     }
     final readings = <ArabicReading>[];

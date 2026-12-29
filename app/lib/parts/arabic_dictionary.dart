@@ -123,9 +123,24 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
     return ListenableBuilder(
       listenable: study,
       builder: (context, _) {
-        final roots = arabicStudyAssets.any((a) => a.id == chainBankId && study.has(a));
+        final sources = arabicStudyAssets.where(study.has);
+        final primary = sources.firstOrNull;
+        final roots = primary?.id == chainBankId;
         final root = roots ? _root : null;
         final word = root ?? widget.word;
+        Widget results(CompactLexicalAsset a) => _SourceResults(
+          key: ValueKey((study, a.id, word, root, _exact, widget.lemmas.join('|'))),
+          study: study,
+          asset: a,
+          word: word,
+          root: root != null,
+          exact: _exact,
+          lemmas: widget.lemmas,
+          onRoot: (root) => setState(() {
+            _root = root;
+            _exact = false;
+          }),
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -154,23 +169,11 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
                   ),
                 ],
               ),
-              for (final a in arabicStudyAssets)
-                if (study.has(a) && (root == null || a.id == chainBankId))
-                  _SourceResults(
-                    key: ValueKey((study, a.id, word, root, _exact, widget.lemmas.join('|'))),
-                    study: study,
-                    asset: a,
-                    word: word,
-                    root: root != null,
-                    exact: _exact,
-                    lemmas: widget.lemmas,
-                    onRoot: (root) => setState(() {
-                      _root = root;
-                      _exact = false;
-                    }),
-                  ),
             ] else if (study.loaded)
               Text(tr('Download ChainBank for roots and verb forms.')),
+            // Keep the first occurrence next to the morphology. WordNet
+            // has independent senses, sometimes dozens for one spelling.
+            if (primary != null) results(primary),
             if (root == null)
               _Passages(
                 key: ValueKey((shelf, widget.word, widget.preferredId, _exact)),
@@ -179,6 +182,8 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
                 word: widget.word,
                 preferred: widget.preferredId,
               ),
+            if (root == null)
+              for (final a in sources.skip(1)) results(a),
           ],
         );
       },
@@ -208,7 +213,7 @@ class _SourceResults extends StatefulWidget {
 }
 
 class _SourceResultsState extends State<_SourceResults> {
-  int _offset = 0;
+  int _offset = 0, _selected = 0;
   late Future<ArabicPage> _page = _load();
 
   Future<ArabicPage> _load() => widget.study.lookup(
@@ -219,7 +224,15 @@ class _SourceResultsState extends State<_SourceResults> {
     offset: _offset,
     lemmas: widget.lemmas,
   );
+  String _label(ArabicReading reading, int number, int total) {
+    final e = reading.entry;
+    final gloss = (e['definitions'] as List<Object?>).cast<CompactLexicalJson>().firstOrNull;
+    final sense = gloss?['text'] ?? trGrammar(explainWordClass(e['pos'] as String));
+    return "$number / $total · ${e['lemma']} · $sense";
+  }
+
   void _move(int step) => setState(() {
+    _selected = 0;
     _offset += step * ArabicStudy.pageSize;
     _page = _load();
   });
@@ -237,13 +250,43 @@ class _SourceResultsState extends State<_SourceResults> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (page.term != widget.word) Text(tr('Edition lemma · {0}', [page.term])),
+            if (page.readings.first.entry['articleSuggestion'] == true)
+              Text(tr('Possible match without the article · {0}', [page.term]))
+            else if (page.term != widget.word)
+              Text(tr('Edition lemma · {0}', [page.term])),
             Credit(
               widget.asset.id == chainBankId
                   ? tr('Unreviewed glosses. Generated forms and maṣdars are candidates.')
                   : tr('AI-assisted definitions, unreviewed'),
             ),
-            for (final r in page.readings) _Reading(r, widget.onRoot),
+            if (widget.root)
+              for (final r in page.readings) _Reading(r, widget.onRoot)
+            else ...[
+              if (page.readings.length > 1)
+                Semantics(
+                  label: tr('Readings'),
+                  child: DropdownButton<int>(
+                    value: _selected,
+                    isExpanded: true,
+                    itemHeight: null,
+                    items: [
+                      for (final (i, reading) in page.readings.indexed)
+                        DropdownMenuItem(
+                          value: i,
+                          child: Text(
+                            _label(reading, _offset + i + 1, page.total),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                    onChanged: (i) {
+                      if (i != null) setState(() => _selected = i);
+                    },
+                  ),
+                ),
+              _Reading(page.readings[_selected], widget.onRoot, key: ValueKey(_selected)),
+            ],
             if (page.total > ArabicStudy.pageSize)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -271,7 +314,7 @@ class _SourceResultsState extends State<_SourceResults> {
 }
 
 class _Reading extends StatelessWidget {
-  const _Reading(this.reading, this.onRoot);
+  const _Reading(this.reading, this.onRoot, {super.key});
   final ArabicReading reading;
   final ValueChanged<String> onRoot;
 
@@ -441,21 +484,34 @@ class _PassagesState extends State<_Passages> {
           Text(
             tr('No example found in the texts searched. Download Tatoeba for linked sentences.'),
           ),
-        for (final x in examples) ...[
-          SelectableText(
-            x.text,
-            textDirection: TextDirection.rtl,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          if (x.translation case final t?) SelectableText(t),
-          TextButton(
-            onPressed: () => openReader(context, x.id, ref: x.ref),
-            child: Text(x.citation),
-          ),
-          Credit([x.credit, ?x.translationCredit].join('\n')),
-          const Divider(),
+        if (examples.isNotEmpty) ...[
+          _passage(context, examples.first),
+          if (examples.length > 1)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(tr('More examples')),
+              children: [for (final x in examples.skip(1)) _passage(context, x)],
+            ),
         ],
       ],
     ),
+  );
+
+  Widget _passage(BuildContext context, CompactLexicalExample x) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SelectableText(
+        x.text,
+        textDirection: TextDirection.rtl,
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      if (x.translation case final t?) SelectableText(t),
+      TextButton(
+        onPressed: () => openReader(context, x.id, ref: x.ref),
+        child: Text(x.citation),
+      ),
+      Credit([x.credit, ?x.translationCredit].join('\n')),
+      const Divider(),
+    ],
   );
 }

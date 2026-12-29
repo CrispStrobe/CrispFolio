@@ -9,12 +9,14 @@ const french = {
   "Third level": "Troisième niveau",
   "Study next": "À étudier ensuite",
   "Next review": "Prochaine révision",
-  "Give the dependency label for the marked word and its head.": "Indiquez la relation de dépendance entre le mot marqué et son régissant.",
+  "Give the dependency label for the marked word and its head.":
+      "Indiquez la relation de dépendance entre le mot marqué et son régissant.",
   "Give the attested form for this slot.": "Indiquez la forme attestée pour cette catégorie.",
   "Learner": "Profil",
   "References or ranges": "Références ou plages",
   "Separate selections with a semicolon.": "Séparez les références par un point-virgule.",
-  "Check the references. Selection unchanged.": "Vérifiez les références. La sélection reste inchangée.",
+  "Check the references. Selection unchanged.":
+      "Vérifiez les références. La sélection reste inchangée.",
   "selected passages": "passages sélectionnés",
   "Inflected forms": "Formes fléchies",
   "Principal parts": "Temps primitifs",
@@ -37,6 +39,8 @@ const french = {
   "Download ChainBank for roots and verb forms.":
       "Téléchargez ChainBank pour les racines et les formes verbales.",
   "No matching entries.": "Aucune entrée correspondante.",
+  "Possible match without the article · {0}": "Correspondance possible sans l’article · {0}",
+  "More examples": "Autres exemples",
   "Edition lemma · {0}": "Lemme de l’édition · {0}",
   "Unreviewed glosses. Generated forms and maṣdars are candidates.":
       "Gloses non vérifiées. Les formes générées et les maṣdars sont des propositions.",
@@ -281,6 +285,7 @@ const french = {
   "Follow the text": "Suivre le texte",
   "Study preset": "Profil d’étude",
   "Biblical studies": "Études bibliques",
+  "Quran manuscript witnesses": "Témoins manuscrits du Coran",
   "Quranic studies": "Études coraniques",
   "Classical philology": "Philologie classique",
   "Historical texts": "Textes historiques",
