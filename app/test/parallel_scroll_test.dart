@@ -55,8 +55,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Scroll options'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Follow visible words while scrolling'));
+    const follow = 'Follow visible words while scrolling';
+    await tester.tap(find.widgetWithText(CheckedPopupMenuItem<String>, follow));
     await tester.pumpAndSettle();
+    expect(find.widgetWithText(SwitchListTile, follow), findsOneWidget);
     final before = pixels(right);
     final drag = await tester.startGesture(tester.getCenter(left));
     // Cross touch slop before measuring a real scroll update. The first

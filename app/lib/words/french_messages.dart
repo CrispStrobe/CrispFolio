@@ -5,6 +5,8 @@ const frenchMessages = {
   "Theology, letters and spiritual writings": "Théologie, lettres et écrits spirituels",
   "Latin and French editions, historical English translations and selections.":
       "Éditions latines et françaises, traductions anglaises historiques et extraits.",
+  "Missing or ambiguous Ambuda verse number":
+      "Numéro de vers manquant ou ambigu dans l’édition Ambuda",
   "Unexpected Gutenberg identifier": "Identifiant Gutenberg inattendu",
   "Gold passage boundaries must not be rematched":
       "Les limites des passages de référence doivent être conservées.",

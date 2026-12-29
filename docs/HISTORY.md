@@ -421,7 +421,7 @@ Completed plan items and lanes, newest first.
   among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
   since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
 - **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
-  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#collections)).
+  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#places-of-prints-and-manuscripts)).
 - **Parallel reading.** Reopening a workspace shows which editions changed
   their word links, with the saved and current methods side by side. Keep the
   current links or choose an aligner for one edition, including an extra column.
@@ -792,7 +792,7 @@ Completed plan items and lanes, newest first.
   same. Greek and Latin words are known without their endings now, which links more of them, and the pairs come from 24 volumes.
 - **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
   counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
-  six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.
+  six or seven ([how, and how well](DESIGN.md#places-of-prints-and-manuscripts)). Nothing has to be prepared for it.
 - **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
   the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
 - **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
