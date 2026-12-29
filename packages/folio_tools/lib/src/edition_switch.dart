@@ -35,7 +35,9 @@ const _reviewedRevisions = {
 const _bhoja = 'mtp-sanskrit-b.bhoja.rajamartanda';
 const _yoga = {'spiritual-texts.pg2526', 'mtp-sanskrit-b.patanjali.yogasutra-with-bhasya', _bhoja};
 
-final _cts = RegExp(r'^((?:phi\d+\.phi\d+|tlg\d+\.tlg\d+))\.perseus-[a-z]{3}\d+$');
+final _cts = RegExp(
+  r'^((?:phi\d+\.phi\d+|tlg\d+\.tlg\d+|tlg0007\.tlg08[24][ab]))\.perseus-[a-z]{3}\d+$',
+);
 final _numbered = RegExp(r'^\d+[A-Za-z]?(?:\.\d+[A-Za-z]?)*$');
 
 // Reviewed native addresses in the pinned Perseus Attic orators. Generated
@@ -84,6 +86,60 @@ Map<String, Map<String, List<String>>> _buildOratorLinks() {
   return links;
 }
 
+// In these specific Plutarch witnesses a heading and the entire reading
+// share one address. Other headings (including names over individual sayings)
+// are not passages. Keep the pack's original label for display and navigation.
+final _plutarchHeads = <String, Set<String>>{
+  for (final work in ['068', '070', '071', '086', '096', '129'])
+    'tlg0007.tlg$work.perseus-eng4': {'1'},
+  for (final work in ['129', '130']) 'tlg0007.tlg$work.perseus-eng3': {'1'},
+  'tlg0007.tlg078.perseus-eng4': {'0'},
+  'tlg0007.tlg081.perseus-eng4': {'73', '78'},
+  'tlg0007.tlg081.perseus-grc4': {'1.1'},
+  'tlg0007.tlg082.perseus-eng4': {for (var i = 1; i <= 69; i++) '$i'},
+  for (final v in ['eng3', 'eng4', 'grc3', 'grc4'])
+    'tlg0007.tlg083.perseus-$v': {for (var i = v == 'grc4' ? 1 : 0; i <= 27; i++) '$i'},
+  for (final v in ['eng3', 'eng4'])
+    for (final w in {'114': 5, '121': 13}.entries)
+      'tlg0007.tlg${w.key}.perseus-$v': {for (var i = 1; i <= w.value; i++) '$i'},
+  'tlg0007.tlg125.perseus-eng2': {for (var i = 1; i <= 39; i++) '$i'},
+  'tlg0007.tlg138.perseus-eng2': {'1'},
+};
+
+String _address(String id, String ref) {
+  if (!id.startsWith('tlg0007.')) return ref;
+  if (ref.endsWith('.head1')) {
+    final key = ref.substring(0, ref.length - 6);
+    if (_plutarchHeads[id]?.contains(key) == true) return key;
+  }
+  return switch ((id, ref)) {
+    ('tlg0007.tlg007.perseus-eng2', '11.11') => '11.1',
+    ('tlg0007.tlg057.perseus-eng2', '33.5') => '33.4',
+    ('tlg0007.tlg083.perseus-eng3', 'V8.head1') => '8',
+    ('tlg0007.tlg085.perseus-grc3', 'intro') => '0',
+    _ => ref,
+  };
+}
+
+final _lifeSection = RegExp(r'^(Agis|Cleomenes|Tiberius|Caius)\.[1-9]\d*\.[1-9]\d*$');
+bool _pairedLife(String id, String ref) {
+  if (!id.startsWith('tlg0007.tlg05')) return false;
+  final life = _lifeSection.firstMatch(ref)?[1];
+  return switch (life) {
+    'Agis' || 'Cleomenes' => id.startsWith('tlg0007.tlg051.'),
+    'Tiberius' || 'Caius' => id.startsWith('tlg0007.tlg052.'),
+    _ => false,
+  };
+}
+
+// A shared number alone would drop part of the counterpart in these editions.
+const _joined = [
+  ('tlg0007.tlg011.perseus-eng2', '6.3', 'tlg0007.tlg011.perseus-grc2', '6.4'),
+  ('tlg0007.tlg011.perseus-grc2', '38.3', 'tlg0007.tlg011.perseus-eng2', '38.4'),
+  ('tlg0007.tlg081.perseus-eng3', '89.14', 'tlg0007.tlg081.perseus-grc3', '89.15'),
+  ('tlg0007.tlg081.perseus-eng3', '89.14', 'tlg0007.tlg081.perseus-grc4', '89.15'),
+];
+
 bool _sameCts(PackInfo a, PackInfo b) {
   if (a.references != b.references || a.numbering != b.numbering) return false;
   final work = _cts.firstMatch(a.id)?[1];
@@ -112,11 +168,11 @@ class _Addresses {
     final id = pack.info.id;
     final perseus = _cts.hasMatch(id);
     for (var i = 0; i < pack.passageCount; i++) {
-      final ref = pack.refs[i];
+      final ref = _address(id, pack.refs[i]);
       if (ref.isEmpty) continue;
       // PackBuilder disambiguates repeated references with ~2, ~3, …
       if (_repeated.firstMatch(ref) case final suffix?) {
-        unique[ref.substring(0, suffix.start)] = -1;
+        unique[_address(id, ref.substring(0, suffix.start))] = -1;
         continue;
       }
       if (_yoga.contains(id) && !_sutra.hasMatch(ref)) continue;
@@ -134,7 +190,7 @@ class _Addresses {
         }
       } else if (perseus) {
         if (!_numbered.hasMatch(ref)) {
-          if (_oratorLinks[id]?.containsKey(ref) != true) continue;
+          if (!_pairedLife(id, ref) && _oratorLinks[id]?.containsKey(ref) != true) continue;
         } else {
           final dot = ref.lastIndexOf('.');
           levels.add(ref.split('.').length);
@@ -180,7 +236,10 @@ class _Addresses {
 
   List<int>? group(Pack pack, String key) {
     final positions = chapters[key];
-    if (positions == null || positions.any((p) => unique[pack.refs[p]] != p)) return null;
+    if (positions == null ||
+        positions.any((p) => unique[_address(pack.info.id, pack.refs[p])] != p)) {
+      return null;
+    }
     return positions;
   }
 
@@ -196,6 +255,20 @@ _Addresses _addresses(Pack pack) => _index[pack] ??= _Addresses(pack);
 bool editionRenumbered(PackInfo source, String ref, PackInfo target) {
   if (_histories.contains(source.id)) {
     return _proems[source.id] == ref || (source.id != _macaulay && target.id != _macaulay);
+  }
+  if (source.id.startsWith('tlg0007.')) {
+    // These are chapter projections even when a label includes a heading.
+    const chapters = {
+      'tlg0007.tlg081.perseus-eng4',
+      'tlg0007.tlg082.perseus-eng4',
+      'tlg0007.tlg121.perseus-grc2',
+    };
+    if (chapters.contains(source.id) || chapters.contains(target.id)) return false;
+    return !_joined.any(
+      (pair) =>
+          (source.id == pair.$1 && target.id == pair.$3 && ref == pair.$2) ||
+          (source.id == pair.$3 && target.id == pair.$1 && (ref == pair.$2 || ref == pair.$4)),
+    );
   }
   return _yoga.contains(source.id) ||
       _buddhacarita.contains(source.id) ||
@@ -215,9 +288,28 @@ bool editionRenumbered(PackInfo source, String ref, PackInfo target) {
       !canSwitchEdition(source.info, target.info)) {
     return null;
   }
-  final ref = source.refs[passage];
+  final native = source.refs[passage];
+  final ref = _address(source.info.id, native);
   final here = _addresses(source), other = _addresses(target);
   if (here.unique[ref] != passage) return null;
+  if (source.info.id.startsWith('tlg0007.')) {
+    for (final (one, first, many, last) in _joined) {
+      final toMany = source.info.id == one && target.info.id == many;
+      final toOne = source.info.id == many && target.info.id == one;
+      if (!(toMany && ref == first || toOne && (ref == first || ref == last))) continue;
+      final single = toMany ? here : other, split = toMany ? other : here;
+      final a = single.unique[first], b = split.unique[first];
+      if (a == null ||
+          a < 0 ||
+          single.unique.containsKey(last) ||
+          b == null ||
+          b < 0 ||
+          split.unique[last] != b + 1) {
+        return null;
+      }
+      return (reference: first, passages: toMany ? [b, b + 1] : [a], exact: false);
+    }
+  }
   final forward = _oratorLinks[source.info.id], reverse = _oratorLinks[target.info.id];
   if (forward != null && reverse != null) {
     final keys = forward[ref];
@@ -306,5 +398,6 @@ bool editionRenumbered(PackInfo source, String ref, PackInfo target) {
   }
   final hit = other.unique[key];
   if (hit == null || hit < 0) return null;
-  return (reference: key, passages: [hit], exact: key == ref);
+  final label = target.refs[hit];
+  return (reference: label, passages: [hit], exact: label == native);
 }
