@@ -10,8 +10,7 @@
     "export-error": 16,
     "hold": 59,
     "incomplete": 24,
-    "published-verified": 159,
-    "reviewed-for-publication": 1,
+    "published-verified": 160,
     "rights-review": 5,
     "scripture-compared": 73
   },
@@ -151,8 +150,16 @@
       "reason": "HTTP 403 on public export; not retried",
       "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
       "vn_retry_allowed": false,
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "Freddoso, On Divine Foreknowledge. Partial translation. Permission needed",
+          "url": "https://books.google.com/books?id=2tvYv6Z_QWIC",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "suarez-disputationes-metaphysicae",
@@ -165,8 +172,16 @@
       "reason": "HTTP 403; do not retry",
       "next_action": "Do not retry or bypass VN access. Seek a separately authorized export or independent source.",
       "vn_retry_allowed": false,
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "CUA Press translation of disputation I only. Permission needed",
+          "url": "https://www.cuapress.org/9780813234038/metaphysical-disputation-i/",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
@@ -325,8 +340,16 @@
         "sha256": "be5c5f3603db19116d02df5e3cdb63f5384c3476b5359002494341a61d0b4e0a",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "D. M. Moffat, Yale Studies in English 36 (1908). Collate against print and exclude modern website additions",
+          "url": "https://dick.wursten.be/deplanctu.htm",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "expositio-super-orationem-dominicam",
@@ -524,8 +547,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Pesch, Compendium. Verify volume II before acquisition",
+          "url": "https://openlibrary.org/books/OL24624558M/Compendium_theologiae_dogmaticae",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-controversiis-tertia-controversia-generalis-de-summo-pontifice",
@@ -677,8 +708,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Hurtado, Universa philosophia. Check print and scan terms",
+          "url": "https://books.google.com/books?id=XvXZPm6vWekC",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "matthew-of-aquasparta-quaestiones-de-christo",
@@ -883,8 +922,16 @@
       "category": "incomplete",
       "reason": "Catalogue marks this language/work incomplete; missing coverage has not been measured.",
       "next_action": "Find a complete independent witness or register only demonstrably cleared partial coverage.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Alamanni, Summa philosophiae. Verify volume and scan terms",
+          "url": "https://books.google.com/books?id=R5RPAAAAcAAJ",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "summa-theologiae-scotisticae",
@@ -998,8 +1045,21 @@
         "sha256": "8a2a49ffd137ba8ce17b8093bcd7e2b4421abf6bc10b9f5f5046dd8b735b4fae",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Hardie and Gaye, Oxford 1930, books I–VIII. Does not replace the alternative VII appendix",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/aristotle/works/phys/aristotle-reader/eng.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "c0a2629507b43a46b531e5f49c1bcd2a0db66bc6832d396b71d3248237a39816",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "reader_id": "tlg0086.tlg031.reader-eng"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "athenaeum-minoriticum-novum-et-vetus",
@@ -1136,8 +1196,21 @@
           "credit": "English translation of Augustine's City of God by Marcus Dods, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 2 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
         }
       ],
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, Marcus Dods, George Wilson, J. J. Smith. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-city-of-god.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-city-of-god",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "410f756743ca97148b8b68f86446165e009703afb76e0d6d0f6e2e0ce9c51847"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "confessions",
@@ -1161,8 +1234,21 @@
           "credit": "English translation of Augustine's Confessions by J. G. Pilkington, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 1 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
         }
       ],
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, J. G. Pilkington. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-confessions.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-confessions",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "5350ea0b0b3cd8bf367b4197502cc30d5d7f01be4053324009edc6094d38525a"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "correctorium-fratris-thomae",
@@ -1249,8 +1335,16 @@
         "sha256": "f89f590daf35cb6f80f5b1a1523b5675725f80daf40e15bea9b0ec73f39a2a12",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation. Reiser underlying edition rights still require audit before new reuse."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "The Material Logic of John of St. Thomas. Verify selected treatises and rights",
+          "url": "https://openlibrary.org/books/OL6157044M/The_material_logic_of_John_of_St._Thomas",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis",
@@ -1444,8 +1538,16 @@
         "sha256": "d1c7d9a2aa42e08febaca2de5482972dc29bae2dd04e519972a09438cc895767",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "George Lewis 1908. Check the scan and transcription rights separately",
+          "url": "https://archive.org/details/bernarddeclirvau00bernuoft",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-ecclesiastica-potestate",
@@ -1476,8 +1578,16 @@
         "sha256": "72da77169b41b9f73ed4b566818ca5f1324c8bf014bd14b9463e7e7efed0192e",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "Giles of Rome on Ecclesiastical Power. Translation rights required",
+          "url": "https://openlibrary.org/books/OL2547200M/Giles_of_Rome_on_ecclesiastical_power",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-ente-et-essentia",
@@ -1508,8 +1618,18 @@
         "sha256": "8aa4710d16273a20a7c3926f050f726dd3e027efaa5604fe9e3c58e6f8f7a0a1",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "open-edition-review",
+          "language": "en",
+          "coverage": "Forage, edited AI working translation from Parma 1864–65. Check six versus seven chapters and retain attribution and ShareAlike before importing",
+          "url": "https://forage.com/aquinas/being-and-essence/",
+          "checked": "2026-12-29",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "de-esse-et-essentia",
@@ -1604,8 +1724,20 @@
         "sha256": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Thomas Taylor via Plato Scroll. Historical translation with uncollated transcription",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/proclus/elementatio-theologica-proclus/taylor-historical-plato-scroll/en-tei.xml",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "f53f3d6569cb088b6ed77721ae9d785dd220120cd64f6a3f61ea8b31f951c059",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "elementatio-theologica-proclus",
@@ -1911,8 +2043,21 @@
         "sha256": "dd358c3e6759ddf9ec5baa494d463e285d90ed3c698d8cff82178fa96e8def20",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, Stewart Dingwall Fordyce Salmond. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-the-catechising-of-the-uninstructed.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-the-catechising-of-the-uninstructed",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "1e207ce5e8fe7f135c567d39d2457269df8da595281ac2282922d7f29ecb650d"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "on-the-trinity",
@@ -1936,8 +2081,21 @@
           "credit": "English translation of Augustine's On the Trinity by Arthur West Haddan, revised and annotated by W. G. T. Shedd, from Philip Schaff, ed., Nicene and Post-Nicene Fathers, First Series, Vol. 3 (Buffalo, NY: Christian Literature Publishing Co., 1887), electronic source consulted at CCEL."
         }
       ],
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Schaff NPNF, Arthur West Haddan. Reuse the existing English text",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/fathers/schaff/augustine-the-holy-trinity.xml",
+          "checked": "2026-12-29",
+          "reader_id": "fathers.augustine-the-holy-trinity",
+          "licence": "LicenseRef-Public-Domain",
+          "tier": "A",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "dd238d348968525c7a5977d50239fad98627b32a5ba990ffff6f906dc9d5aaf9"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "peter-lombard-sententiae-books-i-ii",
@@ -1968,8 +2126,16 @@
         "sha256": "373314cfd92f5574a4564da9fd9180363ee8212688fea6ff90073eca3d622556",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "en",
+          "coverage": "Franciscan Archive Book I. Check permission and coverage separately for both books",
+          "url": "https://www.franciscan-archive.org/lombardus/I-Sent.html",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "plato-alcibiades-1",
@@ -2005,6 +2171,17 @@
           "status": "Jowett text comparison",
           "url": "https://www.gutenberg.org/ebooks/76464",
           "coverage": "96.59% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Independent Loeb version from Plato Reader, different from Jowett",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/alcibiades-1/plato-reader/eng.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "f9f4865c637ed11e52857dcc690844b8aebce5f5076351c556b18bcf57712e65",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -2096,6 +2273,17 @@
           "status": "Jowett text comparison",
           "url": "https://www.gutenberg.org/ebooks/76464",
           "coverage": "97.90% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Independent Loeb version from Plato Reader, different from Jowett",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/alcibiades-2/plato-reader/eng.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "d415a40cf9f629a5e4f00a378ea14317e6b0a28d733dc62a144d6508944eb827",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -2346,6 +2534,17 @@
           "status": "Jowett text comparison",
           "url": "https://www.gutenberg.org/ebooks/76464",
           "coverage": "86.62% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/gorgias/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "5034013e1a32aa4c70fee476a7e60e67221b4c7f1dd60b4574fd054d0d104a04",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -2384,6 +2583,17 @@
           "status": "Jowett text comparison",
           "url": "https://www.gutenberg.org/ebooks/1635",
           "coverage": "100.00% of distinct VN English five-word phrases in Project Gutenberg 1635. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/ion/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "64180dbd00291b86925d3e1c87ba6e352f072e073fc0a95cf37761bedf58251d",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -2475,6 +2685,17 @@
           "status": "Jowett text comparison",
           "url": "https://www.gutenberg.org/ebooks/1584",
           "coverage": "100.00% of distinct VN English five-word phrases in Project Gutenberg 1584. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/laches/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "6cbab79f050432fc413f6a775f2bdcf6c60a40bcfd4d30d1afeb771885ce918c",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -2566,6 +2787,17 @@
           "status": "Jowett text comparison",
           "url": "https://www.gutenberg.org/ebooks/76464",
           "coverage": "81.78% of distinct VN English five-word phrases in Project Gutenberg 76464. Confirm the precise edition and extract the dialogue separately"
+        },
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "Jowett 1892 via Plato Reader, independently sourced digital edition",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/plato/works/meno/plato-reader/jowett.json",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "d13b2127c097fae2ca733f1eca2b4ee2be16133f4aaeecda9749b45fd70e4548",
+          "licence": "CC-BY-SA-4.0",
+          "tier": "B"
         }
       ],
       "alternative_status": "leads-recorded"
@@ -3196,8 +3428,19 @@
         "sha256": "eb926d5cb391adf9c10b51f59f5f96dd8858ffcf5ae51b1e98661b5884220a55",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "English Dominican Fathers, Gutenberg 17897. Preserve Gutenberg terms and front matter",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/thomas-aquinas/works/summa-theologiae/english-dominican-1911-1925/p1-p2-en-pg17897.txt",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "9722b299e1a91c43f989a282ebd857c92fdde442611035cba002f94b817c2be0",
+          "licence": "Project Gutenberg License (e-text, retained verbatim); underlying translation/edition public domain"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "summa-theologiae-secunda-secundae",
@@ -3237,8 +3480,19 @@
         "sha256": "279b25f6e2ed25b2b992e08326c28c14749728da427a06e9f36b1ffab6bdf8d4",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "English Dominican Fathers, Gutenberg 18755. Preserve Gutenberg terms and front matter",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/thomas-aquinas/works/summa-theologiae/english-dominican-1911-1925/p2-p2-en-pg18755.txt",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "eeea1030b31e6c5d4b6fb7522770f108902d704cb2eee56bae1b10b1afa57b6f",
+          "licence": "Project Gutenberg License (e-text, retained verbatim); underlying translation/edition public domain"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "summa-theologiae-tertia-pars",
@@ -3269,8 +3523,19 @@
         "sha256": "ab4d05cdf488448f0bd377c2a85ca4d441f59e2d48e5bf33784f9fc8396f569f",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "independent-hf-verified",
+          "language": "en",
+          "coverage": "English Dominican Fathers, Gutenberg 19950. Preserve Gutenberg terms and front matter",
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/blob/b7d72852c06d0a4909cdd723cf2bb2a4304a8fba/authors/thomas-aquinas/works/summa-theologiae/english-dominican-1911-1925/p3-en-pg19950.txt",
+          "checked": "2026-12-29",
+          "hf_revision": "b7d72852c06d0a4909cdd723cf2bb2a4304a8fba",
+          "sha256": "4adb238f7c98be1c4c7d71275d29d479d923d2c447d16a692365c79ada81cdb5",
+          "licence": "Project Gutenberg License (e-text, retained verbatim); underlying translation/edition public domain"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     },
     {
       "slug": "summa-totius-logicae-aristotelis",
@@ -3398,8 +3663,16 @@
       "category": "rights-review",
       "reason": "Exact edition rights not yet established; not a redistribution grant.",
       "next_action": "Check the exact edition, translator, copyright and redistribution grant before acquisition.",
-      "alternatives": [],
-      "alternative_status": "unresolved"
+      "alternatives": [
+        {
+          "status": "bibliographic-lead",
+          "language": "la",
+          "coverage": "Lennerz, 1934. No redistribution grant established",
+          "url": "https://openlibrary.org/books/OL18088185M/De_gratia_redemptoris",
+          "checked": "2026-12-29"
+        }
+      ],
+      "alternative_status": "leads-recorded"
     }
   ],
   "partial_published": [
