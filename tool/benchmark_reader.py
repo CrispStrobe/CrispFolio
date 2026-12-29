@@ -62,6 +62,12 @@ def measure_page(page, url, mobile, commit, lookup_only):
     result = {"mobile": mobile, "cold_ms": elapsed(start)}
     # Snapshot before downloading any book. Worker and renderer files do not
     # identify the application entry point.
+    # Count collection modules separately to detect eager catalogue loads.
+    modules = r"""() => {
+      const loaded = performance.getEntriesByType('resource').filter(r =>
+        /\/main\.dart(?:_module\d+\.wasm|\.js_\d+\.part\.js)$/.test(new URL(r.name).pathname));
+      return {requests: loaded.length, encoded_bytes: loaded.reduce((n,r) => n + r.encodedBodySize, 0)};
+    }"""
     result["startup"] = page.evaluate("""() => {
       const all = performance.getEntriesByType('resource');
       const files = all.filter(r => ['main.dart.wasm','main.dart.js','main.dart.mjs',
@@ -76,6 +82,7 @@ def measure_page(page, url, mobile, commit, lookup_only):
           bytes: r.encodedBodySize, via: r.initiatorType})),
       };
     }""")
+    result["startup"]["deferred"] = page.evaluate(modules)
     start = tap(download)
     button(r"Details of 1\.1$").wait_for(state="visible")
     result["open_ms"] = elapsed(start)
@@ -94,6 +101,7 @@ def measure_page(page, url, mobile, commit, lookup_only):
     readings = button("CAMeL Morph readings")
     readings.wait_for(state="visible")
     result["details_ms"] = elapsed(start)
+    result["deferred_through_lookup"] = page.evaluate(modules)
     if not mobile and not lookup_only:
         start = tap(readings)
         choose = button("Choose this reading")
