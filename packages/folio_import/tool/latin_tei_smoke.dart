@@ -17,9 +17,9 @@ Future<void> main(List<String> args) async {
       (c) => c.id == (name == 'scta' ? name : 'lta-annotated'),
     );
     final works = {for (final w in await worksOf(collection)) w.id: w};
-    final registry = jsonDecode(
-      await File('tool/medieval_${name}_doctrina_published.json').readAsString(),
-    ) as Map<String, dynamic>;
+    final registry =
+        jsonDecode(await File('tool/medieval_${name}_doctrina_published.json').readAsString())
+            as Map<String, dynamic>;
     final revision = registry['revision'] as String;
     for (final pin in (registry['files'] as List).cast<Map<String, dynamic>>()) {
       final work = works[pin['id']]!;

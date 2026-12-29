@@ -1,4 +1,4 @@
-"""Reproduce the numbered Cowell translations from the ABT bilingual EPUB."""
+"""Reproduce the paired Cowell Sanskrit and English texts from the ABT bilingual EPUB."""
 import argparse
 from collections import Counter
 import difflib
@@ -170,6 +170,10 @@ def sanskrit(epub, xml):
                 if not pending or any("|" not in part for part in pending):
                     raise ValueError("Missing or mixed Sanskrit group "+n)
                 p.text = " ".join(pending)
+                # Several stanzas carry the label at the caesura, not the end.
+                book_no, verse = n.rstrip("ab").split(".")
+                if not re.search(rf"\|\s*{book_no}\.\s*{verse}(?!\d)", p.text):
+                    raise ValueError("Sanskrit label disagrees with paired paragraph "+n)
                 pending = []
                 english_ref = {"11.29":"11.30", "11.30":"11.29"}.get(n, n)
                 if target[english_ref]:
@@ -183,30 +187,27 @@ def sanskrit(epub, xml):
 
 
 def record(r):
-    if r.get("language") == "sa":
-        english = record({k:v for k,v in r.items() if k != "language"})
-        src = "abt-sanskrit-"+EPUB[:12]
-        key = "asvaghosa/buddhacarita/"+src
-        edition = "E. B. Cowell, Sanskrit, Ancient Buddhist Texts"
-        common = dict(source=src, credit=SA_CREDIT, notes=SA_SCOPE)
-        english["sources"].update(common, id=key, title="Buddhacarita · Sanskrit",
-                                  edition=edition, collection=SA_PREFIX)
-        english["variants"].update(common, id=key+"/sa-tei", variant="sa-tei", language="sa",
-                                   path=english["works"]["directory"]+"/"+src+"/sa-tei.xml")
-        return english
-    a,w,s = "asvaghosa","buddhacarita","abt-cowell-"+EPUB[:12]
+    language = r.get("language", "en")
+    if language not in {"sa", "en"}:
+        raise ValueError("Unexpected Cowell language")
+    sa = language == "sa"
+    variant = language+"-tei"
+    a, w = "asvaghosa", "buddhacarita"
+    s = ("abt-sanskrit-" if sa else "abt-cowell-")+EPUB[:12]
+    title = "Buddhacarita · Sanskrit" if sa else "Buddhacarita · English"
+    edition = "E. B. Cowell, Sanskrit, Ancient Buddhist Texts" if sa else "E. B. Cowell, Ancient Buddhist Texts"
     path = f"authors/{a}/works/{w}"
     sid = f"{a}/{w}/{s}"
     shared = dict(author=a, work=w, source=s, tier="B", licence="CC-BY-SA-3.0",
-                  quality="historical-etext", credit=CREDIT, notes=SCOPE)
+                  quality="historical-etext", credit=SA_CREDIT if sa else CREDIT, notes=SA_SCOPE if sa else SCOPE)
     return dict(
         authors=dict(id=a, name="Aśvaghoṣa", works_path=f"authors/{a}/works"),
         works=dict(id=a+"/"+w, author=a, work=w, title="Buddhacarita", directory=path),
-        sources=dict(id=sid, title="Buddhacarita · English", edition="E. B. Cowell, Ancient Buddhist Texts",
-                     publisher="Ancient Buddhist Texts", url=URL, collection=PREFIX,
+        sources=dict(id=sid, title=title, edition=edition,
+                     publisher="Ancient Buddhist Texts", url=URL, collection=SA_PREFIX if sa else PREFIX,
                      rights=dict(uri=LICENSE, evidence=RIGHTS), **shared),
-        variants=dict(id=sid+"/en-tei", variant="en-tei", path=path+"/"+s+"/en-tei.xml",
-                      language="en", script="Latn", format="xml", bytes=r["bytes"],
+        variants=dict(id=sid+"/"+variant, variant=variant, path=f"{path}/{s}/{variant}.xml",
+                      language=language, script="Latn", format="xml", bytes=r["bytes"],
                       sha256=r["sha256"], source_url=URL, **shared))
 
 

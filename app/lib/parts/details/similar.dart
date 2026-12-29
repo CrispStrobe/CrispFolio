@@ -16,6 +16,16 @@ class _SimilarState extends State<_Similar> {
 
   ParallelMode _mode = ParallelMode.auto;
 
+  @override
+  void didUpdateWidget(_Similar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) ||
+        oldWidget.passage != widget.passage ||
+        oldWidget.last != widget.last) {
+      _found = null;
+    }
+  }
+
   void _search(ParallelMode mode) {
     final shelf = ShelfScope.of(context);
     setState(() {

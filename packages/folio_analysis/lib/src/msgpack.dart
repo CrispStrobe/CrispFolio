@@ -11,6 +11,12 @@ class MsgpackReader {
     }
   }
 
+  MsgpackReader._withData(this._bytes, this._data, this.at) {
+    if (at < 0 || at > _bytes.length) {
+      throw const FormatException('Truncated MessagePack data');
+    }
+  }
+
   static const _maxDepth = 128;
 
   final Uint8List _bytes;
@@ -224,10 +230,10 @@ Object keyOf(Hash64 id) => id.high < 0x200000 ? id.high * 0x100000000 + id.low :
 /// the values that are asked for are read.
 class MsgpackTable {
   /// The map begins at [at] in [_bytes].
-  MsgpackTable(this._bytes, int at) {
-    final reader = MsgpackReader(_bytes, at);
-    final count = reader.enterMap();
-    if (count < 0 || count * 2 > _bytes.length - reader.at) {
+  MsgpackTable(this._bytes, int at) : _data = ByteData.sublistView(_bytes) {
+    _reader = MsgpackReader._withData(_bytes, _data, at);
+    final count = _reader.enterMap();
+    if (count < 0 || count * 2 > _bytes.length - _reader.at) {
       throw const FormatException('Truncated MessagePack data');
     }
     var size = 16;
@@ -236,17 +242,19 @@ class MsgpackTable {
     }
     _places = Uint32List(size);
     for (var i = 0; i < count; i++) {
-      final place = reader.at;
-      var slot = _low(reader.read()) & (size - 1);
+      final place = _reader.at;
+      var slot = _low(_reader.read()) & (size - 1);
       while (_places[slot] != 0) {
         slot = (slot + 1) & (size - 1);
       }
       _places[slot] = place;
-      reader.skip();
+      _reader.skip();
     }
   }
 
   final Uint8List _bytes;
+  final ByteData _data;
+  late final MsgpackReader _reader;
   late final Uint32List _places;
 
   static int _low(Object? key) => switch (key) {
@@ -259,8 +267,8 @@ class MsgpackTable {
   Object? operator [](String text) {
     final key = keyOf(idOf(text)), last = _places.length - 1;
     for (var slot = _low(key) & last; _places[slot] != 0; slot = (slot + 1) & last) {
-      final reader = MsgpackReader(_bytes, _places[slot]);
-      if (reader.read() == key) return reader.read();
+      _reader.at = _places[slot];
+      if (_reader.read() == key) return _reader.read();
     }
     return null;
   }

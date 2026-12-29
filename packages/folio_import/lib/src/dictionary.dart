@@ -33,7 +33,12 @@ class _Articles {
   }
 }
 
-String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+final _spaces = RegExp(r'\s+');
+final _listPrefix = RegExp(r'^\s*(\d+\.|[a-z]+\))( [a-z]+\))? $');
+final _pronBrackets = RegExp(r'^[/\[]|[/\]]$');
+final _spaceBeforePunct = RegExp(r'\s+(?=[,;])');
+
+String _line(String text) => text.replaceAll(_spaces, ' ').trim();
 
 /// Imports the Arabic headwords and root headings in Alpheios's Lane TEI.
 Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
@@ -355,27 +360,39 @@ const _lines = {
 List<String> _marked(String source) {
   final out = <String>[];
   final text = StringBuffer();
+  var hasNonSpace = false;
   void flush() {
-    if (text.toString().trim().isEmpty) return;
+    if (!hasNonSpace) return;
     out.add(text.toString());
     text.clear();
+    hasNonSpace = false;
   }
 
   void walk(dom.Node node, int depth) {
-    if (node is dom.Text) text.write(node.data);
+    if (node is dom.Text) {
+      text.write(node.data);
+      if (!hasNonSpace && node.data.trim().isNotEmpty) hasNonSpace = true;
+    }
     if (node is! dom.Element) return;
     final name = node.localName!;
     // The headword stands above the article already.
     if (const {'script', 'style', 'k'}.contains(name)) return;
     if (name == 'br') return flush();
     // What a number has announced stays on its line.
-    final numbered = RegExp(r'^\s*(\d+\.|[a-z]+\))( [a-z]+\))? $').hasMatch(text.toString());
-    if (_lines.contains(name) && !numbered) flush();
+    if (_lines.contains(name) && hasNonSpace) {
+      final current = text.toString();
+      if (!_listPrefix.hasMatch(current)) {
+        out.add(current);
+        text.clear();
+        hasNonSpace = false;
+      }
+    }
     var n = 0;
     for (final child in node.nodes) {
       if (name == 'ol' && child is dom.Element && child.localName == 'li') {
         final letter = n < 26 ? String.fromCharCode(97 + n) : '${n + 1}';
         text.write(depth == 0 ? '${++n}. ' : '$letter) ');
+        hasNonSpace = true;
         if (depth > 0) n++;
       }
       walk(child, name == 'ol' ? depth + 1 : depth);
@@ -436,7 +453,7 @@ List<String> _article(XmlElement entry, XmlElement head) {
     [
       joined(grammar),
       if (sound != null && sound.innerText.trim().isNotEmpty)
-        '[${_line(sound.innerText).replaceAll(RegExp(r'^[/\[]|[/\]]$'), '')}]',
+        '[${_line(sound.innerText).replaceAll(_pronBrackets, '')}]',
       if (joined(forms.map((f) => f.innerText)) case final more when more.isNotEmpty) '($more)',
     ].where((s) => s.isNotEmpty).join(' '),
   );
@@ -470,7 +487,7 @@ List<String> _article(XmlElement entry, XmlElement head) {
           remarks.add(_line(c.innerText));
       }
     }
-    final text = said.join(' ').replaceAll(RegExp(r'\s+(?=[,;])'), '');
+    final text = said.join(' ').replaceAll(_spaceBeforePunct, '');
     if (text.isNotEmpty) out.add('$mark$text');
     out.addAll(remarks);
     for (final (i, child) in inner.indexed) {

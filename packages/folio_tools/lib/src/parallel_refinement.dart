@@ -157,9 +157,17 @@ class ParallelRefinement {
   final String? modelKey, _fingerprint;
 
   RefinedSpan? at(int token, {bool reverse = false}) {
-    // At most a few hundred pieces in a bounded window.
-    for (final s in spans) {
-      if (reverse ? token >= s.start && token < s.end : token >= s.from && token < s.to) {
+    var lo = 0, hi = spans.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      final s = spans[mid];
+      final a = reverse ? s.start : s.from;
+      final b = reverse ? s.end : s.to;
+      if (token < a) {
+        hi = mid;
+      } else if (token >= b) {
+        lo = mid + 1;
+      } else {
         return reverse ? (from: s.start, to: s.end, start: s.from, end: s.to) : s;
       }
     }

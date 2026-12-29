@@ -1,0 +1,566 @@
+{
+  "checked": "2026-12-29",
+  "editions": [
+    {
+      "id": "Almn78",
+      "title": "Summa Theologica",
+      "author": "Albert the Great",
+      "language": "la",
+      "kilobytes": 9773,
+      "author_id": "albert-the-great",
+      "url": "https://scta.info/api/corpus/v1/texts/Almn78?format=xml",
+      "bytes": 14408016,
+      "sha256": "75b55e67f02f9a6dc0b11eab2530354b2ae21c996e44e5fdcbe33b762af35fdb",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 266
+      },
+      "held": []
+    },
+    {
+      "id": "at8va9",
+      "title": "Commentarius in libros sententiarum",
+      "author": "Alphonso Vargas of Toledo",
+      "language": "la",
+      "kilobytes": 4076,
+      "author_id": "alphonso-vargas-of-toledo",
+      "url": "https://scta.info/api/corpus/v1/texts/at8va9?format=xml",
+      "bytes": 4760393,
+      "sha256": "3a099ee62ab98af21f7a421102468d04632324366fe32e1f6ab1c7e95c100515",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 52
+      },
+      "held": []
+    },
+    {
+      "id": "Bhy7bd",
+      "title": "Scientia libri de anima",
+      "author": "Petrus Hispanus",
+      "language": "la",
+      "kilobytes": 1205,
+      "author_id": "petrus-hispanus",
+      "url": "https://scta.info/api/corpus/v1/texts/Bhy7bd?format=xml",
+      "bytes": 890767,
+      "sha256": "864b63ba8d9ad4f88537c8a31ac96dd5b0ad8bc8591ea836e9879cfcd1ad7d3a",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 13
+      },
+      "held": []
+    },
+    {
+      "id": "bptdom",
+      "title": "Expositio officii missae",
+      "author": "Bernardus de Parentis",
+      "language": "la",
+      "kilobytes": 756,
+      "author_id": "bernardus-de-parentis",
+      "url": "https://scta.info/api/corpus/v1/texts/bptdom?format=xml",
+      "bytes": 1360202,
+      "sha256": "0e2cd598a71d31800425a4a12289edb2a1206d5a964383bcb5f3248ec7c5da96",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 17
+      },
+      "held": []
+    },
+    {
+      "id": "capsco",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Johannes Capreolus",
+      "language": "la",
+      "kilobytes": 15172,
+      "author_id": "johannes-capreolus",
+      "url": "https://scta.info/api/corpus/v1/texts/capsco?format=xml",
+      "bytes": 29053774,
+      "sha256": "7e22bf7c75875c954ec6cfa73b8f8bd958df62312413c505874ef70bdfad6a57",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 190
+      },
+      "held": []
+    },
+    {
+      "id": "dcn2br",
+      "title": "De causa dei",
+      "author": "Thomas Bradwardine",
+      "language": "la",
+      "kilobytes": 6615,
+      "author_id": "thomas-bradwardine",
+      "url": "https://scta.info/api/corpus/v1/texts/dcn2br?format=xml",
+      "bytes": 7089336,
+      "sha256": "258347759fde4c0d00e4f84d6f62bb6e514978e3cbc9ad8264fdfd228259b531",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 137
+      },
+      "held": []
+    },
+    {
+      "id": "graciliscommentary",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Petrus Gracilis",
+      "language": "la",
+      "kilobytes": 2566,
+      "author_id": "petrus-gracilis",
+      "url": "https://scta.info/api/corpus/v1/texts/graciliscommentary?format=xml",
+      "bytes": 3834453,
+      "sha256": "d28b157a4ea0a4601ee0c1ffe26571647f4d2f132d0d25b76959d1dcc32d5730",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 61
+      },
+      "held": []
+    },
+    {
+      "id": "gsX5tY",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Gerard of Siena",
+      "language": "la",
+      "kilobytes": 4204,
+      "author_id": "gerard-of-siena",
+      "url": "https://scta.info/api/corpus/v1/texts/gsX5tY?format=xml",
+      "bytes": 5673747,
+      "sha256": "60e95c54fdaa1119a544befb35b168a6edef159adab71c139b8dd74ea5dce891",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 75
+      },
+      "held": []
+    },
+    {
+      "id": "hiltalingencommentary",
+      "title": "John Hiltalingen of Basel Commentary",
+      "author": "John Hiltalingen of Basel",
+      "language": "la",
+      "kilobytes": 1616,
+      "author_id": "john-of-basel",
+      "url": "https://scta.info/api/corpus/v1/texts/hiltalingencommentary?format=xml",
+      "bytes": 2141765,
+      "sha256": "7b824ecfb6f758482de5330bf86fcb15ace9a810304fd7717d6192aad4abe5b2",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 27
+      },
+      "held": [
+        "Librum 1, Quaestio 2",
+        "Liber 1, Quaestio 5 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 6 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 7 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 8 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 9 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 10 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 11 [Clm 26711 Transcription]"
+      ],
+      "selection_sha256": "196ed0854bfbd5242b6b4622152dd60e634d0e049af197436a9717f64f2235d2",
+      "selection_bytes": 1579590
+    },
+    {
+      "id": "holcotwisdom",
+      "title": "Commentarius in librum sapientiae",
+      "author": "Robert Holcot",
+      "language": "la",
+      "kilobytes": 3752,
+      "author_id": "robert-holcot",
+      "url": "https://scta.info/api/corpus/v1/texts/holcotwisdom?format=xml",
+      "bytes": 4496954,
+      "sha256": "6051ec1b6017727d35f778895b32d5c255a1cb9e4dc27276936befce3362e7b9",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 212
+      },
+      "held": []
+    },
+    {
+      "id": "hsvhsv",
+      "title": "De sacramentis",
+      "author": "Hugh of St. Victor",
+      "language": "la",
+      "kilobytes": 1806,
+      "author_id": "hugh-of-saint-victor",
+      "url": "https://scta.info/api/corpus/v1/texts/hsvhsv?format=xml",
+      "bytes": 2422876,
+      "sha256": "b3fbc6f3361b5731c6bd85030b4458dae2941837886c250c18e8e166815b8d19",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 33
+      },
+      "held": []
+    },
+    {
+      "id": "HuYgTa",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "Thomas of Strasbourg",
+      "language": "la",
+      "kilobytes": 9710,
+      "author_id": "thomas-of-strasbourg",
+      "url": "https://scta.info/api/corpus/v1/texts/HuYgTa?format=xml",
+      "bytes": 12786987,
+      "sha256": "982d302565de8ddec4a93e6fb324b48c737168adee93ed598875ca205bd5de22",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 349
+      },
+      "held": []
+    },
+    {
+      "id": "hxpdpd",
+      "title": "De potestate papae",
+      "author": "Herveus Natalis",
+      "language": "la",
+      "kilobytes": 391,
+      "author_id": "herveus-natalis",
+      "url": "https://scta.info/api/corpus/v1/texts/hxpdpd?format=xml",
+      "bytes": 493182,
+      "sha256": "adfe5917dc99f12caf9a24947af6cf92c6941653ce8bdb63c5fe536669ecf03d",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 1
+      },
+      "held": []
+    },
+    {
+      "id": "ja4mor",
+      "title": "Moralia",
+      "author": "Jacques Almain",
+      "language": "la",
+      "kilobytes": 1039,
+      "author_id": "jacques-almain",
+      "url": "https://scta.info/api/corpus/v1/texts/ja4mor?format=xml",
+      "bytes": 1440665,
+      "sha256": "7b1c241074f6a7cf7231ea15a0bd3f407f57ea3dd5380f0dfb8eed8d7d2c2902",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 66
+      },
+      "held": []
+    },
+    {
+      "id": "ja8dpe",
+      "title": "De potestate ecclesiae",
+      "author": "Jacques Almain",
+      "language": "la",
+      "kilobytes": 535,
+      "author_id": "jacques-almain",
+      "url": "https://scta.info/api/corpus/v1/texts/ja8dpe?format=xml",
+      "bytes": 746349,
+      "sha256": "82fe3a24923c39846c2369202fb8f3f790c456a31b60257a7977a1a0cff51e58",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 30
+      },
+      "held": []
+    },
+    {
+      "id": "jacs34",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Jacques Almain",
+      "language": "la",
+      "kilobytes": 2754,
+      "author_id": "jacques-almain",
+      "url": "https://scta.info/api/corpus/v1/texts/jacs34?format=xml",
+      "bytes": 3668577,
+      "sha256": "eccd40c382a0f804cb45cec08bc354580603304e70710b24a2d03e3c5c50f12a",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 73
+      },
+      "held": []
+    },
+    {
+      "id": "jb2v19",
+      "title": "Commentarius in librum secundum Sententiarum (Redactio B)",
+      "author": "John Mair",
+      "language": "la",
+      "kilobytes": 3722,
+      "author_id": "john-mair",
+      "url": "https://scta.info/api/corpus/v1/texts/jb2v19?format=xml",
+      "bytes": 4644365,
+      "sha256": "ca2265738be9f026ba09446a0e1a91c72584535d3e6f2d4b49f14d72b21e54c5",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 161
+      },
+      "held": []
+    },
+    {
+      "id": "jm12w4",
+      "title": "In Primum Sententiarum (Redactio A)",
+      "author": "John Mair",
+      "language": "la",
+      "kilobytes": 2751,
+      "author_id": "john-mair",
+      "url": "https://scta.info/api/corpus/v1/texts/jm12w4?format=xml",
+      "bytes": 3553015,
+      "sha256": "29b2ac8d22b2d45b8b27395b286dc0dd0b42585b900566a7859f22ed9b39b423",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 73
+      },
+      "held": []
+    },
+    {
+      "id": "jm3cbb",
+      "title": "In Tertium Sententiarum",
+      "author": "John Mair",
+      "language": "la",
+      "kilobytes": 3168,
+      "author_id": "john-mair",
+      "url": "https://scta.info/api/corpus/v1/texts/jm3cbb?format=xml",
+      "bytes": 4214678,
+      "sha256": "6d0407702512a4051ab8dc32c13535c5a793065fb5f05c0c116842e34b57d025",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 181
+      },
+      "held": []
+    },
+    {
+      "id": "JM7jmZ",
+      "title": "In Quartum Sententiarum (Redactio A)",
+      "author": "John Mair",
+      "language": "la",
+      "kilobytes": 4180,
+      "author_id": "john-mair",
+      "url": "https://scta.info/api/corpus/v1/texts/JM7jmZ?format=xml",
+      "bytes": 5176805,
+      "sha256": "13f4f452f7cdd4b84ae719451b35d64a72fc3ecab474587c1844bdacbde3b0bc",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 162
+      },
+      "held": []
+    },
+    {
+      "id": "JMAet9",
+      "title": "Commentarius in libros Ethicorum Aristotelis",
+      "author": "John Mair",
+      "language": "la",
+      "kilobytes": 2515,
+      "author_id": "john-mair",
+      "url": "https://scta.info/api/corpus/v1/texts/JMAet9?format=xml",
+      "bytes": 2586667,
+      "sha256": "8627fdc52446ce09f4bedb9229848f0e9414041450f9d55f212d1c27a16e1d83",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 116
+      },
+      "held": []
+    },
+    {
+      "id": "jMqv4a",
+      "title": "In Quartum Sententiarum (Redactio B)",
+      "author": "John Mair",
+      "language": "la",
+      "kilobytes": 6467,
+      "author_id": "john-mair",
+      "url": "https://scta.info/api/corpus/v1/texts/jMqv4a?format=xml",
+      "bytes": 7696156,
+      "sha256": "1065cfbbfba5678d8e37e7745aaec69304c457ebfe2db2a23a06f92087d45dc3",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 272
+      },
+      "held": []
+    },
+    {
+      "id": "khj78y",
+      "title": "Commentarius in libros sententiarum",
+      "author": "Peter of Palude",
+      "language": "la",
+      "kilobytes": 5775,
+      "author_id": "peter-of-palude",
+      "url": "https://scta.info/api/corpus/v1/texts/khj78y?format=xml",
+      "bytes": 6862838,
+      "sha256": "01f72d22ed4b41fee7a6d600032886b4799e267e54bdae1ba0d58554e62a2b37",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 180
+      },
+      "held": []
+    },
+    {
+      "id": "nbnt23",
+      "title": "Theologia naturalis",
+      "author": "Nicolaus Bonetus",
+      "language": "la",
+      "kilobytes": 992,
+      "author_id": "nicolaus-bonetus",
+      "url": "https://scta.info/api/corpus/v1/texts/nbnt23?format=xml",
+      "bytes": 1152182,
+      "sha256": "d9619c5f5f39c9707f05848fbcdd103d0f51e66312ef825c8386ae828c30936b",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 39
+      },
+      "held": []
+    },
+    {
+      "id": "nbpr23",
+      "title": "De praedicamentis",
+      "author": "Nicolaus Bonetus",
+      "language": "la",
+      "kilobytes": 317,
+      "author_id": "nicolaus-bonetus",
+      "url": "https://scta.info/api/corpus/v1/texts/nbpr23?format=xml",
+      "bytes": 359694,
+      "sha256": "ea4718e6f3c343922087ba586bf78735e6011764640c2bc1effdfb87216969b3",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 10
+      },
+      "held": []
+    },
+    {
+      "id": "oooo3o",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Dionysius de Montina",
+      "language": "la",
+      "kilobytes": 3071,
+      "author_id": "dionysius-de-montina",
+      "url": "https://scta.info/api/corpus/v1/texts/oooo3o?format=xml",
+      "bytes": 3629841,
+      "sha256": "b8d0f9bf5e7aaa0e883327763577d2e38bb9eff828f7a1afd93aee0a5d1b0d0b",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 63
+      },
+      "held": []
+    },
+    {
+      "id": "pdt7y6",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Petrus de Tarantasia",
+      "language": "la",
+      "kilobytes": 2604,
+      "author_id": "petrus-de-tarantasia",
+      "url": "https://scta.info/api/corpus/v1/texts/pdt7y6?format=xml",
+      "bytes": 4520262,
+      "sha256": "f6a8ced4eb45e688af04284350640697730a076d5ed50beb175cfd32ec659c7a",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 172
+      },
+      "held": []
+    },
+    {
+      "id": "qweqwe",
+      "title": "Commentarius in libros Sententiarum",
+      "author": "Petrus de Ailly",
+      "language": "la",
+      "kilobytes": 2606,
+      "author_id": "petrus-de-ailly",
+      "url": "https://scta.info/api/corpus/v1/texts/qweqwe?format=xml",
+      "bytes": 3280736,
+      "sha256": "132c31aff0c3a71c3abd34c4a86e186ad9ad755bf6785f6be506ffcc04891bc2",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 26
+      },
+      "held": []
+    },
+    {
+      "id": "raWSwa",
+      "title": "Rationale Divinorum Officiorum",
+      "author": "John Belethus",
+      "language": "la",
+      "kilobytes": 633,
+      "author_id": "john-belethus",
+      "url": "https://scta.info/api/corpus/v1/texts/raWSwa?format=xml",
+      "bytes": 1124331,
+      "sha256": "a5c26b9bb3eed477d0a759a9d8f4007f084c6cd600ecb8a119abf664e96a829b",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 166
+      },
+      "held": []
+    },
+    {
+      "id": "tRi8UT",
+      "title": "Auctoritates Aristotelis",
+      "author": "Johannes De Fonte",
+      "language": "la",
+      "kilobytes": 535,
+      "author_id": "johannes-de-fonte",
+      "url": "https://scta.info/api/corpus/v1/texts/tRi8UT?format=xml",
+      "bytes": 878340,
+      "sha256": "f7281c91b4486f4d58585149ad29dbed8e1c842edd7847cc2129c3b3d318583d",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 121
+      },
+      "held": []
+    },
+    {
+      "id": "Vn7Pel",
+      "title": "Aureum Rosarium Theologiae",
+      "author": "Pelbartus de Themeswar",
+      "language": "la",
+      "kilobytes": 14203,
+      "author_id": "pelbartus-de-themeswar",
+      "url": "https://scta.info/api/corpus/v1/texts/Vn7Pel?format=xml",
+      "bytes": 17873518,
+      "sha256": "faac78a8a7c4bb1a504652c8ee7f4eda280cda3dda172b51cb41ae5bb17364c5",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 451
+      },
+      "held": []
+    },
+    {
+      "id": "WuV37d",
+      "title": "Commentarius in Libros Sententiarum",
+      "author": "William de Vaurouillon",
+      "language": "la",
+      "kilobytes": 5690,
+      "author_id": "william-de-vaurouillon",
+      "url": "https://scta.info/api/corpus/v1/texts/WuV37d?format=xml",
+      "bytes": 7574824,
+      "sha256": "ee8d7c7913bb785fcf4564851aff3e25ff7abc5dbd171cfb2f09763360cf5cb1",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 159
+      },
+      "held": []
+    }
+  ],
+  "holds": {
+    "dinkelsbuhllectura": "All 45 components under CC BY-NC-ND 3.0"
+  },
+  "excluded_components": {
+    "dinkelsbuhllectura": {
+      "licence": "CC-BY-NC-ND-3.0",
+      "titles": [
+        "Librum IV, Distinctio 1, Pars 1, Quaestio 1",
+        "Librum IV, Distinctio 1, Pars 1, Quaestio 2",
+        "Librum IV, Distinctio 1, Pars 1, Quaestio 3",
+        "Librum IV, Distinctio 1, Pars 1, Quaestio 4",
+        "Librum IV, Distinctio 1, Pars 2, Quaestio 1",
+        "Librum IV, Distinctio 1, Pars 2, Quaestio 2",
+        "Librum IV, Distinctio 1, Pars 2, Quaestio 3",
+        "Librum IV, Distinctio 1, Pars 2, Quaestio 4",
+        "Librum IV, Distinctio 1, Pars 2, Quaestio 5",
+        "Librum IV, Distinctio 2, Pars 1, Quaestio 1",
+        "Librum IV, Distinctio 2, Pars 2, Quaestio 1",
+        "Librum IV, Distinctio 2, Pars 2, Quaestio 2",
+        "Librum IV, Distinctio 3, Quaestio 1",
+        "Librum IV, Distinctio 3, Quaestio 2",
+        "Librum IV, Distinctio 3, Quaestio 3",
+        "Librum IV, Distinctio 3, Quaestio 4",
+        "Librum IV, Distinctio 3, Quaestio 5",
+        "Librum IV, Distinctio 4, Quaestio 1",
+        "Librum IV, Distinctio 4, Quaestio 2",
+        "Librum IV, Distinctio 4, Quaestio 3",
+        "Librum IV, Distinctio 4, Quaestio 4",
+        "Librum IV, Distinctio 4, Quaestio 5",
+        "Librum IV, Distinctio 4, Quaestio 6",
+        "Librum IV, Distinctio 4, Quaestio 7",
+        "Librum IV, Distinctio 4, Quaestio 8",
+        "Librum IV, Distinctio 4, Quaestio 9",
+        "Librum IV, Distinctio 5, Quaestio 2",
+        "Librum IV, Distinctio 5, Quaestio 2",
+        "Librum IV, Distinctio 5, Quaestio 2",
+        "Librum IV, Distinctio 6, Quaestio 1",
+        "Librum IV, Distinctio 6, Quaestio 2",
+        "Librum IV, Distinctio 6, Quaestio 3",
+        "Librum IV, Distinctio 6, Quaestio 4",
+        "Librum IV, Distinctio 6, Quaestio 5",
+        "Librum IV, Distinctio 6, Quaestio 6",
+        "Librum IV, Distinctio 6, Quaestio 7",
+        "Librum IV, Distinctio 6, Quaestio 8",
+        "Librum IV, Distinctio 6, Quaestio 9",
+        "Librum IV, Distinctio 6, Quaestio 10",
+        "Librum IV, Distinctio 6, Quaestio 11",
+        "Librum IV, Distinctio 7, Quaestio 1",
+        "Librum IV, Distinctio 7, Quaestio 2",
+        "Librum IV, Distinctio 7, Quaestio 3",
+        "Librum IV, Distinctio 7, Quaestio 4",
+        "Librum IV, Distinctio 7, Quaestio 5"
+      ],
+      "source_sha256": "711cf55b58a02c12a40281e725ec9f7bff7619b72ad9380f5f414cea7dbad43a"
+    },
+    "hiltalingencommentary": {
+      "licence": "CC-BY-NC-ND-3.0",
+      "titles": [
+        "Librum 1, Quaestio 2",
+        "Liber 1, Quaestio 5 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 6 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 7 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 8 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 9 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 10 [Clm 26711 Transcription]",
+        "Liber 1, Quaestio 11 [Clm 26711 Transcription]"
+      ],
+      "source_sha256": "7b824ecfb6f758482de5330bf86fcb15ace9a810304fd7717d6192aad4abe5b2"
+    }
+  }
+}

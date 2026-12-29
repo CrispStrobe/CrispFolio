@@ -285,6 +285,8 @@ String _exportWord(
   return shownWord(pack, token, marks: marks, caseEndings: caseEndings);
 }
 
+final _pieceSpace = RegExp(r'\s');
+
 /// The words of [part] of a passage, divided at its notes.
 List<_Piece> _pieces(
   Pack pack,
@@ -295,10 +297,18 @@ List<_Piece> _pieces(
   required bool edition,
 }) {
   final start = pack.start(passage), end = pack.end(passage);
-  final notes = [
-    for (final a in pack.annotationsOf(passage))
-      if (a.type == 'note' && (a.data['text'] ?? '').isNotEmpty) a,
-  ];
+  Map<int, List<String>>? notesByToken;
+  if (start < end && part.from < part.to) {
+    for (final a in pack.annotationsOf(passage)) {
+      if (a.type == 'note') {
+        final text = a.data['text'] ?? '';
+        if (text.isNotEmpty) {
+          final target = a.end > a.start ? a.end : a.start.clamp(start + 1, end);
+          ((notesByToken ??= <int, List<String>>{})[target] ??= <String>[]).add(text);
+        }
+      }
+    }
+  }
   final out = <_Piece>[];
   final after = pack.layer('after')!;
   final buffer = StringBuffer(
@@ -306,18 +316,15 @@ List<_Piece> _pieces(
   );
   for (var t = part.from; t < part.to; t++) {
     buffer.write(_exportWord(pack, t, marks: marks, caseEndings: caseEndings, edition: edition));
-    final here = [
-      for (final n in notes)
-        if ((n.end > n.start ? n.end : n.start.clamp(start + 1, end)) == t + 1) n.data['text']!,
-    ];
+    final here = notesByToken?[t + 1];
     final whole = after.value(t);
     final gap = t + 1 == part.to && part.to < end ? closing(whole) : whole;
-    if (here.isEmpty) {
+    if (here == null) {
       buffer.write(gap);
       continue;
     }
     // The sign of a note stands after the punctuation.
-    final space = gap.indexOf(RegExp(r'\s'));
+    final space = gap.indexOf(_pieceSpace);
     buffer.write(space < 0 ? gap : gap.substring(0, space));
     out.add((text: buffer.toString(), note: here.join(' ')));
     buffer

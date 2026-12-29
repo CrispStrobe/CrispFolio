@@ -190,27 +190,55 @@ class WitnessDivergence {
   final String witnessText;
 }
 
-/// Resolves the folio, column, page, and IIIF canvas anchor active at token
-/// [tokenIndex] in [pack] from `page` and `milestone` annotations.
-FolioAnchor folioAnchorAt(Pack pack, int tokenIndex) {
-  var folio = '', column = '', canvas = '', manifest = '', page = '';
-  for (final a in pack.annotations) {
-    if (a.start > tokenIndex) continue;
-    if (a.type == 'page') {
-      final f = a.data['folio'] ?? a.data['n'] ?? '';
-      if (f.isNotEmpty) folio = f;
-      if ((a.data['column'] ?? a.data['cb'] ?? '').isNotEmpty) {
-        column = a.data['column'] ?? a.data['cb']!;
-      }
-      if ((a.data['canvas'] ?? a.data['facs'] ?? '').isNotEmpty) {
-        canvas = a.data['canvas'] ?? a.data['facs']!;
-      }
-      if ((a.data['manifest'] ?? '').isNotEmpty) manifest = a.data['manifest']!;
-      if ((a.data['n'] ?? '').isNotEmpty && a.data['folio'] == null) page = a.data['n']!;
-    } else if (a.type == 'milestone') {
-      final unit = (a.data['unit'] ?? '').toLowerCase();
-      final n = a.data['n'] ?? '';
-      if (n.isEmpty) continue;
+const _apparatusTypes = {
+  'reading',
+  'alternative',
+  'deleted',
+  'added',
+  'supplied',
+  'unclear',
+  'gap',
+  'doubt',
+};
+
+final _anchorIndexCache = Expando<_AnchorIndex>('folioAnchorIndex');
+final _witnessSplitRe = RegExp(r'[\s,]+');
+final _nonWordRe = RegExp(r'[^\p{L}\p{N}\s]+', unicode: true);
+final _whitespaceRe = RegExp(r'\s+');
+
+class _AnchorIndex {
+  const _AnchorIndex.empty() : starts = const [], anchors = const [], fallback = null;
+  const _AnchorIndex.monotonic(this.starts, this.anchors) : fallback = null;
+  const _AnchorIndex.unsorted(this.fallback) : starts = const [], anchors = const [];
+
+  final List<int> starts;
+  final List<FolioAnchor> anchors;
+  final List<Annotation>? fallback;
+}
+
+({String folio, String column, String canvas, String manifest, String page}) _applyAnchorMark(
+  Annotation a,
+  String folio,
+  String column,
+  String canvas,
+  String manifest,
+  String page,
+) {
+  if (a.type == 'page') {
+    final f = a.data['folio'] ?? a.data['n'] ?? '';
+    if (f.isNotEmpty) folio = f;
+    final col = a.data['column'] ?? a.data['cb'] ?? '';
+    if (col.isNotEmpty) column = col;
+    final can = a.data['canvas'] ?? a.data['facs'] ?? '';
+    if (can.isNotEmpty) canvas = can;
+    final man = a.data['manifest'] ?? '';
+    if (man.isNotEmpty) manifest = man;
+    final n = a.data['n'] ?? '';
+    if (n.isNotEmpty && a.data['folio'] == null) page = n;
+  } else if (a.type == 'milestone') {
+    final unit = (a.data['unit'] ?? '').toLowerCase();
+    final n = a.data['n'] ?? '';
+    if (n.isNotEmpty) {
       if (unit == 'folio' || unit == 'pb' || unit == 'leaf') {
         folio = n;
       } else if (unit == 'column' || unit == 'cb' || unit == 'col') {
@@ -218,12 +246,107 @@ FolioAnchor folioAnchorAt(Pack pack, int tokenIndex) {
       } else if (unit == 'page' || unit == 'p') {
         page = n;
       }
-      if ((a.data['facs'] ?? a.data['canvas'] ?? '').isNotEmpty) {
-        canvas = a.data['facs'] ?? a.data['canvas']!;
-      }
+      final can = a.data['facs'] ?? a.data['canvas'] ?? '';
+      if (can.isNotEmpty) canvas = can;
     }
   }
-  return FolioAnchor(folio: folio, column: column, canvas: canvas, manifest: manifest, page: page);
+  return (folio: folio, column: column, canvas: canvas, manifest: manifest, page: page);
+}
+
+_AnchorIndex _anchorIndexFor(Pack pack) {
+  final cached = _anchorIndexCache[pack];
+  if (cached != null) return cached;
+  final marks = <Annotation>[];
+  var monotonic = true;
+  var prevStart = -1;
+  for (final a in pack.annotations) {
+    if (a.type != 'page' && a.type != 'milestone') continue;
+    if (marks.isNotEmpty && a.start < prevStart) monotonic = false;
+    prevStart = a.start;
+    marks.add(a);
+  }
+  final _AnchorIndex index;
+  if (marks.isEmpty) {
+    index = const _AnchorIndex.empty();
+  } else if (!monotonic) {
+    index = _AnchorIndex.unsorted(marks);
+  } else {
+    final starts = <int>[];
+    final anchors = <FolioAnchor>[];
+    var folio = '', column = '', canvas = '', manifest = '', page = '';
+    for (final a in marks) {
+      final next = _applyAnchorMark(a, folio, column, canvas, manifest, page);
+      folio = next.folio;
+      column = next.column;
+      canvas = next.canvas;
+      manifest = next.manifest;
+      page = next.page;
+      final anchor = FolioAnchor(
+        folio: folio,
+        column: column,
+        canvas: canvas,
+        manifest: manifest,
+        page: page,
+      );
+      if (starts.isNotEmpty && starts.last == a.start) {
+        anchors[anchors.length - 1] = anchor;
+      } else {
+        starts.add(a.start);
+        anchors.add(anchor);
+      }
+    }
+    index = _AnchorIndex.monotonic(starts, anchors);
+  }
+  _anchorIndexCache[pack] = index;
+  return index;
+}
+
+/// Resolves the folio, column, page, and IIIF canvas anchor active at token
+/// [tokenIndex] in [pack] from `page` and `milestone` annotations.
+FolioAnchor folioAnchorAt(Pack pack, int tokenIndex) {
+  final index = _anchorIndexFor(pack);
+  final fallback = index.fallback;
+  if (fallback != null) {
+    var folio = '', column = '', canvas = '', manifest = '', page = '';
+    for (final a in fallback) {
+      if (a.start > tokenIndex) continue;
+      final next = _applyAnchorMark(a, folio, column, canvas, manifest, page);
+      folio = next.folio;
+      column = next.column;
+      canvas = next.canvas;
+      manifest = next.manifest;
+      page = next.page;
+    }
+    return FolioAnchor(
+      folio: folio,
+      column: column,
+      canvas: canvas,
+      manifest: manifest,
+      page: page,
+    );
+  }
+  final starts = index.starts;
+  if (starts.isEmpty || tokenIndex < starts.first) return const FolioAnchor();
+  var low = 0, high = starts.length;
+  while (low < high) {
+    final mid = (low + high) >> 1;
+    if (starts[mid] <= tokenIndex) {
+      low = mid + 1;
+    } else {
+      high = mid;
+    }
+  }
+  return low == 0 ? const FolioAnchor() : index.anchors[low - 1];
+}
+
+/// Whether [passage] in [pack] carries at least one structured TEI apparatus
+/// annotation, without constructing [ApparatusEntry] objects or resolving folio
+/// anchors.
+bool hasApparatus(Pack pack, int passage) {
+  for (final a in pack.annotationsOf(passage)) {
+    if (_apparatusTypes.contains(a.type)) return true;
+  }
+  return false;
 }
 
 /// Extracts all structured TEI apparatus entries (`reading`, `alternative`,
@@ -233,16 +356,7 @@ List<ApparatusEntry> extractApparatus(Pack pack, int passage) {
   final lang = pack.info.language;
   final out = <ApparatusEntry>[];
   for (final a in pack.annotationsOf(passage)) {
-    if (!const {
-      'reading',
-      'alternative',
-      'deleted',
-      'added',
-      'supplied',
-      'unclear',
-      'gap',
-      'doubt',
-    }.contains(a.type)) {
+    if (!_apparatusTypes.contains(a.type)) {
       continue;
     }
     final lemma = a.end > a.start ? pack.text(a.start, a.end).trim() : '';
@@ -450,11 +564,14 @@ WitnessParallelView compareWitnessPassages(List<Pack> witnesses, String ref) {
 }
 
 List<String> _parseWitnesses(String raw) {
-  if (raw.trim().isEmpty) return const [];
-  return [
-    for (final part in raw.split(RegExp(r'[\s,]+')))
-      if (part.trim().isNotEmpty) part.trim().replaceFirst(RegExp(r'^#'), ''),
-  ];
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) return const [];
+  final out = <String>[];
+  for (final part in trimmed.split(_witnessSplitRe)) {
+    if (part.isEmpty) continue;
+    out.add(part.startsWith('#') ? part.substring(1) : part);
+  }
+  return out;
 }
 
 VariantKind _classifyVariant(Annotation a, String lemma, String reading, String language) {
@@ -472,15 +589,21 @@ VariantKind _classifyVariant(Annotation a, String lemma, String reading, String 
     default:
       if (reading.isEmpty && lemma.isNotEmpty) return VariantKind.omission;
       if (lemma.isEmpty && reading.isNotEmpty) return VariantKind.addition;
-      if (_orthKey(lemma, language) == _orthKey(reading, language)) return VariantKind.orthography;
-      if (_isTransposition(lemma, reading, language)) return VariantKind.transposition;
+      final lemmaKey = _orthKey(lemma, language);
+      final readingKey = _orthKey(reading, language);
+      if (lemmaKey == readingKey) return VariantKind.orthography;
+      if (_isTranspositionKeys(lemmaKey, readingKey)) return VariantKind.transposition;
       return VariantKind.substitution;
   }
 }
 
-bool _isTransposition(String a, String b, String language) {
-  final wa = _words(_orthKey(a, language));
-  final wb = _words(_orthKey(b, language));
+bool _isTransposition(String a, String b, String language) =>
+    _isTranspositionKeys(_orthKey(a, language), _orthKey(b, language));
+
+bool _isTranspositionKeys(String keyA, String keyB) {
+  if (keyA.isEmpty || keyB.isEmpty) return false;
+  final wa = keyA.split(' ');
+  final wb = keyB.split(' ');
   if (wa.length < 2 || wa.length != wb.length) return false;
   var sameOrder = true;
   for (var i = 0; i < wa.length; i++) {
@@ -498,13 +621,11 @@ bool _isTransposition(String a, String b, String language) {
   return true;
 }
 
-String _orthKey(String text, String language) => fold(
-  text.replaceAll(RegExp(r'[^\p{L}\p{N}\s]+', unicode: true), ''),
-  language,
-).replaceAll(RegExp(r'\s+'), ' ').trim();
+String _orthKey(String text, String language) =>
+    fold(text.replaceAll(_nonWordRe, ''), language).replaceAll(_whitespaceRe, ' ').trim();
 
 List<String> _words(String text) =>
-    text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+    text.trim().split(_whitespaceRe).where((w) => w.isNotEmpty).toList();
 
 bool _isSubsequence(List<String> needle, List<String> haystack) {
   var i = 0;

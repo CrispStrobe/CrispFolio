@@ -64,6 +64,31 @@ void main() {
       expect(found.skip(30).every((v) => v.isNaN), isTrue);
     });
 
+    test('compares matching methods with one encoding and unchanged coordinates', () {
+      final matcher = WordMatcher.ofFile(file);
+      final source = sentence(['θεὸς', 'εἶπεν']);
+      final target = sentence(List.filled(40, 'god'));
+      final many = matcher.judgeMethods(source, target, WordMatching.values.toSet()).toList();
+      expect(many.last!.keys, unorderedEquals(WordMatching.values));
+      for (final method in WordMatching.values) {
+        final single = matcher.judge(source, target, matching: method).toList();
+        expect(many.length, single.length);
+        expect(many.take(many.length - 1), everyElement(isNull));
+        final actual = many.last![method]!, expected = single.last!;
+        expect(actual.length, expected.length);
+        for (var i = 0; i < actual.length; i++) {
+          if (expected[i].isNaN) {
+            expect(actual[i].isNaN, isTrue);
+          } else {
+            expect(actual[i], expected[i]);
+          }
+        }
+      }
+      final empty = matcher.judgeMethods(sentence([]), target, {WordMatching.softmax}).last!;
+      expect(empty[WordMatching.softmax], isEmpty);
+      expect(() => matcher.judgeMethods(source, target, {}).last, throwsArgumentError);
+    });
+
     test('is refused if its file wants anything else to be done', () async {
       await expectLater(
         convertRoberta(robertaAsTorch(function: 'os\nsystem')),

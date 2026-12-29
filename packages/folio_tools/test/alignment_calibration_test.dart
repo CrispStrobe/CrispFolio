@@ -13,6 +13,23 @@ void main() {
     }
   });
 
+  test('local JSON rows preserve possible links and reject ambiguous coordinates', () {
+    const row = '{"ref":"p1:s1","source":"a b","target":"x y","sure":[[0,0]],"possible":[[1,0]]}';
+    final parsed = parseAlignmentGoldJson('[$row]').single;
+    expect(parsed.ref, 'p1:s1');
+    expect(parsed.sure, {(0, 0)});
+    expect(parsed.possible, {(1, 0)});
+    for (final invalid in [
+      '[$row,$row]',
+      '[${row.replaceFirst('[1,0]', '[0,0]')}]',
+      '[${row.replaceFirst('[1,0]', '[2,0]')}]',
+      '[${row.replaceFirst('[1,0]', '[1.0,0]')}]',
+      '[${row.replaceFirst('[1,0]', '[1]')}]',
+    ]) {
+      expect(() => parseAlignmentGoldJson(invalid), throwsFormatException);
+    }
+  });
+
   test('detects overlapping source OR target sentences across splits', () {
     final dev = parseAlignmentGoldTsv('a b\tx y\t0-0', refPrefix: 'dev').rows;
     final test = parseAlignmentGoldTsv('a  b\tp q\t0-0', refPrefix: 'test').rows;

@@ -7,6 +7,7 @@ const germanMessages = {
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
   "Missing or ambiguous Ambuda verse number":
       "Versnummer in der Ambuda-Ausgabe fehlt oder ist nicht eindeutig",
+  "Expected rows": "Zeilen erwartet",
   "Empty dataset": "Leerer Datensatz",
   "Unexpected Yoga book boundary": "Unerwartete Buchgrenze in der Yoga-Ausgabe",
   "Unexpected Yoga sūtra sequence": "Unerwartete Folge von Yoga-Sūtras",
@@ -309,6 +310,8 @@ const germanMessages = {
       'CrispNLP v3 (Biblisches Hebräisch, 31 Bücher, Eigennamen)',
   'CrispNLP v3 (Biblical Hebrew, expanded POS)':
       'CrispNLP v3 (Biblisches Hebräisch, erweiterte Wortklassen)',
+  'CrispNLP v3 (Biblical Hebrew, clitics)':
+      'CrispNLP v3 (Biblisches Hebräisch, Klitika)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (Koranarabisch)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
@@ -1101,6 +1104,8 @@ const germanMessages = {
   'Vetera Novis · multilingual editions': 'Vetera Novis · mehrsprachige Ausgaben',
   'Individually licensed multilingual editions and source section views (Tier A).':
       'Einzeln lizenzierte mehrsprachige Ausgaben und Ansichten nach Quellenabschnitten (Stufe A).',
+  'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection':
+      'Gemeinfrei, CC BY, CC BY-SA oder CC BY-NC-SA je nach Auswahl',
   'Public domain, CC0 or CC BY by edition': 'Gemeinfrei, CC0 oder CC BY je nach Ausgabe',
   'Vetera Novis · multilingual editions (restricted open)':
       'Vetera Novis · mehrsprachige Ausgaben (eingeschränkt offen)',

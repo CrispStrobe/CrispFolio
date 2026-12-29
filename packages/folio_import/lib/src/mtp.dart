@@ -107,7 +107,7 @@ void _splitBhoja(XmlElement text) {
   }
 }
 
-// Index only explicit cross-references in the pinned English projection.
+// Index only explicit cross-references in the pinned Cowell projections.
 // The two editions have gaps, duplicate labels and different verse orders.
 ImportResult _cowell(String source, PackInfo info) {
   const prefix = 'urn:crispfolio:sarit:';
@@ -154,7 +154,8 @@ ImportResult importMtp(String source, PackInfo info) {
   if (info.id == 'tlg0016.tlg001.macaulay-eng1') {
     return importTei(source, info, cited: true);
   }
-  if (info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell') {
+  if (info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell' ||
+      info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita-cowell-sa') {
     return _cowell(source, info);
   }
   if (info.id == 'mtp-sanskrit-b.asvaghosa.buddhacarita') {

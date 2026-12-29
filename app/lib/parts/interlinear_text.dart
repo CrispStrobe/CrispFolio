@@ -1,15 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/rendering.dart'
-    show
-        BoxHitTestResult,
-        ContainerBoxParentData,
-        ContainerRenderObjectMixin,
-        RenderBoxContainerDefaultsMixin,
-        RenderWrap,
-        SemanticsBinding,
-        WrapParentData;
+import 'package:flutter/rendering.dart' show RenderWrap, SemanticsBinding, WrapParentData;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -93,6 +85,23 @@ class InterlinearText extends StatefulWidget {
 
   @override
   State<InterlinearText> createState() => _InterlinearTextState();
+
+  /// Returns global screen rectangles of painted interlinear lines equal to
+  /// [text] under [root], for widget tests inspecting the canvas-painted grid.
+  static List<Rect> lineRectsOf(Element root, String text) {
+    final out = <Rect>[];
+    void visit(Element e) {
+      final ro = e.renderObject;
+      if (ro is _RenderInterlinearGrid && ro.attached && ro.hasSize) {
+        ro.collectLineRects(text, out);
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    visit(root);
+    return out;
+  }
 }
 
 typedef _CachedUnit = ({
@@ -380,27 +389,32 @@ class _InterlinearTextState extends State<InterlinearText> {
       }
     }
 
-    // Fast path: when neither the learning overlay nor screen-reader semantics
-    // are active, lay out all unit lines inside a single custom RenderBox
-    // (_InterlinearGrid), avoiding ~120 Column/Padding/DecoratedBox/Semantics
-    // RenderObjects per verse while preserving every Text widget child.
-    final useFlatGrid =
-        widget.learningProfile == null && !SemanticsBinding.instance.semanticsEnabled;
-    if (useFlatGrid) {
-      final children = <Widget>[];
-      final lineCounts = List<int>.filled(units.length, 0);
-      final highlightColors = List<Color?>.filled(units.length, null);
+    // Fast path: when neither the learning overlay, screen-reader semantics,
+    // nor per-word confidence scores are active, paint all interlinear lines
+    // directly inside a single LeafRenderObjectWidget backed by a shared LRU
+    // TextPainter cache (eliminating ~90 Text/RichText/RenderParagraph subtrees
+    // and SelectionArea registrations per verse).
+    final useCanvasGrid =
+        widget.learningProfile == null &&
+        !SemanticsBinding.instance.semanticsEnabled &&
+        !hasSourceScores &&
+        otherScoreReader == null;
+    if (useCanvasGrid) {
+      List<bool>? unsureFlags;
+      List<Color?>? highlightColors;
       int? revealIndex;
       final request = widget.reveal;
+      final hasTranslation = other != null;
       for (var i = 0; i < units.length; i++) {
         final u = units[i];
-        final startLen = children.length;
-        addUnitLines(i, children);
-        lineCounts[i] = children.length - startLen;
+        if (hasTranslation && !u.sure && _cachedUnits[i].rendered.isNotEmpty) {
+          (unsureFlags ??= List<bool>.filled(units.length, false))[i] = true;
+        }
         if (isChosen(u)) {
-          highlightColors[i] = colors.primaryContainer;
+          (highlightColors ??= List<Color?>.filled(units.length, null))[i] =
+              colors.primaryContainer;
         } else if (isMarked(u)) {
-          highlightColors[i] = markedBg;
+          (highlightColors ??= List<Color?>.filled(units.length, null))[i] = markedBg;
         }
         if (request != null && request.pending && request.token >= u.from && request.token < u.to) {
           revealIndex = i;
@@ -408,39 +422,50 @@ class _InterlinearTextState extends State<InterlinearText> {
       }
       final columnDirection = Directionality.of(context);
       BuildContext? gridContext;
-      final grid = GestureDetector(
-        excludeFromSemantics: true,
-        behavior: HitTestBehavior.translucent,
-        onTapUp: (details) {
-          final ctx = gridContext;
-          if (ctx == null || !ctx.mounted) return;
-          final ro = ctx.findRenderObject();
-          if (ro is! _RenderInterlinearGrid || !ro.hasSize) return;
-          final idx = ro.unitIndexAt(details.localPosition);
-          if (idx != null) widget.onWord(units[idx].from);
-        },
-        child: Builder(
-          builder: (ctx) {
-            gridContext = ctx;
-            if (revealIndex case final rIdx?) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (!ctx.mounted || !request!.pending) return;
-                final ro = ctx.findRenderObject();
-                if (ro is _RenderInterlinearGrid && ro.hasSize) {
-                  if (ro.rectOfUnit(rIdx) case final rect?) {
-                    request.show(ctx, ro, rect);
-                  }
-                }
-              });
-            }
-            return _InterlinearGrid(
-              lineCounts: lineCounts,
-              highlightColors: highlightColors,
-              direction: direction,
-              columnDirection: columnDirection,
-              children: children,
-            );
+      final grid = SelectionContainer.disabled(
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          behavior: HitTestBehavior.translucent,
+          onTapUp: (details) {
+            final ctx = gridContext;
+            if (ctx == null || !ctx.mounted) return;
+            final ro = ctx.findRenderObject();
+            if (ro is! _RenderInterlinearGrid || !ro.hasSize) return;
+            final idx = ro.unitIndexAt(details.localPosition);
+            if (idx != null) widget.onWord(units[idx].from);
           },
+          child: Builder(
+            builder: (ctx) {
+              gridContext = ctx;
+              if (revealIndex case final rIdx?) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!ctx.mounted || !request!.pending) return;
+                  final ro = ctx.findRenderObject();
+                  if (ro is _RenderInterlinearGrid && ro.hasSize) {
+                    if (ro.rectOfUnit(rIdx) case final rect?) {
+                      request.show(ctx, ro, rect);
+                    }
+                  }
+                });
+              }
+              return _InterlinearGrid(
+                units: _cachedUnits,
+                unsureFlags: unsureFlags,
+                highlightColors: highlightColors,
+                hasTranslation: hasTranslation,
+                sourceStyle: source,
+                mutedSourceStyle: mutedSource,
+                smallStyle: small,
+                belowStyle: below,
+                mutedBelowStyle: mutedBelow,
+                unsureColor: colors.tertiary,
+                direction: direction,
+                otherDirection: otherDirection,
+                columnDirection: columnDirection,
+                textScaler: scaler,
+              );
+            },
+          ),
         ),
       );
       final wrapped = widget.cursor
@@ -531,35 +556,37 @@ class _InterlinearTextState extends State<InterlinearText> {
     // RenderWrap's direct children only on tap, avoiding ~25 TapGestureRecognizers
     // and RenderPointerListeners per interlinear verse.
     BuildContext? wrapContext;
-    final grid = GestureDetector(
-      excludeFromSemantics: true,
-      behavior: HitTestBehavior.translucent,
-      onTapUp: (details) {
-        final ctx = wrapContext;
-        if (ctx == null || !ctx.mounted) return;
-        final wrap = ctx.findRenderObject();
-        if (wrap is! RenderWrap || !wrap.hasSize) return;
-        final pos = details.localPosition;
-        var child = wrap.firstChild;
-        for (var i = 0; child != null && i < units.length; i++) {
-          final data = child.parentData! as WrapParentData;
-          if (child.hasSize && (data.offset & child.size).contains(pos)) {
-            widget.onWord(units[i].from);
-            return;
+    final grid = SelectionContainer.disabled(
+      child: GestureDetector(
+        excludeFromSemantics: true,
+        behavior: HitTestBehavior.translucent,
+        onTapUp: (details) {
+          final ctx = wrapContext;
+          if (ctx == null || !ctx.mounted) return;
+          final wrap = ctx.findRenderObject();
+          if (wrap is! RenderWrap || !wrap.hasSize) return;
+          final pos = details.localPosition;
+          var child = wrap.firstChild;
+          for (var i = 0; child != null && i < units.length; i++) {
+            final data = child.parentData! as WrapParentData;
+            if (child.hasSize && (data.offset & child.size).contains(pos)) {
+              widget.onWord(units[i].from);
+              return;
+            }
+            child = data.nextSibling;
           }
-          child = data.nextSibling;
-        }
-      },
-      child: Builder(
-        builder: (ctx) {
-          wrapContext = ctx;
-          return Wrap(
-            textDirection: direction,
-            spacing: 6,
-            runSpacing: 10,
-            children: [for (var i = 0; i < units.length; i++) unit(i)],
-          );
         },
+        child: Builder(
+          builder: (ctx) {
+            wrapContext = ctx;
+            return Wrap(
+              textDirection: direction,
+              spacing: 6,
+              runSpacing: 10,
+              children: [for (var i = 0; i < units.length; i++) unit(i)],
+            );
+          },
+        ),
       ),
     );
     final wrapped = widget.cursor
@@ -700,49 +727,159 @@ class _InterlinearTextState extends State<InterlinearText> {
   }
 }
 
-class _InterlinearGrid extends MultiChildRenderObjectWidget {
-  const _InterlinearGrid({
-    required this.lineCounts,
-    required this.highlightColors,
-    required this.direction,
-    required this.columnDirection,
-    required super.children,
-  });
+typedef _PainterKey = (String, TextStyle, TextDirection, TextScaler, int, Color?);
 
-  final List<int> lineCounts;
-  final List<Color?> highlightColors;
-  final TextDirection direction;
-  final TextDirection columnDirection;
+/// Shared bounded LRU cache of laid-out [TextPainter]s for interlinear word
+/// lines. Reuses shaped paragraphs across verses (stopwords, transliterations,
+/// punctuation) and disposes evicted native paragraphs to bound memory.
+class _InterlinearPainterCache {
+  static const _maxEntries = 2048;
+  static final _entries = <_PainterKey, TextPainter>{};
 
-  @override
-  _RenderInterlinearGrid createRenderObject(BuildContext context) =>
-      _RenderInterlinearGrid(lineCounts, highlightColors, direction, columnDirection);
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderInterlinearGrid renderObject) {
-    renderObject
-      ..lineCounts = lineCounts
-      ..highlightColors = highlightColors
-      ..direction = direction
-      ..columnDirection = columnDirection;
+  static TextPainter obtain(
+    String text,
+    TextStyle style,
+    TextDirection dir,
+    TextScaler scaler,
+    double maxWidth,
+    Color? unsureColor,
+  ) {
+    final maxWKey = maxWidth.isFinite ? maxWidth.floor() : -1;
+    final key = (text, style, dir, scaler, maxWKey, unsureColor);
+    final hit = _entries.remove(key);
+    if (hit != null) {
+      _entries[key] = hit;
+      return hit;
+    }
+    final span = unsureColor == null
+        ? TextSpan(text: text, style: style)
+        : TextSpan(
+            style: style,
+            children: [
+              TextSpan(text: text),
+              TextSpan(
+                text: ' ?',
+                style: TextStyle(color: unsureColor),
+              ),
+            ],
+          );
+    final painter = TextPainter(text: span, textDirection: dir, textScaler: scaler)
+      ..layout(maxWidth: maxWidth);
+    if (_entries.length >= _maxEntries) {
+      final oldestKey = _entries.keys.first;
+      _entries.remove(oldestKey)?.dispose();
+    }
+    _entries[key] = painter;
+    return painter;
   }
 }
 
-class _InterlinearGridParentData extends ContainerBoxParentData<RenderBox> {}
+typedef _RawLine = ({
+  String text,
+  TextStyle style,
+  TextDirection dir,
+  Color? unsureColor,
+  double w,
+  double h,
+});
 
-/// Lays out grouped interlinear word lines into wrapped runs with padded
-/// highlight boxes inside one RenderObject, avoiding per-word Column, Padding,
-/// DecoratedBox, and Semantics subtrees.
-class _RenderInterlinearGrid extends RenderBox
-    with
-        ContainerRenderObjectMixin<RenderBox, _InterlinearGridParentData>,
-        RenderBoxContainerDefaultsMixin<RenderBox, _InterlinearGridParentData> {
-  _RenderInterlinearGrid(
-    this._lineCounts,
-    this._highlightColors,
-    this._direction,
-    this._columnDirection,
+typedef _LaidOutLine = ({
+  String text,
+  TextStyle style,
+  TextDirection dir,
+  Color? unsureColor,
+  Offset offset,
+  double width,
+  double height,
+});
+
+class _InterlinearGrid extends LeafRenderObjectWidget {
+  const _InterlinearGrid({
+    required this.units,
+    required this.unsureFlags,
+    required this.highlightColors,
+    required this.hasTranslation,
+    required this.sourceStyle,
+    required this.mutedSourceStyle,
+    required this.smallStyle,
+    required this.belowStyle,
+    required this.mutedBelowStyle,
+    required this.unsureColor,
+    required this.direction,
+    required this.otherDirection,
+    required this.columnDirection,
+    required this.textScaler,
+  });
+
+  final List<_CachedUnit> units;
+  final List<bool>? unsureFlags;
+  final List<Color?>? highlightColors;
+  final bool hasTranslation;
+  final TextStyle sourceStyle, mutedSourceStyle, smallStyle;
+  final TextStyle? belowStyle, mutedBelowStyle;
+  final Color unsureColor;
+  final TextDirection direction, otherDirection, columnDirection;
+  final TextScaler textScaler;
+
+  @override
+  _RenderInterlinearGrid createRenderObject(BuildContext context) => _RenderInterlinearGrid(
+    units: units,
+    unsureFlags: unsureFlags,
+    highlightColors: highlightColors,
+    hasTranslation: hasTranslation,
+    sourceStyle: sourceStyle,
+    mutedSourceStyle: mutedSourceStyle,
+    smallStyle: smallStyle,
+    belowStyle: belowStyle,
+    mutedBelowStyle: mutedBelowStyle,
+    unsureColor: unsureColor,
+    direction: direction,
+    otherDirection: otherDirection,
+    columnDirection: columnDirection,
+    textScaler: textScaler,
   );
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderInterlinearGrid renderObject) {
+    renderObject.update(
+      units: units,
+      unsureFlags: unsureFlags,
+      highlightColors: highlightColors,
+      hasTranslation: hasTranslation,
+      sourceStyle: sourceStyle,
+      mutedSourceStyle: mutedSourceStyle,
+      smallStyle: smallStyle,
+      belowStyle: belowStyle,
+      mutedBelowStyle: mutedBelowStyle,
+      unsureColor: unsureColor,
+      direction: direction,
+      otherDirection: otherDirection,
+      columnDirection: columnDirection,
+      textScaler: textScaler,
+    );
+  }
+}
+
+/// Lays out and paints grouped interlinear word lines directly on [Canvas]
+/// inside a single leaf RenderObject, using [_InterlinearPainterCache] so
+/// warm scrolling performs zero paragraph shaping and zero child widget mounts.
+class _RenderInterlinearGrid extends RenderBox {
+  _RenderInterlinearGrid({
+    required this._units,
+    required this._unsureFlags,
+    required this._highlightColors,
+    required this._hasTranslation,
+    required this._sourceStyle,
+    required this._mutedSourceStyle,
+    required this._smallStyle,
+    required this._belowStyle,
+    required this._mutedBelowStyle,
+    required this._unsureColor,
+    required this._direction,
+    required this._otherDirection,
+    required this._columnDirection,
+    required this._textScaler,
+  });
 
   static const _spacing = 6.0;
   static const _runSpacing = 10.0;
@@ -750,52 +887,71 @@ class _RenderInterlinearGrid extends RenderBox
   static const _padV = 2.0;
   static const _radius = Radius.circular(6);
 
-  List<int> _lineCounts;
-  List<Color?> _highlightColors;
-  TextDirection _direction;
-  TextDirection _columnDirection;
+  List<_CachedUnit> _units;
+  List<bool>? _unsureFlags;
+  List<Color?>? _highlightColors;
+  bool _hasTranslation;
+  TextStyle _sourceStyle, _mutedSourceStyle, _smallStyle;
+  TextStyle? _belowStyle, _mutedBelowStyle;
+  Color _unsureColor;
+  TextDirection _direction, _otherDirection, _columnDirection;
+  TextScaler _textScaler;
+
+  double _childMaxW = double.infinity;
   List<Rect> _unitRects = const [];
+  List<_LaidOutLine> _lines = const [];
+  double? _firstBaseline;
 
-  static bool _sameInts(List<int> a, List<int> b) {
-    if (identical(a, b)) return true;
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
+  void update({
+    required List<_CachedUnit> units,
+    required List<bool>? unsureFlags,
+    required List<Color?>? highlightColors,
+    required bool hasTranslation,
+    required TextStyle sourceStyle,
+    required TextStyle mutedSourceStyle,
+    required TextStyle smallStyle,
+    required TextStyle? belowStyle,
+    required TextStyle? mutedBelowStyle,
+    required Color unsureColor,
+    required TextDirection direction,
+    required TextDirection otherDirection,
+    required TextDirection columnDirection,
+    required TextScaler textScaler,
+  }) {
+    final layoutChanged =
+        !listEquals(_units, units) ||
+        !listEquals(_unsureFlags, unsureFlags) ||
+        _hasTranslation != hasTranslation ||
+        _sourceStyle != sourceStyle ||
+        _mutedSourceStyle != mutedSourceStyle ||
+        _smallStyle != smallStyle ||
+        _belowStyle != belowStyle ||
+        _mutedBelowStyle != mutedBelowStyle ||
+        _unsureColor != unsureColor ||
+        _direction != direction ||
+        _otherDirection != otherDirection ||
+        _columnDirection != columnDirection ||
+        _textScaler != textScaler;
+    final paintChanged = !listEquals(_highlightColors, highlightColors);
+    _units = units;
+    _unsureFlags = unsureFlags;
+    _highlightColors = highlightColors;
+    _hasTranslation = hasTranslation;
+    _sourceStyle = sourceStyle;
+    _mutedSourceStyle = mutedSourceStyle;
+    _smallStyle = smallStyle;
+    _belowStyle = belowStyle;
+    _mutedBelowStyle = mutedBelowStyle;
+    _unsureColor = unsureColor;
+    _direction = direction;
+    _otherDirection = otherDirection;
+    _columnDirection = columnDirection;
+    _textScaler = textScaler;
+    if (layoutChanged) {
+      markNeedsLayout();
+    } else if (paintChanged) {
+      markNeedsPaint();
     }
-    return true;
-  }
-
-  static bool _sameColors(List<Color?> a, List<Color?> b) {
-    if (identical(a, b)) return true;
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
-  }
-
-  set lineCounts(List<int> value) {
-    if (_sameInts(_lineCounts, value)) return;
-    _lineCounts = value;
-    markNeedsLayout();
-  }
-
-  set highlightColors(List<Color?> value) {
-    if (_sameColors(_highlightColors, value)) return;
-    _highlightColors = value;
-    markNeedsPaint();
-  }
-
-  set direction(TextDirection value) {
-    if (_direction == value) return;
-    _direction = value;
-    markNeedsLayout();
-  }
-
-  set columnDirection(TextDirection value) {
-    if (_columnDirection == value) return;
-    _columnDirection = value;
-    markNeedsLayout();
   }
 
   int? unitIndexAt(Offset pos) {
@@ -807,45 +963,100 @@ class _RenderInterlinearGrid extends RenderBox
 
   Rect? rectOfUnit(int index) => index >= 0 && index < _unitRects.length ? _unitRects[index] : null;
 
-  @override
-  void setupParentData(RenderBox child) {
-    if (child.parentData is! _InterlinearGridParentData) {
-      child.parentData = _InterlinearGridParentData();
+  void collectLineRects(String query, List<Rect> out) {
+    final transform = getTransformTo(null);
+    for (final line in _lines) {
+      final matches = line.text == query || (line.unsureColor != null && '${line.text} ?' == query);
+      if (matches) {
+        final local = Rect.fromLTWH(line.offset.dx, line.offset.dy, line.width, line.height);
+        out.add(MatrixUtils.transformRect(transform, local));
+      }
     }
   }
 
   @override
   void performLayout() {
-    final unitCount = _lineCounts.length;
+    final unitCount = _units.length;
     if (unitCount == 0) {
       _unitRects = const [];
+      _lines = const [];
+      _firstBaseline = null;
       size = constraints.constrain(Size.zero);
       return;
     }
     final maxW = constraints.maxWidth;
     final childMaxW = maxW.isFinite ? math.max(0.0, maxW - _padH * 2) : double.infinity;
-    final childConstraints = BoxConstraints(maxWidth: childMaxW);
+    _childMaxW = childMaxW;
 
     final contentW = List<double>.filled(unitCount, 0);
     final unitW = List<double>.filled(unitCount, 0);
     final unitH = List<double>.filled(unitCount, 0);
+    final lineStarts = List<int>.filled(unitCount + 1, 0);
+    final rawLines = <_RawLine>[];
+    double? firstBaseline;
 
-    var child = firstChild;
+    void addLine(String text, TextStyle style, TextDirection dir, Color? unsure) {
+      final painter = _InterlinearPainterCache.obtain(
+        text,
+        style,
+        dir,
+        _textScaler,
+        childMaxW,
+        unsure,
+      );
+      firstBaseline ??= _padV + painter.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+      rawLines.add((
+        text: text,
+        style: style,
+        dir: dir,
+        unsureColor: unsure,
+        w: painter.width,
+        h: painter.height,
+      ));
+    }
+
     for (var u = 0; u < unitCount; u++) {
-      final lines = _lineCounts[u];
+      final cached = _units[u];
+      final startIdx = rawLines.length;
+      lineStarts[u] = startIdx;
+      addLine(
+        cached.sourceWord,
+        cached.doubtfulMarks ? _mutedSourceStyle : _sourceStyle,
+        _direction,
+        null,
+      );
+      if (cached.latin case final latin?) {
+        addLine(latin, _smallStyle, TextDirection.ltr, null);
+      }
+      if (cached.gloss case final gloss?) {
+        addLine(gloss, _smallStyle, TextDirection.ltr, null);
+      }
+      if (_hasTranslation) {
+        final rendered = cached.rendered;
+        final unsure = _unsureFlags != null && _unsureFlags![u];
+        addLine(
+          rendered.isEmpty ? '–' : rendered,
+          rendered.isEmpty ? _mutedBelowStyle! : _belowStyle!,
+          _otherDirection,
+          unsure ? _unsureColor : null,
+        );
+      }
+      if (cached.sounds.isNotEmpty) {
+        addLine(cached.sounds, _smallStyle, TextDirection.ltr, null);
+      }
       var cw = 0.0;
       var ch = 0.0;
-      for (var k = 0; k < lines && child != null; k++) {
-        child.layout(childConstraints, parentUsesSize: true);
-        final cs = child.size;
-        if (cs.width > cw) cw = cs.width;
-        ch += cs.height;
-        child = childAfter(child);
+      for (var k = startIdx; k < rawLines.length; k++) {
+        final l = rawLines[k];
+        if (l.w > cw) cw = l.w;
+        ch += l.h;
       }
       contentW[u] = cw;
       unitW[u] = cw + _padH * 2;
       unitH[u] = ch + _padV * 2;
     }
+    lineStarts[unitCount] = rawLines.length;
+    _firstBaseline = firstBaseline;
 
     final runStarts = <int>[];
     final runEnds = <int>[];
@@ -884,7 +1095,7 @@ class _RenderInterlinearGrid extends RenderBox
     size = constraints.constrain(Size(width, totalH));
 
     final rects = List<Rect>.filled(unitCount, Rect.zero);
-    child = firstChild;
+    final laidOut = <_LaidOutLine>[];
     var y = 0.0;
     final rtlRun = _direction == TextDirection.rtl;
     final rtlCol = _columnDirection == TextDirection.rtl;
@@ -902,40 +1113,56 @@ class _RenderInterlinearGrid extends RenderBox
         }
         rects[u] = Rect.fromLTWH(left, y, uw, uh);
         var cy = y + _padV;
-        final lines = _lineCounts[u];
-        for (var k = 0; k < lines && child != null; k++) {
-          final cs = child.size;
-          final cx = rtlCol ? left + _padH + (cw - cs.width) : left + _padH;
-          (child.parentData! as _InterlinearGridParentData).offset = Offset(cx, cy);
-          cy += cs.height;
-          child = childAfter(child);
+        final fromLine = lineStarts[u], toLine = lineStarts[u + 1];
+        for (var k = fromLine; k < toLine; k++) {
+          final l = rawLines[k];
+          final cx = rtlCol ? left + _padH + (cw - l.w) : left + _padH;
+          laidOut.add((
+            text: l.text,
+            style: l.style,
+            dir: l.dir,
+            unsureColor: l.unsureColor,
+            offset: Offset(cx, cy),
+            width: l.w,
+            height: l.h,
+          ));
+          cy += l.h;
         }
       }
       y += runHeights[r];
     }
     _unitRects = rects;
+    _lines = laidOut;
   }
 
   @override
   void paint(PaintingContext context, Offset offset) {
-    Paint? paint;
-    for (var i = 0; i < _unitRects.length && i < _highlightColors.length; i++) {
-      final color = _highlightColors[i];
-      if (color == null) continue;
-      (paint ??= Paint()).color = color;
-      context.canvas.drawRRect(
-        RRect.fromRectAndRadius(_unitRects[i].shift(offset), _radius),
-        paint,
-      );
+    final canvas = context.canvas;
+    if (_highlightColors case final highlights?) {
+      Paint? paint;
+      for (var i = 0; i < _unitRects.length && i < highlights.length; i++) {
+        final color = highlights[i];
+        if (color == null) continue;
+        (paint ??= Paint()).color = color;
+        canvas.drawRRect(RRect.fromRectAndRadius(_unitRects[i].shift(offset), _radius), paint);
+      }
     }
-    defaultPaint(context, offset);
+    for (final line in _lines) {
+      final painter = _InterlinearPainterCache.obtain(
+        line.text,
+        line.style,
+        line.dir,
+        _textScaler,
+        _childMaxW,
+        line.unsureColor,
+      );
+      painter.paint(canvas, offset + line.offset);
+    }
   }
 
   @override
-  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
-      defaultHitTestChildren(result, position: position);
+  bool hitTestSelf(Offset position) => true;
 
   @override
-  double? computeDistanceToActualBaseline(TextBaseline baseline) =>
-      defaultComputeDistanceToFirstActualBaseline(baseline);
+  double? computeDistanceToActualBaseline(TextBaseline baseline) => _firstBaseline;
 }

@@ -4,6 +4,25 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release b347ec2c](https://github.com/CrispStrobe/CrispFolio/actions/runs/52486871187).**
+  Passed 581 Dart and 210 Flutter tests with six skips. Verified all 239
+  tracked assets and 85 model entries. The reader opened Lane on the first
+  tap, searched Hebrew models and reopened a saved Arabic text offline
+  after a full Chromium restart.
+- **Reading links and source checks.** Direct links to eligible standalone
+  editions can open without loading all the collection indexes. The index
+  test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
+  as the pinned Plaoul selections and Bonaventure transcription.
+
+- **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
+  Shared encoder passes for seven extraction methods; local AOT completed
+  108 sampled Greek gold rows plus 31 external Alpheios Propertius segments
+  (two ambiguous segments held, 636 reciprocal and nine one-way reference
+  links; CC BY-NC-SA 3.0 US, Tier B). Greek sample AER improved relative to
+  the same statistical baselines, and held-out Latin–English AER was 52.2%
+  for dev-selected softmax vs 77.1% statistical. No development precision80
+  choice, no reader default changes, no text or link uploads.
+
 - **[Pages release 9d2c2489](https://github.com/CrispStrobe/CrispFolio/actions/runs/52483718177).**
   Passed 553 Dart and 207 Flutter tests with six skips. Verified 239 files
   and 85 model entries on Pages, first-click Lane, the expanded Hebrew
