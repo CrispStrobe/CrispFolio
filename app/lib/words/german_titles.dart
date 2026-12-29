@@ -3,6 +3,31 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  if (!storeBuild)
+    "First Greek Reader: easy selections adapted from Xenophon and Thucydides (readings only)": "Erstes griechisches Lesebuch mit einfachen Texten nach Xenophon und Thukydides (nur Lesetexte)",
+  if (!storeBuild)
+    "First Greek Reader, with Notes and Vocabulary (readings only)":
+        "Erstes griechisches Lesebuch mit Anmerkungen und Wortschatz (nur Lesetexte)",
+  if (!storeBuild)
+    "A Greek Boy at Home (readings only)": "Ein griechischer Junge zu Hause (nur Lesetexte)",
+  if (!storeBuild) "A Greek Reader (readings only)": "Griechisches Lesebuch (nur Lesetexte)",
+  if (!storeBuild)
+    "A First Greek Reading Book: tales, anecdotes, fables, mythology, Grecian history (readings only)": "Erstes griechisches Lesebuch mit Erzählungen, Anekdoten, Fabeln, Mythologie und griechischer Geschichte (nur Lesetexte)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1872":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1872",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1873":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1873",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1882":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1882",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1907":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1907",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1909":
+        "Exocortex-Transkription mit Scan der Ausgabe von 1909",
   "Constitution of Medina": "Gemeindeordnung von Medina",
   "Farewell Sermon": "Abschiedspredigt",
   "Bānat Suʿād": "Bānat Suʿād · Suʿād ist fort",
