@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 gap-aware ordered blocks](ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29).** Exact bounded DP supports skips and 1:1, 1:2, 2:1, 2:2 links; tested against exhaustive paths and three disjoint Xenophon panels. Frozen development policy yields 62/65 correct qualification edges versus 51/54 reciprocal, but two absent-unit errors fail omission safety. No reader defaults changed.
+
 - **PARITY-02 · Reading-plan continuity, large-type layout, and cancellation safety.**
   Hardened [`ReadingPlanDialog`](../app/lib/pages/reading_plan_dialog.dart) with `AlertDialog(scrollable: true)`,
   expanded duration picker, and `PopScope(canPop: !_loading)` mid-save cancellation protection,

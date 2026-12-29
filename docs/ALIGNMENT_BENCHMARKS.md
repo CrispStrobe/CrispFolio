@@ -1042,3 +1042,63 @@ previously examined editorial reference proxies, not independent word gold.
 Evaluate untouched works and naturally omitted material next. The earlier
 prototype section describes the first failed inference attempt; this receipt
 supersedes that pending status.
+
+### Xenophon gap-aware ordered blocks (Dec 29)
+
+Added a standalone exact monotone gap path with 1:1, 1:2, 2:1, and
+2:2 blocks, free omissions, no positional fallback, and strict per-edge
+score floors. The reward is half the sum of directional maxima above the
+floor, minus a penalty per extra unit. The optional stricter guard requires
+each unit to prefer its best in-block edge over every outside competitor.
+An exact top-(maximum group size + 1) summary suffices for that guard.
+Distinct optimal match sequences within 1e-12 abstain; different orders of
+skips alone do not constitute ambiguity. The DP stores one winning
+backpointer per state and has a preflight one-million-state budget; the
+dense input matrix and worst-case DP storage remain quadratic. This is
+offline tooling, not a production reader integration.
+
+Three non-overlapping chapter panels of the same pinned Xenophon edition
+(CC BY-SA 4.0 digital witness; MIT E5 model) were evaluated. No raw text or
+vectors are committed. The initial 47-reference panel (1.1, 1.5, 1.10)
+reproduces all previous retrieval metrics exactly. Fixed exploratory
+settings (CSLS k=10, floor .02, extra-unit penalty .015) yield zero wrong
+accepted edges across six intact/omitted, equal/merged-boundary scenarios
+on that panel (63/63 strict local-window edges), and on the 30-reference
+validation panel (1.4, 1.6; 59/59). They accept no multi-unit blocks in
+either panel and lose many correct edges versus reciprocal retrieval.
+
+A development-only grid of 30 policies on the original 47 references
+optimizes correct edge counts subject to at least 90% precision in each
+scenario, 95% aggregate precision, no wholly absent-unit links and no
+ambiguous/budget cases. Eight policies qualify. The selected unguarded
+floor .01 / penalty .0025 accepts 112/115 correct edges with four multi-unit
+blocks and zero wholly absent-unit links. It was frozen before evaluating
+chapter 1.3 (21 references, 329 real embedding inputs), with the exact
+development receipt SHA-256 recorded in the qualification receipt.
+
+| Qualification / local CSLS | Gold edges | Reciprocal top-1 correct/accepted | Strict path correct/accepted | Frozen path correct/accepted | Frozen absent-unit edges |
+|---|---:|---:|---:|---:|---:|
+| Equal, intact | 21 | 13/13 | 9/9 | 15/15 | 0 |
+| Equal, target omitted | 16 | 11/12 | 6/6 | 12/13 | 1 |
+| Equal, source omitted | 16 | 10/11 | 6/6 | 11/12 | 1 |
+| Unequal, intact | 21 | 7/7 | 6/6 | 10/10 | 0 |
+| Unequal, target omitted | 16 | 5/5 | 4/4 | 7/7 | 0 |
+| Unequal, source omitted | 16 | 5/6 | 5/5 | 7/8 | 0 |
+| Scenario total | 106 | 51/54 | 36/36 | 62/65 | 2 |
+
+The frozen path recovers 11 more correct edges than reciprocal top-1
+(58.5% vs 48.1% scenario-weighted recall), with precision 95.4% vs 94.4%;
+it recovers seven multi-unit blocks but **fails the development omission
+gate** (two wholly absent-unit edges vs one for reciprocal top-1).
+The strict path avoids both but recovers only 34.0% of gold edges.
+These sums count the same reference units across stress variants and
+are not independent trials or confidence intervals. The panels share
+one edition and translator, simulated omissions/merged boundaries, and
+editorial section addresses rather than independently adjudicated gold.
+Do not retune on qualification chapter 1.3 or promote either path to a
+reader default. Next: independent works/translators, naturally abridged
+texts, omission-aware constraints and scale-qualified candidate retrieval.
+
+Receipts: [development](benchmarks/xenophon-gap-path-development.json),
+[validation](benchmarks/xenophon-gap-path-validation.json),
+[qualification](benchmarks/xenophon-gap-path-qualification.json).

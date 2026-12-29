@@ -12,18 +12,25 @@ import 'benchmark_xlwa.dart' as xlwa;
 import 'semantic_retrieval_eval.dart';
 import 'semantic_vector_cache.dart';
 import 'semantic_window_retrieval.dart';
+import 'semantic_gap_path.dart';
+import 'semantic_gap_policy.dart';
+import 'package:crypto/crypto.dart';
+import 'semantic_mutual_eval.dart' show localScaling;
 
 const inputSha = 'ab2225f67a621b500db1fae607fead0b2210fc0fe3ba22f778c464734f38bfe4';
 const inputBytes = 200680;
 
 void main(List<String> args) {
-  if (args.length != 4 ||
-      !['panel', 'full'].contains(args[3]) ||
+  if ((args.length != 4 &&
+          !(args.length == 5 &&
+              (['--gap-path', '--gap-select'].contains(args[4]) ||
+                  args[4].startsWith('--gap-frozen=')))) ||
+      !['panel', 'validation', 'qualification', 'full'].contains(args[3]) ||
       (!args[2].startsWith('--encode-out=') &&
           !args[2].startsWith('--resume-out=') &&
           args[2] != '--vectors')) {
     stderr.writeln(
-      'Usage: benchmark_xenophon_windows.dart <local JSON> <model|cache> <--encode-out=path|--resume-out=path|--vectors> <panel|full>',
+      'Usage: benchmark_xenophon_windows.dart <local JSON> <model|cache> <--encode-out=path|--resume-out=path|--vectors> <panel|validation|qualification|full> [--gap-path|--gap-select|--gap-frozen=receipt]',
     );
     exitCode = 64;
     return;
@@ -34,21 +41,22 @@ void main(List<String> args) {
   if (census.length != 205 || census.map((r) => r['ref']).toSet().length != 205) {
     throw StateError('Unexpected book-one census');
   }
-  final panel = args[3] == 'panel';
-  // Resource-bounded scope fixed without inspecting any retrieval results:
-  // first, lower-middle and last chapters of book one, all their sections.
-  final rows = panel
+  final panel = args[3] == 'panel',
+      validation = args[3] == 'validation',
+      qualification = args[3] == 'qualification';
+  // Frozen disjoint validation chapters 1.4 and 1.6 bracket the earlier
+  // middle chapter 1.5; their results were not used to select the policy.
+  final chapters = panel
+      ? ['1.1', '1.5', '1.10']
+      : (validation ? ['1.4', '1.6'] : (qualification ? ['1.3'] : null));
+  final rows = chapters == null
       ? census
-            .where(
-              (r) => [
-                '1.1',
-                '1.5',
-                '1.10',
-              ].contains((r['ref'] as String).split('.').take(2).join('.')),
-            )
-            .toList()
-      : census;
-  if (rows.length != (panel ? 47 : 205)) throw StateError('Unexpected panel census');
+      : census
+            .where((r) => chapters.contains((r['ref'] as String).split('.').take(2).join('.')))
+            .toList();
+  if (rows.length != (panel ? 47 : (validation ? 30 : (qualification ? 21 : 205)))) {
+    throw StateError('Unexpected panel census');
+  }
   List<WindowUnit> units(String field) => [
     for (final row in rows)
       (text: canonicalSentence(row[field] as String), refs: {row['ref'] as String}),
@@ -131,7 +139,51 @@ void main(List<String> args) {
     for (final x in windows[a]!)
       [for (final y in windows[b]!) similarityCache.putIfAbsent((x, y), () => full(x, y))],
   ]);
-  Map<String, Object> scenario(List<WindowUnit> dst) {
+  final gapPaths = args.length == 5;
+  final select = gapPaths && args[4] == '--gap-select';
+  if (select && !panel) throw ArgumentError('Selection only allowed on original development panel');
+  GapPolicy? frozen;
+  String? frozenDigest;
+  if (gapPaths && args[4].startsWith('--gap-frozen=')) {
+    if (!qualification) throw ArgumentError('Frozen qualification only allowed on chapter 1.3');
+    final raw = File(args[4].substring('--gap-frozen='.length)).readAsBytesSync();
+    final selection = jsonDecode(utf8.decode(raw)) as Map;
+    if (selection['scope'] != 'panel' ||
+        selection['inputSha256'] != inputSha ||
+        selection['modelSha256'] != model.sha ||
+        selection['sampleReferences'] != 47 ||
+        selection['gapPolicySelection']?['rule'] != gapPolicyRule) {
+      throw StateError('Wrong development receipt');
+    }
+    frozen = readGapPolicy(selection['gapPolicySelection']['chosen']);
+    if (frozen == null) throw StateError('No eligible frozen policy');
+    frozenDigest = sha256.convert(raw).toString();
+  }
+  final casesForSelection = <GapCase>[];
+  Map<String, Object> orderedMetrics(
+    String caseName,
+    String mode,
+    List<WindowUnit> a,
+    List<WindowUnit> b,
+    List<List<double>> matrix,
+  ) {
+    final scaled = localScaling(matrix, 10);
+    if (select && mode == 'local') {
+      casesForSelection.add((name: caseName, source: a, target: b, scores: scaled));
+    }
+    return {
+      for (final guarded in [false, true])
+        guarded ? 'guarded' : 'unguarded': gapPathMetrics(
+          a,
+          b,
+          gapAwarePath(scaled, guarded: guarded),
+        ),
+      if (frozen != null && mode == 'local')
+        'frozen': gapPathMetrics(a, b, runGapPolicy(scaled, frozen)),
+    };
+  }
+
+  Map<String, Object> scenario(String boundaries, List<WindowUnit> dst) {
     final fullMatrix = [
       for (final a in source) [for (final b in dst) full(a.text, b.text)],
     ];
@@ -172,11 +224,25 @@ void main(List<String> args) {
                   ],
                   csls: csls,
                 ),
+              if (gapPaths)
+                'gapPath': orderedMetrics(
+                  '$boundaries/${entry.key}',
+                  name,
+                  [for (final i in entry.value.$1) source[i]],
+                  [for (final j in entry.value.$2) dst[j]],
+                  [
+                    for (final i in entry.value.$1) [for (final j in entry.value.$2) matrix[i][j]],
+                  ],
+                ),
             },
         },
     };
   }
 
+  final results = {
+    'equalBoundaries': scenario('equalBoundaries', target),
+    'unequalBoundaries': scenario('unequalBoundaries', merged),
+  };
   stdout.writeln(
     const JsonEncoder.withIndent('  ').convert({
       'repository': data['repository'],
@@ -201,7 +267,13 @@ void main(List<String> args) {
       'mergedTargetUnits': merged.length,
       'protocol':
           'Full E5 versus 24 whitespace word windows stride 12, symmetric average of directional local maxima. Cosine and CSLS k=10; reciprocal top-one and top-two with strict cutoff ties abstaining. Merge adjacent English addresses within chapters; omit every fifth source or target unit independently. No fit or index evidence, editorial section proxies, no reader defaults.',
-      'results': {'equalBoundaries': scenario(target), 'unequalBoundaries': scenario(merged)},
+      if (gapPaths)
+        'gapPathProtocol':
+            'Monotone 1..2 by 1..2 blocks, free omissions, CSLS k=10, strict .02 score floor per edge and .015 per extra unit penalty; all-unit strictly better outside-block guard versus unguarded. Distinct optimal match sequences within 1e-12 abstain. Fixed exploratory policy, no fitting; max 1,000,000 DP states.',
+      if (select) 'gapPolicySelection': selectGapPolicy(casesForSelection),
+      if (frozen != null) 'frozenGapPolicy': gapPolicyJson(frozen),
+      'frozenPolicySourceSha256': ?frozenDigest,
+      'results': results,
     }),
   );
 }
