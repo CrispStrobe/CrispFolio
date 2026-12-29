@@ -48,3 +48,47 @@ as *legimus* versus *lēgimus*. Keep partial marks in the inspector until
 a permissive quantity lexicon and independent tests on prose and verse
 support an optional display layer. Verify copy, search and token offsets
 against the original before exporting any contextual substitutions.
+
+## Sentence study
+
+Open **Study this sentence** from the passage or selected word. Sentence
+navigation follows punctuation within the passage. Choose **Predict syntax**
+to download a Latin model and run it locally. The arrows point to governing
+words. Edition tags, offline candidates and predictions remain distinct.
+For local Flutter web development, run
+`python3 tool/web_crispnlp.py app/web/crispnlp` before starting Flutter.
+Release builds stage the pinned runtime automatically. The browser fetches
+the runtime on first use and runs inference in a separate worker.
+
+## Measuring coverage
+
+Run these commands from the repository root with local copies of the inputs.
+
+```sh
+dart tool/latin_coverage.dart /path/to/latVUC_usfm.zip
+dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
+```
+
+The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
+yielded candidates for 583,209 of 612,221 tokens (95.3%) and 39,137 of
+46,396 distinct forms. The verb index in 326994ab covered 81,229 tokens
+(13.3%). Of all tokens, 290,008 had multiple candidates.
+
+On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
+(SHA-256 `9d028d664480263b5de5c123f4a6f35600ca1b42baa3ecab25e8ba187ef9ee1d`),
+the offline lookup used the supplied token boundaries, skipping punctuation,
+missing lemmas and non-integer IDs.
+
+| Measure | Count | Rate |
+|---|---:|---:|
+| At least one candidate | 13,354 / 14,091 | 94.8% |
+| First lemma matches | 12,084 / 14,091 | 85.8% |
+| Any lemma matches | 12,868 / 14,091 | 91.3% |
+| One candidate matches lemma and every selected annotation | 6,105 / 9,834 | 62.1% |
+
+Lemma comparison uses Latin folding. The final row requires at least one
+annotation for case, gender, number, person, mood, voice or tense. Values
+must match literally, so differences in annotation conventions count as
+misses. These figures measure lexical candidates only. PROIEL includes
+biblical material. Contextual ranking, dependency parsing and performance
+on other genres each need separate evaluation.

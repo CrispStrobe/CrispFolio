@@ -111,7 +111,6 @@ class _WordDetailsState extends State<_WordDetails> {
         _latin = [
           for (final reading in latinReadings(part['text']!))
             if (_guessed(part) ||
-                reading.pos == 'name' ||
                 ((pos == null || reading.pos == wordClassOf(pos)) &&
                     (lemma == null || fold(reading.lemma, 'la') == fold(lemma, 'la'))))
               reading,
@@ -327,7 +326,12 @@ class _WordDetailsState extends State<_WordDetails> {
               form == lemma ? form : '$form · ${tr('from {0}', [lemma])}',
               style: readingStyle(context, _pack.info.language, 20),
             ),
-            Text(trGrammar([label, if (readings.first.isNotEmpty) readings.join('\n')].join(', '))),
+            Text(
+              [
+                trGrammar(label),
+                if (readings.first.isNotEmpty) readings.map(trGrammar).join('\n'),
+              ].join(', '),
+            ),
           ],
         ),
       );

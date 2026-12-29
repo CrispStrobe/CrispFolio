@@ -7,6 +7,8 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
+
 /// Licence and words that identify it. LGPL is allowed by the project's rules
 /// but cannot be met by a store build that links statically, so it needs a
 /// decision each time and is not on the list.
@@ -424,6 +426,12 @@ void main(List<String> arguments) {
     } else if (path == 'tool/vetera_library_inventory.json') {
       if (!validVeteraInventory(jsonDecode(file.readAsStringSync()))) {
         problems.add('$path: invalid Vetera edition metadata');
+      }
+    } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
+      // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          'e786d88d43359c5fa5cdc3528fe068cbc4ade9833208c93138ae7b979dfb84b4') {
+        problems.add('$path: review regenerated Latin data and its licence');
       }
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
