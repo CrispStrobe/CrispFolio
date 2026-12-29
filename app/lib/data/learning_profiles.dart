@@ -131,19 +131,17 @@ class LearningProfiles {
     LearningSession? Function()? checkpoint,
   }) => _serialLearning(() async {
     final current = await openLearningProfile();
-    final next = edit(current);
+    final next = edit(current.copyForEdit());
     final session = checkpoint == null ? _session : checkpoint();
     await _save(_profilePath(_learner), {...next.toJson(), 'session': ?session?.toJson()});
     _session = session;
     _showLearner(next);
   });
 
-  Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
-      _writeLearning((current) {
-        final next = current.clone();
-        edit(next);
-        return next;
-      });
+  Future<void> updateLearningProfile(void Function(LearningProfile) edit) => _writeLearning((next) {
+    edit(next);
+    return next;
+  });
 
   Future<void> replaceLearningProfile(LearningProfile profile) =>
       _writeLearning((_) => profile.clone(), checkpoint: () => null);

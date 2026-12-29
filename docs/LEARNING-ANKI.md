@@ -89,3 +89,9 @@ The optional integration suite runs against native Anki temporary collections,
 including modern and legacy package import, a real scheduler answer, a changed
 due day and ease, repeated exports, conflict handling and tampered fields.
 Without the optional backend, the standard-library tests still run.
+
+On 29 December 2026 the [interchange suite](https://github.com/CrispStrobe/CrispFolio/actions/runs/52468619115)
+passed all ten tests separately with the official Python backends 25.9.2 and 26.11.
+These checks exercise scheduler and package APIs in scratch collections. Desktop
+GUI behavior and real device synchronization remain unverified. The backend
+stays outside the app and the source dataset.

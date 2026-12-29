@@ -143,7 +143,9 @@ class _LearnPageState extends State<LearnPage> {
     final editions = shelf.items.where((i) => _studyText(i.info) && i.lemmas).toList();
     final available = editions.map((item) => item.info.id).toSet();
     final selected = <String>{...?_deck?.editions}..retainAll(available);
-    final author = editions.where((i) => i.info.id == _selected).firstOrNull?.info.author?.trim();
+    final origin = editions.where((i) => i.info.id == _selected).firstOrNull?.info;
+    final author = origin?.author?.trim();
+    final authority = origin == null ? null : studyAuthorId(origin);
     final ids = await showDialog<List<String>>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -154,16 +156,14 @@ class _LearnPageState extends State<LearnPage> {
             child: ListView(
               shrinkWrap: true,
               children: [
-                if (author != null &&
-                    author.isNotEmpty &&
-                    !{'unknown', 'anonymous'}.contains(author.toLowerCase()))
+                if (author != null && authority != null)
                   TextButton(
                     onPressed: () => update(() {
                       selected
                         ..clear()
                         ..addAll(
                           editions
-                              .where((i) => i.info.author?.trim() == author)
+                              .where((i) => studyAuthorId(i.info) == authority)
                               .map((i) => i.info.id),
                         );
                     }),
@@ -172,6 +172,13 @@ class _LearnPageState extends State<LearnPage> {
                 for (final item in editions)
                   CheckboxListTile(
                     title: Text(item.info.shownTitle),
+                    subtitle: Text(
+                      [
+                        ?item.info.author,
+                        ?item.info.edition,
+                        ?studyAuthorId(item.info),
+                      ].join(' · '),
+                    ),
                     value: selected.contains(item.info.id),
                     onChanged: (v) => update(() {
                       if (v == true) {
@@ -441,11 +448,78 @@ class _LearnPageState extends State<LearnPage> {
     }
   }
 
-  Future<void> _start(Shelf shelf, LearningProfile profile) async {
+  String _skillLabel(LearningSkill skill) => switch (skill) {
+    LearningSkill.recognition => tr('Word → meaning'),
+    LearningSkill.production => tr('Meaning → word'),
+    LearningSkill.spelling => tr('Spelling from context'),
+    LearningSkill.diacritics => tr('Diacritics'),
+    LearningSkill.inflection => tr('Inflected forms'),
+    LearningSkill.principalParts => tr('Principal parts'),
+    LearningSkill.syntax => tr('Syntax'),
+    LearningSkill.morphology => tr('Morphology'),
+  };
+
+  Future<void> _practice(Shelf shelf, LearningVocabulary deck, LearningProfile profile) async {
+    final skill = profile.preferences.skill;
+    final progress = profile.skillProgress(skill);
+    final boxes = progress.boxes;
+    final now = DateTime.now();
+    final routes = [
+      for (final route in practiceRoutes)
+        deck.playableSteps(route, profile, now, savedOnly: _savedOnly),
+    ];
+    final choice = await showDialog<LearningSkill>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(tr('Guided practice')),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Text(
+              '${tr('All editions')} · ${_skillLabel(skill)}\n'
+              '${tr('Review boxes')} · ${[for (final (i, n) in boxes.indexed) "${i + 1}: $n"].join(" · ")}',
+            ),
+          ),
+          if (progress.delayedAttempts > 0)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                '${tr('Unaided recall after at least 24 hours')} · '
+                '${progress.delayedCorrect}/${progress.delayedAttempts}',
+              ),
+            ),
+          for (final (i, steps) in routes.indexed) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 6),
+              child: Text(
+                i == 0 ? tr('Vocabulary practice') : tr('Grammar practice'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            if (steps.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text(tr('No playable reviews due in this scope.')),
+              ),
+            for (final step in steps)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(context, step),
+                child: Text(_skillLabel(step)),
+              ),
+          ],
+          SimpleDialogOption(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+        ],
+      ),
+    );
+    if (!mounted || choice == null || profile != shelf.learningProfile || deck != _deck) return;
+    await _start(shelf, profile, selectedSkill: choice);
+  }
+
+  Future<void> _start(Shelf shelf, LearningProfile profile, {LearningSkill? selectedSkill}) async {
     final deck = _deck!;
     final now = DateTime.now();
     final preferences = profile.preferences;
-    final skill = preferences.skill;
+    final skill = selectedSkill ?? preferences.skill;
     List<LearningExercise> queue;
     switch (skill) {
       case LearningSkill.spelling:
@@ -690,8 +764,10 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _pronounce(LearningWord word) async {
     final language = word.key.language;
+    final owner = ShelfScope.of(context).activeLearner;
     final voices = await localLearningVoices(language);
     if (!mounted) return;
+    if (owner != ShelfScope.of(context).activeLearner) return;
     if (voices.isEmpty) {
       _message(tr('No matching offline device voice is available.'));
       return;
@@ -713,8 +789,13 @@ class _LearnPageState extends State<LearnPage> {
                 ListTile(
                   title: Text(label),
                   leading: const Icon(Icons.volume_up),
+                  subtitle: Text(tr('Synthetic device speech')),
                   onTap: () async {
                     Navigator.pop(context);
+                    if (!mounted ||
+                        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+                      return;
+                    }
                     final played = await speakLearningWord(language, id, word.key.lemma);
                     if (!played && mounted) {
                       _message(tr('No matching offline device voice is available.'));
@@ -810,7 +891,14 @@ class _LearnPageState extends State<LearnPage> {
             const SizedBox(height: 10),
             if (e.skill == LearningSkill.recognition || e.skill == LearningSkill.production)
               Text(tr('Edition gloss'), style: Theme.of(context).textTheme.labelMedium),
-            Text(e.prompt, style: readingStyle(context, e.key.language, 27)),
+            Semantics(
+              liveRegion: true,
+              header: true,
+              key: ValueKey((_cursor, e.key.id, e.contextId)),
+              label:
+                  '${_skillLabel(e.skill)} · ${_cursor + 1}/${_queue.length} · $title · ${e.ref}',
+              child: Text(e.prompt, style: readingStyle(context, e.key.language, 27)),
+            ),
             if (e.skill == LearningSkill.spelling)
               Text(tr('Restore the exact source form, including its diacritics.')),
             if (e.skill == LearningSkill.morphology)
@@ -827,7 +915,11 @@ class _LearnPageState extends State<LearnPage> {
               Text(tr('Restore the exact form in this edition.')),
             const SizedBox(height: 12),
             if (_revealed) ...[
-              SelectableText(e.answer, style: Theme.of(context).textTheme.titleLarge),
+              Semantics(
+                liveRegion: true,
+                label: tr('Answer'),
+                child: SelectableText(e.answer, style: Theme.of(context).textTheme.titleLarge),
+              ),
               if (e.source case final source?)
                 TextButton.icon(
                   onPressed: () => unawaited(_openExample(shelf, deck, e.key, source)),
@@ -922,9 +1014,12 @@ class _LearnPageState extends State<LearnPage> {
             ),
           if (profile != null)
             PopupMenuButton<String>(
+              key: const ValueKey('learning-menu'),
               enabled: !_saving && !_loading,
               onSelected: (action) {
                 switch (action) {
+                  case 'practice':
+                    if (deck != null) unawaited(_practice(shelf, deck, profile));
                   case 'profile':
                     unawaited(_save('crispfolio-learning.json', jsonEncode(profile.toJson())));
                   case 'import':
@@ -960,6 +1055,8 @@ class _LearnPageState extends State<LearnPage> {
                 }
               },
               itemBuilder: (_) => [
+                if (deck != null && deck.analysed > 0)
+                  PopupMenuItem(value: 'practice', child: Text(tr('Guided practice'))),
                 PopupMenuItem(value: 'profile', child: Text(tr('Export private learning profile'))),
                 PopupMenuItem(value: 'import', child: Text(tr('Import learning profile'))),
                 if (deck != null) ...[
@@ -1120,38 +1217,11 @@ class _LearnPageState extends State<LearnPage> {
                             }
                           },
                     items: [
-                      DropdownMenuItem(
-                        value: LearningSkill.recognition,
-                        child: Text(tr('Word → meaning'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.production,
-                        child: Text(tr('Meaning → word'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.spelling,
-                        child: Text(tr('Spelling from context'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.diacritics,
-                        child: Text(tr('Diacritics'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.inflection,
-                        child: Text(tr('Inflected forms'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.principalParts,
-                        child: Text(tr('Principal parts'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.syntax,
-                        child: Text(tr('Syntax'), overflow: TextOverflow.ellipsis),
-                      ),
-                      DropdownMenuItem(
-                        value: LearningSkill.morphology,
-                        child: Text(tr('Morphology'), overflow: TextOverflow.ellipsis),
-                      ),
+                      for (final step in practiceRoutes.expand((route) => route))
+                        DropdownMenuItem(
+                          value: step,
+                          child: Text(_skillLabel(step), overflow: TextOverflow.ellipsis),
+                        ),
                     ],
                   ),
                 ),

@@ -49,6 +49,52 @@ Future<void> main(List<String> args) async {
     });
     final pack = Pack.open(result.pack.build());
     if (pack.passageCount < 1) throw StateError('empty pack: ${r['id']}');
+    if (r['reader_passages'] != null && pack.passageCount != r['reader_passages']) {
+      throw StateError('Reviewed passage count changed: ${r['id']}');
+    }
+    if (r['provider'] == 'sefaria' && r['source_structure'] != null) {
+      final source = jsonDecode(utf8.decode(raw)) as Map;
+      final allowed = <String>{}, required = <String>{};
+      final daf = (source['sectionNames'] as List?)?.firstOrNull == 'Daf';
+      final letters = RegExp(r'[\u05d0-\u05ea]');
+      final tags = RegExp(r'<[^>]*>');
+      bool hebrew(Object? node) => switch (node) {
+        final String s => letters.hasMatch(s.replaceAll(tags, '')),
+        final List xs => xs.any(hebrew),
+        final Map xs => xs.values.any(hebrew),
+        _ => false,
+      };
+      void record(List<String> path, Object? node) {
+        final ref = path.join('.');
+        if (!allowed.add(ref)) throw StateError('Ambiguous source reference: $ref');
+        if (hebrew(node)) required.add(ref);
+      }
+      void visit(Object? node, List<String> path, int depth) {
+        switch (node) {
+          case final List xs when daf && depth == 2:
+            record(path, xs);
+          case final List xs:
+            for (final (i, part) in xs.indexed) {
+              final slot = daf && depth == 0 ? '${i ~/ 2 + 1}${i.isEven ? 'a' : 'b'}' : '${i + 1}';
+              visit(part, [...path, slot], depth + 1);
+            }
+          case final Map xs:
+            for (final entry in xs.entries) {
+              final name = '${entry.key}'.trim();
+              visit(entry.value, [...path, if (name.isNotEmpty) name], 0);
+            }
+          case final String text:
+            record(path, text);
+        }
+      }
+      visit(source['text'], [], 0);
+      final refs = List.generate(pack.refs.length, (i) => pack.refs[i]);
+      final actual = refs.toSet();
+      if (refs.length != actual.length || !allowed.containsAll(actual) || !actual.containsAll(required)) {
+        throw StateError('Source passage references shifted or lost: ${r['id']} '
+          'missing=${required.difference(actual).take(5)} unexpected=${actual.difference(allowed).take(5)}');
+      }
+    }
     if (r['provider'] == 'dicta') {
       final source = jsonDecode(utf8.decode(raw)) as Map;
       final allowed = (source['sourcePageNumbers'] as List).map((n) => '$n').toSet();
