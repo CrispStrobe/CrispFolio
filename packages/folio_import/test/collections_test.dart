@@ -1712,7 +1712,17 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(215));
+      expect(scta, hasLength(219));
+      final alias = bonaventure.singleWhere((w) => w.id == 'bonaventure.sentences-scta');
+      final witness = scta.singleWhere((w) => w.id == 'scta.bonaventurecommentary');
+      expect(alias.place, witness.place);
+      await expectLater(
+        named('bonaventure').entry(alias).build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          return utf8.encode('Different TEI');
+        }),
+        throwsFormatException,
+      );
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -1898,7 +1908,12 @@ void main() {
     for (final work in works) {
       final entry = collection.entry(work);
       expect(entry.info().licence.openCorpus, isTrue);
-      expect(entry.info().licence.storeSafe, isFalse);
+      final permissive = const {
+        'scta.lombardsententia-by',
+        'scta.lombardsententia-pd',
+        'scta.olivicommentary-pd',
+      }.contains(work.id);
+      expect(entry.info().licence.storeSafe, permissive);
       if (!work.place.startsWith('authors/')) {
         expect(work.id, isNot(anyOf('scta.plaoulcommentary', 'scta.plaoulreportatio')));
         continue;
@@ -1907,7 +1922,12 @@ void main() {
       expect(path, endsWith('/${work.language}-tei.xml'));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, hasLength(64));
-      expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
+      expect(
+        entry.info().licence.id,
+        permissive
+            ? anyOf('LicenseRef-Public-Domain', 'CC-BY-4.0')
+            : anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'),
+      );
       await expectLater(
         entry.build((uri, {range}) async {
           expect(uri.host, 'huggingface.co');
@@ -2095,7 +2115,7 @@ void main() {
     if (!generated_index.hasLtaExpansion) return;
     final collection = available.single;
     final works = await worksOf(collection);
-    expect(works, hasLength(98));
+    expect(works, hasLength(142));
     for (final work in works) {
       final entry = collection.entry(work);
       expect(entry.info().licence.id, 'CC-BY-NC-4.0');

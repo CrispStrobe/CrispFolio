@@ -2336,13 +2336,10 @@ final List<Collection> collections = [
     ],
     packs: (at: _correctedPacks, notes: const [_correctedNote]),
     build: (info, work, fetch) async {
-      if (work.place == 'scta:bonaventurecommentary') {
-        return importScta(
-          await fetch(
-            Uri.https('scta.info', '/api/corpus/v1/texts/bonaventurecommentary', {'format': 'xml'}),
-          ),
-          info,
-        );
+      if (work.id == 'bonaventure.sentences-scta') {
+        final source = await _verifiedWitness(work, fetch);
+        info.revision = work.place.split('|')[1];
+        return importScta(source, info);
       }
       return importOcr(await fetch(_mirrored(work.place)), info);
     },
@@ -3518,6 +3515,7 @@ final List<Collection> collections = [
         'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries '
         'and Texts Archive (SCTA)',
     licence: 'CC-BY-NC-SA-4.0',
+    licenceSummary: 'Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection',
     credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
     source: 'https://scta.info',
     notes: const [
