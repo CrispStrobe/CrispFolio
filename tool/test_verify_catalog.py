@@ -75,9 +75,8 @@ class CatalogAudit(unittest.TestCase):
         index = (verify_catalog.SRC / "works" / "scta.g.dart").read_text()
         offered = {cells[0]: cells[6] for line in index.splitlines()
                    if len(cells := line.split("\t")) >= 7}
-        for withheld in ("scta.hiltalingencommentary", "scta.dinkelsbuhllectura"):
-            self.assertNotIn(withheld, offered)
-        for filtered in ("scta.plaoulcommentary", "scta.plaoulreportatio"):
+        self.assertNotIn("scta.dinkelsbuhllectura", offered)
+        for filtered in ("scta.hiltalingencommentary", "scta.plaoulcommentary", "scta.plaoulreportatio"):
             self.assertTrue(offered[filtered].startswith("authors/"))
             self.assertIn(filtered, rows)
         receipts = json.loads(Path("tool/medieval_witness_published.json").read_text())
@@ -86,12 +85,15 @@ class CatalogAudit(unittest.TestCase):
             for receipt in receipts for item in receipt["files"]
             if item["id"] == "scta.bonaventurecommentary"
         ])
-        batch = json.loads(Path("tool/medieval_scta_doctrina_published.json").read_text())
-        self.assertEqual(len(batch["files"]), 8)
-        for item in batch["files"]:
-            with self.subTest(work=item["id"]):
-                self.assertEqual(rows[item["id"]], (
-                    batch["revision"], item["path"], item["sha256"], item["licence"]))
+        for name in ("doctrina", "sentences"):
+            batch = json.loads(Path(f"tool/medieval_scta_{name}_published.json").read_text())
+            self.assertTrue(batch["files"])
+            for item in batch["files"]:
+                with self.subTest(work=item["id"]):
+                    if item["id"] == "scta.hiltalingencommentary":
+                        self.assertEqual(item["components"], 27)
+                    self.assertEqual(rows[item["id"]], (
+                        batch["revision"], item["path"], item["sha256"], item["licence"]))
 
     def test_wroot_pins_and_licences_match_publication_receipt(self):
         receipt = json.loads(Path("tool/wroot_bonaventure_published.json").read_text())

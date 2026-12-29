@@ -383,13 +383,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tapping any word column in InterlinearText selects its exact token', (tester) async {
+  testWidgets('enabling accessibility exposes word buttons on an already painted row', (
+    tester,
+  ) async {
     final pack = Pack.open(
-      (PackBuilder(info('gr', 'grc', 'bible'))
-            ..passage('JHN.1.1')
-            ..token('ἐν', after: ' ')
-            ..token('ἀρχῇ', after: ' ')
-            ..token('λόγος', after: '.'))
+      (PackBuilder(info('ar', 'ar', 'plain'))
+            ..passage('1')
+            ..token('النبوة'))
           .build(),
     );
     final tapped = <int>[];
@@ -405,9 +405,54 @@ void main() {
         ),
       ),
     );
-    await tapInterlinear(tester, 'ἐν');
-    await tapInterlinear(tester, 'archē');
-    await tapInterlinear(tester, 'λόγος.');
-    expect(tapped, [0, 1, 2]);
-  });
+    expect(find.text('النبوة'), findsNothing);
+    await tapInterlinear(tester, 'النبوة');
+    final handle = tester.ensureSemantics();
+    try {
+      await tester.pumpAndSettle();
+      expect(find.text('النبوة'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('النبوة')), findsWidgets);
+      await tester.tap(find.text('النبوة'));
+    } finally {
+      handle.dispose();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('النبوة'), findsNothing);
+    await tapInterlinear(tester, 'النبوة');
+    expect(tapped, [0, 0, 0]);
+  }, semanticsEnabled: false);
+
+  for (final accessible in [false, true]) {
+    testWidgets(
+      'tapping any word column in InterlinearText selects its exact token (semantics $accessible)',
+      (tester) async {
+        final pack = Pack.open(
+          (PackBuilder(info('gr', 'grc', 'bible'))
+                ..passage('JHN.1.1')
+                ..token('ἐν', after: ' ')
+                ..token('ἀρχῇ', after: ' ')
+                ..token('λόγος', after: '.'))
+              .build(),
+        );
+        final tapped = <int>[];
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: InterlinearText(
+                pack: pack,
+                units: interlinear(pack, 0),
+                size: 18,
+                onWord: tapped.add,
+              ),
+            ),
+          ),
+        );
+        await tapInterlinear(tester, 'ἐν');
+        await tapInterlinear(tester, 'archē');
+        await tapInterlinear(tester, 'λόγος.');
+        expect(tapped, [0, 1, 2]);
+      },
+      semanticsEnabled: accessible,
+    );
+  }
 }

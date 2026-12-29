@@ -285,14 +285,19 @@ Future<void> tapWord(WidgetTester tester, String word) async {
   await tester.pumpAndSettle();
 }
 
-/// Global rectangles of painted [InterlinearText] lines equal to [text].
+/// Measure the visible line in either the canvas or accessible widget tree.
+/// Scope both searches to the reader so matching words in study tools do not count.
 List<Rect> interlinearRects(WidgetTester tester, String text) {
-  final root = tester.binding.rootElement;
-  if (root == null) return const [];
-  return InterlinearText.lineRectsOf(root, text);
+  final rows = find.byType(InterlinearText);
+  final labels = find.descendant(of: rows, matching: find.text(text, findRichText: true));
+  return [
+    for (final row in rows.evaluate()) ...InterlinearText.lineRectsOf(row, text),
+    for (final box in tester.renderObjectList<RenderBox>(labels))
+      box.localToGlobal(Offset.zero) & box.size,
+  ];
 }
 
-/// Taps the painted [InterlinearText] line equal to [text].
+/// Tap a visible line, including transliterations and translations.
 Future<void> tapInterlinear(WidgetTester tester, String text, {int index = 0}) async {
   final rects = interlinearRects(tester, text);
   expect(rects.length, greaterThan(index), reason: 'No interlinear line "$text" at index $index');
