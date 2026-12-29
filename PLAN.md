@@ -1,5 +1,22 @@
 # Historical texts and scholarly reading
 
+## Early Islamic Works (EIW) — catalogue and manuscript evidence
+
+Active acquisition and implementation lanes (2026-12-29). Source: https://islamicworks.vercel.app/dataset and /about. Metadata CC BY 4.0; third-party editions, translations and images retain separate rights. Prefer high-quality born-digital texts. Keep GitHub CI minimal, publish cleared data to cstr/crispfolio-sources and verify immutable pins.
+
+- [ ] EIW-01: Import all five JSONL datasets against a single manifest; validate counts, sizes, identifiers and checksums; preserve source URLs and provenance; publish Tier A metadata.
+- [ ] EIW-02: Reconcile author/work/edition IDs with existing shelf using explicit aliases and reviewable matches; retain unresolved/lost works as metadata only.
+- [ ] EIW-03: Acquire missing high-quality Arabic editions, prioritizing al-Aṣl, al-Umm, Ġarīb al-ḥadīṯ and al-Rassī; validate edition rights, remove editorial paratext where appropriate, preserve OpenITI structure/page IDs, publish and pin eligible Tier B separately.
+- [ ] EIW-04: General manuscript-to-passage data model with holding, shelfmark, evidence kind, range precision, date bounds/method, attribution, and split-codex relationships; distinguish coverage from readings.
+- [ ] EIW-05: Quran witness lookup and coverage explorer with sūra/āya, counts, date bounds, script, material, holding and provenance filters; exclude outer limits from exact counts.
+- [ ] EIW-06: Verify historical translations and align by passage with explicit omissions, reorderings and recension differences; start with Medina constitution, farewell sermon and Bānat Suʿād.
+- [ ] EIW-07: Acquire cleared facsimiles, prioritize Leiden Or. 298, link PERF 731 and PERF 665 to existing reader passages and Raqqāda to al-Aṣl; verify shelfmarks and each image licence separately.
+- [ ] EIW-08: Import physical evidence and link inscriptions, papyri, coins and monuments to Quran/hadith passages with sources and relationship type.
+- [ ] EIW-09: Link fragments, quotations, recensions, uncertain attributions and lost works; distinguish al-Warrāq, al-Rassī and al-Ǧāḥiẓ polemics.
+- [ ] EIW-10: Add chronological and geographic discovery, AH/CE and uncertain date filters, attribution and preservation filters.
+- [ ] EIW-11: Repeatable incremental sync, stable IDs, reproducible hash and licence audit, offline tests and immutable HF URLs. Never treat catalogue licence as text/image clearance.
+
+
 ## Scholarly reader sprint
 
 Work in the order below. Use this file for priorities, the [field checklists](docs/PLAN.md)
