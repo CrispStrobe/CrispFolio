@@ -5,6 +5,42 @@ import 'latin_verbs.dart';
 typedef LatinHint = ({String lemma, String gloss, String? article});
 
 const _glosses = <String, (String, String, String, String?)>{
+  'anterior': ('earlier, in front', 'früher, vorderer', 'antérieur, de devant', '003368'),
+  'interior': ('inner, more inward', 'innerer, weiter innen', 'intérieur, plus profond', '027018'),
+  'intimus': ('innermost, most intimate', 'innerster, vertrautester', 'le plus intime', '027248'),
+  'prius': ('before, earlier', 'zuvor, eher', 'auparavant, plus tôt', '040417'),
+  'prior': (
+    'earlier, first of two',
+    'früher, der erste von zweien',
+    'antérieur, premier des deux',
+    '040405',
+  ),
+  'pessimus': (
+    'worst, very bad',
+    'schlechtester, sehr schlecht',
+    'le pire, très mauvais',
+    '037867',
+  ),
+  'summus': ('highest, greatest', 'höchster, größter', 'le plus haut, suprême', '049145'),
+  'proximus': (
+    'nearest, next, neighbor',
+    'nächster, Mitmensch',
+    'le plus proche, prochain',
+    '041257',
+  ),
+  'intra': ('within, inside', 'innerhalb, innen', 'à l’intérieur', '027270'),
+  'turibulum': ('censer', 'Räuchergefäß', 'encensoir', '052388'),
+  'heredito': ('inherit', 'erben', 'hériter', '023037'),
+  'superumerale': (
+    'ephod, a priestly vestment',
+    'Efod, ein Priestergewand',
+    'éphod, vêtement sacerdotal',
+    '049299',
+  ),
+  'rugio': ('roar, bellow', 'brüllen, dröhnen', 'rugir, mugir', '044184'),
+  'pertranseo': ('pass through, go by', 'durchqueren, vorübergehen', 'traverser, passer', '037756'),
+  'Magdalena': ('Magdalene, of Magdala', 'Magdalena, aus Magdala', 'Madeleine, de Magdala', null),
+  'Nathinæi': ('temple servants', 'Tempeldiener', 'serviteurs du Temple', null),
   'ephi': (
     'ephah, a dry measure',
     'Efa, ein Hohlmaß für Schüttgut',
@@ -243,6 +279,8 @@ LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
   for (final lemma in lemmas) {
     final key = switch (fold(lemma, 'la')) {
       'assumo' => 'adsumo',
+      'superhumerale' => 'superumerale',
+      'magdalene' => 'magdalena',
       'adflictio' => 'afflictio',
       'gazophylachium' => 'gazophylacium',
       final other => other,
@@ -263,6 +301,7 @@ LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
+  'interiusAdv': ('intra', 'further inside', 'weiter innen', 'plus à l’intérieur', '027270'),
   'dicere': ('dīcere', 'say, speak', 'sagen, sprechen', 'dire, parler', '015693'),
   'dicare': ('dicāre', 'dedicate, consecrate', 'widmen, weihen', 'dédier, consacrer', '015692'),
   'legere': ('legere', 'read, gather', 'lesen, sammeln', 'lire, recueillir', '028822'),
@@ -301,6 +340,13 @@ LatinHint _setim(String pos, String language) {
 /// syntax reorders the readings. No article is chosen on frequency alone.
 String? latinSenseForReading(String word, LatinReading reading, String language) {
   final lemma = reading.lemma;
+  if (lemma == 'intra' && reading.pos == 'adv' && reading.features == 'Degree=Cmp') {
+    return _localizedSenses(['interiusAdv'], language).single.gloss;
+  }
+  if ((reading.pos == 'adj' && (lemma == 'interior' || lemma == 'prior')) ||
+      (reading.pos == 'adv' && lemma == 'prius')) {
+    return latinReadingHint([lemma], language)?.gloss;
+  }
   if (lemma == 'setim' || lemma == 'Setim') return _setim(reading.pos, language).gloss;
   if ((lemma == 'populus' || lemma == 'batus') && reading.pos == 'noun') {
     return _localizedSenses([
@@ -324,6 +370,27 @@ List<LatinHint> latinWordHints(
   String? predictedLemma,
   String? morphology,
 }) {
+  final surface = fold(word, 'la');
+  if (surface == 'prius' && lemma == null) {
+    final keys = readings
+        .where((r) => r.pos == 'adv' || r.pos == 'adj')
+        .map((r) => r.lemma)
+        .toSet();
+    if (keys.isNotEmpty) {
+      return [
+        for (final key in keys) ?latinReadingHint([key], language),
+      ];
+    }
+  }
+  if (surface == 'interius') {
+    final keys = lemma == null ? readings.map((r) => r.lemma).toSet() : {fold(lemma, 'la')};
+    if (keys.contains('intra')) {
+      return [
+        if (keys.contains('interior')) latinReadingHint(['interior'], language)!,
+        ..._localizedSenses(['interiusAdv'], language),
+      ];
+    }
+  }
   if (fold(lemma ?? word, 'la') == 'setim') {
     final positions = readings.map((r) => r.pos).toSet();
     if (positions.isEmpty) positions.addAll(['noun', 'name']);

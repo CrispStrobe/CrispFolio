@@ -9,12 +9,26 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final words = pack.layer('text')!;
   final word = words.value(token);
   final readings = latinReadings(word);
-  if (fold(word, 'la') != 'setim' ||
+  final key = fold(word, 'la');
+  if ((key != 'setim' && key != 'magdalene') ||
       token == pack.start(pack.passageOf(token)) ||
       pack.layer('after')!.value(token - 1).trim().isNotEmpty) {
     return readings;
   }
-  final pos = switch (fold(words.value(token - 1), 'la')) {
+  final previous = fold(words.value(token - 1), 'la');
+  if (key == 'magdalene') {
+    // Prefer agreement with the adjacent name, keeping alternatives
+    // available for other constructions and for the syntax model.
+    final preferred = switch (previous) {
+      'mariae' => 'Dat',
+      'maria' => 'Nom',
+      _ => null,
+    };
+    if (preferred == null) return readings;
+    bool agrees(LatinReading r) => r.features.startsWith('Case=$preferred|');
+    return [...readings.where(agrees), ...readings.where((r) => !agrees(r))];
+  }
+  final pos = switch (previous) {
     'ligna' || 'lignaque' || 'lignis' || 'lignorum' || 'lignum' || 'ligno' => 'noun',
     'de' => 'name',
     _ => null,

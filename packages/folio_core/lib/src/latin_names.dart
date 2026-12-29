@@ -103,11 +103,32 @@ Map<String, List<LatinNameReading>> _index() {
     'Abinadab', 'Giezi', 'Jahiel', 'Sobal', 'Bethsabee', 'Bethsan',
     'Berzellai', 'Arphaxad', 'Mageddo', 'Seth', 'Beelzebub', 'Dibon',
     'Phacee', 'Lamech', 'Japheth', 'Cadesbarne',
+    'Ela', 'Sur', 'Zara', 'Jemini', 'Salmana', 'Joachin', 'Mambre', 'Cenez',
+    'Her', 'Jazer', 'Dabir', 'Zebee', 'Baana', 'Siba', 'Cedron', 'Chusai',
+    'Hanani', 'Rasin', 'Samma', 'Zambri', 'Salmanasar', 'Galgal',
   ]) {
     add(name, name);
   }
-  // A Hebrew spelling alone need not indicate the case. In particular
-  // Manasse occurs as a subject, as a dependent of caput, and after prepositions.
+  // Magdalene is the spelling in both Maria Magdalene (John 20:1)
+  // and Mariæ Magdalene (Mark 16:9). WORDS indexes the name as Magdalena.
+  add('Magdalene', 'Magdalena', 'Nom Dat');
+
+  // Record oblique forms individually where a full paradigm would
+  // introduce unattested names. Galgalis follows in or de in the text.
+  add('Cedronem', 'Cedron', 'Acc');
+  add('Galgalis', 'Galgala', 'Abl', 'Plur');
+  add('Romeliæ', 'Romelias', 'Gen');
+  add('Athalia', 'Athalia', 'Nom');
+  add('Athaliæ', 'Athalia', 'Gen');
+  add('Nehemias', 'Nehemias', 'Nom');
+  add('Nehemiæ', 'Nehemias', 'Gen');
+  add('Nehemia', 'Nehemias', 'Abl');
+  // The plural designation for the temple servants in Ezra and Nehemiah.
+  add('Nathinæi', 'Nathinæi', 'Nom', 'Plur');
+  add('Nathinæis', 'Nathinæi', 'Dat Abl', 'Plur');
+  add('Nathinæos', 'Nathinæi', 'Acc', 'Plur');
+  add('Nathinæorum', 'Nathinæi', 'Gen', 'Plur');
+
   add('Baalim', 'Baal');
   add('Euphraten', 'Euphrates', 'Acc');
   add('Joppe', 'Joppe');
@@ -121,6 +142,8 @@ Map<String, List<LatinNameReading>> _index() {
   add('Moabitas', 'Moabita', 'Acc', 'Plur');
   add('Moabitæ', 'Moabita', 'Nom Voc', 'Plur');
   add('Moabitæ', 'Moabita', 'Gen Dat');
+  // A Hebrew spelling alone need not indicate the case. In particular
+  // Manasse occurs as a subject, as a dependent of caput, and after prepositions.
   add('Manasse', 'Manasses');
   add('Manassen', 'Manasses', 'Acc');
   add('Israëli', 'Israël', 'Dat');
@@ -205,6 +228,7 @@ Map<String, List<LatinNameReading>> _index() {
     add('${stem}am', lemma, 'Acc');
   }
   for (final stem in const [
+    'Eleazar',
     'Elise',
     'Liban',
     'Antioch',

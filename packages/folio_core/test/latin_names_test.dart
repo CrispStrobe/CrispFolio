@@ -20,6 +20,29 @@ void main() {
 
   test('Hebrew names preserve bare forms and ambiguous Latin alternatives', () {
     for (final name in [
+      'Ela',
+      'Sur',
+      'Zara',
+      'Jemini',
+      'Salmana',
+      'Joachin',
+      'Mambre',
+      'Cenez',
+      'Her',
+      'Jazer',
+      'Dabir',
+      'Zebee',
+      'Baana',
+      'Siba',
+      'Cedron',
+      'Chusai',
+      'Hanani',
+      'Rasin',
+      'Samma',
+      'Zambri',
+      'Salmanasar',
+      'Galgal',
+      'Eleazar',
       'Aroër',
       'Cariathiarim',
       'Masphath',
@@ -52,6 +75,20 @@ void main() {
 
   test('attested names and peoples respect case, number and spelling', () {
     for (final (word, lemma, features) in [
+      ('Romeliae', 'Romelias', 'Case=Gen|Number=Sing'),
+      ('Athalia', 'Athalia', 'Case=Nom|Number=Sing'),
+      ('Athaliæ', 'Athalia', 'Case=Gen|Number=Sing'),
+      ('Nehemias', 'Nehemias', 'Case=Nom|Number=Sing'),
+      ('Nehemiæ', 'Nehemias', 'Case=Gen|Number=Sing'),
+      ('Nehemia', 'Nehemias', 'Case=Abl|Number=Sing'),
+      ('Cedronem', 'Cedron', 'Case=Acc|Number=Sing'),
+      ('Galgalis', 'Galgala', 'Case=Abl|Number=Plur'),
+      ('Eleazari', 'Eleazarus', 'Case=Gen|Number=Sing'),
+      ('Eleazarum', 'Eleazarus', 'Case=Acc|Number=Sing'),
+      ('Nathinæi', 'Nathinæi', 'Case=Nom|Number=Plur'),
+      ('Nathinaeis', 'Nathinæi', 'Case=Abl|Number=Plur'),
+      ('Nathinæos', 'Nathinæi', 'Case=Acc|Number=Plur'),
+      ('Nathinæorum', 'Nathinæi', 'Case=Gen|Number=Plur'),
       ('Philisthaeos', 'Philisthæus', 'Case=Acc|Number=Plur'),
       ('Medorum', 'Medus', 'Case=Gen|Number=Plur'),
       ('Chananæum', 'Chananæus', 'Case=Acc|Number=Sing'),
@@ -86,6 +123,8 @@ void main() {
 
   test('oblique forms keep all plausible singular cases', () {
     for (final (word, lemma, cases) in [
+      ('Magdalene', 'Magdalena', ['Nom', 'Dat']),
+      ('Eleazaro', 'Eleazarus', ['Dat', 'Abl']),
       ('Libano', 'Libanus', ['Dat', 'Abl']),
       ('Jojadæ', 'Jojada', ['Gen', 'Dat']),
       ('Sarviae', 'Sarvia', ['Gen', 'Dat']),

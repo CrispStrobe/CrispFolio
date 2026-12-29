@@ -64,6 +64,8 @@ def lemma_for(stems, pos, code, kind):
             ending += "r"
         if code == "72":
             first = stems[1]
+    elif pos == "ADJ" and code == "00":
+        ending = {"COMP": "or", "SUPER": "mus"}[kind]
     elif pos == "N" and code == "24" and kind == "N":
         ending = "um"
     elif pos == "PRON" and code.startswith("1"):
@@ -150,25 +152,40 @@ BIBLICAL_F = {
         "buccella", "contritio", "dilectio", "habitaculum", "hebdomada",
         "incredulitas", "ephi", "hin", "gomor", "batus",
     },
+    "V": {"rugio"},
     "ADJ": {"azymus", "leviticus", "muratus", "occidentalis", "odibilis"},
 }
 
 
 def entries(lines):
+    standalone = []
     for line in lines:
         fields = line[76:100].split()
         if not fields or fields[0] not in POS:
             continue
         pos = fields[0]
         freq = line[106]
-        if freq not in "ABCDEF" or (freq == "F" and pos not in BIBLICAL_F):
+        # Class N is normally excluded. The Clementine text has both
+        # pertransivit and pertransiit, matching this specific eo compound.
+        reviewed = freq == "N" and pos == "V" and line[:19].strip() == "pertranse"
+        if not reviewed and (freq not in "ABCDEF" or (freq == "F" and pos not in BIBLICAL_F)):
             continue
         stems = tuple(line[i : i + 19].strip().lower() for i in range(0, 76, 19))
+        if pos == "ADV" and stems[:2] == ("intra", "interius"):
+            standalone.append((stems, pos, "", "COMP", freq))
         if pos not in SLOTS:
             yield stems, pos, "", "", freq
             continue
         code, kind = "".join(fields[1:3]), fields[3]
         if freq == "F" and lemma_for(stems, pos, code, kind) not in BIBLICAL_F[pos]:
+            continue
+        # Degree-only entries put their stem in slot one. Only connect
+        # reviewed articles without a corresponding positive paradigm.
+        if pos == "ADJ" and code == "00" and kind in ("COMP", "SUPER"):
+            if lemma_for(stems, pos, code, kind) in {
+                "anterior", "interior", "prior", "intimus", "pessimus", "summus", "proximus"
+            }:
+                standalone.append((stems, pos, code, kind, freq))
             continue
         # ORD records carry the ordinal in slot one. Mixed numeral
         # records use slot two, and slot four for the adverbial stem.
@@ -223,6 +240,7 @@ def entries(lines):
     yield ("huiusmodi", "", "", ""), "ADJ", "99", "POS", "D"
     yield ("gazophylaci", "gazophylaci", "", ""), "N", "22", "N", "E"
     yield ("hujuscemodi", "", "", ""), "ADJ", "99", "POS", "D"
+    yield from standalone
 
 
 def quantity(code, ending, tags):
@@ -274,7 +292,9 @@ def generate(lines, rules):
         if "zzz" in lemma or not (lemma.isascii() and lemma.isalpha()):
             continue
         forms = defaultdict(set)
-        if not code or code == "99" or (pos == "NUM" and code == "20"):
+        if pos == "ADV" and kind == "COMP":
+            forms[stems[1]].add(("", "Degree=Cmp"))
+        elif not code or code == "99" or (pos == "NUM" and code == "20"):
             forms[stems[0]].add(("", ""))
         else:
             for rule in dict.fromkeys((code, code[0] + "0", "00")):
@@ -290,6 +310,10 @@ def generate(lines, rules):
                         and tags[3] == "PERF"
                     ):
                         continue
+                    if pos == "ADJ" and code == "00":
+                        if tags[3] != kind:
+                            continue
+                        slot = 0
                     stem = stems[slot]
                     if stem == "zzz" or (not stem and lemma != "sum"):
                         continue
@@ -317,6 +341,14 @@ def generate(lines, rules):
             for stem, variants in list(forms.items()):
                 if stem.startswith("adsum"):
                     forms["as" + stem[2:]].update(variants)
+        # Preserve the WORDS lemma and inflections for Vulgate spellings.
+        if pos == "N" and lemma == "superumerale":
+            for stem, variants in list(forms.items()):
+                forms[stem.replace("superu", "superhu", 1)].update(variants)
+        if (pos, lemma) in {("V", "heredito"), ("N", "turibulum")}:
+            for stem, variants in list(forms.items()):
+                variant = "hae" + stem[2:] if lemma == "heredito" else "th" + stem[1:]
+                forms[variant].update(variants)
         # Only selected fourth-declension nouns take -ubus.
         if pos == "N" and code == "41" and lemma in {"tribus", "arcus", "lacus", "artus", "quercus"}:
             for case in ("DAT", "ABL"):
