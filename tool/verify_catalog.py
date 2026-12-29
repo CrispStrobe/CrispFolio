@@ -24,7 +24,8 @@ WITNESS_PREFIXES = (
     "lta-annotated.", "medieval-tei-research.lta-", "author-expansion.", "otzar-",
 )
 DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"}
-CHECK_LICENCE = HQ | DIGEST_FIRST | {
+REVISION_FIRST = {"mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
+CHECK_LICENCE = HQ | DIGEST_FIRST | REVISION_FIRST | {
     "author_expansion", "otzar_etext_a", "otzar_etext_b", "otzar_dicta",
     "reformed_library_a", "reformed_library_b", "ref_transcriptions", "zwingli_oll",
     "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
@@ -51,7 +52,7 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if key.startswith(WITNESS_PREFIXES):
+            if name in REVISION_FIRST or key.startswith(WITNESS_PREFIXES):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra

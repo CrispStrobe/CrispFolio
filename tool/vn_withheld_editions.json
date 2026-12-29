@@ -5,22 +5,23 @@
   "inventory_rows": 694,
   "inventory_states": {
     "access-denied": 8,
-    "candidate": 85,
     "existing-original": 309,
     "existing-paired": 40,
     "export-error": 16,
-    "hold": 55,
+    "hold": 59,
     "incomplete": 24,
-    "published-verified": 152,
-    "rights-review": 5
+    "published-verified": 159,
+    "reviewed-for-publication": 1,
+    "rights-review": 5,
+    "scripture-compared": 73
   },
-  "uninspected_candidates": 85,
+  "uninspected_candidates": 0,
   "counts": {
     "access-blocked": 8,
     "export-invalid": 16,
     "incomplete": 24,
     "legacy-reader-hold": 2,
-    "rights-hold": 55,
+    "rights-hold": 59,
     "rights-review": 5
   },
   "records": [
@@ -1164,6 +1165,30 @@
       "alternative_status": "unresolved"
     },
     {
+      "slug": "correctorium-fratris-thomae",
+      "language": "en",
+      "author": "William de la Mare",
+      "title": "Correctorium fratris Thomae",
+      "work_url": "https://veteranovis.org/works/correctorium-fratris-thomae",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Simpson redistribution permission does not establish an open grant for adaptation.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_sources": [
+        {
+          "id": "src-simpson-correctorium-en",
+          "title": "William de la Mare, Corrective of Brother Thomas, trans. Peter L. P. Simpson",
+          "url": "https://www.aristotelophile.com/Books/Translations/DelaMare%20format.pdf",
+          "licence_code": "redistribution_permission",
+          "licence_url": "https://www.aristotelophile.com/Books/Translations/COPYRIGHT%20NOTICE1.pdf",
+          "basis": "open_license",
+          "credit": "English translation by Peter L. P. Simpson (aristotelophile.com), used by his permission; the Latin follows its paragraphs. Copyright remains with the translator."
+        }
+      ],
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
       "slug": "cursus-philosophicus-thomisticus-prima-pars-artis-logicae",
       "language": "en",
       "author": "John of St. Thomas",
@@ -1552,6 +1577,38 @@
     },
     {
       "slug": "elementatio-theologica-proclus",
+      "language": "en",
+      "author": "Proclus",
+      "title": "Elementatio theologica",
+      "work_url": "https://veteranovis.org/works/elementatio-theologica-proclus",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Quarantined Dodds base edition. Section scope unresolved.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC-BY-4.0",
+      "reported_sources": [
+        {
+          "id": "src-schola-ai-2026-proclus-elementatio-theologica-en",
+          "title": "Original AI-assisted English translation of Proclus, Elements of Theology, propositions 1-65, made from the Greek (2026)",
+          "url": "https://veteranovis.org",
+          "licence_code": "CC-BY-4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "basis": "own_contribution",
+          "credit": "Original AI-assisted English translation by Vetera Novis (veteranovis.org); pending human editorial review."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC-BY-4.0",
+        "file": "authors/proclus/works/elementatio-theologica-proclus/vetera-novis/grc-tei.xml",
+        "sha256": "e5557ba3ed23191a2ef12b68ba4b96987f0ccf990cceaaa46caed298a4dbf297",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "elementatio-theologica-proclus",
       "language": "la",
       "author": "Proclus",
       "title": "Elementatio theologica",
@@ -1792,6 +1849,38 @@
         }
       ],
       "alternative_status": "leads-recorded"
+    },
+    {
+      "slug": "la-evolucion-homogenea-del-dogma-catolico",
+      "language": "en",
+      "author": "Francisco Marín-Sola",
+      "title": "La evolución homogénea del dogma católico",
+      "work_url": "https://veteranovis.org/works/la-evolucion-homogenea-del-dogma-catolico",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "VN contribution declared public domain without attribution or a matching release basis.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "LicenseRef-Public-Domain",
+      "reported_sources": [
+        {
+          "id": "src-schola-marin-sola-evolucion-en",
+          "title": "English translation of Marín-Sola, *La evolución homogénea del dogma católico* (Introducción and Capítulo I), by Vetera Novis (AI-assisted, human-reviewed)",
+          "url": "https://veteranovis.org/works/la-evolucion-homogenea-del-dogma-catolico",
+          "licence_code": "public_domain",
+          "licence_url": null,
+          "basis": "own_contribution",
+          "credit": ""
+        }
+      ],
+      "existing_vn_original": {
+        "language": "es",
+        "licence": "LicenseRef-Public-Domain",
+        "file": "authors/francisco-marin-sola/works/la-evolucion-homogenea-del-dogma-catolico/vetera-novis/es-tei.xml",
+        "sha256": "63c54673ee3251b71abc2a033e1050ecfcf547be652aa80c471d93f818729f93",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
     },
     {
       "slug": "on-the-catechising-of-the-uninstructed",
@@ -3210,6 +3299,38 @@
         "licence": "CC0-1.0",
         "file": "authors/pseudo-thomas-aquinas/works/summa-totius-logicae-aristotelis/vetera-novis/la-tei.xml",
         "sha256": "8da4731170985cee9304d899b1ee01606f277139cf4814ac742aa4c7db5e4750",
+        "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
+      },
+      "alternatives": [],
+      "alternative_status": "unresolved"
+    },
+    {
+      "slug": "the-great-letter",
+      "language": "en",
+      "author": "Macarius of Egypt",
+      "title": "The Great Letter",
+      "work_url": "https://veteranovis.org/works/the-great-letter",
+      "catalogue_state": "hold",
+      "category": "rights-hold",
+      "reason": "Resolve rights of the underlying Staats 1984 critical text before reuse.",
+      "next_action": "Obtain explicit source rights, identity and attribution; otherwise seek an independent edition.",
+      "reported_licence": "CC0-1.0",
+      "reported_sources": [
+        {
+          "id": "src-macarius-great-letter-english-2026",
+          "title": "The Great Letter, English translation (submission 104)",
+          "url": "https://archive.org/details/macarius-the-great-great-letter-greek-source-edition-v-1-0",
+          "licence_code": "CC0-1.0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "basis": "own_contribution",
+          "credit": "New English translation supplied by the contributor under Vetera Novis's contributor terms, translated from the cited Greek source edition."
+        }
+      ],
+      "existing_vn_original": {
+        "language": "grc",
+        "licence": "CC0-1.0",
+        "file": "authors/macarius-of-egypt/works/the-great-letter/vetera-novis/grc-tei.xml",
+        "sha256": "09a3918bb452b722fff3399bff5a6832aa2d2b07bae0a8d363e2cb9a4f91c9d6",
         "note": "Already mirrored VN original, not an independent replacement or clearance of this translation."
       },
       "alternatives": [],

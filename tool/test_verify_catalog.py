@@ -121,6 +121,18 @@ class CatalogAudit(unittest.TestCase):
                       if key.startswith(prefix)]
             self.assertCountEqual(actual, expected)
 
+    def test_mtp_and_vn_revision_first_pins_follow_the_reader(self):
+        rows = {key: (rev, path, digest, licence)
+                for rev, key, path, digest, licence in verify_catalog.entries()}
+        for name in ("mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b",
+                     "vetera_library_a", "vetera_library_b"):
+            lines = (verify_catalog.SRC / "works" / f"{name}.g.dart").read_text().splitlines()
+            records = [line.split("\t") for line in lines if "\t" in line]
+            self.assertTrue(records)
+            for record in records:
+                path, rev, digest = record[6].split("|")
+                self.assertEqual(rows[record[0]], (rev, path, digest, record[7]))
+
     def test_digest_first_pins_follow_the_reader(self):
         rows = {key: (rev, path, digest, licence)
                 for rev, key, path, digest, licence in verify_catalog.entries()}

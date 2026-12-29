@@ -6,7 +6,7 @@ Per-language exclusions. Incomplete and unreviewed are not a finding of copyrigh
 
 Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, research-only, unknown, permission-limited or unverified component rights.
 
-**694 language rows; 110 exclusion records, 5 additional partial published witnesses, 85 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
+**694 language rows; 114 exclusion records, 5 additional partial published witnesses, 0 untouched candidates**. Untouched candidates are not rights holds; inspect them separately.
 
 | Category | Rows |
 |---|---:|
@@ -14,7 +14,7 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | export-invalid | 16 |
 | incomplete | 24 |
 | legacy-reader-hold | 2 |
-| rights-hold | 55 |
+| rights-hold | 59 |
 | rights-review | 5 |
 
 ## Edition-level register
@@ -77,6 +77,7 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Melchor Cano: De locis theologicis](https://veteranovis.org/works/cano-de-locis-theologicis) · `en` | rights-hold | The English contribution is CC0. Its parallel Latin uses the reading text of Juan Belda Plans (BAC 2006), checked against Salamanca W0031. The rights of the modern base and dependence of the translation need separate evidence. | Unresolved |
 | [Augustine of Hippo: City of God](https://veteranovis.org/works/city-of-god) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Augustine of Hippo: Confessions](https://veteranovis.org/works/confessions) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
+| [William de la Mare: Correctorium fratris Thomae](https://veteranovis.org/works/correctorium-fratris-thomae) · `en` | rights-hold | Simpson redistribution permission does not establish an open grant for adaptation. | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Prima Pars Artis Logicae](https://veteranovis.org/works/cursus-philosophicus-thomisticus-prima-pars-artis-logicae) · `en` | rights-hold | Underlying Reiser base/editorial rights need separate confirmation | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Secunda Pars Artis Logicae](https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-artis-logicae) · `en` | rights-hold | Underlying Reiser base/editorial rights need separate confirmation | Unresolved |
 | [John of St. Thomas: Cursus Philosophicus Thomisticus, Secunda Pars Philosophiae Naturalis](https://veteranovis.org/works/cursus-philosophicus-thomisticus-secunda-pars-philosophiae-naturalis) · `en` | rights-hold | Underlying Reiser base/editorial rights need separate confirmation | Unresolved |
@@ -89,11 +90,13 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Thomas Aquinas: De ente et essentia](https://veteranovis.org/works/de-ente-et-essentia) · `en` | rights-hold | missing explicit attribution/source: src-leonine-opuscula-iv-1976-de-ente | Unresolved |
 | [Giles of Rome: Theoremata de Esse et Essentia](https://veteranovis.org/works/de-esse-et-essentia) · `en` | rights-hold | VN English contribution CC BY; existing Latin companion has only generic VN credit, not an edition or underlying rights declaration. | Unresolved |
 | [Thomas Aquinas: De principiis naturae](https://veteranovis.org/works/de-principiis-naturae) · `en` | rights-hold | missing explicit attribution/source: src-schola-de-principiis-naturae-en; public-domain basis not explicit: src-schola-de-principiis-naturae-en; review undated public-domain edition: src-schola-de-principiis-naturae-en | Unresolved |
+| [Proclus: Elementatio theologica](https://veteranovis.org/works/elementatio-theologica-proclus) · `en` | rights-hold | Quarantined Dodds base edition. Section scope unresolved. | Unresolved |
 | [Proclus: Elementatio theologica](https://veteranovis.org/works/elementatio-theologica-proclus) · `la` | rights-hold | The declared source is modern Meiner Berthold (1984–2001); title specifies Moerbeke proofs 1–34, source ID and actual export specify 1–65. Public-domain medieval wording does not establish modern edition rights; obtain specific rights and scope. Greek companion is also held. | historical-edition-lead |
 | [Hilarin Felder: Apologeticae sive Theologiae Fundamentalis, Tomus II (Pars Altera): Demonstratio Catholica](https://veteranovis.org/works/felder-apologeticae-ii) · `en` | rights-hold | Both VN headers specify the 1920 Paderborn edition. The linked digitization apologeticaesive0012phil is catalogued as 1923. Confirm the specific edition and component identity before publication. | Unresolved |
 | [Pedro da Fonseca: Isagoge Philosophica](https://veteranovis.org/works/isagoge-philosophica) · `en` | rights-hold | The English AI translation is CC0. VN states the underlying Latin provenance was not recorded. Its correction notice covers house spelling. Verify a historical base before new reuse. | Unresolved |
 | [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `en` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-en-translation | existing-reader; independent-hf-verified |
 | [Bonaventure: Itinerarium mentis in Deum](https://veteranovis.org/works/itinerarium-mentis-in-deum) · `es` | rights-hold | missing explicit attribution/source: src-quaracchi-t5-1882-itinerarium-es-translation | permission-needed |
+| [Francisco Marín-Sola: La evolución homogénea del dogma católico](https://veteranovis.org/works/la-evolucion-homogenea-del-dogma-catolico) · `en` | rights-hold | VN contribution declared public domain without attribution or a matching release basis. | Unresolved |
 | [Augustine of Hippo: On the Catechising of the Uninstructed](https://veteranovis.org/works/on-the-catechising-of-the-uninstructed) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Augustine of Hippo: On the Trinity](https://veteranovis.org/works/on-the-trinity) · `en` | rights-hold | Historical NPNF translation already in the Fathers collection. CCEL consulted. Hold this digital rendering until any modern CCEL editorial additions and reuse terms are distinguished from the print. | Unresolved |
 | [Peter Lombard: Sentences, Books I–II](https://veteranovis.org/works/peter-lombard-sententiae-books-i-ii) · `en` | rights-hold | The CC0 translation expressly uses the 1971 Grottaferrata edition. English TEI also contains critical readings. Resolve modern editorial rights or obtain a translation based on a historical print. | Unresolved |
@@ -126,6 +129,7 @@ Tier A: PD/CC0/permissive. Tier B: explicit SA/NC/GPL grants, opt-in. No ND, res
 | [Thomas Aquinas: Summa Theologiae, Secunda Secundae](https://veteranovis.org/works/summa-theologiae-secunda-secundae) · `en` | rights-hold | 1916 English print and Project Gutenberg 18755 (Benziger 1947) with corrections and supplementation. Verify individual translator and supplement rights. The older Latin bibliography also points vol. X to IX. | Unresolved |
 | [Thomas Aquinas: Summa Theologiae, Tertia Pars](https://veteranovis.org/works/summa-theologiae-tertia-pars) · `en` | rights-hold | Project Gutenberg 19950 (Benziger 1947), including corrections and supplementation. Establish translator and supplement rights independently before redistribution. | Unresolved |
 | [Pseudo-Thomas Aquinas: Summa totius Logicae Aristotelis](https://veteranovis.org/works/summa-totius-logicae-aristotelis) · `pt` | rights-hold | missing explicit attribution/source: src-form-0e4f566fb012dac8; unrecognized source licence: src-form-0e4f566fb012dac8 CC0-1.0 | Unresolved |
+| [Macarius of Egypt: The Great Letter](https://veteranovis.org/works/the-great-letter) · `en` | rights-hold | Resolve rights of the underlying Staats 1984 critical text before reuse. | Unresolved |
 | [José Ángel García Cuadrado: Introducción a La sagrada doctrina de Domingo Báñez](https://veteranovis.org/works/garcia-cuadrado-introduccion-sagrada-doctrina) · `es` | rights-review | Exact edition rights not yet established; not a redistribution grant. | Unresolved |
 | [José Ángel García Cuadrado: Introducción a De bello de Domingo Báñez](https://veteranovis.org/works/garcia-cuadrado-introduccion-tratado-guerra) · `es` | rights-review | Exact edition rights not yet established; not a redistribution grant. | Unresolved |
 | [Heinrich Lennerz: De Deo uno](https://veteranovis.org/works/lennerz-de-deo-uno) · `en` | rights-review | Exact edition rights not yet established; not a redistribution grant. | Unresolved |

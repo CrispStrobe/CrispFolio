@@ -101,12 +101,15 @@ class TestVeteraLibraryIndex(unittest.TestCase):
                 af=ROOT/'vetera_library_alignment.json' if path.parent==ROOT else path.with_name(path.stem+'-alignment.json')
                 (root/af.relative_to(ROOT)).write_bytes(af.read_bytes());list(parallel_origins(path,reg))
             (root/'vetera_novis_works.json').write_bytes((ROOT/'vetera_novis_works.json').read_bytes())
-            (root/'vetera_library_revision.json').write_text(json.dumps({'schema':1,'releases':[{'registry_sha256':digest(raw),'hf_revision':f'{i+1:040x}'} for i,(_,raw,_) in enumerate(checked)]}))
+            companions = {r['original_registry_sha256']: r['parallel_original_evidence']['hf_revision']
+                          for _, _, reg in checked for r in reg['works'] if 'original_registry_sha256' in r}
+            (root/'vetera_library_revision.json').write_text(json.dumps({'schema':1,'releases':[{'registry_sha256':digest(raw),'hf_revision':companions.get(digest(raw), f'{i+1:040x}')} for i,(_,raw,_) in enumerate(checked)]}))
             a=list(rows('vetera-library-a',root));b=list(rows('vetera-library-b',root));allrows=a+b
             self.assertEqual(len({r[0] for r in allrows}),len(allrows))
             self.assertEqual(len([r for r in allrows if not r[0].endswith('-section-view')]),sum(len(reg['works']) for _,_,reg in checked))
             self.assertTrue(all('SA' not in r[7] and 'NC' not in r[7] for r in a))
             self.assertTrue(any(r[0].endswith('-section-view') and r[7]=='CC-BY-SA-4.0' for r in b))
+            self.assertEqual(sum('elementatio-physica-proclus-grc' in r[0] for r in allrows), 1)
             self.assertTrue(any('(partial)' in r[5] for r in a+b))
 
 if __name__=='__main__':unittest.main()
