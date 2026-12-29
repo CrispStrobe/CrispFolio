@@ -1,6 +1,6 @@
 part of 'crisp_nlp.dart';
 
-typedef _LatinSpan = ({int from, int to, String text, int leadBytes});
+typedef _LatinSpan = ({int from, int to, String text, String lead, String tail});
 
 // Unlike translation batches, keep clauses together across colons, semicolons
 // and line breaks. Preserve quotes on their own side of a sentence boundary.
@@ -60,7 +60,8 @@ List<_LatinSpan> _latinSentences(Pack pack, int passage) {
       from: from,
       to: t + 1,
       text: text.toString().trimRight(),
-      leadBytes: utf8.encode(lead).length,
+      lead: lead,
+      tail: gap.substring(0, cut).trimRight(),
     ));
     lead = gap.substring(cut).trimLeft();
     text = StringBuffer(lead);
@@ -86,6 +87,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
   final _readings = <String, List<LatinReading>>{};
   final _expanded = <int>{};
   bool _open = false;
+  bool _quantities = false;
   int? _page;
 
   int get _current {
@@ -143,6 +145,22 @@ class _LatinSentenceState extends State<_LatinSentence> {
               ],
             ),
           SelectableText(span.text, style: theme.titleMedium),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: Text(tr('Show long vowels')),
+            value: _quantities,
+            onChanged: (value) => setState(() => _quantities = value),
+          ),
+          if (_quantities) ...[
+            Text(
+              tr(
+                'Preview adds only marks shared by all readings. Unmarked vowels may still be long.',
+              ),
+              style: theme.bodySmall,
+            ),
+            SelectableText(_preview(span), style: theme.titleMedium),
+          ],
           const SizedBox(height: 8),
           Text(
             tr(
@@ -172,6 +190,23 @@ class _LatinSentenceState extends State<_LatinSentence> {
     );
   }
 
+  List<LatinReading> _candidates(String word) =>
+      _readings.putIfAbsent(word, () => latinReadings(word));
+
+  // Keep the original sentence for prediction and byte offsets. Only the
+  // preview uses quantity marks, including when a model reorders readings.
+  String _preview(_LatinSpan span) {
+    final words = _pack.layer('text')!, after = _pack.layer('after')!;
+    final preview = StringBuffer(span.lead);
+    for (var t = span.from; t < span.to; t++) {
+      final word = words.value(t);
+      preview
+        ..write(latinQuantityConsensus(word, _candidates(word)))
+        ..write(t + 1 == span.to ? span.tail : after.value(t));
+    }
+    return preview.toString();
+  }
+
   // The prediction has sentence-local UTF-8 offsets. Never attach a
   // neighbouring occurrence's prediction or reuse one for a split token.
   List<Widget> _words(BuildContext context, _LatinSpan span, List<Json>? tokens) {
@@ -180,13 +215,13 @@ class _LatinSentenceState extends State<_LatinSentence> {
         for (final (i, t) in tokens.indexed) (t['start'], t['end']): i,
     };
     final words = _pack.layer('text')!, after = _pack.layer('after')!;
-    var byte = span.leadBytes;
+    var byte = utf8.encode(span.lead).length;
     final rows = <Widget>[];
     for (var token = span.from; token < span.to; token++) {
       final word = words.value(token);
       final end = byte + utf8.encode(word).length;
       final i = byRange[(byte, end)];
-      final readings = _readings.putIfAbsent(word, () => latinReadings(word));
+      final readings = _candidates(word);
       final ranked =
           i != null && tokens != null && tokens[i]['text'] == word && readings.length > 1;
       rows.add(
@@ -218,6 +253,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     final lines = <String>{
       for (final reading in readings)
         [
+          if (_quantities) latinQuantityForm(word, reading),
           reading.lemma,
           trGrammar(explainWordClass(reading.pos)),
           if (reading.features.isNotEmpty) trGrammar(explainFeatures(reading.features)),

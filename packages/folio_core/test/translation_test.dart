@@ -681,6 +681,33 @@ void main() {
       expect(helped, greaterThan(130));
     });
 
+    test('global semantic alternatives can reject locally supported beads', () {
+      final all = translation([for (var i = 0; i < 150; i++) i], 7);
+      final matcher = TextMatcher(source, all, similarity: (i, j) => i == j ? .6 : 0)
+        ..run().forEach((_) {});
+      final navigation = matcher.sentences.toList();
+      // A distant competing reference can be stronger without changing the
+      // already chosen navigation beads or the local neighbourhood evidence.
+      matcher.similarity = (i, j) => i == j ? .6 : (j == (i + 15) % 150 ? .9 : 0);
+      final local = matcher.semanticMatches.toList();
+      expect(local, isNotEmpty);
+      expect(matcher.semanticMatchesWithAlternatives(radius: 4), local);
+      final global = matcher.semanticMatchesWithAlternatives(radius: null).toList();
+      expect(local.toSet().containsAll(global), isTrue);
+      expect(global.length, lessThan(local.length));
+      final anchors = matcher.semanticGlobalAnchors.toList();
+      expect(anchors.toSet().containsAll(global), isTrue);
+      for (var k = 1; k < anchors.length; k++) {
+        expect(anchors[k].from, greaterThanOrEqualTo(anchors[k - 1].to));
+        expect(anchors[k].start, greaterThanOrEqualTo(anchors[k - 1].end));
+      }
+      expect(matcher.sentences, navigation);
+      expect(
+        () => matcher.semanticMatchesWithAlternatives(radius: -1).toList(),
+        throwsArgumentError,
+      );
+    });
+
     test('the weak part of a result is named', () {
       // From the middle on, the translation is that of something else.
       final half = pack(info('t', 'de', references: 'plain'), {

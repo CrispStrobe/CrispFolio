@@ -82,3 +82,75 @@ void writeDiagnosticVectors(
   }
   return (vectors: vectors, truncated: truncated, digest: sha256.convert(raw).toString());
 }
+
+/// Continue an interrupted local diagnostic without re-encoding completed
+/// records. Validate the entire complete prefix before appending. Only a
+/// final unterminated record may be discarded, never a malformed full line.
+void resumeDiagnosticVectors(
+  File file,
+  List<String> texts,
+  Map<String, Object> identity,
+  ({Float32List vector, bool truncated}) Function(String) encode, {
+  bool Function(String)? requireUntruncated,
+}) {
+  if (!file.existsSync() || file.lengthSync() == 0) {
+    writeDiagnosticVectors(file, texts, identity, (text) {
+      final result = encode(text);
+      if (result.truncated && (requireUntruncated?.call(text) ?? false)) {
+        throw ArgumentError('Invalid vector resume record');
+      }
+      return result;
+    });
+    return;
+  }
+  final raw = file.readAsBytesSync();
+  final end = raw.lastIndexOf(10) + 1;
+  if (end == 0) throw ArgumentError('Incomplete vector identity');
+  final lines = const LineSplitter().convert(utf8.decode(raw.sublist(0, end)));
+  final header = jsonDecode(lines.first) as Map;
+  if (header.length != identity.length ||
+      !identity.entries.every((e) => header[e.key] == e.value) ||
+      lines.length > texts.length + 1 ||
+      lines.length == texts.length + 1 && end != raw.length) {
+    throw ArgumentError('Vector resume identity or count mismatch');
+  }
+  var dimension = 0;
+  void validate(int index, Float32List vector, bool truncated) {
+    if (dimension == 0) dimension = vector.length;
+    if (dimension == 0 ||
+        vector.length != dimension ||
+        vector.any((v) => !v.isFinite) ||
+        vector.every((v) => v == 0) ||
+        truncated && (requireUntruncated?.call(texts[index]) ?? false)) {
+      throw ArgumentError('Invalid vector resume record');
+    }
+  }
+
+  for (var i = 0; i < lines.length - 1; i++) {
+    final row = jsonDecode(lines[i + 1]) as Map;
+    if (row['index'] != i || row['truncated'] is! bool || row['vector'] is! List) {
+      throw ArgumentError('Invalid vector resume sequence');
+    }
+    validate(
+      i,
+      Float32List.fromList((row['vector'] as List).map((v) => (v as num).toDouble()).toList()),
+      row['truncated'] as bool,
+    );
+  }
+  final sink = file.openSync(mode: FileMode.append);
+  try {
+    sink.truncateSync(end);
+    sink.setPositionSync(end);
+    for (var i = lines.length - 1; i < texts.length; i++) {
+      final result = encode(texts[i]);
+      validate(i, result.vector, result.truncated);
+      sink.writeStringSync(
+        '${jsonEncode({'index': i, 'truncated': result.truncated, 'vector': result.vector})}\n',
+      );
+      // Keep every completed record available after a later interruption.
+      sink.flushSync();
+    }
+  } finally {
+    sink.closeSync();
+  }
+}

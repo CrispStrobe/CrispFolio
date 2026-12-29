@@ -125,6 +125,25 @@ void main() {
     expect(shelf.installedModels, isEmpty);
   });
 
+  testWidgets('Long vowel preview keeps punctuation and distinguishes ambiguous quantities', (
+    tester,
+  ) async {
+    const source = 'Fiat lux. «Creavit,  legimus!» Et facta est lux.';
+    final shelf = await _open(tester, _Offline(), source, 2);
+    final toggle = find.text('Show long vowels');
+    final preview = find.text('«Creāvit,  legimus!»');
+    expect(preview, findsNothing);
+    await tapVisible(tester, toggle);
+    expect(preview, findsOneWidget);
+    expect(find.text('«Creavit,  legimus!»'), findsOneWidget);
+    expect(find.textContaining('legimus · lego · verb · present'), findsOneWidget);
+    expect(find.textContaining('lēgimus · lego · verb · perfect'), findsOneWidget);
+    await tapVisible(tester, toggle);
+    expect(preview, findsNothing);
+    expect(find.textContaining('lēgimus'), findsNothing);
+    expect((await shelf.open('book')).passageText(0), source);
+  });
+
   testWidgets('numbered references stay with their clause', (tester) async {
     await _open(tester, _Offline(), 'Vide Ioan. 14:6 et cap. IV. Fiat lux.', 0);
     expect(find.text('Sentence 1 of 2'), findsOneWidget);
@@ -161,6 +180,8 @@ void main() {
     expect(models.inputs, isEmpty);
     expect(shelf.installedModels, isEmpty);
     expect(find.textContaining('These links can be wrong.'), findsOneWidget);
+    await tapVisible(tester, find.text('Show long vowels'));
+    expect(find.textContaining('creāvit'), findsWidgets);
     await tapVisible(tester, find.textContaining('and predict syntax'));
     expect(models.inputs, ['Deus creavit.']);
     expect(find.textContaining('subject   → 2. creavit'), findsOneWidget);

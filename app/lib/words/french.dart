@@ -1416,6 +1416,8 @@ const french = {
   'Role unspecified': 'Rôle indéterminé',
   'Suggestions ranked by CrispNLP syntax':
       'Suggestions classées selon la syntaxe prédite par CrispNLP',
+  'Show long vowels': 'Afficher les voyelles longues',
+  'Preview adds only marks shared by all readings. Unmarked vowels may still be long.': 'L’aperçu ajoute uniquement les macrons communs à toutes les analyses. Une voyelle sans macron peut aussi être longue.',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',
   'Next sentence': 'Phrase suivante',

@@ -53,14 +53,59 @@ use share-alike data and are outside the store build.
 
 ## Vowel length
 
-The suggested spelling marks known inflectional quantities. An unmarked
-stem vowel can have unknown length. The current [crisp-diacritics](https://github.com/CrispStrobe/crisp-diacritics)
-fonts supply Hebrew, Greek and Arabic marks. A Latin font would still
-need independent evidence for stem lengths and contextual decisions such
-as *legimus* versus *lēgimus*. Keep partial marks in the inspector until
-a permissive quantity lexicon and independent tests on prose and verse
-support an optional display layer. Verify copy, search and token offsets
-against the original before exporting any contextual substitutions.
+Open **Study this sentence** and turn on **Show long vowels**. The second
+line adds only macrons shared by all available readings at the same
+character position. Tap a word to compare individual readings. For
+example, *legimus* stays unmarked in the preview when present *legimus*
+and perfect *lēgimus* both fit. An ablative *terrā* can also appear beside
+nominative *terra*. The order of the suggestions does not resolve a
+difference in quantity.
+
+The display uses inflectional quantities, a small list of lemma-specific
+stems and selected case endings. See Allen and Greenough on
+[perfect stems](https://dcc.dickinson.edu/grammar/latin/perfect-stem) and
+[final syllables](https://dcc.dickinson.edu/grammar/latin/quantity-final-syllables).
+The reader retains existing marks and letter case and skips incompatible
+spellings. The source, search index and UTF-8 input to CrispNLP stay
+unchanged. A syllable that is heavy by position gives no automatic evidence
+for a macron. Unmarked vowels can still be long.
+
+The preview uses Unicode text. The same spelling can admit several
+quantities, so the reader keeps that choice with the grammatical analysis.
+No Latin font or additional model download is required. The experimental
+verse scanner and its separate learned hints are unchanged.
+
+### Checking the preview
+
+Use local copies of the three [Hypotactic books](HEXAMETER.md#latin-quantity-review)
+by David Chamberlain (CC BY 4.0) and the [Gutenberg edition of D’Ooge’s
+Latin for Beginners](https://www.gutenberg.org/ebooks/18251).
+The scripts check the input hashes. Keep the samples outside the repository.
+
+```sh
+python3 tool/latin_quantity_sample.py silius2.html thebaid2.html juvenal2.html > /tmp/quantity.jsonl
+dart tool/latin_quantity_eval.dart /tmp/quantity.jsonl pg18251.txt
+```
+
+The verse sample counts explicit long vowels and single-vowel short
+syllables, excluding elisions, ambiguous nuclei and line-final short
+syllables. The prose sample covers the Latin paragraphs of lessons
+LIII–LX, excluding headings and indented notes. The evaluator strips
+macrons before analysis and compares only the shared preview. Missing
+marks in the prose edition can reflect editorial practice. Neither
+sample measures the accuracy of choosing one grammatical reading.
+
+| Sample | Evaluated positions | Long in source | Marks added | Matching marks | Source long vowels recovered |
+|---|---:|---:|---:|---:|---:|
+| Verse | 14,985 | 6,453 | 2,016 | 2,007 (99.6%) | 31.1% |
+| Prose | 3,151 | 746 | 247 | 239 (96.8%) | 32.0% |
+
+These are development checks. The first run exposed errors in forms of
+*dō* and two verbs written *dico*. The table reports the rerun after
+corrections. Disagreements remain, including final *-ō* in verse and
+Greek names mistaken for Latin accusatives. About two thirds of source
+macrons are missing. Keep the preview optional and test any new rules
+on separate material before expanding their use.
 
 ## Sentence study
 

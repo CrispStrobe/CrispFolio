@@ -839,3 +839,142 @@ dart compile exe tool/benchmark_balex_spans.dart -o /tmp/balex-spans
 /tmp/balex-spans /tmp/balex-local.json /path/to/e5-small-q8_0.gguf test gaps --encode-out=/tmp/balex-span-vectors.jsonl
 /tmp/balex-spans /tmp/balex-local.json /tmp/balex-span-vectors.jsonl test gaps --vectors
 ```
+
+### Global alternatives and reciprocal anchors (Dec 29)
+
+[Receipt](benchmarks/balex-span-global-anchors.json) replays the four existing
+verified Balex vector caches, holding the navigation beads and original
+score threshold (.18), margin (.08) and 20-letter minimum fixed. First
+compare each constituent with every opposite-side piece, rather than only
+four nearby pieces outside the bead. Retain complete globally supported
+beads, then recover unique reciprocal one-to-one pieces inside each
+otherwise rejected bead, discarding crossed anchors. No fallback link is
+created for an unsupported piece. Neither the global gate nor the anchors
+are enabled in the reader by default.
+
+| Scenario | Existing supported precision / recall | Global whole-bead precision / recall | Global anchors precision / recall | Unmatched tokens linked (existing → anchors) |
+|---|---:|---:|---:|---:|
+| Development intact | 96.1 / 24.2% | 100 / 12.7% | 100 / 34.8% | 0 → 0 |
+| Development omissions | 97.8 / 38.3% | 100 / 12.2% | 100 / 38.8% | 12 → 0 |
+| Test intact | 99.7 / 23.4% | 100 / 15.9% | 99.9 / 23.7% | 0 → 0 |
+| Test omissions | 99.6 / 26.7% | 100 / 19.3% | 99.9 / 26.7% | 0 → 0 |
+
+All original statistical, E5 and supported-region metrics and all four
+cache digests reproduce exactly. This is exploratory reuse of the existing
+32-row windows (including the previously examined test data), not fresh
+validation or word gold. The all-candidate gate is quadratic in piece
+counts; do not enable it for large works without locality/indexing and
+physical-device measurements. Next validate naturally abridged and
+independently translated classical texts, including languages besides
+Latin and English.
+
+```sh
+/tmp/balex-spans /tmp/balex-local.json /tmp/balex-span-vectors.jsonl test gaps --global-vectors
+```
+
+### Local-window late interaction prototype
+
+The optional Cicero diagnostic compares word-weighted bidirectional best
+window dot products, rather than averaging directions into one vector.
+Single-window similarity is the original dot product; symmetric coverage
+penalizes unmatched windows. The scorer has synthetic unit tests, but no
+new real-model retrieval receipt: the shared execution environment killed
+the full inference at 88/96 inputs and killed the first restarted batch.
+The restartable 12-input batch path writes separate atomic local files,
+bound to input/model/prompt/sequence hashes. The no-model scoring path
+passed a synthetic 96-vector one-hot cache replay, and rejected stale and
+incomplete caches. These synthetic checks are not evidence of retrieval
+quality. Model inference and comparison with the previous two panels
+remain pending. No source text or vectors are committed.
+
+```sh
+# 8 batches for pilot (0–7), 10 for complement (0–9).
+/tmp/cicero-pooling /tmp/cicero-local.json /path/to/e5-small-q8_0.gguf pilot --local-cache=/tmp/cicero-cache --batch=0
+# After every batch has completed:
+/tmp/cicero-pooling /tmp/cicero-local.json - pilot --local-cache=/tmp/cicero-cache
+```
+
+### Independent Greek prose and unequal section boundaries (Dec 29)
+
+The Perseus [Xenophon Anabasis editions](https://github.com/PerseusDL/canonical-greekLit/tree/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg006)
+provide Marchant's Greek text (Oxford 1904) and Brownson's English
+translation (1921–1922). Both TEI headers grant CC BY-SA 4.0 (Tier B).
+The [source audit](benchmarks/xenophon-section-source-audit.json)
+records exact payload and metadata byte counts and SHA-256 digests, the
+shared 1,469-section census, and all 205 book-one section references.
+Both editions order 6.3.16–18 before 6.3.14–15; this exception is preserved
+and not scored, rather than silently normalizing the source order.
+The converter excludes notes, milestones, heads, deleted readings and
+bibliographic annotations, selects the correction in a sic/corr choice,
+and retains additions and standalone printed sic. It rejects unreviewed
+tags in scored readings and mismatched or empty addresses.
+
+The complete book-one mode is retained. The first attempted full-census
+encoder was killed by the shared executor before any retrieval scores;
+a resource-bounded panel was fixed before scoring: all 47 sections of
+the first, lower-middle and last chapters (1, 5 and 10). These are new
+editorial reference proxies, not independent word/sentence annotations.
+
+Frozen comparison: whole-input E5 vs. overlapping windows of 24
+whitespace words, stride 12. Local similarity is the symmetric arithmetic
+mean of each side's best window matches. No address information enters
+the similarity. Compare raw similarity and CSLS (k=10), strict reciprocal
+top-one and top-two sets; ties at the cutoff abstain. In the unequal
+scenario combine adjacent English units within a chapter (leave a final
+odd unit single); score every true membership edge rather than claiming
+one top choice recovers both original sections. Independently omit
+every fifth source or target unit, retaining the opposite queries.
+Fully missing units and partially surviving grouped units are counted
+separately. This simulates unequal section boundaries; it does not
+establish natural omission detection.
+
+Reproduce with verified source files as named in the converter:
+
+```sh
+python tool/prepare_xenophon_retrieval.py /tmp/xenophon-source /tmp/xenophon-local.json
+dart compile exe tool/benchmark_xenophon_windows.dart -o /tmp/xenophon-windows
+/tmp/xenophon-windows /tmp/xenophon-local.json /path/to/e5-small-q8_0.gguf --encode-out=/tmp/xenophon-vectors.jsonl panel
+# If interrupted, validate and resume the same identity and scope:
+/tmp/xenophon-windows /tmp/xenophon-local.json /path/to/e5-small-q8_0.gguf --resume-out=/tmp/xenophon-vectors.jsonl panel
+/tmp/xenophon-windows /tmp/xenophon-local.json /tmp/xenophon-vectors.jsonl --vectors panel
+```
+
+Use a new cache with `full` instead of `panel` for the whole book.
+Resume verifies ordered text-sequence/model/input digests, the full
+completed vector prefix, dimensions and finite nonzero values; only a
+final unterminated record may be discarded, not a malformed complete
+line. Untruncated local windows are enforced on encoding and replay.
+Keep local converted text and embeddings out of Git and HF.
+
+[Panel receipt](benchmarks/xenophon-window-retrieval.json): 682 distinct
+real E5 vectors, including 116 whole inputs and 572 unique local windows
+(overlap between these sets is deduplicated). Seven whole inputs were
+truncated and no local window was truncated. The 47 English units were
+combined into 25 unequal-boundary units.
+
+| Scenario | Available gold edges | Whole CSLS reciprocal top-one correct/accepted | Local CSLS reciprocal top-one correct/accepted | Whole CSLS reciprocal top-two correct/accepted | Local CSLS reciprocal top-two correct/accepted |
+|---|---:|---:|---:|---:|---:|
+| Equal, intact | 47 | 28/31 | 30/32 | 34/53 | 32/48 |
+| Equal, target omissions | 37 | 22/25 | 23/27 | 25/44 | 26/43 |
+| Equal, source omissions | 37 | 21/25 | 24/27 | 25/46 | 25/43 |
+| Unequal, intact | 47 | 16/17 | 16/17 | 28/39 | 26/36 |
+| Unequal, target omissions | 38 | 14/14 | 12/13 | 21/31 | 20/31 |
+| Unequal, source omissions | 37 | 12/15 | 13/15 | 21/32 | 21/31 |
+
+Equal-boundary local reciprocal top-one improves correct edge counts
+in all three panels but accepts three completely absent source units
+in the target-omission case, versus one for whole E5. In the opposite
+case local accepts one completely absent target versus two. In the
+unequal intact pool top-two recovers more valid membership edges
+but adds eleven wrong whole-E5 or ten wrong local-window edges.
+Nine grouped target units partially survive the source omissions;
+partial units remain genuine queries, not missing targets. The
+unequal target-omission panel recovers 14 correct links with whole
+top-one and 12 with local top-one. The broader cosine/CSLS, edge and
+directional metrics are retained in the receipt, not selected after
+looking at results. The fixed local method helps some classical
+retrieval cases but does not support a new default or establish
+natural omission handling. Next: test non-overlapping/overlapping
+local alignment paths with explicit gap operations, on disjoint
+chapters or a different work; calibrate on separate references,
+not these examined panels.
