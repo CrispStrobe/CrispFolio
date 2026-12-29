@@ -69,7 +69,16 @@ Additional holds: Frassen *Scotus Academicus* Spanish source bibliography repeat
 
 `tool/vetera_library_index.py --registry REGISTRY --revision HF_COMMIT` independently checks an immutable remote release, exact audit, source/variant/manifest records and TEI SHA-256 bytes, verifies original section views, and writes a release-specific pin. The generator skips any release without a valid matching pin. `tool/publish_vetera_library.py` restores each independently published receipt on catalogue rebuild, refuses partial or unknown audits, and never requires a queued subsequent batch to already exist.
 
-Run `python -I tool/generate_works.py SOURCES vetera-library-a vetera-library-b` after verification. `tool/test_vetera_library_index.py` tests the missing-pin gate, duplicate releases, damage and exact tier preservation. `packages/folio_import/tool/vn_library_pack_smoke.dart` receives a JSON list of actual local witness paths, languages, kinds, licences and expected source section IDs. The 64-witness run (36 reviewed new witnesses plus 28 original section-view witnesses, not all published) imported every source section in exact order: 7,612 passages and 10,188,544 tokens. Unit tests: 19 focused Python and three Dart. Structural alignment is not lexical alignment; no translation is treated as scholarly gold.
+After readback, synchronize the inventory, refresh the withholding register and build the reader catalogue. The offline check rejects unpinned publication claims and conflicting source credits, byte counts, section counts, licences or revisions. Holds and unrelated candidates keep their existing status.
+
+```sh
+python tool/vetera_library_index.py --sync-inventory
+python tool/vetera_library_index.py --check-inventory
+python tool/generate_vn_withheld.py
+python -I tool/generate_works.py SOURCES vetera-library-a vetera-library-b
+```
+
+`tool/test_vetera_library_index.py` tests the missing-pin gate, duplicate releases, damage and exact tier preservation. `packages/folio_import/tool/vn_library_pack_smoke.dart` receives a JSON list of actual local witness paths, languages, kinds, licences and expected source section IDs. The 64-witness run (36 reviewed new witnesses plus 28 original section-view witnesses, not all published) imported every source section in exact order: 7,612 passages and 10,188,544 tokens. Unit tests: 19 focused Python and three Dart. Structural alignment is not lexical alignment; no translation is treated as scholarly gold.
 
 ## Second release confirmed; withheld-edition register (VN-12)
 
