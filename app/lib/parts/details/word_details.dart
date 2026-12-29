@@ -73,7 +73,7 @@ class _WordDetailsState extends State<_WordDetails> {
   late List<ArabicLexeme?> _lexemes;
   late List<({String? lemma, String? root})?> _evidence;
   late List<ArabicMorph?> _morphs;
-  List<LatinVerbReading> _latin = const [];
+  List<LatinReading> _latin = const [];
   late Future<List<Json>> _entries;
   List<PackInfo>? _dictionaries;
   Widget? _cachedReadingAids;
@@ -106,10 +106,14 @@ class _WordDetailsState extends State<_WordDetails> {
     if (familyOf(_pack.info.language) == 'latin' && _parts.length == 1) {
       final part = _parts.single;
       final lemma = part['lemma'];
-      if (part['morph'] == null && (part['pos'] ?? 'verb').toLowerCase() == 'verb') {
+      final pos = part['pos'];
+      if (part['morph'] == null) {
         _latin = [
-          for (final reading in latinVerbReadings(part['text']!))
-            if (lemma == null || _guessed(part) || fold(reading.lemma, 'la') == fold(lemma, 'la'))
+          for (final reading in latinReadings(part['text']!))
+            if (_guessed(part) ||
+                reading.pos == 'name' ||
+                ((pos == null || reading.pos == wordClassOf(pos)) &&
+                    (lemma == null || fold(reading.lemma, 'la') == fold(lemma, 'la'))))
               reading,
         ];
       }
@@ -213,7 +217,10 @@ class _WordDetailsState extends State<_WordDetails> {
       if (first != null) {
         final result = await runCommand(_shelf, 'define', {
           'word': first,
-          'fallbacks': ordered.keys.skip(1).join('\n'),
+          // A bare Latin form can have multiple readings even if its
+          // spelling also occurs as a headword in its own right.
+          if (familyOf(language) != 'latin' || first != surface || lemma != null)
+            'fallbacks': ordered.keys.skip(1).join('\n'),
           'language': language,
           'places': 'yes',
         });
@@ -304,6 +311,39 @@ class _WordDetailsState extends State<_WordDetails> {
     ),
   );
 
+  List<Widget> _latinSuggestions(BuildContext context) {
+    final groups = <(String, String, String), Set<String>>{};
+    for (final r in _latin) {
+      (groups[(r.form, r.lemma, r.pos)] ??= {}).add(explainFeatures(r.features));
+    }
+    final entries = <Widget>[];
+    for (final MapEntry(key: (form, lemma, pos), value: readings) in groups.entries) {
+      final label = explainWordClass(pos);
+      entries.add(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              form == lemma ? form : '$form · ${tr('from {0}', [lemma])}',
+              style: readingStyle(context, _pack.info.language, 20),
+            ),
+            Text(trGrammar([label, if (readings.first.isNotEmpty) readings.join('\n')].join(', '))),
+          ],
+        ),
+      );
+    }
+    return [
+      entries.first,
+      if (entries.length > 1)
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(tr('More readings')),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+          children: entries.skip(1).toList(),
+        ),
+    ];
+  }
+
   static final _trailingWordPunct = RegExp(r'[,.;·:]+$');
   static final _trailingNamedPunct = RegExp(r'[\s,.;·:]+$');
 
@@ -330,6 +370,14 @@ class _WordDetailsState extends State<_WordDetails> {
           ].join().trim().replaceAll(_trailingWordPunct, '');
     final hasDiff = editionText != null && editionText.isNotEmpty && editionText != diplomatic;
     final shownHeadline = hasDiff && _shelf.showEdition ? editionText : diplomatic;
+    final isLatin = familyOf(info.language) == 'latin';
+    final hint = isLatin && _parts.length == 1 && _parts.single['gloss'] == null
+        ? latinHint([
+            ?_parts.single['lemma'],
+            _parts.single['text']!,
+            for (final reading in _latin) reading.lemma,
+          ])
+        : null;
     const bavli = 'sefaria.bavli.';
     final daf = info.id.startsWith(bavli)
         ? Daf.parse(
@@ -346,6 +394,8 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
+        if (hint != null) Text(hint, style: theme.textTheme.titleMedium),
+        if (isLatin) const LatinDictionaryDownloads(),
         if (hasDiff)
           Padding(
             padding: const EdgeInsets.only(top: 2),
@@ -452,16 +502,12 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
               if (_latin.isNotEmpty) ...[
                 Text(
-                  "${tr('Suggested analyses')} · Whitaker’s WORDS",
+                  _latin.any((r) => r.pos == 'name')
+                      ? tr('Suggested analyses')
+                      : "${tr('Suggested analyses')} · Whitaker’s WORDS",
                   style: theme.textTheme.labelMedium,
                 ),
-                for (final reading in _latin) ...[
-                  Text(
-                    '${reading.form} · ${tr('from {0}', [reading.lemma])}',
-                    style: readingStyle(context, info.language, 20),
-                  ),
-                  Text(trGrammar('verb, ${explainFeatures(reading.features)}')),
-                ],
+                ..._latinSuggestions(context),
               ],
               for (final (i, part) in _parts.indexed)
                 _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
@@ -513,9 +559,9 @@ class _WordDetailsState extends State<_WordDetails> {
                   onPressed: () => dafWord(context, daf, shownHeadline),
                   child: Text(tr('Send word to talmud.dev · Language and root')),
                 ),
-              if ((!_served && !_arabic) || !_parts.any((p) => p.containsKey('lemma')))
+              if ((!_served && !_arabic && !isLatin) || !_parts.any((p) => p.containsKey('lemma')))
                 _readingAids(
-                  !_served && !_arabic
+                  !_served && !_arabic && !isLatin
                       ? (!_parts.any((p) => p.containsKey('lemma'))
                             ? _dictAndWordsKinds
                             : _dictKinds)
