@@ -77,6 +77,7 @@ def measure_page(page, url, mobile, commit, lookup_only):
       return {
         navigation_ms: Math.round(performance.getEntriesByType('navigation')[0].responseEnd),
         requests: all.length,
+        language_files: all.filter(r => ['ui-de.json','ui-fr.json'].includes(new URL(r.name).pathname.split('/').pop())).length,
         encoded_bytes: all.reduce((n,r) => n + r.encodedBodySize, 0),
         fonts: {requests: fonts.length, encoded_bytes: fonts.reduce((n,r) => n + r.encodedBodySize, 0),
           italic: fonts.some(r => new URL(r.name).pathname.endsWith('/GentiumPlus-Italic.ttf'))},

@@ -9,7 +9,8 @@ from urllib.request import urlopen
 
 
 LATIN_RUNTIME = {'crispnlp/crispnlp.mjs', 'crispnlp/crispnlp.wasm', 'crispnlp/LICENSE.txt'}
-REQUIRED = LATIN_RUNTIME | {
+UI_LANGUAGES = {'assets/ui-fr.json', 'assets/ui-de.json'}
+REQUIRED = LATIN_RUNTIME | UI_LANGUAGES | {
     'latin_worker.mjs',
     'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'main.dart.wasm',
     'worker_bootstrap.js', 'worker.js', 'worker.wasm', 'worker.mjs', 'worker.support.js',
@@ -53,7 +54,7 @@ def check(read, commit):
     if not REQUIRED <= set(manifest['sha256']):
         raise ValueError('Incomplete release')
     for name, digest in manifest['sha256'].items():
-        if name not in LATIN_RUNTIME and (not re.fullmatch(r'[A-Za-z0-9_.-]+', name) or name in ('.', '..')):
+        if name not in LATIN_RUNTIME and name not in UI_LANGUAGES and (not re.fullmatch(r'[A-Za-z0-9_.-]+', name) or name in ('.', '..')):
             raise ValueError('Invalid asset name')
         data = read(name)
         if hashlib.sha256(data).hexdigest() != digest:

@@ -98,7 +98,7 @@ def write_service_worker(site: Path, version: str) -> list[str]:
 
     # Limit browser-side integrity buffering to the small entry points.
     integrity = {}
-    for name in ("index.html", "version.json", "flutter_bootstrap.js", "main.dart.mjs"):
+    for name in ("index.html", "version.json", "flutter_bootstrap.js", "main.dart.mjs", "assets/ui-de.json", "assets/ui-fr.json"):
         if "./" + name in urls:
             digest = hashlib.sha256((site / name).read_bytes()).digest()
             integrity["./" + name] = "sha256-" + base64.b64encode(digest).decode("ascii")
