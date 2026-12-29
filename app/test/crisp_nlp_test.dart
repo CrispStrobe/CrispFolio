@@ -99,12 +99,12 @@ void main() {
       expect(shelf.passageModel(lang), isNot(selected));
       await tester.tap(find.byTooltip('Choose prediction model'));
       await tester.pumpAndSettle();
-      await tester.tap(
+      await tapVisible(
+        tester,
         find.byWidgetPredicate(
           (w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == selected,
         ),
       );
-      await tester.pumpAndSettle();
       expect(shelf.passageModel(lang), selected);
       expect(shelf.installedModels, isEmpty);
       await tester.tap(find.textContaining('Download CrispNLP v3'));
