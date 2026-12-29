@@ -70,7 +70,7 @@ void main() {
               'date': '',
               'early': 600,
               'late': 700,
-              'script': [],
+              'script': <String>[],
               'material': '',
               'region': '',
               'p': 'exact',
@@ -103,7 +103,7 @@ void main() {
         'licence': 'CC-BY-4.0',
         'credit': 'Early Islamic Works',
         'v': [for (final s in suras) s.verses],
-        'mss': [],
+        'mss': <Map<String, Object>>[],
       }),
     );
     Map<String, String> row(String id, String target) => {
