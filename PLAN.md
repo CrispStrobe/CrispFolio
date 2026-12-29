@@ -17,7 +17,7 @@ Active, scoped work ahead for CrispFolio.
 
 ## 1. Releases, Web & Platform Packaging
 
-- [ ] **REL-03** Cut v0.3.0 from the integrated main revision. Verify both column selectors on the Vulgate and Luther Genesis link, publish the supported desktop and mobile packages and CLI archives, then verify the release checksums and Pages revision.
+- [ ] **REL-03** Verify the v0.3.0 desktop, mobile and CLI downloads against the published checksums. Verify the Pages refresh with the subsequent Vulgate changes.
 
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; verify which optional screens need an initial online visit; test retrying interrupted installs on low-storage phones so only complete editions appear on the shelf.
 - [ ] **REL-04** Profile migration checks: verify Hebrew grammar, Kaufmann, and early German editions in an existing reader profile, including saved review preferences and offline reopening.
@@ -35,10 +35,6 @@ Active, scoped work ahead for CrispFolio.
 ### Parallel reading and Latin analysis
 
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
-- [x] Check [clause markers and ambiguous verbs](docs/LATIN_WORDS.md#clause-markers-and-ambiguous-verbs) across PROIEL, Index Thomisticus and Perseus. Preserve lexical alternatives and guard against split *nec* and *neque*.
-- [x] Analyze joined ordinals in both orders and preserve competing readings for *hæres*, *reperit* and *zelatus*. Check [coverage](docs/LATIN_WORDS.md#measuring-coverage) on the same Vulgate archive and verify 55 WORDS headwords.
-- [x] Expand impersonal verb and name lookup, correct *stercora* and connect *mistum* to *misceo*. [Vulgate coverage](docs/LATIN_WORDS.md#measuring-coverage) at ebf003af included candidates for 603,993 of 612,221 tokens. Verify 46 WORDS headwords against the pinned source.
-- [x] Rank both words in *procurare vis* and check *Legesne?* against the corresponding verb. [Perseus diagnostics](docs/LATIN_WORDS.md#checking-homographs-in-perseus) recover three readings, with lexical order still ahead by three in the training sample.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Review inflected proper names and common words that share a dictionary headword.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.

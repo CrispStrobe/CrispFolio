@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[v0.3.0 Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52555801347/job/162609781935).** The release checks passed 602 Dart tests and 319 Flutter tests, with six skipped Dart tests. Chromium installed both editions from the [Genesis link](https://crispstrobe.github.io/CrispFolio/#/read/vulgata,luther/GEN.1.1), opened each heading menu and restored the comparison after reload. The upgrade from d6f82819 retained the saved study layout and reopened the Arabic reading offline. Verified all 247 web assets and the 86-model catalogue for 59e0f4cf.
+- **Latin after v0.3.0.** Checked [ambiguous verbs](LATIN_WORDS.md#clause-markers-and-ambiguous-verbs) across PROIEL, Index Thomisticus and Perseus, including *procurare vis* and *Legesne?*. Expanded impersonal verb and name lookup, corrected *stercora* and linked *mistum* to *misceo*. Recognized joined ordinals in both orders and kept competing readings for *hæres*, *reperit* and *zelatus*. [Vulgate coverage](LATIN_WORDS.md#measuring-coverage) reached 604,100 of 612,221 tokens.
+
 - **Arabic in the browser.** Enabled three Arabic CrispNLP models for in-browser syntax and word analysis. Marked possible dictionary lemmas from CAMeL Morph and deferred fallback fonts while keeping offline access.
 - **Parallel editions.** Both edition menus stay visible in columns, lines and word-by-word reading. Shared comparisons offer a combined download for compatible editions. Swapping the base preserves the passage and reading layout.
 - **Release packaging.** Added per-platform publication, archive validation and a final checksum check before promotion. Matched the Linux CrispNLP helper and browser runtime to the pointed Hebrew release.
