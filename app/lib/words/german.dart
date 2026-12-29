@@ -2093,4 +2093,6 @@ const german = {
   'Reviewed': 'Geprüft',
   'Editorial': 'Editionsangabe',
   'Candidate': 'Kandidat',
+  'Line magnifier': 'Zeilenlupe',
+  'Quotation candidates': 'Zitatkandidaten',
 };

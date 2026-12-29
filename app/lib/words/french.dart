@@ -2084,4 +2084,6 @@ const french = {
   'Reviewed': 'Vérifié',
   'Editorial': 'Éditorial',
   'Candidate': 'Candidat',
+  'Line magnifier': 'Loupe de ligne',
+  'Quotation candidates': 'Citations candidates',
 };

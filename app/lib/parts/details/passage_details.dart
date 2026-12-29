@@ -951,6 +951,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
               if (!_isRange && show(_StudyTask.related)) ...[
                 _CrossReferences(_pack, passage),
                 _PassageCitations(_pack, passage),
+                _QuotationCandidates(_pack, passage),
                 _CitingArticles(_pack, passage),
               ],
               if (show(_StudyTask.related) && from < _pack.end(lastPassage))

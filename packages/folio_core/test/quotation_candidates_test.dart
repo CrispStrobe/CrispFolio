@@ -112,4 +112,67 @@ void main() {
     expect(after.f1, closeTo(1.0, 1e-6));
     expect(after.unreviewedCount, 0);
   });
+
+  test('extractPassageQuotationCandidates preserves reviewed quote annotations vs candidates', () {
+    final source = _pack('lombard-sent', 'la', [
+      ('1.1', 'omnis doctrina vel rerum est vel signorum'),
+      ('1.2', 'res autem per signa discuntur in sapientia'),
+    ]);
+    final b = PackBuilder(
+      PackInfo(
+        id: 'aquinas-comm',
+        title: 'Aquinas Commentary',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+        references: 'numbers',
+      ),
+    );
+    b.passage('1');
+    final words = [
+      'Respondeo',
+      'quod',
+      'omnis',
+      'doctrina',
+      'vel',
+      'rerum',
+      'est',
+      'vel',
+      'signorum',
+      'et',
+      'res',
+      'autem',
+      'per',
+      'signa',
+      'discuntur',
+    ];
+    for (var i = 0; i < words.length; i++) {
+      b.token(words[i], after: i + 1 < words.length ? ' ' : '');
+    }
+    b.annotations.add(
+      Annotation('quote', 2, 9, const {
+        'source': 'lombard-sent',
+        'ref': '1.1',
+        'status': 'reviewed',
+        'attribution': 'Peter Lombard, Sententiae',
+        'licence': 'CC0-1.0',
+      }),
+    );
+    final citing = Pack.open(b.build());
+
+    final explicit = explicitPassageQuotations(citing, 0);
+    expect(explicit, hasLength(1));
+    expect(explicit.first.status, QuotationReviewStatus.verified);
+    expect(explicit.first.citingExcerpt, 'omnis doctrina vel rerum est vel signorum');
+
+    final hits = extractPassageQuotationCandidates(citing, 0, source, minSharedTokens: 4);
+    expect(hits, hasLength(2));
+    // Reviewed quotation sorts ahead of unreviewed lexical candidate.
+    expect(hits[0].sourceRef, '1.1');
+    expect(hits[0].status, QuotationReviewStatus.verified);
+    expect(hits[0].confidence, 1.0);
+    expect(hits[1].sourceRef, '1.2');
+    expect(hits[1].status, QuotationReviewStatus.candidate);
+  });
 }

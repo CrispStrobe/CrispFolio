@@ -1098,6 +1098,30 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'diplomatic',
+    'diplomatic_sync',
+    'Returns page-synchronized diplomatic and normalized text with reversible character offsets '
+        'to ALTO/PAGE or IIIF scan regions and explicit expansion provenance (SCH-07).',
+    const [
+      _text,
+      Param('ref', 'Optional passage reference or folio name to synchronize'),
+      Param('limit', 'Maximum synchronized pages to return', type: 'integer', fallback: 5),
+    ],
+    _diplomaticSync,
+    (r) {
+      final pages = _list(r, 'pages');
+      if (pages.isEmpty) return 'No passages to synchronize.';
+      return [
+        for (final p in pages) ...[
+          '${p['editionId']}${p['folio'] != null ? ' · fol. ${p['folio']}' : ''} '
+              '(${p['expandedCount']} expanded, ${p['reviewedExpansionCount']} reviewed)',
+          '  diplomatic: ${p['diplomaticText']}',
+          '  normalized: ${p['normalizedText']}',
+        ],
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1250,5 +1274,33 @@ Future<Json> _reception(Library library, Json a) async {
     'query': query,
     if (found.work != null) 'work': found.work!.toJson(),
     'links': [for (final l in links) l.toJson()],
+  };
+}
+
+Future<Json> _diplomaticSync(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final ref = (a['ref'] as String? ?? '').trim();
+  final limit = (a['limit'] as int? ?? 5).clamp(1, 50);
+  if (ref.isNotEmpty) {
+    final resolved = pack.resolve(ref);
+    if (resolved.isNotEmpty) {
+      final page = synchronizeDiplomaticPassages(pack, resolved.first, resolved.last);
+      return {
+        'editionId': pack.info.id,
+        'pages': [page.toJson()],
+      };
+    }
+    final byFolio = synchronizeDiplomaticPages(
+      pack,
+    ).where((p) => p.folio.toLowerCase() == ref.toLowerCase()).take(limit).toList();
+    return {
+      'editionId': pack.info.id,
+      'pages': [for (final p in byFolio) p.toJson()],
+    };
+  }
+  final pages = synchronizeDiplomaticPages(pack).take(limit).toList();
+  return {
+    'editionId': pack.info.id,
+    'pages': [for (final p in pages) p.toJson()],
   };
 }

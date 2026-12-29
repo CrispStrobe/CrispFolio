@@ -4,6 +4,7 @@ import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
+import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
 import 'package:crispfolio/parts/folio_scan.dart';
 import 'package:crispfolio/theme.dart';
@@ -483,6 +484,106 @@ void main() {
       expect(find.textContaining('دلالة الحائرين'), findsOneWidget);
       expect(find.text('Übersetzung und Rezeption'), findsOneWidget);
       expect(find.textContaining('Samuel ibn Tibbon (1204)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-05: PassageDetails surfaces reviewed vs candidate quotation badges in Related passages',
+    (tester) async {
+      final source = PackBuilder(
+        PackInfo(
+          id: 'lombard-sent',
+          title: 'Sententiae',
+          author: 'Peter Lombard',
+          language: 'la',
+          references: 'numbers',
+          attribution: 'Peter Lombard, Sententiae',
+          source: 'test',
+          licence: Licence.parse('CC0-1.0'),
+        ),
+      );
+      source.passage('1.1');
+      for (final w in ['omnis', 'doctrina', 'vel', 'rerum', 'est', 'vel', 'signorum']) {
+        source.token(w, after: w == 'signorum' ? '' : ' ');
+      }
+      source.passage('1.2');
+      for (final w in ['res', 'autem', 'per', 'signa', 'discuntur', 'in', 'sapientia']) {
+        source.token(w, after: w == 'sapientia' ? '' : ' ');
+      }
+
+      final commentary = PackBuilder(
+        PackInfo(
+          id: 'aquinas-comm',
+          title: 'Scriptum super Sententiis',
+          author: 'Thomas Aquinas',
+          language: 'la',
+          references: 'numbers',
+          attribution: 'Thomas Aquinas',
+          source: 'test',
+          licence: Licence.parse('CC0-1.0'),
+        ),
+      );
+      commentary.passage('1');
+      final words = [
+        'Respondeo',
+        'quod',
+        'omnis',
+        'doctrina',
+        'vel',
+        'rerum',
+        'est',
+        'vel',
+        'signorum',
+        'et',
+        'res',
+        'autem',
+        'per',
+        'signa',
+        'discuntur',
+      ];
+      for (var i = 0; i < words.length; i++) {
+        commentary.token(words[i], after: i + 1 < words.length ? ' ' : '');
+      }
+      commentary.annotations.add(
+        Annotation('quote', 2, 9, const {
+          'source': 'lombard-sent',
+          'ref': '1.1',
+          'status': 'reviewed',
+          'attribution': 'Peter Lombard, Sententiae',
+          'licence': 'CC0-1.0',
+        }),
+      );
+
+      final shelf = await shelfWith([ImportResult(source), ImportResult(commentary)]);
+      addTearDown(shelf.dispose);
+      final commPack = await shelf.open('aquinas-comm');
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(commPack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open the Related passages section (or verify it directly if expanded).
+      final relatedHeader = find.text('Related passages');
+      if (relatedHeader.evaluate().isNotEmpty) {
+        await tester.ensureVisible(relatedHeader.first);
+        await tester.tap(relatedHeader.first);
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('Quotation candidates'), findsOneWidget);
+      expect(find.text('Reviewed'), findsOneWidget);
+      expect(find.text('Candidate'), findsOneWidget);
+      expect(find.textContaining('omnis doctrina vel rerum est vel signorum'), findsOneWidget);
+      expect(find.textContaining('res autem per signa discuntur'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
