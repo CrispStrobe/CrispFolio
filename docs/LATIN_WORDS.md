@@ -473,10 +473,19 @@ competing with a future indicative, as in *si vellet*. A *cum* marked
 as a preposition supplies no mood evidence.
 
 The compact model can also attach *vis* to an infinitive as its subject
-noun. If the governor has an infinitive reading and no finite reading,
-the reader favors *vis* from *velle* (you want). The original noun
-(force) remains available. These adjustments change the display order
-only while predictions are visible.
+noun. In *procurare vis* and *conflare vis*, the words ending in *-are*
+could also be second-person passive verbs. A third-person noun cannot
+be their subject. When the governor admits an infinitive and any finite
+readings are second person, the reader favors both the infinitive and
+*vis* from *velle* (you want). An attached adjective, determiner or
+nominal modifier blocks the preference. The noun (force) remains available.
+
+In *Legesne?* (Will you read?), the model can mistake the predicate
+for *leges* (laws). For a sentence-initial noun predicted as the root
+of a question, the reader checks for a second-person verb with the
+same lemma and features after removing *-ne*. A case marker or nominal
+modifier blocks this preference. All alternatives remain available.
+These adjustments change the display order only while predictions are visible.
 
 With the stored predictions, these changes preserved the PROIEL lemma
 and feature totals from 642a954d. They added one contextual lemma match
@@ -507,8 +516,12 @@ dart tool/latin_ranking.dart la_perseus-ud-test.conllu predictions.jsonl --perse
 The five newly resolved cases were one *volent* and four *vellet*.
 We also ran the same comparison on the training file as a diagnostic.
 There, lexical order yielded 143 unique matches out of 149 and syntax
-yielded 137, including one recovered by the *vis* rule. This is not a
-held-out evaluation.
+yielded 137 at c3de5f30. The paired infinitive preference and the
+question rule recovered three more, giving 140 unique matches, three
+ambiguous and six unavailable. Across this file, first readings matching
+both lemma and features increased from 5,513 to 5,518 of 11,588. We
+inspected these examples during development. The test totals for
+Perseus, PROIEL and Index Thomisticus stayed unchanged.
 
 This measures the distinction between dictionary entries. It cannot
 determine which meaning within one entry is intended. The sample is

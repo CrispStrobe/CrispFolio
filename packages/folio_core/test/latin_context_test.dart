@@ -50,6 +50,45 @@ void main() {
     expect(first('ignotumxyz').lemma, 'vis');
   });
 
+  test('a second-person passive cannot take the noun vis as its subject', () {
+    for (final word in ['procurare', 'conflare']) {
+      final tokens = [
+        {'text': word, 'pos': 'VERB', 'dep': 'root', 'head': 0},
+        {'text': 'vis', 'pos': 'NOUN', 'dep': 'nsubj', 'head': 0},
+      ];
+      List<LatinReading> ranked(int i) {
+        final readings = latinReadings(tokens[i]['text'] as String);
+        final result = rankLatinReadings(readings, tokens, i);
+        expect(result, unorderedEquals(readings));
+        return result;
+      }
+
+      expect(ranked(0).first.features, contains('VerbForm=Inf'));
+      expect(ranked(1).first.lemma, 'volo');
+      tokens.add({'text': 'magna', 'pos': 'ADJ', 'dep': 'amod', 'head': 1});
+      expect(ranked(1).first.lemma, 'vis');
+      expect(ranked(0).first, latinReadings(word).first);
+    }
+  });
+
+  test('question enclitic supports a second-person predicate only with question evidence', () {
+    LatinReading first(String word, String punctuation, {bool modified = false}) {
+      final original = latinReadings(word);
+      final ranked = rankLatinReadings(original, [
+        {'text': word, 'pos': 'NOUN', 'dep': 'root', 'head': 0},
+        if (modified) {'text': 'novae', 'pos': 'ADJ', 'dep': 'amod', 'head': 0},
+        {'text': punctuation, 'pos': 'PUNCT', 'dep': 'punct', 'head': 0},
+      ], 0);
+      expect(ranked, unorderedEquals(original));
+      return ranked.first;
+    }
+
+    expect(first('Legesne', '?').lemma, 'lego');
+    expect(first('Legesne', '.').lemma, 'lex');
+    expect(first('Leges', '?').lemma, 'lex');
+    expect(first('Legesne', '?', modified: true).lemma, 'lex');
+  });
+
   test('Magdalene agrees with Maria or Mariæ without discarding other readings', () {
     final builder =
         PackBuilder(

@@ -138,7 +138,8 @@ Set<LatinReading> _clauseMood(List<LatinReading> readings, List<_Token> tokens, 
 
 // The compact model sometimes reverses the modal and its infinitive,
 // treating vis (you want) as the subject noun vis (force). Avoid demoting
-// the lexical verb if the predicted governor cannot be finite.
+// the lexical verb if the governor cannot agree with a third-person noun.
+// Forms like procurare also admit second-person passive readings.
 bool _modalVis(List<LatinReading> readings, List<_Token> tokens, int index) {
   final token = tokens[index];
   final head = token['head'];
@@ -153,9 +154,40 @@ bool _modalVis(List<LatinReading> readings, List<_Token> tokens, int index) {
       !readings.any((r) => r.pos == 'verb' && r.lemma == 'volo')) {
     return false;
   }
+  if (tokens.any(
+    (t) => t['head'] == index && const {'amod', 'det', 'nmod'}.contains(_relation(t)),
+  )) {
+    return false;
+  }
   final governor = latinReadings(tokens[head]['text'] as String? ?? '');
   return governor.any((r) => r.features.contains('VerbForm=Inf')) &&
-      !governor.any((r) => r.features.contains('Mood='));
+      !governor.any((r) => r.features.contains('Mood=') && !r.features.contains('Person=2'));
+}
+
+// In an initial question like Legesne ...?, the enclitic can attach to
+// either a noun or a verb. Only favor a second-person predicate when the
+// parser takes it as the root with no nominal dependents.
+Set<LatinReading> _questionVerbs(List<LatinReading> readings, List<_Token> tokens, int index) {
+  if (index != 0 ||
+      tokens.first['pos'] != 'NOUN' ||
+      _relation(tokens.first) != 'root' ||
+      !tokens.any((t) => t['text'] == '?') ||
+      tokens.any(
+        (t) => t['head'] == index && const {'case', 'amod', 'det', 'nmod'}.contains(_relation(t)),
+      )) {
+    return const {};
+  }
+  final word = fold(tokens.first['text'] as String? ?? '', 'la');
+  if (!word.endsWith('ne') || word.length <= 2) return const {};
+  final stem = latinReadings(word.substring(0, word.length - 2));
+  return readings
+      .where(
+        (r) =>
+            r.pos == 'verb' &&
+            r.features.contains('Person=2') &&
+            stem.any((s) => s.lemma == r.lemma && s.features == r.features),
+      )
+      .toSet();
 }
 
 /// Soft evidence only. Keep all candidates, preserving lexical order on ties.
@@ -167,7 +199,18 @@ List<LatinReading> rankLatinReadings(
 ) {
   if (readings.length < 2 || index < 0 || index >= tokens.length) return readings;
   final token = tokens[index];
+  final questions = _questionVerbs(readings, tokens, index);
   final pos = _modalVis(readings, tokens, index) ? 'VERB' : token['pos'] as String? ?? '';
+  final modalInfinitive =
+      pos == 'VERB' &&
+      readings.any((r) => r.features.contains('VerbForm=Inf')) &&
+      tokens.indexed.any(
+        (e) =>
+            e.$2['head'] == index &&
+            e.$2['pos'] == 'NOUN' &&
+            fold(e.$2['text'] as String? ?? '', 'la') == 'uis' &&
+            _modalVis(latinReadings('vis'), tokens, e.$1),
+      );
   final relation = _relation(token);
   final expected = _case(tokens, index);
   final head = token['head'];
@@ -197,11 +240,13 @@ List<LatinReading> rankLatinReadings(
   final mood = _clauseMood(readings, tokens, index);
   int score(LatinReading r) {
     final features = r.features.split('|');
-    return (_compatible(r, pos) ? 16 : 0) +
+    return (questions.contains(r) ? 32 : 0) +
+        (_compatible(r, pos) ? 16 : 0) +
         (expected != null && features.contains('Case=$expected') ? 8 : 0) +
         (pos == 'AUX' && r.lemma == 'sum' ? 4 : 0) +
         (modified.contains(r) ? 2 : 0) +
         (mood.contains(r) ? 2 : 0) +
+        (modalInfinitive && features.contains('VerbForm=Inf') ? 2 : 0) +
         features.where(agreement.contains).length;
   }
 
