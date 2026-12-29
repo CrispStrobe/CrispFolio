@@ -730,6 +730,40 @@ preserve that revision and compressed SHA-256 for each rendition. The medieval
 research collection contains 60 entries, including eleven Textor witnesses. No
 source XML is stored on the application main branch.
 
+### Follow-up on the 49 withheld Textor witnesses
+
+The [follow-up ledger](../tool/medieval_textor_followup.json) accounts for all
+49, without changing their decisions or the immutable initial publication receipt.
+Four have independent Tier A edited TEI witnesses already in the reader:
+
+| Textor work | Existing openMGH reader ID | Edition |
+| --- | --- | --- |
+| Alberto de Bezanis, Cronica pontificum et imperatorum | `openmgh.bsb00000757` | 1908 |
+| Johannes Codagnellus, Annales Placentini | `openmgh.bsb00000726` | 1901 |
+| Otto of Freising, Chronica | `openmgh.bsb00000746` | 1912 |
+| Otto of St. Blasien, Chronica | `openmgh.bsb00000702` | 1912 |
+
+All four are CC BY 4.0, with their edition-registry SHA-256 digests and pinned HF
+paths recorded in the ledger. All four remote paths and sizes were rechecked at
+the existing openMGH revision. They are distinct editions of the same works,
+not substitutes for a particular critical reading or pre-aligned parallel texts.
+For Bezanis, the [historical edition catalogue](https://geschichtsquellen.de/werk/651)
+also notes fragmentary coverage before the early twelfth century.
+
+Of the other 45 witnesses, prioritize four named-editor TEI editions with DOI
+records and no automatically detected OCR/ALIM provenance flags: Andrea Dandolo,
+Castellano da Bassano, the anonymous Cronica Sicilie and Francesco Pipino
+(books XXII–XXXI). Related digital or print edition sources are recorded in the
+ledger: coordination with ALIM for Dandolo and Castellano, and the modern
+critical-edition history for Cronica Sicilie and Pipino. Those findings require
+verification of the exact archived Textor source, not a blanket grant. For two
+further entries (Annales Siculi and Annales Genuenses), establish the base edition
+before proceeding; 38 need OCR/source-licence review and one upstream-provenance
+review. Prefer independently licensed edited TEI wherever available.
+
+This follow-up introduces no new source payloads, reader entries or rights
+clearances. Source exports could not be retrieved in the follow-up environment.
+
 ### Independent candidates for previously withheld SCTA works
 
 These are source leads, **not redistribution grants**. No restricted text is
