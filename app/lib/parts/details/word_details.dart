@@ -73,6 +73,7 @@ class _WordDetailsState extends State<_WordDetails> {
   late List<ArabicLexeme?> _lexemes;
   late List<({String? lemma, String? root})?> _evidence;
   late List<ArabicMorph?> _morphs;
+  List<LatinVerbReading> _latin = const [];
   late Future<List<Json>> _entries;
   List<PackInfo>? _dictionaries;
   Widget? _cachedReadingAids;
@@ -101,6 +102,18 @@ class _WordDetailsState extends State<_WordDetails> {
     _decoded.clear();
     final (_, from, to) = widget.detail.word!;
     _parts = [for (var t = from; t < to; t++) _readWordToken(_pack, t)];
+    _latin = const [];
+    if (familyOf(_pack.info.language) == 'latin' && _parts.length == 1) {
+      final part = _parts.single;
+      final lemma = part['lemma'];
+      if (part['morph'] == null && (part['pos'] ?? 'verb').toLowerCase() == 'verb') {
+        _latin = [
+          for (final reading in latinVerbReadings(part['text']!))
+            if (lemma == null || _guessed(part) || fold(reading.lemma, 'la') == fold(lemma, 'la'))
+              reading,
+        ];
+      }
+    }
     _lexemes = [for (final part in _parts) _arabic ? arabicLexeme(part['text']!) : null];
     _evidence = [
       for (final part in _parts)
@@ -180,6 +193,7 @@ class _WordDetailsState extends State<_WordDetails> {
         if (_lexemes[i] case final entry?) (entry.laneHeadword, false),
         if (lemma != null && (!_arabic || !_guessed(part))) (lemma, false),
         (surface, false),
+        for (final reading in _latin) (reading.lemma, true),
         if (_evidence[i]?.lemma case final lemma?) (lemma, true),
         if (morph != null && morph.proclitics.isNotEmpty)
           (
@@ -436,8 +450,22 @@ class _WordDetailsState extends State<_WordDetails> {
                 SourceCredit(info),
                 Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
               ],
+              if (_latin.isNotEmpty) ...[
+                Text(
+                  "${tr('Suggested analyses')} · Whitaker’s WORDS",
+                  style: theme.textTheme.labelMedium,
+                ),
+                for (final reading in _latin) ...[
+                  Text(
+                    '${reading.form} · ${tr('from {0}', [reading.lemma])}',
+                    style: readingStyle(context, info.language, 20),
+                  ),
+                  Text(trGrammar('verb, ${explainFeatures(reading.features)}')),
+                ],
+              ],
               for (final (i, part) in _parts.indexed)
                 _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
+              PassageNlp(_pack, widget.detail.passage, selectedToken: word.$2),
               if (canEditReadings(_shelf, _pack))
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -521,7 +549,11 @@ class _WordDetailsState extends State<_WordDetails> {
                   ),
               ], collapsed: true),
           ],
-          first: _parts.any((p) => p['guess'] == null && (p['lemma'] != null || p['morph'] != null))
+          first:
+              _latin.isNotEmpty ||
+                  _parts.any(
+                    (p) => p['guess'] == null && (p['lemma'] != null || p['morph'] != null),
+                  )
               ? 'word'
               : null,
         ),

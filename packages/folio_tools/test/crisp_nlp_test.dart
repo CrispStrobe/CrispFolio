@@ -280,6 +280,17 @@ void main() {
       'tokens': [first, second],
     });
     expect(parseCrispNlp(source, output())['tokens'], [first, second]);
+    String enriched(List<Json> readings) =>
+        jsonEncode({'native': jsonDecode(output()), 'readings': readings});
+    final verb = {'lemma': 'كتب', 'feats': 'Tense=Past', 'start': 99};
+    final name = {'lemma': 'علي', 'feats': '', 'upos': 'NOUN'};
+    final doc = parseCrispNlp(source, enriched([verb, name]));
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    expect(tokens.first['start'], 0);
+    expect(tokens.first['lemma'], 'كتب');
+    expect(tokens.first['feats'], 'Tense=Past');
+    expect(tokens.last['pos'], 'NOUN');
+    expect(() => parseCrispNlp(source, enriched([verb])), throwsA(isA<UserError>()));
     expect(() => parseCrispNlp('كتب', output()), throwsA(isA<UserError>()));
     second['head'] = 2;
     expect(() => parseCrispNlp(source, output()), throwsA(isA<UserError>()));

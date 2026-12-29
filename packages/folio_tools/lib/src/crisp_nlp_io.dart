@@ -43,9 +43,11 @@ Future<Json> predictCrispNlp(
   final hash = await sha256.bind(weights.openRead()).first;
   if (hash.toString() != model.sha256) throw UserError('Checksum mismatch for ${model.id}');
   cancel?.throwIfCancelled();
+  final executable = File(binary).uri.pathSegments.last.toLowerCase();
+  final full = executable == 'crispnlp' || executable == 'crispnlp.exe';
   final child = await Process.start(
     binary,
-    ['--language', model.language, '--model', weights.absolute.path],
+    [full ? 'analyze' : '--language', model.language, '--model', weights.absolute.path],
     // Older helpers require a positive flag. Preserve the operator's opt-out.
     environment: {'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1'},
   );

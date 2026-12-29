@@ -7,7 +7,31 @@ import 'library.dart';
 
 /// Validate native byte ranges against the exact passage, without normalization.
 Json parseCrispNlp(String source, String output) {
-  return _validate(source, jsonDecode(output));
+  final Object? result = jsonDecode(output);
+  // The standalone crisp-ar helper emits native JSON directly. The full
+  // crispnlp CLI supplies a parallel reading for each native token.
+  if (result case {'native': final Json native, 'readings': final List<Object?> readings}) {
+    final doc = _validate(source, native);
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    if (tokens.length != readings.length) {
+      throw UserError('Invalid token in the CrispNLP analysis.');
+    }
+    final enriched = <Json>[];
+    for (final (i, token) in tokens.indexed) {
+      final reading = readings[i];
+      if (reading is! Json || reading['lemma'] is! String || reading['feats'] is! String) {
+        throw UserError('Invalid token in the CrispNLP analysis.');
+      }
+      enriched.add({
+        ...token,
+        'lemma': reading['lemma'],
+        'feats': reading['feats'],
+        if (reading['upos'] case final String pos when pos.isNotEmpty) 'pos': pos,
+      });
+    }
+    return {...doc, 'tokens': enriched, 'readings': readings};
+  }
+  return _validate(source, result);
 }
 
 Json _validate(String source, Object? doc) {

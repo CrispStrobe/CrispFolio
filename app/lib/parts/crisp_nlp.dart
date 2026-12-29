@@ -12,18 +12,22 @@ import 'common.dart';
 /// A temporary reading aid. Native offsets refer to the displayed passage,
 /// while the edition's checked word layers keep their own tokenization.
 class PassageNlp extends StatelessWidget {
-  PassageNlp(Pack book, int at, {super.key})
+  PassageNlp(Pack book, int at, {super.key, this.selectedToken})
     : pack = book,
       passage = at,
       language = book.info.language,
       read = (() => book.passageText(at));
 
-  const PassageNlp.text(this.language, this.read, {super.key}) : pack = null, passage = null;
+  const PassageNlp.text(this.language, this.read, {super.key})
+    : pack = null,
+      passage = null,
+      selectedToken = null;
 
   final String language;
   final String Function() read;
   final Pack? pack;
   final int? passage;
+  final int? selectedToken;
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +111,7 @@ class _PredictionState extends State<_Prediction> {
     final options = crispNlpOptions(model.language).where(shelf.canHold).toList();
     final ready = shelf.installedModels.contains(model.id);
     final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
+    final selected = tokens == null ? null : _selected(tokens);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -185,10 +190,13 @@ class _PredictionState extends State<_Prediction> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 6),
-          SelectableText(
-            [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
-                .join('\n'),
-          ),
+          if (selected != null)
+            SelectableText(_describe(selected, tokens[selected], tokens))
+          else
+            SelectableText(
+              [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
+                  .join('\n'),
+            ),
           if (_tags.isNotEmpty)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
@@ -215,6 +223,21 @@ class _PredictionState extends State<_Prediction> {
     );
   }
 
+  // Match by source byte range, even if a spelling occurs twice. Keep
+  // the full passage prediction when the two tokenizations disagree.
+  int? _selected(List<Json> tokens) {
+    final source = widget.source;
+    final token = source.selectedToken;
+    if (token == null || _document?['text'] != source.read()) return null;
+    for (final span in editionWordSpans(source.pack!, source.passage!)) {
+      if (span.from <= token && token < span.to) {
+        final index = tokens.indexWhere((t) => t['start'] == span.start && t['end'] == span.end);
+        return index < 0 ? null : index;
+      }
+    }
+    return null;
+  }
+
   String _describe(int index, Json token, List<Json> tokens) {
     final parts = (token['segments']! as List<Object?>).cast<String>();
     final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
@@ -222,11 +245,12 @@ class _PredictionState extends State<_Prediction> {
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
-        [
-          for (final (i, part) in parts.indexed)
-            tags == null ? part : '$part (${tags[i]})',
-        ].join(' + '),
+        [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
+            .join(' + '),
       '${token['pos']}',
+      if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
+      if (token['feats'] case final String feats when feats.contains('='))
+        trGrammar(explainFeatures(feats)),
       '${token['dep']}',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
     ].join('   ');
