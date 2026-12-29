@@ -5,6 +5,7 @@ import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/entries.dart';
+import 'package:crispfolio/parts/folio_scan.dart';
 import 'package:crispfolio/theme.dart';
 import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -278,7 +279,7 @@ void main() {
         Annotation('page', 0, 0, {
           'folio': '12r',
           'column': 'b',
-          'canvas': 'https://example.org/iiif/ms/canvas/12r',
+          'canvas': 'https://example.org/iiif/ms/canvas/12r#xywh=100,200,400,60',
         }),
         Annotation('alternative', 0, 1, {'kind': 'expan', 'text': 'quoniam'}),
         Annotation('reading', 1, 3, {'wit': '#P', 'text': 'erat verbum'}),
@@ -369,6 +370,12 @@ void main() {
       await tapVisible(tester, find.text('Overlapping only'));
       await tester.pumpAndSettle();
       expect(find.text('Overlapping'), findsWidgets);
+
+      // Tapping the IIIF badge opens FolioScanView focused on the cited #xywh region.
+      await tapVisible(tester, find.text('IIIF'));
+      await tester.pumpAndSettle();
+      final scanView = tester.widget<FolioScanView>(find.byType(FolioScanView));
+      expect(scanView.highlightRegion, const Rect.fromLTWH(100, 200, 400, 60));
       expect(tester.takeException(), isNull);
     },
   );
@@ -474,6 +481,8 @@ void main() {
       expect(find.text('Titelvarianten'), findsOneWidget);
       expect(find.textContaining('מורה נבוכים'), findsOneWidget);
       expect(find.textContaining('دلالة الحائرين'), findsOneWidget);
+      expect(find.text('Übersetzung und Rezeption'), findsOneWidget);
+      expect(find.textContaining('Samuel ibn Tibbon (1204)'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

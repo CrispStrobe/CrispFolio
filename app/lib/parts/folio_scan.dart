@@ -293,6 +293,7 @@ class FolioScanView extends StatefulWidget {
     this.onClose,
     this.onExpand,
     this.expanded = false,
+    this.highlightRegion,
     this.imageProviderBuilder,
   }) : _onViewChange = null,
        _isComparison = false,
@@ -316,7 +317,8 @@ class FolioScanView extends StatefulWidget {
        onEditLines = null,
        onClose = null,
        onExpand = null,
-       expanded = true;
+       expanded = true,
+       highlightRegion = null;
 
   final Pack pack;
   final List<FolioPage> pages;
@@ -331,6 +333,9 @@ class FolioScanView extends StatefulWidget {
   final Future<void> Function(FolioPage page, List<PageLine> lines)? onEditLines;
   final VoidCallback? onClose, onExpand;
   final bool expanded;
+
+  /// Optional IIIF scan pixel region highlighted and focused on open (`MED-32`).
+  final Rect? highlightRegion;
   final void Function(_ScanPosition)? _onViewChange;
   final bool _isComparison;
   final bool _focusOnOpen;
@@ -367,10 +372,10 @@ class _FolioScanViewState extends State<FolioScanView> {
   void initState() {
     super.initState();
     _transform.addListener(_viewChanged);
-    if (widget._focusOnOpen || widget._initialPosition != null) {
+    if (widget._focusOnOpen || widget._initialPosition != null || widget.highlightRegion != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        if (widget._focusOnOpen) {
+        if (widget._focusOnOpen || widget.highlightRegion != null) {
           _centerLine(notify: false);
         } else if (widget._initialPosition?.call() case final position?) {
           _setPosition(position, notify: false);
@@ -433,7 +438,7 @@ class _FolioScanViewState extends State<FolioScanView> {
 
   void _centerLine({bool notify = true}) {
     final layout = _layout;
-    final bounds = _activeLine?.bounds;
+    final bounds = widget.highlightRegion ?? _activeLine?.bounds;
     if (layout == null || layout.image.isEmpty || bounds == null) return;
     final page = _page;
     final x = (bounds.center.dx / page.width).clamp(0.0, 1.0);
@@ -828,6 +833,7 @@ class _FolioScanViewState extends State<FolioScanView> {
                                 activePassage: _activePassage,
                                 showLines: _showLines,
                                 showDoubts: _showDoubts,
+                                highlightRegion: widget.highlightRegion,
                                 colors: colors,
                               ),
                             ),
@@ -966,6 +972,7 @@ class _FolioOverlayPainter extends CustomPainter {
     required this.activePassage,
     required this.showLines,
     required this.showDoubts,
+    this.highlightRegion,
     required this.colors,
   });
 
@@ -973,6 +980,7 @@ class _FolioOverlayPainter extends CustomPainter {
   final int activePassage;
   final bool showLines;
   final bool showDoubts;
+  final Rect? highlightRegion;
   final ColorScheme colors;
 
   @override
@@ -994,6 +1002,24 @@ class _FolioOverlayPainter extends CustomPainter {
       }
       if (line.bounds case final r?) return Path()..addRect(scaleRect(r));
       return null;
+    }
+
+    if (highlightRegion case final region?) {
+      final scaled = scaleRect(region);
+      canvas
+        ..drawRect(
+          scaled,
+          Paint()
+            ..color = colors.tertiary.withValues(alpha: 0.22)
+            ..style = PaintingStyle.fill,
+        )
+        ..drawRect(
+          scaled,
+          Paint()
+            ..color = colors.tertiary
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.5,
+        );
     }
 
     if (showLines) {
@@ -1085,6 +1111,7 @@ class _FolioOverlayPainter extends CustomPainter {
       old.activePassage != activePassage ||
       old.showLines != showLines ||
       old.showDoubts != showDoubts ||
+      old.highlightRegion != highlightRegion ||
       old.colors != colors;
 }
 

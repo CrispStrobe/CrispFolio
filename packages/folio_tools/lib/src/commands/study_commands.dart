@@ -1012,6 +1012,92 @@ final List<Command> _studyCommands = [
       return lines.join('\n');
     },
   ),
+  Command(
+    'quotations',
+    'find_quotation_candidates',
+    'Detects candidate quotations from a source edition inside a citing edition with exact token '
+        'spans, review status, attribution, and licence (SCH-05). Automatic matches stay tagged '
+        'as candidates until reviewed.',
+    const [
+      _text,
+      Param('source', 'Id of the source edition to search for quotations', required: true),
+      Param('min_tokens', 'Minimum contiguous shared tokens', type: 'integer', fallback: 4),
+      Param('limit', 'Maximum candidates to return', type: 'integer', fallback: 50),
+    ],
+    _quotations,
+    (r) {
+      final items = _list(r, 'candidates');
+      if (items.isEmpty) return 'No quotation candidates found.';
+      return [
+        for (final c in items) ...[
+          '${c['citingEditionId']} ${c['citingRef']} [${c['citingStart']}..${c['citingEnd']}] '
+              '→ ${c['sourceEditionId']} ${c['sourceRef']} [${c['sourceStart']}..${c['sourceEnd']}] '
+              '(${c['status']}, ${c['sharedTokens']} tokens)',
+          '  "${c['citingExcerpt']}"',
+          '  [${c['sourceLicence']}] ${c['sourceAttribution']}',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'shelfmarks',
+    'reconcile_shelfmarks',
+    'Normalizes manuscript shelfmarks and early-print references (GW, ISTC, VD16, USTC, PL/PG) '
+        'and reconciles claims across catalogues while preserving conflicting identifications '
+        '(SCH-06). Pass one reference per line, or pipe-separated '
+        'authority|reference|workId|author|folioRange|date claims.',
+    const [
+      Param(
+        'references',
+        'One shelfmark/print reference per line, or authority|reference|workId|author|folioRange|date',
+        required: true,
+      ),
+    ],
+    _shelfmarks,
+    (r) {
+      final witnesses = _list(r, 'witnesses');
+      if (witnesses.isEmpty) return 'No shelfmarks to reconcile.';
+      return [
+        for (final w in witnesses) ...[
+          '${(w['canonical'] as Json)['key']}  (${(w['canonical'] as Json)['kind']})${w['hasConflicts'] == true ? '  [CONFLICTS]' : ''}',
+          '  variants: ${(w['referenceVariants'] as List).join(' · ')}',
+          for (final c in _list(w, 'conflicts'))
+            '  conflict ${c['field']}: ${(c['valuesByAuthority'] as Json).entries.map((e) => '${e.key}=${e.value}').join(' vs ')}',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'reception',
+    'trace_reception',
+    'Lists reviewed, citable translation and reception links aligned with canonical SCH-04 work '
+        'identifiers, optionally tracing downstream transmission chains (SCH-10).',
+    const [
+      Param('query', 'Work title or canonical work: ID; without it, lists all reviewed links'),
+      Param(
+        'trace',
+        'yes: trace downstream transmission chain from the matched work',
+        fallback: 'no',
+      ),
+      Param('reviewed', 'yes: include only reviewed links', fallback: 'no'),
+    ],
+    _reception,
+    (r) {
+      final items = _list(r, 'links');
+      if (items.isEmpty) return 'No matching reception links.';
+      return [
+        if (r['work'] case final Json w) '${w['preferredTitle']} (${w['id']})',
+        for (final l in items) ...[
+          '${l['sourceWorkId']} (${l['sourceLanguage']}) —[${l['relation']}, ${l['status']}]→ '
+              '${l['targetWorkId']} (${l['targetLanguage']})'
+              '${l['agent'] != null ? ' · ${l['agent']}' : ''}'
+              '${l['date'] != null ? ' (${l['date']})' : ''}',
+          '  ${l['evidence']}',
+          if (l['citation'] != null) '  Citation: ${l['citation']}',
+        ],
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1089,5 +1175,80 @@ Future<Json> _identity(Library library, Json a) async {
       for (final info in library.packs)
         if (info.references != 'lexicon') ScholarlyIdentity.fromPackInfo(info).toJson(),
     ],
+  };
+}
+
+Future<Json> _quotations(Library library, Json a) async {
+  final citing = await library.open(a['text']! as String);
+  final source = await library.open(a['source']! as String);
+  final minTokens = a['min_tokens'] as int? ?? 4;
+  final limit = a['limit'] as int? ?? 50;
+  final found = extractQuotationCandidates(
+    citing,
+    source,
+    minSharedTokens: minTokens,
+    maxCandidates: limit,
+  );
+  return {
+    'citing': citing.info.id,
+    'source': source.info.id,
+    'candidates': [for (final c in found) c.toJson()],
+  };
+}
+
+Future<Json> _shelfmarks(Library library, Json a) async {
+  final raw = (a['references'] as String? ?? '').trim();
+  final claims = <WitnessClaim>[];
+  var idx = 0;
+  for (final line in raw.split(RegExp(r'[\r\n;]+'))) {
+    final trimmed = line.trim();
+    if (trimmed.isEmpty) continue;
+    idx++;
+    if (trimmed.contains('|')) {
+      final parts = trimmed.split('|').map((s) => s.trim()).toList();
+      claims.add(
+        WitnessClaim(
+          authority: parts[0].isEmpty ? 'input-$idx' : parts[0],
+          reference: parts.length > 1 ? parts[1] : '',
+          workId: parts.length > 2 ? parts[2] : '',
+          author: parts.length > 3 ? parts[3] : '',
+          folioRange: parts.length > 4 ? parts[4] : '',
+          date: parts.length > 5 ? parts[5] : '',
+        ),
+      );
+    } else {
+      claims.add(WitnessClaim(authority: 'input-$idx', reference: trimmed));
+    }
+  }
+  final reconciled = reconcileWitnessRecords(claims);
+  return {
+    'witnesses': [for (final w in reconciled) w.toJson()],
+  };
+}
+
+Future<Json> _reception(Library library, Json a) async {
+  final graph = ReceptionGraph();
+  final query = (a['query'] as String? ?? '').trim();
+  final trace = a['trace'] == 'yes';
+  final onlyReviewed = a['reviewed'] == 'yes';
+  if (query.isEmpty) {
+    final links = onlyReviewed
+        ? [
+            for (final l in graph.links)
+              if (l.status == ReceptionReviewStatus.reviewed) l,
+          ]
+        : graph.links;
+    return {
+      'links': [for (final l in links) l.toJson()],
+    };
+  }
+  final found = graph.lookup(query, onlyReviewed: onlyReviewed);
+  final links = found.work != null && trace
+      ? graph.traceFrom(found.work!.id, onlyReviewed: onlyReviewed)
+      : found.links;
+  return {
+    'query': query,
+    if (found.work != null) 'work': found.work!.toJson(),
+    'links': [for (final l in links) l.toJson()],
   };
 }

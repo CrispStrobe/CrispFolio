@@ -253,7 +253,7 @@ class _WorkPageState extends State<WorkPage> {
         // The title of a Bible is its author already.
         if (work.author != work.title && work.author.isNotEmpty)
           Text(shownAuthor(work.author), style: Theme.of(context).textTheme.titleMedium),
-        if (workRecord != null)
+        if (workRecord != null) ...[
           Padding(
             padding: const EdgeInsets.only(top: 8, bottom: 4),
             child: _ScholarlyAuthorityStrip(
@@ -263,6 +263,12 @@ class _WorkPageState extends State<WorkPage> {
               variants: workRecord.titleVariants,
             ),
           ),
+          if (ReceptionGraph().forWork(workRecord.id) case final links when links.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8),
+              child: _ReceptionLinksSection(workId: workRecord.id, links: links),
+            ),
+        ],
         WorkTexts(work),
         if (_related case final related?)
           FutureBuilder<List<(CorpusWork, CorpusText?)?>>(
@@ -369,6 +375,112 @@ class _ScholarlyAuthorityStrip extends StatelessWidget {
                   ),
               ],
             ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Reviewed, citable translation and reception links for a canonical work (`SCH-10`).
+class _ReceptionLinksSection extends StatelessWidget {
+  const _ReceptionLinksSection({required this.workId, required this.links});
+
+  final String workId;
+  final List<ReceptionLink> links;
+
+  String _relationLabel(ReceptionRelationKind relation) => switch (relation) {
+    ReceptionRelationKind.translation => tr('Translation'),
+    ReceptionRelationKind.commentary => tr('Commentary'),
+    ReceptionRelationKind.abridgement => tr('Abridgement'),
+    ReceptionRelationKind.quotation => tr('Quotation'),
+    ReceptionRelationKind.refutation => tr('Refutation'),
+    ReceptionRelationKind.reception => tr('Reception'),
+  };
+
+  String _statusLabel(ReceptionReviewStatus status) => switch (status) {
+    ReceptionReviewStatus.reviewed => tr('Reviewed'),
+    ReceptionReviewStatus.editorial => tr('Editorial'),
+    ReceptionReviewStatus.candidate => tr('Candidate'),
+  };
+
+  String _workLabel(String id) => lookupScholarlyWork(id)?.preferredTitle ?? id;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tr('Translation and reception'),
+            style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+          ),
+          const SizedBox(height: 6),
+          for (final (idx, link) in links.indexed) ...[
+            if (idx > 0) const Divider(height: 14),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: scheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    _relationLabel(link.relation),
+                    style: textTheme.labelSmall?.copyWith(color: scheme.onSecondaryContainer),
+                  ),
+                ),
+                Text(
+                  _statusLabel(link.status),
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+                Text(
+                  '${link.sourceLanguage} → ${link.targetLanguage}',
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+                if (link.agent.isNotEmpty)
+                  Text(
+                    link.date.isEmpty ? link.agent : '${link.agent} (${link.date})',
+                    style: textTheme.bodySmall,
+                  ),
+              ],
+            ),
+            if (link.sourceWorkId != link.targetWorkId)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Text(
+                  link.sourceWorkId == workId
+                      ? '→ ${_workLabel(link.targetWorkId)}'
+                      : '← ${_workLabel(link.sourceWorkId)}',
+                  style: textTheme.bodyMedium,
+                ),
+              ),
+            if (link.evidence.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(link.evidence, style: textTheme.bodySmall),
+              ),
+            if (link.citation.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  link.citation,
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ),
           ],
         ],
       ),

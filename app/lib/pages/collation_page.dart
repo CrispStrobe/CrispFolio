@@ -550,6 +550,58 @@ class _CollationPageState extends State<CollationPage> {
     );
   }
 
+  void _openIiifRegion(WitnessSnapshot snap) {
+    final pack = snap.editionId == widget.pack.info.id
+        ? widget.pack
+        : snap.editionId == _result?.witness.info.id
+        ? _result!.witness
+        : _extraWitnesses[snap.editionId];
+    if (pack == null) return;
+    final passage = _passageForRef(pack, snap.ref) ?? 0;
+    final region = snap.anchor.iiifRegion;
+    final rect = region == null
+        ? null
+        : Rect.fromLTWH(region.x, region.y, region.width, region.height);
+    var pages = snap.editionId == widget.pack.info.id ? _pages : folioPagesOf(pack);
+    if (pages.isEmpty) {
+      final w = rect == null ? 1000.0 : (rect.right + 100).clamp(1000.0, 20000.0);
+      final h = rect == null ? 1400.0 : (rect.bottom + 100).clamp(1400.0, 20000.0);
+      pages = [
+        FolioPage(
+          folio: snap.anchor.folio.isNotEmpty ? snap.anchor.folio : snap.ref,
+          image: snap.anchor.canvas,
+          width: w,
+          height: h,
+          firstPassage: passage,
+          lastPassage: passage,
+          lines: const [],
+          margins: const [],
+        ),
+      ];
+    }
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => Scaffold(
+            appBar: AppBar(
+              title: Text(
+                [snap.title, if (snap.anchor.citation.isNotEmpty) snap.anchor.citation].join(' · '),
+              ),
+            ),
+            body: FolioScanView(
+              pack: pack,
+              pages: pages,
+              currentPassage: passage,
+              highlightRegion: rect,
+              expanded: true,
+              onSelectPassage: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildWitnessSnapshot(
     BuildContext context,
     Shelf shelf,
@@ -591,18 +643,26 @@ class _CollationPageState extends State<CollationPage> {
                 ),
                 child: Text(snap.anchor.citation, style: theme.textTheme.labelSmall),
               ),
-            if (snap.anchor.canvas.isNotEmpty)
+            if (snap.anchor.canvas.isNotEmpty || snap.anchor.region.isNotEmpty)
               Tooltip(
-                message: snap.anchor.canvas,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: colors.secondaryContainer,
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  ),
-                  child: Text(
-                    'IIIF',
-                    style: theme.textTheme.labelSmall?.copyWith(color: colors.onSecondaryContainer),
+                message: snap.anchor.canvas.isNotEmpty
+                    ? snap.anchor.canvas
+                    : tr('Open scan region'),
+                child: InkWell(
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  onTap: () => _openIiifRegion(snap),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    decoration: BoxDecoration(
+                      color: colors.secondaryContainer,
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    ),
+                    child: Text(
+                      'IIIF',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.onSecondaryContainer,
+                      ),
+                    ),
                   ),
                 ),
               ),

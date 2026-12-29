@@ -96,6 +96,7 @@ export 'src/passage_provider.dart';
 export 'src/read_along.dart';
 export 'src/manuscript_apparatus.dart';
 export 'src/quotation_candidates.dart';
+export 'src/reception_links.dart';
 export 'src/scholastic_refs.dart';
 export 'src/scholarly_identity.dart';
 export 'src/shelfmark_reconcile.dart';

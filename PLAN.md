@@ -44,7 +44,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PAR-01** Named workspaces: pilot a named workspace for an Arabic philosophical text with Hebrew, Latin, and modern translations; reconcile workspace controls with library sessions and test independent scroll positions in unequal editions.
 - [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
-- [ ] **MED-32** Link citations directly to IIIF scan regions inside `FolioScanView`.
+- [ ] **MED-32** Citations now link directly to IIIF scan regions (`#xywh=x,y,w,h` in `FolioAnchor`, `highlightRegion` auto-focus/overlay in `FolioScanView`, and clickable `IIIF` badges in `CollationPage` `Witness apparatus`); verify against real IIIF v2/v3 manuscript manifests on physical displays.
 - [ ] **MED-33** Combine lemma concordances with quotation and paraphrase search across editions. Review proposed parallels in scholastic corpora for evidence of dependence.
 - [ ] **QA-01–QA-08 (live & physical tablet):** Repeat the eight core scholarly journeys against live published releases and physical tablets ([tablet checklist](docs/PLAN.md#scripture-study-on-a-physical-tablet)); offline fixtures are already automated in `app/test/qa_journeys_test.dart`.
 
@@ -52,12 +52,12 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
 - [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants: `ScholarlyIdentity` (`author:`/`work:`/`translation:`/`edition:`), 18 reviewed cross-tradition authors and 29 works with multilingual script/title variants, bare shared short-name guards + automated `authors.dart` alias audit, `folio identity` CLI/MCP, and `AuthorPage`/`WorkPage` authority strips with cross-script search are shipped. Remaining: assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
-- [ ] **SCH-05 (P1)** Evaluate on real held-out commentary pairs and surface reviewed vs. candidate badges in the reader.
-- [ ] **SCH-06 (P1)** Wire against SCTA/DRCS/PiK/Steinschneider catalogue exports.
+- [ ] **SCH-05 (P1)** `folio quotations` CLI/MCP command and `quotation_candidates.dart` evaluator are shipped; run held-out precision/recall evaluation on real commentary pairs and surface reviewed vs. candidate badges in the reader.
+- [ ] **SCH-06 (P1)** `folio shelfmarks` CLI/MCP command and conflict-preserving `shelfmark_reconcile.dart` engine are shipped; wire against SCTA/DRCS/PiK/Steinschneider catalogue exports.
 - [ ] **SCH-07 (P1)** Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions, plus reviewed expansion layers for early prints linked to sources.
 - [ ] **SCH-08 (P1)** Historical dictionaries carrying edition, lemma, sense, citation, and licence metadata.
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
-- [ ] **SCH-10 (P2)** Reviewed, citable translation and reception links.
+- [ ] **SCH-10 (P2)** Reviewed, citable translation and reception links: `ReceptionGraph` (`packages/folio_core/lib/src/reception_links.dart`) with 14 reviewed links tied to `SCH-04` work IDs, `folio reception` CLI/MCP command, and `WorkPage` `Translation and reception` panel are shipped; expand reviewed reception registers across additional traditions and editions.
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 
