@@ -34,8 +34,12 @@ void main() {
         ),
       ),
     );
+    final search = find.widgetWithText(FilledButton, 'Search');
+    expect(tester.widget<FilledButton>(search).onPressed, isNull);
     await tester.enterText(find.byType(TextField), 'λογος');
-    await tester.tap(find.widgetWithText(FilledButton, 'Search'));
+    await tester.pump();
+    expect(tester.widget<FilledButton>(search).onPressed, isNotNull);
+    await tester.tap(search);
     await tester.pumpAndSettle();
     expect(find.text('Linked edition pairs searched: 1'), findsOneWidget);
     final rendering = '${fold('λόγος', 'grc')} → verbum';
