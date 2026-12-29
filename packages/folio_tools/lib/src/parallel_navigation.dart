@@ -15,6 +15,8 @@ import 'models.dart';
 import 'translation.dart';
 
 part 'judaica_commentary.dart';
+part 'note_verses.g.dart';
+part 'bible_commentary.dart';
 part 'chabad_notes.dart';
 part 'chabad_notes.g.dart';
 part 'judaica_navigation.g.dart';
@@ -275,6 +277,7 @@ int? sequenceMatch(List<int> a, int passage, List<int> b) {
 class ParallelIndex {
   ParallelIndex(this.source, this.target);
   final Pack source, target;
+  late final _study = bibleStudyPair(source.info, target.info);
   late final _judaica = sharesJudaicaWork(source.info, target.info);
   late final _rule = _judaicaRule(source.info, target.info);
   late final _vn = isVeteraSectionPair(source.info, target.info);
@@ -336,6 +339,12 @@ class ParallelIndex {
         source.end(passage) <= source.start(passage) ||
         target.tokenCount == 0) {
       return none;
+    }
+    if (_study) {
+      final links = source.info.references == 'bible'
+          ? _studyLinks(source, target)
+          : _studyLinks(target, source);
+      return links.at(passage, target);
     }
     if (_judaica) {
       final rule = _rule;
@@ -443,7 +452,7 @@ class ParallelIndex {
 
   /// Interpolate only inside the open interval between confirmed passages.
   ParallelSuggestions? betweenLinks(int i, (int, int) left, (int, int) right) {
-    if (_judaica || _recension) return null;
+    if (_study || _judaica || _recension) return null;
     final (a, b) = left;
     final (c, d) = right;
     if (usesEditorialAddresses ||
