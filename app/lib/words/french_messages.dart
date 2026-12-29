@@ -293,6 +293,8 @@ const frenchMessages = {
   'CrispNLP v3 (Biblical Hebrew, 31 books)': 'CrispNLP v3 (hébreu biblique, 31 livres)',
   'CrispNLP v3 (Biblical Hebrew, 31 books, names)':
       'CrispNLP v3 (hébreu biblique, 31 livres, noms propres)',
+  'CrispNLP v3 (Biblical Hebrew, expanded POS)':
+      'CrispNLP v3 (hébreu biblique, classes étendues)',
   'CrispNLP v3 (Qurʾanic Arabic)': 'CrispNLP v3 (arabe coranique)',
   'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (hébreu)',
   'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (grec ancien)',
