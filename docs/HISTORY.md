@@ -33,6 +33,12 @@ Completed plan items and lanes, newest first.
   Omitted chapters stay unlinked. Position checks cover Arabic text,
   UTF-16 offsets and changes of scroll direction.
 
+- **[ARI-06 external gold](ALIGNMENT_BENCHMARKS.md).** Verified 557 Ugarit
+  paired rows with 10,444 sure and 2,465 possible links. Tested six directions,
+  a proportional baseline and bidirectional agreement. Published aggregate
+  scores only. The confidence flags still need calibration.
+
+
 - **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
   Passed 539 Dart and 197 Flutter tests with six skips. Verified 237
   deployed files and 83 model entries. Chromium opened Lane with the

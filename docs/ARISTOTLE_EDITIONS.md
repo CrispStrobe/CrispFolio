@@ -284,3 +284,10 @@ as fragments and licences scoped to their editions. It is a reading
 comparison, not a diplomatic export of the secondary edition's apparatus.
 Estimated rows remain unavailable as TMX translation units. Single-edition
 TEI remains independent and retains the original apparatus.
+
+## Independent alignment evaluation
+
+See [ARI-06 word-alignment benchmarks](ALIGNMENT_BENCHMARKS.md) for verified
+external Ugarit labels in three Greek language pairs, both directions,
+position baseline and direction agreement. These are transductive lexical
+results, not independent sentence-alignment or Bekker-position accuracy.

@@ -2,6 +2,14 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Gold passage boundaries must not be rematched":
+      "Die geprüften Abschnittsgrenzen müssen erhalten bleiben.",
+  "Passage count changed": "Die Anzahl der Abschnitte hat sich geändert.",
+  "Passage coordinates changed at row {0}":
+      "Die Abschnittsposition hat sich in Zeile {0} geändert.",
+  "Token coordinates changed at row {0}": "Die Wortposition hat sich in Zeile {0} geändert.",
+  "Expected non-empty array": "Eine Liste mit mindestens einem Eintrag wird erwartet.",
+  "Row {0}: {1}": "Zeile {0} · {1}",
   "Unverified teaching reader: {0}": "Das Lesebuch {0} konnte nicht verifiziert werden.",
   "Invalid reader reference in {0}": "Ungültige Stellenangabe im Lesebuch {0}.",
   "Incomplete reader: {0}": "Das Lesebuch {0} ist unvollständig.",
