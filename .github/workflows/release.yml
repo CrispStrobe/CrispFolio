@@ -273,8 +273,9 @@ jobs:
           python3 -m pip install --quiet playwright==1.56.0
           nice -n 10 python3 tool/benchmark_reader.py "$READER_URL" --commit "$GITHUB_SHA" --lookup-only
 
-  # Share a checkout, SDK and runner for each OS. In particular, tags need
-  # only one Apple runner for the CLI, both macOS editions and unsigned iOS.
+  # An Intel Mac produces both universal desktop editions, unsigned iOS
+  # and the x64 CLI. A scarce ARM runner is needed only for its native CLI.
+  # Keep the additional runner out of nightlies and app-only dispatches.
   desktop:
     name: Build ${{ matrix.target }}
     needs: check
@@ -291,13 +292,21 @@ jobs:
             (inputs.apple_runner == 'macos-15-intel' &&
               '[{"os":"macos-15-intel","target":"macos-x64","ext":""}]' ||
               '[{"os":"macos-26","target":"macos-arm64","ext":""}]') ||
+            (github.event_name == 'push' || inputs.build_cli) &&
             '[{"os":"ubuntu-latest","target":"linux-x64","ext":""},
-              {"os":"macos-15","target":"macos-arm64","ext":""},
+              {"os":"macos-15-intel","target":"macos-x64","ext":""},
+              {"os":"macos-26","target":"macos-arm64","ext":"","cli_only":true},
+              {"os":"windows-latest","target":"windows-x64","ext":".exe"}]' ||
+            '[{"os":"ubuntu-latest","target":"linux-x64","ext":""},
+              {"os":"macos-15-intel","target":"macos-x64","ext":""},
               {"os":"windows-latest","target":"windows-x64","ext":".exe"}]') }}
     runs-on: ${{ matrix.os }}
     env:
       CLI: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true' }}
-      APPS: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '' && !inputs.build_cli) || inputs.build_apps || needs.check.outputs.changed == 'true' }}
+      APPS: >-
+        ${{ !matrix.cli_only && (github.event_name == 'push' || inputs.build_apps ||
+          (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '' && !inputs.build_cli) ||
+          needs.check.outputs.changed == 'true') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -378,11 +387,11 @@ jobs:
         run: |
           flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
-          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64
-          if [[ "$(uname -m)" == x86_64 ]]; then
-            lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch x86_64
-          fi
-          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-arm64.zip
+          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
+          for framework in App FlutterMacOS; do
+            lipo "$bundle/Contents/Frameworks/$framework.framework/$framework" -verify_arch arm64 x86_64
+          done
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal.zip
       - name: Build macOS (App Store edition)
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
@@ -391,11 +400,11 @@ jobs:
             --dart-define=FOLIO_STORE_BUILD=true \
             --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
-          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64
-          if [[ "$(uname -m)" == x86_64 ]]; then
-            lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch x86_64
-          fi
-          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-arm64-appstore.zip
+          lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
+          for framework in App FlutterMacOS; do
+            lipo "$bundle/Contents/Frameworks/$framework.framework/$framework" -verify_arch arm64 x86_64
+          done
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal-appstore.zip
       - name: Build iOS unsigned (App Store edition)
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
@@ -470,7 +479,9 @@ jobs:
 
   publish-release:
     name: Verify downloads and promote GitHub Release
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      !cancelled() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+      needs.check.result == 'success'
     needs: [check, web, desktop, app-android]
     runs-on: ubuntu-latest
     steps:
@@ -483,10 +494,13 @@ jobs:
         run: |
           set -euo pipefail
           gh release download "$GITHUB_REF_NAME" --pattern 'crispfolio-*' --dir dist
-          python3 tool/release_assets.py all
           (cd dist && sha256sum crispfolio-* > SHA256SUMS.txt)
           gh release upload "$GITHUB_REF_NAME" dist/SHA256SUMS.txt --clobber
+          python3 tool/release_assets.py all
       - name: Promote the verified release
+        if: >-
+          success() && needs.web.result == 'success' && needs.desktop.result == 'success' &&
+          needs.app-android.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

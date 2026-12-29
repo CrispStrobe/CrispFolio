@@ -40,11 +40,17 @@ class ReleaseAssets(unittest.TestCase):
     def test_keeps_completed_apple_assets_when_ios_fails(self, run):
         (self.folder / "crispfolio-ios-appstore-unsigned.ipa").write_bytes(b"partial")
         with self.assertRaisesRegex(ValueError, "unsigned.ipa"):
-            validate(self.folder, "macos-arm64", "v0.3.0")
+            validate(self.folder, "macos-x64", "v0.3.0")
         args = run.call_args.args[0]
-        self.assertIn(self.folder / "crispfolio-cli-macos-arm64.tar.gz", args)
-        self.assertIn(self.folder / "crispfolio-macos-arm64-appstore.zip", args)
+        self.assertIn(self.folder / "crispfolio-cli-macos-x64.tar.gz", args)
+        self.assertIn(self.folder / "crispfolio-macos-universal-appstore.zip", args)
         self.assertFalse(any(str(arg).endswith(".ipa") for arg in args))
+
+    def test_apple_apps_survive_missing_arm_runner(self):
+        (self.folder / "crispfolio-cli-macos-arm64.tar.gz").unlink()
+        validate(self.folder, "macos-x64")
+        with self.assertRaisesRegex(ValueError, "cli-macos-arm64"):
+            validate(self.folder, "all")
 
     def test_linux_helper_required_in_cli_and_desktop(self):
         for name in PAYLOADS["linux-x64"]:

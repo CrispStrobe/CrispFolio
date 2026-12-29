@@ -21,4 +21,6 @@ The Linux desktop and CLI archives include the [CrispNLP helper](https://github.
 
 The browser reader can reopen installed texts offline after the initial download. Use the archive for your platform for a native installation. CLI archives contain the command-line reader. Check each download against the published SHA-256 checksums.
 
+Both macOS app archives named `macos-arm64` include Intel and Apple Silicon binaries. The separate CLI archives are architecture-specific. For Android, use the APK for installation. The app bundle is for packaging.
+
 Android packages use a development signing key. Back up your library before changing installations, since Android can reject updates signed with another key. The iOS archive requires signing before installation. The macOS builds are not notarized. Store variants restrict the available catalogue and are intended for packaging and testing.

@@ -23,8 +23,11 @@ PAYLOADS = {
     },
     "macos-arm64": {
         "crispfolio-cli-macos-arm64.tar.gz": ("folio", *NOTICE),
-        "crispfolio-macos-arm64.zip": (MAC_APP,),
-        "crispfolio-macos-arm64-appstore.zip": (MAC_APP,),
+    },
+    "macos-x64": {
+        "crispfolio-cli-macos-x64.tar.gz": ("folio", *NOTICE),
+        "crispfolio-macos-universal.zip": (MAC_APP,),
+        "crispfolio-macos-universal-appstore.zip": (MAC_APP,),
         "crispfolio-ios-appstore-unsigned.ipa": ("Payload/Runner.app/Runner",),
     },
     "android": {
