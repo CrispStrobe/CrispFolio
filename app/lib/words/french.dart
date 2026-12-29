@@ -750,6 +750,7 @@ const french = {
   'Remove from recent comparisons': 'Retirer des comparaisons récentes',
   'Unverified suggestions from nearby passage lengths.':
       'Suggestions non vérifiées selon la longueur des passages voisins.',
+  'Possible commentary link from a matching Hebrew quotation.': 'Renvoi possible au commentaire d’après une citation hébraïque commune.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
   'Same source reference. The wording may differ.': 'Même référence dans les sources. Le texte peut différer.',
   'Same reference and similar Hebrew wording. Please check the passage.': 'Même référence et formulation hébraïque proche. Vérifiez le passage.',

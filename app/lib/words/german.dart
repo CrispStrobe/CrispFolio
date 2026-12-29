@@ -754,6 +754,7 @@ const german = {
   'Remove from recent comparisons': 'Aus letzten Vergleichen entfernen',
   'Unverified suggestions from nearby passage lengths.':
       'Ungeprüfte Vorschläge nach Länge der benachbarten Textstellen.',
+  'Possible commentary link from a matching Hebrew quotation.': 'Mögliche Kommentarstelle anhand eines übereinstimmenden hebräischen Zitats.',
   'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
   'Same source reference. The wording may differ.': 'Gleiche Stellenangabe. Der Wortlaut kann abweichen.',
   'Same reference and similar Hebrew wording. Please check the passage.': 'Gleiche Stellenangabe und ähnlicher hebräischer Wortlaut. Bitte die Stelle prüfen.',

@@ -34,7 +34,9 @@ RefinementWindow? refinementWindow(Pack source, int passage, Pack target) {
   // matcher inside that address in both directions.
   if (sharesJudaicaWork(source.info, target.info)) {
     final suggestion = suggestParallel(source, passage, target);
-    if (suggestion.method == 'lexical-group') return null;
+    if (suggestion.method == 'lexical-group' || suggestion.method == 'commentary-quote') {
+      return null;
+    }
     final choices = suggestion.choices;
     if (choices.length != 1) return null;
     final p = choices.single.passage;

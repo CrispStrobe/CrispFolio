@@ -99,6 +99,36 @@ Uint8List _refinementMap(Pack a, Pack b, RefinementWindow w) {
 }
 
 void main() {
+  const baseId = 'judaica-etext-b.sefaria-tc-f2cf82c8728e-he';
+  const notesId = 'judaica-etext-b.sefaria-tc-7c85740e436b-he';
+  const baseEdition = (baseId, 'Kehot Publication Society', 'he');
+  const notesEdition = (notesId, 'Kehot Publication Society', 'he');
+
+  test('commentary quotations link notes in source order without sentence projection', () {
+    final a = _pack(baseEdition, ['Beshalach.1.4', 'Beshalach.1.5']);
+    final b = _pack(notesEdition, ['Beshalach.1.14', 'Beshalach.1.15', 'Beshalach.1.17']);
+    final result = suggestParallel(a, 0, b);
+    expect(result.method, 'commentary-quote');
+    expect(result.choices.map((c) => c.passage), [0, 2]);
+    expect(suggestParallel(b, 2, a).choices.single.passage, 0);
+    expect(suggestParallel(b, 1, a).choices, isEmpty);
+    expect(suggestParallel(a, 1, b).choices, isEmpty);
+    expect(refinementWindow(b, 2, a), isNull);
+  });
+
+  test('commentary guards reject drift, duplicate labels, blanks and positional guesses', () {
+    final a = _pack(baseEdition, ['Beshalach.1.4']);
+    for (final b in [
+      _pack((notesId, 'Other edition', 'he'), ['Beshalach.1.14']),
+      _pack(notesEdition, ['Beshalach.1.14', 'Beshalach.1.14~2']),
+      _pack(notesEdition, ['Beshalach.1.14'], blank: 0),
+      _pack(notesEdition, ['Beshalach.1.4']),
+    ]) {
+      expect(suggestParallel(a, 0, b).choices, isEmpty);
+      expect(suggestParallel(b, 0, a).choices, isEmpty);
+    }
+  });
+
   test('commentary index respects native labels, source filters and editorial notes', () async {
     const yalkut = (
       'judaica-etext-b.wiki-he-yalkut-reuveni',

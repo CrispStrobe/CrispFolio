@@ -15,6 +15,8 @@ import 'models.dart';
 import 'translation.dart';
 
 part 'judaica_commentary.dart';
+part 'chabad_notes.dart';
+part 'chabad_notes.g.dart';
 part 'judaica_navigation.g.dart';
 part 'parallel_map.dart';
 
@@ -25,7 +27,9 @@ typedef ParallelSuggestions = ({String method, List<ParallelPreview> choices});
 /// evidence or an installed edition no longer matches the recorded metadata.
 bool sharesJudaicaWork(PackInfo a, PackInfo b) {
   final group = _judaicaEditions[a.id]?.$1;
-  return group != null && group == _judaicaEditions[b.id]?.$1;
+  final other = _judaicaEditions[b.id]?.$1;
+  if (group == null || other == null) return false;
+  return group == other || _commentaryGroups[group] == other || _commentaryGroups[other] == group;
 }
 
 // Resolve literal addresses only. Pack.find also accepts chapter prefixes,
@@ -68,6 +72,10 @@ final _allowedRefs = <String, Set<String>>{};
     if (entry == null || entry.$2 != info.edition || entry.$3 != info.language) return null;
   }
   final key = a.id.compareTo(b.id) < 0 ? '${a.id}|${b.id}' : '${b.id}|${a.id}';
+  if (_chabadNotes[a.id]?.$1 == b.id || _chabadNotes[b.id]?.$1 == a.id) {
+    if (a.references != 'plain' || b.references != 'plain') return null;
+    return ('commentary-quote', null);
+  }
   final rule = _judaicaPairs[key];
   if (rule == null) return null;
   final (method, refs) = rule;
@@ -315,6 +323,7 @@ class ParallelIndex {
       if (rule == null) return none;
       final ref = source.refs[passage];
       if (ref.trim().isEmpty || _exactPassage(source, ref) != passage) return none;
+      if (rule.$1 == 'commentary-quote') return _commentaryAt(source, ref, target);
       if (rule.$1 == 'lexical-group') return _derekh(source, ref, target);
       final exclude = rule.$1 == 'source-except';
       if (rule.$2?.contains(ref) == exclude) return none;
