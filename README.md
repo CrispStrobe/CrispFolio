@@ -30,6 +30,12 @@ An offline-first toolkit for classical, biblical, Islamic, Judaic, and historica
 3. Switch to **Word by word**. Open **Translation** or the current edition name and select a translation. **Glosses** identifies the edition supplying its own glosses. Use **Choose word aligner** to change how the two texts are linked. The information button beside the statistical method opens [evaluation results](docs/ALIGNMENT_BENCHMARKS.md) for supported directions.
 4. In **Independent parallel panes**, turn on synchronization and open **Scroll options**. Choose whether the second text follows visible words during a drag or waits until scrolling stops. Estimated paragraph matches are optional.
 
+### Translate a verse or study note
+
+Select a verse and open **Translate** in the study pane to check the edition, passage and target language. Expand a commentary such as the *Glossa ordinaria* and choose **Translate this note** to translate just that note. Opening either control sends no request.
+
+Choose a compatible on-device model, Lingva or MyMemory, or use **Set up a service** for LibreTranslate, Ollama or a provider with your own key. Online services receive the requested text. Language models may also receive preceding passages for context. Results appear in the same pane. A new translation of a verse replaces its saved machine translation for that language. Individual study note results stay in the pane.
+
 ### Web App & Releases
 
 - Install the web reader for offline use. The Release workflow can publish a verified web build on its own.

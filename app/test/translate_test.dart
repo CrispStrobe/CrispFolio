@@ -11,8 +11,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
 
-class _NoteService extends TranslationService {
-  _NoteService() : super(ServiceKind.chat, address: 'https://example.invalid', model: 'test');
+class _RecordingService extends TranslationService {
+  _RecordingService() : super(ServiceKind.chat, address: 'https://example.invalid', model: 'test');
   final requests = <(String, String, String)>[];
 
   @override
@@ -319,13 +319,24 @@ void main() {
     expect(result, findsNothing);
     await tapVisible(tester, toggle);
     expect(result, findsOneWidget);
+
+    // Repeating the request with another provider replaces the saved verse.
+    final service = _RecordingService();
+    await shelf.setService(service);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Translate with example.invalid'));
+    expect(service.requests, [('λόγος.', 'grc', 'en')]);
+    final saved = await shelf.open(machineId('gnt', 'en'));
+    expect(saved.passageText(saved.find('JHN.1.2').single), 'Translated gloss');
+    expect(saved.info.attribution, contains('example.invalid'));
+    expect(find.text('Translated gloss'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('a Glossa request translates only this note in the chosen language', (tester) async {
     final text = importPlain('In principio creavit', info('vulgata', 'la', 'plain'));
     text.pack.annotations.add(Annotation('note', 0, 1, {'text': 'Non dicit'}));
-    final service = _NoteService();
+    final service = _RecordingService();
     final shelf = await shelfWith([text]);
     await shelf.setService(service);
     await show(tester, shelf, desktop);
