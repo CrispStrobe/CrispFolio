@@ -9,12 +9,13 @@ import zipfile
 
 # Check the payload inside each archive, not just the presence of the archive.
 NOTICE = ("LICENSE", "NOTICE", "README.md")
+LINUX_NLP = ("crisp-ar", "crispnlp.LICENSE")
 MAC_APP = "CrispFolio.app/Contents/MacOS/CrispFolio"
 PAYLOADS = {
     "source": {"crispfolio-source.tar.gz": ("crispfolio/LICENSE", "crispfolio/app/pubspec.yaml")},
     "linux-x64": {
-        "crispfolio-cli-linux-x64.tar.gz": ("folio", *NOTICE),
-        "crispfolio-linux-x64.tar.gz": ("crispfolio", "lib/libapp.so"),
+        "crispfolio-cli-linux-x64.tar.gz": ("folio", *NOTICE, *LINUX_NLP),
+        "crispfolio-linux-x64.tar.gz": ("crispfolio", "lib/libapp.so", *LINUX_NLP),
     },
     "windows-x64": {
         "crispfolio-cli-windows-x64.zip": ("folio.exe", *NOTICE),

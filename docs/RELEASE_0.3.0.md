@@ -15,6 +15,8 @@
 - Inspect Latin morphology, dictionary articles and optional sentence glosses. Compare readings and open linked manuscript regions.
 - Browse installed texts, dictionaries and notes. Check model sources and requirements in the model catalogue. Optional models and third-party texts are separate downloads.
 
+The Linux desktop and CLI archives include the [CrispNLP helper](https://github.com/CrispStrobe/CrispFolio/blob/v0.3.0/docs/crispnlp.md) from Linux preview 11. The web reader uses the matching WebAssembly runtime for Latin. Other desktop builds can use an external helper through `CRISPNLP_EXECUTABLE`.
+
 ## Installation
 
 The browser reader can reopen installed texts offline after the initial download. Use the archive for your platform for a native installation. CLI archives contain the command-line reader. Check each download against the published SHA-256 checksums.
