@@ -856,3 +856,20 @@ sufficient electronic text coverage.
 
 The exact restricted component titles remain in the SCTA component audit; the
 above leads do not replace or alter that record.
+
+### Further Textor review: historical/chronicle batch
+
+The [next edition audit](../tool/medieval_textor_next_audit.json) reviews 27
+exact Textor exports, of which 17 name an existing openMGH edition as their
+source. Thirteen pass a stricter complete-volume gate: the same unique page
+set, at least 99.7% matching normalized reading tokens, exact pinned reference
+SHA-256, explicit Textor grant, and additional paragraph structure. Across
+these 13 there are 3,179 pages, 703,263 matching reference tokens out of
+704,592 (99.81%), and 4,181 Textor paragraphs. The comparison measures
+agreement, not textual correctness; these are annotated Tier B derivatives.
+No openMGH edition is replaced. Four pairs are withheld because of missing
+reference pages or lower token agreement. Ten other exact exports are held
+pending edition-specific upstream grants and/or OCR review (including four
+Cotta-Schönberg Piccolomini texts and two critical doctoral editions).
+The 13 approved witnesses are locally staged, not reader-active; publication
+and immutable HF read-back are required for reader activation.

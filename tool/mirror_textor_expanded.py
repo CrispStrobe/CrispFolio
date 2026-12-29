@@ -136,9 +136,12 @@ def verify(revision,receipt):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--batch',choices=('expanded','next'),default='expanded')
     p.add_argument('--cache',type=Path);p.add_argument('--stage',type=Path)
     p.add_argument('--publish-stage',type=Path);p.add_argument('--receipt');p.add_argument('--revision')
     a=p.parse_args()
+    REVIEW=HERE/f'medieval_textor_{a.batch}_audit.json'
+    PREFIX=f'catalog/textor-{a.batch}-'
     if a.cache and a.stage:staged_files(a.cache,a.stage)
     elif a.publish_stage and a.receipt:
         from huggingface_hub.utils import HfHubHTTPError
