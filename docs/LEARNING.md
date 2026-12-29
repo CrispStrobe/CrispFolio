@@ -107,6 +107,24 @@ The vocabulary index retains every distinct exact form/POS/morphology combinatio
 A curator may supply a token-level `learningSense` layer with a namespace-qualified identifier, e.g. `reviewed:example-1`. Record the mapping's independent source, review method and licence in edition provenance. It overrides a Strong number only when explicitly supplied and syntactically valid; the exact language and NFC lemma remain part of the key. Unqualified or malformed supplied IDs stay edition-local rather than silently falling back to Strong. Free-text `sense` glosses are never used as cross-edition IDs. This is a contract for independently reviewed mappings, not evidence that any mapping has yet been curated or licensed; existing legacy progress is not automatically transferred.
 
 
+### Resume an interrupted review
+
+[Regression run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52465109658) passed 16 Flutter tests, static analysis and three separate Chromium 159 launches.
+
+Open **Learn → Resume review** to return to the next unanswered question. Each
+learner has one local session. Starting another nonempty session replaces it.
+**Discard review** drops the pending queue and keeps grades already recorded.
+Switching learners preserves both queues. Replacing a profile clears its queue.
+
+The app commits the grade, score and cursor in the same profile write. It saves
+the reveal flag before displaying an answer, so that card still counts as
+assisted after a restart. Unsubmitted input is discarded. The checkpoint stores
+edition IDs, selected references, exercise settings and ordered card digests.
+It is excluded from profile exports. The reader rebuilds questions from installed
+editions and checks the prompts, answers, options and source identities. When
+these change or an edition is missing, restore the original edition or start a
+new review. No grades are applied during reconstruction.
+
 ### Private review preferences
 
 Review skill, new-card quota (0 for due reviews only, or 3/5/8/12) and multiple-choice preference persist in the existing version-1 private JSON profile. Older exported profiles load with defaults; malformed preferences fail closed rather than changing progress. The Flutter page reads and writes settings through the same profile store. CLI/MCP `learn-preferences` updates an explicit profile JSON without mutating the library, and `learn-review` (and `learn-answer` skill default) use the saved preferences unless overridden. Choose **Switch learner** to create or open a named local profile. The original slot keeps its v1 file. A separate local index stores names, active slot and overlay preferences. Export transfers only the active learner's profile and never the index. The app displays the next local review time after grading. A correct answer on an already due same-day retry removes the card until midnight UTC without awarding distinct-day evidence. Clock rollback fails closed.

@@ -7,6 +7,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/learning_session.dart';
 import '../data/shelf.dart';
 import '../data/learning_voice.dart';
 import '../parts/save_file.dart';
@@ -40,6 +41,7 @@ class _LearnPageState extends State<LearnPage> {
   bool _loading = false, _started = false, _saving = false, _revealed = false;
   Object? _error;
   int _generation = 0, _cursor = 0, _correct = 0;
+  LearningSession? _active;
   List<LearningExercise> _queue = [];
   List<(PackInfo, LearningCoverage, LearningOverlap)>? _ranking;
   final _answer = TextEditingController();
@@ -73,6 +75,7 @@ class _LearnPageState extends State<LearnPage> {
   void _showPack(Pack pack) {
     _selected = pack.info.id;
     _deck = LearningDeck(pack, passages: _passages);
+    _active = null;
     _queue = [];
     _cursor = 0;
     _correct = 0;
@@ -90,6 +93,7 @@ class _LearnPageState extends State<LearnPage> {
       _passages = null;
       _loading = true;
       _error = null;
+      _active = null;
       _queue = [];
       _cursor = 0;
       _ranking = null;
@@ -176,6 +180,7 @@ class _LearnPageState extends State<LearnPage> {
         _selected = null;
         _passages = null;
         _deck = collection;
+        _active = null;
         _queue = [];
         _cursor = _correct = 0;
         _revealed = false;
@@ -190,6 +195,7 @@ class _LearnPageState extends State<LearnPage> {
   }
 
   void _clearReview() {
+    _active = null;
     _queue = [];
     _cursor = _correct = 0;
     _revealed = false;
@@ -328,7 +334,63 @@ class _LearnPageState extends State<LearnPage> {
     _showPack(deck.pack);
   }
 
-  void _start(LearningProfile profile) {
+  Future<void> _resume(Shelf shelf, LearningSession saved) async {
+    final generation = ++_generation;
+    setState(() => _loading = true);
+    try {
+      final packs = <Pack>[];
+      for (final id in saved.editions) {
+        packs.add(await shelf.openTransient(id));
+        if (!mounted || generation != _generation || saved != shelf.study.pendingSession) return;
+      }
+      final passages = saved.passages(packs.first);
+      final LearningVocabulary deck = packs.length == 1
+          ? LearningDeck(packs.first, passages: passages)
+          : LearningCollection(packs);
+      final queue = saved.restore(deck);
+      if (queue == null) throw StateError('Review evidence changed');
+      setState(() {
+        _clearReview();
+        _error = null;
+        _selected = packs.length == 1 ? packs.first.info.id : null;
+        _passages = passages;
+        _deck = deck;
+        _savedOnly = saved.savedOnly;
+        _queue = queue;
+        _active = saved;
+        _cursor = saved.cursor;
+        _correct = saved.correct;
+        _revealed = saved.revealed;
+      });
+    } catch (_) {
+      if (mounted && generation == _generation) {
+        _message(tr('Review unavailable. Check the installed editions or start a new session.'));
+      }
+    } finally {
+      if (mounted && generation == _generation) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _reveal(Shelf shelf) async {
+    final session = _active;
+    if (session == null || _saving) return;
+    setState(() => _saving = true);
+    try {
+      await shelf.study.revealSession(session);
+      if (mounted && _active == session) {
+        setState(() {
+          _active = shelf.study.pendingSession;
+          _revealed = true;
+        });
+      }
+    } catch (e) {
+      if (mounted) _message(explain(e));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _start(Shelf shelf, LearningProfile profile) async {
     final deck = _deck!;
     final now = DateTime.now();
     final preferences = profile.preferences;
@@ -370,13 +432,31 @@ class _LearnPageState extends State<LearnPage> {
             )
             .toList();
     }
-    setState(() {
-      _queue = queue;
-      _cursor = _correct = 0;
-      _revealed = false;
-      _answer.clear();
-      if (queue.isEmpty) _message(tr('No playable reviews due in this scope.'));
-    });
+    if (queue.isEmpty) {
+      _message(tr('No playable reviews due in this scope.'));
+      return;
+    }
+    final session = LearningSession.start(
+      deck,
+      _passages,
+      queue,
+      choice: preferences.multipleChoice,
+      savedOnly: _savedOnly,
+    );
+    setState(() => _saving = true);
+    try {
+      await shelf.study.startSession(profile, session);
+      if (!mounted || deck != _deck) return;
+      setState(() {
+        _clearReview();
+        _active = session;
+        _queue = queue;
+      });
+    } catch (e) {
+      if (mounted) _message(explain(e));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   void _message(String message) =>
@@ -399,6 +479,7 @@ class _LearnPageState extends State<LearnPage> {
     await _mutate(shelf, (profile) => profile.setPreferences(preferences));
     if (mounted) {
       setState(() {
+        _active = null;
         _queue = [];
         _cursor = _correct = 0;
         _revealed = false;
@@ -409,13 +490,15 @@ class _LearnPageState extends State<LearnPage> {
 
   Future<void> _grade(Shelf shelf, LearningOutcome outcome) async {
     final e = _exercise;
-    if (e == null || _saving) return;
+    final session = _active;
+    if (e == null || session == null || _saving) return;
     setState(() => _saving = true);
     try {
-      await shelf.updateLearningProfile((p) => p.answer(e, outcome, DateTime.now()));
-      if (!mounted) return;
+      await shelf.study.gradeSession(session, e, outcome, DateTime.now());
+      if (!mounted || _active != session) return;
       setState(() {
         _ranking = null;
+        _active = shelf.study.pendingSession;
         if (outcome == LearningOutcome.correct) _correct++;
         _cursor++;
         _revealed = false;
@@ -494,6 +577,7 @@ class _LearnPageState extends State<LearnPage> {
       await shelf.replaceLearningProfile(next);
       if (mounted) {
         setState(() {
+          _active = null;
           _queue = [];
           _cursor = 0;
           _ranking = null;
@@ -748,7 +832,7 @@ class _LearnPageState extends State<LearnPage> {
             ],
             if (!_revealed)
               TextButton(
-                onPressed: _saving ? null : () => setState(() => _revealed = true),
+                onPressed: _saving ? null : () => _reveal(shelf),
                 child: Text(tr('Show answer')),
               ),
             if (word != null && _revealed) ...[
@@ -846,6 +930,26 @@ class _LearnPageState extends State<LearnPage> {
           if (profile != null && shelf.learningProfiles.length > 1)
             Text('${tr('Learner')} · ${shelf.activeLearner}'),
           if (profile == null && _error == null) const LinearProgressIndicator(),
+          if (shelf.study.pendingSession case final pending?)
+            if (_active == null && !_saving) ...[
+              FilledButton.icon(
+                onPressed: _loading ? null : () => _resume(shelf, pending),
+                icon: const Icon(Icons.play_arrow),
+                label: Text('${tr('Resume review')} · ${pending.cursor + 1}/${pending.total}'),
+              ),
+              TextButton(
+                onPressed: _loading
+                    ? null
+                    : () async {
+                        try {
+                          await shelf.study.discardSession(pending);
+                        } catch (e) {
+                          if (mounted) _message(explain(e));
+                        }
+                      },
+                child: Text(tr('Discard review')),
+              ),
+            ],
           if (editions.isEmpty) Text(tr('Install or import a text to start learning.')),
           if (editions.isNotEmpty)
             DropdownButton<String>(
@@ -1048,7 +1152,7 @@ class _LearnPageState extends State<LearnPage> {
                       ),
               ),
             FilledButton(
-              onPressed: _saving || deck.analysed == 0 ? null : () => _start(profile),
+              onPressed: _saving || deck.analysed == 0 ? null : () => _start(shelf, profile),
               child: Text(tr('Start review session')),
             ),
             _quiz(shelf, deck),

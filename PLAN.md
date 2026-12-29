@@ -493,7 +493,7 @@ licence checks and reproducible measurements. Keep private progress local.
 | LEARN-06 | Extend curated grammar sequences and validate the teaching value of cloze, syntax and inflection exercises. |
 | LEARN-07 | Test Apple builds, offline playback, backgrounding and voice changes on a handset. Identify synthetic pronunciations. |
 | LEARN-08 | Pinned 16 more GLTP editions and Dodson after HF verification. Check the Moss impression and appendix, Souter 1916 transcription and Blass tables. Hold Nunn and Metzger pending rights review. |
-| LEARN-09 | IndexedDB restart passed in Chromium. Verify folder restarts on devices, interrupted sessions and switching large profiles. |
+| LEARN-09 | Session recovery, assisted reveals, folder and IndexedDB restarts and 10,000-card learner switching tested. Measure latency on a low-memory handset and verify OS process eviction. |
 
 ## Independent Judaica acquisition (OTZ-01–08, 2026-12-28)
 
