@@ -210,8 +210,10 @@ void main() {
       // Preserve the reviewed Arabic titles and bibliographic edition labels
       // verbatim. These records have their own source-specific audit notes.
       for (final entry in catalogue)
-        if (entry.ticket.startsWith('openiti-eiw-') && entry.info().notes.isNotEmpty)
-          ...[entry.info().title, ?entry.info().edition],
+        if (entry.ticket.startsWith('openiti-eiw-') && entry.info().notes.isNotEmpty) ...[
+          entry.info().title,
+          ?entry.info().edition,
+        ],
       'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',
