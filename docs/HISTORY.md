@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 contrastive member-window support](ALIGNMENT_BENCHMARKS.md#absolute-and-contrastive-member-window-support-dec-29).** Preserved the rich exact gap solver and added block-size-aware raw cosine and outside-competitor evidence. 351 Caesar development and 307 Tacitus qualification windows verified; six expanded development policies qualify, frozen qualification 103/103 correct, no absent-unit links or disjoint false edges, versus prior 94/94. One empty overlap still disqualifies; no new default or publisher.
+
 - **[Pages release d6f82819](https://github.com/CrispStrobe/CrispFolio/actions/runs/52538416006).**
   Passed 601 Dart tests and 309 Flutter tests with six skips. Chromium opened
   Lane at the headword on the first click and restored the saved section
