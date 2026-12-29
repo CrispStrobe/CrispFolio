@@ -8,15 +8,24 @@ learning data and supplied grammatical analyses intact.
 
 ## Coverage and sources
 
-The index contains 5,021 distinct conjugation and stem records from
+The offline index combines stem records with reusable inflection tables from
 [Whitaker’s WORDS](https://github.com/mk270/whitakers-words/tree/e958a5bbc17327884dacfcfe8ec5df789a30eaa4).
 The upstream permission for program and data is in [NOTICE](../NOTICE).
-Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN`. The
-generator checks the file digest and selects regular active conjugations
-in frequency classes A through E. Reader rules cover the six indicative
-active tenses and the irregular present system of *sum*. They preserve
-multiple compatible readings, e.g. *legimus*. They do not disambiguate by
-context, exhaust other moods or infer verbs just from a plausible ending.
+Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN /path/to/INFLECTS.LAT`.
+The generator checks both file digests. It selects verb entries in frequency
+classes A through E, other entries in A through D and common inflections
+in A and B. The reader loads stem groups by initial letter on demand.
+
+The inspector offers noun, adjective, pronoun, numeral and verb analyses.
+These include participles, active and passive forms, indicative and subjunctive
+moods, imperatives, infinitives and irregular verbs such as *sum*, *fero* and
+*fio*. It can split off *-que* in *dixitque* or *-cum* in *tecum* when a
+direct reading is unavailable. It preserves compatible readings, e.g.
+*legimus*, and ranks these by frequency class and grammatical form.
+The list describes possible forms in isolation. Context, rare spellings
+and forms outside the selected paradigms still require interpretation.
+The Genesis 1:1–3 tests check coverage as well as specific readings,
+including *ferebatur*, *fiat* and *facta*.
 
 Set `CRISPNLP_EXECUTABLE` to an absolute path ending in `crispnlp`
 (`crispnlp.exe` on Windows) to use the full CLI and see its returned

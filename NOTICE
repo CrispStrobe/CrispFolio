@@ -122,8 +122,8 @@ frequent they are, counted from Wikipedia in Arabic and Moroccan Arabic (CC BY-S
 "arabic_tweets_dialects" by amgadhasan (MIT) and from the Arabic Dialects Dataset by Mahmoud
 El-Haj, Paul Rayson and Mariam Aboelezz (CC BY 4.0).
 
-Latin verb stem data in packages/folio_core/lib/src/latin_verbs.g.dart
-Extracted from DICTLINE.GEN at
+Latin stem and inflection data in packages/folio_core/lib/src/latin_verbs.g.dart
+Extracted from DICTLINE.GEN and INFLECTS.LAT at
 https://github.com/mk270/whitakers-words/tree/e958a5bbc17327884dacfcfe8ec5df789a30eaa4
 
 WORDS, a Latin dictionary, by Colonel William Whitaker (USAF, Retired)

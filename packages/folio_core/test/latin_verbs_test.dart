@@ -46,4 +46,45 @@ void main() {
       ]),
     );
   });
+
+  test('Genesis 1:1–3 includes nominals, enclitics, irregulars and participles', () {
+    const passage =
+        'In principio creavit Deus cælum et terram Terra autem erat inanis et vacua '
+        'et tenebræ erant super faciem abyssi et spiritus Dei ferebatur super aquas '
+        'Dixitque Deus Fiat lux Et facta est lux';
+    final missing = passage.split(' ').where((word) => latinReadings(word).isEmpty);
+    expect(missing, isEmpty);
+    for (final (word, lemma, features) in [
+      ('principio', 'principium', 'Case=Abl|Number=Sing|Gender=Neut'),
+      ('cælum', 'caelum', 'Case=Acc|Number=Sing|Gender=Neut'),
+      ('Deus', 'deus', 'Case=Nom|Number=Sing|Gender=Masc'),
+      ('terram', 'terra', 'Case=Acc|Number=Sing|Gender=Fem'),
+      ('ferebatur', 'fero', 'Tense=Imp|Mood=Ind|Voice=Pass'),
+      ('Dixitque', 'dico', 'Tense=Perf|Mood=Ind|Voice=Act'),
+      ('Fiat', 'fio', 'Tense=Pres|Mood=Sub'),
+      ('facta', 'facio', 'Gender=Fem|VerbForm=Part|Tense=Perf|Voice=Pass'),
+      ('legentes', 'lego', 'VerbForm=Part|Tense=Pres|Voice=Act'),
+      ('crearetur', 'creo', 'Tense=Imp|Mood=Sub|Voice=Pass'),
+      ('melior', 'bonus', 'Degree=Cmp'),
+      ('optimus', 'bonus', 'Degree=Sup'),
+      ('unus', 'unus', 'Case=Nom|Number=Sing'),
+      ('duos', 'duo', 'Case=Acc|Number=Plur'),
+      ('abiit', 'abeo', 'Tense=Perf'),
+      ('tecum', 'tu', 'Case=Abl'),
+      ('quidam', 'quidam', 'Case=Nom'),
+      ('possumus', 'possum', 'Mood=Ind|Voice=Act|Person=1|Number=Plur'),
+    ]) {
+      expect(
+        latinReadings(word).any((r) => r.lemma == lemma && r.features.contains(features)),
+        isTrue,
+        reason: '$word: ${latinReadings(word)}',
+      );
+    }
+    expect(latinReadings('xyzdam'), isEmpty);
+    expect(latinReadings('dam'), isEmpty);
+    expect(latinReadings('amamus').first.form, 'amāmus');
+    expect(latinReadings('tecum').every((r) => r.features.contains('Case=Abl')), isTrue);
+    expect(latinReadings('septem').first.pos, 'num');
+    expect(latinReadings('unusquisque').first.pos, 'pron');
+  });
 }
