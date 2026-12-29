@@ -839,3 +839,57 @@ dart compile exe tool/benchmark_balex_spans.dart -o /tmp/balex-spans
 /tmp/balex-spans /tmp/balex-local.json /path/to/e5-small-q8_0.gguf test gaps --encode-out=/tmp/balex-span-vectors.jsonl
 /tmp/balex-spans /tmp/balex-local.json /tmp/balex-span-vectors.jsonl test gaps --vectors
 ```
+
+### Global alternatives and reciprocal anchors (Dec 29)
+
+[Receipt](benchmarks/balex-span-global-anchors.json) replays the four existing
+verified Balex vector caches, holding the navigation beads and original
+score threshold (.18), margin (.08) and 20-letter minimum fixed. First
+compare each constituent with every opposite-side piece, rather than only
+four nearby pieces outside the bead. Retain complete globally supported
+beads, then recover unique reciprocal one-to-one pieces inside each
+otherwise rejected bead, discarding crossed anchors. No fallback link is
+created for an unsupported piece. Neither the global gate nor the anchors
+are enabled in the reader by default.
+
+| Scenario | Existing supported precision / recall | Global whole-bead precision / recall | Global anchors precision / recall | Unmatched tokens linked (existing → anchors) |
+|---|---:|---:|---:|---:|
+| Development intact | 96.1 / 24.2% | 100 / 12.7% | 100 / 34.8% | 0 → 0 |
+| Development omissions | 97.8 / 38.3% | 100 / 12.2% | 100 / 38.8% | 12 → 0 |
+| Test intact | 99.7 / 23.4% | 100 / 15.9% | 99.9 / 23.7% | 0 → 0 |
+| Test omissions | 99.6 / 26.7% | 100 / 19.3% | 99.9 / 26.7% | 0 → 0 |
+
+All original statistical, E5 and supported-region metrics and all four
+cache digests reproduce exactly. This is exploratory reuse of the existing
+32-row windows (including the previously examined test data), not fresh
+validation or word gold. The all-candidate gate is quadratic in piece
+counts; do not enable it for large works without locality/indexing and
+physical-device measurements. Next validate naturally abridged and
+independently translated classical texts, including languages besides
+Latin and English.
+
+```sh
+/tmp/balex-spans /tmp/balex-local.json /tmp/balex-span-vectors.jsonl test gaps --global-vectors
+```
+
+### Local-window late interaction prototype
+
+The optional Cicero diagnostic compares word-weighted bidirectional best
+window dot products, rather than averaging directions into one vector.
+Single-window similarity is the original dot product; symmetric coverage
+penalizes unmatched windows. The scorer has synthetic unit tests, but no
+new real-model retrieval receipt: the shared execution environment killed
+the full inference at 88/96 inputs and killed the first restarted batch.
+The restartable 12-input batch path writes separate atomic local files,
+bound to input/model/prompt/sequence hashes. The no-model scoring path
+passed a synthetic 96-vector one-hot cache replay, and rejected stale and
+incomplete caches. These synthetic checks are not evidence of retrieval
+quality. Model inference and comparison with the previous two panels
+remain pending. No source text or vectors are committed.
+
+```sh
+# 8 batches for pilot (0–7), 10 for complement (0–9).
+/tmp/cicero-pooling /tmp/cicero-local.json /path/to/e5-small-q8_0.gguf pilot --local-cache=/tmp/cicero-cache --batch=0
+# After every batch has completed:
+/tmp/cicero-pooling /tmp/cicero-local.json - pilot --local-cache=/tmp/cicero-cache
+```

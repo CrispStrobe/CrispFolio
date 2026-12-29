@@ -242,7 +242,17 @@ class TextMatcher {
   /// its proposed counterpart to nearby alternatives in both directions.
   /// This is a conservative model agreement check, not independent gold or a
   /// probability of translation equivalence. Tiny pieces abstain.
-  Iterable<({int from, int to, int start, int end})> get semanticMatches sync* {
+  Iterable<({int from, int to, int start, int end})> get semanticMatches =>
+      semanticMatchesWithAlternatives(radius: 4);
+
+  /// Diagnostic variant: compare with all other pieces when [radius] is null,
+  /// or with that many neighbouring pieces on each side. The default reader
+  /// keeps its original four-piece neighbourhood. This changes neither the
+  /// navigation beads nor the fixed score/margin requirements.
+  Iterable<({int from, int to, int start, int end})> semanticMatchesWithAlternatives({
+    required int? radius,
+  }) sync* {
+    if (radius != null && radius < 0) throw ArgumentError.value(radius, 'radius');
     final compare = similarity;
     if (compare == null) return;
     bool supported(int i, int from, int to, bool reverse) {
@@ -251,7 +261,9 @@ class TextMatcher {
       double sim(int j) => reverse ? compare(j, i) : compare(i, j);
       var best = -1.0, alternative = -1.0;
       var alternatives = 0;
-      for (var j = math.max(0, from - 4); j < math.min(other.length, to + 4); j++) {
+      final lower = radius == null ? 0 : math.max(0, from - radius);
+      final upper = radius == null ? other.length : math.min(other.length, to + radius);
+      for (var j = lower; j < upper; j++) {
         if (other[j].letters < 20) continue;
         final score = sim(j);
         if (!score.isFinite) return false;
@@ -277,6 +289,58 @@ class TextMatcher {
         start: _to[b.c].from,
         end: _to[b.d - 1].to,
       );
+    }
+  }
+
+  /// Diagnostic high-confidence subset of the existing navigation beads.
+  /// Keep whole globally supported beads, and recover globally unique mutual
+  /// one-to-one pieces inside the remaining beads. Crossed anchors abstain;
+  /// unmatched pieces are never assigned a fallback destination.
+  Iterable<({int from, int to, int start, int end})> get semanticGlobalAnchors sync* {
+    final compare = similarity;
+    if (compare == null) return;
+    final supported = semanticMatchesWithAlternatives(radius: null).toSet();
+    int? best(int i, bool reverse) {
+      final own = reverse ? _to : _from, other = reverse ? _from : _to;
+      if (own[i].letters < 20) return null;
+      var first = -1.0, second = -1.0, index = -1, count = 0;
+      for (var j = 0; j < other.length; j++) {
+        if (other[j].letters < 20) continue;
+        final score = reverse ? compare(j, i) : compare(i, j);
+        if (!score.isFinite) return null;
+        count++;
+        if (score > first) {
+          second = first;
+          first = score;
+          index = j;
+        } else if (score > second) {
+          second = score;
+        }
+      }
+      return count >= 2 && index >= 0 && first >= .18 && first - second >= .08 ? index : null;
+    }
+
+    for (final b in _beads) {
+      if (b.a == b.b || b.c == b.d) continue;
+      final span = (
+        from: _from[b.a].from,
+        to: _from[b.b - 1].to,
+        start: _to[b.c].from,
+        end: _to[b.d - 1].to,
+      );
+      if (supported.contains(span)) {
+        yield span;
+        continue;
+      }
+      final pairs = <(int, int)>[];
+      for (var i = b.a; i < b.b; i++) {
+        final j = best(i, false);
+        if (j != null && j >= b.c && j < b.d && best(j, true) == i) pairs.add((i, j));
+      }
+      for (final (i, j) in pairs) {
+        if (pairs.any((p) => (p.$1 < i && p.$2 >= j) || (p.$1 > i && p.$2 <= j))) continue;
+        yield (from: _from[i].from, to: _from[i].to, start: _to[j].from, end: _to[j].to);
+      }
     }
   }
 
