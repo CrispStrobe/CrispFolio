@@ -1331,6 +1331,7 @@ void main() {
       'inspect': {'language': 'ar', 'words': 'الكتاب'},
       'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'themes': <String, Object?>{},
+      'terms': {'query': 'intellect'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},

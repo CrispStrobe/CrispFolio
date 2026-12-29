@@ -78,6 +78,7 @@ import 'search_page.dart';
 import 'sessions_page.dart';
 import 'settings_page.dart';
 import 'statistics_page.dart';
+import 'terminology_page.dart';
 import 'thematic_dossier_page.dart';
 import 'translate_page.dart';
 

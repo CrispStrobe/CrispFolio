@@ -202,13 +202,13 @@ record unresolved gaps and repeat the journeys with real editions.
 
 | Priority | ID | Scope |
 | --- | --- | --- |
-| P0 | SCH-03 | Let readers browse the multilingual terminology concordance, inspect attributed matches and return to the exact passage. Distinguish automatic suggestions from reviewed equivalents. |
+| P0 | SCH-03 | `TerminologyPage` (`app/lib/pages/terminology_page.dart`) and `folio terms` CLI now let readers browse the multilingual terminology concordance, inspect attributed matches, distinguish automatic suggestions from reviewed equivalents, and jump to the exact passage; expand reviewed concept entries beyond the three piloted concepts. |
 | P0 | SCH-04 | Stable author, work, translation and edition IDs with script and title variants. |
 | P1 | SCH-05 | Citation and quotation candidates with source spans, review status and precision on held-out examples. |
 | P1 | SCH-06 | Reconcile manuscript shelfmarks and printed references, retaining conflicting identifications. |
 | P1 | SCH-07 | Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions. |
 | P1 | SCH-08 | Historical dictionaries with edition, lemma, sense, citation and licence. |
-| P2 | SCH-09 | Detect transpositions and add reader filters for manuscript variant types. Test overlapping readings and uncertain classifications. |
+| P2 | SCH-09 | Transposition detection, overlapping-span helpers (`overlappingApparatus`, `filterApparatus`), and reader variant-type filter chips in `PassageDetails` are implemented and tested; extend evaluation on multi-witness medieval apparatus files. |
 | P2 | SCH-10 | Trace translation and reception through reviewed, citable relationships. |
 
 ## Release and evaluation
