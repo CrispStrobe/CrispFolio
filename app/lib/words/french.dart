@@ -2047,4 +2047,7 @@ const french = {
   'Expand abbreviations': 'Développer les abréviations',
   'Overlapping': 'Chevauchement',
   'No matching apparatus entries.': 'Aucune entrée d’apparat correspondante.',
+  'Canonical ID': 'Identifiant canonique',
+  'Script variants': 'Variantes d’écriture',
+  'Title variants': 'Variantes de titre',
 };

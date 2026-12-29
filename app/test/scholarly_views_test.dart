@@ -1,5 +1,6 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
@@ -337,6 +338,111 @@ void main() {
       await tapVisible(tester, find.text('Overlapping only'));
       await tester.pumpAndSettle();
       expect(find.text('Overlapping'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-04: AuthorPage and WorkPage show canonical IDs, script/title variants, and cross-script search on narrow phones',
+    (tester) async {
+      PackInfo maimonidesInfo(String id, String title, String lang, {String? translator}) =>
+          PackInfo(
+            id: id,
+            title: title,
+            author: 'Maimonides',
+            translator: translator,
+            language: lang,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Fixture',
+            source: 'fixture',
+            references: 'plain',
+          );
+
+      const extraTitles = [
+        'Mishneh Torah',
+        'Book of Commandments',
+        'Treatise on Logic',
+        'Treatise on Resurrection',
+        'Epistle to Yemen',
+        'Letter on Astrology',
+        'Eight Chapters',
+        'Laws of Repentance',
+        'Laws of Kings',
+        'Medical Aphorisms',
+        'Regimen of Health',
+        'Treatise on Asthma',
+      ];
+      final infos = [
+        maimonidesInfo('guide-jrb', 'Guide for the Perplexed', 'jrb'),
+        maimonidesInfo(
+          'guide-he',
+          'Guide for the Perplexed',
+          'he',
+          translator: 'Samuel ibn Tibbon',
+        ),
+        for (var i = 0; i < extraTitles.length; i++)
+          maimonidesInfo('maim-w$i', extraTitles[i], 'he'),
+      ];
+      final packs = [
+        for (final info in infos)
+          ImportResult(
+            PackBuilder(info)
+              ..passage('1')
+              ..token('text'),
+          ),
+      ];
+      final shelf = await shelfWith(packs);
+      addTearDown(shelf.dispose);
+
+      final corpus = corpusOf([
+        for (final info in infos)
+          CorpusText.single(
+            CatalogueEntry(0.1, () => info, (_, _) async => throw UnimplementedError()),
+          ),
+      ]);
+      final maimonides = corpus.authors.firstWhere((a) => a.author == 'Maimonides');
+      final guide = maimonides.works.firstWhere((w) => w.title == 'Guide for the Perplexed');
+
+      tester.view
+        ..physicalSize = const Size(360, 740)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: AuthorPage(maimonides)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Canonical ID: author:maimonides'), findsOneWidget);
+      expect(find.text('1138–1204'), findsOneWidget);
+      expect(find.text('Script variants'), findsOneWidget);
+      expect(find.textContaining('מורה', findRichText: true), findsNothing);
+      expect(find.textContaining('רמב״ם'), findsOneWidget);
+
+      // Cross-script Arabic title search finds Guide for the Perplexed.
+      await tester.enterText(find.byType(TextField), 'دلالة الحائرين');
+      await tester.pumpAndSettle();
+      expect(find.text('1 work'), findsOneWidget);
+      expect(find.widgetWithText(WorkTile, 'Guide for the Perplexed'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // WorkPage in German on narrow phone shows canonical work ID & localized title variants.
+      appLanguage = 'de';
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: WorkPage(guide)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Kanonische ID: work:maimonides/guide-for-the-perplexed'), findsOneWidget);
+      expect(find.text('Titelvarianten'), findsOneWidget);
+      expect(find.textContaining('מורה נבוכים'), findsOneWidget);
+      expect(find.textContaining('دلالة الحائرين'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

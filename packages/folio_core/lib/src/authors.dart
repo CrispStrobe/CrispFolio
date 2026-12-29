@@ -585,3 +585,6 @@ String knownTitle(String author, String title) => _knownTitles[author]?[plainNam
 /// Alternate names for lookup only. Matching a spelling does not establish
 /// that two works have the same author.
 Iterable<String> authorAliases(String author) => _names[knownAuthor(author)] ?? const [];
+
+/// Reviewed author alias table for SCH-04 shared-short-name audits.
+Map<String, List<String>> get knownAuthorAliasTable => _names;

@@ -1332,6 +1332,7 @@ void main() {
       'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'themes': <String, Object?>{},
       'terms': {'query': 'intellect'},
+      'identity': {'query': 'Maimonides'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -2838,6 +2839,51 @@ void main() {
       isNonZero,
     );
   });
+
+  test(
+    'SCH-04 identity resolves four-level IDs, cross-script variants, and ambiguity guards',
+    () async {
+      final guide =
+          PackBuilder(
+              PackInfo(
+                id: 'guide-he-tibbon',
+                title: 'מורה נבוכים',
+                author: 'רמב״ם',
+                translator: 'Samuel ibn Tibbon',
+                language: 'he',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('שכל');
+      final lib = MemoryLibrary([Pack.open(guide.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'identity');
+
+      final byText = await cmd.run(lib, {'text': 'guide-he-tibbon'});
+      final ed = byText['edition']! as Map<String, Object?>;
+      expect(ed['authorId'], 'author:maimonides');
+      expect(ed['workId'], 'work:maimonides/guide-for-the-perplexed');
+      expect(
+        ed['translationId'],
+        'translation:maimonides/guide-for-the-perplexed:he:samuel-ibn-tibbon',
+      );
+      expect(ed['editionId'], 'guide-he-tibbon');
+
+      final byArabic = await cmd.run(lib, {'query': 'دلالة الحائرين'});
+      expect(
+        (byArabic['work']! as Map<String, Object?>)['id'],
+        'work:maimonides/guide-for-the-perplexed',
+      );
+      expect((byArabic['editions']! as List).length, 1);
+
+      final bare = await cmd.run(lib, {'query': 'Gregory'});
+      expect(bare['ambiguous'], isTrue);
+      expect(cmd.show(bare), contains('Ambiguous bare short author name'));
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

@@ -955,6 +955,63 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'identity',
+    'scholarly_identity',
+    'Resolves stable four-level scholarly IDs (author, work, translation, edition) with '
+        'multilingual script and title variants, and guards against merging bare shared short '
+        'author names.',
+    const [
+      Param('text', 'Installed text ID to resolve four-level scholarly identity for'),
+      Param('query', 'Author or work name in any script, or canonical author:/work: ID'),
+    ],
+    _identity,
+    (r) {
+      final lines = <String>[];
+      if (r['ambiguous'] == true) {
+        lines.add(
+          'Ambiguous bare short author name "${r['query']}": provide a qualifying epithet, '
+          'toponym, or patronymic before linking.',
+        );
+      }
+      if (r['edition'] case final Map<String, Object?> ed) {
+        lines.add('Author: ${ed['authorId']} (${ed['canonicalAuthor']})');
+        lines.add('Work: ${ed['workId']} (${ed['canonicalWork']})');
+        lines.add('Translation: ${ed['translationId']}');
+        lines.add('Edition: ${ed['editionId']}');
+        if (ed['ambiguousAuthor'] == true) {
+          lines.add('Warning: bare short author name kept unmerged.');
+        }
+      }
+      if (r['author'] case final Map<String, Object?> a) {
+        lines.add(
+          '${a['preferredName']} (${a['id']}'
+          '${(a['floruit'] as String? ?? '').isEmpty ? '' : ', ${a['floruit']}'})',
+        );
+        if (a['scriptVariants'] case final Map<String, Object?> variants) {
+          lines.add(
+            '  ${[for (final e in variants.entries) '${e.key}: ${(e.value as List).join(', ')}'].join(' · ')}',
+          );
+        }
+      }
+      if (r['work'] case final Map<String, Object?> w) {
+        lines.add('${w['preferredTitle']} (${w['id']})');
+        if (w['titleVariants'] case final Map<String, Object?> variants) {
+          lines.add(
+            '  ${[for (final e in variants.entries) '${e.key}: ${(e.value as List).join(', ')}'].join(' · ')}',
+          );
+        }
+      }
+      for (final w in _list(r, 'works')) {
+        lines.add('  ${w['preferredTitle']} (${w['id']})');
+      }
+      for (final ed in _list(r, 'editions')) {
+        lines.add('${ed['editionId']}  ${ed['authorId']}  ${ed['workId']}  ${ed['translationId']}');
+      }
+      if (lines.isEmpty) return 'No matching scholarly identity.';
+      return lines.join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -980,4 +1037,57 @@ Future<Json> _terms(Library library, Json a) async {
     });
   }
   return {'concepts': concepts};
+}
+
+Future<Json> _identity(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  final query = (a['query'] as String? ?? '').trim();
+  if (textId.isNotEmpty) {
+    final info = library.packs.where((p) => p.id == textId).firstOrNull;
+    final resolved = info ?? (await library.open(textId)).info;
+    final identity = ScholarlyIdentity.fromPackInfo(resolved);
+    return {
+      'edition': identity.toJson(),
+      if (identity.authorRecord != null) 'author': identity.authorRecord!.toJson(),
+      if (identity.workRecord != null) 'work': identity.workRecord!.toJson(),
+    };
+  }
+  if (query.isNotEmpty) {
+    final ambiguous = isAmbiguousShortAuthorName(query);
+    if (ambiguous) {
+      return {'query': query, 'ambiguous': true};
+    }
+    final author = lookupScholarlyAuthor(query);
+    final work = lookupScholarlyWork(query, author: author?.preferredName);
+    final authorWorks = author == null
+        ? const <ScholarlyWorkRecord>[]
+        : [
+            for (final w in canonicalScholarlyWorks)
+              if (w.authorId == author.id) w,
+          ];
+    final editions = <Json>[];
+    for (final info in library.packs) {
+      if (info.references == 'lexicon') continue;
+      final id = ScholarlyIdentity.fromPackInfo(info);
+      final matches =
+          (author != null && id.authorId == author.id) || (work != null && id.workId == work.id);
+      if (matches) editions.add(id.toJson());
+    }
+    return {
+      'query': query,
+      'ambiguous': false,
+      if (author != null) 'author': author.toJson(),
+      if (work != null) 'work': work.toJson(),
+      if (authorWorks.isNotEmpty) 'works': [for (final w in authorWorks) w.toJson()],
+      if (editions.isNotEmpty) 'editions': editions,
+    };
+  }
+  return {
+    'authors': [for (final author in canonicalScholarlyAuthors) author.toJson()],
+    'works': [for (final work in canonicalScholarlyWorks) work.toJson()],
+    'editions': [
+      for (final info in library.packs)
+        if (info.references != 'lexicon') ScholarlyIdentity.fromPackInfo(info).toJson(),
+    ],
+  };
 }

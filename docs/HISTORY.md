@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **SCH-04 · Four-level scholarly identity, script/title variants, and PR #241/#242 integration.**
+  Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
+  [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
+  reviewed cross-tradition authors and 29 works across Arabic, Judaeo-Arabic, Hebrew, Greek, Latin,
+  Sanskrit, Persian, German, and French; added `ambiguousShortAuthorNames` guards and automated
+  `authors.dart` alias auditing against bare shared short names; added `folio identity` CLI/MCP
+  command; and integrated canonical IDs, script/title variant strips, and cross-script title search
+  into [`AuthorPage`](../app/lib/pages/authors_page.dart) and `WorkPage` (with DE/FR localization).
+  Also integrated PR #241 (fast direct reading links, fixing a `setState` returning a `Future`
+  crash in [`missing.dart`](../app/lib/pages/reader/missing.dart)), PR #242 (ARI-06 classical
+  word-alignment benchmarks), and missing DE/FR SCTA licence strings.
+
 - **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
   Shared encoder passes for seven extraction methods; local AOT completed
   108 sampled Greek gold rows plus 31 external Alpheios Propertius segments

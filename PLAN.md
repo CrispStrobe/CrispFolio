@@ -43,7 +43,7 @@ Active, scoped work ahead for CrispFolio.
 ### Scholarly Infrastructure (`SCH-03`–`10`)
 
 - [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
-- [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants; review authors with shared short names before adding aliases, and assess replacing fixed app URLs with `catalog/variants.jsonl`.
+- [ ] **SCH-04 (P0)** Stable author, work, translation, and edition IDs with script/title variants: `ScholarlyIdentity` (`author:`/`work:`/`translation:`/`edition:`), 18 reviewed cross-tradition authors and 29 works with multilingual script/title variants, bare shared short-name guards + automated `authors.dart` alias audit, `folio identity` CLI/MCP, and `AuthorPage`/`WorkPage` authority strips with cross-script search are shipped. Remaining: assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
 - [ ] **SCH-05 (P1)** Citation and quotation candidates with source spans, review status, and held-out precision reporting.
 - [ ] **SCH-06 (P1)** Reconcile manuscript shelfmarks and printed references while preserving conflicting identifications.
 - [ ] **SCH-07 (P1)** Page-synchronized diplomatic and normalized text with reversible offsets to ALTO or scan regions, plus reviewed expansion layers for early prints linked to sources.

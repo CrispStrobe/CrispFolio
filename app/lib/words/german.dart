@@ -2056,4 +2056,7 @@ const german = {
   'Expand abbreviations': 'Abkürzungen auflösen',
   'Overlapping': 'Überlappend',
   'No matching apparatus entries.': 'Keine passenden Apparateinträge.',
+  'Canonical ID': 'Kanonische ID',
+  'Script variants': 'Schriftvarianten',
+  'Title variants': 'Titelvarianten',
 };
