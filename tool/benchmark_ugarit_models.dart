@@ -5,15 +5,15 @@ library;
 import 'dart:convert';
 import 'dart:io';
 import 'package:folio_tools/folio_tools.dart' hide Sentence;
-import 'package:folio_translate/folio_translate.dart';
 import 'alignment_model_eval.dart';
 import 'benchmark_ugarit.dart' as ugarit;
 import 'benchmark_xlwa.dart' as xlwa;
 
-void main(List<String> args) {
+void main(List<String> arguments) {
+  final (encoder: encoder, positional: args) = BenchmarkEncoder.parse(arguments);
   if (args.length != 2 && args.length != 4 && args.length != 5) {
     stderr.writeln(
-      'Usage: dart run tool/benchmark_ugarit_models.dart <local Ugarit checkout> <GGUF> [devRows testRows [en|la|pt]]',
+      'Usage: dart run tool/benchmark_ugarit_models.dart <local Ugarit checkout> <GGUF> [devRows testRows [en|la|pt]] [--encoder=awesome-align|e5-small]',
     );
     exitCode = 64;
     return;
@@ -25,33 +25,8 @@ void main(List<String> args) {
   if (requestedPair != null && !ugarit.files.any((f) => f.readerLang == requestedPair)) {
     throw ArgumentError('Unknown target language');
   }
-  ugarit.checkedFile(
-    args[0],
-    'LICENSE-CC-BY-SA.md',
-    20132,
-    'f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd',
-  );
-  final suites = [
-    for (final f in ugarit.files)
-      parseUgaritGold(
-        ugarit.checkedFile(
-          args[0],
-          'grc-${f.lang}/grc-${f.lang}-goldstandards.json',
-          f.bytes,
-          f.hash,
-        ),
-        targetLanguage: f.lang,
-      ),
-  ];
-  for (final (i, f) in ugarit.files.indexed) {
-    final gold = suites[i];
-    if (gold.length != f.rows ||
-        gold.fold<int>(0, (n, g) => n + g.sure.length) != f.sure ||
-        gold.fold<int>(0, (n, g) => n + g.possible.length) != f.possible) {
-      throw StateError('Unexpected label census: ${f.lang}');
-    }
-  }
-  final model = WordMatcher.ofFile(xlwa.checked(args[1], xlwa.modelBytes, xlwa.modelSha));
+  final suites = loadVerifiedUgarit(directory: args[0]);
+  final model = encoder.load(args[1]);
   final results = <Map<String, Object?>>[];
   for (final (i, f) in ugarit.files.indexed) {
     if (requestedPair != null && requestedPair != f.readerLang) continue;
@@ -102,11 +77,13 @@ void main(List<String> args) {
             'additionalPossible': f.possible,
           },
       ],
-      'model': 'cstr/awesome-align-co-GGUF',
-      'modelRevision': xlwa.modelRevision,
-      'modelBytes': xlwa.modelBytes,
-      'modelSha256': xlwa.modelSha,
-      'modelLicence': 'BSD-3-Clause',
+      'model': encoder.repository,
+      'modelRevision': encoder.revision,
+      'modelBytes': encoder.bytes,
+      'modelSha256': encoder.sha,
+      'modelLicence': encoder.licence,
+      if (encoder == BenchmarkEncoder.e5Small)
+        'encoderNote': 'final-layer contextual token vectors, not pooled E5 sentence embeddings',
       'mode':
           'experimental classical-language pairs; raw extraction scores; no fine-tuning, training overlap not exhaustively audited',
       'selection':
@@ -116,4 +93,34 @@ void main(List<String> args) {
       'results': results,
     }),
   );
+}
+
+List<List<GoldSentence>> loadVerifiedUgarit({required String directory}) {
+  ugarit.checkedFile(
+    directory,
+    'LICENSE-CC-BY-SA.md',
+    20132,
+    'f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd',
+  );
+  final suites = [
+    for (final f in ugarit.files)
+      parseUgaritGold(
+        ugarit.checkedFile(
+          directory,
+          'grc-${f.lang}/grc-${f.lang}-goldstandards.json',
+          f.bytes,
+          f.hash,
+        ),
+        targetLanguage: f.lang,
+      ),
+  ];
+  for (final (i, f) in ugarit.files.indexed) {
+    final gold = suites[i];
+    if (gold.length != f.rows ||
+        gold.fold<int>(0, (n, g) => n + g.sure.length) != f.sure ||
+        gold.fold<int>(0, (n, g) => n + g.possible.length) != f.possible) {
+      throw StateError('Unexpected label census: ${f.lang}');
+    }
+  }
+  return suites;
 }
