@@ -32,6 +32,24 @@ class StartupTest(unittest.TestCase):
             optimize(self.site)
         self.assertEqual(self.html.read_text(), MARKER)
 
+    def test_offline_renderers_cover_normal_and_fallback_engines(self):
+        template = Path(__file__).resolve().parents[1] / "app" / "web"
+        bootstrap = (template / "flutter_bootstrap.js").read_text()
+        self.assertNotIn("enableWimp", bootstrap)
+        self.assertNotIn("preferWebParagraph", bootstrap)
+        (self.site / "sw.js").write_bytes((template / "sw.js").read_bytes())
+        required = ("skwasm", "skwasm_heavy", "canvaskit", "chromium/canvaskit")
+        optional = ("wimp", "webparagraph/canvaskit")
+        for stem in required + optional:
+            for ext in ("js", "wasm"):
+                path = self.site / "canvaskit" / f"{stem}.{ext}"
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.touch()
+        urls = write_service_worker(self.site, "test")
+        self.assertCountEqual([u for u in urls if u.startswith("./canvaskit/")],
+                              [f"./canvaskit/{stem}.{ext}" for stem in required
+                               for ext in ("js", "wasm")])
+
     def test_service_worker_stamps_version_and_skips_optional_corpora(self):
         sw = self.site / "sw.js"
         sw.write_text(

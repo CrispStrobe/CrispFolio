@@ -13,9 +13,14 @@ SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 # Directories with large optional corpora or on-demand codecs are cached at
 # runtime on first fetch rather than eagerly precached on install.
 _SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs"}
-# These manifests are written after the worker. A reused build directory
-# may still have the previous release's copies.
+# Neither opt-in Flutter renderer is enabled in app/web/flutter_bootstrap.js.
+# Keep both files on the server for runtime fallback, outside the offline shell.
+_OPTIONAL_RENDERERS = {
+    "canvaskit/wimp.js", "canvaskit/wimp.wasm",
+    "canvaskit/webparagraph/canvaskit.js", "canvaskit/webparagraph/canvaskit.wasm",
+}
 _SKIP_PRECACHE_FILES = {
+    # These manifests are written after the worker, so stale copies can exist.
     "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
     # Large opt-in assets are cached at runtime on first fetch rather than
     # eagerly precached on install.
@@ -56,7 +61,8 @@ def write_service_worker(site: Path, version: str) -> list[str]:
         if not path.is_file():
             continue
         rel = path.relative_to(site)
-        if rel.parts[0] in _SKIP_PRECACHE_DIRS or rel.name in _SKIP_PRECACHE_FILES:
+        if (rel.parts[0] in _SKIP_PRECACHE_DIRS or rel.name in _SKIP_PRECACHE_FILES
+                or rel.as_posix() in _OPTIONAL_RENDERERS):
             continue
         # Pages can omit hidden directories even when Git tracks their contents.
         if any(part.startswith(".") for part in rel.parts) or rel.suffix in {".symbols", ".map"}:

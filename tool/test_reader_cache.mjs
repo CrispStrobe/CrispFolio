@@ -12,6 +12,7 @@ function setup(missing, existing = false) {
   const cache = {
     add: async request => {
       if (request.url === missing) throw Error('Cannot install');
+      assert.equal(request.cache, 'no-cache');
       added.push(request.url);
     },
     match: async request => request === './index.html' ? 'offline' : undefined,
@@ -29,7 +30,7 @@ function setup(missing, existing = false) {
     delete: key => removed.push(key),
   };
   class LocalRequest {
-    constructor(url) { this.url = url; }
+    constructor(url, options) { this.url = url; this.cache = options.cache; }
   }
   runInNewContext(sw, {self, caches, URL, Request: LocalRequest, fetch: async request => {
     fetched.push(request.url);
