@@ -372,7 +372,7 @@ const germanMessages = {
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
   'Latin Text Archive, Peter Gracilis and CESURA Textor critical editions':
-      'Kritische Ausgaben des Latin Text Archive, von Peter Gracilis und CESURA Textor',
+      'Kritische Editionen aus dem Latin Text Archive, von Peter Gracilis und aus CESURA Textor',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
