@@ -1,0 +1,20 @@
+name: Publish reviewed Textor second batch
+on:
+  push:
+    branches: [textor-second-publish-20261229]
+    paths: ['.github/workflows/textor-second-publish.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.36.0
+      - run: python tool/mirror_textor_second.py --publish-stage .textor-second-stage --receipt audit/medieval_7db349c562f2d5d21a79c86416e3a0a45a0d8ba1eb9113969d86d8f5dcfac52b.json
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
