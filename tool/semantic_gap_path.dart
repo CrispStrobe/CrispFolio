@@ -123,6 +123,25 @@ GapPath gapAwarePath(
   bool guarded = true,
   double outsideMargin = 0,
   int maxStates = 1000000,
+}) => _solveGapPath(
+  scores,
+  maxGroup: maxGroup,
+  minimumScore: minimumScore,
+  extraUnitPenalty: extraUnitPenalty,
+  guarded: guarded,
+  outsideMargin: outsideMargin,
+  maxStates: maxStates,
+);
+
+GapPath _solveGapPath(
+  List<List<double>> scores, {
+  int maxGroup = 2,
+  double minimumScore = .02,
+  double extraUnitPenalty = .015,
+  bool guarded = true,
+  double outsideMargin = 0,
+  int maxStates = 1000000,
+  void Function(List<double>, List<double>, List<double>)? omissionEvidence,
 }) {
   if (scores.isEmpty ||
       scores.first.isEmpty ||
@@ -231,6 +250,50 @@ GapPath gapAwarePath(
       id = node.previous;
     }
   }
+  // Forced omissions use the very same admissible rectangles and rewards.
+  // A path omitting source i must cross exactly one single-source-gap
+  // transition (i,j)->(i+1,j). The best prefix and suffix therefore give
+  // its exact optimum, without re-solving once per unit or re-scaling CSLS.
+  if (omissionEvidence != null && ambiguous.last == 0) {
+    final suffix = Float64List(states);
+    for (var i = n; i >= 0; i--) {
+      for (var j = m; j >= 0; j--) {
+        final at = i * width + j;
+        var value = 0.0;
+        if (i < n) value = math.max(value, suffix[at + width]);
+        if (j < m) value = math.max(value, suffix[at + 1]);
+        for (var a = 1; a <= math.min(maxGroup, n - i); a++) {
+          for (var b = 1; b <= math.min(maxGroup, m - j); b++) {
+            final gain = scoring.reward((from: i, to: i + a, start: j, end: j + b));
+            if (gain != null) {
+              value = math.max(value, gain + suffix[(i + a) * width + j + b]);
+            }
+          }
+        }
+        suffix[at] = value;
+      }
+    }
+    final sourceMargins = List<double>.filled(n, 0), targetMargins = List<double>.filled(m, 0);
+    for (var i = 0; i < n; i++) {
+      var alternative = 0.0;
+      for (var j = 0; j <= m; j++) {
+        final at = i * width + j;
+        alternative = math.max(alternative, best[at] + suffix[at + width]);
+      }
+      sourceMargins[i] = math.max(0, best.last - alternative);
+    }
+    for (var j = 0; j < m; j++) {
+      var alternative = 0.0;
+      for (var i = 0; i <= n; i++) {
+        final at = i * width + j;
+        alternative = math.max(alternative, best[at] + suffix[at + 1]);
+      }
+      targetMargins[j] = math.max(0, best.last - alternative);
+    }
+    omissionEvidence(sourceMargins, targetMargins, [
+      for (final block in blocks.reversed) scoring.reward(block)!,
+    ]);
+  }
   return (
     blocks: blocks.reversed.toList(),
     objective: best.last,
@@ -239,6 +302,80 @@ GapPath gapAwarePath(
     admissibleBlocks: admissible,
     budgetExceeded: false,
     ambiguous: ambiguous.last != 0,
+  );
+}
+
+/// Exact counterfactual evidence for the selected path. Margins quantify
+/// objective loss if one unit is forced to be omitted; they are not
+/// probabilities or independent gold. The suffix pass adds one score grid.
+/// Ambiguous or over-budget paths have no evidence and remain abstentions.
+class GapOmissionEvidence {
+  GapOmissionEvidence._(this.path, this.sourceMargins, this.targetMargins, this._rewards);
+
+  final GapPath path;
+  final List<double> sourceMargins;
+  final List<double> targetMargins;
+  final List<double> _rewards;
+
+  /// Drop the entire block if *any* member lacks the required evidence.
+  /// Never project a surviving partial Cartesian rectangle or reoptimize.
+  /// The returned objective is the sum of retained block rewards.
+  GapPath filter(double minimumMargin) {
+    if (!minimumMargin.isFinite || minimumMargin < 0) {
+      throw ArgumentError('Invalid omission margin');
+    }
+    if (path.ambiguous || path.budgetExceeded) return path;
+    final retained = <GapBlock>[];
+    var objective = 0.0;
+    for (final (k, block) in path.blocks.indexed) {
+      if (sourceMargins.sublist(block.from, block.to).any((m) => m <= minimumMargin + 1e-12) ||
+          targetMargins.sublist(block.start, block.end).any((m) => m <= minimumMargin + 1e-12)) {
+        continue;
+      }
+      retained.add(block);
+      objective += _rewards[k];
+    }
+    return (
+      blocks: retained,
+      objective: objective,
+      requiredStates: path.requiredStates,
+      candidateBlocks: path.candidateBlocks,
+      admissibleBlocks: path.admissibleBlocks,
+      budgetExceeded: false,
+      ambiguous: false,
+    );
+  }
+}
+
+GapOmissionEvidence gapOmissionEvidence(
+  List<List<double>> scores, {
+  int maxGroup = 2,
+  double minimumScore = .02,
+  double extraUnitPenalty = .015,
+  bool guarded = true,
+  double outsideMargin = 0,
+  int maxStates = 1000000,
+}) {
+  var sources = <double>[], targets = <double>[], rewards = <double>[];
+  final path = _solveGapPath(
+    scores,
+    maxGroup: maxGroup,
+    minimumScore: minimumScore,
+    extraUnitPenalty: extraUnitPenalty,
+    guarded: guarded,
+    outsideMargin: outsideMargin,
+    maxStates: maxStates,
+    omissionEvidence: (a, b, c) {
+      sources = a;
+      targets = b;
+      rewards = c;
+    },
+  );
+  return GapOmissionEvidence._(
+    path,
+    List.unmodifiable(sources),
+    List.unmodifiable(targets),
+    List.unmodifiable(rewards),
   );
 }
 

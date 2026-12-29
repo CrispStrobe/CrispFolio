@@ -157,11 +157,20 @@ void main() {
         }
 
         var optimum = -1.0;
+        final withoutSource = List<double>.filled(3, 0), withoutTarget = List<double>.filled(3, 0);
         final solutions = <String>{};
         String key(List<GapBlock> b) =>
             b.map((x) => '${x.from}:${x.to}:${x.start}:${x.end}').join(',');
         void visit(int i, int j, double objective, List<GapBlock> blocks) {
           if (i == 3 && j == 3) {
+            for (var k = 0; k < 3; k++) {
+              if (!blocks.any((b) => b.from <= k && k < b.to)) {
+                withoutSource[k] = math.max(withoutSource[k], objective);
+              }
+              if (!blocks.any((b) => b.start <= k && k < b.end)) {
+                withoutTarget[k] = math.max(withoutTarget[k], objective);
+              }
+            }
             if (objective > optimum + 1e-12) {
               optimum = objective;
               solutions.clear();
@@ -182,15 +191,76 @@ void main() {
 
         visit(0, 0, 0, []);
         final p = gapAwarePath(x, guarded: guarded);
+        final evidence = gapOmissionEvidence(x, guarded: guarded);
+        expect(evidence.path.blocks, p.blocks);
+        expect(evidence.path.objective, p.objective);
         expect(p.objective, closeTo(optimum, 1e-12), reason: 'trial $trial, guarded $guarded');
         expect(p.ambiguous, solutions.length > 1, reason: 'trial $trial, guarded $guarded');
         if (p.ambiguous) {
           expect(p.blocks, isEmpty);
         } else {
           expect(key(p.blocks), solutions.single);
+          for (var k = 0; k < 3; k++) {
+            expect(evidence.sourceMargins[k], closeTo(optimum - withoutSource[k], 1e-12));
+            expect(evidence.targetMargins[k], closeTo(optimum - withoutTarget[k], 1e-12));
+          }
+          final filtered = evidence.filter(.03);
+          expect(
+            filtered.blocks,
+            p.blocks
+                .where(
+                  (b) =>
+                      evidence.sourceMargins.sublist(b.from, b.to).every((m) => m > .03 + 1e-12) &&
+                      evidence.targetMargins.sublist(b.start, b.end).every((m) => m > .03 + 1e-12),
+                )
+                .toList(),
+          );
+          expect(
+            filtered.objective,
+            closeTo(filtered.blocks.fold<double>(0, (v, b) => v + referenceReward(b)!), 1e-12),
+          );
         }
       }
     }
+  });
+
+  test('exact omission evidence drops a weak attached unit as a whole block', () {
+    final x = [
+      [.8, -.2, -.2],
+      [-.2, .8, -.2],
+      [-.2, .03, -.2],
+    ];
+    final e = gapOmissionEvidence(x, minimumScore: .01, extraUnitPenalty: .0025, guarded: false);
+    expect(e.path.blocks, [a, (from: 1, to: 3, start: 1, end: 2)]);
+    expect(e.sourceMargins[2], closeTo(.0075, 1e-12));
+    expect(e.targetMargins[2], closeTo(0, 1e-12));
+    expect(e.filter(.005).blocks, e.path.blocks);
+    expect(e.filter(.01).blocks, [a]);
+    expect(e.filter(.01).objective, closeTo(.79, 1e-12));
+    expect(() => e.filter(double.nan), throwsArgumentError);
+    expect(() => e.filter(-.01), throwsArgumentError);
+    expect(() => e.sourceMargins[0] = 100, throwsUnsupportedError);
+  });
+
+  test('ambiguous and budget-exceeded paths stay fail-closed', () {
+    final ambiguous = gapOmissionEvidence(
+      [
+        [.7, .7],
+        [-.2, -.2],
+      ],
+      maxGroup: 1,
+      guarded: false,
+    );
+    expect(ambiguous.path.ambiguous, isTrue);
+    expect(ambiguous.sourceMargins, isEmpty);
+    expect(ambiguous.filter(0).blocks, isEmpty);
+    final over = gapOmissionEvidence([
+      [.7, -.2],
+      [-.2, .7],
+    ], maxStates: 8);
+    expect(over.path.budgetExceeded, isTrue);
+    expect(over.targetMargins, isEmpty);
+    expect(over.filter(0).blocks, isEmpty);
   });
 
   test('labels used only in evaluation, partial memberships are not dropped', () {

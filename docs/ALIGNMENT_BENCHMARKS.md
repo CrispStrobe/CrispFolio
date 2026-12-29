@@ -1194,3 +1194,79 @@ share the same 47 development sections and overlap in chapter 1.4 of
 their later panels. Do not combine their counts as independent evidence
 or qualify a new policy on those already scored passages. All four
 gap-path receipts remain historical results, not production thresholds.
+
+### Forced-unit omission margins on independent works (Dec 29)
+
+Extends the exact floating-point rectangular path's shared
+`GapCandidateScorer` with a suffix score grid. For source unit i, the
+best alignment constrained to omit it is the maximum over j of the
+best prefix at (i,j) plus the best suffix at (i+1,j). The symmetric
+target constraint uses (i,j+1). Every path that skips that unit crosses
+one such gap transition, so the difference from the unconstrained
+optimum is exact for the same score matrix and policy. This is
+complementary to the quantized forbidden-*move* regret diagnostic;
+a unit can be necessary even when a particular counterpart is not.
+The added work is one suffix DP plus linear scans of the two score
+grids, not a separate optimization per unit. The coordinate-state
+budget remains strict; auxiliary memory increases by one Float64
+grid and the margin arrays. Distinct near-tied paths and budget
+failures abstain. Filtered rectangles are retained whole or dropped
+whole, never reoptimized or reduced to fabricated partial links.
+Margins are objective differences, not calibrated probabilities.
+
+Independent evaluation uses Perseus *Lycurgus* by Plutarch (Bernadotte
+Perrin, first five chapters, 26 editorial addresses) for development
+and Lysias *In Defense of Mantitheus* (W. R. M. Lamb, complete speech,
+21 addresses) for qualification. Both original and translated
+digital witnesses are individually CC BY-SA 4.0; exact Git blobs and
+SHA-256 are verified at pinned canonical-greekLit revision
+`7d430e754771db61a4ae6dc3e79965bf937623e9`. The conversion tool
+retains reading markup and excludes editorial meta-text. No source
+text or vectors are committed. E5 (MIT) encoded 442 and 333 unique
+local windows with no truncation. No source publication.
+
+The initial development-only experiment with 15 overlapping stress
+scenarios gave 208/208 correct edges already at zero margin. To create
+a harder development test before reading qualification scores, added
+staggered both-side omissions, offset excerpts and fully disjoint
+negative controls. Equal, target-merged and source-merged boundaries
+each have 11 scenarios (33 total, 27 overlapping and 6 disjoint).
+On the expanded development panel, three of nine predeclared margin
+values meet the safety gate (no wholly absent-unit errors, at least
+one accepted edge and 90% precision in each overlapping scenario,
+95% overall precision, all disjoint controls abstaining). The selected
+threshold .01 is frozen before qualification and its receipt hash is
+bound in the qualification output. Base policy remains the previously
+frozen Xenophon floor .01 / extra-unit penalty .0025, unguarded. CSLS
+is recomputed for each excerpt pool.
+
+| Panel / method | Gold edges | Correct / accepted | Absent directional edges | Disjoint false links |
+|---|---:|---:|---:|---:|
+| Plutarch reciprocal top-1 | 495 | 293/313 | 38 | 11 |
+| Plutarch previous path | 495 | 324/342 | 31 | 13 |
+| Plutarch strict path | 495 | 166/173 | 14 | 6 |
+| Plutarch selected margin | 495 | 133/133 | 0 | 0 |
+| Lysias reciprocal top-1 | 406 | 147/210 | 60 | 19 |
+| Lysias previous path | 406 | 181/208 | 32 | 10 |
+| Lysias strict path | 406 | 102/106 | 7 | 2 |
+| Lysias frozen margin | 406 | 64/64 | 0 | 0 |
+
+An edge involving absent units on both sides counts twice in directional
+absent-edge sums. No-overlap negative controls have zero gold edges
+and require complete abstention; precision and recall there are
+undefined, encoded as zero in the generic metrics. Scenario totals
+reuse references, so are not independent trials. The Lysias margin
+filter removes all false edges, including all 19 reciprocal disjoint
+false acceptances, but recall falls to 15.8% (previous path 44.6%,
+strict path 25.1%) and 15/27 overlapping scenarios abstain entirely.
+No multi-unit block survives either panel. Thus the frozen margin
+**fails the overlapping-scenario coverage gate on qualification**,
+despite meeting its omission safety gate. Neither this nor the
+forbidden-move regret result supports production promotion. Next:
+develop independent comparability/no-overlap detection and
+block-size-aware support on new development texts, and freeze before
+new independent Latin/Arabic and naturally abridged qualification;
+do not tune on Lysias now that it has been examined.
+
+Receipts: [development](benchmarks/gap-omission-plutarch-development.json)
+and [qualification](benchmarks/gap-omission-lysias-qualification.json).
