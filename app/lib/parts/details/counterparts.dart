@@ -3,14 +3,7 @@ part of '../details.dart';
 /// The words that render a word in the text beside it, or that it renders.
 /// Where a program linked the wrong ones, a tap on the right ones corrects it.
 class _Counterparts extends StatefulWidget {
-  const _Counterparts(
-    this.pack,
-    this.from,
-    this.to,
-    this.other, {
-    super.key,
-    required this.onChanged,
-  });
+  const _Counterparts(this.pack, this.from, this.to, this.other, {required this.onChanged});
 
   /// The word [from] to [to] of [pack].
   final Pack pack;
@@ -215,7 +208,7 @@ class _CounterpartsState extends State<_Counterparts> {
 
 /// How the text beside it renders a word throughout, counted when a reader asks for it.
 class _Renderings extends StatefulWidget {
-  const _Renderings(this.pack, this.token, this.other, {super.key});
+  const _Renderings(this.pack, this.token, this.other);
 
   final Pack pack;
   final int token;
