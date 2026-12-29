@@ -20,6 +20,8 @@ void main() {
     line('gazophylachi', 'N 2 2 N T', 'E', 'treasury'),
     line('dic', 'V 1 1 TRANS', 'B', 'dedicate'),
     line('dic', 'V 3 1 X', 'A', 'say'),
+    line('vol', 'V 1 1 X', 'A', 'fly'),
+    line('vol', 'V 6 2 X', 'A', 'want'),
     line('terr', 'N 1 1 F T', 'A', 'earth'),
   ].join('\n');
   final dictionary = entryOf('whitaker-la').info();
@@ -63,8 +65,36 @@ void main() {
     expect((await define('creavit', fallbacks: 'Deus')).single['text'], 'God');
   });
 
+  test('edition grammar overrides a conflicting first sentence reading', () {
+    final readings = latinReadings('volent');
+    for (final (mood, meaning) in [('Sub', 'volāre · fly'), ('Ind', 'velle · want, be willing')]) {
+      final gloss = latinSentenceGloss(
+        'volent',
+        'en',
+        readings,
+        lemma: 'volo',
+        pos: 'verb',
+        morphology: 'Mood=$mood',
+      );
+      expect(gloss?.text, meaning);
+    }
+    expect(
+      latinSentenceGloss(
+        'dicavit',
+        'en',
+        latinReadings('dicavit'),
+        lemma: 'dico',
+        pos: 'verb',
+      )?.text,
+      'dicāre · dedicate, consecrate',
+    );
+  });
+
   test('a compatible conjugation comes first without hiding other articles', () async {
     for (final (word, order) in [
+      ('voluit', ['want', 'fly']),
+      ('volavit', ['fly', 'want']),
+      ('vult', ['want', 'fly']),
       ('dixit', ['say', 'dedicate']),
       ('dicavit', ['dedicate', 'say']),
       ('dico', ['say', 'dedicate']),

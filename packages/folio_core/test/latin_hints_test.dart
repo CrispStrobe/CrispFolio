@@ -2,6 +2,37 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('volo separates wanting from flying and preserves unresolved forms', () {
+    for (final (word, infinitive, article) in [
+      ('vult', 'velle', '054510'),
+      ('vultisque', 'velle', '054510'),
+      ('voluit', 'velle', '054510'),
+      ('vellet', 'velle', '054510'),
+      ('volavit', 'volāre', '054509'),
+      ('volabant', 'volāre', '054509'),
+    ]) {
+      final hint = latinWordHints(word, 'en', latinReadings(word)).single;
+      expect((hint.lemma, hint.article), (infinitive, article), reason: word);
+    }
+    for (final word in ['volo', 'volent']) {
+      expect(
+        latinWordHints(word, 'en', latinReadings(word)).map((h) => h.lemma),
+        unorderedEquals(['velle', 'volāre']),
+      );
+    }
+    expect(latinWordHints('volones', 'en', latinReadings('volones')), isEmpty);
+    for (final (mood, gloss) in [('Sub', 'fliegen'), ('Ind', 'wollen, bereit sein')]) {
+      final hint = latinWordHints(
+        'volent',
+        'de',
+        latinReadings('volent'),
+        lemma: 'volo',
+        morphology: 'Mood=$mood|VerbForm=Fin',
+      ).single;
+      expect(hint.gloss, gloss);
+    }
+  });
+
   test('principal parts narrow dictionary senses without guessing from a folded lemma', () {
     for (final (word, infinitive, article) in [
       ('dixitque', 'dicere', '015693'),

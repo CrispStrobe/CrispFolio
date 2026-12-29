@@ -474,7 +474,7 @@ Set<String> latinVerbAlternatives(String word, String lemma, {String? features})
             f != 'VerbForm=Fin',
       )
       .toSet();
-  _readings(word, (reading, stem) {
+  final readings = _readings(word, (reading, stem) {
     if (reading.lemma != lemma ||
         reading.pos != 'verb' ||
         (constraints != null && !reading.features.split('|').toSet().containsAll(constraints))) {
@@ -483,6 +483,18 @@ Set<String> latinVerbAlternatives(String word, String lemma, {String? features})
     final matches = index[(stem.stem, stem.table)];
     if (matches != null) forms.addAll(matches);
   });
+  // The supplemental vis, vult and vultis forms have no generated stem
+  // callback. They belong to velle, including when followed by -que.
+  if (lemma == 'volo' && forms.isEmpty) {
+    for (final r in readings) {
+      if (r.lemma != lemma ||
+          r.pos != 'verb' ||
+          (constraints != null && !r.features.split('|').toSet().containsAll(constraints))) {
+        continue;
+      }
+      if (_irregularVerbs[fold(r.form, 'la')]?.contains(r) == true) forms.add('velle');
+    }
+  }
   // Only an explicit quantity can break a remaining tie. Lēgī and
   // lēgimus belong to the perfect of legere, so restrict the long-e
   // contrast to the present citation form.

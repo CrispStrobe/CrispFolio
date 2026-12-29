@@ -101,6 +101,14 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('sentence readings keep the sense of each volent analysis', (tester) async {
+    await _open(tester, _Offline(), 'Volent.', 0);
+    expect(find.textContaining('velle · want, be willing'), findsOneWidget);
+    expect(find.textContaining('volāre · fly'), findsOneWidget);
+    await tapVisible(tester, find.text('Glosses'));
+    expect(find.textContaining('want or fly'), findsNothing);
+  });
+
   testWidgets('sentence glosses use the installed dictionary only on request', (tester) async {
     final dictionary = importWordsLexicon(
       "${'silv'.padRight(76)}${'N 1 1 F T'.padRight(24)}X X X A O forest; wood;",

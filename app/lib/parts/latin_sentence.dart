@@ -310,6 +310,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
             dictionary: dictionary,
             lemma: !guessed && lemma.isNotEmpty ? lemma : null,
             pos: !guessed && pos.isNotEmpty ? wordClassOf(pos) : null,
+            morphology: !guessed && morph.isNotEmpty ? morph : null,
           )
         : null;
     final lines = <String>{
@@ -337,7 +338,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
               Text(word, style: theme.textTheme.titleSmall),
               if (_glosses && suppliedGloss.isNotEmpty)
                 Text(suppliedGloss, style: theme.textTheme.bodyMedium)
-              else if (gloss != null && !lines.any((line) => line.endsWith(' · ${gloss.text}')))
+              else if (gloss != null && lines.firstOrNull?.endsWith(' · ${gloss.text}') != true)
                 Text(
                   [if (gloss.words) 'WORDS (EN)', gloss.lemma, gloss.text].join(' · '),
                   maxLines: 3,
