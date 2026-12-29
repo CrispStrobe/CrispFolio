@@ -19,6 +19,7 @@ import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
 import 'early_english_books.g.dart' deferred as early_english_books;
+import 'early_modern_tcp.g.dart' deferred as early_modern_tcp;
 import 'early_modern_thought.g.dart' deferred as early_modern_thought;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
@@ -180,6 +181,9 @@ Future<String> rowsOf(String collection) async {
     case 'reformed-library-b':
       await reformed_library_b.loadLibrary();
       return reformed_library_b.rows;
+    case 'early-modern-tcp':
+      await early_modern_tcp.loadLibrary();
+      return early_modern_tcp.rows;
     case 'neoplatonic':
       await neoplatonic.loadLibrary();
       return neoplatonic.rows;

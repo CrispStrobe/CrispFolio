@@ -106,6 +106,32 @@ void main() {
     },
   );
 
+  test(
+    'Early Modern Philosophy TCP enforces Tier A CC0 pins and Wikisource expansions are indexed',
+    () async {
+      final collection = named('early-modern-tcp');
+      final works = await worksOf(collection);
+      expect(works, hasLength(72));
+      expect(works.where((w) => w.language == 'la'), hasLength(2));
+      for (final work in works) {
+        final entry = collection.entry(work);
+        final info = entry.info();
+        final [path, revision, digest] = work.place.split('|');
+        expect(info.licence.id, 'CC0-1.0', reason: work.id);
+        expect(info.licence.availableInCorpus(forStore: true), isTrue, reason: work.id);
+        expect(info.notes, contains(work.description));
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final files = Files({path: 'corrupt'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      }
+      expect(await worksOf(named('persian-wikisource')), hasLength(13));
+      expect(await worksOf(named('latin-wikisource')), hasLength(106));
+      expect(await worksOf(named('arabic-wikisource')), hasLength(238));
+    },
+  );
+
   test('Persian translation provenance and Hafis tiers follow the edition', () async {
     final collection = named('persian-translations');
     final works = await worksOf(collection);

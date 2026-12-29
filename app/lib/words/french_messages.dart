@@ -124,6 +124,8 @@ const frenchMessages = {
   "Individually cleared Reformed Books Online exclusives and 331 EEBO/Evans/ECCO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 331 classiques EEBO/Evans/ECCO-TCP (catégorie A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
+  "Early Modern Philosophy & Natural Philosophy": "Philosophie et philosophie naturelle modernes",
+  "72 CC0 EEBO/ECCO-TCP classics: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newton’s Principia and more (Tier A).": "72 classiques EEBO/ECCO-TCP sous CC0 : Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, les Principia de Newton et d’autres (catégorie A).",
   "Independent historical translations": "Traductions historiques indépendantes",
   "Historical translations sourced independently of Vetera Novis":
       "Traductions historiques provenant de sources indépendantes de Vetera Novis",
@@ -794,7 +796,7 @@ const frenchMessages = {
   'Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, the Rashba’s Torat HaBayit, poems of the Middle Ages and others': 'Yalkout Chimoni, Menorat HaMaor, le Maharal, Nefech HaHaïm, Mechekh Hokhma, Kedouchat Levi, Torat HaBayit du Rachba, des poèmes du Moyen Âge et d’autres',
   'This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. Some references, such as those to pages of the Talmud, are missing in our source.': 'Ceci est la Wikisource en hébreu de décembre 2023. Des bénévoles ont saisi les livres, et toutes les pages ne sont pas relues. Quelques renvois, par exemple aux pages du Talmud, manquent dans notre source.',
   'Persian books from Wikisource': 'Livres persans de Wikisource',
-  'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi': 'Zinat al-Madjales, un recueil de récits et d’histoire de 1595, et deux ouvrages sur les califes et le chiisme de Shah Waliullah et de Shah ʿAbd al-ʿAziz de Delhi',
+  'ʿAttar’s Tadhkirat al-Awliyaʾ, Nasrallah Monshi’s Kalila wa Dimna, Tafsir-e Qurʾan-e Pak, Narshakhi’s Tarikh-e Bokhara, Zinat al-Majales, Shah Waliallah, Shah ʿAbd al-ʿAziz, Shaykh Ahmad al-Ahsaʾi, Nasafi and classical histories': 'Tadhkirat al-Awliyaʾ d’ʿAttar, Kalila wa Dimna de Nasrallah Monshi, Tafsir-e Qurʾan-e Pak, Tarikh-e Bokhara de Narshakhi, Zinat al-Madjales, Shah Waliullah, Shah ʿAbd al-ʿAziz, Shaykh Ahmad al-Ahsaʾi, Nasafi et chroniques classiques',
   'This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.': 'Ceci est la Wikisource en persan de décembre 2023. Des bénévoles y ont mis les livres sans nommer l’édition imprimée, et toutes les pages ne sont pas relues. Un programme marque les titres.',
   'The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.': 'Les deux ouvrages de Delhi sont des écrits polémiques de savants sunnites du XVIIIe siècle contre le chiisme.',
   'Modern Greek works from Wikisource': 'Œuvres en grec moderne de Wikisource',

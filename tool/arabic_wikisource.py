@@ -222,6 +222,33 @@ WORKS = {
     "ibn-al-nafis-tashrih": ("شرح تشريح القانون لابن سينا", "Ibn al-Nafīs", "Šarḥ tašrīḥ al-Qānūn", "science"),
     "kashi-miftah": ("مفتاح الحساب", "Ǧamšīd al-Kāšī", "Miftāḥ al-ḥisāb", "science"),
     "nabulusi-filaha": ("علم الملاحة في علم الفلاحة", "ʿAbd al-Ġanī al-Nābulusī", "ʿAlam al-malāḥa fī ʿilm al-filāḥa", "science"),
+    # Falsafa, kalām, comparative theology, uṣūl & Qur'anic sciences (added 2026-12-29)
+    "ibn-sina-najat": ("ابن سينا – النجاة", "Ibn Sīnā", "Kitāb al-naǧāt", "thought"),
+    "ghazali-iqtisad": ("الاقتصاد في الاعتقاد", "Abū Ḥāmid al-Ġazālī", "al-Iqtiṣād fī l-iʿtiqād", "thought"),
+    "ibn-hazm-fasl": ("الفصل في الملل والأهواء والنحل", "Ibn Ḥazm", "al-Faṣl fī l-milal wa-l-ahwāʾ wa-l-niḥal", "thought"),
+    "baqillani-intisar": ("الانتصار للقرآن", "al-Bāqillānī", "al-Intiṣār li-l-Qurʾān", "thought"),
+    "ibn-khuzayma-tawhid": ("كتاب التوحيد وإثبات صفات الرب عز وجل", "Ibn Ḫuzayma", "Kitāb al-tawḥīd wa-iṯbāt ṣifāt al-rabb", "thought"),
+    "darimi-naqd": ("نقض عثمان بن سعيد على المريسي الجهمي العنيد فيما افترى على الله في التوحيد", "ʿUṯmān ibn Saʿīd al-Dārimī", "al-Naqḍ ʿalā Bišr al-Marīsī", "thought"),
+    "ibn-manda-iman": ("كتاب الإيمان لابن منده", "Ibn Manda", "Kitāb al-īmān", "thought"),
+    "lalakai-itiqad": ("كتاب اعتقاد أهل السنة", "Abū l-Qāsim al-Lālakāʾī", "Šarḥ uṣūl iʿtiqād ahl al-sunna", "thought"),
+    "harawi-arbain-tawhid": ("كتاب الأربعين في دلائل التوحيد", "ʿAbd Allāh al-Anṣārī al-Harawī", "Kitāb al-arbaʿīn fī dalāʾil al-tawḥīd", "thought"),
+    "ibn-taymiyya-dar-taarud": ("درء تعارض العقل والنقل", "Ibn Taymiyya", "Darʾ taʿāruḍ al-ʿaql wa-l-naql", "thought"),
+    "ibn-taymiyya-jawab": ("الجواب الصحيح لمن بدل دين المسيح", "Ibn Taymiyya", "al-Ǧawāb al-ṣaḥīḥ li-man baddala dīn al-Masīḥ", "thought"),
+    "ibn-taymiyya-talbis": ("بيان تلبيس الجهمية في تأسيس بدعهم الكلامية", "Ibn Taymiyya", "Bayān talbīs al-Ǧahmiyya", "thought"),
+    "ibn-taymiyya-safadiyya": ("الصفدية", "Ibn Taymiyya", "al-Ṣafadiyya", "thought"),
+    "ibn-abi-al-izz-tahawiyya": ("شرح العقيدة الطحاوية", "Ibn Abī l-ʿIzz al-Ḥanafī", "Šarḥ al-ʿAqīda al-Ṭaḥāwiyya", "thought"),
+    "ibn-al-qayyim-madarij": ("مدارج السالكين", "Ibn Qayyim al-Ǧawziyya", "Madāriǧ al-sālikīn", "thought"),
+    "ibn-al-qayyim-shifa": ("شفاء العليل", "Ibn Qayyim al-Ǧawziyya", "Šifāʾ al-ʿalīl fī masāʾil al-qaḍāʾ wa-l-qadar wa-l-ḥikma wa-l-taʿlīl", "thought"),
+    "ibn-al-qayyim-tariq": ("طريق الهجرتين وباب السعادتين", "Ibn Qayyim al-Ǧawziyya", "Ṭarīq al-hiǧratayn wa-bāb al-saʿādatayn", "thought"),
+    "ibn-rajab-tawhid": ("كتاب التوحيد لابن رجب الحنبلي", "Ibn Raǧab al-Ḥanbalī", "Kitāb al-tawḥīd", "thought"),
+    "maqrizi-tajrid": ("تجريد التوحيد المفيد", "Taqī al-Dīn al-Maqrīzī", "Taǧrīd al-tawḥīd al-mufīd", "thought"),
+    "ibn-al-wazir-ithar": ("إيثار الحق على الخلق", "Ibn al-Wazīr al-Yamānī", "Īṯār al-ḥaqq ʿalā l-ḫalq", "thought"),
+    "suyuti-tanbia": ("تنبئة الغبي بتبرئة ابن عربي للإمام الحافظ جلال الدين السيوط", "Ǧalāl al-Dīn al-Suyūṭī", "Tanbiʾat al-ġabī bi-tabriʾat Ibn ʿArabī", "thought"),
+    "shawkani-irshad-thiqat": ("إرشاد الثقات إلى اتفاق الشرائع على التوحيد والمعاد والنبوات", "Muḥammad al-Šawkānī", "Iršād al-ṯiqāt ilā ittifāq al-šarāʾiʿ", "thought"),
+    "ibn-al-qayyim-ilam": ("إعلام الموقعين", "Ibn Qayyim al-Ǧawziyya", "Iʿlām al-muwaqqiʿīn ʿan rabb al-ʿālamīn", "law"),
+    "shawkani-irshad-fuhul": ("إرشاد الفحول - *", "Muḥammad al-Šawkānī", "Iršād al-fuḥūl ilā taḥqīq al-ḥaqq min ʿilm al-uṣūl", "law"),
+    "ibn-al-jazari-nashr": ("النشر في القراءات العشر", "Šams al-Dīn Ibn al-Ǧazarī", "al-Našr fī l-qirāʾāt al-ʿašr", "language"),
+    "yaqubi-tarikh": ("تاريخ اليعقوبي", "Aḥmad ibn Abī Yaʿqūb al-Yaʿqūbī", "Tārīḫ al-Yaʿqūbī", "history"),
 }
 # Ibn Kathīr's history has a page for each section, and each volume once more on a single page. The years are those of the Hijra.
 BIDAYA = "البداية والنهاية"
@@ -229,7 +256,7 @@ YEARS = ["creation to Moses", "prophets and Arabs before Islam", "to the year 2"
          "126–248", "249–405", "406–588", "589–697", "698–767"]
 ORDINALS = {"sarakhsi-mabsut", "izz-al-din-qawaid", "jassas-fusul", "shatibi-muwafaqat", "shatibi-itisam", "ibn-taymiyya-minhaj",
             "ibn-taymiyya-nubuwwat", "idrisi-nuzha", "dhahabi-tadhkira", "sibawayh-kitab", "ghazali-mustasfa", "ibn-al-nafis-tashrih",
-            "kashi-miftah"}
+            "kashi-miftah", "ibn-hazm-fasl", "ibn-taymiyya-safadiyya", "shawkani-irshad-fuhul"}
 # The first two chapters of the Muqaddima have a page for each section, the others one for each chapter.
 MUQADDIMA = ("القسم الأول من المقدمة", "القسم الثاني من المقدمة", "الكتاب الأول", "الباب الأول من", "القسم الأول من تفصيل", "المقدمة ",
              "الفصل ", " - الجزء ")
@@ -238,6 +265,8 @@ LEFT = {
     "halabi-sira": r"(?!الجزء \S+$|مقدمة$)", "ibn-khaldun-muqaddima": "الباب الثالث من الكتاب الأول| - الجزء (الأول|الثاني)$|$", "ibn-rushd-bidaya": "$",
     "razi-mukhtar": "فهرس", "fayyumi-misbah": "فهرس", "dhahabi-tadhkira": "مقدمة", "ibn-al-qayyim-zad": "فهرس",
     "ibn-fadlan-rihla": ".",  # The page of the book has the whole text, the others a part of it.
+    "ibn-taymiyya-jawab": r"(?!الجزء \S+$)",  # Keep the 6-volume الجزء edition; exclude duplicate المجلد copy and indices.
+    "ibn-al-qayyim-ilam": "فهرس",
 }
 
 # Vowel points throughout: more than eight for ten letters.

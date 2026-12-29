@@ -1676,12 +1676,13 @@ def arabic_wikisource():
 
 
 def persian_wikisource():
-    return wikisource('Persian', 'fa', {'literature': 'Literature', 'religion': 'Religion'})
+    return wikisource('Persian', 'fa', {'literature': 'Literature', 'religion': 'Religion', 'history': 'History'})
 
 
 def latin_wikisource():
-    return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'history': 'History and travel',
-                                      'law': 'Law', 'literature': 'Literature', 'poetry': 'Poetry and drama', 'science': 'Science'})
+    return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'religion': 'Religion',
+                                      'history': 'History and travel', 'law': 'Law', 'literature': 'Literature',
+                                      'poetry': 'Poetry and drama', 'science': 'Science'})
 
 
 def greek_wikisource():
@@ -1832,6 +1833,7 @@ COLLECTIONS = {
     'vetera-library-b': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-b'),
     'reformed-library-a': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-a'),
     'reformed-library-b': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-b'),
+    'early-modern-tcp': lambda: runpy.run_path(HERE + '/tool/early_modern_tcp_index.py')['rows'](),
     'neoplatonic': lambda: runpy.run_path(HERE + '/tool/neoplatonic_index.py')['rows'](),
     **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),

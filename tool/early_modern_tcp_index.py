@@ -112,21 +112,26 @@ def rows(root: Path = ROOT) -> list[list[str]]:
                 raise ValueError('Early Modern TCP must be strictly Tier A: ' + row['slug'])
             rec = catalog_record(row)
             v = rec['variants']
-            wid = row['slug']
+            s = rec['sources']
+            wid = f"early-modern-tcp.{row['slug']}"
             if wid in seen:
                 raise ValueError('duplicate Early Modern TCP work id: ' + wid)
             seen.add(wid)
             out.append(clean_cells([
                 wid,
+                v['language'],
+                max(1, round(v['bytes'] / 1000)),
                 row['author'],
                 row['title'],
-                row.get('language', 'en'),
-                f"{v['path']}|{rev}|{v['sha256']}",
                 row['edition'],
+                '|'.join((v['path'], rev, v['sha256'])),
+                v['licence'],
+                v['credit'],
+                'plain',
+                '',
+                '',
                 row.get('group', 'Early Modern Philosophy'),
-                v['bytes'],
-                row['licence'],
-                row['credit'],
+                f"{s['notes']} {v['sections']} sections, {v['words']:,} words.",
                 row['source_page'],
             ]))
     return out

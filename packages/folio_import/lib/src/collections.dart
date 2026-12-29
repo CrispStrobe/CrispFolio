@@ -231,6 +231,7 @@ class Collection {
             'vetera-library-b',
             'reformed-library-a',
             'reformed-library-b',
+            'early-modern-tcp',
             'neoplatonic',
             'mtp-classics-a',
             'mtp-sanskrit-a',
@@ -2784,6 +2785,24 @@ final List<Collection> collections = [
     },
   ),
   Collection(
+    id: 'early-modern-tcp',
+    title: 'Early Modern Philosophy & Natural Philosophy',
+    about:
+        '72 CC0 EEBO/ECCO-TCP classics: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newton’s Principia and more (Tier A).',
+    licence: 'CC0-1.0',
+    credit:
+        'Early English Books Online and Eighteenth Century Collections Online Text Creation Partnership (CC0 1.0)',
+    source: 'https://github.com/textcreationpartnership',
+    notes: const [
+      'TCP editions preserve original historical spelling with long s and end-of-line hyphens normalized.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
+  ),
+  Collection(
     id: 'vetera-commentaries-a',
     title: 'Vetera Novis · Greek philosophy in English',
     about:
@@ -3264,7 +3283,7 @@ final List<Collection> collections = [
     id: 'persian-wikisource',
     title: 'Persian books from Wikisource',
     about:
-        'Zinat al-Majales, a treasury of tales and history of 1595, and two works on the caliphs and the Shia by Shah Waliallah and Shah ʿAbd al-ʿAziz of Delhi',
+        'ʿAttar’s Tadhkirat al-Awliyaʾ, Nasrallah Monshi’s Kalila wa Dimna, Tafsir-e Qurʾan-e Pak, Narshakhi’s Tarikh-e Bokhara, Zinat al-Majales, Shah Waliallah, Shah ʿAbd al-ʿAziz, Shaykh Ahmad al-Ahsaʾi, Nasafi and classical histories',
     licence: 'CC-BY-SA-4.0',
     credit: 'Persian Wikisource contributors, CC BY-SA 4.0, https://fa.wikisource.org',
     source: 'https://huggingface.co/datasets/wikimedia/wikisource',

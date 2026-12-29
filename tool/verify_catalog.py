@@ -18,7 +18,7 @@ HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "
 WITNESS_PREFIXES = (
     "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-",
     "neoplatonic.", "vn-independent-replacements.", "vn-spanish-wikisource.",
-    "reformed-library-", "ref-transcriptions.", "zwingli-oll.",
+    "reformed-library-", "early-modern-tcp.", "ref-transcriptions.", "zwingli-oll.",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
     "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "author-expansion.", "otzar-",
@@ -27,7 +27,7 @@ DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_ete
 REVISION_FIRST = {"spiritual_texts", "mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
 CHECK_LICENCE = HQ | DIGEST_FIRST | REVISION_FIRST | {
     "author_expansion", "otzar_etext_a", "otzar_etext_b", "otzar_dicta",
-    "reformed_library_a", "reformed_library_b", "ref_transcriptions", "zwingli_oll",
+    "reformed_library_a", "reformed_library_b", "early_modern_tcp", "ref_transcriptions", "zwingli_oll",
     "scta", "wroot_bonaventure", "reichenau_ground_truth", "vetera_commentaries_a",
     "vetera_commentaries_b", "vetera_library_a", "vetera_library_b", "lta_annotated",
     "neoplatonic", "vn_independent_replacements", "vn_spanish_wikisource",

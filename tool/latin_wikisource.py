@@ -123,6 +123,18 @@ WORKS = {
     "biel-de-monetis": ("Tractatus de potestate et utilitate monetarum", "Gabriel Biel", "Tractatus de potestate et utilitate monetarum", "law"),
     "telesio-de-coloribus": ("Libellus de coloribus", "Antonio Telesio", "Libellus de coloribus", "science"),
     "linnaeus-praeludia": ("Praeludia Sponsaliorum Plantarum", "Carl Linnaeus", "Praeludia sponsaliorum plantarum", "science"),
+    # Philosophy, Reformation & Scripture (added 2026-12-29)
+    "descartes-principia": ("Principia philosophiae", "René Descartes", "Principia philosophiae", "philosophy"),
+    "abelard-ethica": ("Ethica seu scito teipsum", "Peter Abelard", "Ethica seu Scito teipsum", "philosophy"),
+    "grosseteste-de-libero-arbitrio": ("De Libero Arbitrio (Grosseteste)", "Robert Grosseteste", "De libero arbitrio", "philosophy"),
+    "valla-de-libero-arbitrio": ("De Libero Arbitrio (Valla)", "Lorenzo Valla", "De libero arbitrio", "philosophy"),
+    "dante-de-monarchia": ("De monarchia", "Dante", "De monarchia", "philosophy"),
+    "erasmus-moriae-encomium": ("Moriae encomium", "Erasmus", "Moriae encomium", "literature"),
+    "melanchthon-confessio-augustana": ("Confessio Augustana", "Philipp Melanchthon", "Confessio Augustana (1530)", "religion"),
+    "luther-catechismus-minor": ("Catechismus minor", "Martin Luther", "Catechismus minor (Enchiridion)", "religion"),
+    "castellio-novum-testamentum": ("Biblia Sacra interprete Sebastiano Castellione", "Sebastian Castellio", "Novum Testamentum (tr. Castellio, 1551)", "religion"),
+    "bridget-revelationes": ("Revelationes", "Bridget of Sweden", "Revelationes caelestes", "religion"),
+    "polydore-vergil-anglica-historia": ("Anglica Historia", "Polydore Vergil", "Anglica Historia", "history"),
 }
 
 # The page of the work itself has a preface besides the list of the others.
@@ -131,11 +143,24 @@ WITH_PREFACE = {"comestor-historia-scholastica", "boccaccio-de-casibus"}
 # Pages to leave out: a table of contents with the numbers of printed pages.
 LEFT = {"boccaccio-genealogia": "Index"}
 
+# Canonical 27-book New Testament subset of Castellio's Latin Bible (complete NT; OT in dump is partial).
+CASTELLIO_NT = [
+    "Evangelium auctore Matthaeo", "Evangelium auctore Marco", "Evangelium auctore Luca", "Evangelium auctore Joanne",
+    "Acta apostolorum", "Pauli epistola ad Romanos", "Pauli epistola I ad Corinthios", "Pauli epistola II ad Corinthios",
+    "Pauli epistola ad Galatas", "Pauli epistola ad Ephesios", "Pauli epistola ad Philippenses",
+    "Pauli epistola ad Colossenses", "Pauli epistola I ad Thessalonicenses", "Pauli epistola II ad Thessalonicenses",
+    "Pauli epistola I ad Timotheum", "Pauli epistola II ad Timotheum", "Pauli epistola ad Titum",
+    "Pauli epistola ad Philemonem", "Epistola ad Hebraeos", "Jacobi epistola", "Petri epistola I",
+    "Petri epistola II", "Joannis epistola I", "Joannis epistola II", "Joannis epistola III",
+    "Judae epistola", "Apocalypsis",
+]
+
 ORDER = {
     "comestor-historia-scholastica": ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "I Kings",
                                       "II Kings", "III Kings", "IV Kings", "Tobias", "Ezekiel", "Daniel", "Judith", "Esther", "I Machabees",
                                       "II Machabees", "Evangelists", "Acts"],
     "ockham-summa-logicae": ["Epistola", "Prologus", "Pars I :", "Pars II :", "Pars III - 1", "Pars III - 2", "Pars III - 3", "Pars III - 4"],
+    "castellio-novum-testamentum": CASTELLIO_NT,
 }
 FIRST = ("epistula", "dedicatio", "prologus", "praefatio", "prohemium")
 
@@ -176,6 +201,9 @@ def main(folder: str) -> None:
     for slug, (page, author, title, kind) in WORKS.items():
         # The page of the work itself has only a list of the others.
         pages = [p for p in found[slug] if p[0] != LEFT.get(slug)]
+        if slug == "castellio-novum-testamentum":
+            allowed = set(CASTELLIO_NT)
+            pages = [p for p in pages if p[0] in allowed]
         if len(pages) > 1:
             own = [p for p in pages if not p[0]]
             pages = [p for p in pages if p[0] or slug in WITH_PREFACE]
