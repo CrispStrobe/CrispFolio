@@ -957,15 +957,38 @@ class _EditionSelectors extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
           child: Padding(
             padding: EdgeInsets.fromLTRB(narrow ? 4 : 20, 4, narrow ? 14 : 20, 4),
-            child: Row(
-              textDirection: TextDirection.ltr,
-              children: [
-                if (columns) SizedBox(width: gutter),
-                for (var i = 0; i < all.length; i++) ...[
-                  if (i > 0) SizedBox(width: gap),
-                  Expanded(child: _selector(context, all, i)),
-                ],
-              ],
+            child: LayoutBuilder(
+              builder: (context, room) {
+                final labelSize = MediaQuery.textScalerOf(
+                  context,
+                ).scale(theme.textTheme.labelLarge?.fontSize ?? 14);
+                final inset = columns ? gutter : 0.0;
+                final slot = (room.maxWidth - inset - gap * (all.length - 1)) / all.length;
+                // Leave room for the arrow and several letters even at large
+                // text scales. Keep the text columns aligned whenever they fit.
+                final minimum = 36.0 + labelSize * 5.5;
+                final scroll = slot < minimum;
+                final width = scroll ? math.min(room.maxWidth, minimum + 40) : slot;
+                final compact = width < 40 + labelSize * 10;
+                final row = FocusTraversalGroup(
+                  policy: WidgetOrderTraversalPolicy(),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    textDirection: TextDirection.ltr,
+                    children: [
+                      if (!scroll) SizedBox(width: inset),
+                      for (var i = 0; i < all.length; i++) ...[
+                        if (i > 0) SizedBox(width: scroll ? 8 : gap),
+                        SizedBox(
+                          width: width,
+                          child: _selector(context, all, i, compact: compact),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+                return scroll ? _ScrollingSelectors(child: row) : row;
+              },
             ),
           ),
         ),
@@ -973,101 +996,151 @@ class _EditionSelectors extends StatelessWidget {
     );
   }
 
-  Widget _selector(BuildContext context, List<PackInfo> all, int i) {
+  Widget _selector(BuildContext context, List<PackInfo> all, int i, {required bool compact}) {
     final selected = all[i];
     final theme = Theme.of(context), colors = theme.colorScheme;
-    final title = i > 0 && selected.shownTitle == base.shownTitle
-        ? selected.shownEdition ?? selected.shownTitle
-        : selected.shownTitle;
+    final duplicate = all.any((o) => o.id != selected.id && o.shownTitle == selected.shownTitle);
+    final title = duplicate ? selected.shownEdition ?? selected.shownTitle : selected.shownTitle;
     final label = '$title (${selected.language})';
+    final full = title == selected.shownTitle ? label : '${selected.shownTitle} · $label';
     final choose = tr('Choose edition for column {0}', [i + 1]);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 180;
-        return Row(
-          children: [
-            Expanded(
-              child: PopupMenuButton<String>(
-                key: ValueKey('column-${selected.id}'),
-                tooltip: choose,
-                position: PopupMenuPosition.under,
-                onSelected: (id) async {
-                  if (id == _close) {
-                    onRemove(selected.id);
-                  } else if (id == _findBible) {
-                    final entry = await findBibleEdition(context, downloads());
-                    if (context.mounted && entry != null) {
-                      onChoose(selected.id, '$_installPrefix${entry.info().id}');
-                    }
-                  } else {
-                    onChoose(selected.id, id);
+    final close = '${tr('Close')} · $full';
+    return Row(
+      children: [
+        Expanded(
+          // A separate Material keeps keyboard focus and hover ink visible
+          // above the opaque header background.
+          child: Material(
+            color: colors.surface,
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: colors.outline),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: PopupMenuButton<String>(
+              key: ValueKey('column-${selected.id}'),
+              tooltip: choose,
+              position: PopupMenuPosition.under,
+              onSelected: (id) async {
+                if (id == _close) {
+                  onRemove(selected.id);
+                } else if (id == _findBible) {
+                  final entry = await findBibleEdition(context, downloads());
+                  if (context.mounted && entry != null) {
+                    onChoose(selected.id, '$_installPrefix${entry.info().id}');
                   }
-                },
-                itemBuilder: (_) => [
-                  for (final option in {
-                    for (final o in [...all, ...others]) o.id: o,
-                  }.values)
-                    CheckedPopupMenuItem<String>(
-                      value: option.id,
-                      checked: option.id == selected.id,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text('${_ViewBar.nameOf(option, base)} (${option.language})'),
-                          ),
-                          if (option.id != selected.id && all.any((o) => o.id == option.id))
-                            Icon(Icons.swap_horiz, size: 18, semanticLabel: tr('Swap columns')),
-                        ],
-                      ),
+                } else {
+                  onChoose(selected.id, id);
+                }
+              },
+              itemBuilder: (_) => [
+                // Keep closing a column reachable even on a large shelf.
+                if (i > 0 && compact) ...[
+                  PopupMenuItem<String>(
+                    value: _close,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.close, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(close, maxLines: 2, overflow: TextOverflow.ellipsis)),
+                      ],
                     ),
-                  if (i > 0 && compact) PopupMenuItem(value: _close, child: Text(tr('Close'))),
-                  ..._editionDownloads(downloads(), base),
-                  if (base.references != 'bible')
-                    _OtherLanguages(base, {
-                      for (final o in [...others, ...all]) o.id,
-                    }),
+                  ),
+                  const PopupMenuDivider(),
                 ],
-                child: Semantics(
-                  button: true,
-                  label: '$choose, $label',
-                  excludeSemantics: true,
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 44),
-                    padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 10),
-                    decoration: BoxDecoration(
-                      color: colors.surface,
-                      border: Border.all(color: colors.outline),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
+                for (final option in {
+                  for (final o in [...all, ...others]) o.id: o,
+                }.values)
+                  CheckedPopupMenuItem<String>(
+                    value: option.id,
+                    checked: option.id == selected.id,
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelLarge,
-                          ),
+                          child: Text('${_ViewBar.nameOf(option, base)} (${option.language})'),
                         ),
-                        Icon(Icons.arrow_drop_down, size: 22, color: colors.primary),
+                        if (option.id != selected.id && all.any((o) => o.id == option.id))
+                          Icon(Icons.swap_horiz, size: 18, semanticLabel: tr('Swap columns')),
                       ],
                     ),
+                  ),
+                ..._editionDownloads(downloads(), base),
+                if (base.references != 'bible')
+                  _OtherLanguages(base, {
+                    for (final o in [...others, ...all]) o.id,
+                  }),
+              ],
+              child: Semantics(
+                button: true,
+                label: '$choose, $full',
+                excludeSemantics: true,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 10),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge,
+                        ),
+                      ),
+                      Icon(Icons.arrow_drop_down, size: 22, color: colors.primary),
+                    ],
                   ),
                 ),
               ),
             ),
-            if (i > 0 && !compact)
-              IconButton(
-                tooltip: tr('Close'),
-                icon: const Icon(Icons.close, size: 18),
-                visualDensity: VisualDensity.compact,
-                onPressed: () => onRemove(selected.id),
-              ),
-          ],
-        );
-      },
+          ),
+        ),
+        if (i > 0 && !compact)
+          IconButton(
+            tooltip: close,
+            icon: const Icon(Icons.close, size: 18),
+            onPressed: () => onRemove(selected.id),
+          ),
+      ],
     );
   }
+}
+
+/// Let touch, mouse and keyboard users reach editions outside the viewport.
+class _ScrollingSelectors extends StatefulWidget {
+  const _ScrollingSelectors({required this.child});
+  final Widget child;
+
+  @override
+  State<_ScrollingSelectors> createState() => _ScrollingSelectorsState();
+}
+
+class _ScrollingSelectorsState extends State<_ScrollingSelectors> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScrollConfiguration(
+    behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+    child: Scrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      interactive: true,
+      child: SingleChildScrollView(
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        // The text columns always run left to right, including in an RTL UI.
+        reverse: Directionality.of(context) == TextDirection.rtl,
+        padding: const EdgeInsets.only(bottom: 8),
+        child: widget.child,
+      ),
+    ),
+  );
 }
 
 /// Offers what can stand beside a text: what is there already, what can be
@@ -1099,8 +1172,10 @@ class _BesideChoiceState extends State<_BesideChoice> {
     _facing ??= () async {
       return [
         for (final id in sameVolume(info.id))
-          if (await knownText(shelf, id) case (_, final text?)
-              when text.language != info.language && text.hasColumns)
+          if (await knownText(shelf, id) case (
+            _,
+            final text?,
+          ) when text.language != info.language && text.hasColumns)
             text,
       ];
     }();

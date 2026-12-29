@@ -7,6 +7,8 @@ import 'package:crispfolio/pages/reader/controller.dart';
 import 'package:crispfolio/parts/interlinear_text.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/words/words.dart';
+import 'package:flutter/semantics.dart' show SemanticsAction;
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -68,6 +70,7 @@ void main() {
   for (final (size, view) in [
     (desktop, ReadingView.columns),
     (phone, ReadingView.columns),
+    (const Size(320, 844), ReadingView.columns),
     (phone, ReadingView.lines),
     (desktop, ReadingView.words),
   ]) {
@@ -88,8 +91,9 @@ void main() {
       double left(String id) => tester.getTopLeft(find.byKey(ValueKey('column-$id'))).dx;
 
       expect(left('vulgata'), lessThan(left('luther')));
-      expect(selector(1), findsOneWidget);
-      expect(selector(2), findsOneWidget);
+      expect(selector(1).hitTestable(), findsOneWidget);
+      expect(selector(2).hitTestable(), findsOneWidget);
+      expect(tester.getRect(selector(2)).right, lessThanOrEqualTo(size.width));
       await tapVisible(tester, selector(1));
       await tapVisible(tester, choice('luther'));
       expect(left('luther'), lessThan(left('vulgata')));
@@ -105,6 +109,60 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('large-text edition strip supports keyboard, swipe and semantic actions', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final shelf = await shelfWith([
+      for (final id in ['one', 'two', 'three', 'four', 'five'])
+        importVerseLines('A', 'GEN 1:1', info(id, 'la', 'bible')),
+    ]);
+    shelf.linkAlone = false;
+    await show(tester, shelf, phone, route: '/read/one,two,three,four/GEN.1.1');
+    Finder column(String id) => find.byKey(ValueKey('column-$id'));
+    expect(column('four').hitTestable(), findsNothing);
+    expect(tester.getSize(column('one')).width, greaterThan(140));
+    expect(
+      find.bySemanticsLabel(RegExp(r'Choose edition for column 1, Title of one \(la\)')),
+      findsWidgets,
+    );
+
+    // Tab through the real popup controls; focus must reveal the hidden end.
+    final arrow = find.descendant(of: column('one'), matching: find.byIcon(Icons.arrow_drop_down));
+    Focus.of(tester.element(arrow)).requestFocus();
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+    }
+    expect(column('four').hitTestable(), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Close · Title of four (la)'), findsOneWidget);
+    await tapVisible(
+      tester,
+      find.byWidgetPredicate((w) => w is CheckedPopupMenuItem<String> && w.value == 'five'),
+    );
+    expect(column('four'), findsNothing);
+    expect(column('five'), findsOneWidget);
+
+    await tester.drag(column('five'), const Offset(900, 0));
+    await tester.pumpAndSettle();
+    expect(column('one').hitTestable(), findsOneWidget);
+    await tester.drag(column('one'), const Offset(-900, 0));
+    await tester.pumpAndSettle();
+    final last = tester.getSemantics(
+      find.bySemanticsLabel(RegExp(r'Choose edition for column 4, Title of five \(la\)')).first,
+    );
+    last.owner!.performAction(last.id, SemanticsAction.tap);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Close · Title of five (la)'));
+    expect(column('five'), findsNothing);
+    expect(column('three').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   for (final size in [const Size(390, 1600), const Size(320, 1600), desktop]) {
     testWidgets('every view shows what belongs together ($size)', (tester) async {
