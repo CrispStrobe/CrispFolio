@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'fold.dart';
 import 'interlinear.dart';
 import 'links.dart';
 import 'pack.dart';
+import 'passage_token_anchor.dart';
 
 /// One attestation, with its exact edition-local token addresses. A link
 /// marked sure is not necessarily a human-reviewed translation.
@@ -15,6 +18,8 @@ typedef BilingualAttestation = ({
   String sourceForm,
   String targetForm,
   bool sure,
+  PassageTokenAnchor? sourceAnchor,
+  PassageTokenAnchor? targetAnchor,
 });
 
 class BilingualRendering {
@@ -35,31 +40,55 @@ List<BilingualRendering> bilingualConcordance(
   bool includeDoubtful = false,
   int examplesPerRendering = 10,
 }) {
-  if (query.trim().isEmpty || examplesPerRendering < 0) return [];
-  final found = <(String, String, String, String), BilingualRendering>{};
-  final seen = <(String, String)>{};
+  final search = BilingualConcordance(
+    query,
+    author: author,
+    includeDoubtful: includeDoubtful,
+    examplesPerRendering: examplesPerRendering,
+  );
   for (final (source, target) in pairs) {
-    if (author != null && source.info.author != author ||
+    search.add(source, target);
+  }
+  return search.results;
+}
+
+/// Streaming search of installed edition pairs. Only results and bounded
+/// examples are retained, not the opened packs.
+class BilingualConcordance {
+  BilingualConcordance(
+    this.query, {
+    this.author,
+    this.includeDoubtful = false,
+    this.examplesPerRendering = 10,
+  });
+  final String query;
+  final String? author;
+  final bool includeDoubtful;
+  final int examplesPerRendering;
+  final _found = <(String, String, String, String), BilingualRendering>{};
+  final _seen = <(String, String)>{};
+  final _matches = Expando<Map<int, Set<int>>>();
+
+  int get pairsSearched => _seen.length;
+
+  void add(Pack source, Pack target) {
+    if (query.trim().isEmpty ||
+        examplesPerRendering < 0 ||
+        (author != null && source.info.author != author) ||
         !hasLinks(source, target) ||
-        !seen.add((source.info.id, target.info.id))) {
-      continue;
+        !_seen.add((source.info.id, target.info.id))) {
+      return;
     }
     final language = source.info.language, otherLanguage = target.info.language;
     final wanted = fold(query.trim(), language);
-    if (wanted.isEmpty) continue;
+    if (wanted.isEmpty) return;
     final sourceForms = source.layer('text')!, sourceLemmas = source.layer('lemma~');
     final targetForms = target.layer('text')!, targetLemmas = target.layer('lemma~');
-    for (var p = 0; p < source.passageCount; p++) {
-      final tokens = <int>{};
-      for (var t = source.start(p); t < source.end(p); t++) {
-        if (fold(sourceForms.value(t), language) == wanted ||
-            fold(sourceLemmas?.value(t) ?? '', language) == wanted) {
-          tokens.add(t);
-        }
-      }
-      if (tokens.isEmpty) continue;
+    final matches = _matches[source] ??= _matchingTokens(source, wanted);
+    for (final match in matches.entries) {
+      final p = match.key, tokens = match.value;
       final links = <int, Map<int, bool>>{};
-      for (final l in linksOf(source, p, target)) {
+      for (final l in concordanceLinksOf(source, p, target)) {
         if (!tokens.contains(l.source) || (!includeDoubtful && !l.sure)) continue;
         final row = links.putIfAbsent(l.source, () => {});
         row[l.word] = (row[l.word] ?? false) || l.sure;
@@ -82,7 +111,7 @@ List<BilingualRendering> bilingualConcordance(
             fold(lemma, language),
             fold(rendering, otherLanguage),
           );
-          final group = found.putIfAbsent(key, () => BilingualRendering(lemma, rendering));
+          final group = _found.putIfAbsent(key, () => BilingualRendering(lemma, rendering));
           final sure = ws.every((w) => e.value[w]!);
           if (sure) {
             group.sure++;
@@ -100,16 +129,64 @@ List<BilingualRendering> bilingualConcordance(
               sourceForm: sourceForm,
               targetForm: wordsAsText(target, ws),
               sure: sure,
+              sourceAnchor: PassageTokenAnchor.capture(source, t),
+              targetAnchor: PassageTokenAnchor.capture(target, ws.first),
             ));
           }
         }
       }
     }
   }
-  return found.values.toList()..sort((a, b) {
-    final count = (b.sure + b.doubtful).compareTo(a.sure + a.doubtful);
-    return count == 0 ? a.rendering.compareTo(b.rendering) : count;
-  });
+
+  List<BilingualRendering> get results => _found.values.toList()
+    ..sort((a, b) {
+      final count = (b.sure + b.doubtful).compareTo(a.sure + a.doubtful);
+      return count == 0 ? a.rendering.compareTo(b.rendering) : count;
+    });
+}
+
+/// Use indexed folded surface postings and lemma postings, not a fold of
+/// every word in the edition for every linked target. Old/unindexed layers
+/// still work, and folding distinct lemma terms allows legacy lemma values.
+Map<int, Set<int>> _matchingTokens(Pack pack, String wanted) {
+  final hits = <int>{};
+  void collect(Layer layer, bool alreadyFolded) {
+    final terms = <int>{};
+    if (alreadyFolded) {
+      final i = layer.terms.lowerBound(wanted);
+      if (i < layer.terms.length && layer.terms[i] == wanted) terms.add(i);
+    } else {
+      for (var i = 0; i < layer.terms.length; i++) {
+        if (fold(layer.terms[i], pack.info.language) == wanted) terms.add(i);
+      }
+    }
+    if (terms.isEmpty) return;
+    if (layer.indexed) {
+      for (final term in terms) {
+        final positions = Uint32List(layer.count(term));
+        layer.positions(term, positions, 0);
+        hits.addAll(positions);
+      }
+    } else {
+      for (var t = 0; t < pack.tokenCount; t++) {
+        if (terms.contains(layer.id(t))) hits.add(t);
+      }
+    }
+  }
+
+  final form = pack.layer('form');
+  if (form != null && pack.info.references != 'lexicon') {
+    // The form layer is already normalized by PackBuilder.
+    collect(form, true);
+  } else {
+    collect(pack.layer('text')!, false);
+  }
+  if (pack.layer('lemma~') case final lemmas?) collect(lemmas, pack.hasLayer('lemma'));
+  final byPassage = <int, Set<int>>{};
+  for (final token in hits.toList()..sort()) {
+    (byPassage[pack.passageOf(token)] ??= {}).add(token);
+  }
+  return byPassage;
 }
 
 String _lemma(Layer? lemmas, Layer forms, int token) {

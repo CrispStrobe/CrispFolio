@@ -11,7 +11,8 @@ const french = {
   "All materials": "Tous les supports",
   "All holding regions": "Toutes les régions de conservation",
   "Show coverage by sūra": "Afficher la couverture par sourate",
-  "Verses covered · {0} / {1} · Manuscripts in filter · {2}": "Versets couverts · {0} / {1} · Manuscrits filtrés · {2}",
+  "Verses covered · {0} / {1} · Manuscripts in filter · {2}":
+      "Versets couverts · {0} / {1} · Manuscrits filtrés · {2}",
   "Inscriptions and other parallels · excluded from the manuscript count":
       "Inscriptions et autres parallèles · exclus du décompte des manuscrits",
   "Manuscripts covering {0} · {1}": "Manuscrits couvrant {0} · {1}",
@@ -133,6 +134,14 @@ const french = {
   "Editorial candidates for shared topics, not claims of historical influence or equivalence.": "Suggestions éditoriales de thèmes communs, sans prétention d’influence historique ou d’équivalence.",
   "Edition not installed": "Édition non installée",
   "Reference not present in the installed edition": "Référence absente de l’édition installée",
+  "Search stored word links across installed editions.":
+      "Rechercher les liens de mots enregistrés dans les éditions installées.",
+  "Source language": "Langue source",
+  "Target language": "Langue cible",
+  "Editions examined: {0}/{1}": "Éditions examinées : {0}/{1}",
+  "Linked edition pairs searched: {0}": "Paires d’éditions liées examinées : {0}",
+  "Could not read: {0}": "Lecture impossible : {0}",
+  "Doubtful link": "Lien incertain",
   "Bilingual concordance": "Concordance bilingue",
   "Reverse lookup direction": "Inverser le sens de recherche",
   "No stored word links for these editions.": "Aucun lien de mots enregistré pour ces éditions.",
@@ -758,12 +767,17 @@ const french = {
   'Remove from recent comparisons': 'Retirer des comparaisons récentes',
   'Unverified suggestions from nearby passage lengths.':
       'Suggestions non vérifiées selon la longueur des passages voisins.',
-  'Possible commentary link from a matching Hebrew quotation.': 'Renvoi possible au commentaire d’après une citation hébraïque commune.',
+  'Possible commentary link from a matching Hebrew quotation.':
+      'Renvoi possible au commentaire d’après une citation hébraïque commune.',
   'Matched by verse numbering.': 'Correspondance selon la numérotation des versets.',
-  'Same source reference. The wording may differ.': 'Même référence dans les sources. Le texte peut différer.',
-  'Same reference and similar Hebrew wording. Please check the passage.': 'Même référence et formulation hébraïque proche. Vérifiez le passage.',
-  'Possible parallel passage from a limited review.': 'Passage parallèle possible, repéré lors d’un examen partiel.',
-  'Similar Hebrew wording across different paragraph divisions.': 'Formulation hébraïque proche malgré un découpage différent des paragraphes.',
+  'Same source reference. The wording may differ.':
+      'Même référence dans les sources. Le texte peut différer.',
+  'Same reference and similar Hebrew wording. Please check the passage.':
+      'Même référence et formulation hébraïque proche. Vérifiez le passage.',
+  'Possible parallel passage from a limited review.':
+      'Passage parallèle possible, repéré lors d’un examen partiel.',
+  'Similar Hebrew wording across different paragraph divisions.':
+      'Formulation hébraïque proche malgré un découpage différent des paragraphes.',
   'Saved passage links': 'Passages parallèles enregistrés',
   'Remove saved passage link': 'Supprimer le lien enregistré',
   'Save passage link': 'Enregistrer le lien entre les passages',

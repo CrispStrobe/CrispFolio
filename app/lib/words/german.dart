@@ -11,7 +11,8 @@ const german = {
   "All materials": "Alle Beschreibstoffe",
   "All holding regions": "Alle Aufbewahrungsregionen",
   "Show coverage by sūra": "Abdeckung nach Sure anzeigen",
-  "Verses covered · {0} / {1} · Manuscripts in filter · {2}": "Abgedeckte Verse · {0} / {1} · Handschriften im Filter · {2}",
+  "Verses covered · {0} / {1} · Manuscripts in filter · {2}":
+      "Abgedeckte Verse · {0} / {1} · Handschriften im Filter · {2}",
   "Inscriptions and other parallels · excluded from the manuscript count":
       "Inschriften und weitere Parallelen · nicht als Handschriften gezählt",
   "Manuscripts covering {0} · {1}": "Handschriften zu {0} · {1}",
@@ -136,6 +137,14 @@ const german = {
   "Edition not installed": "Ausgabe nicht installiert",
   "Reference not present in the installed edition":
       "Stelle in der installierten Ausgabe nicht vorhanden",
+  "Search stored word links across installed editions.":
+      "Gespeicherte Wortverknüpfungen in installierten Ausgaben durchsuchen.",
+  "Source language": "Ausgangssprache",
+  "Target language": "Zielsprache",
+  "Editions examined: {0}/{1}": "Geprüfte Ausgaben: {0}/{1}",
+  "Linked edition pairs searched: {0}": "Durchsuchte verknüpfte Ausgabenpaare: {0}",
+  "Could not read: {0}": "Nicht lesbar: {0}",
+  "Doubtful link": "Unsichere Verknüpfung",
   "Bilingual concordance": "Zweisprachige Konkordanz",
   "Reverse lookup direction": "Suchrichtung umkehren",
   "No stored word links for these editions.":
@@ -762,12 +771,17 @@ const german = {
   'Remove from recent comparisons': 'Aus letzten Vergleichen entfernen',
   'Unverified suggestions from nearby passage lengths.':
       'Ungeprüfte Vorschläge nach Länge der benachbarten Textstellen.',
-  'Possible commentary link from a matching Hebrew quotation.': 'Mögliche Kommentarstelle anhand eines übereinstimmenden hebräischen Zitats.',
+  'Possible commentary link from a matching Hebrew quotation.':
+      'Mögliche Kommentarstelle anhand eines übereinstimmenden hebräischen Zitats.',
   'Matched by verse numbering.': 'Zuordnung anhand der Verszählung.',
-  'Same source reference. The wording may differ.': 'Gleiche Stellenangabe. Der Wortlaut kann abweichen.',
-  'Same reference and similar Hebrew wording. Please check the passage.': 'Gleiche Stellenangabe und ähnlicher hebräischer Wortlaut. Bitte die Stelle prüfen.',
-  'Possible parallel passage from a limited review.': 'Mögliche Parallelstelle aus einer stichprobenartigen Prüfung.',
-  'Similar Hebrew wording across different paragraph divisions.': 'Ähnlicher hebräischer Wortlaut bei unterschiedlicher Absatzeinteilung.',
+  'Same source reference. The wording may differ.':
+      'Gleiche Stellenangabe. Der Wortlaut kann abweichen.',
+  'Same reference and similar Hebrew wording. Please check the passage.':
+      'Gleiche Stellenangabe und ähnlicher hebräischer Wortlaut. Bitte die Stelle prüfen.',
+  'Possible parallel passage from a limited review.':
+      'Mögliche Parallelstelle aus einer stichprobenartigen Prüfung.',
+  'Similar Hebrew wording across different paragraph divisions.':
+      'Ähnlicher hebräischer Wortlaut bei unterschiedlicher Absatzeinteilung.',
   'Saved passage links': 'Gespeicherte Parallelstellen',
   'Remove saved passage link': 'Gespeicherte Verknüpfung entfernen',
   'Save passage link': 'Parallelstelle speichern',

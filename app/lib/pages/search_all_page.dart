@@ -12,6 +12,7 @@ import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'lexicon_page.dart';
+import 'bilingual_concordance_page.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
 import '../parts/typed.dart';
@@ -193,6 +194,15 @@ class _SearchAllPageState extends State<SearchAllPage> {
             onTap: () =>
                 Navigator.of(context)
                     .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.compare_arrows),
+            title: Text(tr('Bilingual concordance')),
+            subtitle: Text(tr('Search stored word links across installed editions.')),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const LibraryConcordancePage())),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
