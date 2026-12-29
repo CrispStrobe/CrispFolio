@@ -2048,4 +2048,10 @@ const german = {
   'Uncertain': 'Unsicher',
   'Overlapping only': 'Nur überlappende',
   'Show expanded abbreviations': 'Aufgelöste Abkürzungen zeigen',
+  'Word diff': 'Wortvergleich',
+  'Witness apparatus': 'Zeugenapparat',
+  'Diplomatic': 'Diplomatisch',
+  'Expand abbreviations': 'Abkürzungen auflösen',
+  'Overlapping': 'Überlappend',
+  'No matching apparatus entries.': 'Keine passenden Apparateinträge.',
 };

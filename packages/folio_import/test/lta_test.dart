@@ -43,7 +43,8 @@ void main() {
       source: 'https://lta.bbaw.de/',
     );
     final words = '<w lemma="fides">fide</w><c> </c>' * 5000;
-    final source = '<TEI><text><body><p>$words'
+    final source =
+        '<TEI><text><body><p>$words'
         '<w lemma="deus"> deo</w><c> </c>'
         '<w lemma="verbum"><w>ver</w><w part="F">bum</w></w>'
         '</p></body></text></TEI>';
