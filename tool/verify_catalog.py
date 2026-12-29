@@ -52,7 +52,8 @@ def entries():
             seen.add(key)
             path, *extra = cells[6].split("|")
             rev = pins["catalogCommit"]
-            if name in REVISION_FIRST or key.startswith(WITNESS_PREFIXES):
+            if (name in REVISION_FIRST or key == "bonaventure.sentences-scta"
+                    or key.startswith(WITNESS_PREFIXES)):
                 if len(extra) != 2:
                     raise ValueError(f"missing witness revision or digest {key}")
                 rev, digest = extra
@@ -81,7 +82,8 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            check_licence = name in CHECK_LICENCE or key.startswith("medieval-tei-research.lta-")
+            check_licence = (name in CHECK_LICENCE or key == "bonaventure.sentences-scta"
+                             or key.startswith("medieval-tei-research.lta-"))
             if check_licence and (len(cells) < 8 or not cells[7].strip()):
                 raise ValueError(f"missing licence {key}")
             licence = cells[7] if check_licence else None

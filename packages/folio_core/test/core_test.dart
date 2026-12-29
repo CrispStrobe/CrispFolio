@@ -76,6 +76,7 @@ void main() {
       'CC-BY-SA-4.0',
       'CC-BY-NC-4.0',
       'CC-BY-NC-SA-3.0',
+      'LicenseRef-CC-BY-NC-SA-3.0-US',
       'CC-BY-NC-SA-4.0',
       'LicenseRef-Unknown',
       'LicenseRef-QuranEnc',
@@ -88,7 +89,13 @@ void main() {
   });
 
   test('corpus tiers distinguish extended open from excluded', () {
-    for (final id in ['GPL-2.0-only', 'CC-BY-SA-4.0', 'CC-BY-NC-4.0', 'ODbL-1.0']) {
+    for (final id in [
+      'GPL-2.0-only',
+      'CC-BY-SA-4.0',
+      'CC-BY-NC-4.0',
+      'ODbL-1.0',
+      'LicenseRef-CC-BY-NC-SA-3.0-US',
+    ]) {
       final lic = Licence.parse(id);
       expect(lic.corpusTier, CorpusTier.b);
       expect(lic.availableInCorpus(forStore: false), isTrue);

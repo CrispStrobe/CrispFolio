@@ -48,9 +48,27 @@ class WordMatcher {
     Sentence target, {
     WordMatching matching = WordMatching.softmax,
   }) sync* {
+    for (final step in judgeMethods(source, target, {matching})) {
+      yield step?[matching];
+    }
+  }
+
+  /// Evaluate different word-link extraction rules against the same encoded
+  /// sentence pair. This avoids repeating the expensive encoder computation,
+  /// while preserving the original [judge] results and progress yields.
+  Iterable<Map<WordMatching, Float32List>?> judgeMethods(
+    Sentence source,
+    Sentence target,
+    Set<WordMatching> methods,
+  ) sync* {
+    if (methods.isEmpty) throw ArgumentError('Need at least one matching method');
+    final requested = methods.toList(growable: false);
     final a = _divide(source), b = _divide(target);
     if (a.ids.isEmpty || b.ids.isEmpty) {
-      yield Float32List(source.words.length * target.words.length);
+      yield {
+        for (final method in requested)
+          method: Float32List(source.words.length * target.words.length),
+      };
       return;
     }
     final vectors = <Float32List>[];
@@ -71,11 +89,9 @@ class WordMatcher {
           done: s.done,
           count: count,
         );
-    yield compareWords(
-      read(vectors.first, a, source.words.length),
-      read(vectors.last, b, target.words.length),
-      matching: matching,
-    );
+    final first = read(vectors.first, a, source.words.length);
+    final second = read(vectors.last, b, target.words.length);
+    yield {for (final method in requested) method: compareWords(first, second, matching: method)};
   }
 
   /// The words of a sentence and the marks between them, which are words of

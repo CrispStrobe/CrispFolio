@@ -7,6 +7,7 @@ const germanMessages = {
       "Lateinische und französische Ausgaben, historische englische Übersetzungen und Auszüge.",
   "Missing or ambiguous Ambuda verse number":
       "Versnummer in der Ambuda-Ausgabe fehlt oder ist nicht eindeutig",
+  "Expected rows": "Zeilen erwartet",
   "Empty dataset": "Leerer Datensatz",
   "Unexpected Yoga book boundary": "Unerwartete Buchgrenze in der Yoga-Ausgabe",
   "Unexpected Yoga sūtra sequence": "Unerwartete Folge von Yoga-Sūtras",
