@@ -1712,7 +1712,9 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(219));
+      expect(scta, hasLength(217));
+      expect(scta.any((w) => w.id == 'scta.dinkelsbuhllectura'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.hiltalingencommentary'), isFalse);
       final alias = bonaventure.singleWhere((w) => w.id == 'bonaventure.sentences-scta');
       final witness = scta.singleWhere((w) => w.id == 'scta.bonaventurecommentary');
       expect(alias.place, witness.place);

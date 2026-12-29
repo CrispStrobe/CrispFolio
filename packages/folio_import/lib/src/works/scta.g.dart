@@ -113,7 +113,6 @@ scta.mnbzzz	la	65	Johannes de Wesalia	Commentarius in Libros Sententiarum	SCTA r
 scta.qrdbas	la	13954	John Bassolis	Commentarius in libros Sententiarum	SCTA reading text	qrdBas
 scta.rawswa	la	633	John Belethus	Rationale Divinorum Officiorum	SCTA reading text	raWSwa
 scta.jdso8u	la	17244	John Duns Scotus	Ordinatio	SCTA reading text (356/356 components)	authors/john-duns-scotus/works/scta-jdso8u/scta-reading/la-tei.xml|7c6b2b889cd2d4875f7d4b0e86344f02fd663d76|e57125489a2c268d51c7cff12b29befdb7fdc6aeef1fdb05d787c4b6c5943e08	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 356/356 TEI documents. Revision status: {'draft': 356}.	https://scta.info/resource/jdso8u
-scta.hiltalingencommentary	la	1616	John Hiltalingen of Basel	John Hiltalingen of Basel Commentary	SCTA reading text	hiltalingencommentary
 scta.jm7jmz	la	4180	John Mair	In Quartum Sententiarum (Redactio A)	SCTA reading text	JM7jmZ
 scta.jmaet9	la	2515	John Mair	Commentarius in libros Ethicorum Aristotelis	SCTA reading text	JMAet9
 scta.jmqv4a	la	6467	John Mair	In Quartum Sententiarum (Redactio B)	SCTA reading text	jMqv4a
@@ -135,7 +134,6 @@ scta.lut8h6	la	1	Martin Luther	Commentarius in Libros Sententiarum	SCTA reading 
 scta.addilu	la	1	Martin Luther	Zirkulardisputation De veste nuptiali	SCTA reading text	adDiLU
 scta.z4yt34	la	2805	Melchor Cano	De locis theologicis	SCTA reading text	Z4Yt34
 scta.p9i7y5	la	1680	Niccolo Cabeo	Philosophia Magnetica	SCTA reading text	p9i7y5
-scta.dinkelsbuhllectura	la	815	Nicolas de Dinkelsbuhl	Nicolas de Dinkelsbuhl Lectura Mellicensis	SCTA reading text	dinkelsbuhllectura
 scta.nbnt23	la	992	Nicolaus Bonetus	Theologia naturalis	SCTA reading text	nbnt23
 scta.nbpr23	la	317	Nicolaus Bonetus	De praedicamentis	SCTA reading text	nbpr23
 scta.pc99ia	la	504	Paolo Cortese	Commentarius in Libros Sententiarum	SCTA reading text	pc99ia

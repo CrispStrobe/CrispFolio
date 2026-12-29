@@ -204,6 +204,7 @@ final _own = {
         'For 31 books, run folio get nlp-he-v3-biblical-library and use folio nlp he-biblical-library.\n'
         'For the Biblical Hebrew name dictionary, run folio get nlp-he-v3-biblical-library-names and use folio nlp he-biblical-library-names.\n'
         'For expanded Biblical Hebrew POS, run folio get nlp-he-v3-biblical-expanded and use folio nlp he-biblical-expanded.\n'
+        'For Biblical Hebrew clitics POS, run folio get nlp-he-v3-biblical-clitics and use folio nlp he-biblical-clitics.\n'
         'For contextual Qurʾanic Arabic, run folio get nlp-ar-v3-tafsir-encoder and use '
         'folio nlp ar-tafsir-encoder.\n'
         'The earlier Qurʾanic model is available as nlp-ar-v3-tafsir (folio nlp ar-tafsir).\n'
