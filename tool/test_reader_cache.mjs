@@ -83,3 +83,20 @@ test('entry points are integrity checked, other files use conditional requests',
   assert.ok(state.added.includes('./index.html'));
   assert.ok(state.added.includes('./favicon.png'));
 });
+
+test('offline navigation waits for activation and removal of the prior cache', async () => {
+  const {waitForReaderActivation} = await import('./reader_activation.mjs');
+  const states = [
+    {active: 'activated', waiting: true, keys: ['old', 'new']},
+    {active: 'activating', waiting: false, keys: ['new']},
+    {active: 'activated', waiting: false, keys: ['old', 'new']},
+    {active: 'activated', waiting: false, keys: ['new']},
+  ];
+  const monitor = {evaluate: async () => states.shift()};
+  const versions = {site: scope, firstKey: 'old', secondKey: 'new'};
+  await waitForReaderActivation(monitor, versions, {interval: 1});
+  assert.equal(states.length, 0);
+  states.push({active: 'activated', waiting: true, keys: ['old', 'new']});
+  await assert.rejects(waitForReaderActivation(monitor, versions, {timeout: 0}),
+    /Reader activation did not finish.*"waiting":true.*old.*new/);
+});
