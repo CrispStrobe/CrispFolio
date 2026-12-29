@@ -547,3 +547,5 @@ Use free tiers and minimal CI. Work in small locally validated batches; do not o
 
 - Keep the three partial Latin witnesses explicitly labelled in the reader.
 - Compare the [nine pinned Spanish dialogues](docs/VN-SPANISH-WIKISOURCE.md) with print, starting with the two scan-page dialogues.
+
+- **OTZ-04/07 recursive alternatives:** Four further independently licensed Hebrew Wikisource editions (Ben Ish Hai, Shev Shmateta, Par Echad and Torat HaOlah), 464 pinned leaves, 689,478 Hebrew-script words, 8,956 actual reader passages, staged Tier B. See [recursive review](docs/OTZAR_RECURSIVE.md). Publish only after the concurrent 66-edition Otzar bundle has completed; require full immutable readback and receiver pins. Do not reactivate held Sefaria witnesses.
