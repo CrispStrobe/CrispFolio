@@ -158,4 +158,36 @@ void main() {
     expect(hit.passageExcerpt.runes, isNot(contains(0xfffd)));
     expect(hit.passageExcerpt.length, lessThanOrEqualTo(242));
   });
+
+  test('expanded SCH-03 lexicon covers 12 concepts across Arabic, Hebrew, Greek and Latin', () {
+    final concordance = TerminologyConcordance();
+    expect(concordance.concepts.length, greaterThanOrEqualTo(12));
+    expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+
+    final checks = <String, String>{
+      'واجب الوجود': 'necessary-existent',
+      'מחויב המציאות': 'necessary-existent',
+      'necesse esse': 'necessary-existent',
+      'possibile esse': 'possible-existent',
+      'esse': 'being-existence',
+      'המציאות': 'being-existence',
+      'quidditas': 'essence-quiddity',
+      'الماهية': 'essence-quiddity',
+      'οὐσία': 'substance',
+      'الجوهر': 'substance',
+      'accidens': 'accident',
+      'πρώτη ὕλη': 'prime-matter',
+      'unitas': 'unity-oneness',
+      'האחדות': 'unity-oneness',
+      'philosophia prima': 'first-philosophy',
+      'الفلسفة الأولى': 'first-philosophy',
+    };
+    for (final MapEntry(key: query, value: id) in checks.entries) {
+      expect(
+        concordance.lookup(query).map((c) => c.id),
+        contains(id),
+        reason: 'Expected $id for $query',
+      );
+    }
+  });
 }

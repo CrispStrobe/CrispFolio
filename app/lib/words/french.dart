@@ -87,6 +87,7 @@ const french = {
   "About {0} min at 180 words per minute": "Environ {0} min à 180 mots par minute",
   "Edition note {0}": "Note de l’édition {0}",
   "Same reference \u00b7 unreviewed": "Même référence · à vérifier",
+  "Different numbering \u00b7 unreviewed": "Numérotation différente · à vérifier",
   "Same chapter \u00b7 unreviewed": "Même chapitre · à vérifier",
   "Open at {0}": "Ouvrir au passage {0}",
   "Due reviews only": "Révisions dues uniquement",
@@ -1001,6 +1002,7 @@ const french = {
   'Format': 'Format',
   'As the file shows': 'Selon le fichier',
   'As the files show': 'Selon les fichiers',
+  'Empty dataset': 'Jeu de données vide',
   'Empty: as the file says, or its name': 'Vide : selon le fichier, sinon son nom',
   'Language': 'Langue',
   'Decides how spelling is matched in searches':
@@ -2040,4 +2042,10 @@ const french = {
   'Uncertain': 'Incertain',
   'Overlapping only': 'Chevauchements seuls',
   'Show expanded abbreviations': 'Afficher les abréviations développées',
+  'Word diff': 'Comparaison mot à mot',
+  'Witness apparatus': 'Apparat des témoins',
+  'Diplomatic': 'Diplomatique',
+  'Expand abbreviations': 'Développer les abréviations',
+  'Overlapping': 'Chevauchement',
+  'No matching apparatus entries.': 'Aucune entrée d’apparat correspondante.',
 };

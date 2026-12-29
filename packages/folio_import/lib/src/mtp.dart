@@ -37,6 +37,40 @@ void _groupVerses(XmlElement text) {
   }
 }
 
+// Three sūtras end an introductory commentary paragraph. Split only where
+// both the marked segment and its terminal printed label identify the text.
+void _splitBhoja(XmlElement text) {
+  const labels = {
+    'rājamārtaṇḍa.sū.1.18': '||samādhi 18||',
+    'rājamārtaṇḍa.sū.2.15': '||sādhana 15||',
+    'rājamārtaṇḍa.sū.4.1': '||kaivalya 1||',
+  };
+  for (final seg in text.findAllElements('seg').toList()) {
+    if (seg.getAttribute('type') != 'sutra') continue;
+    final id = seg.attributes.where((a) => a.localName == 'id').firstOrNull;
+    final p = seg.parentElement;
+    if (id == null || p == null || p.localName != 'p') continue;
+    final label = labels[id.value.trim()];
+    final tail = p.children.last;
+    if (label == null ||
+        tail is! XmlText ||
+        tail.value.trim() != label ||
+        p.children.indexOf(seg) != p.children.length - 2) {
+      continue;
+    }
+    final group = XmlElement(
+      XmlName.parts('div'),
+      [XmlAttribute(XmlName.parts('type'), 'sutra'), id.copy()],
+      [
+        XmlElement(XmlName.parts('p'), [], [...seg.children.map((e) => e.copy()), tail.copy()]),
+      ],
+    );
+    final parent = p.parentElement!;
+    parent.children.insert(parent.children.indexOf(p) + 1, group);
+    p.children.removeRange(p.children.length - 2, p.children.length);
+  }
+}
+
 /// Retain translator notes and canonical divisions. The preface and other
 /// unnumbered prose must never acquire a fabricated book or section number.
 ImportResult importMtp(String source, PackInfo info) {
@@ -58,20 +92,33 @@ ImportResult importMtp(String source, PackInfo info) {
     info,
     cited: true,
     prepare: (text) {
+      if (bhoja) _splitBhoja(text);
       final pattern = RegExp(r'\.sū\.([0-9]+\.[0-9]+)\.?$');
       for (final element in text.descendantElements) {
         final kind = element.getAttribute('type');
         if (element.localName == 'div') element.removeAttribute('n');
-        if (patanjali
-            ? element.localName != 'quote' || !const {'sutra', 'base-text'}.contains(kind)
-            : element.localName != 'div' || !const {'sutra', 'sūtra'}.contains(kind)) {
-          continue;
-        }
         final id = element.attributes.where((a) => a.localName == 'id').firstOrNull?.value;
         if (id == null) continue;
-        final number = pattern.firstMatch(id.trim())?[1];
+        final untyped = id == 'rājamārtaṇḍa.sū.2.19' && kind == null;
+        if (patanjali
+            ? element.localName != 'quote' || !const {'sutra', 'base-text'}.contains(kind)
+            : element.localName != 'div' ||
+                  (!untyped && !const {'sutra', 'sūtra'}.contains(kind))) {
+          continue;
+        }
         final paragraphs = element.childElements.where((e) => e.localName == 'p');
-        if (number == null || paragraphs.length != 1) continue;
+        if (paragraphs.length != 1) continue;
+        final printed = paragraphs.single.innerText.trim();
+        // These truncated IDs are disambiguated by the printed labels, never by position.
+        final number = switch (id.trim()) {
+          'pātañjalayogaśāstra.sū.' when patanjali && printed.endsWith('[YS 2.33]') => '2.33',
+          'rājamārtaṇḍa.sū.1.4.' when bhoja && printed.endsWith('||samādhi 48||') => '1.48',
+          'rājamārtaṇḍa.sū.2.3.' when bhoja && printed.endsWith('||sādhana 30||') => '2.30',
+          'rājamārtaṇḍa.sū.2.4.' when bhoja && printed.endsWith('||sādhana 49||') => '2.49',
+          _ when untyped && !printed.endsWith('||sādhana 19||') => null,
+          _ => pattern.firstMatch(id.trim())?[1],
+        };
+        if (number == null) continue;
         (anchors['ys.$number'] ??= []).add((id, paragraphs.single));
       }
       for (final entry in anchors.entries) {

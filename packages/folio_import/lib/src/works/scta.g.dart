@@ -5,8 +5,8 @@ scta.ghyaf3	la	4141	Adam Wodeham	Abbreviatio	SCTA reading text (73/73 components
 scta.aw98wa	la	7967	Adam Wodeham	Ordinatio	SCTA reading text (71/72 components)	authors/adam-wodeham/works/scta-aw98wa/scta-reading/la-tei.xml|7c6b2b889cd2d4875f7d4b0e86344f02fd663d76|666c22d7c431bb62de3f3d5e6e0c60aefb7d67e03f3379b0f4232f92a2d7980a	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Jeffrey C. Witt, Nicolas Vaughan, Severin Kitanov					SCTA canonical reading text; 71/72 TEI documents. Revision status: {'draft': 71}. Re-serialized eligible TEI documents only; see original headers and held component register.	https://scta.info/resource/aw98wa
 scta.wodehamlectura	la	77	Adam Wodeham	Lectura Secunda	SCTA reading text	wodehamlectura
 scta.almn78	la	9773	Albert the Great	Summa Theologica	SCTA reading text	Almn78
-scta.alalal	la	15914	Albert the Great	Commentarius in Libros Sententiarum	SCTA reading text	alalal
-scta.albertusdeanima	la	1513	Albert the Great	De Anima	SCTA reading text	albertusdeanima
+scta.alalal	la	25410	Albert the Great	Commentarius in Libros Sententiarum	SCTA reading text (2556/2556 components)	authors/albert-the-great/works/scta-alalal/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|0c4897f6f1e33d131d4bdf43ea87b7c4b3bde308563f50b65e971b9b7bf68144	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 2556/2556 TEI documents. Revision status: {'draft': 2556}.	https://scta.info/resource/alalal
+scta.albertusdeanima	la	1533	Albert the Great	De Anima	SCTA reading text (147/147 components)	authors/albert-the-great/works/scta-albertusdeanima/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|08d0a1a2c2d2bc73bbd6b106654619b5faf2d891d02dab92108f4ed8c95e336f	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 147/147 TEI documents. Revision status: {'draft': 147}.	https://scta.info/resource/albertusdeanima
 scta.qda	la	26	Albertus De Saxonia	Quaestiones in libros De anima	SCTA reading text	qda
 scta.at8va9	la	4076	Alphonso Vargas of Toledo	Commentarius in libros sententiarum	SCTA reading text	at8va9
 scta.vargasdeanima	la	9	Alphonso Vargas of Toledo	Alphonsus Toletanus Vargas De Anima Commentary	SCTA reading text	vargasdeanima
@@ -54,7 +54,7 @@ scta.ogytbr	es	228	Bartolomé de las Casas	Brevísima relación de la destrucci�
 scta.bplext	la	17	Bernard of Parma	Glossa ordinaria	SCTA reading text	bplext
 scta.bptdom	la	756	Bernardus de Parentis	Expositio officii missae	SCTA reading text	bptdom
 scta.hy7y6y	la	262	Boethius	Consolatio philosophiae	SCTA reading text	hy7y6y
-scta.bonaventurecommentary	la	18157	Bonaventure	Bonaventure Commentary	SCTA reading text	bonaventurecommentary
+scta.bonaventurecommentary	la	19109	Bonaventure	Bonaventure Commentary	SCTA reading text (2202/2202 components)	authors/bonaventure/works/scta-bonaventurecommentary/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|c759b75d5087211470e2e456837e8c9edb9eb5404adbd83b7ed9b7f8bf2da192	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 2202/2202 TEI documents. Revision status: {'draft': 2202}.	https://scta.info/resource/bonaventurecommentary
 scta.wef6td	la	864	Boniface VIII	Liber Sextus Decretalium	SCTA reading text	wef6td
 scta.kdhaws	la	359	Clement V	Constitutiones Clementinae	SCTA reading text	kdhaWs
 scta.oooo3o	la	3071	Dionysius de Montina	Commentarius in libros Sententiarum	SCTA reading text	oooo3o
@@ -77,7 +77,7 @@ scta.mm30o9	la	9269	Franciscus Lychetus	Commentarius in Commentarium in Libros S
 scta.turrettinusinstitutio	la	225	Franciscus Turrettinus	Institutio theologiae elencticiae	SCTA reading text	turrettinusinstitutio
 scta.ccc7yd	la	6145	Frederico Niccolo Gavardi	Theologia Ex Antiquata	SCTA reading text	ccc7yd
 scta.augch8	la	142	Fulgentius of Ruspe	De fide ad Petrum	SCTA reading text	AuGch8
-scta.gbs333	la	10685	Gabriel Biel	Commentarius in Libros Sententiarum	SCTA reading text	gbs333
+scta.gbs333	la	14952	Gabriel Biel	Commentarius in Libros Sententiarum	SCTA reading text (445/445 components)	authors/gabriel-biel/works/scta-gbs333/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|3bafa7c64b4dba472f6820ffcf69d204375da5ea15814d0221cdf6cf1e6ed45a	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 445/445 TEI documents. Revision status: {'draft': 445}.	https://scta.info/resource/gbs333
 scta.tavaz1	la	10682	Gabriel Vazquez	Commentarius in summa theologiae	SCTA reading text	tavaz1
 scta.cbevvc	la	5	Geoffrey of Trani	Summa super titulis decretalium	SCTA reading text	CBevVC
 scta.gsx5ty	la	4204	Gerard of Siena	Commentarius in libros Sententiarum	SCTA reading text	gsX5tY
@@ -93,7 +93,7 @@ scta.bt67yj	la	6407	Guillelmus Estius	Commentarius in Libros Sententiarum	SCTA r
 scta.v23d83	la	6	Henningus Boltenhagen	Sentences Commentary	SCTA reading text	v23d83
 scta.n3av8a	la	10067	Henry of Ghent	Quodlibeta	SCTA reading text (424/424 components)	authors/henry-of-ghent/works/scta-n3av8a/scta-reading/la-tei.xml|7c6b2b889cd2d4875f7d4b0e86344f02fd663d76|36558c481c69f207216e6905ada1b07417973b90e4b7266dda0bbbd7ea6102c4	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Jeffrey C. Witt					SCTA canonical reading text; 424/424 TEI documents. Revision status: {'draft': 424}.	https://scta.info/resource/n3av8a
 scta.vn58an	la	9915	Henry of Ghent	Summa quaestionum ordinariarum	SCTA reading text (461/461 components)	authors/henry-of-ghent/works/scta-vn58an/scta-reading/la-tei.xml|7c6b2b889cd2d4875f7d4b0e86344f02fd663d76|91383c87e5dbf0712a9a4502e8723d1b615b85b87cbd9d14eef675d7d532d5c6	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 461/461 TEI documents. Revision status: {'draft': 461}.	https://scta.info/resource/vn58an
-scta.hx2hx3	la	3460	Herveus Natalis	Commentarius in libros Sententiarum	SCTA reading text	hx2hx3
+scta.hx2hx3	la	4594	Herveus Natalis	Commentarius in libros Sententiarum	SCTA reading text (175/175 components)	authors/herveus-natalis/works/scta-hx2hx3/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|e53b156533dfe6e55848156760c6a5ec169ddf72586982269948927752d93833	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 175/175 TEI documents. Revision status: {'draft': 175}.	https://scta.info/resource/hx2hx3
 scta.hxpdpd	la	391	Herveus Natalis	De potestate papae	SCTA reading text	hxpdpd
 scta.nbht7y	la	10218	Hostiensis	Summa Aurea super titulis Decretalium	SCTA reading text	nbht7y
 scta.hsvhsv	la	1806	Hugh of St. Victor	De sacramentis	SCTA reading text	hsvhsv
@@ -104,7 +104,7 @@ scta.ja88rh	la	211	Jacques Almain	Dictata super sententias magistri Roberti Holc
 scta.ja8dpe	la	535	Jacques Almain	De potestate ecclesiae	SCTA reading text	ja8dpe
 scta.ja9ves	la	69	Jacques Almain	Quaestio vesperiarum	SCTA reading text	ja9ves
 scta.jacs34	la	2754	Jacques Almain	Commentarius in libros Sententiarum	SCTA reading text	jacs34
-scta.buzcv2	la	644	Jean Buridan	Quaestiones in analytica posteriora	SCTA reading text	Buzcv2
+scta.buzcv2	la	589	Jean Buridan	Quaestiones in analytica posteriora	SCTA reading text (44/44 components)	authors/jean-buridan/works/scta-buzcv2/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|575c111c5d132590690df8c6c2bd66aac4329d2b7fda02da4aad92adadd307f7	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 44/44 TEI documents. Revision status: {'draft': 44}.	https://scta.info/resource/Buzcv2
 scta.pondsc	la	2676	Joannes Poncius	Supplementum Commentariorum Lycheti in Libros Sententiarum Scoti	SCTA reading text	pondsc
 scta.capsco	la	15172	Johannes Capreolus	Commentarius in libros Sententiarum	SCTA reading text	capsco
 scta.tri8ut	la	535	Johannes De Fonte	Auctoritates Aristotelis	SCTA reading text	tRi8UT
@@ -162,7 +162,7 @@ scta.hispanusdeanima	la	1812	Petrus Hispanus	Sententia cum quaestionibus libri D
 scta.hispanusecclesiastica	la	188	Petrus Hispanus	Expositio in librorum De ecclesiastica hierarchia beati Dionysii	SCTA reading text	hispanusecclesiastica
 scta.hispanussummulaelogicales	la	525	Petrus Hispanus	Tractatus / Summulae logicales	SCTA reading text	hispanussummulaelogicales
 scta.hispanussyncategoreumata	la	565	Petrus Hispanus	Syncategoreumata	SCTA reading text	hispanussyncategoreumata
-scta.mhy5ty	la	41	Petrus Hispanus	Expositio in Librum De Mystica Theologia	SCTA reading text	mhy5ty
+scta.mhy5ty	la	43	Petrus Hispanus	Expositio in Librum De Mystica Theologia	SCTA reading text (6/6 components)	authors/petrus-hispanus/works/scta-mhy5ty/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|ab05f546f4f0f64cdfb674055ea1302654e0215a230e3a53912caa4834ff79d8	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0; editors: Alonso					SCTA canonical reading text; 6/6 TEI documents. Revision status: {'draft': 6}.	https://scta.info/resource/mhy5ty
 scta.vnad2h	la	24	Petrus Hispanus	Liber naturalis de rebus principalibus	SCTA reading text	vnad2h
 scta.m8ag89	la	13	Petrus Peregrinus de Maricourt	Tractatus de magnete	SCTA reading text	M8ag89
 scta.qweqwe	la	2606	Petrus de Ailly	Commentarius in libros Sententiarum	SCTA reading text	qweqwe
@@ -183,7 +183,7 @@ scta.dionysiusecclesiastica	la	172	Pseudo-Dionysius	De ecclesiastica hierarchia	
 scta.rbdcir	la	525	Rabanus Maurus	De institutione clericorum	SCTA reading text	rbdcir
 scta.liberextra	la	4208	Raymond Of Penyafort	Liber Extra	SCTA reading text	liberextra
 scta.dor5dc	la	82	René Descartes	Principia	SCTA reading text	dor5dc
-scta.kzz7yh	la	3207	Ricardus de Mediavilla	Commentarius in Libros Sententiarum	SCTA reading text	kzz7yh
+scta.kzz7yh	la	21826	Ricardus de Mediavilla	Commentarius in Libros Sententiarum	SCTA reading text (939/939 components)	authors/richard-of-middleton/works/scta-kzz7yh/scta-reading/la-tei.xml|d2af73696c54cd405a13fda3a75be3f97a2aeb51|122af7a0d1be5fc254435db9166d8c2d886baf18b44232c0f4499063f5f7f4c4	CC-BY-NC-SA-4.0	Scholastic Commentaries and Texts Archive (SCTA); CC-BY-NC-SA-4.0					SCTA canonical reading text; 939/939 TEI documents. Revision status: {'draft': 939}.	https://scta.info/resource/kzz7yh
 scta.hby3dh	la	20	Richard Fishacre	Commentary on the Sentences	SCTA reading text	hby3dh
 scta.gfhtyt	la	112	Richard FitzRalph	Commentarius in libros Sententiarum	SCTA reading text	gfhtyt
 scta.pqir89	la	504	Robert Baron	Philosophia theologiae ancillans	SCTA reading text	pqir89

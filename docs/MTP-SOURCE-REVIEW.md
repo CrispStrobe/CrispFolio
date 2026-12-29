@@ -16,7 +16,19 @@ All three witnesses passed HF publication and independent readback. The reader v
 
 ## Structural alignment pilot (MTP-05)
 
-The audit accepts a single terminal period in numbered base-text IDs. It finds 183 shared unique references, 11 left-only and one right-only. One Patañjali ID is unnumbered. Three ambiguous Bhoja references (1.4, 2.3 and 2.4) are excluded. The reader keeps all commentary and flags the explicit reference matches as unreviewed. Reproduce with `tool/mtp_sutra_refs.py` and the pinned SARIT XML.
+The [Johnston interpretation](https://www.gutenberg.org/ebooks/2526) adds English to the two Sanskrit editions. The [1912 work](https://openlibrary.org/works/OL42718381W/The_Yoga_sutras_of_Patanjali) is public domain. The [pinned 200,113-byte file](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/267ff244c0629d16b4d8ab8b432556da15613fc5) retains the Project Gutenberg licence and credits. Its own [registry](../tool/spiritual_yoga.json) and revision receipt are independent of the earlier spiritual texts. The reader lists it under **Theology, letters and spiritual writings**. Download both Sanskrit editions from **Sanskrit philosophy · SARIT** in the non-store build to switch among all three. Reimport older local SARIT packs to obtain the newly recovered references.
+
+| Edition pair | Bidirectional sūtra matches |
+|---|---:|
+| Johnston and Patañjali with Bhāṣya | 195 |
+| Johnston and Bhoja | 194 |
+| Patañjali with Bhāṣya and Bhoja | 194 |
+
+The English edition has four books of 51, 55, 55 and 34 numbered interpretations. The importer recognizes two missing full stops at 2.5 and 3.34. Introductory and explanatory paragraphs remain readable outside the switching index.
+
+The Sanskrit audit uses printed labels to recover Patañjali 2.33 and Bhoja 1.48, 2.19, 2.30 and 2.49. Bhoja 1.18, 2.15 and 4.1 are explicitly marked segments ending commentary paragraphs. The importer splits them only when the segment identifier and trailing label agree. Bhoja lacks the independent sūtra 4.16 of the other editions. His 4.16–33 map to their 4.17–34, preserving both local citations. The final pair concerns kaivalya. All matches are structural and remain unreviewed as translations.
+
+Run `python tool/mtp_sutra_refs.py CACHE report.json` with the two registered SARIT files under their original filenames. To exercise every switch and its reverse, set `FOLIO_YOGA_STAGE` to a mirror root with the three pinned payloads and run `dart test packages/folio_tools/test/edition_switch_test.dart`. The English edition is counted separately from the MTP catalogue below.
 
 ## Acquisition and withheld queue
 

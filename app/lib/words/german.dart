@@ -89,6 +89,7 @@ const german = {
   "About {0} min at 180 words per minute": "Etwa {0} Min. bei 180 Wörtern pro Minute",
   "Edition note {0}": "Anmerkung der Ausgabe {0}",
   "Same reference \u00b7 unreviewed": "Gleiche Stellenangabe · ungeprüft",
+  "Different numbering \u00b7 unreviewed": "Abweichende Zählung · ungeprüft",
   "Same chapter \u00b7 unreviewed": "Gleiches Kapitel · ungeprüft",
   "Open at {0}": "Bei {0} öffnen",
   "Due reviews only": "Nur fällige Wiederholungen",
@@ -1004,6 +1005,7 @@ const german = {
   'Format': 'Format',
   'As the file shows': 'Wie die Datei zeigt',
   'As the files show': 'Wie die Dateien zeigen',
+  'Empty dataset': 'Leerer Datensatz',
   'Empty: as the file says, or its name': 'Leer: wie in der Datei, sonst ihr Name',
   'Language': 'Sprache',
   'Decides how spelling is matched in searches':
@@ -2049,4 +2051,10 @@ const german = {
   'Uncertain': 'Unsicher',
   'Overlapping only': 'Nur überlappende',
   'Show expanded abbreviations': 'Aufgelöste Abkürzungen zeigen',
+  'Word diff': 'Wortvergleich',
+  'Witness apparatus': 'Zeugenapparat',
+  'Diplomatic': 'Diplomatisch',
+  'Expand abbreviations': 'Abkürzungen auflösen',
+  'Overlapping': 'Überlappend',
+  'No matching apparatus entries.': 'Keine passenden Apparateinträge.',
 };

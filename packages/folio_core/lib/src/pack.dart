@@ -7,6 +7,7 @@ import 'licence.dart';
 import 'places.dart';
 import 'quran.dart';
 import 'refs.dart';
+import 'scholastic_refs.dart';
 import 'unicode.dart';
 
 part 'candidate_table.dart';
@@ -544,7 +545,9 @@ class Pack {
       return found;
     }
     final near = numbers == ref ? found : _resolve(numbers);
-    return near.isEmpty && isQuran(this) ? resolveQuran(this, ref) : near;
+    if (near.isNotEmpty) return near;
+    if (isQuran(this)) return resolveQuran(this, ref);
+    return resolveScholasticRef(this, ref).passages;
   }
 
   /// The part of a reference as this text writes it, `Part 1.5` or `VOL._VI`, for what a reader

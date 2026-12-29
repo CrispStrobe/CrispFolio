@@ -57,8 +57,11 @@ def record(r):
                       bytes=r['bytes'], sha256=r['sha256'], **common))
 
 
-def registry():
-    raw = REG.read_bytes()
+YOGA = ROOT / 'spiritual_yoga.json'
+
+
+def registry(path=REG):
+    raw = path.read_bytes()
     works = json.loads(raw)['works']
     if not works or len(set(r['pg'] for r in works)) != len(works):
         raise ValueError('Empty or duplicate release')
@@ -66,8 +69,12 @@ def registry():
 
 
 def restore(output, tables):
+    return sum(restore_batch(output, tables, path) for path in (REG, YOGA))
+
+
+def restore_batch(output, tables, path):
     from mirror_dcgas_arabic import merge
-    raw, works = registry()
+    raw, works = registry(path)
     items = [record(r) for r in works]
     audit = output / 'audit' / (PREFIX+'-'+sha(raw)+'.json')
     paths = [output / r['variants']['path'] for r in items]
@@ -84,10 +91,17 @@ def restore(output, tables):
 
 
 def rows():
-    raw, works = registry()
+    yield from batch_rows(REG, PIN)
+    pin = YOGA.with_name('spiritual_yoga_revision.json')
+    if pin.exists():
+        yield from batch_rows(YOGA, pin)
+
+
+def batch_rows(path, pin_path):
+    raw, works = registry(path)
     rev = None
-    if PIN.exists():
-        pin = json.loads(PIN.read_bytes())
+    if pin_path.exists():
+        pin = json.loads(pin_path.read_bytes())
         rev = pin['revision']
         if sha(raw) != pin['registry_sha256'] or not re.fullmatch('[0-9a-f]{40}', rev):
             raise ValueError('Invalid spiritual texts pin')
@@ -106,8 +120,10 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--yoga', action='store_true')
     args = parser.parse_args()
-    raw, works = registry()
+    path = YOGA if args.yoga else REG
+    raw, works = registry(path)
     for r in works:
         v = record(r)['variants']
         if args.cache:

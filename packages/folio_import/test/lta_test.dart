@@ -32,4 +32,28 @@ void main() {
     expect(pack.annotations.any((a) => a.type == 'column' && a.data['n'] == '12'), isTrue);
     expect(pack.info.licence.storeSafe, isFalse);
   });
+
+  test('long LTA paragraphs keep word boundaries and outer analyses', () {
+    final info = PackInfo(
+      id: 'lta.long',
+      title: 'Test',
+      language: 'la',
+      licence: Licence.parse('CC-BY-NC-4.0'),
+      attribution: 'LTA',
+      source: 'https://lta.bbaw.de/',
+    );
+    final words = '<w lemma="fides">fide</w><c> </c>' * 5000;
+    final source =
+        '<TEI><text><body><p>$words'
+        '<w lemma="deus"> deo</w><c> </c>'
+        '<w lemma="verbum"><w>ver</w><w part="F">bum</w></w>'
+        '</p></body></text></TEI>';
+    final pack = Pack.open(importLta(source, info).pack.build());
+    expect(pack.tokenCount, 5002);
+    expect(pack.passageText(0), '${'fide ' * 5000}deo verbum');
+    final lemma = pack.layer('lemma')!;
+    expect(lemma.value(4999), 'fides');
+    expect(lemma.value(5000), 'deus');
+    expect(lemma.value(5001), 'verbum');
+  });
 }

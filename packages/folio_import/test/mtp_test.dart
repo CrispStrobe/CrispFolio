@@ -59,6 +59,17 @@ void main() {
     expect(_read('mtp-sanskrit-a.test', '<p>शान्तिः</p>').passageText(0), contains('शान्तिः'));
   });
 
+  test('Bhoja inline quotations split only with the matching final label', () {
+    const id = 'mtp-sanskrit-b.bhoja.rajamartanda';
+    const body =
+        '<p>intro <seg type="sutra" xml:id="rājamārtaṇḍa.sū.1.18">base</seg> ||samādhi 18||</p>';
+    final split = _read(id, body);
+    expect(split.passageText(split.findExact('ys.1.18')!), contains('base'));
+    expect(split.passageText(0), contains('intro'));
+    expect(split.passageText(0), isNot(contains('base')));
+    expect(_read(id, body.replaceFirst('18||', '19||')).find('ys.1.18'), isEmpty);
+  });
+
   test('Ambuda stanzas keep their explicit numbers across line breaks and gaps', () {
     const id = 'mtp-sanskrit-a.shankara.shivanandalahari';
     const stanza = '<lg n="3"><l>शिव</l><l>शान्तिः</l></lg>';
@@ -142,7 +153,9 @@ void main() {
         }
       }
       expect(expected, isEmpty);
-      if (!storeBuild) expect(yoga.first.intersection(yoga.last), hasLength(183));
+      if (!storeBuild) {
+        expect(yoga.map((refs) => refs.length), unorderedEquals([195, 194]));
+      }
       expect(count, greaterThan(0));
     }, timeout: const Timeout(Duration(minutes: 3)));
   }
