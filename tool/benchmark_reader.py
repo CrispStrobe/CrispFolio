@@ -70,6 +70,7 @@ def measure_page(page, url, mobile, commit, lookup_only):
     }"""
     result["startup"] = page.evaluate("""() => {
       const all = performance.getEntriesByType('resource');
+      const fonts = all.filter(r => ['ttf', 'otf', 'woff2'].includes(new URL(r.name).pathname.split('.').pop()));
       const files = all.filter(r => ['main.dart.wasm','main.dart.js','main.dart.mjs',
         'flutter_bootstrap.js','skwasm.wasm','skwasm_heavy.wasm','canvaskit.wasm']
         .includes(new URL(r.name).pathname.split('/').pop()));
@@ -77,6 +78,8 @@ def measure_page(page, url, mobile, commit, lookup_only):
         navigation_ms: Math.round(performance.getEntriesByType('navigation')[0].responseEnd),
         requests: all.length,
         encoded_bytes: all.reduce((n,r) => n + r.encodedBodySize, 0),
+        fonts: {requests: fonts.length, encoded_bytes: fonts.reduce((n,r) => n + r.encodedBodySize, 0),
+          italic: fonts.some(r => new URL(r.name).pathname.endsWith('/GentiumPlus-Italic.ttf'))},
         files: files.map(r => ({file: new URL(r.name).pathname.split('/').pop(),
           start_ms: Math.round(r.startTime), end_ms: Math.round(r.responseEnd),
           bytes: r.encodedBodySize, via: r.initiatorType})),

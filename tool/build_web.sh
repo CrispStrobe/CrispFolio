@@ -11,7 +11,7 @@ version=$(sed -n 's/^version:[[:space:]]*//p' app/pubspec.yaml | head -1)
 [ -n "$version" ] || { echo 'No version in app/pubspec.yaml' >&2; exit 1; }
 
 # Keep optional screens and tools out of the initial Wasm module.
-set -- --wasm --enable-wasm-deferred-loading --no-web-resources-cdn --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full"
+set -- --wasm --enable-wasm-deferred-loading --no-web-resources-cdn --dart-define=FOLIO_DEFER_ITALIC=true --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full"
 store=""
 if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
   set -- "$@" --dart-define=FOLIO_STORE_BUILD=true

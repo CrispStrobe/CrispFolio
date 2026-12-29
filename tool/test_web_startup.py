@@ -40,6 +40,32 @@ class StartupTest(unittest.TestCase):
         self.assertIn('href="assets/FontManifest.json"', text)
         self.assertNotIn(".wasm", text)
 
+    def test_tafsir_italic_is_off_the_startup_path_but_installed_offline(self):
+        manifest = self.site / "assets/FontManifest.json"
+        regular = {"asset": "assets/fonts/GentiumPlus-Regular.ttf"}
+        italic = {"asset": "assets/fonts/GentiumPlus-Italic.ttf", "style": "italic"}
+        arabic = {"asset": "assets/fonts/ScheherazadeNew-Regular.ttf"}
+        faces = [{"family": "Gentium Plus", "fonts": [regular, italic]},
+                 {"family": "Scheherazade New", "fonts": [arabic]}]
+        manifest.write_text(json.dumps(faces))
+        for face in [regular, arabic]:
+            path = self.site / "assets" / face["asset"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        with self.assertRaisesRegex(ValueError, "Incomplete Gentium"):
+            optimize(self.site)
+        self.assertEqual(json.loads(manifest.read_text()), faces)
+        (self.site / "assets" / italic["asset"]).touch()
+        optimize(self.site)
+        faces[0]["fonts"] = [regular]
+        self.assertEqual(json.loads(manifest.read_text()), faces)
+        self.assertNotIn(italic["asset"], self.html.read_text())
+        for face in [regular, arabic]:
+            self.assertIn(face["asset"], self.html.read_text())
+        template = Path(__file__).resolve().parents[1] / "app/web/sw.js"
+        (self.site / "sw.js").write_bytes(template.read_bytes())
+        self.assertIn("./assets/" + italic["asset"], write_service_worker(self.site, "test"))
+
     def test_only_complete_wasm_builds_hint_the_support_module(self):
         (self.site / "assets/face A.ttf").touch()
         (self.site / "main.dart.js").touch()
