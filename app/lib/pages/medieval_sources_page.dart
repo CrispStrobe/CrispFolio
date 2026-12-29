@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../words/words.dart';
 
@@ -560,10 +561,21 @@ class _FacsimilePage extends StatefulWidget {
 }
 
 class _FacsimilePageState extends State<_FacsimilePage> {
-  late final _manifest = _loadManifest(widget.entry);
+  late final Future<IiifManifest> _manifest;
+  bool _initialized = false;
   late int _index = widget.entry.openingIndex;
   int? _preview;
   bool _boost = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    _manifest = (ShelfScope.maybeOf(context)?.offlineOnly ?? false)
+        ? Future<IiifManifest>.error(FormatException(tr('Offline-only mode is enabled')))
+        : _loadManifest(widget.entry);
+  }
 
   // Anchor white at 255 so faint microfilm strokes darken. Display only.
   static const _contrast = ui.ColorFilter.matrix(<double>[

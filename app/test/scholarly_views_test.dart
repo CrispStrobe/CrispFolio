@@ -4,6 +4,7 @@ import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/collation_page.dart';
+import 'package:crispfolio/pages/eiw_witness_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
@@ -699,7 +700,81 @@ void main() {
       await reloaded.load();
       addTearDown(reloaded.dispose);
       expect(reloaded.offlineOnly, isTrue);
+
+      // FolioScanView skips remote NetworkImage loads in offline-only mode.
+      final scanPack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'scan-offline',
+                  title: 'Scan Offline',
+                  language: 'la',
+                  references: 'plain',
+                  attribution: 'Test',
+                  source: 'test',
+                  licence: Licence.parse('CC0-1.0'),
+                ),
+              )
+              ..passage('1r.1')
+              ..token('text'))
+            .build(),
+      );
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: reloaded,
+          child: MaterialApp(
+            home: Scaffold(
+              body: FolioScanView(
+                pack: scanPack,
+                pages: [
+                  FolioPage(
+                    folio: '1r',
+                    image: 'https://example.org/iiif/1r/full/max/0/default.jpg',
+                    width: 800,
+                    height: 1200,
+                    firstPassage: 0,
+                    lastPassage: 0,
+                    lines: const [],
+                    margins: const [],
+                  ),
+                ],
+                currentPassage: 0,
+                onSelectPassage: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Image), findsNothing);
+      expect(find.textContaining('Scan unavailable'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('EIW-10: EiwWitnessPage supports AH/CE dates and timeline/regions overview', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: EiwWitnessPage(reference: '1:1')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('CE'), findsOneWidget);
+    expect(find.text('AH'), findsOneWidget);
+    await tester.tap(find.text('AH'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dated by year AH (optional)'), findsOneWidget);
+
+    final timelineSwitch = find.text('Show timeline and regions');
+    await tester.scrollUntilVisible(timelineSwitch, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(timelineSwitch);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Timeline (CE / AH)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Holding regions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Holding regions'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

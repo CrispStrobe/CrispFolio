@@ -86,7 +86,7 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **PARITY-05 (P1)** Recorded reading: pilot a cleared audio recording with narrator credit, revision, digest, cue seeking, background playback, and independent offline removal.
 - [ ] **PARITY-06 (P1)** Navigation: verify progress and chapter transitions under zoom/touch, accessible inline previews, and portable attributed links.
 - [ ] **PARITY-07 (P2)** Edition review: audit Haydock, Spurgeon, and patristic reception citations against the catalogue with edition-level rights/numbering metadata.
-- [ ] **PARITY-08 (P2)** Audit browser and native network traffic in offline-only mode. Check downloads, model and font requests, semantic indexes and external lookups. Keep reminders opt-in and device-local.
+- [ ] **PARITY-08 (P2)** Audit live browser and native network traces under `Offline-only mode` (app-wide `Shelf.offlineOnly` guards are enforced across downloads, models, fonts, semantic indexes, compact dictionaries, `FolioScanView` remote images, IIIF/OCR, Daf, Münster lookups, and contribution uploads) and keep reminders opt-in and device-local.
 
 ---
 
@@ -150,7 +150,7 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
 ### Core Inventory & Cross-Tradition (`COR`, `SCH-01`, `STEIN-01`)
 
-- [ ] **COR-01** Automate inventory drift checks across registries, docs, reader pins, and HF (changed digests, stale pins, missing volumes, duplicate IDs, wrong rights labels; retain the first 21 of 37 pointed Hebrew records).
+- [ ] **COR-01** Wire live HF readback into the automated inventory drift checker (`tool/check_inventory_drift.py` + `tool/test_inventory_drift.py` shipped, verifying 120 registries / 25,578 rows, Tier A store-safe licence rules, rights holds, SHA-256 digests, pinned HF revisions, and retention of the pointed Hebrew baseline).
 - [ ] **COR-02** Acquire edited Judaeo-Arabic originals and medieval Hebrew translations (Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi, Ibn Tibbon family, Ibn Falaquera, Gersonides, Narboni, cleared Geniza transcriptions).
 - [ ] **COR-03** Acquire structured fiqh across five schools (Ḥanafī, Mālikī, Šāfiʿī, Ḥanbalī, Ǧaʿfarī) and philosophical/kalām/mystical prose (Ibn Sīnā, Ibn Rušd, al-Ġazālī, al-Suhrawardī, Ibn ʿArabī, Mullā Ṣadrā); seek edition grants for Maqraah primers & Perowne Āǧurrūmiyya and verify Sanadset rights/mark provenance.
 - [ ] **SCH-01** Review [candidate chapter links](docs/GUIDE_CHAPTERS.md) for Maimonides’ *Guide* and its five commentaries in both directions, showing gaps and labelling unreviewed links.
@@ -169,7 +169,7 @@ Follow [`docs/EARLY_ISLAMIC_WORKS.md`](docs/EARLY_ISLAMIC_WORKS.md). Check permi
 - [ ] **EIW-07** Store the 435 MB Leiden Or. 298 mirror in separate facsimile storage; check line anchors for PERF 731, PERF 665, and Raqqāda before promoting passage candidates and record image rights.
 - [ ] **EIW-08** Review 154 proposed verse links to physical objects and extend to hadith and other passages.
 - [ ] **EIW-09** Check quotation spans and recensions for al-Warrāq, al-Rassī, and al-Ǧāḥiẓ; separate bibliographic references from fragments.
-- [ ] **EIW-10** Add a catalogue timeline, map, AH/CE dates, and filters for uncertain dates and preservation.
+- [ ] **EIW-10** Add a geographic coordinate map once catalogue records carry holding coordinates (AH/CE conversion, uncertain-date & preservation filters, half-century timeline, and holding-region distribution are shipped in `QuranWitnessIndex` and `EiwWitnessPage`).
 - [ ] **EIW-11** Test incremental catalogue updates with existing downloads so installed editions and source pins stay intact.
 
 ### Arabic–Latin, Classical Arabic & Persian

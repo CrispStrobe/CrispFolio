@@ -136,4 +136,89 @@ void main() {
       throwsFormatException,
     );
   });
+
+  test('EIW-10: AH/CE conversion, preservation, date uncertainty, timeline & region counts', () {
+    expect(ceToAhYear(622), 1);
+    expect(ceToAhYear(632), 11);
+    expect(ceToAhYear(750), 132);
+    expect(ahToCeYear(132), 750);
+    expect(formatAhCeRange(650, 700), '650–700 CE (29–81 AH)');
+
+    final index = QuranWitnessIndex.parse(
+      jsonEncode({
+        'licence': 'CC-BY-4.0',
+        'credit': 'Early Islamic Works',
+        'v': [for (final s in suras) s.verses],
+        'mss': [
+          {
+            'id': 'complete-ms',
+            'name': 'Complete Codex',
+            'date': '650–700',
+            'early': 650,
+            'late': 700,
+            'script': ['Hijazi'],
+            'material': 'Parchment',
+            'region': 'Egypt',
+            'p': 'exact',
+            'pen': false,
+            'r': [
+              [0, 6235],
+            ],
+          },
+          {
+            'id': 'wide-fragment',
+            'name': 'Wide-dated Fragment',
+            'date': '650–820',
+            'early': 650,
+            'late': 820,
+            'script': ['Kufic'],
+            'material': 'Parchment',
+            'region': 'Syria',
+            'p': 'partial',
+            'pen': false,
+            'r': [
+              [0, 12],
+            ],
+          },
+          {
+            'id': 'pen-trial',
+            'name': 'Writing Exercise',
+            'date': '700–750',
+            'early': 700,
+            'late': 750,
+            'script': ['Hijazi'],
+            'material': 'Papyrus',
+            'region': 'Egypt',
+            'p': 'exact',
+            'pen': true,
+            'r': [
+              [0, 3],
+            ],
+          },
+        ],
+      }),
+    );
+
+    final all = index.select(includeUncertain: true);
+    expect(all.firstWhere((m) => m.id == 'complete-ms').preservation, 'complete');
+    expect(all.firstWhere((m) => m.id == 'wide-fragment').preservation, 'fragment');
+    expect(all.firstWhere((m) => m.id == 'wide-fragment').isDateUncertain, isTrue);
+    expect(all.firstWhere((m) => m.id == 'pen-trial').preservation, 'exercise');
+
+    // Exclude uncertain dates filters out >100-year span.
+    expect(index.select(excludeUncertainDates: true).map((m) => m.id), ['complete-ms']);
+    // Preservation filter selects writing exercises explicitly.
+    expect(index.select(preservation: 'exercise').map((m) => m.id), ['pen-trial']);
+
+    final bins = index.timeline(index.select(), stepYears: 50);
+    expect(bins, hasLength(2));
+    expect(bins[0].startCe, 700);
+    expect(bins[0].count, 1);
+    expect(bins[1].startCe, 800);
+    expect(bins[1].count, 1);
+
+    final regions = index.regionCounts(all);
+    expect(regions.first.region, 'Egypt');
+    expect(regions.first.count, 2);
+  });
 }
