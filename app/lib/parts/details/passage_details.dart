@@ -477,7 +477,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
             if (task == _StudyTask.words && scripture)
               Later<List<Json>>(_editions, explain: explain, _wordSources),
             if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
-              PassageNlp(_pack, _wordPassage, key: ValueKey(('crispnlp', _pack, _wordPassage))),
+              PassageNlp(
+                _pack,
+                _wordPassage,
+                key: ValueKey(('crispnlp', _pack, _wordPassage)),
+                onWord: widget.onWord,
+              ),
             if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
               CompareVowels(_pack, _wordPassage),
             if (_isRange && task == _StudyTask.words) ...[

@@ -1408,6 +1408,15 @@ const french = {
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
+  'Study this sentence': 'Étudier cette phrase',
+  'Previous sentence': 'Phrase précédente',
+  'Next sentence': 'Phrase suivante',
+  'Sentence {0} of {1}': 'Phrase {0} sur {1}',
+  'Offline suggestions use word forms alone. Several readings may fit. Sentence boundaries follow punctuation within this passage.': 'Les suggestions hors ligne reposent sur les seules formes des mots. Plusieurs analyses sont possibles. La ponctuation du passage délimite les phrases.',
+  'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP prédit la syntaxe selon le contexte. Les flèches indiquent le mot régissant. Ces liens peuvent être erronés.',
+  'Hide predicted syntax': 'Masquer la syntaxe prédite',
+  'Predict sentence syntax with CrispNLP': 'Prédire la syntaxe avec CrispNLP',
+  'Download {0} ({1} MB) and predict syntax': 'Télécharger {0} ({1} Mo) et prédire la syntaxe',
   'The sentence as a tree': 'La phrase en arbre',
   'No dictionary article found for this form.':
       'Aucun article de dictionnaire trouvé pour cette forme.',

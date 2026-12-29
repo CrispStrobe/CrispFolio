@@ -9,10 +9,12 @@ import '../data/shelf.dart';
 import '../words/words.dart';
 import 'common.dart';
 
+part 'latin_sentence.dart';
+
 /// A temporary reading aid. Native offsets refer to the displayed passage,
 /// while the edition's checked word layers keep their own tokenization.
 class PassageNlp extends StatelessWidget {
-  PassageNlp(Pack book, int at, {super.key, this.selectedToken})
+  PassageNlp(Pack book, int at, {super.key, this.selectedToken, this.onWord})
     : pack = book,
       passage = at,
       language = book.info.language,
@@ -21,6 +23,7 @@ class PassageNlp extends StatelessWidget {
   const PassageNlp.text(this.language, this.read, {super.key})
     : pack = null,
       passage = null,
+      onWord = null,
       selectedToken = null;
 
   final String language;
@@ -28,18 +31,29 @@ class PassageNlp extends StatelessWidget {
   final Pack? pack;
   final int? passage;
   final int? selectedToken;
+  final ValueChanged<int>? onWord;
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final model = shelf.passageModel(language);
+    if (pack != null &&
+        familyOf(language) == 'latin' &&
+        pack!.start(passage!) < pack!.end(passage!)) {
+      return _LatinSentence(
+        this,
+        model != null && shelf.canHold(model) ? model : null,
+        key: ValueKey((pack, passage)),
+      );
+    }
     if (model == null || !shelf.canHold(model)) return const SizedBox.shrink();
     return _Prediction(this, model, key: ValueKey((pack, passage, model.id)));
   }
 }
 
 class _Prediction extends StatefulWidget {
-  const _Prediction(this.source, this.model, {super.key});
+  const _Prediction(this.source, this.model, {super.key, this.sentence = false});
+  final bool sentence;
   final PassageNlp source;
   final CrispNlpModel model;
 
@@ -160,13 +174,19 @@ class _PredictionState extends State<_Prediction> {
                 icon: const Icon(Icons.account_tree_outlined, size: 18),
                 label: Text(
                   tokens != null
-                      ? tr('Hide word classes')
+                      ? tr(widget.sentence ? 'Hide predicted syntax' : 'Hide word classes')
                       : ready
-                      ? tr('Predict word classes with CrispNLP')
-                      : tr('Download {0} ({1} MB) and predict word classes', [
-                          trMessage(model.title),
-                          model.megabytes,
-                        ]),
+                      ? tr(
+                          widget.sentence
+                              ? 'Predict sentence syntax with CrispNLP'
+                              : 'Predict word classes with CrispNLP',
+                        )
+                      : tr(
+                          widget.sentence
+                              ? 'Download {0} ({1} MB) and predict syntax'
+                              : 'Download {0} ({1} MB) and predict word classes',
+                          [trMessage(model.title), model.megabytes],
+                        ),
                 ),
                 onPressed: tokens == null
                     ? () => _run(shelf, model)
@@ -251,7 +271,10 @@ class _PredictionState extends State<_Prediction> {
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
-      '${token['dep']}',
+      if (widget.sentence)
+        trGrammar(explainRelation(token['dep']! as String))
+      else
+        '${token['dep']}',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
     ].join('   ');
   }

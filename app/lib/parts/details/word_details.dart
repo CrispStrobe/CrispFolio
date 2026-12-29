@@ -465,7 +465,12 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
               for (final (i, part) in _parts.indexed)
                 _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
-              PassageNlp(_pack, widget.detail.passage, selectedToken: word.$2),
+              PassageNlp(
+                _pack,
+                widget.detail.passage,
+                selectedToken: word.$2,
+                onWord: widget.onWord,
+              ),
               if (canEditReadings(_shelf, _pack))
                 Align(
                   alignment: AlignmentDirectional.centerStart,

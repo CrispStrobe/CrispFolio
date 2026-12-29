@@ -1410,6 +1410,16 @@ const german = {
 
   // A word
   'Hide the sentence': 'Satz ausblenden',
+  'Study this sentence': 'Diesen Satz untersuchen',
+  'Previous sentence': 'Vorheriger Satz',
+  'Next sentence': 'Nächster Satz',
+  'Sentence {0} of {1}': 'Satz {0} von {1}',
+  'Offline suggestions use word forms alone. Several readings may fit. Sentence boundaries follow punctuation within this passage.': 'Die Offline-Analyse berücksichtigt nur die Wortformen. Mehrere Deutungen sind möglich. Die Satzgrenzen folgen der Zeichensetzung innerhalb dieser Stelle.',
+  'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP schätzt die Satzstruktur aus dem Kontext. Die Pfeile zeigen zum übergeordneten Wort. Diese Zuordnungen können falsch sein.',
+  'Hide predicted syntax': 'Vorgeschlagene Satzstruktur ausblenden',
+  'Predict sentence syntax with CrispNLP': 'Satzstruktur mit CrispNLP vorhersagen',
+  'Download {0} ({1} MB) and predict syntax':
+      '{0} ({1} MB) herunterladen und Satzstruktur vorhersagen',
   'The sentence as a tree': 'Der Satz als Baum',
   'No dictionary article found for this form.':
       'Zu dieser Form wurde kein Wörterbuchartikel gefunden.',
