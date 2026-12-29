@@ -773,6 +773,30 @@ terms, not simply the Textor header grant. Pontano and Valla have unresolved
 ALIM provenance; the other 29 require further OCR/source review. No held
 edition is reintroduced merely because an OCR flag is corrected.
 
+### Broader Textor catalogue discovery (beyond the original 60)
+
+The [live home page](https://www.cesura.info/textor/en) reports 8,328 edition
+records. This is a provider catalogue count, **not** a count of unique,
+cleared or independently edited e-texts. Many records reuse external source
+editions. The [catalogue lead ledger](../tool/medieval_textor_catalogue_leads.json)
+records six additional HISTORIALE MARE examples whose public edition pages
+cite existing openMGH reference volumes: Annales Hildesheimenses, Annales
+Fuldenses, Annales regni Francorum, Matthias of Neuenburg, fourteenth-century
+Bavarian chronicles and Erchempert. Existing six Tier A HF paths and sizes
+were rechecked at their pinned revision. Erchempert is a component of a
+collected volume; the Bavarian volume has mixed-language TEI. These leads
+are not exact Textor XML acquisitions or new reader offers.
+
+Next catalogue sweep: obtain metadata in bounded, rate-limited batches using
+the provider's allowed interface; normalize source/reference edition identifiers
+and deduplicate against the existing MGH, ALIM, LTA, SCTA and classical
+registries **before** downloading. Prioritize unique original-language
+scholastic, mystical and critical e-texts with explicit per-edition rights.
+Retain eligible source annotations (e.g. entities and textual divisions)
+separately where useful; record AI-assisted analytical layers as such, never
+as independently verified reference data. Do not copy the full catalogue on
+the strength of the application's licence or an individual edition's grant.
+
 ### Independent candidates for previously withheld SCTA works
 
 These are source leads, **not redistribution grants**. No restricted text is
