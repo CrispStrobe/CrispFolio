@@ -52,7 +52,13 @@ class _MissingTextState extends State<_MissingText> {
             body: const Center(child: CircularProgressIndicator()),
           );
         }
-        void loadEditions() => setState(() => _known = knownText(shelf, widget.id));
+        void loadEditions() {
+          final lookup = knownText(shelf, widget.id);
+          setState(() {
+            _known = lookup;
+          });
+        }
+
         final retry = TextButton.icon(
           icon: const Icon(Icons.refresh),
           label: Text(tr('Retry')),
