@@ -1270,3 +1270,80 @@ do not tune on Lysias now that it has been examined.
 
 Receipts: [development](benchmarks/gap-omission-plutarch-development.json)
 and [qualification](benchmarks/gap-omission-lysias-qualification.json).
+
+### Absolute and contrastive member-window support (Dec 29)
+
+Tested a fresh author/translator split in Latin–English: Caesar's
+*De bello Gallico*, book 1 chapters 1–12 (McDevitte/Bohn) on development;
+Tacitus's *Germania* chapters 1–12 (Church/Brodribb) on qualification.
+Both Latin and English digital editions explicitly grant CC BY-SA 4.0
+(Tier B) at canonical-latinLit revision
+`b90cd90b1721c76bbf692540a9d006a2373c1e8a`. Exact input file SHA-256,
+Git blobs, converted SHA-256 and cache identities are in the receipts.
+These are editorial chapter-membership proxies, not independent
+human-reviewed sentence or word links. The 351 and 307 unique local E5
+windows encoded without truncation. No source text or vectors are
+committed or published. The alternative Sallust and Suetonius witnesses
+were held because their examined headers lacked individual licences.
+
+The shared exact block scorer and omission-evidence method remain
+unchanged. Construct 24-whitespace-word windows (stride 12) within each
+chapter. Artificial merged units reuse the constituent windows,
+preserving all inputs; score the two directions of local maxima and
+apply CSLS k10 within each excerpt. The prior frozen unguarded path
+(.01 floor, .0025 extra-unit penalty) proposes whole rectangles. For
+each proposed block, measure how many windows of **each** source and
+target member have a best in-block cosine above a fixed floor. Use the
+worst member fraction, not an average that could hide an omitted
+member, and drop whole unsupported blocks without reoptimization.
+Optional contrastive support also requires each counted window's
+best in-block score to strictly beat its best outside-block competitor
+in the current excerpt by a fixed margin. Outside competitors are
+drawn from actual windows, not labels, and missing competitors abstain.
+
+The fixed initial 72-policy grid was evaluated only on Caesar and
+qualified no operating point under the nonempty/90% precision per
+overlapping scenario, 95% aggregate precision, 35% aggregate recall,
+zero absent-unit and zero disjoint-control error gate. Diagnostic
+fallback recovered 101/179 edges, with two empty overlapping cases.
+Before encoding or scoring Tacitus, extended the same grid by 96
+contrastive policies without relaxing any gates. Six qualified on
+Caesar. Frozen choice: absolute cosine .72, worst member coverage
+at least .25, outside-window margin strictly greater than .01,
+zero positive forced-omission-margin threshold (unavoidable unit
+evidence still required). The exact development receipt SHA-256
+`ef0caaad78bc3836792a5f7c87f608a00cf8a4f2342687b332b0a1b824accf04`
+was recorded before qualification.
+
+| Panel / method | Gold edges | Correct / accepted | Absent directional edges | Disjoint false links | Empty overlapping cases |
+|---|---:|---:|---:|---:|---:|
+| Caesar reciprocal top-1 | 179 | 125/149 | 48 | 16 | 0 |
+| Caesar previous path | 179 | 161/168 | 13 | 6 | 0 |
+| Caesar previous omission margin | 179 | 101/101 | 0 | 0 | 2 |
+| Caesar selected contrastive support | 179 | 149/149 | 0 | 0 | 0 |
+| Tacitus reciprocal top-1 | 179 | 124/146 | 43 | 15 | 0 |
+| Tacitus previous path | 179 | 150/156 | 11 | 5 | 0 |
+| Tacitus previous omission margin | 179 | 94/94 | 0 | 0 | 4 |
+| Tacitus frozen contrastive support | 179 | 103/103 | 0 | 0 | 1 |
+
+The frozen contrastive support recovers nine additional correct
+qualification edges (57.5% vs 52.5% recall), with zero false accepts
+and zero disjoint false edges, and improves the number of retained
+multi-unit blocks from 6 to 19. It clears the aggregate safety and
+recall limits but **still fails qualification**, because the
+source-merged offset-suffix/prefix scenario abstains completely.
+No production promotion or test refit. The 30 scenario totals repeat
+the same underlying chapters (24 overlapping, 6 disjoint), so do not
+interpret them as independent observations. Directional missing edges
+count twice when both units are absent. Natural omissions, dissimilar
+languages and independent semantic/word gold remain to be tested.
+
+Receipts: [initial Caesar](benchmarks/gap-window-support-caesar-initial.json),
+[expanded frozen Caesar](benchmarks/gap-window-support-caesar-development.json),
+[Tacitus qualification](benchmarks/gap-window-support-tacitus-qualification.json).
+Reproduce from the pinned TEI files with
+`tool/prepare_gap_window_support.py` and
+`tool/benchmark_gap_window_support.dart`; use `--contrast` for the
+expanded development and frozen qualification runs, without it for
+the initial development grid. Qualification requires the exact
+development receipt as a final positional argument before `--contrast`.

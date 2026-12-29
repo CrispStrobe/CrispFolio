@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[ARI-06 contrastive member-window support](ALIGNMENT_BENCHMARKS.md#absolute-and-contrastive-member-window-support-dec-29).** Preserved the rich exact gap solver and added block-size-aware raw cosine and outside-competitor evidence. 351 Caesar development and 307 Tacitus qualification windows verified; six expanded development policies qualify, frozen qualification 103/103 correct, no absent-unit links or disjoint false edges, versus prior 94/94. One empty overlap still disqualifies; no new default or publisher.
+
 - **[ARI-06 forced-unit omission margins](ALIGNMENT_BENCHMARKS.md#forced-unit-omission-margins-on-independent-works-dec-29).** Exact prefix/suffix omission counterfactuals share block scoring with the consolidated path solver. New Plutarch development and Lysias qualification panels (775 untruncated real E5 windows) include 33 scenarios each. Frozen margin .01 avoids all false links on qualification (64/64), but recall 15.8% and 15/27 empty overlapping scenarios fail coverage. No reader defaults changed.
 
 - **[ARI-06 gap-aware ordered blocks](ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29).** Exact bounded DP supports skips and 1:1, 1:2, 2:1, 2:2 links; tested against exhaustive paths and three disjoint Xenophon panels. Frozen development policy yields 62/65 correct qualification edges versus 51/54 reciprocal, but two absent-unit errors fail omission safety. No reader defaults changed.
