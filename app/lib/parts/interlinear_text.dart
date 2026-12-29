@@ -81,7 +81,11 @@ class InterlinearText extends StatefulWidget {
   final ColorScheme? colors;
   final Color? markedColor;
   final TextScaler? textScaler;
-  final TextStyle? sourceStyle, mutedSourceStyle, smallStyle, belowStyle, mutedBelowStyle;
+  final TextStyle? sourceStyle,
+      mutedSourceStyle,
+      smallStyle,
+      belowStyle,
+      mutedBelowStyle;
 
   @override
   State<InterlinearText> createState() => _InterlinearTextState();
@@ -293,19 +297,30 @@ class _InterlinearTextState extends State<InterlinearText> {
     final size = widget.size;
     final colors = widget.colors ?? Theme.of(context).colorScheme;
     final scaler = widget.textScaler ?? MediaQuery.textScalerOf(context);
-    final source = widget.sourceStyle ?? readingStyle(context, pack.info.language, size);
-    final mutedSource = widget.mutedSourceStyle ?? source.copyWith(color: colors.onSurfaceVariant);
+    final source =
+        widget.sourceStyle ?? readingStyle(context, pack.info.language, size);
+    final mutedSource =
+        widget.mutedSourceStyle ??
+        source.copyWith(color: colors.onSurfaceVariant);
     final small =
         widget.smallStyle ??
-        Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: size * 0.72, height: 1.35);
+        Theme.of(context).textTheme.bodySmall!
+            .copyWith(fontSize: size * 0.72, height: 1.35);
     final below = other == null
         ? null
         : widget.belowStyle ??
-              readingStyle(context, other.info.language, size * 0.84).copyWith(height: 1.35);
+              readingStyle(
+                context,
+                other.info.language,
+                size * 0.84,
+              ).copyWith(height: 1.35);
     final mutedBelow = other == null
         ? null
-        : widget.mutedBelowStyle ?? below!.copyWith(color: colors.onSurfaceVariant);
-    final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+        : widget.mutedBelowStyle ??
+              below!.copyWith(color: colors.onSurfaceVariant);
+    final direction = pack.info.rightToLeft
+        ? TextDirection.rtl
+        : TextDirection.ltr;
     final otherDirection = other != null && other.info.rightToLeft
         ? TextDirection.rtl
         : TextDirection.ltr;
@@ -327,7 +342,9 @@ class _InterlinearTextState extends State<InterlinearText> {
     final hasMarksLayer = widget.points && pack.hasLayer(marksLayer);
     final hasCounterparts = widget.counterparts.isNotEmpty;
     final hasMarked = widget.marked.isNotEmpty;
-    final markedBg = hasMarked ? (widget.markedColor ?? markColor(context)) : null;
+    final markedBg = hasMarked
+        ? (widget.markedColor ?? markColor(context))
+        : null;
     final sel = widget.selected;
     _ensureCachedUnits(hasSourceScores);
 
@@ -508,7 +525,8 @@ class _InterlinearTextState extends State<InterlinearText> {
         };
         for (var t = u.from; t < u.to; t++) {
           final status = profile.status(LearningKey.at(pack, t));
-          if (learning == null || severity[status]! > severity[learning]!) learning = status;
+          if (learning == null || severity[status]! > severity[learning]!)
+            learning = status;
         }
       }
       final learningColor = switch (learning) {
@@ -516,7 +534,9 @@ class _InterlinearTextState extends State<InterlinearText> {
         LearningStatus.declared => Colors.blue.withValues(alpha: .18),
         LearningStatus.learning => Colors.amber.withValues(alpha: .25),
         LearningStatus.unknown => Colors.red.withValues(alpha: .15),
-        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(alpha: .09),
+        LearningStatus.unanalysed => colors.onSurfaceVariant.withValues(
+          alpha: .09,
+        ),
         null => null,
       };
       final learningLabel = switch (learning) {
@@ -538,7 +558,9 @@ class _InterlinearTextState extends State<InterlinearText> {
       final Widget box = chosen || found || learningColor != null
           ? DecoratedBox(
               decoration: BoxDecoration(
-                color: chosen ? colors.primaryContainer : (found ? markedBg : learningColor),
+                color: chosen
+                    ? colors.primaryContainer
+                    : (found ? markedBg : learningColor),
                 borderRadius: _highlightRadius,
               ),
               child: padded,
@@ -551,7 +573,10 @@ class _InterlinearTextState extends State<InterlinearText> {
         child: box,
       );
       final request = widget.reveal;
-      if (request == null || !request.pending || request.token < u.from || request.token >= u.to) {
+      if (request == null ||
+          !request.pending ||
+          request.token < u.from ||
+          request.token >= u.to) {
         return child;
       }
       return Builder(
@@ -635,14 +660,20 @@ class _InterlinearTextState extends State<InterlinearText> {
       final score = scoreReader.read(t);
       final doubtful =
           hasMarksLayer &&
-          (AddedMarks.of(pack, t, caseEndings: widget.caseEndings)?.doubtful ?? false);
+          (AddedMarks.of(pack, t, caseEndings: widget.caseEndings)?.doubtful ??
+              false);
       final start = length;
       final color = score != null && widget.scoreColors
           ? score.color(colors, widget.scoreLimits)
           : (doubtful ? colors.onSurfaceVariant : null);
       append(
         TextSpan(
-          text: shownWord(pack, t, marks: widget.points, caseEndings: widget.caseEndings),
+          text: shownWord(
+            pack,
+            t,
+            marks: widget.points,
+            caseEndings: widget.caseEndings,
+          ),
           style: color == null ? null : TextStyle(color: color),
         ),
       );
@@ -712,14 +743,20 @@ class _InterlinearTextState extends State<InterlinearText> {
         final start = length;
         append(
           TextSpan(
-            text: shownWord(other, token, marks: false, caseEndings: widget.caseEndings),
+            text: shownWord(
+              other,
+              token,
+              marks: false,
+              caseEndings: widget.caseEndings,
+            ),
             style: widget.scoreColors && score != null
                 ? TextStyle(color: score.color(colors, widget.scoreLimits))
                 : null,
           ),
         );
         if (score != null) {
-          if (widget.scoreLabels) append(score.tag(below.fontSize ?? 14, colors));
+          if (widget.scoreLabels)
+            append(score.tag(below.fontSize ?? 14, colors));
           ranges.add((start, length, score));
         }
       }

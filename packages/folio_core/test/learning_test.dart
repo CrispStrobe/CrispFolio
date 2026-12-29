@@ -13,9 +13,21 @@ Pack fixture({String id = 'fixture', bool strong = false}) {
     ),
   );
   b.passage('1');
-  b.token('εἰς', after: ' ', layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'});
-  b.token('εἷς', after: ' ', layers: {'lemma': 'εἷς', 'gloss': 'one', 'pos': 'NUM'});
-  b.token('εἰς', after: ' ', layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'});
+  b.token(
+    'εἰς',
+    after: ' ',
+    layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'},
+  );
+  b.token(
+    'εἷς',
+    after: ' ',
+    layers: {'lemma': 'εἷς', 'gloss': 'one', 'pos': 'NUM'},
+  );
+  b.token(
+    'εἰς',
+    after: ' ',
+    layers: {'lemma': 'εἰς', 'gloss': 'into', 'pos': 'PREP'},
+  );
   b.token('?', after: ' ');
   b.passage('2');
   b.token(
@@ -384,7 +396,10 @@ void main() {
     expect(LearningDeck(deck.pack, passages: [0, 0]).total, 4);
     expect(LearningDeck(deck.pack, passages: []).coverage(p).fraction, isNull);
     expect(deck.word(one.key.id), same(one));
-    expect(deck.diacriticExercises().map((e) => e.answer).toSet(), containsAll(['εἰς', 'εἷς']));
+    expect(
+      deck.diacriticExercises().map((e) => e.answer).toSet(),
+      containsAll(['εἰς', 'εἷς']),
+    );
     expect(deck.morphologyExercises(), isNotEmpty);
   });
   test('five separate UTC days, same-day/hinted attempts and lapses', () {
@@ -399,7 +414,11 @@ void main() {
     for (var day = 1; day <= 5; day++) {
       final time = now.add(Duration(days: day));
       p.answer(e, LearningOutcome.correct, time);
-      p.answer(e, LearningOutcome.correct, time.add(const Duration(minutes: 5)));
+      p.answer(
+        e,
+        LearningOutcome.correct,
+        time.add(const Duration(minutes: 5)),
+      );
     }
     expect(p.status(w.key), LearningStatus.mastered);
     expect(p.review(w.key, e.skill)!.streak, 5);
@@ -408,54 +427,96 @@ void main() {
     final next = now.add(const Duration(days: 6));
     copy.answer(e, LearningOutcome.incorrect, next);
     expect(copy.status(w.key), LearningStatus.learning);
-    expect(copy.review(w.key, e.skill)!.due, next.add(const Duration(minutes: 10)));
-    final reverse = LearningExercise.vocabulary(deck, w, LearningSkill.production);
+    expect(
+      copy.review(w.key, e.skill)!.due,
+      next.add(const Duration(minutes: 10)),
+    );
+    final reverse = LearningExercise.vocabulary(
+      deck,
+      w,
+      LearningSkill.production,
+    );
     expect(copy.review(w.key, reverse.skill), isNull);
-    expect(() => copy.answer(e, LearningOutcome.correct, now), throwsArgumentError);
+    expect(
+      () => copy.answer(e, LearningOutcome.correct, now),
+      throwsArgumentError,
+    );
   });
   test('due reviews before fresh, no answer leakage across language/skill', () {
     final deck = LearningDeck(fixture()), p = LearningProfile();
     final now = DateTime.utc(2026, 2, 1), word = deck.words.last;
-    final e = LearningExercise.vocabulary(deck, word, LearningSkill.recognition);
+    final e = LearningExercise.vocabulary(
+      deck,
+      word,
+      LearningSkill.recognition,
+    );
     p.answer(e, LearningOutcome.incorrect, now);
     expect(deck.session(p, now, newLimit: 0), isEmpty);
-    expect(deck.session(p, now.add(const Duration(minutes: 11)), newLimit: 1).first, word);
+    expect(
+      deck.session(p, now.add(const Duration(minutes: 11)), newLimit: 1).first,
+      word,
+    );
     expect(p.status(LearningKey('la', word.key.lemma)), LearningStatus.unknown);
     expect(e.accepts('not the answer'), isFalse);
     expect(e.accepts(word.gloss.toUpperCase()), isTrue);
     expect(learningDeckTsv(deck), contains('Reference'));
-    expect(() => LearningProfile.fromJson({'version': 2}), throwsFormatException);
+    expect(
+      () => LearningProfile.fromJson({'version': 2}),
+      throwsFormatException,
+    );
   });
   test('TSV enrolls unique exact lemma-gloss without granting mastery; private aids persist', () {
     final deck = LearningDeck(fixture()), profile = LearningProfile();
     final now = DateTime.utc(2026, 1, 1);
-    final imported = enrollLearningTsv(deck, profile, 'εἰς\tinto\nεἰς\tinto\nεἷς\twrong', now);
+    final imported = enrollLearningTsv(
+      deck,
+      profile,
+      'εἰς\tinto\nεἰς\tinto\nεἷς\twrong',
+      now,
+    );
     expect(imported.enrolled, 1);
     expect(imported.unmatched, 1);
     final word = deck.words.singleWhere((w) => w.key.lemma == 'εἰς');
     expect(profile.status(word.key), LearningStatus.learning);
     expect(profile.review(word.key, LearningSkill.recognition)!.due, now);
     profile.setMnemonic(word.key, 'into, with iota');
-    expect(LearningProfile.fromJson(profile.toJson()).mnemonic(word.key), 'into, with iota');
+    expect(
+      LearningProfile.fromJson(profile.toJson()).mnemonic(word.key),
+      'into, with iota',
+    );
   });
-  test('collection shares supplied Strong IDs but isolates unattested homographs', () {
-    final a = fixture(id: 'a', strong: true), b = fixture(id: 'b', strong: true);
-    final collection = LearningCollection([a, b, a]);
-    expect(collection.total, 12);
-    expect(collection.analysed, 10);
-    final logos = collection.words.singleWhere((w) => w.key.lemma == 'λόγος');
-    expect(logos.count, 4);
-    expect(logos.examples.map((e) => e.edition).toSet(), {'a', 'b'});
-    final one = collection.words.where((w) => w.key.lemma == 'εἷς').toList();
-    expect(one, hasLength(2));
-    final profile = LearningProfile()..declare(one.first.key, true);
-    expect(collection.coverage(profile).declared, 1);
-    expect(collection.coverageByEdition(profile).values.map((c) => c.declared).toSet(), {0, 1});
-    expect(() => LearningCollection([a, fixture(id: 'a')]), throwsArgumentError);
-    // Old unqualified IDs stay in exports without leaking to a new edition.
-    profile.declare(const LearningKey('grc', 'εἷς'), true);
-    expect(profile.status(one.last.key), LearningStatus.unknown);
-  });
+  test(
+    'collection shares supplied Strong IDs but isolates unattested homographs',
+    () {
+      final a = fixture(id: 'a', strong: true),
+          b = fixture(id: 'b', strong: true);
+      final collection = LearningCollection([a, b, a]);
+      expect(collection.total, 12);
+      expect(collection.analysed, 10);
+      final logos = collection.words.singleWhere((w) => w.key.lemma == 'λόγος');
+      expect(logos.count, 4);
+      expect(logos.examples.map((e) => e.edition).toSet(), {'a', 'b'});
+      final one = collection.words.where((w) => w.key.lemma == 'εἷς').toList();
+      expect(one, hasLength(2));
+      final profile = LearningProfile()..declare(one.first.key, true);
+      expect(collection.coverage(profile).declared, 1);
+      expect(
+        collection
+            .coverageByEdition(profile)
+            .values
+            .map((c) => c.declared)
+            .toSet(),
+        {0, 1},
+      );
+      expect(
+        () => LearningCollection([a, fixture(id: 'a')]),
+        throwsArgumentError,
+      );
+      // Old unqualified IDs stay in exports without leaking to a new edition.
+      profile.declare(const LearningKey('grc', 'εἷς'), true);
+      expect(profile.status(one.last.key), LearningStatus.unknown);
+    },
+  );
 
   test('context queues prioritize due evidence, preserve editions and answer identity', () {
     final deck = LearningDeck(fixture());
@@ -488,12 +549,21 @@ void main() {
     review.answer(LearningOutcome.correct, now.add(const Duration(minutes: 1)));
     expect(review.easinessFactor, ease);
     expect(review.due, due);
-    review.answer(LearningOutcome.assisted, now.add(const Duration(minutes: 2)));
+    review.answer(
+      LearningOutcome.assisted,
+      now.add(const Duration(minutes: 2)),
+    );
     expect(review.easinessFactor, ease);
-    review.answer(LearningOutcome.incorrect, now.add(const Duration(minutes: 3)));
+    review.answer(
+      LearningOutcome.incorrect,
+      now.add(const Duration(minutes: 3)),
+    );
     expect(review.easinessFactor, lessThan(ease));
     expect(review.streak, 0);
-    expect(LearningReview.fromJson(review.toJson()).easinessFactor, review.easinessFactor);
+    expect(
+      LearningReview.fromJson(review.toJson()).easinessFactor,
+      review.easinessFactor,
+    );
     final legacy = review.toJson()..remove('ease');
     expect(LearningReview.fromJson(legacy).easinessFactor, 2.5);
   });
