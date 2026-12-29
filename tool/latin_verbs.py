@@ -177,6 +177,10 @@ def entries(lines):
             yield stems, pos, "", "", freq
             continue
         code, kind = "".join(fields[1:3]), fields[3]
+        # Georges 047847 gives neuter stercus, plural stercora. The
+        # pinned DICTLINE marks it masculine, producing *stercores.
+        if pos == "N" and stems[:2] == ("stercus", "stercor"):
+            code, kind = "32", "N"
         if freq == "F" and lemma_for(stems, pos, code, kind) not in BIBLICAL_F[pos]:
             continue
         # Degree-only entries put their stem in slot one. Only connect
@@ -342,6 +346,9 @@ def generate(lines, rules):
                 if stem.startswith("adsum"):
                     forms["as" + stem[2:]].update(variants)
         # Preserve the WORDS lemma and inflections for Vulgate spellings.
+        # Georges 031740 lists both mixtum and mistum under misceo.
+        if pos == "V" and lemma == "misceo" and "mixt" in forms:
+            forms["mist"].update(forms["mixt"])
         if pos == "N" and lemma == "superumerale":
             for stem, variants in list(forms.items()):
                 forms[stem.replace("superu", "superhu", 1)].update(variants)

@@ -110,6 +110,8 @@ Map<String, List<LatinNameReading>> _index() {
     'Ammiud', 'Dathan', 'Abiron', 'Agag', 'Cariath', 'Ennom', 'Ziph',
     'Jesse', 'Thabor', 'Elioënai', 'Jeroham', 'Eliu', 'Naas', 'Machmas',
     'Sanaballat',
+    'Topheth', 'Bani', 'Chusi', 'Soccoth', 'Gera', 'Isaar', 'Musi', 'Nahasson',
+    'Enan', 'Modin', 'Salphaad', 'Ophir', 'Rabbath', 'Bosor', 'Rahab', 'Maresa', 'Vasthi',
   ]) {
     add(name, name);
   }
@@ -119,6 +121,26 @@ Map<String, List<LatinNameReading>> _index() {
 
   // Record oblique forms individually where a full paradigm would
   // introduce unattested names. Galgalis follows in or de in the text.
+  for (final stem in ['Cyr', 'Menela']) {
+    final lemma = '${stem}us';
+    add(lemma, lemma, 'Nom');
+    add('${stem}i', lemma, 'Gen');
+    add('${stem}o', lemma, 'Dat Abl');
+    add('${stem}um', lemma, 'Acc');
+  }
+  add('Jason', 'Jason', 'Nom');
+  add('Jasonis', 'Jason', 'Gen');
+  add('Jasonem', 'Jason', 'Acc');
+  add('Jasoni', 'Jason', 'Dat');
+  add('Jasone', 'Jason', 'Abl');
+  for (final stem in ['Semei', 'Maasi']) {
+    final lemma = '${stem}as';
+    add(lemma, lemma, 'Nom');
+    add('${stem}a', lemma);
+    add('$stemæ', lemma, 'Gen Dat');
+    add('${stem}am', lemma, 'Acc');
+  }
+  add('Neriæ', 'Nerias', 'Gen Dat');
   add('Cedronem', 'Cedron', 'Acc');
   add('Galgalis', 'Galgala', 'Abl', 'Plur');
   add('Romeliæ', 'Romelias', 'Gen');

@@ -164,9 +164,20 @@ void _contractedPerfect(
   }
 }
 
-// WORDS supplies no ordinary present stem for PERFDEF entries. Apply
-// the common perfect-system endings only, keeping morphological tense
-// distinct from the present meaning of memini and odi.
+// The lemma keys used by the WORDS importer end in -et.
+const _impersonalStems = {
+  'dec',
+  'lib',
+  'lic',
+  'oport',
+  'pig',
+  'pud',
+  'paenit',
+  'poenit',
+  'taed',
+  'miser',
+};
+
 final _irregularVerbs = _irregularIndex();
 
 Map<String, Set<LatinReading>> _irregularIndex() {
@@ -210,6 +221,9 @@ Map<String, Set<LatinReading>> _irregularIndex() {
   final perfect = _tables.firstWhere(
     (t) => t.containsKey('erunt') && t.containsKey('isti') && t.containsKey('issem'),
   );
+  // WORDS supplies no ordinary present stem for PERFDEF entries. Apply
+  // the common perfect-system endings only, keeping morphological tense
+  // distinct from the present meaning of memini and odi.
   for (final stem in ['memin', 'commemin', 'conmemin', 'od', 'perod', 'coep']) {
     for (final variants in perfect.values) {
       for (final (ending, id) in variants) {
@@ -223,7 +237,7 @@ Map<String, Set<LatinReading>> _irregularIndex() {
 
   // Common impersonal second-conjugation verbs take a third-person
   // singular citation form. Keep any personal or nonverbal homographs.
-  for (final stem in ['lib', 'lic', 'oport', 'pig', 'pud', 'paenit', 'poenit', 'taed', 'miser']) {
+  for (final stem in _impersonalStems) {
     final lemma = '${stem}et';
     finite(lemma, lemma, 3);
     finite('${stem}ebat', lemma, 3, tense: 'Imp');
@@ -231,10 +245,24 @@ Map<String, Set<LatinReading>> _irregularIndex() {
     finite('${stem}eat', lemma, 3, mood: 'Sub');
     finite('${stem}eret', lemma, 3, mood: 'Sub', tense: 'Imp');
     add('${stem}ere', lemma, 'Tense=Pres|VerbForm=Inf|Voice=Act');
-    if (stem != 'pig' && stem != 'pud') {
-      finite('${stem}uit', lemma, 3, tense: 'Perf');
+    // WORDS lacks perfect stems for piget and pudet, but Georges
+    // 038320 and 041434 record the active perfect in -ui for both.
+    for (final variants in perfect.values) {
+      for (final (ending, id) in variants) {
+        final label = _labels[id];
+        final tags = label.features.split('|');
+        if (label.pos == 'verb' &&
+            _perfectTenses.contains(tags.first) &&
+            tags.contains('Voice=Act') &&
+            (tags.contains('VerbForm=Inf') ||
+                (tags.contains('Person=3') && tags.contains('Number=Sing')))) {
+          add('${stem}u$ending', lemma, label.features);
+        }
+      }
     }
   }
+  // The plural subject in Titus 2:1 (quae decent) requires a plural verb.
+  finite('decent', 'decet', 3, plural: true);
   return index;
 }
 
@@ -518,6 +546,10 @@ Iterable<String> latinInfinitives(String lemma, {String? word}) sync* {
   final alternatives = word == null ? null : latinVerbAlternatives(word, lemma);
   final key = fold(lemma, 'la');
   if (key.isEmpty || key.length > 48) return;
+  if (key.endsWith('et')) {
+    final stem = key.substring(0, key.length - 2);
+    if (_impersonalStems.contains(stem)) yield '${stem}ere';
+  }
   final candidates = <String, int>{};
   for (final initial in {key[0], if (key == 'sum') ' '}) {
     for (final entry in _buckets[initial]?.byLemma[key] ?? const <_Stem>[]) {

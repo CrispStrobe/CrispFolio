@@ -28359,6 +28359,7 @@ missionari E4us
 missit D6o
 missitat D8=missito
 missitāv D7=missito
+mist A8=misceo
 misteri C46um
 mistici E4us
 mistiti E4us
@@ -39341,10 +39342,10 @@ stemmat E21=stemma
 stentacul E18um
 stercilin C18um
 stercilini C18um
-stercor D14=stercus
+stercor D21=stercus
 sterculin C18um
 sterculini C18um
-stercus D15
+stercus D22
 stereophoni E11a
 stereophonic E4us
 stereotyp E2us

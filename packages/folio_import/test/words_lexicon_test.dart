@@ -158,7 +158,7 @@ void main() {
       final pack = Pack.open(result.pack.build());
       final layer = pack.layer('lemma~')!;
       final sought =
-          'tertius septimus semel bis ter sexcenti uterque alter memini odi volo thronus threnus pretium holocaustum tribulatio ephi hin gomor batus anterior interior prior intimus pessimus summus proximus intra turibulum heredito superumerale Magdalena rugio pertranseo'
+          'tertius septimus semel bis ter sexcenti uterque alter memini odi volo thronus threnus pretium holocaustum tribulatio ephi hin gomor batus anterior interior prior intimus pessimus summus proximus intra turibulum heredito superumerale Magdalena rugio pertranseo decet libet licet oportet piget pudet paenitet poenitet taedet miseret misceo stercus'
               .split(' ');
       final entries = {for (final lemma in sought) fold(lemma, 'la'): <String>[]};
       for (var p = 0; p < pack.passageCount; p++) {

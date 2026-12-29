@@ -2,6 +2,26 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('inflected names preserve citation forms and shared cases', () {
+    for (final (word, lemma, cases) in [
+      ('Cyro', 'Cyrus', ['Dat', 'Abl']),
+      ('Cyri', 'Cyrus', ['Gen']),
+      ('Menelaum', 'Menelaus', ['Acc']),
+      ('Iasonis', 'Jason', ['Gen']),
+      ('Semeiam', 'Semeias', ['Acc']),
+      ('Maasiæ', 'Maasias', ['Gen', 'Dat']),
+    ]) {
+      final names = latinReadings(word).where((r) => r.pos == 'name' && r.lemma == lemma);
+      expect(
+        names.map((r) => r.features),
+        unorderedEquals(cases.map((c) => 'Case=$c|Number=Sing')),
+        reason: word,
+      );
+    }
+    expect(latinReadings('Topheth').single.features, isEmpty);
+    expect(latinWordHints('Cyro', 'de', latinReadings('Cyro')).single.article, '013975');
+  });
+
   test('Vulgate names are lexical suggestions, with no case invented for Israël', () {
     for (final spelling in ['Israel', 'Israël', 'ISRAEL']) {
       final names = latinReadings(spelling).where((r) => r.pos == 'name');

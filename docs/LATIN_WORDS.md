@@ -16,7 +16,7 @@ The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
 a small supplement of biblical forms. The supplement includes 22 reviewed
 class F headwords, the class N verb *pertranseo* and the assimilated
-stems of *adsumo*. The generated index has 42,834
+stems of *adsumo*. The generated index has 42,835
 stem records, 158 inflection tables and 481 grammatical labels. The
 reader loads stem groups by initial letter on demand.
 
@@ -25,7 +25,7 @@ WORDS. For a previous installation, choose **Update Whitaker's WORDS**
 in the same menu. This rebuilds articles from the same pinned source,
 including ordinal and adverbial entries and *uterque*. The importer also
 corrects the transposed definitions for *thronus* and *Threnus*.
-Reproduce the 34-headword article check with the pinned file on disk.
+Reproduce the 46-headword article check with the pinned file on disk.
 
 ```sh
 FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart test packages/folio_import/test/words_lexicon_test.dart
@@ -55,7 +55,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 200 headwords in
+Word study and **All dictionaries** offer hints for 215 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -121,8 +121,24 @@ and the [Georges entry with h](https://poliorcetes.github.io/Georges-Lateinisch-
 The index also recognizes *rugiet* as future indicative of *rugio* and
 both *pertransivit* and *pertransiit* as perfect forms of *pertranseo*.
 
-The **Georges (de)** button offers 180 links to the external German
-dictionary article. Opening the link loads the dictionary site, including
+Ten impersonal citation forms, including *decet*, *licet* and *oportet*,
+now have infinitive lookup keys and perfect-system readings. For instance,
+*decuerit* can be future perfect indicative or perfect subjunctive.
+*Titus* 2:1 also has the plural *quæ decent*. The active perfect stems
+of [*piget*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_038320)
+and [*pudet*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_041434)
+follow Georges where WORDS lacks a stem.
+
+The generator accepts *mistum* alongside *mixtum* for
+[*misceo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_031740).
+It uses the neuter paradigm for
+[*stercus*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_047847)
+so that *stercora* reaches the same dictionary article. The reader also
+recognizes *Cyri*, *Menelaum* and *Jasonis*. The last two have name
+hints without links to articles about Greek mythology.
+
+The **Georges (de)** button links to 192 distinct entries in the external German
+dictionary. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
 The [online edition](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_013203)
@@ -136,8 +152,8 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 368,997 (60.3%), including
-332,491 (54.3%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 369,398 (60.3%), including
+332,856 (54.4%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -166,9 +182,9 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 357,629 | 58.4% |
-| Additional WORDS glosses | 220,698 | 36.0% |
-| Combined | 578,327 | 94.5% |
+| Built-in, first reading | 358,029 | 58.5% |
+| Additional WORDS glosses | 220,385 | 36.0% |
+| Combined | 578,414 | 94.5% |
 
 This measures availability using unannotated lexical order, before
 context ranking. Word study can match a hint on a later reading, which
@@ -310,9 +326,9 @@ dart tool/latin_coverage.dart /path/to/latVUC_usfm.zip
 dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
-The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 603,673 of 612,221 tokens (98.6%) and 41,956 of
-46,396 distinct forms. Of all tokens, 303,779 had multiple candidates.
+The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
+yielded candidates for 603,993 of 612,221 tokens (98.7%) and 42,002 of
+46,396 distinct forms. Of all tokens, 303,831 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -326,7 +342,10 @@ adjective degrees and spelling variants added another 214 occurrences
 across 38 forms. The next name review, *superhumerale*, *rugio* and
 *pertranseo* added 489 occurrences across 79 forms. The next group of names,
 including *Cæsaream*, *Sidonem* and *Ptolemaidam*, added 404 occurrences
-across 62 forms. Remaining misses include proper names,
+across 62 forms. The impersonal verbs, *mistum*, *stercora* and the
+next group of names added 320 occurrences across 46 forms. We reran
+9f4dee5d and the expanded index on the same archive. The first-reading
+gloss count rose by 87. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
@@ -336,10 +355,10 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,806 / 14,091 | 98.0% |
-| First lemma matches | 12,548 / 14,091 | 89.0% |
-| Any lemma matches | 13,356 / 14,091 | 94.8% |
-| One candidate matches lemma and every selected annotation | 6,319 / 9,834 | 64.3% |
+| At least one candidate | 13,807 / 14,091 | 98.0% |
+| First lemma matches | 12,549 / 14,091 | 89.1% |
+| Any lemma matches | 13,357 / 14,091 | 94.8% |
+| One candidate matches lemma and every selected annotation | 6,320 / 9,834 | 64.3% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values
@@ -390,10 +409,10 @@ for the rest of the sentence.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 12,472 / 13,992 (89.1%) | 12,749 / 13,992 (91.1%) |
-| Lemma and selected features | 4,338 / 9,775 (44.4%) | 4,803 / 9,775 (49.1%) |
+| Lemma | 12,473 / 13,992 (89.1%) | 12,750 / 13,992 (91.1%) |
+| Lemma and selected features | 4,339 / 9,775 (44.4%) | 4,804 / 9,775 (49.1%) |
 | Vulgate lemma | 6,413 / 6,922 | 6,499 / 6,922 |
-| Other PROIEL lemma | 6,059 / 7,070 | 6,250 / 7,070 |
+| Other PROIEL lemma | 6,060 / 7,070 | 6,251 / 7,070 |
 
 The model matched 11,397 part-of-speech tags, 8,585 heads and 4,909
 head–relation pairs out of 13,992 tokens. This uses exact UD labels,
@@ -410,8 +429,8 @@ excluded 78 of 2,101 sentences (872 rows) for tokenization differences.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 20,780 / 24,919 (83.4%) | 22,583 / 24,919 (90.6%) |
-| Lemma and selected features | 8,863 / 16,177 (54.8%) | 9,885 / 16,177 (61.1%) |
+| Lemma | 20,781 / 24,919 (83.4%) | 22,584 / 24,919 (90.6%) |
+| Lemma and selected features | 8,864 / 16,177 (54.8%) | 9,886 / 16,177 (61.1%) |
 
 Of 24,919 scored words, the model matched 23,833 part-of-speech tags,
 16,390 heads and 8,369 head–relation pairs. The low agreement on exact
@@ -450,9 +469,9 @@ whether the underlying model saw the texts during training.
 For [Latin Perseus r2.14](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-test.conllu)
 (SHA-256 `f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2`),
 all 939 sentences aligned. Of 9,120 scored words, the lexical order
-gave the right first lemma for 7,741 and the contextual order for 7,824.
-The corresponding counts for lemma plus selected features were 2,933
-and 3,316 out of 6,889. The model matched 7,710 part-of-speech tags,
+gave the right first lemma for 7,745 and the contextual order for 7,828.
+The corresponding counts for lemma plus selected features were 2,935
+and 3,318 out of 6,889. The model matched 7,710 part-of-speech tags,
 5,252 heads and 2,960 head–relation pairs before any suggestions.
 
 Between 25fb26d1 and 642a954d, additional readings improved contextual

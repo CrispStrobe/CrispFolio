@@ -5,6 +5,31 @@ import 'latin_verbs.dart';
 typedef LatinHint = ({String lemma, String gloss, String? article});
 
 const _glosses = <String, (String, String, String, String?)>{
+  'decet': ('it is fitting, suits', 'es ziemt sich, passt', 'il convient', '014219'),
+  'libet': ('it pleases', 'es gefällt', 'il plaît', '029125'),
+  'licet': (
+    'it is allowed, although',
+    'es ist erlaubt, obwohl',
+    'il est permis, bien que',
+    '029181',
+  ),
+  'oportet': ('it is necessary', 'es ist nötig', 'il faut', '034997'),
+  'piget': ('one feels regret', 'es verdrießt', 'on regrette', '038320'),
+  'pudet': ('one feels ashamed', 'man schämt sich', 'on a honte', '041434'),
+  'paenitet': ('one repents', 'man bereut', 'on se repent', '035582'),
+  'poenitet': ('one repents', 'man bereut', 'on se repent', '035582'),
+  'taedet': ('one is weary of', 'man ist einer Sache überdrüssig', 'on se lasse de', '049972'),
+  'miseret': ('one feels pity', 'man hat Mitleid', 'on a pitié', '031756'),
+  'misceo': ('mix, mingle', 'mischen, vermengen', 'mélanger, mêler', '031740'),
+  'stercus': ('dung, manure', 'Kot, Mist', 'excrément, fumier', '047847'),
+  'Cyrus': ('Cyrus, king of Persia', 'Kyros, König von Persien', 'Cyrus, roi de Perse', '013975'),
+  'Jason': ('Jason, a personal name', 'Jason, Personenname', 'Jason, nom de personne', null),
+  'Menelaus': (
+    'Menelaus, a personal name',
+    'Menelaos, Personenname',
+    'Ménélas, nom de personne',
+    null,
+  ),
   'anterior': ('earlier, in front', 'früher, vorderer', 'antérieur, de devant', '003368'),
   'interior': ('inner, more inward', 'innerer, weiter innen', 'intérieur, plus profond', '027018'),
   'intimus': ('innermost, most intimate', 'innerster, vertrautester', 'le plus intime', '027248'),
