@@ -863,6 +863,26 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
+  Future<void> _alignmentModelDetails(
+    BuildContext context,
+    WordLinkModel model,
+    Pack beside,
+    WordMatching method,
+  ) {
+    final result = neuralEvidenceFor(model, _info, beside.info, method);
+    return showModelAbout(
+      context,
+      model,
+      details: result == null
+          ? null
+          : tr(
+              'Raw softmax model scores at threshold 0.001 on {0} held-out XL-WA sentence pairs: {1}/{2} accepted links, {3}/{4} reference links recovered. Experimental modern-language evidence, not the accuracy of this passage or full reader links.',
+              [result.pairs, result.accepted, result.proposed, result.found, result.requiredLinks],
+            ),
+      evaluationLink: result == null ? null : neuralEvidenceSource,
+    );
+  }
+
   Future<void> _chooseAligner([Pack? target]) async {
     final beside = target ?? _controller!.beside;
     if (beside == null) return;
@@ -960,7 +980,7 @@ class _ReaderState extends State<_Reader> {
                       trailing: IconButton(
                         tooltip: tr('Technical metadata'),
                         icon: const Icon(Icons.info_outline, size: 18),
-                        onPressed: () => showModelAbout(context, m),
+                        onPressed: () => _alignmentModelDetails(context, m, beside, method),
                       ),
                       onTap: switch (support[m]!) {
                         AlignerSupport.supported ||

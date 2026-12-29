@@ -2,6 +2,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'ocr_weights.dart';
+import 'word_alignment.dart' show hasNeuralEvidence, neuralEvidenceSource;
 
 /// The browser store and the inventory use the same local-model limits.
 enum BrowserModelRequirement { nativeHelper, translationConversion, extraWorkers, modelTooLarge }
@@ -277,6 +278,10 @@ CatalogueModel _localEntry(LocalModel model) {
     CrispNlpModel() => (
       'Held-out POS and span scores on the treebanks and model revisions listed in the report.',
       '${_source}docs/crispnlp.md',
+    ),
+    WordLinkModel() when hasNeuralEvidence(model) => (
+      'Raw model scores on 72 held-out XL-WA sentence pairs (English to Spanish, Italian and Portuguese); experimental, not full reader alignment accuracy.',
+      neuralEvidenceSource,
     ),
     MarkModel(id: 'marks-arabic') => ('Word confidence calibrated on WikiNews.', null),
     MarkModel(id: 'marks-hebrew') => (

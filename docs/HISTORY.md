@@ -4,6 +4,27 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Pages release 9d2c2489](https://github.com/CrispStrobe/CrispFolio/actions/runs/52483718177).**
+  Passed 553 Dart and 207 Flutter tests with six skips. Verified 239 files
+  and 85 model entries on Pages, first-click Lane, the expanded Hebrew
+  listing and offline recovery after restarting Chromium. Confirmed the
+  digests and terms of 59 records across two published snapshots.
+- **Witnesses and terminology.** The collation view compares two readings,
+  flags overlaps and shows expanded abbreviations alongside diplomatic text.
+  Scholastic references can resolve by book, distinction, question, article
+  and argument. The concordance now covers 12 philosophical concepts in
+  Arabic, Judaeo-Arabic, Hebrew, Greek and Latin.
+
+- **[ARI-06 operating points](ALIGNMENT_BENCHMARKS.md).** Grouped the 557
+  Ugarit rows by exact source/target duplicates before holding out gold
+  labels; raw HMM thresholds selected on development reduce test AER
+  modestly but never reach the 80%-precision development target. Verified
+  the existing quantized awesome-align model on 36 development and 72 test
+  XL-WA rows (English to Spanish, Italian and Portuguese); raw scores recover
+  77–83% of reference links at 92–96% precision. Reader model details show
+  the measured softmax direction/digest only; existing experimental status
+  and linking defaults unchanged. Aggregate receipts, no data publication.
+
 - **SCH-03 & SCH-09 · Terminology concordance and manuscript apparatus.** Unified
   [`TerminologyPage`](../app/lib/pages/terminology_page.dart) (reachable from both
   Reader and `SearchAllPage`) and `folio terms` CLI with transient pack reads, full
@@ -18,6 +39,7 @@ Completed plan items and lanes, newest first.
   reader controls. Verified in
   [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
   and [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
+
 - **[Offline upgrade and restart](https://github.com/CrispStrobe/CrispFolio/actions/runs/52480532644).**
   The [b929fc11 release](https://github.com/CrispStrobe/CrispFolio/actions/runs/52478182940)
   passed 546 Dart and 203 Flutter tests with six skips. Verified 237 files,

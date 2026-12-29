@@ -106,3 +106,121 @@ from their training and evaluate confidence calibration before changing reader
 defaults. Preserve edition boundaries and source coordinates. Keep benchmark
 inputs outside GH/HF and the application until exact text redistribution
 rights and tier obligations are cleared.
+
+## Score operating points (development/test split)
+
+The new evaluation helpers check exact row identity and original token
+coordinates, reject invalid matrix shapes and out-of-range scores, and abstain
+on unknown (NaN) cells. They select an operating threshold on development
+labels only, with at least 30 predictions. The minimum-AER choice and a
+separate 80%-precision target (highest recall among qualifying candidates) are
+reported on separate test labels. If no development candidate meets the
+precision/support target the tool reports an abstention rather than a threshold.
+These are empirical operating points, not probability calibration or a
+guarantee on other texts.
+
+### Historical Greek: raw folded statistical aligner
+
+`tool/benchmark_ugarit_thresholds.dart` verifies the same immutable corpus
+and licence as the earlier Ugarit run. Exact duplicate source or target
+sentences are grouped transitively before the deterministic development/test
+split; no rows are dropped. The model learns from all paired *texts*, not gold
+links. The split holds out labels, not unseen text or entire works. The
+experiment uses the existing HMM's raw scores with folded lexical tokens,
+omitting punctuation from the learner but preserving its coordinate positions.
+It deliberately does not use stemming, lemma layers, or the reader's
+function-word attachment rules; compare it to its own fixed thresholds rather
+than claiming an improvement to the full production reader.
+
+```sh
+dart run tool/benchmark_ugarit_thresholds.dart /tmp/ugarit-gold > /tmp/ugarit-thresholds.json
+```
+
+Held-out-label results from all 557 rows ([aggregate receipt](benchmarks/ugarit-threshold-operating-points.json)):
+
+| Pair | Dev / test | Fixed .3 AER | Dev-selected threshold | Selected test AER | Selected precision | Selected recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| grc-en | 68 / 206 | 67.3% | 0.025 | 65.9% | 37.2% | 31.2% |
+| grc-la | 25 / 75 | 50.7% | 0.7 | 50.5% | 49.5% | 49.4% |
+| grc-pt | 48 / 135 | 65.4% | 0.1 | 62.9% | 39.8% | 34.4% |
+
+Development-selected thresholds reduce test AER in all three pairs compared
+with the same raw aligner at .3, but none of the development sweeps met the
+80%-precision target with 30 predictions. The conservative operating point
+therefore abstains in all three cases. These modest AER gains do not justify
+raising confidence of classical links or changing production defaults.
+
+### Modern multilingual: XL-WA and existing awesome-align model
+
+[XL-WA (Martelli et al., 2023)](https://github.com/SapienzaNLP/XL-WA/tree/f5c9ea26daa4e53e5f3fa133a45e1bede1db816d)
+provides professionally annotated development and test sets separate from
+automatically generated training files. Its repository licence is
+CC BY-NC-SA 4.0, Tier B; no text or individual annotations are reproduced in
+this project. The tool verifies six input files and the licence by byte count
+and SHA-256, records two identical duplicate Portuguese links (one per split)
+and verifies no exact whitespace-normalized source or target sentence occurs
+in both development and test for the same pair. It samples evenly spaced rows
+without using link labels; by default 12 development and 24 test rows per pair.
+No silver training files are used. Data overlap with upstream pretraining is
+not exhaustively known, so this is a held-out *label and threshold-selection*
+test, not a proof of model-training independence.
+
+The existing [awesome-align-co GGUF](https://huggingface.co/cstr/awesome-align-co-GGUF/tree/6cba192511c60c3299235ea8767c23cc87efeb61)
+(BSD-3-Clause per the source model, pinned 160,302,304 bytes, SHA-256
+`865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109`)
+runs on the local Dart word matcher, not a hosted API. Spanish, Italian and
+Portuguese are experimental language pairs outside the current registered
+reader support for this model. Model scores are not calibrated probabilities.
+Test comparison includes a proportional baseline and a transductive
+statistical learner on the same sampled test texts, without their link labels.
+The three samples are small and from modern prose: do not infer Greek,
+Latin, classical Arabic, or general translation accuracy from these results.
+
+```sh
+git clone https://github.com/SapienzaNLP/XL-WA.git /tmp/xlwa
+git -C /tmp/xlwa checkout --detach f5c9ea26daa4e53e5f3fa133a45e1bede1db816d
+# Supply the already installed, verified awesome-align-co-q8_0.gguf:
+dart run tool/benchmark_xlwa.dart /tmp/xlwa /path/to/awesome-align-co-q8_0.gguf 12 24 > /tmp/xlwa-report.json
+```
+
+Held-out test results ([aggregate receipt](benchmarks/xlwa-model-operating-points.json)),
+with 36 development and 72 test rows (108 model-evaluated sentences):
+
+| Pair | Position F1 | Statistical F1 | Raw model .001 F1 | Dev-selected threshold | Selected test precision | Selected test recall | Selected test F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| en-es | 27.6% | 48.5% | 86.2% | 0.001 | 92.2% | 81.0% | 86.2% |
+| en-it | 34.2% | 46.6% | 86.0% | 0.1 | 96.4% | 77.3% | 85.8% |
+| en-pt | 41.8% | 59.3% | 87.1% | 0.01 | 91.8% | 82.8% | 87.1% |
+
+All three development-selected points also meet the development 80%-precision
+target with at least 30 predictions. The fixed .001 threshold is similarly
+strong: the min-AER choice does not improve the test AER in every pair, and
+for Italian it is slightly worse. No unknown score cells appeared in the
+sample. No threshold is promoted as a general production default. The reader
+shows the fixed-threshold raw neural evidence for the tested direction and
+exact model digest when the softmax method is selected; it remains an explicit
+experimental model outside its registered pairs. It does not assert reverse
+direction, other methods, full reader-pipeline scores, or classical-language
+performance.
+
+### Candidate gold sets still held
+
+- Arabic–English XL-WA development/test files require contacting the data
+  provider. No access request or restricted copy was made. GALE requires
+  LDC licensing. The Quranic Arabic Corpus's downloaded morphology is not
+  independent translation-link gold; its grant also contains a no-change
+  condition, so it is not an acquisition here.
+- Latin–English Ugarit guidelines describe a manually aligned
+  [Bellum Alexandrinum sample](https://ugarit.ialigner.com/guidelines/Latin-English.pdf).
+  [Scaife ATLAS](https://atlas.perseus.tufts.edu/text-alignments/) lists 338
+  alignment records for that title. The data-preparation repository's MIT
+  software licence is not an explicit edition/annotation grant and the
+  alignment JSON has no such metadata. Hold redistribution and do not assume
+  these records comprise the guideline's full 559-sentence gold.
+- The Perseus [Dynamic Lexicon](https://static.perseus.tufts.edu/lexicon/)
+  offers CC BY-SA automatically aligned Greek/Latin texts. Useful candidate
+  silver evidence, but not independent human gold.
+- PhilBerta-WordAlignment's related experimentation repository uses Ugarit
+  and New Testament data; training membership for a specific checkpoint must
+  be established before calling any score on Ugarit independent. The
+  Ugarit-derived Dragoman model explicitly used Ugarit gold in training.
