@@ -90,6 +90,13 @@ Adds 120 individually `CC0-1.0`-verified Early Modern and 18th-century Reformed 
 - **Major Reformed & Puritan classics (EEBO-TCP)**: **John Owen** (8 more -> 21 total: *True Nature of a Gospel Church*, *Reason of Faith*, *Dominion of Sin and Grace*, *Divine Originall of the Scriptures*, *Enquiry into Evangelical Churches*, *Of Schisme*, *Eshcol*, *Hebrews Ch. 6–10*), **John Calvin** (*Institution of Christian Religion* tr. Thomas Norton 1561, *Romans*, *Joshua*), **William Tyndale** (*Obedience of a Christen Man*, *Practyse of Prelates*), **John Jewel** (*Defence of the Apologie*), **John Foxe** (*Actes and Monuments* 1583), **Richard Baxter** (8 more), **John Bunyan** (5 more), **William Perkins** (6 more), **William Ames** (3 more), **Anthony Burgess** (5), **Edward Reynolds** (3), **James Ussher** (*Annals of the World*), **Jeremiah Burroughs** (2), **Richard Sibbes** (5), **Thomas Goodwin** (2), **Thomas Brooks** (3), **Thomas Watson** (4), **John Flavel** (4), **Samuel Rutherford** (3 more), **George & Patrick Gillespie** (3), **John Brown of Wamphray** (3), **Henry Scougal** (*Life of God in the Soul of Man*), **Robert Bolton** (2), **John Downame**, **Obadiah Sedgwick**, **Christopher Love**, **Thomas Vincent**, **John Howe**, **David Clarkson**, **Edward Polhill**, **William Twisse**, and **John Davenant**.
 - **18th-century Evans-TCP classics**: **Jonathan Edwards** (4 more -> 13 total: *Distinguishing Marks*, *Humble Inquiry*, *Humble Attempt*, *Farewell-Sermon*), **Cotton Mather** (*Bonifacius*, *Manuductio ad Ministerium*), **Philip Doddridge** (*Rise and Progress of Religion in the Soul*), **Thomas Halyburton** (*Memoirs*), **John Witherspoon** (*Dominion of Providence*), **Thomas Doolittle** (*Lord's Supper*), and **Isaac Watts** (*Psalms of David Imitated*).
 
+## Wave 4 Tier A expansion (`reformed-library-a` +46 works -> **350 Tier A total**)
+
+Completes the EEBO/Evans-TCP Reformed & Puritan shelf with 46 final individually `CC0-1.0`-verified classics (45 English + 1 Latin):
+
+- **Puritan & Reformed commentaries**: **William Greenhill** (*Exposition of Ezekiel* Vols. 1–3, Ch. 1–19), **John Owen** (*Hebrews* Ch. 1–2 `A53674` & Ch. 3–5 `A53675`, completing Owen's monumental Hebrews commentary to 23 Owen works total), **Thomas Manton** (*Epistle of James*, *Fifth Volume of Sermons*), **James Fergusson** (*Philippians & Colossians*, *1–2 Thessalonians*), **John Cotton** (*Ecclesiastes*, *Canticles*, *1 John*), **Thomas Adams** (*Second Epistle of Peter*), **William Gouge** (*Whole-Armor of God*), **Jeremiah Burroughs** (*Hosea* Ch. 1–3), **John Calvin** (*Psalms* tr. Arthur Golding 1571, *1–2 Timothy & Titus*, *Harmony of Matthew, Mark, Luke & John* 1610), **Martin Luther** (*Galatians* 1575, *Psalms of Degrees* 1577, *Special and Chosen Sermons* 1578).
+- **Reformed orthodoxy, covenants & ecclesiology**: **Robert Baron** (*Metaphysica Generalis*, Latin `A31015`), **Samuel Rutherford** (*Christ Dying and Drawing Sinners* `A57964`, *Peaceable and Temperate Plea* `A57977`), **John Knox** (*Answer to a Great Number of Blasphemous Cavillations / On Predestination*), **Richard Hooker** (*Lawes of Ecclesiasticall Politie* Book V `A03594`), **Thomas Cartwright** (*Confutation of the Rhemists Translation*), **Edward Stillingfleet** (*Origines Sacrae*), **Richard Baxter** (*Catholic Theologie*, *Methodus* / *Reasons of the Christian Religion*, *Reformed Liturgy*), **John Bunyan** (*Holy War*, *Come and Welcome*, *Sighs from Hell*), **William Perkins** (*Whole Treatise of the Cases of Conscience* / *Prophesying* & *Exposition of the Creed*), **John Flavel** (*Navigation Spiritualized*, *Husbandry Spiritualized*, *Pneumatologia*), **Thomas Goodwin** (*Christ Set Forth*, *Child of Light Walking in Darkness*), **Thomas Brooks** (*Precious Remedies*, *Unsearchable Riches*, *Apples of Gold*), **Richard Sibbes** (*Fountain Sealed*, *Bowels Opened*), **John Preston** (*New Covenant*, *Breast-Plate of Faith*), **Jonathan Edwards** (*Narrative of Surprising Conversions*, *Sermons on Various Important Subjects*), and **Cotton Mather** (*Magnalia Christi Americana* / *Ratio Disciplinae*).
+
 ## Publication receipts
 
 - **Wave 1 (72 works — 65 Tier A, 7 Tier B)**:
@@ -104,8 +111,12 @@ Adds 120 individually `CC0-1.0`-verified Early Modern and 18th-century Reformed 
   - HF dataset `cstr/crispfolio-sources` at immutable commit `08f88beae6f8849b2289a966dd4a6acaf74f10c4`
   - Workflow run: [reformed-library-wave3-publish.yml #52516121084](https://github.com/CrispStrobe/CrispFolio/actions/runs/52516121084)
   - Totals: 14,611 sections, 196,110 paragraphs, 21,030,579 words, 134,946,277 TEI bytes; Dart smoke 120/120 packs (43,689 passages, 21,081,613 tokens).
-- **Combined totals**: **311 works** (**304 Tier A** in `reformed-library-a`, **7 Tier B** in `reformed-library-b`), **54,499,570 words**, **344,502,488 TEI bytes**.
-- **Pinned release & revision files**: [`tool/reformed_library_release.json`](../tool/reformed_library_release.json), [`tool/reformed_library_wave2_release.json`](../tool/reformed_library_wave2_release.json), [`tool/reformed_library_wave3_release.json`](../tool/reformed_library_wave3_release.json), and [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json).
+- **Wave 4 (46 Tier A works)**:
+  - HF dataset `cstr/crispfolio-sources` at immutable commit `2d5a8c19930caaaa9268c130a98b60339abf7fb9`
+  - Workflow run: [reformed-library-wave4-publish.yml #52547865526](https://github.com/CrispStrobe/CrispFolio/actions/runs/52547865526)
+  - Totals: 4,169 sections, 53,242 paragraphs, 7,607,431 words, 47,412,278 TEI bytes; Dart smoke 46/46 packs (12,818 passages, 7,624,159 tokens).
+- **Combined totals**: **357 works** (**350 Tier A** in `reformed-library-a`, **7 Tier B** in `reformed-library-b`), **62,107,001 words**, **391,914,766 TEI bytes**.
+- **Pinned release & revision files**: [`tool/reformed_library_release.json`](../tool/reformed_library_release.json), [`tool/reformed_library_wave2_release.json`](../tool/reformed_library_wave2_release.json), [`tool/reformed_library_wave3_release.json`](../tool/reformed_library_wave3_release.json), [`tool/reformed_library_wave4_release.json`](../tool/reformed_library_wave4_release.json), and [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json).
 
 ## Verification and reproduction
 
@@ -114,12 +125,15 @@ python3 -m unittest discover -s tool -p test_reformed_library.py -v
 python3 tool/reformed_library.py --cache /path/to/cache --output /path/to/out
 python3 tool/reformed_library_wave2.py --cache /path/to/cache --output /path/to/out2
 python3 tool/reformed_library_wave3.py --cache /path/to/cache --output /path/to/out3
+python3 tool/reformed_library_wave4.py --cache /path/to/cache --output /path/to/out4
 dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_release.json /path/to/out
 dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_wave2_release.json /path/to/out2
 dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_wave3_release.json /path/to/out3
+dart run packages/folio_import/tool/reformed_library_pack_smoke.dart tool/reformed_library_wave4_release.json /path/to/out4
 python3 tool/reformed_library_index.py --registry tool/reformed_library_release.json --revision b9db52725ebdcfbdcf326e04d8820ea8a55b251b
 python3 tool/reformed_library_index.py --registry tool/reformed_library_wave2_release.json --revision 01a9f4e44941073eed2380199bf452d826b9dac3
 python3 tool/reformed_library_index.py --registry tool/reformed_library_wave3_release.json --revision 08f88beae6f8849b2289a966dd4a6acaf74f10c4
+python3 tool/reformed_library_index.py --registry tool/reformed_library_wave4_release.json --revision 2d5a8c19930caaaa9268c130a98b60339abf7fb9
 python3 -I tool/generate_works.py SOURCES reformed-library-a reformed-library-b
 python3 tool/verify_catalog.py
 ```
