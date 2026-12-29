@@ -468,7 +468,11 @@ Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count i
 - **TC-08** Review 1,764 Kaufmann–Romm lexical candidates, 46 Torah Ohr
   candidates and 29 Derekh groups. Check the six provisional Alnakawa
   and Rosanes parallels. Sample [quotations](tool/chabad_notes_review.json)
-  independently, including abbreviated and repeated lemmata.
+  for editorial accuracy, including abbreviated and repeated lemmata.
+  [PR #227](https://github.com/CrispStrobe/CrispFolio/pull/227) added 579 links.
+  The [independent HTML check](tool/check_chabad_quotes.py) found all 13,876
+  quotations in their linked paragraphs. For 180, the wording repeats within
+  the paragraph. Keep these links provisional and avoid inferring word offsets.
 - Review archived ChabadText licence notices and attribution history for the 79 target pages. Seek independently cleared, proofread Hebrew Paaneach Raza and Panim Yafot. Collate the six additional Warsaw Yalkut Reuveni paragraphs, including the three uncertain source abbreviations, before release.
 
 ## Corpus-based learning and vocabulary
