@@ -32,6 +32,15 @@ Completed plan items and lanes, newest first.
   test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
   as the pinned Plaoul selections and Bonaventure transcription.
 
+- **[ARI-06 cross-work and omission stress](ALIGNMENT_BENCHMARKS.md#repacked-editorial-region-alignment-and-missing-content-stress).**
+  Statistical TextMatcher on differently repacked LDLT sections with
+  controlled omissions linked 33/60 and 86/211 unmatched held-out tokens
+  while reporting reliable; model run exceeded local available memory.
+  Verified both Falconer 1923 Cicero editions CC BY-SA 4.0; 48-section
+  external retrieval test with frozen Balex margins yielded 23/25 and
+  33/33 correct accepted, with nine of 96 inputs truncated. Aggregate
+  receipts and regression tests, no production defaults or uploads.
+
 - **[ARI-06 full-census prose retrieval](ALIGNMENT_BENCHMARKS.md#full-census-latin-prose-retrieval-stress-test).**
   Expanded the verified LDLT experiment to 174 development and 146 test
   pairs. E5 selected 127/146 and 129/146 versus 7/146 and 6/146 length-only.

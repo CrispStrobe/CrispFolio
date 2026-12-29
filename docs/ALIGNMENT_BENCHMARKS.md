@@ -504,6 +504,83 @@ nor held-out-within-work queries establish cross-work generalization.
 The previous pilot remains intact. No reader thresholds, model defaults,
 training data, or published corpus files changed.
 
+### Repacked editorial-region alignment and missing-content stress
+
+[Statistical TextMatcher receipt](benchmarks/balex-span-statistical.json).
+A central contiguous 32-row window in each distinct LDLT development/test
+partition was repacked in differently sized paragraphs (three Latin vs
+four English editorial segments per paragraph; no shared reference IDs).
+Token text and following punctuation are retained, original leading
+punctuation is not retained. The omission scenario independently drops
+row indices congruent to 3 (Latin) or 7 (English) modulo 11. No thresholds
+were adjusted. Gold regions are the token intervals of the retained
+editorial addresses, not word gold. Rectangle intersection area measures
+the overlap of proposed and reference regions; it does not assert that
+all words within each rectangle translate each other. Exact spans are
+reported separately.
+
+| Scenario | Dev region F1 | Test region F1 | Test exact spans |
+| --- | ---: | ---: | ---: |
+| Intact, regrouped | 86.4% | 75.8% | 8/32 |
+| Asymmetric omissions | 55.5% | 63.8% | 3/26 |
+
+The statistical matcher marked all four cases reliable. In the held-out
+omission scenario 33/60 unmatched source tokens and 86/211 unmatched
+target tokens were nonetheless included in predicted regions. The
+existing trust label is therefore not a sufficient omission detector.
+Keep the estimated navigation spans separate from reviewed equivalence
+and develop calibrated gap/abstention feedback rather than interpreting
+this label as a probability. The full model-enabled run was killed by
+memory pressure, including a bounded-window retry; no semantic-span
+performance is claimed. Reuse the local diagnostic vector cache when
+landed, to separate model inference from scoring.
+
+```sh
+dart compile exe tool/benchmark_balex_spans.dart -o /tmp/balex-spans
+/tmp/balex-spans /tmp/balex-local.json - test gaps
+# Replace "-" with the verified E5 model path to evaluate semantic guidance.
+```
+
+### Cross-work transfer: Cicero's De amicitia
+
+The [Perseus Latin repository](https://github.com/PerseusDL/canonical-latinLit/tree/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0474/phi052)
+contains the Falconer 1923 printing (1927 reprint), CTS versions
+`perseus-lat2` and `perseus-eng2`. Both source TEI licences explicitly
+grant CC BY-SA 4.0 (Tier B). The [source audit](benchmarks/cicero-section-source-audit.json)
+pins their exact revision and SHA-256 digests and verifies 104 ordered
+sections in both editions. Notes, printed speaker labels, milestone
+markers and bibliographic annotations are excluded; unknown tags,
+mismatched or missing sections and changed licences fail closed.
+Address correspondence is not independently annotated sentence or word
+gold. No text is published by this benchmark.
+
+The [cross-work receipt](benchmarks/cicero-frozen-margin-retrieval.json)
+uses a deterministic 48-section sample, the same verified E5 model and
+both frozen previously published Balex margin pairs. No Cicero material
+selects a threshold. Length ratio is estimated from Balex development
+only. Nine of 96 unique inputs exceeded 256 model tokens and were
+truncated; this is a material limitation in longer section retrieval.
+
+| Method | Latin → English | English → Latin |
+| --- | ---: | ---: |
+| E5 unfiltered top-1 | 29/48 | 39/48 |
+| Length only | 4/48 | 4/48 |
+| Frozen prior pilot margin, correct/accepted | 27/33 | 39/48 |
+| Frozen full-census margin, correct/accepted | 23/25 | 33/33 |
+
+The full-census margins retain 52.1% and 68.8% coverage respectively;
+the reverse 33/33 observation is not a universal 100% accuracy claim.
+This is meaningful different-work/translator evidence, but section
+length and genre vary. Next compare pooled nontruncating windows against
+the same frozen thresholds, then independently reviewed spans and wider
+classical/Arabic prose; do not promote defaults yet.
+
+```sh
+python tool/prepare_cicero_retrieval.py /tmp/cicero /tmp/cicero-local.json
+dart compile exe tool/benchmark_cicero_retrieval.dart -o /tmp/cicero-retrieval
+/tmp/cicero-retrieval /tmp/cicero-local.json /tmp/balex-local.json /path/to/e5-small-q8_0.gguf
+```
+
 Further open-philology candidates are promising but not cleared for
 redistribution: the [Perseids alignment prototypes](https://pubs.perseids.org/alignment-prototypes/)
 list Bodin's Latin/French/English alignment, Aristotle's Greek/Arabic
