@@ -47,6 +47,7 @@ let truncate = true;
 console.log('Reader upgrade', oldBuild.commit, 'to', newBuild.commit);
 let revision = 'first';
 let interrupted = false;
+let mixed = false;
 let offlineOnly = false;
 const server = createServer(async (req, res) => {
   if (offlineOnly) return req.socket.destroy();
@@ -66,7 +67,7 @@ const server = createServer(async (req, res) => {
     res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream');
     if (name === 'sw.js') {
       const build = revision === 'first' ? oldBuild : newBuild;
-      if (distinct && revision !== 'interrupted') return res.end(build.worker);
+      if (distinct && (revision === 'first' || revision === 'second')) return res.end(build.worker);
       return res.end(build.worker.replace(versionPattern,
         "const CACHE_VERSION = '" + revision + "';"));
     }
@@ -77,9 +78,11 @@ const server = createServer(async (req, res) => {
       res.setHeader('Connection', 'close');
       return res.end((await readFile(file)).subarray(0, 8192));
     }
-    if (name === 'index.html') {
-      const html = await readFile(file, 'utf8');
-      return res.end(html.replace('<head>', '<head><meta name="test-shell" content="' + revision + '">'));
+    // Mark the response without modifying the integrity-checked HTML.
+    if (name === 'index.html') res.setHeader('X-Test-Shell', revision);
+    if (name === 'index.html' && revision === 'mixed') {
+      mixed = true;
+      return res.end('<html><title>Stale reader</title></html>');
     }
     if (name === 'version.json' && revision === 'interrupted') {
       interrupted = true;
@@ -109,11 +112,22 @@ try {
   context.on('page', p => p.on('pageerror', e => errors.push(e.message)));
   const monitor = await context.newPage();
   await monitor.goto(origin + '/monitor');
-  const shell = p => p.locator('meta[name=test-shell]').getAttribute('content');
   async function openReader() {
     const p = await context.newPage();
     const response = await p.goto(site, {waitUntil: 'domcontentloaded'});
     if (offlineOnly) assert.equal(response.fromServiceWorker(), true);
+    const served = await response.headerValue('x-test-shell');
+    if (offlineOnly && served !== 'second') {
+      console.error('Unexpected offline response', served, response.url());
+      for (const worker of context.serviceWorkers()) {
+        console.error('Running worker', await worker.evaluate(async () => {
+          const cache = await openCache();
+          const index = await cache.match('./index.html');
+          return [CACHE_NAME, index?.headers.get('x-test-shell'), await caches.keys()];
+        }).catch(error => error.message));
+      }
+    }
+    assert.equal(served, offlineOnly ? 'second' : 'first');
     await p.waitForFunction(() => document.querySelector('flt-semantics-placeholder,flt-semantics'));
     await p.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
     await p.getByRole('textbox', {name: /Filter library/}).waitFor({state: 'attached'});
@@ -135,7 +149,6 @@ try {
   }
   const first = await openReader();
   await first.waitForFunction(() => !!navigator.serviceWorker.controller);
-  assert.equal(await shell(first), 'first');
   await tap(first, /^Open files$/);
   const [dialog] = await Promise.all([first.waitForEvent('filechooser'), tap(first, /^Choose files$/)]);
   await dialog.setFiles({name: 'mercy.txt', mimeType: 'text/plain', buffer: Buffer.from('الرحمن الرحيم')});
@@ -203,10 +216,20 @@ try {
   assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
   assert.equal(await first.evaluate(async site =>
     caches.has('crispfolio-' + site + '|interrupted'), site), false);
+  // Earlier published workers did not pin the shell bytes.
+  if (newBuild.worker.includes('const INTEGRITY = {')) {
+    revision = 'mixed';
+    assert.equal(await update(), 'redundant');
+    assert.ok(mixed);
+    assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
+    assert.equal(await first.evaluate(async site =>
+      caches.has('crispfolio-' + site + '|mixed'), site), false);
+    console.log('Stale HTML with HTTP 200 rejected, working shell retained');
+  }
   revision = 'second';
   assert.equal(await update(), 'installed');
-  await second.reload({waitUntil: 'domcontentloaded'});
-  assert.equal(await shell(second), 'first');
+  const reloaded = await second.reload({waitUntil: 'domcontentloaded'});
+  assert.equal(await reloaded.headerValue('x-test-shell'), 'first');
   await first.close();
   await second.waitForFunction(async () => !!(await navigator.serviceWorker.ready).waiting);
   console.log('Interrupted update rejected, working shell retained while a tab was open');
@@ -226,16 +249,13 @@ try {
   const marker = await monitor.evaluate(async ({site, key}) => {
     const cache = await caches.open('crispfolio-' + site + '|' + key);
     const response = await cache.match(new URL('index.html', site));
-    if (!response) return null;
-    const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-    return html.querySelector('meta[name=test-shell]')?.content;
+    return response?.headers.get('x-test-shell');
   }, {site, key: secondKey});
   assert.equal(marker, 'second', 'Activated cache contains the wrong index.html');
   console.log('Activated cache contains the new version and index.html');
   offlineOnly = true;
   await context.setOffline(true);
   const offline = await openReader();
-  assert.equal(await shell(offline), 'second');
   assert.equal(await cachedVersion(offline, secondKey), newBuild.commit);
   await tap(offline, saved);
   await checkArabic(offline);
