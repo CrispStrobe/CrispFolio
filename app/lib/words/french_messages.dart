@@ -85,7 +85,7 @@ const frenchMessages = {
   "Invalid GLTP ref/text row: {0}": "Ligne GLTP avec référence et texte non valide : {0}",
   "Incomplete GLTP edition": "Édition GLTP incomplète",
   "Reformed & Puritan Library": "Bibliothèque réformée et puritaine",
-  "Individually cleared Reformed Books Online exclusives and 48 EEBO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 48 classiques EEBO-TCP (catégorie A).",
+  "Individually cleared Reformed Books Online exclusives and 165 EEBO/Evans/ECCO-TCP classics (Tier A).": "Éditions exclusives vérifiées de Reformed Books Online et 165 classiques EEBO/Evans/ECCO-TCP (catégorie A).",
   "Cotton Mather · Biblia Americana": "Cotton Mather · Biblia Americana",
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sept volumes en libre accès Mohr Siebeck du commentaire biblique de Mather (CC BY-SA 4.0, catégorie B).",
   "Independent historical translations": "Traductions historiques indépendantes",
