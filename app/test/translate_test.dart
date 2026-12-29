@@ -274,6 +274,8 @@ void main() {
     await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
     expect(find.text('Dictionaries'), findsWidgets);
+    // The New Testament lexicons precede general Greek in the four-item preview.
+    await tapVisible(tester, find.byKey(const ValueKey(AidKind.dictionary)));
     expect(find.text('Wiktionary: Ancient Greek, with English definitions'), findsOneWidget);
     expect(find.textContaining('Wiktionary: Latin'), findsNothing);
 
