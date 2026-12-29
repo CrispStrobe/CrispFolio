@@ -210,6 +210,77 @@ bool validVeteraInventory(Object? value) {
   return true;
 }
 
+/// The upstream audit records claims and review decisions, never source text.
+bool validOtzarAudit(Object? audit) {
+  if (audit is! Map<String, Object?> || audit['schema'] != 1) return false;
+  final revision = audit['hf_revision'];
+  if (revision is! String || !RegExp(r'^[a-f0-9]{40}$').hasMatch(revision)) return false;
+  const tables = {'direct', 'pinned', 'representative_direct_version_checks'};
+  final header = Map.of(audit)..removeWhere((key, _) => tables.contains(key));
+  if (utf8.encode(jsonEncode(header)).length > 4096) return false;
+  const fields = {
+    'variant',
+    'reader_ids',
+    'path',
+    'sha256',
+    'claimed_licence',
+    'edition',
+    'export_url',
+    'api',
+    'version',
+    'source',
+    'label',
+    'version_notes',
+    'provider',
+    'review_status',
+    'reader_id',
+    'title',
+    'source_parts',
+    'family',
+  };
+  bool scalar(Object? value) => value == null || value is num || value is bool || value is String;
+  const partFields = {'bytes', 'version', 'source', 'path'};
+  for (final table in tables) {
+    final rows = audit[table];
+    if (rows is! List<Object?>) return false;
+    for (final row in rows) {
+      if (row is! Map<String, Object?> ||
+          !row.keys.every(fields.contains) ||
+          row['review_status'] is! String ||
+          utf8.encode(jsonEncode(row)).length > 4096) {
+        return false;
+      }
+      for (final entry in row.entries) {
+        if (entry.key == 'source_parts') continue;
+        final value = entry.value;
+        if (entry.key == 'reader_ids') {
+          if (table != 'pinned' || value is! List<Object?> || !value.every((id) => id is String)) {
+            return false;
+          }
+        } else if (!scalar(value)) {
+          return false;
+        }
+      }
+      if (table == 'direct') {
+        final parts = row['source_parts'];
+        if (row['reader_id'] is! String ||
+            parts is! List<Object?> ||
+            !parts.every(
+              (part) =>
+                  part is Map<String, Object?> &&
+                  part.keys.every(partFields.contains) &&
+                  part.values.every(scalar),
+            )) {
+          return false;
+        }
+      } else if (row['path'] is! String || row.containsKey('source_parts')) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 void main(List<String> arguments) {
   final appOnly = arguments.contains('--app');
   final requireApp = appOnly || arguments.contains('--require-app');
@@ -261,8 +332,12 @@ void main(List<String> arguments) {
     }
     if (path == 'tool/hf_clearance.json') {
       if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
-    } else if (path == 'tool/torahcloud_editions.json') {
+    } else if (path == 'tool/torahcloud_editions.json' || path == 'tool/otzar_gap_editions.json') {
       if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
+    } else if (path == 'tool/otzar_upstream_rights_audit.json') {
+      if (!validOtzarAudit(jsonDecode(file.readAsStringSync()))) {
+        problems.add('$path: invalid rights audit metadata');
+      }
     } else if (path == 'tool/vetera_library_inventory.json') {
       if (!validVeteraInventory(jsonDecode(file.readAsStringSync()))) {
         problems.add('$path: invalid Vetera edition metadata');
