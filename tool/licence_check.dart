@@ -107,6 +107,7 @@ bool validVeteraInventory(Object? value) {
   if (rows is! List<Object?> ||
       rows.isEmpty ||
       value['checked'] is! String ||
+      !RegExp(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$').hasMatch(value['checked']! as String) ||
       DateTime.tryParse(value['checked']! as String) == null ||
       digest is! String ||
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
@@ -115,11 +116,15 @@ bool validVeteraInventory(Object? value) {
   bool fields(Object? data, Set<String> allowed, int limit) =>
       data is Map<String, Object?> &&
       data.keys.every(allowed.contains) &&
-      data.values.every((v) => v == null || v is bool || v is int || v is String) &&
+      data.values.every(
+        (v) => v == null || v is bool || v is int || v is String && v.length <= 1024,
+      ) &&
       utf8.encode(jsonEncode(data)).length <= limit;
   final seen = <(String, String)>{};
   for (final row in rows) {
-    if (row is! Map<String, Object?>) return false;
+    if (row is! Map<String, Object?> || utf8.encode(jsonEncode(row)).length > 8192) {
+      return false;
+    }
     final metadata = {...row};
     final inspection = metadata.remove('inspection');
     final slug = row['slug'];

@@ -221,11 +221,11 @@ class _DetailViewState extends State<DetailView> {
         _origin = null;
       }
       if (changed) {
-        // A jump during build synchronously notifies the surrounding scroll
-        // observers. Wait until the updated selection has been laid out.
-        final selected = _detailKey(_detail);
+        // jumpTo dispatches notifications to the enclosing AppBar. Wait until
+        // the new detail has been laid out so the bar can rebuild safely.
+        final target = _detailKey(_detail);
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted && _detailKey(_detail) == selected) _resetScroll();
+          if (mounted && target == _detailKey(_detail)) _resetScroll();
         });
       }
     }
