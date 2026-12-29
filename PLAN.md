@@ -465,6 +465,12 @@ Use [TorahCloud Books](https://torahcloud.org/books) for discovery only. Count i
 
 - **TC-04/05/06/08** Keep the three rights holds in effect. Preserve the 402
   other download pins and check the 135 corrected source credits.
+- **TC-08 Bible navigation** Compare now distinguishes commentary addresses,
+  explicit Hebrew citations and provisional matches via linked Kehot notes.
+  [Reproduce the two-way audit](docs/TORAHCLOUD_WITNESSES.md#bible-links).
+  Next, find unmarked quotations by matching normalized Hebrew word sequences
+  against Tanakh. Measure precision on held-out verses and repeated phrases
+  before enabling suggestions. A quotation alone cannot establish the subject.
 - **TC-08** Review 1,764 Kaufmann–Romm lexical candidates, 46 Torah Ohr
   candidates and 29 Derekh groups. Check the six provisional Alnakawa
   and Rosanes parallels. Sample [quotations](tool/chabad_notes_review.json)

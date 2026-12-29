@@ -133,8 +133,14 @@ Future<void> _chooseParallelText(
           ? -1
           : i.compareTo(j);
     }
-    final x = sharesJudaicaWork(source.info, a) || sameWork(source.info, a);
-    final y = sharesJudaicaWork(source.info, b) || sameWork(source.info, b);
+    final x =
+        hasBibleStudyEvidence(source.info, a) ||
+        sharesJudaicaWork(source.info, a) ||
+        sameWork(source.info, a);
+    final y =
+        hasBibleStudyEvidence(source.info, b) ||
+        sharesJudaicaWork(source.info, b) ||
+        sameWork(source.info, b);
     return x == y
         ? a.shownTitle.compareTo(b.shownTitle)
         : x
@@ -320,6 +326,13 @@ Future<void> _chooseParallelText(
                     'Same reference and similar Hebrew wording. Please check the passage.',
                   ),
                   'review-candidate' => tr('Possible parallel passage from a limited review.'),
+                  'verse-commentary' => tr('Commentary on this verse or range.'),
+                  'verse-via-note' => tr(
+                    'A linked note cites this verse. The paragraph match is provisional.',
+                  ),
+                  'verse-citation' => tr(
+                    'Explicit Bible citation. The passage may discuss another subject.',
+                  ),
                   'commentary-quote' => tr(
                     'Possible commentary link from a matching Hebrew quotation.',
                   ),
@@ -383,7 +396,8 @@ Future<void> _chooseParallelText(
                   ],
                 ),
               ),
-              if (!isSourceRecensionPair(source.info, target.info) &&
+              if (!bibleStudyPair(source.info, target.info) &&
+                  !isSourceRecensionPair(source.info, target.info) &&
                   result.method != 'commentary-quote' &&
                   result.method != 'lexical-group')
                 ListTile(

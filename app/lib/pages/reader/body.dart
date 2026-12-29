@@ -1839,20 +1839,20 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
-  static bool _hasAsciiDigit(String s) {
+  static bool _hasCitationMarker(String s) {
     for (var i = 0; i < s.length; i++) {
       final c = s.codeUnitAt(i);
-      if (c >= 0x30 && c <= 0x39) return true;
+      if ((c >= 0x30 && c <= 0x39) || (c >= 0x05d0 && c <= 0x05ea)) return true;
     }
     return false;
   }
 
-  static bool _passageHasDigit(Pack pack, int passage) {
-    if (_hasAsciiDigit(pack.lead(passage))) return true;
+  static bool _mayHaveCitation(Pack pack, int passage) {
+    if (_hasCitationMarker(pack.lead(passage))) return true;
     final text = pack.layer('text')!, after = pack.layer('after')!;
     final end = pack.end(passage);
     for (var t = pack.start(passage); t < end; t++) {
-      if (_hasAsciiDigit(text.value(t)) || _hasAsciiDigit(after.value(t))) return true;
+      if (_hasCitationMarker(text.value(t)) || _hasCitationMarker(after.value(t))) return true;
     }
     return false;
   }
@@ -1879,7 +1879,7 @@ class _ReaderState extends State<_Reader> {
     final cached = _citationsCache[passage];
     if (cached != null) return cached;
     final pack = _pack;
-    if (!_passageHasDigit(pack, passage)) {
+    if (!_mayHaveCitation(pack, passage)) {
       _cacheCitations(passage, const []);
       return const [];
     }

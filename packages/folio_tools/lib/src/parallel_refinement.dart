@@ -33,6 +33,7 @@ RefinementWindow? refinementWindow(Pack source, int passage, Pack target) {
   // Even a small book can have only one supported passage. Keep the
   // matcher inside that address in both directions.
   // A recension pair supports passage navigation, not sentence equivalence.
+  if (bibleStudyPair(source.info, target.info)) return null;
   if (isSourceRecensionPair(source.info, target.info)) return null;
   if (sharesJudaicaWork(source.info, target.info)) {
     final suggestion = suggestParallel(source, passage, target);
@@ -127,6 +128,7 @@ bool _validWindow(Pack a, Pack b, RefinementWindow w) =>
     (!sharesJudaicaWork(a.info, b.info) || w == refinementWindow(a, a.passageOf(w.from), b));
 
 bool _boundedWindow(Pack a, Pack b, RefinementWindow w) =>
+    !bibleStudyPair(a.info, b.info) &&
     !isSourceRecensionPair(a.info, b.info) &&
     w.from >= 0 &&
     w.from < w.to &&
