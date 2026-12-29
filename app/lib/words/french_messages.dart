@@ -9,6 +9,7 @@ const frenchMessages = {
       "Numéro de vers manquant ou ambigu dans l’édition Ambuda",
   "Expected rows": "Lignes attendues",
   "Empty dataset": "Jeu de données vide",
+  "Unexpected Macaulay 7.35 boundary": "Limite de section inattendue chez Macaulay en 7.35",
   "Unexpected Yoga book boundary": "Limite de livre inattendue dans l’édition de yoga",
   "Unexpected Yoga sūtra sequence": "Ordre inattendu des sūtras du yoga",
   "Incomplete Yoga edition": "Édition de yoga incomplète",
