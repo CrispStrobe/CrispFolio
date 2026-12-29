@@ -8,6 +8,7 @@ class _Reader extends StatefulWidget {
     this.endRef,
     this.query,
     this.word,
+    this.workspace,
   });
 
   final Pack pack;
@@ -16,6 +17,7 @@ class _Reader extends StatefulWidget {
   final String? endRef;
   final Query? query;
   final PassageTokenAnchor? word;
+  final ReadingWorkspace? workspace;
 
   @override
   State<_Reader> createState() => _ReaderState();
@@ -108,7 +110,8 @@ class _ReaderState extends State<_Reader> {
         if (!wasPending) _tokenReveal!.cancel();
       }
     }
-    if (widget.compared.isNotEmpty &&
+    if (widget.workspace == null &&
+        widget.compared.isNotEmpty &&
         _controller?.beside == null &&
         old.pack.layer('camelCandidates') == null &&
         widget.pack.layer('camelCandidates') != null) {
@@ -178,8 +181,8 @@ class _ReaderState extends State<_Reader> {
     final controller = _controller = ReaderController(
       pack: widget.pack,
       shelf: shelf,
-      ref: widget.ref,
-      endRef: widget.endRef,
+      ref: widget.workspace == null ? widget.ref : null,
+      endRef: widget.workspace == null ? widget.endRef : null,
       query: widget.query,
     );
     controller.layoutChanges.addListener(_onControllerChanged);
@@ -208,7 +211,13 @@ class _ReaderState extends State<_Reader> {
         shelf.notices.say(tr('"{0}" is not in this text', [badRef]), kind: NoticeKind.warning);
       });
     }
-    if (widget.compared.isNotEmpty) {
+    if (widget.workspace case final item?) {
+      // Let the reader mount before applying the saved range, study preset
+      // and alignment checks. Do not start automatic linking first.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_restoreWorkspace(item));
+      });
+    } else if (widget.compared.isNotEmpty) {
       unawaited(_openCompared(widget.compared));
     } else {
       if (shelf.beside[controller.info.id] case final id?) {
@@ -260,6 +269,10 @@ class _ReaderState extends State<_Reader> {
         );
         return;
       }
+      // A reopened workspace is independent of the last session. Avoid
+      // offering to overwrite an unrelated session from its reader menu.
+      await _shelf!.sessions.setActiveSession(null);
+      if (!mounted) return;
       _restored = item;
       _clearTokenReveal();
       if (_scroll.hasClients) _scroll.jumpTo(0);

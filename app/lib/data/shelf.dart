@@ -402,7 +402,7 @@ class Shelf extends ChangeNotifier
 
   Future<void> deleteWorkspace(ReadingWorkspace item) {
     workspaces.remove(item);
-    return saveSettings(quiet: true);
+    return saveSettings();
   }
 
   // Only hashes live here. The actual links are layers on installed packs.

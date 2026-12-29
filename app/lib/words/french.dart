@@ -1914,6 +1914,8 @@ const french = {
   'Favorite sessions': 'Sessions favorites',
   'Favorites': 'Favoris',
   'Filter assets': 'Filtrer les textes',
+  'Filter sessions and workspaces': 'Filtrer les sessions et les espaces de lecture',
+  'No matching sessions or workspaces': 'Aucune session ni aucun espace de lecture correspondant',
   'Filter sessions': 'Filtrer les sessions',
   'Import': 'Importer',
   'Imported {0} sessions and {1} favorites': '{0} sessions et {1} favoris importés',

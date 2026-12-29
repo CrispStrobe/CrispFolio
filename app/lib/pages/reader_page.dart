@@ -106,7 +106,9 @@ Future<void> openReader(
   String? endRef,
   Query? query,
   PassageTokenAnchor? word,
+  ReadingWorkspace? workspace,
 }) async {
+  assert(workspace == null || workspace.source == id);
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -120,6 +122,7 @@ Future<void> openReader(
         endRef: endRef,
         query: query,
         word: word,
+        workspace: workspace,
       ),
     ),
   );
@@ -136,6 +139,7 @@ class ReaderPage extends StatefulWidget {
     this.endRef,
     this.query,
     this.word,
+    this.workspace,
   });
 
   final String id;
@@ -144,6 +148,7 @@ class ReaderPage extends StatefulWidget {
   final String? endRef;
   final Query? query;
   final PassageTokenAnchor? word;
+  final ReadingWorkspace? workspace;
 
   @override
   State<ReaderPage> createState() => _ReaderPageState();
@@ -177,6 +182,7 @@ class _ReaderPageState extends State<ReaderPage> {
             endRef: widget.endRef,
             query: widget.query,
             word: widget.word,
+            workspace: widget.workspace,
           )
         : !ShelfScope.of(context).has(widget.id)
         ? _MissingText(widget.id, ref: widget.ref, compared: widget.compared)

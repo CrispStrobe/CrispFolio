@@ -1919,6 +1919,8 @@ const german = {
   'Favorite sessions': 'Favorisierte Sitzungen',
   'Favorites': 'Favoriten',
   'Filter assets': 'Texte filtern',
+  'Filter sessions and workspaces': 'Sitzungen und Leseumgebungen filtern',
+  'No matching sessions or workspaces': 'Keine passenden Sitzungen oder Leseumgebungen',
   'Filter sessions': 'Sitzungen filtern',
   'Import': 'Importieren',
   'Imported {0} sessions and {1} favorites': '{0} Sitzungen und {1} Favoriten importiert',
