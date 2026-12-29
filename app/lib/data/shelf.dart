@@ -241,6 +241,32 @@ class Shelf extends ChangeNotifier
 
   StudyPreset studyPreset = StudyPreset.automatic;
   final studyLayouts = <String, Map<String, String>>{};
+  // The detail pane is replaced when moving between passage and word study.
+  // Remember one explicit prediction, without retaining its book or saving
+  // any text to settings. Pasted input never enters this cache.
+  ({WeakReference<Pack> book, int passage, Json result})? _arabicPrediction;
+
+  Json? arabicPrediction(Pack book, int passage, String model) {
+    final last = _arabicPrediction;
+    if (last == null ||
+        !identical(last.book.target, book) ||
+        last.passage != passage ||
+        last.result['model'] != model ||
+        !installedModels.contains(model)) {
+      return null;
+    }
+    return last.result;
+  }
+
+  void rememberArabicPrediction(Pack book, int passage, Json? result) {
+    if (result != null) {
+      _arabicPrediction = (book: WeakReference(book), passage: passage, result: result);
+    } else if (identical(_arabicPrediction?.book.target, book) &&
+        _arabicPrediction?.passage == passage) {
+      _arabicPrediction = null;
+    }
+  }
+
   final _nlpSelections = <String, String>{};
 
   CrispNlpModel? passageModel(String language) {
@@ -252,6 +278,9 @@ class Shelf extends ChangeNotifier
 
   Future<void> selectPassageModel(CrispNlpModel model) async {
     if (!crispNlpOptions(model.language).contains(model)) return;
+    if (model.language == 'ar' && _arabicPrediction?.result['model'] != model.id) {
+      _arabicPrediction = null;
+    }
     _nlpSelections[model.language] = model.id;
     await saveSettings();
   }
@@ -1194,6 +1223,7 @@ class Shelf extends ChangeNotifier
       if (engine is Closeable) await engine.close();
     }
     await _models.remove(id);
+    if (_arabicPrediction?.result['model'] == id) _arabicPrediction = null;
     await loadModels();
   }
 
@@ -1574,6 +1604,7 @@ class Shelf extends ChangeNotifier
 
   /// Makes sure that nobody gets the text [id] as it was.
   void _forget(String id) {
+    if (_arabicPrediction?.book.target?.info.id == id) _arabicPrediction = null;
     for (final own in _made.where((m) => stateOfId(m)!.$1 == id).toList()) {
       _made.remove(own);
       _forget(own);

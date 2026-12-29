@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/build.dart' show VerseScanner;
 import '../data/shelf.dart';
+import '../theme.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'latin_dictionary.dart';
 
+part 'arabic_sentence.dart';
 part 'latin_sentence.dart';
 
 /// A temporary reading aid. Native offsets refer to the displayed passage,
@@ -47,7 +49,10 @@ class PassageNlp extends StatelessWidget {
         key: ValueKey((pack, passage)),
       );
     }
-    if (model == null || !shelf.canHold(model)) return const SizedBox.shrink();
+    if (model == null || !shelf.canHold(model)) {
+      if (pack != null && familyOf(language) == 'arabic') return _ArabicSentence(this, null);
+      return const SizedBox.shrink();
+    }
     return _Prediction(this, model, key: ValueKey((pack, passage, model.id)));
   }
 }
@@ -73,6 +78,16 @@ class _PredictionState extends State<_Prediction> {
   @override
   void initState() {
     super.initState();
+    final source = widget.source;
+    if (widget.model.language == 'ar' && source.pack != null) {
+      final result = ShelfScope.read(context)
+          .arabicPrediction(source.pack!, source.passage!, widget.model.id);
+      if (result != null && result['text'] == source.read()) {
+        _withoutVowels = result['inputMode'] == 'arabic-without-vowel-marks';
+        _document = result;
+        _tags = matchingEditionTags(source.pack!, source.passage!, result);
+      }
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ShelfScope.read(context).ensureModelsLoaded().ignore();
     });
@@ -82,6 +97,14 @@ class _PredictionState extends State<_Prediction> {
   void dispose() {
     _active?.cancel();
     super.dispose();
+  }
+
+  void _clearPrediction(Shelf shelf) {
+    _document = null;
+    final source = widget.source;
+    if (widget.model.language == 'ar' && source.pack != null) {
+      shelf.rememberArabicPrediction(source.pack!, source.passage!, null);
+    }
   }
 
   Future<void> _run(Shelf shelf, CrispNlpModel model, {bool remove = false}) async {
@@ -109,6 +132,9 @@ class _PredictionState extends State<_Prediction> {
       final document = {...(input?.restore(result) ?? result), 'model': model.id};
       if (widget.source.pack case final book?) {
         _tags = matchingEditionTags(book, widget.source.passage!, document);
+        if (model.language == 'ar') {
+          shelf.rememberArabicPrediction(book, widget.source.passage!, document);
+        }
       }
       _document = document;
     } on CancelledException {
@@ -168,7 +194,7 @@ class _PredictionState extends State<_Prediction> {
                   selected: _withoutVowels,
                   onSelected: (value) => setState(() {
                     _withoutVowels = value;
-                    _document = null;
+                    _clearPrediction(shelf);
                     _error = null;
                   }),
                 ),
@@ -192,7 +218,7 @@ class _PredictionState extends State<_Prediction> {
                 ),
                 onPressed: tokens == null
                     ? () => _run(shelf, model)
-                    : () => setState(() => _document = null),
+                    : () => setState(() => _clearPrediction(shelf)),
               ),
               if (ready)
                 TextButton(
@@ -202,6 +228,8 @@ class _PredictionState extends State<_Prediction> {
             ],
           ],
         ),
+        if (model.language == 'ar' && widget.source.pack != null)
+          _ArabicSentence(widget.source, tokens),
         if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
         if (tokens != null) ...[
           _resultText('${trMessage(model.title)} · ${model.id}'),
