@@ -86,18 +86,12 @@ existing lexical packs or the classical Arabic ranker.
   Generalize lexical queries to Greek, Hebrew, Latin and Persian rather
   than creating a second Arabic-only dictionary engine.
 
-- **AR-LEX-17** Connect the [CRLEX2 reader](packages/folio_core/lib/src/compact_lexical_pack.dart)
-  to local file storage and the existing word inspector. Verify the digest,
-  revision, licence and source notices before enabling a pack. Test missing
-  and truncated reads, cancellation on selection changes, distinct senses,
-  and exact and conservative form searches on real Arabic entries.
-  Compare cold memory with the native dictionary on a phone. Keep the packs
-  external and measure accuracy on independently reviewed words.
-
-- **AR-LEX-19** Integrate explicit installation and removal in Downloads.
-  Verify the immutable browser file before serving paged results to the
-  existing word inspector. Show each source separately. Exercise missing
-  notices, interrupted installs, storage limits and offline reopening.
+- **AR-LEX-17** Compare cold memory with the native dictionary on a phone.
+  Check exact and conservative searches against independently reviewed
+  entries, including distinct senses and ambiguous spellings.
+- **AR-LEX-19** Exercise incomplete notices, interrupted installs, storage
+  limits and offline reopening in real IndexedDB and device storage.
+  Confirm removal and recovery across upgrades.
 
 ### AR-LEX-20 · Arabic dictionary in the reader
 

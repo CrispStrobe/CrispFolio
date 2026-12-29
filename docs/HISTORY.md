@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-29
 
+- **[Arabic dictionary controls](ARABIC-LEXICAL-SOURCES.md#reader-release).** Split Arabic dictionaries and examples from word analysis. Readers can move, hide or expand the section. The default defers concordance until expansion. Source searches open the download group. The package run on `0d8672e1` passed 821 tests with six skips, clean analysis and clean formatting across 767 Dart files.
+- **Offline install.** Excluded four optional renderer files from the initial cache while retaining the default and fallback engines. Three service worker tests and eleven web checks passed.
+
 - **AR-LEX-20 · Arabic dictionaries and examples.** Linked the reader to
   [CrispNLP's portable exporter](https://github.com/CrispStrobe/CrispNLP/commit/706e7fe0342e3de8f2f759cd5d86c8438796a43b).
   [Nine files verified](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406547740)
