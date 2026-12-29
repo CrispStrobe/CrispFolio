@@ -1360,9 +1360,8 @@ class _LearnPageState extends State<LearnPage> {
                               ),
                               trailing: const Icon(Icons.open_in_new),
                               onTap: () async {
-                                if (!await launchUrl(
-                                      Uri.parse(link.source),
-                                    ).catchError((_) => false) &&
+                                if (!await launchUrl(Uri.parse(link.source))
+                                        .catchError((_) => false) &&
                                     mounted) {
                                   _message(link.source);
                                 }
