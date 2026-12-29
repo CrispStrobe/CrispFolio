@@ -2,6 +2,75 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('degree-only WORDS articles keep their inflections and dictionary keys', () {
+    for (final (word, lemma, grammar) in [
+      ('interiora', 'interior', 'Case=Nom|Number=Plur|Gender=Neut|Degree=Cmp'),
+      ('anteriorem', 'anterior', 'Case=Acc|Number=Sing|Gender=Com|Degree=Cmp'),
+      ('prior', 'prior', 'Case=Nom|Number=Sing|Gender=Com|Degree=Cmp'),
+      ('pessimum', 'pessimus', 'Case=Acc|Number=Sing|Gender=Neut|Degree=Sup'),
+      ('pessimis', 'pessimus', 'Case=Abl|Number=Plur|Degree=Sup'),
+      ('summus', 'summus', 'Case=Nom|Number=Sing|Gender=Masc|Degree=Sup'),
+      ('intima', 'intimus', 'Case=Nom|Number=Sing|Gender=Fem|Degree=Sup'),
+      ('proximos', 'proximus', 'Case=Acc|Number=Plur|Gender=Masc|Degree=Sup'),
+    ]) {
+      expect(
+        latinReadings(word).any((r) => r.lemma == lemma && r.features == grammar),
+        isTrue,
+        reason: '$word ${latinReadings(word)}',
+      );
+    }
+    expect(latinReadings('pessior').where((r) => r.lemma == 'pessimus'), isEmpty);
+    final prius = latinReadings('prius');
+    expect(prius.first.pos, 'adv');
+    expect(latinWordHints('prius', 'en', prius).map((h) => h.lemma), ['prius', 'prior']);
+    final readings = latinReadings('interius');
+    expect(
+      latinWordHints('interius', 'en', readings).map((h) => h.article),
+      unorderedEquals(['027018', '027270']),
+    );
+    expect(latinWordHints('interius', 'de', readings, lemma: 'intra').single.gloss, 'weiter innen');
+    expect(latinWordHints('interius', 'en', readings, lemma: 'interior').single.article, '027018');
+  });
+
+  test('personal intensives constrain both halves by case and number', () {
+    for (final (word, lemma, features) in [
+      ('vosmetipsos', 'vos', 'Case=Acc|Number=Plur|Gender=Masc'),
+      ('nosmetipsas', 'nos', 'Case=Acc|Number=Plur|Gender=Fem'),
+      ('temetipsum', 'tu', 'Case=Acc|Number=Sing|Gender=Masc'),
+      ('memetipsa', 'ego', 'Case=Abl|Number=Sing|Gender=Fem'),
+      ('vobismetipsis', 'vos', 'Case=Dat|Number=Plur'),
+      ('nobismetipsis', 'nos', 'Case=Abl|Number=Plur'),
+      ('tibimetipsi', 'tu', 'Case=Dat|Number=Sing'),
+      ('sibimetipsis', 'se', 'Case=Dat|Number=Plur'),
+    ]) {
+      expect(
+        latinReadings(word).any((r) => r.lemma == lemma && r.features == features),
+        isTrue,
+        reason: word,
+      );
+    }
+    for (final invalid in ['vosmetipsum', 'temetipsos', 'vobismetipsos']) {
+      expect(latinReadings(invalid), isEmpty, reason: invalid);
+    }
+  });
+
+  test('Vulgate spelling preserves the lemma and its grammatical features', () {
+    for (final (word, standard, lemma) in [
+      ('thuribula', 'turibula', 'turibulum'),
+      ('hæreditabunt', 'hereditabunt', 'heredito'),
+      ('hæreditavit', 'hereditavit', 'heredito'),
+    ]) {
+      final readings = latinReadings(word).where((r) => r.lemma == lemma);
+      expect(readings, isNotEmpty, reason: word);
+      expect(
+        readings.map((r) => r.features),
+        unorderedEquals(
+          latinReadings(standard).where((r) => r.lemma == lemma).map((r) => r.features),
+        ),
+      );
+    }
+  });
+
   test('biblical and late Latin nouns use inflected dictionary headwords', () {
     for (final (word, lemma, grammar) in [
       ('afflictionem', 'afflictio', 'Case=Acc|Number=Sing|Gender=Fem'),

@@ -6,6 +6,16 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('interius offers both a comparative adjective and an adverb', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines('Et interius', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'interius');
+    expect(find.text('interior · inner, more inward'), findsOneWidget);
+    expect(find.text('intra · further inside'), findsOneWidget);
+  });
+
   testWidgets('word study uses the local phrase for Setim and explains ephi', (tester) async {
     final shelf = await shelfWith([
       importVerseLines('de lignis setim et ephi', 'EXO 25:10', info('vulgata', 'la', 'bible')),

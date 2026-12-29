@@ -15,8 +15,8 @@ Rebuild with `python3 tool/latin_verbs.py /path/to/DICTLINE.GEN /path/to/INFLECT
 The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
 a small supplement of biblical forms. The supplement includes 21 reviewed
-class F headwords and the assimilated stems of *adsumo*. The generated index has 42,811
-stem records, 157 inflection tables and 480 grammatical labels. The
+class F headwords and the assimilated stems of *adsumo*. The generated index has 42,823
+stem records, 158 inflection tables and 481 grammatical labels. The
 reader loads stem groups by initial letter on demand.
 
 Open **Latin dictionary** in word study or Lookup to download Whitaker’s
@@ -24,7 +24,7 @@ WORDS. For a previous installation, choose **Update Whitaker's WORDS**
 in the same menu. This rebuilds articles from the same pinned source,
 including ordinal and adverbial entries and *uterque*. The importer also
 corrects the transposed definitions for *thronus* and *Threnus*.
-Reproduce the 20-headword article check with the pinned file on disk.
+Reproduce the 30-headword article check with the pinned file on disk.
 
 ```sh
 FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart test packages/folio_import/test/words_lexicon_test.dart
@@ -54,7 +54,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 180 headwords in
+Word study and **All dictionaries** offer hints for 191 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -90,7 +90,20 @@ and masculine *batus* as liquid measures (see [Ezekiel 45](https://bible.usccb.o
 and Exodus 16:36). Feminine *batus* means bramble. When gender is
 unknown, the reader offers both meanings.
 
-The **Georges (de)** button offers 162 links to the external German
+The offline index also reads seven WORDS entries that supply only
+a comparative or superlative stem. For example, *interiora* leads to
+*interior* and *pessimis* to *pessimus*. The adverb *interius* belongs
+to *intra*. Without an edition lemma, word study offers both the adverb
+and the adjective for *interius*. Likewise, *prius* can be an adverb
+or the neuter of *prior*. When their dictionary frequencies tie, the
+exact adverb entry comes first before syntax ranking.
+
+Vulgate *thuribula* and *hæreditabunt* retain their original spelling
+while pointing to *turibulum* and *heredito*. The reader checks both
+halves of intensive pronouns for case and number. For example,
+*vosmetipsos* is accusative plural and *temetipsum* accusative singular.
+
+The **Georges (de)** button offers 173 links to the external German
 dictionary article. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -105,8 +118,8 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 367,231 (60.0%), including
-330,772 (54.0%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 368,177 (60.1%), including
+331,718 (54.2%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -247,8 +260,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907`)
-yielded candidates for 602,566 of 612,221 tokens (98.4%) and 41,777 of
-46,396 distinct forms. Of all tokens, 303,326 had multiple candidates.
+yielded candidates for 602,780 of 612,221 tokens (98.5%) and 41,815 of
+46,396 distinct forms. Of all tokens, 303,659 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -257,7 +270,9 @@ together with *assumpsit* and related forms, added another 562 tokens
 across 103 forms. *Hujusmodi* and the paradigm of *gazophylacium*
 added 66 more occurrences across five forms. The latter can find the
 WORDS spelling *gazophylachium*. The next group of biblical names,
-peoples and measures added 2,364 tokens across 229 forms. Remaining misses include proper names,
+peoples and measures added 2,364 tokens across 229 forms. The intensive pronouns,
+adjective degrees and spelling variants added another 214 occurrences
+across 38 forms. Remaining misses include proper names,
 variant spellings and irregular plurals.
 
 On the [Latin PROIEL r2.14 test file](https://github.com/UniversalDependencies/UD_Latin-PROIEL/blob/r2.14/la_proiel-ud-test.conllu)
@@ -268,9 +283,9 @@ missing lemmas and non-integer IDs.
 | Measure | Count | Rate |
 |---|---:|---:|
 | At least one candidate | 13,802 / 14,091 | 97.9% |
-| First lemma matches | 12,540 / 14,091 | 89.0% |
-| Any lemma matches | 13,340 / 14,091 | 94.7% |
-| One candidate matches lemma and every selected annotation | 6,306 / 9,834 | 64.1% |
+| First lemma matches | 12,544 / 14,091 | 89.0% |
+| Any lemma matches | 13,352 / 14,091 | 94.8% |
+| One candidate matches lemma and every selected annotation | 6,319 / 9,834 | 64.3% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values
@@ -321,10 +336,10 @@ for the rest of the sentence.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 12,464 / 13,992 (89.1%) | 12,736 / 13,992 (91.0%) |
-| Lemma and selected features | 4,336 / 9,775 (44.4%) | 4,801 / 9,775 (49.1%) |
-| Vulgate lemma | 6,407 / 6,922 | 6,493 / 6,922 |
-| Other PROIEL lemma | 6,057 / 7,070 | 6,243 / 7,070 |
+| Lemma | 12,468 / 13,992 (89.1%) | 12,745 / 13,992 (91.1%) |
+| Lemma and selected features | 4,338 / 9,775 (44.4%) | 4,803 / 9,775 (49.1%) |
+| Vulgate lemma | 6,409 / 6,922 | 6,495 / 6,922 |
+| Other PROIEL lemma | 6,059 / 7,070 | 6,250 / 7,070 |
 
 The model matched 11,397 part-of-speech tags, 8,585 heads and 4,909
 head–relation pairs out of 13,992 tokens. This uses exact UD labels,
@@ -341,8 +356,8 @@ excluded 78 of 2,101 sentences (872 rows) for tokenization differences.
 
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
-| Lemma | 20,773 / 24,919 (83.4%) | 22,562 / 24,919 (90.5%) |
-| Lemma and selected features | 8,860 / 16,177 (54.8%) | 9,875 / 16,177 (61.0%) |
+| Lemma | 20,780 / 24,919 (83.4%) | 22,582 / 24,919 (90.6%) |
+| Lemma and selected features | 8,863 / 16,177 (54.8%) | 9,885 / 16,177 (61.1%) |
 
 Of 24,919 scored words, the model matched 23,833 part-of-speech tags,
 16,390 heads and 8,369 head–relation pairs. The low agreement on exact
@@ -381,10 +396,17 @@ whether the underlying model saw the texts during training.
 For [Latin Perseus r2.14](https://github.com/UniversalDependencies/UD_Latin-Perseus/blob/r2.14/la_perseus-ud-test.conllu)
 (SHA-256 `f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2`),
 all 939 sentences aligned. Of 9,120 scored words, the lexical order
-gave the right first lemma for 7,741 and the contextual order for 7,821.
-The corresponding counts for lemma plus selected features were 2,934
-and 3,319 out of 6,889. The model matched 7,710 part-of-speech tags,
+gave the right first lemma for 7,741 and the contextual order for 7,820.
+The corresponding counts for lemma plus selected features were 2,933
+and 3,315 out of 6,889. The model matched 7,710 part-of-speech tags,
 5,252 heads and 2,960 head–relation pairs before any suggestions.
+
+Compared with 25fb26d1, the additional readings improved contextual
+first-lemma matches by nine on PROIEL and 20 on Index Thomisticus.
+Perseus lost one contextual lemma match and four matches requiring
+all selected features. The corpora also disagree on lemma conventions.
+For instance, PROIEL labels adverbial *prius* as *prius* and Perseus
+uses *prior*. These runs reuse the same parser predictions.
 
 ### Sentence boundaries
 

@@ -480,6 +480,7 @@ pron:Case=Abl|Gender=Com
 pron:Case=Acc|Gender=Com
 pron:Case=Dat|Gender=Com
 pron:Case=Gen|Gender=Com
+adv:Degree=Cmp
 ''';
 
 const latinEndings = r'''
@@ -640,6 +641,7 @@ aeque:22 aeque:23 amque:24 aque:14 aque:15 aque:16 aque:17 aque:18 aque:19 arumq
 am:162 ebam:151 ebamus:159 ebant:152 ebas:160 ebat:153 ebatis:161 emus:154 ens:94 ens:95 ens:96 ent:158 ente:98 entem:99 entes:100 entes:101 entes:102 enti:98 enti:103 entia:104 entia:105 entia:106 entibus:107 entibus:108 entis:109 entium:110 es:155 et:156 etis:157 i:46 ite:131 ito:132 ito:133 itote:136 umus:163 unt:97 unto:111 ō:166
 im:138 imus:141 int:142 is:146 it:147 itis:148 le:116 lem:117 lemus:120 lent:121 les:125 let:126 letis:127
 e:476 e:477 ese:476 ese:477 ibi:478 ui:479
+:480
 ''';
 
 const latinVerbCitations = r'''
@@ -4784,6 +4786,7 @@ antepon B19o
 anteposit B8=antepono
 anteposu B7=antepono
 antequam A49
+anteri E30or
 anterioritas E10
 anterioritat E9=anterioritas
 antesignan C2us
@@ -22122,8 +22125,11 @@ haedu D2us
 haemorrhagi E11a
 haemorroid E11a
 haer B12eo
+haeredit E6=heredito
 haereditas B10
 haereditat B9=haereditas
+haereditat E8=heredito
+haereditāv E7=heredito
 haeres D34is
 haeresis D10
 haeretic D2us
@@ -25360,6 +25366,7 @@ interfut B42=intersum
 intergeriv E4us
 interi B24=intereo
 interi B25=intereo
+interi B30or
 interjac D12eo
 interjac D29io
 interjaci D28o
@@ -25386,6 +25393,7 @@ interior D5
 interit B8=intereo
 interit B3us
 interiv B7=intereo
+interius D157=intra
 interlab E47or
 interlaps E8=interlabor
 interlev D7=interlino
@@ -25555,6 +25563,7 @@ inthronizat E8=inthronizo
 inthronizatio E10
 inthronization E9=inthronizatio
 inthronizāv E7=inthronizo
+inti B31mus
 intib D18um
 intib D2us
 intim D6o
@@ -32542,6 +32551,7 @@ pervulg D6o
 pervulgat D8=pervulgo
 pervulgāv D7=pervulgo
 pes A15
+pessi A31mus
 pessim D6o
 pessimat D8=pessimo
 pessimāv D7=pessimo
@@ -34166,6 +34176,7 @@ pretios B4us
 pretiosi B30=pretiosus
 pretiosissi B31=pretiosus
 prex A10
+pri A30or
 pridem D20
 pridian E18um
 pridian E4us
@@ -34916,6 +34927,7 @@ prout B49
 provulg D6o
 provulgat D8=provulgo
 provulgāv D7=provulgo
+proxi A31mus
 proxim C6o
 proxim D2us
 proximat C8=proximo
@@ -40228,6 +40240,7 @@ sulpici C4us
 sulpur C55
 sulpure D4us
 sultan E2us
+sum D31mus
 sum A19o
 sumbol D18um
 sumbol D2us
@@ -41290,6 +41303,7 @@ thrombosis E10
 thron E2us
 thunn C2us
 thur D21=thus
+thuribul D18=turibulum
 thus D22
 thy E11a
 thyi E11a

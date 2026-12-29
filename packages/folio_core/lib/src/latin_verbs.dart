@@ -273,13 +273,13 @@ Map<String, Set<LatinReading>> _nominalIndex() {
       add(form, 'bos', 'noun', 'Case=$c|Number=Plur|Gender=Com');
     }
   }
-  void pron(String form, String lemma, String cases, [String? gender]) {
+  void pron(String form, String lemma, String cases, [String? gender, String number = 'Sing']) {
     for (final c in cases.split(' ')) {
       add(
         form,
         lemma,
         'pron',
-        ['Case=$c', 'Number=Sing', if (gender != null) 'Gender=$gender'].join('|'),
+        ['Case=$c', 'Number=$number', if (gender != null) 'Gender=$gender'].join('|'),
       );
     }
   }
@@ -297,13 +297,29 @@ Map<String, Set<LatinReading>> _nominalIndex() {
   }
   pron('idem', 'idem', 'Nom', 'Masc');
   pron('idem', 'idem', 'Nom Acc', 'Neut');
-  for (final (base, lemma) in const [('me', 'ego'), ('te', 'tu')]) {
-    for (final (ending, gender) in const [('um', 'Masc'), ('am', 'Fem')]) {
-      pron('${base}ips$ending', lemma, 'Acc', gender);
+  // The personal pronoun and intensive must agree in case and number.
+  for (final (base, dative, lemma) in const [('me', 'mihi', 'ego'), ('te', 'tibi', 'tu')]) {
+    for (final link in ['', 'met']) {
+      final stem = '$base${link}ips';
+      pron('${stem}um', lemma, 'Acc', 'Masc');
+      pron('${stem}am', lemma, 'Acc', 'Fem');
+      pron('${stem}o', lemma, 'Abl', 'Masc');
+      pron('${stem}a', lemma, 'Abl', 'Fem');
+      pron('$dative${link}ipsi', lemma, 'Dat');
     }
-    pron('${base}ipso', lemma, 'Abl', 'Masc');
-    pron('${base}ipsa', lemma, 'Abl', 'Fem');
   }
+  for (final (base, oblique) in const [('nos', 'nobis'), ('vos', 'vobis')]) {
+    for (final link in ['', 'met']) {
+      for (final (ending, gender) in const [('i', 'Masc'), ('ae', 'Fem')]) {
+        pron('$base${link}ips$ending', base, 'Nom', gender, 'Plur');
+      }
+      for (final (ending, gender) in const [('os', 'Masc'), ('as', 'Fem')]) {
+        pron('$base${link}ips$ending', base, 'Acc', gender, 'Plur');
+      }
+      pron('$oblique${link}ipsis', base, 'Dat Abl', null, 'Plur');
+    }
+  }
+  pron('sibimetipsis', 'se', 'Dat', null, 'Plur');
   return out;
 }
 
@@ -403,10 +419,12 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
       }
     }
   }
+  // At equal frequency, prefer a direct adverb entry (prius) over
+  // a neuter comparative (prior). Syntax can still promote the adjective.
   int priority(LatinReading r) {
     final f = r.features;
     return readings[r]! * 10 +
-        (r.pos == 'name'
+        (r.pos == 'name' || (surface == 'prius' && r.pos == 'adv' && r.lemma == 'prius')
             ? 0
             : f.contains('Mood=Ind') || f.contains('Case=Nom')
             ? 1
