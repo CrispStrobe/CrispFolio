@@ -1,16 +1,13 @@
-name: Publish 45 disjoint reviewed Middle English e-texts
+name: Screen archived medieval French BFM2022 TEI sources
 on:
   push:
-    branches: [corpus/cme-history-45-20261230]
+    branches: [corpus/bfm2022-screen-20261230]
 permissions:
   contents: read
-concurrency:
-  group: crispfolio-hf-medieval-publish
-  cancel-in-progress: false
 jobs:
-  publish:
+  screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,30 +15,80 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: PYTHONPATH=tool python -m unittest test_scholarly_etext_cme_history test_scholarly_etexts
-      - run: python -m pip install 'huggingface_hub==0.36.0'
-      - name: Fetch exact reviewed public XML with bounded pacing
+      - name: Inventory the official NAKALA collection and review edition headers
         run: |
           python - <<'PY'
-          import json, pathlib, sys, time
+          import json, pathlib, sys, time, urllib.parse, hashlib, re
+          from xml.etree import ElementTree as ET
           sys.path.insert(0,'tool')
-          from mirror_scholarly_etexts import get, sha
-          cache=pathlib.Path('/tmp/cme-history');cache.mkdir(exist_ok=True)
-          audit=json.load(open('tool/scholarly_etext_cme-history_audit.json'))
-          editions=audit['editions']
-          if len(editions)!=45 or any(e['provider']!='cme' or e['decision']!='publish-tier-a' for e in editions):
-              raise ValueError('not the disjoint reviewed batch')
-          for item in editions:
-              p=cache/item['cache']
-              data=p.read_bytes() if p.exists() else get(item['url'])
-              if len(data)!=item['source_bytes'] or sha(data)!=item['source_sha256']:
-                  raise ValueError('source changed: '+item['id'])
-              (cache/item['cache']).write_bytes(data)
-              print('Verified',item['id'],flush=True)
-              time.sleep(1)
+          from mirror_scholarly_etexts import get, string
+          base='https://api.nakala.fr/'
+          collection='10.34847/nkl.93ee3ts1'
+          entries={}
+          def js(url):
+              raw=get(url); time.sleep(1);return json.loads(raw)
+          try:
+              for page in range(1,6):
+                  v=js(base+'collections/'+collection+'/datas?'+urllib.parse.urlencode(dict(page=page,limit=100)))
+                  rows=v if isinstance(v,list) else v.get('data',v.get('datas',v.get('items',[])))
+                  if not isinstance(rows,list):raise ValueError('unexpected collection response')
+                  print('COLLECTION PAGE',page,'items',len(rows),flush=True)
+                  n=0
+                  for item in rows:
+                      key=item.get('identifier') if isinstance(item,dict) else item
+                      if isinstance(key,str) and re.fullmatch(r'10\.34847/nkl\.[a-z0-9]+',key):
+                          if key not in entries:n+=1
+                          entries[key]=item
+                  if n==0 or len(rows)<100:break
+          except Exception as e:
+              print('REST inventory unavailable',str(e),flush=True)
+          if not entries:
+              params=dict(verb='ListRecords',metadataPrefix='qdc',set=collection)
+              for page in range(5):
+                  raw=get(base+'oai2?'+urllib.parse.urlencode(params));time.sleep(2)
+                  root=ET.fromstring(raw)
+                  err=root.find('.//{*}error')
+                  if err is not None:raise ValueError(string(err))
+                  for node in root.findall('.//{*}record'):
+                      i=node.find('.//{*}header/{*}identifier')
+                      match=re.search(r'10\.34847/nkl\.[a-z0-9]+',string(i))
+                      if match:entries[match[0]]={}
+                  token=string(root.find('.//{*}resumptionToken'))
+                  if not token:break
+                  params=dict(verb='ListRecords',resumptionToken=token)
+          print('INVENTORY',len(entries),flush=True)
+          if not entries:raise ValueError('no collection members')
+          pathlib.Path('/tmp/bfm-inventory.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
+          checked=[]
+          # Review a bounded, deterministic sample; never assume collection-level
+          # licence clears textual edition or editorial annotation.
+          for key in sorted(entries)[:40]:
+              try:
+                  v=js(base+'datas/'+key)
+                  metas=v.get('metas',[])
+                  title=[x.get('value') for x in metas if x.get('propertyUri','').endswith('#title')]
+                  licences=[x.get('value') for x in metas if x.get('propertyUri','').lower().endswith(('#license','#licence','/license','/rights','#rights'))]
+                  files=[f for f in v.get('files',[]) if f.get('extension','').lower()=='xml' or f.get('name','').lower().endswith('.xml')]
+                  rec=dict(id=key,title=title,licences=licences,files=files,citation=v.get('citation'),status=v.get('status'))
+                  for f in files[:2]:
+                      uri=base+'data/'+key+'/'+f['sha1']
+                      raw=get(uri);time.sleep(2)
+                      if hashlib.sha1(raw).hexdigest()!=f['sha1'] or (f.get('size') and int(f['size'])!=len(raw)):raise ValueError('file identity mismatch')
+                      if re.search(rb'<!\s*(DOCTYPE|ENTITY)\b',raw,re.I):raise ValueError('external declaration; held')
+                      root=ET.fromstring(raw)
+                      header=root.find('.//{*}teiHeader')
+                      body=root.find('.//{*}text/{*}body')
+                      f['review']=dict(url=uri,sha256=hashlib.sha256(raw).hexdigest(),source=string(header.find('.//{*}sourceDesc'))[:650] if header is not None else '',availability=string(header.find('.//{*}availability'))[:900] if header is not None else '',body_units=len(string(body).split()) if body is not None else 0,body_tag=body.tag if body is not None else None)
+                  checked.append(rec)
+                  print('REVIEW',json.dumps(rec,ensure_ascii=False),flush=True)
+              except Exception as e:
+                  print('HOLD',key,str(e),flush=True)
+          pathlib.Path('/tmp/bfm-screen.json').write_text(json.dumps(checked,indent=2,ensure_ascii=False)+'\n')
+          print('REVIEWED',len(checked),'of',len(entries),flush=True)
           PY
-      - name: Publish reviewed payloads and verify exact immutable revision
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_HUB_DOWNLOAD_TIMEOUT: '120'
-        run: python tool/mirror_scholarly_etexts.py --batch cme-history --cached /tmp/cme-history --publish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bfm-2022-inventory-and-screen
+          path: /tmp/bfm-*.json
+          retention-days: 7
