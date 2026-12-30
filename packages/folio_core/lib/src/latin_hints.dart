@@ -141,6 +141,31 @@ const _names = <String, (String, String, String, String?)>{
     'Manassé, personne ou tribu',
     null,
   ),
+  'Libanus': ('Lebanon, the mountain range', 'Libanongebirge', 'mont Liban', '029084'),
+  'Baal': (
+    'Baal, a deity, person or place',
+    'Baal, Gottheit, Person oder Ort',
+    'Baal, divinité, personne ou lieu',
+    null,
+  ),
+  'Amorrhæus': ('Amorite', 'Amoriter', 'Amorite', null),
+  'Antiochus': (
+    'Antiochus, a personal name',
+    'Antiochos, Personenname',
+    'Antiochos, nom de personne',
+    '003471',
+  ),
+  'Sedecias': (
+    'Zedekiah, a personal name',
+    'Zidkija, Personenname',
+    'Sédécias, nom de personne',
+    null,
+  ),
+  'Damascus': ('Damascus, a city', 'Damaskus, Stadt', 'Damas, ville', '014022'),
+  'Azarias': ('Azariah, a personal name', 'Asarja, Personenname', 'Azarias, nom de personne', null),
+  'Joas': ('Joash, a personal name', 'Joasch, Personenname', 'Joas, nom de personne', null),
+  'Eliseus': ('Elisha, a personal name', 'Elischa, Personenname', 'Élisée, nom de personne', null),
+  'Isaias': ('Isaiah, a personal name', 'Jesaja, Personenname', 'Isaïe, nom de personne', '027754'),
   'Levi': ('Levi, a person or tribe', 'Levi, Person oder Stamm', 'Lévi, personne ou tribu', null),
   'Assyria': ('Assyria, a region', 'Assyrien, Gebiet', 'Assyrie, région', '004975'),
   'Chaldæa': ('Chaldea, a region', 'Chaldäa, Gebiet', 'Chaldée, région', '009074'),
@@ -305,6 +330,8 @@ const _glosses = <String, (String, String, String, String?)>{
     '053006',
   ),
   'alteruter': ('one or the other', 'einer von beiden', 'l’un ou l’autre', '002355'),
+  'pharisaeus': ('Pharisee', 'Pharisäer', 'pharisien', '038019'),
+  'sadducaeus': ('Sadducee', 'Sadduzäer', 'sadducéen', '044438'),
   'aegyptus': ('Egypt', 'Ägypten', 'Égypte', '001310'),
   'aegyptiacus': ('Egyptian', 'ägyptisch', 'égyptien', null),
   'mare': ('sea', 'Meer', 'mer', '030587'),
@@ -622,6 +649,8 @@ final _index = {for (final entry in _glosses.entries) fold(entry.key, 'la'): ent
 LatinHint? latinReadingHint(Iterable<String> lemmas, String language, {String? pos}) {
   for (final lemma in lemmas) {
     final key = switch (fold(lemma, 'la')) {
+      'pharisaei' => 'pharisaeus',
+      'sadducaei' => 'sadducaeus',
       'quicunque' => 'quicumque',
       'quartadecimus' => 'quartusdecimus',
       'quintadecimus' => 'quintusdecimus',
@@ -654,6 +683,8 @@ const latinAmbiguousVerbs = {'dico', 'lego', 'appello', 'volo'};
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
+  'incense': ('libanus', 'frankincense', 'Weihrauch', 'encens', '029085'),
+  'baalDeity': ('Baal', 'Baal, a deity', 'Baal, Gottheit', 'Baal, divinité', '005769'),
   'levisLight': ('lĕvis', 'light, slight', 'leicht, gering', 'léger, faible', '029057'),
   'levisSmooth': ('lēvis', 'smooth, polished', 'glatt, poliert', 'lisse, poli', '029056'),
   'aegyptiusNoun': ('Ægyptius', 'an Egyptian', 'Ägypter', 'Égyptien', '001309'),
@@ -708,6 +739,8 @@ List<LatinHint> latinClassHints(String word, String lemma, String? pos, String l
   if (key == 'mare' && fold(word, 'la') == 'maria' && (pos == 'noun' || pos == null)) {
     return _localizedSenses(['mariaSeas'], language);
   }
+  if (pos == 'noun' && key == 'libanus') return _localizedSenses(['incense'], language);
+  if (pos == 'noun' && key == 'baal') return _localizedSenses(['baalDeity'], language);
   if (key == 'leuis' && (pos == 'adj' || pos == null)) {
     final marked = word.toLowerCase();
     return _localizedSenses([
@@ -772,6 +805,8 @@ List<LatinHint> latinWordHints(
     final specific = latinClassHints(word, lemma, pos, language);
     if (specific.isNotEmpty) return specific;
   } else if (surface == 'maria' ||
+      surface == 'baal' ||
+      surface.startsWith('liban') ||
       surface.startsWith('leu') ||
       surface.startsWith('iudae') ||
       surface.startsWith('aegypti') ||

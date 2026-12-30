@@ -2,6 +2,31 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('group names use their inflected forms and plural dictionary entries', () {
+    for (final (form, lemma, article) in [
+      ('pharisæorum', 'pharisaeus', '038019'),
+      ('Sadducaeorum', 'sadducaeus', '044438'),
+    ]) {
+      final readings = latinReadings(form);
+      expect(
+        readings.any((r) => r.lemma == lemma && r.features == 'Case=Gen|Number=Plur|Gender=Masc'),
+        isTrue,
+      );
+      for (final lang in ['de', 'fr', 'en']) {
+        expect(latinWordHints(form, lang, readings).single.article, article);
+      }
+    }
+    expect(latinReadingHint(['Sadducæi'], 'de')?.gloss, 'Sadduzäer');
+    expect(
+      latinWordHints('Amorrhæorum', 'de', latinReadings('Amorrhæorum')).single.gloss,
+      'Amoriter',
+    );
+    final baal = latinReadings('Baal');
+    expect(latinWordHints('Baal', 'en', baal, pos: 'name').single.article, isNull);
+    expect(latinWordHints('Baal', 'en', baal, pos: 'noun').single.article, '005769');
+    expect(latinWordHints('Baalim', 'en', latinReadings('Baalim')).single.lemma, 'Baal');
+  });
+
   test('peoples have noun and adjective forms distinct from their regions', () {
     for (final (word, lemma, grammar, noun, adj) in [
       ('ASSYRIORVM', 'assyrius', 'Case=Gen|Number=Plur', 'Assyrer', 'assyrisch'),

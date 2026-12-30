@@ -10,6 +10,28 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final word = words.value(token);
   final readings = latinReadings(word);
   final key = fold(word, 'la');
+  if (key == 'libanus') {
+    // Sirach 24:21 and 39:18 capitalize the incense as well as the mountain.
+    final passage = pack.passageOf(token);
+    final after = pack.layer('after')!;
+    bool joined(int i) => after.value(i).trim().isEmpty;
+    if (token > pack.start(passage) &&
+        token + 2 < pack.end(passage) &&
+        joined(token - 1) &&
+        joined(token) &&
+        joined(token + 1) &&
+        fold(words.value(token - 1), 'la') == 'quasi') {
+      final next = fold(words.value(token + 1), 'la');
+      final last = fold(words.value(token + 2), 'la');
+      if ((next == 'non' && last == 'incisus') || (next == 'odorem' && last == 'suauitatis')) {
+        return [
+          ...readings.where((r) => r.pos == 'noun'),
+          ...readings.where((r) => r.pos != 'noun'),
+        ];
+      }
+    }
+    return readings;
+  }
   if (key == 'leui' ||
       key.startsWith('aegypti') ||
       key.startsWith('assyri') ||
@@ -307,6 +329,19 @@ List<LatinReading> rankLatinReadings(
       );
   final relation = _relation(token);
   final expected = _case(tokens, index);
+  // The model usually labels Lebanon NOUN and calls the incense ADJ
+  // in Sirach. Keep the sense order and only refine case (de Libano).
+  // Likewise a bare NOUN cannot identify Baal as a deity.
+  if (readings.first.lemma == 'Baal') return readings;
+  if (const {'Libanus', 'libanus'}.contains(readings.first.lemma)) {
+    if (expected == null || !readings.any((r) => r.features.startsWith('Case=$expected|'))) {
+      return readings;
+    }
+    final preferred = readings.first.pos;
+    bool matches(LatinReading r) => r.pos == preferred && r.features.startsWith('Case=$expected|');
+    if (matches(readings.first)) return readings;
+    return [...readings.where(matches), ...readings.where((r) => !matches(r))];
+  }
   final head = token['head'];
   final agreement = <String>{};
   if (head is int &&
