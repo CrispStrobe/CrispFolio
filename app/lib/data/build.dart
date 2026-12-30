@@ -211,7 +211,9 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
   final pack = Pack.open(original), analyzed = Pack.open(download);
   final layer = analyzed.layer('camelCandidates');
   if (layer == null) throw UserError('The Arabic readings could not be downloaded');
-  if (pack.layer('camelCandidates') != null) return original;
+  final existing = pack.layer('camelCandidates');
+  final rankings = analyzed.layer(classicalLayer);
+  if (existing != null && (rankings == null || pack.hasLayer(classicalLayer))) return original;
   if (pack.info.id != analyzed.info.id ||
       pack.tokenCount != analyzed.tokenCount ||
       pack.passageCount != analyzed.passageCount ||
@@ -222,7 +224,21 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
     throw UserError('The readings belong to a different edition');
   }
   final info = pack.info.withNotes({...pack.info.notes, ...analyzed.info.notes}.toList());
-  final builder = PackBuilder.from(pack, info: info)..copyArabicReadings(analyzed);
+  final builder = PackBuilder.from(pack, info: info);
+  if (existing == null) builder.copyArabicReadings(analyzed);
+  if (rankings != null) {
+    final values = List.generate(pack.tokenCount, rankings.value);
+    // Suggestions contain indices into the original candidate order. Leave
+    // locally enriched candidates alone and never attach unrelated indices.
+    if (existing != null) {
+      for (var i = 0; i < values.length; i++) {
+        if (values[i].isNotEmpty && existing.value(i) != layer.value(i)) {
+          throw UserError('The readings belong to a different edition');
+        }
+      }
+    }
+    builder.layer(classicalLayer, values);
+  }
   if (!pack.annotations.any((a) => a.type == 'machineTranslation')) {
     builder.annotations.addAll(analyzed.annotations.where((a) => a.type == 'machineTranslation'));
   }

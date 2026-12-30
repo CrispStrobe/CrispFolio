@@ -604,12 +604,14 @@ class _WordDetailsState extends State<_WordDetails> {
               if (dafReading case (final language, final root))
                 Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
               if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
-              if (info.id == 'munqidh' &&
-                  !_shelf.forStore &&
-                  _pack.layer('camelCandidates') == null)
+              if (info.id == 'munqidh' && !_shelf.forStore && !_pack.hasLayer(classicalLayer))
                 OutlinedButton.icon(
                   icon: const Icon(Icons.download),
-                  label: Text(tr('Download CAMeL Morph readings')),
+                  label: Text(
+                    _pack.hasLayer('camelCandidates')
+                        ? tr('Download classical Arabic rankings')
+                        : tr('Download CAMeL Morph readings'),
+                  ),
                   onPressed: _shelf.downloads.containsKey(info.id)
                       ? null
                       : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),

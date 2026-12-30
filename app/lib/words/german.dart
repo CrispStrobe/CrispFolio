@@ -757,6 +757,7 @@ const german = {
   'Facsimiles': 'Faksimiles',
   'Anonymous': 'Anonym',
   'Various authors': 'Verschiedene Verfasser',
+  'Download classical Arabic rankings': 'Klassische arabische Lesarten herunterladen',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',
   'CAMeLBERT-CA suggestion (experimental)': 'CAMeLBERT-CA-Vorschlag (experimentell)',
   'Possible lemma (CAMeL Morph)': 'Mögliches Lemma (CAMeL Morph)',

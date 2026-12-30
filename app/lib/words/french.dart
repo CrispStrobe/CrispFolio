@@ -753,6 +753,7 @@ const french = {
   'Facsimiles': 'Fac-similés',
   'Anonymous': 'Anonyme',
   'Various authors': 'Auteurs divers',
+  'Download classical Arabic rankings': 'Télécharger le classement des lectures en arabe classique',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
   'CAMeLBERT-CA suggestion (experimental)': 'Suggestion de CAMeLBERT-CA (expérimental)',
   'Possible lemma (CAMeL Morph)': 'Lemme possible (CAMeL Morph)',
