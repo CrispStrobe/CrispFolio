@@ -1,0 +1,4274 @@
+{
+  "schema": "ari06-human-ces-residual-transfer-v1",
+  "developmentReceipt": "natural-residual-development.json",
+  "guardReceipt": "natural-residual-guards.json",
+  "historicalReplay": "natural-residual-historical.json",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "prompt": "query: ",
+  "selectedQualifiedOnTestedLiteraryPanels": true,
+  "readerPromotion": false,
+  "qualificationScope": "Human CES compatible edges and complete closed groups; repeated scenario decisions are not independent; report historical replay separately.",
+  "stages": {
+    "fresh": {
+      "primary": {
+        "identity": {
+          "scorerSha256": "c36cd414076b8471cb4e8c3d2824609fc257084050a0d584d67f9e23f71bcd88",
+          "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+          "limit": 128,
+          "devPins": {
+            "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+              "bytes": 182094,
+              "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+              "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba"
+            },
+            "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+              "bytes": 185412,
+              "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+              "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd"
+            },
+            "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+              "bytes": 7974,
+              "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+              "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9"
+            },
+            "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+              "bytes": 489419,
+              "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+              "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519"
+            },
+            "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+              "bytes": 468837,
+              "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+              "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677"
+            },
+            "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+              "bytes": 31445,
+              "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+              "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed"
+            }
+          },
+          "lexicon": {
+            "rows": 490,
+            "works": [
+              "JaneEyre",
+              "VoyageAuCentreDeLaTerre"
+            ],
+            "associations": 47,
+            "associationSha256": "adc963b38bc22be2b139b25ad90450f62e6b308aad16872cd4eabedd1a51ce9e"
+          }
+        },
+        "audit": {
+          "regionInputSha256": "a93762ee60f16bcb05e207bc13cdc25afc6cbd351c12f4f5ea68d642e3442817",
+          "vectorSha256": "c418414aa44b6d815fd233d40023b4cec763cb6ea40b96b52cb6e7df2b72e47b",
+          "uniqueVectors": 519,
+          "truncatedVectors": 0
+        },
+        "pins": {
+          "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_en.xml": {
+            "bytes": 177380,
+            "sha256": "2a5787c64affeacb8152c91e68f6377dcd1c42676f7bb502652729701c11f800",
+            "gitBlob": "5ff176e2a364b8ed65711cc49be46f52a3c6c23d"
+          },
+          "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_fr.xml": {
+            "bytes": 177442,
+            "sha256": "4f69b0629408d0b16bda74bb26abc0af179225f64348469b1e54d79cdf15f20f",
+            "gitBlob": "279de1f27baca2df71489053987e3a069c083d64"
+          },
+          "LaFauteDeLAbbeMouret_EN-FR/LaFauteDeLAbbeMouret_sent_align_en-fr.xml": {
+            "bytes": 9805,
+            "sha256": "7ad3c01eedae8723016a59f404116268f9444226413de8bc1bdfbb33d94b08a2",
+            "gitBlob": "ebbee137261f249979244a02da59b0aaea176ea8"
+          },
+          "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_en.xml": {
+            "bytes": 262714,
+            "sha256": "23ce686e6862ccb59e9d6a1921f945c8414fd0fb159d8ad441a52848a7ca9256",
+            "gitBlob": "c0123bf2e312fbe6697a56020908a88572c2649c"
+          },
+          "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_fr.xml": {
+            "bytes": 279220,
+            "sha256": "a19628a5a7c00c9f7c6335ac63df05ea454c69259c6c10847cdec7cddb376e45",
+            "gitBlob": "9ef01f8a73d65ad53debb9bfd2d98b3cf9fb9f99"
+          },
+          "TheLastOfTheMohicans_EN-FR/TheLastOfTheMohicans_sent_align_en-fr.xml": {
+            "bytes": 8752,
+            "sha256": "71014e40c1428bc1feb127b519b85a1dd19afa4830633135510ac074485e8399",
+            "gitBlob": "ad18af783916fdff080a998dc7e97af708b5b168"
+          }
+        },
+        "normalizedTextOverlap": 8,
+        "frozenSha256": "f8a28aaeace77dc13ac872a8df23e7e2623d2962db052871ddfc1b1f89ae098e",
+        "selected": {
+          "brackets": 1,
+          "rawFloor": 0.68,
+          "gain": -0.005,
+          "pooledGap": 0.0,
+          "evidence": "both"
+        },
+        "independent": {
+          "brackets": 1,
+          "rawFloor": 0.68,
+          "gain": -0.005,
+          "pooledGap": 0.0,
+          "evidence": "both"
+        },
+        "result": {
+          "totals": {
+            "compatibleGold": 1000,
+            "closedGroups": 816,
+            "baselineCorrect": 798,
+            "baselineWrong": 111,
+            "baselineUnknown": 9,
+            "baselineGroups": 662,
+            "correct": 806,
+            "wrong": 111,
+            "unknown": 9,
+            "groups": 666,
+            "gainedCorrect": 8,
+            "newWrong": 0,
+            "newUnknown": 0,
+            "lostCorrect": 0,
+            "gainedGroups": 4,
+            "gainedWithDevelopmentTextRepeat": 0
+          },
+          "cases": {
+            "LaFauteDeLAbbeMouret/natural": {
+              "compatibleGold": 132,
+              "closedGroups": 111,
+              "baselineCorrect": 106,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 90,
+              "correct": 106,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/source-omissions": {
+              "compatibleGold": 112,
+              "closedGroups": 94,
+              "baselineCorrect": 93,
+              "baselineWrong": 2,
+              "baselineUnknown": 2,
+              "baselineGroups": 78,
+              "correct": 93,
+              "wrong": 2,
+              "unknown": 2,
+              "groups": 78,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/target-omissions": {
+              "compatibleGold": 113,
+              "closedGroups": 92,
+              "baselineCorrect": 92,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 77,
+              "correct": 92,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 77,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/cross/TheLastOfTheMohicans": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 52,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 52,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/mixed/TheLastOfTheMohicans": {
+              "compatibleGold": 132,
+              "closedGroups": 111,
+              "baselineCorrect": 106,
+              "baselineWrong": 6,
+              "baselineUnknown": 1,
+              "baselineGroups": 90,
+              "correct": 106,
+              "wrong": 6,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/natural": {
+              "compatibleGold": 137,
+              "closedGroups": 111,
+              "baselineCorrect": 108,
+              "baselineWrong": 0,
+              "baselineUnknown": 1,
+              "baselineGroups": 89,
+              "correct": 110,
+              "wrong": 0,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/source-omissions": {
+              "compatibleGold": 119,
+              "closedGroups": 94,
+              "baselineCorrect": 92,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 74,
+              "correct": 94,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 75,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/target-omissions": {
+              "compatibleGold": 118,
+              "closedGroups": 92,
+              "baselineCorrect": 93,
+              "baselineWrong": 0,
+              "baselineUnknown": 1,
+              "baselineGroups": 75,
+              "correct": 95,
+              "wrong": 0,
+              "unknown": 1,
+              "groups": 76,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/cross/LaFauteDeLAbbeMouret": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 47,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 47,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/mixed/LaFauteDeLAbbeMouret": {
+              "compatibleGold": 137,
+              "closedGroups": 111,
+              "baselineCorrect": 108,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 89,
+              "correct": 110,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            }
+          }
+        },
+        "independentResult": {
+          "totals": {
+            "compatibleGold": 1000,
+            "closedGroups": 816,
+            "baselineCorrect": 798,
+            "baselineWrong": 111,
+            "baselineUnknown": 9,
+            "baselineGroups": 662,
+            "correct": 806,
+            "wrong": 111,
+            "unknown": 9,
+            "groups": 666,
+            "gainedCorrect": 8,
+            "newWrong": 0,
+            "newUnknown": 0,
+            "lostCorrect": 0,
+            "gainedGroups": 4,
+            "gainedWithDevelopmentTextRepeat": 0
+          },
+          "cases": {
+            "LaFauteDeLAbbeMouret/natural": {
+              "compatibleGold": 132,
+              "closedGroups": 111,
+              "baselineCorrect": 106,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 90,
+              "correct": 106,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/source-omissions": {
+              "compatibleGold": 112,
+              "closedGroups": 94,
+              "baselineCorrect": 93,
+              "baselineWrong": 2,
+              "baselineUnknown": 2,
+              "baselineGroups": 78,
+              "correct": 93,
+              "wrong": 2,
+              "unknown": 2,
+              "groups": 78,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/target-omissions": {
+              "compatibleGold": 113,
+              "closedGroups": 92,
+              "baselineCorrect": 92,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 77,
+              "correct": 92,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 77,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/cross/TheLastOfTheMohicans": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 52,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 52,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LaFauteDeLAbbeMouret/mixed/TheLastOfTheMohicans": {
+              "compatibleGold": 132,
+              "closedGroups": 111,
+              "baselineCorrect": 106,
+              "baselineWrong": 6,
+              "baselineUnknown": 1,
+              "baselineGroups": 90,
+              "correct": 106,
+              "wrong": 6,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/natural": {
+              "compatibleGold": 137,
+              "closedGroups": 111,
+              "baselineCorrect": 108,
+              "baselineWrong": 0,
+              "baselineUnknown": 1,
+              "baselineGroups": 89,
+              "correct": 110,
+              "wrong": 0,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/source-omissions": {
+              "compatibleGold": 119,
+              "closedGroups": 94,
+              "baselineCorrect": 92,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 74,
+              "correct": 94,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 75,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/target-omissions": {
+              "compatibleGold": 118,
+              "closedGroups": 92,
+              "baselineCorrect": 93,
+              "baselineWrong": 0,
+              "baselineUnknown": 1,
+              "baselineGroups": 75,
+              "correct": 95,
+              "wrong": 0,
+              "unknown": 1,
+              "groups": 76,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/cross/LaFauteDeLAbbeMouret": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 47,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 47,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "TheLastOfTheMohicans/mixed/LaFauteDeLAbbeMouret": {
+              "compatibleGold": 137,
+              "closedGroups": 111,
+              "baselineCorrect": 108,
+              "baselineWrong": 1,
+              "baselineUnknown": 1,
+              "baselineGroups": 89,
+              "correct": 110,
+              "wrong": 1,
+              "unknown": 1,
+              "groups": 90,
+              "gainedCorrect": 2,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    38
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    40
+                  ]
+                ],
+                [
+                  [
+                    "TheLastOfTheMohicans",
+                    72
+                  ],
+                  [
+                    "TheLastOfTheMohicans",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            }
+          }
+        }
+      },
+      "guards": {
+        "guardSha256": "14b5939ecc426133e287799864d33a97e4475a878dc549b455ac8e9df5b0e189",
+        "audit": {
+          "regionInputSha256": "a93762ee60f16bcb05e207bc13cdc25afc6cbd351c12f4f5ea68d642e3442817",
+          "vectorSha256": "c418414aa44b6d815fd233d40023b4cec763cb6ea40b96b52cb6e7df2b72e47b",
+          "uniqueVectors": 519,
+          "truncatedVectors": 0
+        },
+        "results": {
+          "stricterResidualLexical": {
+            "totals": {
+              "compatibleGold": 1000,
+              "closedGroups": 816,
+              "baselineCorrect": 798,
+              "baselineWrong": 111,
+              "baselineUnknown": 9,
+              "baselineGroups": 662,
+              "correct": 806,
+              "wrong": 111,
+              "unknown": 9,
+              "groups": 666,
+              "gainedCorrect": 8,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 4,
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "cases": {
+              "LaFauteDeLAbbeMouret/natural": {
+                "compatibleGold": 132,
+                "closedGroups": 111,
+                "baselineCorrect": 106,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 90,
+                "correct": 106,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 90,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/source-omissions": {
+                "compatibleGold": 112,
+                "closedGroups": 94,
+                "baselineCorrect": 93,
+                "baselineWrong": 2,
+                "baselineUnknown": 2,
+                "baselineGroups": 78,
+                "correct": 93,
+                "wrong": 2,
+                "unknown": 2,
+                "groups": 78,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/target-omissions": {
+                "compatibleGold": 113,
+                "closedGroups": 92,
+                "baselineCorrect": 92,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 77,
+                "correct": 92,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 77,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/cross/TheLastOfTheMohicans": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 52,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 52,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/mixed/TheLastOfTheMohicans": {
+                "compatibleGold": 132,
+                "closedGroups": 111,
+                "baselineCorrect": 106,
+                "baselineWrong": 6,
+                "baselineUnknown": 1,
+                "baselineGroups": 90,
+                "correct": 106,
+                "wrong": 6,
+                "unknown": 1,
+                "groups": 90,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/natural": {
+                "compatibleGold": 137,
+                "closedGroups": 111,
+                "baselineCorrect": 108,
+                "baselineWrong": 0,
+                "baselineUnknown": 1,
+                "baselineGroups": 89,
+                "correct": 110,
+                "wrong": 0,
+                "unknown": 1,
+                "groups": 90,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      72
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/source-omissions": {
+                "compatibleGold": 119,
+                "closedGroups": 94,
+                "baselineCorrect": 92,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 74,
+                "correct": 94,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 75,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      72
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/target-omissions": {
+                "compatibleGold": 118,
+                "closedGroups": 92,
+                "baselineCorrect": 93,
+                "baselineWrong": 0,
+                "baselineUnknown": 1,
+                "baselineGroups": 75,
+                "correct": 95,
+                "wrong": 0,
+                "unknown": 1,
+                "groups": 76,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      72
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/cross/LaFauteDeLAbbeMouret": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 47,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 47,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/mixed/LaFauteDeLAbbeMouret": {
+                "compatibleGold": 137,
+                "closedGroups": 111,
+                "baselineCorrect": 108,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 89,
+                "correct": 110,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 90,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      72
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              }
+            }
+          },
+          "twoBracketLexical": {
+            "totals": {
+              "compatibleGold": 1000,
+              "closedGroups": 816,
+              "baselineCorrect": 798,
+              "baselineWrong": 111,
+              "baselineUnknown": 9,
+              "baselineGroups": 662,
+              "correct": 822,
+              "wrong": 112,
+              "unknown": 9,
+              "groups": 684,
+              "gainedCorrect": 24,
+              "newWrong": 1,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 22,
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "cases": {
+              "LaFauteDeLAbbeMouret/natural": {
+                "compatibleGold": 132,
+                "closedGroups": 111,
+                "baselineCorrect": 106,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 90,
+                "correct": 110,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 94,
+                "gainedCorrect": 4,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 4,
+                "addedCorrect": [
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      51
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      58
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      54
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      61
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      78
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      88
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      89
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      101
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/source-omissions": {
+                "compatibleGold": 112,
+                "closedGroups": 94,
+                "baselineCorrect": 93,
+                "baselineWrong": 2,
+                "baselineUnknown": 2,
+                "baselineGroups": 78,
+                "correct": 95,
+                "wrong": 2,
+                "unknown": 2,
+                "groups": 80,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      51
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      58
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      89
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      101
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/target-omissions": {
+                "compatibleGold": 113,
+                "closedGroups": 92,
+                "baselineCorrect": 92,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 77,
+                "correct": 95,
+                "wrong": 2,
+                "unknown": 1,
+                "groups": 79,
+                "gainedCorrect": 3,
+                "newWrong": 1,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      54
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      61
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      78
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      88
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      89
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      101
+                    ]
+                  ]
+                ],
+                "addedWrong": [
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      69
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      78
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/cross/TheLastOfTheMohicans": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 52,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 52,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LaFauteDeLAbbeMouret/mixed/TheLastOfTheMohicans": {
+                "compatibleGold": 132,
+                "closedGroups": 111,
+                "baselineCorrect": 106,
+                "baselineWrong": 6,
+                "baselineUnknown": 1,
+                "baselineGroups": 90,
+                "correct": 110,
+                "wrong": 6,
+                "unknown": 1,
+                "groups": 94,
+                "gainedCorrect": 4,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 4,
+                "addedCorrect": [
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      51
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      58
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      54
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      61
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      78
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      88
+                    ]
+                  ],
+                  [
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      89
+                    ],
+                    [
+                      "LaFauteDeLAbbeMouret",
+                      101
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/natural": {
+                "compatibleGold": 137,
+                "closedGroups": 111,
+                "baselineCorrect": 108,
+                "baselineWrong": 0,
+                "baselineUnknown": 1,
+                "baselineGroups": 89,
+                "correct": 111,
+                "wrong": 0,
+                "unknown": 1,
+                "groups": 92,
+                "gainedCorrect": 3,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 3,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      55
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      60
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      91
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      97
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/source-omissions": {
+                "compatibleGold": 119,
+                "closedGroups": 94,
+                "baselineCorrect": 92,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 74,
+                "correct": 95,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 76,
+                "gainedCorrect": 3,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      94
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      100
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      96
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      100
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/target-omissions": {
+                "compatibleGold": 118,
+                "closedGroups": 92,
+                "baselineCorrect": 93,
+                "baselineWrong": 0,
+                "baselineUnknown": 1,
+                "baselineGroups": 75,
+                "correct": 95,
+                "wrong": 0,
+                "unknown": 1,
+                "groups": 77,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      55
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      60
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/cross/LaFauteDeLAbbeMouret": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 47,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 47,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "TheLastOfTheMohicans/mixed/LaFauteDeLAbbeMouret": {
+                "compatibleGold": 137,
+                "closedGroups": 111,
+                "baselineCorrect": 108,
+                "baselineWrong": 1,
+                "baselineUnknown": 1,
+                "baselineGroups": 89,
+                "correct": 111,
+                "wrong": 1,
+                "unknown": 1,
+                "groups": 92,
+                "gainedCorrect": 3,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 3,
+                "addedCorrect": [
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      38
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      40
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      55
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      60
+                    ]
+                  ],
+                  [
+                    [
+                      "TheLastOfTheMohicans",
+                      91
+                    ],
+                    [
+                      "TheLastOfTheMohicans",
+                      97
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              }
+            }
+          }
+        }
+      },
+      "intactNatural": {
+        "compatibleGold": 269,
+        "closedGroups": 222,
+        "baselineCorrect": 214,
+        "baselineWrong": 1,
+        "baselineUnknown": 2,
+        "baselineGroups": 179,
+        "correct": 216,
+        "wrong": 1,
+        "unknown": 2,
+        "groups": 180,
+        "gainedCorrect": 2,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "gainedWithDevelopmentTextRepeat": 0
+      },
+      "uniqueAddedCompatibleEdges": 2
+    },
+    "replay": {
+      "primary": {
+        "identity": {
+          "scorerSha256": "c36cd414076b8471cb4e8c3d2824609fc257084050a0d584d67f9e23f71bcd88",
+          "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+          "limit": 128,
+          "devPins": {
+            "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+              "bytes": 182094,
+              "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+              "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba"
+            },
+            "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+              "bytes": 185412,
+              "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+              "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd"
+            },
+            "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+              "bytes": 7974,
+              "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+              "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9"
+            },
+            "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+              "bytes": 489419,
+              "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+              "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519"
+            },
+            "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+              "bytes": 468837,
+              "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+              "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677"
+            },
+            "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+              "bytes": 31445,
+              "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+              "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed"
+            }
+          },
+          "lexicon": {
+            "rows": 490,
+            "works": [
+              "JaneEyre",
+              "VoyageAuCentreDeLaTerre"
+            ],
+            "associations": 47,
+            "associationSha256": "adc963b38bc22be2b139b25ad90450f62e6b308aad16872cd4eabedd1a51ce9e"
+          }
+        },
+        "audit": {
+          "regionInputSha256": "1850a8b58dc226ddfd2c1de8d2638fbee1a337071a89cab272575b31fa572939",
+          "vectorSha256": "813c708347f112b9cce5767fa9483bfd2b92036fe4c878f67ce068f250c874a6",
+          "uniqueVectors": 772,
+          "truncatedVectors": 0
+        },
+        "pins": {
+          "Emma_EN-FR/cut_Emma_en.xml": {
+            "bytes": 191487,
+            "sha256": "05de815e860990598b6846f4ac72eea61eb2ad42c399ec6a845942057f870e93",
+            "gitBlob": "9efd6f151fdb9b32ed49827ef996e9c6e1404ff6"
+          },
+          "Emma_EN-FR/cut_Emma_fr.xml": {
+            "bytes": 133842,
+            "sha256": "424e629c6e2575c5e2f02894fcf9c5686d1227f5ff2002fe66a95097b2096e01",
+            "gitBlob": "5c5efd16387f16c10221052954fcd0aea095afa5"
+          },
+          "Emma_EN-FR/Emma_sent_align_en-fr.xml": {
+            "bytes": 7320,
+            "sha256": "10305458a98f3ef2d77f4ca24c49a5e733532e3a51f4ffebc76fbccf44e90cf5",
+            "gitBlob": "e0d62cfd0f1832f1d23ef9f296e09733805179ef"
+          },
+          "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_en.xml": {
+            "bytes": 263708,
+            "sha256": "eecce4ec2aaa62fbd89ccbc582ecba46bc8e4f0c205c867d49b7cb5e663cc079",
+            "gitBlob": "46238d75f19aa3ef8517819d102a073b06521d31"
+          },
+          "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_fr.xml": {
+            "bytes": 228505,
+            "sha256": "7e8a63caccafaa478af29a68a9fd186220a166196aeead284a09e531e8cfb262",
+            "gitBlob": "d58c839123bec091c080258518744e34d63e80d9"
+          },
+          "LesTravailleursDeLaMer_EN-FR/LesTravailleursDeLaMer_sent_align_en-fr.xml": {
+            "bytes": 15922,
+            "sha256": "89fe7b961a093861638d7eb37dd1b1804db7957f7721a1428fea95124a8bc764",
+            "gitBlob": "d42dc9f58725d670fb0a6667a212cf52e0ea809b"
+          },
+          "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_en.xml": {
+            "bytes": 645779,
+            "sha256": "5055d94603c99269b80b043fd84cc34fbf16e77a43a1cf32490e873fdf0799e1",
+            "gitBlob": "39bc4c607c1f2d0f42b95441f39595dcd3d851b8"
+          },
+          "AlicesAdventuresInWonderland_EN-FR/cut_AlicesAdventuresInWonderland_fr.xml": {
+            "bytes": 657506,
+            "sha256": "f397fd5160d17da82f7d2aa5f8ad8c0ad8ea7637a975e29b59d5d8d85a007c5f",
+            "gitBlob": "1771c87b1eedf0355cdc4fe9f6eac3e73de86eae"
+          },
+          "AlicesAdventuresInWonderland_EN-FR/AlicesAdventuresInWonderland_sent_align_en-fr.xml": {
+            "bytes": 33493,
+            "sha256": "45d43292d1c0c4f4f721d46afd4c724654bb9f9bca8c47519874df92f4f7e01d",
+            "gitBlob": "54e998174e4418a6693c8d28bbef3229c04e8744"
+          }
+        },
+        "normalizedTextOverlap": 9,
+        "frozenSha256": "f8a28aaeace77dc13ac872a8df23e7e2623d2962db052871ddfc1b1f89ae098e",
+        "selected": {
+          "brackets": 1,
+          "rawFloor": 0.68,
+          "gain": -0.005,
+          "pooledGap": 0.0,
+          "evidence": "both"
+        },
+        "independent": {
+          "brackets": 1,
+          "rawFloor": 0.68,
+          "gain": -0.005,
+          "pooledGap": 0.0,
+          "evidence": "both"
+        },
+        "result": {
+          "totals": {
+            "compatibleGold": 1978,
+            "closedGroups": 1283,
+            "baselineCorrect": 1191,
+            "baselineWrong": 413,
+            "baselineUnknown": 32,
+            "baselineGroups": 834,
+            "correct": 1202,
+            "wrong": 413,
+            "unknown": 32,
+            "groups": 841,
+            "gainedCorrect": 11,
+            "newWrong": 0,
+            "newUnknown": 0,
+            "lostCorrect": 0,
+            "gainedGroups": 7,
+            "gainedWithDevelopmentTextRepeat": 0
+          },
+          "cases": {
+            "Emma/natural": {
+              "compatibleGold": 134,
+              "closedGroups": 84,
+              "baselineCorrect": 77,
+              "baselineWrong": 8,
+              "baselineUnknown": 3,
+              "baselineGroups": 53,
+              "correct": 78,
+              "wrong": 8,
+              "unknown": 3,
+              "groups": 54,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "Emma",
+                    56
+                  ],
+                  [
+                    "Emma",
+                    42
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/source-omissions": {
+              "compatibleGold": 117,
+              "closedGroups": 70,
+              "baselineCorrect": 70,
+              "baselineWrong": 7,
+              "baselineUnknown": 2,
+              "baselineGroups": 47,
+              "correct": 70,
+              "wrong": 7,
+              "unknown": 2,
+              "groups": 47,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/target-omissions": {
+              "compatibleGold": 116,
+              "closedGroups": 70,
+              "baselineCorrect": 66,
+              "baselineWrong": 7,
+              "baselineUnknown": 3,
+              "baselineGroups": 45,
+              "correct": 66,
+              "wrong": 7,
+              "unknown": 3,
+              "groups": 45,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/cross/LesTravailleursDeLaMer": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 41,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 41,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/mixed/LesTravailleursDeLaMer": {
+              "compatibleGold": 134,
+              "closedGroups": 84,
+              "baselineCorrect": 77,
+              "baselineWrong": 13,
+              "baselineUnknown": 4,
+              "baselineGroups": 53,
+              "correct": 77,
+              "wrong": 13,
+              "unknown": 4,
+              "groups": 53,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/cross/AlicesAdventuresInWonderland": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 48,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 48,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/mixed/AlicesAdventuresInWonderland": {
+              "compatibleGold": 134,
+              "closedGroups": 84,
+              "baselineCorrect": 77,
+              "baselineWrong": 15,
+              "baselineUnknown": 3,
+              "baselineGroups": 53,
+              "correct": 78,
+              "wrong": 15,
+              "unknown": 3,
+              "groups": 54,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "Emma",
+                    56
+                  ],
+                  [
+                    "Emma",
+                    42
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/natural": {
+              "compatibleGold": 141,
+              "closedGroups": 107,
+              "baselineCorrect": 101,
+              "baselineWrong": 4,
+              "baselineUnknown": 1,
+              "baselineGroups": 77,
+              "correct": 102,
+              "wrong": 4,
+              "unknown": 1,
+              "groups": 78,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/source-omissions": {
+              "compatibleGold": 123,
+              "closedGroups": 89,
+              "baselineCorrect": 84,
+              "baselineWrong": 8,
+              "baselineUnknown": 1,
+              "baselineGroups": 61,
+              "correct": 85,
+              "wrong": 8,
+              "unknown": 1,
+              "groups": 62,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/target-omissions": {
+              "compatibleGold": 120,
+              "closedGroups": 89,
+              "baselineCorrect": 90,
+              "baselineWrong": 6,
+              "baselineUnknown": 1,
+              "baselineGroups": 69,
+              "correct": 91,
+              "wrong": 6,
+              "unknown": 1,
+              "groups": 70,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/cross/Emma": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 44,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 44,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/mixed/Emma": {
+              "compatibleGold": 141,
+              "closedGroups": 107,
+              "baselineCorrect": 100,
+              "baselineWrong": 9,
+              "baselineUnknown": 0,
+              "baselineGroups": 76,
+              "correct": 101,
+              "wrong": 9,
+              "unknown": 0,
+              "groups": 77,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/cross/AlicesAdventuresInWonderland": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 51,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 51,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/mixed/AlicesAdventuresInWonderland": {
+              "compatibleGold": 141,
+              "closedGroups": 107,
+              "baselineCorrect": 101,
+              "baselineWrong": 9,
+              "baselineUnknown": 0,
+              "baselineGroups": 77,
+              "correct": 102,
+              "wrong": 9,
+              "unknown": 0,
+              "groups": 78,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/natural": {
+              "compatibleGold": 145,
+              "closedGroups": 85,
+              "baselineCorrect": 74,
+              "baselineWrong": 4,
+              "baselineUnknown": 3,
+              "baselineGroups": 48,
+              "correct": 75,
+              "wrong": 4,
+              "unknown": 3,
+              "groups": 48,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/source-omissions": {
+              "compatibleGold": 119,
+              "closedGroups": 71,
+              "baselineCorrect": 64,
+              "baselineWrong": 5,
+              "baselineUnknown": 2,
+              "baselineGroups": 40,
+              "correct": 64,
+              "wrong": 5,
+              "unknown": 2,
+              "groups": 40,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/target-omissions": {
+              "compatibleGold": 123,
+              "closedGroups": 66,
+              "baselineCorrect": 63,
+              "baselineWrong": 6,
+              "baselineUnknown": 4,
+              "baselineGroups": 40,
+              "correct": 64,
+              "wrong": 6,
+              "unknown": 4,
+              "groups": 40,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/cross/Emma": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 54,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 54,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/mixed/Emma": {
+              "compatibleGold": 145,
+              "closedGroups": 85,
+              "baselineCorrect": 73,
+              "baselineWrong": 21,
+              "baselineUnknown": 3,
+              "baselineGroups": 47,
+              "correct": 74,
+              "wrong": 21,
+              "unknown": 3,
+              "groups": 47,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/cross/LesTravailleursDeLaMer": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 42,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 42,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/mixed/LesTravailleursDeLaMer": {
+              "compatibleGold": 145,
+              "closedGroups": 85,
+              "baselineCorrect": 74,
+              "baselineWrong": 11,
+              "baselineUnknown": 2,
+              "baselineGroups": 48,
+              "correct": 75,
+              "wrong": 11,
+              "unknown": 2,
+              "groups": 48,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            }
+          }
+        },
+        "independentResult": {
+          "totals": {
+            "compatibleGold": 1978,
+            "closedGroups": 1283,
+            "baselineCorrect": 1191,
+            "baselineWrong": 413,
+            "baselineUnknown": 32,
+            "baselineGroups": 834,
+            "correct": 1202,
+            "wrong": 413,
+            "unknown": 32,
+            "groups": 841,
+            "gainedCorrect": 11,
+            "newWrong": 0,
+            "newUnknown": 0,
+            "lostCorrect": 0,
+            "gainedGroups": 7,
+            "gainedWithDevelopmentTextRepeat": 0
+          },
+          "cases": {
+            "Emma/natural": {
+              "compatibleGold": 134,
+              "closedGroups": 84,
+              "baselineCorrect": 77,
+              "baselineWrong": 8,
+              "baselineUnknown": 3,
+              "baselineGroups": 53,
+              "correct": 78,
+              "wrong": 8,
+              "unknown": 3,
+              "groups": 54,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "Emma",
+                    56
+                  ],
+                  [
+                    "Emma",
+                    42
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/source-omissions": {
+              "compatibleGold": 117,
+              "closedGroups": 70,
+              "baselineCorrect": 70,
+              "baselineWrong": 7,
+              "baselineUnknown": 2,
+              "baselineGroups": 47,
+              "correct": 70,
+              "wrong": 7,
+              "unknown": 2,
+              "groups": 47,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/target-omissions": {
+              "compatibleGold": 116,
+              "closedGroups": 70,
+              "baselineCorrect": 66,
+              "baselineWrong": 7,
+              "baselineUnknown": 3,
+              "baselineGroups": 45,
+              "correct": 66,
+              "wrong": 7,
+              "unknown": 3,
+              "groups": 45,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/cross/LesTravailleursDeLaMer": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 41,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 41,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/mixed/LesTravailleursDeLaMer": {
+              "compatibleGold": 134,
+              "closedGroups": 84,
+              "baselineCorrect": 77,
+              "baselineWrong": 13,
+              "baselineUnknown": 4,
+              "baselineGroups": 53,
+              "correct": 77,
+              "wrong": 13,
+              "unknown": 4,
+              "groups": 53,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/cross/AlicesAdventuresInWonderland": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 48,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 48,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "Emma/mixed/AlicesAdventuresInWonderland": {
+              "compatibleGold": 134,
+              "closedGroups": 84,
+              "baselineCorrect": 77,
+              "baselineWrong": 15,
+              "baselineUnknown": 3,
+              "baselineGroups": 53,
+              "correct": 78,
+              "wrong": 15,
+              "unknown": 3,
+              "groups": 54,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "Emma",
+                    56
+                  ],
+                  [
+                    "Emma",
+                    42
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/natural": {
+              "compatibleGold": 141,
+              "closedGroups": 107,
+              "baselineCorrect": 101,
+              "baselineWrong": 4,
+              "baselineUnknown": 1,
+              "baselineGroups": 77,
+              "correct": 102,
+              "wrong": 4,
+              "unknown": 1,
+              "groups": 78,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/source-omissions": {
+              "compatibleGold": 123,
+              "closedGroups": 89,
+              "baselineCorrect": 84,
+              "baselineWrong": 8,
+              "baselineUnknown": 1,
+              "baselineGroups": 61,
+              "correct": 85,
+              "wrong": 8,
+              "unknown": 1,
+              "groups": 62,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/target-omissions": {
+              "compatibleGold": 120,
+              "closedGroups": 89,
+              "baselineCorrect": 90,
+              "baselineWrong": 6,
+              "baselineUnknown": 1,
+              "baselineGroups": 69,
+              "correct": 91,
+              "wrong": 6,
+              "unknown": 1,
+              "groups": 70,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/cross/Emma": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 44,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 44,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/mixed/Emma": {
+              "compatibleGold": 141,
+              "closedGroups": 107,
+              "baselineCorrect": 100,
+              "baselineWrong": 9,
+              "baselineUnknown": 0,
+              "baselineGroups": 76,
+              "correct": 101,
+              "wrong": 9,
+              "unknown": 0,
+              "groups": 77,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/cross/AlicesAdventuresInWonderland": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 51,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 51,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "LesTravailleursDeLaMer/mixed/AlicesAdventuresInWonderland": {
+              "compatibleGold": 141,
+              "closedGroups": 107,
+              "baselineCorrect": 101,
+              "baselineWrong": 9,
+              "baselineUnknown": 0,
+              "baselineGroups": 77,
+              "correct": 102,
+              "wrong": 9,
+              "unknown": 0,
+              "groups": 78,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 1,
+              "addedCorrect": [
+                [
+                  [
+                    "LesTravailleursDeLaMer",
+                    40
+                  ],
+                  [
+                    "LesTravailleursDeLaMer",
+                    39
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/natural": {
+              "compatibleGold": 145,
+              "closedGroups": 85,
+              "baselineCorrect": 74,
+              "baselineWrong": 4,
+              "baselineUnknown": 3,
+              "baselineGroups": 48,
+              "correct": 75,
+              "wrong": 4,
+              "unknown": 3,
+              "groups": 48,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/source-omissions": {
+              "compatibleGold": 119,
+              "closedGroups": 71,
+              "baselineCorrect": 64,
+              "baselineWrong": 5,
+              "baselineUnknown": 2,
+              "baselineGroups": 40,
+              "correct": 64,
+              "wrong": 5,
+              "unknown": 2,
+              "groups": 40,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/target-omissions": {
+              "compatibleGold": 123,
+              "closedGroups": 66,
+              "baselineCorrect": 63,
+              "baselineWrong": 6,
+              "baselineUnknown": 4,
+              "baselineGroups": 40,
+              "correct": 64,
+              "wrong": 6,
+              "unknown": 4,
+              "groups": 40,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/cross/Emma": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 54,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 54,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/mixed/Emma": {
+              "compatibleGold": 145,
+              "closedGroups": 85,
+              "baselineCorrect": 73,
+              "baselineWrong": 21,
+              "baselineUnknown": 3,
+              "baselineGroups": 47,
+              "correct": 74,
+              "wrong": 21,
+              "unknown": 3,
+              "groups": 47,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/cross/LesTravailleursDeLaMer": {
+              "compatibleGold": 0,
+              "closedGroups": 0,
+              "baselineCorrect": 0,
+              "baselineWrong": 42,
+              "baselineUnknown": 0,
+              "baselineGroups": 0,
+              "correct": 0,
+              "wrong": 42,
+              "unknown": 0,
+              "groups": 0,
+              "gainedCorrect": 0,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "AlicesAdventuresInWonderland/mixed/LesTravailleursDeLaMer": {
+              "compatibleGold": 145,
+              "closedGroups": 85,
+              "baselineCorrect": 74,
+              "baselineWrong": 11,
+              "baselineUnknown": 2,
+              "baselineGroups": 48,
+              "correct": 75,
+              "wrong": 11,
+              "unknown": 2,
+              "groups": 48,
+              "gainedCorrect": 1,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 0,
+              "addedCorrect": [
+                [
+                  [
+                    "AlicesAdventuresInWonderland",
+                    55
+                  ],
+                  [
+                    "AlicesAdventuresInWonderland",
+                    74
+                  ]
+                ]
+              ],
+              "addedWrong": [],
+              "addedUnknown": [],
+              "gainedWithDevelopmentTextRepeat": 0
+            }
+          }
+        }
+      },
+      "guards": {
+        "guardSha256": "14b5939ecc426133e287799864d33a97e4475a878dc549b455ac8e9df5b0e189",
+        "audit": {
+          "regionInputSha256": "1850a8b58dc226ddfd2c1de8d2638fbee1a337071a89cab272575b31fa572939",
+          "vectorSha256": "813c708347f112b9cce5767fa9483bfd2b92036fe4c878f67ce068f250c874a6",
+          "uniqueVectors": 772,
+          "truncatedVectors": 0
+        },
+        "results": {
+          "stricterResidualLexical": {
+            "totals": {
+              "compatibleGold": 1978,
+              "closedGroups": 1283,
+              "baselineCorrect": 1191,
+              "baselineWrong": 413,
+              "baselineUnknown": 32,
+              "baselineGroups": 834,
+              "correct": 1202,
+              "wrong": 413,
+              "unknown": 32,
+              "groups": 841,
+              "gainedCorrect": 11,
+              "newWrong": 0,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 7,
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "cases": {
+              "Emma/natural": {
+                "compatibleGold": 134,
+                "closedGroups": 84,
+                "baselineCorrect": 77,
+                "baselineWrong": 8,
+                "baselineUnknown": 3,
+                "baselineGroups": 53,
+                "correct": 78,
+                "wrong": 8,
+                "unknown": 3,
+                "groups": 54,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "Emma",
+                      56
+                    ],
+                    [
+                      "Emma",
+                      42
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/source-omissions": {
+                "compatibleGold": 117,
+                "closedGroups": 70,
+                "baselineCorrect": 70,
+                "baselineWrong": 7,
+                "baselineUnknown": 2,
+                "baselineGroups": 47,
+                "correct": 70,
+                "wrong": 7,
+                "unknown": 2,
+                "groups": 47,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/target-omissions": {
+                "compatibleGold": 116,
+                "closedGroups": 70,
+                "baselineCorrect": 66,
+                "baselineWrong": 7,
+                "baselineUnknown": 3,
+                "baselineGroups": 45,
+                "correct": 66,
+                "wrong": 7,
+                "unknown": 3,
+                "groups": 45,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/cross/LesTravailleursDeLaMer": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 41,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 41,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/mixed/LesTravailleursDeLaMer": {
+                "compatibleGold": 134,
+                "closedGroups": 84,
+                "baselineCorrect": 77,
+                "baselineWrong": 13,
+                "baselineUnknown": 4,
+                "baselineGroups": 53,
+                "correct": 77,
+                "wrong": 13,
+                "unknown": 4,
+                "groups": 53,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/cross/AlicesAdventuresInWonderland": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 48,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 48,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/mixed/AlicesAdventuresInWonderland": {
+                "compatibleGold": 134,
+                "closedGroups": 84,
+                "baselineCorrect": 77,
+                "baselineWrong": 15,
+                "baselineUnknown": 3,
+                "baselineGroups": 53,
+                "correct": 78,
+                "wrong": 15,
+                "unknown": 3,
+                "groups": 54,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "Emma",
+                      56
+                    ],
+                    [
+                      "Emma",
+                      42
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/natural": {
+                "compatibleGold": 141,
+                "closedGroups": 107,
+                "baselineCorrect": 101,
+                "baselineWrong": 4,
+                "baselineUnknown": 1,
+                "baselineGroups": 77,
+                "correct": 102,
+                "wrong": 4,
+                "unknown": 1,
+                "groups": 78,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      40
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      39
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/source-omissions": {
+                "compatibleGold": 123,
+                "closedGroups": 89,
+                "baselineCorrect": 84,
+                "baselineWrong": 8,
+                "baselineUnknown": 1,
+                "baselineGroups": 61,
+                "correct": 85,
+                "wrong": 8,
+                "unknown": 1,
+                "groups": 62,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      40
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      39
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/target-omissions": {
+                "compatibleGold": 120,
+                "closedGroups": 89,
+                "baselineCorrect": 90,
+                "baselineWrong": 6,
+                "baselineUnknown": 1,
+                "baselineGroups": 69,
+                "correct": 91,
+                "wrong": 6,
+                "unknown": 1,
+                "groups": 70,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      40
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      39
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/cross/Emma": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 44,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 44,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/mixed/Emma": {
+                "compatibleGold": 141,
+                "closedGroups": 107,
+                "baselineCorrect": 100,
+                "baselineWrong": 9,
+                "baselineUnknown": 0,
+                "baselineGroups": 76,
+                "correct": 101,
+                "wrong": 9,
+                "unknown": 0,
+                "groups": 77,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      40
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      39
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/cross/AlicesAdventuresInWonderland": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 51,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 51,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/mixed/AlicesAdventuresInWonderland": {
+                "compatibleGold": 141,
+                "closedGroups": 107,
+                "baselineCorrect": 101,
+                "baselineWrong": 9,
+                "baselineUnknown": 0,
+                "baselineGroups": 77,
+                "correct": 102,
+                "wrong": 9,
+                "unknown": 0,
+                "groups": 78,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      40
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      39
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/natural": {
+                "compatibleGold": 145,
+                "closedGroups": 85,
+                "baselineCorrect": 74,
+                "baselineWrong": 4,
+                "baselineUnknown": 3,
+                "baselineGroups": 48,
+                "correct": 75,
+                "wrong": 4,
+                "unknown": 3,
+                "groups": 48,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/source-omissions": {
+                "compatibleGold": 119,
+                "closedGroups": 71,
+                "baselineCorrect": 64,
+                "baselineWrong": 5,
+                "baselineUnknown": 2,
+                "baselineGroups": 40,
+                "correct": 64,
+                "wrong": 5,
+                "unknown": 2,
+                "groups": 40,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/target-omissions": {
+                "compatibleGold": 123,
+                "closedGroups": 66,
+                "baselineCorrect": 63,
+                "baselineWrong": 6,
+                "baselineUnknown": 4,
+                "baselineGroups": 40,
+                "correct": 64,
+                "wrong": 6,
+                "unknown": 4,
+                "groups": 40,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/cross/Emma": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 54,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 54,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/mixed/Emma": {
+                "compatibleGold": 145,
+                "closedGroups": 85,
+                "baselineCorrect": 73,
+                "baselineWrong": 21,
+                "baselineUnknown": 3,
+                "baselineGroups": 47,
+                "correct": 74,
+                "wrong": 21,
+                "unknown": 3,
+                "groups": 47,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/cross/LesTravailleursDeLaMer": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 42,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 42,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/mixed/LesTravailleursDeLaMer": {
+                "compatibleGold": 145,
+                "closedGroups": 85,
+                "baselineCorrect": 74,
+                "baselineWrong": 11,
+                "baselineUnknown": 2,
+                "baselineGroups": 48,
+                "correct": 75,
+                "wrong": 11,
+                "unknown": 2,
+                "groups": 48,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              }
+            }
+          },
+          "twoBracketLexical": {
+            "totals": {
+              "compatibleGold": 1978,
+              "closedGroups": 1283,
+              "baselineCorrect": 1191,
+              "baselineWrong": 413,
+              "baselineUnknown": 32,
+              "baselineGroups": 834,
+              "correct": 1215,
+              "wrong": 420,
+              "unknown": 32,
+              "groups": 847,
+              "gainedCorrect": 24,
+              "newWrong": 7,
+              "newUnknown": 0,
+              "lostCorrect": 0,
+              "gainedGroups": 13,
+              "gainedWithDevelopmentTextRepeat": 0
+            },
+            "cases": {
+              "Emma/natural": {
+                "compatibleGold": 134,
+                "closedGroups": 84,
+                "baselineCorrect": 77,
+                "baselineWrong": 8,
+                "baselineUnknown": 3,
+                "baselineGroups": 53,
+                "correct": 77,
+                "wrong": 9,
+                "unknown": 3,
+                "groups": 52,
+                "gainedCorrect": 0,
+                "newWrong": 1,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": -1,
+                "addedCorrect": [],
+                "addedWrong": [
+                  [
+                    [
+                      "Emma",
+                      68
+                    ],
+                    [
+                      "Emma",
+                      51
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/source-omissions": {
+                "compatibleGold": 117,
+                "closedGroups": 70,
+                "baselineCorrect": 70,
+                "baselineWrong": 7,
+                "baselineUnknown": 2,
+                "baselineGroups": 47,
+                "correct": 70,
+                "wrong": 8,
+                "unknown": 2,
+                "groups": 46,
+                "gainedCorrect": 0,
+                "newWrong": 1,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": -1,
+                "addedCorrect": [],
+                "addedWrong": [
+                  [
+                    [
+                      "Emma",
+                      68
+                    ],
+                    [
+                      "Emma",
+                      51
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/target-omissions": {
+                "compatibleGold": 116,
+                "closedGroups": 70,
+                "baselineCorrect": 66,
+                "baselineWrong": 7,
+                "baselineUnknown": 3,
+                "baselineGroups": 45,
+                "correct": 66,
+                "wrong": 8,
+                "unknown": 3,
+                "groups": 44,
+                "gainedCorrect": 0,
+                "newWrong": 1,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": -1,
+                "addedCorrect": [],
+                "addedWrong": [
+                  [
+                    [
+                      "Emma",
+                      68
+                    ],
+                    [
+                      "Emma",
+                      51
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/cross/LesTravailleursDeLaMer": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 41,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 41,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/mixed/LesTravailleursDeLaMer": {
+                "compatibleGold": 134,
+                "closedGroups": 84,
+                "baselineCorrect": 77,
+                "baselineWrong": 13,
+                "baselineUnknown": 4,
+                "baselineGroups": 53,
+                "correct": 77,
+                "wrong": 14,
+                "unknown": 4,
+                "groups": 52,
+                "gainedCorrect": 0,
+                "newWrong": 1,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": -1,
+                "addedCorrect": [],
+                "addedWrong": [
+                  [
+                    [
+                      "Emma",
+                      68
+                    ],
+                    [
+                      "Emma",
+                      51
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/cross/AlicesAdventuresInWonderland": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 48,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 48,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "Emma/mixed/AlicesAdventuresInWonderland": {
+                "compatibleGold": 134,
+                "closedGroups": 84,
+                "baselineCorrect": 77,
+                "baselineWrong": 15,
+                "baselineUnknown": 3,
+                "baselineGroups": 53,
+                "correct": 77,
+                "wrong": 16,
+                "unknown": 3,
+                "groups": 52,
+                "gainedCorrect": 0,
+                "newWrong": 1,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": -1,
+                "addedCorrect": [],
+                "addedWrong": [
+                  [
+                    [
+                      "Emma",
+                      68
+                    ],
+                    [
+                      "Emma",
+                      51
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/natural": {
+                "compatibleGold": 141,
+                "closedGroups": 107,
+                "baselineCorrect": 101,
+                "baselineWrong": 4,
+                "baselineUnknown": 1,
+                "baselineGroups": 77,
+                "correct": 103,
+                "wrong": 4,
+                "unknown": 1,
+                "groups": 79,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      76
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      78
+                    ]
+                  ],
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      106
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      113
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/source-omissions": {
+                "compatibleGold": 123,
+                "closedGroups": 89,
+                "baselineCorrect": 84,
+                "baselineWrong": 8,
+                "baselineUnknown": 1,
+                "baselineGroups": 61,
+                "correct": 84,
+                "wrong": 8,
+                "unknown": 1,
+                "groups": 61,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/target-omissions": {
+                "compatibleGold": 120,
+                "closedGroups": 89,
+                "baselineCorrect": 90,
+                "baselineWrong": 6,
+                "baselineUnknown": 1,
+                "baselineGroups": 69,
+                "correct": 90,
+                "wrong": 8,
+                "unknown": 1,
+                "groups": 67,
+                "gainedCorrect": 0,
+                "newWrong": 2,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": -2,
+                "addedCorrect": [],
+                "addedWrong": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      66
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      64
+                    ]
+                  ],
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      119
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      125
+                    ]
+                  ]
+                ],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/cross/Emma": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 44,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 44,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/mixed/Emma": {
+                "compatibleGold": 141,
+                "closedGroups": 107,
+                "baselineCorrect": 100,
+                "baselineWrong": 9,
+                "baselineUnknown": 0,
+                "baselineGroups": 76,
+                "correct": 102,
+                "wrong": 9,
+                "unknown": 0,
+                "groups": 78,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      76
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      78
+                    ]
+                  ],
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      106
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      113
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/cross/AlicesAdventuresInWonderland": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 51,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 51,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "LesTravailleursDeLaMer/mixed/AlicesAdventuresInWonderland": {
+                "compatibleGold": 141,
+                "closedGroups": 107,
+                "baselineCorrect": 101,
+                "baselineWrong": 9,
+                "baselineUnknown": 0,
+                "baselineGroups": 77,
+                "correct": 103,
+                "wrong": 9,
+                "unknown": 0,
+                "groups": 79,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 2,
+                "addedCorrect": [
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      76
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      78
+                    ]
+                  ],
+                  [
+                    [
+                      "LesTravailleursDeLaMer",
+                      106
+                    ],
+                    [
+                      "LesTravailleursDeLaMer",
+                      113
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/natural": {
+                "compatibleGold": 145,
+                "closedGroups": 85,
+                "baselineCorrect": 74,
+                "baselineWrong": 4,
+                "baselineUnknown": 3,
+                "baselineGroups": 48,
+                "correct": 79,
+                "wrong": 4,
+                "unknown": 3,
+                "groups": 52,
+                "gainedCorrect": 5,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 4,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      22
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      28
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      46
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      57
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      72
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      89
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      121
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/source-omissions": {
+                "compatibleGold": 119,
+                "closedGroups": 71,
+                "baselineCorrect": 64,
+                "baselineWrong": 5,
+                "baselineUnknown": 2,
+                "baselineGroups": 40,
+                "correct": 65,
+                "wrong": 5,
+                "unknown": 2,
+                "groups": 41,
+                "gainedCorrect": 1,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      89
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      121
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/target-omissions": {
+                "compatibleGold": 123,
+                "closedGroups": 66,
+                "baselineCorrect": 63,
+                "baselineWrong": 6,
+                "baselineUnknown": 4,
+                "baselineGroups": 40,
+                "correct": 65,
+                "wrong": 6,
+                "unknown": 4,
+                "groups": 41,
+                "gainedCorrect": 2,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 1,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      72
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/cross/Emma": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 54,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 54,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/mixed/Emma": {
+                "compatibleGold": 145,
+                "closedGroups": 85,
+                "baselineCorrect": 73,
+                "baselineWrong": 21,
+                "baselineUnknown": 3,
+                "baselineGroups": 47,
+                "correct": 78,
+                "wrong": 21,
+                "unknown": 3,
+                "groups": 51,
+                "gainedCorrect": 5,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 4,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      22
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      28
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      46
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      57
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      72
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      89
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      121
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/cross/LesTravailleursDeLaMer": {
+                "compatibleGold": 0,
+                "closedGroups": 0,
+                "baselineCorrect": 0,
+                "baselineWrong": 42,
+                "baselineUnknown": 0,
+                "baselineGroups": 0,
+                "correct": 0,
+                "wrong": 42,
+                "unknown": 0,
+                "groups": 0,
+                "gainedCorrect": 0,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 0,
+                "addedCorrect": [],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              },
+              "AlicesAdventuresInWonderland/mixed/LesTravailleursDeLaMer": {
+                "compatibleGold": 145,
+                "closedGroups": 85,
+                "baselineCorrect": 74,
+                "baselineWrong": 11,
+                "baselineUnknown": 2,
+                "baselineGroups": 48,
+                "correct": 79,
+                "wrong": 11,
+                "unknown": 2,
+                "groups": 52,
+                "gainedCorrect": 5,
+                "newWrong": 0,
+                "newUnknown": 0,
+                "lostCorrect": 0,
+                "gainedGroups": 4,
+                "addedCorrect": [
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      22
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      28
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      46
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      57
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      72
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      55
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      74
+                    ]
+                  ],
+                  [
+                    [
+                      "AlicesAdventuresInWonderland",
+                      89
+                    ],
+                    [
+                      "AlicesAdventuresInWonderland",
+                      121
+                    ]
+                  ]
+                ],
+                "addedWrong": [],
+                "addedUnknown": [],
+                "gainedWithDevelopmentTextRepeat": 0
+              }
+            }
+          }
+        }
+      },
+      "intactNatural": {
+        "compatibleGold": 420,
+        "closedGroups": 276,
+        "baselineCorrect": 252,
+        "baselineWrong": 16,
+        "baselineUnknown": 7,
+        "baselineGroups": 178,
+        "correct": 255,
+        "wrong": 16,
+        "unknown": 7,
+        "groups": 180,
+        "gainedCorrect": 3,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 2,
+        "gainedWithDevelopmentTextRepeat": 0
+      },
+      "uniqueAddedCompatibleEdges": 3
+    }
+  }
+}
