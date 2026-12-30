@@ -269,8 +269,20 @@ relative مَا and مَنْ after a quantifier. In an unpunctuated phrase such
 as وكل كتاب من الكتب, the singular and definite genitive plural must
 share a lemma to support the partitive reading. The stored preposition
 is مِنْ in isolation. In فِي كُلِّ أَلْفِ سَنَةٍ, both the numeral and the
-singular unit of time must have suitable genitive readings. The 23 development phrases come from the same
-edition and do not measure accuracy on unseen texts.
+singular unit of time must have suitable genitive readings.
+
+In عَنْ عَقِيدَةِ كُلِّ فِرْقَةٍ, both عَقِيدَةِ and كُلِّ govern a genitive
+complement. The reader checks the outer noun for genitive case and a
+separate or attached preposition before removing tanwin. A following
+adjective can take the genitive when it agrees with the indefinite
+singular complement in gender and number.
+
+In sections 26.9 and 26.10, the stored analysis treats القبلة as a
+proper name. Nearby prayer vocabulary and expressions such as جهة القبلة
+support قِبْلَة (direction of prayer). The reader keeps the stored case
+and leaves a selected قُبْلَة (kiss) intact. These cues are heuristic.
+The 28 quantified phrases and six occurrences of القبلة come from the
+same edition. One occurrence appears in both sets.
 
 ### Arabic particles and verb mood
 

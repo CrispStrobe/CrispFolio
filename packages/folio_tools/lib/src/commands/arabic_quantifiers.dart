@@ -63,6 +63,8 @@ int _quantifierReading(
 
   final isPartitive = partitive();
 
+  // The governor may be one noun further left, as in عن عقيدة كل فرقة.
+  int outerIndex = -1;
   int preposition = -1;
   String ending;
   if (surface == 'لكل') {
@@ -74,6 +76,27 @@ int _quantifierReading(
     if (fixed != null && fixed != prep) return -1;
     preposition = readings(head - 1).indexWhere((c) => c['pos'] == 'prep' && c['diac'] == prep);
     if (preposition < 0) return -1;
+    ending = 'g';
+  } else if (surface == 'كل' && before.isNotEmpty && particle == null) {
+    final candidates = readings(head - 1);
+    final choice = selected(head - 1);
+    final outer = _firstArabicReading(before, candidates, choice);
+    if (outer == null || outer['pos'] != 'noun' || outer['cas'] != 'g') return -1;
+    final governor = joined(head - 2) ? _constructPreps[text.value(head - 2)] : null;
+    if (governor != null) {
+      final fixed = selected(head - 2);
+      if (fixed != null && fixed != governor) return -1;
+      preposition = readings(
+        head - 2,
+      ).indexWhere((c) => c['pos'] == 'prep' && c['diac'] == governor);
+      if (preposition < 0) return -1;
+    } else {
+      final prefix = _attachedPrep.firstMatch(outer['diac'] as String);
+      final lex = outer['lex'];
+      if (prefix == null || lex is! String || lex.startsWith(prefix[1]![0])) return -1;
+    }
+    outerIndex = _constructIndex(before, candidates, outer);
+    if (outerIndex < 0 || (choice != null && choice != candidates[outerIndex]['diac'])) return -1;
     ending = 'g';
   } else if (surface == 'كل' && particle != null && neighbor(head - 1)?['diac'] == particle.$1) {
     ending = 'a';
@@ -132,6 +155,12 @@ int _quantifierReading(
   );
   if (h < 0) return -1;
 
+  int governingIndex() {
+    if (token == head) return h;
+    if (token == head - 1 && outerIndex >= 0) return outerIndex;
+    return preposition;
+  }
+
   final list = readings(right);
   final fixed = selected(right);
   final noun = _firstArabicReading(word, list, fixed);
@@ -161,11 +190,17 @@ int _quantifierReading(
     if (n < 0 || u < 0) return -1;
     if (token == unit) return u;
     if (token == right) return n;
-    return token == head ? h : preposition;
+    return governingIndex();
   }
-  if (token == right + 1 && !isPartitive) return -1;
+
   int index;
-  if (word == 'ما' || word == 'من') {
+  if (other && prep != null && word == 'الله') {
+    index = list.indexWhere(
+      (c) => c['pos'] == 'noun_prop' && c['cas'] == 'g' && c['diac'] == 'اللَّٰهِ',
+    );
+  } else if (other && prep != null && word == 'القبلة') {
+    index = _prayerDirection(pack, right, list, joined);
+  } else if (word == 'ما' || word == 'من') {
     if (!joined(right)) return -1;
     final predicate = neighbor(right + 1);
     if (predicate?['pos'] != 'verb' &&
@@ -197,8 +232,84 @@ int _quantifierReading(
     }
   }
   if (index < 0 || (fixed != null && list[index]['diac'] != fixed)) return -1;
+  if (token == right + 1 && !isPartitive) {
+    // A following adjective must agree with the singular indefinite noun.
+    if (outerIndex < 0 ||
+        noun['pos'] != 'noun' ||
+        noun['num'] != 's' ||
+        noun['gen'] == null ||
+        !(list[index]['diac'] as String).endsWith('ٍ')) {
+      return -1;
+    }
+    final adj = _firstArabicReading(text.value(token), forms, null);
+    if (adj == null ||
+        adj['pos'] != 'adj' ||
+        adj['gen'] != noun['gen'] ||
+        adj['num'] != 's' ||
+        adj['lex'] == null) {
+      return -1;
+    }
+    final form = adj['diac'] as String;
+    if (!form.endsWith('ٌ')) return -1;
+    final target = '${form.substring(0, form.length - 1)}ٍ';
+    return forms.indexWhere(
+      (c) =>
+          c['diac'] == target &&
+          c['cas'] == 'g' &&
+          const ['lex', 'root', 'pos', 'num', 'gen'].every((k) => c[k] == adj[k]),
+    );
+  }
   if (token == right + 1) {
     return forms.indexWhere((c) => c['pos'] == 'prep' && c['diac'] == 'مِنْ');
   }
-  return token == right ? index : (token == head ? h : preposition);
+  return token == right ? index : governingIndex();
+}
+
+// Preserve the stored case. Distinguish the direction of prayer from a
+// kiss only with nearby prayer vocabulary or legal discussion of direction.
+int _prayerDirection(Pack pack, int token, List<Json> forms, bool Function(int) joined) {
+  final text = pack.layer('text')!;
+  final top = _firstArabicReading(text.value(token), forms, null);
+  if (top == null || top['pos'] != 'noun_prop' || top['lex'] != 'قبلة') return -1;
+  final ending = switch (top['cas']) {
+    'g' => 'ِ',
+    'n' => 'ُ',
+    'a' => 'َ',
+    _ => null,
+  };
+  if (ending == null) return -1;
+  bool supported() {
+    for (final step in [-1, 1]) {
+      var at = token;
+      for (var distance = 1; distance <= 6; distance++) {
+        if (!joined(step < 0 ? at - 1 : at)) break;
+        at += step;
+        final word = text.value(at);
+        if (const {'الصلاة', 'يصلي', 'نصلي', 'الكعبة', 'المحراب'}.contains(word)) {
+          return true;
+        }
+        if (step < 0 &&
+            distance == 1 &&
+            const {'لمعرفة', 'بدلائل', 'اتجاه', 'جهة', 'استقبال', 'تحديد'}.contains(word)) {
+          return true;
+        }
+        if (step < 0 &&
+            distance == 2 &&
+            text.value(token - 1) == 'في' &&
+            const {'المجتهد', 'كالمجتهد', 'المقلد', 'فالمقلد'}.contains(word)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  if (!supported()) return -1;
+  return forms.indexWhere(
+    (c) =>
+        c['pos'] == 'noun' &&
+        c['lex'] == 'قِبْلَة' &&
+        c['cas'] == top['cas'] &&
+        c['diac'] == 'القِبْلَة$ending',
+  );
 }
