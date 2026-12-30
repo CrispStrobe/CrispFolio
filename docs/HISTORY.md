@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Web Settings now shows the running build and a Hard reset button. A [direct recovery link](https://crispstrobe.github.io/CrispFolio/readings/update/index.html?reset=1) also works for readers installed before the button existed. Reset activates a new copy of the app shell while leaving user data in place.
+
 - Activated 17 Middle Dutch readings from 16 sources after [checking their grants and published files](https://github.com/CrispStrobe/CrispFolio/actions/runs/52809045852). Their 116,945 passages include two transitional prints and two historical critical transcriptions.
 
 - Bundled the glyphs used by the simplified Chinese, traditional Chinese, Japanese and Korean edition titles in two small font subsets. The reader smoke test reopens both edition menus offline and checks for missing fallback requests.

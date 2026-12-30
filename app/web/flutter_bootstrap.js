@@ -27,6 +27,7 @@ async function registerReader() {
   if (registration?.scope === scope &&
       [registration.active, registration.installing, registration.waiting].some(worker =>
         worker?.scriptURL === scope + 'sw.js?reload=1' ||
+        worker?.scriptURL?.startsWith(scope + 'sw.js?reset=') ||
         worker?.scriptURL === scope + 'sw.js?reload=0')) return registration;
   return workers.register('./sw.js', {scope: './', updateViaCache: 'none'});
 }

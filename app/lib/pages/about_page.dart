@@ -24,11 +24,20 @@ const _web = 'https://crispstrobe.github.io';
 Future<void> openAbout(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
 
-Future<void> _hardReload(BuildContext context) async {
+String get readerBuild {
+  final stamp = _built.replaceFirst('T', ' ').replaceFirst('Z', ' UTC');
+  return stamp.isEmpty ? 'Version $_version' : 'Version $_version · $stamp';
+}
+
+Future<void> reloadReader(BuildContext context, {bool reset = false}) async {
   final here = Uri.base;
   final url = here
       .resolve('readings/update/index.html')
-      .replace(queryParameters: {'reload': DateTime.now().millisecondsSinceEpoch.toString()});
+      .replace(
+        queryParameters: {
+          (reset ? 'reset' : 'reload'): DateTime.now().millisecondsSinceEpoch.toString(),
+        },
+      );
   try {
     // The worker always passes readings/ through to the network. Stay in
     // the working offline reader unless the recovery page is reachable.
@@ -54,7 +63,6 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
-    final stamp = _built.replaceFirst('T', ' ').replaceFirst('Z', ' UTC');
     Widget text(String s) => SelectableText(s, style: theme.bodyMedium);
     return PageFrame(
       title: tr('About CrispFolio'),
@@ -68,10 +76,7 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('CrispFolio', style: theme.titleLarge),
-                  Text(
-                    stamp.isEmpty ? 'Version $_version' : 'Version $_version · $stamp',
-                    style: theme.bodySmall,
-                  ),
+                  Text(readerBuild, style: theme.bodySmall),
                   Text(tr('Read, search and compare classical texts')),
                 ],
               ),
@@ -82,7 +87,7 @@ class AboutPage extends StatelessWidget {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(
-              onPressed: () => _hardReload(context),
+              onPressed: () => reloadReader(context),
               icon: const Icon(Icons.refresh),
               label: Text(tr('Hard reload')),
             ),

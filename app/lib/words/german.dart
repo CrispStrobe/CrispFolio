@@ -514,6 +514,9 @@ const german = {
   "In {0}, linked words are grouped by lemma or, if absent, by stem. The 100 most common forms are omitted from a phrase when another form remains.": "Die verknüpften Wörter in „{0}“ werden nach Lemma gruppiert, bei fehlendem Lemma nach Stamm. Die App lässt die 100 häufigsten Wortformen weg, sofern mindestens eine andere Form in der Wortgruppe verbleibt.",
   "The {0} most frequent groups show their most common spelling. Select one to see up to {1} distinct passage references.": "Für die {0} häufigsten Gruppen erscheint jeweils die häufigste Schreibweise. Wählen Sie eine Gruppe aus, um bis zu {1} verschiedene Textstellen zu sehen.",
 
+  'Hard reset': 'App zurücksetzen',
+  'Reinstall the web app and keep your texts, notes and settings.':
+      'Web-App neu installieren. Texte, Notizen und Einstellungen bleiben erhalten.',
   'Hard reload': 'Vollständig neu laden',
   'Could not reload CrispFolio. Check your connection.':
       'CrispFolio konnte nicht neu geladen werden. Prüfen Sie Ihre Internetverbindung.',

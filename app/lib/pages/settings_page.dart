@@ -37,6 +37,24 @@ class SettingsPage extends StatelessWidget {
     return PageFrame(
       title: tr('Settings'),
       children: [
+        if (kIsWeb) ...[
+          Wrap(
+            spacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => reloadReader(context, reset: true),
+                icon: const Icon(Icons.restart_alt),
+                label: Text(tr('Hard reset')),
+              ),
+              Text(readerBuild, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
+          Text(
+            tr('Reinstall the web app and keep your texts, notes and settings.'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
         SectionTitle(tr('Text size')),
         Slider(
           value: shelf.textSize.clamp(14, 34),

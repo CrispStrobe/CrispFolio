@@ -125,6 +125,8 @@ try {
   }
   console.log('Both worker entry points match', commit);
   await tap('Settings', 'tab');
+  await expectText('Hard reset');
+  await expectText(version.gitHash);
   await page.mouse.move(640, 625);
   for (let i = 0; i < 6 && !(await tree()).includes('Model catalogue'); i++) {
     await page.mouse.wheel(0, 360);
@@ -354,6 +356,8 @@ try {
   assert.ok(probe.greetings > 0, 'No stale worker started');
   assert.equal(probe.jobs, 0, 'An obsolete worker received user data');
   await tap('Settings', 'tab');
+  await expectText('Hard reset');
+  await expectText(version.gitHash);
   await page.mouse.move(640, 625);
   for (let i = 0; i < 28 && !(await tree()).includes('About CrispFolio and Impressum'); i++) {
     await page.mouse.wheel(0, 420);
