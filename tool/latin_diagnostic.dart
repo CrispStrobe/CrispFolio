@@ -95,7 +95,20 @@ class _Report {
   };
 }
 
-void main(List<String> files) {
+/// Only use complete, text-identical predictions with matching word boundaries.
+List<Map<String, dynamic>>? alignedLatinTokens(List<String> words, String prediction) {
+  final doc = jsonDecode(prediction) as Map<String, dynamic>;
+  if (doc['text'] != words.join(' ')) throw FormatException('Prediction text mismatch');
+  final tokens = (doc['tokens'] as List).cast<Map<String, dynamic>>();
+  if (tokens.length != words.length || words.indexed.any((e) => tokens[e.$1]['text'] != e.$2)) {
+    return null;
+  }
+  return tokens;
+}
+
+void main(List<String> args) {
+  final syntax = args.firstOrNull == '--syntax';
+  final files = syntax ? args.skip(1).toList() : args;
   if (files.isEmpty) throw ArgumentError('Supply .conllu files, one per evaluation split');
   for (final path in files) {
     final bytes = File(path).readAsBytesSync();
@@ -128,6 +141,23 @@ void main(List<String> files) {
       rows.add(row);
     }
     final book = Pack.open(b.build());
+    final aligned = <int, (List<Map<String, dynamic>>, int)>{};
+    var skipped = 0;
+    if (syntax) {
+      final predictions = File('$path.jsonl').readAsLinesSync();
+      if (predictions.length != book.passageCount) throw FormatException('Wrong prediction count');
+      for (final (p, line) in predictions.indexed) {
+        final start = book.start(p), end = book.end(p);
+        final tokens = alignedLatinTokens([for (var i = start; i < end; i++) rows[i][1]], line);
+        if (tokens == null) {
+          skipped++;
+          continue;
+        }
+        for (var i = start; i < end; i++) {
+          aligned[i] = (tokens, i - start);
+        }
+      }
+    }
     final reports = <String, _Report>{};
     final watch = Stopwatch()..start();
     for (final (token, row) in rows.indexed) {
@@ -142,7 +172,26 @@ void main(List<String> files) {
       final prior = latinReadingsAt(book, token, contextModel: false);
       final governed = latinReadingsAt(book, token, learned: false);
       final contextual = latinReadingsAt(book, token);
+      final predicted = switch (aligned[token]) {
+        (final tokens, final i) => rankLatinReadings(contextual, tokens, i),
+        null => contextual,
+      };
       for (final (score, features) in [('strict', strict), ('mapped', mapped)]) {
+        if (syntax) {
+          // Unaligned sentences retain the offline order in both denominators.
+          reports
+              .putIfAbsent('$score/syntax', _Report.new)
+              .add(
+                contextual,
+                contextual,
+                contextual,
+                predicted,
+                expected,
+                features,
+                false,
+                const [],
+              );
+        }
         for (final group in ['all', row[3]]) {
           reports
               .putIfAbsent('$score/$group', _Report.new)
@@ -163,6 +212,7 @@ void main(List<String> files) {
       jsonEncode({
         'file': File(path).uri.pathSegments.last,
         'sha256': sha256.convert(bytes).toString(),
+        if (syntax) 'skippedSentences': skipped,
         'elapsedMs': watch.elapsedMilliseconds,
         'scores': reports.map((k, r) => MapEntry(k, r.json())),
       }),
