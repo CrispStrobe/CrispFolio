@@ -29,8 +29,16 @@ Future<void> main(List<String> args) async {
   final counts = <String, int>{};
   final words = book.layer('text')!;
   final setim = <String, int>{};
+  final seas = <String>[];
+  var maria = 0;
   for (var t = 0; t < book.tokenCount; t++) {
     final word = words.value(t).toLowerCase();
+    if (word == 'maria') {
+      maria++;
+      if (latinReadingsAt(book, t).firstOrNull?.lemma == 'mare') {
+        seas.add(book.refs[book.passageOf(t)]);
+      }
+    }
     if (word == 'setim') {
       final readings = latinReadingsAt(book, t);
       final meaning = readings.length == 1 ? readings.single.pos : 'ambiguous';
@@ -39,6 +47,7 @@ Future<void> main(List<String> args) async {
     counts.update(word, (n) => n + 1, ifAbsent: () => 1);
   }
   stdout.writeln('Setim by occurrence: $setim');
+  stdout.writeln('Maria with mare first: ${seas.length}/$maria at ${seas.join(", ")}');
   var hit = 0, forms = 0, multiple = 0, hints = 0, links = 0;
   final missing = <String>[];
   for (final MapEntry(key: word, value: count) in counts.entries) {

@@ -55,7 +55,7 @@ use share-alike data and are outside the store build.
 
 ## Reading hints and German articles
 
-Word study and **All dictionaries** offer hints for 266 headwords in
+Word study and **All dictionaries** offer hints for 267 headwords in
 English, German and French. The interface language determines the gloss.
 A supplied gloss takes precedence. If the edition identifies a lemma,
 the reader restricts the hint to that lemma. For an unannotated word it
@@ -156,7 +156,7 @@ so that *stercora* reaches the same dictionary article. The reader also
 recognizes *Cyri*, *Menelaum* and *Jasonis*. The last two have name
 hints without links to articles about Greek mythology.
 
-The **Georges (de)** button links to 223 distinct entries in the external German
+The **Georges (de)** button links to 224 distinct entries in the external German
 dictionary. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -171,14 +171,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 382,307 (62.4%), including
-342,571 (56.0%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 382,795 (62.5%), including
+343,059 (56.0%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 38 additional name hints in English,
+Word and sentence study have 37 additional name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -191,7 +191,20 @@ The hints give conventional names and short descriptions. They cannot
 identify a particular person in a passage. *Judæ* keeps both *Juda* and
 *Judas* unless the edition resolves the lemma. When the edition marks
 *maria* as a common noun, the reader suppresses the hint for Mary.
-A mistaken proper-name prediction can still lead to an inappropriate hint.
+The capitalized *Maria* of Genesis 1:10 is the accusative plural of
+[*mare*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_030587).
+Word study puts “seas” first after *aquarum appellavit* and retains the
+personal name. The reader also looks for nearby evidence such as *inter
+maria* and *maria et flumina*. It stops at punctuation and passage
+boundaries. Without a cue, the personal name can still rank first even
+where the passage refers to seas.
+
+The coverage tool reports 54 occurrences of *Maria* or *maria* in
+the Vulgate. The local rule puts *mare* first in six of the seven
+reviewed sea passages, including Genesis 1:10. Nehemiah 9:6 still
+ranks the name first. The surrounding list uses punctuation that
+separates the word from the evidence for a plural reading. The six
+matched passages informed development of the rule.
 
 The CoNLL-U mode of `tool/latin_coverage.dart` reports how often these
 hints appear in lexical order. The counts below use the r2.14 test
@@ -200,16 +213,18 @@ only. A lemma matches if any candidate name agrees after Latin folding.
 
 | Corpus | Hints shown | Tagged as proper names | Proper names with matching lemma |
 |---|---:|---:|---:|
-| PROIEL | 104 | 95 | 95 |
-| Index Thomisticus | 6 | 4 | 4 |
+| PROIEL | 95 | 95 | 95 |
+| Index Thomisticus | 4 | 4 | 4 |
 | Perseus | 0 | 0 | 0 |
 
-All 11 word-class disagreements involve forms of *Iudaeus*. PROIEL
-labels five as nouns and four as adjectives. Index Thomisticus labels
-two as adjectives. The reader groups this term with names of peoples
-and gives both adjectival and nominal meanings. These counts do not
-measure whether the gloss fits a specific passage. The Perseus sample
-has no examples for evaluating this list.
+Previously, 11 extra hints came from treating *Iudaeus* as a proper
+name. PROIEL labels five of these forms as nouns and four as adjectives.
+Index Thomisticus labels two as adjectives. The reader now uses the
+separate WORDS noun and adjective paradigms. It accepts *Iudaei* as
+an edition-supplied noun lemma, while *Iudaea* retains its place-name
+reading. These examples informed the change. The counts measure which
+tokens receive name hints, not whether the reader always chooses the
+correct noun or adjective. Perseus has no examples for this list.
 
 ## Sentence glosses
 
@@ -236,13 +251,14 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 370,938 | 60.6% |
-| Additional WORDS glosses | 220,233 | 36.0% |
+| Built-in, first reading | 371,345 | 60.7% |
+| Additional WORDS glosses | 219,826 | 35.9% |
 | Combined | 591,171 | 96.6% |
 
-The built-in total includes 12,634 occurrences with a hint from the new
-biblical name list. WORDS fallbacks decreased by 22, so combined
-availability increased by 12,612 occurrences from 5cdef777.
+The built-in total includes 12,248 occurrences with a hint from the
+biblical name list. Moving *Iudaeus* out of that list reclassified 386
+occurrences. Glosses for *mare* moved 407 occurrences from WORDS to
+the built-in column. Combined availability stayed the same.
 This measures availability using unannotated lexical order, before
 context ranking. Word study can match a hint on a later reading, which
 explains its higher built-in count. Percentages are rounded independently.
@@ -474,7 +490,7 @@ for the rest of the sentence.
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
 | Lemma | 12,473 / 13,992 (89.1%) | 12,750 / 13,992 (91.1%) |
-| Lemma and selected features | 4,339 / 9,775 (44.4%) | 4,804 / 9,775 (49.1%) |
+| Lemma and selected features | 4,342 / 9,775 (44.4%) | 4,804 / 9,775 (49.1%) |
 | Vulgate lemma | 6,413 / 6,922 | 6,499 / 6,922 |
 | Other PROIEL lemma | 6,060 / 7,070 | 6,251 / 7,070 |
 
@@ -494,7 +510,7 @@ excluded 78 of 2,101 sentences (872 rows) for tokenization differences.
 | First reading on aligned sentences | Lexical order | With syntax |
 |---|---:|---:|
 | Lemma | 20,781 / 24,919 (83.4%) | 22,584 / 24,919 (90.6%) |
-| Lemma and selected features | 8,864 / 16,177 (54.8%) | 9,886 / 16,177 (61.1%) |
+| Lemma and selected features | 8,866 / 16,177 (54.8%) | 9,886 / 16,177 (61.1%) |
 
 Of 24,919 scored words, the model matched 23,833 part-of-speech tags,
 16,390 heads and 8,369 head–relation pairs. The low agreement on exact

@@ -25,7 +25,6 @@ const _names = <String, (String, String, String, String?)>{
   'Jerusalem': ('Jerusalem, the city', 'Jerusalem, die Stadt', 'Jérusalem, la ville', '024031'),
   'Jerosolyma': ('Jerusalem, the city', 'Jerusalem, die Stadt', 'Jérusalem, la ville', '023200'),
   'Moyses': ('Moses, leader of Israel', 'Mose, Anführer Israels', 'Moïse, chef d’Israël', '032239'),
-  'Judæus': ('Jewish, a Jew or Judean', 'jüdisch, Jude oder Judäer', 'juif, Juif ou Judéen', null),
   'Saul': ('Saul, a personal name', 'Saul, Personenname', 'Saül, nom de personne', '045042'),
   'Jacob': (
     'Jacob, also called Israel',
@@ -169,6 +168,7 @@ List<LatinHint> latinNameHints(
 }
 
 const _glosses = <String, (String, String, String, String?)>{
+  'mare': ('sea', 'Meer', 'mer', '030587'),
   'haereo': ('cling, be stuck', 'haften, feststecken', 'adhérer, rester fixé', '022637'),
   'heres': ('heir, heiress', 'Erbe, Erbin', 'héritier, héritière', '023041'),
   'reperio': ('find, discover', 'finden, entdecken', 'trouver, découvrir', '043313'),
@@ -513,6 +513,9 @@ const latinAmbiguousVerbs = {'dico', 'lego', 'appello', 'volo'};
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
+  'mariaSeas': ('mare', 'seas', 'Meere', 'mers', '030587'),
+  'judaeusNoun': ('Judæus', 'Jew or Judean', 'Jude oder Judäer', 'Juif ou Judéen', null),
+  'judaeusAdj': ('Judæus', 'Jewish or Judean', 'jüdisch oder judäisch', 'juif ou judéen', null),
   'interiusAdv': ('intra', 'further inside', 'weiter innen', 'plus à l’intérieur', '027270'),
   'velle': ('velle', 'want, be willing', 'wollen, bereit sein', 'vouloir, consentir', '054510'),
   'volare': ('volāre', 'fly', 'fliegen', 'voler dans les airs', '054509'),
@@ -550,10 +553,25 @@ LatinHint _setim(String pos, String language) {
   return (lemma: place ? 'Setim' : 'setim', gloss: gloss, article: null);
 }
 
+// Some editions cite the plural Iudaei as the noun lemma.
+List<LatinHint> latinClassHints(String word, String lemma, String? pos, String language) {
+  final key = fold(lemma, 'la');
+  if (key == 'mare' && fold(word, 'la') == 'maria' && (pos == 'noun' || pos == null)) {
+    return _localizedSenses(['mariaSeas'], language);
+  }
+  if (key != 'iudaeus' && key != 'iudaei') return const [];
+  return _localizedSenses([
+    if (pos == null || pos == 'noun') 'judaeusNoun',
+    if ((pos == null || pos == 'adj') && key == 'iudaeus') 'judaeusAdj',
+  ], language);
+}
+
 /// Keep morphological explanations and their senses together even when
 /// syntax reorders the readings. No article is chosen on frequency alone.
 String? latinSenseForReading(String word, LatinReading reading, String language) {
   final lemma = reading.lemma;
+  final specific = latinClassHints(word, lemma, reading.pos, language);
+  if (specific.isNotEmpty) return specific.single.gloss;
   if (lemma == 'intra' && reading.pos == 'adv' && reading.features == 'Degree=Cmp') {
     return _localizedSenses(['interiusAdv'], language).single.gloss;
   }
@@ -587,6 +605,19 @@ List<LatinHint> latinWordHints(
 }) {
   final surface = fold(word, 'la');
   final names = latinNameHints(readings, language, pos: pos, lemma: lemma);
+  if (lemma != null) {
+    final specific = latinClassHints(word, lemma, pos, language);
+    if (specific.isNotEmpty) return specific;
+  } else if (surface == 'maria' || surface.startsWith('iudae')) {
+    final specific = <LatinHint>{
+      for (final r in readings)
+        if (pos == null || r.pos == pos) ...latinClassHints(word, r.lemma, r.pos, language),
+    };
+    if (specific.isNotEmpty) {
+      final alternatives = latinNameHints(readings, language, pos: pos ?? 'name');
+      return names.isEmpty ? [...specific, ...alternatives] : [...names, ...specific];
+    }
+  }
   if (names.isNotEmpty) return names;
   // Zelo can itself be an oblique noun. Preserve both verbal entries
   // for zelatus, where the deponent can have active meaning.

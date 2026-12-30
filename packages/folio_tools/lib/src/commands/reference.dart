@@ -189,8 +189,16 @@ Future<Json> _define(Library library, Json a) async {
   String? pos,
   String? morphology,
 }) {
-  final first = readings.firstOrNull;
+  final first = pos == null
+      ? readings.firstOrNull
+      : readings.where((r) => r.pos == pos).firstOrNull;
   final key = lemma ?? first?.lemma ?? word;
+  if (lemma != null) {
+    final specific = latinClassHints(word, lemma, pos, language);
+    if (specific.isNotEmpty) {
+      return (lemma: lemma, text: specific.map((h) => h.gloss).join(' / '), words: false);
+    }
+  }
   final names = latinNameHints(readings, language, pos: pos, lemma: lemma);
   if (names.isNotEmpty) {
     return (lemma: key, text: names.map((h) => h.gloss).join(' / '), words: false);

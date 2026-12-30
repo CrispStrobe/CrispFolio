@@ -2,6 +2,43 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Maria can mean seas even when capitalized, and evidence stays in the phrase', () {
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'sample',
+              title: 'Sample',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'none',
+              source: 'none',
+              references: 'bible',
+            ),
+          )
+          ..passage('GEN.1.10')
+          ..token('aquarum', after: ' ')
+          ..token('appellavit', after: ' ')
+          ..token('Maria', after: '. ')
+          ..token('inter', after: '. ')
+          ..token('Maria', after: ' ')
+          ..token('Magdalene', after: '. ')
+          ..token('super', after: ' ')
+          ..passage('GEN.1.11')
+          ..token('maria', after: '. ')
+          ..token('maria', after: ' ')
+          ..token('et', after: ' ')
+          ..token('flumina');
+    final pack = Pack.open(builder.build());
+    final sea = latinReadingsAt(pack, 2);
+    expect(sea, unorderedEquals(latinReadings('Maria')));
+    expect(sea.first.lemma, 'mare');
+    expect(sea.first.features, 'Case=Acc|Number=Plur|Gender=Neut');
+    expect(latinWordHints('Maria', 'en', sea).map((h) => h.gloss), ['seas', 'Mary or Miriam']);
+    expect(latinReadingsAt(pack, 4), latinReadings('Maria'));
+    expect(latinReadingsAt(pack, 7), latinReadings('maria'));
+    expect(latinReadingsAt(pack, 8).first.lemma, 'mare');
+  });
+
   test('an attached conjunction ranks a competing mood without dropping readings', () {
     List<LatinReading> ranked(
       String word,

@@ -6,6 +6,19 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Genesis 1:10 ranks seas first and retains the personal name', (tester) async {
+    const source = 'Et congregationesque aquarum appellavit Maria.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'GEN 1:10', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.10');
+    await tapWord(tester, 'Maria');
+    final seas = find.text('mare · seas');
+    final name = find.text('Maria · Mary or Miriam');
+    expect(tester.getTopLeft(seas).dy, lessThan(tester.getTopLeft(name).dy));
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('word study identifies inflected Daniel without a dictionary download', (
     tester,
   ) async {
