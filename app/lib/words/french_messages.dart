@@ -899,6 +899,12 @@ const frenchMessages = {
       '{0} n’est pas en UTF-8. Enregistrez-le ou exportez-le en UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} est une archive d’un format inconnu',
   "Unsupported scan: {0}": "Format de scan non pris en charge : {0}",
+  'Unsupported dataset e-text': 'Texte numérique du jeu de données non pris en charge',
+  'The source has no readable text': 'La source ne contient aucun texte lisible',
+  'Different reader index revision': 'Révision différente de l’index de lecture',
+  'Incomplete reader index': 'Index de lecture incomplet',
+  'Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256':
+      'L’arabe classique nécessite CRISPNLP_AR_MANIFEST et CRISPNLP_AR_SHA256',
   "Too many pages": "Trop de pages",
   "Invalid page count: {0}": "Nombre de pages incorrect : {0}",
   "Invalid TIFF": "Fichier TIFF incorrect",

@@ -901,6 +901,12 @@ const germanMessages = {
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
   "Unsupported scan: {0}": "Unbekanntes Scanformat: {0}",
+  'Unsupported dataset e-text': 'Nicht unterstützter E-Text aus dem Datensatz',
+  'The source has no readable text': 'Die Quelle enthält keinen lesbaren Text',
+  'Different reader index revision': 'Abweichende Revision des Leseindex',
+  'Incomplete reader index': 'Unvollständiger Leseindex',
+  'Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256':
+      'Für klassisches Arabisch sind CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256 erforderlich',
   "Too many pages": "Zu viele Seiten",
   "Invalid page count: {0}": "Ungültige Seitenzahl: {0}",
   "Invalid TIFF": "Ungültige TIFF-Datei",

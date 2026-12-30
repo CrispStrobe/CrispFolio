@@ -913,6 +913,8 @@ const german = {
   '1 author': '1 Autor',
   '{0} authors': '{0} Autoren',
   'Catalogue': 'Katalog',
+  'Dataset catalogue': 'Katalog des Datensatzes',
+  'Matching collection authors': 'Passende Autoren aus den Sammlungen',
   'All sources': 'Alle Quellen',
   'All languages': 'Alle Sprachen',
   'Tier A · permissive': 'Stufe A · freizügige Lizenzen',

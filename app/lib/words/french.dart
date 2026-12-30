@@ -909,6 +909,8 @@ const french = {
   '1 author': '1 auteur',
   '{0} authors': '{0} auteurs',
   'Catalogue': 'Catalogue',
+  'Dataset catalogue': 'Catalogue du jeu de données',
+  'Matching collection authors': 'Auteurs correspondants dans les collections',
   'All sources': 'Toutes les sources',
   'All languages': 'Toutes les langues',
   'Tier A · permissive': 'Niveau A · licences permissives',
