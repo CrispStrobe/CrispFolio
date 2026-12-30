@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
+import '../parts/catalogue_facets.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
@@ -269,6 +270,14 @@ class _WorkPageState extends State<WorkPage> {
               child: _ReceptionLinksSection(workId: workRecord.id, links: links),
             ),
         ],
+        CatalogueFacetEvidence(
+          catalogueEvidenceFor(
+            work.variants
+                .where((t) => t.licence.availableInCorpus(forStore: storeBuild || shelf.forStore))
+                .map((t) => t.info),
+            forStore: storeBuild || shelf.forStore,
+          ),
+        ),
         WorkTexts(work),
         if (_related case final related?)
           FutureBuilder<List<(CorpusWork, CorpusText?)?>>(

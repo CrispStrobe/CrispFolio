@@ -14,6 +14,7 @@ import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../words/words.dart';
+import 'catalogue_facets.dart';
 import 'common.dart';
 import 'model_offer.dart';
 import 'paderborn_reading.dart';
@@ -342,139 +343,140 @@ class OfferTile extends StatelessWidget {
 
 /// Everything known about a text: scholarly provenance, technical identifiers,
 /// layers, annotations, and licence terms.
-Future<void> showAbout(
-  BuildContext context,
-  PackInfo info, {
-  int? words,
-  Pack? pack,
-}) => showDialog<void>(
-  context: context,
-  builder: (context) {
-    final theme = Theme.of(context).textTheme;
-    Widget line(String label, String value) => Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: theme.bodySmall),
-          SelectableText(value, style: theme.bodyMedium),
-        ],
-      ),
-    );
-    final layers = pack == null
-        ? const <String>[]
-        : [
-            for (final name in pack.layerNames)
-              if (name != 'after' && name != 'form' && name != 'word' && !name.endsWith('~')) name,
-          ];
-    final annCounts = <String, int>{};
-    if (pack != null) {
-      for (final a in pack.annotations) {
-        annCounts[a.type] = (annCounts[a.type] ?? 0) + 1;
+Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? pack}) {
+  final forStore = storeBuild || (ShelfScope.maybeRead(context)?.forStore ?? false);
+  final claims = catalogueEvidenceFor([info], forStore: forStore);
+  return showDialog<void>(
+    context: context,
+    builder: (context) {
+      final theme = Theme.of(context).textTheme;
+      Widget line(String label, String value) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: theme.bodySmall),
+            SelectableText(value, style: theme.bodyMedium),
+          ],
+        ),
+      );
+      final layers = pack == null
+          ? const <String>[]
+          : [
+              for (final name in pack.layerNames)
+                if (name != 'after' && name != 'form' && name != 'word' && !name.endsWith('~'))
+                  name,
+            ];
+      final annCounts = <String, int>{};
+      if (pack != null) {
+        for (final a in pack.annotations) {
+          annCounts[a.type] = (annCounts[a.type] ?? 0) + 1;
+        }
       }
-    }
-    final annSummary = [
-      for (final e in annCounts.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
-        '${e.key} (${grouped(e.value)})',
-    ].join(', ');
-    return AlertDialog(
-      title: Text(info.shownTitle),
-      content: SizedBox(
-        width: 560,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              line(tr('Identifier'), info.id),
-              line(tr('Language'), '${trLanguage(info.language)} (${info.language})'),
-              if (info.author case final a?) line(tr('Author'), a),
-              if (info.shownEdition case final e?) line(tr('Edition'), e),
-              line(tr('Reference scheme'), _places(info)),
-              if (pack != null)
+      final annSummary = [
+        for (final e in annCounts.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+          '${e.key} (${grouped(e.value)})',
+      ].join(', ');
+      return AlertDialog(
+        title: Text(info.shownTitle),
+        content: SizedBox(
+          width: 560,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                line(tr('Identifier'), info.id),
+                line(tr('Language'), '${trLanguage(info.language)} (${info.language})'),
+                if (info.author case final a?) line(tr('Author'), a),
+                if (info.shownEdition case final e?) line(tr('Edition'), e),
+                line(tr('Reference scheme'), _places(info)),
+                CatalogueFacetEvidence(claims),
+                if (pack != null)
+                  line(
+                    tr('Size'),
+                    '${grouped(pack.passageCount)} · ${tr('{0} words', [grouped(pack.tokenCount)])}',
+                  )
+                else if (words != null)
+                  line(tr('Words'), grouped(words)),
+                if (layers.isNotEmpty) line(tr('Layers'), layers.join(', ')),
+                if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
+                line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
+                line(tr('Credit'), info.attribution),
+                for (final e in UsageReport(info).decisions.entries)
+                  line(
+                    tr(switch (e.key) {
+                      UsagePurpose.commercial => 'Commercial use',
+                      UsagePurpose.offline => 'Offline storage',
+                      UsagePurpose.redistribution => 'Redistribution',
+                      UsagePurpose.aiPrompt => 'AI prompts',
+                      UsagePurpose.aiTraining => 'AI training',
+                    }),
+                    '${trMessage(e.value.status.name)} · ${trMessage(e.value.reason)}',
+                  ),
                 line(
-                  tr('Size'),
-                  '${grouped(pack.passageCount)} · ${tr('{0} words', [grouped(pack.tokenCount)])}',
-                )
-              else if (words != null)
-                line(tr('Words'), grouped(words)),
-              if (layers.isNotEmpty) line(tr('Layers'), layers.join(', ')),
-              if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
-              line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
-              line(tr('Credit'), info.attribution),
-              for (final e in UsageReport(info).decisions.entries)
-                line(
-                  tr(switch (e.key) {
-                    UsagePurpose.commercial => 'Commercial use',
-                    UsagePurpose.offline => 'Offline storage',
-                    UsagePurpose.redistribution => 'Redistribution',
-                    UsagePurpose.aiPrompt => 'AI prompts',
-                    UsagePurpose.aiTraining => 'AI training',
-                  }),
-                  '${trMessage(e.value.status.name)} · ${trMessage(e.value.reason)}',
+                  tr('Provider access'),
+                  pack != null
+                      ? tr('Local edition · no remote provider grant required')
+                      : tr('Remote providers require an active reviewed edition grant'),
                 ),
-              line(
-                tr('Provider access'),
-                pack != null
-                    ? tr('Local edition · no remote provider grant required')
-                    : tr('Remote providers require an active reviewed edition grant'),
-              ),
-              Text(
-                tr(
-                  'Licence metadata only; check edition, territory and provider terms separately.',
-                ),
-              ),
-              if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
-              line(tr('Source'), info.source),
-              if (info.id.startsWith('christian-commentaries.') ||
-                  info.id.startsWith('christian-sermons.'))
-                TextButton(
-                  onPressed: () async {
-                    final uri = Uri.tryParse(info.source);
-                    if (uri != null && uri.scheme == 'https' && uri.host == 'huggingface.co') {
-                      await launchUrl(uri);
-                    }
-                  },
-                  child: Text(tr('Open original text and licence')),
-                ),
-              if (paderbornReading[info.id] case final links?) ...[
                 Text(
-                  'Paderborn · Encyclopedia of Concise Concepts by Women Philosophers',
-                  style: theme.bodySmall,
+                  tr(
+                    'Licence metadata only; check edition, territory and provider terms separately.',
+                  ),
                 ),
-                for (final link in links.entries)
+                if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
+                line(tr('Source'), info.source),
+                if (info.id.startsWith('christian-commentaries.') ||
+                    info.id.startsWith('christian-sermons.'))
                   TextButton(
                     onPressed: () async {
-                      if (!await launchUrl(Uri.parse(link.value)).catchError((_) => false) &&
-                          context.mounted) {
-                        await showDialog<void>(
-                          context: context,
-                          builder: (context) => AlertDialog(
-                            title: Text(link.key),
-                            content: SelectableText(link.value),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.pop(context),
-                                child: Text(tr('Close')),
-                              ),
-                            ],
-                          ),
-                        );
+                      final uri = Uri.tryParse(info.source);
+                      if (uri != null && uri.scheme == 'https' && uri.host == 'huggingface.co') {
+                        await launchUrl(uri);
                       }
                     },
-                    child: Text(link.key),
+                    child: Text(tr('Open original text and licence')),
                   ),
+                if (paderbornReading[info.id] case final links?) ...[
+                  Text(
+                    'Paderborn · Encyclopedia of Concise Concepts by Women Philosophers',
+                    style: theme.bodySmall,
+                  ),
+                  for (final link in links.entries)
+                    TextButton(
+                      onPressed: () async {
+                        if (!await launchUrl(Uri.parse(link.value)).catchError((_) => false) &&
+                            context.mounted) {
+                          await showDialog<void>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: Text(link.key),
+                              content: SelectableText(link.value),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  child: Text(tr('Close')),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+                      },
+                      child: Text(link.key),
+                    ),
+                ],
+                if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
+                for (final n in info.notes) line(tr('Please note'), n),
               ],
-              if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
-              for (final n in info.notes) line(tr('Please note'), n),
-            ],
+            ),
           ),
         ),
-      ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
-    );
-  },
-);
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      );
+    },
+  );
+}
 
 /// How places in a text are named.
 String _places(PackInfo info) => switch (info.references) {

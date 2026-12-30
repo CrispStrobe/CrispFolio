@@ -12,6 +12,7 @@ export 'src/authorities.dart';
 export 'src/authors.dart';
 export 'src/authors_within.dart';
 export 'src/bible_canon.dart';
+export 'src/catalogue_metadata.dart';
 export 'src/citations.dart';
 export 'src/cited_places.dart';
 export 'src/collate.dart';
@@ -116,3 +117,6 @@ export 'src/shelfmark_reconcile.dart';
 export 'src/term_concordance.dart';
 
 export 'src/passage_text_offsets.dart';
+
+export 'src/catalogue_facets.dart';
+export 'src/catalogue_facet_pilot.dart';

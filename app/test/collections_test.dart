@@ -1,6 +1,7 @@
 import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -152,6 +153,45 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.text('Nothing found'), findsOneWidget);
+  });
+
+  testWidgets('catalogue facets narrow searchable editions and reset with the other filters', (
+    tester,
+  ) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Plato Republic');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Catalogue facets'));
+    await tester.pumpAndSettle();
+    final political = find.textContaining('Philosophy › Political philosophy ·');
+    expect(political, findsOneWidget);
+    await tester.ensureVisible(political);
+    await tester.tap(political);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Apply facets'));
+    await tester.pumpAndSettle();
+    expect(find.text('Catalogue facets (1)'), findsOneWidget);
+    expect(find.byType(OfferTile), findsWidgets);
+    expect(find.text('Export (TSV)'), findsOneWidget);
+    expect(
+      tester
+          .widgetList<OfferTile>(find.byType(OfferTile))
+          .every(
+            (tile) =>
+                CataloguePilotIndex(forStore: false)
+                    .claimsFor(tile.entry.info())
+                    .any((c) => c.path == 'philosophy/political-philosophy'),
+          ),
+      isTrue,
+    );
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+    expect(find.text('Catalogue facets'), findsOneWidget);
+    expect(find.byType(OfferTile), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   test('works of closed servers are only hidden in browsers', () {
