@@ -95,6 +95,11 @@ void main() {
       expect(selector(2).hitTestable(), findsOneWidget);
       expect(tester.getRect(selector(2)).right, lessThanOrEqualTo(size.width));
       await tapVisible(tester, selector(1));
+      await tapVisible(tester, find.text('Independent parallel panes'));
+      expect(find.byTooltip('Save or share both panes'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tapVisible(tester, selector(1));
       await tapVisible(tester, choice('luther'));
       expect(left('luther'), lessThan(left('vulgata')));
       expect(shelf.beside['luther'], 'vulgata');

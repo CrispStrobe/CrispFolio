@@ -203,6 +203,11 @@ class StudySession {
   /// when [editionId] is [primaryId].
   String? refFor(String editionId) => paneRefs[editionId] ?? (editionId == primaryId ? ref : null);
 
+  /// An independent pair, distinct from a single reference in shared columns.
+  String? get parallelRef => comparedIds.length == 1 && endRef == null && refFor(primaryId) != null
+      ? paneRefs[comparedIds.single]
+      : null;
+
   /// Returns a copy updating the independent reading position for [editionId]
   /// without disturbing the positions of other panes (`PAR-01`).
   StudySession withPaneRef(String editionId, String? newRef, {DateTime? now}) {
@@ -430,6 +435,7 @@ class SessionStore extends ChangeNotifier {
     List<String> extraAssetIds = const [],
     String? ref,
     String? endRef,
+    Map<String, String> paneRefs = const {},
     ReadingView? view,
     bool favorite = false,
   }) async {
@@ -447,8 +453,9 @@ class SessionStore extends ChangeNotifier {
         for (final e in extraAssetIds)
           if (e.isNotEmpty && e != primaryId && !comparedIds.contains(e)) e,
       ]),
-      ref: ref,
+      ref: paneRefs[primaryId] ?? ref,
       endRef: endRef,
+      paneRefs: Map.unmodifiable(paneRefs),
       view: view,
       favorite: favorite,
       updatedAt: now,
@@ -537,6 +544,8 @@ class SessionStore extends ChangeNotifier {
     ];
     _sessions[idx] = s.copyWith(
       primaryId: assetId,
+      ref: s.paneRefs.isEmpty ? s.ref : s.refFor(assetId),
+      endRef: s.paneRefs.isEmpty ? s.endRef : null,
       comparedIds: List.unmodifiable(nextCompared),
       updatedAt: DateTime.now().toUtc(),
     );
@@ -548,6 +557,7 @@ class SessionStore extends ChangeNotifier {
     final idx = _sessions.indexWhere((s) => s.id == sessionId);
     if (idx < 0) return;
     final s = _sessions[idx];
+    final remainingRefs = Map.of(s.paneRefs)..remove(assetId);
     if (s.primaryId == assetId) {
       final remainingCompared = [...s.comparedIds];
       final remainingExtra = [...s.extraAssetIds];
@@ -555,6 +565,9 @@ class SessionStore extends ChangeNotifier {
         final nextPrimary = remainingCompared.removeAt(0);
         _sessions[idx] = s.copyWith(
           primaryId: nextPrimary,
+          ref: s.paneRefs.isEmpty ? s.ref : s.refFor(nextPrimary),
+          endRef: s.paneRefs.isEmpty ? s.endRef : null,
+          paneRefs: Map.unmodifiable(remainingRefs),
           comparedIds: remainingCompared,
           updatedAt: DateTime.now().toUtc(),
         );
@@ -568,6 +581,7 @@ class SessionStore extends ChangeNotifier {
       }
     } else {
       _sessions[idx] = s.copyWith(
+        paneRefs: Map.unmodifiable(remainingRefs),
         comparedIds: [
           for (final id in s.comparedIds)
             if (id != assetId) id,

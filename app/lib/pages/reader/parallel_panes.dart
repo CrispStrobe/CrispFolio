@@ -1,5 +1,63 @@
 part of '../reader_page.dart';
 
+/// A link to an independent pair must resolve both original references.
+/// Downloading the second text rebuilds this view through the shelf.
+class _ReopenPanes extends StatelessWidget {
+  const _ReopenPanes({
+    required this.source,
+    required this.targetId,
+    required this.sourceRef,
+    required this.targetRef,
+    this.sessionId,
+  });
+
+  final Pack source;
+  final String targetId, sourceRef, targetRef;
+  final String? sessionId;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    if (!shelf.has(targetId)) {
+      return _MissingText(targetId, ref: targetRef, compared: const []);
+    }
+    return FutureBuilder<Pack>(
+      key: ValueKey(targetId),
+      future: shelf.open(targetId),
+      builder: (context, snapshot) {
+        final target = snapshot.data;
+        if (target == null) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: snapshot.hasError
+                ? Message(explain(snapshot.error!), icon: Icons.error_outline)
+                : const Center(child: CircularProgressIndicator()),
+          );
+        }
+        final left = source.find(sourceRef);
+        final right = target.find(targetRef);
+        if (left.length != 1 ||
+            right.length != 1 ||
+            source.refs[left.single] != sourceRef ||
+            target.refs[right.single] != targetRef) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: Message(tr('The saved passage no longer matches this edition.')),
+          );
+        }
+        return ParallelPanesPage(
+          key: ValueKey((source, target, sourceRef, targetRef, sessionId)),
+          source: source,
+          target: target,
+          sourcePassage: left.single,
+          targetPassage: right.single,
+          sessionId: sessionId,
+        );
+      },
+    );
+  }
+}
+
 /// Two independent, lazily built lists. Optional synchronized reading follows
 /// the last user-driven pane, using the visible word at a fixed reading line.
 /// Programmatic jumps never drive the other pane.
@@ -11,11 +69,13 @@ class ParallelPanesPage extends StatefulWidget {
     required this.sourcePassage,
     required this.targetPassage,
     this.refinement,
+    this.sessionId,
   });
 
   final Pack source, target;
   final int sourcePassage, targetPassage;
   final ParallelRefinement? refinement;
+  final String? sessionId;
 
   @override
   State<ParallelPanesPage> createState() => _ParallelPanesPageState();
@@ -99,11 +159,74 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
     });
   }
 
+  late String? _savedId = widget.sessionId;
+
+  StudySession? _savedPair() {
+    final store = ShelfScope.read(context).sessions;
+    final id = _savedId;
+    if (id == null || id != store.activeSessionId) return null;
+    final session = store.sessionById(id);
+    return session != null &&
+            session.parallelRef != null &&
+            session.primaryId == _packs.first.info.id &&
+            session.comparedIds.single == _packs.last.info.id
+        ? session
+        : null;
+  }
+
+  Future<void> _saveOrShare(String action) async {
+    final shelf = ShelfScope.read(context);
+    final first = _packs.first.info, second = _packs.last.info;
+    final left = _packs.first.refs[_positions.first];
+    final right = _packs.last.refs[_positions.last];
+    final positions = {first.id: left, second.id: right};
+    try {
+      if (action == 'copy') {
+        final route = readerRouteName(
+          first.id,
+          compared: [second.id],
+          ref: left,
+          parallelRef: right,
+        );
+        await Clipboard.setData(ClipboardData(text: route));
+        if (mounted) shelf.notices.say(tr('Link copied'));
+      } else if (action == 'update') {
+        final session = _savedPair();
+        if (session == null) return;
+        await shelf.sessions.saveSession(session.copyWith(ref: left, paneRefs: positions));
+        if (mounted) shelf.notices.say(tr('Session "{0}" updated', [session.name]));
+      } else {
+        final saved = await showSaveSessionDialog(
+          context,
+          primaryId: first.id,
+          comparedIds: [second.id],
+          ref: left,
+          paneRefs: positions,
+          defaultName: '${first.shownTitle} · ${second.shownTitle}',
+        );
+        if (mounted && saved != null) setState(() => _savedId = saved.id);
+      }
+    } on Exception catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(tr('Independent parallel panes')),
       actions: [
+        PopupMenuButton<String>(
+          tooltip: tr('Save or share both panes'),
+          icon: const Icon(Icons.bookmark_add_outlined),
+          onSelected: (action) => unawaited(_saveOrShare(action)),
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'save', child: Text(tr('Save session'))),
+            if (_savedPair() != null)
+              PopupMenuItem(value: 'update', child: Text(tr('Update active session'))),
+            PopupMenuItem(value: 'copy', child: Text(tr('Copy link'))),
+          ],
+        ),
         IconButton(
           tooltip: tr('Bilingual concordance'),
           icon: const Icon(Icons.search),

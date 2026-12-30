@@ -920,6 +920,7 @@ class _EditionSelectors extends StatelessWidget {
     required this.base,
     required this.compared,
     required this.onRemove,
+    required this.onIndependent,
     required this.others,
     required this.downloads,
     required this.onChoose,
@@ -929,10 +930,12 @@ class _EditionSelectors extends StatelessWidget {
   final PackInfo base;
   final List<Pack> compared;
   final ValueChanged<String> onRemove;
+  final ValueChanged<Pack> onIndependent;
   final List<PackInfo> others;
   final List<CatalogueEntry> Function() downloads;
   final void Function(String column, String selection) onChoose;
 
+  static const _independent = '\x00independent';
   static const _close = '\x00closeColumn';
 
   @override
@@ -997,6 +1000,11 @@ class _EditionSelectors extends StatelessWidget {
 
   Widget _selector(BuildContext context, List<PackInfo> all, int i, {required bool compact}) {
     final selected = all[i];
+    final partner = i > 0
+        ? compared[i - 1]
+        : compared.length == 1
+        ? compared.single
+        : null;
     final theme = Theme.of(context), colors = theme.colorScheme;
     final duplicate = all.any((o) => o.id != selected.id && o.shownTitle == selected.shownTitle);
     final title = duplicate ? selected.shownEdition ?? selected.shownTitle : selected.shownTitle;
@@ -1023,6 +1031,8 @@ class _EditionSelectors extends StatelessWidget {
               onSelected: (id) async {
                 if (id == _close) {
                   onRemove(selected.id);
+                } else if (id == _independent && partner != null) {
+                  onIndependent(partner);
                 } else if (id == _findBible) {
                   final entry = await findBibleEdition(context, downloads());
                   if (context.mounted && entry != null) {
@@ -1047,6 +1057,17 @@ class _EditionSelectors extends StatelessWidget {
                   ),
                   const PopupMenuDivider(),
                 ],
+                if (partner != null)
+                  PopupMenuItem<String>(
+                    value: _independent,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.view_column_outlined, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(tr('Independent parallel panes'))),
+                      ],
+                    ),
+                  ),
                 for (final option in {
                   for (final o in [...all, ...others]) o.id: o,
                 }.values)

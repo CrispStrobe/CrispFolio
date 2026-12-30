@@ -104,6 +104,8 @@ Future<void> openReader(
   List<String> compared = const [],
   String? ref,
   String? endRef,
+  String? parallelRef,
+  String? paneSessionId,
   Query? query,
   PassageTokenAnchor? word,
   ReadingWorkspace? workspace,
@@ -113,13 +115,21 @@ Future<void> openReader(
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
       settings: RouteSettings(
-        name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
+        name: readerRouteName(
+          id,
+          compared: compared,
+          ref: ref,
+          endRef: endRef,
+          parallelRef: parallelRef,
+        ),
       ),
       builder: (_) => ReaderPage(
         id: id,
         compared: compared,
         ref: ref,
         endRef: endRef,
+        parallelRef: parallelRef,
+        paneSessionId: paneSessionId,
         query: query,
         word: word,
         workspace: workspace,
@@ -137,6 +147,8 @@ class ReaderPage extends StatefulWidget {
     this.compared = const [],
     this.ref,
     this.endRef,
+    this.parallelRef,
+    this.paneSessionId,
     this.query,
     this.word,
     this.workspace,
@@ -146,6 +158,7 @@ class ReaderPage extends StatefulWidget {
   final List<String> compared;
   final String? ref;
   final String? endRef;
+  final String? parallelRef, paneSessionId;
   final Query? query;
   final PassageTokenAnchor? word;
   final ReadingWorkspace? workspace;
@@ -174,7 +187,16 @@ class _ReaderPageState extends State<ReaderPage> {
   Widget build(BuildContext context) => FutureBuilder<Pack>(
     key: ValueKey(widget.id),
     future: _pack,
-    builder: (context, s) => s.hasData
+    builder: (context, s) =>
+        s.hasData && widget.parallelRef != null && widget.ref != null && widget.compared.length == 1
+        ? _ReopenPanes(
+            source: s.data!,
+            targetId: widget.compared.single,
+            sourceRef: widget.ref!,
+            targetRef: widget.parallelRef!,
+            sessionId: widget.paneSessionId,
+          )
+        : s.hasData
         ? _Reader(
             pack: s.data!,
             compared: widget.compared,
