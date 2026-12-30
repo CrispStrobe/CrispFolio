@@ -3223,3 +3223,150 @@ Receipts: [first development](benchmarks/strict-residual-development.json),
 [second qualification](benchmarks/strict-residual-v2-qualification.json),
 [first policy on second roster](benchmarks/strict-residual-v1-second-replay.json).
 No hosted models, added workflow jobs or changes to source publication.
+
+### ARI-06 — Lexical and second-checkpoint corroboration (Dec 30)
+
+Follow up the two failed residual policies in #296. Rather than relaxing
+residual thresholds or relying on excerpt anchor census alone, require a
+candidate to receive additional evidence against the **entire original
+candidate pool**. The reciprocal balanced E5-small links are immutable;
+only unused source/target endpoints can be added. Original small-model
+raw cosine and pessimistic full-pool rank remain explicit guards. Every
+corroborating view must be a strict full-pool reciprocal winner with a
+positive bidirectional gap, not a match forced by removing used endpoints.
+Conflicting proposals abstain. Exact safety checks individual edge sets:
+no newly wrong edge and no previously correct link lost in any case.
+
+Two types of corroboration are assessed:
+
+- **Lexical:** local bilingual associations from pinned, separately
+  selected training sources. Ugarit uses only sure token links in the
+  40 previously examined retrieval rows per Greek–English/Latin pair.
+  Arabic–Latin uses separately verified same-numbered, same-census
+  chapters with no listed TVTMS exception, excluding all queried books:
+  3,494 verse pairs from Genesis, Exodus, Matthew, Mark, Luke and Acts.
+  A separate medieval table uses 350 unique shared editorial paragraph
+  IDs from *On Plants* and Averroes's Middle Commentary on De interpretatione.
+  These verse/paragraph pairs provide weak co-occurrence evidence, not
+  manual word translations. Exact normalized queried unit text is removed
+  from training across all three bundles before fitting; no evaluation
+  link labels are used for that removal. Each association uses document
+  presence counts, positive normalized PMI times Dice, minimum support,
+  and common-word exclusion. Unicode normalization includes Arabic marks,
+  mild Arabic proclitic handling and Latin i/j, u/v variants. Passage
+  scores use maximum weight matching over distinct normalized words, not
+  repeat counts. The two Arabic–Latin lexical tables are scored separately.
+- **Checkpoint:** additional independent *scoring* by the pinned MIT
+  E5-base GGUF (768 dimensions, revision
+  `da4250447f282af221d862c22984cfdcab15c637`, SHA-256
+  `30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf`),
+  using the same full windows and exact query prompt as small. E5-small
+  and E5-base are different checkpoints in the same model family, not
+  independently trained model families or calibrated probabilities.
+
+Train lexical tables before development; freeze the best exact-safe
+improving policy in each of four predeclared families (lexical only,
+checkpoint only, intersection, either). The previously examined first
+and second #296 rosters are development only; no refit on the third
+roster. Compare standalone E5-base reciprocal links separately, including
+lost correct/new wrong edges, rather than assuming a larger checkpoint
+is automatically more accurate. All source texts and tables are local;
+only digest-bound training metadata and aggregate/reference-edge receipts
+are committed. No additional dependencies or runtime changes.
+
+The third roster is selected without similarity scores: 12+12 additional
+Ugarit Greek–English/Latin annotated sentence pairs (excluding all prior
+retrieval rows and normalized exact texts across the two collections),
+eight references each in James 2 and 1 John 3 in the same pinned public-
+domain Van Dyck/Vulgate witnesses, and six complete short Arabic–Latin
+paragraphs from Abū Maʿšar's *Book of Religions and Dynasties* (*De magnis
+coniunctionibus*), tractatus I, differentia 4, using the CC BY-SA 4.0
+AlCorpus v0.4.0 TEI edition. Check the hierarchy and matching eleven
+numbered paragraphs in both witnesses, then evenly sample six of the
+short pairs bounded at 110 words on both sides. Test both directions of
+James/1 John and 1 John/Albumasar as unrelated-reference negatives.
+Ugarit is an independent annotated retrieval reference collection, but
+older word-level experiments used the same collection; model-training
+exclusion is not independently audited. Bible and AlCorpus references
+are structural proxies, not exhaustive natural semantic-span gold.
+
+Both checkpoints use 328 previously pinned full development windows
+and 167 new full qualification windows, without truncation. No source
+texts, vector cache, model weights, or derived lexical table are
+published. The full qualification uses 46 original paired references
+repeated under fixed omission, corruption, and order controls.
+
+| Frozen rule | Development added correct / new wrong | Third-roster added correct / new wrong |
+| --- | ---: | ---: |
+| Lexical only | 22 / 0 | 7 / 2 |
+| E5-base checkpoint only | 43 / 0 | 20 / 1 |
+| Intersection (separately optimized) | 15 / 0 | 5 / 1 |
+| Either | 58 / 0 | 26 / 3 |
+
+Development baseline: 536/736 correct, 91 wrong. Third-roster baseline:
+302/352 correct, 29 wrong. All four policies preserve every baseline edge;
+none qualifies on the full third roster. The checkpoint rule alone adds
+14 correct Greek–English and two Arabic–Latin Bible links with no new
+wrong edge in those panels, but adds four correct and one wrong in
+Greek–Latin. Every third-roster checkpoint cross-work negative stays
+unchanged. Standalone E5-base yields 326/352 correct, 24 wrong; despite
+this aggregate improvement it loses 11 earlier correct and adds 15 new
+wrong edges, so a wholesale model replacement fails exact safety.
+
+The lexical-only and checkpoint-only rules have disjoint new-wrong edge
+sets in the third roster. Requiring agreement of those **two independently
+selected frozen rules** (not the separately optimized intersection above)
+recovers two correct edges with zero new wrong edges in a post-observation
+replay. This is not qualification. Their conjunction is now tested
+without refitting on a separate fourth roster: six additional annotated
+Ugarit pairs per language pair, six verses each from Hebrews 11 and 2 Peter
+1, and six complete short paragraphs from Albumasar I.2, with both
+directions of the two cross-work controls. It has 30 original pairs and
+112 full windows. Exact normalized query units (80) have zero overlap with
+training or previous query units. Different references are used, but the
+source collections and model family remain the same; this is not proof
+of generalization to arbitrary editions or natural multilingual splits.
+
+Reproduce locally (using the pinned input files from the prior receipts
+and the original semantic diagnostic executable (compiled from tool/encode_tatoeba_retrieval.dart) as
+`encode`; use a separate results directory):
+
+```sh
+python tool/prepare_dual_residual.py "$UGARIT" "$BIBLE" "$ALCORPUS" third
+python tool/prepare_lexical_corroboration.py "$UGARIT" "$BIBLE" "$ALCORPUS" lexical dev1 dev2 third
+# dev1 and dev2 are the complete, previously prepared #296 fresh bundles.
+for bundle in dev1 dev2 third; do
+  encode "$bundle/encoding.json" "$E5_BASE" "$bundle/base.jsonl"
+done
+encode third/encoding.json "$E5_SMALL" third/vectors.jsonl
+python tool/benchmark_dual_residual.py development --bundle dev1 dev1/base.jsonl \
+  --bundle dev2 dev2/base.jsonl --lexical lexical > development.json
+python tool/benchmark_dual_residual.py qualification --bundle third third/base.jsonl \
+  --lexical lexical --development-receipt development.json > third.json
+# The fourth roster explicitly excludes the committed third-roster references.
+python tool/prepare_dual_residual.py "$UGARIT" "$BIBLE" "$ALCORPUS" fourth --confirmation
+encode fourth/encoding.json "$E5_SMALL" fourth/vectors.jsonl
+encode fourth/encoding.json "$E5_BASE" fourth/base.jsonl
+python tool/confirm_dual_agreement.py fourth --lexical lexical \
+  --development-receipt development.json --third-receipt third.json \
+  --ugarit "$UGARIT" --bible "$BIBLE" --alcorpus "$ALCORPUS" \
+  --previous-bundles dev1 dev2 third > fourth.json
+```
+
+Fourth-roster result: **201/230 correct versus 200/230 baseline**, 29
+wrong unchanged, +1 exact correct edge in *De magnis coniunctionibus* I.2,
+zero newly wrong edges and zero lost correct edges across every panel and
+all perturbation/negative cases. This passes the predeclared fourth-roster
+research gate; the other language panels are unchanged. The modest gain
+(+0.43 percentage points of case-weighted recall) is not evidence that the
+rule is universally safe, nor a natural clause/span qualification. Retain
+it as an alternative research policy only; do not activate it in the
+reader. Next: independently annotated natural spans and differently
+trained multilingual representations, with exact edge safety retained.
+
+Total new local encodes: 279 E5-small qualification/confirmation windows
+and 607 E5-base development/qualification/confirmation windows (886
+vectors; all untruncated). All four reports are under `docs/benchmarks/`
+with prefix `dual-residual-`. The source preparation and local lexical
+audit are reproducible byte-for-byte; local vectors and source tables are
+not included in the repository.
