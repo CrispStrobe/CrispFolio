@@ -1049,7 +1049,11 @@ class _EditionSelectors extends StatelessWidget {
         : null;
     final theme = Theme.of(context), colors = theme.colorScheme;
     final duplicate = all.any((o) => o.id != selected.id && o.shownTitle == selected.shownTitle);
-    final title = duplicate ? selected.shownEdition ?? selected.shownTitle : selected.shownTitle;
+    final title = Shelf.isMachine(selected.id)
+        ? tr('Machine translation')
+        : duplicate
+        ? selected.shownEdition ?? selected.shownTitle
+        : selected.shownTitle;
     final label = '$title (${selected.language})';
     final full = title == selected.shownTitle ? label : '${selected.shownTitle} · $label';
     final choose = tr('Choose edition for column {0}', [i + 1]);

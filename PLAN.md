@@ -37,7 +37,6 @@ Active, scoped work ahead for CrispFolio.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Check [biblical name hints](docs/LATIN_WORDS.md#biblical-names) on independently annotated passages, especially where common nouns share the same spelling. Check whether noun and adjective choices for *Iudaeus* and the plural cues for *maria* generalize beyond the Vulgate. Include coordinated personal names and punctuation variants in the next sample.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
-- [x] Separate [ambiguous Latin forms](docs/LATIN_WORDS.md#homographs-in-word-study) in word study and concordance. All seven annotated examples of *creatura* and *creaturae* in PROIEL and ITTB are nouns.
 - [ ] Find an independently annotated feminine or neuter future participle of *creo* to complement the noun examples.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.
 - [ ] Add and verify reader catalogue pins for the 144 historical author files once they are ready.

@@ -824,7 +824,8 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       _ => null,
     };
     if (sense != null) {
-      final form = source == 'ذكر' ? '${sense}ِ' : 'بِ${sense}ِ';
+      final prefix = source == 'ذكر' ? '' : 'بِ';
+      final form = '$prefix$sense\u0650';
       final preferred = forms.indexWhere(
         (c) => c['pos'] == 'noun' && c['lex'] == sense && c['diac'] == form && c['cas'] == 'g',
       );

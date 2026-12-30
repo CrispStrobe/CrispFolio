@@ -214,11 +214,6 @@ class _ReaderBarState extends State<ReaderBar> {
                 ),
               ),
             ),
-            if (!wide && widget.machine)
-              Text(
-                tr('Machine translation'),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
-              ),
           ],
         ),
       ),
@@ -230,6 +225,7 @@ class _ReaderBarState extends State<ReaderBar> {
           back,
           previous,
           Expanded(child: position),
+          if (widget.machine) step(tr('Machine translation'), Icons.translate, widget.onWarn),
           next,
           PopupMenuButton<VoidCallback>(
             tooltip: tr('More places and facts'),
@@ -280,7 +276,7 @@ class _ReaderBarState extends State<ReaderBar> {
           TextButton.icon(
             style: TextButton.styleFrom(foregroundColor: theme.colorScheme.tertiary),
             onPressed: widget.onWarn,
-            icon: const Icon(Icons.warning_amber, size: 18),
+            icon: const Icon(Icons.info_outline, size: 18),
             label: Text(tr('Machine translation')),
           ),
       ],

@@ -230,13 +230,29 @@ class _TranslatePageState extends State<TranslatePage> {
     return PageFrame(
       title: tr('Machine translation'),
       children: [
-        Text(_pack.info.shownTitle, style: theme.titleLarge),
-        Message(
-          tr(
-            'A machine translation can be wrong in any place and still sound right. Use it to find '
-            'your way in the original, not to quote.',
-          ),
-          icon: Icons.warning_amber_outlined,
+        Row(
+          children: [
+            Expanded(child: Text(_pack.info.shownTitle, style: theme.titleLarge)),
+            IconButton(
+              tooltip: tr('Machine translation'),
+              icon: const Icon(Icons.info_outline),
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  scrollable: true,
+                  content: Text(
+                    tr(
+                      'A machine translation can be wrong in any place and still sound right. Use it to find '
+                      'your way in the original, not to quote.',
+                    ),
+                  ),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
         SectionTitle(tr('Into')),
         Align(

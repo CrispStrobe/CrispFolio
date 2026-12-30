@@ -203,7 +203,23 @@ class _TranslateHereState extends State<_TranslateHere> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       SelectableText(text, style: readingStyle(context, target, shelf.textSize * 0.95)),
-      Credit(tr('Machine translation, not checked. {0}', [credit])),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          icon: const Icon(Icons.info_outline, size: 18),
+          label: Text(tr('Machine translation')),
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              scrollable: true,
+              content: SelectableText(tr('Machine translation, not checked. {0}', [credit])),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+              ],
+            ),
+          ),
+        ),
+      ),
     ],
   );
 

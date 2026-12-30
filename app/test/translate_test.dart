@@ -222,7 +222,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Translate by machine…'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('can be wrong in any place'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Machine translation'));
     expect(find.textContaining('can be wrong in any place'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
     expect(tester.takeException(), isNull);
     await tapVisible(tester, find.text('Download the model'));
     expect(shelf.installedModels, {'many-languages'});
@@ -234,7 +237,10 @@ void main() {
     expect(made.passageText(0), 'Wort Wort');
     expect(made.info.edition, contains('not checked'));
     expect(find.textContaining('Wort', findRichText: true), findsWidgets);
+    expect(find.textContaining('Translated by a machine'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Machine translation'));
     expect(find.textContaining('Translated by a machine'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
     // More of the text joins what is there.
     await shelf.translateInto(
       'gnt',
@@ -313,7 +319,11 @@ void main() {
     await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.textContaining('Translate with OPUS-MT'));
-    final result = find.textContaining('Machine translation, not checked.');
+    final result = find.text('Machine translation');
+    expect(find.textContaining('Machine translation, not checked.'), findsNothing);
+    await tapVisible(tester, result);
+    expect(find.textContaining('Machine translation, not checked.'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
     expect(result, findsOneWidget);
     await tapVisible(tester, toggle);
     expect(result, findsNothing);

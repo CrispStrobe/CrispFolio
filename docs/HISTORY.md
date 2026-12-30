@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- [Latin word study](LATIN_WORDS.md#homographs-in-word-study) separates
+  unambiguous forms from spellings that match several lemmas. The concordance
+  follows the chosen group. Arabic reading selection now ranks construct
+  chains, prepositions and the opening invocation using local context.
+- Word study shows two example passages before expansion. The reader labels
+  machine translations once and opens attribution and usage information on
+  demand, including for additional visible columns.
+
 - Word, passage and concordance views now use the same grammatical labels.
   Word study counts each attested reading of a spelling across all matching
   occurrences. Texts without a lemma layer can be studied by spelling.

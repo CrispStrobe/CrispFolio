@@ -204,7 +204,6 @@ class _ReaderState extends State<_Reader> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) shelf.recordReading(controller.info.id);
     });
-    if (controller.isMachine) _warn();
     if (controller.missingRef case final badRef?) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -276,7 +275,6 @@ class _ReaderState extends State<_Reader> {
       setState(() => _restored = item);
       _clearTokenReveal();
       if (_scroll.hasClients) _scroll.jumpTo(0);
-      if (result.opened.any((p) => Shelf.isMachine(p.info.id))) _warn();
       _maybeOpenInitialDetail();
       _syncRouteUrl();
       final changed = result.opened.where((p) => item.hasChanged(_pack, p)).toList();
@@ -675,7 +673,6 @@ class _ReaderState extends State<_Reader> {
         _rearmWordReveal();
         _syncRouteUrl();
       case BesideShown(:final pack, :final isMachine):
-        if (isMachine) _warn();
         if (_scroll.hasClients) _scroll.jumpTo(0);
         _rearmWordReveal();
         _syncRouteUrl();
@@ -1165,13 +1162,31 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
-  /// Keeps readers from taking a machine translation for a printed one.
-  void _warn() => WidgetsBinding.instance.addPostFrameCallback(
-    (_) => _shelf!.notices.say(
-      tr('Translated by a machine, not checked by anyone. Do not quote it.'),
-      kind: NoticeKind.warning,
-    ),
-  );
+  void _translationDetails(List<Pack> translations) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr('Machine translation')),
+        scrollable: true,
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final pack in translations) ...[
+              SourceCredit(
+                pack.info,
+                name: '${pack.info.shownTitle} · ${trLanguage(pack.info.language)}',
+              ),
+              if (pack.info.attribution.contains('Translated by a machine: '))
+                SelectableText(pack.info.attribution.split('Translated by a machine: ').last),
+            ],
+            const SizedBox(height: 8),
+            Text(tr('Translated by a machine, not checked by anyone. Do not quote it.')),
+          ],
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      ),
+    );
+  }
 
   /// Width of the pane beside the text in wide windows.
   static const _aside = 400.0;
@@ -1301,6 +1316,10 @@ class _ReaderState extends State<_Reader> {
     final shelf = ShelfScope.of(context);
     final view = _view;
     final beside = view == ReadingView.text ? null : controller.beside;
+    final translations = [
+      for (final p in [_pack, ...controller.comparedIn(view)])
+        if (Shelf.isMachine(p.info.id)) p,
+    ];
     final extraColumns = view == ReadingView.columns ? controller.extraColumns : const <Pack>[];
     final anchor = controller.anchor;
     final packs = shelf.packs;
@@ -1940,13 +1959,12 @@ class _ReaderState extends State<_Reader> {
               child: ReaderBar(
                 pack: _pack,
                 current: controller.current,
-                machine:
-                    Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id),
+                machine: translations.isNotEmpty,
                 onGoTo: _goTo,
                 onJump: _jump,
                 onBack: controller.canGoBack ? _goBack : null,
                 onForward: controller.canGoForward ? _goForward : null,
-                onWarn: _warn,
+                onWarn: () => _translationDetails(translations),
                 onStatistics: openStatistics,
               ),
             ),

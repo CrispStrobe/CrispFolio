@@ -1719,6 +1719,36 @@ class _WordDetailsState extends State<_WordDetails> {
     final theme = Theme.of(context).textTheme;
     final sampleStyle = readingStyle(context, language, 17);
     final otherSampleStyle = other == null ? null : readingStyle(context, other.info.language, 15);
+    Widget example(StudySample sample) => ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(shownRef(sample.ref, _pack.info.references)),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _studyContext(sample.token),
+            textDirection: _pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+            style: sampleStyle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          if (other != null)
+            if (_studyParallel(sample.token, other) case final parallel?)
+              Text(
+                parallel,
+                textDirection: other.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                style: otherSampleStyle,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+        ],
+      ),
+      onTap: () {
+        Navigator.pop(context);
+        widget.onVisit(sample.token);
+      },
+    );
+
     return AlertDialog(
       title: Text(
         byForm && !possible
@@ -1860,39 +1890,13 @@ class _WordDetailsState extends State<_WordDetails> {
                 Text(tr(_arabic ? 'Concordance' : 'Example passages'), style: theme.titleSmall),
                 if (other != null)
                   Text(tr('Parallel text · {0}', [other.info.shownTitle]), style: theme.bodySmall),
-                for (final sample in study.samples.take(10))
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(shownRef(sample.ref, _pack.info.references)),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          _studyContext(sample.token),
-                          textDirection: _pack.info.rightToLeft
-                              ? TextDirection.rtl
-                              : TextDirection.ltr,
-                          style: sampleStyle,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (other != null)
-                          if (_studyParallel(sample.token, other) case final parallel?)
-                            Text(
-                              parallel,
-                              textDirection: other.info.rightToLeft
-                                  ? TextDirection.rtl
-                                  : TextDirection.ltr,
-                              style: otherSampleStyle,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                      ],
-                    ),
-                    onTap: () {
-                      Navigator.pop(context);
-                      widget.onVisit(sample.token);
-                    },
+                for (final sample in study.samples.take(2)) example(sample),
+                if (study.samples.length > 2)
+                  ExpansionTile(
+                    dense: true,
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(tr('{0} more', [grouped(math.min(10, study.samples.length) - 2)])),
+                    children: [for (final sample in study.samples.skip(2).take(8)) example(sample)],
                   ),
               ],
               if (!byForm && study.sections.length > 1) ...[
