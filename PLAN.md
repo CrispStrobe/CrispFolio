@@ -32,14 +32,16 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
-- [ ] Review the remaining [sentence gloss gaps](docs/LATIN_WORDS.md#sentence-glosses), starting with *Emath*, *Esther*, *Helcias*, *Merari* and *Nun*. Check city and personal names against independent passages, including the plural forms of *Philippi*. Test the [Lebanon and frankincense readings](docs/LATIN_WORDS.md#lebanon-and-frankincense) outside the Sirach development examples and test adjective agreement for *levi* where a nearby noun supplies gender.
+- [x] Add [name hints](docs/LATIN_WORDS.md#biblical-names) for *Emath*, *Esther*, *Helcias*, *Merari* and *Nun*. Distinguish Hebrew acrostic headings in Psalms and Lamentations.
+- [ ] Review the remaining [sentence gloss gaps](docs/LATIN_WORDS.md#sentence-glosses), starting with *Ochozias*, *Satanas*, *Gabaon*, *Geth* and *Semeias*. Check city and personal names against independent passages, including the plural forms of *Philippi*. Test the [Lebanon and frankincense readings](docs/LATIN_WORDS.md#lebanon-and-frankincense) outside the Sirach development examples and test adjective agreement for *levi* where a nearby noun supplies gender.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Check [biblical name hints](docs/LATIN_WORDS.md#biblical-names) on independently annotated passages, especially where common nouns share the same spelling. Check whether noun and adjective choices for *Iudaeus* generalize beyond the Vulgate. Include coordinated personal names and punctuation variants in the next sample.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
 - [x] Recheck *maria* after adding nautical and direct address cues. Allow a [sentence reading](docs/LATIN_WORDS.md#sentence-study) to be selected and reset for one occurrence.
 - [x] Recheck [*maria* in poetry](docs/LATIN_WORDS.md#seas-in-poetry) with edition vocabulary. Verified the nine CIRCSE lemmas, separate Virgil and Lucan samples, coordinated names and the 54 Vulgate readings.
 - [x] Compare [neuter plural case ranking](docs/LATIN_WORDS.md#neuter-plural-case) across all 15 UD Latin r2.14 files. Check nominative and accusative matches separately.
-- [ ] Review remaining neuter plurals with competing subjects and objects, including the seven CIRCSE *maria* case misses and three lost nominatives in the final comparison. Check capitalized *Maria* in Aeneid 6.351 and maritime texts that mention Mary.
+- [x] Restore the three lost nominatives in ITTB and PROIEL and recheck all 5,359 neuter plurals.
+- [ ] Review remaining neuter plurals with competing subjects and objects, including the seven CIRCSE *maria* case misses. Check capitalized *Maria* in Aeneid 6.351 and maritime texts that mention Mary.
 - [x] Compare [Latin phrase readings](docs/LATIN_WORDS.md#homographs-in-word-study) with isolated lookup. Across five UD treebanks, all 378 matches for *creatura*, *creaturae* and *creaturam* are nouns. Keep the participle available in the reader.
 - [ ] Search outside the five UD Latin r2.14 treebanks for an independently annotated feminine or neuter future participle of *creo*.
 - [ ] Evaluate contextual quantity suggestions on independent prose outside D’Ooge. Review Greek names and variable final vowels separately. Preserve the shared-mark preview for ambiguous readings.

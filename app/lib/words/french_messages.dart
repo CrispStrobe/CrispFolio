@@ -1224,6 +1224,7 @@ const frenchGrammar = {
   'noun, indeclinable': 'nom, indéclinable',
   'numeral, indeclinable': 'numéral, indéclinable',
   'noun': 'nom',
+  'letter': 'lettre',
   'proper noun': 'nom propre',
   'proper name': 'nom propre',
   'adjective': 'adjectif',
