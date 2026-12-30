@@ -1,4 +1,4 @@
-name: Publish historical Indic e-texts (PG and SARIT)
+name: Publish historical Indic e-texts
 on:
   workflow_dispatch:
   push:
@@ -25,10 +25,4 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           test -n "$HF_TOKEN"
-          python tool/mirror_indic_pg.py --batch b04 --output "$RUNNER_TEMP/indic-pg" --publish
-      - name: Verify and publish original-language SARIT TEI
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          test -n "$HF_TOKEN"
-          python tool/mirror_indic_sarit.py --batch b04 --output "$RUNNER_TEMP/indic-sarit" --publish
+          python tool/mirror_indic_pg.py --batch b05 --output "$RUNNER_TEMP/indic-pg" --publish
