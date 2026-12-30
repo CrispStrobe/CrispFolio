@@ -2245,8 +2245,8 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, store ? 0 : 103);
-      expect(works, hasLength(store ? 13 : 152));
+      expect(textorCount, store ? 0 : 144);
+      expect(works, hasLength(store ? 13 : 193));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2267,6 +2267,50 @@ void main() {
             expect(
               revision,
               const {
+                    'medieval-tei-research.textor-anonymus-de-philosophia-et-de-partibus-eius',
+                    'medieval-tei-research.textor-anthimus-ad-theodoricum-regem-francorum-epi',
+                    'medieval-tei-research.textor-bartholomaeus-de-neocastro-historia-sicula',
+                    'medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin',
+                    'medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin-2',
+                    'medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers',
+                    'medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers-2',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-differentiis-topicis',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-sophisticis-elenchis-liber-aris',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-syllogismo-categorico',
+                    'medieval-tei-research.textor-boethius-anicius-manli-in-categorias-aristotelis-commenta',
+                    'medieval-tei-research.textor-boethius-anicius-manli-introductio-ad-syllogismos-cathego',
+                    'medieval-tei-research.textor-boethius-anicius-manli-peri-hermeneias-liber-aristotelis',
+                    'medieval-tei-research.textor-boethius-de-hypotheticis-syllogismis',
+                    'medieval-tei-research.textor-boethius-porphyrii-isagoge-e-graeco-uersa',
+                    'medieval-tei-research.textor-calcidius-timaeus-a-calcidio-translatus-comm',
+                    'medieval-tei-research.textor-cassiodorus-anecdoton-holderi-quod-dicitur-sci',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario-iv',
+                    'medieval-tei-research.textor-domenico-di-gravina-chronicon-sorbelli',
+                    'medieval-tei-research.textor-enrico-da-isernia-formelbuch-voigt',
+                    'medieval-tei-research.textor-enrico-da-isernia-libri-formarum-petrov',
+                    'medieval-tei-research.textor-gesta-romanorum-oesterley',
+                    'medieval-tei-research.textor-guarino-veronese-epistolario',
+                    'medieval-tei-research.textor-hippocrates-latinus-aphorismi',
+                    'medieval-tei-research.textor-iohannes-antonius-campanus-de-vita-et-gestis-braccii',
+                    'medieval-tei-research.textor-johannes-bassianus-libellus-de-ordine-iudiciorum',
+                    'medieval-tei-research.textor-lorenzo-bonincontri-annales',
+                    'medieval-tei-research.textor-marius-victorinus-de-definitionibus',
+                    'medieval-tei-research.textor-matthaeus-de-griffonibus-memoriale-historicum',
+                    'medieval-tei-research.textor-niccolo-da-calvi-vita-innocentii-iv',
+                    'medieval-tei-research.textor-panormita-lettere-inedite-sabbadini',
+                    'medieval-tei-research.textor-pietro-da-eboli-liber-ad-honorem-augusti-siragusa',
+                    'medieval-tei-research.textor-ps-augustinus-paraphrasis-themistiana',
+                    'medieval-tei-research.textor-quaestiones-dominorum-bononiensium',
+                    'medieval-tei-research.textor-questiones-in-schola-bulgari',
+                    'medieval-tei-research.textor-reuchlin-epistolae',
+                    'medieval-tei-research.textor-robertus-ursus-de-obsidione-tiphernatum',
+                    'medieval-tei-research.textor-versus-de-verona',
+                    'medieval-tei-research.textor-vita-gregorii-ix-fabre-duchesne',
+                    'medieval-tei-research.textor-walter-map-de-nugis-curialium',
+                  }.contains(work.id)
+                  ? '5afcad242b111270e3e2e35490fd12c4bbb246cd'
+                  : const {
                     'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
                     'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
                     'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
@@ -2386,9 +2430,17 @@ void main() {
                     'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
                     'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
                     'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario-iv',
+                    'medieval-tei-research.textor-domenico-di-gravina-chronicon-sorbelli',
+                    'medieval-tei-research.textor-enrico-da-isernia-formelbuch-voigt',
+                    'medieval-tei-research.textor-enrico-da-isernia-libri-formarum-petrov',
                     'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
                     'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
+                    'medieval-tei-research.textor-lorenzo-bonincontri-annales',
                     'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
+                    'medieval-tei-research.textor-panormita-lettere-inedite-sabbadini',
+                    'medieval-tei-research.textor-pietro-da-eboli-liber-ad-honorem-augusti-siragusa',
+                    'medieval-tei-research.textor-vita-gregorii-ix-fabre-duchesne',
                   }.contains(work.id)
                   ? 'CC-BY-SA-4.0'
                   : 'CC-BY-NC-SA-4.0',
