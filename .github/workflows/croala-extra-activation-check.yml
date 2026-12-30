@@ -1,0 +1,128 @@
+name: Independently verify published CroALa reader activation
+on:
+  push:
+    branches: [corpus/croala-extra-activation-check-20261230]
+    paths: [.github/workflows/croala-extra-activation-check.yml]
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-croala-extra-activation-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/corpus/croala-extra-activation-check-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_SHA: f2dc3ac2cbf9fabf38d826a6d88c5ea0719b46f3
+      HF_REVISION: de7b6c8fd94f178f00f4555864a7417270047b84
+      HF_RECEIPT: audit/medieval_4d286fcbae22c05f8b170b17d7d110a3338e85c2c03de73cd77b62249bd851d2.json
+      ACTIVATION_BRANCH: corpus/croala-extra-verified-pins-20261230
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Reacquire reviewed sources and independently verify immutable HF payloads, catalogue and manifest (no upload)
+        run: |
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          test "$(git hash-object tool/scholarly_etext_croala-extra_audit.json)" = 7f1666ac4802df1f16b3aba3dee45466d9fe5be9
+          python tool/mirror_scholarly_etexts.py --batch croala-extra --revision "$HF_REVISION" --receipt "$HF_RECEIPT" --integrate
+      - name: Regenerate only verified reader rows and require exact preservation
+        run: |
+          python tool/generate_works.py . scholarly-etexts
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          path = 'packages/folio_import/lib/src/works/scholarly_etexts.g.dart'
+          def rows(s):
+              r = [x for x in s.splitlines() if x.startswith('scholarly-etexts.')]
+              d = {x.split('\t')[0]: x for x in r}
+              assert len(d) == len(r)
+              return d
+          before = rows(subprocess.check_output(['git', 'show', os.environ['BASE_SHA']+':'+path], text=True))
+          after = rows(pathlib.Path(path).read_text())
+          pins = json.loads(pathlib.Path('tool/scholarly_etext_croala-extra_published.json').read_text())
+          expected = {p['id']: p for p in pins['files']}
+          assert len(expected) == 8 and pins['revision'] == os.environ['HF_REVISION']
+          assert set(after) == set(before) | set(expected) and not set(before) & set(expected)
+          assert all(after[k] == v for k,v in before.items())
+          for k,v in expected.items():
+              c = after[k].split('\t')
+              assert c[1] == 'la' and c[7] == 'CC0-1.0'
+              assert c[6] == '|'.join([v['path'], pins['revision'], v['sha256']])
+          assert subprocess.check_output(['git','diff','--name-only'],text=True).splitlines() == [path]
+          print(f'Preserved {len(before)} existing rows; activated {len(expected)} new rows; total {len(after)}')
+          PY
+          python -m unittest discover -s tool -p 'test_scholarly_etext*.py'
+          python -m unittest discover -s tool -p 'test_verify_catalog.py'
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Reopen all eight real reader packs using verified compressed bytes
+        run: |
+          PYTHONPATH=tool python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          from mirror_scholarly_etexts import get, REPO
+          p=json.load(open('tool/scholarly_etext_croala-extra_published.json'))
+          out=Path(os.environ['RUNNER_TEMP'])/'croala-payloads';out.mkdir()
+          for f in p['files']:
+              data=get(f"https://huggingface.co/datasets/{REPO}/resolve/{p['revision']}/{f['path']}")
+              assert len(data)==f['bytes'] and hashlib.sha256(data).hexdigest()==f['sha256']
+              (out/(f['id']+'.gz')).write_bytes(data)
+          PY
+          cat > tool/verify_croala_activation_tmp.dart <<'DART'
+          import 'dart:convert';
+          import 'dart:io';
+          import 'package:folio_core/folio_core.dart';
+          import 'package:folio_import/folio_import.dart';
+
+          void check(bool valid, String reason) {
+            if (!valid) throw StateError(reason);
+          }
+
+          Future<void> main(List<String> args) async {
+            final pins = jsonDecode(File('tool/scholarly_etext_croala-extra_published.json').readAsStringSync()) as Map;
+            final revision = pins['revision'] as String;
+            final all = await worksOf(collections.firstWhere((c) => c.id == 'scholarly-etexts'));
+            var count = 0, passages = 0, tokens = 0;
+            for (final p in pins['files'] as List) {
+              final id = p['id'] as String;
+              final w = all.singleWhere((w) => w.id == id);
+              check(w.language == 'la' && w.licence == 'CC0-1.0', 'wrong source identity: $id');
+              check(w.title == p['title'] && w.author == p['author'], 'wrong edition: $id');
+              final expected = Uri.https('huggingface.co', '/datasets/cstr/crispfolio-sources/resolve/$revision/${p['path']}');
+              final entry = entryOf('scholarly-etexts\t${w.row}');
+              final result = await entry.build((address, {range}) async {
+                check(address == expected && range == null, 'unexpected source request: $address');
+                return File('${args.single}/$id.gz').readAsBytes();
+              });
+              final pack = Pack.open(result.pack.build());
+              check(pack.info.id == id && pack.info.revision == revision, 'wrong pack identity: $id');
+              check(pack.passageCount > 0 && pack.tokenCount > 0, 'empty reader: $id');
+              check(pack.refs.toSet().length == pack.passageCount, 'duplicate refs: $id');
+              count++;
+              passages += pack.passageCount;
+              tokens += pack.tokenCount;
+              print('$id: ${pack.passageCount} passages, ${pack.tokenCount} tokens');
+            }
+            check(count == 8, 'expected eight actual imports');
+            print('Reader replay: $count works, $passages passages, $tokens tokens');
+          }
+          DART
+          dart run tool/verify_croala_activation_tmp.dart "$RUNNER_TEMP/croala-payloads"
+          rm tool/verify_croala_activation_tmp.dart
+      - name: Commit tested pins on a separate integration branch, without merging
+        run: |
+          git switch -c "$ACTIVATION_BRANCH" "$BASE_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tool/scholarly_etext_croala-extra_published.json tool/scholarly_etext_croala-extra_receipt.json packages/folio_import/lib/src/works/scholarly_etexts.g.dart
+          git diff --cached --check
+          git commit -m "Activate eight independently verified CroALa reader editions [skip ci]"
+          git push origin "HEAD:refs/heads/$ACTIVATION_BRANCH"
+          git rev-parse HEAD
