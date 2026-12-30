@@ -1820,6 +1820,7 @@ const german = {
   'Open source record': 'Quelleneintrag öffnen',
   'Rights evidence': 'Rechtenachweis',
   'Darken faint ink': 'Blasse Schrift abdunkeln',
+  'Open original text and licence': 'Originaltext mit Lizenz öffnen',
   'Open facsimile': 'Faksimile öffnen',
   'Discovery only. Image download and redistribution are not cleared.':
       'Nur Nachweis. Bilddownload und Weiterverbreitung sind nicht freigegeben.',

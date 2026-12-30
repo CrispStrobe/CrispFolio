@@ -398,6 +398,14 @@ const frenchMessages = {
   'Medieval Latin editions and manuscript transcriptions':
       'Éditions latines médiévales et transcriptions de manuscrits',
   'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Éditions du Latin Text Archive, de Pierre Gracilis, de CESURA Textor et de digilibLT ainsi que transcriptions provisoires de textes historiques par reconnaissance optique',
+  'Biblical commentaries and expositions': 'Commentaires et expositions bibliques',
+  'Historical English commentaries on books of the Bible':
+      'Commentaires historiques en anglais sur les livres de la Bible',
+  'Christian sermons and addresses': 'Sermons et discours chrétiens',
+  'Historical sermons, homilies and addresses in English':
+      'Sermons, homélies et discours historiques en anglais',
+  'Reader references follow the headings and paragraphs of each edition.':
+      'Les références de lecture suivent les titres et les paragraphes de chaque édition.',
   'Scholarly historical e-texts': 'Textes numériques historiques savants',
   'Latin, Middle Dutch, Middle Low German and Middle English texts, including labelled historical translations':
       'Textes en latin, moyen néerlandais, moyen bas allemand et moyen anglais, '

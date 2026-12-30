@@ -41,11 +41,15 @@ ImportResult importGutenberg(String source, PackInfo info) {
       } else if (same > 0) {
         open.length = same;
       } else if (back > 0 && h.number != 1) {
-        // What stood in between belongs there too.
-        if (open.length > 1) left[back - 1].parts.add(whole.parts.removeLast());
+        // Move only the intervening branch. The saved branch can be the
+        // parent of the chapter we just resumed and must stay attached.
+        if (back > 1 && open.length > 1 && open[1] != left[1]) {
+          left[back - 1].parts.add(whole.parts.removeLast());
+        }
         open
           ..clear()
           ..addAll(left.take(back));
+        left = const [];
       } else if (h.rank != 'around') {
         open.removeWhere((p) => p.rank == 'around' && p.kind != 'notes');
       }
