@@ -123,7 +123,7 @@ Future<void> _showCitedCounterpart(
   if (!context.mounted) return;
   final matches = citedCounterpartRanges(source, passage, target);
   if (matches.isEmpty) {
-    shelf.notices.say(tr('No verified source-cited range for this passage and edition.'));
+    shelf.notices.say(tr('No cited passage in this edition.'));
     return;
   }
   String excerpt(Pack pack, int from, int to) {
@@ -148,11 +148,7 @@ Future<void> _showCitedCounterpart(
         children: [
           ListTile(
             title: Text(target.info.shownTitle),
-            subtitle: Text(
-              tr(
-                'Source-cited editorial ranges, not word alignment. Select a range to open its containing passages.',
-              ),
-            ),
+            subtitle: Text(tr('Select an editorial citation to open the corresponding passages.')),
           ),
           for (final match in matches)
             ListTile(
@@ -161,7 +157,7 @@ Future<void> _showCitedCounterpart(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    tr('Citation: {0} → {1} (end exclusive)', [
+                    tr('Citation · {0} → {1} (end excluded)', [
                       match.citationStart,
                       match.citationEndExclusive,
                     ]),

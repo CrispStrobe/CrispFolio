@@ -55,6 +55,7 @@ const germanMessages = {
   "IAST editions, commentaries and Cowell’s English Buddhacarita. Optional Tier B.": "IAST-Ausgaben, Kommentare und Cowells englische Übersetzung des Buddhacarita. Optional in Stufe B.",
   "CC BY-SA 3.0 or 4.0 per edition": "Je nach Ausgabe CC BY-SA 3.0 oder 4.0",
   "Unknown Buddhacarita verse boundary": "Unbekannte Versgrenze im Buddhacarita",
+  "Repeated TEI boundary {0}": "Doppelte TEI-Grenzmarke {0}",
   "Repeated Buddhacarita address {0}": "Doppelte Stellenangabe im Buddhacarita {0}",
   "Missing or repeated Cowell address": "Fehlende oder doppelte Stellenangabe bei Cowell",
   "Invalid Cowell correspondence": "Ungültige Stellenzuordnung bei Cowell",

@@ -1720,7 +1720,7 @@ class _ReaderState extends State<_Reader> {
             if (shelf.has(id))
               (
                 Icons.format_quote_outlined,
-                tr('Find source-cited range: {0}', [
+                tr('Cited passages · {0}', [
                   shelf.packs
                           .where((p) => p.id == id)
                           .map((p) => p.translator ?? p.shownTitle)

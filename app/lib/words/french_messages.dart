@@ -54,6 +54,7 @@ const frenchMessages = {
   "IAST editions, commentaries and Cowell’s English Buddhacarita. Optional Tier B.": "Éditions en IAST, commentaires et traduction anglaise du Buddhacarita par Cowell. Niveau B facultatif.",
   "CC BY-SA 3.0 or 4.0 per edition": "CC BY-SA 3.0 ou 4.0 selon l’édition",
   "Unknown Buddhacarita verse boundary": "Limite de vers inconnue dans le Buddhacarita",
+  "Repeated TEI boundary {0}": "Borne TEI répétée {0}",
   "Repeated Buddhacarita address {0}": "Référence répétée dans le Buddhacarita {0}",
   "Missing or repeated Cowell address": "Référence manquante ou répétée chez Cowell",
   "Invalid Cowell correspondence": "Correspondance incorrecte chez Cowell",

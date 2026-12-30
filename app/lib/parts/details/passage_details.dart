@@ -1530,7 +1530,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       final grammar = latin != null
           ? ''
           : reading == null
-          ? readingGrammar(lang, part['pos'], part['morph'])
+          ? readingGrammar(lang, part['pos'], part['morph'], withCode: true)
           : camelFeatures(reading, alternatives: forms);
       final line = [
         if (part['segment'] != null)

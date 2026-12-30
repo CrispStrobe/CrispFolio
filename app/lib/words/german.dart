@@ -938,6 +938,11 @@ const german = {
       'Wortart, Form und Grundform jedes Wortes bestimmen, und wovon es abhängt. {0}',
   'Find class, form and dictionary form of every word, what it depends on, and names. {0}':
       'Wortart, Form und Grundform jedes Wortes bestimmen, wovon es abhängt, und Namen. {0}',
+  'No cited passage in this edition.': 'Keine belegte Parallelstelle in dieser Ausgabe.',
+  'Select an editorial citation to open the corresponding passages.':
+      'Eine Stellenangabe öffnet die zugehörigen Textstellen.',
+  'Citation · {0} → {1} (end excluded)': 'Beleg · {0} → {1} (Ende ausgenommen)',
+  'Cited passages · {0}': 'Belegte Parallelstellen · {0}',
   'Analyse the whole text': 'Gesamten Text analysieren',
   'Analyse': 'Bestimmen',
   'Analysing the words of {0}': 'Wörter werden bestimmt: {0}',

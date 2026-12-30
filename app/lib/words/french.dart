@@ -933,6 +933,11 @@ const french = {
   'Find class, form and dictionary form of every word, and what it depends on. {0}':
       'Déterminer la catégorie, la forme et le lemme de chaque mot, ainsi que ses dépendances. {0}',
   'Find class, form and dictionary form of every word, what it depends on, and names. {0}': 'Déterminer la catégorie, la forme et le lemme de chaque mot, ses dépendances et les noms propres. {0}',
+  'No cited passage in this edition.': 'Aucun passage cité dans cette édition.',
+  'Select an editorial citation to open the corresponding passages.':
+      'Sélectionnez une référence pour ouvrir les passages correspondants.',
+  'Citation · {0} → {1} (end excluded)': 'Référence · {0} → {1} (fin exclue)',
+  'Cited passages · {0}': 'Passages cités · {0}',
   'Analyse the whole text': 'Analyser tout le texte',
   'Analyse': 'Analyser',
   'Analysing the words of {0}': 'Analyse des mots de {0}',
