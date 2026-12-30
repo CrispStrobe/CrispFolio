@@ -1069,8 +1069,13 @@ int _constructIndex(String source, List<Json> forms, Json top) {
     });
   }
   final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
+  final cached = canRank && !modern && chosen == null
+      ? _cachedClassical(pack, token, candidates)
+      : -1;
   final selected = chosen != null
       ? candidates.indexWhere((c) => c['diac'] == chosen)
+      : cached >= 0
+      ? cached
       : canRank && !modern
       ? _classicalPreference(pack, token, candidates)
       : -1;

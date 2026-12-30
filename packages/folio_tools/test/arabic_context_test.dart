@@ -91,6 +91,19 @@ void main() {
       {'diac': 'فِي', 'pos': 'prep'},
     ],
   );
+  test('cached selections respect modern order, editorial choices and stale context', () {
+    final p = _phrase([inside, town]);
+    final suggestion = classicalSuggestion(p, 1, 2, town.$2[2], 'construct-complement');
+    Pack cached(Pack book, String value) =>
+        Pack.open((PackBuilder.from(book)..layer(classicalLayer, ['', value])).build());
+    final ranked = cached(p, suggestion);
+    expect(first(ranked, 1)['diac'], 'بَلْدَةٍ');
+    expect(first(ranked, 1, modern: true)['diac'], 'بَلْدَةٌ');
+    expect(first(Pack.open(withReading(ranked, [1], 'بَلْدَةِ')), 1)['diac'], 'بَلْدَةِ');
+    expect(first(cached(_phrase([_literal('ثم'), town]), suggestion), 1)['diac'], 'بَلْدَةٌ');
+    expect(first(cached(p, '{'), 1)['diac'], 'بَلْدَةٌ');
+  });
+
   test('nested genitives require a governor and respect selected tanwin', () {
     const book = (
       'كتاب',

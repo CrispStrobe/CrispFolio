@@ -51,6 +51,7 @@ part 'commands/arabic_adverbs.dart';
 part 'commands/arabic_clauses.dart';
 part 'commands/arabic_demonstratives.dart';
 part 'commands/arabic_quantifiers.dart';
+part 'commands/classical_layer.dart';
 part 'commands/arabic_verbs.dart';
 part 'commands/meaning.dart';
 part 'commands/reference.dart';
