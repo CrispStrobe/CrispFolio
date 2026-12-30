@@ -836,7 +836,8 @@ Future<String> _medievalSource(Work work, Loader fetch, [String revision = _medi
     );
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
-  if (work.id.startsWith('medieval-tei-research.textor-')) {
+  if (work.id.startsWith('medieval-tei-research.textor-') ||
+      work.id.startsWith('medieval-tei-research.digiliblt-')) {
     final [path, revision, digest] = work.place.split('|');
     final uri = Uri.https(
       'huggingface.co',
@@ -2469,7 +2470,7 @@ final List<Collection> collections = [
     id: 'medieval-tei-research',
     title: 'Medieval Latin editions and manuscript transcriptions',
     about:
-        'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR',
+        'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR',
     licence: 'CC-BY-NC-SA-4.0',
     credit: 'Latin Text Archive and Digital Latin Library',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
@@ -2477,6 +2478,7 @@ final List<Collection> collections = [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
       'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
+      'digilibLT preserves source-proofread original Latin TEI under the exact Italian 2.5/3.0 CC BY-NC-SA grant. No independent collation claim.',
       'Textor includes original provider-labelled Latin reading tracks (some mixed-language documents), with source inline editorial notes and apparatus. Check each edition quality label; provisional OCR is not independently collated.',
     ],
     build: _medievalEtext,

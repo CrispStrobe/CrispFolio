@@ -1008,3 +1008,28 @@ No bulk aggregate authentication bypass.
   edition-level or no-derivatives exclusion.
 
 All 41 cleared files are independently read-back verified at HF revision `5afcad242b111270e3e2e35490fd12c4bbb246cd`. Reader: **144 Textor, 193 medieval research TEI**; 13 permissive TEI unchanged. Research additions: 33 CC BY-NC-SA 4.0, 8 CC BY-SA 4.0.
+
+### Direct digilibLT originals
+
+The [375-record CLARIN catalogue](../tool/medieval_digiliblt_catalogue_leads.json)
+now includes exact repository language metadata. The
+[direct publisher](../tool/mirror_digiliblt.py) excludes the 19 source handles
+already represented by verified Textor derivatives, checks each public
+ORIGINAL XML bitstream's repository MD5 and byte size, verifies title, author,
+file-name/header ID and publisher, requires the actual Italian CC BY-NC-SA
+2.5 or 3.0 grant and explicit double-proofreading/reading-only declaration,
+and records the exact source SHA-256, digital contributors and printed
+reference edition. The stored gzip is a lossless transport wrapper; the
+entire original XML is preserved byte for byte. Conflicting or unverifiable
+items remain held. Some file headers say 2.5 IT, notably Macrobius's
+*In somnium Scipionis*, so the application preserves the exact Italian
+ported licence rather than converting it to unported 3.0 or 4.0. All new
+originals are Tier B only. Provider-reported proofreading does not establish
+independent scholarly collation or gold training/evaluation quality.
+
+One bounded publication job combines approved file receipts and the existing
+HF catalogue in a single parent-gated commit and verifies every published
+byte. Sharded receipts record the dispositions of all catalogue records.
+Reader offers are generated only after immutable receipt and payload
+verification. Access remains through the registered individual public
+endpoints, not the authenticated aggregate.
