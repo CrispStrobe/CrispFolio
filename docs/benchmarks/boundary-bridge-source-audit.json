@@ -1,0 +1,334 @@
+{
+  "dev": {
+    "manifestSha256": "2468762244772b204bd6ec787c964da1fdce897621c3bf63dd1def8d3e3dc060",
+    "unitsSha256": "07336b4901c252dc5ad9ba609b5b3145cfd7690a6093fe265caeb7832f24929c",
+    "uniqueWindows": 157,
+    "panels": {
+      "plants-edge": {
+        "source": "ALCorpus, chapter first/last paragraph; maximum 32 boundary words",
+        "witnesses": {
+          "ar": {
+            "sha256": "8bb1d88b66c6c15eb38544ef89859a203c81f9361b4b5185149c6c9d3e0adfe0",
+            "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Nicolaus Damascenus, De plantis: Five Translations, ed. Hendrik J. Drossaart Lulofs and Evert L. J. Poortman (Amsterdam/Oxford/New York, 1989).; transcribed by: Azzam Hasan; and: Kaddour Alkassem",
+            "path": "authors/alcorpus-nico-17d3cc29df/works/alcorpus-nico-plan/alcorpus-v040-ar/ar-tei.xml",
+            "licence": "CC-BY-SA-4.0"
+          },
+          "la": {
+            "sha256": "5bd12191d9106af8c31021b4b89b34fa63d6fe82504c95886aecfc7a156f8ad0",
+            "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Nicolaus Damascenus, De plantis: Five Translations, ed. Hendrik J. Drossaart Lulofs and Evert L. J. Poortman (Amsterdam/Oxford/New York, 1989).; translated by: Alfred of Shareshill; transcribed by: Anna Plate",
+            "path": "authors/alcorpus-nico-17d3cc29df/works/alcorpus-nico-plan/alcorpus-v040-la/la-tei.xml",
+            "licence": "CC-BY-SA-4.0"
+          }
+        }
+      },
+      "bible-job16-norm": {
+        "source": "Previously scored verse panel; normalized Arabic variant only",
+        "priorUnitsSha256": "01a3b2f66e6b5687df2987a3556a352978db2ac4a3a31cc64b4aa37148f6cedf"
+      },
+      "bible-num20-norm": {
+        "source": "Previously scored verse panel; normalized Arabic variant only",
+        "priorUnitsSha256": "06f63bb837ac9e09735046e9ca2a39fe8508433135377db0bda121bc52146dcc"
+      },
+      "bible-amos6-norm": {
+        "source": "Previously scored verse panel; normalized Arabic variant only",
+        "priorUnitsSha256": "94f4a4d10ee06db572a0e03c338a907d2926ac28d3b5b93c39accf9e9c4f1395"
+      }
+    }
+  },
+  "fresh": {
+    "manifestSha256": "f458164d84ae22795fa5a9849929e3db19fcb8867e5d38e329700061844f5be1",
+    "unitsSha256": "a31561581b2afd5815c5aaacf67251bfe772c1fb932550cf630845d6d93f5e82",
+    "uniqueWindows": 201,
+    "panels": {
+      "mat20": {
+        "source": "STEPBible TVTMS merged-verse note; pinned eBible AVD and Clementine Vulgate; manually verified actual cross direction and context",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        },
+        "passage": "MAT 20:2\u20137",
+        "referenceEdges": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ],
+          [
+            "5",
+            "5"
+          ],
+          [
+            "6",
+            "6"
+          ],
+          [
+            "7",
+            "7"
+          ]
+        ],
+        "crossEdge": [
+          "4",
+          "5"
+        ],
+        "reason": "Departure of the workers is at Arabic 4's end and Latin 5's beginning.",
+        "windowWidthWords": 8
+      },
+      "mat20-norm": {
+        "variantOf": "mat20",
+        "normalization": "Arabic vocalization stripped; alif wasla folded; letters and source display untouched"
+      },
+      "act24": {
+        "source": "STEPBible TVTMS merged-verse note; pinned eBible AVD and Clementine Vulgate; manually verified actual cross direction and context",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        },
+        "passage": "ACT 24:16\u201321",
+        "referenceEdges": [
+          [
+            "16",
+            "16"
+          ],
+          [
+            "17",
+            "17"
+          ],
+          [
+            "18",
+            "18"
+          ],
+          [
+            "18",
+            "19"
+          ],
+          [
+            "19",
+            "19"
+          ],
+          [
+            "20",
+            "20"
+          ],
+          [
+            "21",
+            "21"
+          ]
+        ],
+        "crossEdge": [
+          "18",
+          "19"
+        ],
+        "reason": "Asian Jews are identified at Arabic 18's end and Latin 19's beginning.",
+        "windowWidthWords": 8
+      },
+      "act24-norm": {
+        "variantOf": "act24",
+        "normalization": "Arabic vocalization stripped; alif wasla folded; letters and source display untouched"
+      },
+      "rom3": {
+        "source": "STEPBible TVTMS merged-verse note; pinned eBible AVD and Clementine Vulgate; manually verified actual cross direction and context",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        },
+        "passage": "ROM 3:22\u201328",
+        "referenceEdges": [
+          [
+            "22",
+            "22"
+          ],
+          [
+            "23",
+            "23"
+          ],
+          [
+            "24",
+            "24"
+          ],
+          [
+            "25",
+            "25"
+          ],
+          [
+            "25",
+            "26"
+          ],
+          [
+            "26",
+            "26"
+          ],
+          [
+            "27",
+            "27"
+          ],
+          [
+            "28",
+            "28"
+          ]
+        ],
+        "crossEdge": [
+          "25",
+          "26"
+        ],
+        "reason": "Divine forbearance is at Arabic 25's end and Latin 26's beginning.",
+        "windowWidthWords": 8
+      },
+      "rom3-norm": {
+        "variantOf": "rom3",
+        "normalization": "Arabic vocalization stripped; alif wasla folded; letters and source display untouched"
+      },
+      "rom7": {
+        "source": "STEPBible TVTMS merged-verse note; pinned eBible AVD and Clementine Vulgate; manually verified actual cross direction and context",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        },
+        "passage": "ROM 7:7\u201312",
+        "referenceEdges": [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "8",
+            "8"
+          ],
+          [
+            "9",
+            "9"
+          ],
+          [
+            "9",
+            "10"
+          ],
+          [
+            "10",
+            "10"
+          ],
+          [
+            "11",
+            "11"
+          ],
+          [
+            "12",
+            "12"
+          ]
+        ],
+        "crossEdge": [
+          "9",
+          "10"
+        ],
+        "reason": "The speaker's death ends Arabic 9 and starts Latin 10.",
+        "windowWidthWords": 8
+      },
+      "rom7-norm": {
+        "variantOf": "rom7",
+        "normalization": "Arabic vocalization stripped; alif wasla folded; letters and source display untouched"
+      },
+      "2co10": {
+        "source": "STEPBible TVTMS merged-verse note; pinned eBible AVD and Clementine Vulgate; manually verified actual cross direction and context",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        },
+        "passage": "2CO 10:2\u20137",
+        "referenceEdges": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "4"
+          ],
+          [
+            "5",
+            "5"
+          ],
+          [
+            "6",
+            "6"
+          ],
+          [
+            "7",
+            "7"
+          ]
+        ],
+        "crossEdge": [
+          "5",
+          "4"
+        ],
+        "reason": "Destruction of arguments starts Arabic 5 and ends Latin 4.",
+        "windowWidthWords": 8
+      },
+      "2co10-norm": {
+        "variantOf": "2co10",
+        "normalization": "Arabic vocalization stripped; alif wasla folded; letters and source display untouched"
+      }
+    }
+  }
+}
