@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- **REL-04** The [on-disk upgrade test](../app/tool/reader_profile_test.dart)
+  created a named learner on `1f317a12` and reopened the same files on
+  `0d74f6e5` with HTTP disabled by the test binding. All 3,945 passages
+  matched across three Hebrew grammars, Kaufmann Berakhot and ReF F004.
+  Syntax practice and the eight-word review limit survived the upgrade.
+
 - **Early Modern Philosophy TCP Wave 2, Creeds & Denzinger 1911 (119 Tier A works) and Hebrew/Greek/Arabic Wikisource expansions (+36 Tier B works).** Published 119 Tier A TEI witnesses (9,403,483 words, 63.5 MB TEI) atomically to `cstr/crispfolio-sources` at `a06b41115199ae97a6176890d811d475a18bc0e2` (run `#52698019049`, independently read back and pinned in `tool/early_modern_tcp_revision.json`, Dart pack smoke 119/119 works, 18,158 passages, 9,404,116 tokens): expanded `early-modern-tcp` from 72 to 187 pure `CC0-1.0` classics (+115 incl. first-edition TEI upgrades for Hobbes *Leviathan* 1651, Adam Smith *Theory of Moral Sentiments* 1759 & *Wealth of Nations* 1776, Wollstonecraft 1792, plus Hooke, Harvey, Boyle, Ray, Wilkins, Sprat, Grew, Digby, Charleton, Browne, Bacon *De Augmentis*, Locke–Stillingfleet–Burnet debate, Bentley, Glanvill, More, Norris, Cavendish, Herbert *De Causis Errorum* Latin, Chillingworth, Hales, Jeremy Taylor, Barrow, Tillotson, Sanderson, Selden, Erasmus, Grotius, Pufendorf, Milton, Burke, Kames, Samuel Johnson CT, Price, Priestley, Paine, *The Federalist* 1788, Bentham and Pope), and added Tier A `creeds-and-councils` (4 works: worldwide-PD 1911 Denzinger–Bannwart *Enchiridion Symbolorum* from Internet Archive `enchiridionsymbo00denz` excluding post-1963 DS copyright, Council of Trent *Roman Catechism* 1687, Paolo Sarpi *Historie of the Councel of Trent* 1629, and Synod of Dort *Collegiat Suffrage* 1629). Expanded Wikisource Parquet collections (`CC-BY-SA-4.0`, Tier B; Dart smoke 36/36 works, 219,310 passages, 8,400,875 tokens): `hebrew-wikisource` 52 → 58 (+6: *Torah Or*, *Noam Elimelech*, *Likkutei Etzot*, *Responsa Radvaz*, *Yefeh Toar*, vocalized *Zohar Chadash*), `greek-wikisource` 47 → 62 (+15: 8 Modern Greek `el` incl. Venizelos *Thucydides*, Pallis *Iliad*, *Erotokritos*, *Chronicle of the Morea*, Machairas, 3 Penelope Delta novels; plus 7 Patristic/Byzantine `grc` in clean polytonic Unicode: Skylitzes, Psellos, Symeon the New Theologian, St. Isaac the Syrian *Ascetica*, Maximus *Quaestiones ad Thalassium*, Cosmas Indicopleustes, Theodoret *Psalms*), and `arabic-wikisource` 238 → 253 (+15: al-Ġazālī *al-Wasīṭ*, Ibn ʿAbd al-Barr *al-Tamhīd*, al-Ḥumaydī, ʿAbd al-Razzāq al-Ṣanʿānī *al-Muṣannaf*, Ibn Taymiyya, al-Ḫaṭṭābī *Maʿālim al-Sunan*, Ibn al-Qayyim *Badāʾiʿ* & *al-Ṣawāʿiq*, al-Hayṯamī *Maǧmaʿ al-zawāʾid*, Isḥāq ibn Rāhawayh *al-Musnad*, Ibn Kaṯīr *Qiṣaṣ al-anbiyāʾ*, al-Zabīdī).
 - Added 41 more verified Textor witnesses. The Bible edition browser now
   identifies canon, book order and Psalm numbering traditions (BIB-07).
@@ -40,7 +46,12 @@ Completed plan items and lanes, newest first.
   The study pane can restore one hidden tool, retain its place and announce
   the new position of a reordered section.
 - Registered the 21 [Radak witnesses](OTZAR_RADAK.md), 60 additional Textor
-  readings and seven DCGAS editions.
+  readings and seven DCGAS editions. Fixed the importer for the shorter
+  Aristotle and Galen source paths. Checked the seven files against their
+  SHA-256 digests and opened all 1,615 Greek and Arabic passages through
+  the catalogue importer and pack reader.
+- Added per-file licence checks for original digilibLT TEI. The reader
+  keeps Italian noncommercial, share-alike editions out of store builds.
 - **Scholarly tools and navigation.** Added identity strips and cross-script
   lookup for 18 reviewed authors and 29 works, a four-tradition quotation
   benchmark and review badges, and provenance for 15 historical dictionaries.

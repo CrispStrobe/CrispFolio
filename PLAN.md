@@ -18,7 +18,7 @@ Active, scoped work ahead for CrispFolio.
 ## 1. Releases, Web & Platform Packaging
 
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; test first-use scan decoders and OCR languages offline, then retry interrupted installs on low-storage phones and check that only complete editions appear on the shelf.
-- [ ] **REL-04** Profile migration checks: verify Hebrew grammar, Kaufmann, and early German editions in an existing reader profile, including saved review preferences and offline reopening.
+- [ ] **REL-04** Repeat the profile upgrade with published Hebrew grammar, Kaufmann and early German editions in browser storage on a physical tablet. Check cold offline reopening and saved review settings.
 - [ ] **App signing & store distribution:** Obtain signing certificates, test on physical iOS, Android, macOS, and Windows devices, prepare store metadata, and decide whether Apple builds may offer opt-in Tier B downloads from `cstr/crispfolio-sources` via Settings.
 - [ ] **Companion server deployment:** Deploy `server/` to `crispstro.be` with OAuth callback routes.
 - [ ] **Native engines & WebAssembly:** Build and verify native engines (`native/build.sh`) on iOS, macOS, and Windows; evaluate faster ARM arithmetic, browser relaxed SIMD on ARM, WebGPU, and models > 200 MB. After CrispEmbed PR 391 merges, bump the pinned revision in `native/build.sh` for Eynollah/corrected lines and check library sizes.

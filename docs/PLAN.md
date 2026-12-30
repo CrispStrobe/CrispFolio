@@ -74,6 +74,24 @@ Offline fixture automation for `QA-01`–`QA-08` lives in `app/test/qa_journeys_
 - Exercise truncated/nested JSON, missing review, and long-s handling in both Dart and Python tools; compare outputs across the same 50 pages.
 - Measure resumability and throughput over 265 pages before enabling parallel requests; compare Lector Q4_K vs. Q8 on a machine with headroom; evaluate Medusa separately on handwritten lines.
 
+### On-disk profile upgrades (REL-04)
+
+Use two clean checkouts with their dependencies installed and the same
+[`reader_profile_test.dart`](../app/tool/reader_profile_test.dart) in both.
+An older checkout may need a temporary copy in `app/tool/`. Use an empty
+temporary directory to keep the data separate from personal profiles.
+
+```sh
+export FOLIO_PROFILE_DIR="$(mktemp -d)"
+(cd "$previous/app" && FOLIO_PROFILE_STEP=seed nice -n 19 flutter test -j 1 --no-pub tool/reader_profile_test.dart)
+(cd "$current/app" && FOLIO_PROFILE_STEP=reopen nice -n 19 flutter test -j 1 --no-pub tool/reader_profile_test.dart)
+```
+
+Only the seed step downloads editions. The second process compares every
+passage against the first process's snapshot. Keep the temporary directory
+private. The browser check in `tool/reader_upgrade.mjs` uses smaller,
+synthetic texts and a persistent Chromium profile.
+
 ### Post-release web check
 
 - After each release, confirm the deployed version, Git hash, and commit in `version.json` match the **About** page and the intended release revision.
