@@ -37,7 +37,7 @@ const _checks = [
   (11041, 'يَجْعَلَنَا', 'verb', 's'),
 ];
 
-// Follow-up sample from later passages. Keep the unresolved readings in
+// Follow-up sample from later passages. Keep all readings in
 // the denominator. The requested mood is checked even for identical spellings.
 const _sample = [
   (5825, 'يَسْتَعْمِلْهُ', 'j'),
@@ -61,6 +61,18 @@ const _sample = [
   (10003, 'يَكُونَ', 's'),
   (10075, 'يَكُونَ', 's'),
   (10540, 'يُكَذِّبَ', 's'),
+];
+
+// Other occurrences reviewed while developing the construction rules.
+const _related = [
+  (282, 'أَطَّلِعَ', 's', 'a'),
+  (1817, 'يَطَّلِعْ', 'j', 'a'),
+  (4587, 'يَفْهَمُواْ', 'j', 'a'),
+  (4721, 'يَفْهَمُواْ', 'j', 'a'),
+  (5487, 'يَعْرِفْ', 'j', 'a'),
+  (6110, 'تَعْرِفَ', 's', 'a'),
+  (7215, 'يُرْزَقْ', 'j', 'p'),
+  (7297, 'يُرْزَقْ', 'j', 'p'),
 ];
 
 void main(List<String> args) {
@@ -107,4 +119,20 @@ void main(List<String> args) {
   stdout.writeln(
     'Follow-up verbs ${_sample.length}, available $available, stored first $original, classical first $correct',
   );
+  if (correct != _sample.length) exitCode = 1;
+
+  var related = 0;
+  for (final (token, form, mood, voice) in _related) {
+    final list = decodeArabicCandidates(layer.value(token));
+    final reading = arabicCandidates(book, token, list, modern: false).candidates.first;
+    if (reading['diac'] == form && reading['mod'] == mood && reading['vox'] == voice) {
+      related++;
+    } else {
+      stderr.writeln(
+        '${book.refs[book.passageOf(token)]} #$token expected $form ($mood, $voice), got $reading',
+      );
+    }
+  }
+  stdout.writeln('Related occurrences ${_related.length}, classical first $related');
+  if (related != _related.length) exitCode = 1;
 }

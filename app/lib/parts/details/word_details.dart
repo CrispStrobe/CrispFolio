@@ -920,20 +920,25 @@ class _WordDetailsState extends State<_WordDetails> {
     }).firstOrNull;
     final preview = example?['diac'] as String?;
     const previewCount = 6;
-    String features(Json candidate) => [
-      if (candidate['pos'] case final String pos) trGrammar(explainWordClass(pos)),
-      if (arabicVerbMood(candidate) case final mood?) trGrammar(mood),
-      if (candidate['pos'] == 'verb' && candidate['vox'] == 'a') trGrammar('active'),
-      if (candidate['pos'] == 'verb' && candidate['vox'] == 'p') trGrammar('passive'),
-      if (candidate['gen'] == 'm') trGrammar('masculine'),
-      if (candidate['gen'] == 'f') trGrammar('feminine'),
-      if (candidate['num'] == 's') trGrammar('singular'),
-      if (candidate['num'] == 'd') trGrammar('dual'),
-      if (candidate['num'] == 'p') trGrammar('plural'),
-      if (candidate['cas'] == 'n') trGrammar('nominative'),
-      if (candidate['cas'] == 'a') trGrammar('accusative'),
-      if (candidate['cas'] == 'g') trGrammar('genitive'),
-    ].join(' · ');
+    String features(Json candidate, {bool summary = false}) {
+      final gender = summary ? arabicPreviewGender(candidate, candidates) : candidate['gen'];
+      return [
+        if (candidate['pos'] case final String pos) trGrammar(explainWordClass(pos)),
+        if (arabicVerbMood(candidate) case final mood?) trGrammar(mood),
+        if (candidate['pos'] == 'verb' && candidate['vox'] == 'a') trGrammar('active'),
+        if (candidate['pos'] == 'verb' && candidate['vox'] == 'p') trGrammar('passive'),
+        if (gender == 'm') trGrammar('masculine'),
+        if (gender == 'f') trGrammar('feminine'),
+        if (candidate['num'] == 's') trGrammar('singular'),
+        if (candidate['num'] == 'd') trGrammar('dual'),
+        if (candidate['num'] == 'p') trGrammar('plural'),
+        if (candidate['cas'] == 'n') trGrammar('nominative'),
+        if (candidate['cas'] == 'a') trGrammar('accusative'),
+        if (candidate['cas'] == 'g') trGrammar('genitive'),
+      ].join(' · ');
+    }
+
+    final summary = example == null ? '' : features(example, summary: true);
     Widget reading(Json candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
@@ -1001,8 +1006,8 @@ class _WordDetailsState extends State<_WordDetails> {
               ),
             if (arabicPrepPronoun(example) case final split?)
               ArabicPrepDetails(split)
-            else if (features(example).isNotEmpty)
-              Text(features(example)),
+            else if (summary.isNotEmpty)
+              Text(summary),
           ],
           if (useContext)
             Text(tr('CAMeLBERT-CA suggestion (experimental)'))

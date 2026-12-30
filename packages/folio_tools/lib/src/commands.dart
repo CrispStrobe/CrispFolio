@@ -47,6 +47,7 @@ import 'whole_texts.dart';
 part 'commands/inspect.dart';
 part 'commands/reading.dart';
 part 'commands/words.dart';
+part 'commands/arabic_verbs.dart';
 part 'commands/meaning.dart';
 part 'commands/reference.dart';
 part 'commands/concordance.dart';
