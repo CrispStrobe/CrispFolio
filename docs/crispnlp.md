@@ -336,3 +336,30 @@ additional context for بين and قبل because they can also be verbs. In
 separately. CAMeL labels بَعْدُ with its surface case feature even though
 the vowel in this formula is fixed. These checks use selected passages
 from the same edition as the other development examples.
+
+## Shared classical Arabic rankings
+
+The [CrispNLP C++ pass](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/classical-arabic.md)
+accepts existing CAMeL candidates. To prepare an offline edition with a
+recent standalone helper, run the following from the workspace root.
+
+```sh
+dart run packages/folio_tools/tool/precompute_classical.dart "$helper" input.folio.gz ranked.folio.gz
+dart run packages/folio_tools/tool/check_arabic_readings.dart ranked.folio.gz
+```
+
+Use an absolute helper path and a new output file. The second command
+checks the Munqidh development examples and applies only to that edition.
+The optional `crispNlpClassical1` layer stores indices, candidate features,
+rule identifiers and a local context fingerprint. CLI and GUI readers
+including the web reader can use it without running a model. A selected
+reading takes priority. Modern ordering ignores the layer. The Dart rules
+continue to handle old packs, changed context and native abstentions.
+Rebuild the layer when replacing analyses. Compare against an original
+pack when measuring agreement with Dart.
+
+For standalone native text analysis with an Arabic GGUF, set
+`CRISPNLP_CLASSICAL=1`, `CRISPNLP_AR_MANIFEST` to a local morphology
+manifest, `CRISPNLP_AR_SHA256` to its lowercase digest and
+`CRISPEMBED_AR_MORPH=1`. This requires an updated `crisp-ar`.
+The full `crispnlp analyze` command retains its own options.

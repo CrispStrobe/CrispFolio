@@ -42,8 +42,9 @@ int _cachedClassical(Pack pack, int token, List<Json> forms) {
           i < forms.length &&
           rule.isNotEmpty &&
           compatibleArabicReading(pack.layer('text')!.value(token), diac) &&
-          raw == classicalSuggestion(pack, token, i, forms[i], rule))
+          raw == classicalSuggestion(pack, token, i, forms[i], rule)) {
         return i;
+      }
     }
   } on FormatException {
     // An unknown or damaged optional layer cannot supersede the Dart reader.

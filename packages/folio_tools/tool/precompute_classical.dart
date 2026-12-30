@@ -9,17 +9,20 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 
 Future<void> main(List<String> args) async {
-  if (args.length != 3 || !File(args[0]).isAbsolute)
+  if (args.length != 3 || !File(args[0]).isAbsolute) {
     throw ArgumentError('Provide an absolute crisp-ar path, input and new output .folio.gz files');
+  }
   final file = File(args[2]);
   if (await file.exists()) throw ArgumentError('Output already exists');
   final pack = Pack.open(Uint8List.fromList(gzip.decode(await File(args[1]).readAsBytes())));
   final layer = pack.layer('camelCandidates');
-  if (layer == null || pack.info.language != 'ar')
+  if (layer == null || pack.info.language != 'ar') {
     throw const FormatException('Expected an Arabic CAMeL pack');
+  }
   final text = pack.layer('text')!, after = pack.layer('after')!;
   final values = List.filled(pack.tokenCount, '');
   final helper = await Process.start(args[0], ['--rank-classical'], mode: ProcessStartMode.normal);
+  helper.stdin.encoding = utf8;
   final errors = helper.stderr.forEach(stderr.add);
   final lines = StreamIterator(
     helper.stdout.transform(utf8.decoder).transform(const LineSplitter()),
@@ -39,11 +42,13 @@ Future<void> main(List<String> args) async {
       } while (i < end);
       helper.stdin.writeln(jsonEncode(span));
       await helper.stdin.flush();
-      if (!await lines.moveNext().timeout(const Duration(seconds: 60)))
+      if (!await lines.moveNext().timeout(const Duration(seconds: 60))) {
         throw const FormatException('Missing ranking');
+      }
       final rows = jsonDecode(lines.current);
-      if (rows is! List || rows.length != span.length)
+      if (rows is! List || rows.length != span.length) {
         throw const FormatException('Unaligned ranking');
+      }
       for (final (j, row) in rows.indexed) {
         final token = start + j;
         final forms = span[j]['analyses']! as List<Json>;
@@ -62,8 +67,10 @@ Future<void> main(List<String> args) async {
       }
     }
     await helper.stdin.close();
-    if (await lines.moveNext() || await helper.exitCode != 0)
+    if (await lines.moveNext().timeout(const Duration(seconds: 60)) ||
+        await helper.exitCode.timeout(const Duration(seconds: 60)) != 0) {
       throw const FormatException('Ranking failed');
+    }
     await errors;
     final bytes = (PackBuilder.from(pack)..layer(classicalLayer, values)).build();
     await file.create(exclusive: true);
