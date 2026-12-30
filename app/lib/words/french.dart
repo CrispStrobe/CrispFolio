@@ -493,6 +493,8 @@ const french = {
   "Experimental for this language pair": "Expérimental pour cette paire de langues",
   "Possible dictionary matches": "Correspondances possibles dans les dictionnaires",
   "Go to study section": "Aller à une rubrique du volet d’étude",
+  "Show hidden sections ({0})": "Afficher les sections masquées ({0})",
+  "Save or share both panes": "Enregistrer ou partager les deux volets",
   "Customize study pane": "Personnaliser le volet d’étude",
   "Expanded": "Déplié",
   "Collapsed": "Replié",

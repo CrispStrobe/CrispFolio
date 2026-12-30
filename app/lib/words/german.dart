@@ -499,6 +499,8 @@ const german = {
   "Experimental for this language pair": "Für dieses Sprachpaar experimentell",
   "Possible dictionary matches": "Mögliche Wörterbuchtreffer",
   "Go to study section": "Zum Studienabschnitt",
+  "Show hidden sections ({0})": "Ausgeblendete Abschnitte anzeigen ({0})",
+  "Save or share both panes": "Beide Lesebereiche speichern oder teilen",
   "Customize study pane": "Studienbereich anpassen",
   "Expanded": "Aufgeklappt",
   "Collapsed": "Eingeklappt",

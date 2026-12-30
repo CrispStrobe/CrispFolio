@@ -23,6 +23,76 @@ void main() {
     expect(StudyPreset.historical.priority('passage').first, 'wroot-index-source');
   });
 
+  for (final preset in StudyPreset.values.where((p) => p != StudyPreset.automatic)) {
+    testWidgets('$preset keeps study sources reachable with large text', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 740)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final shelf = await shelfWith([]);
+      addTearDown(shelf.dispose);
+      shelf.studyPreset = preset;
+
+      Future<void> pane(String scope, List<StudySection> sections) async {
+        await tester.pumpWidget(
+          ShelfScope(
+            shelf: shelf,
+            child: MaterialApp(
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  child: StudySections(scope, sections, key: ValueKey(scope)),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> jump(String title) async {
+        await tapVisible(tester, find.byTooltip('Go to study section'));
+        await tapVisible(
+          tester,
+          find.ancestor(
+            of: find.text(title),
+            matching: find.byWidgetPredicate((w) => w is PopupMenuItem),
+          ),
+        );
+      }
+
+      await pane('word', const [
+        StudySection('word', 'Word study', [Text('Manual correction')]),
+        StudySection('guesses', 'Suggested analyses', [Text('Prediction')], collapsed: true),
+      ]);
+      expect(find.bySemanticsLabel('Word study'), findsWidgets);
+      expect(find.bySemanticsLabel('Manual correction'), findsWidgets);
+      expect(find.text('Prediction'), findsNothing);
+      await jump('Suggested analyses');
+      expect(find.text('Prediction').hitTestable(), findsOneWidget);
+
+      await pane('passage', const [
+        StudySection('readings', 'Readings', [Text('Editorial variant')]),
+        StudySection('related', 'Related passages', [Text('Source citation')]),
+      ]);
+      await jump('Readings');
+      expect(find.text('Editorial variant').hitTestable(), findsOneWidget);
+      await jump('Related passages');
+      expect(find.text('Source citation').hitTestable(), findsOneWidget);
+
+      await pane('aids', const [
+        StudySection('commentary', 'Commentary', [Text('Chapter notes')]),
+        StudySection('machine', 'Machine translation', [Text('Model options')]),
+      ]);
+      await jump('Commentary');
+      expect(find.text('Chapter notes').hitTestable(), findsOneWidget);
+      expect(find.text('Model options'), findsNothing);
+      expect(shelf.studyLayouts, isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('a narrow RTL pane keeps edits through preset changes and can reset', (tester) async {
     tester.view.physicalSize = const Size(340, 640);
     tester.view.devicePixelRatio = 1;
@@ -51,6 +121,16 @@ void main() {
     );
     await tapVisible(tester, find.byTooltip('Customize study pane'));
     await tapVisible(tester, find.byTooltip('Move down').first);
+    expect(
+      find.ancestor(
+        of: find.text('Notes'),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Semantics && w.properties.liveRegion == true && w.properties.value == '2 of 2',
+        ),
+      ),
+      findsOneWidget,
+    );
     await tapVisible(tester, find.text('Follow the text'));
     await tapVisible(tester, find.text('Biblical studies').last);
     await tapVisible(tester, find.text('Biblical studies'));
@@ -251,6 +331,54 @@ void main() {
     await tapVisible(tester, find.byTooltip('Customize study pane'));
     await tapVisible(tester, find.text('Reset'));
     expect(find.text('Lane'), findsOneWidget);
+  });
+
+  testWidgets('restore one hidden section in place without resetting other preferences', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([], storage: storage);
+    addTearDown(shelf.dispose);
+    shelf.studyPreset = StudyPreset.manuscript;
+    const key = 'manuscript/word';
+    shelf.studyLayouts[key] = {'guesses': 'hidden', 'absent': 'closed', 'articles': 'hidden'};
+    shelf.studyLayouts['word'] = {'articles': 'hidden'};
+    var builds = 0;
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: StudySections('word', [
+                const StudySection('articles', 'Dictionary articles', [Text('Lane')]),
+                StudySection.lazy(
+                  'guesses',
+                  'Suggested analyses',
+                  available: true,
+                  builder: () {
+                    builds++;
+                    return const [Text('Prediction')];
+                  },
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Show hidden sections (2)'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Show hidden sections (2)'));
+    await tapVisible(tester, find.text('Dictionary articles'));
+    expect(find.text('Lane').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Show hidden sections (1)'), findsOneWidget);
+    expect(builds, 0);
+    final again = await shelfWith([], storage: storage);
+    addTearDown(again.dispose);
+    expect(again.studyLayouts[key]!.keys.toList(), ['guesses', 'absent', 'articles']);
+    expect(again.studyLayouts[key], {'guesses': 'hidden', 'absent': 'closed', 'articles': 'open'});
+    expect(again.studyLayouts['word'], {'articles': 'hidden'});
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('lazy sections defer building while hidden or collapsed until expanded', (
