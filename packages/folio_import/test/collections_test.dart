@@ -42,9 +42,9 @@ void main() {
     }
     final collection = named('scholarly-etexts');
     final works = await worksOf(collection);
-    expect(works, hasLength(54));
+    expect(works, hasLength(97));
     expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm'});
-    expect(works.where((w) => w.language == 'la'), hasLength(21));
+    expect(works.where((w) => w.language == 'la'), hasLength(64));
     expect(works.where((w) => w.language == 'dum'), hasLength(13));
     expect(works.where((w) => w.language == 'enm'), hasLength(20));
     for (final work in works) {
