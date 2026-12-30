@@ -1,4 +1,6 @@
-export 'read_aloud_stub.dart' if (dart.library.js_interop) 'read_aloud_web.dart';
+export 'read_aloud_stub.dart'
+    if (dart.library.io) 'read_aloud_io.dart'
+    if (dart.library.js_interop) 'read_aloud_web.dart';
 
 /// End before the next chapter or after 50 passages in unstructured books.
 int readingLimit(int count, String Function(int) refAt, int start) {

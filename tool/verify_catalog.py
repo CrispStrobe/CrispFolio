@@ -24,7 +24,7 @@ WITNESS_PREFIXES = (
     "scholarly-etexts.", "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "medieval-tei-research.digiliblt-", "author-expansion.", "otzar-",
 )
 DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"}
-REVISION_FIRST = {"scholarly_etexts", "spiritual_texts", "mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
+REVISION_FIRST = {"christian_commentaries", "christian_sermons", "scholarly_etexts", "spiritual_texts", "mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
 CHECK_LICENCE = HQ | DIGEST_FIRST | REVISION_FIRST | {
     "author_expansion", "otzar_etext_a", "otzar_etext_b", "otzar_dicta",
     "reformed_library_a", "reformed_library_b", "early_modern_tcp", "ref_transcriptions", "zwingli_oll",

@@ -7,8 +7,13 @@ import Flutter
 #endif
 
 /// Shared by the iOS and macOS runners. Flutter invokes the handler on the UI thread.
-final class LearningVoice {
-  private lazy var synthesizer = AVSpeechSynthesizer()
+final class LearningVoice: NSObject, AVSpeechSynthesizerDelegate {
+  private lazy var synthesizer: AVSpeechSynthesizer = {
+    let synth = AVSpeechSynthesizer()
+    synth.delegate = self
+    return synth
+  }()
+  private var reading: (utterance: AVSpeechUtterance, reply: FlutterResult)?
 
   static func install(on messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "crispfolio/learning_voice", binaryMessenger: messenger)
@@ -26,6 +31,18 @@ final class LearningVoice {
         result(service.speak(
           language: language, id: arguments["voice"] ?? "", word: arguments["word"] ?? ""
         ))
+      case "read":
+        service.stopReading()
+        let segment = arguments["word"] ?? ""
+        let text = segment.components(separatedBy: .controlCharacters).joined(separator: " ")
+        if segment.utf16.count > 400 || !service.speak(
+          language: language, id: arguments["voice"] ?? "", word: text, completion: result
+        ) {
+          result(false)
+        }
+      case "stopReading":
+        service.stopReading()
+        result(nil)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -58,7 +75,31 @@ final class LearningVoice {
     }.sorted { ($0.language, $0.name, $0.identifier) < ($1.language, $1.name, $1.identifier) }
   }
 
-  func speak(language: String, id: String, word: String) -> Bool {
+  private func stopReading() {
+    guard let active = reading else { return }
+    reading = nil
+    synthesizer.stopSpeaking(at: .immediate)
+    active.reply(false)
+  }
+
+  private func complete(_ utterance: AVSpeechUtterance, finished: Bool) {
+    // A delegate callback can arrive after a stop and a new utterance.
+    DispatchQueue.main.async { [weak self] in
+      guard let active = self?.reading, active.utterance === utterance else { return }
+      self?.reading = nil
+      active.reply(finished)
+    }
+  }
+
+  func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+    complete(utterance, finished: true)
+  }
+
+  func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+    complete(utterance, finished: false)
+  }
+
+  func speak(language: String, id: String, word: String, completion: FlutterResult? = nil) -> Bool {
     // Voice installation and language preferences may change while a chooser is open.
     guard Self.validWord(word), id.hasPrefix("com.apple."),
           voices(language: language).contains(where: { $0.identifier == id }),
@@ -68,8 +109,18 @@ final class LearningVoice {
     let utterance = AVSpeechUtterance(string: word)
     utterance.voice = voice
     utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.8
-    if synthesizer.isSpeaking || synthesizer.isPaused {
+    if reading != nil {
+      stopReading()
+    } else if synthesizer.isSpeaking || synthesizer.isPaused {
       synthesizer.stopSpeaking(at: .immediate)
+    }
+    if let reply = completion {
+      reading = (utterance, reply)
+      // Some unavailable voices produce no delegate events.
+      DispatchQueue.main.asyncAfter(deadline: .now() + 85) { [weak self, weak utterance] in
+        guard let utterance = utterance, self?.reading?.utterance === utterance else { return }
+        self?.stopReading()
+      }
     }
     synthesizer.speak(utterance)
     // Acceptance by the synthesizer does not confirm audible playback.
