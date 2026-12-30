@@ -763,6 +763,8 @@ def main() -> int:
     restore_mtp_hymns(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_indic_pg import restore as restore_indic_pg
     restore_indic_pg(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_indic_sarit import restore as restore_indic_sarit
+    restore_indic_sarit(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
