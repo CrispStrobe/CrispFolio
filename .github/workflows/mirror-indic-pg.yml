@@ -25,4 +25,4 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           test -n "$HF_TOKEN"
-          python tool/mirror_indic_pg.py --output "$RUNNER_TEMP/indic-pg" --publish
+          python tool/mirror_indic_pg.py --batch b02 --output "$RUNNER_TEMP/indic-pg" --publish
