@@ -557,6 +557,9 @@ int _accusative(String source, List<Json> forms, Json top) {
   });
 }
 
+const _basmala = ['بسم', 'الله', 'الرحمن', 'الرحيم'];
+const _basmalaForms = ['بِسْمِ', 'اللَّٰهِ', 'الرَّحْمَٰنِ', 'الرَّحِيمِ'];
+
 /// A soft preference among attested readings, never a new vocalization.
 /// Adjacency rules stay within one passage and never cross punctuation.
 int _classicalPreference(Pack pack, int token, List<Json> forms) {
@@ -572,6 +575,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       (forms.first['cas'] == 'g' ||
           _constructPreps.containsKey(previous) ||
           (token >= 2 && _constructPreps.containsKey(words.value(token - 2))));
+  final invocation = _basmala.indexOf(source);
   final head = definite && _nominalParticles.containsKey(previous);
   final modifier =
       definite &&
@@ -581,6 +585,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   if (expected == null &&
       said == null &&
       closed == null &&
+      invocation < 0 &&
       source != 'العالم' &&
       !head &&
       !modifier &&
@@ -603,6 +608,26 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (raw == null || raw.isEmpty) return null;
     final chosen = AddedMarks.of(pack, at)?.chosen == true ? shownWholeWord(pack, at) : null;
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
+  }
+
+  if (invocation >= 0) {
+    final start = token - invocation;
+    bool matchesInvocation() {
+      if (start < pack.start(passage) || start + _basmala.length > pack.end(passage)) return false;
+      for (var i = 0; i < _basmala.length; i++) {
+        final at = start + i;
+        if ((i > 0 && !joined(at - 1)) || words.value(at) != _basmala[i]) return false;
+        if (AddedMarks.of(pack, at)?.chosen == true &&
+            shownWholeWord(pack, at) != _basmalaForms[i]) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    if (matchesInvocation()) {
+      return forms.indexWhere((c) => c['cas'] == 'g' && c['diac'] == _basmalaForms[invocation]);
+    }
   }
 
   // The unvocalized spelling العالم admits both a person and the world.
@@ -767,7 +792,13 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (noun['cas'] != 'g') return false;
     final prep = joined(at - 1) ? words.value(at - 1) : '';
     final reading = _constructPreps[prep];
-    if (reading == null) return _attachedPrep.hasMatch(noun['diac'] as String);
+    if (reading == null) {
+      // Exclude stems like لِجَام and وَكَلَام where the apparent
+      // preposition is actually the first letter of the lemma.
+      final prefix = _attachedPrep.firstMatch(noun['diac'] as String);
+      final lex = noun['lex'];
+      return prefix != null && lex is String && !lex.startsWith(prefix[1]![0]);
+    }
     if (AddedMarks.of(pack, at - 1)?.chosen == true) {
       return shownWholeWord(pack, at - 1) == reading;
     }
@@ -785,7 +816,22 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final index = _constructIndex(source, forms, top);
   if (index < 0) return -1;
   final terminal = closes(token + 1);
-  if (terminal && governed(token, top)) return index;
+  if (terminal && governed(token, top)) {
+    // Prefer the abstract nouns for remembrance and judgment here.
+    final sense = switch ((source, words.value(token + 1))) {
+      ('ذكر' || 'بذكر', 'الله' || 'الشرع') => 'ذِكْر',
+      ('بحكم', 'الحال' || 'النطق') => 'حُكْم',
+      _ => null,
+    };
+    if (sense != null) {
+      final form = source == 'ذكر' ? '${sense}ِ' : 'بِ${sense}ِ';
+      final preferred = forms.indexWhere(
+        (c) => c['pos'] == 'noun' && c['lex'] == sense && c['diac'] == form && c['cas'] == 'g',
+      );
+      if (preferred >= 0) return preferred;
+    }
+    return index;
+  }
   if (terminal && joined(token - 1) && _locatives.containsKey(previous)) {
     // في can also correct a nominative head, as in وفي تمييز الحق.
     if (AddedMarks.of(pack, token - 1)?.chosen == true &&
@@ -829,7 +875,7 @@ const _constructPreps = {
   'على': 'عَلَى',
   'وعلى': 'وَعَلَى',
 };
-final _attachedPrep = RegExp(r'^(?:وَ|فَ)?(?:بِ|لِ|كَ)');
+final _attachedPrep = RegExp(r'^(?:وَ|فَ)?(بِ|لِ|كَ)');
 
 int _constructIndex(String source, List<Json> forms, Json top) {
   final reading = top['diac'];

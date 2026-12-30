@@ -263,4 +263,11 @@ stems and inflections. For three nouns it also requires a separate
 preposition and checks both inner choices. A bare من with a relative
 or interrogative analysis is insufficient outside لا بد من. Attached
 prepositions are inferred from the vocalized prefix and genitive case,
-so this remains a heuristic.
+so this remains a heuristic. A prefix matching the lemma's initial
+letter is insufficient by itself. This avoids mistaking the ل in لِجَام
+for an attached preposition.
+
+Eleven additional lexical checks cover the four words of the complete
+opening invocation, ذِكْر in references to God or the religious law, and
+حُكْم in بحكم الحال and بحكم النطق. These preferences require the
+corresponding vocalized readings in the pack.

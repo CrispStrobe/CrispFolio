@@ -90,6 +90,31 @@ void main() {
     ],
   );
 
+  test('an apparent attached preposition can belong to the lemma', () {
+    const bridle = (
+      'لجام',
+      [
+        {'pos': 'noun', 'lex': 'لِجَام', 'cas': 'g', 'diac': 'لِجَامٍ'},
+        {'pos': 'noun', 'lex': 'لِجَام', 'cas': 'g', 'diac': 'لِجَامِ'},
+      ],
+    );
+    expect(first(_phrase([bridle, science]), 0)['diac'], 'لِجَامٍ');
+  });
+
+  test('the opening invocation requires a continuous phrase', () {
+    const opening = (
+      'بسم',
+      [
+        {'pos': 'noun_prop', 'diac': 'بسمٌ', 'cas': 'n'},
+        {'pos': 'noun', 'diac': 'بِسْمِ', 'cas': 'g'},
+      ],
+    );
+    final words = [opening, _literal('الله'), _literal('الرحمن'), _literal('الرحيم')];
+    expect(first(_phrase(words), 0)['diac'], 'بِسْمِ');
+    expect(first(_phrase(words, after: '، '), 0)['diac'], 'بسمٌ');
+    expect(first(_phrase(words.sublist(0, 2)), 0)['diac'], 'بسمٌ');
+  });
+
   test('nested constructs require both nouns and a final genitive', () {
     final words = [_literal('إلى'), seeking, reality, science];
     final p = _phrase(words);

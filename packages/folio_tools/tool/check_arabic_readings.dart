@@ -177,6 +177,17 @@ void main(List<String> args) {
   if (after != subjects.length) exitCode = 1;
 
   const senses = {
+    0: ('بِسْمِ', 'ٱِسْم'),
+    1: ('اللَّٰهِ', 'اللَّٰه'),
+    2: ('الرَّحْمَٰنِ', 'رَحْمَٰن'),
+    3: ('الرَّحِيمِ', 'رَحِيم'),
+    1087: ('بِحُكْمِ', 'حُكْم'),
+    1090: ('بِحُكْمِ', 'حُكْم'),
+    2777: ('ذِكْرِ', 'ذِكْر'),
+    3396: ('ذِكْرِ', 'ذِكْر'),
+    6022: ('بِذِكْرِ', 'ذِكْر'),
+    7084: ('بِذِكْرِ', 'ذِكْر'),
+    8810: ('بِذِكْرِ', 'ذِكْر'),
     2045: ('العَالَمَ', 'عَالَم'),
     2420: ('العَالَمِ', 'عَالَم'),
     4162: ('العَالِمِ', 'عَالِم'),
@@ -192,7 +203,7 @@ void main(List<String> args) {
       stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
     }
   }
-  stdout.writeln('World and scholar ${senses.length}, classical first $resolved');
+  stdout.writeln('Lexical readings ${senses.length}, classical first $resolved');
   if (resolved != senses.length) exitCode = 1;
 
   const constructs = {
