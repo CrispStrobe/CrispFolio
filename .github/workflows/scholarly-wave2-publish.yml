@@ -1,0 +1,26 @@
+name: Publish reviewed CroALa wave 2 e-texts
+on:
+  push:
+    branches: [med-scholarly-wave2-20261230]
+    paths: ['.github/workflows/scholarly-wave2-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: crispfolio-hf-scholarly-etext-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install huggingface_hub==0.36.0
+      - run: PYTHONPATH=tool python -m unittest tool/test_scholarly_etexts.py tool/test_verify_catalog.py
+      - name: Publish reviewed original Latin selections
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tool/mirror_scholarly_etexts.py --batch wave2 --staged .scholarly-wave2-stage --publish
