@@ -21,7 +21,7 @@ class JudaicaNavigationTests(unittest.TestCase):
     def test_generated_and_scoped(self):
         self.assertEqual(nav.OUTPUT.read_text(encoding="utf-8"), nav.generate())
         osp = int("opensiddur-34705-arc" in self.ids)
-        self.assertEqual(len(self.editions), 459 + 2 * osp)
+        self.assertEqual(len(self.editions), 459 + 2 * osp + len(nav.approved_otzar_bible(nav.TOOL)))
         if osp:
             self.assertEqual(self.pair("opensiddur-34705-arc", "opensiddur-34705-en"), ("source-ref", ""))
         self.assertEqual(Counter(method for method, _ in self.pairs.values()),
@@ -35,6 +35,16 @@ class JudaicaNavigationTests(unittest.TestCase):
         # Two authors share this work slug.
         for_author = [group for group, _, _ in self.editions.values() if group.endswith("/aderet-eliyahu")]
         self.assertEqual(len(set(for_author)), 2)
+
+    def test_otzar_bible_projection_and_abstention(self):
+        approved = nav.approved_otzar_bible(nav.TOOL)
+        self.assertEqual(len(approved), 30)
+        for rid, (edition, fields) in approved.items():
+            self.assertEqual(self.editions[rid], edition)
+            self.assertNotIn(rid, "|".join(self.pairs))
+        self.assertEqual([x[1][2] for x in approved.values() if x[1][2]], ["ISA.36.30"])
+        report=nav.read("otzar_bible_links")
+        self.assertEqual(sum(r["matched_segments"] for r in report["editions"]), 28970)
 
     def test_reader_metadata(self):
         for tier in ("a", "b"):
