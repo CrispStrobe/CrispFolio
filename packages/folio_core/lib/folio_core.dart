@@ -109,6 +109,7 @@ export 'src/manuscript_apparatus.dart';
 export 'src/quotation_candidates.dart';
 export 'src/reception_links.dart';
 export 'src/scholastic_refs.dart';
+export 'src/catalogue_chronology.dart';
 export 'src/scholarly_identity.dart';
 export 'src/septuagint_correspondence.dart';
 export 'src/shelfmark_reconcile.dart';
