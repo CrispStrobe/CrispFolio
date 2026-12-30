@@ -65,14 +65,14 @@ void main() {
 
   test('personal intensives constrain both halves by case and number', () {
     for (final (word, lemma, features) in [
-      ('vosmetipsos', 'vos', 'Case=Acc|Number=Plur|Gender=Masc'),
-      ('nosmetipsas', 'nos', 'Case=Acc|Number=Plur|Gender=Fem'),
-      ('temetipsum', 'tu', 'Case=Acc|Number=Sing|Gender=Masc'),
-      ('memetipsa', 'ego', 'Case=Abl|Number=Sing|Gender=Fem'),
-      ('vobismetipsis', 'vos', 'Case=Dat|Number=Plur'),
-      ('nobismetipsis', 'nos', 'Case=Abl|Number=Plur'),
-      ('tibimetipsi', 'tu', 'Case=Dat|Number=Sing'),
-      ('sibimetipsis', 'se', 'Case=Dat|Number=Plur'),
+      ('vosmetipsos', 'vos', 'Case=Acc|Number=Plur|Gender=Masc|Person=2'),
+      ('nosmetipsas', 'nos', 'Case=Acc|Number=Plur|Gender=Fem|Person=1'),
+      ('temetipsum', 'tu', 'Case=Acc|Number=Sing|Gender=Masc|Person=2'),
+      ('memetipsa', 'ego', 'Case=Abl|Number=Sing|Gender=Fem|Person=1'),
+      ('vobismetipsis', 'vos', 'Case=Dat|Number=Plur|Person=2'),
+      ('nobismetipsis', 'nos', 'Case=Abl|Number=Plur|Person=1'),
+      ('tibimetipsi', 'tu', 'Case=Dat|Number=Sing|Person=2'),
+      ('sibimetipsis', 'se', 'Case=Dat|Number=Plur|Person=3'),
     ]) {
       expect(
         latinReadings(word).any((r) => r.lemma == lemma && r.features == features),

@@ -21,6 +21,10 @@ account for at least 90% of votes for the ending. These are selection
 thresholds, not probabilities of correctness. A guess cannot become an
 edition annotation, a dictionary article, a quantity source or a coverage hit.
 
+The [candidate audit](LATIN_CANDIDATES.md) measures the subsequent
+pronoun update and separates absent features from conflicting values.
+The tables below retain their original comparison baselines.
+
 ## Context and optional syntax
 
 A preposition can favor the same case across many nouns and adjectives.
@@ -85,7 +89,7 @@ included the expected lemma. A plausible ending is weak evidence.
 
 The [case audit](LATIN_CASE_AUDIT.md) accounts for all 15 losses.
 The [expanded spelling search](LATIN_HYPOTHESES.md) now recovers 960
-lemmas and 744 strict matches across 1,455 proposals, with lower lemma
+lemmas and 744 strict matches across 1,456 proposals, with lower lemma
 precision on four corpora. The [additional evaluation](LATIN_HOLDOUT.md)
 covers two more Seneca plays and four sixth-century prose samples.
 

@@ -1,5 +1,6 @@
 import 'fold.dart';
 import 'latin_names.dart';
+import 'latin_person.g.dart';
 import 'latin_rare.g.dart';
 import 'latin_verbs.g.dart';
 
@@ -474,11 +475,19 @@ List<LatinReading> _readings(
       _ => 65,
     };
   }
-  if (readings.isEmpty && surface.endsWith('cum')) {
+  if (surface.endsWith('cum')) {
     final pronoun = surface.substring(0, surface.length - 3);
     if (const {'me', 'te', 'se', 'nobis', 'uobis', 'quo', 'qua', 'quibus'}.contains(pronoun)) {
-      match(pronoun, readings);
-      readings.removeWhere((r, _) => r.pos != 'pron' || !r.features.contains('Case=Abl'));
+      // A direct homograph must not suppress a licensed postposition.
+      // Filter the base separately so unrelated readings survive.
+      final bases = <LatinReading, int>{};
+      match(pronoun, bases);
+      for (final entry in bases.entries) {
+        final r = entry.key;
+        if (r.pos != 'pron' || !r.features.contains('Case=Abl')) continue;
+        readings[(form: '${r.form}cum', lemma: r.lemma, pos: r.pos, features: r.features)] =
+            entry.value;
+      }
     }
   }
   if (_pronounCompound(surface) case (final base, final lemma)) {
@@ -545,7 +554,22 @@ List<LatinReading> _readings(
             : 2);
   }
 
-  return readings.keys.toList()..sort((a, b) => priority(a).compareTo(priority(b)));
+  final ordered = readings.keys.toList()..sort((a, b) => priority(a).compareTo(priority(b)));
+  // Apply the paradigm after deriving compound lemmas. In particular,
+  // idem uses endings from is without inheriting its grammatical person.
+  for (var i = 0; i < ordered.length; i++) {
+    final r = ordered[i];
+    if (r.pos != 'pron') continue;
+    final person = latinPronounPerson[r.lemma];
+    if (person == null) continue;
+    ordered[i] = (
+      form: r.form,
+      lemma: r.lemma,
+      pos: r.pos,
+      features: '${r.features}|Person=$person',
+    );
+  }
+  return ordered;
 }
 
 // Only lemmas with multiple active infinitives need this secondary index.

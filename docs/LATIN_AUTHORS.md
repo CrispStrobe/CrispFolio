@@ -59,7 +59,12 @@ CrispNLP received space-separated surface forms only. The evaluator rejects
 a wrong sentence and keeps offline order for an entire sentence if token
 boundaries differ. One *Querolus* sentence required this fallback.
 
+The [pronoun update](LATIN_CANDIDATES.md) subsequently improved the
+Sabellicus results. This table records the original comparison.
+
 ## Reproduce
+
+Use revision `9fb67a83` for the original scores.
 
 Use the [previous pinned inputs](LATIN_HOLDOUT.md#reproduction), the
 two CoNLL-U files linked above and the receipts at the specified revision.

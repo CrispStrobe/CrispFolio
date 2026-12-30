@@ -93,7 +93,7 @@ void main() {
     for (final (word, lemma, features) in [
       ('unicuique', 'unusquisque', 'Case=Dat|Number=Sing'),
       ('uniuscujusque', 'unusquisque', 'Case=Gen|Number=Sing'),
-      ('teipsum', 'tu', 'Case=Acc|Number=Sing|Gender=Masc'),
+      ('teipsum', 'tu', 'Case=Acc|Number=Sing|Gender=Masc|Person=2'),
       ('ejusdem', 'idem', 'Case=Gen|Number=Sing'),
       ('eandem', 'idem', 'Case=Acc|Number=Sing|Gender=Fem'),
       ('eadem', 'idem', 'Case=Nom|Number=Plur|Gender=Neut'),

@@ -61,6 +61,8 @@ reading, making candidate ordering a substantial remaining problem.
 
 ## Reproduction
 
+Use revision `4e3a97a6` for the scores before the [pronoun update](LATIN_CANDIDATES.md).
+
 Use the GitHub revisions above, the 14 r2.14 CoNLL-U files from ITTB,
 Perseus, PROIEL, LLCT and UDante, the r2.14 CIRCSE test file, the pinned
 latVUC archive and the distilled Latin v3 model. From the repository root run

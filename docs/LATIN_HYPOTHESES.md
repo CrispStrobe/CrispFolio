@@ -26,10 +26,10 @@ tense.
 | PROIEL | 15 → 16 | 6 → 6 | 4 → 4 |
 | UDante | 215 → 322 | 152 → 254 | 125 → 220 |
 | CIRCSE | 33 → 44 | 11 → 13 | 6 → 7 |
-| Total | 1,129 → 1,455 | 656 → 960 | 545 → 744 |
+| Total | 1,129 → 1,456 | 656 → 960 | 545 → 744 |
 
 LLCT lemma precision rose from 46.4% to 58.5%. Across all six corpora,
-lemma precision rose from 58.1% to 66.0%, and strict precision rose from
+lemma precision rose from 58.1% to 65.9%, and strict precision rose from
 48.3% to 51.1%. A paired token comparison found no lost proposals, lemma hits
 or strict hits. The added proposals reduced lemma precision on ITTB, Perseus,
 PROIEL and CIRCSE. Ordinary lexical and contextual scores were identical
