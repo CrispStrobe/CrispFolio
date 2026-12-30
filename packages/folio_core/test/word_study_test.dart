@@ -146,6 +146,12 @@ void main() {
     expect(study.total, 4);
     expect(study.forms, {'λόγος': 2, 'λόγον': 1, 'λόγων': 1});
     expect(study.pos, {'NOUN': 4});
+    final complete = studyWord(pack, 'λογος', maxSamples: 0);
+    expect(complete.samples, isEmpty);
+    expect(complete.readings['λόγος'], {
+      (language: 'grc', pos: 'NOUN', morph: 'Case=Nom|Number=Sing'): 2,
+    });
+    expect(complete.readings['λόγον']!.keys.single.morph, 'Case=Acc|Number=Sing');
     expect(study.features['Case'], {'Nom': 2, 'Acc': 1, 'Gen': 1});
     expect(study.features['Number'], {'Sing': 3, 'Plur': 1});
     expect(study.sections, {'JHN': 2, 'ROM': 2});

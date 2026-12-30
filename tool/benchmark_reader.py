@@ -122,7 +122,7 @@ def measure_page(page, url, mobile, commit, lookup_only, arabic_syntax=False):
         page.wait_for_function("""() => {
           const content = document.body.innerText + Array.from(document.querySelectorAll('[aria-label]'),
             n => n.getAttribute('aria-label')).join(' ');
-          return content.includes('1. تلقينات') && content.includes('3. وفي') && content.includes('NOUN');
+          return content.includes('1. تلقينات') && content.includes('3. وفي') && content.toLowerCase().includes('noun');
         }""")
         result["arabic_syntax"] = section
     elif not mobile and not lookup_only:

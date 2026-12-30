@@ -161,15 +161,32 @@ const nameModels = [
   ),
 ];
 
+// Restrict aliases to the same language. Modern Greek, for instance,
+// must not select an Ancient Greek model.
+String _analysisLanguage(String tag) {
+  final base = tag.toLowerCase().split(RegExp('[-_]')).first;
+  return const {
+        'hbo': 'he',
+        'heb': 'he',
+        'lat': 'la',
+        'deu': 'de',
+        'ger': 'de',
+        'eng': 'en',
+        'fra': 'fr',
+        'fre': 'fr',
+      }[base] ??
+      base;
+}
+
 /// The model that finds names in the language of [text], if there is one. Some
 /// that analyse words can do that, too.
 AnalysisModel? nameModelFor(PackInfo text) =>
-    nameModels.where((m) => m.language == text.language.split('-').first).firstOrNull ??
+    nameModels.where((m) => m.language == _analysisLanguage(text.language)).firstOrNull ??
     analysisFor(text).where((m) => m.knowsNames).firstOrNull?.forNames;
 
 /// The models that analyse words of the language of [text], the best first.
 List<AnalysisModel> analysisFor(PackInfo text) {
-  final own = text.language.split('-').first, language = own == 'hbo' ? 'he' : own;
+  final language = _analysisLanguage(text.language);
   return [
     for (final m in analysisModels)
       if (m.language == language) m,
@@ -425,7 +442,7 @@ class TextAnalysis {
         if (_capital.hasMatch(words.value(t))) t,
     ].length;
     // German writes every noun with one.
-    final most = text.info.language.startsWith('de') ? 2 : 1;
+    final most = _analysisLanguage(text.info.language) == 'de' ? 2 : 1;
     return some * 300 > count && some * 3 < count * most;
   }();
 
@@ -480,7 +497,7 @@ class TextAnalysis {
 
   /// Whether the text is Latin that tells v from u. LatinCy writes only u.
   bool _writesV() =>
-      text.info.language.startsWith('la') &&
+      _analysisLanguage(text.info.language) == 'la' &&
       Iterable<int>.generate(
         text.tokenCount < 2000 ? text.tokenCount : 2000,
       ).any((t) => text.layer('text')!.value(t).contains('v'));
@@ -545,7 +562,7 @@ List<String> _settleKinds(List<String> kinds, String Function(int token) nameOf)
 /// The sign for a dropped vowel that follows [word] in Greek (`δ’`) or French
 /// (`l’homme`), or nothing. After other letters the sign closes a quotation.
 String droppedVowel(String language, String word, String after) {
-  final letters = switch (language.split('-').first) {
+  final letters = switch (_analysisLanguage(language)) {
     'grc' => 'βγδζθκλμπρστφχ',
     'fr' => 'cdjlmnstu',
     _ => '',

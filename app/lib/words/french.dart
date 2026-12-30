@@ -933,6 +933,7 @@ const french = {
   'Find class, form and dictionary form of every word, and what it depends on. {0}':
       'Déterminer la catégorie, la forme et le lemme de chaque mot, ainsi que ses dépendances. {0}',
   'Find class, form and dictionary form of every word, what it depends on, and names. {0}': 'Déterminer la catégorie, la forme et le lemme de chaque mot, ses dépendances et les noms propres. {0}',
+  'Analyse the whole text': 'Analyser tout le texte',
   'Analyse': 'Analyser',
   'Analysing the words of {0}': 'Analyse des mots de {0}',
   '{0}: each word is analysed now': '{0} : chaque mot est désormais analysé',

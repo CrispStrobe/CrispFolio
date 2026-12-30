@@ -265,6 +265,21 @@ void main() {
     expect(parts, [(0, 28), (28, 56), (56, 80)]);
   });
 
+  test('edition model aliases preserve language boundaries', () {
+    for (final (tag, code) in [
+      ('deu-DE', 'de'),
+      ('FRa', 'fr'),
+      ('eng_GB', 'en'),
+      ('lat', 'la'),
+      ('heb', 'he'),
+    ]) {
+      expect(analysisFor(_info(tag)).map((m) => m.id), analysisFor(_info(code)).map((m) => m.id));
+      expect(analysisFor(_info(tag)), isNotEmpty);
+    }
+    expect(analysisFor(_info('el')), isEmpty);
+    expect(analysisFor(_info('arc')), isEmpty);
+  });
+
   test('Hebrew is analysed by a model of another kind', () async {
     for (final language in ['he', 'hbo']) {
       expect(analysisFor(_info(language)).first.id, 'words-he');

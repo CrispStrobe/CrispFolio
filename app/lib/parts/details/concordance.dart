@@ -210,7 +210,12 @@ class _ConcordanceState extends State<_Concordance> {
             }
             final hit = hits[i - 1], t = hit.token, p = pack.passageOf(t);
             final start = math.max(pack.start(p), t - 5), end = math.min(pack.end(p), t + 6);
-            final analysis = explainMorphology(hit.morph, pack.info.language);
+            final lang = pack.layer('lang')?.value(t) ?? '';
+            final analysis = readingGrammar(
+              lang.isEmpty ? pack.info.language : lang,
+              hit.pos,
+              hit.morph,
+            );
             final latin = hit.morph.isEmpty ? _latinPreview(pack, t) : null;
             final address = pack.layer('location')?.value(t);
             final gaps = pack.layer('after')!;
@@ -225,7 +230,7 @@ class _ConcordanceState extends State<_Concordance> {
                 [
                   shownRef(hit.ref, pack.info.references),
                   address ?? '#${t - pack.start(p) + 1}',
-                  if (hit.morph.isNotEmpty) analysis == null ? hit.morph : trGrammar(analysis),
+                  if (analysis.isNotEmpty && latin == null) analysis,
                   ?latin,
                 ].join(' · '),
               ),

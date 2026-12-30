@@ -609,6 +609,7 @@ class _WordDetailsState extends State<_WordDetails> {
               for (final (i, part) in _parts.indexed)
                 _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
               if (isLatin) const LatinDictionaryDownloads(),
+              ReadingAids.analysis(_pack),
               PassageNlp(
                 _pack,
                 widget.detail.passage,
@@ -936,69 +937,6 @@ class _WordDetailsState extends State<_WordDetails> {
   // Cache only this selection and keep the original classical ordering intact.
   final _decoded = <String, List<Json>>{};
 
-  String _camelFeatures(Json candidate, {List<Json>? alternatives}) {
-    final gender = alternatives == null
-        ? candidate['gen']
-        : arabicPreviewGender(candidate, alternatives);
-    final verb = candidate['pos'] == 'verb';
-    final diac = candidate['diac'];
-    final lex = candidate['lex'];
-    // Older packs lack per/asp. Require a fully marked indicative ending,
-    // a distinct lemma and CAMeL's agreement before interpreting yāʾ.
-    final third =
-        verb &&
-        candidate['asp'] == null &&
-        candidate['per'] == null &&
-        gender == 'm' &&
-        candidate['num'] == 's' &&
-        candidate['mod'] == 'i' &&
-        diac is String &&
-        (diac.startsWith('يَ') || diac.startsWith('يُ')) &&
-        diac.endsWith('ُ') &&
-        lex is String &&
-        lex.isNotEmpty &&
-        !lex.startsWith('ي');
-    final past =
-        verb &&
-        candidate['asp'] == null &&
-        candidate['per'] == null &&
-        gender == 'm' &&
-        candidate['num'] == 's' &&
-        candidate['vox'] == 'a' &&
-        diac is String &&
-        lex is String &&
-        lex.isNotEmpty &&
-        diac == '$lexَ';
-    return [
-      if (candidate['pos'] case final String pos) trGrammar(explainWordClass(wordClassOf(pos))),
-      if (verb)
-        switch (candidate['asp']) {
-          'i' => trGrammar('imperfective'),
-          'p' => trGrammar('perfective'),
-          'c' => trGrammar('imperative'),
-          _ when third => trGrammar('imperfective'),
-          _ when past => trGrammar('perfective'),
-          _ => '',
-        },
-      if (third || (candidate['asp'] == 'i' && candidate['mod'] == 'i')) trGrammar('indicative'),
-      if (verb && (third || past))
-        trGrammar('3rd person')
-      else if (verb && const {'1', '2', '3'}.contains(candidate['per']))
-        trGrammar(explainFeatures("Person=${candidate['per']}")),
-      if (arabicVerbMood(candidate) case final mood?) trGrammar(mood),
-      if (candidate['pos'] == 'verb' && candidate['vox'] == 'a') trGrammar('active'),
-      if (candidate['pos'] == 'verb' && candidate['vox'] == 'p') trGrammar('passive'),
-      if (gender == 'm') trGrammar('masculine'),
-      if (gender == 'f') trGrammar('feminine'),
-      if (candidate['num'] == 's') trGrammar('singular'),
-      if (candidate['num'] == 'd') trGrammar('dual'),
-      if (candidate['num'] == 'p') trGrammar('plural'),
-      if (candidate['cas'] == 'n') trGrammar('nominative'),
-      if (candidate['cas'] == 'a') trGrammar('accusative'),
-      if (candidate['cas'] == 'g') trGrammar('genitive'),
-    ].where((part) => part.isNotEmpty).join(' · ');
-  }
-
   Widget? _camelCandidates(BuildContext context, int token, String? raw, {bool summary = false}) {
     if (raw == null) return null;
     final stored = _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw));
@@ -1027,9 +965,7 @@ class _WordDetailsState extends State<_WordDetails> {
           (chosen != null ? form == chosen : compatibleArabicReading(source, form));
     }).firstOrNull;
     final preview = example?['diac'] as String?;
-    final summaryFeatures = example == null
-        ? ''
-        : _camelFeatures(example, alternatives: candidates);
+    final summaryFeatures = example == null ? '' : camelFeatures(example, alternatives: candidates);
     const previewCount = 6;
     Widget reading(Json candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
@@ -1064,7 +1000,7 @@ class _WordDetailsState extends State<_WordDetails> {
       ),
       subtitle: switch (arabicPrepPronoun(candidate)) {
         final split? => ArabicPrepDetails(split),
-        null => Text(_camelFeatures(candidate)),
+        null => Text(camelFeatures(candidate)),
       },
     );
     if (summary && example == null) return null;
@@ -1173,6 +1109,35 @@ class _WordDetailsState extends State<_WordDetails> {
     return _morphs[i] != null || (_guessed(part) && part['root'] != null);
   }
 
+  String _editionGrammar(Map<String, String> part) {
+    if (_latin.isNotEmpty) return '';
+    // A compatible CAMeL reading already supplies a single complete analysis.
+    if (_arabic &&
+        (_guessed(part) || part['lemma'] == null) &&
+        part['segment'] == null &&
+        part['camelCandidates'] != null &&
+        part['morph'] == null)
+      return '';
+    return readingGrammar(
+      part['lang'] ?? _pack.info.language,
+      part['pos'],
+      part['morph'],
+      withCode: true,
+    );
+  }
+
+  Widget _grammarLine(BuildContext context, Map<String, String> part, String label) {
+    final code = part['morph'];
+    final text = Text(label, style: Theme.of(context).textTheme.bodyMedium);
+    if (code == null || label.contains(code) || part['analysis'] != null) return text;
+    return Row(
+      children: [
+        Expanded(child: text),
+        analysisInfo(context, [_pack.info.shownTitle, ?part['pos'], code].join(' · ')),
+      ],
+    );
+  }
+
   Widget _part(
     BuildContext context,
     Map<String, String> part,
@@ -1189,13 +1154,13 @@ class _WordDetailsState extends State<_WordDetails> {
         _evidence[index]?.root ??
         (guessed && _splits[index] == null ? part['root'] : null) ??
         arabicMorph?.root;
-    final byForm =
-        (_arabic && (guessed || part['lemma'] == null)) ||
-        (_latin.isNotEmpty && part['lemma'] == null && part['strong'] == null);
+    final byForm = (_arabic && guessed) || _formsQuery(part) == null;
     final annotated = part.containsKey('segment');
     final silent = part['text']!.isEmpty;
-    final code = byForm && !annotated ? null : part['morph'];
-    final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
+    final grammar = _editionGrammar(part);
+    final raw = part['analysis'];
+    final relation = _pack.layer('relation')?.value(token) ?? '';
+    final head = relation.isEmpty ? null : int.tryParse(_pack.layer('head')?.value(token) ?? '');
     final query = silent
         ? null
         : byForm
@@ -1305,26 +1270,36 @@ class _WordDetailsState extends State<_WordDetails> {
                 ],
               ),
             ),
-          if (annotated) ...[
+          if (annotated)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    [
+                      ?part['location'],
+                      switch (part['segment']) {
+                        'PREFIX' => tr('Prefix'),
+                        'SUFFIX' => tr('Suffix'),
+                        _ => tr('Stem'),
+                      },
+                      ?part['tag'],
+                    ].join(' · '),
+                    textDirection: TextDirection.ltr,
+                  ),
+                ),
+                if (raw != null) analysisInfo(context, raw),
+              ],
+            ),
+          if (grammar.isNotEmpty) _grammarLine(context, part, grammar),
+          if (relation.isNotEmpty)
             Text(
               [
-                ?part['location'],
-                switch (part['segment']) {
-                  'PREFIX' => tr('Prefix'),
-                  'SUFFIX' => tr('Suffix'),
-                  _ => tr('Stem'),
-                },
-                ?part['tag'],
-              ].join(' · '),
-              textDirection: TextDirection.ltr,
+                trGrammar(explainRelation(relation)),
+                if (head != null && head >= 0 && head < _pack.tokenCount && head != token)
+                  '→ ${_pack.layer('text')!.value(head)}',
+              ].join(' '),
+              style: theme.textTheme.bodySmall,
             ),
-            if (part['analysis'] case final raw?)
-              SelectableText(
-                raw,
-                textDirection: TextDirection.ltr,
-                style: theme.textTheme.bodySmall,
-              ),
-          ],
           if (_arabic) ...[
             if (entry?.headword ?? (byForm ? null : part['lemma']) case final headword?)
               arabic(headword),
@@ -1393,25 +1368,6 @@ class _WordDetailsState extends State<_WordDetails> {
                   'domain:${fold(d.split(' › ').last, 'en').replaceAll(' ', '_')}',
                 ),
               ),
-          if (code != null)
-            Text(
-              [
-                if (code.contains('=') && part['pos'] != null)
-                  trGrammar(explainWordClass(part['pos']!)),
-                if (meaning == null)
-                  code
-                else if (code.contains('='))
-                  trGrammar(meaning)
-                else
-                  '${trGrammar(meaning)} ($code)',
-              ].join(', '),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            )
-          else if (_latin.isEmpty && (!byForm || annotated))
-            if (part['pos'] case final pos?)
-              Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
           if (_arabic && isQuran(_pack))
             Wrap(
               spacing: 8,
@@ -1573,14 +1529,27 @@ class _WordDetailsState extends State<_WordDetails> {
 
   // Only surface readings of the selected lemma. Counts are occurrences of
   // the spelling, not a claim that every occurrence has the same parse.
-  Widget _latinForm(BuildContext context, MapEntry<String, int> form, String? lemma) {
+  Widget _studyForm(
+    BuildContext context,
+    MapEntry<String, int> form,
+    String? lemma,
+    WordStudy study,
+  ) {
+    final observed = study.readings[form.key]?.entries.toList() ?? [];
+    observed.sort((a, b) => b.value.compareTo(a.value));
+
     final readings = {
-      for (final r in latinReadings(form.key))
-        if (lemma == null || fold(r.lemma, 'la') == fold(lemma, 'la'))
-          [
-            trGrammar(explainWordClass(r.pos)),
-            if (r.features.isNotEmpty) trGrammar(explainFeatures(r.features)),
-          ].join(', '),
+      for (final e in observed)
+        if (readingGrammar(e.key.language, e.key.pos, e.key.morph) case final label
+            when label.isNotEmpty)
+          observed.length > 1 ? '$label (${grouped(e.value)})' : label,
+      if (observed.isEmpty && _latin.isNotEmpty)
+        for (final r in latinReadings(form.key))
+          if (lemma == null || fold(r.lemma, 'la') == fold(lemma, 'la'))
+            [
+              trGrammar(explainWordClass(r.pos)),
+              if (r.features.isNotEmpty) trGrammar(explainFeatures(r.features)),
+            ].join(', '),
     };
     return InkWell(
       onTap: () {
@@ -1704,6 +1673,8 @@ class _WordDetailsState extends State<_WordDetails> {
                   textDirection: _pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                   style: readingStyle(context, language, 24),
                 ),
+              if (_editionGrammar(_parts[index]) case final parse when parse.isNotEmpty)
+                _grammarLine(context, _parts[index], parse),
               if (entry != null) Text(trMessage(entry.gloss)),
               if (_arabic) ...[
                 ?_camelCandidates(
@@ -1766,14 +1737,15 @@ class _WordDetailsState extends State<_WordDetails> {
                 const SizedBox(height: 12),
                 if (!possible) Text(tr('Forms'), style: theme.titleSmall),
                 const SizedBox(height: 4),
-                if (_latin.isNotEmpty) ...[
-                  for (final e in study.forms.entries.take(6)) _latinForm(context, e, lemma),
+                if (_latin.isNotEmpty || study.readings.isNotEmpty) ...[
+                  for (final e in study.forms.entries.take(6)) _studyForm(context, e, lemma, study),
                   if (study.forms.length > 6)
                     ExpansionTile(
                       tilePadding: EdgeInsets.zero,
                       title: Text(tr('{0} more', [grouped(study.forms.length - 6)])),
                       children: [
-                        for (final e in study.forms.entries.skip(6)) _latinForm(context, e, lemma),
+                        for (final e in study.forms.entries.skip(6))
+                          _studyForm(context, e, lemma, study),
                       ],
                     ),
                 ] else
@@ -1792,19 +1764,27 @@ class _WordDetailsState extends State<_WordDetails> {
                     ],
                   ),
               ],
-              for (final f in study.features.entries) ...[
-                const SizedBox(height: 12),
-                Text(f.key, style: theme.titleSmall),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+              if (study.features.isNotEmpty)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(tr('Morphology'), style: theme.titleSmall),
                   children: [
-                    for (final v in f.value.entries)
-                      Chip(label: Text('${v.key}: ${grouped(v.value)}')),
+                    for (final f in study.features.entries)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            [
+                              for (final v in f.value.entries)
+                                '${trGrammar(explainFeatures("${f.key}=${v.key}"))} (${grouped(v.value)})',
+                            ].join(' · '),
+                            style: theme.bodySmall,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
-              ],
               if (study.samples.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(tr(_arabic ? 'Concordance' : 'Example passages'), style: theme.titleSmall),
@@ -2181,8 +2161,8 @@ class _UsageState extends State<_Usage> {
 
     String analysis(AttestedReading r) => [
       if (r.lemma.isNotEmpty) r.lemma,
-      if (r.pos.isNotEmpty) trGrammar(explainWordClass(r.pos)),
-      if (r.morph.isNotEmpty) trGrammar(explainMorphology(r.morph, pack.info.language) ?? r.morph),
+      if (readingGrammar(pack.info.language, r.pos, r.morph) case final parse when parse.isNotEmpty)
+        parse,
     ].join(' · ');
 
     return Column(

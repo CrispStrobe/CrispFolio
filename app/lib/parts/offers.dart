@@ -485,6 +485,19 @@ String _places(PackInfo info) => switch (info.references) {
 
 /// What helps with reading [pack], to download and to use.
 class ReadingAids extends StatefulWidget {
+  /// The same model choice and download guard from the library, exposed
+  /// inline in word and passage study without listing other aids again.
+  const ReadingAids.analysis(this.pack, {super.key})
+    : kinds = const {AidKind.analysis},
+      analysisOnly = true,
+      missing = false,
+      onBeside = null,
+      onTranslate = null,
+      chapterNotes = null,
+      header = null;
+
+  final bool analysisOnly;
+
   const ReadingAids(
     this.pack, {
     super.key,
@@ -494,7 +507,7 @@ class ReadingAids extends StatefulWidget {
     this.onTranslate,
     this.chapterNotes,
     this.header,
-  });
+  }) : analysisOnly = false;
 
   final Pack pack;
 
@@ -687,6 +700,16 @@ class _ReadingAidsState extends State<ReadingAids> {
       return [...preferred, ...installed, ...rest];
     }
 
+    if (widget.analysisOnly) {
+      final models = choices(AidKind.analysis);
+      if (models.isEmpty) return const SizedBox.shrink();
+      return ExpansionTile(
+        dense: true,
+        tilePadding: EdgeInsets.zero,
+        title: Text(tr('Analyse the whole text'), style: Theme.of(context).textTheme.labelLarge),
+        children: [_analysis(shelf, models)],
+      );
+    }
     return StudySections(
       'aids',
       [

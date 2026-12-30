@@ -938,6 +938,7 @@ const german = {
       'Wortart, Form und Grundform jedes Wortes bestimmen, und wovon es abhängt. {0}',
   'Find class, form and dictionary form of every word, what it depends on, and names. {0}':
       'Wortart, Form und Grundform jedes Wortes bestimmen, wovon es abhängt, und Namen. {0}',
+  'Analyse the whole text': 'Gesamten Text analysieren',
   'Analyse': 'Bestimmen',
   'Analysing the words of {0}': 'Wörter werden bestimmt: {0}',
   '{0}: each word is analysed now': '{0}: jedes Wort ist jetzt bestimmt',

@@ -3,26 +3,151 @@ import 'universal.dart';
 const _morphCacheLimit = 1024;
 final _morphCache = <(String, String), String?>{};
 
-/// Explains a morphology code in words, or returns null if any part of it is
-/// unknown. Four schemes occur in the texts:
+/// Explains morphology in words. Unknown fixed-format codes return null.
+/// Unrecognized UD attributes stay visible. The importers preserve these schemes:
 ///
 /// * Greek New Testament (Robinson): `V-AAI-3S`, `N-DSF`
 /// * Septuagint (CCAT): `3AAI-S--`
+/// * Diorisis Greek analyses, including dialects and alternative parses
+/// * Coptic Scriptorium tags retained when a CoNLL-U row has no features
 /// * Hebrew and Aramaic (Open Scriptures): `Vqp3ms`, `Ncfsa`
 /// * Universal Dependencies, any language: `Case=Nom|Number=Sing`
 String? explainMorphology(String code, String language) {
   if (code.contains('=')) return explainFeatures(code);
   final key = (code, language);
   if (_morphCache.containsKey(key)) return _morphCache[key];
-  final result = switch (language) {
-    'grc' => _ccat(code) ?? _robinson(code),
-    'hbo' => _hebrew(code, _hebrewStems),
-    'arc' => _hebrew(code, _aramaicStems),
+  // A shared script or folding family does not imply a shared tagset.
+  final base = language.split('-').first.toLowerCase();
+  final result = switch (base) {
+    'grc' || 'el' => _ccat(code) ?? _robinson(code) ?? _diorisis(code),
+    'hbo' || 'he' || 'heb' || 'arc' => _oshm(code, aramaic: base == 'arc'),
+    'cop' => _joinedTags(code, '_', (tag) => _scriptorium[tag]),
     _ => null,
   };
   if (_morphCache.length >= _morphCacheLimit) _morphCache.clear();
   return _morphCache[key] = result;
 }
+
+/// Decode every part or leave the original code intact for inspection.
+String? _joinedTags(String code, String separator, String? Function(String) decode) {
+  final parts = <String>[];
+  for (final tag in code.split(separator)) {
+    final meaning = decode(tag);
+    if (meaning == null) return null;
+    parts.add(meaning);
+  }
+  return parts.join(' + ');
+}
+
+/// SWORD keeps the OSHM language marker before the entire written word.
+/// MACULA supplies the language separately. A bare A is an adjective, and
+/// adjective subtypes start with a lowercase letter.
+String? _oshm(String code, {required bool aramaic}) {
+  if (code.length > 1 &&
+      (code[0] == 'H' || code[0] == 'A') &&
+      (code[1] == 'V' || _semiticKinds.containsKey(code[1]))) {
+    aramaic = code[0] == 'A';
+    code = code.substring(1);
+  }
+  final stems = aramaic ? _aramaicStems : _hebrewStems;
+  return _joinedTags(code, '/', (tag) => _hebrew(tag, stems));
+}
+
+// The importer combines the distinct analyses of a word with semicolons.
+// Keep the dialect attached to the reading that actually carries it.
+// Vatri & McGillivray, The Diorisis Ancient Greek Corpus, table 4.
+const _diorisisTags = {
+  'nom': 'nominative',
+  'gen': 'genitive',
+  'dat': 'dative',
+  'acc': 'accusative',
+  '1st': '1st person',
+  '2nd': '2nd person',
+  '3rd': '3rd person',
+  'sg': 'singular',
+  'pl': 'plural',
+  'dual': 'dual',
+  'masc': 'masculine',
+  'fem': 'feminine',
+  'neut': 'neuter',
+  'comp': 'comparative',
+  'superl': 'superlative',
+  'aor': 'aorist',
+  'fut': 'future',
+  'futperf': 'future perfect',
+  'imperf': 'imperfect',
+  'perf': 'perfect',
+  'plup': 'pluperfect',
+  'pres': 'present',
+  'imperat': 'imperative',
+  'ind': 'indicative',
+  'inf': 'infinitive',
+  'opt': 'optative',
+  'part': 'participle',
+  'subj': 'subjunctive',
+  'act': 'active',
+  'mid': 'middle',
+  'mp': 'middle or passive',
+  'pass': 'passive',
+  'adverb': 'adverb',
+  'adverbial': 'adverbial',
+  'conj': 'conjunction',
+  'interrog': 'interrogative',
+  'numeral': 'numeral',
+  'particle': 'particle',
+  'prep': 'preposition',
+  'indec': 'indeclinable',
+  'indeclform': 'indeclinable',
+  'aeolic': 'Aeolic',
+  'alphabetic': 'alphabetic Greek',
+  'attic': 'Attic form',
+  'doric': 'Doric',
+  'epic': 'epic',
+  'homeric': 'Homeric',
+  'ionic': 'Ionic',
+  'poetic': 'poetic',
+  'prose': 'prose',
+};
+
+String? _diorisis(String code) {
+  final readings = <String>[];
+  for (final analysis in code.split(';')) {
+    final terms = <String>[];
+    for (final tag in analysis.trim().split(' ')) {
+      if (tag.isEmpty) continue;
+      final meaning = _diorisisTags[tag];
+      if (meaning == null) return null;
+      terms.add(meaning);
+    }
+    if (terms.isEmpty) return null;
+    readings.add(terms.join(' '));
+  }
+  return readings.join(' or ');
+}
+
+// Scriptorium's Sahidic Coptic tagset, including fused forms such as PREP_PPERO.
+const _scriptorium = {
+  'ART': 'article',
+  'ADV': 'adverb',
+  'CONJ': 'conjunction',
+  'COP': 'copula',
+  'FM': 'foreign word',
+  'FUT': 'future',
+  'N': 'noun',
+  'NPROP': 'proper noun',
+  'NEG': 'negation',
+  'NUM': 'numeral',
+  'PDEM': 'demonstrative pronoun',
+  'PINT': 'interrogative pronoun',
+  'PPER': 'personal pronoun',
+  'PPERS': 'personal pronoun (subject)',
+  'PPERO': 'personal pronoun (object)',
+  'PPOS': 'possessive pronoun',
+  'PREP': 'preposition',
+  'PTC': 'particle',
+  'V': 'verb',
+  'VIMP': 'verb, imperative',
+};
 
 const _persons = {'1': '1st person', '2': '2nd person', '3': '3rd person'};
 const _numbers = {'S': 'singular', 'P': 'plural', 'D': 'dual'};

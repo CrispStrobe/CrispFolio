@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,8 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'latin_dictionary.dart';
+import 'model_offer.dart' show showModelAbout;
+import 'reading_grammar.dart';
 
 part 'arabic_sentence.dart';
 part 'latin_sentence.dart';
@@ -56,20 +59,123 @@ class PassageNlp extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final model = shelf.passageModel(language);
-    if (pack != null &&
+    final latin =
+        pack != null &&
         familyOf(language) == 'latin' &&
-        pack!.start(passage!) < pack!.end(passage!)) {
-      return _LatinSentence(
-        this,
-        model != null && shelf.canHold(model) ? model : null,
-        key: ValueKey((pack, passage)),
-      );
-    }
-    if (model == null || !shelf.canHold(model)) {
-      if (pack != null && familyOf(language) == 'arabic') return _ArabicSentence(this, null);
+        pack!.start(passage!) < pack!.end(passage!);
+    if (model == null && !latin && (pack == null || familyOf(language) != 'arabic')) {
       return const SizedBox.shrink();
     }
+    if (model == null || !shelf.canHold(model)) {
+      // A preference saved on desktop may need a helper on this device.
+      // Keep the offline readings and offer a deliberate switch, never an
+      // automatic substitution or a download.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (latin) _LatinSentence(this, null, key: ValueKey((pack, passage))),
+          if (pack != null && familyOf(language) == 'arabic') _ArabicSentence(this, null),
+          if (model != null) _ModelPicker(model),
+        ],
+      );
+    }
+    if (latin) return _LatinSentence(this, model, key: ValueKey((pack, passage)));
     return _Prediction(this, model, key: ValueKey((pack, passage, model.id)));
+  }
+}
+
+class _ModelPicker extends StatelessWidget {
+  const _ModelPicker(this.model, {this.onRemove});
+  final CrispNlpModel model;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final options = crispNlpOptions(model.language);
+    final available = <CrispNlpModel>[], unavailable = <CrispNlpModel>[];
+    for (final option in options) {
+      (shelf.canHold(option) ? available : unavailable).add(option);
+    }
+    final installed = shelf.installedModels;
+    final helper = kIsWeb
+        ? tr('Requires the CrispNLP helper in the desktop app')
+        : tr('Requires the CrispNLP helper (CRISPNLP_EXECUTABLE)');
+    // The base and expanded Greek models share a title, as do the base
+    // and components Hebrew models. Keep them distinct after selection.
+    final title = trMessage(model.title);
+    final label = model.variant != null && model.title == options.first.title
+        ? '$title · ${model.variant}'
+        : title;
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: PopupMenuButton<CrispNlpModel>(
+            tooltip: tr('Choose prediction model'),
+            initialValue: model,
+            onSelected: shelf.selectPassageModel,
+            itemBuilder: (_) => [
+              for (final option in [
+                ...available.where((m) => installed.contains(m.id)),
+                ...available.where((m) => !installed.contains(m.id)),
+                ...unavailable,
+              ]) ...[
+                if (option == unavailable.firstOrNull) ...[
+                  if (available.isNotEmpty) const PopupMenuDivider(),
+                  PopupMenuItem(enabled: false, child: Text(helper)),
+                ],
+                CheckedPopupMenuItem<CrispNlpModel>(
+                  value: option,
+                  enabled: available.contains(option),
+                  checked: option == model,
+                  child: Text(
+                    [
+                      trMessage(option.title),
+                      '${option.id} · ${option.megabytes} MB',
+                      if (installed.contains(option.id)) tr('Downloaded'),
+                    ].join('\n'),
+                  ),
+                ),
+              ],
+            ],
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
+                border: Border.all(color: theme.colorScheme.outline),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                children: [
+                  if (unavailable.contains(model) || installed.contains(model.id))
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 6),
+                      child: unavailable.contains(model)
+                          ? Icon(Icons.desktop_windows_outlined, size: 18, semanticLabel: helper)
+                          : Icon(Icons.download_done, size: 18, semanticLabel: tr('Downloaded')),
+                    ),
+                  Expanded(child: Text(label, style: theme.textTheme.labelLarge)),
+                  const Icon(Icons.arrow_drop_down),
+                ],
+              ),
+            ),
+          ),
+        ),
+        IconButton(
+          tooltip: tr('Technical metadata'),
+          icon: const Icon(Icons.info_outline, size: 18),
+          onPressed: () =>
+              showModelAbout(context, model, details: unavailable.contains(model) ? helper : null),
+        ),
+        if (onRemove != null)
+          IconButton(
+            tooltip: tr('Remove {0}', [title]),
+            icon: const Icon(Icons.delete_outline, size: 18),
+            onPressed: onRemove,
+          ),
+      ],
+    );
   }
 }
 
@@ -166,13 +272,14 @@ class _PredictionState extends State<_Prediction> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final model = widget.model;
-    final options = crispNlpOptions(model.language).where(shelf.canHold).toList();
     final ready = shelf.installedModels.contains(model.id);
     final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
     final selected = tokens == null ? null : _selected(tokens);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (_active == null)
+          _ModelPicker(model, onRemove: ready ? () => _run(shelf, model, remove: true) : null),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
@@ -183,27 +290,6 @@ class _PredictionState extends State<_Prediction> {
               ),
               TextButton(onPressed: task.cancel, child: Text(tr('Cancel'))),
             ] else ...[
-              if (options.length > 1)
-                PopupMenuButton<CrispNlpModel>(
-                  tooltip: tr('Choose prediction model'),
-                  icon: const Icon(Icons.tune),
-                  initialValue: model,
-                  onSelected: shelf.selectPassageModel,
-                  itemBuilder: (_) => [
-                    for (final option in options)
-                      CheckedPopupMenuItem(
-                        value: option,
-                        checked: option == model,
-                        child: Text(
-                          [
-                            trMessage(option.title),
-                            '${option.id} · ${option.megabytes} MB',
-                            if (shelf.installedModels.contains(option.id)) tr('Downloaded'),
-                          ].join('\n'),
-                        ),
-                      ),
-                  ],
-                ),
               if (model.language == 'ar')
                 FilterChip(
                   label: Text(tr('Predict without vowel marks')),
@@ -229,18 +315,13 @@ class _PredictionState extends State<_Prediction> {
                           widget.sentence
                               ? 'Download {0} ({1} MB) and predict syntax'
                               : 'Download {0} ({1} MB) and predict word classes',
-                          [trMessage(model.title), model.megabytes],
+                          ['CrispNLP v3', model.megabytes],
                         ),
                 ),
                 onPressed: tokens == null
                     ? () => _run(shelf, model)
                     : () => setState(() => _clearPrediction(shelf)),
               ),
-              if (ready)
-                TextButton(
-                  onPressed: () => _run(shelf, model, remove: true),
-                  child: Text(tr('Remove {0}', [trMessage(model.title)])),
-                ),
             ],
           ],
         ),
@@ -250,9 +331,7 @@ class _PredictionState extends State<_Prediction> {
         if (tokens != null) ...[
           Row(
             children: [
-              Expanded(
-                child: _resultText('${tr('Prediction')} · ${trMessage(model.title)} · ${model.id}'),
-              ),
+              Expanded(child: _resultText('${tr('Prediction')} · ${model.id}')),
               analysisInfo(
                 context,
                 [
@@ -336,14 +415,16 @@ class _PredictionState extends State<_Prediction> {
     final parts = (token['segments']! as List<Object?>).cast<String>();
     final tags = (token['segment_pos'] as List<Object?>?)?.cast<String>();
     final head = token['head']! as int;
-    final unknown = token['dep'] == 'other' && widget.sentence;
+    final unknown = token['dep'] == 'other';
+    final pos = token['pos'] as String;
+    final label = wordClassOf(pos).isEmpty ? '' : trGrammar(explainWordClass(pos));
     final hint = unknown && widget.model.language == 'la' ? latinRelationHint(tokens, index) : null;
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
         [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
             .join(' + '),
-      '${token['pos']}',
+      if (label.isNotEmpty) label,
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
@@ -351,10 +432,8 @@ class _PredictionState extends State<_Prediction> {
         tr('Possible role · {0}', [trGrammar(explainRelation(hint))])
       else if (unknown)
         tr('Role unspecified')
-      else if (widget.sentence)
-        trGrammar(explainRelation(token['dep']! as String))
       else
-        '${token['dep']}',
+        trGrammar(explainRelation(token['dep']! as String)),
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
     ].join('   ');
   }

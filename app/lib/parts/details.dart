@@ -66,6 +66,7 @@ import 'mark_note.dart';
 import 'offers.dart';
 import 'paradigm_view.dart';
 import 'passage_text.dart';
+import 'reading_grammar.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
 import 'study_sections.dart';

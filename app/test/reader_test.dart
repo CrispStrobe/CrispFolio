@@ -17,6 +17,49 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('word, passage and study retain class and features without a lemma', (tester) async {
+    final text = PackBuilder(info('parse-fr', 'fr', 'bible'))
+      ..passage('GEN.1.1')
+      ..token(
+        'lisons',
+        layers: {'pos': 'VERB', 'morph': 'Tense=Pres|Mood=Ind|Person=1|Number=Plur'},
+      );
+    await show(
+      tester,
+      await shelfWith([ImportResult(text)]),
+      desktop,
+      route: '/read/parse-fr/GEN.1.1',
+    );
+    const parse = 'verb, present, indicative, 1st person, plural';
+    await tapWord(tester, 'lisons');
+    expect(find.text(parse), findsOneWidget);
+    expect(find.text('Analyse the whole text'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(parse)), findsWidgets);
+    expect(find.text('lisons (1)'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    await tapVisible(tester, find.text('Study current passage'));
+    await selectStudyTask(tester, 'Words');
+    await tester.pumpAndSettle();
+    expect(find.textContaining(parse), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a plain modern edition offers whole-text analysis without installing a model', (
+    tester,
+  ) async {
+    final text = PackBuilder(info('plain-de', 'de', 'plain'))
+      ..passage('1.1')
+      ..token('lesen');
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/plain-de/1.1');
+    await tapWord(tester, 'lesen');
+    await tapVisible(tester, find.text('Analyse the whole text'));
+    expect(find.text('Analyse'), findsOneWidget);
+    expect(shelf.installedModels, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final size in [phone, desktop]) {
     testWidgets('read, explain a word, find its forms ($size)', (tester) async {
       await show(tester, await shelfWith([greek(), lexicon()]), size);

@@ -125,7 +125,7 @@ void main() {
     expect(pack.passageText(0), 'crēdit crēdit');
     expect(find.byType(PassageNlp), findsOneWidget);
     await tapVisible(tester, find.textContaining('Download CrispNLP v3'));
-    expect(find.textContaining('1. crēdit   VERB   root'), findsNothing);
-    expect(find.textContaining('2. crēdit   VERB   conj'), findsOneWidget);
+    expect(find.textContaining('1. crēdit   verb   root'), findsNothing);
+    expect(find.textContaining('2. crēdit   verb   joined to it'), findsOneWidget);
   });
 }

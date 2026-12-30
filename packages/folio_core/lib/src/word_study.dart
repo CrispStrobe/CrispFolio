@@ -29,6 +29,10 @@ Map<String, List<int>> _foldedIndex(Layer layer, String language) => _foldedTerm
 /// One sample occurrence of the studied word.
 typedef StudySample = ({String ref, String form, String pos, String morph, int token});
 
+/// Stored features of one spelling. Mixed Hebrew and Aramaic editions can
+/// switch morphology scheme within a verse.
+typedef FormReading = ({String language, String pos, String morph});
+
 /// Grammatical and distributional profile of one lemma or Strong's number in a
 /// single [Pack].
 class WordStudy {
@@ -37,6 +41,7 @@ class WordStudy {
     required this.byStrong,
     required this.total,
     required this.forms,
+    this.readings = const {},
     required this.pos,
     required this.features,
     required this.sections,
@@ -54,6 +59,10 @@ class WordStudy {
 
   /// Distinct written surface forms, ordered most frequent first.
   final Map<String, int> forms;
+
+  /// Reading frequencies per form across all matches, independent of the
+  /// limit on sample passages. Empty for unannotated words.
+  final Map<String, Map<FormReading, int>> readings;
 
   /// Part-of-speech distribution, ordered most frequent first.
   final Map<String, int> pos;
@@ -186,6 +195,8 @@ WordStudy _studyWord(
   final textLayer = pack.layer('text');
   final posLayer = pack.layer('pos');
   final morphLayer = pack.layer('morph');
+  final languages = pack.layer('lang');
+  final readings = <String, Map<FormReading, int>>{};
 
   var total = 0;
   String? canonical;
@@ -232,6 +243,11 @@ WordStudy _studyWord(
     if (pos.isNotEmpty) posCounts.update(pos, (n) => n + 1, ifAbsent: () => 1);
 
     final morph = morphLayer?.value(t).trim() ?? '';
+    if (form.isNotEmpty && (pos.isNotEmpty || morph.isNotEmpty)) {
+      final lang = languages?.value(t) ?? '';
+      final reading = (language: lang.isEmpty ? pack.info.language : lang, pos: pos, morph: morph);
+      readings.putIfAbsent(form, () => {}).update(reading, (n) => n + 1, ifAbsent: () => 1);
+    }
     if (morph.isNotEmpty) {
       for (final part in morph.split('|')) {
         final eq = part.indexOf('=');
@@ -294,6 +310,7 @@ WordStudy _studyWord(
     byStrong: useStrong,
     total: total,
     forms: sortedDesc(forms),
+    readings: readings,
     pos: sortedDesc(posCounts),
     features: sortedFeatures,
     sections: sortedDesc(sections),

@@ -543,6 +543,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                     ),
                   ),
                 ),
+              if (task == _StudyTask.words) ReadingAids.analysis(_pack),
               if (task == _StudyTask.words && scripture)
                 Later<List<Json>>(_editions, explain: explain, _wordSources),
               if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
@@ -1415,7 +1416,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
       final info = item.info;
       final model = _shelf.passageModel(info.language);
       final latin = familyOf(info.language) == 'latin';
-      if (!latin && !item.lemmas && (model == null || !_shelf.canHold(model))) continue;
+      if (!latin &&
+          !item.lemmas &&
+          model == null &&
+          !isArabic(info.language) &&
+          !analysisFor(info).any(_shelf.canHold))
+        continue;
       actions.add(
         Tooltip(
           message: tr('Inspect words in {0}', [info.shownTitle]),
@@ -1426,7 +1432,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
             subtitle: Text(
               [
                 trLanguage(info.language),
-                if (!latin && !item.lemmas) trMessage(model!.title),
+                if (!latin && !item.lemmas && model != null) trMessage(model.title),
               ].join(' · '),
             ),
             trailing: const Icon(Icons.manage_search, size: 20),
@@ -1513,26 +1519,33 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final form = parts.map((p) => p['text']).join();
     final latin = parts.length == 1 ? _latinPreview(pack, from) : null;
     final generated = isGuessed(info) || parts.any((part) => part['guess'] != null);
-    final lines = <String>[
-      if (_shelf.showTransliteration) ?transliterate(form, info.language),
-      for (final part in parts)
-        [
-          if (part['segment'] != null)
-            '${part['text']!.isEmpty ? '∅' : part['text']} · ${part['tag']}',
-          ?part['lemma'],
-          if (part['root'] case final root?) tr('Root · {0}', [root]),
-          ?part['strong'],
-          ?part['gloss']?.replaceAll('.', ' '),
-          if (part['morph'] case final code?)
-            if (explainMorphology(code, part['lang'] ?? info.language) case final meaning?)
-              '${trGrammar(meaning)} ($code)'
-            else
-              code,
-          if (part['pos'] case final pos? when latin == null && part['morph'] == null)
-            trGrammar(explainWordClass(wordClassOf(pos))),
-        ].join(' · '),
-      ?latin,
-    ]..removeWhere((s) => s.isEmpty);
+    final lines = <String>[if (_shelf.showTransliteration) ?transliterate(form, info.language)];
+    for (final (i, part) in parts.indexed) {
+      final lang = part['lang'] ?? info.language;
+      final raw = part['camelCandidates'];
+      final forms = raw == null ? null : decodeArabicCandidates(raw);
+      final reading = forms == null || forms.isEmpty || part['morph'] != null
+          ? null
+          : arabicReadingPreview(pack, from + i, forms).reading;
+      final grammar = latin != null
+          ? ''
+          : reading == null
+          ? readingGrammar(lang, part['pos'], part['morph'])
+          : camelFeatures(reading, alternatives: forms);
+      final line = [
+        if (part['segment'] != null)
+          [part['text']!.isEmpty ? '∅' : part['text'], ?part['tag']].join(' · '),
+        if (reading?['diac'] case final String spelling when spelling != part['text']) spelling,
+        if (reading?['lex'] case final String lemma) lemma else ?part['lemma'],
+        if ((camelRoot(reading?['root']) ?? part['root']) case final root?)
+          tr('Root · {0}', [root]),
+        ?part['strong'],
+        if (grammar.isNotEmpty) grammar,
+        ?latin,
+        ?part['gloss']?.replaceAll('.', ' '),
+      ].join(' · ');
+      if (line.isNotEmpty) lines.add(line);
+    }
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: () => visit(token),

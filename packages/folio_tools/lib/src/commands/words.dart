@@ -402,7 +402,7 @@ List<Json> decodeArabicCandidates(String raw) {
 }
 
 /// Use the same default as the word pane, including a reader's explicit choice.
-({String? form, ArabicPrepPronoun? split, String? mood}) arabicReadingPreview(
+({String? form, ArabicPrepPronoun? split, String? mood, Json? reading}) arabicReadingPreview(
   Pack pack,
   int token,
   List<Json> forms,
@@ -414,6 +414,7 @@ List<Json> decodeArabicCandidates(String raw) {
     ranked.chosen,
   );
   return (
+    reading: reading,
     form: reading?['diac'] as String?,
     split: reading == null ? null : arabicPrepPronoun(reading),
     mood: reading == null ? null : arabicVerbMood(reading),

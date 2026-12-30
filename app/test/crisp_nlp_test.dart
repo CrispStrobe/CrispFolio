@@ -146,7 +146,7 @@ void main() {
     expect(find.text('عَنْ'), findsOneWidget);
     expect(find.text('عَنَّ'), findsNothing);
     expect(find.text('يَحْصُلْ'), findsOneWidget);
-    expect(find.text('jussive'), findsOneWidget);
+    expect(find.textContaining('jussive'), findsOneWidget);
     expect(find.textContaining('feminine · singular · genitive'), findsOneWidget);
     expect(shelf.installedModels, isEmpty);
   });
@@ -289,12 +289,98 @@ void main() {
       _ => 'nlp-la-v3-distilled',
     };
     expect(shelf.installedModels, equals({expected}));
-    expect(find.textContaining('NOUN'), findsOneWidget);
+    expect(find.textContaining('   noun'), findsOneWidget);
     expect((await shelf.open('vulgate')).layer('lemma')!.value(0), lemma);
-    await tester.tap(find.textContaining('Remove CrispNLP v3'));
+    final selected = shelf.passageModel('la')!;
+    expect(find.text(selected.title), findsOneWidget);
+    await tester.tap(find.byTooltip('Remove ${selected.title}'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, isEmpty);
-    expect(find.textContaining('NOUN'), findsNothing);
+    expect(find.textContaining('   noun'), findsNothing);
+  });
+
+  testWidgets('a saved helper model can be changed without downloading or changing languages', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([], models: _ArabicBrowserModels());
+    final saved = crispNlpFor('ar-tafsir-encoder')!;
+    await shelf.selectPassageModel(saved);
+    final book = Pack.open(
+      (PackBuilder(info('book', 'ara-SA', 'plain'))
+            ..passage('1.1')
+            ..token('الحق'))
+          .build(),
+    );
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(child: SizedBox(width: 270, child: PassageNlp(book, 0))),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(saved.title), findsOneWidget);
+    expect(find.textContaining('Download CrispNLP'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Technical metadata'));
+    expect(find.text(saved.address), findsOneWidget);
+    expect(find.text(saved.licence), findsOneWidget);
+    expect(find.textContaining('Requires the CrispNLP helper'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+
+    // The title itself opens the menu. Desktop-only options stay identifiable.
+    await tapVisible(tester, find.text(saved.title));
+    final entries = tester.widgetList<CheckedPopupMenuItem<CrispNlpModel>>(
+      find.byType(CheckedPopupMenuItem<CrispNlpModel>),
+    );
+    expect(entries.map((e) => e.value), unorderedEquals(crispNlpOptions('ar')));
+    expect(entries.singleWhere((e) => e.checked).value, saved);
+    for (final entry in entries) {
+      expect(entry.enabled, shelf.canHold(entry.value!));
+    }
+    final available = entries.first.value!;
+    expect(shelf.canHold(available), isTrue);
+    await tapVisible(
+      tester,
+      find.byWidgetPredicate(
+        (w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == available,
+      ),
+    );
+    expect(shelf.passageModel('ar'), available);
+    expect(find.text(available.title), findsOneWidget);
+    expect(find.textContaining('Download CrispNLP'), findsOneWidget);
+    expect(shelf.installedModels, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Hebrew models remain discoverable only for compatible languages', (tester) async {
+    final shelf = await shelfWith([], models: _ArabicBrowserModels());
+    Future<void> open(String language) async {
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: Scaffold(body: PassageNlp.text(language, () => 'אור'))),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await open('hbo');
+    expect(find.textContaining('Download CrispNLP'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Choose prediction model'));
+    final entries = tester.widgetList<CheckedPopupMenuItem<CrispNlpModel>>(
+      find.byType(CheckedPopupMenuItem<CrispNlpModel>),
+    );
+    expect(entries.map((e) => e.value), unorderedEquals(crispNlpOptions('he')));
+    expect(entries.every((e) => !e.enabled), isTrue);
+    expect(find.textContaining('Requires the CrispNLP helper'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await open('el');
+    expect(find.byTooltip('Choose prediction model'), findsNothing);
+    expect(shelf.installedModels, isEmpty);
   });
 
   testWidgets('switching a passage prediction remembers only that language and clears results', (
@@ -316,14 +402,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('NOUN'), findsOneWidget);
+    expect(find.textContaining('   noun'), findsOneWidget);
     await tester.tap(find.byTooltip('Choose prediction model'));
     await tester.pumpAndSettle();
+    final options = tester.widgetList<CheckedPopupMenuItem<CrispNlpModel>>(
+      find.byType(CheckedPopupMenuItem<CrispNlpModel>),
+    );
+    expect(options.first.value, first);
+    expect(find.textContaining('Downloaded'), findsOneWidget);
     await tester.tap(
       find.byWidgetPredicate((w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == second),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('NOUN'), findsNothing);
+    expect(find.textContaining('   noun'), findsNothing);
     expect(shelf.installedModels, {first.id});
     final reopened = await shelfWith([], storage: storage);
     expect(reopened.passageModel('lat-x-medieval'), second);
