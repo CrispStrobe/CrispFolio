@@ -105,12 +105,20 @@ class _CounterpartsState extends State<_Counterparts> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context), info = _other.info;
+    final theme = Theme.of(context), colors = theme.colorScheme, info = _other.info;
     final direction = info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
     final now = linkedTo(_pack, widget.from, widget.to, _other), marked = _marked;
-    final undo = marked == null && hasLinks(_pack, _other)
-        ? linkUndo(_pack, widget.from, widget.to, _other)
-        : null;
+    final hasAny = hasLinks(_pack, _other);
+    final undo = marked == null && hasAny ? linkUndo(_pack, widget.from, widget.to, _other) : null;
+    final AlignmentLinkOrigin? origin = marked != null
+        ? null
+        : !hasAny
+        ? (linked(_pack, _other) ? AlignmentLinkOrigin.editorial : null)
+        : undo != null
+        ? AlignmentLinkOrigin.reviewed
+        : (linkedByPeople(_pack, _other) || linkedByPeople(_other, _pack))
+        ? AlignmentLinkOrigin.editorial
+        : AlignmentLinkOrigin.automatic;
     final words = marked == null ? const <(int, int)>[] : _candidates(now);
     final chipStyle = marked == null ? null : readingStyle(context, info.language, 18);
     return Padding(
@@ -118,9 +126,19 @@ class _CounterpartsState extends State<_Counterparts> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            marked == null ? info.shownTitle : tr('Tap the words that belong to it'),
-            style: theme.textTheme.bodySmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  marked == null ? info.shownTitle : tr('Tap the words that belong to it'),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+              if (origin != null) ...[
+                const SizedBox(width: 8),
+                _linkOriginBadge(theme, colors, origin),
+              ],
+            ],
           ),
           if (marked == null) ...[
             if (now.isEmpty)
@@ -201,6 +219,34 @@ class _CounterpartsState extends State<_Counterparts> {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  Widget _linkOriginBadge(ThemeData theme, ColorScheme colors, AlignmentLinkOrigin origin) {
+    final (label, bg, fg) = switch (origin) {
+      AlignmentLinkOrigin.reviewed => (
+        tr('Reviewed'),
+        colors.primaryContainer,
+        colors.onPrimaryContainer,
+      ),
+      AlignmentLinkOrigin.editorial => (
+        tr('Editorial'),
+        colors.secondaryContainer,
+        colors.onSecondaryContainer,
+      ),
+      AlignmentLinkOrigin.automatic => (
+        tr('Automatic'),
+        colors.tertiaryContainer,
+        colors.onTertiaryContainer,
+      ),
+    };
+    return DecoratedBox(
+      key: const ValueKey('word-link-origin'),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Text(label, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
       ),
     );
   }
