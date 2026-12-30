@@ -68,6 +68,25 @@ final _verb = (
 );
 
 void main() {
+  test('reported clauses favor anna with a pronoun over an imperative', () {
+    const anna = (
+      'أنه',
+      [
+        {'pos': 'verb', 'diac': 'أَنْهِ'},
+        {'pos': 'conj_sub', 'diac': 'أَنَّهُ', 'lex': 'أَنَّ'},
+      ],
+    );
+    final p = _phrase([_literal('يعلم'), anna, _literal('حق')]);
+    expect(first(p, 1)['diac'], 'أَنَّهُ');
+    expect(first(p, 1, modern: true)['diac'], 'أَنْهِ');
+    expect(first(Pack.open(withReading(p, [1], 'أَنْهِ')), 1)['diac'], 'أَنْهِ');
+    expect(first(_phrase([_literal('ثم'), anna, _literal('العمل')]), 1)['pos'], 'verb');
+    expect(first(_phrase([_literal('يعلم'), anna]), 1)['pos'], 'verb');
+    expect(first(_phrase([_literal('يعلم'), anna, _literal('حق')], after: '، '), 1)['pos'], 'verb');
+    final printed = _phrase([_literal('يعلم'), ('أَنْهِ', anna.$2), _literal('حق')]);
+    expect(first(printed, 1)['pos'], 'verb');
+  });
+
   const after = (
     'بعد',
     [
