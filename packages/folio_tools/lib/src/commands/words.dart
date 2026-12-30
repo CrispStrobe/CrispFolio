@@ -476,7 +476,17 @@ int _governedReading(Pack pack, int token, List<Json> forms, int left) {
     particles,
     token == right ? chosen : null,
   );
-  if (particle?['pos'] != rule.$2 || (token == right && chosen != null && chosen != rule.$1)) {
+  // After إلى the ranker sometimes invents a genitive proper name أنٍ.
+  // Require the complete construction and a matching subjunctive below.
+  final until =
+      particle?['pos'] == 'noun_prop' &&
+      words.value(left) == 'أن' &&
+      left > pack.start(pack.passageOf(left)) &&
+      words.value(left - 1) == 'إلى' &&
+      pack.layer('after')!.value(left - 1).trim().isEmpty &&
+      pack.layer('after')!.value(left - 1).isNotEmpty;
+  if ((!until && particle?['pos'] != rule.$2) ||
+      (token == right && chosen != null && chosen != rule.$1)) {
     return -1;
   }
   final p = particles.indexWhere((c) => c['diac'] == rule.$1 && c['pos'] == rule.$2);

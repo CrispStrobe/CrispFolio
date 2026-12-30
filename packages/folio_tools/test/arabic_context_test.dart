@@ -61,6 +61,43 @@ final _verb = (
 );
 
 void main() {
+  test('إلى أن can displace an invented name only within a continuous clause', () {
+    final unknown = (
+      'أن',
+      [
+        {'diac': 'أنٍ', 'pos': 'noun_prop'},
+        ..._an.$2,
+      ],
+    );
+    final until = (
+      'إلى',
+      [
+        {'diac': 'إِلَى', 'pos': 'prep'},
+      ],
+    );
+    final p = _phrase([until, unknown, _verb]);
+    expect(first(p, 1)['diac'], 'أَنْ');
+    expect(first(p, 2)['mod'], 's');
+    expect(first(_phrase([unknown, _verb]), 0)['pos'], 'noun_prop');
+    expect(
+      first(
+        _phrase([
+          until,
+          unknown,
+          (
+            'العلم',
+            [
+              {'diac': 'العِلْمُ', 'pos': 'noun'},
+            ],
+          ),
+        ]),
+        1,
+      )['pos'],
+      'noun_prop',
+    );
+    expect(first(Pack.open(withReading(p, [1], 'أَنَّ')), 2)['mod'], 'i');
+  });
+
   test('the paired choice preserves voice and lexeme and stays out of modern ranking', () {
     final p = _phrase([_lam, _verb, _an, _verb]);
     expect(first(p, 1)['diac'], 'يَحْصُلْ');

@@ -37,6 +37,32 @@ const _checks = [
   (11041, 'يَجْعَلَنَا', 'verb', 's'),
 ];
 
+// Follow-up sample from later passages. Keep the unresolved readings in
+// the denominator. The requested mood is checked even for identical spellings.
+const _sample = [
+  (5825, 'يَسْتَعْمِلْهُ', 'j'),
+  (6429, 'يَبْقَ', 'j'),
+  (7270, 'يُرْزَقْ', 'j'),
+  (7656, 'يَعْلَمْ', 'j'),
+  (7666, 'يَفْهَمْهَا', 'j'),
+  (7702, 'يُجَرِّبْهُ', 'j'),
+  (9503, 'يَكُنْ', 'j'),
+  (9974, 'يَأْلَفُوهُ', 'j'),
+  (10126, 'يُصِبْهُمَا', 'j'),
+  (10385, 'يُعْرَفْ', 'j'),
+  (10551, 'أُجَرِّبْهُ', 'j'),
+  (6096, 'تَعْلَمَ', 's'),
+  (6161, 'تَعْرِفَ', 's'),
+  (6670, 'يَطَّلِعَ', 's'),
+  (7532, 'يُجَاوِزَ', 's'),
+  (9094, 'يُعَظِّمَ', 's'),
+  (9321, 'يَكُونَ', 's'),
+  (9802, 'يُقِرَّ', 's'),
+  (10003, 'يَكُونَ', 's'),
+  (10075, 'يَكُونَ', 's'),
+  (10540, 'يُكَذِّبَ', 's'),
+];
+
 void main(List<String> args) {
   if (args.length != 1) throw ArgumentError('Supply the Munqidh .folio.gz file');
   final bytes = Uint8List.fromList(gzip.decode(File(args.single).readAsBytesSync()));
@@ -62,4 +88,23 @@ void main(List<String> args) {
   }
   stdout.writeln('Selected cases ${_checks.length}, stored first $stored, classical first $ranked');
   if (ranked != _checks.length) exitCode = 1;
+
+  var available = 0, correct = 0, original = 0;
+  for (final (token, form, mood) in _sample) {
+    final list = decodeArabicCandidates(layer.value(token));
+    bool matches(Json c) => c['diac'] == form && c['pos'] == 'verb' && c['mod'] == mood;
+    if (list.any(matches)) available++;
+    if (matches(list.first)) original++;
+    final reading = arabicCandidates(book, token, list, modern: false).candidates.first;
+    if (matches(reading)) {
+      correct++;
+    } else {
+      stdout.writeln(
+        '${book.refs[book.passageOf(token)]} #$token expected $form ($mood), got ${reading["diac"]} (${reading["mod"]})',
+      );
+    }
+  }
+  stdout.writeln(
+    'Follow-up verbs ${_sample.length}, available $available, stored first $original, classical first $correct',
+  );
 }
