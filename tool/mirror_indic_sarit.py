@@ -13,6 +13,7 @@ from mirror_indic_pg import get_source, git_blob
 
 REGISTRY = Path(__file__).with_name("indic_sarit_b03.json")
 PREFIX = "indic-sarit-b03"
+BATCHES = {"b03": (REGISTRY, PREFIX), "b04": (REGISTRY.with_name("indic_sarit_b04.json"), "indic-sarit-b04")}
 Q = lambda t: "{http://www.tei-c.org/ns/1.0}" + t
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
@@ -42,7 +43,7 @@ def validate(row, raw):
     if counts != row["body_counts"] or not "".join(body.itertext()).strip():
         raise ValueError("Text extent changed")
 
-def record(r):
+def record(r, prefix=PREFIX):
     a,w,s = (r[k] for k in ("author_id","work_id","source_id"))
     if not all(re.fullmatch(r"[a-z0-9][a-z0-9-]*", v) for v in (a,w,s)) or r["language"] not in ("sa","pra") or r["tier"] != "B":
         raise ValueError("Invalid catalogue identity")
@@ -55,40 +56,45 @@ def record(r):
     shared = dict(licence=r["licence"],tier="B",credit=credit,notes=r["scope"],quality=r["quality"])
     return dict(authors=dict(id=a,name=r["author"],works_path=f"authors/{a}/works"),
                 works=dict(id=f"{a}/{w}",author=a,work=w,title=r["title"],directory=f"authors/{a}/works/{w}"),
-                sources=dict(id=sid,author=a,work=w,source=s,title=r["title"],edition=r["edition"],publisher="SARIT",url=r["source_url"],collection=PREFIX,rights=dict(uri="https://creativecommons.org/licenses/by-sa/"+r["licence"].rsplit("-",1)[1]+"/",evidence="Individual TEI availability; independently reviewed historical edition or manuscript"),**shared),
+                sources=dict(id=sid,author=a,work=w,source=s,title=r["title"],edition=r["edition"],publisher="SARIT",url=r["source_url"],collection=prefix,rights=dict(uri="https://creativecommons.org/licenses/by-sa/"+r["licence"].rsplit("-",1)[1]+"/",evidence=("Individual TEI availability; independently reviewed historical edition or manuscript" if prefix == PREFIX else "Individual TEI availability; reviewed edition, scope and explicit licence grant")),**shared),
                 variants=dict(id=sid+"/"+variant,author=a,work=w,source=s,variant=variant,path=path,language=r["language"],script=r["script"],format="xml",bytes=r["bytes"],sha256=r["sha256"],source_url=r["source_url"],**shared))
 
-def restore(output,tables):
-    audit=REGISTRY.read_bytes()
+def restore_batch(output,tables,registry,prefix):
+    audit=registry.read_bytes()
     reg=json.loads(audit)
     paths=[output/r["path"] for r in reg["works"]]
-    audits=list((output/"audit").glob(PREFIX+"-*.json"))
+    audits=list((output/"audit").glob(prefix+"-*.json"))
     if not audits and not any(p.exists() for p in paths):
         previous=output/"catalog"/"variants.jsonl"
         wanted={r["path"] for r in reg["works"]}
         if previous.is_file() and any(json.loads(line).get("path") in wanted for line in previous.read_text(encoding="utf-8").splitlines() if line.strip()):
             raise ValueError("Missing previously indexed SARIT payload")
         return 0
-    if len(audits)!=1 or audits[0].name!=PREFIX+"-"+sha(audit)+".json" or audits[0].read_bytes()!=audit:
+    if len(audits)!=1 or audits[0].name!=prefix+"-"+sha(audit)+".json" or audits[0].read_bytes()!=audit:
         raise ValueError("Missing or changed SARIT audit")
     rows=[]
     for r,p in zip(reg["works"],paths):
         validate(r,p.read_bytes())
-        rows.append(record(r))
+        rows.append(record(r,prefix))
     merge(tables,{},rows)
     return len(rows)
+
+def restore(output,tables):
+    return sum(restore_batch(output,tables,registry,prefix) for registry,prefix in BATCHES.values())
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--publish",action="store_true")
+    parser.add_argument("--batch",choices=BATCHES,default="b03")
     args=parser.parse_args()
-    audit=REGISTRY.read_bytes()
+    registry,prefix=BATCHES[args.batch]
+    audit=registry.read_bytes()
     rows=[]
     for row in json.loads(audit)["works"]:
         raw=get_source(dict(id=row["file"],source_repository=row["source_repository"],source_git_blob=row["git_blob"],source_bytes=row["bytes"]))
         validate(row,raw)
-        rec=record(row)
+        rec=record(row,prefix)
         path=args.output/row["path"]
         path.parent.mkdir(parents=True,exist_ok=True)
         if path.exists() and path.read_bytes()!=raw:
@@ -97,7 +103,7 @@ def main():
         rows.append(rec)
     print("Verified",len(rows),"Indic original-language witnesses;",sum(r["variants"]["bytes"] for r in rows),"bytes",flush=True)
     if args.publish:
-        publish(args.output,rows,audit,audit_prefix=PREFIX,message="Add four original-language Sanskrit and Prakrit SARIT TEI witnesses")
+        publish(args.output,rows,audit,audit_prefix=prefix,message=f"Add {len(rows)} original-language SARIT TEI witnesses ({prefix})")
 
 if __name__=="__main__":
     main()
