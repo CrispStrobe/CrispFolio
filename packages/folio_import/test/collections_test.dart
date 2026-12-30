@@ -37,7 +37,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 void main() {
   test('web dataset tickets are discoverable by stable pack ID', () async {
     const id = 'dataset-etext.test-edition';
-    final work = Work('$id\\tla\\t5\\tHomer\\tIliad\\ted. Test');
+    final work = Work('$id\tla\t5\tHomer\tIliad\ted. Test');
     setReaderIndexLoader((source) async => source == 'dataset-etext' ? [work] : null);
     try {
       expect((await worksOf(datasetEtextCollection)).single.id, id);
