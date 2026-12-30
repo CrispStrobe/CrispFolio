@@ -1,0 +1,496 @@
+{
+ "mode": "qualification",
+ "rule": "Previously examined structural panels and previous identity qualification as new dense-sampling development. Require no lost correct and no added wrong structural edges per case; retain every prior accepted genuine identity and accept no newly wrong identity. All overlapping structural scenarios must pass, all disjoint must veto. Maximize genuine work accepts, then minimize wrong work accepts, then stable grid order. Full development qualification requires every identity correct and zero wrong; no default promotion. Freeze before fresh same-topic identities and previously examined but selection-independent Avicenna structural replay.",
+ "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+ "selected": {
+  "kind": "coarse",
+  "residualFloor": 0.1,
+  "margin": 0.05,
+  "minimumGroups": 2,
+  "minimumFraction": 0.5,
+  "minimumRawAnchors": 1,
+  "combine": "rescue"
+ },
+ "developmentQualified": false,
+ "audits": {
+  "denseQualification": {
+   "manifestSha256": "9b228c11c933bb6032532d5e778eb4f1d017f9abfd6565baf17a0249fe7526cc",
+   "unitsSha256": "962d77135699f2c33f390591b37de82e9fac8f791745a290a986f14f39650a18",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "vectorSha256": "75d4b9d6a219cf30b2a4910f1ecf1ba2d998735bd885e40ae9437b8786445202",
+   "uniqueVectors": 144,
+   "truncatedVectors": 0
+  },
+  "avic-generation-replay": {
+   "manifestSha256": "974710f42694c0b7c5c6d07c9ee2ae51a14dc30a9d91f21bf02fab86cfef6a66",
+   "unitsSha256": "926e0ed8a69a99768e90dfe4dfe6fcc3f94dbb34898f8c5c0929a4a44823ff20",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "vectorSha256": "89a6684f9ab55e952a8cc695176eee0b3483187a47f5c13a5da901efc2e9ec8a",
+   "uniqueVectors": 546,
+   "truncatedVectors": 0
+  }
+ },
+ "developmentReceiptSha256": "79b5b6c4e75e11f0b8898b0374270c62058249600e4138929a87ae200bb4db1f",
+ "summary": {
+  "missedOverlap": 2,
+  "passedDisjoint": 0,
+  "lostStructuralCorrect": 0,
+  "addedStructuralFalse": 0,
+  "sameWorkCases": 4,
+  "sameWorkAccepted": 3,
+  "differentWorkCases": 12,
+  "differentWorkAccepted": 4,
+  "priorSameWorkAccepted": 3,
+  "priorDifferentWorkAccepted": 3,
+  "lostPriorGenuine": 0,
+  "newFalseWork": 1
+ },
+ "structuralCases": {
+  "avic-generation-replay/intact": {
+   "baseline": {
+    "gold": 6,
+    "correct": 6,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 4,
+   "residualGroups": 6,
+   "residualFraction": 1.0,
+   "residualPairs": 6,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/targetOmissions": {
+   "baseline": {
+    "gold": 4,
+    "correct": 4,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 2,
+   "residualGroups": 3,
+   "residualFraction": 0.5,
+   "residualPairs": 3,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/sourceOmissions": {
+   "baseline": {
+    "gold": 4,
+    "correct": 4,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 2,
+   "residualGroups": 3,
+   "residualFraction": 0.5,
+   "residualPairs": 3,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/bothStaggered": {
+   "baseline": {
+    "gold": 3,
+    "correct": 3,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 1,
+   "residualGroups": 2,
+   "residualFraction": 0.4,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/sourceMerges": {
+   "baseline": {
+    "gold": 6,
+    "correct": 4,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 4,
+    "splitCorrectEdges": 2
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 2,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/targetMerges": {
+   "baseline": {
+    "gold": 6,
+    "correct": 4,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 4,
+    "splitCorrectEdges": 2
+   },
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 0,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/reverse": {
+   "baseline": {
+    "gold": 6,
+    "correct": 6,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 4,
+   "residualGroups": 6,
+   "residualFraction": 1.0,
+   "residualPairs": 6,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/permutation": {
+   "baseline": {
+    "gold": 6,
+    "correct": 6,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 4,
+   "residualGroups": 6,
+   "residualFraction": 1.0,
+   "residualPairs": 6,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/prefixSuffix": {
+   "baseline": {
+    "gold": 4,
+    "correct": 4,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 2,
+   "residualGroups": 4,
+   "residualFraction": 0.8,
+   "residualPairs": 4,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/suffixPrefix": {
+   "baseline": {
+    "gold": 4,
+    "correct": 4,
+    "false": 0,
+    "absentSourceEdges": 0,
+    "absentTargetEdges": 0,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 2,
+   "residualGroups": 3,
+   "residualFraction": 0.6,
+   "residualPairs": 3,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/disjointPrefixSuffix": {
+   "baseline": {
+    "gold": 0,
+    "correct": 0,
+    "false": 1,
+    "absentSourceEdges": 1,
+    "absentTargetEdges": 1,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 0,
+   "residualGroups": 0,
+   "residualFraction": 0.0,
+   "residualPairs": 0,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/disjointSuffixPrefix": {
+   "baseline": {
+    "gold": 0,
+    "correct": 0,
+    "false": 1,
+    "absentSourceEdges": 1,
+    "absentTargetEdges": 1,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 0,
+   "residualGroups": 0,
+   "residualFraction": 0.0,
+   "residualPairs": 0,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/disjointEvenOdd": {
+   "baseline": {
+    "gold": 0,
+    "correct": 0,
+    "false": 1,
+    "absentSourceEdges": 1,
+    "absentTargetEdges": 1,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 0,
+   "residualGroups": 1,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 1,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "avic-generation-replay/disjointOddEven": {
+   "baseline": {
+    "gold": 0,
+    "correct": 0,
+    "false": 2,
+    "absentSourceEdges": 2,
+    "absentTargetEdges": 2,
+    "splitGoldEdges": 0,
+    "splitCorrectEdges": 0
+   },
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 0,
+   "residualGroups": 0,
+   "residualFraction": 0.0,
+   "residualPairs": 0,
+   "rescued": false,
+   "vetoedPrior": false
+  }
+ },
+ "identityCases": {
+  "fresh/alcorpus-avic-an/alcorpus-avic-an": {
+   "sameWork": true,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 1,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-an/alcorpus-avic-met": {
+   "sameWork": false,
+   "passed": true,
+   "priorPassed": false,
+   "rawAnchors": 2,
+   "residualGroups": 3,
+   "residualFraction": 0.5,
+   "residualPairs": 3,
+   "rescued": true,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-an/alcorpus-avic-caelo": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 1,
+   "residualGroups": 0,
+   "residualFraction": 0.0,
+   "residualPairs": 0,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-an/alcorpus-aver-epparv": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 2,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-met/alcorpus-avic-an": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 1,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-met/alcorpus-avic-met": {
+   "sameWork": true,
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 3,
+   "residualGroups": 3,
+   "residualFraction": 0.5,
+   "residualPairs": 3,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-met/alcorpus-avic-caelo": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 2,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-met/alcorpus-aver-epparv": {
+   "sameWork": false,
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 3,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-caelo/alcorpus-avic-an": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 2,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-caelo/alcorpus-avic-met": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 1,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-caelo/alcorpus-avic-caelo": {
+   "sameWork": true,
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 3,
+   "residualGroups": 3,
+   "residualFraction": 0.5,
+   "residualPairs": 3,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-avic-caelo/alcorpus-aver-epparv": {
+   "sameWork": false,
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 3,
+   "residualGroups": 1,
+   "residualFraction": 0.16666666666666666,
+   "residualPairs": 1,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-aver-epparv/alcorpus-avic-an": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 0,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-aver-epparv/alcorpus-avic-met": {
+   "sameWork": false,
+   "passed": false,
+   "priorPassed": false,
+   "rawAnchors": 2,
+   "residualGroups": 2,
+   "residualFraction": 0.3333333333333333,
+   "residualPairs": 2,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-aver-epparv/alcorpus-avic-caelo": {
+   "sameWork": false,
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 3,
+   "residualGroups": 1,
+   "residualFraction": 0.16666666666666666,
+   "residualPairs": 1,
+   "rescued": false,
+   "vetoedPrior": false
+  },
+  "fresh/alcorpus-aver-epparv/alcorpus-aver-epparv": {
+   "sameWork": true,
+   "passed": true,
+   "priorPassed": true,
+   "rawAnchors": 4,
+   "residualGroups": 3,
+   "residualFraction": 0.5,
+   "residualPairs": 3,
+   "rescued": false,
+   "vetoedPrior": false
+  }
+ },
+ "qualificationGate": false,
+ "readerPromotion": false
+}

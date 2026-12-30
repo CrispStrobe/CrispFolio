@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- **ARI-06** Added [overlapping-window and group-balanced pair-centred
+  comparability diagnostics](ALIGNMENT_BENCHMARKS.md). Development
+  genuine work accepts improved 5→7/8 with two wrong accepts unchanged;
+  the frozen fresh panel remained 3/4 genuine and increased false
+  accepts 3→4/12. All 70 structural replay decisions unchanged. Failed
+  qualification; no reader promotion. Source/receipt pins and exact
+  Dart/Python parity on 120 matrices. Also corrected the stale DCGAS
+  catalogue test to include the seven verified supplement readers.
+
 - **REL-04** The [on-disk upgrade test](../app/tool/reader_profile_test.dart)
   created a named learner on `1f317a12` and reopened the same files on
   `0d74f6e5` with HTTP disabled by the test binding. All 3,945 passages
