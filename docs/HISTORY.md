@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Added Arabic particle and verb mood explanations to the reader and CLI.
+  Existing marks and manual choices take priority over automatic readings.
+- [Hierarchical witness retrieval](ARI06_HIERARCHICAL_RETRIEVAL.md) preserved
+  56 structural decisions and 12,784 anchor observations in streaming replay.
+  In qualification, wrong choices fell from eight to two but correct full-work
+  matches fell from four to zero. Reader defaults remain unchanged.
+
 - **EVD-03 & BIB-09 · Separate case-ending vs. visible final-mark metrics, catalogue filters, and reader cross-edition concordance shortcut.**
   Added [`measureDiacriticEvidence`](../packages/folio_core/lib/src/mark_evidence.dart) (separating
   grammatical Arabic case endings from visible lexical final marks such as final sukūn or invariant
