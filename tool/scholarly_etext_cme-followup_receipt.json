@@ -1,0 +1,1606 @@
+{
+  "registry": {
+    "schema": 1,
+    "checked": "2026-12-30",
+    "scope": "Recovered and explicitly delimited historical Middle English reading divisions. Historical translations and adaptations, manuscript versions, source records and editorial notes are explicitly labelled. No independent collation or reconstructing gaps.",
+    "editions": [
+      {
+        "id": "cme-apg1531",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "brut-chronicle-brie",
+        "title": "The Brut, or the Chronicles of England (Brie edition, historical readings)",
+        "language": "enm",
+        "year": "1906–1908",
+        "edition": "Corpus of Middle English · historical edition 1906–1908",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The Brut, or the chronicles of England ... from Ms. Raw. B171, Bodleian Library, &c., ed. F. W. D. Brie, EETS 131, 136 (1906, 1908).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/apg1531.xml",
+        "cache": "cme-apg1531.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/apg1531.xml",
+        "base_edition": "The Brut, or The chronicles of England. Edited from Ms. Raw. B171, Bodleian Library, &c., by Friedrich W. D. Brie, with introduction, notes, and glossary ... Brie, Friedrich W. D., b. 1880. 2 v. London, Pub. for the Early English text society, by K. Paul, Trench, Trübner & co., limited, 1906-08. Part I contains the anonymous English prose translation of the French Brut d'Engleterre, which extends from the time of Albina and Brutus to the Battle of Halidon Hill in 1333; pt. II contains the most improtant of the English continuations of the Brut, composed by various authors at different times, which extend to 1479. In the preface to part II, p. vi, a \"third volume\" to contain introduction and notes is promised. This never appeared. An introductory study, however, appeared in German under title: Geschichte und Quellen der mittelenglischen prosachronik The Brute of England; oder, The chronicles of England ... Marburg, 1905.",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 APG1531 820.6 E13 no.131,136 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The Brut, or the chronicles of England ... from Ms. Raw. B171, Bodleian Library, &c., ed. F. W. D. Brie, EETS 131, 136 (1906, 1908).",
+        "notes": "English prose translation/adaptation of the French Brut and distinct continuations; volumes I–II main reading sections A–K, excluding separately labelled appendices. Historical headings, variant apparatus and source distinctions retained; not a single continuous manuscript. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        "source_bytes": 1340448,
+        "source_sha256": "fe651404cdcc493866476fba5df42828480f8b1a6a3ec57ffa95a8498eff0075",
+        "bytes": 406984,
+        "sha256": "89fddf76cbdbdcfc02c187a9334236978bfbae6c5b7e476f7be943f79cf72e0e",
+        "uncompressed_sha256": "653ed948fc73dfaf58d1b39b6a8505ca7871aa972be81d376023aca524067227",
+        "body_units": 218312,
+        "path": "authors/anonymous/works/brut-chronicle-brie/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-chaucerastr",
+        "provider": "cme",
+        "author_id": "geoffrey-chaucer",
+        "author": "Geoffrey Chaucer",
+        "work": "treatise-on-astrolabe-skeat",
+        "title": "A Treatise on the Astrolabe (Skeat edition)",
+        "language": "enm",
+        "year": "1872",
+        "edition": "Corpus of Middle English · historical edition 1872",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; Treatise on The Astrolabe : addressed to his son Lowys, by Geoffrey Chaucer, ed. W.W. Skeat (London, for the Chaucer Society, 1872).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/ChaucerAstr.xml",
+        "cache": "cme-chaucerastr.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/ChaucerAstr.xml",
+        "base_edition": "A Treatise on The Astrolabe : addressed to his son Lowys Geoffrey Chaucer Walter W. Skeat London Early English Text Society N. Trübner & Co. 1872 Early English Text Society (Series). Extra series 16, 1872 Call no. 820.6 E13e no.16",
+        "publication_statement": "University of Michigan Humanities Text Initiative Ann Arbor, Mich. ChaucerAstr The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu). 1997",
+        "catalogue_citation": "Treatise on The Astrolabe : addressed to his son Lowys, by Geoffrey Chaucer, ed. W.W. Skeat (London, for the Chaucer Society, 1872).",
+        "notes": "Both source reading parts, including later attributed conclusions/variants in the 1872 edition; authorship of appended conclusions not independently established. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "source_bytes": 113688,
+        "source_sha256": "9c9df4301c1b96b4c77f7ed04a58f53a2fb21a705f52643bcc738c29f5e4299a",
+        "bytes": 31083,
+        "sha256": "56961f3e70573b43863dcc6f396cb3dd98294973ad68576605786d92146baf77",
+        "uncompressed_sha256": "32b7d126d0f14b94f1114759a7043073ad94d84c36d11887c96c4c87abd4e041",
+        "body_units": 16756,
+        "path": "authors/geoffrey-chaucer/works/treatise-on-astrolabe-skeat/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-ashby-prisoner",
+        "provider": "cme",
+        "author_id": "george-ashby",
+        "author": "George Ashby",
+        "work": "prisoners-reflections",
+        "title": "A Prisoner’s Reflections",
+        "language": "enm",
+        "year": "1899",
+        "edition": "Corpus of Middle English · historical edition 1899",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; George Ashby's Poems, ed. M. Bateson (1899).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00057.xml",
+        "cache": "cme-cme00057.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00057.xml",
+        "base_edition": "George Ashby's Poems. Ed. from two 15th century mss. at Cambridge, by Mary Bateson. Ashby, George, d. 1475. Bateson, Mary, 1865-1906 vii, [1], 105, [1] p. 22 cm. London, Pub. for the Early English Text Society by K. Paul, Trench, Trübner & Co., 1899. Early English Text Society (Series). Extra series. 76",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00057 02655246 APA2992 sdr-zephir100320510 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "George Ashby's Poems, ed. M. Bateson (1899).",
+        "notes": "First separately headed poem in Bateson’s 1899 edition, including its prologue, envoy and conclusion. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            2
+          ]
+        ],
+        "source_bytes": 302747,
+        "source_sha256": "7c16b98466949d0de01d42513d4ff16c23241a4867fd76f44560169487ccadd8",
+        "bytes": 11082,
+        "sha256": "dd2ed5ffc49799b119f894b71806076454c4e60e781777b6461a58876984f098",
+        "uncompressed_sha256": "dcab1f1d511ba165bfc12c796461d423a9637efeb8784ad1ebe20ad17c1f6f95",
+        "body_units": 3095,
+        "path": "authors/george-ashby/works/prisoners-reflections/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-ashby-policy",
+        "provider": "cme",
+        "author_id": "george-ashby",
+        "author": "George Ashby",
+        "work": "active-policy-of-a-prince",
+        "title": "Active Policy of a Prince",
+        "language": "enm",
+        "year": "1899",
+        "edition": "Corpus of Middle English · historical edition 1899",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; George Ashby's Poems, ed. M. Bateson (1899).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00057.xml",
+        "cache": "cme-cme00057.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00057.xml",
+        "base_edition": "George Ashby's Poems. Ed. from two 15th century mss. at Cambridge, by Mary Bateson. Ashby, George, d. 1475. Bateson, Mary, 1865-1906 vii, [1], 105, [1] p. 22 cm. London, Pub. for the Early English Text Society by K. Paul, Trench, Trübner & Co., 1899. Early English Text Society (Series). Extra series. 76",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00057 02655246 APA2992 sdr-zephir100320510 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "George Ashby's Poems, ed. M. Bateson (1899).",
+        "notes": "Second separately headed poem, a historical English compilation and translation/adaptation as identified in the source Latin heading. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            3
+          ]
+        ],
+        "source_bytes": 302747,
+        "source_sha256": "7c16b98466949d0de01d42513d4ff16c23241a4867fd76f44560169487ccadd8",
+        "bytes": 25279,
+        "sha256": "bfc32e86f23db4fdeb7d550742b4f2c93254763cd7d1ef175283b530c5cf1f6f",
+        "uncompressed_sha256": "35e2ae5ba3657dc4e51733e8c931d87c5d8dd738aad31badf1f976f88101eab4",
+        "body_units": 8036,
+        "path": "authors/george-ashby/works/active-policy-of-a-prince/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-ashby-dicta",
+        "provider": "cme",
+        "author_id": "george-ashby",
+        "author": "George Ashby",
+        "work": "dicta-et-opiniones",
+        "title": "Dicta et opiniones diversorum philosophorum",
+        "language": "enm",
+        "year": "1899",
+        "edition": "Corpus of Middle English · historical edition 1899",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; George Ashby's Poems, ed. M. Bateson (1899).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00057.xml",
+        "cache": "cme-cme00057.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00057.xml",
+        "base_edition": "George Ashby's Poems. Ed. from two 15th century mss. at Cambridge, by Mary Bateson. Ashby, George, d. 1475. Bateson, Mary, 1865-1906 vii, [1], 105, [1] p. 22 cm. London, Pub. for the Early English Text Society by K. Paul, Trench, Trübner & Co., 1899. Early English Text Society (Series). Extra series. 76",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00057 02655246 APA2992 sdr-zephir100320510 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "George Ashby's Poems, ed. M. Bateson (1899).",
+        "notes": "Third separately headed poem, historical English adaptation of philosophical maxims; source reading and editorial glosses retained. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            4
+          ]
+        ],
+        "source_bytes": 302747,
+        "source_sha256": "7c16b98466949d0de01d42513d4ff16c23241a4867fd76f44560169487ccadd8",
+        "bytes": 53413,
+        "sha256": "798c3f888ee1b8ece29dcf575071fb1719348cec7122866618b476b26236c0f7",
+        "uncompressed_sha256": "268e9fc3ca8c9bc12c70082c98da87e4f0d1acfec879449f2086c5f3df3f9898",
+        "body_units": 19433,
+        "path": "authors/george-ashby/works/dicta-et-opiniones/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-mcknight-floriz",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "floriz-and-blauncheflur-mcknight",
+        "title": "Floriz and Blauncheflur (McKnight manuscript versions)",
+        "language": "enm",
+        "year": "1901",
+        "edition": "Corpus of Middle English · historical edition 1901",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; King Horn, Floriz and Blauncheflur, The Assumption of our Lady, ed. G. H. McKnight (1901).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00050.xml",
+        "cache": "cme-cme00050.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00050.xml",
+        "base_edition": "King Horn ; Floriz and Blauncheflur ; The assumption of Our Lady / first edited in 1866 by J. Rawson Lumby ; and now re-edited from the MSS. with introduction notes, and glossary, by George H. McKnight. King Horn (Metrical romance) Lumby, J. Rawson (Joseph Rawson), 1831-1895 McKnight, George Harley, 1871-1951. lviii, 171 p. ; 23 cm. London : Published for the Early English Text Society by the Oxford University Press, 1866, re-edited 1901. Early English Text Society (Series). Original series. 14",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00050 02593311 ANU0301 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "King Horn, Floriz and Blauncheflur, The Assumption of our Lady, ed. G. H. McKnight (1901).",
+        "notes": "Three manuscript readings grouped by the 1901 edition, distinct medieval English adaptation of French romance. Explicit lacunae and source apparatus retained; not a reconstructed continuous text. King Horn excluded to avoid overlap with Hall witness. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "source_bytes": 514750,
+        "source_sha256": "044ea82860a468b5a79649cee437cf5e8796fb4f43845da39e55f7ff1e1b0bdd",
+        "bytes": 42244,
+        "sha256": "888bd1e6f1e129e080ef3f08dd73a96ecfb27965779e9ac631bb9b9c67e9cb4a",
+        "uncompressed_sha256": "ecd1bd3a38a80250d2c262e98ad745e7af34e4225160d091a17e294d4212b57c",
+        "body_units": 19034,
+        "path": "authors/anonymous/works/floriz-and-blauncheflur-mcknight/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-mcknight-assumption",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "assumption-of-our-lady-mcknight",
+        "title": "Assumption of Our Lady (McKnight manuscript versions)",
+        "language": "enm",
+        "year": "1901",
+        "edition": "Corpus of Middle English · historical edition 1901",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; King Horn, Floriz and Blauncheflur, The Assumption of our Lady, ed. G. H. McKnight (1901).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00050.xml",
+        "cache": "cme-cme00050.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00050.xml",
+        "base_edition": "King Horn ; Floriz and Blauncheflur ; The assumption of Our Lady / first edited in 1866 by J. Rawson Lumby ; and now re-edited from the MSS. with introduction notes, and glossary, by George H. McKnight. King Horn (Metrical romance) Lumby, J. Rawson (Joseph Rawson), 1831-1895 McKnight, George Harley, 1871-1951. lviii, 171 p. ; 23 cm. London : Published for the Early English Text Society by the Oxford University Press, 1866, re-edited 1901. Early English Text Society (Series). Original series. 14",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00050 02593311 ANU0301 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "King Horn, Floriz and Blauncheflur, The Assumption of our Lady, ed. G. H. McKnight (1901).",
+        "notes": "Three versions as printed by McKnight, distinct English devotional adaptation; fragmentary or parallel source readings remain separate and unaligned. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "source_bytes": 514750,
+        "source_sha256": "044ea82860a468b5a79649cee437cf5e8796fb4f43845da39e55f7ff1e1b0bdd",
+        "bytes": 28222,
+        "sha256": "036aa70de5bec4ef8cd45d31466373c804a3924792e68f0a74ea0be228ba552f",
+        "uncompressed_sha256": "0f011e8bea119a953a9879e4488e0baee17dab135fea895aac971dc7cedaab3c",
+        "body_units": 12002,
+        "path": "authors/anonymous/works/assumption-of-our-lady-mcknight/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-horstmann-wenefreda",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous (Caxton print)",
+        "work": "life-of-st-wenefreda-horstmann",
+        "title": "Life and Translation of St Wenefreda (Caxton print)",
+        "language": "enm",
+        "year": "1880",
+        "edition": "Corpus of Middle English · historical edition 1880",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00061.xml",
+        "cache": "cme-cme00061.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00061.xml",
+        "base_edition": "Anglia : zeitschrift für Englische philologie. Vol. 3, p. [293]-360. [68] p. ; 24 cm. Halle a. S. Max Niemeyer 1880 Title from email of 2000-01-18 ; description based on email note. Corpus of Middle English. \"C. Horstmann.\"--Editor, p. 360.",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00061 04066907 BAU1374 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "notes": "Two historical English reading parts of the Caxton print, the saint’s life and translation of her relics; excludes separate Festial addendum and German preface. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            3,
+            4
+          ]
+        ],
+        "source_bytes": 277948,
+        "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+        "bytes": 26867,
+        "sha256": "0f6c378f9140a577735b08129590f390fd8285cc87a1ba36dd37800ea96b9da1",
+        "uncompressed_sha256": "6a30c7419affb947139523b9b60673b70ff8bb732280a0181fbddc0a4944bebd",
+        "body_units": 12519,
+        "path": "authors/anonymous/works/life-of-st-wenefreda-horstmann/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-horstmann-marian",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "marian-legends-horstmann-1880",
+        "title": "Marian Legends (Horstmann 1880)",
+        "language": "enm",
+        "year": "1880",
+        "edition": "Corpus of Middle English · historical edition 1880",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00061.xml",
+        "cache": "cme-cme00061.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00061.xml",
+        "base_edition": "Anglia : zeitschrift für Englische philologie. Vol. 3, p. [293]-360. [68] p. ; 24 cm. Halle a. S. Max Niemeyer 1880 Title from email of 2000-01-18 ; description based on email note. Corpus of Middle English. \"C. Horstmann.\"--Editor, p. 360.",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00061 04066907 BAU1374 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "notes": "The numbered Middle English Marian legends in Horstmann’s edition, not independent original-language Latin works. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            5
+          ]
+        ],
+        "source_bytes": 277948,
+        "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+        "bytes": 8225,
+        "sha256": "463a284ba2278d6596c16eb46a481d00fbd62ceaae028947eb9eac5c1450f897",
+        "uncompressed_sha256": "d6f65596d1e10ddc141849cafd575d374160aaecb63deb805b40ea9a88045383",
+        "body_units": 2718,
+        "path": "authors/anonymous/works/marian-legends-horstmann-1880/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-horstmann-dorothea",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "life-of-st-dorothea-horstmann",
+        "title": "Life of St Dorothea (Horstmann 1880)",
+        "language": "enm",
+        "year": "1880",
+        "edition": "Corpus of Middle English · historical edition 1880",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00061.xml",
+        "cache": "cme-cme00061.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00061.xml",
+        "base_edition": "Anglia : zeitschrift für Englische philologie. Vol. 3, p. [293]-360. [68] p. ; 24 cm. Halle a. S. Max Niemeyer 1880 Title from email of 2000-01-18 ; description based on email note. Corpus of Middle English. \"C. Horstmann.\"--Editor, p. 360.",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00061 04066907 BAU1374 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "notes": "One historically attributed Middle English prose legend, not the Latin source. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            6
+          ]
+        ],
+        "source_bytes": 277948,
+        "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+        "bytes": 7014,
+        "sha256": "975a43a2c328c7ac72117e3342b1fc23ef822dc78cacc38dfefaf9493fea066e",
+        "uncompressed_sha256": "e768908797781715fd2e846dab9673dd7c5e2493a6022d5ae7f9e60f5a38a9c6",
+        "body_units": 1973,
+        "path": "authors/anonymous/works/life-of-st-dorothea-horstmann/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-horstmann-jerome",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "life-of-st-jerome-horstmann",
+        "title": "Life of St Jerome (Horstmann 1880)",
+        "language": "enm",
+        "year": "1880",
+        "edition": "Corpus of Middle English · historical edition 1880",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00061.xml",
+        "cache": "cme-cme00061.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00061.xml",
+        "base_edition": "Anglia : zeitschrift für Englische philologie. Vol. 3, p. [293]-360. [68] p. ; 24 cm. Halle a. S. Max Niemeyer 1880 Title from email of 2000-01-18 ; description based on email note. Corpus of Middle English. \"C. Horstmann.\"--Editor, p. 360.",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00061 04066907 BAU1374 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+        "notes": "Middle English legend containing a historical introduction and chapters including Legenda aurea-derived narrative; not Jerome’s original writings. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            7
+          ]
+        ],
+        "source_bytes": 277948,
+        "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+        "bytes": 40277,
+        "sha256": "965d58fadf905bcf11cb0e5d624a108b3f5a1624b62e8b578fdd635bedc8e53d",
+        "uncompressed_sha256": "0b2da2d56f3161778a076172470389f32bfa7008cac27577dcf2ca1cd590d4a2",
+        "body_units": 18703,
+        "path": "authors/anonymous/works/life-of-st-jerome-horstmann/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-cme00064",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "proprium-sanctorum-horstmann",
+        "title": "Proprium Sanctorum (Middle English verse readings)",
+        "language": "enm",
+        "year": "1888",
+        "edition": "Corpus of Middle English · historical edition 1888",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; Proprium sanctorum, ed. K. Horstmann, Archiv 81 (1888).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/CME00064.xml",
+        "cache": "cme-cme00064.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/CME00064.xml",
+        "base_edition": "Archiv für das studium der neueren sprachen und literaturen / ed. Ludwig Herrig. Vol. 81, p. [83]-114 and [299]-321. [45] p. ; 22 cm. Braunschweig George Westermann 1888 Title from email of 2000-01-18 ; description based on email note. Corpus of Middle English.",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00064 04066911 BAU1378 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "Proprium sanctorum, ed. K. Horstmann, Archiv 81 (1888).",
+        "notes": "Twenty-eight historical verse divisions, principally paraphrases of Gospel readings; introductory German editorial material excluded, historical apparatus retained. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            23
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            25
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            27
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            29
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            31
+          ]
+        ],
+        "source_bytes": 271708,
+        "source_sha256": "e2f2e0c8b30f357d3a7fc57692ab8986d19d2260affe334c288d941fec3a99b2",
+        "bytes": 80408,
+        "sha256": "5971de385d94016b102c75a3a34d9792929476cf3af486e3414ed08853b19300",
+        "uncompressed_sha256": "612cc2efcf679f544cbb3ec1562de790744c498ec994ecad1a3973685aaf91ac",
+        "body_units": 34848,
+        "path": "authors/anonymous/works/proprium-sanctorum-horstmann/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-babees",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "babees-book-furnivall",
+        "title": "The Babees Book",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Separate poem from Harley MS 5086; prologue expressly describes translation from Latin. Historical edition and inline notes preserved. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 6397,
+        "sha256": "110b7333b9a81009315f1d1fbf9fbd57e35d980f4d5bdae196e16ab47bb2e2a8",
+        "uncompressed_sha256": "03a8d6f6abe2fdbf543b0b0562131d32af53be66bf5ed68790b748fe6330fe75",
+        "body_units": 1819,
+        "path": "authors/anonymous/works/babees-book-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-urbanitatis",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "urbanitatis-furnivall",
+        "title": "Urbanitatis",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Separate poem from Cotton Caligula A.II as printed by Furnivall. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            3
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 3663,
+        "sha256": "0f9952870806fc70dc2be04ce2e2e376b1f31601588116e556dbe0ef9c9a4adf",
+        "uncompressed_sha256": "d25b6c893cd66b60915e8eb900568134440f08180cc203f3f45883b938cfd5b7",
+        "body_units": 699,
+        "path": "authors/anonymous/works/urbanitatis-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-young-children",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "young-childrens-book-furnivall",
+        "title": "The Young Children’s Book",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Separate poem from Ashmolean MS 61, approximately 1500; not the distinct Lytylle Childrenes Lytil Boke. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            5
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 4504,
+        "sha256": "bd5b3f9bf87081cd26777b1872d26fc8863f12338f2b97209ce59f73ed24b1fc",
+        "uncompressed_sha256": "9095bd730a5cf5bdfecc2018d4a8449f4294d65ab8bf96e87ddf1f0eafa5e961",
+        "body_units": 1055,
+        "path": "authors/anonymous/works/young-childrens-book-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-good-wife",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "how-good-wife-taught-daughter-furnivall",
+        "title": "How the Good Wiff tauȝte Hir Douȝtir",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Separate historical instructional poem, source apparatus preserved. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            10
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 9300,
+        "sha256": "fb2af3319327efdc615a156dc3eabb5ebff7799649ba0580d21e89aa800a04e3",
+        "uncompressed_sha256": "11accde12acb36c15e9cc9b2d488d587dbb1de49ba47096732b570d1128d8463",
+        "body_units": 2702,
+        "path": "authors/anonymous/works/how-good-wife-taught-daughter-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-wise-man",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "how-wise-man-taught-son-furnivall",
+        "title": "How the Wise Man tauȝt His Son",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Separate poem from Lambeth MS 853, historical source apparatus preserved. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            11
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 4564,
+        "sha256": "9c828699c0927b4aded8f7a01919a433cc6e78e279b16c194b07ff60443383a7",
+        "uncompressed_sha256": "fb79ba0eaf33f290b66f7cdda4c30f202310c980b1364c049df213f792b06f63",
+        "body_units": 1083,
+        "path": "authors/anonymous/works/how-wise-man-taught-son-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-russell",
+        "provider": "cme",
+        "author_id": "john-russell",
+        "author": "John Russell",
+        "work": "boke-of-nurture-furnivall",
+        "title": "Boke of Nurture",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Distinct work from Harley MS 4011, fol.171; all source parts and historical marginal/editorial notes retained; manuscript damage is not repaired. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            16
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 64227,
+        "sha256": "bbf78c02de5adee60039866f48cda406ad57c8054fec6c0b70dc3589a2cabf20",
+        "uncompressed_sha256": "3e257a32a0e2d27b83cb922032b10e735fa2d646b06e4b052d18dd873b49f934",
+        "body_units": 23575,
+        "path": "authors/john-russell/works/boke-of-nurture-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-furnivall-curtasye",
+        "provider": "cme",
+        "author_id": "anonymous",
+        "author": "Anonymous",
+        "work": "boke-of-curtasye-furnivall",
+        "title": "The Boke of Curtasye",
+        "language": "enm",
+        "year": "1868",
+        "edition": "Corpus of Middle English · historical edition 1868",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/aha6127.xml",
+        "cache": "cme-aha6127.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/aha6127.xml",
+        "base_edition": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England. Ed. by Frederick J. Furnivall ... Furnivall, Frederick James, ed. 1825-1910, 3 v. plates. 22 cm. London, Pub. for the Early English text society, by N. Trübner & co., 1868. Half-title: Manners and meals in olden times. With reproductions of original title pages. Appended: Note on The Wright's chaste wife. (Original series, no. 12, 84)",
+        "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 AHA6127.0001.001 820.6 E13 no.32 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+        "catalogue_citation": "The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+        "notes": "Three books of this poem as printed in the Furnivall edition, not the Boke of Curtesy in Breul’s parallel edition. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            18
+          ]
+        ],
+        "source_bytes": 379572,
+        "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+        "bytes": 21941,
+        "sha256": "972452a9e8c448e3bbf8ef9831a4fe825064177f925e2df50b5f68e84cb033b0",
+        "uncompressed_sha256": "7462e63706cd0deaf9737474798312f8b22c6913512caaaa47660b6b57252213",
+        "body_units": 7732,
+        "path": "authors/anonymous/works/boke-of-curtasye-furnivall/cme/enm-tei.xml.gz"
+      },
+      {
+        "id": "cme-egilds",
+        "provider": "cme",
+        "author_id": "various-authors",
+        "author": "Various authors",
+        "work": "english-gilds-english-returns-smith",
+        "title": "English Gilds: English returns (Toulmin Smith edition)",
+        "language": "enm",
+        "year": "1870",
+        "edition": "Corpus of Middle English · historical edition 1870",
+        "licence": "LicenseRef-Public-Domain",
+        "quality": "historical-edition-transcription",
+        "credit": "University of Michigan Library, Corpus of Middle English; English gilds : the original ordinances of more than one hundred early English gilds : together with The olde Usages of the cite of Wynchestre; the Ordinances of Worcester; the Office of the Mayor of Bristol; and the Costomary of the Manor of Tettenhall-Regis : from manuscripts of the fourteenth and fifteenth centuries, ed. Toulmin Smith, EETS OS 40 (1870).",
+        "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+        "url": "https://www.medictionary.info/texts/EGilds.xml",
+        "cache": "cme-egilds.xml",
+        "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "rights_evidence": "https://www.medictionary.info/texts/EGilds.xml",
+        "base_edition": "English gilds : the original ordinances of more than one hundred early English gilds : together with The olde Usages of the cite of Wynchestre; the Ordinances of Worcester; the Office of the Mayor of Bristol; and the Costomary of the Manor of Tettenhall-Regis : from manuscripts of the fourteenth and fifteenth centuries edited, with notes, by Toulmin Smith Early English Text Society Published for the Early English Text Society by the Oxford University Press London 1870 reprinted 1963 Early English Text Society, Original Series 40 1870 Call number: 820.6 E1 no.40 1963",
+        "publication_statement": "University of Michigan Humanities Text Initiative Ann Arbor, MI EGilds The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu). 1999",
+        "catalogue_citation": "English gilds : the original ordinances of more than one hundred early English gilds : together with The olde Usages of the cite of Wynchestre; the Ordinances of Worcester; the Office of the Mayor of Bristol; and the Costomary of the Manor of Tettenhall-Regis : from manuscripts of the fourteenth and fifteenth centuries, ed. Toulmin Smith, EETS OS 40 (1870).",
+        "notes": "Part I, numbered returns I–XLIX from historical guild records. Predominantly Middle English with original embedded Latin headings, formulae and administrative phrases, historical editorial notes and damaged record notices retained. Excludes editor’s introduction and other parts. Source division characters and inline notes retained; not independently collated.",
+        "decision": "publish-tier-a",
+        "reading_paths": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            15
+          ],
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            23
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            25
+          ],
+          [
+            0,
+            26
+          ],
+          [
+            0,
+            27
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            0,
+            29
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            31
+          ],
+          [
+            0,
+            32
+          ],
+          [
+            0,
+            33
+          ],
+          [
+            0,
+            34
+          ],
+          [
+            0,
+            35
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            37
+          ],
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            41
+          ],
+          [
+            0,
+            42
+          ],
+          [
+            0,
+            43
+          ],
+          [
+            0,
+            44
+          ],
+          [
+            0,
+            45
+          ],
+          [
+            0,
+            46
+          ],
+          [
+            0,
+            47
+          ],
+          [
+            0,
+            48
+          ],
+          [
+            0,
+            49
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            0,
+            51
+          ],
+          [
+            0,
+            52
+          ],
+          [
+            0,
+            53
+          ]
+        ],
+        "source_bytes": 1640323,
+        "source_sha256": "007a95f01fd415a3acf6b7ab8f50018d6c047a1d53cf6402e1a4a29ec33a8dfb",
+        "bytes": 64290,
+        "sha256": "4a3860eeb2f97d143c05b100c82a3f6c014c997090105bd1c1e258dbae38a1ca",
+        "uncompressed_sha256": "87307396509e453e76dc925bdd51fe754e6acbe1dba26e0dd7208e9e89aef07a",
+        "body_units": 35162,
+        "path": "authors/various-authors/works/english-gilds-english-returns-smith/cme/enm-tei.xml.gz"
+      }
+    ],
+    "held": [
+      {
+        "id": "cme-acn1637",
+        "url": "https://www.medictionary.info/texts/acn1637.xml",
+        "catalogue_citation": "King Horn; a Middle-English romance, ed. J. Hall (Oxford, 1901).",
+        "reason": "Hall King Horn already exists in latest HF works; do not duplicate.",
+        "source_bytes": 258636,
+        "source_sha256": "a3a1bd4ebc0efb674877ff44a71945593c287c5bac4a7cec2c379518c767eed2",
+        "decision": "hold",
+        "provider": "cme"
+      },
+      {
+        "id": "cme-cme00038",
+        "url": "https://www.medictionary.info/texts/CME00038.xml",
+        "catalogue_citation": "The Romaunt of the Rose, ed. M. Kaluza (1891).",
+        "reason": "French and Middle English parallel readings cannot be separated by division.",
+        "source_bytes": 514821,
+        "source_sha256": "2ad8e0e9a941b2edf4b53245e8df3970e5e4085f2dcfe476d3c7bf8b39ebc192",
+        "decision": "hold",
+        "provider": "cme"
+      },
+      {
+        "id": "cme-ssecr",
+        "url": "https://www.medictionary.info/texts/SSecr.xml",
+        "catalogue_citation": "Three prose versions of the Secreta Secretorum, ed. R. Steele, EETS ES 74 (1898).",
+        "reason": "Grouped readings; current parser does not expose a single body.",
+        "source_bytes": 637520,
+        "source_sha256": "fb3347c7319283b8b72254ecd9449da2c69550a639be30f88e06f9b2a5e35cb9",
+        "decision": "hold",
+        "provider": "cme"
+      },
+      {
+        "id": "cme-cme00120",
+        "url": "https://www.medictionary.info/texts/CME00120.xml",
+        "catalogue_citation": "The Boke of Curtesy, ed. K. Breul, Englische Studien 9 (1886).",
+        "reason": "German editorial sections intermixed and possible overlap with other courtesy poem witnesses.",
+        "source_bytes": 42625,
+        "source_sha256": "32b1b6b1e56b40fbb897031daef0d840e8e3d3fde16c9796b46861646afea19a",
+        "decision": "hold",
+        "provider": "cme"
+      }
+    ]
+  },
+  "published": [
+    {
+      "id": "anonymous/brut-chronicle-brie/cme/enm-tei",
+      "author": "anonymous",
+      "work": "brut-chronicle-brie",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/brut-chronicle-brie/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Brut, or the chronicles of England ... from Ms. Raw. B171, Bodleian Library, &c., ed. F. W. D. Brie, EETS 131, 136 (1906, 1908).",
+      "bytes": 406984,
+      "sha256": "89fddf76cbdbdcfc02c187a9334236978bfbae6c5b7e476f7be943f79cf72e0e",
+      "quality": "historical-edition-transcription",
+      "notes": "English prose translation/adaptation of the French Brut and distinct continuations; volumes I–II main reading sections A–K, excluding separately labelled appendices. Historical headings, variant apparatus and source distinctions retained; not a single continuous manuscript. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/apg1531.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-apg1531",
+      "source_sha256": "fe651404cdcc493866476fba5df42828480f8b1a6a3ec57ffa95a8498eff0075",
+      "source_bytes": 1340448,
+      "body_units": 218312,
+      "uncompressed_sha256": "653ed948fc73dfaf58d1b39b6a8505ca7871aa972be81d376023aca524067227"
+    },
+    {
+      "id": "geoffrey-chaucer/treatise-on-astrolabe-skeat/cme/enm-tei",
+      "author": "geoffrey-chaucer",
+      "work": "treatise-on-astrolabe-skeat",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/geoffrey-chaucer/works/treatise-on-astrolabe-skeat/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; Treatise on The Astrolabe : addressed to his son Lowys, by Geoffrey Chaucer, ed. W.W. Skeat (London, for the Chaucer Society, 1872).",
+      "bytes": 31083,
+      "sha256": "56961f3e70573b43863dcc6f396cb3dd98294973ad68576605786d92146baf77",
+      "quality": "historical-edition-transcription",
+      "notes": "Both source reading parts, including later attributed conclusions/variants in the 1872 edition; authorship of appended conclusions not independently established. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/ChaucerAstr.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-chaucerastr",
+      "source_sha256": "9c9df4301c1b96b4c77f7ed04a58f53a2fb21a705f52643bcc738c29f5e4299a",
+      "source_bytes": 113688,
+      "body_units": 16756,
+      "uncompressed_sha256": "32b7d126d0f14b94f1114759a7043073ad94d84c36d11887c96c4c87abd4e041"
+    },
+    {
+      "id": "george-ashby/prisoners-reflections/cme/enm-tei",
+      "author": "george-ashby",
+      "work": "prisoners-reflections",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/george-ashby/works/prisoners-reflections/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; George Ashby's Poems, ed. M. Bateson (1899).",
+      "bytes": 11082,
+      "sha256": "dd2ed5ffc49799b119f894b71806076454c4e60e781777b6461a58876984f098",
+      "quality": "historical-edition-transcription",
+      "notes": "First separately headed poem in Bateson’s 1899 edition, including its prologue, envoy and conclusion. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00057.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-ashby-prisoner",
+      "source_sha256": "7c16b98466949d0de01d42513d4ff16c23241a4867fd76f44560169487ccadd8",
+      "source_bytes": 302747,
+      "body_units": 3095,
+      "uncompressed_sha256": "dcab1f1d511ba165bfc12c796461d423a9637efeb8784ad1ebe20ad17c1f6f95"
+    },
+    {
+      "id": "george-ashby/active-policy-of-a-prince/cme/enm-tei",
+      "author": "george-ashby",
+      "work": "active-policy-of-a-prince",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/george-ashby/works/active-policy-of-a-prince/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; George Ashby's Poems, ed. M. Bateson (1899).",
+      "bytes": 25279,
+      "sha256": "bfc32e86f23db4fdeb7d550742b4f2c93254763cd7d1ef175283b530c5cf1f6f",
+      "quality": "historical-edition-transcription",
+      "notes": "Second separately headed poem, a historical English compilation and translation/adaptation as identified in the source Latin heading. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00057.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-ashby-policy",
+      "source_sha256": "7c16b98466949d0de01d42513d4ff16c23241a4867fd76f44560169487ccadd8",
+      "source_bytes": 302747,
+      "body_units": 8036,
+      "uncompressed_sha256": "35e2ae5ba3657dc4e51733e8c931d87c5d8dd738aad31badf1f976f88101eab4"
+    },
+    {
+      "id": "george-ashby/dicta-et-opiniones/cme/enm-tei",
+      "author": "george-ashby",
+      "work": "dicta-et-opiniones",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/george-ashby/works/dicta-et-opiniones/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; George Ashby's Poems, ed. M. Bateson (1899).",
+      "bytes": 53413,
+      "sha256": "798c3f888ee1b8ece29dcf575071fb1719348cec7122866618b476b26236c0f7",
+      "quality": "historical-edition-transcription",
+      "notes": "Third separately headed poem, historical English adaptation of philosophical maxims; source reading and editorial glosses retained. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00057.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-ashby-dicta",
+      "source_sha256": "7c16b98466949d0de01d42513d4ff16c23241a4867fd76f44560169487ccadd8",
+      "source_bytes": 302747,
+      "body_units": 19433,
+      "uncompressed_sha256": "268e9fc3ca8c9bc12c70082c98da87e4f0d1acfec879449f2086c5f3df3f9898"
+    },
+    {
+      "id": "anonymous/floriz-and-blauncheflur-mcknight/cme/enm-tei",
+      "author": "anonymous",
+      "work": "floriz-and-blauncheflur-mcknight",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/floriz-and-blauncheflur-mcknight/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; King Horn, Floriz and Blauncheflur, The Assumption of our Lady, ed. G. H. McKnight (1901).",
+      "bytes": 42244,
+      "sha256": "888bd1e6f1e129e080ef3f08dd73a96ecfb27965779e9ac631bb9b9c67e9cb4a",
+      "quality": "historical-edition-transcription",
+      "notes": "Three manuscript readings grouped by the 1901 edition, distinct medieval English adaptation of French romance. Explicit lacunae and source apparatus retained; not a reconstructed continuous text. King Horn excluded to avoid overlap with Hall witness. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00050.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-mcknight-floriz",
+      "source_sha256": "044ea82860a468b5a79649cee437cf5e8796fb4f43845da39e55f7ff1e1b0bdd",
+      "source_bytes": 514750,
+      "body_units": 19034,
+      "uncompressed_sha256": "ecd1bd3a38a80250d2c262e98ad745e7af34e4225160d091a17e294d4212b57c"
+    },
+    {
+      "id": "anonymous/assumption-of-our-lady-mcknight/cme/enm-tei",
+      "author": "anonymous",
+      "work": "assumption-of-our-lady-mcknight",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/assumption-of-our-lady-mcknight/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; King Horn, Floriz and Blauncheflur, The Assumption of our Lady, ed. G. H. McKnight (1901).",
+      "bytes": 28222,
+      "sha256": "036aa70de5bec4ef8cd45d31466373c804a3924792e68f0a74ea0be228ba552f",
+      "quality": "historical-edition-transcription",
+      "notes": "Three versions as printed by McKnight, distinct English devotional adaptation; fragmentary or parallel source readings remain separate and unaligned. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00050.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-mcknight-assumption",
+      "source_sha256": "044ea82860a468b5a79649cee437cf5e8796fb4f43845da39e55f7ff1e1b0bdd",
+      "source_bytes": 514750,
+      "body_units": 12002,
+      "uncompressed_sha256": "0f011e8bea119a953a9879e4488e0baee17dab135fea895aac971dc7cedaab3c"
+    },
+    {
+      "id": "anonymous/life-of-st-wenefreda-horstmann/cme/enm-tei",
+      "author": "anonymous",
+      "work": "life-of-st-wenefreda-horstmann",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/life-of-st-wenefreda-horstmann/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+      "bytes": 26867,
+      "sha256": "0f6c378f9140a577735b08129590f390fd8285cc87a1ba36dd37800ea96b9da1",
+      "quality": "historical-edition-transcription",
+      "notes": "Two historical English reading parts of the Caxton print, the saint’s life and translation of her relics; excludes separate Festial addendum and German preface. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00061.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-horstmann-wenefreda",
+      "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+      "source_bytes": 277948,
+      "body_units": 12519,
+      "uncompressed_sha256": "6a30c7419affb947139523b9b60673b70ff8bb732280a0181fbddc0a4944bebd"
+    },
+    {
+      "id": "anonymous/marian-legends-horstmann-1880/cme/enm-tei",
+      "author": "anonymous",
+      "work": "marian-legends-horstmann-1880",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/marian-legends-horstmann-1880/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+      "bytes": 8225,
+      "sha256": "463a284ba2278d6596c16eb46a481d00fbd62ceaae028947eb9eac5c1450f897",
+      "quality": "historical-edition-transcription",
+      "notes": "The numbered Middle English Marian legends in Horstmann’s edition, not independent original-language Latin works. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00061.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-horstmann-marian",
+      "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+      "source_bytes": 277948,
+      "body_units": 2718,
+      "uncompressed_sha256": "d6f65596d1e10ddc141849cafd575d374160aaecb63deb805b40ea9a88045383"
+    },
+    {
+      "id": "anonymous/life-of-st-dorothea-horstmann/cme/enm-tei",
+      "author": "anonymous",
+      "work": "life-of-st-dorothea-horstmann",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/life-of-st-dorothea-horstmann/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+      "bytes": 7014,
+      "sha256": "975a43a2c328c7ac72117e3342b1fc23ef822dc78cacc38dfefaf9493fea066e",
+      "quality": "historical-edition-transcription",
+      "notes": "One historically attributed Middle English prose legend, not the Latin source. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00061.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-horstmann-dorothea",
+      "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+      "source_bytes": 277948,
+      "body_units": 1973,
+      "uncompressed_sha256": "e768908797781715fd2e846dab9673dd7c5e2493a6022d5ae7f9e60f5a38a9c6"
+    },
+    {
+      "id": "anonymous/life-of-st-jerome-horstmann/cme/enm-tei",
+      "author": "anonymous",
+      "work": "life-of-st-jerome-horstmann",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/life-of-st-jerome-horstmann/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; Prosalegenden, ed. K. Horstmann, Anglia 3 (1880).",
+      "bytes": 40277,
+      "sha256": "965d58fadf905bcf11cb0e5d624a108b3f5a1624b62e8b578fdd635bedc8e53d",
+      "quality": "historical-edition-transcription",
+      "notes": "Middle English legend containing a historical introduction and chapters including Legenda aurea-derived narrative; not Jerome’s original writings. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00061.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-horstmann-jerome",
+      "source_sha256": "cd7203aab8e5b737324fd0dfcd2ed6a83d6db78c5dc11f7c43d0d4273529255a",
+      "source_bytes": 277948,
+      "body_units": 18703,
+      "uncompressed_sha256": "0b2da2d56f3161778a076172470389f32bfa7008cac27577dcf2ca1cd590d4a2"
+    },
+    {
+      "id": "anonymous/proprium-sanctorum-horstmann/cme/enm-tei",
+      "author": "anonymous",
+      "work": "proprium-sanctorum-horstmann",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/proprium-sanctorum-horstmann/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; Proprium sanctorum, ed. K. Horstmann, Archiv 81 (1888).",
+      "bytes": 80408,
+      "sha256": "5971de385d94016b102c75a3a34d9792929476cf3af486e3414ed08853b19300",
+      "quality": "historical-edition-transcription",
+      "notes": "Twenty-eight historical verse divisions, principally paraphrases of Gospel readings; introductory German editorial material excluded, historical apparatus retained. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/CME00064.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-cme00064",
+      "source_sha256": "e2f2e0c8b30f357d3a7fc57692ab8986d19d2260affe334c288d941fec3a99b2",
+      "source_bytes": 271708,
+      "body_units": 34848,
+      "uncompressed_sha256": "612cc2efcf679f544cbb3ec1562de790744c498ec994ecad1a3973685aaf91ac"
+    },
+    {
+      "id": "anonymous/babees-book-furnivall/cme/enm-tei",
+      "author": "anonymous",
+      "work": "babees-book-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/babees-book-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 6397,
+      "sha256": "110b7333b9a81009315f1d1fbf9fbd57e35d980f4d5bdae196e16ab47bb2e2a8",
+      "quality": "historical-edition-transcription",
+      "notes": "Separate poem from Harley MS 5086; prologue expressly describes translation from Latin. Historical edition and inline notes preserved. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-babees",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 1819,
+      "uncompressed_sha256": "03a8d6f6abe2fdbf543b0b0562131d32af53be66bf5ed68790b748fe6330fe75"
+    },
+    {
+      "id": "anonymous/urbanitatis-furnivall/cme/enm-tei",
+      "author": "anonymous",
+      "work": "urbanitatis-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/urbanitatis-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 3663,
+      "sha256": "0f9952870806fc70dc2be04ce2e2e376b1f31601588116e556dbe0ef9c9a4adf",
+      "quality": "historical-edition-transcription",
+      "notes": "Separate poem from Cotton Caligula A.II as printed by Furnivall. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-urbanitatis",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 699,
+      "uncompressed_sha256": "d25b6c893cd66b60915e8eb900568134440f08180cc203f3f45883b938cfd5b7"
+    },
+    {
+      "id": "anonymous/young-childrens-book-furnivall/cme/enm-tei",
+      "author": "anonymous",
+      "work": "young-childrens-book-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/young-childrens-book-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 4504,
+      "sha256": "bd5b3f9bf87081cd26777b1872d26fc8863f12338f2b97209ce59f73ed24b1fc",
+      "quality": "historical-edition-transcription",
+      "notes": "Separate poem from Ashmolean MS 61, approximately 1500; not the distinct Lytylle Childrenes Lytil Boke. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-young-children",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 1055,
+      "uncompressed_sha256": "9095bd730a5cf5bdfecc2018d4a8449f4294d65ab8bf96e87ddf1f0eafa5e961"
+    },
+    {
+      "id": "anonymous/how-good-wife-taught-daughter-furnivall/cme/enm-tei",
+      "author": "anonymous",
+      "work": "how-good-wife-taught-daughter-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/how-good-wife-taught-daughter-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 9300,
+      "sha256": "fb2af3319327efdc615a156dc3eabb5ebff7799649ba0580d21e89aa800a04e3",
+      "quality": "historical-edition-transcription",
+      "notes": "Separate historical instructional poem, source apparatus preserved. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-good-wife",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 2702,
+      "uncompressed_sha256": "11accde12acb36c15e9cc9b2d488d587dbb1de49ba47096732b570d1128d8463"
+    },
+    {
+      "id": "anonymous/how-wise-man-taught-son-furnivall/cme/enm-tei",
+      "author": "anonymous",
+      "work": "how-wise-man-taught-son-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/how-wise-man-taught-son-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 4564,
+      "sha256": "9c828699c0927b4aded8f7a01919a433cc6e78e279b16c194b07ff60443383a7",
+      "quality": "historical-edition-transcription",
+      "notes": "Separate poem from Lambeth MS 853, historical source apparatus preserved. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-wise-man",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 1083,
+      "uncompressed_sha256": "fb79ba0eaf33f290b66f7cdda4c30f202310c980b1364c049df213f792b06f63"
+    },
+    {
+      "id": "john-russell/boke-of-nurture-furnivall/cme/enm-tei",
+      "author": "john-russell",
+      "work": "boke-of-nurture-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/john-russell/works/boke-of-nurture-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 64227,
+      "sha256": "bbf78c02de5adee60039866f48cda406ad57c8054fec6c0b70dc3589a2cabf20",
+      "quality": "historical-edition-transcription",
+      "notes": "Distinct work from Harley MS 4011, fol.171; all source parts and historical marginal/editorial notes retained; manuscript damage is not repaired. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-russell",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 23575,
+      "uncompressed_sha256": "3e257a32a0e2d27b83cb922032b10e735fa2d646b06e4b052d18dd873b49f934"
+    },
+    {
+      "id": "anonymous/boke-of-curtasye-furnivall/cme/enm-tei",
+      "author": "anonymous",
+      "work": "boke-of-curtasye-furnivall",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/anonymous/works/boke-of-curtasye-furnivall/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; The babees book, Aristotle's A B C, Urbanitatis, Stans puer ad mensam, The lvtille childrenes lvtil boke, The bokes of nurture of Hugh Rhodes and John Russell, Wynkyn de Worde's Boke of keruynge, The booke of demeanor, The boke of curtasye, Seager's Schoole of vertue, &c. &c. with some French and latin poems on like subjects, and some forewords on education in early England, ed. F.J. Furnivall, EETS OS 32 (1868).",
+      "bytes": 21941,
+      "sha256": "972452a9e8c448e3bbf8ef9831a4fe825064177f925e2df50b5f68e84cb033b0",
+      "quality": "historical-edition-transcription",
+      "notes": "Three books of this poem as printed in the Furnivall edition, not the Boke of Curtesy in Breul’s parallel edition. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/aha6127.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-furnivall-curtasye",
+      "source_sha256": "195ca530d62d464dcf4651917aa4b0400283236148b5f7f37f50eee3823e9d7c",
+      "source_bytes": 379572,
+      "body_units": 7732,
+      "uncompressed_sha256": "7462e63706cd0deaf9737474798312f8b22c6913512caaaa47660b6b57252213"
+    },
+    {
+      "id": "various-authors/english-gilds-english-returns-smith/cme/enm-tei",
+      "author": "various-authors",
+      "work": "english-gilds-english-returns-smith",
+      "source": "cme",
+      "variant": "enm-tei",
+      "path": "authors/various-authors/works/english-gilds-english-returns-smith/cme/enm-tei.xml.gz",
+      "language": "enm",
+      "format": "xml.gz",
+      "licence": "LicenseRef-Public-Domain",
+      "credit": "University of Michigan Library, Corpus of Middle English; English gilds : the original ordinances of more than one hundred early English gilds : together with The olde Usages of the cite of Wynchestre; the Ordinances of Worcester; the Office of the Mayor of Bristol; and the Costomary of the Manor of Tettenhall-Regis : from manuscripts of the fourteenth and fifteenth centuries, ed. Toulmin Smith, EETS OS 40 (1870).",
+      "bytes": 64290,
+      "sha256": "4a3860eeb2f97d143c05b100c82a3f6c014c997090105bd1c1e258dbae38a1ca",
+      "quality": "historical-edition-transcription",
+      "notes": "Part I, numbered returns I–XLIX from historical guild records. Predominantly Middle English with original embedded Latin headings, formulae and administrative phrases, historical editorial notes and damaged record notices retained. Excludes editor’s introduction and other parts. Source division characters and inline notes retained; not independently collated.",
+      "source_url": "https://www.medictionary.info/texts/EGilds.xml",
+      "tier": "A",
+      "reader_id": "scholarly-etexts.cme-egilds",
+      "source_sha256": "007a95f01fd415a3acf6b7ab8f50018d6c047a1d53cf6402e1a4a29ec33a8dfb",
+      "source_bytes": 1640323,
+      "body_units": 35162,
+      "uncompressed_sha256": "87307396509e453e76dc925bdd51fe754e6acbe1dba26e0dd7208e9e89aef07a"
+    }
+  ]
+}

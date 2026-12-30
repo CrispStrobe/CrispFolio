@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Activated [76 manuscript readings](https://github.com/CrispStrobe/CrispFolio/actions/runs/52785601148) and [20 further Middle English editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52798405208) after independent checks of the published files. The manuscript batch contains 337,699 passages and 4,842,567 tokens.
+
 - Audited 66 additional Middle English catalogue leads and tested 45 readings from 44 sources in the reader, covering 86,962 passages and 2,050,471 tokens. Verified the [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52779955583) against source files, catalogue, manifest and receipt. Added all 45 to the reader. The [audit](../tool/scholarly_etext_cme-history_audit.json) lists 22 holds.
 
 - Added 40 Middle English editions from the [CME publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52765230032), after excluding eight overlaps with earlier witnesses.
