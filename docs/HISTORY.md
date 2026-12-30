@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Word, passage and concordance views now use the same grammatical labels.
+  Word study counts each attested reading of a spelling across all matching
+  occurrences. Texts without a lemma layer can be studied by spelling.
+  Greek dialect tags, Hebrew and Aramaic compounds, Coptic pronouns and
+  additional Universal Dependencies features have regression fixtures.
+- The model selector lists installed, downloadable and helper-dependent
+  variants for the language. Word and passage study also offer eligible
+  whole-text analysis without applying it automatically.
+- Integrated [2,503 edition-specific Arabic–Latin ranges](ARI06_CITED_READER_RANGES.md)
+  and contextual Arabic subject and case ranking. Added the reviewed
+  CroALa and Middle English publication recipes. Only verified publications
+  enter the reader catalogue.
+
 - **MED-SCHOLARLY-04 (wave 3)** — 27 individually cleared original-language selections (15 Middle English CME, 11 Middle Dutch DBNL, one Latin RBT; 26 public domain, one CC BY 4.0). Independently re-read all 2,646,524 compressed bytes from immutable HF revision `8e45b8afaef6474a904a29775c839bf718222163`, checked the exact publication receipt, staged selections, catalogue and nested manifest, and generated pins; preserve 97 prior rows. Continue other independent-edition searches and mixed-track work. [Edition review](../tool/scholarly_etext_wave3_audit.json).
 - **HALL-MIXED** Four additional explicitly licensed modern translations (one Tier A CC BY 4.0, three Tier B including NC/SA). Independently checked both original and translation grants, exact archive/receipt hashes, immutable HF read-back at `c6459f543b665bd194b032e5097f57e5444a57a6`, catalogue/manifest, and prepared reader and source-mark pins. Six unclear or ND/reserved original-rights cases remain held. All 148 missing translation-grant cases remain held after exact colophon review (147 design-only CC BY, one design reserved). See [review](hallberg-mixed-translation-review.md).
 
