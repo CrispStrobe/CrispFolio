@@ -271,3 +271,92 @@ The isolated Rouse 83.3029 → 75.1.1.text window is a false match outside
 the candidate set. The surrounding lines describe a horse race in section
 83, while section 75 describes a hunt. The repeated phrase has an accent
 variant in GLTP 83.1.1.text.
+
+### Rechecking the original 6,491 locations
+
+Run `python tool/check_learning_rouse.py --edition rouse GLTP_DIRECTORY readings.tsv --manual`
+for the unresolved references. Use `--reconcile --links` for all decisions. The default
+and `--review` retain the historical comparison above. The new pass treats U+00B5
+as Greek mu in the comparison text only. It occurs 708 times in GLTP Rouse and
+458 times in Farnell. The original tokenizer treated it as a word boundary.
+Neither edition nor its references are edited.
+
+| Edition | Baseline | Exact after repair | Proposed variant location | Manual |
+|---|---:|---:|---:|---:|
+| Rouse | 2,386 | 2,076 | 274 | 36 |
+| Edwards | 606 | 581 | 25 | 0 |
+| Morice | 2,548 | 2,131 | 409 | 8 |
+| Farnell | 951 | 821 | 123 | 7 |
+| Total | 6,491 | 5,609 | 831 | 51 |
+
+Of the 1,138 initially unresolved, 259 now match exactly, 829 have proposed
+locations and 50 remain open. Three former exact matches changed in Rouse.
+Lines 82.2941 and 82.2995 end in partial words, and 82.3006 lost unique support.
+The new queue includes that last line. An additional 444 pairs outside the
+baseline were excluded. For example, 6.118 matches a vegetable list in
+17.7.1.text, but the adjacent lines put the list at 6.2.9.text.
+
+The 831 proposals include 638 differences in combining marks, 28 involving case,
+108 single-letter edits in words of at least four letters after mark removal,
+32 explicitly hyphenated lines, 11 gaps bounded by exact adjacent lines and
+14 gaps bounded by four matching tokens on each side. A shared split word uses
+zero-based character offsets within the first or last token. The end offset
+is exclusive. Overlapping or reversed proposals go to manual review.
+These are provisional locations. A changed reading may be significant even
+when its location is secure. No variant is substituted in the reader or SRS.
+
+To verify the [decision hashes](../tool/learning_review_receipt.json), put the
+pinned GLTP files and corresponding readings.tsv together in one directory per
+edition (rouse, edwards, morice, farnell) under a local root. Run
+`LEARNING_WITNESSES=/path/to/root python -m unittest discover -s tool -p test_learning_readers.py`.
+The receipt contains aggregate counts and hashes only.
+
+### Numbered Greek authorities and sense checks
+
+The 31 manually cited relationships remain available. A further 1,000
+derivations require a matching Greek lemma and a four-digit Strong ID at the
+queried end. Both ends are indexed. Each result links to the XML line where
+Strong's entry starts. A bare spelling, a different ID or a reviewed sense
+does not receive these additional suggestions. No profile keys change.
+
+Regenerate with `python tool/build_learning_authorities.py strongsgreek.xml dodson.xml macula.tsv`.
+Compare stdout to [learning_authorities.dart](../packages/folio_core/lib/src/learning_authorities.dart).
+Inputs are digest-checked. The lexical facts come from
+[Strong's Greek Dictionary, XML by Ulrik Sandborg-Petersen, CC0](https://github.com/morphgnt/strongs-dictionary-xml/tree/dd6758b82f46b620804a8ea677d715844679eea1).
+Only unqualified single Greek derivations are eligible. Both entries must agree
+with [Dodson, Sandborg-Petersen and Biblical Humanities, CC0](../tool/learning_dodson.json)
+and the pinned SBLGNT/MACULA Greek witness above (SBL and Logos, Biblica, CC BY 4.0).
+The latter supplies only a lemma and number check. Duplicate dictionary numbers,
+competing lemma or number assignments and six already cited edges are excluded.
+The historical dictionary's analysis remains attributable to its author.
+
+For a separate local check, run `python tool/check_learning_senses.py macula.tsv MORPHGNT_DIRECTORY`
+using [J. K. Tauber, ed., MorphGNT SBLGNT](https://github.com/morphgnt/sblgnt/tree/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d).
+MorphGNT lists CC BY-SA 3.0 for annotation and separate terms for the underlying text.
+The comparison outputs counts and MACULA references only. It uses no restricted
+semantic columns. For 67 MACULA lemmas with multiple IDs, 36,026 tokens agree on
+the lemma, 411 disagree, and 6,503 lack identical complete verse token sequences.
+The two analyses share a base text. Agreement alone cannot identify a sense.
+For example, John 4:30 token 6 has conflicting lemma evidence. Mark 10:42 and
+Romans 15:12 have a different grammatical context. Keep the token analyses
+separate and do not infer a single mapping from the Strong number.
+
+### Sustained reviews and local outcome measurement
+
+Run `dart --old_gen_heap_size=256 tool/benchmark_learning.dart macula.tsv --sustain`.
+This VM test uses a disposable profile, mixed synthetic answers, a flushed temporary
+file and rename per answer, and a complete JSON round-trip after each simulated day.
+The VM old-generation setting does not cap total process memory. On this Linux host,
+60 simulated days produced 1,190 writes and 60 identical profile reloads. Median
+selection time changed from 43.3 to 11.9 ms after caching unambiguous deck membership.
+The second run measured 21.4 ms p95 selection, 13.5 ms p95 answer and save, and
+17.4 ms p95 reload. Host load varied. These runs do not establish device performance,
+frame latency, OS eviction behavior or human recall.
+
+For each consenting learner, capture one local `learn-coverage` JSON snapshot before
+and one after the same observation period. Use the same profile without restoring
+or merging schedules. Counters cover the full profile across editions. Run
+`python tool/learning_outcomes.py --pair a0.json a1.json --pair b0.json b1.json`.
+Keep snapshots private. The report gives per-skill means across observed learners
+and pooled proportions across attempts. It reports people without observations
+separately. It cannot verify participant identity or attribute gains to teaching.

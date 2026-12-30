@@ -76,6 +76,7 @@ Active, scoped work ahead for CrispFolio.
   - Test overlap detection on long historical units. Compare window-count calibration, contrasts and independent overlap anchors on Latin and Arabic texts. Measure incorrect links across gaps and wrong matches between unrelated works.
   - Integrate exact two-pass CSLS into an opt-in reader worker. Test memory and latency on physical devices, compare approximate retrieval to the exact baseline and recheck the two-encoder policy on historical sources.
   - Map the six candidate ALCorpus works to edition references. Develop partial 2-to-2 boundary matches, weak or terminal anchor recovery, Arabic diacritic normalization and short-span scoring. Reserve unseen natural splits and translators for confirmation.
+  - Partial 2:2 bridge: separate natural paragraph edge windows and a three-edge closed-gap proposal, never a Cartesian block. Initial 324-grid failed safety; refined 972-grid (668 safe) recovers genuine Plants II.6/7 1→3/3, intact 9→11/11 zero wrong, development 1,374→1,408/2,026 correct, 140→140 wrong across 235 cases. Prior stacked method adds 7 wrong vs reciprocal on harder shifts; no universal promotion. Five previously untouched, STEPBible-documented Arabic–Latin partial 2:2 verse shifts: 68 raw/normalized scenarios (34 each incl. disjoint controls), bridge adds no holdout links. Encoder-only Arabic vocalization removal + wasla normalization improves 55→83/128 correct vs reciprocal, 45→24 wrong and 12→24/60 split-cluster edges, passes per-case fresh safety (earlier verse development fails some cases); actual off-diagonal cross edges still 0/5. Next short clause/prefix/suffix boundary windows, consensus-gated raw/normalization evidence, terminal/weak anchors and truly independent further boundary gold. No default changes.
   - Confirm the exact translation edition, export format and annotation rights for [Boano’s Latin prose alignments](https://ugarit.ialigner.com/userProfile.php?tgid=14779&userid=143818). Check the [annotation guide](https://ugarit.ialigner.com/guidelines/Latin-English.pdf), [passage 63](https://ugarit.ialigner.com/text.php?id=37892) and [edition licence](https://github.com/Library-of-Digital-Latin-Texts/balex/blob/main/LICENSE.md) separately.
   - Separate works and translators across evaluation splits. Freeze development thresholds, preserve one-to-many and unaligned cases and report precision, recall and coverage on physical devices.
   - Review the English *Bellum Alexandrinum* edition at its pinned revision for publication. Keep the [Scaife segment links](https://atlas.perseus.tufts.edu/text-alignments/) separate from independently reviewed word alignments.
@@ -125,14 +126,14 @@ Coordinate with [CrispNLP AR-LEX](https://github.com/CrispStrobe/CrispNLP/blob/m
 
 See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
-- [ ] **LEARN-01** Extend the authority register before grouping further homonyms.
+- [ ] **LEARN-01** Review ambiguous entries excluded from the [1,000 numbered Greek derivations](docs/LEARNING.md#numbered-greek-authorities-and-sense-checks) before grouping homonyms.
 - [ ] **LEARN-02** Verify desktop GUI Anki exchange and physical sync (leave FSRS and review histories in Anki).
 - [ ] **LEARN-03** Measure sustained review latency and retention on low-memory devices.
 - [ ] **LEARN-04** Validate selection, word details, and parallel overlays with VoiceOver and TalkBack.
-- [ ] **LEARN-05** Review further sense-specific evidence while keeping spelling-only matches separate.
-- [ ] **LEARN-06** Evaluate teaching outcomes on independent learners.
+- [ ] **LEARN-05** Review the 411 lemma disagreements and 6,503 incomparable tokens before assigning any senses.
+- [ ] **LEARN-06** Evaluate teaching outcomes with independent learners using [paired summaries](docs/LEARNING.md#sustained-reviews-and-local-outcome-measurement).
 - [ ] **LEARN-07** Test Apple builds, backgrounding, and audible speech playback on handsets.
-- [ ] **LEARN-08** Adjudicate [1,138 unresolved lines](docs/LEARNING.md#full-line-review-of-the-four-teaching-texts) after 5,353 exact Greek-token matches among 6,491 candidates; hold Colson pending edition ID, Nunn/Metzger pending rights; check Moss appendix, Souter 1916, and Blass tables.
+- [ ] **LEARN-08** Check [51 unresolved locations and 831 provisional variants](docs/LEARNING.md#rechecking-the-original-6491-locations), then evaluate 444 additional pairs separately; hold Colson pending edition ID, Nunn/Metzger pending rights; check Moss appendix, Souter 1916, and Blass tables.
 - [ ] **LEARN-09** Measure end-to-end saves and OS eviction on physical hardware.
 
 ---
