@@ -777,9 +777,7 @@ ArabicPronounAnalysis? arabicPronounAnalysis(Map<String, dynamic> c) {
   final prefix = const ['وَ', 'فَ', 'بِ', 'لِ'].where(form.startsWith).firstOrNull;
   if ((prefix == 'بِ' || prefix == 'لِ') && lex != 'أَنَّ') return null;
   final body = form.substring(prefix?.length ?? 0);
-  final stem = lex.substring(0, lex.length - 1);
-  if (!body.startsWith(stem)) return null;
-  final host = body == '${stem}ِي' ? '${stem}ِ' : lex;
+  final host = body.endsWith('ي') ? lex.replaceRange(lex.length - 1, lex.length, 'ِ') : lex;
   if (!body.startsWith(host)) return null;
   final suffix = body.substring(host.length);
   final (person, number, gender) = switch (suffix) {

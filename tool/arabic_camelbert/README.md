@@ -292,3 +292,9 @@ source word. Use an unmodified pack because the preview honors reader choices.
 The pilot split predates the current contextual rules. This same-book comparison
 measures agreement on the 49 labelled test words and cannot establish transfer
 to another work.
+
+On the pack pinned by `check_arabic_readings.dart`, the stored forms match
+22/49. The preview at `5e33e0ef` matches 30/49. The particle-aware preview
+at `98787fdc` matches 31/49, including all 22 stored matches. One of the
+49 items is also in the particle development replay. Treat the difference
+as a regression check on this edition.
