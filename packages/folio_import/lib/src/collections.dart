@@ -2549,7 +2549,9 @@ final List<Collection> collections = [
     Collection(
       id: 'scholarly-etexts',
       title: 'Scholarly historical e-texts',
-      about: 'Latin, Middle Dutch and Middle English texts, including labelled historical translations',
+      about:
+          'Latin, Middle Dutch and Middle English texts, '
+          'including labelled historical translations',
       licence: 'LicenseRef-Public-Domain',
       credit: 'CroALa, DBNL and the University of Michigan Corpus of Middle English',
       source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
