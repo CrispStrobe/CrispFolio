@@ -1,0 +1,800 @@
+{
+  "schema": "ces-lexical-full-confirmation-v1",
+  "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "rule": "No refit; complete CES document, bidirectional intact/mixed/absent controls; no new additions touching exact duplicated training/prior query unit text.",
+  "developmentSha256": "21e8727d7c934e75b698bdce8ca9c695be6b02550597f2a12987a632e731bcd9",
+  "qualificationSha256": "1daa03c5af4ec40bc29825a9272c34a97263b8cabe5bd2a82117c692095e101b",
+  "work": "DuCoteDeChezSwann",
+  "source": {
+    "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_en.xml": {
+      "gitBlob": "1a52326730fac8779269194ce8b86ff04ba9b555",
+      "sha256": "d2611615daf6f35bb542296ab9260f8d27017597a59f278c23df783bb615440c",
+      "bytes": 761776
+    },
+    "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_fr.xml": {
+      "gitBlob": "3a2f23d925c038ac347212ff13fe8269d481e417",
+      "sha256": "5c9579093e0f2b0d148e828899437973f67526ff0daa9e9731522a8d89282ec2",
+      "bytes": 709878
+    },
+    "DuCoteDeChezSwann_EN-FR/DuCoteDeChezSwann_sent_align_en-fr.xml": {
+      "gitBlob": "8bdbc9adc5005d85e3325a3e3bba4356273b83a6",
+      "sha256": "194e1cfb953ce6c8f106fa4bdb920365f73e3802dc3c8a7047e7383d662d7dad",
+      "bytes": 20285
+    }
+  },
+  "units": [
+    495,
+    492
+  ],
+  "groups": 463,
+  "decoyRange": [
+    0,
+    96
+  ],
+  "postObservationDecoyReplay": false,
+  "selected": [
+    0.16,
+    0.005,
+    2,
+    false
+  ],
+  "training": {
+    "trainingGroups": 860,
+    "excludedExactGroups": 5,
+    "associations": 303,
+    "tableSha256": "a3943c88149f4623de5ba6152af035f502f1a9ef842739d0f897ef5ec26a31f2"
+  },
+  "duplicateAudit": [
+    {
+      "case": "0:intact",
+      "source": 4,
+      "target": 9
+    },
+    {
+      "case": "0:absent",
+      "source": 4,
+      "target": 192
+    },
+    {
+      "case": "0:mixed",
+      "source": 4,
+      "target": 201
+    },
+    {
+      "case": "1:intact",
+      "source": 9,
+      "target": 4
+    },
+    {
+      "case": "1:absent",
+      "source": 9,
+      "target": 192
+    },
+    {
+      "case": "1:mixed",
+      "source": 9,
+      "target": 196
+    }
+  ],
+  "unguarded": {
+    "totals": {
+      "gold": 2128,
+      "baselineCorrect": 135,
+      "baselineWrong": 4,
+      "correct": 195,
+      "wrong": 7,
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "addedCorrect": 60,
+      "newWrong": 3,
+      "lostCorrect": 0,
+      "newUnknown": 0,
+      "safe": false
+    },
+    "cases": [
+      {
+        "case": "0:intact",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            112,
+            123
+          ],
+          [
+            118,
+            129
+          ],
+          [
+            157,
+            169
+          ],
+          [
+            203,
+            215
+          ],
+          [
+            205,
+            217
+          ],
+          [
+            222,
+            234
+          ],
+          [
+            268,
+            276
+          ],
+          [
+            317,
+            322
+          ],
+          [
+            338,
+            342
+          ],
+          [
+            344,
+            348
+          ],
+          [
+            399,
+            397
+          ],
+          [
+            419,
+            417
+          ],
+          [
+            421,
+            419
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      },
+      {
+        "case": "0:absent",
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "correct": 0,
+        "wrong": 1,
+        "addedCorrect": [],
+        "newWrong": [
+          [
+            203,
+            108
+          ]
+        ],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 0
+      },
+      {
+        "case": "0:mixed",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            112,
+            123
+          ],
+          [
+            118,
+            129
+          ],
+          [
+            157,
+            169
+          ],
+          [
+            203,
+            215
+          ],
+          [
+            205,
+            217
+          ],
+          [
+            222,
+            234
+          ],
+          [
+            268,
+            276
+          ],
+          [
+            317,
+            322
+          ],
+          [
+            338,
+            342
+          ],
+          [
+            344,
+            348
+          ],
+          [
+            399,
+            397
+          ],
+          [
+            419,
+            417
+          ],
+          [
+            421,
+            419
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      },
+      {
+        "case": "1:intact",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            71,
+            63
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            123,
+            112
+          ],
+          [
+            129,
+            118
+          ],
+          [
+            169,
+            157
+          ],
+          [
+            215,
+            203
+          ],
+          [
+            217,
+            205
+          ],
+          [
+            234,
+            222
+          ],
+          [
+            276,
+            268
+          ],
+          [
+            322,
+            317
+          ],
+          [
+            342,
+            338
+          ],
+          [
+            348,
+            344
+          ],
+          [
+            397,
+            399
+          ],
+          [
+            417,
+            419
+          ],
+          [
+            419,
+            421
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      },
+      {
+        "case": "1:absent",
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "correct": 0,
+        "wrong": 1,
+        "addedCorrect": [],
+        "newWrong": [
+          [
+            451,
+            180
+          ]
+        ],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 0
+      },
+      {
+        "case": "1:mixed",
+        "gold": 532,
+        "baselineCorrect": 33,
+        "baselineWrong": 1,
+        "correct": 48,
+        "wrong": 2,
+        "addedCorrect": [
+          [
+            71,
+            63
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            123,
+            112
+          ],
+          [
+            129,
+            118
+          ],
+          [
+            169,
+            157
+          ],
+          [
+            215,
+            203
+          ],
+          [
+            217,
+            205
+          ],
+          [
+            234,
+            222
+          ],
+          [
+            276,
+            268
+          ],
+          [
+            322,
+            317
+          ],
+          [
+            342,
+            338
+          ],
+          [
+            348,
+            344
+          ],
+          [
+            397,
+            399
+          ],
+          [
+            417,
+            419
+          ],
+          [
+            419,
+            421
+          ]
+        ],
+        "newWrong": [
+          [
+            451,
+            675
+          ]
+        ],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      }
+    ]
+  },
+  "guarded": {
+    "totals": {
+      "gold": 2128,
+      "baselineCorrect": 135,
+      "baselineWrong": 4,
+      "correct": 195,
+      "wrong": 4,
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "addedCorrect": 60,
+      "newWrong": 0,
+      "lostCorrect": 0,
+      "newUnknown": 0,
+      "safe": true
+    },
+    "cases": [
+      {
+        "case": "0:intact",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            112,
+            123
+          ],
+          [
+            118,
+            129
+          ],
+          [
+            157,
+            169
+          ],
+          [
+            203,
+            215
+          ],
+          [
+            205,
+            217
+          ],
+          [
+            222,
+            234
+          ],
+          [
+            268,
+            276
+          ],
+          [
+            317,
+            322
+          ],
+          [
+            338,
+            342
+          ],
+          [
+            344,
+            348
+          ],
+          [
+            399,
+            397
+          ],
+          [
+            419,
+            417
+          ],
+          [
+            421,
+            419
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      },
+      {
+        "case": "0:absent",
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "correct": 0,
+        "wrong": 0,
+        "addedCorrect": [],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 0
+      },
+      {
+        "case": "0:mixed",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            112,
+            123
+          ],
+          [
+            118,
+            129
+          ],
+          [
+            157,
+            169
+          ],
+          [
+            203,
+            215
+          ],
+          [
+            205,
+            217
+          ],
+          [
+            222,
+            234
+          ],
+          [
+            268,
+            276
+          ],
+          [
+            317,
+            322
+          ],
+          [
+            338,
+            342
+          ],
+          [
+            344,
+            348
+          ],
+          [
+            399,
+            397
+          ],
+          [
+            419,
+            417
+          ],
+          [
+            421,
+            419
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      },
+      {
+        "case": "1:intact",
+        "gold": 532,
+        "baselineCorrect": 34,
+        "baselineWrong": 1,
+        "correct": 49,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            71,
+            63
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            123,
+            112
+          ],
+          [
+            129,
+            118
+          ],
+          [
+            169,
+            157
+          ],
+          [
+            215,
+            203
+          ],
+          [
+            217,
+            205
+          ],
+          [
+            234,
+            222
+          ],
+          [
+            276,
+            268
+          ],
+          [
+            322,
+            317
+          ],
+          [
+            342,
+            338
+          ],
+          [
+            348,
+            344
+          ],
+          [
+            397,
+            399
+          ],
+          [
+            417,
+            419
+          ],
+          [
+            419,
+            421
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      },
+      {
+        "case": "1:absent",
+        "gold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 0,
+        "correct": 0,
+        "wrong": 0,
+        "addedCorrect": [],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 0
+      },
+      {
+        "case": "1:mixed",
+        "gold": 532,
+        "baselineCorrect": 33,
+        "baselineWrong": 1,
+        "correct": 48,
+        "wrong": 1,
+        "addedCorrect": [
+          [
+            71,
+            63
+          ],
+          [
+            80,
+            71
+          ],
+          [
+            123,
+            112
+          ],
+          [
+            129,
+            118
+          ],
+          [
+            169,
+            157
+          ],
+          [
+            215,
+            203
+          ],
+          [
+            217,
+            205
+          ],
+          [
+            234,
+            222
+          ],
+          [
+            276,
+            268
+          ],
+          [
+            322,
+            317
+          ],
+          [
+            342,
+            338
+          ],
+          [
+            348,
+            344
+          ],
+          [
+            397,
+            399
+          ],
+          [
+            417,
+            419
+          ],
+          [
+            419,
+            421
+          ]
+        ],
+        "newWrong": [],
+        "lostCorrect": [],
+        "newUnknown": [],
+        "baselineExactMulti": 0,
+        "exactMulti": 0,
+        "naturalNullUnits": 9
+      }
+    ]
+  },
+  "confirmed": true,
+  "readerPromotion": false
+}

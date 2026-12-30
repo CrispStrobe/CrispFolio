@@ -1,0 +1,726 @@
+{
+  "schema": "ces-lexical-residual-v1",
+  "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "mode": "qualification",
+  "rule": "Freeze from development only; preserve baseline, strictly reciprocal full-pool additions; zero new wrong or unreviewable edges and zero lost compatible edges in every case.",
+  "sources": {
+    "JaneEyre": {
+      "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+        "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba",
+        "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+        "bytes": 182094
+      },
+      "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+        "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd",
+        "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+        "bytes": 185412
+      },
+      "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+        "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9",
+        "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+        "bytes": 7974
+      }
+    },
+    "VoyageAuCentreDeLaTerre": {
+      "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+        "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519",
+        "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+        "bytes": 489419
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+        "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677",
+        "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+        "bytes": 468837
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+        "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed",
+        "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+        "bytes": 31445
+      }
+    },
+    "Emma": {
+      "Emma_EN-FR/cut_Emma_en.xml": {
+        "gitBlob": "9efd6f151fdb9b32ed49827ef996e9c6e1404ff6",
+        "sha256": "05de815e860990598b6846f4ac72eea61eb2ad42c399ec6a845942057f870e93",
+        "bytes": 191487
+      },
+      "Emma_EN-FR/cut_Emma_fr.xml": {
+        "gitBlob": "5c5efd16387f16c10221052954fcd0aea095afa5",
+        "sha256": "424e629c6e2575c5e2f02894fcf9c5686d1227f5ff2002fe66a95097b2096e01",
+        "bytes": 133842
+      },
+      "Emma_EN-FR/Emma_sent_align_en-fr.xml": {
+        "gitBlob": "e0d62cfd0f1832f1d23ef9f296e09733805179ef",
+        "sha256": "10305458a98f3ef2d77f4ca24c49a5e733532e3a51f4ffebc76fbccf44e90cf5",
+        "bytes": 7320
+      }
+    },
+    "LesTravailleursDeLaMer": {
+      "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_en.xml": {
+        "gitBlob": "46238d75f19aa3ef8517819d102a073b06521d31",
+        "sha256": "eecce4ec2aaa62fbd89ccbc582ecba46bc8e4f0c205c867d49b7cb5e663cc079",
+        "bytes": 263708
+      },
+      "LesTravailleursDeLaMer_EN-FR/cut_LesTravailleursDeLaMer_fr.xml": {
+        "gitBlob": "d58c839123bec091c080258518744e34d63e80d9",
+        "sha256": "7e8a63caccafaa478af29a68a9fd186220a166196aeead284a09e531e8cfb262",
+        "bytes": 228505
+      },
+      "LesTravailleursDeLaMer_EN-FR/LesTravailleursDeLaMer_sent_align_en-fr.xml": {
+        "gitBlob": "d42dc9f58725d670fb0a6667a212cf52e0ea809b",
+        "sha256": "89fe7b961a093861638d7eb37dd1b1804db7957f7721a1428fea95124a8bc764",
+        "bytes": 15922
+      }
+    },
+    "LaFauteDeLAbbeMouret": {
+      "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_en.xml": {
+        "gitBlob": "5ff176e2a364b8ed65711cc49be46f52a3c6c23d",
+        "sha256": "2a5787c64affeacb8152c91e68f6377dcd1c42676f7bb502652729701c11f800",
+        "bytes": 177380
+      },
+      "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_fr.xml": {
+        "gitBlob": "279de1f27baca2df71489053987e3a069c083d64",
+        "sha256": "4f69b0629408d0b16bda74bb26abc0af179225f64348469b1e54d79cdf15f20f",
+        "bytes": 177442
+      },
+      "LaFauteDeLAbbeMouret_EN-FR/LaFauteDeLAbbeMouret_sent_align_en-fr.xml": {
+        "gitBlob": "ebbee137261f249979244a02da59b0aaea176ea8",
+        "sha256": "7ad3c01eedae8723016a59f404116268f9444226413de8bc1bdfbb33d94b08a2",
+        "bytes": 9805
+      }
+    },
+    "LesConfessions": {
+      "LesConfessions_EN-FR/cut_LesConfessions_en.xml": {
+        "gitBlob": "0ae569fe3f8f31b640c8eeeef36db1b78157de3f",
+        "sha256": "89fd74a92dca588e51bf6001a445bc0a0553beed1799b3eb4535e7d13fcbbbf9",
+        "bytes": 313850
+      },
+      "LesConfessions_EN-FR/cut_LesConfessions_fr.xml": {
+        "gitBlob": "69e84fbe845029852c15c5a42f19fffd7a5c42f0",
+        "sha256": "cc3298a629768acc0ca609d94ef2764ac2e42adcbf12df67ce2f4c5355c6e21f",
+        "bytes": 328277
+      },
+      "LesConfessions_EN-FR/LesConfessions_sent_align_en-fr.xml": {
+        "gitBlob": "e0c427c6a3536ce190cc8cd769ae490e17303ab4",
+        "sha256": "b30d9c23cf7705e374ae2b0dd52955ab342ae75e3cea944cec365c4fe0a539cc",
+        "bytes": 9975
+      }
+    },
+    "TheLastOfTheMohicans": {
+      "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_en.xml": {
+        "gitBlob": "c0123bf2e312fbe6697a56020908a88572c2649c",
+        "sha256": "23ce686e6862ccb59e9d6a1921f945c8414fd0fb159d8ad441a52848a7ca9256",
+        "bytes": 262714
+      },
+      "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_fr.xml": {
+        "gitBlob": "9ef01f8a73d65ad53debb9bfd2d98b3cf9fb9f99",
+        "sha256": "a19628a5a7c00c9f7c6335ac63df05ea454c69259c6c10847cdec7cddb376e45",
+        "bytes": 279220
+      },
+      "TheLastOfTheMohicans_EN-FR/TheLastOfTheMohicans_sent_align_en-fr.xml": {
+        "gitBlob": "ad18af783916fdff080a998dc7e97af708b5b168",
+        "sha256": "71014e40c1428bc1feb127b519b85a1dd19afa4830633135510ac074485e8399",
+        "bytes": 8752
+      }
+    }
+  },
+  "training": {
+    "trainingGroups": 860,
+    "excludedExactGroups": 5,
+    "associations": 303,
+    "tableSha256": "a3943c88149f4623de5ba6152af035f502f1a9ef842739d0f897ef5ec26a31f2"
+  },
+  "policy": [
+    0.16,
+    0.005,
+    2,
+    false
+  ],
+  "developmentSha256": "21e8727d7c934e75b698bdce8ca9c695be6b02550597f2a12987a632e731bcd9",
+  "totals": {
+    "gold": 1224,
+    "baselineCorrect": 109,
+    "baselineWrong": 0,
+    "correct": 153,
+    "wrong": 0,
+    "baselineExactMulti": 0,
+    "exactMulti": 0,
+    "addedCorrect": 44,
+    "newWrong": 0,
+    "lostCorrect": 0,
+    "newUnknown": 4,
+    "safe": false
+  },
+  "cases": [
+    {
+      "case": "0:LaFauteDeLAbbeMouret->LaFauteDeLAbbeMouret",
+      "gold": 101,
+      "baselineCorrect": 5,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          3,
+          3
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          41,
+          46
+        ],
+        [
+          74,
+          82
+        ],
+        [
+          80,
+          90
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:LaFauteDeLAbbeMouret->LesConfessions",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:LaFauteDeLAbbeMouret->TheLastOfTheMohicans",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:LaFauteDeLAbbeMouret->mixed",
+      "gold": 101,
+      "baselineCorrect": 5,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          3,
+          3
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          41,
+          46
+        ],
+        [
+          74,
+          82
+        ],
+        [
+          80,
+          90
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:LesConfessions->LaFauteDeLAbbeMouret",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:LesConfessions->LesConfessions",
+      "gold": 102,
+      "baselineCorrect": 10,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          36,
+          50
+        ],
+        [
+          52,
+          72
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [
+        [
+          90,
+          86
+        ]
+      ],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 6
+    },
+    {
+      "case": "0:LesConfessions->TheLastOfTheMohicans",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:LesConfessions->mixed",
+      "gold": 102,
+      "baselineCorrect": 10,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          36,
+          50
+        ],
+        [
+          52,
+          72
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [
+        [
+          90,
+          86
+        ]
+      ],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 6
+    },
+    {
+      "case": "0:TheLastOfTheMohicans->LaFauteDeLAbbeMouret",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:TheLastOfTheMohicans->LesConfessions",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "0:TheLastOfTheMohicans->TheLastOfTheMohicans",
+      "gold": 103,
+      "baselineCorrect": 13,
+      "baselineWrong": 0,
+      "correct": 15,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          39,
+          40
+        ],
+        [
+          44,
+          45
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 1
+    },
+    {
+      "case": "0:TheLastOfTheMohicans->mixed",
+      "gold": 103,
+      "baselineCorrect": 12,
+      "baselineWrong": 0,
+      "correct": 14,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          39,
+          40
+        ],
+        [
+          44,
+          45
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 1
+    },
+    {
+      "case": "1:LaFauteDeLAbbeMouret->LaFauteDeLAbbeMouret",
+      "gold": 101,
+      "baselineCorrect": 5,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          35,
+          32
+        ],
+        [
+          39,
+          35
+        ],
+        [
+          46,
+          41
+        ],
+        [
+          82,
+          74
+        ],
+        [
+          90,
+          80
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:LaFauteDeLAbbeMouret->LesConfessions",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:LaFauteDeLAbbeMouret->TheLastOfTheMohicans",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:LaFauteDeLAbbeMouret->mixed",
+      "gold": 101,
+      "baselineCorrect": 5,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          35,
+          32
+        ],
+        [
+          39,
+          35
+        ],
+        [
+          46,
+          41
+        ],
+        [
+          82,
+          74
+        ],
+        [
+          90,
+          80
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:LesConfessions->LaFauteDeLAbbeMouret",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:LesConfessions->LesConfessions",
+      "gold": 102,
+      "baselineCorrect": 10,
+      "baselineWrong": 0,
+      "correct": 12,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          50,
+          36
+        ],
+        [
+          72,
+          52
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [
+        [
+          86,
+          90
+        ]
+      ],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 6
+    },
+    {
+      "case": "1:LesConfessions->TheLastOfTheMohicans",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:LesConfessions->mixed",
+      "gold": 102,
+      "baselineCorrect": 9,
+      "baselineWrong": 0,
+      "correct": 11,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          50,
+          36
+        ],
+        [
+          72,
+          52
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [
+        [
+          86,
+          90
+        ]
+      ],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 6
+    },
+    {
+      "case": "1:TheLastOfTheMohicans->LaFauteDeLAbbeMouret",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:TheLastOfTheMohicans->LesConfessions",
+      "gold": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "correct": 0,
+      "wrong": 0,
+      "addedCorrect": [],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 0
+    },
+    {
+      "case": "1:TheLastOfTheMohicans->TheLastOfTheMohicans",
+      "gold": 103,
+      "baselineCorrect": 13,
+      "baselineWrong": 0,
+      "correct": 15,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          40,
+          39
+        ],
+        [
+          45,
+          44
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 1
+    },
+    {
+      "case": "1:TheLastOfTheMohicans->mixed",
+      "gold": 103,
+      "baselineCorrect": 12,
+      "baselineWrong": 0,
+      "correct": 14,
+      "wrong": 0,
+      "addedCorrect": [
+        [
+          40,
+          39
+        ],
+        [
+          45,
+          44
+        ]
+      ],
+      "newWrong": [],
+      "lostCorrect": [],
+      "newUnknown": [],
+      "baselineExactMulti": 0,
+      "exactMulti": 0,
+      "naturalNullUnits": 1
+    }
+  ],
+  "qualified": false,
+  "readerPromotion": false
+}
