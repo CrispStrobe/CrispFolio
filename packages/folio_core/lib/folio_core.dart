@@ -19,6 +19,7 @@ export 'src/compact_lexical_pack.dart';
 export 'src/cross_references.dart';
 export 'src/edition.dart';
 export 'src/edition_gap.dart';
+export 'src/edition_search.dart';
 export 'src/editorial_alignment.dart';
 export 'src/facing_columns.dart';
 export 'src/fold.dart';
@@ -107,6 +108,7 @@ export 'src/quotation_candidates.dart';
 export 'src/reception_links.dart';
 export 'src/scholastic_refs.dart';
 export 'src/scholarly_identity.dart';
+export 'src/septuagint_correspondence.dart';
 export 'src/shelfmark_reconcile.dart';
 export 'src/term_concordance.dart';
 

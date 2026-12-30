@@ -98,13 +98,21 @@ void main() {
     final digest = sha256.convert(bytes);
     var requests = 0;
     Future<ImportResult> read(String edition, String language, String file) => importHqEtext(
-      PackInfo(id: edition, title: 'Test', language: language,
-        licence: Licence.parse('CC-BY-SA-4.0'), attribution: 'Test', source: 'https://example.org'),
-      '$file|$digest', Loader((uri, {range}) async {
+      PackInfo(
+        id: edition,
+        title: 'Test',
+        language: language,
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'Test',
+        source: 'https://example.org',
+      ),
+      '$file|$digest',
+      Loader((uri, {range}) async {
         requests++;
         expect(uri.path, endsWith('/$revision/$path'));
         return bytes;
-      }), revision,
+      }),
+      revision,
     );
     expect(Pack.open((await read('dcgas.$id', 'grc', path)).pack.build()).passageText(0), 'λόγος');
     await expectLater(read('dcgas.other', 'grc', path), throwsFormatException);
