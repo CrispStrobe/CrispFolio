@@ -3088,3 +3088,138 @@ OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_support.py /tmp/support-sent
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_splits.py /tmp/support-dev /tmp/support-dev/vectors.jsonl --length-receipt docs/benchmarks/alcorpus-length-development.json > /tmp/split-dev.json
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_splits.py /tmp/support-qual /tmp/support-qual/vectors.jsonl --length-receipt docs/benchmarks/alcorpus-length-development.json --development-receipt /tmp/split-dev.json
 ```
+
+### ARI-06 — Exact-edge safety and multi-view residual transfer (Dec 30)
+
+Follow up #279/#291 with a **strict individual-link safety check**, not
+just an error count comparison. For each fixed scenario let `B` be the
+baseline edge set, `P` the proposed edge set and `G` the reference edge
+set. Require `(B ∩ G) − P = ∅` and `(P − G) − B = ∅`. A removed wrong
+link cannot compensate for a new wrong link elsewhere; replacing one
+correct link with a different correct link cannot conceal a recall loss.
+This is relative safety, not a proof of absolute precision. Keep legacy
+receipts reproducible and add a separate exact-edge replay.
+
+The #291 replay on its original manifest/model/cache digests confirms
+its sentence-row result (+1 correct, 3 wrong removed, no lost correct or
+new wrong, 20 scenarios) and historical raw length-support transfer
+(+13 correct, no new wrong or lost correct, 44 scenarios). The historical
+one-to-one directional guard introduced two particular wrong edges and
+removed eleven; the split hybrid introduced two wrong edges relative to
+raw length support. Both remain unqualified. The previously examined
+full-window development panel is also strictly safe for the frozen
+policies. See [exact-edge replay](benchmarks/window-exact-edge-replay.json).
+
+The new residual scorer retains **every baseline edge**. It compares
+mutual strict winners of four score views on the unmatched endpoints:
+balanced full-pool CSLS, window-scaled CSLS, centered pooled CSLS, and
+balanced CSLS with k=3. These are correlated views of E5-small, not four
+independent models. Original full-pool worst rank (including ties), raw
+absolute cosine and residual margin still constrain every proposal;
+conflicting additions abstain and neither reference IDs nor sequence
+order influence the score. Anchor support uses distinct mutually agreed
+baseline/centered/scaled edges (absolute balanced cosine ≥ .76 and
+strict positive winner margins). Freeze each grid before evaluating a
+new roster. A dedicated exact-edge test includes equal-count false-edge
+swaps, lost-correct swaps, ties, conflicting residuals and label-blind
+transposition. No model, source text or vectors are committed.
+
+Round 1 used the six examined historical/annotation panels, cross-work
+controls and the previously held-out Ugarit sentence rows as development.
+The 1,440-policy grid retains 122 exact-safe improving policies; the
+selected raw floor .84, ≥3 votes (both scaled and centered), residual
+margin > .005, full-pool rank ≤3 and ≥2 anchors gains 24 correct on 896
+reference links (654→678, 80 prior wrong unchanged).
+
+The first independent retrieval roster adds 16 unique Greek–English and
+16 unique Greek–Latin annotated Ugarit rows, excluding all previously
+sampled passage-retrieval rows and normalized exact texts across the two
+witnesses. The annotations are independent of these predictors, but the
+source collections have been used for earlier word-level experiments;
+this is not a new annotation project or an audited model-training holdout.
+Additionally, sample eight verse references each from the Arabic Van
+Dyck and Clementine Vulgate in Romans 12 and Ephesians 4 (public-domain
+witnesses, independently checked identical chapter census and no chapter
+exceptions listed in the pinned STEPBible TVTMS CC BY 4.0 map). These are
+structural verse-reference proxies, not complete semantic span gold. Test
+both cross-chapter directions as same-topic, zero-reference negatives.
+All 167 actual E5-small windows are untruncated.
+
+| First fresh roster | Baseline correct | Selected correct | New wrong |
+|---|---:|---:|---:|
+| Ugarit Greek–English | 68/123 | 73/123 | 0 |
+| Ugarit Greek–Latin | 102/123 | 108/123 | 0 |
+| Romans 12 Arabic–Latin | 29/61 | 29/61 | 2 |
+| Ephesians 4 Arabic–Latin | 51/61 | 53/61 | 1 |
+| Both cross-chapter directions | 0/0 | 0/0 | 2 |
+| Total | 250/368 | 263/368 | 5 |
+
+The sentence-row subset passes exact safety (+11 correct, 26 existing
+wrong unchanged), but Arabic–Latin omissions and same-topic cross-work
+negatives add five wrong edges: **the overall frozen rule fails**. No
+promotion. Preserve the negative result and use these now-examined rows
+only for subsequent development.
+
+Round 2 extends the grid to stronger anchor census and coverage, including
+all earlier full-window panels, the previously observed #291 historical
+holds and the failed first-round independent roster as development. The
+4,320-policy grid yields 715 exact-safe improving choices; freeze .84 raw
+floor, ≥2 views, residual margin > .005, full-pool rank ≤2, ≥4 anchors and
+anchor count / smaller candidate-pool size ≥ .40. Development improves
+1040→1076/1447, 152 prior wrong unchanged. Source selection for the next
+round is independent of model scores: another 16+16 disjoint Ugarit
+retrieval rows and 8+8 new Arabic–Latin verse rows from Colossians 3 and
+1 Corinthians 13 with two cross-chapter directions, checked against the
+same independently pinned public-domain witnesses and TVTMS map.
+
+| Second fresh roster | Baseline correct | Selected correct | New wrong |
+|---|---:|---:|---:|
+| Ugarit Greek–English | 79/123 | 79/123 | 0 |
+| Ugarit Greek–Latin | 123/123 | 123/123 | 0 |
+| Colossians 3 Arabic–Latin | 29/61 | 29/61 | 7 |
+| 1 Corinthians 13 Arabic–Latin | 55/61 | 55/61 | 0 |
+| Both cross-chapter directions | 0/0 | 0/0 | 0 |
+| Total | 286/368 | 286/368 | 7 |
+
+All 161 fresh encodes are untruncated. This round **fails**: higher
+anchor coverage prevents any additional cross-chapter errors on this
+roster, but an internally ambiguous passage still introduces seven
+wrong edges across five scenarios. It adds no correct references. The
+first frozen rule, replayed unchanged on the second roster after the
+second scoring, also fails (+1 correct, +13 wrong). There is no positive
+second-roster gain for either Greek short-sentence rule, although both
+preserve all baseline links there. Neither policy is generally qualified.
+The two fresh rosters contain 64 distinct Ugarit reference pairs and 32
+verse-reference pairs, repeated only in the synthetic scenarios; 328
+new model windows in total. The preexisting #291 raw length-support
+structural result still passes exact relative safety; it is not evidence
+for exhaustive natural span accuracy. Keep reader defaults unchanged.
+Next: require independent local evidence for the residual itself, not
+merely global anchor support; score unmatched/partially overlapping
+parents against same-topic decoys and independently annotated natural
+clauses. Evaluate a different encoder or lexical/word-level evidence
+before another frozen transfer, with separate development and new
+qualification sources. Do not treat either observed roster as untouched.
+
+Reproduce locally with the pinned inputs and original E5-small encoder
+(see #291 reproduction above; paths are illustrative):
+
+```sh
+python tool/prepare_strict_residual.py /tmp/local-editions /tmp/bible-sources /tmp/strict-fresh
+/tmp/encode /tmp/strict-fresh/encoding.json /path/to/e5-small.gguf /tmp/strict-fresh/vectors.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py development /tmp/support-dev /tmp/support-sentences --prior docs/benchmarks/window-support-development.json > /tmp/strict-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py qualification /tmp/strict-fresh --prior docs/benchmarks/window-support-development.json --development-receipt /tmp/strict-dev.json
+python tool/prepare_strict_residual.py /tmp/local-editions /tmp/bible-sources /tmp/strict-fresh2 --generation 2
+/tmp/encode /tmp/strict-fresh2/encoding.json /path/to/e5-small.gguf /tmp/strict-fresh2/vectors.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py development /tmp/support-dev /tmp/support-sentences /tmp/support-qual /tmp/strict-fresh --generation 2 --prior docs/benchmarks/window-support-development.json > /tmp/strict-dev2.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py qualification /tmp/strict-fresh2 --generation 2 --prior docs/benchmarks/window-support-development.json --development-receipt /tmp/strict-dev2.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py qualification /tmp/strict-fresh2 --prior docs/benchmarks/window-support-development.json --development-receipt /tmp/strict-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/audit_window_edge_safety.py /tmp/support-dev /tmp/support-sentences /tmp/support-qual --directional-receipt docs/benchmarks/window-support-development.json --split-receipt docs/benchmarks/window-splits-development.json
+```
+
+Receipts: [first development](benchmarks/strict-residual-development.json),
+[first qualification](benchmarks/strict-residual-qualification.json),
+[second development](benchmarks/strict-residual-v2-development.json),
+[second qualification](benchmarks/strict-residual-v2-qualification.json),
+[first policy on second roster](benchmarks/strict-residual-v1-second-replay.json).
+No hosted models, added workflow jobs or changes to source publication.
