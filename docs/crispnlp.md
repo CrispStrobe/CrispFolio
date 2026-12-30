@@ -8,7 +8,7 @@ Open [al-Munqidh 1.8](https://crispstrobe.github.io/CrispFolio/#/read/munqidh,mu
 
 Choose **Download CrispNLP v3 continued training (Arabic) (13 MB) and predict syntax** once. Subsequent visits offer **Predict sentence syntax with CrispNLP**. The browser checks the model digest and analyzes the passage locally. The selected word is identified by its UTF-8 byte range. Expand **Syntax** to compare it with the rest of the passage. Arrows point to predicted governors. If the word boundaries differ, the reader shows the passage without assigning a prediction to the wrong word. **Study current passage → Words** also opens the passage analysis.
 
-**Study this sentence** works before downloading a model. It uses punctuation in the edition, including the Arabic question mark, and shows up to twelve words at a time. Select a word to inspect that occurrence. Where spelling-compatible CAMeL readings agree, the reader suggests a lemma or root. After prediction, the same view adds word classes and dependency links for exactly matched words.
+**Study this sentence** works before downloading a model. It uses punctuation in the edition, including the Arabic question mark, and shows up to twelve words at a time. Select a word to inspect that occurrence. Where CAMeL readings preserving the edition’s letters and printed marks agree, the reader suggests a lemma or root. After prediction, the same view adds word classes and dependency links for exactly matched words.
 
 The reader remembers the latest Arabic passage prediction in memory while you move between words in that edition. Hiding the result, changing the model or restarting the app clears it. Pasted text is excluded.
 
@@ -221,3 +221,9 @@ The second checks native encoder selection, a temporary index and retrieval
 from a two-verse range. These checks do not download data or change books.
 
 See the [independent review procedure](nlp-review-panels.md) for additional evaluation-only passages and blind annotation sheets.
+
+### Reading Arabic in context
+
+The reader and CLI (`word --readings=classical`) use local cues to rank existing CAMeL readings. For example, in وفي تمييز الحق the definite genitive supports وَفِي تَمْيِيزِ الحَقِّ. In فقلت في نفسي the first-person expression favors فَقُلْتُ over فَقَلَّتْ. These preferences stop at punctuation and passage boundaries. An explicit choice takes priority. The modern ordering and stored edition remain available.
+
+For supported prepositions with a third-person suffix, a specific CAMeL reading can explain both parts. In مِنْهَا, مِنْ is a preposition and هَا is a feminine singular pronoun in genitive position. This describes grammatical agreement, without identifying its referent. CrispNLP can assign one class to the entire token. The reader keeps that prediction separate.

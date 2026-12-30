@@ -661,7 +661,7 @@ String? camelRoot(Object? raw) =>
   final roots = <String?>{}, lemmas = <String?>{};
   for (final candidate in candidates) {
     final form = candidate['diac'];
-    if (form is! String || !sameArabicLetters(surface, form)) continue;
+    if (form is! String || !compatibleArabicReading(surface, form)) continue;
     roots.add(camelRoot(candidate['root']));
     final lex = candidate['lex'];
     final bare = lex is String ? _stripArabicDiacritics(lex) : '';
@@ -669,4 +669,41 @@ String? camelRoot(Object? raw) =>
     if (roots.length > 1 && lemmas.length > 1) break;
   }
   return (lemma: lemmas.singleOrNull, root: roots.singleOrNull);
+}
+
+/// Surface forms, not dictionary spellings (على → عَلَيْـ before a pronoun).
+typedef ArabicPrepPronoun = ({String host, String suffix, String number, String? gender});
+
+const _prepHosts = {
+  'مِنْ': 'من',
+  'عَنْ': 'عن',
+  'فِي': 'في',
+  'بِ': 'ب',
+  'لَ': 'ل',
+  'عَلَيْ': 'على',
+  'إِلَيْ': 'إلى',
+};
+
+/// Split a specific analyzer reading, never an unvocalized spelling alone.
+/// Only handle third-person suffixes, with kasra after kasra or yāʾ.
+ArabicPrepPronoun? arabicPrepPronoun(Map<String, dynamic> c) {
+  final form = c['diac'];
+  if (form is! String) return null;
+  final lex = c['lex'];
+  if (c['pos'] != 'prep' || lex is! String) return null;
+  final host = _prepHosts.keys.where(form.startsWith).firstOrNull;
+  if (host == null || _stripArabicDiacritics(lex) != _prepHosts[host]) return null;
+  final suffix = form.substring(host.length);
+  final front = host.endsWith('ِ') || host.endsWith('ي') || host.endsWith('يْ');
+  final h = front ? 'هِ' : 'هُ';
+  final (number, gender) = switch (suffix) {
+    'هَا' => ('singular', 'feminine'),
+    _ when suffix == h => ('singular', 'masculine'),
+    _ when suffix == '${h}مَا' => ('dual', null),
+    _ when suffix == '${h}مْ' || suffix == '${h}م' => ('plural', 'masculine'),
+    _ when suffix == '${h}نَّ' || suffix == '${h}نَّ' => ('plural', 'feminine'),
+    _ => (null, null),
+  };
+  if (number == null) return null;
+  return (host: host, suffix: suffix, number: number, gender: gender);
 }

@@ -2,6 +2,48 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('printed vowels constrain evidence independently of mark order', () {
+    expect(compatibleArabicReading('عُلِم', 'عَلِمَ'), isFalse);
+    expect(compatibleArabicReading('عُلِم', 'عُلِمَ'), isTrue);
+    expect(compatibleArabicReading('حَقِّ', 'حَقِّ'), isTrue);
+    expect(compatibleArabicReading('حَقّ', 'حَقَ'), isFalse);
+    expect(compatibleArabicReading('إن', 'أَنَّ'), isFalse);
+    expect(
+      arabicCandidateEvidence('مِن', [
+        {'diac': 'مَنْ', 'lex': 'مَنْ'},
+        {'diac': 'مِنْ', 'lex': 'مِنْ'},
+      ]).lemma,
+      'من',
+    );
+    expect(
+      arabicCandidateEvidence('عُلِم', [
+        {'diac': 'عَلِمَ', 'lex': 'عَلِمَ', 'root': 'ع.ل.م'},
+      ]),
+      (lemma: null, root: null),
+    );
+  });
+
+  test('prepositional suffixes require vocalization, host lemma and class', () {
+    ArabicPrepPronoun? split(String form, String lex, [String pos = 'prep']) =>
+        arabicPrepPronoun({'diac': form, 'lex': lex, 'pos': pos});
+    expect(split('مِنْهَا', 'مِنْ'), (
+      host: 'مِنْ',
+      suffix: 'هَا',
+      number: 'singular',
+      gender: 'feminine',
+    ));
+    expect(split('عَلَيْهِ', 'عَلَى')?.gender, 'masculine');
+    expect(split('فِيهِمَا', 'فِي')?.number, 'dual');
+    expect(split('فِيهِمَا', 'فِي')?.gender, isNull);
+    expect(split('لَهُم', 'لِ')?.number, 'plural');
+    expect(split('بِهِنَّ', 'بِ')?.gender, 'feminine');
+    expect(split('عَلَيْهُ', 'عَلَى'), isNull);
+    expect(split('منها', 'مِنْ'), isNull);
+    expect(split('مِنْهَا', 'مِنْ', 'noun'), isNull);
+    expect(split('مِنْهَا', 'عَنْ'), isNull);
+    expect(split('فِيَّ', 'فِي'), isNull);
+  });
+
   test('Arabic dictionary fallbacks require independent agreement by source spelling', () {
     final candidates = [
       {'diac': 'أَلِحمدٍ', 'root': 'NTWS', 'lex': 'حمد'},

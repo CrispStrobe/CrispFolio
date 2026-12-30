@@ -401,6 +401,117 @@ List<Json> decodeArabicCandidates(String raw) {
   return const [];
 }
 
+/// Use the same default as the word pane, including a reader's explicit choice.
+/// Other interpretations of the unpointed word need not share this split.
+ArabicPrepPronoun? arabicReadingSplit(Pack pack, int token, List<Json> forms) {
+  final source = pack.layer('text')!.value(token);
+  final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
+  final reading = _firstArabicReading(source, forms, chosen);
+  return reading == null ? null : arabicPrepPronoun(reading);
+}
+
+Json? _firstArabicReading(String source, List<Json> forms, String? chosen) {
+  for (final c in forms) {
+    final form = c['diac'];
+    if (form is String &&
+        (chosen == null ? compatibleArabicReading(source, form) : chosen == form)) {
+      return c;
+    }
+  }
+  return null;
+}
+
+const _locatives = {'في': 'فِي', 'وفي': 'وَفِي', 'ففي': 'فَفِي'};
+const _said = {'قلت': 'قُلْتُ', 'وقلت': 'وَقُلْتُ', 'فقلت': 'فَقُلْتُ'};
+const _beforeGenitive = {..._locatives, 'عن': 'عَنْ', 'وعن': 'وَعَنْ', 'من': 'مِنْ'};
+
+/// A soft preference among attested readings, never a new vocalization.
+/// Require a noun already preferred by the ranker, and never cross punctuation.
+int _classicalPreference(Pack pack, int token, List<Json> forms) {
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  final source = words.value(token);
+  final expected = _beforeGenitive[source];
+  final said = _said[source];
+  if (expected == null &&
+      said == null &&
+      (token == 0 || !_locatives.containsKey(words.value(token - 1))))
+    return -1;
+  final top = _firstArabicReading(source, forms, null);
+  if (top == null) return -1;
+  final passage = pack.passageOf(token);
+  bool joined(int left) =>
+      left >= pack.start(passage) &&
+      left + 1 < pack.end(passage) &&
+      after.value(left).isNotEmpty &&
+      after.value(left).trim().isEmpty;
+  Json? neighbor(int at) {
+    final raw = pack.layer('camelCandidates')?.value(at);
+    if (raw == null || raw.isEmpty) return null;
+    final chosen = AddedMarks.of(pack, at)?.chosen == true ? shownWholeWord(pack, at) : null;
+    return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
+  }
+
+  // First-person direct thought, not the homograph قَلَّتْ 'she decreased'.
+  if (said != null &&
+      joined(token) &&
+      joined(token + 1) &&
+      words.value(token + 1) == 'في' &&
+      words.value(token + 2) == 'نفسي' &&
+      neighbor(token + 2)?['diac'] == 'نَفْسِي' &&
+      (AddedMarks.of(pack, token + 1)?.chosen != true ||
+          shownWholeWord(pack, token + 1) == 'فِي')) {
+    return forms.indexWhere((c) => c['pos'] == 'verb' && c['lex'] == 'قَال' && c['diac'] == said);
+  }
+
+  if (expected != null && joined(token)) {
+    // Relative مَنْ is frequent before verbs mislabeled as genitive nouns.
+    if (source == 'من' &&
+        !words.value(token + 1).startsWith('ال') &&
+        !(joined(token - 1) && words.value(token - 1) == 'بد'))
+      return -1;
+    final next = neighbor(token + 1);
+    if (next == null || next['pos'] != 'noun') return -1;
+    // فيّ 'in me' and في 'in' can have identical consonants. For the
+    // more ambiguous من and عن require independent genitive evidence.
+    final locative = _locatives.containsKey(source) && top['pos'] == 'prep';
+    if (!locative && next['cas'] != 'g') return -1;
+    if (next['cas'] != 'g' &&
+        !(joined(token + 1) &&
+            words.value(token + 2).startsWith('ال') &&
+            neighbor(token + 2)?['cas'] == 'g'))
+      return -1;
+    return forms.indexWhere((c) => c['pos'] == 'prep' && c['diac'] == expected);
+  }
+
+  // وفي تمييزِ الحقِّ — the first noun of this likely construct takes
+  // genitive after في and no tanwin. Keep the same lexeme and inflection.
+  if (top['pos'] != 'noun' ||
+      top['lex'] == null ||
+      source.startsWith('ال') ||
+      !joined(token - 1) ||
+      !joined(token) ||
+      !_locatives.containsKey(words.value(token - 1)) ||
+      !words.value(token + 1).startsWith('ال')) {
+    return -1;
+  }
+  final next = neighbor(token + 1);
+  if (next?['pos'] != 'noun' || next?['cas'] != 'g') return -1;
+  if (AddedMarks.of(pack, token - 1)?.chosen == true &&
+      shownWholeWord(pack, token - 1) != _locatives[words.value(token - 1)]) {
+    return -1;
+  }
+  final prev = neighbor(token - 1);
+  if (prev?['pos'] != 'prep' || prev?['lex'] != 'فِي') return -1;
+  return forms.indexWhere((c) {
+    final form = c['diac'];
+    return c['cas'] == 'g' &&
+        form is String &&
+        form.endsWith('ِ') &&
+        compatibleArabicReading(source, form) &&
+        const ['pos', 'lex', 'num', 'gen'].every((key) => c[key] == top[key]);
+  });
+}
+
 /// The selected reading stays first in both views. Old packs may lack scores.
 ({bool canRank, List<Json> candidates, String? chosen}) arabicCandidates(
   Pack pack,
@@ -419,7 +530,11 @@ List<Json> decodeArabicCandidates(String raw) {
     });
   }
   final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
-  final selected = candidates.indexWhere((c) => chosen != null && c['diac'] == chosen);
+  final selected = chosen != null
+      ? candidates.indexWhere((c) => c['diac'] == chosen)
+      : canRank && !modern
+      ? _classicalPreference(pack, token, candidates)
+      : -1;
   if (selected > 0) candidates.insert(0, candidates.removeAt(selected));
   return (canRank: canRank, candidates: candidates, chosen: chosen);
 }
