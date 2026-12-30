@@ -9,6 +9,10 @@ Completed plan items and lanes, newest first.
   menus in Genesis 1:1, displayed the parse of *creavit* in both views and
   showed the root و س ع and verb features of يتسع in al-Munqidh 1.8.
   The live manifest check verified 262 files and a catalogue of 86 models.
+  The archived `9c1721fe` worker waited for the open editor and returned to
+  the paired Genesis link. Hard reload preserved IndexedDB. Live tests also
+  covered the passive jussive in both study views at al-Munqidh 27.23,
+  word lookup on desktop and mobile viewports, and saving a reading.
 
 - Both edition titles in a paired reader are tested by clicking their text.
   The word pane puts learning and customization beside the word and groups

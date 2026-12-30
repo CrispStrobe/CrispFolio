@@ -104,7 +104,12 @@ def measure_page(page, url, mobile, commit, lookup_only, arabic_syntax=False):
     else:
         word.wait_for(state="visible")
     start = tap(word)
-    readings = button("CAMeL Morph readings")
+    # A separate information button makes the expandable analysis a
+    # labelled group. Earlier builds exposed the whole tile as a button.
+    label = re.compile(r"^CAMeL Morph readings")
+    readings = page.get_by_role("group", name=label).or_(
+        page.get_by_role("button", name=label)
+    ).first
     readings.wait_for(state="visible")
     result["details_ms"] = elapsed(start)
     result["deferred_through_lookup"] = page.evaluate(modules)
