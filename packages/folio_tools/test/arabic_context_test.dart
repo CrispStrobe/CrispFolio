@@ -68,6 +68,57 @@ final _verb = (
 );
 
 void main() {
+  const every = (
+    'كل',
+    [
+      {'diac': 'كُلٍّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'g'},
+      {'diac': 'كُلِّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'g'},
+      {'diac': 'كُلَّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'a'},
+    ],
+  );
+  const town = (
+    'بلدة',
+    [
+      {'diac': 'بَلْدَةٌ', 'lex': 'بَلْدَة', 'pos': 'noun', 'cas': 'n'},
+      {'diac': 'بَلْدَةِ', 'lex': 'بَلْدَة', 'pos': 'noun', 'cas': 'g'},
+      {'diac': 'بَلْدَةٍ', 'lex': 'بَلْدَة', 'pos': 'noun', 'cas': 'g'},
+    ],
+  );
+  const inside = (
+    'في',
+    [
+      {'diac': 'فِيَّ', 'pos': 'prep'},
+      {'diac': 'فِي', 'pos': 'prep'},
+    ],
+  );
+  test('a quantified phrase moves tanwin to its indefinite complement', () {
+    final p = _phrase([inside, every, town]);
+    expect(first(p, 0)['diac'], 'فِي');
+    expect(first(p, 1)['diac'], 'كُلِّ');
+    expect(first(p, 2)['diac'], 'بَلْدَةٍ');
+    expect(first(p, 2, modern: true)['diac'], 'بَلْدَةٌ');
+    expect(first(_phrase([_an, every, town]), 1)['diac'], 'كُلَّ');
+    expect(first(Pack.open(withReading(p, [0], 'فِيَّ')), 1)['diac'], 'كُلٍّ');
+    expect(first(Pack.open(withReading(p, [1], 'كُلٍّ')), 2)['diac'], 'بَلْدَةٌ');
+    expect(first(Pack.open(withReading(p, [2], 'بَلْدَةٌ')), 0)['diac'], 'فِيَّ');
+  });
+  test('do not force indefinite endings across boundaries or further constructs', () {
+    expect(first(_phrase([inside, every, town], after: '، '), 2)['cas'], 'n');
+    expect(first(_phrase([inside, every, ('بلدةٌ', town.$2)]), 1)['diac'], 'كُلٍّ');
+    expect(first(_phrase([inside, every, town, _literal('المغرب')]), 2)['cas'], 'n');
+    expect(
+      first(
+        _phrase([
+          inside,
+          every,
+          ('بلدة', [town.$2.first]),
+        ]),
+        1,
+      )['diac'],
+      'كُلٍّ',
+    );
+  });
+
   const who = (
     'من',
     [

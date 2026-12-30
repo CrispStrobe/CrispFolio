@@ -521,4 +521,47 @@ void main(List<String> args) {
     'Clause targets ${clauses.length}, stored $storedClauses, classical $correctClauses',
   );
   if (correctClauses != clauses.length) exitCode = 1;
+
+  // Assess whole phrases, including identical spellings of relative pronouns.
+  const quantified = {
+    180: 'وَكُلُّ فَرِيقٍ',
+    185: 'وَكُلُّ حِزْبٍ',
+    250: 'فِي كُلِّ مَظْلِمَةٍ',
+    254: 'عَلَى كُلِّ مُشْكِلَةٍ',
+    418: 'كُلُّ مَوْلُودٍ',
+    571: 'كُلَّ مَا',
+    592: 'وَكُلُّ عِلْمٍ',
+    1898: 'مِنْ غَيْرِ اِسْتِعَانَةٍ',
+    2537: 'فِي كُلِّ صِنَاعَةٍ',
+    2559: 'لِكُلِّ صِنَاعَةٍ',
+    2906: 'كُلَّ إِنْسَانٍ',
+    3333: 'فِي كُلِّ مَا',
+    3440: 'فِي كُلِّ عَصْرٍ',
+    3535: 'عَلَى كُلِّ مَنْ',
+    3598: 'فِي غَيْرِ مَا',
+    4670: 'فِي كُلِّ مَا',
+    4875: 'فِي كُلِّ وَاقِعَةٍ',
+    6343: 'غَيْرُ خَالِصَةٍ',
+    7458: 'وَكُلُّ إِدْرَاكٍ',
+    8583: 'لِكُلِّ وَاحِدٍ',
+    9033: 'غَيْرَ صَحِيحَةٍ',
+    9749: 'لِكُلِّ عَالِمٍ',
+  };
+  var quantifiedCorrect = 0;
+  for (final entry in quantified.entries) {
+    var correct = true;
+    for (final (offset, form) in entry.value.split(' ').indexed) {
+      final token = entry.key + offset;
+      final list = decodeArabicCandidates(layer.value(token));
+      final reading = arabicReadingPreview(book, token, list).reading;
+      if (reading?['diac'] != form ||
+          (const {'مَا', 'مَنْ'}.contains(form) && reading?['pos'] != 'pron_rel')) {
+        stderr.writeln('#$token expected $form in ${entry.value}, got $reading');
+        correct = false;
+      }
+    }
+    if (correct) quantifiedCorrect++;
+  }
+  stdout.writeln('Quantified phrases ${quantified.length}, classical $quantifiedCorrect');
+  if (quantifiedCorrect != quantified.length) exitCode = 1;
 }

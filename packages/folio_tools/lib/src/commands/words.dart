@@ -595,6 +595,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final said = _said[source];
   final previous = token == 0 ? '' : words.value(token - 1);
   final closed = _closedReadings[source];
+  final quantified = _quantifiers.contains(source) || _quantifiers.contains(previous);
   final definite = source.startsWith('ال');
   final phraseStart = _constructPreps.containsKey(source)
       ? token
@@ -622,7 +623,8 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       _among.containsKey(source);
   final attached = _attachedAnna.hasMatch(source);
   final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
-  if (!clause &&
+  if (!quantified &&
+      !clause &&
       phraseStart == null &&
       !attached &&
       !introductory &&
@@ -657,6 +659,18 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
   }
 
+  if (quantified ||
+      (_constructPreps.containsKey(source) &&
+          joined(token) &&
+          _quantifiers.contains(words.value(token + 1)))) {
+    final at = _quantifiers.contains(source)
+        ? token
+        : _quantifiers.contains(previous)
+        ? token - 1
+        : token + 1;
+    final rank = _quantifierReading(pack, token, forms, at, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
   if (clause) {
     final rank = _clauseReading(pack, token, forms, top, joined, neighbor);
     if (rank >= 0) return rank;
