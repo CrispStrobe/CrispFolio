@@ -35,6 +35,87 @@ String _tagLabel(String path) => switch (path) {
 
 String _pathLabel(String path) => path.split('/').map(_tagLabel).join(' › ');
 
+/// Distinct eligible classification assertions, not claims about the licence or
+/// origin of the edition itself. Retain the stable target and original evidence.
+List<CatalogueFacetClaim> catalogueEvidenceFor(
+  Iterable<PackInfo> editions, {
+  required bool forStore,
+}) {
+  final index = CataloguePilotIndex(forStore: forStore);
+  final claims =
+      <
+        (CatalogueFacetDimension, CatalogueFacetScope, String, String?, String, String, String),
+        CatalogueFacetClaim
+      >{};
+  for (final edition in editions) {
+    for (final claim in index.claimsFor(edition)) {
+      claims[(
+            claim.dimension,
+            claim.scope,
+            claim.targetId,
+            claim.path,
+            claim.source,
+            claim.sourceRevision,
+            claim.licence.id,
+          )] =
+          claim;
+    }
+  }
+  return claims.values.toList();
+}
+
+/// The exact scope, primary evidence and reuse terms of a classification.
+/// Empty evidence is not a verified absence or a claim of affiliation.
+class CatalogueFacetEvidence extends StatelessWidget {
+  const CatalogueFacetEvidence(this.claims, {super.key});
+  final List<CatalogueFacetClaim> claims;
+
+  @override
+  Widget build(BuildContext context) {
+    if (claims.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(tr('Classification evidence'), style: theme.titleSmall),
+          for (final claim in claims)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${_dimensionLabel(claim.dimension)}: ${claim.path == null ? tr('Verified absence') : _pathLabel(claim.path!)}',
+                    style: theme.bodyMedium,
+                  ),
+                  SelectableText(
+                    [
+                      tr(switch (claim.scope) {
+                        CatalogueFacetScope.author => 'Author-level classification',
+                        CatalogueFacetScope.work => 'Work-level classification',
+                        CatalogueFacetScope.edition => 'Edition-level classification',
+                      }),
+                      claim.targetId,
+                      if (claim.certainty == CatalogueFacetCertainty.provisional)
+                        tr('Provisional classification'),
+                      '${tr('Source')}: ${claim.source}',
+                      if (claim.sourceRevision.isNotEmpty)
+                        '${tr('Revision')}: ${claim.sourceRevision}',
+                      '${tr('Licence')}: ${claim.licence.id}',
+                    ].join(' · '),
+                    style: theme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Counts are per eligible edition, intersected with the other dimensions;
 /// tags in the dimension being edited are not pre-filtered by themselves.
 class CatalogueFacetDialog extends StatefulWidget {

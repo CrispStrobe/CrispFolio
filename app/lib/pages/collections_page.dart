@@ -745,7 +745,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
                           (t.facsimile?.witness.matches(_query) ?? false)),
             );
         if (matches) {
-          for (final t in w.variants) if (_passesBasic(t)) yield t.info;
+          for (final t in w.variants) {
+            if (_passesBasic(t)) yield t.info;
+          }
         }
       }
     }

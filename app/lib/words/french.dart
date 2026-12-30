@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Classification evidence": "Preuves de classification",
+  "Author-level classification": "Classification de l’auteur",
+  "Work-level classification": "Classification de l’œuvre",
+  "Edition-level classification": "Classification de l’édition",
+  "Provisional classification": "Classification provisoire",
   "Catalogue facets": "Filtres du catalogue",
   "Research subject": "Domaine de recherche",
   "Literary form": "Forme littéraire",

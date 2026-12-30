@@ -13,6 +13,34 @@ CatalogueFacetClaim _tag(CatalogueFacetDimension dimension, String? path) => Cat
 );
 
 void main() {
+  testWidgets('classification details preserve work scope, original evidence and licence', (
+    tester,
+  ) async {
+    PackInfo edition(String id, String title, String language) => PackInfo(
+      id: id,
+      title: title,
+      author: 'Plato',
+      language: language,
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: '',
+      source: 'edition-source',
+    );
+    final claims = catalogueEvidenceFor([
+      edition('republic-a', 'Republic', 'en'),
+      edition('republic-b', 'Πολιτεία', 'grc'),
+    ], forStore: true);
+    expect(claims.length, 2);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: CatalogueFacetEvidence(claims))));
+    expect(find.text('Classification evidence'), findsOneWidget);
+    expect(find.textContaining('Philosophy › Political philosophy'), findsOneWidget);
+    expect(find.textContaining('Work-level classification'), findsNWidgets(2));
+    expect(find.textContaining('work:plato/republic'), findsNWidgets(2));
+    expect(find.textContaining('Republic II–IV'), findsOneWidget);
+    expect(find.textContaining('LicenseRef-Public-Domain'), findsNWidgets(2));
+    expect(find.textContaining('CC-BY-4.0'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('facets count within other dimensions and distinguish missing from absent', (
     tester,
   ) async {

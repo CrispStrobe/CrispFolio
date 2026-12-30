@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Classification evidence": "Klassifikationsbelege",
+  "Author-level classification": "Klassifikation des Autors",
+  "Work-level classification": "Klassifikation des Werks",
+  "Edition-level classification": "Klassifikation der Ausgabe",
+  "Provisional classification": "Vorläufige Klassifikation",
   "Catalogue facets": "Katalogfilter",
   "Research subject": "Fachgebiet",
   "Literary form": "Literarische Form",
