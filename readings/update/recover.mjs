@@ -5,17 +5,21 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
   const root = new URL('../../', location.href);
   const target = new URL(root);
   target.hash = location.hash;
+  const params = new URL(location.href).searchParams;
+  const reset = params.has('reset');
   const workers = navigator.serviceWorker;
   let reader = await workers?.getRegistration(root.href);
   // A fresh browser, or an unrelated registration on the same origin.
-  if (!reader || reader.scope !== root.href) return location.replace(target.href);
+  if (!workers || (reader && reader.scope !== root.href) || (!reader && !reset)) {
+    return location.replace(target.href);
+  }
 
   const versionUrl = new URL('version.json', root);
   const response = await browser.fetch(versionUrl.href, {cache: 'no-store'});
   if (!response.ok) throw Error('Cannot check the published version');
   const version = await response.json();
   const helper = new URL('standby.js', location.href);
-  if (workers.controller && workers.controller.scriptURL !== helper.href) {
+  if (!reset && workers.controller && workers.controller.scriptURL !== helper.href) {
     await workers.register(helper.href, {scope: new URL('./', helper).href, updateViaCache: 'none'});
     for (let i = 0; workers.controller?.scriptURL !== helper.href; i++) {
       if (i === 100) throw Error('Could not release the update window');
@@ -23,15 +27,29 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
     }
   }
 
-  // Never force an activation. Other readers may be editing a transcription
-  // or using deferred code from their original build.
-  async function waitForActivation() {
+  // Routine updates wait for editing windows. A user-requested reset installs
+  // a separate cache even if a stale worker is already waiting in Safari.
+  async function waitForActivation(script) {
+    const deadline = Date.now() + 180000;
     while (reader.installing || reader.waiting || reader.active?.state === 'activating') {
-      report(reader.waiting ? 'waiting' : 'installing');
+      if (script) {
+        if (Date.now() > deadline) throw Error('Reset timed out');
+        if (reader.waiting?.scriptURL === script.href) reader.waiting.postMessage(script.search);
+        report('installing');
+      } else {
+        report(reader.waiting ? 'waiting' : 'installing');
+      }
       await pause(500);
     }
   }
-  if (new URL(location.href).searchParams.has('reload')) {
+  if (reset) {
+    report('installing');
+    const script = new URL('sw.js', root);
+    script.search = '?reset=' + Date.now() + '-' + Math.floor(Math.random() * 1e9);
+    reader = await workers.register(script.href, {scope: root.href, updateViaCache: 'none'});
+    await waitForActivation(script);
+    if (reader.active?.scriptURL !== script.href) throw Error('Reset install failed');
+  } else if (params.has('reload')) {
     await waitForActivation();
     report('installing');
     // Changing the script URL forces an install even when sw.js is byte
@@ -45,7 +63,8 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
     if (!reader.installing) await reader.update();
     await waitForActivation();
   }
-  const suffix = reader.active?.scriptURL?.endsWith('?reload=1') ? '|fresh' : '';
+  const query = reader.active?.scriptURL && new URL(reader.active.scriptURL).search;
+  const suffix = query?.startsWith('?reset=') ? '|' + query : query === '?reload=1' ? '|fresh' : '';
   const cacheName = 'crispfolio-' + root.href + '|' + version.version + '-' + version.gitHash + suffix;
   const installed = await caches.match(versionUrl.href, {cacheName});
   const cached = await installed?.json();

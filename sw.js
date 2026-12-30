@@ -1,14 +1,15 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-fc2a01c2';
+const CACHE_VERSION = '0.3.0+3-607dcff3';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
 // A manual reload alternates between two names so a failed refresh can
 // never overwrite the live shell, even when both builds have the same hash.
 const RELOAD = self.location?.search;
-const HARD_RELOAD = RELOAD === '?reload=1' || RELOAD === '?reload=0';
-const CACHE_NAME = PREFIX + CACHE_VERSION + (RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-yqF2EUiMVBH2TbWeWcU73/FA2piaBEiZBh5hXMHUCyo=", "./version.json": "sha256-BCLS2Vw3e8kNqTDJNfiijA+xeuBaK3ry5seH0hn0g5s=", "./flutter_bootstrap.js": "sha256-rZc4GWI0jGFZWrytFixsn0SVf3c6X0MtXrsfwogIvI4=", "./main.dart.mjs": "sha256-R2jdtytSlVu4opdzzLV3vTj9PpR+Wc5s5Fs9DWpVin4=", "./assets/ui-de.json": "sha256-Cd2T1PplQFGQsmrtvryPnOvwp8VcX/rP6QHq59KIRak=", "./assets/ui-fr.json": "sha256-JTJuA+ojI155lp2v/3I27wKQfCI9ALep+CIAL5Syh5E=", "./": "sha256-yqF2EUiMVBH2TbWeWcU73/FA2piaBEiZBh5hXMHUCyo="};
+const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
+const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
+const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
+const INTEGRITY = {"./index.html": "sha256-hJ9xEUYw2J1Cu6iWY/cral76474qa/lTTGGgB9LhUfk=", "./version.json": "sha256-kGDvCWx5y1tRxFsTCEIIF+3/PkHOXGXXAW+ZKlN8C6s=", "./flutter_bootstrap.js": "sha256-NVtGOg/hEdBbpmMauY17k0MFDRhPMsA6Rzq5mW95/Yg=", "./main.dart.mjs": "sha256-R2jdtytSlVu4opdzzLV3vTj9PpR+Wc5s5Fs9DWpVin4=", "./assets/ui-de.json": "sha256-w6MzDCVxjVMDtjdxGw60epxDxpzBITdEDF0GGVQslDc=", "./assets/ui-fr.json": "sha256-7iXgVXJ3E2poP0thdgosB22lCCv+jNAy1eRdaUFz5Sw=", "./": "sha256-hJ9xEUYw2J1Cu6iWY/cral76474qa/lTTGGgB9LhUfk="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -23,6 +24,7 @@ const PRECACHE_URLS = [
   "./assets/assets/fonts/AlegreyaSans-Bold.ttf",
   "./assets/assets/fonts/AlegreyaSans-Medium.ttf",
   "./assets/assets/fonts/AlegreyaSans-Regular.ttf",
+  "./assets/assets/fonts/EditionKanaHangul.ttf",
   "./assets/assets/fonts/EditionTitles.ttf",
   "./assets/assets/fonts/GentiumPlus-Italic.ttf",
   "./assets/assets/fonts/GentiumPlus-Regular.ttf",
@@ -136,6 +138,16 @@ self.addEventListener('install', event => {
   // An old reader can still be editing a transcription or using deferred
   // modules. Switch versions together once those tabs have closed.
 });
+
+// Only the explicit recovery window can promote its verified waiting worker.
+// Subsequent automatic checks of the same script still wait for open readers.
+if (RESET) {
+  self.addEventListener('message', event => {
+    if (event.data === RELOAD && event.source?.url.startsWith(SCOPE + 'readings/update/')) {
+      event.waitUntil(self.skipWaiting());
+    }
+  });
+}
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
