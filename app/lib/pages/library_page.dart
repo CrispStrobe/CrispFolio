@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -66,6 +66,8 @@ class _LibraryPageState extends State<LibraryPage> {
   final _field = TextEditingController();
   String _query = '';
   ArabicCoverageFilter? _coverage;
+  Future<Corpus<CorpusText>>? _collectionPreview;
+  bool? _previewForStore;
 
   Shelf? _cacheShelf;
   List<ShelfItem>? _cacheItems;
@@ -250,11 +252,61 @@ class _LibraryPageState extends State<LibraryPage> {
     );
   }
 
+  Future<Corpus<CorpusText>> _previewCorpus(Shelf shelf) {
+    final restricted = storeBuild || shelf.forStore;
+    if (_previewForStore != restricted || _collectionPreview == null) {
+      _previewForStore = restricted;
+      _collectionPreview = corpusFor(shelf);
+    }
+    return _collectionPreview!;
+  }
+
+  Widget _collectionAuthors(Shelf shelf, String query) => FutureBuilder<Corpus<CorpusText>>(
+    future: _previewCorpus(shelf),
+    builder: (context, snapshot) {
+      if (snapshot.data case final corpus?) {
+        final authors = [
+          for (final author in corpus.authors)
+            if (author.author.isNotEmpty &&
+                author.matchesName(query, localized: shownAuthor(author.author)))
+              if (_coverage == null)
+                author
+              else
+                AuthorGroup<CorpusText>(
+                  author: author.author,
+                  spellings: author.spellings,
+                  works: [
+                    for (final work in author.works)
+                      if (work.variants.any((t) => _coverage!.matches(t.language, t.id))) work,
+                  ],
+                ),
+        ].where((a) => a.works.isNotEmpty).take(5).toList();
+        if (authors.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionTitle(tr('Matching collection authors')),
+            for (final author in authors) AuthorTile(author),
+          ],
+        );
+      }
+      // The searchable Collections page also supports partial/offline indexes.
+      return const SizedBox.shrink();
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final locale = FolioWords.of(context).language;
     final shelf = ShelfScope.of(context);
     final q = _query.trim();
+    void searchCollections(String query) {
+      if (query.trim().isEmpty) return;
+      final route = MaterialPageRoute<void>(
+        builder: (_) => CollectionsPage(initialQuery: query.trim(), byAuthor: true),
+      );
+      unawaited(Navigator.of(context).push(route));
+    }
     final snap = _snapshot(shelf, locale);
     final allTexts = snap.allTexts;
     final texts = snap.texts;
@@ -351,6 +403,7 @@ class _LibraryPageState extends State<LibraryPage> {
           child: TextField(
             controller: _field,
             onChanged: (v) => setState(() => _query = v),
+            onSubmitted: searchCollections,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               labelText: tr('Filter library or search sources'),
@@ -401,13 +454,12 @@ class _LibraryPageState extends State<LibraryPage> {
             leading: const Icon(Icons.travel_explore),
             title: Text(tr('Search collections for "{0}"', [q])),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              final route = MaterialPageRoute<void>(
-                builder: (_) => CollectionsPage(initialQuery: q, byAuthor: true),
-              );
-              unawaited(Navigator.of(context).push(route));
-            },
+            onTap: () => searchCollections(q),
           ),
+          if (kIsWeb &&
+              const String.fromEnvironment('DATASET_REVISION').isNotEmpty &&
+              q.length >= 2)
+            _collectionAuthors(shelf, q),
         ],
         if (q.isEmpty &&
             (MediaQuery.sizeOf(context).height < 720 ||
