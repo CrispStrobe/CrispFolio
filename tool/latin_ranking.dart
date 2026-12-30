@@ -63,11 +63,39 @@ class _Homographs {
 /// features, dependencies or lemmas enter the ranking function.
 void main(List<String> args) {
   final all = _Homographs(), lexical = _Homographs(), syntax = _Homographs();
+  final context = args.skip(2).contains('--context');
   final perseus = args.skip(2).contains('--perseus-homographs');
   final sections = File(args[0]).readAsStringSync().trim().split(RegExp(r'\r?\n\r?\n'));
   final documents = File(args[1]).readAsLinesSync();
   if (documents.length != sections.length) {
     throw FormatException('Expected ${sections.length} predictions');
+  }
+  // The lexical-only run remains available for comparisons with older
+  // benchmarks. Build a single edition with sentence boundaries for the
+  // reader's phrase rules. Gold lemmas, tags and trees never enter the pack.
+  final offsets = <int>[];
+  Pack? book;
+  if (context) {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'sample',
+        title: 'Sample',
+        language: 'la',
+        licence: Licence.parse('LicenseRef-Unknown'),
+        attribution: 'local evaluation',
+        source: 'local',
+      ),
+    );
+    var count = 0;
+    for (final (i, section) in sections.indexed) {
+      offsets.add(count);
+      b.passage('${i + 1}');
+      for (final line in section.split('\n').where((l) => RegExp(r'^\d+\t').hasMatch(l))) {
+        b.token(line.split('\t')[1], after: ' ');
+        count++;
+      }
+    }
+    book = Pack.open(b.build());
   }
   final totals = <_Counts>[_Counts(), _Counts(), _Counts()];
   var skipped = 0, lost = 0;
@@ -89,7 +117,7 @@ void main(List<String> args) {
     }
     for (final (i, row) in rows.indexed) {
       if (row[2] == '_' || row[3] == 'PUNCT') continue;
-      final readings = latinReadings(row[1]);
+      final readings = book == null ? latinReadings(row[1]) : latinReadingsAt(book, offsets[s] + i);
       final ranked = rankLatinReadings(readings, tokens, i);
       if (perseus && row[3] == 'VERB') {
         final id = RegExp(r'(?:^|\|)LId=([^|]+)').firstMatch(row[9])?.group(1);

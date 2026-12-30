@@ -136,6 +136,7 @@ void main() {
     line('quintadecim', 'NUM 2 0 ORD 15', 'E', 'fifteenth'),
     line('octavodecim', 'NUM 2 0 ORD 18', 'E', 'eighteenth'),
     line('terr', 'N 1 1 F T', 'A', 'earth'),
+    line('Virgili', 'N 2 1 M P', 'D', 'Virgil'),
   ].join('\n');
   final dictionary = entryOf('whitaker-la').info();
   final lib = MemoryLibrary([Pack.open(importWordsLexicon(data, dictionary).pack.build())]);
@@ -227,6 +228,14 @@ void main() {
     expect(treasury['possibleMatch'], true);
     expect((await define('Deus')).single['possibleMatch'], isNull);
     expect((await define('creavit', fallbacks: 'Deus')).single['text'], 'God');
+  });
+
+  test('Latin dictionaries can find an article indexed under a name variant', () async {
+    final entry = (await define('Vergilium')).single;
+    expect(entry['headword'], 'Virgilius');
+    expect(entry['matched'], 'Virgilius');
+    expect(entry['possibleMatch'], isTrue);
+    expect(await define('Vergilium', fallbacks: 'Vergilius'), isEmpty);
   });
 
   test('joined ordinals find the WORDS entry in either order', () async {

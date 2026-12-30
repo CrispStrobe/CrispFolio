@@ -6,13 +6,17 @@ import 'package:folio_core/folio_core.dart';
 /// Compare macrons against explicit observations. Unmarked textbook vowels
 /// may reflect editorial omissions, so count discrepancies separately.
 void main(List<String> args) {
+  final predicted = args.contains('--predict');
+  args = args.where((a) => a != '--predict').toList();
   final cache = <String, String>{};
   var total = 0, long = 0, marked = 0, agree = 0;
   final differences = <String, int>{};
   void check(String word, int i, String mark) {
     final display = cache.putIfAbsent(
       word,
-      () => latinQuantityConsensus(word, latinReadings(word)),
+      () => predicted
+          ? latinQuantityPrediction(word, latinReadings(word))
+          : latinQuantityConsensus(word, latinReadings(word)),
     );
     if (display.length != word.length || fold(display, 'la') != fold(word, 'la')) {
       throw StateError('Changed spelling of $word');

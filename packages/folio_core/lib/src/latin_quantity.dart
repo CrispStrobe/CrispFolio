@@ -1,6 +1,8 @@
 import 'fold.dart';
+import 'latin_quantity_patterns.g.dart';
 import 'latin_stem_lengths.g.dart';
 import 'latin_verbs.dart';
+import 'scansion.dart' show latinScansionQuantity;
 
 // Partial quantities only. A long syllable by position does not establish
 // a long vowel. Keys are lemmas, so homographs need not share a marking.
@@ -187,4 +189,58 @@ String latinQuantityConsensus(String word, List<LatinReading> readings) {
     }
   }
   return shared.join();
+}
+
+/// Predicted Unicode overlay. A manual selection takes precedence over
+/// corpus patterns. Never overwrite an existing mark or cross a ligature.
+String latinQuantityPrediction(String word, List<LatinReading> readings, {LatinReading? choice}) {
+  if (choice != null && readings.contains(choice)) return latinQuantityForm(word, choice);
+  final shared = latinQuantityConsensus(word, readings);
+  if (readings.isEmpty || readings.first.pos == 'name' || readings.first.pos == 'letter') {
+    return shared;
+  }
+  final preferred = latinQuantityForm(word, readings.first);
+  final plain = word.toLowerCase();
+  if (!RegExp(r'^[a-z]+$').hasMatch(plain)) return preferred;
+  final meter = latinScansionQuantity(plain);
+  final example = latinQuantityPatterns[plain];
+  final suffix = plain.length >= 6
+      ? latinQuantityPatterns['-${plain.substring(plain.length - 4)}']
+      : null;
+  final letters = preferred.split('');
+  final alternatives = readings.map((r) => latinQuantityForm(word, r)).toSet();
+  for (var i = 0; i < word.length; i++) {
+    final long = _longVowels[plain[i]];
+    if (long == null || preferred[i] != word[i] || alternatives.any((v) => v[i] != word[i])) {
+      continue;
+    }
+    final index = i + 4 - word.length;
+    final observed = meter?[i];
+    if (observed != null && 'ăĕĭŏŭ'.contains(observed)) continue;
+    if (observed == long || example?[i] == long || (index >= 0 && suffix?[index] == long)) {
+      letters[i] = word[i] == plain[i] ? long : long.toUpperCase();
+    }
+  }
+  return letters.join();
+}
+
+/// Ordered, non-overlapping UTF-16 changes compatible with
+/// crisp_diacritics.TextChange.new. Only the optional overlay is modified.
+/// [offset] is the token's position in the original UTF-16 string, never
+/// a CrispNLP UTF-8 byte offset.
+Iterable<T> latinQuantityChanges<T>(
+  String word,
+  List<LatinReading> readings,
+  T Function(int start, int end, String text) create, {
+  int offset = 0,
+  bool predict = false,
+  LatinReading? choice,
+}) sync* {
+  if (offset < 0) throw RangeError.value(offset, 'offset');
+  final marked = predict
+      ? latinQuantityPrediction(word, readings, choice: choice)
+      : latinQuantityConsensus(word, readings);
+  for (var i = 0; i < word.length; i++) {
+    if (marked[i] != word[i]) yield create(offset + i, offset + i + 1, marked[i]);
+  }
 }

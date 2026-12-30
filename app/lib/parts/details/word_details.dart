@@ -208,6 +208,13 @@ class _WordDetailsState extends State<_WordDetails> {
         if (lemma != null && (!_arabic || !_guessed(part))) (lemma, false),
         (surface, false),
         for (final reading in _latin) (reading.lemma, true),
+        if (familyOf(language) == 'latin') ...[
+          if (lemma != null && part['pos'] != null && wordClassOf(part['pos']!) == 'name')
+            for (final variant in latinNameDictionaryLemmas(lemma)) (variant, true),
+          for (final reading in _latin)
+            if (reading.pos == 'name')
+              for (final variant in latinNameDictionaryLemmas(reading.lemma)) (variant, true),
+        ],
         if (_evidence[i]?.lemma case final lemma?) (lemma, true),
         if (morph != null && morph.proclitics.isNotEmpty)
           (
@@ -523,6 +530,11 @@ class _WordDetailsState extends State<_WordDetails> {
     );
     final introduction = <Widget>[
       if (_latin.isNotEmpty) ..._latinSuggestions(context),
+      if (isLatin &&
+          _latin.isEmpty &&
+          _parts.length == 1 &&
+          ['lemma', 'pos', 'morph', 'gloss'].every((k) => _parts.single[k] == null))
+        if (latinGuessText(_parts.single['text']!) case final guess?) Text(guess),
       for (final hint in hints) LatinHintLine(hint),
       if (hasDiff)
         Padding(

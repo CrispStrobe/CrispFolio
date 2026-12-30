@@ -1,5 +1,6 @@
 import 'fold.dart';
 import 'latin_acrostic.dart';
+import 'latin_case_model.g.dart';
 import 'latin_verbs.dart';
 import 'pack.dart';
 import 'universal.dart';
@@ -23,7 +24,70 @@ bool _hasSeaVocabulary(Layer words) => _seaVocabulary[words] ??= () {
 
 /// Phrase cues stay inside a passage. For lowercase maria only, the
 /// edition vocabulary can break a tie. Standalone lookup stays unchanged.
-List<LatinReading> latinReadingsAt(Pack pack, int token) {
+List<LatinReading> latinReadingsAt(
+  Pack pack,
+  int token, {
+  bool contextModel = true,
+  bool learned = true,
+}) {
+  final prior = _localReadings(pack, token);
+  if (!contextModel || prior.length < 2) return prior;
+  final first = prior.first;
+  if (!const {'noun', 'name', 'adj', 'pron'}.contains(first.pos) ||
+      !first.features.contains('Case=')) {
+    return prior;
+  }
+  final p = pack.passageOf(token);
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  String previous(int n, {bool comma = false}) {
+    if (token - n < pack.start(p)) return '';
+    final gap = after.value(token - n).trim();
+    if (gap.isNotEmpty && !(comma && gap == ',')) return '';
+    return fold(words.value(token - n), 'la');
+  }
+
+  final before = previous(1);
+  final address = previous(1, comma: true);
+  String? target;
+  if (first.pos == 'name' && prior.any((r) => r.features.contains('Case=Voc'))) {
+    // A second-person imperative or a greeting can address any name.
+    final command = address == 'me' && const {'post', 'retro'}.contains(previous(2))
+        ? previous(3)
+        : address;
+    if (const {'o', 'aue', 'salue', 'uade'}.contains(command) ||
+        (command.isNotEmpty &&
+            latinReadings(
+              command,
+            ).any((r) => r.features.contains('Mood=Imp|') && r.features.contains('Person=2')))) {
+      target = 'Voc';
+    }
+  }
+  target ??= latinGovernedCase(before);
+  // Only rank within the first lexical entry. A learned association must
+  // never select a different sense, invent a reading or erase an alternative.
+  final evidence = latinCaseModel[before];
+  if (learned &&
+      target == null &&
+      evidence != null &&
+      evidence.$3 >= 20 &&
+      evidence.$2 * 10 >= 9 * evidence.$3 &&
+      first.pos == 'noun') {
+    target = evidence.$1;
+  }
+  if (target == null || first.features.startsWith('Case=$target|')) return prior;
+  bool matches(LatinReading r) =>
+      r.lemma == first.lemma && r.pos == first.pos && r.features.startsWith('Case=$target|');
+  if (!prior.any(matches)) return prior;
+  return [...prior.where(matches), ...prior.where((r) => !matches(r))];
+}
+
+String? latinGovernedCase(String word) => switch (word) {
+  'ad' || 'per' || 'post' || 'ante' || 'apud' || 'contra' || 'propter' || 'inter' => 'Acc',
+  'a' || 'ab' || 'de' || 'e' || 'ex' || 'cum' || 'sine' || 'pro' => 'Abl',
+  _ => null,
+};
+
+List<LatinReading> _localReadings(Pack pack, int token) {
   final readings = _phraseReadings(pack, token);
   if (readings.length < 2) return readings;
   final first = readings.first;
@@ -463,11 +527,7 @@ bool _compatible(LatinReading r, String pos) => switch (pos) {
 String? _case(List<_Token> tokens, int i) {
   for (final child in tokens) {
     if (child['head'] != i || _relation(child) != 'case') continue;
-    return switch (fold(child['text'] as String, 'la')) {
-      'ad' || 'per' || 'post' || 'ante' || 'apud' || 'contra' || 'propter' || 'inter' => 'Acc',
-      'a' || 'ab' || 'de' || 'e' || 'ex' || 'cum' || 'sine' || 'pro' => 'Abl',
-      _ => null,
-    };
+    return latinGovernedCase(fold(child['text'] as String, 'la'));
   }
   return switch (_relation(tokens[i])) {
     'nsubj' => 'Nom',

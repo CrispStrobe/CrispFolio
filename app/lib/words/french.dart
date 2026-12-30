@@ -1458,6 +1458,10 @@ const french = {
   'An asterisk marks a Latin rule. The original model labels and zero-based head indices appear below.': 'Un astérisque indique une règle latine. Voici les sorties brutes du modèle avec les indices des gouverneurs à partir de 0.',
   'Hide syntax': 'Masquer la syntaxe',
   'In the pattern Name + optional autem + genuit + Name, both names received nsubj. The reader marks the second as object (obj) of the active transitive verb.': 'Dans le schéma nom + autem facultatif + genuit + nom, les deux noms ont reçu nsubj. Le lecteur marque le second comme objet (obj) du verbe transitif actif.',
+  'Include predicted lengths': 'Inclure les longueurs prédites',
+  'Predicted vowel lengths may be wrong.':
+      'Les longueurs de voyelles prédites peuvent être erronées.',
+  'Possible analysis from spelling': 'Analyse possible selon la graphie',
   'Show long vowels': 'Afficher les voyelles longues',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',

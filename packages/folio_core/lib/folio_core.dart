@@ -29,6 +29,8 @@ export 'src/interlinear.dart';
 export 'src/judaeo_arabic.dart';
 export 'src/latin_context.dart';
 export 'src/latin_hints.dart';
+export 'src/latin_hypotheses.dart';
+export 'src/latin_names.dart';
 export 'src/latin_quantity.dart';
 export 'src/latin_verbs.dart';
 export 'src/lemmatizer.dart';

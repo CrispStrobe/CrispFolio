@@ -256,6 +256,33 @@ void main() {
     expect(shelf.installedModels, isEmpty);
   });
 
+  testWidgets('inferred quantities respect a reading choice and keep source text', (tester) async {
+    final shelf = await _open(tester, _Offline(), 'Legimus.', 0);
+    await tapVisible(tester, find.text('Show long vowels'));
+    await tapVisible(tester, find.text('Include predicted lengths'));
+    expect(find.text('Predicted vowel lengths may be wrong.'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Choose a reading for Legimus'));
+    await tapVisible(
+      tester,
+      find
+          .ancestor(
+            of: find.textContaining('lego · verb · perfect'),
+            matching: find.byType(CheckedPopupMenuItem<int>),
+          )
+          .first,
+    );
+    expect(find.text('Lēgimus.'), findsOneWidget);
+    await tapVisible(tester, find.text('Include predicted lengths'));
+    expect(find.text('Lēgimus.'), findsNothing);
+    expect((await shelf.open('book')).passageText(0), 'Legimus.');
+  });
+
+  testWidgets('unknown forms are labeled separately from dictionary readings', (tester) async {
+    await _open(tester, _Offline(), 'Reformulizaverunt.', 0);
+    expect(find.textContaining('Possible analysis from spelling'), findsOneWidget);
+    expect(find.textContaining('reformulizo'), findsOneWidget);
+  });
+
   testWidgets('Long vowel preview keeps punctuation and distinguishes ambiguous quantities', (
     tester,
   ) async {

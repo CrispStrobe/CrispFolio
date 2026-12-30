@@ -86,6 +86,16 @@ Future<Json> _define(Library library, Json a) async {
         if (folded.add(fold(key, 'la'))) keys.add(key);
       }
 
+      final nameLemmas = {
+        words.first,
+        for (final r in readings)
+          if (r.pos == 'name') r.lemma,
+      };
+      for (final lemma in nameLemmas) {
+        for (final variant in latinNameDictionaryLemmas(lemma)) {
+          suggest(variant);
+        }
+      }
       if (folded.contains('adsumo') &&
           !folded.contains('assumo') &&
           _definitionPassages(pack, 'adsumo').isEmpty) {

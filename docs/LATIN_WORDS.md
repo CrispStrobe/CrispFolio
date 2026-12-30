@@ -1,5 +1,7 @@
 # Latin word study
 
+See [Latin analysis across editions](LATIN_PIPELINE.md) for the current model, spelling hypotheses, predicted macrons and six-corpus evaluation.
+
 Tapping *creavit* in Genesis 1:1 suggests *creāvit* from *creo*, perfect
 indicative active, third person singular. The browser and native reader use
 the same offline stem index. A suggestion can also supply a fallback key
@@ -16,9 +18,11 @@ The generator checks both file digests. It selects frequency classes
 A through E for supported paradigms, common inflections in A and B, and
 a small supplement of biblical forms. The supplement includes 23 reviewed
 class F headwords, the class N verb *pertranseo* and the assimilated
-stems of *adsumo*. The generated index has 42,842
+stems of *adsumo*. The regular index has 42,842
 stem records, 158 inflection tables and 481 grammatical labels. The
-reader loads stem groups by initial letter on demand.
+reader loads stem groups by initial letter on demand. The additional
+class F index supplies 10,283 stem records for previously unknown forms.
+See the [name lexicon](LATIN_NAME_LEXICON.md) for the generated name tables.
 
 Open **Latin dictionary** in word study or Lookup to download Whitaker’s
 WORDS. For a previous installation, choose **Update Whitaker's WORDS**
@@ -218,14 +222,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 393,111 (64.2%), including
+tokens (27.4%). The expanded set matched 393,158 (64.2%), including
 347,603 (56.8%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 160 biblical name hints in English,
+Word and sentence study have 160 biblical and four classical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -405,18 +409,18 @@ restored those three matches and preserved all 784 accusative matches.
 These figures describe the development examples for this ambiguity.
 They do not estimate overall Latin grammar accuracy.
 
-### Checking biblical name hints
+### Checking name hints
 
-The CoNLL-U mode of `tool/latin_coverage.dart` reports how often biblical
+The CoNLL-U mode of `tool/latin_coverage.dart` reports how often
 name hints appear in lexical order. The counts below use the r2.14 test
 files linked in the benchmark sections. The labels are used for scoring
 only. A lemma matches if any candidate name agrees after Latin folding.
 
 | Corpus | Hints shown | Tagged as proper names | Proper names with matching lemma |
 |---|---:|---:|---:|
-| PROIEL | 130 | 130 | 125 |
+| PROIEL | 161 | 161 | 156 |
 | Index Thomisticus | 16 | 14 | 11 |
-| Perseus | 0 | 0 | 0 |
+| Perseus | 4 | 4 | 4 |
 
 PROIEL cites *Iacobi* and *Iacobum* under *Iacob* four times in
 Mark 6:3 and Luke 6:14–16. The reader analyzes these forms under
@@ -530,11 +534,11 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 381,667 | 62.3% |
-| Additional WORDS glosses | 218,558 | 35.7% |
-| Combined | 600,225 | 98.0% |
+| Built-in, first reading | 381,714 | 62.3% |
+| Additional WORDS glosses | 218,965 | 35.8% |
+| Combined | 600,679 | 98.1% |
 
-The built-in total includes 18,756 occurrences with a hint from the
+The built-in total includes 18,803 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
 lookup added 2,125 glossed occurrences overall. The expanded name list
 added another 2,246. The people, region and *levi* changes added 408.
@@ -643,6 +647,10 @@ verse scanner and its separate learned hints are unchanged.
 
 ### Checking the preview
 
+The tables below record earlier versions of the shared preview.
+The [new comparison](LATIN_PIPELINE.md#vowels-and-interoperability)
+also tests **Include predicted lengths**.
+
 Use local copies of the [Hypotactic books](HEXAMETER.md#latin-quantity-review)
 by David Chamberlain (CC BY 4.0) and the [Gutenberg edition of D’Ooge’s
 Latin for Beginners](https://www.gutenberg.org/ebooks/18251).
@@ -718,8 +726,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
-yielded candidates for 604,463 of 612,221 tokens (98.7%) and 42,110 of
-46,396 distinct forms. Of all tokens, 304,120 had multiple candidates.
+yielded candidates for 605,079 of 612,221 tokens (98.8%) and 42,529 of
+46,396 distinct forms. Of all tokens, 304,483 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -753,10 +761,10 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,810 / 14,091 | 98.0% |
-| First lemma matches | 12,553 / 14,091 | 89.1% |
-| Any lemma matches | 13,360 / 14,091 | 94.8% |
-| One candidate matches lemma and every selected annotation | 6,324 / 9,834 | 64.3% |
+| At least one candidate | 13,822 / 14,091 | 98.1% |
+| First lemma matches | 12,561 / 14,091 | 89.1% |
+| Any lemma matches | 13,369 / 14,091 | 94.9% |
+| One candidate matches lemma and every selected annotation | 6,330 / 9,834 | 64.4% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values
@@ -766,6 +774,10 @@ biblical material. Contextual ranking, dependency parsing and performance
 on other genres each need separate evaluation.
 
 ## Contextual ranking in sentence study
+
+The comparison below records the earlier lexical baseline. See the
+[current context-first measurement](LATIN_PIPELINE.md#measurements) for
+the expanded index and the combined syntax and context results.
 
 After **Predict syntax**, the reader ranks the offline readings of each
 ambiguous word that exactly matches the model’s text and UTF-8 byte range.

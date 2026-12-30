@@ -1,5 +1,6 @@
 import 'fold.dart';
 import 'latin_names.dart';
+import 'latin_rare.g.dart';
 import 'latin_verbs.g.dart';
 
 /// Candidate readings, never saved as supplied annotation. Quantity marks
@@ -65,6 +66,11 @@ class _Bucket {
 
 final _buckets = {
   for (final rows in latinStemRows.split('\n\n'))
+    if (rows.isNotEmpty) fold(rows[0], 'la'): _Bucket(rows),
+};
+
+final _rareBuckets = {
+  for (final rows in latinRareRows.split('\n\n'))
     if (rows.isNotEmpty) fold(rows[0], 'la'): _Bucket(rows),
 };
 
@@ -399,13 +405,18 @@ Map<String, Set<LatinReading>> _nominalIndex() {
 /// Query only stem/ending splits licensed by Whitaker's WORDS. Keep
 /// ambiguity, ordered by dictionary frequency, and prefer direct readings
 /// over analyses obtained by splitting off an enclitic.
-List<LatinReading> latinReadings(String word) => _readings(word);
+List<LatinReading> latinReadings(String word, {bool includeRare = true}) =>
+    _readings(word, null, includeRare);
 
-List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? onMatch]) {
+List<LatinReading> _readings(
+  String word, [
+  void Function(LatinReading, _Stem)? onMatch,
+  bool includeRare = true,
+]) {
   final surface = fold(word, 'la');
   if (surface.isEmpty || surface.length > 48) return const [];
   final readings = <LatinReading, int>{};
-  void match(String text, Map<LatinReading, int> target) {
+  void match(String text, Map<LatinReading, int> target, {bool rare = false}) {
     if (text.isEmpty) return;
     for (final reading in _additionalNominals[text] ?? const <LatinReading>{}) {
       // Preserve the usual geographical reading without phrase evidence.
@@ -414,9 +425,10 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
     for (final reading in _irregularVerbs[text] ?? const <LatinReading>{}) {
       target[reading] = 65;
     }
-    final bucket = _buckets[text[0]];
+    final buckets = rare ? _rareBuckets : _buckets;
+    final bucket = buckets[text[0]];
     for (var split = text.length; split >= 0; split--) {
-      final stems = split == 0 ? _buckets[' '] : bucket;
+      final stems = split == 0 ? buckets[' '] : bucket;
       final entries = stems?.index[text.substring(0, split)];
       if (entries == null) continue;
       final ending = text.substring(split);
@@ -497,6 +509,19 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
         match(base, readings);
         if (readings.isEmpty) _contractedPerfect(base, readings, onMatch);
         break;
+      }
+    }
+  }
+  // Check rare records last so existing direct, contracted and enclitic
+  // readings keep the same candidates and order.
+  if (includeRare && readings.isEmpty) {
+    match(surface, readings, rare: true);
+    if (readings.isEmpty) {
+      for (final suffix in const ['que', 'ue', 'ne']) {
+        if (surface.endsWith(suffix) && surface.length > suffix.length + 1) {
+          match(surface.substring(0, surface.length - suffix.length), readings, rare: true);
+          break;
+        }
       }
     }
   }
@@ -609,7 +634,10 @@ Iterable<String> latinInfinitives(String lemma, {String? word}) sync* {
   }
   final candidates = <String, int>{};
   for (final initial in {key[0], if (key == 'sum') ' '}) {
-    for (final entry in _buckets[initial]?.byLemma[key] ?? const <_Stem>[]) {
+    for (final entry
+        in _buckets[initial]?.byLemma[key] ??
+            _rareBuckets[initial]?.byLemma[key] ??
+            const <_Stem>[]) {
       for (final forms in _tables[entry.table].values) {
         for (final (suffix, id) in forms) {
           final label = _labels[id];

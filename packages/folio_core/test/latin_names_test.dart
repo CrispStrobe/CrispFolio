@@ -2,6 +2,41 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('generated names inflect beyond the Vulgate name inventory', () {
+    for (final (form, lemma, features) in [
+      ('Ciceronem', 'Cicero', 'Case=Acc|Number=Sing|Gender=Masc'),
+      ('Cæsare', 'Caesar', 'Case=Abl|Number=Sing|Gender=Masc'),
+      ('Virgilio', 'Vergilius', 'Case=Dat|Number=Sing|Gender=Masc'),
+      ('Virgili', 'Vergilius', 'Case=Voc|Number=Sing|Gender=Masc'),
+      ('Romae', 'Roma', 'Case=Loc|Number=Sing|Gender=Fem'),
+    ]) {
+      final names = latinNames(fold(form, 'la'));
+      expect(
+        names.any((reading) => reading.lemma == lemma && reading.features == features),
+        isTrue,
+      );
+    }
+    final readings = latinReadings('Ciceronem');
+    expect(latinNameHints(readings, 'de', pos: 'name').single.gloss, contains('Beiname'));
+    expect(latinNameHints(readings, 'fr', pos: 'name').single.gloss, startsWith('Cicéron'));
+    expect(latinNames(fold('Vergilie', 'la')), isEmpty);
+    expect(latinNames(fold('Vergiliii', 'la')), isEmpty);
+  });
+
+  test('name gloss and article metadata share spelling and lexical records', () {
+    final entry = latinNameEntries('Antiochea').single;
+    expect(entry.lemma, 'Antiochia');
+    expect(entry.entityClass, 'city');
+    expect(entry.genders, ['Fem']);
+    expect(entry.articles['georges'], '003468');
+    expect(latinNameSources[entry.source]?.licence, 'AGPL-3.0-only');
+    expect(latinNameDictionaryLemmas('Virgilius'), ['Vergilius']);
+    final joseph = latinNames(fold('Joseph', 'la')).single;
+    expect(joseph.features, isEmpty);
+    final philippi = latinNames(fold('Philippi', 'la'));
+    expect(philippi.map((r) => r.lemma).toSet(), {'Philippus', 'Philippi'});
+  });
+
   test('Herodias has a feminine oblique stem separate from Herod', () {
     for (final (word, c) in [
       ('Herodias', 'Nom'),

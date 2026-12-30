@@ -90,6 +90,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
   final _chosen = <int, LatinReading>{};
   bool _open = false;
   bool _quantities = false;
+  bool _predicted = false;
   bool _glosses = false;
   PackInfo? _dictionaryInfo;
   Future<Pack>? _dictionary;
@@ -156,8 +157,17 @@ class _LatinSentenceState extends State<_LatinSentence> {
               FilterChip(
                 label: Text(tr('Show long vowels')),
                 selected: _quantities,
-                onSelected: (value) => setState(() => _quantities = value),
+                onSelected: (value) => setState(() {
+                  _quantities = value;
+                  _predicted = false;
+                }),
               ),
+              if (_quantities)
+                FilterChip(
+                  label: Text(tr('Include predicted lengths')),
+                  selected: _predicted,
+                  onSelected: (value) => setState(() => _predicted = value),
+                ),
               FilterChip(
                 label: Text(tr('Glosses')),
                 selected: _glosses,
@@ -174,7 +184,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
           ),
           if (_glosses && !ShelfScope.of(context).has('whitaker-la'))
             const LatinDictionaryDownloads(),
-          if (_quantities) SelectableText(_preview(span), style: theme.titleMedium),
+          if (_quantities && !_predicted) SelectableText(_preview(span), style: theme.titleMedium),
           if (model != null) ...[
             _Prediction(
               PassageNlp.text(widget.source.language, () => span.text),
@@ -195,13 +205,23 @@ class _LatinSentenceState extends State<_LatinSentence> {
 
   // Keep the original sentence for prediction and byte offsets. Only the
   // preview uses quantity marks, including when a model reorders readings.
-  String _preview(_LatinSpan span) {
+  String _preview(_LatinSpan span, [Map<int, List<LatinReading>>? ordered]) {
     final words = _pack.layer('text')!, after = _pack.layer('after')!;
     final preview = StringBuffer(span.lead);
     for (var t = span.from; t < span.to; t++) {
       final word = words.value(t);
+      final candidates = ordered?[t] ?? _candidates(t);
+      final annotated =
+          !isGuessed(_pack.info) &&
+          !isAnalysisTakenOver(_pack.info) &&
+          (_pack.layer('guess')?.value(t) ?? '').isEmpty &&
+          ['lemma', 'pos', 'morph'].any((layer) => (_pack.layer(layer)?.value(t) ?? '').isNotEmpty);
       preview
-        ..write(latinQuantityConsensus(word, _candidates(t)))
+        ..write(
+          ordered == null || annotated
+              ? latinQuantityConsensus(word, candidates)
+              : latinQuantityPrediction(word, candidates, choice: _chosen[t]),
+        )
         ..write(t + 1 == span.to ? span.tail : after.value(t));
     }
     return preview.toString();
@@ -243,6 +263,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     final words = _pack.layer('text')!, after = _pack.layer('after')!;
     var byte = utf8.encode(span.lead).length;
     final rows = <Widget>[];
+    final previewReadings = <int, List<LatinReading>>{};
     for (var token = span.from; token < span.to; token++) {
       final word = words.value(token);
       final end = byte + utf8.encode(word).length;
@@ -251,8 +272,27 @@ class _LatinSentenceState extends State<_LatinSentence> {
       final ordered = i != null && tokens != null && tokens[i]['text'] == word
           ? rankLatinReadings(readings, tokens, i)
           : readings;
+      if (_predicted) previewReadings[token] = ordered;
       rows.add(_word(context, token, ordered, !identical(ordered, readings), dictionary));
       byte = end + utf8.encode(after.value(token)).length;
+    }
+    if (_predicted) {
+      rows.insert(
+        0,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              tr('Predicted vowel lengths may be wrong.'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            SelectableText(
+              _preview(span, previewReadings),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ],
+        ),
+      );
     }
     return rows;
   }
@@ -386,7 +426,10 @@ class _LatinSentenceState extends State<_LatinSentence> {
                     ),
                   ),
               ] else if (supplied.isEmpty)
-                Text(tr('No analysis available.'), style: theme.textTheme.bodySmall),
+                Text(
+                  latinGuessText(word) ?? tr('No analysis available.'),
+                  style: theme.textTheme.bodySmall,
+                ),
             ],
           ),
         ),

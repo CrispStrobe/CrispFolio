@@ -98,6 +98,26 @@ class LatinDictionaryDownloads extends StatelessWidget {
   }
 }
 
+/// Only for words with no dictionary or editorial reading. Never use a
+/// hypothetical lemma as a dictionary key or as a source of vowel lengths.
+String? latinGuessText(String word) {
+  final guesses = latinHypotheses(word);
+  if (guesses.isEmpty) return null;
+  final lines = <String>{};
+  for (final g in guesses) {
+    final r = g.reading;
+    lines.add(
+      [
+        if (g.variant != null) g.variant!,
+        r.lemma,
+        trGrammar(explainWordClass(r.pos)),
+        if (r.features.isNotEmpty) trGrammar(explainFeatures(r.features)),
+      ].join(' · '),
+    );
+  }
+  return [tr('Possible analysis from spelling'), ...lines].join('\n');
+}
+
 /// Opening the external dictionary is always an explicit action.
 /// Only the numeric article fragment is added to the fixed site address.
 class LatinHintLine extends StatelessWidget {
