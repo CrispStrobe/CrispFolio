@@ -51,6 +51,9 @@ def validate(r):
         for p in r["pages"]:
             if (not isinstance(p["revision"],int) or p["revision"]<1 or p["url"]!=page_url(p["title"],p["revision"],host) or p["history"]!=history_url(p["title"],host) or not re.fullmatch(r"[a-f0-9]{64}",p["sha256"]) or p["words"]<minimum_words(p.get("selection")) or p["blocks"]<1):raise ValueError("unverified page pin")
         structure=r.get("source_structure",{})
+        if structure.get("source_address_scheme")=="beeri-talmud-chapter-layout":
+            from otzar_beeri import validate_row
+            validate_row(r)
         if structure.get("source_address_scheme") in {"beeri-chapter-layout-group","zuckermandel-chapter-printed-halakhah"}:
             from otzar_tosefta import validate_row
             validate_row(r)
@@ -73,6 +76,10 @@ def download(rows,output):
         from otzar_tosefta import verify_beeri_grant
         if any(g!=grants[0] for g in grants):raise ValueError("conflicting file-level grants")
         verify_beeri_grant(grants[0])
+    t_grants=[g for r in rows for g in (r.get("source_structure") or {}).get("file_grants",[])]
+    if t_grants:
+        from otzar_beeri import verify_grants
+        verify_grants(t_grants)
     author_checks={}
     for r in rows:
         if r.get("author_evidence"):

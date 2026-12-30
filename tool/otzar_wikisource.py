@@ -344,6 +344,9 @@ def tosefta_halakhot(rendered):
     return out
 
 def extract(rendered,selection=None):
+    if selection and selection.get("kind")=="beeri-talmud":
+        from otzar_beeri import select
+        return select(rendered,selection)
     if selection and selection.get("kind") in {"zuck-numbered", "zuck-heading"}:
         from otzar_tosefta import zuck_select
         return zuck_select(rendered,selection)
