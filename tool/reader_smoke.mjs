@@ -76,9 +76,14 @@ try {
   await expectText('Arabic ChainBank 1.3');
   await expectText('Arabic WordNet 4.1');
   await tap(/^Clear$/);
+  await expectText('Downloaded and recent');
+  // End the previous Flutter editing session before focusing the filter
+  // again. Chromium on macOS otherwise types into its detached overlay.
+  await page.keyboard.press('Tab');
   console.log('Arabic downloads found by source name');
   const installLane = async () => {
     await filter(/Filter library/, 'lane');
+    await expectText('Download Lane');
     await tap(/^Download Lane/);
     await expectText('More about Lane', 180000);
   };
@@ -127,7 +132,7 @@ try {
   await tap(/Model catalogue/);
   await filter(/Search models/, 'ugarit');
   await expectText('UGARIT grc-alignment');
-  await page.keyboard.press('Control+a');
+  await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('nlp-ar-v3-tafsir-encoder', {delay: 75});
   await expectText('CrispNLP v3 (Qurʾanic Arabic, contextual)');
   await expectText('Requires the CrispNLP helper');
@@ -138,7 +143,7 @@ try {
     ['expanded', 'expanded POS'],
     ['clitics', 'clitics'],
   ]) {
-    await page.keyboard.press('Control+a');
+    await page.keyboard.press('ControlOrMeta+a');
     await page.keyboard.type('nlp-he-v3-biblical-' + variant, {delay: 65});
     await expectText('CrispNLP v3 (Biblical Hebrew, ' + label + ')');
     await expectText('Requires the CrispNLP helper');
@@ -190,7 +195,10 @@ try {
       await expectText('Independent parallel panes', 15000);
       assert.match(await tree(), other);
       const current = page.getByRole('menuitemcheckbox', {checked: true});
-      await current.click({force: true, timeout: 5000});
+      // Flutter exposes its semantics before the opening transition
+      // finishes. Let Playwright check stability and pointer hit testing.
+      await page.waitForTimeout(400);
+      await current.click({timeout: 10000});
       await current.waitFor({state: 'hidden', timeout: 5000});
       await page.waitForTimeout(400);
     }

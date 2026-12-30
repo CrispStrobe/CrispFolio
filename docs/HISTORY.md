@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Pages published [`d752009b`](https://github.com/CrispStrobe/CrispFolio/commit/d752009b8b74596c602e4bcfdd31218a8d8f1675)
+  with the build time 2026-12-30 13:38:33 UTC. Chromium opened both edition
+  menus in Genesis 1:1, displayed the parse of *creavit* in both views and
+  showed the root و س ع and verb features of يتسع in al-Munqidh 1.8.
+  The live manifest check verified 262 files and a catalogue of 86 models.
+
 - Both edition titles in a paired reader are tested by clicking their text.
   The word pane puts learning and customization beside the word and groups
   usage, search, study and editing on one line. Passage and translation

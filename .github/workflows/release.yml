@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       replay_upgrade:
-        description: 'With deploy_web off and verify_reader on, replay the last Pages upgrade without rebuilding'
+        description: 'With deploy_web off and verify_reader on, test the live reader and replay upgrades without rebuilding'
         type: boolean
         default: false
       build_cli:
@@ -114,10 +114,10 @@ jobs:
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
   measure:
-    name: Measure deployed reader without publishing
+    name: Verify deployed reader without publishing
     if: github.event_name == 'workflow_dispatch' && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -132,16 +132,26 @@ jobs:
           test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
-          # Only the two shells and one reading fixture are needed. Leave
+          # Only reader shells and one reading fixture are needed. Leave
           # the text archives and other published sources on the server.
           current="$RUNNER_TEMP/current-reader"
           previous="$RUNNER_TEMP/previous-reader"
           git clone -q --depth=2 -b gh-pages --filter=blob:none --no-checkout \
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$current"
-          git -C "$current" sparse-checkout set --no-cone '/*' '!/sources/' '!/readings/*' \
+          git -C "$current" sparse-checkout set --no-cone '/*' '!/sources/' '!/readings/*' '/readings/update/' \
             '/readings/v1/' '!/readings/v1/*' '/readings/v1/manifest.json' '/readings/v1/munqidh.folio.gz'
           git -C "$current" checkout -q --detach HEAD
           git -C "$current" worktree add -q --detach "$previous" HEAD^
+          # Check the revision actually served by Pages, even when main
+          # has since advanced with tests or catalogue receipts.
+          revision=$(node -p "require(process.argv[1]).commit" "$current/version.json")
+          nice -n 10 node tool/reader_smoke.mjs https://crispstrobe.github.io/CrispFolio/ "$revision"
+          if [[ -f "$current/readings/update/recover.mjs" ]]; then
+            legacy=c5a2e61184267a20fa842c5c710c891c1abd85cb
+            git -C "$current" fetch -q --depth=1 --filter=blob:none origin "$legacy"
+            git -C "$current" worktree add -q --detach "$RUNNER_TEMP/legacy-reader" "$legacy"
+            nice -n 10 node tool/reader_recovery.mjs "$current" "$RUNNER_TEMP/legacy-reader"
+          fi
           published=0
           nice -n 10 node tool/reader_upgrade.mjs "$current" "$previous" || published=$?
           # Test pending worker changes on the same fixtures, without a
