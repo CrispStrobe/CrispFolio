@@ -2,6 +2,61 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('peoples have noun and adjective forms distinct from their regions', () {
+    for (final (word, lemma, grammar, noun, adj) in [
+      ('ASSYRIORVM', 'assyrius', 'Case=Gen|Number=Plur', 'Assyrer', 'assyrisch'),
+      ('Chaldaeis', 'chaldaeus', 'Case=Dat|Number=Plur', 'Chaldäer', 'chaldäisch'),
+      ('Chaldæis', 'chaldaeus', 'Case=Abl|Number=Plur', 'Chaldäer', 'chaldäisch'),
+      ('Ægyptium', 'aegyptius', 'Case=Acc|Number=Sing', 'Ägypter', 'ägyptisch'),
+    ]) {
+      final readings = latinReadings(word);
+      expect(
+        readings
+            .where((r) => r.lemma == lemma && r.features.contains(grammar))
+            .map((r) => r.pos)
+            .toSet(),
+        unorderedEquals(['noun', 'adj']),
+        reason: word,
+      );
+      expect(readings.where((r) => r.pos == 'name'), isEmpty);
+      expect(
+        latinWordHints(word, 'de', readings).map((h) => h.gloss),
+        unorderedEquals([noun, adj]),
+      );
+      expect(latinWordHints(word, 'de', readings, pos: 'adj').single.gloss, adj);
+    }
+    expect(
+      latinWordHints('Chaldæam', 'en', latinReadings('Chaldæam')).first.gloss,
+      'Chaldea, a region',
+    );
+    expect(
+      latinWordHints('Assyria', 'fr', latinReadings('Assyria'), pos: 'name').single.gloss,
+      'Assyrie, région',
+    );
+    expect(latinWordHints('Ægypti', 'en', latinReadings('Ægypti')).single.gloss, 'Egypt');
+  });
+
+  test('Levi and the two adjective senses survive spelling and quantity variants', () {
+    expect(latinReadings('Levi').first.pos, 'name');
+    for (final form in ['levi', 'leui']) {
+      final readings = latinReadings(form);
+      expect(readings.first.lemma, 'levis');
+      expect(latinWordHints(form, 'en', readings).map((h) => h.article), [
+        '029057',
+        '029056',
+        null,
+      ]);
+      expect(latinWordHints(form, 'de', readings, pos: 'name').single.lemma, 'Levi');
+    }
+    for (final (word, article) in [
+      ('lēvi', '029056'),
+      ('le\u0304vi', '029056'),
+      ('lĕvi', '029057'),
+    ]) {
+      expect(latinWordHints(word, 'en', latinReadings(word), pos: 'adj').single.article, article);
+    }
+  });
+
   test('personal names, peoples and regions retain distinct lemmas and meanings', () {
     for (final (word, lemma, gloss) in [
       ('Philisthiim', 'Philisthiim', 'Philistines'),
@@ -266,9 +321,6 @@ void main() {
       ('Nicanoris', 'Nicanor', 'Case=Gen|Number=Sing'),
       ('Sodomorum', 'Sodoma', 'Case=Gen|Number=Plur'),
       ('Moabitarum', 'Moabita', 'Case=Gen|Number=Plur'),
-      ('ASSYRIORVM', 'Assyrius', 'Case=Gen|Number=Plur'),
-      ('Chaldaeis', 'Chaldæus', 'Case=Dat|Number=Plur'),
-      ('Chaldæis', 'Chaldæus', 'Case=Abl|Number=Plur'),
       ('Jeremiam', 'Jeremias', 'Case=Acc|Number=Sing'),
       ('Ioannem', 'Joannes', 'Case=Acc|Number=Sing'),
       ('Israëli', 'Israël', 'Case=Dat|Number=Sing'),

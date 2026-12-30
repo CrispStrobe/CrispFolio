@@ -141,6 +141,9 @@ const _names = <String, (String, String, String, String?)>{
     'Manassé, personne ou tribu',
     null,
   ),
+  'Levi': ('Levi, a person or tribe', 'Levi, Person oder Stamm', 'Lévi, personne ou tribu', null),
+  'Assyria': ('Assyria, a region', 'Assyrien, Gebiet', 'Assyrie, région', '004975'),
+  'Chaldæa': ('Chaldea, a region', 'Chaldäa, Gebiet', 'Chaldée, région', '009074'),
   'Joab': ('Joab, a personal name', 'Joab, Personenname', 'Joab, nom de personne', null),
   'Galaad': (
     'Gilead, a person or region',
@@ -302,6 +305,8 @@ const _glosses = <String, (String, String, String, String?)>{
     '053006',
   ),
   'alteruter': ('one or the other', 'einer von beiden', 'l’un ou l’autre', '002355'),
+  'aegyptus': ('Egypt', 'Ägypten', 'Égypte', '001310'),
+  'aegyptiacus': ('Egyptian', 'ägyptisch', 'égyptien', null),
   'mare': ('sea', 'Meer', 'mer', '030587'),
   'haereo': ('cling, be stuck', 'haften, feststecken', 'adhérer, rester fixé', '022637'),
   'heres': ('heir, heiress', 'Erbe, Erbin', 'héritier, héritière', '023041'),
@@ -649,6 +654,14 @@ const latinAmbiguousVerbs = {'dico', 'lego', 'appello', 'volo'};
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
+  'levisLight': ('lĕvis', 'light, slight', 'leicht, gering', 'léger, faible', '029057'),
+  'levisSmooth': ('lēvis', 'smooth, polished', 'glatt, poliert', 'lisse, poli', '029056'),
+  'aegyptiusNoun': ('Ægyptius', 'an Egyptian', 'Ägypter', 'Égyptien', '001309'),
+  'aegyptiusAdj': ('Ægyptius', 'Egyptian', 'ägyptisch', 'égyptien', '001309'),
+  'assyriusNoun': ('Assyrius', 'an Assyrian', 'Assyrer', 'Assyrien', '004976'),
+  'assyriusAdj': ('Assyrius', 'Assyrian', 'assyrisch', 'assyrien', '004976'),
+  'chaldaeusNoun': ('Chaldæus', 'a Chaldean', 'Chaldäer', 'Chaldéen', null),
+  'chaldaeusAdj': ('Chaldæus', 'Chaldean', 'chaldäisch', 'chaldéen', null),
   'mariaSeas': ('mare', 'seas', 'Meere', 'mers', '030587'),
   'judaeusNoun': ('Judæus', 'Jew or Judean', 'Jude oder Judäer', 'Juif ou Judéen', null),
   'judaeusAdj': ('Judæus', 'Jewish or Judean', 'jüdisch oder judäisch', 'juif ou judéen', null),
@@ -695,10 +708,24 @@ List<LatinHint> latinClassHints(String word, String lemma, String? pos, String l
   if (key == 'mare' && fold(word, 'la') == 'maria' && (pos == 'noun' || pos == null)) {
     return _localizedSenses(['mariaSeas'], language);
   }
-  if (key != 'iudaeus' && key != 'iudaei') return const [];
+  if (key == 'leuis' && (pos == 'adj' || pos == null)) {
+    final marked = word.toLowerCase();
+    return _localizedSenses([
+      if (!marked.startsWith('lē') && !marked.startsWith('le\u0304')) 'levisLight',
+      if (!marked.startsWith('lĕ') && !marked.startsWith('le\u0306')) 'levisSmooth',
+    ], language);
+  }
+  final family = switch (key) {
+    'iudaeus' || 'iudaei' => 'judaeus',
+    'aegyptius' || 'aegyptii' => 'aegyptius',
+    'assyrius' || 'assyrii' => 'assyrius',
+    'chaldaeus' || 'chaldaei' => 'chaldaeus',
+    _ => null,
+  };
+  if (family == null) return const [];
   return _localizedSenses([
-    if (pos == null || pos == 'noun') 'judaeusNoun',
-    if ((pos == null || pos == 'adj') && key == 'iudaeus') 'judaeusAdj',
+    if (pos == null || pos == 'noun') '${family}Noun',
+    if ((pos == null || pos == 'adj') && key.endsWith('us')) '${family}Adj',
   ], language);
 }
 
@@ -707,7 +734,7 @@ List<LatinHint> latinClassHints(String word, String lemma, String? pos, String l
 String? latinSenseForReading(String word, LatinReading reading, String language) {
   final lemma = reading.lemma;
   final specific = latinClassHints(word, lemma, reading.pos, language);
-  if (specific.isNotEmpty) return specific.single.gloss;
+  if (specific.isNotEmpty) return specific.map((hint) => hint.gloss).join(' / ');
   if (lemma == 'intra' && reading.pos == 'adv' && reading.features == 'Degree=Cmp') {
     return _localizedSenses(['interiusAdv'], language).single.gloss;
   }
@@ -744,7 +771,12 @@ List<LatinHint> latinWordHints(
   if (lemma != null) {
     final specific = latinClassHints(word, lemma, pos, language);
     if (specific.isNotEmpty) return specific;
-  } else if (surface == 'maria' || surface.startsWith('iudae')) {
+  } else if (surface == 'maria' ||
+      surface.startsWith('leu') ||
+      surface.startsWith('iudae') ||
+      surface.startsWith('aegypti') ||
+      surface.startsWith('assyri') ||
+      surface.startsWith('chaldae')) {
     final specific = <LatinHint>{
       for (final r in readings)
         if (pos == null || r.pos == pos) ...latinClassHints(word, r.lemma, r.pos, language),

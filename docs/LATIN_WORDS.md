@@ -171,14 +171,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 387,729 (63.3%), including
-345,489 (56.4%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 388,789 (63.5%), including
+346,457 (56.6%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 63 biblical name hints in English,
+Word and sentence study have 66 biblical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -244,6 +244,27 @@ reading. These examples informed the change. The counts measure which
 tokens receive name hints, not whether the reader always chooses the
 correct noun or adjective. Perseus has no examples for this list.
 
+### Peoples, regions and ambiguous names
+
+In Exodus 2:11, *virum ægyptium* means “an Egyptian man”. The adjective
+agrees with *virum*. In Exodus 2:12, *Ægyptium* stands alone for “an
+Egyptian”. Both analyses remain available. The reader uses the noun and
+adjective paradigms in WORDS for *Aegyptius* and *Chaldaeus*. For
+*Assyrius* it adds the regular adjective alongside the WORDS noun.
+*Assyria* and *Chaldæa* have separate place entries. PROIEL tags three
+forms of *Aegyptius* as nouns, while Perseus tags one as a proper name.
+These labels illustrate the limits of a single default analysis.
+
+*Levi* can name a person or tribe. Lowercase *levi* and *leui* favor
+the adjective. *Tribu Levi* favors the name regardless of capitalization,
+and *levi motu* in 2 Samuel 20:8 favors an ablative adjective. Word study
+distinguishes [*lĕvis*, light](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_029057)
+from [*lēvis*, smooth](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_029056)
+when the text marks the first vowel. Otherwise it offers both meanings.
+The lexical first lemma improved by one in PROIEL (*leui imbre*) and
+one in Perseus (*aura illa levi*, now 7,746 of 9,120). These two examples
+informed the rule. The contextual benchmarks below predate this change.
+
 ## Sentence glosses
 
 Open **Study this sentence** and select **Glosses**. A supplied edition
@@ -278,15 +299,16 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 376,279 | 61.5% |
-| Additional WORDS glosses | 219,263 | 35.8% |
-| Combined | 595,542 | 97.3% |
+| Built-in, first reading | 377,339 | 61.6% |
+| Additional WORDS glosses | 218,611 | 35.7% |
+| Combined | 595,950 | 97.3% |
 
-The built-in total includes 14,555 occurrences with a hint from the
+The built-in total includes 14,636 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
 lookup added 2,125 glossed occurrences overall. The expanded name list
-added another 2,246. The coverage tool now
-groups analyzed words that lack a gloss by the first lemma and word
+added another 2,246. The people, region and *levi* changes added 408.
+The coverage tool ranks the original capitalization and counts distinct
+forms case-insensitively. It groups analyzed words that lack a gloss by the first lemma and word
 class. The separate list of missing forms counts words with no analysis.
 
 This measures availability using unannotated lexical order, before
@@ -431,7 +453,7 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
 yielded candidates for 604,412 of 612,221 tokens (98.7%) and 42,094 of
-46,396 distinct forms. Of all tokens, 304,024 had multiple candidates.
+46,396 distinct forms. Of all tokens, 304,026 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -466,7 +488,7 @@ missing lemmas and non-integer IDs.
 | Measure | Count | Rate |
 |---|---:|---:|
 | At least one candidate | 13,807 / 14,091 | 98.0% |
-| First lemma matches | 12,549 / 14,091 | 89.1% |
+| First lemma matches | 12,550 / 14,091 | 89.1% |
 | Any lemma matches | 13,357 / 14,091 | 94.8% |
 | One candidate matches lemma and every selected annotation | 6,320 / 9,834 | 64.3% |
 

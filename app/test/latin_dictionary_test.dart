@@ -6,6 +6,19 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Exodus ranks the agreeing adjective before the Egyptian noun', (tester) async {
+    const source = 'virum ægyptium percutientem quemdam';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'EXO 2:11', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/EXO.2.11');
+    await tapWord(tester, 'ægyptium');
+    final adj = find.text('Ægyptius · Egyptian');
+    final noun = find.text('Ægyptius · an Egyptian');
+    expect(tester.getTopLeft(adj).dy, lessThan(tester.getTopLeft(noun).dy));
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Matthew opens the tribe and personal name hint from Manassen offline', (
     tester,
   ) async {

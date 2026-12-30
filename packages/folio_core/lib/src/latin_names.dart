@@ -267,6 +267,8 @@ Map<String, List<LatinNameReading>> _index() {
     'Idumæ',
     'Mari',
     'Syri',
+    'Assyri',
+    'Chaldæ',
     'Galgal',
     'Ramath',
     'Mesopotami',
@@ -323,12 +325,9 @@ Map<String, List<LatinNameReading>> _index() {
   add('Jerosolymorum', 'Jerosolyma', 'Gen', 'Plur');
 
   for (final stem in const [
-    'Assyri',
-    'Chaldæ',
     'Amorrhæ',
-    'Ægypti',
-    // WORDS already supplies Judaeus as both noun and adjective.
-    // The region Judaea keeps its own name paradigm above.
+    // Peoples with separate noun and adjective readings use the
+    // regular paradigms. Regions retain their own names above.
     'Philisthæ',
     'Chananæ',
     'Jebusæ',

@@ -44,12 +44,15 @@ Future<void> main(List<String> args) async {
       final meaning = readings.length == 1 ? readings.single.pos : 'ambiguous';
       setim.update(meaning, (n) => n + 1, ifAbsent: () => 1);
     }
-    counts.update(word, (n) => n + 1, ifAbsent: () => 1);
+    // Rank the spelling the reader sees (Levi vs levi). Report distinct
+    // forms and misses case-insensitively as in earlier benchmarks.
+    counts.update(words.value(t), (n) => n + 1, ifAbsent: () => 1);
   }
   stdout.writeln('Setim by occurrence: $setim');
   stdout.writeln('Maria with mare first: ${seas.length}/$maria at ${seas.join(", ")}');
-  var hit = 0, forms = 0, multiple = 0, hints = 0, links = 0;
-  final missing = <String>[];
+  var hit = 0, multiple = 0, hints = 0, links = 0;
+  final forms = <String>{};
+  final misses = <String, int>{};
   final unglossed = <String, int>{};
   for (final MapEntry(key: word, value: count) in counts.entries) {
     final readings = latinReadings(word);
@@ -71,10 +74,10 @@ Future<void> main(List<String> args) async {
     if (matches.isNotEmpty) hints += count;
     if (matches.any((hint) => hint.article != null)) links += count;
     if (readings.isEmpty) {
-      missing.add(word);
+      misses.update(word.toLowerCase(), (n) => n + count, ifAbsent: () => count);
     } else {
       hit += count;
-      forms++;
+      forms.add(word.toLowerCase());
       if (readings.length > 1) multiple += count;
     }
   }
@@ -91,12 +94,12 @@ Future<void> main(List<String> args) async {
   stdout.writeln(
     'Analyzed tokens without glosses by first lemma: ${gaps.take(30).map((e) => "${e.key} ${e.value}").join(", ")}',
   );
-  missing.sort((a, b) => counts[b]!.compareTo(counts[a]!));
+  final missing = misses.keys.toList()..sort((a, b) => misses[b]!.compareTo(misses[a]!));
   stdout.writeln(
-    'Tokens with candidates $hit/${book.tokenCount} · distinct forms $forms/${counts.length} · multiple candidates $multiple',
+    'Tokens with candidates $hit/${book.tokenCount} · distinct forms ${forms.length}/${forms.length + misses.length} · multiple candidates $multiple',
   );
   stdout.writeln(
-    'Most frequent misses: ${missing.take(30).map((w) => "$w (${counts[w]})").join(", ")}',
+    'Most frequent misses: ${missing.take(30).map((w) => "$w (${misses[w]})").join(", ")}',
   );
 }
 

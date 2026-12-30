@@ -47,6 +47,18 @@ class _Bucket {
         table: int.parse(row.substring(space + 2, at)),
       ));
     }
+    // WORDS supplies only the noun Assyrius. Add the regular adjective
+    // after it, using the same inflections as Aegyptiacus.
+    final assyrian = out['assyri'];
+    if (assyrian != null) {
+      final model = out['aegyptiac']!.firstWhere((e) => e.lemma == 'aegyptiacus');
+      assyrian.add((
+        stem: 'assyri',
+        lemma: 'assyrius',
+        frequency: model.frequency,
+        table: model.table,
+      ));
+    }
     return out;
   }
 }
@@ -426,7 +438,9 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
 
   match(surface, readings);
   for (final name in latinNames(surface)) {
-    readings[name] = 65;
+    // Lowercase levi is often adjectival (levi motu). Keep the
+    // indeclinable name available even in a lowercased edition.
+    readings[name] = name.lemma == 'Levi' && word.startsWith('l') ? 66 : 65;
   }
   if (readings.isEmpty && surface.endsWith('cum')) {
     final pronoun = surface.substring(0, surface.length - 3);
@@ -470,7 +484,11 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
   // a neuter comparative (prior). Syntax can still promote the adjective.
   int priority(LatinReading r) {
     final f = r.features;
+    // At equal frequency, a possible neuter nominative adjective
+    // should not displace the personal noun (e.g. Ægyptium).
+    final modifier = r.pos == 'adj' && (r.lemma == 'aegyptius' || r.lemma == 'assyrius');
     return readings[r]! * 10 +
+        (modifier ? 5 : 0) +
         (r.pos == 'name' || (surface == 'prius' && r.pos == 'adv' && r.lemma == 'prius')
             ? 0
             : f.contains('Mood=Ind') || f.contains('Case=Nom')

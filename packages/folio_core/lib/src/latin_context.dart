@@ -10,6 +10,43 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final word = words.value(token);
   final readings = latinReadings(word);
   final key = fold(word, 'la');
+  if (key == 'leui' ||
+      key.startsWith('aegypti') ||
+      key.startsWith('assyri') ||
+      key.startsWith('chaldae') ||
+      key.startsWith('iudae')) {
+    final passage = pack.passageOf(token);
+    final after = pack.layer('after')!;
+    final before = token > pack.start(passage) && after.value(token - 1).trim().isEmpty
+        ? fold(words.value(token - 1), 'la')
+        : '';
+    bool preferred(LatinReading r) {
+      if (key == 'leui') {
+        if (const {'tribu', 'filii', 'filios', 'filiorum'}.contains(before)) return r.pos == 'name';
+        return token + 1 < pack.end(passage) &&
+            after.value(token).trim().isEmpty &&
+            fold(words.value(token + 1), 'la') == 'motu' &&
+            r.pos == 'adj' &&
+            r.features.contains('Case=Abl');
+      }
+      // Exodus 2:11 virum ægyptium, beside Ægyptium alone in 2:12.
+      final grammar = switch (before) {
+        'uir' => 'Case=Nom|Number=Sing',
+        'uirum' => 'Case=Acc|Number=Sing',
+        'uiros' => 'Case=Acc|Number=Plur',
+        _ => null,
+      };
+      return grammar != null &&
+          r.pos == 'adj' &&
+          r.features.contains(grammar) &&
+          r.features.contains('Gender=Masc');
+    }
+
+    if (readings.any(preferred)) {
+      return [...readings.where(preferred), ...readings.where((r) => !preferred(r))];
+    }
+    return readings;
+  }
   if (key == 'maria') {
     // Genesis 1:10 capitalizes Maria (seas). Require local evidence
     // for the neuter plural, even when the edition uses lower case.

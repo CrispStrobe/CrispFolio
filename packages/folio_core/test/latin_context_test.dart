@@ -2,6 +2,36 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('agreement and family cues rank the phrase without removing candidates', () {
+    List<LatinReading> pair(String a, String b, int token, {String gap = ' '}) {
+      final builder =
+          PackBuilder(
+              PackInfo(
+                id: 'sample',
+                title: 'Sample',
+                language: 'la',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'none',
+                source: 'none',
+                references: 'bible',
+              ),
+            )
+            ..passage('EXO.2.11')
+            ..token(a, after: gap)
+            ..token(b);
+      final result = latinReadingsAt(Pack.open(builder.build()), token);
+      expect(result, unorderedEquals(latinReadings(token == 0 ? a : b)));
+      return result;
+    }
+
+    expect(pair('virum', 'ægyptium', 1).first.pos, 'adj');
+    expect(pair('virum', 'ægyptium', 1, gap: '. ').first.pos, 'noun');
+    expect(pair('virum', 'Ægyptiorum', 1).first.pos, 'noun');
+    expect(pair('tribu', 'levi', 1).first.pos, 'name');
+    expect(pair('Levi', 'motu', 0).first.features, contains('Case=Abl'));
+    expect(pair('Levi', 'motu', 0, gap: ', ').first.pos, 'name');
+  });
+
   test('a coordinated plural can identify seas across one comma', () {
     List<LatinReading> ranked(String continuation, {String after = ', ', int? split}) {
       final builder =
