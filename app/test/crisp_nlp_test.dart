@@ -67,6 +67,57 @@ class _ArabicBrowserModels extends FakeModels {
 }
 
 void main() {
+  testWidgets('the ranked reading of منها shows both parts despite competing nouns', (
+    tester,
+  ) async {
+    final builder = PackBuilder(info('context', 'ar', 'plain'))..passage('1.8');
+    builder.token(
+      'منها',
+      layers: {
+        'camelCandidates': jsonEncode([
+          {'diac': 'مِنْهَا', 'lex': 'مِنْ', 'pos': 'prep'},
+          {'diac': 'مَنُّهَا', 'lex': 'مَنّ', 'pos': 'noun'},
+        ]),
+      },
+    );
+    builder.token(
+      'عن',
+      layers: {
+        'camelCandidates': jsonEncode([
+          {'diac': 'عَنَّ', 'pos': 'verb', 'modernOrder': 0, 'nativeRank': 0},
+          {'diac': 'عَنْ', 'pos': 'prep', 'modernOrder': 1, 'nativeRank': 1},
+        ]),
+      },
+    );
+    builder.token(
+      'الباطل',
+      layers: {
+        'camelCandidates': jsonEncode([
+          {'diac': 'البَاطِلِ', 'pos': 'noun', 'cas': 'g'},
+        ]),
+      },
+    );
+    final shelf = await shelfWith([], models: _ArabicBrowserModels());
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(child: PassageNlp(Pack.open(builder.build()), 0)),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Study this sentence'));
+    await tester.pumpAndSettle();
+    expect(find.text('مِنْ + هَا'), findsOneWidget);
+    expect(find.text('عَنْ'), findsOneWidget);
+    expect(find.text('عَنَّ'), findsNothing);
+    expect(find.textContaining('feminine · singular · genitive'), findsOneWidget);
+    expect(shelf.installedModels, isEmpty);
+  });
+
   testWidgets('browser Arabic shows the selected occurrence and the complete syntax', (
     tester,
   ) async {

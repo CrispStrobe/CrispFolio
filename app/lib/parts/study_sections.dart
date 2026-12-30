@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../data/study_preset.dart';
 import '../words/words.dart';
+import 'common.dart' show SectionTitle;
 
 String _name(StudyPreset preset) => switch (preset) {
   StudyPreset.automatic => tr('Follow the text'),
@@ -69,22 +70,37 @@ class _SectionBodyState extends State<_SectionBody> {
         _expanded = true;
       });
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _focus.requestFocus();
-      Scrollable.ensureVisible(
-        context,
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 220),
-      );
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => focusAndScroll());
   }
 
-  Widget _body(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: widget.section.buildChildren(),
-  );
+  void focusAndScroll() {
+    if (!mounted) return;
+    _focus.requestFocus();
+    Scrollable.ensureVisible(
+      context,
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 220),
+    );
+  }
+
+  Widget _body(BuildContext context) {
+    final children = widget.section.buildChildren();
+    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+    // A tile already has a heading, and many aids start with their own.
+    // Keep all buttons and source labels individually accessible.
+    final first = children.firstOrNull;
+    if (widget.collapsed || first is SectionTitle && first.text == widget.section.title) {
+      return body;
+    }
+    return Semantics(
+      container: true,
+      header: true,
+      label: widget.section.title,
+      explicitChildNodes: true,
+      child: body,
+    );
+  }
 
   @override
   Widget build(BuildContext context) => Focus(
@@ -95,7 +111,7 @@ class _SectionBodyState extends State<_SectionBody> {
             initiallyExpanded: _expanded,
             onExpansionChanged: (open) => _expanded = open,
             tilePadding: EdgeInsets.zero,
-            title: Text(widget.section.title),
+            title: Semantics(header: true, child: Text(widget.section.title)),
             // ExpansionTile mounts this builder only when the body opens.
             children: [Builder(builder: _body)],
           )
@@ -161,6 +177,7 @@ class _StudySectionsState extends State<StudySections> {
       var preset = shelf.studyPreset;
       var order = [...ids];
       var modes = {...active};
+      String? moved;
       // Switching presets previews the saved order without changing settings.
       final drafts = <StudyPreset, Map<String, String>>{};
       void remember() {
@@ -171,15 +188,22 @@ class _StudySectionsState extends State<StudySections> {
         context: context,
         builder: (context) => StatefulBuilder(
           builder: (context, refresh) {
-            void move(int i, int delta) => refresh(() {
-              order.insert(i + delta, order.removeAt(i));
-              remember();
-            });
+            void move(BuildContext row, int i, int delta) {
+              refresh(() {
+                moved = order[i];
+                order.insert(i + delta, order.removeAt(i));
+                remember();
+              });
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (row.mounted) Scrollable.ensureVisible(row, alignment: 0.5);
+              });
+            }
+
             final stacked =
                 MediaQuery.sizeOf(context).width < 400 ||
                 MediaQuery.textScalerOf(context).scale(14) > 18;
 
-            Widget controls(int i, String id) {
+            Widget controls(BuildContext row, int i, String id) {
               final title = available[id]!.title;
               final display = Semantics(
                 label: title,
@@ -209,7 +233,7 @@ class _StudySectionsState extends State<StudySections> {
                     child: IconButton(
                       tooltip: tr('Move up'),
                       icon: const Icon(Icons.arrow_upward),
-                      onPressed: i == 0 ? null : () => move(i, -1),
+                      onPressed: i == 0 ? null : () => move(row, i, -1),
                     ),
                   ),
                   Semantics(
@@ -217,7 +241,7 @@ class _StudySectionsState extends State<StudySections> {
                     child: IconButton(
                       tooltip: tr('Move down'),
                       icon: const Icon(Icons.arrow_downward),
-                      onPressed: i == order.length - 1 ? null : () => move(i, 1),
+                      onPressed: i == order.length - 1 ? null : () => move(row, i, 1),
                     ),
                   ),
                 ],
@@ -255,6 +279,7 @@ class _StudySectionsState extends State<StudySections> {
                         if (p == null || p == preset) return;
                         refresh(() {
                           preset = p;
+                          moved = null;
                           modes = {...(drafts[p] ?? layout(p))};
                           order = modes.keys.toList();
                         });
@@ -262,12 +287,23 @@ class _StudySectionsState extends State<StudySections> {
                     ),
                     const SizedBox(height: 12),
                     for (final (i, id) in order.indexed)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(available[id]!.title, style: Theme.of(context).textTheme.titleSmall),
-                          controls(i, id),
-                        ],
+                      Builder(
+                        key: ValueKey((preset, id)),
+                        builder: (row) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Semantics(
+                              header: true,
+                              liveRegion: moved == id,
+                              value: tr('{0} of {1}', [i + 1, order.length]),
+                              child: Text(
+                                available[id]!.title,
+                                style: Theme.of(context).textTheme.titleSmall,
+                              ),
+                            ),
+                            controls(row, i, id),
+                          ],
+                        ),
                       ),
                   ],
                 ),
@@ -312,6 +348,27 @@ class _StudySectionsState extends State<StudySections> {
       for (final id in ids)
         if (active[id] != 'hidden') id: (shelf.studyPreset, scope, id, active[id]!),
     };
+    final hidden = [
+      for (final id in ids)
+        if (active[id] == 'hidden') id,
+    ];
+    final current = shelf.studyPreset;
+
+    Future<void> restore(String id) async {
+      if (!mounted || current != shelf.studyPreset || scope != widget.scope) return;
+      if (!widget.sections.any((s) => s.id == id && s.isAvailable)) return;
+      final key = current.key(scope);
+      final saved = shelf.studyLayouts[key];
+      if (saved == null || saved[id] != 'hidden') return;
+      // Preserve the saved slot, including unavailable sections, and do not
+      // instantiate other hidden bodies just to offer their names.
+      shelf.studyLayouts[key] = {...saved, id: 'open'};
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _targets[(current, scope, id, 'open')]?.currentState?.focusAndScroll();
+      });
+      await shelf.saveSettings();
+    }
+
     _targets.removeWhere((key, _) => visible[key.$3] != key);
     for (final key in visible.values) {
       _targets.putIfAbsent(key, () => GlobalKey<_SectionBodyState>());
@@ -332,6 +389,35 @@ class _StudySectionsState extends State<StudySections> {
                   for (final entry in visible.entries)
                     PopupMenuItem(value: entry.value, child: Text(available[entry.key]!.title)),
                 ],
+              ),
+            if (hidden.isNotEmpty)
+              PopupMenuButton<String>(
+                tooltip: tr('Show hidden sections ({0})', [hidden.length]),
+                onSelected: restore,
+                itemBuilder: (_) => [
+                  for (final id in hidden)
+                    PopupMenuItem(value: id, child: Text(available[id]!.title)),
+                ],
+                icon: visible.isEmpty
+                    ? null
+                    : Badge.count(
+                        count: hidden.length,
+                        child: const Icon(Icons.visibility_off_outlined, size: 20),
+                      ),
+                child: visible.isNotEmpty
+                    ? null
+                    : ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(tr('Show hidden sections ({0})', [hidden.length])),
+                            ),
+                            const Icon(Icons.arrow_drop_down),
+                          ],
+                        ),
+                      ),
               ),
             IconButton(
               tooltip: tr('Customize study pane'),

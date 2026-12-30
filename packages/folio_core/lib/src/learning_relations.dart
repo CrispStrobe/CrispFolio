@@ -11,10 +11,13 @@ class LearningLink {
     this.relation,
     this.relatedLanguage,
     this.related,
-    this.source,
-  );
+    this.source, {
+    this.entryId,
+    this.relatedId,
+  });
   final String language, lemma, relatedLanguage, related, source;
   final LexicalRelation relation;
+  final String? entryId, relatedId;
 
   Map<String, String> toJson() => {
     'language': language,
@@ -23,6 +26,8 @@ class LearningLink {
     'related_language': relatedLanguage,
     'related': related,
     'source': source,
+    'entry_id': ?entryId,
+    'related_id': ?relatedId,
   };
 }
 
@@ -39,9 +44,39 @@ final Map<(String, String), List<LearningLink>> _learningLinksIndex = () {
   };
 }();
 
+// Separate index so a bare lemma, edition-local key or reviewed sense cannot
+// inadvertently receive a numbered dictionary relation.
+final Map<(String, String), List<LearningLink>> _numberedLinks = () {
+  const source =
+      'https://github.com/morphgnt/strongs-dictionary-xml/blob/'
+      'dd6758b82f46b620804a8ea677d715844679eea1/strongsgreek.xml';
+  final index = <(String, String), List<LearningLink>>{};
+  for (final row in const LineSplitter().convert(_greekDerivations)) {
+    final parts = row.split(' ');
+    final link = LearningLink(
+      'grc',
+      parts[1],
+      LexicalRelation.derivative,
+      'grc',
+      parts[3],
+      '$source#L${parts[4]}',
+      entryId: parts[0],
+      relatedId: parts[2],
+    );
+    (index[(parts[0], compose(parts[1]))] ??= []).add(link);
+    (index[(parts[2], compose(parts[3]))] ??= []).add(link);
+  }
+  return index;
+}();
+
 extension LearningLinks on LearningKey {
-  Iterable<LearningLink> get lexicalLinks =>
-      _learningLinksIndex[(language, compose(lemma))] ?? const [];
+  Iterable<LearningLink> get lexicalLinks sync* {
+    final name = compose(lemma);
+    yield* _learningLinksIndex[(language, name)] ?? const <LearningLink>[];
+    if (language == 'grc' && lexicalId.startsWith('G')) {
+      yield* _numberedLinks[(lexicalId, name)] ?? const <LearningLink>[];
+    }
+  }
 }
 
 // Independently selected facts only. See the exact entry for the analysis.

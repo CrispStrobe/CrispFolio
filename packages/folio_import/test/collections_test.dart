@@ -232,7 +232,7 @@ void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
       ('hq-arabic', 140),
-      ('dcgas', 15),
+      ('dcgas', 22),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
@@ -240,7 +240,15 @@ void main() {
     ]) {
       final collection = named(name);
       final works = await worksOf(collection);
-      expect(works, hasLength(count));
+      expect(works, hasLength(count), reason: name);
+      if (name == 'dcgas') {
+        expect(works.map((w) => w.id).toSet(), hasLength(22));
+        expect(works.where((w) => w.language == 'grc'), hasLength(4));
+        expect(
+          works.where((w) => w.place.endsWith('|28097b188caa1bbda270974d8320280b7fda93f0')),
+          hasLength(7),
+        );
+      }
       for (final work in works) {
         final fields = work.place.split('|');
         final path = fields[0], digest = fields[1];
@@ -253,8 +261,24 @@ void main() {
         expect(entry.info().licence.id, work.licence);
         if (name == 'dcgas') {
           expect(fields, hasLength(3));
-          expect(revision, '7780b56659e0eac7a17d02d2bcab84089e188b96');
-          expect(path, endsWith('/ar-tei.xml'));
+          const additions = {
+            'dcgas.dcgas-2025-arist-deinterpret-transl-ar1',
+            'dcgas.dcgas-2025-arist-poetica-transl-ar1',
+            'dcgas.dcgas-2025-gal-decris-orig-gr1',
+            'dcgas.dcgas-2025-gal-deelem-orig-gr1',
+            'dcgas.dcgas-2025-gal-deelem-transl-ar1',
+            'dcgas.dcgas-2025-gal-desimplmedtempetfac-orig-gr1',
+            'dcgas.dcgas-2025-gal-detemp-orig-gr1',
+          };
+          expect(
+            revision,
+            additions.contains(work.id)
+                ? '28097b188caa1bbda270974d8320280b7fda93f0'
+                : '7780b56659e0eac7a17d02d2bcab84089e188b96',
+            reason: work.id,
+          );
+          expect(work.language, work.id.endsWith('-gr1') ? 'grc' : 'ar');
+          expect(path, endsWith('/${work.language}-tei.xml'));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
           expect(entry.info().licence.storeSafe, isFalse);
         }
@@ -2295,37 +2319,37 @@ void main() {
                   }.contains(work.id)
                   ? 'ccb2b3bcd1be9980beeaa55f290e594f3383810c'
                   : const {
-                    'medieval-tei-research.textor-einardo-vita-karoli-magni',
-                    'medieval-tei-research.textor-vita-ottonis-babenbergensis-prueningensis',
-                  }.contains(work.id)
+                      'medieval-tei-research.textor-einardo-vita-karoli-magni',
+                      'medieval-tei-research.textor-vita-ottonis-babenbergensis-prueningensis',
+                    }.contains(work.id)
                   ? '9772ace90617b4035abc137215760517485fa674'
                   : const {
-                    'medieval-tei-research.textor-arnolfo-milano-liber-gestorum-recentium',
-                    'medieval-tei-research.textor-cosma-di-praga-chronica-boemorum',
-                    'medieval-tei-research.textor-eugippio-vita-severini',
-                    'medieval-tei-research.textor-gregorio-di-tours-libri-historiarum',
-                    'medieval-tei-research.textor-koelner-weltchronik',
-                    'medieval-tei-research.textor-ratperto-casus-sancti-galli',
-                    'medieval-tei-research.textor-ruotgero-vita-brunonis',
-                    'medieval-tei-research.textor-vita-sancti-heinrici-regis',
-                    'medieval-tei-research.textor-wipone-gesta-chuonradi',
-                  }.contains(work.id)
+                      'medieval-tei-research.textor-arnolfo-milano-liber-gestorum-recentium',
+                      'medieval-tei-research.textor-cosma-di-praga-chronica-boemorum',
+                      'medieval-tei-research.textor-eugippio-vita-severini',
+                      'medieval-tei-research.textor-gregorio-di-tours-libri-historiarum',
+                      'medieval-tei-research.textor-koelner-weltchronik',
+                      'medieval-tei-research.textor-ratperto-casus-sancti-galli',
+                      'medieval-tei-research.textor-ruotgero-vita-brunonis',
+                      'medieval-tei-research.textor-vita-sancti-heinrici-regis',
+                      'medieval-tei-research.textor-wipone-gesta-chuonradi',
+                    }.contains(work.id)
                   ? '74c68449a87dbbed515f0a9394afa4a4224fdfea'
                   : const {
-                    'medieval-tei-research.textor-annales-mettenses-priores',
-                    'medieval-tei-research.textor-annales-quedlinburgenses',
-                    'medieval-tei-research.textor-annales-xantenses-et-vedastini',
-                    'medieval-tei-research.textor-carmen-de-bello-saxonico',
-                    'medieval-tei-research.textor-ebendorfer-chronica-austriae',
-                    'medieval-tei-research.textor-ebendorfer-chronica-pontificum-romanorum',
-                    'medieval-tei-research.textor-enrico-taube-chronica',
-                    'medieval-tei-research.textor-giovanni-di-winterthur-chronica',
-                    'medieval-tei-research.textor-levold-northof-chronica-comitum-de-marka',
-                    'medieval-tei-research.textor-liutprando-cremona-opera',
-                    'medieval-tei-research.textor-lorenzo-amalfi-opera',
-                    'medieval-tei-research.textor-ottone-frisinga-gesta-friderici',
-                    'medieval-tei-research.textor-thietmar-merseburg-chronicon',
-                  }.contains(work.id)
+                      'medieval-tei-research.textor-annales-mettenses-priores',
+                      'medieval-tei-research.textor-annales-quedlinburgenses',
+                      'medieval-tei-research.textor-annales-xantenses-et-vedastini',
+                      'medieval-tei-research.textor-carmen-de-bello-saxonico',
+                      'medieval-tei-research.textor-ebendorfer-chronica-austriae',
+                      'medieval-tei-research.textor-ebendorfer-chronica-pontificum-romanorum',
+                      'medieval-tei-research.textor-enrico-taube-chronica',
+                      'medieval-tei-research.textor-giovanni-di-winterthur-chronica',
+                      'medieval-tei-research.textor-levold-northof-chronica-comitum-de-marka',
+                      'medieval-tei-research.textor-liutprando-cremona-opera',
+                      'medieval-tei-research.textor-lorenzo-amalfi-opera',
+                      'medieval-tei-research.textor-ottone-frisinga-gesta-friderici',
+                      'medieval-tei-research.textor-thietmar-merseburg-chronicon',
+                    }.contains(work.id)
                   ? '404b428d970a667676d0bf4b6fe56fef23f729d7'
                   : const {
                       'medieval-tei-research.textor-alberto-de-bezanis-cronica',
@@ -2356,16 +2380,16 @@ void main() {
             expect(
               entry.info().licence.id,
               const {
-                'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
-                'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
-                'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
-                'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
-                'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
-                'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
-                'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
-                'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
-                'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
-              }.contains(work.id)
+                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
+                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
+                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
+                    'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
+                    'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
+                    'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
+                    'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
+                    'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
+                    'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
+                  }.contains(work.id)
                   ? 'CC-BY-SA-4.0'
                   : 'CC-BY-NC-SA-4.0',
             );

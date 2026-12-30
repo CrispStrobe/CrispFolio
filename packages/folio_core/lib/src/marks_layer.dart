@@ -696,3 +696,18 @@ bool sameArabicLetters(String source, String reading) {
       !reading.contains(RegExp(r'[\s:]')) &&
       letters(source) == letters(reading);
 }
+
+/// Suggestions may fill gaps but must respect marks already in the edition.
+/// Compare each letter separately so shadda and vowel order is immaterial.
+bool compatibleArabicReading(String source, String reading) {
+  if (!sameArabicLetters(source, reading)) return false;
+  if (!source.runes.any(isMark)) return true;
+  final original = _letters(source), proposal = _letters(reading);
+  if (original.length != proposal.length) return false;
+  for (var i = 0; i < original.length; i++) {
+    for (final mark in original[i].runes.where(isMark)) {
+      if (!proposal[i].runes.contains(mark)) return false;
+    }
+  }
+  return true;
+}

@@ -71,6 +71,7 @@ class _WordDetailsState extends State<_WordDetails> {
   late Pack _pack = widget.detail.pack;
   late List<Map<String, String>> _parts;
   late List<ArabicLexeme?> _lexemes;
+  late List<ArabicPrepPronoun?> _splits;
   late List<({String? lemma, String? root})?> _evidence;
   late List<ArabicMorph?> _morphs;
   List<LatinReading> _latin = const [];
@@ -128,9 +129,19 @@ class _WordDetailsState extends State<_WordDetails> {
         else
           null,
     ];
+    _splits = [
+      for (final (i, part) in _parts.indexed)
+        if (part['camelCandidates'] case final String raw when _arabic)
+          arabicReadingPreview(_pack, from + i, _decoded[raw]!).split
+        else
+          null,
+    ];
     _morphs = [
-      for (final part in _parts)
-        _arabic && part['segment'] == null && (_guessed(part) || part['lemma'] == null)
+      for (final (i, part) in _parts.indexed)
+        _arabic &&
+                _splits[i] == null &&
+                part['segment'] == null &&
+                (_guessed(part) || part['lemma'] == null)
             ? analyzeArabicWord(part['text']!)
             : null,
     ];
@@ -324,7 +335,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final part = _parts[index];
     final word =
         entry?.laneHeadword ??
-        (morph == null ? part['lemma'] : null) ??
+        (morph == null && _splits[index] == null ? part['lemma'] : null) ??
         _evidence[index]?.lemma ??
         morph?.stem ??
         part['text']!;
@@ -332,7 +343,7 @@ class _WordDetailsState extends State<_WordDetails> {
         (_guessed(part) ? null : part['root']) ??
         entry?.root ??
         _evidence[index]?.root ??
-        part['root'] ??
+        (_splits[index] == null ? part['root'] : null) ??
         morph?.root;
     return [
       _dictionaryLink(
@@ -889,7 +900,9 @@ class _WordDetailsState extends State<_WordDetails> {
     final source = _pack.layer('text')!.value(token);
     final contextual = candidates.indexWhere(
       (c) =>
-          c['ca'] == true && c['diac'] is String && sameArabicLetters(source, c['diac'] as String),
+          c['ca'] == true &&
+          c['diac'] is String &&
+          compatibleArabicReading(source, c['diac'] as String),
     );
     final useContext = _contextual && contextual >= 0 && chosen == null;
     if (useContext) candidates.insert(0, candidates.removeAt(contextual));
@@ -897,7 +910,8 @@ class _WordDetailsState extends State<_WordDetails> {
     // preview, even if a higher-ranked candidate changed the source letters.
     final example = candidates.where((c) {
       final form = c['diac'];
-      return form is String && form != source && sameArabicLetters(source, form);
+      return form is String &&
+          (chosen != null ? form == chosen : compatibleArabicReading(source, form));
     }).firstOrNull;
     final preview = example?['diac'] as String?;
     const previewCount = 6;
@@ -943,7 +957,10 @@ class _WordDetailsState extends State<_WordDetails> {
           style: style,
         ),
       ),
-      subtitle: Text(features(candidate)),
+      subtitle: switch (arabicPrepPronoun(candidate)) {
+        final split? => ArabicPrepDetails(split),
+        null => Text(features(candidate)),
+      },
     );
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
@@ -951,7 +968,7 @@ class _WordDetailsState extends State<_WordDetails> {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (preview != null)
+          if (preview != null && preview != source)
             Wrap(
               spacing: 10,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -974,7 +991,10 @@ class _WordDetailsState extends State<_WordDetails> {
                     Text(root.split('').join(' '), textDirection: TextDirection.rtl, style: style),
                 ],
               ),
-            if (features(example).isNotEmpty) Text(features(example)),
+            if (arabicPrepPronoun(example) case final split?)
+              ArabicPrepDetails(split)
+            else if (features(example).isNotEmpty)
+              Text(features(example)),
           ],
           if (useContext)
             Text(tr('CAMeLBERT-CA suggestion (experimental)'))
@@ -1031,7 +1051,9 @@ class _WordDetailsState extends State<_WordDetails> {
     final entry = _lexemes[index], arabicMorph = _morphs[index];
     final guessed = _guessed(part);
     final possibleRoot =
-        _evidence[index]?.root ?? (guessed ? part['root'] : null) ?? arabicMorph?.root;
+        _evidence[index]?.root ??
+        (guessed && _splits[index] == null ? part['root'] : null) ??
+        arabicMorph?.root;
     final byForm = _arabic && (guessed || part['lemma'] == null);
     final annotated = part.containsKey('segment');
     final silent = part['text']!.isEmpty;

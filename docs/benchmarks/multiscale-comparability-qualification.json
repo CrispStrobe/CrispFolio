@@ -1,0 +1,293 @@
+{
+  "mode": "qualification",
+  "rule": "Select only on the previously examined structural panels and independent development identity controls. Require no lost correct, no added wrong links per structural case, all overlapping cases accepted and all disjoint cases vetoed, AND zero different-work accepts (including previous development controls). Maximize genuine work accepts, then prefer fewer rescues, then stable grid order. If no eligible candidate, return no policy. Development qualification additionally requires every same-work case accepted. New qualification or replay never selects parameters. Work identity only; passage and omission gold not implied. No reader promotion.",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "audits": {
+    "qualification": {
+      "manifestSha256": "56981c35d099f9024460b8d29c28404b4dccf4d3d27f17ace77cf204163b8436",
+      "unitsSha256": "83cd8f947b9c5b966c16fc6158e8e1f648ba1720e33346047be5ea779c650103",
+      "vectorSha256": "0648ae8c1f5b810aea19ca0791ae346f30ba646bf955e859b5787f5e5fe8f7a8",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "uniqueVectors": 240,
+      "truncatedVectors": 0
+    }
+  },
+  "selected": {
+    "fineRawFloor": 0.72,
+    "fineMargin": 0.01,
+    "minimumFineGroups": 2,
+    "minimumFineFraction": 0.5,
+    "minimumCoarseAnchors": 2,
+    "legacyRequiresFine": false
+  },
+  "developmentQualified": false,
+  "developmentReceiptSha256": "663075098f8b4959fea2b991065914d2f4378a46ae1d4ceb9deb0a7cb798eac7",
+  "summary": {
+    "missedOverlappingScenarios": 0,
+    "acceptedDisjointScenarios": 0,
+    "lostCorrectVersusLegacy": 0,
+    "addedFalseVersusLegacy": 0,
+    "sameWorkCases": 5,
+    "sameWorkAccepted": 3,
+    "differentWorkCases": 20,
+    "differentWorkAccepted": 1,
+    "legacySameWorkAccepted": 2,
+    "legacyDifferentWorkAccepted": 1,
+    "rescuedIdentityCases": 1
+  },
+  "structuralCases": {},
+  "identityCases": {
+    "qualification/alcorpus-averiunior-int/alcorpus-averiunior-int": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": false,
+      "coarseAnchors": 2,
+      "fineGroups": 4,
+      "fineFraction": 0.5,
+      "finePairs": 4,
+      "rescueAccepted": true
+    },
+    "qualification/alcorpus-averiunior-int/alcorpus-avic-log": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-averiunior-int/alcorpus-avic-qual": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 0,
+      "fineFraction": 0.0,
+      "finePairs": 0,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-averiunior-int/alcorpus-gazali-maqasid": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-averiunior-int/alcorpus-ibntum-unione": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 2,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-log/alcorpus-averiunior-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-log/alcorpus-avic-log": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 3,
+      "fineGroups": 6,
+      "fineFraction": 0.75,
+      "finePairs": 6,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-log/alcorpus-avic-qual": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 2,
+      "fineGroups": 0,
+      "fineFraction": 0.0,
+      "finePairs": 0,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-log/alcorpus-gazali-maqasid": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-log/alcorpus-ibntum-unione": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-qual/alcorpus-averiunior-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 4,
+      "fineFraction": 0.5,
+      "finePairs": 5,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-qual/alcorpus-avic-log": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 2,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-qual/alcorpus-avic-qual": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 3,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-qual/alcorpus-gazali-maqasid": {
+      "sameWork": false,
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 3,
+      "fineGroups": 3,
+      "fineFraction": 0.375,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-avic-qual/alcorpus-ibntum-unione": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-gazali-maqasid/alcorpus-averiunior-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-gazali-maqasid/alcorpus-avic-log": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 3,
+      "fineFraction": 0.375,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-gazali-maqasid/alcorpus-avic-qual": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-gazali-maqasid/alcorpus-gazali-maqasid": {
+      "sameWork": true,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-gazali-maqasid/alcorpus-ibntum-unione": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-ibntum-unione/alcorpus-averiunior-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-ibntum-unione/alcorpus-avic-log": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-ibntum-unione/alcorpus-avic-qual": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-ibntum-unione/alcorpus-gazali-maqasid": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "qualification/alcorpus-ibntum-unione/alcorpus-ibntum-unione": {
+      "sameWork": true,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 3,
+      "fineFraction": 0.375,
+      "finePairs": 4,
+      "rescueAccepted": false
+    }
+  },
+  "gateQualified": false,
+  "readerPromotion": false
+}

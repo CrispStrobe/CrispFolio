@@ -1725,7 +1725,7 @@ class _ReaderState extends State<_Reader> {
         ],
         [
           (Icons.bookmark_add_outlined, tr('Save session'), () => unawaited(saveSession())),
-          if (activeSession != null)
+          if (activeSession != null && activeSession.parallelRef == null)
             (
               Icons.sync,
               tr('Update active session'),
@@ -1781,6 +1781,27 @@ class _ReaderState extends State<_Reader> {
             ],
             downloads: () => controller.suggestedBibles,
             onChoose: _chooseColumn,
+            onIndependent: (other) {
+              final here = controller.current.value;
+              final aligned = partBeside(_pack, here, other).firstOrNull;
+              if (aligned == null) {
+                shelf.notices.say(
+                  tr('No supported counterpart at this position.'),
+                  kind: NoticeKind.warning,
+                );
+                return;
+              }
+              final there = other.passageOf(aligned.from);
+              unawaited(
+                openReader(
+                  context,
+                  _info.id,
+                  compared: [other.info.id],
+                  ref: _pack.refs[here],
+                  parallelRef: other.refs[there],
+                ),
+              );
+            },
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
         if (compared.any((other) => registeredEditorialAlignment(_pack, other) != null))

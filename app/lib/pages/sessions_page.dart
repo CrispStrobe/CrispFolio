@@ -221,8 +221,10 @@ Future<void> openStudySession(BuildContext context, StudySession session) async 
     context,
     session.primaryId,
     compared: installedCompared,
-    ref: session.ref,
+    ref: session.refFor(session.primaryId),
     endRef: session.endRef,
+    parallelRef: installedCompared.length == 1 ? session.parallelRef : null,
+    paneSessionId: session.id,
   );
 }
 
@@ -244,6 +246,7 @@ Future<StudySession?> showSaveSessionDialog(
   List<String> comparedIds = const [],
   String? ref,
   String? endRef,
+  Map<String, String> paneRefs = const {},
   ReadingView? view,
 }) async {
   final shelf = ShelfScope.read(context);
@@ -258,6 +261,7 @@ Future<StudySession?> showSaveSessionDialog(
     comparedIds: comparedIds,
     ref: ref,
     endRef: endRef,
+    paneRefs: paneRefs,
     view: view,
     favorite: result.$2,
   );
@@ -825,8 +829,9 @@ class _SessionCard extends StatelessWidget {
                     final link = readerRouteName(
                       session.primaryId,
                       compared: session.comparedIds,
-                      ref: session.ref,
+                      ref: session.refFor(session.primaryId),
                       endRef: session.endRef,
+                      parallelRef: session.parallelRef,
                     );
                     await Clipboard.setData(ClipboardData(text: link));
                     if (!context.mounted) return;
@@ -864,7 +869,12 @@ class _SessionCard extends StatelessWidget {
                       size: 16,
                       color: missing.contains(id) ? colors.error : colors.primary,
                     ),
-                    label: Text(_displayAssetTitle(shelf, id)),
+                    label: Text(
+                      [
+                        _displayAssetTitle(shelf, id),
+                        if (session.paneRefs[id] case final position?) position,
+                      ].join(' · '),
+                    ),
                     onPressed: promotable.contains(id) ? () => onPromoteAsset(id) : null,
                     deleteButtonTooltipMessage: tr('Remove asset from session'),
                     onDeleted:

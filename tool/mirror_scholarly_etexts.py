@@ -1,0 +1,265 @@
+"""Edition-specific scholarly e-text acquisition; no OCR or image downloads.
+
+The allowlist binds exact source bytes. Historical reading selections preserve
+every character and structural node of the selected bodies; changes to source,
+selection, or grant fail closed. XML entities / external subsets are not loaded.
+"""
+import argparse
+import copy
+import gzip
+import json
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import re
+import urllib.request
+from xml.etree import ElementTree as ET
+
+from mirror_medieval_priority import materialize, publish, sha
+from mirror_medieval_texts import REPO, TABLES, load_jsonl, snapshot
+
+AUDIT = Path(__file__).with_name('scholarly_etext_audit.json')
+PINS = AUDIT.with_name('scholarly_etext_published.json')
+NS = '{http://www.tei-c.org/ns/1.0}'
+XML_LANG = '{http://www.w3.org/XML/1998/namespace}lang'
+PD = 'LicenseRef-Public-Domain'
+GRANTS = {'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+          'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/',
+          'CC-BY-3.0': 'https://creativecommons.org/licenses/by/3.0/',
+          PD: 'https://creativecommons.org/publicdomain/mark/1.0/'}
+DBNL_DOCTYPE = b'<!DOCTYPE TEI.2 PUBLIC "-//DBNL//DTD TEI.2 XML//NL" "https://www.dbnl.org/xml/dtd/teixlite.dtd">'
+ET.register_namespace('', NS[1:-1])
+
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={
+            'User-Agent': 'CrispFolio scholarly edition mirror/1.0'}), timeout=120) as f:
+        return f.read()
+
+
+def xml(raw, source):
+    if source in ('dbnl','cme'):
+        declaration = DBNL_DOCTYPE if source=='dbnl' else b'<!DOCTYPE ETS SYSTEM "http://www.textpartnership.net/docs/code/eebo2prf.xml.dtd">'
+        if raw.count(declaration) != 1:
+            raise ValueError('unexpected legacy doctype')
+        raw = raw.replace(declaration, b'', 1)
+    if re.search(rb'<!\s*(DOCTYPE|ENTITY)\b', raw, re.I):
+        raise ValueError('unexpected external XML declaration')
+    return ET.fromstring(raw)
+
+
+def string(node):
+    return ' '.join(' '.join(node.itertext()).split()) if node is not None else ''
+
+
+def body(root, source):
+    path = {'croala': NS+'text/'+NS+'body', 'dbnl': 'text/body',
+            'cme': 'EEBO/TEXT/BODY'}[source]
+    node = root.find(path)
+    if node is None or not string(node):
+        raise ValueError('missing reading body')
+    return node
+
+
+def normalize_cme(node):
+    """Adapt legacy Michigan ETS upper-case tags to TEI without editing text."""
+    node = copy.deepcopy(node)
+    for x in node.iter():
+        key = x.tag.lower()
+        # TEI permits generic divs, with original level recorded.
+        level = re.fullmatch(r'div([1-9])', key)
+        x.tag = NS+('div' if level else key)
+        x.attrib = {k.lower(): v for k,v in x.attrib.items()}
+        if level:
+            x.set('subtype', 'source-div'+level[1])
+    return node
+
+
+def selected_xml(root, item):
+    source = item['provider']
+    if source == 'croala':
+        if root.tag != NS+'TEI':
+            raise ValueError('not CroALa TEI')
+        # Preserve every upstream byte, including inline historical quotations,
+        # editorial readings, original metadata and notes.
+        return None, len(string(body(root, source)).split())
+    b = body(root, source)
+    indices = item['indices']
+    if sorted(set(indices)) != indices or not indices or indices[-1] >= len(b) or indices[0]<0:
+        raise ValueError('invalid explicit reading selection')
+    chosen = [b[i] for i in indices]
+    # Source XML may include separate modern introductions, glossaries or
+    # translated tracks. Only the exact reviewed historical sections go in the
+    # reader. Source header is kept (legacy tag normalization solely for CME).
+    doc = ET.Element(NS+'TEI' if source=='cme' else 'TEI')
+    header = root.find('HEADER' if source=='cme' else 'teiHeader')
+    if header is None:
+        raise ValueError('missing original header')
+    if source=='cme':
+        header = normalize_cme(header)
+        header.tag=NS+'teiHeader'
+        for node in header.iter():
+            if node.tag == NS+'filedesc': node.tag=NS+'fileDesc'
+            if node.tag == NS+'titlestmt': node.tag=NS+'titleStmt'
+            if node.tag == NS+'publicationstmt': node.tag=NS+'publicationStmt'
+            if node.tag == NS+'sourcedesc': node.tag=NS+'sourceDesc'
+    else:
+        header=copy.deepcopy(header)
+    doc.append(header)
+    ns=NS if source=='cme' else ''
+    out=ET.SubElement(ET.SubElement(doc,ns+'text',{XML_LANG:item['language']}),ns+'body')
+    for node in chosen:
+        out.append(normalize_cme(node) if source=='cme' else copy.deepcopy(node))
+    # All selected text nodes must survive byte-for-byte as Unicode content,
+    # including punctuation, abbreviations, notes and whitespace.
+    if ''.join(out.itertext()) != ''.join(''.join(n.itertext())+(n.tail or '') for n in chosen):
+        raise ValueError('reading selection changed source characters')
+    return ET.tostring(doc,encoding='utf-8',xml_declaration=True), len(string(out).split())
+
+
+def check_grant(root, item, rights=None):
+    provider = item['provider']; licence=item['licence']
+    if licence not in GRANTS:
+        raise ValueError('unknown approved grant')
+    if provider=='croala':
+        p=root.find('.//'+NS+'publicationStmt')
+        if p is None: raise ValueError('no publication statement')
+        text=string(p)
+        if re.search(r'non.?commercial|share.?alike|no.?derivatives|namensnennung|all rights reserved',text,re.I):
+            raise ValueError('conflicting component grant')
+        exact='CC0-1.0' if 'CC0 1.0 Universal Licence applies to this document' in text else (
+              'CC-BY-3.0' if 'CC BY 3.0' in text else 'CC-BY-4.0')
+        if exact != licence: raise ValueError('changed component licence')
+    elif provider=='dbnl':
+        if not rights or not re.search(rb'Je mag het werk downloaden, printen en verder verspreiden',rights):
+            raise ValueError('DBNL reuse terms absent')
+        if licence != PD or b'Auteursrechtvrij' not in rights:
+            raise ValueError('DBNL public-domain grant absent')
+    elif provider=='cme':
+        text=string(root.find('.//PUBLICATIONSTMT'))
+        if licence!=PD or not all(t in text for t in ('public domain, free of known restrictions',
+                 'copy, modify, distribute and perform the work, even for commercial purposes')):
+            raise ValueError('CME edition-specific reuse grant absent')
+    else:
+        raise ValueError('unknown provider')
+
+
+def payload(item, raw, rights=None, *, reviewing=False):
+    if not reviewing and (len(raw)!=item['source_bytes'] or sha(raw)!=item['source_sha256']):
+        raise ValueError('source changed '+item['id'])
+    root=xml(raw,item['provider'])
+    check_grant(root,item,rights)
+    selection, count=selected_xml(root,item)
+    data=raw if selection is None else selection
+    # Exact gzip bytes are independent of filename and wall clock.
+    packed=gzip.compress(data,compresslevel=9,mtime=0)
+    if count<100:
+        raise ValueError('empty or tiny reading '+item['id'])
+    if not reviewing and (count!=item['body_units'] or sha(data)!=item['uncompressed_sha256']):
+        raise ValueError('reader selection changed '+item['id'])
+    meta=dict(author_id=item['author_id'], author=item['author'],work=item['work'],
+              source=item['provider'],title=item['title'],edition=item['edition'],
+              year=item['year'],credit=item['credit'],source_url=item['edition_url'],
+              rights_uri=item['rights_uri'],rights_evidence=item['rights_evidence'])
+    common,v,data=materialize(meta,[({'variant':item['language']+'-tei','format':'xml.gz',
+               'url':item['url']},packed)],item['quality'],item['licence'],item['notes'])[0]
+    common[2]['collection']='scholarly-etexts'
+    v.update(language=item['language'],tier='A',reader_id='scholarly-etexts.'+item['id'],
+             source_sha256=sha(raw),source_bytes=len(raw),body_units=count,
+             uncompressed_sha256=sha(gzip.decompress(data)))
+    return common,v,data
+
+
+def acquire(audit, cached=None):
+    selected=[e for e in audit['editions'] if e['decision']=='publish-tier-a']
+    requests={}
+    for item in selected:
+        requests[item['cache']]=item['url']
+        if item['provider']=='dbnl':
+            requests[item['rights_cache']]=item['rights_evidence']
+    def fetch(pair):
+        name,url=pair
+        return name,(cached/name).read_bytes() if cached else get(url)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        raw=dict(pool.map(fetch,requests.items()))
+    rows=[payload(item,raw[item['cache']],raw.get(item.get('rights_cache'))) for item in selected]
+    if len({v['path'] for _,v,_ in rows})!=len(rows) or len({v['reader_id'] for _,v,_ in rows})!=len(rows):
+        raise ValueError('duplicate payload')
+    if not rows: raise ValueError('empty reviewed batch')
+    return rows
+
+
+def receipt_bytes(audit,rows):
+    return json.dumps(dict(registry=audit,published=[v for _,v,_ in rows]),indent=2,ensure_ascii=False).encode()
+
+
+def verify(revision, receipt, audit, rows):
+    if not re.fullmatch('[a-f0-9]{40}',revision) or not re.fullmatch('audit/medieval_[a-f0-9]{64}\\.json',receipt):
+        raise ValueError('invalid immutable HF identity')
+    def remote(path):
+        return get(f'https://huggingface.co/datasets/{REPO}/resolve/{revision}/{path}')
+    receipt_raw=remote(receipt)
+    record=json.loads(receipt_raw)
+    if receipt!='audit/'+snapshot(receipt_raw) or record['registry']!=audit:
+        raise ValueError('receipt mismatch')
+    recorded=record['published']
+    if len(recorded)!=len(rows):
+        raise ValueError('receipt work count mismatch')
+    # Compression libraries differ across hosts. Verify exact source/selected
+    # bytes locally and the actual published gzip bytes against their receipt.
+    for (_,v,_),r in zip(rows,recorded):
+        if {k:x for k,x in v.items() if k not in ('sha256','bytes')} != {k:x for k,x in r.items() if k not in ('sha256','bytes')}:
+            raise ValueError('receipt metadata mismatch '+v['path'])
+    tables={t:load_jsonl(remote('catalog/'+t+'.jsonl')) for t in TABLES}
+    manifest=load_jsonl(remote('manifest.jsonl'))
+    def check(row):
+        (common,_,raw),v=row
+        compressed=remote(v['path'])
+        if len(compressed)!=v['bytes'] or sha(compressed)!=v['sha256'] or gzip.decompress(compressed)!=gzip.decompress(raw):
+            raise ValueError('independent exact payload mismatch '+v['path'])
+        for t,r in zip(TABLES,[*common,v]):
+            old=tables[t].get(r['id'])
+            if old is None or (t in ('sources','variants') and old!=r):
+                raise ValueError('catalogue mismatch '+r['id'])
+        expected_man=dict(id=v['id'],author=tables['authors'][common[0]['id']],
+            work=tables['works'][common[1]['id']],source=common[2],
+            variant={k:value for k,value in v.items() if k not in ('author','work','source')})
+        if manifest.get(v['id'])!=expected_man:
+            raise ValueError('manifest mismatch '+v['id'])
+        return dict(id=v['reader_id'],language=v['language'],author=common[0]['name'],
+            title=common[1]['title'],edition=common[2]['title'],licence=v['licence'],
+            credit=v['credit'],url=common[2]['url'],notes=v['notes'],path=v['path'],
+            bytes=v['bytes'],sha256=v['sha256'],source_sha256=v['source_sha256'],
+            tier=v['tier'],body_units=v['body_units'])
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        files=list(pool.map(check,zip(rows,recorded)))
+    print('Independent scholarly e-text verification passed',len(files),flush=True)
+    return dict(revision=revision,receipt=receipt,files=files)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cached',type=Path)
+    parser.add_argument('--publish',action='store_true')
+    parser.add_argument('--revision')
+    parser.add_argument('--receipt')
+    parser.add_argument('--integrate',action='store_true')
+    args=parser.parse_args()
+    audit=json.loads(AUDIT.read_text())
+    rows=acquire(audit,args.cached)
+    receipt='audit/'+snapshot(receipt_bytes(audit,rows))
+    print('Validated',len(rows),'texts',sum(v['bytes'] for _,v,_ in rows),'compressed bytes',receipt,flush=True)
+    revision=args.revision
+    if args.publish:
+        from huggingface_hub.utils import HfHubHTTPError
+        for attempt in range(3):
+            try: revision=publish(rows,AUDIT);break
+            except HfHubHTTPError as e:
+                if attempt==2 or e.response.status_code not in (409,412):raise
+    if revision:
+        if not args.publish and not args.receipt: raise ValueError('exact remote receipt required')
+        pins=verify(revision,args.receipt or receipt,audit,rows)
+        if args.integrate: PINS.write_text(json.dumps(pins,indent=2,ensure_ascii=False)+'\n')
+        print('Verified HF revision:',revision,flush=True)
+
+
+if __name__=='__main__':main()

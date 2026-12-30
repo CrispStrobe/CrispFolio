@@ -1,0 +1,259 @@
+{
+  "mode": "replay",
+  "rule": "Select on historical and separate development rosters only. For each roster test intact, each one-target omission, each one-source omission, and every disjoint pair of source and target subsets with >=2 candidates where possible. Require zero false in every case; maximize correct on intact rosters then all cases, stable grid ties. A zero-recall policy is not qualified. Full development recall required for qualification. Never use catalogue identity as passage alignment or overlap evidence.",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "audits": {
+    "replay": {
+      "manifestSha256": "b613bf3442f176b549ced6ed3643a671f098e634c9fdc4f1096d31370db90464",
+      "unitsSha256": "f988377627f10d9b6277dae69b9b375a9435470c153d21da6f46a74249899200",
+      "vectorSha256": "874bd912cc3c92be67b0cd70a89331b0a23178159bdc66e9ed0476f37d96880b",
+      "uniqueVectors": 526,
+      "manifestVectors": 526,
+      "scope": "full",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "truncatedVectors": 0
+    }
+  },
+  "selected": {
+    "score": "balancedTop1",
+    "method": "direct",
+    "rawFloor": 0.86,
+    "margin": 0.0
+  },
+  "developmentQualified": false,
+  "developmentReceiptSha256": "bda0543164877683ef1b903c5598a89b5bc88e3fb20a183c102451a46d3e45b7",
+  "summary": {
+    "intactGold": 4,
+    "intactCorrect": 3,
+    "gold": 28,
+    "correct": 22,
+    "false": 7,
+    "falseOmission": 1,
+    "falseDisjoint": 6
+  },
+  "scenarios": {
+    "replay/intact": {
+      "gold": 4,
+      "correct": 3,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/sourceOmission-0": {
+      "gold": 3,
+      "correct": 3,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-fara-int",
+          "alcorpus-fara-int"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/targetOmission-0": {
+      "gold": 3,
+      "correct": 2,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-fara-int"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/sourceOmission-1": {
+      "gold": 3,
+      "correct": 3,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/targetOmission-1": {
+      "gold": 3,
+      "correct": 3,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/sourceOmission-2": {
+      "gold": 3,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/targetOmission-2": {
+      "gold": 3,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-zahel-elect",
+          "alcorpus-zahel-elect"
+        ]
+      ]
+    },
+    "replay/sourceOmission-3": {
+      "gold": 3,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ]
+      ]
+    },
+    "replay/targetOmission-3": {
+      "gold": 3,
+      "correct": 2,
+      "false": 0,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-alex-sens"
+        ],
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-kindi-som"
+        ]
+      ]
+    },
+    "replay/disjoint-0,1": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-kindi-som"
+        ]
+      ]
+    },
+    "replay/disjoint-0,2": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-fara-int"
+        ]
+      ]
+    },
+    "replay/disjoint-0,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-alex-sens",
+          "alcorpus-fara-int"
+        ]
+      ]
+    },
+    "replay/disjoint-1,2": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-alex-sens"
+        ]
+      ]
+    },
+    "replay/disjoint-1,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-fara-int",
+          "alcorpus-kindi-som"
+        ]
+      ]
+    },
+    "replay/disjoint-2,3": {
+      "gold": 0,
+      "correct": 0,
+      "false": 1,
+      "accepted": [
+        [
+          "alcorpus-kindi-som",
+          "alcorpus-fara-int"
+        ]
+      ]
+    }
+  },
+  "gateQualified": false,
+  "readerPromotion": false
+}

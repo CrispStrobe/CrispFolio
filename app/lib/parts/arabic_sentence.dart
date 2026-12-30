@@ -87,16 +87,15 @@ class _ArabicWordsState extends State<_ArabicWords> {
       final active = selected != null && selected >= span.from && selected < span.to;
       final index = predictions[(span.start, span.end)];
       final raw = span.to == span.from + 1 ? candidates?.value(span.from) : null;
-      final evidence = raw == null || raw.isEmpty
-          ? null
-          : arabicCandidateEvidence(
-              book.layer('text')!.value(span.from),
-              decodeArabicCandidates(raw),
-            );
+      final forms = raw == null || raw.isEmpty ? null : decodeArabicCandidates(raw);
+      final source = book.layer('text')!.value(span.from);
+      final evidence = forms == null ? null : arabicCandidateEvidence(source, forms);
+      final preview = forms == null ? null : arabicReadingPreview(book, span.from, forms);
+      final split = preview?.split;
+      final shown = shownWholeWord(book, span.from);
       final details = <String>[
         if (evidence?.lemma case final lemma?) "${tr('Possible lemma (CAMeL Morph)')} · $lemma",
         if (evidence?.root case final root?) "${tr('Possible root')} · ${root.split('').join(' ')}",
-        if (index != null && tokens != null) _relation(tokens, index),
       ];
       return Semantics(
         selected: active,
@@ -113,17 +112,27 @@ class _ArabicWordsState extends State<_ArabicWords> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${i + 1}', style: theme.textTheme.labelSmall),
+                      if (preview?.form case final form? when form != shown || split != null) ...[
+                        Text(tr('CAMeL Morph readings'), style: theme.textTheme.labelSmall),
+                        if (split != null)
+                          ArabicPrepDetails(split)
+                        else
+                          Text(form, textDirection: TextDirection.rtl, style: arabic),
+                      ],
+                      if (index != null && tokens != null)
+                        Text(
+                          split == null
+                              ? _relation(tokens, index)
+                              : 'CrispNLP · ${_relation(tokens, index)}',
+                          style: theme.textTheme.bodySmall,
+                        ),
                       for (final line in details) Text(line, style: theme.textTheme.bodySmall),
                     ],
                   ),
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: Text(
-                    shownWholeWord(book, span.from),
-                    textDirection: TextDirection.rtl,
-                    style: arabic,
-                  ),
+                  child: Text(shown, textDirection: TextDirection.rtl, style: arabic),
                 ),
               ],
             ),
@@ -184,5 +193,36 @@ class _ArabicWordsState extends State<_ArabicWords> {
       dep == 'other' ? tr('Role unspecified') : trGrammar(explainRelation(dep)),
       if (head != i) '→ ${tokens[head]['text']}',
     ].join(' · ');
+  }
+}
+
+/// Keep the two morphemes in Arabic reading order in either UI direction.
+class ArabicPrepDetails extends StatelessWidget {
+  const ArabicPrepDetails(this.split, {super.key});
+  final ArabicPrepPronoun split;
+
+  @override
+  Widget build(BuildContext context) {
+    final pronoun = [
+      'personal pronoun',
+      '3rd person',
+      if (split.gender case final gender?) gender,
+      split.number,
+      'genitive',
+    ].map(trGrammar).join(' · ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${split.host} + ${split.suffix}',
+          textDirection: TextDirection.rtl,
+          style: readingStyle(context, 'ar', 19),
+        ),
+        Text(
+          "${trGrammar('preposition')} + $pronoun",
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
   }
 }

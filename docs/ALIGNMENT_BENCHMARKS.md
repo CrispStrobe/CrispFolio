@@ -2439,3 +2439,239 @@ E5-base control use `base-memory` and pass `--base` to both encoder
 and scorer. The optional `reuse_parallel_vectors.py` preserves exact
 verified vector prefixes and encodes only missing strings with the same
 model/prompt; it never substitutes a new model or generates vectors.
+
+### Distributed fine-window rescue and catalogue-relative retrieval (Dec 30)
+
+The earlier whole-excerpt gate can reject genuine pairs when the coarse
+partition does not coincide across languages. This follow-up compares a
+second, order-free local scale: strict reciprocal CSLS at the fine-window
+level, mapped back to coarse parent groups. A repeated phrase or many
+windows in one parent cannot create multiple independent parent votes.
+Require support on both sides, with the smaller of the two coverage
+fractions, plus coarse reciprocal evidence. The Dart implementation
+preflights the combined exhaustive comparison and summary-cell budgets
+and returns only the original coarse links or no links. No production
+behavior changes.
+
+Independent sampling development uses four previously examined works
+(*Abbreviation of the Introduction*, *Liber de causis*, Avicenna's
+*On Generation and Corruption*, Aristotle's *Parts of Animals*). Fresh
+qualification uses Ibn Rušd the Younger (*On the Active Intellect*),
+Avicenna (*Logic: Isagoge* and *On Actions and Passions*),
+al-Ġazālī (*The Aims of the Philosophers*) and Ibn Tūmart
+(*Profession of Faith*). These editions are disjoint from the previous
+work-identity qualification and selected before running the new gate.
+Both sides partition the full verified TEI prose into eight equal-count
+groups of 32-word windows; sample three evenly spread windows per group.
+All 18 witnesses pin the registry's ALCorpus v0.4.0 bytes and individual
+CC BY-SA 4.0 licence. The 432 distinct sampled windows (192 development,
+240 qualification) are encoded locally without truncation. No source
+text, vectors or numeric parity fixtures are committed. The sparse
+samples represent work identity only; common themes, translation scope,
+and unrelated excerpts within the same work remain possible.
+
+The 960 fixed multiscale policies are screened against the previous
+42 structural stress cases and both development identity rosters.
+Require no lost correct, no added wrong baseline edges, every
+overlap accepted, all disjoint controls vetoed, and zero different-work
+accepts. Of these, 148 policies satisfy safety; select maximal genuine
+work accepts, fewer rescues, then stable grid order. The selected
+policy keeps the earlier coarse criterion or rescues with at least two
+coarse anchors, fine cosine floor .72, strict CSLS margin .01, at least
+two distinct groups on each side and at least 50% coverage **on both
+sides**. All three development structural panels keep their earlier
+results. The selected gate misses three of seven development identities,
+so is not qualified. The old qualification is replay only; neither
+it nor the subsequent new qualification was used to choose parameters.
+
+| Whole-work identity panel | Earlier genuine accepts | Multiscale genuine accepts | Earlier false accepts | Multiscale false accepts |
+|---|---:|---:|---:|---:|
+| Development (two rosters) | 4/7 | 4/7 | 0/18 | 0/18 |
+| Prior qualification replay | 2/4 | 4/4 | 0/12 | 0/12 |
+| Fresh sampled qualification | 2/5 | 3/5 | 1/20 | 1/20 |
+
+The new rescue recovers Ibn Rušd the Younger, while Avicenna's logic
+and actions/passions pairs already pass. Al-Ġazālī and Ibn Tūmart still
+fail; the false Avicenna actions/passions → al-Ġazālī work-identity
+accept was already present in the earlier gate. No additional false
+work accepts on either panel, but **overall qualification fails**.
+These are edition-identity controls, not independently adjudicated
+word, passage or omission labels. The Suetonius replay retains all
+earlier structural decisions (no correct loss or additional wrong).
+Dart and Python match exactly on 67 development + 30 old replay +
+25 fresh qualification matrices, including strict ties, transposes,
+fine permutation and resource budgets.
+
+Separately, catalogue-relative retrieval uses mean or balanced top-k
+fine-window similarity scores across candidate works, strict reciprocal
+direct or CSLS work rankings and explicit score/margin abstention.
+This is only meaningful with a candidate roster. Score intact, every
+single-source/target omission and disjoint candidate subsets; require
+zero false selections for development policy selection. Best safe
+development policy is direct balanced-top-1 with raw floor .86 and
+strict margin >0. Intact recall 6/7 and 36/43 repeated scenario links,
+zero false; full development recall not achieved. On old replay,
+3/4 intact, 22/28 scenario correct with seven false; on new qualification
+2/5 intact, 18/45 correct and seven false. This method is not suitable
+as an absolute overlap veto or catalogue production default.
+
+Next: improve representative multilingual coverage (e.g. longer
+overlapping encoder windows and bounded stratified sampling) and
+contrast against same-topic/distinct-work negatives on separate
+development inputs. Then freeze and test independently adjudicated
+passages and further untouched editions. Do not tune on the five new
+qualification works and describe them as held out.
+
+Reproduction: use `tool/prepare_multiscale_identity.py <local-tei> development <out>`
+and likewise `qualification`; encode the manifest with the existing
+pinned E5 diagnostic. Run `benchmark_multiscale_comparability.py development
+<development-out> --historical-cache <prior-caches>` then qualification
+with `--development-receipt`. Run `benchmark_work_retrieval.py` with the
+same arguments. Use replay and `--previous-qualification` pointing
+at the previously prepared Suetonius/Arabic local scratch to replay the
+old data. The research prerequisites are pinned in
+`tool/requirements-benchmarks.txt`.
+
+Receipts: [multiscale development](benchmarks/multiscale-comparability-development.json),
+[replay](benchmarks/multiscale-comparability-replay.json),
+[fresh qualification](benchmarks/multiscale-comparability-qualification.json);
+[development source audit](benchmarks/multiscale-comparability-development-source-audit.json),
+[qualification source audit](benchmarks/multiscale-comparability-qualification-source-audit.json);
+[catalogue development](benchmarks/catalogue-retrieval-development.json),
+[replay](benchmarks/catalogue-retrieval-replay.json),
+[qualification](benchmarks/catalogue-retrieval-qualification.json).
+
+CI follow-up: concurrent main commit c033a3c added a digest-specific,
+reviewed-metadata exception for the exact earlier 530,191-byte
+development receipt. Preserve that receipt and its qualification hashes
+verbatim, rather than rewriting the receipt or widening the general
+size gate. New receipts are each below 512 KiB. The existing CI tool
+test step installs the pinned NumPy dependency in an isolated venv;
+no additional hosted jobs or app dependencies. The two inherited
+collection formatting errors are corrected without changing values.
+
+### Partial 2:2 boundary repair and Arabic vocalization (ARI-06)
+
+The previous *De plantis* II.6–7 benchmark contains the genuine
+three-edge relationship VI→VI, VII→VI, VII→VII (not a Cartesian 2:2).
+Arabic paragraph 206 starts VII while Latin paragraph 206 ends VI;
+fixed 32-word windows obscure this short crossing. We now generate
+additional first/last **paragraph** edge windows (up to 32 words), with
+no paragraph identifiers in the semantic scorer. For other chapter
+pools the first/last existing windows supply edge evidence. The
+reciprocal baseline and all previously accepted links are preserved.
+
+`semantic_boundary_bridge.py` compares the cross-boundary pair with
+both original boundary choices, the opposite cross direction and
+global competitors. A missing diagonal must sit in an exact, closed
+1:1 reciprocal-anchor gap and have independent trimmed interior
+evidence. Occupied/crossed endpoints and competing hypotheses abstain.
+Never propose the unsupported fourth edge. The first 324-policy grid
+included both already anchored diagonals and closed missing-diagonal
+gaps; **none passed** the per-scenario no-added-wrong/absent-edge test.
+The initial failure is retained, not erased by the second experiment.
+
+On development only, separate the closed-gap hypothesis (which permits
+more contextual evidence under the strong geometric constraint). The
+972-rule second grid tests stronger opposite-direction contrast and
+broader global-loss caps. 668 pass relative safety. The frozen choice:
+positive anchor margin, boundary margin >.005, global loss ≤.06,
+absolute cosine ≥.78, trimmed interior margin >−.04, opposite
+cross-direction margin >.025, closed-gap only. The relatively weak
+interior floor is explicitly a development heuristic, not confidence
+calibration. Evidence is derived from the same model, not independent
+neural model agreement.
+
+Development includes the 11 previously examined historical panels,
+normalized versions of the three older Bible panels, existing
+negative controls and 120 additional synthetic one/two-window boundary
+shifts (both directions/sides, plus omission and reversal variants).
+Moved windows retain exact membership in the evaluator; synthetic
+shifts are not new natural gold. The 235-scenario gate yields:
+
+| Development comparison | Correct / gold | False | Split correct / split gold |
+|---|---:|---:|---:|
+| Reciprocal baseline | 1,333 / 2,026 | 133 | 553 / 1,112 |
+| Frozen prior length + bracket | 1,374 / 2,026 | 140 | 594 / 1,112 |
+| New closed boundary bridge | **1,408 / 2,026** | **140** | **628 / 1,112** |
+
+The earlier stacked experimental policy itself adds seven wrong links
+on this harder development set relative to reciprocal CSLS: the new
+bridge's safety is **incremental relative to that policy**, not a
+claim that the combined earlier system is safe versus reciprocal CSLS.
+The 34 new correct links have no new wrong/absent edges in any
+development case. In the actual *De plantis* II.6–7 replay,
+**1→3/3 true boundary links** (intact 9→11/11 overall; zero wrong).
+As this work was already examined, this achievement is development
+evidence, not independent confirmation.
+
+#### Independent normalization and boundary qualification
+
+Five new genuine 2:2 verse-boundary passages were selected before
+scores: Matthew 20:4–5, Acts 24:18–19, Romans 3:25–26 and 7:9–10,
+and 2 Corinthians 10:4–5. The STEPBible TVTMS CC BY 4.0 introductory
+merge note independently identifies these verse-boundary differences;
+actual pinned public-domain AVD/Vulgate verse content was checked to
+establish the exact cross edge and adjacent context. This is a
+documented verse-boundary proxy, not reviewed word/span gold. The
+four off-diagonal links from earlier Arabic verse to later Latin
+verse, and the one reverse-direction link, are explicit in the
+[source audit](benchmarks/boundary-bridge-source-audit.json).
+
+The Arabic encoder-only normalization experiment removes vocalization
+marks and folds alif wasla to plain alif, while preserving letter
+hamza/madda and the original display/source text. Identical Latin
+windows and unchanged strings are deduplicated across views. Previous
+three verse panels are development: normalization improves aggregate
+reciprocal correct 42→67/104, wrong 37→23, but **fails case-by-case
+safety** (including absent-direction errors). This is why it is not
+promoted globally.
+
+Fresh raw and normalized views, 34 scenarios each including four
+cross-work negatives per view (68 total). All 201 unique fresh
+embeddings and 157 auxiliary development embeddings are untruncated.
+
+| Fresh comparison (same 128 reference edges per view) | Correct | Wrong | Split-cluster correct / 60 |
+|---|---:|---:|---:|
+| Raw reciprocal / stacked | 55 | 45 | 12 |
+| Normalized reciprocal | 83 | 24 | 24 |
+| Normalized with prior + new bridge | 84 | 24 | 25 |
+
+The normalization comparison passes the relative safety gate in **all
+34 matched fresh scenarios**, including cross-work negatives. Intact
+five-panel retrieval improves 16→25/36 correct, 2→0 wrong; split-cluster
+coverage 3→6/15. However, the actual off-diagonal cross edges remain
+**0/5** on both views. The bridge adds no independent links over the
+preceding frozen policy in these 68 scenarios (139→139/256 correct,
+69→69 false over both views). Thus new bridge incremental recall does
+not independently qualify. Normalization is promising, independently
+improved aggregate performance and passed fresh relative safety, but
+earlier development failures preclude a universal default. No reader
+promotion.
+
+Reproduce with the existing pinned TEI and Bible inputs/caches, the
+prior eleven panel manifests, plus the bundled edge/normalization
+manifests. Source text and vectors remain local; CC BY-SA ALCorpus
+material is not republished, and no new dependencies or paid jobs.
+
+```sh
+python tool/prepare_boundary_bridge_panels.py /tmp/ari06 /tmp/local-tei
+for stage in dev fresh; do
+  /tmp/tatoeba-encode "/tmp/ari06/bridge-$stage/encoding.json" /path/to/e5-small.gguf "/tmp/ari06/bridge-$stage-vectors.jsonl"
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_boundary_bridge.py development /tmp/ari06 --initial-grid
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_boundary_bridge.py development /tmp/ari06 > /tmp/bridge-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_boundary_bridge.py qualification /tmp/ari06 --development-receipt /tmp/bridge-dev.json
+```
+
+Receipts: [initial failed grid](benchmarks/boundary-bridge-initial-development.json),
+[refined development](benchmarks/boundary-bridge-development.json),
+[frozen independent qualification](benchmarks/boundary-bridge-qualification.json).
+
+Next: independent short clause/prefix/suffix views near authentic verse
+boundaries, where the actual cross can be a two-word phrase, and
+consensus-gated raw/normalized support instead of unconditionally
+replacing raw retrieval. Evaluate no-added-wrong controls including
+unmatched and displaced boundaries, reserve new independent natural
+split examples, and keep explicit editorial reference alignment
+separate from model-only evaluation.

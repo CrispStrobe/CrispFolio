@@ -180,6 +180,7 @@ try {
     await tap(column(n));
     // The swap action exists only in the open menu beside the other edition.
     await expectText('Swap columns', 15000);
+    await expectText('Independent parallel panes', 15000);
     assert.match(await tree(), n === 1 ? /Luther/i : /Vulgata|Vulgate|Clementina/i);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
@@ -191,6 +192,31 @@ try {
   await expectText('Choose edition for column 2');
   assert.ok(!(await tree()).includes('Download and compare'));
   console.log('Genesis 1:1 opened both Vulgate and Luther edition selectors and survived reload');
+
+  // Keep the installed editions and start at two different chapters. Check
+  // both references after a full navigation through persisted Sessions.
+  const reopen = async route => {
+    await page.goto('about:blank');
+    await page.goto(new URL(route, site).href, {waitUntil: 'domcontentloaded'});
+    await enable();
+  };
+  const checkPair = async () => {
+    await expectText('Independent parallel panes');
+    await expectText('GEN.1.3');
+    await expectText('GEN.3.8');
+  };
+  await reopen('#/read/vulgata,luther/GEN.1.3?parallel=GEN.3.8');
+  await checkPair();
+  await tap(/Save or share both panes/);
+  await tap(/Save session/, 'menuitem');
+  await expectText('Session name');
+  await tap(/^Save$/);
+  await expectText('Save or share both panes');
+  await reopen('#/sessions');
+  await expectText('GEN.3.8');
+  await tap(/^Open$/);
+  await checkPair();
+  console.log('Independent Vulgate and Luther positions survived a session restart');
 
   // Use a clean shelf so downloadPack really has to start a worker.
   await page.close();
