@@ -18,6 +18,7 @@ PREFIX = 'catalog/textor-expanded-'
 XMLID = '{http://www.w3.org/XML/1998/namespace}id'
 GRANTS = {RIGHTS: LICENCE, 'https://creativecommons.org/licenses/by-sa/4.0/': 'CC-BY-SA-4.0'}
 QUALITY = {
+    'upstream-proofread-tei': ('source-proofread digilibLT TEI', 'source-proofread-tei'),
     'same-base-annotated': ('annotated openMGH reading', 'edition-tei'),
     'critical-reading': ('critical reading', 'critical-edition-tei'),
     'historical-print-proofread': ('source-proofread historical print', 'historical-print-proofread'),
@@ -32,7 +33,7 @@ KEY_FIELDS = ('path','sha256','bytes','licence','tier','language','credit','note
 def select(raw, review):
     e=inspect(review['id'],raw)
     if (review['decision']!='publish-tier-b' or e['rights_uri'] not in GRANTS
-            or set(e['language_counts'])!={'la'} or (not e['editors'] and not review.get('print_editor'))
+            or set(e['language_counts'])!={'la'} or (not e['editors'] and not review.get('print_editor') and not review.get('digital_editor'))
             or any(review[k]!=v for k,v in e.items())):
         raise ValueError('Uncleared or changed source '+review['id'])
     root=xml(raw)
@@ -66,7 +67,9 @@ def select(raw, review):
     parsed=inspect(review['id'],clean)
     if parsed['roles']!={'testo':len(tracks)} or parsed['language_counts']!=e['language_counts']:
         raise ValueError('Unexpected reading scope')
-    editors=(', '.join(e['editors'])+' (eds.)') if e['editors'] else review['print_editor']+' (historical print ed.)'
+    editors=(', '.join(e['editors'])+' (eds.)') if e['editors'] else review.get('print_editor',review.get('digital_editor',''))+' (historical print ed.)'
+    if review.get('digital_editor'):editors=review['digital_editor']+' (digital eds.)'
+    elif review.get('print_editor') and 'queue137' in REVIEW.name:editors=review['print_editor']+' (historical print ed.)'
     credit=editors+', CESURA Textor, '+e['licence']
     if review.get('upstream_credit'):credit+='; '+review['upstream_credit']
     if e['doi']:credit+='; https://doi.org/'+e['doi']
@@ -149,7 +152,7 @@ def verify(revision,receipt):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--batch',choices=('expanded','next','further','recovered','queue81'),default='expanded')
+    p.add_argument('--batch',choices=('expanded','next','further','recovered','queue81','queue137'),default='expanded')
     p.add_argument('--cache',type=Path);p.add_argument('--stage',type=Path)
     p.add_argument('--publish-stage',type=Path);p.add_argument('--receipt');p.add_argument('--revision')
     a=p.parse_args()
