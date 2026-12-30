@@ -166,7 +166,7 @@ class _ReadingDialogState extends State<_ReadingDialog> {
                   Expanded(
                     child: Text(
                       _pack.text(_start, _end).trim(),
-                      style: readingStyle(context, language, 20),
+                      style: readingStyle(context, language, 20, typed: true),
                       textDirection: _pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                     ),
                   ),
@@ -257,7 +257,7 @@ class _ReadingDialogState extends State<_ReadingDialog> {
                 (direction) => TextField(
                   controller: _text,
                   textDirection: direction,
-                  style: readingStyle(context, language, 18),
+                  style: readingStyle(context, language, 18, typed: true),
                   decoration: InputDecoration(labelText: tr('What they have')),
                 ),
               ),

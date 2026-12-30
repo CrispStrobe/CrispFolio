@@ -122,7 +122,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
             textDirection: direction,
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _run(),
-            style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
+            style: readingStyle(context, 'grc', 19, typed: true).copyWith(height: 1.3),
             decoration: InputDecoration(
               labelText: widget.books == null ? tr('Search in all your texts') : tr('Search'),
               errorText: _error,

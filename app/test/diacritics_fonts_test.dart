@@ -4,7 +4,10 @@ import 'dart:typed_data';
 import 'package:crispfolio/data/arabic_letters.dart';
 import 'package:crispfolio/data/diacritics_fonts.dart';
 import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/phrases_page.dart';
+import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
+import 'package:crispfolio/parts/edit_reading.dart';
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
@@ -504,4 +507,61 @@ void main() {
     expect(hebPreview.style?.fontFeatures, [FontFeature.stylisticSet(5)]);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'search inputs and witness reading editor stay plain when Crisp Diacritics fonts are active',
+    (tester) async {
+      final s = await shelfWith([_hebrew(), _greek()]);
+      s
+        ..hebrewLetters = HebrewLetters.niqqud
+        ..greekLetters = GreekLetters.polytonic;
+      await show(tester, s, desktop);
+      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+
+      // SearchAllPage TextField uses Gentium Plus, not Polytonic Gentium.
+      nav.push(MaterialPageRoute<void>(builder: (_) => const SearchAllPage())).ignore();
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextField>(
+              find.descendant(of: find.byType(SearchAllPage), matching: find.byType(TextField)),
+            )
+            .style
+            ?.fontFamily,
+        'Gentium Plus',
+      );
+      nav.pop();
+      await tester.pumpAndSettle();
+
+      // PhrasesPage filter TextField uses Noto Serif Hebrew, not Niqqud Noto.
+      final hebPack = await s.open('wlc-bare');
+      nav.push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: hebPack))).ignore();
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextField>(
+              find.byWidgetPredicate(
+                (w) => w is TextField && w.decoration?.labelText == 'Find a phrase',
+              ),
+            )
+            .style
+            ?.fontFamily,
+        'Noto Serif Hebrew',
+      );
+      nav.pop();
+      await tester.pumpAndSettle();
+
+      // EditReadingDialog base span and "What they have" TextField stay in Noto Serif Hebrew.
+      final ctx = tester.element(find.byType(Scaffold).first);
+      editReading(ctx, hebPack, words: (0, 1)).ignore();
+      await tester.pumpAndSettle();
+      final whatTheyHave = tester.widget<TextField>(
+        find.byWidgetPredicate(
+          (w) => w is TextField && w.decoration?.labelText == 'What they have',
+        ),
+      );
+      expect(whatTheyHave.style?.fontFamily, 'Noto Serif Hebrew');
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

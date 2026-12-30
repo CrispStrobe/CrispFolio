@@ -833,7 +833,7 @@ class _WordDetailsState extends State<_WordDetails> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: 8,
                     children: [
-                      Text(text, style: readingStyle(context, info.language, 20)),
+                      Text(text, style: readingStyle(context, info.language, 20, typed: true)),
                       // Once a reader has chosen, the figures say nothing any more.
                       if (!added.chosen)
                         Text(
@@ -895,7 +895,7 @@ class _WordDetailsState extends State<_WordDetails> {
     if (raw == null) return null;
     final stored = _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw));
     if (stored.isEmpty) return null;
-    final style = readingStyle(context, _pack.info.language, 21);
+    final style = readingStyle(context, _pack.info.language, 21, typed: true);
     final (:candidates, :canRank, :chosen) = arabicCandidates(
       _pack,
       token,

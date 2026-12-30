@@ -671,7 +671,7 @@ class _CollationPageState extends State<CollationPage> {
         const SizedBox(height: 4),
         SelectableText(
           shownText,
-          style: readingStyle(context, snap.language, shelf.textSize * 0.94),
+          style: readingStyle(context, snap.language, shelf.textSize * 0.94, typed: true),
         ),
         if (filtered.isNotEmpty) ...[
           const SizedBox(height: 6),
@@ -1048,6 +1048,7 @@ class _CollationPageState extends State<CollationPage> {
                                           context,
                                           info.language,
                                           shelf.textSize * 0.92,
+                                          typed: true,
                                         ),
                                       ),
                                       if (flag.context.isNotEmpty)

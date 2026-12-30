@@ -1678,7 +1678,10 @@ class _ManuscriptsState extends State<_Manuscripts> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (shows)
-            SelectableText(text, style: readingStyle(context, 'grc', widget.textSize * 0.92)),
+            SelectableText(
+              text,
+              style: readingStyle(context, 'grc', widget.textSize * 0.92, typed: true),
+            ),
           if (said != null) Text(said, style: theme.bodyMedium),
           SelectableText(
             (open ? all : all.take(most)).join(' ').replaceFirst('..', tr('all others,')),
@@ -1720,7 +1723,10 @@ class _ManuscriptTranscription extends StatelessWidget {
         Text(tr('Manuscript {0}', [witness]), style: theme.bodySmall),
         const SizedBox(height: 4),
         for (final v in verses) ...[
-          SelectableText(v['text'] as String, style: readingStyle(context, 'grc', textSize * 0.95)),
+          SelectableText(
+            v['text'] as String,
+            style: readingStyle(context, 'grc', textSize * 0.95, typed: true),
+          ),
           for (final c in ((v['corrections'] as List?) ?? const []).cast<Json>())
             Padding(
               padding: const EdgeInsets.only(top: 4),
