@@ -57,6 +57,9 @@ def validate(r):
         if structure.get("source_address_scheme") in {"beeri-chapter-layout-group","zuckermandel-chapter-printed-halakhah"}:
             from otzar_tosefta import validate_row
             validate_row(r)
+    elif r["provider"]=="beeri-odf":
+        from otzar_beeri_odf import validate_row
+        validate_row(r)
     elif r["provider"]=="opensiddur":
         from otzar_opensiddur import validate as validate_osp
         validate_osp(r)
@@ -80,6 +83,10 @@ def download(rows,output):
     if t_grants:
         from otzar_beeri import verify_grants
         verify_grants(t_grants)
+    odf_meta=None
+    if any(r["provider"]=="beeri-odf" for r in rows):
+        from otzar_beeri_odf import METADATA
+        odf_meta=json.loads(get(METADATA,"archive.org"))
     author_checks={}
     for r in rows:
         if r.get("author_evidence"):
@@ -104,6 +111,9 @@ def download(rows,output):
         elif r["provider"]=="sefaria-live":raw=fetch_live(r)
         elif r["provider"]=="wikisource":raw=fetch_payload(r)
         elif r["provider"]=="pby":raw=fetch_pby(r)
+        elif r["provider"]=="beeri-odf":
+            from otzar_beeri_odf import fetch as fetch_odf
+            raw=fetch_odf(r,odf_meta)
         elif r["provider"]=="opensiddur":
             from otzar_opensiddur import fetch as fetch_osp
             raw=fetch_osp(r)
@@ -133,7 +143,7 @@ def records(r):
     directory=f"authors/{a}/works/{w}"; ident=f"{a}/{w}/{s}/{v}"
     dicta=r["provider"]=="dicta"
     provider=r["provider"]
-    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":("English Wikisource" if r["language"]=="en" else "Hebrew Wikisource"),"pby":"Project Ben-Yehuda","opensiddur":"Open Siddur Project"}[provider]
+    publisher={"dicta":"Dicta","sefaria":"Sefaria","sefaria-live":"Sefaria","wikisource":("English Wikisource" if r["language"]=="en" else "Hebrew Wikisource"),"pby":"Project Ben-Yehuda","opensiddur":"Open Siddur Project","beeri-odf":"Internet Archive"}[provider]
     url="https://library.dicta.org.il/book/"+r["provider_id"] if dicta else r["source_url"]
     source_credit=(f"{r['author_name']}; {r['title']}; {r['version']}; Dicta – Israel Center for Text Analysis; CC BY-SA 4.0; {url}" if dicta else r["credit"])
     return {
