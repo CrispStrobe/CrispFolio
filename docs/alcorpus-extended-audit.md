@@ -14,7 +14,7 @@ downloaded and SHA-256 verified. HF catalogue reconciliation pin
 | ALC-06 | 151 catalogue entries, 17 subjects, 191 official links matching 184 distinct archived editions, 25 unlinked archived editions; 151 Latin incipits, 155 Latin/153 Arabic bibliographic detail rows. | Reader facet and import of source-credited catalogue metadata after HF publication. |
 | ALC-07 | 114 missing language/translation sides: five reviewed existing counterparts, three exact-title candidates, 29 external references, four upstream not-extant reports, 73 needing research. | More edition-specific clearance; no implication lost text can be restored. |
 | ALC-08 | 58 pair candidates (51 Arabic and 58 Latin editions); 7,585 unique editorial-coordinate/label anchors, 44 length paths. | Independent semantic qualification, reader links and bidirectional review; do not promote candidates based on numbers alone. |
-| ALC-09 | 46 explicit existing-HF work-level links, including 38 Greek targets; distinct translation, commentary, adaptation and partial-scope relationships. Seven additional licensed DCGAS witnesses staged. | Passage-level cross-language synoptic alignment; verify HF publication then pin reader rows. |
+| ALC-09 | 46 explicit existing-HF work-level links, including 38 Greek targets; distinct translation, commentary, adaptation and partial-scope relationships. Seven additional licensed DCGAS witnesses published and hash-verified. | Passage-level cross-language synoptic alignment; seven reader rows pinned; passage links require qualification. |
 | ALC-10 | 713 attested co-occurrence term candidates from 96 previously reviewed De interpretatione paragraphs. | Human/independent term evaluation, word-level alignment, confidence and UI. |
 | ALC-11 | 50 upstream attribution strings grouped by record and subject, preserving uncertain and composite names. | Resolved translator identities and controlled stylometry; no authorship inferences. |
 | ALC-12 | ALGloss external link only; no verified redistribution grant. | Acquire separately licensed data or permission; no copying glossary entries. |
@@ -50,15 +50,14 @@ python tool/alcorpus_supplement.py dcgas-cache staged > supplement.json
 python -m unittest discover -s tool -p 'test_alcorpus*.py'
 ```
 
-Planned immutable HF evidence file:
+Verified immutable HF evidence file (revision `3f8ff67ea68adcba04caa72854807a6309c50cea`):
 `audit/alcorpus-evidence-5eb28751abf7dd2bfe1aae17bc6c727cea5a5dc7bcea202ec79b8e001c3d7954.zip`.
 It contains the catalogue, gap report, 58 individual pair reports, term proposals,
 work-level graph, marks and apparatus profiles plus member checksums and credits.
-The exact bytes are staged separately for token-backed publication; do not
-treat the path as published until verified by remote readback.
+Published in the optional Tier B HF dataset and verified by independent readback.
 
 Seven DCGAS supplementary TEI witnesses (all individual 2025 CC BY-SA headers):
 Galen On the Elements (Greek and Arabic), On Crises (Greek), On the Temperaments
 (Greek), On Simple Medicines (Greek), Aristotle De Interpretatione and Poetics
 (Arabic base texts, not commentaries). The exact immutable registry lists
-individual bibliographies, roles, sizes and checksums. No Tier A expansion.
+individual bibliographies, roles, sizes and checksums. All seven payloads, the audit and four catalog tables were independently verified at HF revision `28097b188caa1bbda270974d8320280b7fda93f0`; the reader pins use that revision. The published paths use `authors/<author>/<work>/<source>/<variant>` (without the usual literal `works/` segment); the exact catalog paths are authoritative and no unverified path rewrite is performed. No Tier A expansion.

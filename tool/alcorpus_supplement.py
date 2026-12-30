@@ -65,7 +65,12 @@ def restore(output,tables,registry=REGISTRY):
     raw=registry.read_bytes();reg=json.loads(raw);recs=reg['records']
     audit=output/'audit'/('alcorpus-supplement-'+sha(raw)+'.json')
     paths=[output/r['variants']['path'] for r in recs]
-    if not audit.exists() and not any(p.exists() for p in paths):return 0
+    if not audit.exists() and not any(p.exists() for p in paths):
+        previous=output/'catalog'/'variants.jsonl'
+        expected={r['variants']['id'] for r in recs}
+        if previous.is_file() and any(json.loads(line)['id'] in expected for line in previous.read_text().splitlines() if line.strip()):
+            raise ValueError('previous supplement catalog exists but staged data are absent')
+        return 0
     if not audit.is_file() or audit.read_bytes()!=raw:raise ValueError('supplement audit absent or changed')
     for r,p in zip(recs,paths,strict=True):
         if not p.is_file() or record(r['variants']['source_url'].rsplit('/',1)[-1],p.read_bytes())!=r:raise ValueError('supplement payload mismatch '+str(p))

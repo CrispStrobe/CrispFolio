@@ -46,6 +46,13 @@ class Extended(unittest.TestCase):
         result=inspect(doc)
         self.assertEqual(result['tags'],{'pb':1,'lb':1,'note':1})
         self.assertEqual(result['attributes'],{'pb/n':1,'lb/n':1})
+    def test_supplement_reader_pins(self):
+        from alcorpus_supplement_index import rows, REVISION
+        result=list(rows())
+        self.assertEqual(len(result),7)
+        self.assertEqual(len({r[0] for r in result}),7)
+        self.assertTrue(all(r[6].endswith('|'+REVISION) and r[7]=='CC-BY-SA-4.0' for r in result))
+
     def test_supplement_registry_and_rights(self):
         d=json.loads(SUPPLEMENT.read_bytes())
         self.assertEqual(len(d['records']),7)

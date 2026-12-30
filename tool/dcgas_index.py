@@ -52,6 +52,8 @@ def rows(root=ROOT):
         if "'''" in '\t'.join(cells):
             raise ValueError('unsafe Dart row')
         yield cells
+    from alcorpus_supplement_index import rows as supplement_rows
+    yield from supplement_rows()
 
 
 def verified_coverage(snapshot, root=ROOT):

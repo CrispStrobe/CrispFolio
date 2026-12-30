@@ -3439,7 +3439,7 @@ final List<Collection> collections = [
   Collection(
     id: 'dcgas',
     title: 'Graeco-Arabic Studies',
-    about: '15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and Ḥunayn',
+    about: '22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
