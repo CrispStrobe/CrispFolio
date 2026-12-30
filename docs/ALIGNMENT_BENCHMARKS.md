@@ -2549,3 +2549,129 @@ size gate. New receipts are each below 512 KiB. The existing CI tool
 test step installs the pinned NumPy dependency in an isolated venv;
 no additional hosted jobs or app dependencies. The two inherited
 collection formatting errors are corrected without changing values.
+
+### Partial 2:2 boundary repair and Arabic vocalization (ARI-06)
+
+The previous *De plantis* II.6–7 benchmark contains the genuine
+three-edge relationship VI→VI, VII→VI, VII→VII (not a Cartesian 2:2).
+Arabic paragraph 206 starts VII while Latin paragraph 206 ends VI;
+fixed 32-word windows obscure this short crossing. We now generate
+additional first/last **paragraph** edge windows (up to 32 words), with
+no paragraph identifiers in the semantic scorer. For other chapter
+pools the first/last existing windows supply edge evidence. The
+reciprocal baseline and all previously accepted links are preserved.
+
+`semantic_boundary_bridge.py` compares the cross-boundary pair with
+both original boundary choices, the opposite cross direction and
+global competitors. A missing diagonal must sit in an exact, closed
+1:1 reciprocal-anchor gap and have independent trimmed interior
+evidence. Occupied/crossed endpoints and competing hypotheses abstain.
+Never propose the unsupported fourth edge. The first 324-policy grid
+included both already anchored diagonals and closed missing-diagonal
+gaps; **none passed** the per-scenario no-added-wrong/absent-edge test.
+The initial failure is retained, not erased by the second experiment.
+
+On development only, separate the closed-gap hypothesis (which permits
+more contextual evidence under the strong geometric constraint). The
+972-rule second grid tests stronger opposite-direction contrast and
+broader global-loss caps. 668 pass relative safety. The frozen choice:
+positive anchor margin, boundary margin >.005, global loss ≤.06,
+absolute cosine ≥.78, trimmed interior margin >−.04, opposite
+cross-direction margin >.025, closed-gap only. The relatively weak
+interior floor is explicitly a development heuristic, not confidence
+calibration. Evidence is derived from the same model, not independent
+neural model agreement.
+
+Development includes the 11 previously examined historical panels,
+normalized versions of the three older Bible panels, existing
+negative controls and 120 additional synthetic one/two-window boundary
+shifts (both directions/sides, plus omission and reversal variants).
+Moved windows retain exact membership in the evaluator; synthetic
+shifts are not new natural gold. The 235-scenario gate yields:
+
+| Development comparison | Correct / gold | False | Split correct / split gold |
+|---|---:|---:|---:|
+| Reciprocal baseline | 1,333 / 2,026 | 133 | 553 / 1,112 |
+| Frozen prior length + bracket | 1,374 / 2,026 | 140 | 594 / 1,112 |
+| New closed boundary bridge | **1,408 / 2,026** | **140** | **628 / 1,112** |
+
+The earlier stacked experimental policy itself adds seven wrong links
+on this harder development set relative to reciprocal CSLS: the new
+bridge's safety is **incremental relative to that policy**, not a
+claim that the combined earlier system is safe versus reciprocal CSLS.
+The 34 new correct links have no new wrong/absent edges in any
+development case. In the actual *De plantis* II.6–7 replay,
+**1→3/3 true boundary links** (intact 9→11/11 overall; zero wrong).
+As this work was already examined, this achievement is development
+evidence, not independent confirmation.
+
+#### Independent normalization and boundary qualification
+
+Five new genuine 2:2 verse-boundary passages were selected before
+scores: Matthew 20:4–5, Acts 24:18–19, Romans 3:25–26 and 7:9–10,
+and 2 Corinthians 10:4–5. The STEPBible TVTMS CC BY 4.0 introductory
+merge note independently identifies these verse-boundary differences;
+actual pinned public-domain AVD/Vulgate verse content was checked to
+establish the exact cross edge and adjacent context. This is a
+documented verse-boundary proxy, not reviewed word/span gold. The
+four off-diagonal links from earlier Arabic verse to later Latin
+verse, and the one reverse-direction link, are explicit in the
+[source audit](benchmarks/boundary-bridge-source-audit.json).
+
+The Arabic encoder-only normalization experiment removes vocalization
+marks and folds alif wasla to plain alif, while preserving letter
+hamza/madda and the original display/source text. Identical Latin
+windows and unchanged strings are deduplicated across views. Previous
+three verse panels are development: normalization improves aggregate
+reciprocal correct 42→67/104, wrong 37→23, but **fails case-by-case
+safety** (including absent-direction errors). This is why it is not
+promoted globally.
+
+Fresh raw and normalized views, 34 scenarios each including four
+cross-work negatives per view (68 total). All 201 unique fresh
+embeddings and 157 auxiliary development embeddings are untruncated.
+
+| Fresh comparison (same 128 reference edges per view) | Correct | Wrong | Split-cluster correct / 60 |
+|---|---:|---:|---:|
+| Raw reciprocal / stacked | 55 | 45 | 12 |
+| Normalized reciprocal | 83 | 24 | 24 |
+| Normalized with prior + new bridge | 84 | 24 | 25 |
+
+The normalization comparison passes the relative safety gate in **all
+34 matched fresh scenarios**, including cross-work negatives. Intact
+five-panel retrieval improves 16→25/36 correct, 2→0 wrong; split-cluster
+coverage 3→6/15. However, the actual off-diagonal cross edges remain
+**0/5** on both views. The bridge adds no independent links over the
+preceding frozen policy in these 68 scenarios (139→139/256 correct,
+69→69 false over both views). Thus new bridge incremental recall does
+not independently qualify. Normalization is promising, independently
+improved aggregate performance and passed fresh relative safety, but
+earlier development failures preclude a universal default. No reader
+promotion.
+
+Reproduce with the existing pinned TEI and Bible inputs/caches, the
+prior eleven panel manifests, plus the bundled edge/normalization
+manifests. Source text and vectors remain local; CC BY-SA ALCorpus
+material is not republished, and no new dependencies or paid jobs.
+
+```sh
+python tool/prepare_boundary_bridge_panels.py /tmp/ari06 /tmp/local-tei
+for stage in dev fresh; do
+  /tmp/tatoeba-encode "/tmp/ari06/bridge-$stage/encoding.json" /path/to/e5-small.gguf "/tmp/ari06/bridge-$stage-vectors.jsonl"
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_boundary_bridge.py development /tmp/ari06 --initial-grid
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_boundary_bridge.py development /tmp/ari06 > /tmp/bridge-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_boundary_bridge.py qualification /tmp/ari06 --development-receipt /tmp/bridge-dev.json
+```
+
+Receipts: [initial failed grid](benchmarks/boundary-bridge-initial-development.json),
+[refined development](benchmarks/boundary-bridge-development.json),
+[frozen independent qualification](benchmarks/boundary-bridge-qualification.json).
+
+Next: independent short clause/prefix/suffix views near authentic verse
+boundaries, where the actual cross can be a two-word phrase, and
+consensus-gated raw/normalized support instead of unconditionally
+replacing raw retrieval. Evaluate no-added-wrong controls including
+unmatched and displaced boundaries, reserve new independent natural
+split examples, and keep explicit editorial reference alignment
+separate from model-only evaluation.

@@ -1,0 +1,7238 @@
+{
+  "mode": "development",
+  "rule": "Three-edge order-sensitive local bridge; require both diagonal reciprocal anchors or one exact bracketed missing diagonal, distinct cross-boundary evidence versus the two original boundary choices, bounded global loss, positive opposite-direction contrast, and trimmed interior evidence for missing diagonal. Preserve frozen length and bracket links; select on previously scored works + window shifts, prioritizing total correct, then Plants II.6/7; every development scenario must add zero wrong/absent edges. Raw and normalized Arabic verse inputs are explicit separate comparators. No reader promotion. Second development grid excludes two-existing-diagonal bridges (initial 324-policy grid had no safe choice); require stronger opposite-direction contrast and test broader global-loss caps only in exact closed gaps.",
+  "gridSize": 972,
+  "selected": {
+    "anchorMargin": 0.0,
+    "boundaryMargin": 0.005,
+    "globalLoss": 0.06,
+    "rawCosine": 0.78,
+    "gapMargin": -0.04,
+    "oppositeMargin": 0.025,
+    "closedGapOnly": true
+  },
+  "audits": {
+    "chapter-confirmation": {
+      "manifestSha256": "d343bb1968114dcb5dfac4aeb3b22bea22a011253eefb91901eb7c37185e5e88",
+      "unitsSha256": "764828c7d7d99362d3f43ee072d5e16f5bb4106f7d4fe09a0f6b8566e2c19b43",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "ea0036f7e57dbd58fb0a12d72e72a663bf83e148f46cd62f60bd3f186ca1d9cb",
+      "uniqueVectors": 411,
+      "truncatedVectors": 0
+    },
+    "meteorology-confirmation": {
+      "manifestSha256": "e8ecf5704df5ec0a501262df9406de8d9c808a6d8d655b1c08640a646236df5c",
+      "unitsSha256": "f210258807d16f39c0987934b10e6b8ae3d6057229355478c3eb1f1574aed051",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "07fd2e409db0b322709b5ad1d73e888265c53a0c149c7591b64fd81c39d2347b",
+      "uniqueVectors": 457,
+      "truncatedVectors": 0
+    },
+    "causis-replay": {
+      "manifestSha256": "5f8c8a8e96ca6866bc5811ee95f6dd26ec035736e9e15bc7abd5ab927cdc6b3a",
+      "unitsSha256": "3bd727a9fb9bb812bb65f77cb69a779ba4e84824064b607207d724680b0380ce",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "77fad3e7f8662a5f2e28bf396860580c2310aae742864fce1e2c029f843cc9d3",
+      "uniqueVectors": 436,
+      "truncatedVectors": 0
+    },
+    "avic-generation": {
+      "manifestSha256": "974710f42694c0b7c5c6d07c9ee2ae51a14dc30a9d91f21bf02fab86cfef6a66",
+      "unitsSha256": "926e0ed8a69a99768e90dfe4dfe6fcc3f94dbb34898f8c5c0929a4a44823ff20",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "89a6684f9ab55e952a8cc695176eee0b3483187a47f5c13a5da901efc2e9ec8a",
+      "uniqueVectors": 546,
+      "truncatedVectors": 0
+    },
+    "bridge-dev": {
+      "manifestSha256": "2468762244772b204bd6ec787c964da1fdce897621c3bf63dd1def8d3e3dc060",
+      "unitsSha256": "07336b4901c252dc5ad9ba609b5b3145cfd7690a6093fe265caeb7832f24929c",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "6a8e13b541388c3b735448042ea54e5b55b96c21c2c5f60f85908535b16c3638",
+      "uniqueVectors": 157,
+      "truncatedVectors": 0
+    },
+    "plants-ii": {
+      "manifestSha256": "404fd4b887ffa76b0a3cf7a025b983e556fafdd57dd0c7513db7a2981182c66c",
+      "unitsSha256": "984614b5d94bca1f10e2188521b8a1924c942f90f9d093d59591402491123622",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "dd7154b868960348e3d42211c80d603961f59303455d6e7e3550052de1133d69",
+      "uniqueVectors": 281,
+      "truncatedVectors": 0
+    },
+    "alcabitius-boundary": {
+      "manifestSha256": "3d9d67bbffe2fd09c0984f2b5916cd80c5e5f5e0c9d1c8748652f32b252d8eb0",
+      "unitsSha256": "848093a9f1d2772dbd2fb2a8cda5daa1b073371627bafa9b7783a08832dbb2b4",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "0893b99faca6542e52f6604553dc76ab10266eea24d94ee1ed215502ff89aab7",
+      "uniqueVectors": 338,
+      "truncatedVectors": 0
+    },
+    "zahel-elections": {
+      "manifestSha256": "e339331fc51beeaa5ea249ecf449ad59ad5b3e933a0937e49f99f940c1fd056f",
+      "unitsSha256": "e460329492219543e2e030d9ab84b1af27cc8603e7412e3d1d93e0907b7ed958",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "1aeacb1c73c7a12663c9fac59771999e6fb2b65bd473abc5379068d1ccf5c40d",
+      "uniqueVectors": 88,
+      "truncatedVectors": 0
+    },
+    "albat-stars": {
+      "manifestSha256": "b74ae0729fdf6dcebd390fd860a6190863bc1a131ab55c7c66059ba06b1ca85f",
+      "unitsSha256": "d3d3a79a854dfef1bd65e1779d5d54ff593f857cee3d18da865ec473f81aca94",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "df81f314a79212fcb9f1b9d1798df1313511410a4ac5f21aadd9326a35ddfd62",
+      "uniqueVectors": 72,
+      "truncatedVectors": 0
+    },
+    "bible-job16": {
+      "manifestSha256": "6e9c6e9df7c432e238e1e21aacaa5a29b807342659d2180aedc6475a1bf87732",
+      "unitsSha256": "01a3b2f66e6b5687df2987a3556a352978db2ac4a3a31cc64b4aa37148f6cedf",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "a4f7bd4b083e1074d2a11b9c8a7d0706d2884b3fe1f97525a17d42109b44f39c",
+      "uniqueVectors": 35,
+      "truncatedVectors": 0
+    },
+    "bible-num20": {
+      "manifestSha256": "59eaeddeaa59c73fa34e169de50010def0955e18de2722edc3b98533512de754",
+      "unitsSha256": "06f63bb837ac9e09735046e9ca2a39fe8508433135377db0bda121bc52146dcc",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "2c8b6ebe320d49be04da345c6502fad57478597016f6e36db5d0fc788ddc0a9d",
+      "uniqueVectors": 35,
+      "truncatedVectors": 0
+    },
+    "bible-amos6": {
+      "manifestSha256": "4980b1d4e33ac66546dd014190e60d04232dcfdd7160f79ef373c6327306950a",
+      "unitsSha256": "94f4a4d10ee06db572a0e03c338a907d2926ac28d3b5b93c39accf9e9c4f1395",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectorSha256": "297a06762555cfd8f9ab1d31fc335fb07487ff01b2c8c30a338f783397a1ac2a",
+      "uniqueVectors": 47,
+      "truncatedVectors": 0
+    }
+  },
+  "eligiblePolicies": 668,
+  "plantBoundaryBefore": 1,
+  "plantBoundaryAfter": 3,
+  "reciprocalBaseline": {
+    "gold": 2026,
+    "correct": 1333,
+    "false": 133,
+    "absentSourceEdges": 87,
+    "absentTargetEdges": 89,
+    "splitGoldEdges": 1112,
+    "splitCorrectEdges": 553
+  },
+  "previous": {
+    "gold": 2026,
+    "correct": 1374,
+    "false": 140,
+    "absentSourceEdges": 91,
+    "absentTargetEdges": 91,
+    "splitGoldEdges": 1112,
+    "splitCorrectEdges": 594
+  },
+  "selectedSummary": {
+    "gold": 2026,
+    "correct": 1408,
+    "false": 140,
+    "absentSourceEdges": 91,
+    "absentTargetEdges": 91,
+    "splitGoldEdges": 1112,
+    "splitCorrectEdges": 628
+  },
+  "safetyPassed": true,
+  "reciprocalRelativeSafety": false,
+  "strictRecallGain": true,
+  "normalization": {
+    "rawReciprocal": {
+      "gold": 104,
+      "correct": 42,
+      "false": 37,
+      "absentSourceEdges": 13,
+      "absentTargetEdges": 13,
+      "splitGoldEdges": 22,
+      "splitCorrectEdges": 0
+    },
+    "normalizedReciprocal": {
+      "gold": 104,
+      "correct": 67,
+      "false": 23,
+      "absentSourceEdges": 16,
+      "absentTargetEdges": 15,
+      "splitGoldEdges": 22,
+      "splitCorrectEdges": 7
+    },
+    "rawSelected": {
+      "gold": 104,
+      "correct": 42,
+      "false": 37,
+      "absentSourceEdges": 13,
+      "absentTargetEdges": 13,
+      "splitGoldEdges": 22,
+      "splitCorrectEdges": 0
+    },
+    "normalizedSelected": {
+      "gold": 104,
+      "correct": 67,
+      "false": 23,
+      "absentSourceEdges": 16,
+      "absentTargetEdges": 15,
+      "splitGoldEdges": 22,
+      "splitCorrectEdges": 7
+    },
+    "reciprocalSafety": false,
+    "selectedSafety": false
+  },
+  "scenarios": {
+    "chapter-confirmation/intact": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/sourceMerges": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/targetMerges": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/sourceMergeTargetOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/targetMergeSourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 6
+    },
+    "chapter-confirmation/sourceMergeReversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/targetMergePermutation": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 2
+    },
+    "chapter-confirmation/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/intact": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/sourceMerges": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 6
+    },
+    "meteorology-confirmation/targetMerges": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 6
+    },
+    "meteorology-confirmation/sourceMergeTargetOmission": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/targetMergeSourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "meteorology-confirmation/sourceMergeReversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/targetMergePermutation": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 6
+    },
+    "meteorology-confirmation/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "causis-replay/intact": {
+      "reciprocalBaseline": {
+        "gold": 32,
+        "correct": 24,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 32,
+        "correct": 26,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 32,
+        "correct": 26,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 54
+    },
+    "causis-replay/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 25,
+        "correct": 20,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 25,
+        "correct": 20,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 25,
+        "correct": 20,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 28
+    },
+    "causis-replay/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 25,
+        "correct": 19,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 25,
+        "correct": 21,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 25,
+        "correct": 21,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 20
+    },
+    "causis-replay/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "causis-replay/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 6,
+        "absentSourceEdges": 6,
+        "absentTargetEdges": 6,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "causis-replay/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 32,
+        "correct": 24,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 32,
+        "correct": 24,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 32,
+        "correct": 24,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/intact": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 6
+    },
+    "avic-generation/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 6
+    },
+    "avic-generation/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/sourceMerges": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/targetMerges": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/sourceMergeTargetOmission": {
+      "reciprocalBaseline": {
+        "gold": 4,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 2
+    },
+    "avic-generation/targetMergeSourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 4,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/sourceMergeReversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/targetMergePermutation": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 2
+    },
+    "avic-generation/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "plants-ii/intact": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 18
+    },
+    "plants-ii/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 10
+    },
+    "plants-ii/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 10
+    },
+    "plants-ii/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "plants-ii/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "plants-ii/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 0
+    },
+    "alcabitius-boundary/intact": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 8
+    },
+    "alcabitius-boundary/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 6
+    },
+    "alcabitius-boundary/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 4,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 6
+    },
+    "alcabitius-boundary/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "alcabitius-boundary/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "alcabitius-boundary/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/intact": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 4
+    },
+    "zahel-elections/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 12
+    },
+    "zahel-elections/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/sourceMerges": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 4
+    },
+    "zahel-elections/targetMerges": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 8
+    },
+    "zahel-elections/sourceMergeTargetOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 4,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 4,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/targetMergeSourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 2
+    },
+    "zahel-elections/sourceMergeReversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/targetMergePermutation": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 2
+    },
+    "zahel-elections/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 2
+    },
+    "albat-stars/intact": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 12
+    },
+    "albat-stars/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/sourceMerges": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 2
+    },
+    "albat-stars/targetMerges": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "albat-stars/sourceMergeTargetOmission": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 8
+    },
+    "albat-stars/targetMergeSourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "albat-stars/sourceMergeReversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/targetMergePermutation": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16/intact": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 4
+    },
+    "bible-job16/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 2,
+        "false": 4,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 2,
+        "false": 4,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 2,
+        "false": 4,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 2,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 2,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 2,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 2
+    },
+    "bible-job16/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 3,
+        "false": 3,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16-norm/intact": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 8
+    },
+    "bible-job16-norm/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16-norm/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 6
+    },
+    "bible-job16-norm/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16-norm/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-job16-norm/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20/intact": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 2,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20-norm/intact": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20-norm/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20-norm/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20-norm/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20-norm/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-num20-norm/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-amos6/intact": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 10
+    },
+    "bible-amos6/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 8
+    },
+    "bible-amos6/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 10
+    },
+    "bible-amos6/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-amos6/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-amos6/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-amos6-norm/intact": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 14
+    },
+    "bible-amos6-norm/targetOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 14
+    },
+    "bible-amos6-norm/sourceOmissions": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 8
+    },
+    "bible-amos6-norm/disjoint": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-amos6-norm/disjointReverse": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "bible-amos6-norm/reversedTarget": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-earlier-0-source": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-earlier-0-target": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-earlier-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-earlier-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-earlier-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-earlier-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-earlier-1-source": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-earlier-1-target": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-earlier-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-earlier-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 7,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-earlier-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-earlier-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-later-0-source": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-later-0-target": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-later-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-later-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-later-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-later-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-later-1-source": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-later-1-target": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "chapter-confirmation/shift-later-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-later-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "chapter-confirmation/shift-later-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "chapter-confirmation/shift-later-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 9,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-earlier-0-source": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-earlier-0-target": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-earlier-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-earlier-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-earlier-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-earlier-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-earlier-1-source": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-earlier-1-target": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-earlier-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-earlier-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-earlier-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-earlier-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-later-0-source": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-later-0-target": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-later-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-later-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-later-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-later-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-later-1-source": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-later-1-target": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 22
+    },
+    "meteorology-confirmation/shift-later-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-later-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 9,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "meteorology-confirmation/shift-later-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "meteorology-confirmation/shift-later-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "previous": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "selected": {
+        "gold": 16,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 8
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-earlier-0-source": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-earlier-0-target": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-earlier-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-earlier-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-earlier-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-earlier-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-earlier-1-source": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-earlier-1-target": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-earlier-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-earlier-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-earlier-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-earlier-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-later-0-source": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-later-0-target": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-later-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-later-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-later-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-later-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-later-1-source": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-later-1-target": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "avic-generation/shift-later-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-later-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 5,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 3,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 4
+    },
+    "avic-generation/shift-later-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "avic-generation/shift-later-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-earlier-0-source": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 9
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-earlier-0-target": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 9
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-earlier-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 10
+    },
+    "zahel-elections/shift-earlier-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 10
+    },
+    "zahel-elections/shift-earlier-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-earlier-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 7
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-earlier-1-source": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-earlier-1-target": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 7
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-earlier-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 10
+    },
+    "zahel-elections/shift-earlier-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 10
+    },
+    "zahel-elections/shift-earlier-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-earlier-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-later-0-source": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 14
+    },
+    "zahel-elections/shift-later-0-target": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-later-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 6
+    },
+    "zahel-elections/shift-later-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 11,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 11,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 11,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 8,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 8
+    },
+    "zahel-elections/shift-later-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-later-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 15,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "previous": {
+        "gold": 15,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "selected": {
+        "gold": 15,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 12,
+        "splitCorrectEdges": 6
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-later-1-source": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-later-1-target": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 20
+    },
+    "zahel-elections/shift-later-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 10
+    },
+    "zahel-elections/shift-later-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 10,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 10
+    },
+    "zahel-elections/shift-later-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "zahel-elections/shift-later-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 14,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 14,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 14,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-earlier-0-source": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 12
+    },
+    "albat-stars/shift-earlier-0-target": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-earlier-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-earlier-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "albat-stars/shift-earlier-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-earlier-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-earlier-1-source": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 12
+    },
+    "albat-stars/shift-earlier-1-target": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 16
+    },
+    "albat-stars/shift-earlier-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-earlier-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-earlier-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-earlier-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-later-0-source": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 8
+    },
+    "albat-stars/shift-later-0-target": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-later-0-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-later-0-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "albat-stars/shift-later-0-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-later-0-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-later-1-source": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 5
+      },
+      "bridgeCandidates": 12
+    },
+    "albat-stars/shift-later-1-target": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 4
+      },
+      "bridgeCandidates": 12
+    },
+    "albat-stars/shift-later-1-sourceOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 6
+    },
+    "albat-stars/shift-later-1-targetOmission": {
+      "reciprocalBaseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "previous": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "selected": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 5,
+        "splitCorrectEdges": 1
+      },
+      "bridgeCandidates": 4
+    },
+    "albat-stars/shift-later-1-sourceReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 3
+      },
+      "bridgeCandidates": 0
+    },
+    "albat-stars/shift-later-1-targetReversed": {
+      "reciprocalBaseline": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "previous": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "selected": {
+        "gold": 12,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 9,
+        "splitCorrectEdges": 2
+      },
+      "bridgeCandidates": 0
+    },
+    "cross-work/chapter-confirmation-meteorology-confirmation": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 2
+    },
+    "cross-work/meteorology-confirmation-chapter-confirmation": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "cross-work/zahel-elections-albat-stars": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "cross-work/albat-stars-zahel-elections": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 2
+    },
+    "cross-work/bible-job16-bible-num20": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    },
+    "cross-work/bible-num20-bible-job16": {
+      "reciprocalBaseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "previous": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "selected": {
+        "gold": 0,
+        "correct": 0,
+        "false": 4,
+        "absentSourceEdges": 4,
+        "absentTargetEdges": 4,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "bridgeCandidates": 0
+    }
+  },
+  "readerPromotion": false
+}
