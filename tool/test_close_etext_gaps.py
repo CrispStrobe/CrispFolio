@@ -41,6 +41,17 @@ class EtextGapsTest(unittest.TestCase):
         self.assertEqual(list(catalogued_print_candidates([pdf],[dict(source,quality="manuscript")],{})),[])
         self.assertEqual(list(catalogued_print_candidates([pdf,self.row("authors/text.txt",fmt="txt")],[source],{})),[])
 
+    def test_aco_print_evidence_not_blanket_licence(self):
+        pdf = dict(self.row("authors/ar-facsimile.pdf", source="arabic-collections-online-abc"),
+                   sha256="a"*64, quality="historical facsimile (PDF; no corrected transcription)")
+        source = dict(id="farabi/city/arabic-collections-online-abc", source="arabic-collections-online-abc",
+                      year="1907", licence="LicenseRef-Public-Domain", source_kind="digital_facsimile",
+                      url="https://aco.dlib.nyu.edu/book/abc/1", rights={"basis":"Arabic Collections Online explicitly digitizes public-domain Arabic books: https://aco.dlib.nyu.edu/about."})
+        [entry] = list(catalogued_print_candidates([pdf],[source],{}))
+        self.assertEqual(entry["rights_uri"], "https://aco.dlib.nyu.edu/about")
+        self.assertEqual(list(catalogued_print_candidates([pdf],[dict(source,rights={})],{})),[])
+        self.assertEqual(list(catalogued_print_candidates([pdf],[dict(source,source_kind="manuscript")],{})),[])
+
     def test_quality_flags_and_script(self):
         text = "الفارابي " * 200
         self.assertGreater(script_stats(text, "ar")["target"], 1000)

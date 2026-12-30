@@ -23,6 +23,7 @@ import unicodedata
 REPO = "cstr/crispfolio-sources"
 PD = "LicenseRef-Public-Domain"
 PDM = "https://creativecommons.org/publicdomain/mark/1.0"
+ACO_ABOUT = "https://aco.dlib.nyu.edu/about"
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ("authors", "works", "sources", "variants")
 TEXT_FORMATS = {"txt", "text", "xml", "tei", "xml.gz", "tei.gz", "html", "htm", "md", "epub", "json", "jsonl", "tsv", "csv"}
@@ -129,15 +130,16 @@ def command(*args, **kwargs):
                           stderr=subprocess.PIPE, timeout=180, **kwargs).stdout
 
 
-def page_ocr(pdf, page, lang, root):
+def page_ocr(pdf, page, lang, root, tessdata_dir=None):
     stem = root / f"page-{page:05d}"
     command("pdftoppm", "-f", str(page), "-l", str(page), "-r", "300", "-gray",
             "-singlefile", "-png", str(pdf), str(stem))
     # Keep both the reading text and word confidence from the same recognition pass.
     import os
     env = dict(os.environ, OMP_THREAD_LIMIT="1")
-    command("tesseract", str(stem) + ".png", str(stem), "-l", lang,
-            "--psm", "3", "txt", "tsv", env=env)
+    model_args = ("--tessdata-dir", str(tessdata_dir)) if tessdata_dir else ()
+    command("tesseract", str(stem) + ".png", str(stem), *model_args, "-l", lang,
+            "--psm", "3", "-c", "tessedit_create_txt=1", "-c", "tessedit_create_tsv=1", env=env)
     text = normalized(stem.with_suffix(".txt").read_text(encoding="utf-8"))
     with stem.with_suffix(".tsv").open(encoding="utf-8") as f:
         words = [(float(r["conf"]), len(r["text"])) for r in csv.DictReader(f, delimiter="\t")
@@ -148,7 +150,7 @@ def page_ocr(pdf, page, lang, root):
     return text, confidence
 
 
-def extract(pdf, language, workers=4):
+def extract(pdf, language, workers=4, *, primary_ocr=False, arabic_tessdata=None):
     info = command("pdfinfo", str(pdf)).decode("utf-8", errors="replace")
     pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M)[1])
     raw = command("pdftotext", "-enc", "UTF-8", str(pdf), "-").decode("utf-8")
@@ -169,13 +171,24 @@ def extract(pdf, language, workers=4):
                 return dict(page=i, method="pdf-text-layer", confidence=None, text=text,
                             status="candidate", **stats)
             try:
-                text, confidence = page_ocr(pdf, i, lang, Path(tmp))
+                primary = {"ar": "ara", "he": "heb"}.get(language) if primary_ocr else None
+                text, confidence = page_ocr(pdf, i, primary or lang, Path(tmp),
+                                            arabic_tessdata if primary == "ara" else None)
+                if primary and not (viable(script_stats(text, language), language, mixed=False) and confidence >= 65):
+                    # Preserve a second recognition result for uncertain pages
+                    # (including multilingual front matter), but mark it for review.
+                    alternative, other_conf = page_ocr(pdf, i, lang, Path(tmp))
+                    if other_conf > confidence:
+                        text, confidence = alternative, other_conf
+                    return dict(page=i, method="script-profile-fallback", confidence=confidence,
+                                text=text, status="review", **script_stats(text, language))
             except (subprocess.SubprocessError, OSError, ValueError) as err:
                 return dict(page=i, method="ocr", confidence=None, text="", status="failed",
                             error=type(err).__name__, **script_stats("", language))
             stats = script_stats(text, language)
-            status = "candidate" if viable(stats, language) and confidence >= 65 else "review"
-            return dict(page=i, method="tesseract", confidence=confidence, text=text, status=status, **stats)
+            status = "candidate" if viable(stats, language, mixed=not bool(primary)) and confidence >= 65 else "review"
+            method = "tesseract-primary-script" if primary else "tesseract"
+            return dict(page=i, method=method, confidence=confidence, text=text, status=status, **stats)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             result = list(pool.map(extract_one, enumerate(layers, 1)))
     return result
@@ -248,14 +261,27 @@ def catalogued_print_candidates(variants, sources, existing):
         rights = source.get("rights") or {}
         if not isinstance(rights, dict):
             continue
-        if not (source.get("licence") in {PD, "public_domain"}
-                and re.fullmatch(r"(?:1[5-8]\d{2}|19[0-2]\d|1930)", str(source.get("year", "")))
-                and "historical print facsimile" in str(source.get("quality", "")).lower()
-                and (str(rights.get("uri") or "").rstrip("/") == PDM
-                     or "https://creativecommons.org/publicdomain/mark/1.0" in str(rights.get("basis", "")))):
+        if source.get("licence") not in {PD, "public_domain"}:
+            continue
+        basis = str(rights.get("basis", ""))
+        year = str(source.get("year", ""))
+        exact_print = (re.fullmatch(r"(?:1[5-8]\d{2}|19[0-2]\d|1930)", year)
+                       and "historical print facsimile" in str(source.get("quality", "")).lower()
+                       and (str(rights.get("uri") or "").rstrip("/") == PDM or PDM in basis))
+        # The separately reviewed ALP round-2 register has explicit source
+        # evidence from ACO's public-domain printed-book collection. Do not
+        # extend this rule to unrelated digitizations or manuscripts.
+        aco_print = (str(source.get("source", "")).startswith("arabic-collections-online-")
+                     and str(source.get("url", "")).startswith("https://aco.dlib.nyu.edu/book/")
+                     and source.get("source_kind") == "digital_facsimile"
+                     and ACO_ABOUT in basis and "public-domain Arabic books" in basis
+                     and re.fullmatch(r"(?:19[0-2]\d|1930)(?:[–-](?:19[0-2]\d|1930)|\?)?", year)
+                     and v.get("language") == "ar"
+                     and "historical facsimile" in str(v.get("quality", "")).lower())
+        if not (exact_print or aco_print):
             continue
         yield dict(path=v["path"], language=v["language"], bytes=v["bytes"],
-                   sha256=v["sha256"], rights_uri=PDM, identifier=source["source"],
+                   sha256=v["sha256"], rights_uri=ACO_ABOUT if aco_print else PDM, identifier=source["source"],
                    source=source["source"], rights_basis=rights.get("basis") or str(rights))
 
 
@@ -268,6 +294,9 @@ def main():
     parser.add_argument("--publish", action="store_true",
                         help="Publish only passing text derivatives; never publish review failures")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--primary-ocr", action="store_true", help="Use tested primary-script OCR, flag mixed-profile fallback")
+    parser.add_argument("--arabic-tessdata", type=Path, help="Directory with exact reviewed Arabic OCR model")
+    parser.add_argument("--only-author", action="append", default=[], help="Limit extraction to named author ID(s), not the audit")
     args = parser.parse_args()
     if args.publish and not args.extract:
         parser.error("--publish requires --extract")
@@ -337,7 +366,9 @@ def main():
         path = item["path"]
         old = by_path.get(path)
         # Exact byte and rights evidence from the repo's audited registry.
-        if (not old or item["rights_uri"] != PDM or old.get("licence") not in {PD, "public_domain"}
+        if args.only_author and (not old or old["author"] not in args.only_author):
+            continue
+        if (not old or item["rights_uri"] not in {PDM, ACO_ABOUT} or old.get("licence") not in {PD, "public_domain"}
                 or old.get("sha256") != item["sha256"] or old.get("bytes") != item["bytes"]):
             reports.append(dict(path=path, status="rights-or-catalogue-hold",
                                 catalogued=old is not None, catalog_licence=old.get("licence") if old else None,
@@ -357,12 +388,16 @@ def main():
         if sha(pdf.read_bytes()) != old["sha256"]:
             raise ValueError(f"PDF digest mismatch: {path}")
         try:
-            pages = extract(pdf, item["language"], args.workers)
+            pages = extract(pdf, item["language"], args.workers, primary_ocr=args.primary_ocr,
+                            arabic_tessdata=args.arabic_tessdata)
         except (subprocess.SubprocessError, OSError, ValueError) as err:
             reports.append(dict(path=path, status="extraction-error", error=str(err)[:300]))
             print("EXTRACTION ERROR", path, type(err).__name__, flush=True)
             continue
         quality = quality_gate(pages, item["language"])
+        quality["ocr_profile"] = "primary-script" if args.primary_ocr else "multilingual"
+        if args.arabic_tessdata and item["language"] == "ar":
+            quality["arabic_model_sha256"] = sha((args.arabic_tessdata / "ara.traineddata").read_bytes())
         output = args.out / target
         output.parent.mkdir(parents=True, exist_ok=True)
         text = page_text(pages)
