@@ -68,6 +68,76 @@ final _verb = (
 );
 
 void main() {
+  const science = (
+    'العلم',
+    [
+      {'pos': 'noun', 'lex': 'عِلْم', 'cas': 'g', 'diac': 'العِلْمِ'},
+      {'pos': 'noun', 'lex': 'عِلْم', 'cas': 'n', 'diac': 'العِلْمُ'},
+    ],
+  );
+  const seeking = (
+    'طلب',
+    [
+      {'pos': 'noun', 'lex': 'طَلَب', 'cas': 'g', 'diac': 'طَلَبٍ'},
+      {'pos': 'noun', 'lex': 'طَلَب', 'cas': 'g', 'diac': 'طَلَبِ'},
+    ],
+  );
+  const reality = (
+    'حقيقة',
+    [
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'n', 'diac': 'حَقِيقَةٌ'},
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'g', 'diac': 'حَقِيقَةِ'},
+    ],
+  );
+
+  test('an apparent attached preposition can belong to the lemma', () {
+    const bridle = (
+      'لجام',
+      [
+        {'pos': 'noun', 'lex': 'لِجَام', 'cas': 'g', 'diac': 'لِجَامٍ'},
+        {'pos': 'noun', 'lex': 'لِجَام', 'cas': 'g', 'diac': 'لِجَامِ'},
+      ],
+    );
+    expect(first(_phrase([bridle, science]), 0)['diac'], 'لِجَامٍ');
+  });
+
+  test('the opening invocation requires a continuous phrase', () {
+    const opening = (
+      'بسم',
+      [
+        {'pos': 'noun_prop', 'diac': 'بسمٌ', 'cas': 'n'},
+        {'pos': 'noun', 'diac': 'بِسْمِ', 'cas': 'g'},
+      ],
+    );
+    final words = [opening, _literal('الله'), _literal('الرحمن'), _literal('الرحيم')];
+    expect(first(_phrase(words), 0)['diac'], 'بِسْمِ');
+    expect(first(_phrase(words, after: '، '), 0)['diac'], 'بسمٌ');
+    expect(first(_phrase(words.sublist(0, 2)), 0)['diac'], 'بسمٌ');
+  });
+
+  test('nested constructs require both nouns and a final genitive', () {
+    final words = [_literal('إلى'), seeking, reality, science];
+    final p = _phrase(words);
+    expect(first(p, 1)['diac'], 'طَلَبِ');
+    expect(first(p, 2)['diac'], 'حَقِيقَةِ');
+    expect(first(p, 1, modern: true)['diac'], 'طَلَبٍ');
+    expect(first(Pack.open(withReading(p, [1], 'طَلَبٍ')), 2)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [2], 'حَقِيقَةٌ')), 1)['diac'], 'طَلَبٍ');
+    expect(first(Pack.open(withReading(p, [3], 'العِلْمُ')), 1)['diac'], 'طَلَبٍ');
+    expect(first(_phrase(words, after: '، '), 2)['cas'], 'n');
+    expect(first(_phrase([_literal('من'), seeking, reality, science]), 1)['diac'], 'طَلَبٍ');
+  });
+
+  test('a diptote in construct takes kasra without changing stem or printed vowels', () {
+    const forms = [
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'g', 'diac': 'بِحَقَائِقَ'},
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'g', 'diac': 'بِحَقَائِقِ'},
+    ];
+    expect(first(_phrase([('بحقائق', forms), science]), 0)['diac'], 'بِحَقَائِقِ');
+    expect(first(_phrase([('بحقائقَ', forms), science]), 0)['diac'], 'بِحَقَائِقَ');
+    expect(first(_phrase([('بحقائق', forms)]), 0)['diac'], 'بِحَقَائِقَ');
+  });
+
   const noun = {'pos': 'noun', 'lex': 'عِلْم', 'gen': 'm', 'num': 's'};
   const knowledge = (
     'العلم',

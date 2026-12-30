@@ -177,6 +177,17 @@ void main(List<String> args) {
   if (after != subjects.length) exitCode = 1;
 
   const senses = {
+    0: ('بِسْمِ', 'ٱِسْم'),
+    1: ('اللَّٰهِ', 'اللَّٰه'),
+    2: ('الرَّحْمَٰنِ', 'رَحْمَٰن'),
+    3: ('الرَّحِيمِ', 'رَحِيم'),
+    1087: ('بِحُكْمِ', 'حُكْم'),
+    1090: ('بِحُكْمِ', 'حُكْم'),
+    2777: ('ذِكْرِ', 'ذِكْر'),
+    3396: ('ذِكْرِ', 'ذِكْر'),
+    6022: ('بِذِكْرِ', 'ذِكْر'),
+    7084: ('بِذِكْرِ', 'ذِكْر'),
+    8810: ('بِذِكْرِ', 'ذِكْر'),
     2045: ('العَالَمَ', 'عَالَم'),
     2420: ('العَالَمِ', 'عَالَم'),
     4162: ('العَالِمِ', 'عَالِم'),
@@ -192,6 +203,45 @@ void main(List<String> args) {
       stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
     }
   }
-  stdout.writeln('World and scholar ${senses.length}, classical first $resolved');
+  stdout.writeln('Lexical readings ${senses.length}, classical first $resolved');
   if (resolved != senses.length) exitCode = 1;
+
+  const constructs = {
+    106: 'أَقَاوِيلِ',
+    114: 'نَشْرِ',
+    430: 'طَلَبِ',
+    431: 'حَقِيقَةِ',
+    460: 'بِحَقَائِقِ',
+    465: 'طَلَبِ',
+    466: 'حَقِيقَةِ',
+    1464: 'تَشْوِيشِ',
+    1465: 'أَهْلِ',
+    1520: 'تَلْبِيسَاتِ',
+    1521: 'أَهْلِ',
+    1587: 'اِسْتِخْرَاجِ',
+    1588: 'تَنَاقُضَاتِ',
+    3778: 'أَسْرَارِ',
+    3779: 'عُلُومِ',
+    9663: 'أَسْبَابِ',
+    9664: 'ضُعْفِ',
+    9817: 'كَعَزْلِ',
+    9820: 'إِدْرَاكِ',
+    9824: 'إِدْرَاكِ',
+    10227: 'بِنُورِ',
+    10931: 'سَبِيلِ',
+  };
+  var genitives = 0;
+  for (final entry in constructs.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    final reading = arabicCandidates(book, entry.key, list, modern: false).candidates.first;
+    if (reading['diac'] == entry.value &&
+        reading['cas'] == 'g' &&
+        reading['lex'] == list.first['lex']) {
+      genitives++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
+    }
+  }
+  stdout.writeln('Construct nouns ${constructs.length}, classical first $genitives');
+  if (genitives != constructs.length) exitCode = 1;
 }
