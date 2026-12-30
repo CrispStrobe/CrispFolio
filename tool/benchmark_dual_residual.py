@@ -15,7 +15,7 @@ import numpy as np
 from benchmark_parallel_robustness import read_inputs, flatten, balanced, BASE, metrics
 from benchmark_tatoeba_retrieval import csls, mutual, digest
 from benchmark_strict_residual import edge_delta, safe, gold_edges, full_rank, margin, evidence
-from semantic_lexical_corroboration import words, matrix
+from semantic_dual_lexicon import words, matrix
 from prepare_lexical_corroboration import hash_json
 
 SCHEMA='dual-lexical-residual-v1'

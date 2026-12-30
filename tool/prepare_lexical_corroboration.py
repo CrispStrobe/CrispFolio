@@ -17,7 +17,7 @@ from prepare_strict_residual import PRIOR, UG, LICENCE, norm
 from prepare_parallel_stress import UGARIT
 from prepare_bible_boundary_panels import checked, verses, PINS, STEP_URL
 from mirror_alcorpus import NS, reading_text
-from semantic_lexical_corroboration import fit
+from semantic_dual_lexicon import fit
 
 # Disjoint whole training books from Romans, Ephesians, Colossians,
 # 1 Corinthians, James and 1 John. Skip every chapter named in TVTMS.

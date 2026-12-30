@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from semantic_lexical_corroboration import normalize_word,words,fit,word_evidence,matrix
+from semantic_dual_lexicon import normalize_word,words,fit,word_evidence,matrix
 from benchmark_dual_residual import (predict,score_case,policies,load_tables,witness_refs,FAMILIES)
 from benchmark_strict_residual import edge_delta,safe
 from prepare_lexical_corroboration import hash_json
