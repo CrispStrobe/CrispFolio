@@ -22,9 +22,9 @@ class HQReaderIndexTests(unittest.TestCase):
         extra_books = [dict(record["variants"], revision=registry["revision"])
                        for record in registry["records"]
                        if "/hindawi-hallberg-" in record["variants"]["path"]]
-        self.assertEqual(len(extra_books), 1071)
+        self.assertEqual(len(extra_books), 1449)
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain+extra_books,140+1071),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain+extra_books,140+1449),
             ("hq-hebrew",[x for x in he["works"] if not pinned_held(holds(index.ROOT/"tool"),"hq-hebrew."+x["id"],x)],13),
         ):
             rows=list(index.rows(name))

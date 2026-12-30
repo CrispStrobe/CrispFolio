@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('both collections resolve by title, original author and verified revision', () async {
-    for (final (id, count) in [('hq-arabic', 140 + 1071), ('hq-hebrew', 13)]) {
+    for (final (id, count) in [('hq-arabic', 140 + 1449), ('hq-hebrew', 13)]) {
       final collection = collections.singleWhere((c) => c.id == id);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -18,9 +18,9 @@ void main() {
         final additions = works.where(
           (w) =>
               w.place.contains('/hindawi-hallberg-') &&
-              w.place.endsWith('|2bec740a226b069f248244fae79222227b3c90ba'),
+              w.place.endsWith('|63167d63524d9b3913e9d940604723d6752b368c'),
         );
-        expect(additions, hasLength(1071));
+        expect(additions, hasLength(1449));
         for (final work in additions) {
           expect(work.language, 'ar');
           expect(

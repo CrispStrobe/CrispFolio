@@ -289,7 +289,7 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 140 + 1071),
+      ('hq-arabic', 140 + 1449),
       ('dcgas', 22),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
@@ -1826,7 +1826,7 @@ void main() {
       for (final work in additions) {
         final [path, revision, digest] = work.place.split('|');
         expect(path, endsWith('/scta-research-reading/${work.language}-tei.xml'));
-        expect(revision, '2bec740a226b069f248244fae79222227b3c90ba');
+        expect(revision, '63167d63524d9b3913e9d940604723d6752b368c');
         expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
         expect(named('scta').entry(work).info().licence.storeSafe, isFalse);
       }
