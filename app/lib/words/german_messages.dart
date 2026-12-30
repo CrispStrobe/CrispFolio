@@ -392,8 +392,7 @@ const germanMessages = {
       'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
-  'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR':
-      'Editionen aus dem Latin Text Archive, von Peter Gracilis und aus CESURA Textor sowie vorläufige OCR-Texte historischer Werke',
+  'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis und aus CESURA Textor sowie vorläufige OCR-Texte historischer Werke',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
@@ -595,8 +594,7 @@ const germanMessages = {
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
   'Graeco-Arabic Studies': 'Griechisch-arabische Studien',
-  '22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist':
-      '22 wissenschaftliche TEI-Ausgaben (18 arabische, 4 griechische) zu Aristoteles, Galen, Proklos, Porphyrios, Ḥunayn und dem Fihrist',
+  '22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist': '22 wissenschaftliche TEI-Ausgaben (18 arabische, 4 griechische) zu Aristoteles, Galen, Proklos, Porphyrios, Ḥunayn und dem Fihrist',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
   'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
   'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text, with the Latin of all volumes': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0), mit dem Latein aller Bände',

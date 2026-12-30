@@ -699,9 +699,9 @@ ArabicPrepPronoun? arabicPrepPronoun(Map<String, dynamic> c) {
   final (number, gender) = switch (suffix) {
     'هَا' => ('singular', 'feminine'),
     _ when suffix == h => ('singular', 'masculine'),
-    _ when suffix == '${h}مَا' => ('dual', null),
-    _ when suffix == '${h}مْ' || suffix == '${h}م' => ('plural', 'masculine'),
-    _ when suffix == '${h}نَّ' || suffix == '${h}نَّ' => ('plural', 'feminine'),
+    _ when suffix == '$hمَا' => ('dual', null),
+    _ when suffix == '$hمْ' || suffix == '$hم' => ('plural', 'masculine'),
+    _ when suffix == '$hنَّ' || suffix == '$hنَّ' => ('plural', 'feminine'),
     _ => (null, null),
   };
   if (number == null) return null;

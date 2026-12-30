@@ -230,9 +230,18 @@ void main() {
   });
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
+    const additions = {
+      'dcgas.dcgas-2025-arist-deinterpret-transl-ar1': 'ar',
+      'dcgas.dcgas-2025-arist-poetica-transl-ar1': 'ar',
+      'dcgas.dcgas-2025-gal-decris-orig-gr1': 'grc',
+      'dcgas.dcgas-2025-gal-deelem-orig-gr1': 'grc',
+      'dcgas.dcgas-2025-gal-deelem-transl-ar1': 'ar',
+      'dcgas.dcgas-2025-gal-desimplmedtempetfac-orig-gr1': 'grc',
+      'dcgas.dcgas-2025-gal-detemp-orig-gr1': 'grc',
+    };
     for (final (name, count) in [
       ('hq-arabic', 140),
-      ('dcgas', 15),
+      ('dcgas', 22),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
@@ -240,7 +249,13 @@ void main() {
     ]) {
       final collection = named(name);
       final works = await worksOf(collection);
-      expect(works, hasLength(count));
+      expect(works, hasLength(count), reason: name);
+      if (name == 'dcgas') {
+        expect(works.map((w) => w.id), containsAll(additions.keys));
+        expect(works.where((w) => w.language == 'ar'), hasLength(18));
+        expect(works.where((w) => w.language == 'grc'), hasLength(4));
+        expect(works.map((w) => w.id).toSet(), hasLength(count));
+      }
       for (final work in works) {
         final fields = work.place.split('|');
         final path = fields[0], digest = fields[1];
@@ -253,8 +268,15 @@ void main() {
         expect(entry.info().licence.id, work.licence);
         if (name == 'dcgas') {
           expect(fields, hasLength(3));
-          expect(revision, '7780b56659e0eac7a17d02d2bcab84089e188b96');
-          expect(path, endsWith('/ar-tei.xml'));
+          expect(
+            revision,
+            additions.containsKey(work.id)
+                ? '28097b188caa1bbda270974d8320280b7fda93f0'
+                : '7780b56659e0eac7a17d02d2bcab84089e188b96',
+            reason: work.id,
+          );
+          expect(work.language, additions[work.id] ?? 'ar');
+          expect(path, endsWith('/${work.language}-tei.xml'));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
           expect(entry.info().licence.storeSafe, isFalse);
         }
