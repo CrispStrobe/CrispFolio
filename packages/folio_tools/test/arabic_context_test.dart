@@ -4,7 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
-Pack _phrase(List<(String, List<Json>)> words, {String after = ' '}) {
+Pack _phrase(List<(String, List<Json>)> words, {String after = ' ', String? finalGap}) {
   final b = PackBuilder(
     PackInfo(
       id: 'test',
@@ -15,10 +15,10 @@ Pack _phrase(List<(String, List<Json>)> words, {String after = ' '}) {
       source: 'test',
     ),
   )..passage('1');
-  for (final (word, candidates) in words) {
+  for (final (index, (word, candidates)) in words.indexed) {
     b.token(
       word,
-      after: after,
+      after: index == words.length - 1 ? finalGap ?? after : after,
       layers: {
         'camelCandidates': jsonEncode([
           for (final (i, c) in candidates.indexed) {...c, 'nativeRank': i, 'modernOrder': i},
@@ -68,6 +68,215 @@ final _verb = (
 );
 
 void main() {
+  const every = (
+    'كل',
+    [
+      {'diac': 'كُلٍّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'g'},
+      {'diac': 'كُلِّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'g'},
+      {'diac': 'كُلَّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'a'},
+    ],
+  );
+  const town = (
+    'بلدة',
+    [
+      {'diac': 'بَلْدَةٌ', 'lex': 'بَلْدَة', 'pos': 'noun', 'cas': 'n'},
+      {'diac': 'بَلْدَةِ', 'lex': 'بَلْدَة', 'pos': 'noun', 'cas': 'g'},
+      {'diac': 'بَلْدَةٍ', 'lex': 'بَلْدَة', 'pos': 'noun', 'cas': 'g'},
+    ],
+  );
+  const inside = (
+    'في',
+    [
+      {'diac': 'فِيَّ', 'pos': 'prep'},
+      {'diac': 'فِي', 'pos': 'prep'},
+    ],
+  );
+  test('a quantified phrase moves tanwin to its indefinite complement', () {
+    final p = _phrase([inside, every, town]);
+    expect(first(p, 0)['diac'], 'فِي');
+    expect(first(p, 1)['diac'], 'كُلِّ');
+    expect(first(p, 2)['diac'], 'بَلْدَةٍ');
+    expect(first(p, 2, modern: true)['diac'], 'بَلْدَةٌ');
+    expect(first(_phrase([_an, every, town]), 1)['diac'], 'كُلَّ');
+    expect(first(Pack.open(withReading(p, [0], 'فِيَّ')), 1)['diac'], 'كُلٍّ');
+    expect(first(Pack.open(withReading(p, [1], 'كُلٍّ')), 2)['diac'], 'بَلْدَةٌ');
+    expect(first(Pack.open(withReading(p, [2], 'بَلْدَةٌ')), 0)['diac'], 'فِيَّ');
+  });
+  test('a hundred or thousand governs a singular genitive time unit', () {
+    const hundred = (
+      'مئة',
+      [
+        {'diac': 'مِئَةٍ', 'lex': 'مِئَة', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+        {'diac': 'مِئَةِ', 'lex': 'مِئَة', 'pos': 'noun_num', 'num': 's', 'cas': 'g'},
+      ],
+    );
+    const year = (
+      'سنة',
+      [
+        {'diac': 'سُنَّةٍ', 'lex': 'سُنَّة', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+        {'diac': 'سَنَةٍ', 'lex': 'سَنَة', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+      ],
+    );
+    final p = _phrase([inside, every, hundred, year]);
+    expect(first(p, 2)['diac'], 'مِئَةِ');
+    expect(first(p, 3)['diac'], 'سَنَةٍ');
+    expect(first(Pack.open(withReading(p, [3], 'سُنَّةٍ')), 2)['diac'], 'مِئَةٍ');
+  });
+
+  test('a partitive supports a new quantified clause without punctuation', () {
+    const andEvery = (
+      'وكل',
+      [
+        {'diac': 'وَكُلٌّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'n'},
+        {'diac': 'وَكُلُّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'n'},
+      ],
+    );
+    const book = (
+      'كتاب',
+      [
+        {'diac': 'كِتَابٌ', 'lex': 'كِتَاب', 'pos': 'noun', 'num': 's', 'cas': 'n'},
+        {'diac': 'كِتَابٍ', 'lex': 'كِتَاب', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+      ],
+    );
+    const titles = (
+      'الكتب',
+      [
+        {'diac': 'الكُتُبِ', 'lex': 'كِتَاب', 'pos': 'noun', 'num': 'p', 'cas': 'g'},
+      ],
+    );
+    const min = (
+      'من',
+      [
+        {'diac': 'مَنْ', 'pos': 'part_interrog'},
+        {'diac': 'مِنْ', 'pos': 'prep'},
+      ],
+    );
+    final sequence = [_literal('المكتبة'), andEvery, book, min];
+    final p = _phrase([...sequence, titles]);
+    expect(first(p, 1)['diac'], 'وَكُلُّ');
+    expect(first(p, 2)['diac'], 'كِتَابٍ');
+    expect(first(p, 3)['pos'], 'prep');
+    expect(first(Pack.open(withReading(p, [3], 'مَنْ')), 1)['diac'], 'وَكُلٌّ');
+    final unrelated = _phrase([
+      ...sequence,
+      (
+        'الكتب',
+        [
+          {...titles.$2.first, 'lex': 'other'},
+        ],
+      ),
+    ]);
+    expect(first(unrelated, 1)['diac'], 'وَكُلٌّ');
+  });
+
+  test('do not force indefinite endings across boundaries or further constructs', () {
+    expect(first(_phrase([inside, every, town], after: '، '), 2)['cas'], 'n');
+    expect(first(_phrase([inside, every, ('بلدةٌ', town.$2)]), 1)['diac'], 'كُلٍّ');
+    expect(first(_phrase([inside, every, town, _literal('المغرب')]), 2)['cas'], 'n');
+    expect(
+      first(
+        _phrase([
+          inside,
+          every,
+          ('بلدة', [town.$2.first]),
+        ]),
+        1,
+      )['diac'],
+      'كُلٍّ',
+    );
+  });
+
+  const who = (
+    'من',
+    [
+      {'diac': 'مَنْ', 'lex': 'مَنْ', 'pos': 'part_interrog'},
+      {'diac': 'مِنْ', 'lex': 'مِنْ', 'pos': 'prep'},
+      {'diac': 'مَنْ', 'lex': 'مَنْ', 'pos': 'pron_rel'},
+    ],
+  );
+  const everyone = (
+    'كل',
+    [
+      {'diac': 'كُلُّ', 'lex': 'كُلّ', 'pos': 'noun_quant'},
+    ],
+  );
+  const came = (
+    'جاء',
+    [
+      {'diac': 'جَاءَ', 'lex': 'جَاء', 'pos': 'verb'},
+    ],
+  );
+
+  test('relative and interrogative man can sound identical', () {
+    final p = _phrase([everyone, who, came]);
+    expect(first(p, 1)['pos'], 'pron_rel');
+    expect(first(p, 1, modern: true)['pos'], 'part_interrog');
+    expect(first(_phrase([who, came]), 0)['pos'], 'part_interrog');
+    expect(first(_phrase([_literal('شعري'), who, came]), 1)['pos'], 'part_interrog');
+    expect(first(_phrase([everyone, who, came], after: '، '), 1)['pos'], 'part_interrog');
+    expect(first(Pack.open(withReading(p, [1], 'مِنْ')), 1)['pos'], 'prep');
+  });
+
+  test('a preposition alone does not disambiguate a direct question', () {
+    const on = (
+      'على',
+      [
+        {'diac': 'عَلَى', 'pos': 'prep'},
+      ],
+    );
+    expect(first(_phrase([on, who, came]), 1)['pos'], 'part_interrog');
+    final words = [_literal('اعتمد'), on, who, came];
+    expect(first(_phrase(words), 2)['pos'], 'pron_rel');
+    expect(first(_phrase(words, finalGap: '؟'), 2)['pos'], 'part_interrog');
+    expect(first(_phrase([...words, _literal('أمس')], finalGap: '?'), 2)['pos'], 'part_interrog');
+  });
+
+  test('conditional in requires a following verb or a supported negative clause', () {
+    const particle = (
+      'وإن',
+      [
+        {'diac': 'وَإِنَّ', 'lex': 'إِنَّ', 'pos': 'verb_pseudo'},
+        {'diac': 'وَإِنْ', 'lex': 'إِنْ', 'pos': 'conj_sub'},
+      ],
+    );
+    final p = _phrase([particle, came]);
+    expect(first(p, 0)['diac'], 'وَإِنْ');
+    expect(first(_phrase([particle, _lam, _verb]), 0)['diac'], 'وَإِنْ');
+    expect(first(_phrase([particle, _lam]), 0)['diac'], 'وَإِنَّ');
+    expect(first(_phrase([particle, everyone]), 0)['diac'], 'وَإِنَّ');
+    expect(first(_phrase([particle, came], after: '. '), 0)['diac'], 'وَإِنَّ');
+    expect(first(Pack.open(withReading(p, [0], 'وَإِنَّ')), 0)['diac'], 'وَإِنَّ');
+  });
+
+  test('a transitive verb sense needs a relative object and compatible predicate', () {
+    const leads = (
+      'يضل',
+      [
+        {'diac': 'يَضِلُّ', 'lex': 'ضَلّ', 'root': 'ض.ل.ل', 'pos': 'verb', 'vox': 'a', 'mod': 'i'},
+        {
+          'diac': 'يُضِلُّ',
+          'lex': 'أَضَلّ',
+          'root': 'ض.ل.ل',
+          'pos': 'verb',
+          'vox': 'a',
+          'mod': 'i',
+        },
+      ],
+    );
+    const wills = (
+      'يشاء',
+      [
+        {'diac': 'يَشَاءُ', 'lex': 'شَاء', 'pos': 'verb'},
+      ],
+    );
+    final p = _phrase([leads, who, wills]);
+    expect(first(p, 0)['diac'], 'يُضِلُّ');
+    expect(first(p, 1)['pos'], 'pron_rel');
+    expect(first(_phrase([leads, who, came]), 0)['diac'], 'يَضِلُّ');
+    expect(first(Pack.open(withReading(p, [1], 'مِنْ')), 0)['diac'], 'يَضِلُّ');
+    expect(first(Pack.open(withReading(p, [0], 'يَضِلُّ')), 1)['pos'], 'part_interrog');
+  });
+
   const fi = (
     'في',
     [

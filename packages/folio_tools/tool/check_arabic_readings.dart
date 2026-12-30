@@ -447,4 +447,123 @@ void main(List<String> args) {
     'Demonstrative phrases ${phrases.length}, stored $storedPhrases, classical $correctPhrases',
   );
   if (correctPhrases != phrases.length) exitCode = 1;
+
+  // Class matters even when the displayed Arabic is unchanged.
+  final clauses = {
+    for (final token in [
+      1701,
+      2627,
+      3329,
+      3537,
+      4015,
+      4213,
+      5830,
+      7368,
+      7711,
+      8213,
+      8216,
+      8399,
+      8986,
+      9124,
+      9400,
+    ])
+      token: ('مَنْ', 'pron_rel', 'مَنْ'),
+    for (final token in [
+      1991,
+      2219,
+      2567,
+      2633,
+      3609,
+      3762,
+      3931,
+      4009,
+      4012,
+      4020,
+      4613,
+      4956,
+      4980,
+      5072,
+      6454,
+      8047,
+      8802,
+      9542,
+      9843,
+      10486,
+      10531,
+      10830,
+      10879,
+      10896,
+    ])
+      token: ('وَإِنْ', 'conj_sub', 'إِنْ'),
+    7367: ('وَمِنْهُم', 'prep', 'مِنْ'),
+    8212: ('يُضِلُّ', 'verb', 'أَضَلّ'),
+    8215: ('وَيَهْدِي', 'verb', 'هَدَى'),
+    9399: ('تُنْذِرُ', 'verb', 'أَنْذَر'),
+    // Retain genuine questions and emphatic particles.
+    10196: ('مَنْ', 'part_interrog', 'مَنْ'),
+    10358: ('مَنْ', 'part_interrog', 'مَنْ'),
+    1198: ('إِنَّ', 'verb_pseudo', 'إِنَّ'),
+    8941: ('وَإِنَّ', 'verb_pseudo', 'إِنَّ'),
+  };
+  var storedClauses = 0, correctClauses = 0;
+  for (final entry in clauses.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    bool matches(Json c) => (c['diac'], c['pos'], c['lex']) == entry.value;
+    if (matches(list.first)) storedClauses++;
+    final reading = arabicReadingPreview(book, entry.key, list).reading;
+    if (reading != null && matches(reading)) {
+      correctClauses++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
+    }
+  }
+  stdout.writeln(
+    'Clause targets ${clauses.length}, stored $storedClauses, classical $correctClauses',
+  );
+  if (correctClauses != clauses.length) exitCode = 1;
+
+  // Assess whole phrases, including identical spellings of relative pronouns.
+  const quantified = {
+    180: 'وَكُلُّ فَرِيقٍ',
+    185: 'وَكُلُّ حِزْبٍ',
+    250: 'فِي كُلِّ مَظْلِمَةٍ',
+    254: 'عَلَى كُلِّ مُشْكِلَةٍ',
+    418: 'كُلُّ مَوْلُودٍ',
+    571: 'كُلَّ مَا',
+    592: 'وَكُلُّ عِلْمٍ',
+    1898: 'مِنْ غَيْرِ اِسْتِعَانَةٍ',
+    2537: 'فِي كُلِّ صِنَاعَةٍ',
+    2559: 'لِكُلِّ صِنَاعَةٍ',
+    2906: 'كُلَّ إِنْسَانٍ',
+    3333: 'فِي كُلِّ مَا',
+    3440: 'فِي كُلِّ عَصْرٍ',
+    3535: 'عَلَى كُلِّ مَنْ',
+    3598: 'فِي غَيْرِ مَا',
+    4670: 'فِي كُلِّ مَا',
+    4875: 'فِي كُلِّ وَاقِعَةٍ',
+    6343: 'غَيْرُ خَالِصَةٍ',
+    7458: 'وَكُلُّ إِدْرَاكٍ مِنْ الإِدْرَاكَاتِ',
+    7851: 'فِي كُلِّ أَلْفِ سَنَةٍ',
+    8583: 'لِكُلِّ وَاحِدٍ',
+    9033: 'غَيْرَ صَحِيحَةٍ',
+    9749: 'لِكُلِّ عَالِمٍ',
+  };
+  var quantifiedCorrect = 0;
+  for (final entry in quantified.entries) {
+    var correct = true;
+    for (final (offset, form) in entry.value.split(' ').indexed) {
+      final token = entry.key + offset;
+      final list = decodeArabicCandidates(layer.value(token));
+      final reading = arabicReadingPreview(book, token, list).reading;
+      if (reading?['diac'] != form ||
+          (form == 'أَلْفِ' && reading?['pos'] != 'noun_num') ||
+          (const {'مَا', 'مَنْ'}.contains(form) && reading?['pos'] != 'pron_rel')) {
+        stderr.writeln('#$token expected $form in ${entry.value}, got $reading');
+        correct = false;
+      }
+    }
+    if (correct) quantifiedCorrect++;
+  }
+  stdout.writeln('Quantified phrases ${quantified.length}, classical $quantifiedCorrect');
+  if (quantifiedCorrect != quantified.length) exitCode = 1;
 }

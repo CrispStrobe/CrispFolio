@@ -595,6 +595,12 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final said = _said[source];
   final previous = token == 0 ? '' : words.value(token - 1);
   final closed = _closedReadings[source];
+  final counted =
+      _countedPeriods.containsKey(source) &&
+      _hundredsAndThousands.containsKey(previous) &&
+      token >= 2 &&
+      _quantifiers.contains(words.value(token - 2));
+  final quantified = _quantifiers.contains(source) || _quantifiers.contains(previous);
   final definite = source.startsWith('ال');
   final phraseStart = _constructPreps.containsKey(source)
       ? token
@@ -615,9 +621,17 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       previous.startsWith('ال') &&
       token >= 2 &&
       _nominalParticles.containsKey(words.value(token - 2));
+  final clause =
+      source == 'من' ||
+      _conditionalIn.containsKey(source) ||
+      _relativeObjects.containsKey(source) ||
+      _among.containsKey(source);
   final attached = _attachedAnna.hasMatch(source);
   final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
-  if (phraseStart == null &&
+  if (!counted &&
+      !quantified &&
+      !clause &&
+      phraseStart == null &&
       !attached &&
       !introductory &&
       !_adverbs.containsKey(source) &&
@@ -651,6 +665,28 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
   }
 
+  if ((counted || (source == 'من' && token >= 2 && words.value(token - 2) == 'وكل')) &&
+      joined(token - 2) &&
+      joined(token - 1)) {
+    final rank = _quantifierReading(pack, token, forms, token - 2, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
+  if (quantified ||
+      (_constructPreps.containsKey(source) &&
+          joined(token) &&
+          _quantifiers.contains(words.value(token + 1)))) {
+    final at = _quantifiers.contains(source)
+        ? token
+        : _quantifiers.contains(previous)
+        ? token - 1
+        : token + 1;
+    final rank = _quantifierReading(pack, token, forms, at, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
+  if (clause) {
+    final rank = _clauseReading(pack, token, forms, top, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
   if (phraseStart != null && (token == phraseStart || joined(token - 1))) {
     final rank = _demonstrativePhrase(pack, token, forms, phraseStart, joined);
     if (rank >= 0) return rank;

@@ -752,10 +752,15 @@ typedef ArabicPronounAnalysis = ({
 /// Leave ambiguous second-person gender to the individual analyzer readings.
 ArabicPronounAnalysis? arabicPronounAnalysis(Map<String, dynamic> c) {
   if (c['pos'] == 'prep') {
-    final prep = arabicPrepPronoun(c);
+    final reading = c['diac'];
+    if (reading is! String) return null;
+    final conjunction = const ['وَ', 'فَ'].where(reading.startsWith).firstOrNull;
+    final prep = arabicPrepPronoun(
+      conjunction == null ? c : {...c, 'diac': reading.substring(conjunction.length)},
+    );
     if (prep == null) return null;
     return (
-      prefix: null,
+      prefix: conjunction,
       host: prep.host,
       hostClass: 'preposition',
       suffix: prep.suffix,
