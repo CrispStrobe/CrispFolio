@@ -93,7 +93,11 @@ def main():
             return Path(hf_hub_download(REPO,path,repo_type="dataset",revision=revision,token=api.token)).read_bytes()
         try:
             docs=get("https://kitab-project.org/docs/openITI").decode("utf-8",errors="replace")
-            OPENITI_OK="CC BY-NC-SA 4.0" in docs
+            from lxml import html
+            doc=html.fromstring(docs)
+            text=" ".join(doc.text_content().split())
+            OPENITI_OK=("CC BY-NC-SA 4.0" in text and "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode" in docs) or ("OpenITI releases are published under the" in text and "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode" in docs)
+            print("OpenITI explicit licence verified:",OPENITI_OK,flush=True)
         except Exception as exc: print("OpenITI license recheck held",exc,flush=True)
         try:
             aco=get("https://aco.dlib.nyu.edu/about").decode("utf-8",errors="replace").lower()
