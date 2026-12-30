@@ -65,11 +65,13 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
   }
   const query = reader.active?.scriptURL && new URL(reader.active.scriptURL).search;
   const suffix = query?.startsWith('?reset=') ? '|' + query : query === '?reload=1' ? '|fresh' : '';
-  const cacheName = 'crispfolio-' + root.href + '|' + version.version + '-' + version.gitHash + suffix;
+  // Match the cache key stamped by build_web.sh, including catalogue-only updates.
+  const dataset = version.datasetRevision ? '-' + version.datasetRevision : '';
+  const cacheName = 'crispfolio-' + root.href + '|' + version.version + '-' + version.gitHash + dataset + suffix;
   const installed = await caches.match(versionUrl.href, {cacheName});
   const cached = await installed?.json();
   if (reader.active?.state !== 'activated' || !version.commit || cached?.commit !== version.commit ||
-      cached.buildUtc !== version.buildUtc) {
+      cached.buildUtc !== version.buildUtc || cached.datasetRevision !== version.datasetRevision) {
     throw Error('The active reader does not match the published version');
   }
   location.replace(target.href);
