@@ -85,10 +85,29 @@ def selected_xml(root, item):
     if source == 'rbt':
         return rbt_latin(root, item)
     b = body(root, source)
-    indices = item['indices']
-    if sorted(set(indices)) != indices or not indices or indices[-1] >= len(b) or indices[0]<0:
-        raise ValueError('invalid explicit reading selection')
-    chosen = [b[i] for i in indices]
+    if 'reading_paths' in item:
+        if source != 'cme' or 'indices' in item:
+            raise ValueError('nested selection requires CME and no competing indices')
+        paths = item['reading_paths']
+        if (not paths or paths != sorted(paths) or len({tuple(p) for p in paths}) != len(paths)
+                or any(not p or any(type(i) is not int or i < 0 for i in p) for p in paths)
+                or any(p == q[:len(p)] for p in paths for q in paths if p != q)):
+            raise ValueError('invalid or overlapping reading paths')
+        chosen = []
+        for path in paths:
+            node = b
+            for i in path:
+                if i >= len(node):
+                    raise ValueError('nested reading path outside source')
+                node = node[i]
+            if not re.fullmatch(r'DIV[1-9]', node.tag):
+                raise ValueError('nested reading selection must be an explicit division')
+            chosen.append(node)
+    else:
+        indices = item['indices']
+        if sorted(set(indices)) != indices or not indices or indices[-1] >= len(b) or indices[0]<0:
+            raise ValueError('invalid explicit reading selection')
+        chosen = [b[i] for i in indices]
     # Source XML may include separate modern introductions, glossaries or
     # translated tracks. Only the exact reviewed historical sections go in the
     # reader. Source header is kept (legacy tag normalization solely for CME).
