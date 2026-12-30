@@ -2703,7 +2703,7 @@ final List<Collection> collections = [
           'Latin, Middle Dutch, Middle Low German and Middle English texts, '
           'including labelled historical translations',
       licence: 'LicenseRef-Public-Domain',
-      credit: 'CroALa, DBNL and the University of Michigan Corpus of Middle English',
+      credit: 'CroALa, DBNL, the University of Michigan Corpus of Middle English and ReN-Team',
       source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
       notes: const [
         'Edition-specific public domain, CC0 or CC BY terms; see individual credits.',

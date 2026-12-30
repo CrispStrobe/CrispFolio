@@ -98,7 +98,8 @@ import 'reformed_library_a.g.dart' deferred as reformed_library_a;
 import 'reformed_library_b.g.dart' deferred as reformed_library_b;
 import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
-import 'scholarly_etexts.g.dart' deferred as scholarly_etexts;
+import 'scholarly_etexts_1.g.dart' deferred as scholarly_etexts_1;
+import 'scholarly_etexts_2.g.dart' deferred as scholarly_etexts_2;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
@@ -325,8 +326,9 @@ Future<String> rowsOf(String collection) async {
       await ref_transcriptions.loadLibrary();
       return ref_transcriptions.rows;
     case 'scholarly-etexts':
-      await scholarly_etexts.loadLibrary();
-      return scholarly_etexts.rows;
+      await scholarly_etexts_1.loadLibrary();
+      await scholarly_etexts_2.loadLibrary();
+      return scholarly_etexts_1.rows + scholarly_etexts_2.rows;
     case 'zwingli-oll':
       await zwingli_oll.loadLibrary();
       return zwingli_oll.rows;
