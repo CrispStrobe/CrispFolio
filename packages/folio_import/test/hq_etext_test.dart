@@ -44,6 +44,43 @@ void main() {
     }
   });
   const revision = 'ab2c03216f96615acc16150e593a8d116752d06b';
+  test('DCGAS Greek TEI opens only for a matching edition, language and digest', () async {
+    const source = '<TEI><text xml:lang="grc"><body><p>λόγος</p></body></text></TEI>';
+    final bytes = utf8.encode(source);
+    const id = 'dcgas-2025-gal-deelem-orig-gr1';
+    const path = 'authors/galen/de-elementis/$id/grc-tei.xml';
+    final digest = sha256.convert(bytes);
+    var requests = 0;
+    Future<ImportResult> read(String file, {String edition = id, String language = 'grc'}) =>
+        importHqEtext(
+          PackInfo(
+            id: 'dcgas.$edition',
+            title: 'Test',
+            language: language,
+            licence: Licence.parse('CC-BY-SA-4.0'),
+            attribution: 'Test',
+            source: 'https://example.org',
+          ),
+          '$file|$digest',
+          Loader((uri, {range}) async {
+            requests++;
+            expect(uri.path, endsWith('/$revision/$path'));
+            return bytes;
+          }),
+          revision,
+        );
+    final pack = Pack.open((await read(path)).pack.build());
+    expect(pack.passageText(0), 'λόγος');
+    await expectLater(read(path, language: 'ar'), throwsFormatException);
+    await expectLater(read(path, edition: 'another'), throwsFormatException);
+    await expectLater(read(path.replaceFirst('galen', 'other')), throwsFormatException);
+    await expectLater(
+      read(path.replaceFirst('de-elementis', 'works/de-elementis')),
+      throwsFormatException,
+    );
+    expect(requests, 1);
+  });
+
   test('Arabic preserves vowels and paragraphs, checks bytes and exact revision', () async {
     const source = 'قَالَ الْحَكِيمُ\n\nنَصٌّ آخَرُ';
     final bytes = utf8.encode(source);
