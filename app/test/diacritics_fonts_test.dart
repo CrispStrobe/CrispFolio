@@ -457,9 +457,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('SettingsPage exposes all Crisp Diacritics font toggles', (tester) async {
+  testWidgets('SettingsPage exposes Crisp Diacritics toggles, live previews, and stylistic chips', (
+    tester,
+  ) async {
     final s = await shelfWith([_arabic()]);
-    await show(tester, s, const Size(1000, 1400));
+    await show(tester, s, const Size(1000, 1800));
     final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
     nav.push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())).ignore();
     await tester.pumpAndSettle();
@@ -468,6 +470,38 @@ void main() {
     expect(find.textContaining('Crisp Tashkeel Prose'), findsOneWidget);
     expect(find.textContaining('Niqqud Noto'), findsOneWidget);
     expect(find.textContaining('Polytonic Gentium'), findsOneWidget);
+    expect(find.text('عن أبان بن عثمان'), findsNothing);
+
+    await s.showArabicIn(
+      ArabicLetters.prose,
+      fetch: (_) async => Uint8List.fromList([0, 1, 0, 0]),
+      register: (_, _) async {},
+    );
+    await s.showHebrewIn(
+      HebrewLetters.niqqud,
+      fetch: (_) async => Uint8List.fromList([0, 1, 0, 0]),
+      register: (_, _) async {},
+    );
+    await s.showGreekIn(
+      GreekLetters.polytonic,
+      fetch: (_) async => Uint8List.fromList([0, 1, 0, 0]),
+      register: (_, _) async {},
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('عن أبان بن عثمان'), findsOneWidget);
+    expect(find.text('בראשית ברא אלהים את השמים ואת הארץ'), findsOneWidget);
+    expect(find.text('εν αρχη ην ο λογος'), findsOneWidget);
+    expect(find.widgetWithText(FilterChip, 'Case endings'), findsOneWidget);
+    expect(find.widgetWithText(FilterChip, 'Dagesh and shin dots only'), findsOneWidget);
+    expect(find.widgetWithText(FilterChip, 'Breathings and iota only'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Dagesh and shin dots only'));
+    await tester.pumpAndSettle();
+    expect(s.hebrewDotsOnly, isTrue);
+    final hebPreview = tester.widget<Text>(find.text('בראשית ברא אלהים את השמים ואת הארץ'));
+    expect(hebPreview.style?.fontFamily, 'Niqqud Noto');
+    expect(hebPreview.style?.fontFeatures, [FontFeature.stylisticSet(5)]);
     expect(tester.takeException(), isNull);
   });
 }

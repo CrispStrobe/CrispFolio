@@ -3,6 +3,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../theme.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'model_offer.dart';
@@ -52,7 +53,8 @@ class CompareVowels extends StatelessWidget {
           final source = pack.text(pack.start(passage), pack.end(passage));
           showDialog<void>(
             context: context,
-            builder: (_) => _Comparison(shelf, language, source, models),
+            builder: (_) =>
+                _Comparison(shelf, language, source, models, rightToLeft: pack.info.rightToLeft),
           );
         },
       ),
@@ -63,11 +65,18 @@ class CompareVowels extends StatelessWidget {
 /// One explicit request at a time, including for experimental models. Never
 /// call the pack-writing API or merge the output with saved word choices.
 class _Comparison extends StatefulWidget {
-  const _Comparison(this.shelf, this.language, this.source, this.models);
+  const _Comparison(
+    this.shelf,
+    this.language,
+    this.source,
+    this.models, {
+    required this.rightToLeft,
+  });
   final Shelf shelf;
   final String language;
   final String source;
   final List<MarkModel> models;
+  final bool rightToLeft;
 
   @override
   State<_Comparison> createState() => _ComparisonState();
@@ -104,6 +113,10 @@ class _ComparisonState extends State<_Comparison> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
+    // Use typed: true so an active OpenType auto-diacritizing font never alters
+    // the exact Unicode marks predicted by each compared model.
+    final scriptStyle = readingStyle(context, widget.language, 20, typed: true);
+    final direction = widget.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
     return AlertDialog(
       title: Text(tr('Compare vowel marks')),
       insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
@@ -117,7 +130,7 @@ class _ComparisonState extends State<_Comparison> {
               Text(tr('Compare predictions without changing the text or your corrections.')),
               const SizedBox(height: 12),
               Text(tr('Input without vowel marks'), style: theme.labelLarge),
-              SelectableText(_input, style: theme.titleLarge),
+              SelectableText(_input, textDirection: direction, style: scriptStyle),
               for (final model in widget.models) ...[
                 const Divider(),
                 Row(
@@ -133,7 +146,12 @@ class _ComparisonState extends State<_Comparison> {
                 if (_errors[model.id] case final message?)
                   Message(message, icon: Icons.error_outline),
                 if (_readings[model.id] case final text?)
-                  SelectableText(text, key: ValueKey(model.id), style: theme.titleLarge)
+                  SelectableText(
+                    text,
+                    key: ValueKey(model.id),
+                    textDirection: direction,
+                    style: scriptStyle,
+                  )
                 else if (_busy == model)
                   const LinearProgressIndicator()
                 else
