@@ -1577,10 +1577,22 @@ class _ReaderState extends State<_Reader> {
     );
     final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
     void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
+    void listen() {
+      final here = controller.current.value;
+      final columns = [(_pack, here)];
+      for (final book in compared) {
+        final part = partBeside(_pack, here, book).firstOrNull;
+        if (part != null) columns.add((book, book.passageOf(part.from)));
+      }
+      showDialog<void>(context: context, builder: (_) => ReadAloud(columns));
+    }
+
     final languageInBar = _wideFor(600);
     final menu = _ReaderMenu(
       () => [
         [
+          if (supportsReading && !languageInBar)
+            (Icons.volume_up_outlined, tr('Read aloud'), listen),
           (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
           if (_pack.hasLayer('lemma')) ...[
             (
@@ -1950,6 +1962,12 @@ class _ReaderState extends State<_Reader> {
                   icon: const Icon(Icons.search),
                   onPressed: _search,
                 ),
+                if (supportsReading && languageInBar)
+                  IconButton(
+                    tooltip: tr('Read aloud'),
+                    icon: const Icon(Icons.volume_up_outlined),
+                    onPressed: listen,
+                  ),
                 if (languageInBar) const LanguageMenu(),
                 menu,
                 const SizedBox(width: 4),

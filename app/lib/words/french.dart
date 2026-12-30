@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "No local voice for {0}": "Aucune voix locale pour {0}",
+  "Playback failed": "Échec de la lecture",
+  "Read aloud": "Lire à voix haute",
   "Classification evidence": "Preuves de classification",
   "Author-level classification": "Classification de l’auteur",
   "Work-level classification": "Classification de l’œuvre",

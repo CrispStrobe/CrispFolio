@@ -32,7 +32,8 @@ def fetch(url):
 
 
 def current_revision():
-    sha = json.loads(fetch(f"{HF}/api/datasets/{DATASET}/revision/main"))["sha"]
+    # Scheduled revision checks only need the SHA, not the full dataset file list.
+    sha = json.loads(fetch(f"{HF}/api/datasets/{DATASET}/revision/main?expand=sha"))["sha"]
     if not REVISION.fullmatch(sha):
         raise ValueError(f"Invalid dataset revision: {sha!r}")
     return sha
@@ -145,7 +146,11 @@ def dataset_parser(v):
     if form == "txt" and path.endswith(".txt"):
         if path.endswith("-wikitext.txt"):
             return None  # raw wiki navigation/markup is source evidence, not a reading
-        return "gutenberg" if source.startswith("project-gutenberg-") else "plain"
+        # The commentary and sermon batches use the bare source ID and
+        # put the ebook number in the filename. Both retain PG front matter.
+        if source == "project-gutenberg" or source.startswith("project-gutenberg-"):
+            return "gutenberg"
+        return "plain"
     if form in {"tei", "xml", "gz", "gzip", "xml.gz", "tei.gz"}:
         if re.search(r"[.-]tei\.xml(?:\.gz)?$", path):
             return "tei"

@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "No local voice for {0}": "Keine lokale Stimme für {0}",
+  "Playback failed": "Wiedergabe fehlgeschlagen",
+  "Read aloud": "Vorlesen",
   "Classification evidence": "Klassifikationsbelege",
   "Author-level classification": "Klassifikation des Autors",
   "Work-level classification": "Klassifikation des Werks",

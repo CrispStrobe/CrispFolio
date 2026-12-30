@@ -72,6 +72,8 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertEqual(parser('la-alto.xml', 'xml', 'blb-123', 'raw-ocr'), 'alto')
         self.assertEqual(parser('he-json.json', 'json', 'sefaria-archive-123', 'transcription'), 'sefaria')
         self.assertEqual(parser('en-pg123.txt', 'txt', 'project-gutenberg-123', 'transcription'), 'gutenberg')
+        self.assertEqual(parser('en-pg74370.txt', 'txt', 'project-gutenberg', 'plain text'), 'gutenberg')
+        self.assertEqual(parser('other.txt', 'txt', 'project-gutenbergiana', 'plain text'), 'plain')
         self.assertIsNone(parser('en-a80952.xml', 'xml', 'unknown', 'TEI P5 XML'))
         self.assertIsNone(parser('he-json.json', 'json', 'unknown', 'transcription'))
         self.assertIsNone(parser('ar-wikitext.txt', 'txt', 'wikisource-ws-ar-1', 'transcription'))
