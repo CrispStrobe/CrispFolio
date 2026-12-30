@@ -2,6 +2,25 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Judæus has noun and adjective readings, distinct from the region', () {
+    for (final word in ['Judæus', 'Iudaei', 'Iudaeorum', 'Judæos', 'Iudaeo']) {
+      final readings = latinReadings(word);
+      expect(readings.map((r) => r.pos).toSet(), unorderedEquals(['noun', 'adj']), reason: word);
+      expect(
+        latinWordHints(word, 'en', readings).map((h) => h.gloss),
+        unorderedEquals(['Jew or Judean', 'Jewish or Judean']),
+        reason: word,
+      );
+      expect(
+        latinWordHints(word, 'de', readings, pos: 'adj').single.gloss,
+        'jüdisch oder judäisch',
+      );
+    }
+    final region = latinReadings('Judæa');
+    expect(latinWordHints('Judæa', 'en', region).first.gloss, 'Judea, a region');
+    expect(latinWordHints('Judæa', 'en', region, pos: 'adj').single.gloss, 'Jewish or Judean');
+  });
+
   test('oblique biblical names recover their dictionary entry and case', () {
     for (final (word, lemma, grammar, article) in [
       ('Samuelis', 'Samuel', 'Gen', '044726'),
@@ -40,7 +59,7 @@ void main() {
       latinWordHints('Iudae', 'de', names, lemma: 'Iudas', pos: 'name').single.gloss,
       'Juda oder Judas',
     );
-    expect(latinWordHints('Maria', 'en', latinReadings('Maria'), pos: 'noun'), isEmpty);
+    expect(latinWordHints('Maria', 'en', latinReadings('Maria'), pos: 'noun').single.gloss, 'seas');
     expect(latinNameHints([], 'fr', pos: 'name', lemma: 'Maria').single.gloss, 'Marie ou Myriam');
     expect(latinWordHints('Moysen', 'de', latinReadings('Moysen')).single.article, '032239');
     expect(latinWordHints('Ismahelis', 'en', latinReadings('Ismahelis')).single.article, '027780');

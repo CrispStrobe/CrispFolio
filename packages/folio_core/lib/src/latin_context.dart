@@ -10,6 +10,32 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final word = words.value(token);
   final readings = latinReadings(word);
   final key = fold(word, 'la');
+  if (key == 'maria') {
+    // Genesis 1:10 capitalizes Maria (seas). Require local evidence
+    // for the neuter plural, even when the edition uses lower case.
+    final passage = pack.passageOf(token);
+    final after = pack.layer('after')!;
+    bool adjacent(int i) =>
+        i >= pack.start(passage) && i + 1 < pack.end(passage) && after.value(i).trim().isEmpty;
+    String at(int i) => fold(words.value(i), 'la');
+    final before = adjacent(token - 1) ? at(token - 1) : '';
+    final accusative =
+        const {'inter', 'super', 'transite'}.contains(before) ||
+        (before == 'appellauit' && adjacent(token - 2) && at(token - 2) == 'aquarum');
+    final seas =
+        accusative ||
+        (adjacent(token) &&
+            adjacent(token + 1) &&
+            const {'et flumina', 'congregata sunt'}.contains('${at(token + 1)} ${at(token + 2)}'));
+    if (!seas) return readings;
+    bool preferred(LatinReading r) =>
+        r.lemma == 'mare' && r.features.startsWith(accusative ? 'Case=Acc' : 'Case=Nom');
+    return [
+      ...readings.where(preferred),
+      ...readings.where((r) => r.lemma == 'mare' && !preferred(r)),
+      ...readings.where((r) => r.lemma != 'mare'),
+    ];
+  }
   if ((key != 'setim' && key != 'magdalene') ||
       token == pack.start(pack.passageOf(token)) ||
       pack.layer('after')!.value(token - 1).trim().isNotEmpty) {

@@ -323,7 +323,8 @@ Map<String, List<LatinNameReading>> _index() {
     'Chaldæ',
     'Amorrhæ',
     'Ægypti',
-    'Judæ',
+    // WORDS already supplies Judaeus as both noun and adjective.
+    // The region Judaea keeps its own name paradigm above.
     'Philisthæ',
     'Chananæ',
     'Jebusæ',

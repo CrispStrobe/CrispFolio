@@ -48,7 +48,19 @@ void main() {
       'Judah or Judas',
     );
     expect(latinSentenceGloss('Judæ', 'en', readings, lemma: 'unknown', pos: 'name'), isNull);
-    expect(latinSentenceGloss('maria', 'en', latinReadings('maria'), pos: 'noun'), isNull);
+    expect(latinSentenceGloss('maria', 'en', latinReadings('maria'), pos: 'noun')?.text, 'seas');
+    expect(
+      latinSentenceGloss('maria', 'en', latinReadings('maria'), pos: 'name')?.text,
+      'Mary or Miriam',
+    );
+    expect(
+      latinSentenceGloss('Iudaeorum', 'fr', [], lemma: 'Iudaei', pos: 'noun')?.text,
+      'Juif ou Judéen',
+    );
+    expect(
+      latinSentenceGloss('Iudaeorum', 'fr', [], lemma: 'Iudaeus', pos: 'adj')?.text,
+      'juif ou judéen',
+    );
     expect(
       latinSentenceGloss('Danieli', 'fr', latinReadings('Danieli'))?.text,
       'Daniel, nom de personne',
