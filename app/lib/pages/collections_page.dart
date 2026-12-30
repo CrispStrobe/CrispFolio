@@ -625,13 +625,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     setState(() => _exportingMetadata = true);
     try {
-      final tsv = exportCatalogueMetadataTsv(
-        [
-          for (final (entry, _, _, _, collection) in found)
-            CatalogueMetadataRow(entry.info(), collectionId: collection),
-        ],
-        forStore: _restricted != false,
-      );
+      final tsv = exportCatalogueMetadataTsv([
+        for (final (entry, _, _, _, collection) in found)
+          CatalogueMetadataRow(entry.info(), collectionId: collection),
+      ], forStore: _restricted != false);
       final name = partial ? 'corpus-metadata-partial.tsv' : 'corpus-metadata.tsv';
       if (await saveFile(name, utf8.encode(tsv), from: from)) {
         shelf.notices.say(tr('{0} is ready', [name]));
