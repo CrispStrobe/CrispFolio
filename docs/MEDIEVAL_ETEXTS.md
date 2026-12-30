@@ -943,3 +943,5 @@ dMGH OCR with insufficient upstream clearance, and the unnecessary Valla
 duplicate remain held. The [acquisition script](../tool/acquire_textor_queue81.py)
 reacquires only reviewed exact hashes with two workers and stops on a failure.
 No reader activation until immutable HF publication and independent read-back.
+
+All 49 cleared payloads are independently verified and active at HF revision `ccb2b3bcd1be9980beeaa55f290e594f3383810c`. The reader now offers 103 Textor and 152 total medieval research TEI entries; 13 permissive medieval TEI entries are unchanged. Niccolò Perotti is specifically held because its exact source grant is CC BY-NC-ND 4.0.

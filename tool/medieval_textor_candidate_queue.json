@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "checked": "2026-12-29",
-  "scope": "Targeted candidate queue (metadata only, not a licence or publication). The live endpoint returned repeated 500s and timeouts, including for previously available source IDs, so acquisition was paused. No unverified edition is approved. MGH volumes already in registry (153/153 IDs on official list); prefer annotated exact-source comparisons rather than duplicate volumes.",
+  "checked": "2026-12-30",
+  "scope": "All 81 exact XML exports acquired and audited. See medieval_textor_queue81_audit.json for rights and quality; published records are hash-pinned; holds are metadata only.",
   "summary": {
     "candidates": 81,
-    "attempted_failed": 16,
-    "pending": 65
+    "published": 49,
+    "held": 32
   },
   "candidates": [
     {
@@ -16,7 +16,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/anselmus-de-orto-iuris-civilis-instrumentum/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "hugolinus-summa-super-usibus-feudorum",
@@ -26,7 +26,7 @@
       "genre": "Legal summa",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/hugolinus-summa-super-usibus-feudorum/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "roffredus-beneventanus-summula-de-pugna",
@@ -36,7 +36,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/roffredus-beneventanus-summula-de-pugna/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "acta-imperii-inedita-1-winkelmann-acta-sicula",
@@ -46,7 +46,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-acta-sicula/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "acta-imperii-inedita-1-winkelmann-kaiser-koenige",
@@ -56,7 +56,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-kaiser-koenige/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "acta-imperii-inedita-1-winkelmann-reichssachen",
@@ -66,7 +66,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-reichssachen/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "acta-imperii-inedita-2-winkelmann-ludwig",
@@ -76,7 +76,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-2-winkelmann-ludwig/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "acta-imperii-inedita-2-winkelmann-philipp-friedrich",
@@ -86,7 +86,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-2-winkelmann-philipp-friedrich/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "vaccella-argumenta-et-contraria-ad-lombardam",
@@ -96,7 +96,7 @@
       "genre": "Legal glosses",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/vaccella-argumenta-et-contraria-ad-lombardam/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "authenticarum-collectio-antiqua",
@@ -106,7 +106,7 @@
       "genre": "Legal collection",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/authenticarum-collectio-antiqua/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "orfino-da-lodi-de-regimine-et-sapientia-potestatis",
@@ -116,7 +116,7 @@
       "genre": "Political treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/orfino-da-lodi-de-regimine-et-sapientia-potestatis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "irnerio-formularium-tabellionum",
@@ -126,7 +126,7 @@
       "genre": "Notarial formulary",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/irnerio-formularium-tabellionum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-i-1",
@@ -136,7 +136,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-i-1/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-i-2",
@@ -146,7 +146,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-i-2/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-ii-1",
@@ -156,7 +156,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-ii-1/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-ii-2",
@@ -166,7 +166,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-ii-2/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-iii",
@@ -176,7 +176,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-iii/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-iv-1",
@@ -186,7 +186,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-iv-1/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-iv-2",
@@ -196,7 +196,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-iv-2/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-v-1",
@@ -206,7 +206,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-v-1/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-v-2",
@@ -216,7 +216,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-v-2/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-vi-1",
@@ -226,7 +226,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-vi-1/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "huillard-historia-diplomatica-vi-2",
@@ -236,7 +236,7 @@
       "genre": "Documents",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-vi-2/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "pillio-da-medicina-libellus-de-preparatoriis-litium",
@@ -246,7 +246,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/pillio-da-medicina-libellus-de-preparatoriis-litium/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "giovanni-da-viterbo-liber-de-regimine-civitatum",
@@ -256,7 +256,7 @@
       "genre": "Political treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/giovanni-da-viterbo-liber-de-regimine-civitatum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "alberto-da-gandino-quaestiones-statutorum",
@@ -266,7 +266,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/alberto-da-gandino-quaestiones-statutorum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "jacopo-bertaldo-splendor-venetorum-consuetudinum",
@@ -276,7 +276,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/jacopo-bertaldo-splendor-venetorum-consuetudinum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "summa-de-actionibus",
@@ -286,7 +286,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/summa-de-actionibus/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "summa-notariae-aretina",
@@ -296,7 +296,7 @@
       "genre": "Notarial formulary",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/summa-notariae-aretina/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "summa-notariae-bellunese",
@@ -306,7 +306,7 @@
       "genre": "Notarial formulary",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/summa-notariae-bellunese/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "hugo-de-porta-ravennate-summula-de-pugna",
@@ -316,7 +316,7 @@
       "genre": "Legal treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/hugo-de-porta-ravennate-summula-de-pugna/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "tll-boethius-dacia-de-mundi-aeternitate",
@@ -326,7 +326,7 @@
       "genre": "Philosophy",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/tll-boethius-dacia-de-mundi-aeternitate/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
     },
     {
       "id": "tll-boethius-dacia-de-summo-bono",
@@ -336,7 +336,7 @@
       "genre": "Philosophy",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/tll-boethius-dacia-de-summo-bono/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
     },
     {
       "id": "tll-bonaventura-itinerarium",
@@ -346,7 +346,7 @@
       "genre": "Theology",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/tll-bonaventura-itinerarium/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
     },
     {
       "id": "tll-conches-philosophia-mundi",
@@ -356,7 +356,7 @@
       "genre": "Philosophy",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/tll-conches-philosophia-mundi/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
     },
     {
       "id": "tll-moralium-dogma-philosophorum",
@@ -366,7 +366,7 @@
       "genre": "Philosophy",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/tll-moralium-dogma-philosophorum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
     },
     {
       "id": "wsla-pomponazzi-de-immortalitate-animae",
@@ -376,7 +376,7 @@
       "genre": "Philosophy",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/wsla-pomponazzi-de-immortalitate-animae/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Wikisource derivative from Bibliotheca Augustana; exact base edition not identified."
     },
     {
       "id": "wsla-paleario-de-animorum-immortalitate",
@@ -386,7 +386,7 @@
       "genre": "Didactic poetry",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/wsla-paleario-de-animorum-immortalitate/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Wikisource derivative of Sacré 1992 edition; underlying permission unresolved."
     },
     {
       "id": "gioacchino-da-fiore-tractatus-super-quatuor-evangelia",
@@ -396,7 +396,7 @@
       "genre": "Biblical exegesis",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/gioacchino-da-fiore-tractatus-super-quatuor-evangelia/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Santi, ISIME 2002; underlying permission not established."
     },
     {
       "id": "chronicon-hieronymi",
@@ -406,7 +406,7 @@
       "genre": "universal chronicle",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/chronicon-hieronymi/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Pearse 2005 digital edition, partly uncollated; unclear exact upstream licence."
     },
     {
       "id": "giacomo-da-viterbo-de-regimine-christiano",
@@ -416,7 +416,7 @@
       "genre": "Political and ecclesiological treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/giacomo-da-viterbo-de-regimine-christiano/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Dyson, Brill 2009 critical edition; underlying permission not established."
     },
     {
       "id": "vincenzo-di-beauvais-de-morali-principis-institutione",
@@ -426,7 +426,7 @@
       "genre": "Mirror for princes",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/vincenzo-di-beauvais-de-morali-principis-institutione/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Schneider 1995 critical edition including apparatus; no independently verified grant."
     },
     {
       "id": "valla-de-falso-credita-donatione-setz",
@@ -436,7 +436,7 @@
       "genre": "Oration",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/valla-de-falso-credita-donatione-setz/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Setz critical edition and modern editorial additions; 99.749% match to existing permissive openMGH, no material annotation gain. Keep openMGH."
     },
     {
       "id": "manetti-de-dignitate-et-excellentia-hominis-marcellino",
@@ -446,7 +446,7 @@
       "genre": "Treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/manetti-de-dignitate-et-excellentia-hominis-marcellino/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Marcellino 2018 based on Leonard 1975 critical text; underlying permission not established."
     },
     {
       "id": "pontano-de-fortuna",
@@ -456,7 +456,7 @@
       "genre": "treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/pontano-de-fortuna/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Tateo 2012 critical edition; underlying permission not established."
     },
     {
       "id": "pontano-de-principe",
@@ -466,7 +466,7 @@
       "genre": "treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/pontano-de-principe/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Cappelli 2003 critical edition; underlying permission not established."
     },
     {
       "id": "pontano-de-sermone",
@@ -476,7 +476,7 @@
       "genre": "treatise",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/pontano-de-sermone/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern reference edition based on manuscript and early print; exact upstream grant unresolved."
     },
     {
       "id": "pontano-aegidius",
@@ -486,7 +486,7 @@
       "genre": "dialogue",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/pontano-aegidius/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: 1507 princeps basis, but modern Tateo 2019 editorial corrections/numbering implicated; verify independent historical text."
     },
     {
       "id": "facio-de-viris-illustribus",
@@ -496,7 +496,7 @@
       "genre": "biography",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/facio-de-viris-illustribus/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "niccolo-perotti-rudimenta-grammatices",
@@ -506,7 +506,7 @@
       "genre": "Grammar",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/niccolo-perotti-rudimenta-grammatices/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Export has an unapproved or ambiguous licence; no reader activation."
     },
     {
       "id": "transmundus-epistolae-ineditae-heathcote",
@@ -516,7 +516,7 @@
       "genre": "Letter collection",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/transmundus-epistolae-ineditae-heathcote/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Heathcote 1965 critical edition; no independently verified grant."
     },
     {
       "id": "giovanni-capuano-cavensium-abbatum-nomina",
@@ -526,7 +526,7 @@
       "genre": "Poetry",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/giovanni-capuano-cavensium-abbatum-nomina/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Mattei-Cerasoli 1941 edition; underlying edition rights unresolved."
     },
     {
       "id": "ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli",
@@ -536,7 +536,7 @@
       "genre": "Hagiography",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Mattei-Cerasoli 1941 edition; rights unresolved."
     },
     {
       "id": "federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel",
@@ -546,7 +546,7 @@
       "genre": "Charters",
       "provider_source_label": "textor",
       "edition_page": "https://www.cesura.info/textor/federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Höflinger–Spiegel 1993 edition; exact underlying grant not established."
     },
     {
       "id": "catalogi-regum-langobardorum-et-italicorum",
@@ -556,7 +556,7 @@
       "genre": "catalogues",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/catalogi-regum-langobardorum-et-italicorum/en",
-      "status": "export failed: curl 28 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "enrico-di-livonia-chronicon-livoniae",
@@ -566,7 +566,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/enrico-di-livonia-chronicon-livoniae/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "chronicon-patriarcharum-gradensium",
@@ -576,7 +576,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/chronicon-patriarcharum-gradensium/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "ex-miraculis-sancti-antonini-surrentini",
@@ -586,7 +586,7 @@
       "genre": "hagiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/ex-miraculis-sancti-antonini-surrentini/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "ex-vitis-sanctorum-sabini-et-pardi",
@@ -596,7 +596,7 @@
       "genre": "hagiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/ex-vitis-sanctorum-sabini-et-pardi/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "fundatio-monasterii-sancti-salvatoris-montis-amiati",
@@ -606,7 +606,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/fundatio-monasterii-sancti-salvatoris-montis-amiati/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "gesta-abbatum-fontanellensium",
@@ -616,7 +616,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/gesta-abbatum-fontanellensium/en",
-      "status": "export failed: curl 22 (no usable XML)"
+      "status": "verified reader publication"
     },
     {
       "id": "gesta-episcoporum-neapolitanorum",
@@ -626,7 +626,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/gesta-episcoporum-neapolitanorum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "adamo-di-brema-gesta-hammaburgensis",
@@ -636,7 +636,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/adamo-di-brema-gesta-hammaburgensis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "historiae-langobardorum-fabulosae",
@@ -646,7 +646,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/historiae-langobardorum-fabulosae/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "giovanni-viktring-liber-certarum-historiarum",
@@ -656,7 +656,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/giovanni-viktring-liber-certarum-historiarum/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "liber-de-apparitione-sancti-michaelis",
@@ -666,7 +666,7 @@
       "genre": "hagiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/liber-de-apparitione-sancti-michaelis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "giovanni-porta-de-coronatione-karoli-iv",
@@ -676,7 +676,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/giovanni-porta-de-coronatione-karoli-iv/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "pauli-historiae-langobardorum-continuationes",
@@ -686,7 +686,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/pauli-historiae-langobardorum-continuationes/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "translationes-beneventi-factae",
@@ -696,7 +696,7 @@
       "genre": "hagiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/translationes-beneventi-factae/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "vita-barbati-episcopi-beneventani",
@@ -706,7 +706,7 @@
       "genre": "hagiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/vita-barbati-episcopi-beneventani/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "autperto-vita-paldonis-tatonis-tasonis",
@@ -716,7 +716,7 @@
       "genre": "hagiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/autperto-vita-paldonis-tatonis-tasonis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "verified reader publication"
     },
     {
       "id": "chronica-monasterii-casinensis",
@@ -726,7 +726,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/chronica-monasterii-casinensis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern Hartmut Hoffmann MGH edition; OCR and automatically placed variants; exact upstream grant not established."
     },
     {
       "id": "innsbrucker-briefsammlung-testo",
@@ -736,7 +736,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/innsbrucker-briefsammlung-testo/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern Riedmann MGH edition; underlying grant not established."
     },
     {
       "id": "kampanische-briefsammlung-testo",
@@ -746,7 +746,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/kampanische-briefsammlung-testo/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Tuczek 2010 MGH edition; underlying grant not established."
     },
     {
       "id": "clemente-iv-epistole-dictamina-testo",
@@ -756,7 +756,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/clemente-iv-epistole-dictamina-testo/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern Matthias Thumser edition; underlying grant not established, OCR reconstruction."
     },
     {
       "id": "tolomeo-lucca-historia-ecclesiastica-nova",
@@ -766,7 +766,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/tolomeo-lucca-historia-ecclesiastica-nova/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern Clavuot MGH edition; underlying grant not established, OCR chapter numbering issues."
     },
     {
       "id": "saba-malaspina-chronik",
@@ -776,7 +776,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/saba-malaspina-chronik/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Koller–Nitschke 1999 MGH edition; exact underlying grant not established."
     },
     {
       "id": "martino-troppau-chronicon",
@@ -786,7 +786,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/martino-troppau-chronicon/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern digital MGH edition, including variants; exact upstream grant not established."
     },
     {
       "id": "albert-behaim-brief-und-memorialbuch",
@@ -796,7 +796,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/albert-behaim-brief-und-memorialbuch/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Modern 2000 MGH edition; no exact upstream grant independently established."
     },
     {
       "id": "caffaro-de-liberatione-civitatum-orientis",
@@ -806,7 +806,7 @@
       "genre": "historiography",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/caffaro-de-liberatione-civitatum-orientis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Historical MGH print (1872/1863), direct dMGH OCR with automatically reconstructed apparatus. Consistent with prior dMGH holds, require independent base rights evidence or checked openMGH reference before redistribution."
     },
     {
       "id": "annales-sancti-pantaleonis-coloniensis",
@@ -816,7 +816,7 @@
       "genre": "",
       "provider_source_label": "mgh",
       "edition_page": "https://www.cesura.info/textor/annales-sancti-pantaleonis-coloniensis/en",
-      "status": "pending; acquisition paused after repeated endpoint errors"
+      "status": "held: Historical MGH print (1872/1863), direct dMGH OCR with automatically reconstructed apparatus. Consistent with prior dMGH holds, require independent base rights evidence or checked openMGH reference before redistribution."
     }
   ]
 }

@@ -27,5 +27,19 @@ class Queue81Tests(unittest.TestCase):
                 self.assertIn('provisional',QUALITY[e['kind']][0].lower())
         self.assertTrue(all(e['review_note'] for e in rows))
 
+    def test_published_catalogue(self):
+        pin=HERE/'medieval_textor_queue81_published.json'
+        if not pin.exists():
+            self.skipTest('Batch not activated yet')
+        import verify_catalog
+        import hashlib
+        pins=json.loads(pin.read_text())
+        raw=(HERE/'medieval_textor_queue81_receipt.json').read_bytes()
+        self.assertEqual(pins['receipt'],'audit/medieval_'+hashlib.sha256(raw).hexdigest()+'.json')
+        expected={w['id']:(pins['revision'],w['path'],w['sha256'],w['licence']) for w in pins['files']}
+        self.assertEqual(len(expected),49)
+        actual={key:(rev,path,digest,licence) for rev,key,path,digest,licence in verify_catalog.entries() if key in expected}
+        self.assertEqual(actual,expected)
+
 if __name__=='__main__':
     unittest.main()

@@ -2467,7 +2467,7 @@ final List<Collection> collections = [
   Collection(
     id: 'medieval-tei-research',
     title: 'Medieval Latin editions and manuscript transcriptions',
-    about: 'Latin Text Archive, Peter Gracilis and CESURA Textor critical editions',
+    about: 'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR',
     licence: 'CC-BY-NC-SA-4.0',
     credit: 'Latin Text Archive and Digital Latin Library',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
@@ -2475,7 +2475,7 @@ final List<Collection> collections = [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',
       'LTA lemma links are source-declared automatic analyses, not manually verified readings.',
-      'Textor includes only original Latin reading tracks, with source inline editorial notes and apparatus.',
+      'Textor includes original provider-labelled Latin reading tracks (some mixed-language documents), with source inline editorial notes and apparatus. Check each edition quality label; provisional OCR is not independently collated.',
     ],
     build: _medievalEtext,
   ),
