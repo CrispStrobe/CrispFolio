@@ -283,11 +283,26 @@ phrase ranking when this label conflicts with *mare*, while displaying
 the original syntax prediction. These examples informed the rule. They measure its behavior on this
 edition and cannot establish accuracy on unseen texts.
 
-On the [five UD treebanks](#homographs-in-word-study), running
-`latin_phrase_eval.dart maria` with all 14 files matched 50 of 53
-first lemmas both with and without phrase ranking. The three instances
-of *mare* were all missed. The 50 name readings omit gender, so none
-matched the complete annotated feature set.
+In the [five UD treebanks](#homographs-in-word-study), the first
+lemma matched 50 of 53 spellings of *maria* in isolation and 53 of 53
+in passage study. The reader now supplies feminine gender for the
+personal name. The first reading matched lemma, case, number and gender
+37 times in isolation and 50 times in context. *Cum Maria* favours
+the ablative and *ne timeas, Maria* the vocative. The words *nautæ et
+qui maria operantur* in PROIEL and *maria navigatis* in UDante suggest
+an accusative plural. *Vasta maria* in UDante favours seas but does
+not settle the case. The latter remains a case error, alongside a
+standalone vocative and a name tagged accusative. These examples
+informed the rules.
+
+The separate [CIRCSE r2.14 poetry sample](https://github.com/UniversalDependencies/UD_Latin-CIRCSE/blob/r2.14/la_circse-ud-test.conllu)
+contains nine instances of *maria*, all tagged as seas. The phrase
+rules missed all nine. The pinned Latin v3 distilled model also
+predicted a proper name for all nine when the sentences were passed
+through `tool/latin_predict.mjs`. For these passages, select *mare*
+from the [sentence study menu](#sentence-study). To repeat the
+comparison, run `dart tool/latin_phrase_eval.dart maria` followed by
+the paths of the 14 development files or the CIRCSE test file alone.
 
 The CoNLL-U mode of `tool/latin_coverage.dart` reports how often these
 hints appear in lexical order. The counts below use the r2.14 test
@@ -565,6 +580,15 @@ Open **Study this sentence** from the passage or selected word. Sentence
 navigation follows punctuation within the passage. Choose **Predict syntax**
 to download a Latin model and run it locally. The arrows point to governing
 words. Edition tags, offline candidates and predictions remain distinct.
+
+When multiple analyses are available, open the arrow beside a word
+and choose a reading. **Glosses** follows that choice for this occurrence.
+**Automatic suggestion** restores the original ranking, including any
+available CrispNLP prediction. The choice lasts while the passage stays
+open. It leaves the text, edition annotations and shared vowel preview
+unchanged. Supplied grammar takes precedence and supplied glosses remain
+visible.
+
 For local Flutter web development, run
 `python3 tool/web_crispnlp.py app/web/crispnlp` before starting Flutter.
 Release builds stage the pinned runtime automatically. The browser fetches

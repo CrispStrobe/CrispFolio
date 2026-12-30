@@ -122,6 +122,9 @@ Map<String, List<LatinNameReading>> _index() {
   ]) {
     add(name, name);
   }
+  add('Maria', 'Maria', 'Nom Abl Voc', 'Sing', 'Fem');
+  add('Mariæ', 'Maria', 'Gen Dat', 'Sing', 'Fem');
+  add('Mariam', 'Maria', 'Acc', 'Sing', 'Fem');
   // Magdalene is the spelling in both Maria Magdalene (John 20:1)
   // and Mariæ Magdalene (Mark 16:9). WORDS indexes the name as Magdalena.
   add('Magdalene', 'Magdalena', 'Nom Dat');
@@ -272,7 +275,6 @@ Map<String, List<LatinNameReading>> _index() {
     'Sar',
     'Jojad',
     'Idumæ',
-    'Mari',
     'Syri',
     'Assyri',
     'Chaldæ',

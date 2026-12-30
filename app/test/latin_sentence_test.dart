@@ -113,6 +113,37 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('the offline sentence gloss distinguishes Maria from the seas she sails', (
+    tester,
+  ) async {
+    await _open(tester, _Offline(), 'Maria navigat et vos maria navigatis.', 0);
+    await tapVisible(tester, find.text('Glosses'));
+    expect(find.textContaining(' · seas'), findsOneWidget);
+    expect(find.textContaining('Mary or Miriam'), findsOneWidget);
+  });
+
+  testWidgets('a reading choice changes only one occurrence and can be reset', (tester) async {
+    final shelf = await _open(tester, _Offline(), 'maria et maria.', 0);
+    await tapVisible(tester, find.text('Glosses'));
+    final menus = find.byTooltip('Choose a reading for maria');
+    expect(menus, findsNWidgets(2));
+    expect(find.textContaining('Mary or Miriam'), findsNWidgets(2));
+    await tapVisible(tester, menus.last);
+    Finder menuItem(String label) => find.ancestor(
+      of: find.textContaining(label),
+      matching: find.byType(CheckedPopupMenuItem<int>),
+    );
+    await tapVisible(tester, menuItem('mare · noun · accusative'));
+    expect(find.text('Your reading'), findsOneWidget);
+    expect(find.textContaining('Mary or Miriam'), findsOneWidget);
+    expect(find.textContaining(' · seas'), findsOneWidget);
+    await tapVisible(tester, menus.last);
+    await tapVisible(tester, menuItem('Automatic suggestion'));
+    expect(find.text('Your reading'), findsNothing);
+    expect(find.textContaining('Mary or Miriam'), findsNWidgets(2));
+    expect((await shelf.open('book')).passageText(0), 'maria et maria.');
+  });
+
   testWidgets('a list in Nehemiah gives seas as the offline sentence gloss', (tester) async {
     await _open(tester, _Offline(), 'maria, et omnia quæ in eis sunt.', 0);
     await tapVisible(tester, find.text('Glosses'));

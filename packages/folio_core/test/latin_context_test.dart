@@ -134,6 +134,68 @@ void main() {
     expect(pair('Levi', 'motu', 0, gap: ', ').first.pos, 'name');
   });
 
+  test('sailing and direct address distinguish maria within a passage', () {
+    List<LatinReading> lookup(String phrase, {int? split, int? pause, String gap = '. '}) {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'sample',
+          title: 'Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      )..passage('1');
+      final words = phrase.split(' ');
+      for (final (i, word) in words.indexed) {
+        if (i == split) b.passage('2');
+        b.token(word, after: i == pause ? gap : ' ');
+      }
+      final i = words.indexWhere((w) => w.toLowerCase() == 'maria');
+      final readings = latinReadingsAt(Pack.open(b.build()), i);
+      expect(readings, unorderedEquals(latinReadings(words[i])));
+      return readings;
+    }
+
+    for (final phrase in [
+      'eius maria navigatis',
+      'Maria nauigamus',
+      'nautæ et qui maria operantur',
+    ]) {
+      final first = lookup(phrase).first;
+      expect(first.lemma, 'mare', reason: phrase);
+      expect(first.features, 'Case=Acc|Number=Plur|Gender=Neut');
+    }
+    expect(lookup('vasta maria').first.lemma, 'mare');
+    for (final phrase in [
+      'Maria navigat',
+      'Maria navigans',
+      'qui maria operantur',
+      'Maria et nautae navigant',
+      'Martha et Maria navigant',
+    ]) {
+      expect(lookup(phrase).first.lemma, 'Maria', reason: phrase);
+    }
+    const sailors = 'nautae et qui maria operantur';
+    for (var i = 1; i < 5; i++) {
+      expect(lookup(sailors, split: i).first.lemma, 'Maria');
+      expect(lookup(sailors, pause: i - 1).first.lemma, 'Maria');
+    }
+    expect(lookup('Maria navigatis', pause: 0, gap: ', ').first.lemma, 'Maria');
+    for (final phrase in ['cum Maria', 'ex maria virgine', 'de virgine Maria', 'et Maria matre']) {
+      expect(lookup(phrase).first.features, 'Case=Abl|Number=Sing|Gender=Fem');
+    }
+    expect(
+      lookup('ne timeas Maria', pause: 1, gap: ', ').first.features,
+      'Case=Voc|Number=Sing|Gender=Fem',
+    );
+    expect(lookup('ne timeas Maria', pause: 1).first.features, 'Case=Nom|Number=Sing|Gender=Fem');
+    expect(lookup('cum Maria', split: 1).first.features, 'Case=Nom|Number=Sing|Gender=Fem');
+    for (final word in ['Mariæ', 'Mariam']) {
+      expect(latinReadings(word).first.features, contains('Gender=Fem'));
+    }
+  });
+
   test('a coordinated plural can identify seas across one comma', () {
     List<LatinReading> ranked(String continuation, {String after = ', ', int? split}) {
       final builder =

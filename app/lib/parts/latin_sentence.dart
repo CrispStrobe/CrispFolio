@@ -86,6 +86,8 @@ class _LatinSentenceState extends State<_LatinSentence> {
   late final _spans = _latinSentences(_pack, widget.source.passage!);
   final _readings = <int, List<LatinReading>>{};
   final _expanded = <int>{};
+  // This state belongs to one open passage. Never write a choice into the edition.
+  final _chosen = <int, LatinReading>{};
   bool _open = false;
   bool _quantities = false;
   bool _glosses = false;
@@ -295,29 +297,31 @@ class _LatinSentenceState extends State<_LatinSentence> {
     final guessed =
         layer('guess').isNotEmpty || isGuessed(_pack.info) || isAnalysisTakenOver(_pack.info);
     final suppliedGloss = layer('gloss');
+    final canChoose = (guessed || supplied.isEmpty) && readings.length > 1;
+    final choice = canChoose ? _chosen[token] : null;
+    final ordered = choice == null ? readings : [choice, ...readings.where((r) => r != choice)];
     final gloss = _glosses && suppliedGloss.isEmpty
         ? latinSentenceGloss(
             word,
             appLanguage,
-            readings,
+            choice == null ? readings : [choice],
             dictionary: dictionary,
             lemma: !guessed && lemma.isNotEmpty ? lemma : null,
             pos: !guessed && pos.isNotEmpty ? wordClassOf(pos) : null,
             morphology: !guessed && morph.isNotEmpty ? morph : null,
           )
         : null;
-    final lines = <String>{
-      for (final reading in readings)
-        [
-          if (_quantities) latinQuantityForm(word, reading),
-          reading.lemma,
-          trGrammar(explainWordClass(reading.pos)),
-          if (reading.features.isNotEmpty) trGrammar(explainFeatures(reading.features)),
-          ?latinSenseForReading(word, reading, appLanguage),
-        ].join(' · '),
-    };
+    String describe(LatinReading reading, {bool menu = false}) => [
+      if (_quantities || menu) latinQuantityForm(word, reading),
+      reading.lemma,
+      trGrammar(explainWordClass(reading.pos)),
+      if (reading.features.isNotEmpty) trGrammar(explainFeatures(reading.features)),
+      ?latinSenseForReading(word, reading, appLanguage),
+    ].join(' · ');
+    final lines = ordered.map(describe).toSet();
     final onWord = widget.source.onWord;
     final all = _expanded.contains(token);
+    final visible = choice == null ? 2 : 1;
     return Semantics(
       selected: selected,
       child: InkWell(
@@ -328,7 +332,44 @@ class _LatinSentenceState extends State<_LatinSentence> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(word, style: theme.textTheme.titleSmall),
+              Row(
+                children: [
+                  Flexible(child: Text(word, style: theme.textTheme.titleSmall)),
+                  if (canChoose)
+                    PopupMenuButton<int>(
+                      tooltip: tr('Choose a reading for {0}', [word]),
+                      onSelected: (index) => setState(() {
+                        if (index < 0) {
+                          _chosen.remove(token);
+                        } else {
+                          _chosen[token] = readings[index];
+                        }
+                      }),
+                      itemBuilder: (_) => [
+                        CheckedPopupMenuItem<int>(
+                          value: -1,
+                          checked: choice == null,
+                          child: Text(tr('Automatic suggestion')),
+                        ),
+                        const PopupMenuDivider(),
+                        for (final (i, reading) in readings.indexed)
+                          CheckedPopupMenuItem<int>(
+                            value: i,
+                            checked: choice == reading,
+                            child: Text(describe(reading, menu: true)),
+                          ),
+                      ],
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                        child: Icon(
+                          choice == null ? Icons.arrow_drop_down : Icons.check_circle_outline,
+                          size: 20,
+                          color: choice == null ? null : theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               if (_glosses && suppliedGloss.isNotEmpty)
                 Text(suppliedGloss, style: theme.textTheme.bodyMedium)
               else if (gloss != null && lines.firstOrNull?.endsWith(' · ${gloss.text}') != true)
@@ -344,15 +385,20 @@ class _LatinSentenceState extends State<_LatinSentence> {
                   style: theme.textTheme.bodySmall,
                 ),
               if (lines.isNotEmpty) ...[
-                if (ranked)
+                if (choice != null)
+                  Text(tr('Your reading'), style: theme.textTheme.labelSmall)
+                else if (ranked)
                   Text(
                     tr('Suggestions ranked by CrispNLP syntax'),
                     style: theme.textTheme.labelSmall,
                   )
                 else if (supplied.isNotEmpty)
                   Text(tr('Suggested analyses'), style: theme.textTheme.labelSmall),
-                Text((all ? lines : lines.take(2)).join('\n'), style: theme.textTheme.bodyMedium),
-                if (lines.length > 2)
+                Text(
+                  (all ? lines : lines.take(visible)).join('\n'),
+                  style: theme.textTheme.bodyMedium,
+                ),
+                if (lines.length > visible)
                   TextButton(
                     onPressed: () => setState(() {
                       if (all) {
@@ -362,7 +408,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
                       }
                     }),
                     child: Text(
-                      all ? tr('Show less') : "${tr('More readings')} (${lines.length - 2})",
+                      all ? tr('Show less') : "${tr('More readings')} (${lines.length - visible})",
                     ),
                   ),
               ] else if (supplied.isEmpty)

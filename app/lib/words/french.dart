@@ -721,6 +721,8 @@ const french = {
   'Ranked in context by a model trained on modern Arabic':
       'Classement en contexte par un modèle entraîné sur l’arabe moderne',
   'Classical Arabic': 'Arabe classique',
+  'Choose a reading for {0}': 'Choisir une lecture pour {0}',
+  'Your reading': 'Votre lecture',
   'More readings': 'Autres lectures',
   'Root in Lane': 'Racine selon Lane',
   'Root · {0}': 'Racine · {0}',

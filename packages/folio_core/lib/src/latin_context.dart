@@ -4,7 +4,7 @@ import 'pack.dart';
 import 'universal.dart';
 
 /// Use evidence from the immediate phrase within one passage. Only a
-/// coordinated list may span a comma. Standalone lookup stays unchanged.
+/// coordinated list or direct address may span a comma. Standalone lookup stays unchanged.
 List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final words = pack.layer('text')!;
   final word = words.value(token);
@@ -105,9 +105,48 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
         i >= pack.start(passage) && i + 1 < pack.end(passage) && after.value(i).trim().isEmpty;
     String at(int i) => fold(words.value(i), 'la');
     final before = adjacent(token - 1) ? at(token - 1) : '';
+    final next = adjacent(token) ? at(token + 1) : '';
+    final prior = before.isNotEmpty && adjacent(token - 2) ? at(token - 2) : '';
+    final address =
+        token >= pack.start(passage) + 2 &&
+        const {'', ','}.contains(after.value(token - 1).trim()) &&
+        at(token - 1) == 'timeas' &&
+        adjacent(token - 2) &&
+        at(token - 2) == 'ne';
+    final nameCase = switch (before) {
+      'o' => 'Voc',
+      _ when address => 'Voc',
+      'a' || 'ab' || 'de' || 'ex' || 'e' || 'cum' || 'sine' || 'pro' => 'Abl',
+      'uirgine' when const {'a', 'ab', 'de', 'ex', 'e', 'cum'}.contains(prior) => 'Abl',
+      _ when next == 'matre' => 'Abl',
+      _ => null,
+    };
+    if (nameCase != null) {
+      bool matches(LatinReading r) =>
+          r.lemma == 'Maria' && r.features.startsWith('Case=$nameCase|');
+      return [...readings.where(matches), ...readings.where((r) => !matches(r))];
+    }
+
+    // A plural subject can sail the seas. In "Maria navigat" the
+    // singular verb can instead describe what Mary is doing.
+    final sailing =
+        !const {'et', 'atque', 'ac'}.contains(before) &&
+        next.startsWith('nauig') &&
+        latinReadings(next).any(
+          (r) =>
+              r.lemma == 'navigo' &&
+              r.features.contains('Person=') &&
+              r.features.contains('Number=Plur'),
+        );
+    final sailors =
+        before == 'qui' &&
+        next == 'operantur' &&
+        (prior == 'nautae' || (prior == 'et' && adjacent(token - 3) && at(token - 3) == 'nautae'));
     final accusative =
+        sailing ||
+        sailors ||
         const {'inter', 'super', 'transite'}.contains(before) ||
-        (before == 'appellauit' && adjacent(token - 2) && at(token - 2) == 'aquarum');
+        (before == 'appellauit' && prior == 'aquarum');
     // A list can resume a plural antecedent with "in them", as in
     // Neh 9:6. A comma and et alone also occur with the personal name.
     bool coordinatedPlural() {
@@ -132,7 +171,8 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
         at(token + 1) == 'congregata' &&
         adjacent(token + 1) &&
         at(token + 2) == 'sunt';
-    if (!accusative && !nominative && !coordinatedPlural()) return readings;
+    // Vasta maria favours seas but does not establish a syntactic case.
+    if (!accusative && !nominative && before != 'uasta' && !coordinatedPlural()) return readings;
     // Coordination alone identifies the plural, without settling its case.
     bool preferred(LatinReading r) =>
         r.lemma == 'mare' &&

@@ -725,6 +725,8 @@ const german = {
   'Ranked in context by a model trained on modern Arabic':
       'Nach Kontext geordnet mit einem für modernes Arabisch trainierten Modell',
   'Classical Arabic': 'Klassisches Arabisch',
+  'Choose a reading for {0}': 'Lesart für {0} wählen',
+  'Your reading': 'Ihre Lesart',
   'More readings': 'Weitere Lesarten',
   'Root in Lane': 'Wurzel bei Lane',
   'Root · {0}': 'Wurzel · {0}',
