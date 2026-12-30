@@ -9,6 +9,99 @@ void main() {
   final metre = commands.singleWhere((c) => c.name == 'metre');
   const line = 'Arma virumque cano Troiae qui primus ab oris';
 
+  test('classical preferences follow local evidence in Munqidh 1.8', () {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'ar',
+        title: 'Test',
+        language: 'ar',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'test',
+      ),
+    )..passage('1');
+    void add(String word, List<Json> forms, [String after = ' ']) {
+      b.token(
+        word,
+        after: after,
+        layers: {
+          'camelCandidates': jsonEncode([
+            for (final (i, c) in forms.indexed) {...c, 'modernOrder': i, 'nativeRank': i},
+          ]),
+        },
+      );
+    }
+
+    final fi = [
+      {'pos': 'prep', 'lex': 'فِي', 'diac': 'وَفِيَّ'},
+      {'pos': 'prep', 'lex': 'فِي', 'diac': 'وَفِي'},
+    ];
+    final noun = [
+      for (final form in ['تَمْيِيزٌ', 'تَمْيِيزٍ', 'تَمْيِيزِ'])
+        {'pos': 'noun', 'lex': 'تَمْيِيز', 'diac': form, 'cas': form.endsWith('ٌ') ? 'n' : 'g'},
+    ];
+    final definite = [
+      {'pos': 'noun', 'diac': 'الحَقِّ', 'cas': 'g'},
+    ];
+    final an = [
+      {'pos': 'verb', 'diac': 'عَنَّ'},
+      {'pos': 'prep', 'diac': 'عَنْ'},
+    ];
+    add('وفي', fi);
+    add('تمييز', noun);
+    add('الحق', definite);
+    add('عن', an);
+    add('الباطل', [
+      {'pos': 'noun', 'diac': 'البَاطِلِ', 'cas': 'g'},
+    ]);
+    add('وفي', fi, '، ');
+    add('تمييز', noun);
+    add('الحق', definite);
+    add('عن', an);
+    b.passage('2');
+    add('الحق', definite);
+    add('وفي', fi);
+    add('تمييزٌ', noun);
+    add('الحق', definite);
+    add('فقلت', [
+      {'pos': 'verb', 'lex': 'قَلّ', 'diac': 'فَقَلَّتْ'},
+      {'pos': 'verb', 'lex': 'قَال', 'diac': 'فَقُلْتُ'},
+    ]);
+    add('في', [
+      {'pos': 'prep', 'diac': 'فِي'},
+    ]);
+    add('نفسي', [
+      {'pos': 'noun', 'diac': 'نَفْسِي', 'cas': 'g'},
+    ]);
+    add('من', [
+      {'pos': 'pron_rel', 'diac': 'مَنْ'},
+      {'pos': 'prep', 'diac': 'مِنْ'},
+    ]);
+    add('فسد', [
+      {'pos': 'noun', 'diac': 'فَسَدٍ', 'cas': 'g'},
+    ]);
+    final pack = Pack.open(b.build());
+    String first(int i, {bool modern = false}) {
+      final raw = pack.layer('camelCandidates')!.value(i);
+      final stored = decodeArabicCandidates(raw);
+      final ranked = arabicCandidates(pack, i, stored, modern: modern);
+      expect(jsonEncode(stored), raw);
+      return ranked.candidates.first['diac'] as String;
+    }
+
+    expect(first(0), 'وَفِي');
+    expect(first(1), 'تَمْيِيزِ');
+    expect(first(3), 'عَنْ');
+    expect(first(0, modern: true), 'وَفِيَّ');
+    expect(first(1, modern: true), 'تَمْيِيزٌ');
+    expect(first(5), 'وَفِيَّ');
+    expect(first(6), 'تَمْيِيزٌ');
+    expect(first(8), 'عَنَّ');
+    expect(first(11), 'تَمْيِيزٌ');
+    expect(first(13), 'فَقُلْتُ');
+    expect(first(16), 'مَنْ');
+  });
+
   test('local inspection keeps Arabic suggestions separate from the source', () async {
     const text = 'وَالْكِتَابُ';
     final data = await inspect(MemoryLibrary([]), {'language': 'ar', 'words': text});
