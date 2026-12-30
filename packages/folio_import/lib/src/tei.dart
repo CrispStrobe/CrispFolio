@@ -48,6 +48,38 @@ class _Entities extends XmlDefaultEntityMapping {
   }
 }
 
+/// A reading boundary in the imported pack. [within] is zero at a token
+/// boundary and otherwise the UTF-16 offset inside that token. At the end
+/// of the pack [token] equals the token count.
+typedef TeiBoundary = ({int token, int within});
+
+/// Opt-in observer for checked source coordinates. It does not create
+/// annotations, change passage splitting, or alter the encoded pack.
+/// Register exact element identities from [importTei]'s prepare callback.
+/// An element omitted by the normal reading importer remains unresolved.
+class TeiBoundaryAudit {
+  final _elements = Map<XmlElement, String>.identity();
+  final _ids = <String>{};
+  final _places = <String, TeiBoundary>{};
+
+  void track(XmlElement element, String id) {
+    if (!const {'p', 'pb', 'lb', 'milestone'}.contains(element.localName) ||
+        id.isEmpty ||
+        _elements.containsKey(element) ||
+        !_ids.add(id)) {
+      throw ArgumentError('Duplicate or unsupported TEI boundary');
+    }
+    _elements[element] = id;
+  }
+
+  Map<String, TeiBoundary> get places => Map.unmodifiable(_places);
+
+  void _report(String id, int token, int within) {
+    if (_places.containsKey(id)) throw StateError('Repeated TEI boundary $id');
+    _places[id] = (token: token, within: within);
+  }
+}
+
 /// Imports a TEI P5 text.
 ///
 /// Numbered divisions and the paragraphs, lines and anonymous blocks in them
@@ -82,7 +114,11 @@ ImportResult importTei(
   void Function(XmlElement text)? prepare,
   Map<XmlElement, String>? writers,
   bool headingsAbove = false,
+  TeiBoundaryAudit? boundaryAudit,
 }) {
+  if (boundaryAudit != null && (!paragraphs || starts.isNotEmpty || cited || lines)) {
+    throw ArgumentError('Boundary audit requires ordinary paragraph import');
+  }
   final result = ImportResult(PackBuilder(info));
   final XmlDocument document;
   try {
@@ -127,6 +163,7 @@ ImportResult importTei(
       writers: writers,
       states: states,
       headingsAbove: headingsAbove,
+      boundaryAudit: boundaryAudit,
     ).run(text);
   }
   states.addTo(result.pack, _placesOf(result.pack));
@@ -672,6 +709,7 @@ class _TeiWalker {
     this.writers,
     required this.states,
     this.headingsAbove = false,
+    this.boundaryAudit,
   }) : _path = [?root];
 
   /// The witnesses, and the apparatus.
@@ -685,6 +723,13 @@ class _TeiWalker {
 
   /// Whether headings are no passages.
   final bool headingsAbove;
+  final TeiBoundaryAudit? boundaryAudit;
+  final _pendingBoundaries = <({String id, int offset})>[];
+
+  void _boundary(XmlElement element) {
+    final id = boundaryAudit?._elements[element];
+    if (id != null) _pendingBoundaries.add((id: id, offset: _text.length));
+  }
 
   /// Who speaks now, and from where in the text of the passage somebody else does.
   String _speaker = '';
@@ -747,6 +792,11 @@ class _TeiWalker {
   void run(XmlElement text) {
     _children(text);
     _flush();
+    // A final empty marker is a cut at the end, not a new passage.
+    for (final m in _pendingBoundaries) {
+      boundaryAudit!._report(m.id, _result.pack.tokenCount, 0);
+    }
+    _pendingBoundaries.clear();
   }
 
   /// Reads a document that is itself the smallest part, unless it has others.
@@ -885,6 +935,7 @@ class _TeiWalker {
     }
     if (_part != null && name != 'head' && _units.contains(name)) {
       _write(' ');
+      _boundary(e);
       _unitDepth++;
       _children(e);
       _unitDepth--;
@@ -896,12 +947,14 @@ class _TeiWalker {
       // A verse or list inside a paragraph belongs to the paragraph.
       if (_unitDepth > 0) {
         _write(' ');
+        _boundary(e);
         _unitDepth++;
         _children(e);
         _unitDepth--;
         return _write(' ');
       }
       _flush();
+      _boundary(e);
       _ref = _reference(name, n);
       final unitStart = _text.length;
       final unitFacs = e.getAttribute('facs');
@@ -941,6 +994,7 @@ class _TeiWalker {
       case 'gap':
         _mark('gap', _text.length, _attributes(e));
       case 'pb':
+        _boundary(e);
         final facs = e.getAttribute('facs');
         final surface = surfaces[_facsId(facs)];
         final resolvedImage = surface != null && surface.image.isNotEmpty
@@ -958,6 +1012,7 @@ class _TeiWalker {
         _break(e);
         _children(e);
       case 'lb' || 'cb' || 'gb' || 'milestone':
+        _boundary(e);
         final unit = e.getAttribute('unit');
         if (name == 'milestone' && n != null && starts.contains(unit)) {
           _start(n);
@@ -1428,6 +1483,14 @@ class _TeiWalker {
       final first = pack.tokenCount;
       final spans = tokenSpans(text, fixed: fixed);
       addPassage(pack, ref, text, fixed: fixed);
+      for (final m in _pendingBoundaries) {
+        final lo = _firstEndingAfter(spans, m.offset);
+        final within = lo < spans.length && spans[lo].start < m.offset
+            ? m.offset - spans[lo].start
+            : 0;
+        boundaryAudit!._report(m.id, first + lo, within);
+      }
+      _pendingBoundaries.clear();
       var turn = 0, speaker = _turnsFrom;
       for (final (i, s) in spans.indexed) {
         while (turn < _turns.length && _turns[turn].start <= s.start) {
@@ -1497,6 +1560,9 @@ class _TeiWalker {
       }
       _marks.clear();
     } else {
+      for (var i = 0; i < _pendingBoundaries.length; i++) {
+        _pendingBoundaries[i] = (id: _pendingBoundaries[i].id, offset: 0);
+      }
       for (var i = 0; i < _marks.length; i++) {
         final m = _marks[i];
         _marks[i] = (start: 0, end: 0, type: m.type, data: m.data);
