@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8b751e43a61f147fce8f619dd783cf91c59ece3c
+          ref: e2b9370c860162a69618e9a3313a6a57a9f052af
           persist-credentials: false
       - run: |
           python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
@@ -49,6 +49,8 @@ jobs:
             if k not in examples:
               examples[k]={'path':p,'source':r['source'],'quality':r.get('quality'),'source_quality':sr.get('quality'),'notes':str(r.get('notes',''))[:240]}
             if re.search(r'farabi|averro|rushd',r['author'],re.I): authors[(r['author'],form,','.join(reason) or 'parser-or-other')]+=1
+          print('REMAINING UNMAPPED',len(v)-sum(r['path'] in mapped for r in v))
+          print('UNMAPPED FORMATS',collections.Counter((r.get('format'), r.get('licence')) for r in v if r['path'] not in mapped))
           print('TOP GAP GROUPS')
           for k,n in stats.most_common(100): print(n,json.dumps(k,ensure_ascii=False),json.dumps(examples[k],ensure_ascii=False))
           print('AUTHOR GAPS',authors)

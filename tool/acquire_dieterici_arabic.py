@@ -131,6 +131,7 @@ def acquire(edition):
     if len(raw)!=int(f['size']) or hashlib.sha1(raw).hexdigest()!=f['sha1']:
         raise ValueError('OCR payload digest changed')
     pages=pages_from(raw,f['name'])
+    inventory = dict(ocr_leaves=len(pages), advertised_pages=edition['leaves'], excluded=[])
     if len(pages)!=edition['leaves']:
         # IA's catalogue page count may exclude covers or other non-access
         # leaves. Verify the provider's page-data inventory, do not guess.
@@ -148,14 +149,26 @@ def acquire(edition):
         accessible=[p for p in scan_pages if (p.findtext('addToAccessFormats') or '').lower()!='false']
         print('PAGE INVENTORY',identifier,'all',len(scan_pages),'accessible',len(accessible),'ocr',len(pages),
               'non-access',[(p.get('leafNum'),p.findtext('pageType')) for p in scan_pages if p not in accessible],flush=True)
-        if len(scan_pages)!=len(pages) or len(accessible)!=edition['leaves']:
+        excluded=[p for p in scan_pages if p not in accessible]
+        # Both exact items have two Delete leaves and four calibration cards.
+        # The catalogue count excludes the Delete leaves; access formats also
+        # omit the Color Card / White Card leaves. Verify the complete ordered
+        # OCR inventory before dropping any explicitly non-access technical leaf.
+        if (len(scan_pages)!=len(pages) or len(scan_pages)-sum(p.findtext('pageType')=='Delete' for p in excluded)!=edition['leaves']
+                or any(p.findtext('pageType') not in {'Delete','Color Card','White Card'} for p in excluded)
+                or [int(p.get('leafNum','-1')) for p in scan_pages]!=list(range(len(pages)))):
             raise ValueError(f'Catalogue page count {edition["leaves"]} cannot be reconciled with {len(pages)} OCR leaves')
-    return raw,url,pages
+        omit={int(p.get('leafNum'))+1 for p in excluded}
+        inventory.update(scan_inventory_sha256=sha(scan_bytes),access_leaves=len(accessible),
+                         excluded=[dict(scan_page=int(p.get('leafNum'))+1,type=p.findtext('pageType')) for p in excluded])
+        pages=[p for p in pages if p['page'] not in omit]
+    return raw,url,pages,inventory
 
 
 def run(edition,args):
-    raw,url,pages=acquire(edition)
+    raw,url,pages,inventory=acquire(edition)
     quality=quality_gate(pages,'ar')
+    quality['scan_inventory']=inventory
     print('DIETERICI ARABIC', edition['year'],json.dumps(quality),flush=True)
     # Sample actual text, not just character statistics.
     good=[p for p in pages if p['status']=='candidate']
