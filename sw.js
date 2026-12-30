@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-d6c756b7';
+const CACHE_VERSION = '0.3.0+3-76393858-fc7558229c18685ffe95a3c8efe37437cb2b2197';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -9,7 +9,7 @@ const RELOAD = self.location?.search;
 const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
 const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
 const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-hJ9xEUYw2J1Cu6iWY/cral76474qa/lTTGGgB9LhUfk=", "./version.json": "sha256-IZeu6T11T0OXbaipgdf2K4FIiBP2KMUgAjJ/Cubx8r4=", "./flutter_bootstrap.js": "sha256-CG3zVfE+KYKqFfQyIufXLiEVFkd3kf6i/R8F6yLqP0s=", "./main.dart.mjs": "sha256-R2jdtytSlVu4opdzzLV3vTj9PpR+Wc5s5Fs9DWpVin4=", "./assets/ui-de.json": "sha256-jQTRAoae+hqYv5pIP4BC3SzpV00XPYbON6+Q6hDg0Sk=", "./assets/ui-fr.json": "sha256-zbxkEYepicL3n9dY3H0+pbp3Jth+/n9GFL6jVydgbGg=", "./": "sha256-hJ9xEUYw2J1Cu6iWY/cral76474qa/lTTGGgB9LhUfk="};
+const INTEGRITY = {"./index.html": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM=", "./version.json": "sha256-uXmC0YnSGWq2+5XL6lpEzZq+4B0FNI0QG7fkeP2KT+U=", "./flutter_bootstrap.js": "sha256-CgVMXAY5PpZ0Uv87W4pny2uFIFuIwAYE07AEOP5ZLvY=", "./main.dart.mjs": "sha256-6eLtF3Eefs+NFPLKrCsbvSyOxeccsUW9sYKQc3xJtTo=", "./assets/ui-de.json": "sha256-RN/vPpIwNAYLv03MCaG5nrYnH9oKIzUiYEkD7b4Gyes=", "./assets/ui-fr.json": "sha256-moOxvMw4vOGz1Kgh4Lnu/PuNwESVICHZ2It6BvM0trw=", "./": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -80,6 +80,7 @@ const PRECACHE_URLS = [
   "./manifest.json",
   "./ocr_browser.mjs",
   "./privacy.html",
+  "./read_aloud.js",
   "./scan_document.mjs",
   "./version.json",
   "./worker.js",
@@ -89,7 +90,7 @@ const PRECACHE_URLS = [
   "./worker_bootstrap.js"
 ];
 const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'model-inventory.json']);
-const SKIP_PATH = /^(sources|readings|models|packs|meaning)\//;
+const SKIP_PATH = /^(sources|readings|models|packs|meaning|dataset-index)\//;
 const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
 
 const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
