@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "wlc_sha256": "965cb0599beed2fe31283b615bcc369178141c0e718a66d97518d94309cfc124",
+  "books": [
+    {
+      "book": "Amos",
+      "index_revision": 761573,
+      "chapters": 9,
+      "source_lexical_headings": 68,
+      "staged": 68,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Habakkuk",
+      "index_revision": 761578,
+      "chapters": 3,
+      "source_lexical_headings": 50,
+      "staged": 50,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Haggai",
+      "index_revision": 761580,
+      "chapters": 2,
+      "source_lexical_headings": 11,
+      "staged": 11,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Hosea",
+      "index_revision": 883613,
+      "chapters": 14,
+      "source_lexical_headings": 135,
+      "staged": 135,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Joel",
+      "index_revision": 761572,
+      "chapters": 4,
+      "source_lexical_headings": 52,
+      "staged": 52,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Malachi",
+      "index_revision": 761582,
+      "chapters": 3,
+      "source_lexical_headings": 24,
+      "staged": 24,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Micah",
+      "index_revision": 761574,
+      "chapters": 7,
+      "source_lexical_headings": 68,
+      "staged": 68,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Nahum",
+      "index_revision": 761577,
+      "chapters": 3,
+      "source_lexical_headings": 38,
+      "staged": 38,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Obadiah",
+      "index_revision": 761576,
+      "chapters": 1,
+      "source_lexical_headings": 16,
+      "staged": 16,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Zephaniah",
+      "index_revision": 761579,
+      "chapters": 3,
+      "source_lexical_headings": 33,
+      "staged": 33,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Proverbs",
+      "index_revision": 125433,
+      "chapters": 31,
+      "source_lexical_headings": 479,
+      "staged": 479,
+      "unmatched_verses": [],
+      "withheld_layout": []
+    },
+    {
+      "book": "Job",
+      "index_revision": 580962,
+      "chapters": 42,
+      "source_lexical_headings": 617,
+      "staged": 616,
+      "unmatched_verses": [],
+      "withheld_layout": [
+        {
+          "address": "JOB.42.14",
+          "reason": "insubstantial page: מלבי\"ם על איוב מב"
+        }
+      ]
+    }
+  ]
+}
