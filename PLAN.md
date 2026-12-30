@@ -30,11 +30,31 @@ Active, scoped work ahead for CrispFolio.
 
 ## 2. Reader, Study & Parallel Alignment
 
+### General Latin analysis across editions
+
+Replace the queue of individual name patches with a shared analysis pipeline. Preserve existing entries, reviewed exceptions and regression examples. Keep the original text, token offsets, editorial analyses and user choices intact. Use the same offline candidates for word study, sentence study, dictionary lookup and vowel previews. Add predicted evidence only when aligned to the original tokens.
+
+**Baseline and evaluation.** A lexical diagnostic on the PROIEL, ITTB and Perseus r2.14 test files found 16,392 first matches, 8,069 matches lower in the list, 6,543 lemma matches missing the requested feature combination and 2,256 absent lemmas across 33,260 tagged tokens. These are development results. Only 477 first misses were tagged proper names. Prioritize improvements that transfer across words, works and authors.
+
+**Wave 1**
+
+- [ ] **LAT-01 Morphology.** Generate paradigms from stems and principal parts. Extend the frequency range and support irregulars, compounds, enclitics, historical variants and medieval spellings. Keep hypothetical analyses of unseen words identifiable and separate from attested dictionary records. Check candidate recall, false positives and index size.
+- [ ] **LAT-02 Evaluation.** Make the diagnostic reproducible by corpus and word class. Report strict and convention-aware scores separately, including tense and aspect. Track lemma recall, top reading, full morphology, dependencies, sense selection, quantity, model size and latency separately. Record provenance, permissions and overlaps. Reserve whole authors or works for independent evaluation across classical prose, poetry, biblical, patristic, scholastic, documentary and Neo-Latin. Never train on the diagnostic test files.
+- [ ] **LAT-03 Lexicography.** Generate a multilingual name and dictionary index with spelling variants, paradigm, gender where known, entity class, article identifiers, sources and licensing. Keep homonyms distinct. Share lemma and article resolution across dictionaries. Keep historical entity identification separate from inflection. Test forms and names absent from the source fixtures.
+
+**Wave 2**
+
+- [ ] **LAT-04 Context.** Train a compact ranker over compatible analyses using reviewed training splits. Combine local government, agreement, address, clause and verb evidence with optional aligned CrispNLP morphology and dependencies. Compare lexical, contextual and model-assisted order on identical candidates. Retain alternatives and measure regressions by genre before changing defaults.
+- [ ] **LAT-05 Quantity.** Integrate lexical stems, inflectional quantities, contextual predictions and metrical evidence with the crisp-diacritics workflow. Offer original, shared and predicted vowels with explicit uncertainty. Measure vowel precision and coverage on held-out material. Keep the font responsible only for rendering.
+- [ ] **LAT-06 Reader.** Connect the shared analysis to web and native word and sentence views. Verify that tapping *creavit* leads to the same analysis, dictionary choices and quantity evidence in both. Respect editorial precedence, manual selection, offline fallback, model availability and UTF-8 alignment. Check ambiguous, unseen and repeated forms, source preservation and reader performance.
+
+Run CPU-heavy builds and training serially on a busy host. Record results and remaining gaps in [Latin word study](docs/LATIN_WORDS.md). Use a separate license review for every new distributed dataset or model.
+
 ### Parallel reading and Latin analysis
 
 - [x] Add [name hints](docs/LATIN_WORDS.md#biblical-names) for *Emath*, *Esther*, *Helcias*, *Merari* and *Nun*. Distinguish Hebrew acrostic headings in Psalms and Lamentations.
 - [x] Expand [biblical name hints](docs/LATIN_WORDS.md#biblical-names) to 160 entries. Distinguish *Satana* in direct address and after a preposition, and connect PROIEL *Antiochea* to *Antiochia*.
-- [ ] Review the remaining [sentence gloss gaps](docs/LATIN_WORDS.md#sentence-glosses), starting with *Godolias*, *Heli*, *Jonas*, *Sehon* and *Abiathar*. Check city and personal names against independent passages, including the plural forms of *Philippi*. Test the [Lebanon and frankincense readings](docs/LATIN_WORDS.md#lebanon-and-frankincense) outside the Sirach development examples and test adjective agreement for *levi* where a nearby noun supplies gender.
+- [ ] Use the remaining [sentence gloss gaps](docs/LATIN_WORDS.md#sentence-glosses) to evaluate generated lexical coverage. Check city and personal names against independent passages, including the plural forms of *Philippi*. Test the [Lebanon and frankincense readings](docs/LATIN_WORDS.md#lebanon-and-frankincense) outside the Sirach development examples and test adjective agreement for *levi* where a nearby noun supplies gender.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Check [biblical name hints](docs/LATIN_WORDS.md#biblical-names) on independently annotated passages, especially where common nouns share the same spelling. Check whether noun and adjective choices for *Iudaeus* generalize beyond the Vulgate. Include coordinated personal names and punctuation variants in the next sample.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.
