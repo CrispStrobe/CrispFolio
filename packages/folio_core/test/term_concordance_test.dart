@@ -159,10 +159,13 @@ void main() {
     expect(hit.passageExcerpt.length, lessThanOrEqualTo(242));
   });
 
-  test('expanded SCH-03 lexicon covers 12 concepts across Arabic, Hebrew, Greek and Latin', () {
+  test('expanded SCH-03 lexicon covers 24 concepts across Arabic, Hebrew, Greek and Latin', () {
     final concordance = TerminologyConcordance();
-    expect(concordance.concepts.length, greaterThanOrEqualTo(12));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(24));
     expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+    for (final c in concordance.concepts) {
+      expect(c.expressions.length, greaterThanOrEqualTo(4), reason: 'Concept ${c.id}');
+    }
 
     final checks = <String, String>{
       'واجب الوجود': 'necessary-existent',
@@ -181,6 +184,30 @@ void main() {
       'האחדות': 'unity-oneness',
       'philosophia prima': 'first-philosophy',
       'الفلسفة الأولى': 'first-philosophy',
+      'εἶδος': 'form-hylomorphism',
+      'forma substantialis': 'form-hylomorphism',
+      'ἐνέργεια': 'actuality-entelechy',
+      'بالفعل': 'actuality-entelechy',
+      'δύναμις': 'potentiality',
+      'בכח': 'potentiality',
+      'causa finalis': 'final-cause',
+      'العلة الغائية': 'final-cause',
+      'causa efficiens': 'efficient-cause',
+      'ἀπόδειξις': 'demonstration-proof',
+      'برهان': 'demonstration-proof',
+      'מופת': 'demonstration-proof',
+      'συλλογισμός': 'syllogism',
+      'قياس': 'syllogism',
+      'ψυχή': 'soul-psyche',
+      'النفس الناطقة': 'rational-soul',
+      'הנפש המדברת': 'rational-soul',
+      'فيض': 'emanation-overflow',
+      'שפע': 'emanation-overflow',
+      'aeternitas mundi': 'eternity-of-world',
+      'قدم العالم': 'eternity-of-world',
+      'קדמות העולם': 'eternity-of-world',
+      'attributa divina': 'divine-attributes',
+      'صفات الله': 'divine-attributes',
     };
     for (final MapEntry(key: query, value: id) in checks.entries) {
       expect(

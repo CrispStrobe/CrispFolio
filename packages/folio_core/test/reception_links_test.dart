@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 void main() {
   test('all pilotReceptionLinks reference valid canonical SCH-04 work IDs and have citations', () {
     final graph = ReceptionGraph();
-    expect(graph.links.length, greaterThanOrEqualTo(12));
+    expect(graph.links.length, greaterThanOrEqualTo(24));
     expect(graph.links.map((l) => l.id).toSet().length, graph.links.length);
 
     for (final l in graph.links) {
@@ -37,6 +37,8 @@ void main() {
           'rec-shifa-de-ente',
           'rec-shifa-tahafut-ghazali',
           'rec-tahafut-ghazali-rushd',
+          'rec-aristotle-metaphysics-scg',
+          'rec-shifa-isharat',
         ]),
       );
     },
@@ -48,11 +50,11 @@ void main() {
         ...pilotReceptionLinks,
         const ReceptionLink(
           id: 'rec-candidate-test',
-          sourceWorkId: 'work:plato/republic',
+          sourceWorkId: 'work:asvaghosa/buddhacarita',
           targetWorkId: 'work:al-ghazali/ihya-ulum-al-din',
           relation: ReceptionRelationKind.reception,
           status: ReceptionReviewStatus.candidate,
-          sourceLanguage: 'grc',
+          sourceLanguage: 'sa',
           targetLanguage: 'ar',
           evidence: 'Unreviewed thematic parallel',
         ),
@@ -68,15 +70,19 @@ void main() {
         'rec-guide-ibn-tibbon',
         'rec-guide-dux-neutrorum',
         'rec-guide-summa-contra-gentiles',
+        'rec-guide-summa-theologiae',
       ]),
     );
 
     // Reviewed filter excludes unreviewed candidate links.
-    expect(graph.forWork('work:plato/republic', onlyReviewed: false), hasLength(1));
-    expect(graph.forWork('work:plato/republic', onlyReviewed: true), isEmpty);
+    expect(graph.forWork('work:asvaghosa/buddhacarita', onlyReviewed: false), hasLength(1));
+    expect(graph.forWork('work:asvaghosa/buddhacarita', onlyReviewed: true), isEmpty);
 
     final rt = ReceptionGraph.fromJson(graph.toJson());
     expect(rt.links, hasLength(graph.links.length));
-    expect(rt.forWork('work:plato/republic').single.status, ReceptionReviewStatus.candidate);
+    expect(
+      rt.forWork('work:asvaghosa/buddhacarita').single.status,
+      ReceptionReviewStatus.candidate,
+    );
   });
 }

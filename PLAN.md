@@ -42,7 +42,7 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **PANE-02** Check study headings, hidden-section recovery, focus and reorder announcements on physical screen readers. Audit citations, variants, chapter notes and the distinction between manual corrections, editorial readings and predictions on real editions in all five presets.
 - [ ] **PAR-01** Verify passage restoration after changing font size and orientation on physical tablets. Evaluate word-level bookmarks inside very long paragraphs and independent positions for more than two panes.
-- [ ] **PAR-02** Bidirectional word links: highlight multiword links in both directions, persist edits, distinguish editorial/automatic/reviewed links, jump to occurrences from frequency counts, and verify unequal divisions, stale alignments, and reinstalls (coordinate with `EVD-01/02/06`).
+- [ ] **PAR-02** Bidirectional word links: verify stale alignments and reinstalls on physical devices (`_Counterparts` bidirectional multiword highlighting/edits, `Reviewed`/`Editorial`/`Automatic` link-origin badges, `_Renderings` frequency-count jump-to-occurrence, and unequal-division widget tests in `app/test/par02_word_links_test.dart` are shipped; coordinate with `EVD-01/02/06`).
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
 - [ ] **MED-32** Verify citation links and highlighted scan regions against real IIIF v2/v3 manuscript manifests on physical displays.
 - [ ] **MED-33** Combine lemma concordances with quotation and paraphrase search across editions. Review proposed parallels in scholastic corpora for evidence of dependence.
@@ -50,14 +50,14 @@ Active, scoped work ahead for CrispFolio.
 
 ### Scholarly Infrastructure (`SCH-03`–`10`)
 
-- [ ] **SCH-03 (P0)** Curate more domain-specific philosophical terms and verify attestations against full editions.
+- [ ] **SCH-03 (P0)** Verify philosophical term attestations against full installed editions and continue expanding specialized domain glossaries (24 reviewed cross-tradition concepts across Greek, Latin, Arabic, Judaeo-Arabic, and Hebrew in `pilotPhilosophicalTerms`).
 - [ ] **SCH-04 (P0)** Assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
 - [ ] **SCH-05 (P1)** Extend held-out quotation evaluation to larger external commentary corpora with negative controls.
 - [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
 - [ ] **SCH-07 (P1)** Verify page-synchronized diplomatic/normalized offsets (`DiplomaticPageSync`, `folio diplomatic`) and reviewed expansion tables against full archival ALTO/early-print editions.
 - [ ] **SCH-08 (P1)** Expand reviewed sense and primary-source citation annotations across installed historical dictionaries.
 - [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
-- [ ] **SCH-10 (P2)** Expand reviewed reception registers across additional traditions and editions.
+- [ ] **SCH-10 (P2)** Continue expanding reviewed reception registers across additional traditions and editions (24 reviewed citable links anchored to canonical `SCH-04` `work:` IDs in `pilotReceptionLinks`).
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 
