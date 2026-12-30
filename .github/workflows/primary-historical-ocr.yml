@@ -1,0 +1,36 @@
+name: Improve Arabic philosophical print OCR with primary-script model
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths: ['.github/workflows/primary-historical-ocr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  priority:
+    concurrency:
+      group: crispfolio-hf-etext-gap
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - run: python3 -m unittest discover -s tool -p test_close_etext_gaps.py
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-heb tesseract-ocr-deu tesseract-ocr-frk tesseract-ocr-lat
+          mkdir -p best
+          curl --retry 3 -fLsS https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/4.1.0/ara.traineddata -o best/ara.traineddata
+          echo 'ab9d157d8e38ca00e7e39c7d5363a5239e053f5b0dbdb3167dde9d8124335896  best/ara.traineddata' | sha256sum -c -
+      - name: Screen primary-script readings for prioritized authors
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tool/close_etext_gaps.py --out primary-ocr-report --extract --publish --primary-ocr --arabic-tessdata best --only-author al-farabi --only-author averroes --only-author ikhwan-al-safa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: primary-ocr-quality-and-receipts
+          path: primary-ocr-report

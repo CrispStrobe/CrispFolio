@@ -12,6 +12,8 @@ import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
 import 'bible_commentaries.g.dart' deferred as bible_commentaries;
 import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
+import 'christian_commentaries.g.dart' deferred as christian_commentaries;
+import 'christian_sermons.g.dart' deferred as christian_sermons;
 import 'church_fathers.g.dart' deferred as church_fathers;
 import 'coptic.g.dart' deferred as coptic;
 import 'creeds_and_councils.g.dart' deferred as creeds_and_councils;
@@ -258,6 +260,12 @@ Future<String> rowsOf(String collection) async {
     case 'early-modern-thought':
       await early_modern_thought.loadLibrary();
       return early_modern_thought.rows;
+    case 'christian-commentaries':
+      await christian_commentaries.loadLibrary();
+      return christian_commentaries.rows;
+    case 'christian-sermons':
+      await christian_sermons.loadLibrary();
+      return christian_sermons.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;

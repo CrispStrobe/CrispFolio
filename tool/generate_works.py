@@ -1905,6 +1905,31 @@ def early_modern_thought():
                   w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
 
 
+def christian_gutenberg(collection):
+    """Offer the exact published plain text, with its licence attached."""
+    data = json.loads(read(HERE + '/tool/christian_gutenberg_works.json'))
+    revision = data['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise ValueError('Invalid Gutenberg publication revision')
+    seen = set()
+    for work in data['collections'][collection]:
+        ident, path, digest = (work[key] for key in ('id', 'mirror_path', 'sha256'))
+        number = re.fullmatch(r'pg([1-9][0-9]+)', ident)
+        if (number is None or ident in seen
+                or not re.fullmatch(rf'authors/[a-z0-9-]+/works/[a-z0-9-]+/project-gutenberg/en-{ident}\.txt', path)
+                or not re.fullmatch(r'[0-9a-f]{64}', digest)
+                or type(work['bytes']) is not int or work['bytes'] <= 0
+                or work['source_page'] != 'https://www.gutenberg.org/ebooks/' + number[1]):
+            raise ValueError('Invalid Gutenberg edition pin ' + ident)
+        seen.add(ident)
+        source = f'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/{revision}/{path}'
+        description = ' '.join(filter(None, (data['notice'], work['notes'], work['rights_basis'])))
+        yield row(f'{collection}.{ident}', 'en', work['bytes'], work['author'],
+                  work['title'], work['edition_title'], f'{path}|{revision}|{digest}',
+                  'LicenseRef-Public-Domain', work['credit'], description=description,
+                  source_url=source)
+
+
 def hq_editions(name):
     # The generator also runs under python -I, without tool/ on sys.path.
     return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
@@ -1962,6 +1987,8 @@ COLLECTIONS = {
     'philosophy-translations': philosophy_translations,
     'political-philosophy': political_philosophy,
     'early-modern-thought': early_modern_thought,
+    'christian-commentaries': lambda: christian_gutenberg('christian-commentaries'),
+    'christian-sermons': lambda: christian_gutenberg('christian-sermons'),
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),

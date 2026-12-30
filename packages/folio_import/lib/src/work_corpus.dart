@@ -66,10 +66,13 @@ class CorpusText {
 }
 
 /// All texts to read, of the catalogue and of the collections in [from].
-Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
+Future<List<CorpusText>> corpusTexts(
+  Iterable<Collection> from, {
+  Future<List<Work>> Function(Collection) read = worksOf,
+}) async {
   // Each index is a file of its own on the web, so they come side by side.
   final works = await Future.wait([
-    for (final c in from) worksOf(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
+    for (final c in from) read(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
   ]);
   return [
     for (final e in catalogue)

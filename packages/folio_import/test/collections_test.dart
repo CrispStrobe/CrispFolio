@@ -35,6 +35,79 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('web dataset tickets are discoverable by stable pack ID', () async {
+    const id = 'dataset-etext.test-edition';
+    final work = Work('$id\tla\t5\tHomer\tIliad\ted. Test');
+    setReaderIndexLoader((source) async => source == 'dataset-etext' ? [work] : null);
+    try {
+      expect((await worksOf(datasetEtextCollection)).single.id, id);
+      expect((await findEntry(id))?.info().id, id);
+    } finally {
+      setReaderIndexLoader(null);
+    }
+  });
+
+  test('web dataset tickets verify bytes and open both text and TEI', () async {
+    const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    for (final (name, text) in [
+      ('reading.txt', 'A historical reading.'),
+      ('reading-tei.xml', '<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>'),
+      ('reading-tei.xml.gz', '<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>'),
+    ]) {
+      final path = 'authors/sample/works/book/edition/$name';
+      final bytes = name.endsWith('.gz')
+          ? Uint8List.fromList(gzip.encode(utf8.encode(text)))
+          : utf8.encode(text);
+      final digest = sha256.convert(bytes);
+      final work = at('$path|$revision|$digest', language: 'la');
+      final entry = entryOf('dataset-etext\t${work.row}');
+      final files = Files({path: bytes});
+      final imported = await entry.build(files.call);
+      expect(imported.pack.tokenCount, greaterThan(0));
+      expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
+    }
+  });
+
+  test('dataset tickets reuse source-specific historical text importers', () async {
+    const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    for (final (parser, name, text) in [
+      (
+        'tei-cited',
+        'en-a12345.xml',
+        '<TEI><text><body><p>A printed passage.</p></body></text></TEI>',
+      ),
+      (
+        'alto',
+        'la-alto.xml',
+        '<alto><Layout><Page PHYSICAL_IMG_NR="1"><PrintSpace>'
+            '<TextBlock ID="b1"><TextLine ID="l1"><String CONTENT="Verbum" WC="0.9"/>'
+            '<SP/><String CONTENT="bonum" WC="0.9"/></TextLine></TextBlock>'
+            '</PrintSpace></Page></Layout></alto>',
+      ),
+      ('sefaria', 'he-json.json', '{"text":[["שלום עולם"]],"sectionNames":["Chapter","Verse"]}'),
+      (
+        'gutenberg',
+        'en-pg123.txt',
+        '*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\n\n'
+            'A historical reading.\n\n*** END OF THE PROJECT GUTENBERG EBOOK TEST ***',
+      ),
+    ]) {
+      final path = 'authors/sample/works/book/edition/$name';
+      final bytes = utf8.encode(text);
+      final digest = sha256.convert(bytes);
+      final cells = at('$path|$revision|$digest', language: 'la').row.split('\t');
+      while (cells.length < 15) {
+        cells.add('');
+      }
+      cells.add(parser);
+      final entry = entryOf('dataset-etext\t${cells.join('\t')}');
+      final imported = await entry.build(Files({path: bytes}).call);
+      expect(imported.pack.tokenCount, greaterThan(0), reason: parser);
+      await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
+    }
+  });
+
   test('scholarly e-text shelf is activated only by verified pins', () async {
     if (!generated_index.hasScholarlyEtexts) {
       expect(collections.where((c) => c.id == 'scholarly-etexts'), isEmpty);
@@ -78,6 +151,48 @@ void main() {
     final imported = await collection.entry(Work(cells.join('\t'))).build(files.call);
     expect(imported.pack.tokenCount, greaterThan(0));
     expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+  });
+
+  test('Gutenberg sermons and commentaries open the pinned text and retain its source', () async {
+    for (final (id, count) in const [('christian-commentaries', 116), ('christian-sermons', 150)]) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      expect(works, hasLength(count));
+      expect(works.map((work) => work.id).toSet(), hasLength(count));
+      for (final work in works) {
+        final [path, revision, digest] = work.place.split('|');
+        final entry = collection.entry(work);
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(
+          entry.info().source,
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+        );
+        expect(
+          entry.info().notes.any((note) => note.contains('Project Gutenberg License')),
+          isTrue,
+        );
+        final files = Files({path: 'corrupted'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, entry.info().source);
+      }
+
+      final work = works.first;
+      final fields = work.row.split('\t');
+      final [path, revision, _] = work.place.split('|');
+      const sample =
+          '*** START OF THE PROJECT GUTENBERG EBOOK FIXTURE ***\n\n'
+          'CHAPTER I\n\nThis paragraph belongs to the edition.\n\n'
+          '*** END OF THE PROJECT GUTENBERG EBOOK FIXTURE ***';
+      fields[6] = '$path|$revision|${sha256.convert(utf8.encode(sample))}';
+      final result = await collection
+          .entry(Work(fields.join('\t')))
+          .build(Files({path: sample}).call);
+      final pack = Pack.open(result.pack.build());
+      expect(pack.passageCount, greaterThan(0));
+      expect(pack.info.revision, revision);
+      expect(pack.info.source, work.sourceUrl);
+    }
   });
 
   test('a Greek commentary cannot be relabelled as a human translation', () async {

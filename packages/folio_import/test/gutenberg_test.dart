@@ -142,6 +142,35 @@ Five.''');
     expect(_refs(p), ['1.p1', '1.1.1', '1.appendix.1', '1.2.p1', '1.2.1.1']);
   });
 
+  test('resuming a chapter discards the saved sections of the preceding chapter', () {
+    final p = _import('''
+BOOK I
+
+CHAPTER I
+
+SECTION I
+
+The first chapter remains readable.
+
+APPENDIX. A DIGRESSION
+
+The intervening prose stays with the book.
+
+CHAPTER II
+
+The second chapter opens here.
+
+SECTION II
+
+The new section stays in the second chapter.
+
+CHAPTER III
+
+The third chapter remains readable.''');
+    expect(_refs(p), ['1.1.1.1', '1.appendix.1', '1.2.p1', '1.2.2.1', '1.3.1']);
+    expect(p.passageText(p.findExact('1.2.2.1')!), contains('second chapter'));
+  });
+
   test('numerals are chapters only where nothing else is', () {
     expect(_refs(_import('I\n\nOne.\n\nII\n\nTwo.\n\nIII\n\nThree.')), ['1.1', '2.1', '3.1']);
     expect(_refs(_import('CHAPTER I\n\nI.\n\nOne.\n\nII.\n\nTwo.\n\nIII.\n\nThree.')), [

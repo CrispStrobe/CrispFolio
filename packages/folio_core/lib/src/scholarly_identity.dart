@@ -9,6 +9,7 @@
 library;
 
 import 'authorities.dart';
+import 'catalogue_chronology.dart';
 import 'authors.dart';
 import 'fold.dart';
 import 'judaeo_arabic.dart';
@@ -66,6 +67,7 @@ class ScholarlyAuthorRecord {
     required this.id,
     required this.preferredName,
     this.floruit = '',
+    this.dateClaims = const [],
     this.aliases = const [],
     this.scriptVariants = const {},
     this.externalIds = const {},
@@ -79,6 +81,10 @@ class ScholarlyAuthorRecord {
 
   /// Approximate dates or century (e.g. `'1138–1204'`).
   final String floruit;
+
+  /// Explicitly sourced birth, death or activity-year claims. Empty means
+  /// unclassified; legacy display dates are not interpreted as events.
+  final List<AuthorDateClaim> dateClaims;
 
   /// Reviewed alternate names in Latin script (never bare ambiguous short names).
   final List<String> aliases;
@@ -103,12 +109,24 @@ class ScholarlyAuthorRecord {
     'id': id,
     'preferredName': preferredName,
     if (floruit.isNotEmpty) 'floruit': floruit,
+    if (dateClaims.isNotEmpty) 'dateClaims': [for (final claim in dateClaims) claim.toJson()],
     if (aliases.isNotEmpty) 'aliases': aliases,
     if (scriptVariants.isNotEmpty) 'scriptVariants': scriptVariants,
     if (externalIds.isNotEmpty)
       'externalIds': {for (final e in externalIds.entries) e.key.name: e.value},
   };
 }
+
+/// Build the date index from reviewed author authorities, excluding a claim
+/// accidentally attached to a different authority. Never parse display dates.
+CatalogueChronologyIndex catalogueChronologyForAuthors(
+  Iterable<ScholarlyAuthorRecord> authors, {
+  required bool forStore,
+}) => CatalogueChronologyIndex([
+  for (final author in authors)
+    for (final claim in author.dateClaims)
+      if (claim.authorId == author.id) claim,
+], forStore: forStore);
 
 /// Canonical work authority entry with stable [id] (`work:<author>/<work>`)
 /// and multilingual / multi-script title variants.
@@ -344,10 +362,10 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     id: 'author:ibn-rushd',
     preferredName: 'Ibn Rushd',
     floruit: '1126–1198',
-    aliases: ['Averroes', 'Ibn Rušd', 'Abū al-Walīd Muḥammad ibn Rushd'],
+    aliases: ['Averroes', 'Ibn Rušd', 'Ibn Rusd', 'Ibn Ruschd', 'Abū al-Walīd Muḥammad ibn Rushd'],
     scriptVariants: {
       'ar': ['ابن رشد', 'أبو الوليد بن رشد'],
-      'he': ['אבן רשד'],
+      'he': ['אבן רשד', 'אבן רושד'],
       'la': ['Averroes', 'Averroys'],
     },
     externalIds: {AuthorityScheme.wikidata: 'Q39837', AuthorityScheme.gnd: '118505238'},
@@ -356,7 +374,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     id: 'author:al-farabi',
     preferredName: 'Al-Farabi',
     floruit: 'c. 870–950',
-    aliases: ['al-Fārābī', 'Abū Naṣr al-Fārābī', 'Alpharabius'],
+    aliases: ['al-Fārābī', 'Alfarabi', 'Abū Naṣr al-Fārābī', 'Alpharabius'],
     scriptVariants: {
       'ar': ['الفارابي', 'أبو نصر الفارابي'],
       'he': ['אלפאראבי', 'אבו נצר אלפאראבי'],
@@ -672,6 +690,41 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
     titleVariants: {
       'ar': ['الإشارات والتنبيهات'],
       'en': ['Remarks and Admonitions'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-farabi/virtuous-city',
+    authorId: 'author:al-farabi',
+    preferredTitle: 'The Virtuous City',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['آراء أهل المدينة الفاضلة ومضاداتها', 'آراء أهل المدينة الفاضلة', 'المدينة الفاضلة'],
+      'ar-Latn': ['Ārāʾ ahl al-madīna al-fāḍila', 'Al-Madina al-Fadila'],
+      'en': ['Virtuous City'],
+      'de': ['Der Musterstaat'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-farabi/enumeration-of-sciences',
+    authorId: 'author:al-farabi',
+    preferredTitle: 'Enumeration of the Sciences',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['إحصاء العلوم'],
+      'ar-Latn': ['Iḥṣāʾ al-ʿulūm', 'Ihsa al-Ulum'],
+      'la': ['De scientiis'],
+      'en': ['Enumeration of the Sciences (transl. GC)'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-farabi/on-the-intellect',
+    authorId: 'author:al-farabi',
+    preferredTitle: 'On the Intellect',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['رسالة في العقل'],
+      'ar-Latn': ['Risāla fī l-ʿaql', 'Risala fi al-Aql'],
+      'la': ['De intellectu', 'De intellectu et intellecto'],
     },
   ),
   ScholarlyWorkRecord(

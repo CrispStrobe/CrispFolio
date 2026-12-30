@@ -1,0 +1,45 @@
+name: Compare historic Arabic OCR profiles
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths: ['.github/workflows/arabic-ocr-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng tesseract-ocr-deu
+          mkdir -p best
+          curl --retry 3 -fLsS https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/4.1.0/ara.traineddata -o best/ara.traineddata
+          sha256sum best/ara.traineddata
+      - run: |
+          curl --retry 3 -fLsS https://tll-open.badw.de/de/003403819/003403819.pdf -o mueller.pdf
+          pdfinfo mueller.pdf
+          export OMP_THREAD_LIMIT=1
+          for p in 17 45 85 120; do
+            pdftoppm -f "$p" -l "$p" -r 350 -gray -singlefile -png mueller.pdf "p$p"
+            tesseract "p$p.png" "p$p-mixed" -l ara+deu+eng --psm 3 txt tsv
+            tesseract "p$p.png" "p$p-arabic" -l ara --psm 3 txt tsv
+            tesseract "p$p.png" "p$p-best" --tessdata-dir best -l ara --psm 3 -c tessedit_create_txt=1 -c tessedit_create_tsv=1
+          done
+          python3 - <<'PY'
+          import sys, pathlib, csv, json
+          sys.path.insert(0,'tool')
+          from close_etext_gaps import script_stats
+          for p in (17,45,85,120):
+            for variant in ('mixed','arabic','best'):
+              stem=pathlib.Path(f'p{p}-{variant}')
+              text=stem.with_suffix('.txt').read_text()
+              rows=list(csv.DictReader(stem.with_suffix('.tsv').open(),delimiter='\t'))
+              cs=[(float(r['conf']),len(r['text'])) for r in rows if r.get('text','').strip() and float(r['conf'])>=0]
+              conf=round(sum(c*n for c,n in cs)/max(1,sum(n for c,n in cs)),1)
+              print('PAGE',p,variant, json.dumps(script_stats(text,'ar')), 'confidence',conf)
+              print(text[:1200])
+          PY

@@ -27,6 +27,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Aelian': {
     'Varia Historia': ['Various History'],
   },
+  'Al-Farabi': {
+    'On the Intellect': ['De intellectu et intellecto'],
+  },
   'Al-Ghazali': {
     'Kimiya-ye Saʿadat': ['The Alchemy of Happiness'],
   },

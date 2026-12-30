@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'alto.dart';
 import 'anthology.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
@@ -102,6 +103,10 @@ class Work {
   /// A short description of the work, if the collection has one.
   String? get description => _cell(13);
   String? get sourceUrl => _cell(14);
+  String? get datasetParser => _cell(15);
+
+  // The searchable metadata is normalized once, not once per keystroke.
+  late final String searchText = _workSearchText(this);
 }
 
 /// A corpus of many texts, each to be downloaded alone.
@@ -221,6 +226,7 @@ class Collection {
             'scta',
             'arabic-vocalized',
             'historical-arabic-judaica',
+            'dataset-etext',
             'tafsir',
             'quran-studies',
             'persian-translations',
@@ -234,6 +240,8 @@ class Collection {
             'reformed-library-b',
             'early-modern-tcp',
             'creeds-and-councils',
+            'christian-commentaries',
+            'christian-sermons',
             'neoplatonic',
             'mtp-classics-a',
             'mtp-sanskrit-a',
@@ -260,10 +268,36 @@ class Collection {
 }
 
 /// The texts of a collection.
-Future<List<Work>> worksOf(Collection collection) async => [
-  for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
-    if (row.isNotEmpty) Work(row),
-];
+final _loadedWorks = <String, List<Work>>{};
+final _loadingWorks = <String, Future<List<Work>>>{};
+Future<List<Work>?> Function(String)? _readerIndex;
+
+/// Supply an already validated release index before any collection lookups.
+/// A null result allows generated collection modules as an offline fallback.
+void setReaderIndexLoader(Future<List<Work>?> Function(String)? reader) {
+  _readerIndex = reader;
+  _loadedWorks.clear();
+  _worksByIdCache.clear();
+}
+
+Future<List<Work>> worksOf(Collection collection) async {
+  final id = collection.id;
+  if (_loadedWorks[id] case final cached?) return cached;
+  try {
+    return await (_loadingWorks[id] ??= () async {
+      if (await _readerIndex?.call(id) case final works?) {
+        return _loadedWorks[id] = List<Work>.unmodifiable(works);
+      }
+      final rows = await index.rowsOf(id);
+      return _loadedWorks[id] = List<Work>.unmodifiable([
+        for (final row in const LineSplitter().convert(rows))
+          if (row.isNotEmpty) Work(row),
+      ]);
+    }());
+  } finally {
+    _loadingWorks.remove(id);
+  }
+}
 
 /// Only report collections belong in the Hadith browser. Other texts from
 /// the same providers include sermons, letters, law and grammatical works.
@@ -312,7 +346,10 @@ final Map<String, CatalogueEntry> _catalogueById = () {
   return out;
 }();
 
-final Map<String, Collection> _collectionsById = {for (final c in collections) c.id: c};
+final Map<String, Collection> _collectionsById = {
+  for (final c in collections) c.id: c,
+  datasetEtextCollection.id: datasetEtextCollection,
+};
 
 final _worksByIdCache = <String, Future<Map<String, Work>>>{};
 
@@ -629,27 +666,121 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
     final related = _relatedEditions[id] ?? [id];
     return works.where((w) => related.contains(w.id));
   }
-  final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-  String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
-  final words = [
-    for (final w in plain(query).split(' '))
-      if (w.isNotEmpty) ' $w',
+  final authority = _searchAuthority(query);
+  if (authority != null) {
+    return works.where((w) => _searchAuthority(w.author ?? '')?.id == authority.id);
+  }
+  final words = _searchWords(query);
+  if (words.isEmpty) return works;
+  return works.where((w) => words.every((word) => w.searchText.contains(' $word')));
+}
+
+List<String> _searchWords(String query) =>
+    plainName(query).split(' ').where((word) => word.isNotEmpty).toList(growable: false);
+
+// Cache authority lookups by source name. These are reviewed aliases, not fuzzy
+// author merges. Preserve the credited source spelling in Work/PackInfo.
+final _searchAuthors = <String, List<String>>{};
+final _searchTitles = <(String, String), List<String>>{};
+final _searchAuthorities = <String, ScholarlyAuthorRecord>{
+  for (final record in canonicalScholarlyAuthors)
+    for (final name in record.allNames)
+      if (!isAmbiguousShortAuthorName(name)) plainName(name): record,
+};
+ScholarlyAuthorRecord? _searchAuthority(String name) => isAmbiguousShortAuthorName(name)
+    ? null
+    : _searchAuthorities[plainName(knownAuthor(name))] ?? _searchAuthorities[plainName(name)];
+
+List<String> _authorSearchNames(String name) => _searchAuthors.putIfAbsent(name, () {
+  final authority = _searchAuthority(name);
+  return [
+    name,
+    knownAuthor(name),
+    ...authorAliases(name),
+    if (authority != null) ...authority.allNames,
   ];
-  return works.where((w) {
-    final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
-    if (words.every(all.contains)) return true;
-    final translator = translatorOf(
-      id: w.id,
-      language: w.language,
-      title: w.title,
-      edition: w.edition,
-      credit: w.credit,
-    );
-    if (translator != null && words.every('$all${plain(translator)}'.contains)) return true;
-    if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
-    final credits = plain(w.credit!);
-    return words.every((word) => all.contains(word) || credits.contains(word));
-  });
+});
+
+String _workSearchText(Work w) {
+  final name = w.author ?? '';
+  final names = _authorSearchNames(name);
+  final titleVariants = _searchTitles.putIfAbsent((
+    name,
+    w.title,
+  ), () => _searchAuthority(name) == null ? const [] : allWorkSearchVariants(name, w.title));
+  final translator = translatorOf(
+    id: w.id,
+    language: w.language,
+    title: w.title,
+    edition: w.edition,
+    credit: w.credit,
+  );
+  final fields = [
+    ...names,
+    w.title,
+    ...titleVariants,
+    w.edition ?? '',
+    w.id,
+    translator ?? '',
+    if (w.id.startsWith('alcorpus-')) w.credit ?? '',
+  ];
+  return ' ${plainName(fields.join(' '))}';
+}
+
+/// A page-local inverted prefix index. Build it once per immutable source
+/// snapshot; query via sorted vocabulary and intersect postings, preserving
+/// edition order. No normalization or translator extraction on later queries.
+class WorkSearchIndex {
+  WorkSearchIndex(Iterable<Work> works) : _works = List<Work>.unmodifiable(works) {
+    for (final (i, work) in _works.indexed) {
+      if (_searchAuthority(work.author ?? '') case final authority?) {
+        (_authorPostings[authority.id] ??= []).add(i);
+      }
+      for (final word in work.searchText.split(' ').where((s) => s.isNotEmpty).toSet()) {
+        (_postings[word] ??= []).add(i);
+      }
+    }
+    _vocabulary = _postings.keys.toList()..sort();
+  }
+
+  final List<Work> _works;
+  final _postings = <String, List<int>>{};
+  final _authorPostings = <String, List<int>>{};
+  late final List<String> _vocabulary;
+
+  Iterable<Work> search(String query) {
+    final id = query.trim().toLowerCase();
+    if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+      return worksWith(_works, query);
+    }
+    // An exact reviewed author name is an identity lookup, not a keyword hit
+    // in the title or translator. All scripts and aliases return the same rows.
+    if (_searchAuthority(query) case final authority?) {
+      return (_authorPostings[authority.id] ?? const <int>[]).map((i) => _works[i]);
+    }
+    final words = _searchWords(query);
+    if (words.isEmpty) return _works;
+    Set<int>? hits;
+    for (final word in words) {
+      var low = 0, high = _vocabulary.length;
+      while (low < high) {
+        final mid = (low + high) ~/ 2;
+        if (_vocabulary[mid].compareTo(word) < 0) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+      final matches = <int>{};
+      for (var i = low; i < _vocabulary.length && _vocabulary[i].startsWith(word); i++) {
+        matches.addAll(_postings[_vocabulary[i]]!);
+      }
+      hits = hits == null ? matches : hits.intersection(matches);
+      if (hits.isEmpty) return const [];
+    }
+    final ordered = hits!.toList()..sort();
+    return ordered.map((i) => _works[i]);
+  }
 }
 
 /// Editions with canonical references, in repositories that keep the text
@@ -1223,6 +1354,12 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
 
+Future<ImportResult> _gutenbergWitness(PackInfo info, Work work, Loader fetch) async {
+  final text = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importGutenberg(text, info);
+}
+
 /// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
 /// sentences restored after the scan of the volume. The README there says how.
 const _mendedPages =
@@ -1339,6 +1476,53 @@ Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
   return (int.parse(from), int.parse(length));
 }
 
+/// The current Pages build supplies these rows separately from the native index.
+final datasetEtextCollection = Collection(
+  id: 'dataset-etext',
+  title: 'Additional dataset e-texts',
+  about: 'Rights-cleared electronic editions from the current web build',
+  licence: 'LicenseRef-Public-Domain',
+  licenceSummary: 'See the licence and attribution of each edition',
+  credit: 'CrispFolio source dataset and contributing editions',
+  source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+  notes: const ['Generic reader. Citation structure and OCR quality vary by edition.'],
+  build: (info, work, fetch) async {
+    final [path, revision, digest] = work.place.split('|');
+    info.revision = revision;
+    final parser =
+        work.datasetParser ??
+        (RegExp(r'[.-]tei\.xml(?:\.gz)?$').hasMatch(path)
+            ? 'tei'
+            : path.endsWith('.txt')
+            ? 'plain'
+            : '');
+    if (!const {'plain', 'tei', 'tei-cited', 'alto', 'sefaria', 'gutenberg'}.contains(parser)) {
+      throw const FormatException('Unsupported dataset e-text');
+    }
+    final uri = Uri.https(
+      'huggingface.co',
+      '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+    );
+    final bytes = await fetch.bytes(uri);
+    if (sha256.convert(bytes).toString() != digest) {
+      throw FormatException('Edition differs from the verified copy of ${work.title}');
+    }
+    final source = utf8.decode(path.endsWith('.gz') ? unpacked(bytes) : bytes);
+    final result = switch (parser) {
+      'tei' => importTei(source, info, paragraphs: true),
+      'tei-cited' => importTei(source, info, cited: true, headingsAbove: true),
+      'alto' => importAlto(source, info),
+      'sefaria' => importSefaria(source, info),
+      'gutenberg' => importGutenberg(source, info),
+      _ => importOcr(source, info),
+    };
+    if (result.pack.tokenCount == 0) {
+      throw const FormatException('The source has no readable text');
+    }
+    return result;
+  },
+);
+
 /// The collections, whose terms have been reviewed for each of their texts.
 final List<Collection> collections = [
   Collection(
@@ -1419,6 +1603,26 @@ final List<Collection> collections = [
     ],
     build: (info, work, fetch) async =>
         importGutenberg(await fetch(_additionalSource(work.place)), info),
+  ),
+  Collection(
+    id: 'christian-commentaries',
+    title: 'Biblical commentaries and expositions',
+    about: 'Historical English commentaries on books of the Bible',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Gutenberg, with the full licence retained in each source file',
+    source: 'https://www.gutenberg.org',
+    notes: const ['Reader references follow the headings and paragraphs of each edition.'],
+    build: _gutenbergWitness,
+  ),
+  Collection(
+    id: 'christian-sermons',
+    title: 'Christian sermons and addresses',
+    about: 'Historical sermons, homilies and addresses in English',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Gutenberg, with the full licence retained in each source file',
+    source: 'https://www.gutenberg.org',
+    notes: const ['Reader references follow the headings and paragraphs of each edition.'],
+    build: _gutenbergWitness,
   ),
   Collection(
     id: 'early-modern-thought',

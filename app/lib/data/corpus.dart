@@ -1,19 +1,78 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
-import '../pages/medieval_sources_page.dart' show MedievalReading, medievalReadings;
+import '../pages/medieval_sources_page.dart'
+    show MedievalReading, medievalReadings;
 import '../words/words.dart';
 import 'catalogue_cache.dart';
 import 'shelf.dart';
 
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
+  if (kIsWeb && _readerRevision.isNotEmpty) datasetEtextCollection,
   for (final c in collections)
     if (!kIsWeb || c.inBrowsers) c,
 ];
+
+// The Pages build emits one compressed reader index instead of requiring a
+// separate deferred module download for every collection. Native/dev builds
+// keep the generated collection readers as a fallback.
+const _readerRevision = String.fromEnvironment('GIT_HASH_FULL');
+const _datasetRevision = String.fromEnvironment('DATASET_REVISION');
+Map<String, List<Work>>? _webWorks;
+Future<Map<String, List<Work>>>? _loadingWebWorks;
+
+Future<Map<String, List<Work>>> _loadWebWorks() async {
+  final data = await rootBundle.load('reader-index.tsv.gz');
+  final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  final lines = const LineSplitter().convert(
+    utf8.decode(GZipDecoder().decodeBytes(bytes)),
+  );
+  if (lines.isEmpty ||
+      lines.first !=
+          'crispfolio-reader-index-v2\t$_readerRevision\t$_datasetRevision') {
+    throw const FormatException('Different reader index revision');
+  }
+  final result = <String, List<Work>>{};
+  for (final line in lines.skip(1)) {
+    final tab = line.indexOf('\t');
+    if (tab < 1) throw const FormatException('Incomplete reader index');
+    (result[line.substring(0, tab)] ??= []).add(Work(line.substring(tab + 1)));
+  }
+  return {
+    for (final entry in result.entries)
+      entry.key: List<Work>.unmodifiable(entry.value),
+  };
+}
+
+/// Register the same current index for collection browsing and stable ID lookups.
+void initializeWebReaderIndex() {
+  if (kIsWeb && _readerRevision.isNotEmpty) {
+    setReaderIndexLoader(_readWebWorks);
+  }
+}
+
+Future<List<Work>?> _readWebWorks(String id) async {
+  try {
+    final rows = _webWorks ??= await (_loadingWebWorks ??= _loadWebWorks());
+    return rows[id] ?? (id == datasetEtextCollection.id ? const <Work>[] : null);
+  } catch (_) {
+    // Older/offline assets may use deferred modules, but the additional dataset
+    // must remain explicitly unavailable rather than looking like an empty corpus.
+    if (id == datasetEtextCollection.id) rethrow;
+    return null;
+  } finally {
+    _loadingWebWorks = null;
+  }
+}
+
+Future<List<Work>> readCollectionWorks(Collection collection) => worksOf(collection);
 
 /// A page-local snapshot. Keep successful indexes (including empty ones)
 /// during a retry, but never share partial results with the global corpus.
@@ -26,7 +85,8 @@ class SourceIndexes {
 
   late final available = [
     for (final entry in _entries.entries)
-      if (entry.value case final works? when works.isNotEmpty) (entry.key, works),
+      if (entry.value case final works? when works.isNotEmpty)
+        (entry.key, works),
   ];
   late final missing = [
     for (final e in _entries.entries)
@@ -36,11 +96,20 @@ class SourceIndexes {
   static Future<SourceIndexes> load(
     Iterable<Collection> sources, {
     required bool forStore,
-    Future<List<Work>> Function(Collection) read = worksOf,
-  }) => SourceIndexes._({for (final c in sources) c: null}, forStore, read).retry();
+    Future<List<Work>> Function(Collection) read = readCollectionWorks,
+  }) => SourceIndexes._(
+    {for (final c in sources) c: null},
+    forStore,
+    read,
+  ).retry();
 
   Future<SourceIndexes> retry() async {
     final entries = Map.of(_entries);
+    final admitted = <String, bool>{};
+    bool allows(String licence) => admitted.putIfAbsent(
+      licence,
+      () => Licence.parse(licence).availableInCorpus(forStore: _forStore),
+    );
     await Future.wait(
       missing.map((c) async {
         final List<Work> works;
@@ -52,11 +121,18 @@ class SourceIndexes {
         }
         entries[c] = [
           for (final w in works)
-            if (c.entry(w).info().licence.availableInCorpus(forStore: _forStore)) w,
+            if (allows(w.licence ?? c.licence)) w,
         ];
       }),
     );
     return SourceIndexes._(entries, _forStore, _read);
+  }
+
+  final _search = <Collection, WorkSearchIndex>{};
+
+  Iterable<Work> search(Collection source, List<Work> works, String query) {
+    if (query.trim().isEmpty) return works;
+    return (_search[source] ??= WorkSearchIndex(works)).search(query);
   }
 
   /// Browsing authors should not trigger another download of missing indexes.
@@ -88,10 +164,16 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   if (_made[forStore] case final corpus?) return corpus;
   try {
     return await (_making[forStore] ??= () async {
-      final (texts, readings) = await (corpusTexts(collectionsHere), medievalReadings()).wait;
+      final (texts, readings) = await (
+        corpusTexts(collectionsHere, read: readCollectionWorks),
+        medievalReadings(),
+      ).wait;
       _scans.addAll({for (final r in readings) r.info.id: r});
       return _made[forStore] = corpusOf([
-        for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])
+        for (final t in [
+          ...texts,
+          for (final r in readings) CorpusText.scan(r.info),
+        ])
           if (t.licence.availableInCorpus(forStore: forStore)) t,
       ]);
     }());
@@ -117,7 +199,9 @@ Corpus<PackInfo>? _localCorpus;
   final corpus = identical(_localCorpusPacks, packs) && _localCorpus != null
       ? _localCorpus!
       : (_localCorpus = Corpus.of(
-          (_localCorpusPacks = packs).where((p) => const {'bible', 'plain'}.contains(p.references)),
+          (_localCorpusPacks = packs).where(
+            (p) => const {'bible', 'plain'}.contains(p.references),
+          ),
           factsOf,
         ));
   final work = corpus.workOf(factsOf(info));
@@ -126,7 +210,10 @@ Corpus<PackInfo>? _localCorpus;
   final language = dash < 0 ? info.language : info.language.substring(0, dash);
   final ids = [
     for (final p in work.variants)
-      if ((p.language.contains('-') ? p.language.split('-').first : p.language) == language &&
+      if ((p.language.contains('-')
+                  ? p.language.split('-').first
+                  : p.language) ==
+              language &&
           work.partOf(p.id) != null)
         p.id,
   ];
@@ -141,7 +228,9 @@ CorpusText? standaloneReading(Shelf shelf, String id) {
   if (hit == null ||
       !catalogue.contains(hit.entry) ||
       !const {'bible', 'plain'}.contains(hit.info.references) ||
-      !hit.info.licence.availableInCorpus(forStore: storeBuild || shelf.forStore)) {
+      !hit.info.licence.availableInCorpus(
+        forStore: storeBuild || shelf.forStore,
+      )) {
     return null;
   }
   return CorpusText.single(hit.entry);
@@ -151,8 +240,14 @@ CorpusText? standaloneReading(Shelf shelf, String id) {
 /// if it can be downloaded, the text. An id with the numbers of a work tells
 /// that much even where nobody offers the edition.
 Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
-  final work = (await corpusFor(shelf))
-      .workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
+  final work = (await corpusFor(shelf)).workOf((
+    id: id,
+    author: null,
+    title: '',
+    language: '',
+    references: 'plain',
+    book: null,
+  ));
   return work == null
       ? null
       : (work, work.variants.where((t) => t.id == id && !t.isScan).firstOrNull);
@@ -161,13 +256,18 @@ Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
 extension ShownWork on CorpusWork {
   String get shownTitle => switch (book) {
     final book? => bookName(book, language: appLanguage),
-    null => title == bibleAuthor || title == quranAuthor ? shownAuthor(title) : trTitle(title),
+    null =>
+      title == bibleAuthor || title == quranAuthor
+          ? shownAuthor(title)
+          : trTitle(title),
   };
 
   /// The next book of the edition that [id] is a book of, if books are texts of their own.
   CorpusText? after(String id) {
     final part = partOf(id);
-    return booksWith(id).where((t) => WorkGroup.compareParts(partOf(t.id)!, part!) > 0).firstOrNull;
+    return booksWith(id)
+        .where((t) => WorkGroup.compareParts(partOf(t.id)!, part!) > 0)
+        .firstOrNull;
   }
 
   /// Its languages in the order of use: those that the reader reads first, and
@@ -185,8 +285,9 @@ extension ShownWork on CorpusWork {
       return at < 0 ? 50 : at;
     }
 
-    final ranked = [for (final (i, l) in languages.indexed) (rank(l.language), i, l)]
-      ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    final ranked = [
+      for (final (i, l) in languages.indexed) (rank(l.language), i, l),
+    ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     return [for (final r in ranked) r.$3];
   }
 }

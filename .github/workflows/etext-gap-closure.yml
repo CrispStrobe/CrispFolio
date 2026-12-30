@@ -1,0 +1,50 @@
+name: Reconcile source corpus and extract historical e-texts
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths:
+      - 'tool/close_etext_gaps.py'
+      - '.github/workflows/etext-gap-closure.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: "31 3 * * *"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - run: python3 tool/close_etext_gaps.py --out gap-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus-gap-audit
+          path: gap-report
+  extract:
+    concurrency:
+      group: crispfolio-hf-etext-gap
+      cancel-in-progress: false
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[extract]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-heb tesseract-ocr-deu tesseract-ocr-frk tesseract-ocr-lat
+      - name: Extract and validate exact cleared printed witnesses
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tool/close_etext_gaps.py --out gap-report --extract --publish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-etext-review-and-receipts
+          path: gap-report
