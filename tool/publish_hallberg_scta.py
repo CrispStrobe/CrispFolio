@@ -58,7 +58,7 @@ def publish_batches(output,recs,extras):
     published=[];skipped=[]
     for start in range(0,len(recs),180):
         batch=recs[start:start+180]
-        for attempt in range(5):
+        for attempt in range(8):
             rev=api.repo_info(REPO,repo_type='dataset',revision='main').sha
             tables={t:load_jsonl(remote('catalog/'+t+'.jsonl',rev)) for t in TABLES};manifest=load_jsonl(remote('manifest.jsonl',rev))
             by_book={m[1]:v for v in tables['variants'].values() if (m:=BOOK.search(v['path']))}
@@ -89,8 +89,8 @@ def publish_batches(output,recs,extras):
                 try:
                     rev=api.create_commit(repo_id=REPO,repo_type='dataset',revision='main',parent_commit=rev,operations=[CommitOperationAdd(path_in_repo=p,path_or_fileobj=b) for p,b in payloads.items()],commit_message=f'Hallberg and SCTA reviewed e-texts batch {start//180+1}/{(len(recs)+179)//180}').oid
                 except HfHubHTTPError as err:
-                    if attempt==4 or err.response is None or err.response.status_code not in (409,412) or api.repo_info(REPO,repo_type='dataset',revision='main').sha==rev:raise
-                    time.sleep(2**attempt);continue
+                    if attempt==7 or err.response is None or err.response.status_code not in (409,412):raise
+                    time.sleep(min(60,5*2**attempt));continue
                 for path,data in payloads.items():
                     if path.startswith(('catalog/','audit/')) or path=='manifest.jsonl':
                         if sha(remote(path,rev))!=sha(data):raise ValueError('shared catalog readback mismatch '+path)
@@ -100,7 +100,7 @@ def publish_batches(output,recs,extras):
             break
     receipt={'schema':1,'hallberg_audit':AUDIT_PATH,'scta_audit':SCTA_AUDIT_PATH,'records':published,'concurrent_equivalents':skipped,'summary':{'count':len(published),'skipped_equivalent':len(skipped)}}
     extras=dict(extras);extras[RECEIPT]=json_bytes(receipt)
-    for attempt in range(5):
+    for attempt in range(8):
         rev=api.repo_info(REPO,repo_type='dataset',revision='main').sha
         files=set(api.list_repo_files(REPO,repo_type='dataset',revision=rev));ops=[]
         for path,data in extras.items():
@@ -112,8 +112,8 @@ def publish_batches(output,recs,extras):
             if ops:rev=api.create_commit(repo_id=REPO,repo_type='dataset',revision='main',parent_commit=rev,operations=ops,commit_message='Hallberg full audit and SCTA research receipts').oid
             break
         except HfHubHTTPError as err:
-            if attempt==4 or err.response is None or err.response.status_code not in (409,412) or api.repo_info(REPO,repo_type='dataset',revision='main').sha==rev:raise
-            time.sleep(2**attempt)
+            if attempt==7 or err.response is None or err.response.status_code not in (409,412):raise
+            time.sleep(min(60,5*2**attempt))
     for path,b in extras.items():
         if sha(remote(path,rev))!=sha(b):raise ValueError('evidence readback mismatch '+path)
     # Verify all newly published/confirmed variants at the final immutable
