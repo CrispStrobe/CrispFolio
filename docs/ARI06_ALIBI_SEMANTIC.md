@@ -191,3 +191,5 @@ Only tiny CPU unit tests enter the existing tool test discovery; no model
 or corpus downloads in CI. The successful chunk lane is research evidence,
 not reader promotion or ancient Greek/Arabic–Latin calibration. The natural
 leaf failure and unknown cut evidence are reasons to continue conservatively.
+
+Follow-up: [two-encoder natural constituent corroboration and cross-language transfer](ARI06_LEAF_CORROBORATION.md).
