@@ -50,3 +50,16 @@ class GapTest(unittest.TestCase):
         self.assertEqual(out["review_status"],"unreviewed-explicit-address-candidates")
         with self.assertRaises(ValueError):compare(row,comment,base|{"title":"Another edition"})
         with self.assertRaises(ValueError):compare(row,comment,base|{"sectionNames":["Chapter","Verse"]})
+
+    def test_ocr_grant_is_edition_specific(self):
+        from otzar_commentary_pd import FAMILIES, REVIEWED
+        f=FAMILIES[0]
+        title,version,_,_,topics,*_=f
+        source,notes=REVIEWED[(title,version)]
+        b=dict(title=title,versionTitle=version,language="Hebrew")
+        v=dict(versionTitle=version,language="he",actualLanguage="he",license="Public Domain",versionSource=source,versionNotes=notes)
+        idx=dict(authors=list(topics))
+        checked_metadata(b,[v],idx,FAMILIES,REVIEWED)
+        for change in (dict(versionNotes=notes+" Changed"),dict(versionNotes=""),dict(versionSource=source+"1"),dict(license="unknown"),dict(unreleased=True)):
+            with self.assertRaises(ValueError):checked_metadata(b,[v|change],idx,FAMILIES,REVIEWED)
+        with self.assertRaises(ValueError):checked_metadata(b,[v],idx,FAMILIES)

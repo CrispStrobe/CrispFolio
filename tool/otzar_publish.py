@@ -6,7 +6,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from otzar_acquire import (sha, dump, get, verified_sefaria, dicta_payload, safe_pages,
-                           pair_info, canonical, edition_source_paths, DICTA_GRANT, DICTA_MANIFEST, LICENSES, index_structure)
+                           bare, selected_dicta_pages, pair_info, canonical, edition_source_paths, DICTA_GRANT, DICTA_MANIFEST, LICENSES, index_structure)
 from otzar_wikisource import (LICENSE as WIKI_LICENCE, EVIDENCE as WIKI_EVIDENCE, PBY_BASE, PBY_LICENSE,
     page_url, history_url, verify_rights, fetch_payload, fetch_pby, HOST, WIKI_HOSTS, minimum_words)
 from otzar_sefaria_live import validate_live, fetch_live
@@ -132,7 +132,16 @@ def download(rows,output):
             if pages is not None:pairs.setdefault(r["provider_id"],{})[r["pointed"]]=pages
     for r in rows:
         if r["provider"]=="dicta":
-            p=pairs[r["provider_id"]];m=pair_info(p[False],p[True])
+            p=pairs[r["provider_id"]]
+            selected=selected_dicta_pages(r,p[r["pointed"]])
+            if r.get("dicta_page_selection"):
+                common=set(p[False])&set(p[True])
+                expected={n for n in common if bare(p[False][n])==bare(p[True][n])}
+                if set(selected)!=expected:raise ValueError("reviewed partial pairing changed")
+                other=[x for x in rows if x["provider"]=="dicta" and x["provider_id"]==r["provider_id"] and x["pointed"]!=r["pointed"]]
+                if len(other)!=1 or not other[0].get("dicta_page_selection"):raise ValueError("both partial layers required")
+                m=pair_info(selected_dicta_pages(r,p[r["pointed"]]),selected_dicta_pages(other[0],p[not r["pointed"]]))
+            else:m=pair_info(p[False],p[True])
             if any(r[k]!=v for k,v in m.items()):raise ValueError("Dicta pairing changed")
 
 def records(r):
@@ -170,7 +179,8 @@ def records(r):
             **({"reader_registered":r["reader_registered"]} if provider=="pby" else {}),
             **({"reader_title":r["reader_title"],"required_sections":r["required_sections"]} if r.get("required_sections") else {}),
             **({"source_archive_sha256":r["source_archive_sha256"],"source_archive_bytes":r["source_archive_bytes"],
-                "source_pages":r["source_pages"],"pair_status":r["pair_status"]} if dicta else {})}
+                "source_pages":r["source_pages"],"pair_status":r["pair_status"]} if dicta else {}),
+            **({"dicta_page_selection":r["dicta_page_selection"]} if r.get("dicta_page_selection") else {})}
     }
 
 def merge(tables,manifest,rows):

@@ -1,5 +1,6 @@
 import io,unittest,zipfile
 from otzar_dicta_historical import build_pair
+from otzar_acquire import dicta_payload, selected_dicta_pages, safe_pages
 
 BOOK="chidusheiharimbavabatra"
 def record():
@@ -8,10 +9,10 @@ def record():
                 categoryEnglish="Talmud and Commentaries",subcategoryEnglish="Acharonim",
                 textFileURL=f"https://files.dicta.org.il/library-1-0/{BOOK}/{BOOK}__text_files.zip",
                 nikudMetegFileURL=f"https://files.dicta.org.il/library-1-0/{BOOK}/{BOOK}__nikud_meteg_files.zip")
-def archive(pointed=False,change=None,omit=None):
+def archive(pointed=False,change=None,omit=None,extra=False):
     raw=io.BytesIO()
     with zipfile.ZipFile(raw,"w") as z:
-        for i in [3,4,5,7,8]:
+        for i in [3,4,5,7,8]+([9] if extra else []):
             if i==omit:continue
             base="שָׁלוֹם " if pointed else "שלום "
             text=base*250
@@ -37,3 +38,21 @@ class HistoricalDictaTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"manifest identity"):build_pair(r,[archive(),archive(True)])
     def test_reject_corrupt_text(self):
         with self.assertRaisesRegex(ValueError,"invalid replacement/control"):build_pair(record(),[archive(change="\ufffd"),archive(True)])
+
+    def test_explicit_partial_requires_exact_excluded_pages(self):
+        full=[3,4,5,7,8,9]
+        partial=([full,full],[[3],[3]])
+        rows=build_pair(record(),[archive(extra=True),archive(True,"א",extra=True)],partial=partial)
+        for r,p in rows:
+            self.assertEqual(r["dicta_page_selection"]["retained_page_ids"],[4,5,7,8,9])
+            self.assertEqual(r["dicta_page_selection"]["excluded_page_ids"],[3])
+            self.assertIn("Partial matched witness",r["scope"])
+            import json
+            self.assertEqual(json.loads(p)["sourcePageNumbers"],[4,5,7,8,9])
+        with self.assertRaisesRegex(ValueError,"exclusions changed"):
+            build_pair(record(),[archive(extra=True),archive(True,extra=True)],partial=partial)
+        with self.assertRaisesRegex(ValueError,"inventory changed"):
+            build_pair(record(),[archive(extra=True),archive(True,omit=5,extra=True)],partial=partial)
+        r=rows[0][0]
+        with self.assertRaisesRegex(ValueError,"inventory changed"):
+            dicta_payload(r,archive(omit=5))

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json,re
 from otzar_acquire import (DICTA_GRANT, DICTA_MANIFEST, dicta_payload, dump, get,
-                           pair_info, safe_pages, sha)
+                           bare, pair_info, safe_pages, sha)
 from otzar_publish import validate, verify_bytes
 from tc_dicta_ocr import README_SHA, MANIFEST_SHA, release
 
@@ -50,13 +50,25 @@ AUTHORS = {
     "joshua-isaac-shapira":"Rabbi Yehoshua Eizik Shapira (Reb Eisel Charif)",
 }
 
-def build_pair(record, archives):
+def build_pair(record, archives, targets=TARGETS, authors=AUTHORS, partial=None):
     book=record["fileName"]
-    author,name,work,year=TARGETS[book]
-    if (record["authorEnglish"]!=AUTHORS[author] or record["printYear"]!=year
+    author,name,work,year=targets[book]
+    if (record["authorEnglish"]!=authors[author] or record["printYear"]!=year
         or not record["displayName"] or not record["printLocationEnglish"]):
         raise ValueError("reviewed manifest identity changed")
     pages=[safe_pages(raw,book,pointed) for raw,pointed in zip(archives,(False,True),strict=True)]
+    full_pages=pages
+    if partial is not None:
+        # A partial witness may only retain the reviewed same-number pages
+        # whose Hebrew letters agree. Require exact full inventories and losses.
+        expected_full,expected_omitted=partial
+        if [sorted(p) for p in pages]!=expected_full:
+            raise ValueError("reviewed partial archive inventory changed")
+        shared=set(pages[0])&set(pages[1])
+        retained=sorted(n for n in shared if bare(pages[0][n])==bare(pages[1][n]))
+        if [sorted(set(p)-set(retained)) for p in pages]!=expected_omitted:
+            raise ValueError("reviewed partial exclusions changed")
+        pages=[{n:p[n] for n in retained} for p in pages]
     info=pair_info(*pages)
     if info["equal_hebrew_letter_pages"]!=info["source_pages"]:
         raise ValueError("Hebrew letters differ across pointed/plain pages")
@@ -84,6 +96,13 @@ def build_pair(record, archives):
                pointing_provenance="machine-generated" if pointed else "unpointed OCR source",
                credit=f"{name}; {title}; {place} {year}; Dicta – Israel Center for Text Analysis; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); {url}; converted to page-indexed JSON.",
                scope=scope,path=f"authors/{author}/works/{work}/{sid}/{variant}.json",**info)
+        if partial is not None:
+            full=sorted(full_pages[int(pointed)])
+            keep=sorted(source_pages)
+            excluded=sorted(set(full)-set(keep))
+            r["dicta_page_selection"]=dict(archive_page_ids=full,retained_page_ids=keep,excluded_page_ids=excluded)
+            r["scope"]+=(" Partial matched witness: retained only same-number Hebrew-letter-matching pages; "
+                          f"plain exclusions {partial[1][0]}, pointed exclusions {partial[1][1]}.")
         payload,pointing=dicta_payload(r,raw)
         n=sum(bool(t.strip()) for t in source_pages.values())
         if pointing["hebrew_script_words"]<1000 or n<5:
@@ -99,9 +118,10 @@ def build_pair(record, archives):
         rows.append((r,payload))
     return rows
 
-def stage(manifest,output,cache,registry,audit,remote_catalog=None):
-    records=[r for r in manifest if r["fileName"] in TARGETS]
-    if len(records)!=len(TARGETS) or {r["fileName"] for r in records}!=set(TARGETS):
+def stage(manifest,output,cache,registry,audit,remote_catalog=None,targets=TARGETS,authors=AUTHORS,partials=None):
+    partials=partials or {}
+    records=[r for r in manifest if r["fileName"] in targets]
+    if len(records)!=len(targets) or {r["fileName"] for r in records}!=set(targets):
         raise ValueError("incomplete or ambiguous review inventory")
     cache.mkdir(parents=True,exist_ok=True)
     known_ids=set();known_hashes=set();known_urls=set()
@@ -117,7 +137,7 @@ def stage(manifest,output,cache,registry,audit,remote_catalog=None):
                 if not path.exists():
                     path.write_bytes(get(record[key],"files.dicta.org.il"))
                 archives.append(path.read_bytes())
-            pair=build_pair(record,archives)
+            pair=build_pair(record,archives,targets,authors,partials.get(book))
             return record,pair,None
         except Exception as e:
             return record,[],str(e)[:300]

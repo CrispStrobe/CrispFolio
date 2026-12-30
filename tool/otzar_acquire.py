@@ -148,7 +148,7 @@ def verified_sefaria(row, raw, versions):
     expected={"title":row["title"],"versionTitle":row["version"],"language":row["export_language"],"license":row["source_license"]}
     if any(data.get(k)!=v for k,v in expected.items()):raise ValueError("export metadata mismatch")
     v=[x for x in versions if x.get("versionTitle")==row["version"] and x.get("language")==row["export_language"]]
-    if len(v)!=1 or v[0].get("license")!=row["source_license"] or (v[0].get("actualLanguage") or v[0]["language"])!=row["language"]:
+    if len(v)!=1 or v[0].get("unreleased") or v[0].get("license")!=row["source_license"] or (v[0].get("actualLanguage") or v[0]["language"])!=row["language"]:
         raise ValueError("live licence or language mismatch")
     if v[0].get("versionSource")!=row["version_source"] or v[0].get("versionNotes","")!=row["version_notes"]:
         raise ValueError("source version provenance changed")
@@ -194,8 +194,18 @@ def pair_info(a,b):
             "equal_hebrew_letter_pages":sum(bare(a[n])==bare(b[n]) for n in a),
             "pair_status":"page matched; not verified equivalent by word or meaning"}
 
+def selected_dicta_pages(row,pages):
+    """Apply an explicit, reviewed partial-page inventory; never infer offsets."""
+    selection=row.get("dicta_page_selection")
+    if not selection:return pages
+    full=selection["archive_page_ids"]; keep=selection["retained_page_ids"]
+    if (full!=sorted(pages) or not keep or keep!=sorted(set(keep))
+        or not set(keep)<=set(full) or selection["excluded_page_ids"]!=sorted(set(full)-set(keep))):
+        raise ValueError("reviewed partial page inventory changed")
+    return {n:pages[n] for n in keep}
+
 def dicta_payload(row,raw):
-    p=safe_pages(raw,row["provider_id"],row["pointed"])
+    p=selected_dicta_pages(row,safe_pages(raw,row["provider_id"],row["pointed"]))
     # Preserve page numbers: blanks retain omitted source page numbers, and all
     # actual source page IDs are separately recorded, never claim complete print.
     data={"title":row["title"],"heTitle":row["heTitle"],"language":"he",
