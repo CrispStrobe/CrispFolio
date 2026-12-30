@@ -936,7 +936,10 @@ class _WordDetailsState extends State<_WordDetails> {
   // Cache only this selection and keep the original classical ordering intact.
   final _decoded = <String, List<Json>>{};
 
-  String _camelFeatures(Json candidate) {
+  String _camelFeatures(Json candidate, {List<Json>? alternatives}) {
+    final gender = alternatives == null
+        ? candidate['gen']
+        : arabicPreviewGender(candidate, alternatives);
     final verb = candidate['pos'] == 'verb';
     final diac = candidate['diac'];
     final lex = candidate['lex'];
@@ -946,7 +949,7 @@ class _WordDetailsState extends State<_WordDetails> {
         verb &&
         candidate['asp'] == null &&
         candidate['per'] == null &&
-        candidate['gen'] == 'm' &&
+        gender == 'm' &&
         candidate['num'] == 's' &&
         candidate['mod'] == 'i' &&
         diac is String &&
@@ -959,7 +962,7 @@ class _WordDetailsState extends State<_WordDetails> {
         verb &&
         candidate['asp'] == null &&
         candidate['per'] == null &&
-        candidate['gen'] == 'm' &&
+        gender == 'm' &&
         candidate['num'] == 's' &&
         candidate['vox'] == 'a' &&
         diac is String &&
@@ -985,8 +988,8 @@ class _WordDetailsState extends State<_WordDetails> {
       if (arabicVerbMood(candidate) case final mood?) trGrammar(mood),
       if (candidate['pos'] == 'verb' && candidate['vox'] == 'a') trGrammar('active'),
       if (candidate['pos'] == 'verb' && candidate['vox'] == 'p') trGrammar('passive'),
-      if (candidate['gen'] == 'm') trGrammar('masculine'),
-      if (candidate['gen'] == 'f') trGrammar('feminine'),
+      if (gender == 'm') trGrammar('masculine'),
+      if (gender == 'f') trGrammar('feminine'),
       if (candidate['num'] == 's') trGrammar('singular'),
       if (candidate['num'] == 'd') trGrammar('dual'),
       if (candidate['num'] == 'p') trGrammar('plural'),
@@ -1024,6 +1027,9 @@ class _WordDetailsState extends State<_WordDetails> {
           (chosen != null ? form == chosen : compatibleArabicReading(source, form));
     }).firstOrNull;
     final preview = example?['diac'] as String?;
+    final summaryFeatures = example == null
+        ? ''
+        : _camelFeatures(example, alternatives: candidates);
     const previewCount = 6;
     Widget reading(Json candidate) => ListTile(
       contentPadding: EdgeInsets.zero,
@@ -1090,8 +1096,8 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           if (arabicPrepPronoun(example) case final split?)
             ArabicPrepDetails(split)
-          else if (_camelFeatures(example).isNotEmpty)
-            Text(_camelFeatures(example)),
+          else if (summaryFeatures.isNotEmpty)
+            Text(summaryFeatures),
         ],
       ],
     );

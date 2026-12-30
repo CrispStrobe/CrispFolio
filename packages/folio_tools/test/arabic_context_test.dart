@@ -60,7 +60,113 @@ final _verb = (
   ],
 );
 
+(String, List<Json>) _literal(String word) => (
+  word,
+  [
+    {'diac': word},
+  ],
+);
+
 void main() {
+  test('a relative recipient of a gift favors passive, unlike a provider', () {
+    const active = {
+      'pos': 'verb',
+      'lex': 'رَزَق',
+      'root': 'ر.ز.ق',
+      'num': 's',
+      'gen': 'm',
+      'vox': 'a',
+      'mod': 'j',
+      'diac': 'يَرْزُقْ',
+    };
+    final choices = [
+      active,
+      {...active, 'vox': 'p', 'diac': 'يُرْزَقْ'},
+    ];
+    Pack recipient(String gift, {String form = 'يرزق', String after = ' '}) =>
+        _phrase([_literal('ومن'), _lam, (form, choices), _literal(gift)], after: after);
+    final p = recipient('العلم');
+    expect(first(p, 2)['diac'], 'يُرْزَقْ');
+    expect(first(p, 2, modern: true)['vox'], 'a');
+    expect(first(Pack.open(withReading(p, [2], 'يَرْزُقْ')), 2)['vox'], 'a');
+    expect(first(recipient('أولاده'), 2)['vox'], 'a');
+    expect(first(recipient('العلم', form: 'يَرزق'), 2)['vox'], 'a');
+    expect(first(recipient('العلم', after: '، '), 2)['vox'], 'a');
+    expect(first(_phrase([_lam, ('يرزق', choices), _literal('العلم')]), 1)['vox'], 'a');
+  });
+
+  test('distinguish gaining knowledge from rising or climbing', () {
+    const basic = {
+      'pos': 'verb',
+      'lex': 'طَلَع',
+      'root': 'ط.ل.ع',
+      'gen': 'm',
+      'num': 's',
+      'mod': 's',
+      'vox': 'a',
+      'diac': 'يَطْلُعَ',
+    };
+    final derived = {...basic, 'lex': 'ٱِطَّلَع', 'diac': 'يَطَّلِعَ'};
+    Json read(List<String> tail, {String? overrideRoot}) => first(
+      _phrase([
+        _an,
+        (
+          'يطلع',
+          [
+            basic,
+            {...derived, 'root': overrideRoot ?? derived['root']},
+          ],
+        ),
+        for (final word in tail) _literal(word),
+      ]),
+      1,
+    );
+    expect(read(['على', 'الخبر'])['lex'], 'ٱِطَّلَع');
+    expect(read(['الطالب', 'على', 'الكتاب'])['lex'], 'ٱِطَّلَع');
+    expect(read(['الفجر'])['lex'], 'طَلَع');
+    expect(read(['القمر', 'عليه'])['lex'], 'طَلَع');
+    expect(read(['على', 'الجبل'])['lex'], 'طَلَع');
+    expect(read(['عليه'], overrideRoot: 'و.ض.ع')['lex'], 'طَلَع');
+  });
+
+  test('an isolated suffix does not identify the stem and a full stop ends a report', () {
+    const base = {'pos': 'verb', 'root': 'ف.ه.م', 'gen': 'm', 'num': 's', 'mod': 'j', 'vox': 'a'};
+    final forms = [
+      {...base, 'lex': 'فَهَّم', 'diac': 'يُفَهِّمْهَا'},
+      {...base, 'lex': 'فَهِم', 'diac': 'يَفْهَمْهَا'},
+    ];
+    expect(first(_phrase([_lam, ('يفهمها', forms)]), 1)['lex'], 'فَهَّم');
+    final p = _phrase([
+      for (final word in ['روي', 'له', 'ذلك', 'ابتداء']) _literal(word),
+      _lam,
+      ('يفهمها', forms),
+    ]);
+    expect(first(p, 5)['lex'], 'فَهِم');
+    final after = [for (var i = 0; i < 6; i++) i == 3 ? '. ' : ' '];
+    final separate = Pack.open((PackBuilder.from(p)..layer('after', after)).build());
+    expect(first(separate, 5)['lex'], 'فَهَّم');
+  });
+
+  test('gender of a verb preview requires agreement for the same reading', () {
+    const feminine = {
+      'pos': 'verb',
+      'gen': 'f',
+      'diac': 'تَعْرِفَ',
+      'mod': 's',
+      'lex': 'عَرَف',
+      'vox': 'a',
+    };
+    final masculine = {...feminine, 'gen': 'm'};
+    expect(arabicPreviewGender(feminine, [feminine, masculine]), isNull);
+    expect(
+      arabicPreviewGender(feminine, [
+        feminine,
+        {...masculine, 'diac': 'تَعْرِفُ', 'mod': 'i'},
+      ]),
+      'f',
+    );
+  });
+
   test('إلى أن can displace an invented name only within a continuous clause', () {
     final unknown = (
       'أن',

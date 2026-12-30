@@ -499,14 +499,28 @@ int _governedReading(Pack pack, int token, List<Json> forms, int left) {
       !const {'i', 's', 'j'}.contains(verb['mod'])) {
     return -1;
   }
-  final v = verbs.indexWhere((c) {
+  bool eligible(Json c) {
     final form = c['diac'];
     return c['mod'] == rule.$3 &&
         form is String &&
         (token != left || chosen == null || form == chosen) &&
         compatibleArabicReading(source, form) &&
-        const ['pos', 'lex', 'root', 'vox', 'gen', 'num'].every((key) => c[key] == verb[key]);
-  });
+        const ['pos', 'root', 'num'].every((key) => c[key] == verb[key]);
+  }
+
+  if (_verbConstruction(pack, right, verb) case final frame?) {
+    final preferred = verbs.indexWhere(
+      (c) =>
+          c['lex'] == frame.lemma &&
+          c['vox'] == frame.voice &&
+          (c['gen'] == verb['gen'] || (source.startsWith('أ') && c['gen'] == 'u')) &&
+          eligible(c),
+    );
+    if (preferred >= 0) return token == left ? p : preferred;
+  }
+  final v = verbs.indexWhere(
+    (c) => const ['lex', 'vox', 'gen'].every((key) => c[key] == verb[key]) && eligible(c),
+  );
   if (v < 0) return -1;
   return token == left ? p : v;
 }
