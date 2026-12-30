@@ -18,8 +18,13 @@ class HQReaderIndexTests(unittest.TestCase):
         dense_pin=json.loads((index.ROOT/"tool/hq_arabic_dense_revision.json").read_text())
         added+=[dict(x,revision=dense_pin["revision"]) for x in dense["books"]]
         plain=json.loads((index.ROOT/"tool/arabic_plain_index.json").read_text())
+        registry = json.loads((index.ROOT / "tool/hallberg_scta_reader.json").read_text())
+        extra_books = [dict(record["variants"], revision=registry["revision"])
+                       for record in registry["records"]
+                       if "/hindawi-hallberg-" in record["variants"]["path"]]
+        self.assertEqual(len(extra_books), 1071)
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain,140),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain+extra_books,140+1071),
             ("hq-hebrew",[x for x in he["works"] if not pinned_held(holds(index.ROOT/"tool"),"hq-hebrew."+x["id"],x)],13),
         ):
             rows=list(index.rows(name))
@@ -31,9 +36,8 @@ class HQReaderIndexTests(unittest.TestCase):
 
     def test_generated_dart_rows_match(self):
         for name in ("hq-arabic","hq-hebrew"):
-            path=index.ROOT/"packages/folio_import/lib/src/works"/(name.replace("-","_")+".g.dart")
-            content=path.read_text().split("r'''\n",1)[1].rsplit("\n''';",1)[0]
-            self.assertEqual(content.splitlines(),["\t".join(r) for r in index.rows(name)])
+            from hq_reader_files import generated_rows
+            self.assertEqual(generated_rows(name), ["\t".join(r) for r in index.rows(name)])
 
 
 

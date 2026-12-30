@@ -15,8 +15,8 @@ class DenseIndexTest(unittest.TestCase):
         by_id = {r[0]:r for r in rows}
         self.assertEqual(len(by_id),len(rows))
         coverage = {r['reader']:r for r in map(json.loads,(ROOT/'tool/arabic_coverage.jsonl').read_text().splitlines())}
-        reader = (ROOT/'packages/folio_import/lib/src/works/hq_arabic.g.dart').read_text()
-        self.assertEqual(reader,"// Made by tool/generate_works.py. Do not change by hand.\n\nconst rows = r'''\n"+'\n'.join('\t'.join(x) for x in rows)+"\n''';\n")
+        from hq_reader_files import generated_rows
+        self.assertEqual(generated_rows("hq-arabic"), ["\t".join(r) for r in rows])
         for book in json.loads(registry)['books']:
             key = 'hq-arabic.'+book['booknr']
             row = by_id[key]

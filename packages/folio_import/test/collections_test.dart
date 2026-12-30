@@ -289,7 +289,7 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 140),
+      ('hq-arabic', 140 + 1071),
       ('dcgas', 22),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
@@ -1820,7 +1820,16 @@ void main() {
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
       expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(210));
+      expect(scta, hasLength(210 + 9));
+      final additions = scta.where((work) => work.id.startsWith('scta.research-'));
+      expect(additions, hasLength(9));
+      for (final work in additions) {
+        final [path, revision, digest] = work.place.split('|');
+        expect(path, endsWith('/scta-research-reading/${work.language}-tei.xml'));
+        expect(revision, '2bec740a226b069f248244fae79222227b3c90ba');
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(named('scta').entry(work).info().licence.storeSafe, isFalse);
+      }
       final ids = scta.map((w) => w.id).toSet();
       expect(ids, hasLength(scta.length));
       for (final held in const [

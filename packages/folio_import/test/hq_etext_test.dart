@@ -9,12 +9,25 @@ import 'package:test/test.dart';
 
 void main() {
   test('both collections resolve by title, original author and verified revision', () async {
-    for (final (id, count) in [('hq-arabic', 140), ('hq-hebrew', 13)]) {
+    for (final (id, count) in [('hq-arabic', 140 + 1071), ('hq-hebrew', 13)]) {
       final collection = collections.singleWhere((c) => c.id == id);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
       expect(works.map((w) => w.id).toSet(), hasLength(count));
       if (id == 'hq-arabic') {
+        final additions = works.where(
+          (w) =>
+              w.place.contains('/hindawi-hallberg-') &&
+              w.place.endsWith('|2bec740a226b069f248244fae79222227b3c90ba'),
+        );
+        expect(additions, hasLength(1071));
+        for (final work in additions) {
+          expect(work.language, 'ar');
+          expect(
+            work.place.split('|').first,
+            endsWith('/hindawi-hallberg-${work.id.split('.').last}/ar-etext.txt'),
+          );
+        }
         expect(worksWith(works, 'إخوان الصفا'), hasLength(4));
         expect(worksWith(works, 'Galen'), hasLength(1));
         for (final id in ['25242408', '90909497', '71846303']) {
