@@ -26,3 +26,5 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
         run: python tool/publish_arabico_latin.py --publish
+
+# Second bounded pass: Dieterici's IA rights field and Wellcome digital-item PDM verified.
