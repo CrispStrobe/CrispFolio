@@ -23,11 +23,8 @@ void main() {
   test('exports exact editions, canonical IDs and source provenance', () {
     final info = _info('test-a');
     final first = CatalogueMetadataRow(info, collectionId: 'arabic');
-    final tsv = exportCatalogueMetadataTsv([
-      first,
-      first,
-      CatalogueMetadataRow(_info('test-b'), collectionId: 'arabic'),
-    ], forStore: false);
+    final rows = [first, first, CatalogueMetadataRow(_info('test-b'), collectionId: 'arabic')];
+    final tsv = exportCatalogueMetadataTsv(rows, forStore: false);
     final lines = tsv.trimRight().split('\n');
     expect(lines, hasLength(3));
     expect(lines.first.split('\t'), catalogueMetadataColumns);
@@ -55,11 +52,12 @@ void main() {
   });
 
   test('retains Unicode and quotes TSV metacharacters, neutralising formulas', () {
-    final tsv = exportCatalogueMetadataTsv([
+    final rows = [
       CatalogueMetadataRow(_info('a', title: 'كتاب "العلم"\tنص', attribution: '=1+1')),
       CatalogueMetadataRow(_info('b', attribution: 'line 1\nline 2')),
       CatalogueMetadataRow(_info('c', attribution: '  @value')),
-    ], forStore: false);
+    ];
+    final tsv = exportCatalogueMetadataTsv(rows, forStore: false);
     expect(tsv, contains('"كتاب ""العلم""\tنص"'));
     expect(tsv, contains("\t'=1+1\t"));
     expect(tsv, contains('"line 1\nline 2"'));
@@ -70,15 +68,18 @@ void main() {
     final rows = [
       CatalogueMetadataRow(_info('permitted')),
       CatalogueMetadataRow(_info('tier-b', licence: 'CC-BY-SA-4.0')),
-      CatalogueMetadataRow(_info('excluded', licence: 'CC-BY-ND-4.0')),
+      CatalogueMetadataRow(_info('excluded', licence: 'LicenseRef-Tanzil-Verbatim')),
+      CatalogueMetadataRow(_info('unknown', licence: 'LicenseRef-Unknown')),
     ];
     final store = exportCatalogueMetadataTsv(rows, forStore: true);
     expect(store, contains('permitted\t'));
     expect(store, isNot(contains('tier-b\t')));
     expect(store, isNot(contains('excluded\t')));
+    expect(store, isNot(contains('unknown\t')));
     final open = exportCatalogueMetadataTsv(rows, forStore: false);
     expect(open, contains('tier-b\t'));
     expect(open, isNot(contains('excluded\t')));
+    expect(open, isNot(contains('unknown\t')));
     expect(
       exportCatalogueMetadataTsv(const [], forStore: true),
       '${catalogueMetadataColumns.join('\t')}\n',

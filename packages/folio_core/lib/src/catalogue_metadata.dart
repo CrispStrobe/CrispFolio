@@ -47,10 +47,7 @@ String _tsvCell(String value) {
 /// differing source/collection records remain distinct. The rights gate also
 /// applies here so a store export cannot accidentally include open-build-only
 /// metadata. No text payloads or network requests are involved.
-String exportCatalogueMetadataTsv(
-  Iterable<CatalogueMetadataRow> rows, {
-  required bool forStore,
-}) {
+String exportCatalogueMetadataTsv(Iterable<CatalogueMetadataRow> rows, {required bool forStore}) {
   final out = StringBuffer()..writeln(catalogueMetadataColumns.join('\t'));
   final seen = <String>{};
   for (final row in rows) {
@@ -73,7 +70,7 @@ String exportCatalogueMetadataTsv(
       info.licence.id,
       info.attribution,
       info.references,
-      if (identity.ambiguousAuthor) 'true' else 'false',
+      identity.ambiguousAuthor.toString(),
     ].map(_tsvCell).join('\t');
     if (seen.add(line)) out.writeln(line);
   }
