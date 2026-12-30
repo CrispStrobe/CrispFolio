@@ -658,6 +658,8 @@ const _glosses = <String, (String, String, String, String?)>{
   'medus': ('Mede', 'Meder', 'Mède', null),
   'moabita': ('Moabite', 'Moabiter', 'Moabite', null),
   'principium': ('beginning, origin', 'Anfang, Ursprung', 'début, origine', '040401'),
+  'creatura': ('creature, creation', 'Geschöpf, Schöpfung', 'créature, création', '013163'),
+  'creator': ('creator, maker', 'Schöpfer, Urheber', 'créateur, auteur', '013161'),
   'creo': (
     'create, bring into being',
     'erschaffen, hervorbringen',
@@ -1064,6 +1066,17 @@ List<LatinHint> latinWordHints(
     }
   }
   if (names.isNotEmpty) return names;
+  if (lemma == null && (surface.startsWith('creatur') || surface == 'creator')) {
+    final keys = {
+      for (final r in readings)
+        if (pos == null || r.pos == pos) r.lemma,
+    };
+    if (keys.isNotEmpty) {
+      return [
+        for (final key in keys) ?latinReadingHint([key], language),
+      ];
+    }
+  }
   // Zelo can itself be an oblique noun. Preserve both verbal entries
   // for zelatus, where the deponent can have active meaning.
   if (lemma == null && (surface.startsWith('zel') || surface == 'haeres')) {
