@@ -43,7 +43,14 @@ const _first = 'i; On Charity.76';
 const _second = 'i; On Charity.77';
 const _third = 'vi; On the Commandments.Laws of mezuzah.2';
 
-Pack _pack(_Edition edition, List<String> refs, {int? empty, int? blank}) {
+Pack _pack(
+  _Edition edition,
+  List<String> refs, {
+  int? empty,
+  int? blank,
+  String source = 'fixture',
+  String references = 'plain',
+}) {
   final (id, version, language) = edition;
   final b = PackBuilder(
     PackInfo(
@@ -52,7 +59,8 @@ Pack _pack(_Edition edition, List<String> refs, {int? empty, int? blank}) {
       language: language,
       edition: version,
       licence: Licence.parse('CC0-1.0'),
-      source: 'fixture',
+      source: source,
+      references: references,
       attribution: 'synthetic',
     ),
   );
@@ -128,6 +136,31 @@ void main() {
       expect(suggestParallel(a, 0, b).choices, isEmpty);
       expect(suggestParallel(b, 0, a).choices, isEmpty);
     }
+  });
+
+  test('receipt-backed Otzar verse commentary maps both ways and abstains on anomalies', () {
+    const radak = ('otzar-etext-a.sefaria-live-otz-d72ded703f28', 'Radak on Nach', 'he');
+    const source =
+        'https://www.sefaria.org/api/v3/texts/Radak_on_Isaiah?version=hebrew%7CRadak+on+Nach&fill_in_missing_segments=0&return_format=default';
+    final bible = _pack(
+      ('wlc-fixture', 'WLC', 'hbo'),
+      ['ISA.36.1', 'ISA.36.2', 'ISA.36.30'],
+      references: 'bible',
+    );
+    final notes = _pack(radak, ['36.1.1', '36.1.2', '36.2.1', '36.30.1'], source: source);
+    expect(hasBibleNotes(notes.info), isTrue);
+    expect(judaicaVerse(notes.info, '36.1.2'), 'ISA.36.1');
+    expect(judaicaVerse(notes.info, '36.30.1'), isNull);
+    expect(judaicaVerse(notes.info, '036.1.1'), isNull);
+    expect(suggestParallel(bible, 0, notes).method, 'verse-commentary');
+    expect(suggestParallel(bible, 0, notes).choices.map((x) => x.passage), [0, 1]);
+    expect(suggestParallel(notes, 1, bible).choices.single.passage, 0);
+    expect(suggestParallel(bible, 2, notes).choices, isEmpty);
+    expect(suggestParallel(notes, 3, bible).choices, isEmpty);
+    final drift = _pack(radak, ['36.1.1']);
+    expect(hasBibleNotes(drift.info), isFalse);
+    expect(suggestParallel(bible, 0, drift).choices, isEmpty);
+    expect(suggestParallel(drift, 0, bible).choices, isEmpty);
   });
 
   test('commentary index respects native labels, source filters and editorial notes', () async {

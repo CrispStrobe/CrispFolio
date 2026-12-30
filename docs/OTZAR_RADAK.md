@@ -35,3 +35,7 @@ free-tier publication job **after** the previous OTZ batch's publication
 receipt, to avoid interrupting its queued run. Activate reader offers only
 after the new immutable HF receipt and readback. The original Radak bulk
 exports remain withheld.
+
+## Publication verification
+
+Published HF revision `0c15ad9670fb73334b62d65fbf37c1331c779c67`. Independent readback verified all 21 source payloads and six metadata files (14,650 reader passages, 4,879,696 source bytes), all 21 immutable reader pins and the existing 17 rights holds. GitHub PR #233 merged at `8cdd05ad2e9d8b69e9ca8b4abc71d82b19f8c48f`.

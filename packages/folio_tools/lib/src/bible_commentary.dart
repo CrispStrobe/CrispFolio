@@ -53,6 +53,7 @@ class _StudyLinks {
     final info = notes.info;
     final native = info.references == 'commentary';
     final structural = native || _verseShape(info) != null;
+    if (_otzarBibleLinks.containsKey(info.id) && !structural) return;
     if (!native) {
       final entry = _judaicaEditions[info.id];
       if (entry == null ||
