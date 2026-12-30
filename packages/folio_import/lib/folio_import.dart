@@ -3,6 +3,7 @@ library;
 
 export 'src/acai.dart';
 export 'src/alcorpus_links.dart';
+export 'src/alcorpus_cited_ranges.dart';
 export 'src/anthology.dart';
 export 'src/arabic_coverage.dart';
 export 'src/aristotle.dart';

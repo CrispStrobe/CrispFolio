@@ -103,6 +103,97 @@ Future<void> _showCounterpart(
   if (ref != null && context.mounted) await openReader(context, id, ref: ref);
 }
 
+/// Exact edition-specific editorial references, never semantic word links.
+Future<void> _showCitedCounterpart(
+  BuildContext context,
+  Shelf shelf,
+  Pack source,
+  int passage,
+  String id,
+) async {
+  final Pack target;
+  try {
+    target = await shelf.openTransient(id);
+  } catch (_) {
+    if (context.mounted) {
+      shelf.notices.say(tr('Could not open the parallel edition.'), kind: NoticeKind.warning);
+    }
+    return;
+  }
+  if (!context.mounted) return;
+  final matches = citedCounterpartRanges(source, passage, target);
+  if (matches.isEmpty) {
+    shelf.notices.say(tr('No verified source-cited range for this passage and edition.'));
+    return;
+  }
+  String excerpt(Pack pack, int from, int to) {
+    final end = math.min(to, from + 45);
+    return '${pack.text(from, end).trim()}${end < to ? " …" : ""}';
+  }
+
+  String refs(CitedCounterpartRange hit) {
+    final first = target.refs[target.passageOf(hit.targetFrom)];
+    final last = target.refs[target.passageOf(hit.targetTo - 1)];
+    return first == last ? first : '$first – $last';
+  }
+
+  final hit = await showModalBottomSheet<CitedCounterpartRange>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
+    builder: (context) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: Text(target.info.shownTitle),
+            subtitle: Text(
+              tr(
+                'Source-cited editorial ranges, not word alignment. Select a range to open its containing passages.',
+              ),
+            ),
+          ),
+          for (final match in matches)
+            ListTile(
+              title: Text(refs(match)),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('Citation: {0} → {1} (end exclusive)', [
+                      match.citationStart,
+                      match.citationEndExclusive,
+                    ]),
+                  ),
+                  Text(
+                    excerpt(source, match.sourceFrom, match.sourceTo),
+                    textDirection: source.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                  ),
+                  Text(
+                    excerpt(target, match.targetFrom, match.targetTo),
+                    textDirection: target.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                  ),
+                ],
+              ),
+              onTap: () => Navigator.pop(context, match),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (hit == null || !context.mounted) return;
+  final first = target.refs[target.passageOf(hit.targetFrom)];
+  final last = target.refs[target.passageOf(hit.targetTo - 1)];
+  await openReader(
+    context,
+    id,
+    ref: first,
+    endRef: first == last ? null : last,
+    word: PassageTokenAnchor.capture(target, hit.targetFrom),
+  );
+}
+
 /// Explicitly separate automatic guesses from reviewed edition links.
 Future<void> _chooseParallelText(
   BuildContext context,

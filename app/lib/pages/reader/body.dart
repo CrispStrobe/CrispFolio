@@ -1697,6 +1697,21 @@ class _ReaderState extends State<_Reader> {
               tr('Switch edition at this passage'),
               () => unawaited(_switchEdition(context, shelf, _pack, controller.current.value)),
             ),
+          for (final id in citedCounterpartEditions(_pack))
+            if (shelf.has(id))
+              (
+                Icons.format_quote_outlined,
+                tr('Find source-cited range: {0}', [
+                  shelf.packs
+                          .where((p) => p.id == id)
+                          .map((p) => p.translator ?? p.shownTitle)
+                          .firstOrNull ??
+                      id,
+                ]),
+                () => unawaited(
+                  _showCitedCounterpart(context, shelf, _pack, controller.current.value, id),
+                ),
+              ),
           if (counterpartEdition(_pack) case final id? when shelf.has(id))
             (
               Icons.compare_arrows,

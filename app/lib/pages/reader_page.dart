@@ -20,6 +20,9 @@ import 'package:folio_import/folio_import.dart'
     show
         CatalogueEntry,
         CorpusText,
+        CitedCounterpartRange,
+        citedCounterpartEditions,
+        citedCounterpartRanges,
         counterpartCues,
         counterpartEdition,
         counterpartPassages,
