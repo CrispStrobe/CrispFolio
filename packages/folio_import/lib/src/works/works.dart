@@ -54,7 +54,8 @@ import 'latin_wikisource.g.dart' deferred as latin_wikisource;
 import 'lta_annotated.g.dart' deferred as lta_annotated;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'medieval_tei.g.dart' deferred as medieval_tei;
-import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
+import 'medieval_tei_research_1.g.dart' deferred as medieval_tei_research_1;
+import 'medieval_tei_research_2.g.dart' deferred as medieval_tei_research_2;
 import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_councils.g.dart' deferred as migne_councils;
@@ -307,8 +308,9 @@ Future<String> rowsOf(String collection) async {
       await medieval_tei.loadLibrary();
       return medieval_tei.rows;
     case 'medieval-tei-research':
-      await medieval_tei_research.loadLibrary();
-      return medieval_tei_research.rows;
+      await medieval_tei_research_1.loadLibrary();
+      await medieval_tei_research_2.loadLibrary();
+      return medieval_tei_research_1.rows + medieval_tei_research_2.rows;
     case 'lta-annotated':
       await lta_annotated.loadLibrary();
       return lta_annotated.rows;

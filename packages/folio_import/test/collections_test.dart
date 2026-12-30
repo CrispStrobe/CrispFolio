@@ -2307,7 +2307,7 @@ void main() {
       final digilibCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.digiliblt-'))
           .length;
-      expect(digilibCount, 0); // Updated only on verified receipt activation.
+      expect(digilibCount, store ? 0 : 349);
       expect(works, hasLength(store ? 13 : 193 + digilibCount));
       for (final work in works) {
         final entry = collection.entry(work);

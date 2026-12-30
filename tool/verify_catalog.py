@@ -41,7 +41,9 @@ def entries():
     ocr = re.search(r"resolve/([0-9a-f]{40})/\$\{work.place\}", source)[1]
     seen = set()
     for file in sorted((SRC / "works").glob("*.g.dart")):
-        name = file.name.split(".")[0]
+        # The generator shards large collections as name_1.g.dart, etc.
+        # Preserve the collection-specific fallback revision and licence rules.
+        name = re.sub(r"_\d+$", "", file.name.split(".")[0])
         for line in file.read_text().splitlines():
             cells = line.split("\t")
             if len(cells) < 7 or not cells[6].startswith("authors/"):
