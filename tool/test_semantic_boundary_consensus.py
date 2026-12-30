@@ -16,7 +16,7 @@ except ModuleNotFoundError as e:
 from semantic_boundary_consensus import (
     EncodedWindow, Policy, View, boundary_windows, corroborate,
 )
-from benchmark_short_boundary_consensus import build, load_vectors, cases
+from benchmark_short_boundary_consensus import build, load_vectors, cases, cross_diagnostics
 from benchmark_tatoeba_retrieval import MODEL, digest, json_bytes
 
 D = {(0, 0), (1, 1)}
@@ -167,6 +167,16 @@ class ConsensusTests(unittest.TestCase):
             write()
             with self.assertRaises(ValueError):
                 load_vectors(f, manifest, strings)
+
+    def test_cross_diagnostics_only_actual_off_diagonal(self):
+        v = view()
+        rows = cross_diagnostics([(F, GEOMETRY)], {(1, 0), (0, 0)}, v, v)
+        self.assertEqual(rows[0]["eligibleGeometryCount"], 0)
+        self.assertEqual(rows[1]["eligibleGeometryCount"], 1)
+        scores = rows[1]["candidates"][0]["scales"]["2"]["raw"]["scores"]
+        self.assertEqual(scores["cosine"], 1.)
+        self.assertIsNone(scores["outsideMargin"])
+        json.dumps(rows, allow_nan=False)
 
     def test_cross_work_negatives_both_directions(self):
         panels = {p: {"ar": [{}]*4, "la": [{}]*4} for p in ("a", "b", "c")}
