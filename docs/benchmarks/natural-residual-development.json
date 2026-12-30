@@ -1,0 +1,4154 @@
+{
+  "identity": {
+    "scorerSha256": "c36cd414076b8471cb4e8c3d2824609fc257084050a0d584d67f9e23f71bcd88",
+    "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+    "limit": 128,
+    "devPins": {
+      "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+        "bytes": 182094,
+        "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+        "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba"
+      },
+      "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+        "bytes": 185412,
+        "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+        "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd"
+      },
+      "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+        "bytes": 7974,
+        "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+        "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9"
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+        "bytes": 489419,
+        "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+        "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519"
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+        "bytes": 468837,
+        "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+        "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677"
+      },
+      "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+        "bytes": 31445,
+        "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+        "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed"
+      }
+    },
+    "lexicon": {
+      "rows": 490,
+      "works": [
+        "JaneEyre",
+        "VoyageAuCentreDeLaTerre"
+      ],
+      "associations": 47,
+      "associationSha256": "adc963b38bc22be2b139b25ad90450f62e6b308aad16872cd4eabedd1a51ce9e"
+    }
+  },
+  "audit": {
+    "regionInputSha256": "701c8fdde81f382789561a0b473669fbbe13a60b37520a771f6fe4d26cd12791",
+    "vectorSha256": "ed947366eb5b19b7e20d074737faf64d2364939a29a6365f4d511feda015ad2b",
+    "uniqueVectors": 519,
+    "truncatedVectors": 0
+  },
+  "pins": {
+    "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+      "bytes": 182094,
+      "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+      "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba"
+    },
+    "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+      "bytes": 185412,
+      "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+      "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd"
+    },
+    "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+      "bytes": 7974,
+      "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+      "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9"
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+      "bytes": 489419,
+      "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+      "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519"
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+      "bytes": 468837,
+      "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+      "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677"
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+      "bytes": 31445,
+      "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+      "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed"
+    }
+  },
+  "grid": [
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 745,
+        "wrong": 180,
+        "unknown": 7,
+        "groups": 561,
+        "gainedCorrect": 42,
+        "newWrong": 21,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 13
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 711,
+        "wrong": 160,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 8,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 177,
+        "unknown": 7,
+        "groups": 558,
+        "gainedCorrect": 31,
+        "newWrong": 18,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 10
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 737,
+        "wrong": 175,
+        "unknown": 7,
+        "groups": 562,
+        "gainedCorrect": 34,
+        "newWrong": 16,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 14
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 711,
+        "wrong": 160,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 8,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 174,
+        "unknown": 7,
+        "groups": 561,
+        "gainedCorrect": 31,
+        "newWrong": 15,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 13
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 742,
+        "wrong": 172,
+        "unknown": 7,
+        "groups": 569,
+        "gainedCorrect": 39,
+        "newWrong": 13,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 21
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 740,
+        "wrong": 169,
+        "unknown": 7,
+        "groups": 572,
+        "gainedCorrect": 37,
+        "newWrong": 10,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 24
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 745,
+        "wrong": 180,
+        "unknown": 7,
+        "groups": 561,
+        "gainedCorrect": 42,
+        "newWrong": 21,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 13
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 711,
+        "wrong": 160,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 8,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 177,
+        "unknown": 7,
+        "groups": 558,
+        "gainedCorrect": 31,
+        "newWrong": 18,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 10
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 737,
+        "wrong": 175,
+        "unknown": 7,
+        "groups": 562,
+        "gainedCorrect": 34,
+        "newWrong": 16,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 14
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 711,
+        "wrong": 160,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 8,
+        "newWrong": 1,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 174,
+        "unknown": 7,
+        "groups": 561,
+        "gainedCorrect": 31,
+        "newWrong": 15,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 13
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 742,
+        "wrong": 172,
+        "unknown": 7,
+        "groups": 569,
+        "gainedCorrect": 39,
+        "newWrong": 13,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 21
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 740,
+        "wrong": 169,
+        "unknown": 7,
+        "groups": 572,
+        "gainedCorrect": 37,
+        "newWrong": 10,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 24
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 747,
+        "wrong": 183,
+        "unknown": 7,
+        "groups": 561,
+        "gainedCorrect": 44,
+        "newWrong": 24,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 13
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 739,
+        "wrong": 181,
+        "unknown": 7,
+        "groups": 559,
+        "gainedCorrect": 36,
+        "newWrong": 22,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 11
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 741,
+        "wrong": 180,
+        "unknown": 7,
+        "groups": 561,
+        "gainedCorrect": 38,
+        "newWrong": 21,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 13
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 739,
+        "wrong": 178,
+        "unknown": 7,
+        "groups": 562,
+        "gainedCorrect": 36,
+        "newWrong": 19,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 14
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 744,
+        "wrong": 172,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 41,
+        "newWrong": 13,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "context"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 742,
+        "wrong": 169,
+        "unknown": 7,
+        "groups": 574,
+        "gainedCorrect": 39,
+        "newWrong": 10,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 26
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 710,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 555,
+        "gainedCorrect": 7,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 7
+      }
+    },
+    {
+      "policy": {
+        "brackets": 2,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 703,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 548,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 165,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 6,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 165,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 6,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 164,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.68,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 165,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 6,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 165,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 6,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 164,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.74,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 164,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": -0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 164,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.0,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 164,
+        "unknown": 7,
+        "groups": 571,
+        "gainedCorrect": 31,
+        "newWrong": 5,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 23
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.0,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "residual"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "lexical"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 734,
+        "wrong": 162,
+        "unknown": 7,
+        "groups": 573,
+        "gainedCorrect": 31,
+        "newWrong": 3,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 25
+      }
+    },
+    {
+      "policy": {
+        "brackets": 1,
+        "rawFloor": 0.8,
+        "gain": 0.005,
+        "pooledGap": 0.015,
+        "evidence": "both"
+      },
+      "totals": {
+        "compatibleGold": 997,
+        "closedGroups": 775,
+        "baselineCorrect": 703,
+        "baselineWrong": 159,
+        "baselineUnknown": 7,
+        "baselineGroups": 548,
+        "correct": 719,
+        "wrong": 159,
+        "unknown": 7,
+        "groups": 564,
+        "gainedCorrect": 16,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 16
+      }
+    }
+  ],
+  "selected": {
+    "brackets": 1,
+    "rawFloor": 0.68,
+    "gain": -0.005,
+    "pooledGap": 0.0,
+    "evidence": "both"
+  },
+  "independent": {
+    "brackets": 1,
+    "rawFloor": 0.68,
+    "gain": -0.005,
+    "pooledGap": 0.0,
+    "evidence": "both"
+  },
+  "result": {
+    "totals": {
+      "compatibleGold": 997,
+      "closedGroups": 775,
+      "baselineCorrect": 703,
+      "baselineWrong": 159,
+      "baselineUnknown": 7,
+      "baselineGroups": 548,
+      "correct": 719,
+      "wrong": 159,
+      "unknown": 7,
+      "groups": 564,
+      "gainedCorrect": 16,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "gainedGroups": 16
+    },
+    "cases": {
+      "JaneEyre/natural": {
+        "compatibleGold": 138,
+        "closedGroups": 98,
+        "baselineCorrect": 89,
+        "baselineWrong": 5,
+        "baselineUnknown": 1,
+        "baselineGroups": 62,
+        "correct": 93,
+        "wrong": 5,
+        "unknown": 1,
+        "groups": 66,
+        "gainedCorrect": 4,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 4,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              20
+            ],
+            [
+              "JaneEyre",
+              22
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              28
+            ],
+            [
+              "JaneEyre",
+              27
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/source-omissions": {
+        "compatibleGold": 112,
+        "closedGroups": 81,
+        "baselineCorrect": 76,
+        "baselineWrong": 4,
+        "baselineUnknown": 3,
+        "baselineGroups": 55,
+        "correct": 79,
+        "wrong": 4,
+        "unknown": 3,
+        "groups": 58,
+        "gainedCorrect": 3,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 3,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              20
+            ],
+            [
+              "JaneEyre",
+              22
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/target-omissions": {
+        "compatibleGold": 117,
+        "closedGroups": 79,
+        "baselineCorrect": 75,
+        "baselineWrong": 7,
+        "baselineUnknown": 1,
+        "baselineGroups": 53,
+        "correct": 77,
+        "wrong": 7,
+        "unknown": 1,
+        "groups": 55,
+        "gainedCorrect": 2,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 2,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/cross/VoyageAuCentreDeLaTerre": {
+        "compatibleGold": 0,
+        "closedGroups": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 56,
+        "baselineUnknown": 0,
+        "baselineGroups": 0,
+        "correct": 0,
+        "wrong": 56,
+        "unknown": 0,
+        "groups": 0,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0,
+        "addedCorrect": [],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/mixed/VoyageAuCentreDeLaTerre": {
+        "compatibleGold": 138,
+        "closedGroups": 98,
+        "baselineCorrect": 89,
+        "baselineWrong": 9,
+        "baselineUnknown": 1,
+        "baselineGroups": 62,
+        "correct": 93,
+        "wrong": 9,
+        "unknown": 1,
+        "groups": 66,
+        "gainedCorrect": 4,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 4,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              20
+            ],
+            [
+              "JaneEyre",
+              22
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              28
+            ],
+            [
+              "JaneEyre",
+              27
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/natural": {
+        "compatibleGold": 133,
+        "closedGroups": 114,
+        "baselineCorrect": 102,
+        "baselineWrong": 3,
+        "baselineUnknown": 0,
+        "baselineGroups": 87,
+        "correct": 103,
+        "wrong": 3,
+        "unknown": 0,
+        "groups": 88,
+        "gainedCorrect": 1,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "addedCorrect": [
+          [
+            [
+              "VoyageAuCentreDeLaTerre",
+              97
+            ],
+            [
+              "VoyageAuCentreDeLaTerre",
+              93
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/source-omissions": {
+        "compatibleGold": 111,
+        "closedGroups": 95,
+        "baselineCorrect": 86,
+        "baselineWrong": 5,
+        "baselineUnknown": 0,
+        "baselineGroups": 73,
+        "correct": 86,
+        "wrong": 5,
+        "unknown": 0,
+        "groups": 73,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0,
+        "addedCorrect": [],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/target-omissions": {
+        "compatibleGold": 115,
+        "closedGroups": 96,
+        "baselineCorrect": 86,
+        "baselineWrong": 6,
+        "baselineUnknown": 1,
+        "baselineGroups": 71,
+        "correct": 87,
+        "wrong": 6,
+        "unknown": 1,
+        "groups": 72,
+        "gainedCorrect": 1,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "addedCorrect": [
+          [
+            [
+              "VoyageAuCentreDeLaTerre",
+              97
+            ],
+            [
+              "VoyageAuCentreDeLaTerre",
+              93
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/cross/JaneEyre": {
+        "compatibleGold": 0,
+        "closedGroups": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 54,
+        "baselineUnknown": 0,
+        "baselineGroups": 0,
+        "correct": 0,
+        "wrong": 54,
+        "unknown": 0,
+        "groups": 0,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0,
+        "addedCorrect": [],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/mixed/JaneEyre": {
+        "compatibleGold": 133,
+        "closedGroups": 114,
+        "baselineCorrect": 100,
+        "baselineWrong": 10,
+        "baselineUnknown": 0,
+        "baselineGroups": 85,
+        "correct": 101,
+        "wrong": 10,
+        "unknown": 0,
+        "groups": 86,
+        "gainedCorrect": 1,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "addedCorrect": [
+          [
+            [
+              "VoyageAuCentreDeLaTerre",
+              97
+            ],
+            [
+              "VoyageAuCentreDeLaTerre",
+              93
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      }
+    }
+  },
+  "independentResult": {
+    "totals": {
+      "compatibleGold": 997,
+      "closedGroups": 775,
+      "baselineCorrect": 703,
+      "baselineWrong": 159,
+      "baselineUnknown": 7,
+      "baselineGroups": 548,
+      "correct": 719,
+      "wrong": 159,
+      "unknown": 7,
+      "groups": 564,
+      "gainedCorrect": 16,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "gainedGroups": 16
+    },
+    "cases": {
+      "JaneEyre/natural": {
+        "compatibleGold": 138,
+        "closedGroups": 98,
+        "baselineCorrect": 89,
+        "baselineWrong": 5,
+        "baselineUnknown": 1,
+        "baselineGroups": 62,
+        "correct": 93,
+        "wrong": 5,
+        "unknown": 1,
+        "groups": 66,
+        "gainedCorrect": 4,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 4,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              20
+            ],
+            [
+              "JaneEyre",
+              22
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              28
+            ],
+            [
+              "JaneEyre",
+              27
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/source-omissions": {
+        "compatibleGold": 112,
+        "closedGroups": 81,
+        "baselineCorrect": 76,
+        "baselineWrong": 4,
+        "baselineUnknown": 3,
+        "baselineGroups": 55,
+        "correct": 79,
+        "wrong": 4,
+        "unknown": 3,
+        "groups": 58,
+        "gainedCorrect": 3,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 3,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              20
+            ],
+            [
+              "JaneEyre",
+              22
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/target-omissions": {
+        "compatibleGold": 117,
+        "closedGroups": 79,
+        "baselineCorrect": 75,
+        "baselineWrong": 7,
+        "baselineUnknown": 1,
+        "baselineGroups": 53,
+        "correct": 77,
+        "wrong": 7,
+        "unknown": 1,
+        "groups": 55,
+        "gainedCorrect": 2,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 2,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/cross/VoyageAuCentreDeLaTerre": {
+        "compatibleGold": 0,
+        "closedGroups": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 56,
+        "baselineUnknown": 0,
+        "baselineGroups": 0,
+        "correct": 0,
+        "wrong": 56,
+        "unknown": 0,
+        "groups": 0,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0,
+        "addedCorrect": [],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "JaneEyre/mixed/VoyageAuCentreDeLaTerre": {
+        "compatibleGold": 138,
+        "closedGroups": 98,
+        "baselineCorrect": 89,
+        "baselineWrong": 9,
+        "baselineUnknown": 1,
+        "baselineGroups": 62,
+        "correct": 93,
+        "wrong": 9,
+        "unknown": 1,
+        "groups": 66,
+        "gainedCorrect": 4,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 4,
+        "addedCorrect": [
+          [
+            [
+              "JaneEyre",
+              4
+            ],
+            [
+              "JaneEyre",
+              3
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              10
+            ],
+            [
+              "JaneEyre",
+              11
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              20
+            ],
+            [
+              "JaneEyre",
+              22
+            ]
+          ],
+          [
+            [
+              "JaneEyre",
+              28
+            ],
+            [
+              "JaneEyre",
+              27
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/natural": {
+        "compatibleGold": 133,
+        "closedGroups": 114,
+        "baselineCorrect": 102,
+        "baselineWrong": 3,
+        "baselineUnknown": 0,
+        "baselineGroups": 87,
+        "correct": 103,
+        "wrong": 3,
+        "unknown": 0,
+        "groups": 88,
+        "gainedCorrect": 1,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "addedCorrect": [
+          [
+            [
+              "VoyageAuCentreDeLaTerre",
+              97
+            ],
+            [
+              "VoyageAuCentreDeLaTerre",
+              93
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/source-omissions": {
+        "compatibleGold": 111,
+        "closedGroups": 95,
+        "baselineCorrect": 86,
+        "baselineWrong": 5,
+        "baselineUnknown": 0,
+        "baselineGroups": 73,
+        "correct": 86,
+        "wrong": 5,
+        "unknown": 0,
+        "groups": 73,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0,
+        "addedCorrect": [],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/target-omissions": {
+        "compatibleGold": 115,
+        "closedGroups": 96,
+        "baselineCorrect": 86,
+        "baselineWrong": 6,
+        "baselineUnknown": 1,
+        "baselineGroups": 71,
+        "correct": 87,
+        "wrong": 6,
+        "unknown": 1,
+        "groups": 72,
+        "gainedCorrect": 1,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "addedCorrect": [
+          [
+            [
+              "VoyageAuCentreDeLaTerre",
+              97
+            ],
+            [
+              "VoyageAuCentreDeLaTerre",
+              93
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/cross/JaneEyre": {
+        "compatibleGold": 0,
+        "closedGroups": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 54,
+        "baselineUnknown": 0,
+        "baselineGroups": 0,
+        "correct": 0,
+        "wrong": 54,
+        "unknown": 0,
+        "groups": 0,
+        "gainedCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 0,
+        "addedCorrect": [],
+        "addedWrong": [],
+        "addedUnknown": []
+      },
+      "VoyageAuCentreDeLaTerre/mixed/JaneEyre": {
+        "compatibleGold": 133,
+        "closedGroups": 114,
+        "baselineCorrect": 100,
+        "baselineWrong": 10,
+        "baselineUnknown": 0,
+        "baselineGroups": 85,
+        "correct": 101,
+        "wrong": 10,
+        "unknown": 0,
+        "groups": 86,
+        "gainedCorrect": 1,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "gainedGroups": 1,
+        "addedCorrect": [
+          [
+            [
+              "VoyageAuCentreDeLaTerre",
+              97
+            ],
+            [
+              "VoyageAuCentreDeLaTerre",
+              93
+            ]
+          ]
+        ],
+        "addedWrong": [],
+        "addedUnknown": []
+      }
+    }
+  }
+}
