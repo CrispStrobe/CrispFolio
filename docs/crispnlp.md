@@ -288,7 +288,7 @@ same edition. One occurrence appears in both sets.
 
 Classical ranking checks adjacent CAMeL candidates together. In لم يحصل and أن يحصل the same verb can be read as يَحْصُلْ (jussive) and يَحْصُلَ (subjunctive), respectively. Before a noun, as in أن العلم, this rule leaves أَنَّ alone. By default, mood selection preserves the lemma, root, voice, gender and number. A short list of constructions can favor another stem or voice within the same root. For example, اطّلع على الخبر suggests learning of the news, while طلع على الجبل can describe climbing a mountain. The rule for understanding a reported statement can look back across one Arabic comma immediately before لم. No rule crosses a passage boundary or a full stop. These preferences can still be wrong. The word summary omits gender when the same vocalized verb supports both masculine and feminine readings. Individual analyses remain visible. The stored feature subset does not reliably distinguish perfect from indicative, so only explicit jussive and subjunctive labels are shown.
 
-To replay the selected examples against the [published Munqidh pack](https://crispstrobe.github.io/CrispFolio/readings/v1/munqidh.folio.gz), run from the project root using the downloaded file.
+To replay the selected examples against the [original Munqidh pack](https://raw.githubusercontent.com/CrispStrobe/CrispFolio/692d450cd77402ffeea468ece470f76bd35ca7ac/readings/v1/munqidh.folio.gz), run from the project root using the downloaded file.
 
 ```sh
 dart run packages/folio_tools/tool/check_arabic_readings.dart munqidh.folio.gz
@@ -348,7 +348,7 @@ dart run packages/folio_tools/tool/precompute_classical.dart "$helper" input.fol
 dart run packages/folio_tools/tool/check_arabic_readings.dart input.folio.gz ranked.folio.gz
 ```
 
-Use an absolute helper path and a new output file. The second command
+Use an absolute helper path and a new output file. For Munqidh use the original pack linked above as input. To verify the [published ranking](https://crispstrobe.github.io/CrispFolio/readings/v1/munqidh.folio.gz), download it as `ranked.folio.gz` and run just the second command. The second command
 checks the Munqidh development examples and applies only to that edition.
 The optional `crispNlpClassical1` layer stores indices, candidate features,
 rule identifiers and a local context fingerprint. CLI and GUI readers

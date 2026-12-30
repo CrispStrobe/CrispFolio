@@ -97,19 +97,37 @@ void main(List<String> args) {
     if (sha256.convert(rebuilt) != sha256.convert(rankedBytes)) {
       throw const FormatException('Ranked copy differs beyond the classical layer');
     }
-    var checked = 0;
+    var checked = 0, uncovered = 0;
+    final text = book.layer('text')!, candidates = book.layer('camelCandidates')!;
     for (var i = 0; i < values.length; i++) {
-      if (values[i].isEmpty) continue;
+      final raw = candidates.value(i);
+      final forms = raw.isEmpty ? const <Json>[] : decodeArabicCandidates(raw);
+      final dart = forms.isEmpty ? null : arabicReadingPreview(book, i, forms).reading;
+      if (values[i].isEmpty) {
+        if (dart != null &&
+            forms.indexOf(dart) !=
+                forms.indexWhere(
+                  (f) => compatibleArabicReading(text.value(i), f['diac'] as String),
+                )) {
+          uncovered++;
+          if (uncovered <= 20) stderr.writeln('Dart only at $i ${text.value(i)} ${dart["diac"]}');
+        }
+        continue;
+      }
       final record = jsonDecode(values[i]) as List;
-      final forms = decodeArabicCandidates(book.layer('camelCandidates')!.value(i));
-      final expected = forms[record.first as int];
+      final index = record.first as int;
+      final expected = forms[index];
+      if (!identical(dart, expected) ||
+          values[i] != classicalSuggestion(book, i, index, expected, record.last as String)) {
+        throw FormatException('Invalid suggestion or disagreement with Dart at token $i');
+      }
       if (!identical(arabicReadingPreview(rankedBook, i, forms).reading, expected)) {
         throw FormatException('Native choice was not reproduced at token $i');
       }
       checked++;
     }
     if (checked == 0) throw const FormatException('No native rankings to verify');
-    stdout.writeln('Native choices reproduced: $checked');
+    stdout.writeln('Native choices reproduced: $checked, Dart-only changes: $uncovered');
     book = rankedBook;
   }
   final layer = book.layer('camelCandidates')!;
