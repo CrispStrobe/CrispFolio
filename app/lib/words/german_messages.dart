@@ -4,7 +4,8 @@
 const germanMessages = {
   "Incomplete reader index": "Unvollständiger Textindex",
   "Different reader index revision": "Abweichende Version des Textindex",
-  "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256": "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
+  "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
+      "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
   "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",
   "Unsupported dataset e-text": "Nicht unterstütztes Textformat im Datensatz",
   "A prophet.": "Ein Prophet.",

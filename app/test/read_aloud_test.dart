@@ -1,4 +1,5 @@
-import 'package:crispfolio/data/read_aloud.dart';
+import 'package:crispfolio/data/read_aloud.dart' show readingLimit;
+import 'package:crispfolio/data/read_aloud_io.dart' show readingSegments;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

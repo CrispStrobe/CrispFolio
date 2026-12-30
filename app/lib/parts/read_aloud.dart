@@ -81,11 +81,12 @@ class _ReadAloudState extends State<ReadAloud> {
     } catch (_) {
       stopReading();
     }
-    if (mounted && current == ticket)
+    if (mounted && current == ticket) {
       setState(() {
         running = false;
         status = ok ? '' : tr('Playback failed');
       });
+    }
   }
 
   @override
