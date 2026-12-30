@@ -108,3 +108,10 @@ python tool/benchmark_parent_scope.py complete.json > scope.json
 Local environment: Dart 3.14.5, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0; the benchmark requirements pin SciPy 1.16.3. GCC 14.2.0 and CMake 4.5.2 compiled the pinned native CPU adapter. Neither CI jobs nor model assets are added to the repository.
 
 The final focused local run passes 50 tests, including the additional scope, exact edge-parity, overlap and consensus checks. No change is made to the reader.
+
+## Follow-up
+
+[Scope-aware additive consensus qualification](ARI06_SCOPE_CONSENSUS.md)
+combines the newly landed consensus recovery with the scope veto while
+retaining the hybrid's correct edges; the original benchmark above remains
+unchanged.
