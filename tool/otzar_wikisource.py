@@ -210,7 +210,56 @@ def source_page(title,rev=None,host=HOST):
     if p["title"]!=title or (rev and p["revid"]!=rev):raise ValueError("page identity changed")
     return p
 
+from functools import lru_cache
+
+@lru_cache(maxsize=8)
+def malbim_lexical_blocks(rendered):
+    """Parse each chapter once; preserve explicit verse identities and fail
+    closed on any ambiguous or drifting lexical wrapper."""
+    root=_parse_html(rendered)
+    def norm(s):return re.sub(r"\s+"," ",s).strip()
+    def descendants(n):
+        for child in n:
+            if isinstance(child.tag,str):
+                yield child
+                yield from descendants(child)
+    def inline(e):
+        text=e.text or ""
+        for child in e:
+            if not isinstance(child.tag,str):pass
+            elif child.tag=="br":text+=" "
+            elif child.tag in {"p","div","li","dd","dt"}:text+=" "+inline(child)+" "
+            elif child.tag not in {"style","script","noscript","link"}:text+=inline(child)
+            text+=child.tail or ""
+        return text
+    verse=None;counts={};hits={}
+    for n in descendants(root):
+        if n.tag=="h2":
+            verse=norm(n.text_content());counts[verse]=counts.get(verse,0)+1
+        elif n.tag=="h4" and norm(n.text_content())=="ביאור המילות":
+            hits.setdefault(verse,[]).append(n)
+    out={}
+    for verse,hs in hits.items():
+        if not verse or not verse.startswith("פסוק ") or counts.get(verse)!=1 or len(hs)!=1:
+            continue
+        heading=hs[0];wrapper=heading.getparent()
+        if wrapper is not None and "mw-heading" in (wrapper.get("class") or "").split():
+            heading=wrapper;wrapper=wrapper.getparent()
+        if (wrapper is None or wrapper.tag!="div" or not list(wrapper) or list(wrapper)[0] is not heading
+                or (wrapper.text or "").strip() or
+                any(n is not hs[0] and not (n.tag=="h3" and norm(n.text_content())=="דרך הפשוט")
+                    for n in descendants(wrapper) if n.tag in {"h2","h3","h4","h5","h6"})):
+            continue
+        heading.drop_tree()
+        text=norm(inline(wrapper))
+        if text:out[verse]=(text,)
+    return out
+
 def extract(rendered,selection=None):
+    if selection and selection.get("kind")=="malbim-lexical":
+        blocks=malbim_lexical_blocks(rendered).get(selection.get("value"))
+        if not blocks:raise ValueError("ambiguous, missing or unreviewed Malbim lexical verse")
+        return list(blocks)
     root=_parse_html(rendered)
     # CSS, navigation, edit controls and dynamically generated TOCs only.
     for el in root.xpath('//style|//script|//noscript|//div[@id="toc"]|//*[@role="navigation"]|//*[contains(concat(" ",normalize-space(@class)," ")," mw-editsection ") or contains(concat(" ",normalize-space(@class)," ")," noprint ") or contains(concat(" ",normalize-space(@class)," ")," flatToc ") or contains(concat(" ",normalize-space(@class)," ")," mw-cite-backlink ")]'):
@@ -295,6 +344,7 @@ def extract(rendered,selection=None):
     return out
 
 def minimum_words(selection):
+    if selection and selection.get("kind")=="malbim-lexical":return 1
     return 3 if selection in ({"kind":"heading","value":"הערות שוליים"},{"kind":"proofread-transclusion","value":"notes"},{"kind":"leading-navigation","value":"ביאור הלכה • על שולחן ערוך אורח חיים"}) else 20
 
 def reviewed_page(p,key,host=HOST,language="he",selection=None):
