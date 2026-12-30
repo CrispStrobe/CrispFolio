@@ -25,7 +25,7 @@ PD = "LicenseRef-Public-Domain"
 PDM = "https://creativecommons.org/publicdomain/mark/1.0"
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ("authors", "works", "sources", "variants")
-TEXT_FORMATS = {"txt", "text", "xml", "tei", "html", "htm", "md", "epub", "json", "jsonl", "tsv", "csv"}
+TEXT_FORMATS = {"txt", "text", "xml", "tei", "xml.gz", "tei.gz", "html", "htm", "md", "epub", "json", "jsonl", "tsv", "csv"}
 SCAN_FORMATS = {"pdf", "djvu", "djv", "tif", "tiff", "jpg", "jpeg", "png", "webp"}
 OPEN_LICENCES = {PD, "CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0"}
 
@@ -77,6 +77,10 @@ def reconcile(variants, reader, tree_paths=None):
         elif kind in SCAN_FORMATS:
             siblings = text_by_edition[key(row)]
             status = "scan-with-text-candidate" if siblings else "scan-only"
+        elif path.endswith("-wikitext.txt"):
+            derived = any(r.get("derived_from") == path and r.get("conversion_verified")
+                          for r in text_by_edition[key(row)])
+            status = "source-markup-with-reading" if derived else "source-markup-needs-conversion"
         elif kind in TEXT_FORMATS:
             status = "reader-mapped" if path in reader else "text-candidate-unmapped"
         else:

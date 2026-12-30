@@ -18,6 +18,15 @@ class EtextGapsTest(unittest.TestCase):
         paired = self.row("authors/paired.txt", fmt="txt")
         self.assertEqual(reconcile([pdf, paired], set())[0]["status"], "scan-with-text-candidate")
 
+    def test_markup_and_compressed_text_have_distinct_status(self):
+        raw = self.row("authors/ar-wikitext.txt", fmt="txt")
+        reading = dict(self.row("authors/ar-reading.txt", fmt="txt"),
+                       derived_from=raw["path"], conversion_verified=True)
+        gz = self.row("authors/la-tei.xml.gz", fmt="xml.gz")
+        self.assertEqual(reconcile([raw], set())[0]["status"], "source-markup-needs-conversion")
+        self.assertEqual([r["status"] for r in reconcile([raw,reading,gz], {reading["path"]})],
+                         ["source-markup-with-reading", "reader-mapped", "text-candidate-unmapped"])
+
     def test_missing_payload(self):
         row = self.row("authors/scan.pdf")
         self.assertEqual(reconcile([row], set(), set())[0]["status"], "missing-payload")
