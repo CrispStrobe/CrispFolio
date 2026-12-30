@@ -68,6 +68,89 @@ final _verb = (
 );
 
 void main() {
+  const after = (
+    'بعد',
+    [
+      {'diac': 'بَعُدَ', 'pos': 'verb'},
+      {'diac': 'بُعْدَ', 'pos': 'noun', 'cas': 'a'},
+      {'diac': 'بَعْدَ', 'pos': 'noun', 'cas': 'a'},
+    ],
+  );
+  const departure = (
+    'الرحيل',
+    [
+      {'diac': 'الرَّحِيلُ', 'pos': 'noun', 'lex': 'رَحِيل', 'cas': 'n'},
+      {'diac': 'الرَّحِيلِ', 'pos': 'noun', 'lex': 'رَحِيل', 'cas': 'g'},
+    ],
+  );
+
+  test('an adverb and its definite complement must agree on government', () {
+    final p = _phrase([after, departure]);
+    expect(first(p, 0)['diac'], 'بَعْدَ');
+    expect(first(p, 1)['diac'], 'الرَّحِيلِ');
+    expect(first(p, 0, modern: true)['pos'], 'verb');
+    expect(first(p, 1, modern: true)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [0], 'بَعُدَ')), 1)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [1], 'الرَّحِيلُ')), 0)['pos'], 'verb');
+    expect(first(_phrase([after, departure], after: '، '), 0)['pos'], 'verb');
+    expect(first(_phrase([_literal('من'), after, departure]), 2)['cas'], 'n');
+    expect(first(_phrase([after, ('الرحيلُ', departure.$2)]), 0)['pos'], 'verb');
+    expect(
+      first(
+        _phrase([
+          after,
+          ('الرحيل', [departure.$2.first]),
+        ]),
+        0,
+      )['pos'],
+      'verb',
+    );
+  });
+
+  test('the verb meaning explained needs separate evidence for between', () {
+    const between = (
+      'بين',
+      [
+        {'pos': 'verb', 'diac': 'بَيَّنَ'},
+        {'pos': 'noun', 'diac': 'بَيْنَ', 'cas': 'a'},
+      ],
+    );
+    final p = _phrase([_literal('ثم'), between, departure]);
+    expect(first(p, 1)['pos'], 'verb');
+    expect(first(p, 2)['cas'], 'n');
+    final contrast = _phrase([_literal('فرق'), between, departure, _literal('والعودة')]);
+    expect(first(contrast, 1)['diac'], 'بَيْنَ');
+    expect(first(contrast, 2)['cas'], 'g');
+  });
+
+  test('possessive suffix follows the genitive vowel and keeps the same lemma', () {
+    const time = (
+      'وقته',
+      [
+        {'diac': 'وَقْتُهُ', 'lex': 'وَقْت', 'pos': 'noun', 'cas': 'n'},
+        {'diac': 'وَقْتِهِ', 'lex': 'وَقْت', 'pos': 'noun', 'cas': 'g'},
+      ],
+    );
+    final p = _phrase([after, time]);
+    expect(first(p, 1)['diac'], 'وَقْتِهِ');
+    expect(
+      first(
+        _phrase([
+          after,
+          (
+            'وقته',
+            [
+              time.$2.first,
+              {...time.$2.last, 'lex': 'other'},
+            ],
+          ),
+        ]),
+        0,
+      )['pos'],
+      'verb',
+    );
+  });
+
   const science = (
     'العلم',
     [
