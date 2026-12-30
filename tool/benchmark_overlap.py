@@ -64,7 +64,7 @@ def topical(relative, wide, astronomy):
                     yield x, y, *((u[0],v[1]) for u,v in zip(panels[x],panels[y],strict=True))
 
 
-def summarize(rows):
+def summarize(rows, consensus=False):
     from collections import Counter
     from benchmark_global import compare
     from semantic_overlap import gate
@@ -73,6 +73,10 @@ def summarize(rows):
         def clean(pair):
             return tuple([v for _, v in side] for side in pair)
         result = gate(prior, clean(small), clean(big), path, prob, large, post)
+        if consensus:
+            from semantic_consensus import recover_consensus
+            prior = result
+            result = recover_consensus(prior, clean(small), clean(big), path, prob, large, post)
         row = compare(gold, prior, result)
         left = Counter(i for i, _ in gold)
         right = Counter(j for _, j in gold)
@@ -127,10 +131,10 @@ def inputs(directory, expected, key, suite):
                 yield panel, f"middle-{side}", clip(one), clip(two)
 
 
-def run(job):
+def run(job, consensus=False):
     key, directory, expected, suite = job
-    return summarize((key,p,c,s,b,*infer(s,b)) for p,c,s,b in inputs(
-        directory, expected, key, suite))
+    return summarize(((key,p,c,s,b,*infer(s,b)) for p,c,s,b in inputs(
+        directory, expected, key, suite)), consensus)
 
 
 def main():
@@ -142,6 +146,7 @@ def main():
     for name in ("fresh", "relative", "wide", "previous"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--consensus", action="store_true")
     args = parser.parse_args()
     panels = [("relative", args.relative, EXPECTED), ("wide", args.wide, WIDE),
               ("wide/confirmation", args.wide/"confirmation", CONFIRM),
@@ -153,12 +158,12 @@ def main():
     jobs.append(("interval", args.fresh, FRESH, "separated"))
     results = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        for job, result in zip(jobs, pool.map(run, jobs), strict=True):
+        for job, result in zip(jobs, pool.map(run, jobs, [args.consensus]*len(jobs)), strict=True):
             group = results.setdefault(job[-1], dict(totals=Counter(), changes={}))
             group["totals"].update(result["totals"])
             group["changes"].update(result["changes"])
-    results["topic"] = summarize(("topic", p,c,s,b,*infer(s,b))
-                                 for p,c,s,b in topical(args.relative,args.wide,args.fresh))
+    results["topic"] = summarize((("topic", p,c,s,b,*infer(s,b))
+                                 for p,c,s,b in topical(args.relative,args.wide,args.fresh)), args.consensus)
     print(json.dumps(results, sort_keys=True, separators=(",",":")))
 
 
