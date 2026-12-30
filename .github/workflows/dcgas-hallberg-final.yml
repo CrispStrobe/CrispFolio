@@ -1,0 +1,63 @@
+name: Final DCGAS and Hallberg consolidated corpus release
+on:
+  push:
+    branches: [corpus/dcgas-hallberg-final-20261230]
+    paths:
+      - .github/workflows/dcgas-hallberg-final.yml
+permissions:
+  contents: write
+concurrency:
+  group: crispfolio-dcgas-hallberg-final
+  cancel-in-progress: false
+jobs:
+  publish-and-integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Independently rehash DCGAS and publish only four mixed translations
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+          HF_HUB_ETAG_TIMEOUT: '60'
+        run: |
+          cp tool/finish_dcgas_hallberg.py "$RUNNER_TEMP/finish_dcgas_hallberg.py"
+          python -m py_compile "$RUNNER_TEMP/finish_dcgas_hallberg.py"
+          python "$RUNNER_TEMP/finish_dcgas_hallberg.py" verify-publish "$RUNNER_TEMP/final-corpus"
+      - name: Fresh main, exact readers, tests and guarded data-only push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+            git checkout -B dcgas-final-integration origin/main
+            base=$(git rev-parse HEAD)
+            python "$RUNNER_TEMP/finish_dcgas_hallberg.py" materialize "$RUNNER_TEMP/final-corpus"
+            PYTHONPATH=tool python -B -m unittest -v test_dcgas_full test_dcgas_index test_dcgas_arabic test_hallberg_mixed test_hallberg_scta test_hq_etext_index test_arabic_coverage
+            git add -A -- tool/dcgas_full_reader.json tool/dcgas_full_coverage.jsonl tool/dcgas_full_work_families.json tool/hallberg_mixed_reader.json tool/hallberg_mixed_coverage.jsonl tool/test_dcgas_index.py tool/test_hq_etext_index.py packages/folio_import/lib/src/works packages/folio_import/lib/src/arabic_coverage.g.dart packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/hq_etext_test.dart PLAN.md docs/dcgas-full-expansion.md docs/hallberg-mixed-translation-review.md
+            git diff --cached --check
+            git diff --cached --stat
+            git commit -m 'Integrate 308 verified DCGAS and four Hallberg translations [skip ci]'
+            current=$(git ls-remote origin refs/heads/main | cut -f1)
+            if [[ "$current" != "$base" ]]; then
+              echo 'Main advanced; regenerate from new main without republishing.'
+              continue
+            fi
+            if git push origin HEAD:refs/heads/main; then
+              git rev-parse HEAD
+              exit 0
+            fi
+            current=$(git ls-remote origin refs/heads/main | cut -f1)
+            if [[ "$current" == "$base" ]]; then
+              echo 'Guarded push rejected without main advancing.'
+              exit 1
+            fi
+          done
+          echo 'Main continued advancing; integration left unpushed rather than overwrite.'
+          exit 1
