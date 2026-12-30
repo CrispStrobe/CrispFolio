@@ -231,7 +231,12 @@ void main() {
       find.textContaining('creo · verb · perfect, indicative, active, 3rd person, singular'),
       findsOneWidget,
     );
-    expect(find.textContaining('Offline suggestions'), findsOneWidget);
+    final explanation = find.textContaining('Sentence boundaries use punctuation');
+    expect(explanation, findsNothing);
+    await tapVisible(tester, find.byTooltip('Glosses'));
+    expect(explanation, findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    expect(explanation, findsNothing);
     expect(find.textContaining('Download CrispNLP'), findsNothing);
     await tapVisible(tester, find.text('Deus'));
     expect(selected, 5);
