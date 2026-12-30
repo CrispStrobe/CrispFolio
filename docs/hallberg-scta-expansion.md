@@ -1,0 +1,80 @@
+# Full Hallberg and supplementary SCTA audit (2026-12-30)
+
+## Arabic E-Book Corpus
+Source: Andreas Hallberg, *The Arabic E-Book Corpus*, v1 (2024), University of
+Gothenburg, [DOI](https://doi.org/10.5878/7rbh-gy93), CC BY 4.0; original
+Hindawi texts. Complete metadata and both ZIP archives verified against the
+previously documented SHA-256 pins. Publisher colophons individually inspected.
+The baseline is HF revision `a06b41115199ae97a6176890d811d475a18bc0e2`:
+138 already mirrored text files, independently matched by source book ID and
+payload SHA-256. No new variant duplicates a baseline text payload.
+
+- 1,745 metadata records: 1,254 original Arabic books, 491 translations.
+- 1,449 further eligible witnesses (1,122 original Arabic, 327 translations);
+  each exact text payload, metadata and colophon hash, and title-page attribution
+  recorded. No cover/HTML assets. All eligible texts are Tier A CC BY 4.0.
+- 158 translations held: 148 lack the required explicit Arabic translation
+  grant; 10 have different original-work rights. Do not infer a translator's
+  licence from the publisher's licence for page design.
+- 535,547,465 bytes of new text. 50,030,982 estimated Arabic words, 5,614,251
+  marked (11.22%), 5,596,176 with vowel/sukun, 2,300,380 with final vowel,
+  4,389,255 with internal vowel, 1,474,075 with shadda. 132 new editions have
+  at least 80% marked words, including 66 with at least 95%.
+  These are source-mark coverage measurements of supplied plain text
+  (including possible paratext), not accuracy, fully vocalized gold, or
+  evidence of historical edition quality. The source includes modern fiction,
+  children's literature, poetry, history, and translated works as distinct genres.
+
+Audit SHA-256 `d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869`.
+Publication uses one guarded, resumable runner job, highest-mark-coverage
+editions first, 180-record batches, immutable batch receipts, no paid jobs.
+Reader rows and coverage filters must be generated from verified HF receipts,
+not presumed from local staging. Reconcile concurrent additions by exact
+publisher number and payload hash.
+
+### Previously published DCGAS Arabic supplemental prose
+| Edition | words | marked | vowel/sukun | final vowel | shadda |
+|---|---:|---:|---:|---:|---:|
+| Aristotle, De Interpretatione | 7489 | 1536 | 443 | 443 | 1142 |
+| Aristotle, Poetics | 11016 | 0 | 0 | 0 | 0 |
+| Galen, On the Elements | 15468 | 3091 | 577 | 577 | 2594 |
+
+These are separate Tier B source-mark measurements; none is fully vocalized.
+
+## SCTA research release
+[SCTA corpus 2026.10](https://huggingface.co/datasets/scta/scta-corpus/tree/370b483a8b3824bf7b934e87dacffa3dff50b2a0),
+CC BY-NC-SA 4.0. 391 reading groups, 228 lemmatized groups, 1,404 data files.
+192 groups matched a previously mirrored SCTA work ID. Of 199 unmatched groups,
+163 had empty (17 bytes or less) text artifacts, 34 were substantial (>1 KB),
+and two were small. All 34 substantial candidates queried at the official TEI
+API; 7 cleared under individual matching component licence grants:
+
+| Work | Components | Grant |
+|---|---:|---|
+| Porphyry, Isagoge (SCTA: Isogoge) | 1 | CC BY-NC-SA 4.0 |
+| Bullinger, Sermonum decades | 50 (44 la, 4 de, 2 en) | CC BY-NC-SA 4.0 |
+| Peter of Candia, Sentences Commentary | 2 | CC BY-NC-SA 4.0 |
+| John of Jandun, Quaestiones in De anima Aristotelis, redactio secunda | 8 | CC BY-SA 4.0 |
+| Guillelmus Hedonensis, Tractatus de anima | 1 | CC BY-SA 4.0 |
+| Glossa ordinaria interlinearia | 15 | CC BY-NC-SA 4.0 |
+| Johann Gerhard, Loci Theologici | 64 | CC BY-NC-SA 4.0 |
+
+9 language variants, 141 components, all Tier B. Bullinger's language variants
+are serialized separately with retained headers; all other source corpus bytes
+remain unchanged. Glossa language assigned Latin from reviewed Strasbourg 1481
+transcription, as the TEI text has no XML language declaration. Keep drafts
+distinct from critical editions. Do not bypass ND or absent grants. Turrettin's
+label says attribution but links to a noncommercial ShareAlike grant; withheld
+pending clarification. Summa Halensis remains withheld under the existing
+legacy ND conflict policy despite current headers.
+
+Identifier-only research tables contain 76,960 citation records (76,845 with two
+SCTA URIs), 3,026,573 ancestor observations (3,024,305 with two SCTA URIs).
+These are upstream records, not independently qualified reader links.
+Of 44,788 question titles, 132 matched exact xml:id in these specifically
+cleared TEI. Only that subset is copied. The full source manifest is preserved;
+paragraph and lemma exports for uncleared witnesses are not copied.
+
+Publication uses `tool/publish_hallberg_scta.py`; immutable output receipt is
+`audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json`.
+Await verified remote revision before reader integration.
