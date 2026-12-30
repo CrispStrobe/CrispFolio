@@ -2675,3 +2675,98 @@ replacing raw retrieval. Evaluate no-added-wrong controls including
 unmatched and displaced boundaries, reserve new independent natural
 split examples, and keep explicit editorial reference alignment
 separate from model-only evaluation.
+
+### ARI-06 — short-span boundary evidence and paired Arabic views
+
+The earlier fixed-window boundary bridge recovered the known Plants II.6/7
+split but recovered no cross edge in the five independent Biblical
+2-to-2 panels (which are now development, not new validation). This
+experiment compares fixed eight-word coarse windows with two- and
+five-word heads/tails and the first/last punctuation-delimited clause
+(capped at eight words). Arabic vocalization and alif wasla are normalized
+only in the second comparison view; the original reading is unchanged.
+Both views use the same pinned multilingual E5-small model; their agreement
+is therefore complementary evidence, not independence of models.
+
+The source audit reserves nine previously unscored AVD/Vulgate passage
+panels with ten actual off-diagonal edges, including the two adjacent
+shifts in 2 Corinthians 8. TVTMS documents the boundary variations; the
+cross direction was checked against both witnesses and surrounding
+verses before scoring. The independently published boundary notes plus
+manual reference memberships are a verse-overlap proxy, **not** gold
+word-level translation spans. The two edition families are unchanged;
+the holdout consists of new passages, not new translators or genres.
+No source text, embeddings or protected edition is bundled.
+
+The additive consensus requires a normalized reciprocal unit, low raw
+competition loss, shared reciprocal anchors, local ordering and no
+claimed endpoint. The additive crossing gate compares exactly the same
+short-span scale pair in both views; it requires opposite-direction
+contrast, local contrast against the two expected diagonal boundary
+choices, and bounded global loss. Common coarse anchors and conflicting
+endpoint hypotheses constrain geometry; no full 2-to-2 clique is forced.
+The development grid includes double, closed, terminal and weak anchor
+geometries. Both the preceding bridge stack and the simpler raw reciprocal
+baseline are measured, and the separately pre-registered strict
+bracketed consensus is scored independently. Every development scenario
+must add zero false or absent-direction links. No held-out tuning.
+
+| Policy | Development correct / false (468 gold; 88 scenarios) | Qualification correct / false (377 gold; 99 scenarios) |
+| --- | ---: | ---: |
+| Raw reciprocal | 197 / 134 | 213 / 77 |
+| Previous raw bridge stack | 197 / 134 | 214 / 78 |
+| Normalized reciprocal | 309 / 68 | 249 / 59 |
+| Previous normalized bridge stack | 310 / 69 | 255 / 59 |
+| Consensus over raw reciprocal | 221 / 134 | **226 / 77** |
+| Strict bracketed consensus over raw reciprocal | 203 / 134 | **223 / 77** |
+| Consensus + short clause gate over raw reciprocal | 227 / 134 | 228 / 80 |
+| Consensus over previous raw stack | 221 / 134 | 227 / 78 |
+| Consensus + short clause gate over previous raw stack | 227 / 134 | 229 / 81 |
+
+The frozen consensus added **24 / 13 correct edges** on dev/fresh and
+zero wrong or absent-direction links in every scenario relative to
+the raw reciprocal baseline. Split-member coverage rose 24→38/156
+and 62→73/197 respectively. On the nine intact held-out panels,
+correct links rose 32→36/55, with two false links unchanged. The strict
+alternative also passed every scenario (+6/+10 correct links). These are
+relative improvements over a fallible baseline, not evidence of perfect
+precision. The preceding raw stack itself added one wrong edge on the
+fresh cases, so the raw-reciprocal-derived consensus is the appropriate
+comparison. Unconditional normalization improved aggregates but
+violated per-scenario safety on five dev and nine fresh scenarios.
+
+The short-clause stage recovered two of five real development
+crossings (Matthew 20 and Acts 24), previously zero, and one of ten
+fresh crossings (Luke 1). However, it added three fresh false edges
+(Luke 6 intact, Romans 9 internal-target omission, 2 Corinthians 8
+disjoint-reverse); **reject the clause stage**. The stricter consensus
+and ordinary consensus recover no actual off-diagonal crossing edges
+on the new intact panels; improvements in split-member coverage are
+not the same thing. The normalized previous stack reached two of ten
+crossings but failed scenario-level safety. No reader promotion,
+including for the consensus: first test it on independent historical
+translators and longer Arabic–Latin scholastic units. Preserve the
+earlier Liber de causis IV and Plants II.6/7 research receipts unchanged.
+
+288 consensus policies, 972 clause policies and 36 pre-registered
+strict consensus policies were evaluated on the eight dev panels.
+The nine fresh panels were scored once with the frozen policy.
+All 2,256 unique-input windows across the two runs were verified
+against the pinned manifests/model and no vector was truncated;
+373 exact input vectors were reused from earlier verified receipts.
+
+Reproduce with prior Bible and bridge caches as described above,
+the pinned eBible and TVTMS inputs, and the same E5 GGUF:
+
+```sh
+python tool/prepare_clause_boundary_panels.py /tmp/ari06
+for stage in dev fresh; do
+  /tmp/tatoeba-encode /tmp/ari06/clause-$stage/encoding.json /path/to/e5-small.gguf /tmp/ari06/clause-$stage-vectors.jsonl
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_clause_boundary.py dev /tmp/ari06 > /tmp/clause-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_clause_boundary.py fresh /tmp/ari06 --development-receipt /tmp/clause-dev.json
+```
+
+Receipts: [source audit](benchmarks/clause-boundary-source-audit.json),
+[development](benchmarks/clause-boundary-development.json),
+[qualification](benchmarks/clause-boundary-qualification.json).
