@@ -29,7 +29,7 @@ Structure is retained; scholarly completeness and proofreading are not
 independently established. OCR metadata, unknown rights, conflicting
 Wikisource licence metadata and mismatched source identities remain excluded.
 
-Publication must use the single leased HF workflow with a current catalogue
-collision check, exact source reacquisition and Dart pack verification.
-A reader offer is enabled only on the immutable receipt; the pending
-registry alone does not activate anything.
+The [publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52696705924)
+validated the reader packs and read back 40 files. The [receipt](../tool/otzar_historical_revision.json)
+pins revision `b22ac163f6408d454261717833cb28683a83a3dc`. All 34 reader files
+were checked independently against the registered byte counts and SHA-256 digests.

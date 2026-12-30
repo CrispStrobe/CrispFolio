@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Added bidirectional Bible navigation for [30 Radak and Rashi editions](OTZAR_BIBLE_LINKS.md)
+  and activated [34 historical Otzar witnesses](OTZAR_HISTORICAL.md). Checked
+  all 34 catalogue identifiers, paths and digests against the registry and
+  independently verified 49,517,887 bytes at the published revision.
+- Arabic sentence study now displays ranked vocalizations alongside the original
+  words and explains supported preposition and pronoun combinations.
+- The [partial boundary evaluation](ALIGNMENT_BENCHMARKS.md) improved matches
+  for *Plants* II.6–7 on the development set. The held-out panel gained no new
+  boundary links, so the reader retains its existing alignment defaults.
+
 - Added a direct path from edition menus to independent panes, links with
   two references, and session controls to save, reopen and update each pair.
   The study pane can restore one hidden tool, retain its place and announce
