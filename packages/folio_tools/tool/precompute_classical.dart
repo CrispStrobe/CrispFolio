@@ -29,6 +29,7 @@ Future<void> main(List<String> args) async {
   );
   var count = 0, same = 0;
   try {
+    var prior = const <String>[];
     for (var i = 0; i < pack.tokenCount;) {
       final start = i;
       final end = pack.end(pack.passageOf(i));
@@ -36,10 +37,19 @@ Future<void> main(List<String> args) async {
       do {
         final raw = layer.value(i);
         final forms = raw.isEmpty ? const <Json>[] : decodeArabicCandidates(raw);
-        span.add({'text': text.value(i), 'analyses': forms});
-        final gap = after.value(i++);
+        final gap = after.value(i);
+        span.add({
+          'text': text.value(i),
+          'analyses': forms,
+          if (gap.trim().isNotEmpty) 'after': gap.trim(),
+          if (i == start && prior.isNotEmpty) 'beforeComma': prior,
+        });
+        i++;
         if (gap.isEmpty || gap.trim().isNotEmpty) break;
       } while (i < end);
+      prior = i < end && after.value(i - 1).trim() == '،'
+          ? [for (var j = i - start > 5 ? i - 5 : start; j < i; j++) text.value(j)]
+          : const <String>[];
       helper.stdin.writeln(jsonEncode(span));
       await helper.stdin.flush();
       if (!await lines.moveNext().timeout(const Duration(seconds: 60))) {
@@ -59,7 +69,14 @@ Future<void> main(List<String> args) async {
             if (stored.isEmpty) continue;
             values[token] = stored;
             count++;
-            if (identical(arabicReadingPreview(pack, token, forms).reading, forms[index])) same++;
+            final dart = arabicReadingPreview(pack, token, forms).reading;
+            if (identical(dart, forms[index])) {
+              same++;
+            } else if (count - same <= 20) {
+              stderr.writeln(
+                'Token $token ($rule) Dart ${dart?['diac']} native ${forms[index]['diac']}',
+              );
+            }
             continue;
           }
         }
