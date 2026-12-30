@@ -750,6 +750,14 @@ void main(List<String> arguments) {
           '86fd6480447898509b2bbb7cd68b3b826bd991935cb3e6dc84f8adc27d79fec0') {
         problems.add('$path: review changed excerpt benchmark metadata');
       }
+    } else if (path == 'tool/scholarly_etext_ren-first_receipt.json') {
+      // Exact CC BY 4.0 ReN metadata and publication receipt (80 editions).
+      // The raw text payloads remain on the dataset; require review if this
+      // receipt changes, just as for other large frozen metadata registers.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '81f9307863aa4003357084ccfa46eb29e5834bf7214de9bf3841a10eadaf0b59') {
+        problems.add('$path: review changed ReN edition metadata');
+      }
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
       // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
