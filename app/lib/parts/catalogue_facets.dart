@@ -12,27 +12,28 @@ String _dimensionLabel(CatalogueFacetDimension dimension) => switch (dimension) 
   CatalogueFacetDimension.region => tr('Region'),
 };
 
-const _labels = {
-  'philosophy': 'Philosophy',
-  'ethics': 'Ethics',
-  'metaphysics': 'Metaphysics',
-  'natural-philosophy': 'Natural philosophy',
-  'political-philosophy': 'Political philosophy',
-  'logic': 'Logic',
-  'law': 'Law',
-  'religious-law': 'Religious law',
-  'religion': 'Religion',
-  'theology': 'Theology',
-  'dialogue': 'Dialogue',
-  'autobiography': 'Autobiography',
-  'poetry': 'Poetry',
-  'epic': 'Epic',
-  'aphorisms': 'Aphorisms',
-  'scholastic-question': 'Scholastic question',
-  'treatise': 'Treatise',
+String _tagLabel(String path) => switch (path) {
+  'philosophy' => tr('Philosophy'),
+  'ethics' => tr('Ethics'),
+  'metaphysics' => tr('Metaphysics'),
+  'natural-philosophy' => tr('Natural philosophy'),
+  'political-philosophy' => tr('Political philosophy'),
+  'logic' => tr('Logic'),
+  'law' => tr('Law'),
+  'religious-law' => tr('Religious law'),
+  'religion' => tr('Religion'),
+  'theology' => tr('Theology'),
+  'dialogue' => tr('Dialogue'),
+  'autobiography' => tr('Autobiography'),
+  'poetry' => tr('Poetry'),
+  'epic' => tr('Epic'),
+  'aphorisms' => tr('Aphorisms'),
+  'scholastic-question' => tr('Scholastic question'),
+  'treatise' => tr('Treatise'),
+  _ => path,
 };
 
-String _pathLabel(String path) => path.split('/').map((p) => tr(_labels[p] ?? p)).join(' › ');
+String _pathLabel(String path) => path.split('/').map(_tagLabel).join(' › ');
 
 /// Counts are per eligible edition, intersected with the other dimensions;
 /// tags in the dimension being edited are not pre-filtered by themselves.
