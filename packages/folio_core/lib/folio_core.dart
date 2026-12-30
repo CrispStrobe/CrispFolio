@@ -116,3 +116,6 @@ export 'src/shelfmark_reconcile.dart';
 export 'src/term_concordance.dart';
 
 export 'src/passage_text_offsets.dart';
+
+export 'src/catalogue_facets.dart';
+export 'src/catalogue_facet_pilot.dart';
