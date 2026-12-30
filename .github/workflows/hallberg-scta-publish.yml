@@ -4,6 +4,7 @@ on:
     branches: [corpus/hallberg-scta-all-20261230]
     paths:
       - .github/workflows/hallberg-scta-publish.yml
+      - tool/publish_hallberg_scta.py
 permissions:
   contents: read
 concurrency:
