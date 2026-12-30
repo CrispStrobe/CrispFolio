@@ -126,6 +126,11 @@ the shared preview matched 7,145 of 7,208 marks. Predicted mode matched
 matching marks. The prose material shares an editor and vocabulary with
 training. These samples evaluate isolated words, without sentence context.
 
+The [paired macron evaluation](LATIN_MACRONS.md) measures the additional
+marks separately. On a different textbook, contextual predictions with
+CrispNLP matched 1,058 of 1,083 extra marks. Three new verse books yielded
+975 matches among 1,060 extra marks with isolated word readings.
+
 Editors using crisp-diacritics can call the generic adapter with its
 `TextChange` constructor. The token offset is a UTF-16 string index.
 CrispNLP byte offsets must be converted before using this interface.

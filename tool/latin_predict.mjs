@@ -24,8 +24,9 @@ function call(name, types, args) {
 }
 const handle = call('crispembed_nlp_init', ['string', 'string', ...Array(6).fill('number')],
   ['la', path, 0, 0, 0, 0, 0, 1]);
-for (const section of readFileSync(corpus, 'utf8').trim().split(/\r?\n\r?\n/)) {
-  const text = section.split('\n').filter(l => /^\d+\t/.test(l)).map(l => l.split('\t')[1]).join(' ');
+const plain = process.argv.includes('--sentences');
+for (const section of readFileSync(corpus, 'utf8').trim().split(plain ? /\r?\n/ : /\r?\n\r?\n/)) {
+  const text = plain ? section : section.split('\n').filter(l => /^\d+\t/.test(l)).map(l => l.split('\t')[1]).join(' ');
   const output = call('crispembed_arabic_process', ['number', 'string'], [handle, text]);
   console.log(engine.UTF8ToString(output));
 }
