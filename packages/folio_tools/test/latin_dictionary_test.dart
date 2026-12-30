@@ -4,6 +4,47 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Isaiah citations retain the supplied Isaia lemma with either treebank class', () {
+    final readings = latinReadings('isaiae');
+    for (final pos in ['noun', 'name']) {
+      final gloss = latinSentenceGloss('isaiae', 'de', readings, lemma: 'isaia', pos: pos);
+      expect(gloss?.lemma, 'isaia');
+      expect(gloss?.text, startsWith('Jesaja'));
+      expect(
+        latinWordHints('isaiae', 'de', readings, lemma: 'isaia', pos: pos).single.article,
+        '027754',
+      );
+    }
+    expect(latinWordHints('isaiae', 'de', readings, lemma: 'isaia', pos: 'verb'), isEmpty);
+  });
+
+  test('edition morphology narrows name glosses unless a lemma is supplied', () {
+    final readings = latinReadings('Philippi');
+    final city = latinSentenceGloss(
+      'Philippi',
+      'en',
+      readings,
+      pos: 'name',
+      morphology: 'Number=Plur',
+    );
+    expect(city?.lemma, 'Philippi');
+    expect(city?.text, 'Philippi, a city in Macedonia');
+    final person = latinSentenceGloss(
+      'Philippi',
+      'en',
+      readings,
+      pos: 'name',
+      lemma: 'Philippus',
+      morphology: 'Number=Plur',
+    );
+    expect(person?.lemma, 'Philippus');
+    expect(person?.text, 'Philip, a personal name');
+    expect(
+      latinSentenceGloss('hujuscemodi', 'fr', latinReadings('hujuscemodi'))?.text,
+      'de ce genre',
+    );
+  });
+
   String line(String stem, String codes, String frequency, String gloss) =>
       '${stem.padRight(76)}${codes.padRight(24)}X X X $frequency O $gloss';
   final data = [

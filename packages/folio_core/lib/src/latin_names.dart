@@ -51,6 +51,7 @@ Map<String, List<LatinNameReading>> _index() {
     'Lot',
     'Salomon',
     'Bethlehem',
+    'Bethleem',
     'Chanaan',
     'Sinai',
     'Jericho',
@@ -315,6 +316,13 @@ Map<String, List<LatinNameReading>> _index() {
   add('Ptolemaidæ', 'Ptolemaida', 'Loc');
   add('Ptolemaidis', 'Ptolemaida', 'Gen');
   add('Ptolemaide', 'Ptolemaida', 'Abl');
+  add('Philippe', 'Philippus', 'Voc');
+  // Philippi can also be the genitive of Philippus. The Macedonian
+  // city has a plural paradigm, including the locative in Phil 1:1.
+  add('Philippi', 'Philippi', 'Nom Voc', 'Plur');
+  add('Philippos', 'Philippi', 'Acc', 'Plur');
+  add('Philippis', 'Philippi', 'Dat Abl Loc', 'Plur');
+  add('Philipporum', 'Philippi', 'Gen', 'Plur');
   add('Libane', 'Libanus', 'Voc');
   add('Lazare', 'Lazarus', 'Voc');
   // The text uses both the singular and plural forms of Jerusalem.

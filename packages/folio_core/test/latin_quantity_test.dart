@@ -4,6 +4,22 @@ import 'package:test/test.dart';
 String preview(String source) => latinQuantityConsensus(source, latinReadings(source));
 
 void main() {
+  test('joined modi compounds retain i and j and link to distinct articles', () {
+    for (final (word, marked, article) in [
+      ('Hujuscemodi', 'Hūjuscemodī', '023577'),
+      ('huiuscemodi', 'hūiuscemodī', '023577'),
+      ('hujusmodi', 'hūjusmodī', '023578'),
+      ('ejusmodi', 'ējusmodī', '017430'),
+      ('istiusmodi', 'istīusmodī', '027814'),
+      ('cuiusmodi', 'cūiusmodī', '013519'),
+      ('cujuscemodi', 'cūjuscemodī', '013517'),
+    ]) {
+      expect(preview(word), marked, reason: word);
+      expect(latinWordHints(word, 'de', latinReadings(word)).single.article, article);
+    }
+    expect(preview('hŭjusmodi'), 'hŭjusmodī');
+  });
+
   test('dictionary prefixes require the right part of speech and tense', () {
     String display(String word, String lemma, String pos, String features) =>
         latinQuantityForm(word, (form: word, lemma: lemma, pos: pos, features: features));

@@ -6,6 +6,18 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Acts opens Philippi as a city from the inflected form Philippos', (tester) async {
+    const source = 'et inde Philippos, quæ est prima partis Macedoniæ civitas';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'ACT 16:12', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/ACT.16.12');
+    await tapWord(tester, 'Philippos');
+    expect(find.text('Philippi, a city in Macedonia'), findsOneWidget);
+    expect(find.textContaining('Philip, a personal name'), findsNothing);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Sirach ranks incense first while keeping the geographical article', (tester) async {
     const source = 'Quasi Libanus odorem suavitatis habete.';
     final shelf = await shelfWith([

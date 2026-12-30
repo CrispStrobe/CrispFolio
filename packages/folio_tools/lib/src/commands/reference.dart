@@ -199,9 +199,13 @@ Future<Json> _define(Library library, Json a) async {
       return (lemma: lemma, text: specific.map((h) => h.gloss).join(' / '), words: false);
     }
   }
-  final names = latinNameHints(readings, language, pos: pos, lemma: lemma);
+  final names = latinNameHints(readings, language, pos: pos, lemma: lemma, morphology: morphology);
   if (names.isNotEmpty) {
-    return (lemma: key, text: names.map((h) => h.gloss).join(' / '), words: false);
+    return (
+      lemma: lemma ?? (names.length == 1 ? names.single.lemma : key),
+      text: names.map((h) => h.gloss).join(' / '),
+      words: false,
+    );
   }
   if (lemma == null && first != null) {
     final sense = latinSenseForReading(word, first, language);
