@@ -1,0 +1,31 @@
+name: Check corpus CI baseline repairs
+on:
+  push:
+    branches: [codex/etext-ci-baseline-repair]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: |
+          dart format packages/folio_import/test/ren_actual_replay_test.dart tool/licence_check.dart
+          git diff -- packages/folio_import/test/ren_actual_replay_test.dart tool/licence_check.dart
+          dart analyze packages/folio_import/test/ren_actual_replay_test.dart tool/licence_check.dart
+          dart tool/licence_check.dart
+          python3 -m unittest discover -s tool -p test_project_licence.py
+      - run: |
+          cd app
+          flutter pub get
+          cd ..
+          dart tool/licence_check.dart --app
