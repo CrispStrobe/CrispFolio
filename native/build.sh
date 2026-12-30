@@ -75,7 +75,7 @@ if [ "$platform" = nlp ]; then
     windows) helper=crisp-ar.exe ;;
     *) echo "Unsupported desktop: $desktop" >&2; exit 1 ;;
   esac
-  source=$(source_of CrispEmbed 49f6ad9b020ece0f0707a998a0eb12a7a0c3dd2e "${CRISPNLP_SOURCE:-}")
+  source=$(source_of CrispEmbed 492bb3b2c6417fdcd08f9b1cee9ef15778e2a57e "${CRISPNLP_SOURCE:-}")
   out=${FOLIO_NLP_BUILD:-$work/$desktop-nlp}
   cmake -G Ninja -S "$source/tools/arabic_nlp" -B "$out" -DCMAKE_BUILD_TYPE=Release \
     -DGGML_METAL=OFF -DGGML_BLAS=OFF -DGGML_OPENMP=OFF -DBUILD_TESTING=OFF "$@"
@@ -86,7 +86,7 @@ if [ "$platform" = nlp ]; then
 fi
 
 asr=$(source_of CrispASR cd2f78105ee9827ca272aa4cca5dd2d010f4d02f "${CRISPASR_SOURCE:-}")
-embed=$(source_of CrispEmbed 49f6ad9b020ece0f0707a998a0eb12a7a0c3dd2e "${CRISPEMBED_SOURCE:-}")
+embed=$(source_of CrispEmbed 492bb3b2c6417fdcd08f9b1cee9ef15778e2a57e "${CRISPEMBED_SOURCE:-}")
 # The App Store takes libraries only as frameworks, not as single files.
 framework() { # engine, SDK, folder of the library
   name=folio_$1
