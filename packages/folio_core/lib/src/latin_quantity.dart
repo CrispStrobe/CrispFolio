@@ -5,6 +5,14 @@ import 'latin_verbs.dart';
 // Partial quantities only. A long syllable by position does not establish
 // a long vowel. Keys are lemmas, so homographs need not share a marking.
 const _longStems = {
+  // Joined compounds of modī. Fold i/j only for matching, so the
+  // preview keeps the edition's spelling of hujuscemodi and similar forms.
+  'hujuscemodi': 'hūiuscemodī',
+  'huiusmodi': 'hūiusmodī',
+  'ejusmodi': 'ēiusmodī',
+  'istiusmodi': 'istīusmodī',
+  'cujusmodi': 'cūiusmodī',
+  'cuiuscemodi': 'cūiuscemodī',
   'lux': 'lū',
   'lumen': 'lū',
   'nomen': 'nōm',

@@ -2,6 +2,42 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Philippi distinguishes a plural city name from the genitive of Philip', () {
+    final readings = latinReadings('Philippi');
+    expect(latinNameHints(readings, 'en').map((h) => h.lemma), ['Philippus', 'Philippi']);
+    for (final (word, lemma, article) in [
+      ('Philippe', 'Philippus', '038089'),
+      ('Philippos', 'Philippi', '038085'),
+      ('Philippis', 'Philippi', '038085'),
+      ('Iob', 'Job', null),
+      ('Zachariæ', 'Zacharias', '054725'),
+      ('Bethleem', 'Bethlehem', '006278'),
+      ('Naphthali', 'Nephthali', null),
+      ('Pilato', 'Pilatus', '039105'),
+      ('Noe', 'Noë', '033433'),
+    ]) {
+      for (final language in ['en', 'de', 'fr']) {
+        final hint = latinWordHints(word, language, latinReadings(word)).single;
+        expect((hint.lemma, hint.article), (lemma, article), reason: word);
+      }
+    }
+    expect(
+      latinReadings('Philippis').where((r) => r.pos == 'name').map((r) => r.features),
+      unorderedEquals(['Case=Loc|Number=Plur', 'Case=Abl|Number=Plur', 'Case=Dat|Number=Plur']),
+    );
+    expect(
+      latinWordHints('Philippi', 'en', readings, morphology: 'Case=Gen|Number=Sing').single.lemma,
+      'Philippus',
+    );
+    expect(
+      latinWordHints('Philippi', 'en', readings, morphology: 'Case=Nom').single.lemma,
+      'Philippi',
+    );
+    expect(latinWordHints('Philippi', 'en', readings, morphology: 'Case=Acc'), hasLength(2));
+    expect(latinNameHints(latinReadings('Judæ'), 'en', morphology: 'Case=Gen'), hasLength(2));
+    expect(latinNameHints(latinReadings('Eliam'), 'en', morphology: 'Case=Acc'), hasLength(2));
+  });
+
   test('group names use their inflected forms and plural dictionary entries', () {
     for (final (form, lemma, article) in [
       ('pharisæorum', 'pharisaeus', '038019'),

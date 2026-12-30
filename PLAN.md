@@ -32,7 +32,7 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
-- [ ] Review the remaining [sentence gloss gaps](docs/LATIN_WORDS.md#sentence-glosses), starting with *hujuscemodi*, *Abner*, *Job* and *Zacharias*. Test the [Lebanon and frankincense readings](docs/LATIN_WORDS.md#lebanon-and-frankincense) outside the Sirach development examples and evaluate *levi* on independent prose.
+- [ ] Review the remaining [sentence gloss gaps](docs/LATIN_WORDS.md#sentence-glosses), starting with *Joakim*, *Aman*, *Aser*, *Eleazar* and *Sichem*. Check city and personal names against independent passages, including the plural forms of *Philippi*. Test the [Lebanon and frankincense readings](docs/LATIN_WORDS.md#lebanon-and-frankincense) outside the Sirach development examples and evaluate *levi* on independent prose.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Check [biblical name hints](docs/LATIN_WORDS.md#biblical-names) on independently annotated passages, especially where common nouns share the same spelling. Check whether noun and adjective choices for *Iudaeus* and the plural cues for *maria* generalize beyond the Vulgate. Include coordinated personal names and punctuation variants in the next sample.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.

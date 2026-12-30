@@ -240,11 +240,115 @@ const _names = <String, (String, String, String, String?)>{
   ),
   'Bethel': ('Bethel, a place', 'Bet-El, Ort', 'Béthel, lieu', null),
   'Jericho': ('Jericho, a city', 'Jericho, Stadt', 'Jéricho, ville', '024028'),
+  'Abner': ('Abner, a personal name', 'Abner, Personenname', 'Abner, nom de personne', null),
+  'Job': ('Job, a personal name', 'Ijob, Personenname', 'Job, nom de personne', null),
+  'Zacharias': (
+    'Zechariah, a personal name',
+    'Zacharias, Personenname',
+    'Zacharie, nom de personne',
+    '054725',
+  ),
+  'Jehu': ('Jehu, a personal name', 'Jehu, Personenname', 'Jéhu, nom de personne', null),
+  'Jojada': ('Jehoiada, a personal name', 'Jojada, Personenname', 'Joad, nom de personne', null),
+  'Josias': ('Josiah, a personal name', 'Joschija, Personenname', 'Josias, nom de personne', null),
+  'Mardochæus': (
+    'Mordecai, a personal name',
+    'Mordechai, Personenname',
+    'Mardochée, nom de personne',
+    null,
+  ),
+  'Pilatus': (
+    'Pilate, a personal name',
+    'Pilatus, Personenname',
+    'Pilate, nom de personne',
+    '039105',
+  ),
+  'Sadoc': ('Zadok, a personal name', 'Zadok, Personenname', 'Sadoc, nom de personne', null),
+  'Abimelech': (
+    'Abimelech, a personal name',
+    'Abimelech, Personenname',
+    'Abimélek, nom de personne',
+    null,
+  ),
+  'Asa': ('Asa, a personal name', 'Asa, Personenname', 'Asa, nom de personne', null),
+  'Abram': ('Abram, a personal name', 'Abram, Personenname', 'Abram, nom de personne', null),
+  'Demetrius': (
+    'Demetrius, a personal name',
+    'Demetrios, Personenname',
+    'Démétrios, nom de personne',
+    '014826',
+  ),
+  'Joram': ('Jehoram, a personal name', 'Joram, Personenname', 'Joram, nom de personne', null),
+  'Sara': ('Sarah, a personal name', 'Sara, Personenname', 'Sara, nom de personne', '044845'),
+  'Sarai': ('Sarai, a personal name', 'Sarai, Personenname', 'Saraï, nom de personne', null),
+  'Semei': ('Shimei, a personal name', 'Schimi, Personenname', 'Shiméï, nom de personne', null),
+  'Asaph': ('Asaph, a personal name', 'Asaf, Personenname', 'Asaph, nom de personne', null),
+  'Holofernes': (
+    'Holofernes, a personal name',
+    'Holofernes, Personenname',
+    'Holopherne, nom de personne',
+    null,
+  ),
+  'Philippus': (
+    'Philip, a personal name',
+    'Philippus, Personenname',
+    'Philippe, nom de personne',
+    '038089',
+  ),
+  'Roboam': (
+    'Rehoboam, a personal name',
+    'Rehabeam, Personenname',
+    'Roboam, nom de personne',
+    null,
+  ),
+  'Noë': ('Noah, a personal name', 'Noach, Personenname', 'Noé, nom de personne', '033433'),
+  'Philippi': (
+    'Philippi, a city in Macedonia',
+    'Philippi, Stadt in Makedonien',
+    'Philippes, ville de Macédoine',
+    '038085',
+  ),
+  'Bethlehem': ('Bethlehem, a town', 'Betlehem, Stadt', 'Bethléem, ville', '006278'),
+  'Basan': ('Bashan, a region', 'Baschan, Gebiet', 'Bashân, région', null),
+  'Gabaa': ('Gibeah, a place', 'Gibea, Ort', 'Guibéa, lieu', null),
+  'Madian': (
+    'Midian, a person, people or land',
+    'Midian, Person, Volk oder Land',
+    'Madian, personne, peuple ou pays',
+    null,
+  ),
+  'Edom': (
+    'Edom, a person, people or land',
+    'Edom, Person, Volk oder Land',
+    'Édom, personne, peuple ou pays',
+    null,
+  ),
+  'Nephthali': (
+    'Naphtali, a person or tribe',
+    'Naftali, Person oder Stamm',
+    'Nephtali, personne ou tribu',
+    null,
+  ),
+  'Simeon': (
+    'Simeon, a person or tribe',
+    'Simeon, Person oder Stamm',
+    'Siméon, personne ou tribu',
+    null,
+  ),
+  'Zabulon': (
+    'Zebulun, a person or tribe',
+    'Sebulon, Person oder Stamm',
+    'Zabulon, personne ou tribu',
+    null,
+  ),
 };
 final _nameIndex = {for (final entry in _names.entries) fold(entry.key, 'la'): entry};
 
 LatinHint? _nameHint(String lemma, String language) {
   final key = switch (fold(lemma, 'la')) {
+    'isaia' => 'isaias',
+    'naphthali' => 'nephthali',
+    'bethleem' => 'bethlehem',
     'ismahel' => 'ismael',
     'ionathan' => 'ionathas',
     final other => other,
@@ -270,12 +374,24 @@ List<LatinHint> latinNameHints(
   String language, {
   String? pos,
   String? lemma,
+  String? morphology,
 }) {
   if ((pos ?? readings.firstOrNull?.pos) != 'name') return const [];
-  final names = lemma == null
-      ? readings.where((r) => r.pos == 'name').map((r) => r.lemma)
-      : [lemma];
-  return {for (final name in names) ?_nameHint(name, language)}.toList();
+  if (lemma != null) return [?_nameHint(lemma, language)];
+  var names = readings.where((r) => r.pos == 'name');
+  // A supplied genitive singular distinguishes Philip from Philippi.
+  // Leave indeclinables and conflicting or incomplete evidence unresolved.
+  if (morphology != null && morphology.isNotEmpty) {
+    final supplied = morphology
+        .split('|')
+        .where((f) => f.startsWith('Case=') || f.startsWith('Number='))
+        .toSet();
+    final matches = names.where(
+      (r) => r.features.isEmpty || r.features.split('|').toSet().containsAll(supplied),
+    );
+    if (matches.isNotEmpty) names = matches;
+  }
+  return {for (final name in names) ?_nameHint(name.lemma, language)}.toList();
 }
 
 const _ordinals = <String, (String, String, String, String?)>{
@@ -523,6 +639,16 @@ const _glosses = <String, (String, String, String, String?)>{
     '022801',
   ),
   'odibilis': ('hateful, detestable', 'verhasst, abscheulich', 'odieux, détestable', '034543'),
+  'huiuscemodi': ('of this kind', 'von dieser Art', 'de ce genre', '023577'),
+  'eiusmodi': ('of that kind, such', 'derartig, solch', 'de cette sorte, tel', '017430'),
+  'istiusmodi': ('of that kind', 'von jener Art', 'de cette sorte', '027814'),
+  'cuiusmodi': ('of what kind', 'von welcher Art', 'de quel genre', '013519'),
+  'cuiuscemodi': (
+    'of whatever kind',
+    'von welcher Art auch immer',
+    'de quelque genre que ce soit',
+    '013517',
+  ),
   'huiusmodi': ('of this kind', 'von dieser Art', 'de ce genre', '023578'),
   'gazophylacium': (
     'treasury, offering box',
@@ -683,6 +809,7 @@ const latinAmbiguousVerbs = {'dico', 'lego', 'appello', 'volo'};
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
+  'isaiahCitation': ('Isaia', 'Isaiah', 'Jesaja', 'Isaïe', '027754'),
   'incense': ('libanus', 'frankincense', 'Weihrauch', 'encens', '029085'),
   'baalDeity': ('Baal', 'Baal, a deity', 'Baal, Gottheit', 'Baal, divinité', '005769'),
   'levisLight': ('lĕvis', 'light, slight', 'leicht, gering', 'léger, faible', '029057'),
@@ -738,6 +865,10 @@ List<LatinHint> latinClassHints(String word, String lemma, String? pos, String l
   final key = fold(lemma, 'la');
   if (key == 'mare' && fold(word, 'la') == 'maria' && (pos == 'noun' || pos == null)) {
     return _localizedSenses(['mariaSeas'], language);
+  }
+  // The Index Thomisticus also tags Isaiae in verse citations as NOUN.
+  if (pos == 'noun' && key == 'isaia' && fold(word, 'la') == 'isaiae') {
+    return _localizedSenses(['isaiahCitation'], language);
   }
   if (pos == 'noun' && key == 'libanus') return _localizedSenses(['incense'], language);
   if (pos == 'noun' && key == 'baal') return _localizedSenses(['baalDeity'], language);
@@ -800,7 +931,7 @@ List<LatinHint> latinWordHints(
   String? morphology,
 }) {
   final surface = fold(word, 'la');
-  final names = latinNameHints(readings, language, pos: pos, lemma: lemma);
+  final names = latinNameHints(readings, language, pos: pos, lemma: lemma, morphology: morphology);
   if (lemma != null) {
     final specific = latinClassHints(word, lemma, pos, language);
     if (specific.isNotEmpty) return specific;
@@ -817,7 +948,12 @@ List<LatinHint> latinWordHints(
         if (pos == null || r.pos == pos) ...latinClassHints(word, r.lemma, r.pos, language),
     };
     if (specific.isNotEmpty) {
-      final alternatives = latinNameHints(readings, language, pos: pos ?? 'name');
+      final alternatives = latinNameHints(
+        readings,
+        language,
+        pos: pos ?? 'name',
+        morphology: morphology,
+      );
       return names.isEmpty ? [...specific, ...alternatives] : [...names, ...specific];
     }
   }
