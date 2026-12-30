@@ -1,0 +1,46 @@
+import unittest
+from close_etext_gaps import reconcile, quality_gate, page_text, staged_variant, script_stats
+
+class EtextGapsTest(unittest.TestCase):
+    def row(self, path, lang="ar", source="edition", fmt="pdf"):
+        return dict(id=path, path=path, author="farabi", work="city", source=source,
+                    language=lang, format=fmt, bytes=123, licence="LicenseRef-Public-Domain")
+
+    def test_exact_edition_and_script(self):
+        pdf = self.row("authors/scan.pdf")
+        different_source = self.row("authors/different.txt", source="different", fmt="txt")
+        translation = self.row("authors/translation.txt", lang="la", fmt="txt")
+        results = reconcile([pdf, different_source, translation], {"authors/translation.txt"},
+                            {"authors/scan.pdf", "authors/different.txt", "authors/translation.txt",
+                             "authors/orphan.txt"})
+        self.assertEqual([r["status"] for r in results],
+                         ["scan-only", "text-candidate-unmapped", "reader-mapped", "uncatalogued-author-payload"])
+        paired = self.row("authors/paired.txt", fmt="txt")
+        self.assertEqual(reconcile([pdf, paired], set())[0]["status"], "scan-with-text-candidate")
+
+    def test_missing_payload(self):
+        row = self.row("authors/scan.pdf")
+        self.assertEqual(reconcile([row], set(), set())[0]["status"], "missing-payload")
+
+    def test_quality_flags_and_script(self):
+        text = "الفارابي " * 200
+        self.assertGreater(script_stats(text, "ar")["target"], 1000)
+        self.assertEqual(script_stats(text, "he")["target"], 0)
+        pages = [dict(page=n, status="candidate", text=text, **script_stats(text, "ar"))
+                 for n in range(1, 21)]
+        self.assertTrue(quality_gate(pages, "ar")["pass_gate"])
+        pages[7]["status"] = "review"
+        self.assertFalse(quality_gate(pages, "ar")["pass_gate"])
+        self.assertIn("[Scan page 8; OCR needs review]", page_text(pages))
+
+    def test_new_variant_retains_source_not_pdf(self):
+        original = dict(self.row("authors/scan.pdf"), sha256="a"*64)
+        v = staged_variant(original, "authors/ar-page-ocr.txt", "الفارابي", {"pass_gate": True})
+        self.assertEqual(v["format"], "txt")
+        self.assertEqual(v["derived_from_sha256"], "a"*64)
+        self.assertEqual(v["source"], original["source"])
+        self.assertEqual(v["bytes"], len("الفارابي".encode()))
+        self.assertNotEqual(v["id"], original["id"])
+
+if __name__ == "__main__":
+    unittest.main()

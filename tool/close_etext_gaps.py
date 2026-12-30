@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Audit the entire pinned source catalogue, and transcribe cleared printed PDFs.
+
+Never replace source scans or silently promote incomplete/rights-held witnesses.
+The first extraction tranche is the seven explicitly cleared historical scans.
+Only printed witnesses are eligible for automatic OCR publication; manuscript
+transcriptions require a different, evaluated pipeline.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import unicodedata
+
+REPO = "cstr/crispfolio-sources"
+PD = "LicenseRef-Public-Domain"
+PDM = "https://creativecommons.org/publicdomain/mark/1.0"
+ROOT = Path(__file__).resolve().parents[1]
+TABLES = ("authors", "works", "sources", "variants")
+TEXT_FORMATS = {"txt", "text", "xml", "tei", "html", "htm", "md", "epub", "json", "jsonl", "tsv", "csv"}
+SCAN_FORMATS = {"pdf", "djvu", "djv", "tif", "tiff", "jpg", "jpeg", "png", "webp"}
+OPEN_LICENCES = {PD, "CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0"}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_rows(path):
+    with Path(path).open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def write_rows(path, rows):
+    with Path(path).open("w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def key(row):
+    return row["author"], row["work"], row["source"], row.get("language", "und")
+
+
+def fmt(row):
+    return str(row.get("format") or Path(row["path"]).suffix[1:]).lower()
+
+
+def reader_paths(root):
+    paths = set()
+    for file in (root / "packages/folio_import/lib/src/works").glob("*.g.dart"):
+        for line in file.read_text(encoding="utf-8").splitlines():
+            cells = line.split("\t")
+            if len(cells) >= 7 and cells[6].startswith("authors/"):
+                paths.add(cells[6].split("|")[0])
+    return paths
+
+
+def reconcile(variants, reader, tree_paths=None):
+    """Classify every variant, preserving exact source and language boundaries."""
+    text_by_edition = defaultdict(list)
+    for row in variants:
+        if fmt(row) in TEXT_FORMATS and row.get("bytes", 0) > 0:
+            text_by_edition[key(row)].append(row)
+    result = []
+    for row in variants:
+        path, kind = row["path"], fmt(row)
+        if tree_paths is not None and path not in tree_paths:
+            status = "missing-payload"
+        elif kind in SCAN_FORMATS:
+            siblings = text_by_edition[key(row)]
+            status = "scan-with-text-candidate" if siblings else "scan-only"
+        elif kind in TEXT_FORMATS:
+            status = "reader-mapped" if path in reader else "text-candidate-unmapped"
+        else:
+            status = "other-format-review"
+        result.append(dict(status=status, path=path, id=row["id"], author=row["author"],
+                           work=row["work"], source=row["source"], language=row.get("language"),
+                           format=kind, licence=row.get("licence"), bytes=row.get("bytes"),
+                           related_texts=[r["path"] for r in text_by_edition[key(row)]]
+                           if kind in SCAN_FORMATS else []))
+    if tree_paths is not None:
+        known = {r["path"] for r in variants}
+        for path in sorted(tree_paths - known):
+            if path.startswith("authors/"):
+                result.append(dict(status="uncatalogued-author-payload", path=path))
+    return result
+
+
+def normalized(text):
+    text = unicodedata.normalize("NFC", text)
+    return "\n".join(line.rstrip() for line in text.replace("\r", "").split("\n")).strip()
+
+
+def script_stats(text, language):
+    letters = [c for c in text if c.isalpha()]
+    target = {"ar": "ARABIC", "he": "HEBREW", "de": "LATIN", "la": "LATIN",
+              "en": "LATIN", "fr": "LATIN"}.get(language)
+    wanted = sum(target is None or target in unicodedata.name(c, "") for c in letters)
+    latin = sum("LATIN" in unicodedata.name(c, "") for c in letters)
+    bad = sum(c == "\ufffd" or unicodedata.category(c) in {"Co", "Cs"} for c in text)
+    return dict(letters=len(letters), target=wanted, latin=latin, bad=bad)
+
+
+def viable(stats, language, *, mixed=True):
+    # Front matter in Latin-script languages occurs in some Arabic/Hebrew editions.
+    # Require the primary script at *edition* level below, not on every page.
+    recognized = stats["target"]
+    if mixed and language in {"ar", "he"}:
+        recognized += stats["latin"]
+    return (stats["letters"] >= 40 and recognized >= .75 * stats["letters"]
+            and stats["bad"] == 0)
+
+
+def command(*args, **kwargs):
+    return subprocess.run(args, check=True, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, timeout=180, **kwargs).stdout
+
+
+def page_ocr(pdf, page, lang, root):
+    stem = root / f"page-{page:05d}"
+    command("pdftoppm", "-f", str(page), "-l", str(page), "-r", "300", "-gray",
+            "-singlefile", "-png", str(pdf), str(stem))
+    # Keep both the reading text and word confidence from the same recognition pass.
+    import os
+    env = dict(os.environ, OMP_THREAD_LIMIT="1")
+    command("tesseract", str(stem) + ".png", str(stem), "-l", lang,
+            "--psm", "3", "txt", "tsv", env=env)
+    text = normalized(stem.with_suffix(".txt").read_text(encoding="utf-8"))
+    with stem.with_suffix(".tsv").open(encoding="utf-8") as f:
+        words = [(float(r["conf"]), len(r["text"])) for r in csv.DictReader(f, delimiter="\t")
+                 if r.get("text", "").strip() and float(r["conf"]) >= 0]
+    confidence = round(sum(c * n for c, n in words) / max(1, sum(n for _, n in words)), 1)
+    for path in (stem.with_suffix(".png"), stem.with_suffix(".txt"), stem.with_suffix(".tsv")):
+        path.unlink()
+    return text, confidence
+
+
+def extract(pdf, language, workers=4):
+    info = command("pdfinfo", str(pdf)).decode("utf-8", errors="replace")
+    pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M)[1])
+    raw = command("pdftotext", "-enc", "UTF-8", str(pdf), "-").decode("utf-8")
+    layers = raw.split("\f")
+    if len(layers) == pages + 1 and not layers[-1].strip():
+        layers.pop()
+    if len(layers) != pages:
+        layers = [command("pdftotext", "-f", str(i), "-l", str(i), "-enc", "UTF-8",
+                          str(pdf), "-").decode("utf-8").replace("\f", "") for i in range(1, pages + 1)]
+    languages = {"ar": "ara+deu+eng", "he": "heb+deu+eng", "de": "deu+frk+eng", "la": "lat+eng"}
+    lang = languages.get(language, "eng")
+    with tempfile.TemporaryDirectory() as tmp:
+        def extract_one(item):
+            i, layer = item
+            text = normalized(layer)
+            stats = script_stats(text, language)
+            if viable(stats, language, mixed=False) and stats["target"] >= 150:
+                return dict(page=i, method="pdf-text-layer", confidence=None, text=text,
+                            status="candidate", **stats)
+            try:
+                text, confidence = page_ocr(pdf, i, lang, Path(tmp))
+            except (subprocess.SubprocessError, OSError, ValueError) as err:
+                return dict(page=i, method="ocr", confidence=None, text="", status="failed",
+                            error=type(err).__name__, **script_stats("", language))
+            stats = script_stats(text, language)
+            status = "candidate" if viable(stats, language) and confidence >= 65 else "review"
+            return dict(page=i, method="tesseract", confidence=confidence, text=text, status=status, **stats)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            result = list(pool.map(extract_one, enumerate(layers, 1)))
+    return result
+
+
+def quality_gate(pages, language):
+    """Conservative screening, NOT a proofread transcription or CER evaluation."""
+    count = len(pages)
+    good = sum(p["status"] == "candidate" for p in pages)
+    letters = sum(p["letters"] for p in pages)
+    primary = sum(p["target"] for p in pages)
+    suspect = [p["page"] for p in pages if p["status"] != "candidate"]
+    # Blank covers are allowed only at the beginning/end; interior silent gaps
+    # cannot be called a complete e-text. Require every interior page to pass.
+    interior = [p for p in pages[2:-2] if p["status"] != "candidate"]
+    return dict(pages=count, candidate_pages=good, review_pages=suspect,
+                primary_script_letters=primary, letters=letters,
+                pass_gate=bool(count and good / count >= .95 and not interior
+                               and primary >= 1000 and primary >= .50 * letters
+                               and not any(p["status"] == "failed" for p in pages)))
+
+
+def page_text(pages):
+    return "\n\n".join(
+        f"[Scan page {p['page']}" + ("; OCR needs review]" if p["status"] != "candidate" else "]")
+        + "\n" + (p["text"] or "[No text recognised — check scan]") for p in pages) + "\n"
+
+
+def staged_variant(old, path, text, quality):
+    data = text.encode("utf-8")
+    variant = Path(path).stem
+    return dict(old, id="/".join([old["author"], old["work"], old["source"], variant]),
+                variant=variant, path=path, format="txt", bytes=len(data), sha256=sha(data),
+                quality="Unproofread machine transcription; page-indexed; automated screening only",
+                notes="Derived from exact rights-cleared scan " + old["path"]
+                      + "; source SHA-256 " + old["sha256"]
+                      + "; scan page labels are image indices, not printed pagination.",
+                derived_from=old["path"], derived_from_sha256=old["sha256"],
+                page_coverage=quality)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=Path("gap-report"))
+    parser.add_argument("--revision")
+    parser.add_argument("--extract", action="store_true")
+    parser.add_argument("--publish", action="store_true",
+                        help="Publish only passing text derivatives; never publish review failures")
+    parser.add_argument("--workers", type=int, default=4)
+    args = parser.parse_args()
+    if args.publish and not args.extract:
+        parser.error("--publish requires --extract")
+    from huggingface_hub import HfApi, hf_hub_download, CommitOperationAdd
+    api = HfApi()
+    revision = args.revision or api.dataset_info(REPO).sha
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    def download(path):
+        return Path(hf_hub_download(REPO, path, repo_type="dataset", revision=revision))
+
+    tables = {name: read_rows(download(f"catalog/{name}.jsonl")) for name in TABLES}
+    full_tree = set(api.list_repo_files(REPO, repo_type="dataset", revision=revision))
+    gaps = reconcile(tables["variants"], reader_paths(ROOT), full_tree)
+    write_rows(args.out / "gaps.jsonl", gaps)
+    summary = dict(revision=revision, counts=dict(Counter(r["status"] for r in gaps)),
+                   total_variants=len(tables["variants"]), pdfs=sum(fmt(r) == "pdf" for r in tables["variants"]))
+    print("GAP AUDIT", json.dumps(summary, ensure_ascii=False), flush=True)
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    if not args.extract:
+        return
+
+    registry = json.loads((ROOT / "tool/historical_islamic_works.json").read_text())
+    # New external witnesses are acquired separately after item-level rights checks.
+    candidates = {r["path"]: r for r in registry["documents"]}
+    by_path = {r["path"]: r for r in tables["variants"]}
+    planned = sorted(candidates.values(), key=lambda r: (not r["source"].startswith("dieterici"), r["path"]))
+    staged = []
+    reports = []
+    for item in planned:
+        path = item["path"]
+        old = by_path.get(path)
+        # Exact byte and rights evidence from the repo's audited registry.
+        if (not old or item["rights_uri"] != PDM or old.get("licence") != PD
+                or old.get("sha256") != item["sha256"] or old.get("bytes") != item["bytes"]):
+            reports.append(dict(path=path, status="rights-or-catalogue-hold"))
+            continue
+        if item["identifier"].startswith("mscodex"):
+            reports.append(dict(path=path, status="handwritten-manuscript-review"))
+            continue
+        target = path.removesuffix("-facsimile.pdf") + "-page-ocr.txt"
+        if target in by_path or target in full_tree:
+            reports.append(dict(path=path, status="already-derived-or-path-collision"))
+            continue
+        print("EXTRACT", path, flush=True)
+        pdf = download(path)
+        if sha(pdf.read_bytes()) != old["sha256"]:
+            raise ValueError(f"PDF digest mismatch: {path}")
+        pages = extract(pdf, item["language"], args.workers)
+        quality = quality_gate(pages, item["language"])
+        output = args.out / target
+        output.parent.mkdir(parents=True, exist_ok=True)
+        text = page_text(pages)
+        output.write_text(text, encoding="utf-8")
+        page_audit = output.with_suffix(".pages.json")
+        page_audit.write_text(json.dumps([dict((k, v) for k, v in p.items() if k != "text")
+                                          for p in pages], ensure_ascii=False, indent=2))
+        variant = staged_variant(old, target, text, quality)
+        report = dict(path=path, target=target, status="screened" if quality["pass_gate"] else "needs-ocr-review",
+                      quality=quality, sha256=variant["sha256"], bytes=variant["bytes"])
+        reports.append(report)
+        print("EXTRACTION", json.dumps(report, ensure_ascii=False), flush=True)
+        (args.out / "extractions.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2))
+        if quality["pass_gate"]:
+            staged.append((variant, output, page_audit))
+    (args.out / "extractions.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2))
+    if not args.publish or not staged:
+        print("PUBLISHABLE", len(staged), flush=True)
+        return
+    # Publish only derived variants of existing sources, in one optimistic-lock
+    # commit. Author/work/source/translation identity does not change.
+    parent = api.dataset_info(REPO).sha
+    if parent != revision:
+        raise RuntimeError("Dataset changed; rerun against the new snapshot (no publication made)")
+    manifests = read_rows(download("manifest.jsonl"))
+    by_manifest = {r["variant"]["path"]: r for r in manifests}
+    operations = []
+    for variant, output, page_audit in staged:
+        origin = by_manifest[variant["derived_from"]]
+        manifests.append(dict(origin, id=variant["id"], variant=variant))
+        tables["variants"].append(variant)
+        operations.append(CommitOperationAdd(path_in_repo=variant["path"], path_or_fileobj=output))
+        operations.append(CommitOperationAdd(path_in_repo="audit/pdf-etext-pages/" + variant["sha256"] + ".json",
+                                             path_or_fileobj=page_audit))
+    for name, rows in (("catalog/variants.jsonl", tables["variants"]), ("manifest.jsonl", manifests)):
+        local = args.out / Path(name).name
+        write_rows(local, sorted(rows, key=lambda x: x["id"]))
+        operations.append(CommitOperationAdd(path_in_repo=name, path_or_fileobj=local))
+    receipt = args.out / "published-receipt.json"
+    receipt.write_text(json.dumps(dict(parent=revision, variants=[v for v, _, _ in staged],
+                                       reports=reports), ensure_ascii=False, indent=2))
+    operations.append(CommitOperationAdd(path_in_repo="audit/pdf-etext-" + sha(receipt.read_bytes()) + ".json",
+                                         path_or_fileobj=receipt))
+    commit = api.create_commit(REPO, repo_type="dataset", operations=operations, parent_commit=parent,
+                               commit_message="Add screened page-indexed e-texts from cleared historical PDFs")
+    print("PUBLISHED", commit.oid, "variants", len(staged), flush=True)
+
+
+if __name__ == "__main__":
+    main()
