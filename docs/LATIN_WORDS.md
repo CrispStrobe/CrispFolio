@@ -313,13 +313,14 @@ Nearby names, titles and direct address can favour the person. A maritime
 setting alone cannot rule out a personal name. Use the
 [sentence menu](#sentence-study) to change a suggestion.
 
-All nine CIRCSE tokens now rank *mare* first. Their first case is
-still nominative. The words elsewhere in the edition give no evidence
-for accusative over nominative. Both cases remain available. These
+All nine CIRCSE tokens now rank *mare* first. The [neuter plural
+case check](#neuter-plural-case) puts accusative first twice, in
+*regentem maria* and *maria superauit*. The other seven still open
+on nominative. Both cases remain available. These
 examples informed the fallback. Run `dart tool/latin_phrase_eval.dart maria`
 with the 14 development files and the CIRCSE test file. Across the 15
 files the first lemma matches 62 of 62 times and the first lemma with
-case, gender and number matches 50 of 62 times.
+case, gender and number matches 52 of 62 times.
 
 In a separate check using the reader's TEI importer, *mare* came first
 for 14 of 15 spellings in [Virgil's Aeneid](https://github.com/PerseusDL/canonical-latinLit/blob/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml)
@@ -327,6 +328,52 @@ and the single instance in [Lucan's Civil War](https://github.com/PerseusDL/cano
 The capitalized *Maria* in Aeneid 6.351 still opens on the name.
 These are manually reviewed lemma checks. The first readings of all
 54 Vulgate occurrences stayed unchanged.
+
+### Neuter plural case
+
+In *verba dedit*, the singular verb makes an accusative plural object
+more likely. In *verba manent*, the plural verb allows a nominative
+subject. Sentence and word study can now order the same spelling
+differently within one passage. The case rule only reorders two
+readings of the same neuter plural noun. It preserves the other
+analyses, the written text and the shared vowel preview.
+
+The reader checks for prepositions that take the accusative, including
+when one agreeing modifier intervenes. It also checks nearby active
+verbs, infinitives and singular present participles. A third-person
+plural verb within three words can cancel the verb cue. For instance,
+in *fata subire volunt*, the subject of *volunt* can be *fata*.
+The check stops at punctuation and passage boundaries. A token-aligned
+CrispNLP prediction can still change the order.
+
+Run the following command on local UD Latin r2.14 files. The annotation
+selects nominative and accusative neuter plural nouns for scoring. Only
+the written tokens enter the reader. Each match requires the first
+reading to agree on lemma, case, number and gender. The comparison
+is between isolated lookup and passage study without a syntax model.
+
+```sh
+dart tool/latin_phrase_eval.dart --neuter-plurals --show-regressions /path/to/ud-latin/*-test.conllu
+```
+
+| UD files | Nominative before → after | Accusative before → after | Combined before → after |
+|---|---:|---:|---:|
+| CIRCSE test | 102 → 102 / 136 | 0 → 99 / 372 | 102 → 201 / 508 |
+| Perseus test | 28 → 28 / 41 | 0 → 53 / 136 | 28 → 81 / 177 |
+| Other four tests | 62 → 62 / 100 | 0 → 45 / 256 | 62 → 107 / 356 |
+| Four development files and Perseus train | 135 → 135 / 158 | 0 → 77 / 403 | 135 → 212 / 561 |
+| Four remaining training files | 1,205 → 1,202 / 1,566 | 0 → 510 / 2,191 | 1,205 → 1,712 / 3,757 |
+
+The other four treebanks are ITTB, LLCT, PROIEL and UDante.
+The first four rows informed these case rules. The last row uses the
+remaining training splits to check the rules after development. No
+model was fitted for this comparison. The gain of 507 exact matches
+in that row includes three lost nominative matches. In ITTB,
+*ultra* modifies the clause in *non essent ultra remedia* and the
+reader treats it as a preposition. In PROIEL the governing plural
+verbs for *spatia* and *podia* lie beyond the local window. These
+counts measure a narrow ambiguity in nouns and do not estimate accuracy for
+Latin grammar overall.
 
 ### Checking biblical name hints
 

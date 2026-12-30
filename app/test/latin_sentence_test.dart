@@ -264,6 +264,19 @@ void main() {
     expect((await shelf.open('book')).passageText(0), source);
   });
 
+  testWidgets('offline sentence study ranks the same neuter plural by its role', (tester) async {
+    const source = 'Verba dedit, verba manent.';
+    final shelf = await _open(tester, _Offline(), source, 0);
+    final forms = tester
+        .widgetList<Text>(find.textContaining('verbum · noun'))
+        .map((w) => w.data!)
+        .toList();
+    expect(forms, hasLength(2));
+    expect(forms.first, startsWith('verbum · noun · accusative, plural, neuter'));
+    expect(forms.last, startsWith('verbum · noun · nominative, plural, neuter'));
+    expect((await shelf.open('book')).passageText(0), source);
+  });
+
   testWidgets('two identical tokens in one sentence get distinct local readings', (tester) async {
     const source = 'Ligna Setim et de Setim.';
     final shelf = await _open(tester, _Offline(), source, 1);

@@ -6,8 +6,9 @@ const PREFIX = 'crispfolio-' + SCOPE + '|';
 // A manual reload alternates between two names so a failed refresh can
 // never overwrite the live shell, even when both builds have the same hash.
 const RELOAD = self.location?.search;
-const HARD_RELOAD = RELOAD === '?reload=1' || RELOAD === '?reload=0';
-const CACHE_NAME = PREFIX + CACHE_VERSION + (RELOAD === '?reload=1' ? '|fresh' : '');
+const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
+const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
+const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
 const INTEGRITY = /*__CRISPFOLIO_INTEGRITY__*/ {};
 const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
   './',
@@ -66,6 +67,16 @@ self.addEventListener('install', event => {
   // An old reader can still be editing a transcription or using deferred
   // modules. Switch versions together once those tabs have closed.
 });
+
+// Only the explicit recovery window can promote its verified waiting worker.
+// Subsequent automatic checks of the same script still wait for open readers.
+if (RESET) {
+  self.addEventListener('message', event => {
+    if (event.data === RELOAD && event.source?.url.startsWith(SCOPE + 'readings/update/')) {
+      event.waitUntil(self.skipWaiting());
+    }
+  });
+}
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

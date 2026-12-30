@@ -125,6 +125,8 @@ try {
   }
   console.log('Both worker entry points match', commit);
   await tap('Settings', 'tab');
+  await expectText('Hard reset');
+  await expectText(version.gitHash);
   await page.mouse.move(640, 625);
   for (let i = 0; i < 6 && !(await tree()).includes('Model catalogue'); i++) {
     await page.mouse.wheel(0, 360);
@@ -201,7 +203,7 @@ try {
   await newProfile();
   const missingFonts = new Set();
   page.on('request', request => {
-    if (/\/fallback-fonts\/notosans(sc|tc|hk|kr)\//.test(request.url())) {
+    if (/\/fallback-fonts\/notosans(sc|tc|hk|kr|jp)\//.test(request.url())) {
       missingFonts.add(request.url());
     }
   });
@@ -241,8 +243,10 @@ try {
   await expectText('Choose edition for column 2');
   assert.ok(!(await tree()).includes('Download and compare'));
   // Exercise the menus without a network after the saved pair reopens.
-  assert.ok(await page.evaluate(() => performance.getEntriesByType('resource')
-    .some(entry => entry.name.endsWith('/assets/fonts/EditionTitles.ttf'))));
+  for (const asset of ['EditionTitles.ttf', 'EditionKanaHangul.ttf']) {
+    assert.ok(await page.evaluate(file => performance.getEntriesByType('resource')
+      .some(entry => entry.name.endsWith('/assets/fonts/' + file)), asset), asset);
+  }
   await page.context().setOffline(true);
   try {
     await checkHeadings();
@@ -352,6 +356,8 @@ try {
   assert.ok(probe.greetings > 0, 'No stale worker started');
   assert.equal(probe.jobs, 0, 'An obsolete worker received user data');
   await tap('Settings', 'tab');
+  await expectText('Hard reset');
+  await expectText(version.gitHash);
   await page.mouse.move(640, 625);
   for (let i = 0; i < 28 && !(await tree()).includes('About CrispFolio and Impressum'); i++) {
     await page.mouse.wheel(0, 420);

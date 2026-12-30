@@ -8,7 +8,10 @@ from pathlib import Path
 import re
 import urllib.request
 
-from mirror_dcgas_arabic import merge, publish
+from mirror_dcgas_arabic import merge
+from mirror_hq_etext import REPO, TABLES, load_jsonl, jsonl
+import os
+import time
 
 REGISTRY = Path(__file__).with_name("indic_pg_b01.json")
 PREFIX = "indic-pg-b01"
@@ -48,7 +51,7 @@ def record(row, data):
     a,w,s = match.groups()
     sid = f"{a}/{w}/{s}"
     credit = row["translator"] + "; Project Gutenberg ebook " + row["id"] + "; " + row["source_url"]
-    shared = dict(licence="Public Domain", tier="B", credit=credit, notes=row["scope"], quality="historical-etext")
+    shared = dict(licence="LicenseRef-Public-Domain", tier="A", credit=credit, notes=row["scope"], quality="historical-etext")
     author_names = {"anonymous":"Anonymous", "vyasa":"Vyāsa", "valmiki":"Vālmīki", "various":"Various authors", "epiphanius-wilson":"Epiphanius Wilson (editor)"}
     work_names = {"dhammapada":"Dhammapada", "bhagavadgita":"Bhagavad Gītā", "jataka":"Jātaka Tales", "ramayana":"Rāmāyaṇa", "mahabharata":"Mahābhārata", "sacred-books-of-the-east-anthology":"Sacred Books of the East (anthology)", "hindu-literature":"Hindu Literature"}
     return dict(
@@ -77,6 +80,10 @@ def restore(output, tables):
     paths = [output / row["path"] for row in registry["entries"]]
     audits = list((output / "audit").glob(PREFIX + "-*.json"))
     if not audits and not any(p.exists() for p in paths):
+        previous = output / "catalog" / "variants.jsonl"
+        expected = {row["path"] for row in registry["entries"]}
+        if previous.is_file() and any(json.loads(line).get("path") in expected for line in previous.read_text(encoding="utf-8").splitlines() if line.strip()):
+            raise ValueError("Previously indexed Indic PG payloads are missing")
         return 0
     if len(audits) != 1 or audits[0].name != PREFIX + "-" + sha(audit) + ".json" or audits[0].read_bytes() != audit:
         raise ValueError("Missing or changed Indic PG audit")
@@ -89,6 +96,60 @@ def restore(output, tables):
     merge(tables, {}, rows)
     return len(rows)
 
+def publish_rows(output, rows, audit):
+    """Atomic merge, including an exact-match correction of the first batch's licence spelling."""
+    from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
+    from huggingface_hub.errors import HfHubHTTPError
+    api = HfApi(token=os.environ["HF_TOKEN"])
+    def remote(path, revision):
+        return Path(hf_hub_download(REPO, path, repo_type="dataset", revision=revision, token=api.token)).read_bytes()
+    for attempt in range(8):
+        rev = api.repo_info(REPO, repo_type="dataset", revision="main").sha
+        existing = set(api.list_repo_files(REPO, repo_type="dataset", revision=rev))
+        tables = {t: load_jsonl(remote("catalog/"+t+".jsonl", rev)) for t in TABLES}
+        manifest = load_jsonl(remote("manifest.jsonl", rev))
+        for rec in rows:
+            # Only correct the exact legacy metadata emitted by this importer.
+            old = {k: dict(rec[k]) for k in TABLES}
+            for k in ("sources", "variants"):
+                old[k].update(licence="Public Domain", tier="B")
+                if tables[k].get(old[k]["id"]) == old[k]:
+                    tables[k][old[k]["id"]] = rec[k]
+            v = old["variants"]
+            old_nested = dict(id=v["id"], author=tables["authors"].get(old["authors"]["id"]), work=tables["works"].get(old["works"]["id"]), source=old["sources"], variant={k:x for k,x in v.items() if k not in ("author","work","source")})
+            if manifest.get(v["id"]) == old_nested:
+                del manifest[v["id"]]
+        merge(tables, manifest, rows)
+        payloads = {f"catalog/{t}.jsonl": jsonl(tables[t]) for t in TABLES}
+        payloads["manifest.jsonl"] = jsonl(manifest)
+        payloads["audit/"+PREFIX+"-"+sha(audit)+".json"] = audit
+        for row in rows:
+            v = row["variants"]
+            data = (output / v["path"]).read_bytes()
+            if len(data) != v["bytes"] or sha(data) != v["sha256"]:
+                raise ValueError("Local payload changed")
+            payloads[v["path"]] = data
+        ops = []
+        for path, data in payloads.items():
+            if path in existing:
+                if remote(path, rev) == data:
+                    continue
+                if path.startswith(("authors/", "audit/")):
+                    raise ValueError("Immutable remote collision: "+path)
+            ops.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
+        try:
+            if ops:
+                rev = api.create_commit(repo_id=REPO, repo_type="dataset", revision="main", parent_commit=rev, operations=ops, commit_message="Publish eight historical Indic Buddhist English e-text editions (PG)").oid
+            break
+        except HfHubHTTPError as err:
+            if attempt == 7 or err.response is None or err.response.status_code not in (409, 412):
+                raise
+            time.sleep(min(60, 5*2**attempt))
+    for path, data in payloads.items():
+        if sha(remote(path, rev)) != sha(data):
+            raise ValueError("Remote readback mismatch: "+path)
+    print("Verified HF revision:", rev, flush=True)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -97,7 +158,7 @@ def main():
     rows = acquire(args.output)
     print("Verified", len(rows), "historical editions;", sum(r["variants"]["bytes"] for r in rows), "bytes", flush=True)
     if args.publish:
-        publish(args.output, rows, REGISTRY.read_bytes(), audit_prefix=PREFIX, message="Add eight historical Indic Buddhist English e-text editions (PG)")
+        publish_rows(args.output, rows, REGISTRY.read_bytes())
 
 if __name__ == "__main__":
     main()

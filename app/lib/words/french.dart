@@ -508,6 +508,9 @@ const french = {
   "In {0}, linked words are grouped by lemma or, if absent, by stem. The 100 most common forms are omitted from a phrase when another form remains.": "Dans « {0} », les mots liés sont regroupés par lemme ou, à défaut, par radical. Les 100 formes les plus fréquentes sont omises d’une expression lorsqu’il reste une autre forme.",
   "The {0} most frequent groups show their most common spelling. Select one to see up to {1} distinct passage references.": "Pour chacun des {0} groupes les plus fréquents, la graphie la plus courante est affichée. Sélectionnez un groupe pour voir jusqu’à {1} références distinctes.",
 
+  'Hard reset': 'Réinitialiser l’application',
+  'Reinstall the web app and keep your texts, notes and settings.':
+      'Réinstaller l’application web en conservant vos textes, notes et réglages.',
   'Hard reload': 'Forcer le rechargement',
   'Could not reload CrispFolio. Check your connection.':
       'Impossible de recharger CrispFolio. Vérifiez votre connexion.',

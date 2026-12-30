@@ -101,6 +101,9 @@ flutter:
     - family: Edition Titles
       fonts:
         - asset: assets/fonts/EditionTitles.ttf
+    - family: Edition Kana Hangul
+      fonts:
+        - asset: assets/fonts/EditionKanaHangul.ttf
     - family: Noto Sans Coptic
       fonts:
         - asset: assets/fonts/NotoSansCoptic-Regular.ttf

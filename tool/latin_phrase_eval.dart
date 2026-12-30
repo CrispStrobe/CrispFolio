@@ -7,15 +7,29 @@ import 'package:folio_core/folio_core.dart';
 /// to the reader. Supply comma-separated spellings and one or more UD files.
 Future<void> main(List<String> args) async {
   if (args.length < 2) {
-    stderr.writeln('Usage: dart tool/latin_phrase_eval.dart form,form ...conllu');
+    stderr.writeln(
+      'Usage: dart tool/latin_phrase_eval.dart form,form|--neuter-plurals [--show-regressions] ...conllu',
+    );
     exitCode = 64;
     return;
   }
   final targets = args.first.split(',').map((w) => fold(w, 'la')).toSet();
+  final plurals = args.first == '--neuter-plurals';
+  bool selected(List<String> row) {
+    if (!plurals) return targets.contains(fold(row[1], 'la'));
+    final f = row[5].split('|');
+    return row[3] == 'NOUN' &&
+        f.contains('Gender=Neut') &&
+        f.contains('Number=Plur') &&
+        (f.contains('Case=Nom') || f.contains('Case=Acc'));
+  }
+
+  final lexicalByCase = <String, int>{}, phraseByCase = <String, int>{};
   final labels = <String, int>{};
   var lexical = 0, phrase = 0, baseline = 0, ranked = 0, tagged = 0;
   var total = 0;
-  for (final path in args.skip(1)) {
+  final regressions = args.contains('--show-regressions');
+  for (final path in args.skip(1).where((p) => p != '--show-regressions')) {
     final builder = PackBuilder(
       PackInfo(
         id: 'ud',
@@ -33,10 +47,10 @@ Future<void> main(List<String> args) async {
     final vocabulary = <String>{};
     final sentence = <List<String>>[];
     void flush() {
-      if (sentence.any((row) => targets.contains(fold(row[1], 'la')))) {
+      if (sentence.any(selected)) {
         builder.passage('${++passage}');
         for (final row in sentence) {
-          if (targets.contains(fold(row[1], 'la')) && row[2] != '_') expected[count] = row;
+          if (selected(row) && row[2] != '_') expected[count] = row;
           // Punctuation tokens remain between their neighbours.
           builder.token(row[1], after: ' ');
           count++;
@@ -67,7 +81,10 @@ Future<void> main(List<String> args) async {
     }
     final pack = Pack.open(builder.build());
     for (final MapEntry(key: i, value: row) in expected.entries) {
-      labels.update('${row[2]} ${row[3]}', (n) => n + 1, ifAbsent: () => 1);
+      final label = plurals
+          ? row[5].split('|').firstWhere((f) => f.startsWith('Case='))
+          : '${row[2]} ${row[3]}';
+      labels.update(label, (n) => n + 1, ifAbsent: () => 1);
       final before = latinReadings(row[1]).firstOrNull;
       final after = latinReadingsAt(pack, i).firstOrNull;
       bool matches(LatinReading? r) => r != null && fold(r.lemma, 'la') == fold(row[2], 'la');
@@ -81,8 +98,20 @@ Future<void> main(List<String> args) async {
       tagged++;
       bool exact(LatinReading? r) =>
           matches(r) && r!.features.split('|').toSet().containsAll(features);
-      if (exact(before)) baseline++;
-      if (exact(after)) ranked++;
+      if (regressions && exact(before) && !exact(after)) {
+        final passage = pack.passageOf(i);
+        stdout.writeln(
+          '$path ${row[1]} ${row[5]} → ${after?.features} · ${pack.passageText(passage)}',
+        );
+      }
+      if (exact(before)) {
+        baseline++;
+        lexicalByCase.update(label, (n) => n + 1, ifAbsent: () => 1);
+      }
+      if (exact(after)) {
+        ranked++;
+        phraseByCase.update(label, (n) => n + 1, ifAbsent: () => 1);
+      }
     }
   }
   if (total == 0) {
@@ -90,6 +119,13 @@ Future<void> main(List<String> args) async {
     return;
   }
   stdout.writeln('Labels $labels');
+  if (plurals) {
+    for (final label in labels.keys) {
+      stdout.writeln(
+        '$label with lemma, number and gender ${lexicalByCase[label] ?? 0} → ${phraseByCase[label] ?? 0} / ${labels[label]}',
+      );
+    }
+  }
   stdout.writeln(
     'Lemma $lexical → $phrase / $total, with case, gender and number $baseline → $ranked / $tagged',
   );

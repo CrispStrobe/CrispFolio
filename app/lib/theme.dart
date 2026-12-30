@@ -44,6 +44,7 @@ const _fallback = [
   'Noto Sans Coptic',
   'Noto Sans Thai',
   'Edition Titles',
+  'Edition Kana Hangul',
 ];
 
 List<String> _fallbackFor(String family) => _fallbacks[family] ??= List.unmodifiable([

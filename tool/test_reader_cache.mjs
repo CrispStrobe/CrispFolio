@@ -8,7 +8,7 @@ const sw = readFileSync(new URL('../app/web/sw.js', import.meta.url), 'utf8');
 const scope = 'https://reader.example/library/';
 
 function setup(missing, existing = false, integrity = {}, search = '') {
-  const handlers = {}, added = [], removed = [], fetched = [];
+  const handlers = {}, added = [], removed = [], fetched = [], promoted = [];
   const cache = {
     add: async request => {
       if (request.url === missing) throw Error('Cannot install');
@@ -28,6 +28,7 @@ function setup(missing, existing = false, integrity = {}, search = '') {
   };
   const self = {
     registration: {scope}, location: {search},
+    skipWaiting: async () => promoted.push(search),
     clients: {claim: async () => {}},
     addEventListener: (key, fn) => {handlers[key] = fn;}
   };
@@ -48,11 +49,11 @@ function setup(missing, existing = false, integrity = {}, search = '') {
   function dispatch(type, path = '', extra = {}) {
     let result;
     const respond = value => {result = value;};
-    handlers[type]({waitUntil: respond, respondWith: respond,
+    handlers[type]?.({data: extra.data, source: extra.source, waitUntil: respond, respondWith: respond,
       request: {method: 'GET', url: new URL(path, scope).href, headers: new Headers(), ...extra}});
     return result;
   }
-  return {dispatch, added, removed, fetched};
+  return {dispatch, added, removed, fetched, promoted};
 }
 
 test('failed shell install rejects the upgrade', async () => {
@@ -129,7 +130,17 @@ test('recovery bypasses the cached reader even for navigation', () => {
   for (const name of ['index.html', 'recover.mjs', 'standby.js']) {
     assert.equal(dispatch('fetch', 'readings/update/' + name, {mode: 'navigate'}), undefined);
   }
-  assert.ok(!sw.includes('skipWaiting'));
+  const query = '?reset=123-45';
+  const reset = setup(undefined, false, {}, query);
+  const automatic = setup();
+  const action = {data: query, source: {url: scope + 'readings/update/index.html?reset=1'}};
+  automatic.dispatch('message', '', action);
+  reset.dispatch('message', '', {...action, data: '?reset=999-12'});
+  reset.dispatch('message', '', {...action, source: {url: scope}});
+  assert.deepEqual(automatic.promoted, []);
+  assert.deepEqual(reset.promoted, []);
+  reset.dispatch('message', '', action);
+  assert.deepEqual(reset.promoted, [query]);
 });
 
 const {recover} = await import('../app/web/readings/update/recover.mjs');
@@ -164,7 +175,8 @@ function recoveryWindow(commit = 'current') {
     caches: {
       match: async (url, {cacheName}) => {
         assert.equal(url, scope + 'version.json');
-        const suffix = registration.active.scriptURL?.endsWith('?reload=1') ? '|fresh' : '';
+        const search = new URL(registration.active.scriptURL).search;
+        const suffix = search.startsWith('?reset=') ? '|' + search : search === '?reload=1' ? '|fresh' : '';
         assert.equal(cacheName, 'crispfolio-' + scope + '|0.3.0+3-bb143895' + suffix);
         return {json: async () => ({commit})};
       },
@@ -297,4 +309,23 @@ test('startup keeps the manual installation even while it is waiting', async () 
     assert.equal(result, registration);
     delete registration[key];
   }
+});
+
+test('hard reset replaces an already waiting release and returns to the passage', async () => {
+  const {browser, workers, registration, navigations, route} = recoveryWindow();
+  browser.location.href = scope + 'readings/update/index.html?reset=1' + route;
+  registration.waiting = {scriptURL: scope + 'sw.js'};
+  workers.register = async (scriptURL, options) => {
+    assert.equal(options.scope, scope);
+    assert.equal(options.updateViaCache, 'none');
+    assert.match(new URL(scriptURL).search, /^\?reset=\d+-\d+$/);
+    registration.waiting = {scriptURL, postMessage(query) {
+      assert.equal(query, new URL(scriptURL).search);
+      registration.active = {scriptURL, state: 'activated'};
+      registration.waiting = null;
+    }};
+    return registration;
+  };
+  await recover(browser, () => {}, async () => assert.equal(registration.waiting, null));
+  assert.deepEqual(navigations, [scope + route]);
 });

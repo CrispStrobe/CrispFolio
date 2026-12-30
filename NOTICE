@@ -115,7 +115,7 @@ Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Copt
 Noto Sans Thai, Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
 
-Edition Titles is a renamed subset of Noto Sans SC from google/fonts,
+Edition Titles and Edition Kana Hangul are renamed subsets of Noto Sans SC and KR from google/fonts,
 copyright 2014-2021 Adobe, licensed under the SIL Open Font License 1.1.
 See app/assets/fonts/OFL-editiontitles.txt and tool/subset_edition_titles.py.
 
