@@ -14,6 +14,8 @@ The reader remembers the latest Arabic passage prediction in memory while you mo
 
 The original, distilled and continued Arabic Q8 models work in the browser. The specialized tafsīr models still need the desktop helper. The predictions can be wrong, especially on classical prose.
 
+On the independent Arabic passage audit, the continued Q8 assigns the expected POS to 73.31% of matched classical written spans and 81.98% of matched modern written spans after overlap screening. Literal Arabic clitic output matches more reference spans. [Hadith, jurisprudence and modern passage results](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-morph-rerank/README.md#independent-classical-and-modern-passage-audit)
+
 For the desktop helper and all five CLI examples see [setup](../README.md). In the terminal, run `folio get nlp-ar-v3-continued` once, then pipe text to `folio nlp ar`. Use `folio inspect ar 'وَالْكِتَابُ'` for local word inspection. To explore alternative readings in an annotated work use `folio word BOOK REF --readings=classical`. For Greek or Latin verse use `folio metre BOOK REF`.
 
 ## General Hebrew with vowel points
