@@ -23,6 +23,7 @@ SHA = re.compile(r'[a-f0-9]{64}\Z')
 RELEASE_FILES = (
     'early_modern_tcp_release.json',
     'early_modern_tcp_wave2_release.json',
+    'early_modern_tcp_wave3_release.json',
 )
 
 
