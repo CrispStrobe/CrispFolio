@@ -2467,7 +2467,8 @@ final List<Collection> collections = [
   Collection(
     id: 'medieval-tei-research',
     title: 'Medieval Latin editions and manuscript transcriptions',
-    about: 'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR',
+    about:
+        'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR',
     licence: 'CC-BY-NC-SA-4.0',
     credit: 'Latin Text Archive and Digital Latin Library',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/$_medievalTeiCommit',
@@ -3439,7 +3440,8 @@ final List<Collection> collections = [
   Collection(
     id: 'dcgas',
     title: 'Graeco-Arabic Studies',
-    about: '22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist',
+    about:
+        '22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',

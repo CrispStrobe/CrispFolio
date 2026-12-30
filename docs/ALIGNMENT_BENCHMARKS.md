@@ -2439,3 +2439,113 @@ E5-base control use `base-memory` and pass `--base` to both encoder
 and scorer. The optional `reuse_parallel_vectors.py` preserves exact
 verified vector prefixes and encodes only missing strings with the same
 model/prompt; it never substitutes a new model or generates vectors.
+
+### Distributed fine-window rescue and catalogue-relative retrieval (Dec 30)
+
+The earlier whole-excerpt gate can reject genuine pairs when the coarse
+partition does not coincide across languages. This follow-up compares a
+second, order-free local scale: strict reciprocal CSLS at the fine-window
+level, mapped back to coarse parent groups. A repeated phrase or many
+windows in one parent cannot create multiple independent parent votes.
+Require support on both sides, with the smaller of the two coverage
+fractions, plus coarse reciprocal evidence. The Dart implementation
+preflights the combined exhaustive comparison and summary-cell budgets
+and returns only the original coarse links or no links. No production
+behavior changes.
+
+Independent sampling development uses four previously examined works
+(*Abbreviation of the Introduction*, *Liber de causis*, Avicenna's
+*On Generation and Corruption*, Aristotle's *Parts of Animals*). Fresh
+qualification uses Ibn Rušd the Younger (*On the Active Intellect*),
+Avicenna (*Logic: Isagoge* and *On Actions and Passions*),
+al-Ġazālī (*The Aims of the Philosophers*) and Ibn Tūmart
+(*Profession of Faith*). These editions are disjoint from the previous
+work-identity qualification and selected before running the new gate.
+Both sides partition the full verified TEI prose into eight equal-count
+groups of 32-word windows; sample three evenly spread windows per group.
+All 18 witnesses pin the registry's ALCorpus v0.4.0 bytes and individual
+CC BY-SA 4.0 licence. The 432 distinct sampled windows (192 development,
+240 qualification) are encoded locally without truncation. No source
+text, vectors or numeric parity fixtures are committed. The sparse
+samples represent work identity only; common themes, translation scope,
+and unrelated excerpts within the same work remain possible.
+
+The 960 fixed multiscale policies are screened against the previous
+42 structural stress cases and both development identity rosters.
+Require no lost correct, no added wrong baseline edges, every
+overlap accepted, all disjoint controls vetoed, and zero different-work
+accepts. Of these, 148 policies satisfy safety; select maximal genuine
+work accepts, fewer rescues, then stable grid order. The selected
+policy keeps the earlier coarse criterion or rescues with at least two
+coarse anchors, fine cosine floor .72, strict CSLS margin .01, at least
+two distinct groups on each side and at least 50% coverage **on both
+sides**. All three development structural panels keep their earlier
+results. The selected gate misses three of seven development identities,
+so is not qualified. The old qualification is replay only; neither
+it nor the subsequent new qualification was used to choose parameters.
+
+| Whole-work identity panel | Earlier genuine accepts | Multiscale genuine accepts | Earlier false accepts | Multiscale false accepts |
+|---|---:|---:|---:|---:|
+| Development (two rosters) | 4/7 | 4/7 | 0/18 | 0/18 |
+| Prior qualification replay | 2/4 | 4/4 | 0/12 | 0/12 |
+| Fresh sampled qualification | 2/5 | 3/5 | 1/20 | 1/20 |
+
+The new rescue recovers Ibn Rušd the Younger, while Avicenna's logic
+and actions/passions pairs already pass. Al-Ġazālī and Ibn Tūmart still
+fail; the false Avicenna actions/passions → al-Ġazālī work-identity
+accept was already present in the earlier gate. No additional false
+work accepts on either panel, but **overall qualification fails**.
+These are edition-identity controls, not independently adjudicated
+word, passage or omission labels. The Suetonius replay retains all
+earlier structural decisions (no correct loss or additional wrong).
+Dart and Python match exactly on 67 development + 30 old replay +
+25 fresh qualification matrices, including strict ties, transposes,
+fine permutation and resource budgets.
+
+Separately, catalogue-relative retrieval uses mean or balanced top-k
+fine-window similarity scores across candidate works, strict reciprocal
+direct or CSLS work rankings and explicit score/margin abstention.
+This is only meaningful with a candidate roster. Score intact, every
+single-source/target omission and disjoint candidate subsets; require
+zero false selections for development policy selection. Best safe
+development policy is direct balanced-top-1 with raw floor .86 and
+strict margin >0. Intact recall 6/7 and 36/43 repeated scenario links,
+zero false; full development recall not achieved. On old replay,
+3/4 intact, 22/28 scenario correct with seven false; on new qualification
+2/5 intact, 18/45 correct and seven false. This method is not suitable
+as an absolute overlap veto or catalogue production default.
+
+Next: improve representative multilingual coverage (e.g. longer
+overlapping encoder windows and bounded stratified sampling) and
+contrast against same-topic/distinct-work negatives on separate
+development inputs. Then freeze and test independently adjudicated
+passages and further untouched editions. Do not tune on the five new
+qualification works and describe them as held out.
+
+Reproduction: use `tool/prepare_multiscale_identity.py <local-tei> development <out>`
+and likewise `qualification`; encode the manifest with the existing
+pinned E5 diagnostic. Run `benchmark_multiscale_comparability.py development
+<development-out> --historical-cache <prior-caches>` then qualification
+with `--development-receipt`. Run `benchmark_work_retrieval.py` with the
+same arguments. Use replay and `--previous-qualification` pointing
+at the previously prepared Suetonius/Arabic local scratch to replay the
+old data. The research prerequisites are pinned in
+`tool/requirements-benchmarks.txt`.
+
+Receipts: [multiscale development](benchmarks/multiscale-comparability-development.json),
+[replay](benchmarks/multiscale-comparability-replay.json),
+[fresh qualification](benchmarks/multiscale-comparability-qualification.json);
+[development source audit](benchmarks/multiscale-comparability-development-source-audit.json),
+[qualification source audit](benchmarks/multiscale-comparability-qualification-source-audit.json);
+[catalogue development](benchmarks/catalogue-retrieval-development.json),
+[replay](benchmarks/catalogue-retrieval-replay.json),
+[qualification](benchmarks/catalogue-retrieval-qualification.json).
+
+CI follow-up: concurrent main commit c033a3c added a digest-specific,
+reviewed-metadata exception for the exact earlier 530,191-byte
+development receipt. Preserve that receipt and its qualification hashes
+verbatim, rather than rewriting the receipt or widening the general
+size gate. New receipts are each below 512 KiB. The existing CI tool
+test step installs the pinned NumPy dependency in an isolated venv;
+no additional hosted jobs or app dependencies. The two inherited
+collection formatting errors are corrected without changing values.

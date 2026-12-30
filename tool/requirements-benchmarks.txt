@@ -1,0 +1,2 @@
+# NumPy (BSD-3-Clause): offline semantic benchmark calculations and unit tests.
+numpy==2.3.5
