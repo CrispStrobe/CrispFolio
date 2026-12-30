@@ -1,0 +1,246 @@
+{
+  "revision": "12efc3bab7667da6a2757bf14d4025452a1bc31f",
+  "units_per_side": 96,
+  "max_words": 96,
+  "clipped_inputs": {
+    "LaFauteDeLAbbeMouret:en": 0,
+    "LaFauteDeLAbbeMouret:fr": 0,
+    "LesConfessions:en": 4,
+    "LesConfessions:fr": 0,
+    "TheLastOfTheMohicans:en": 1,
+    "TheLastOfTheMohicans:fr": 2,
+    "JaneEyre:en": 1,
+    "JaneEyre:fr": 0,
+    "DuCoteDeChezSwann:en": 17,
+    "DuCoteDeChezSwann:fr": 12,
+    "VoyageAuCentreDeLaTerre:en": 0,
+    "VoyageAuCentreDeLaTerre:fr": 0
+  },
+  "policy_sha256": "474f276d06eaba670dd33a9b3f3f9c9fd374ce6b4e2ee0755b2a9add35f68d3d",
+  "input_sha256": "4f6a06ae91e23e9f24385a931e9ce23772b209d752a1258b0ae2268952791dec",
+  "vector_sha256": "06117526e1090b53a0a57ebff827f6403ed3d9254bc5a4b808ab9da97b04bba3",
+  "witnesses": {
+    "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_en.xml": {
+      "gitBlob": "5ff176e2a364b8ed65711cc49be46f52a3c6c23d",
+      "sha256": "2a5787c64affeacb8152c91e68f6377dcd1c42676f7bb502652729701c11f800",
+      "bytes": 177380
+    },
+    "LaFauteDeLAbbeMouret_EN-FR/cut_LaFauteDeLAbbeMouret_fr.xml": {
+      "gitBlob": "279de1f27baca2df71489053987e3a069c083d64",
+      "sha256": "4f69b0629408d0b16bda74bb26abc0af179225f64348469b1e54d79cdf15f20f",
+      "bytes": 177442
+    },
+    "LaFauteDeLAbbeMouret_EN-FR/LaFauteDeLAbbeMouret_sent_align_en-fr.xml": {
+      "gitBlob": "ebbee137261f249979244a02da59b0aaea176ea8",
+      "sha256": "7ad3c01eedae8723016a59f404116268f9444226413de8bc1bdfbb33d94b08a2",
+      "bytes": 9805
+    },
+    "LesConfessions_EN-FR/cut_LesConfessions_en.xml": {
+      "gitBlob": "0ae569fe3f8f31b640c8eeeef36db1b78157de3f",
+      "sha256": "89fd74a92dca588e51bf6001a445bc0a0553beed1799b3eb4535e7d13fcbbbf9",
+      "bytes": 313850
+    },
+    "LesConfessions_EN-FR/cut_LesConfessions_fr.xml": {
+      "gitBlob": "69e84fbe845029852c15c5a42f19fffd7a5c42f0",
+      "sha256": "cc3298a629768acc0ca609d94ef2764ac2e42adcbf12df67ce2f4c5355c6e21f",
+      "bytes": 328277
+    },
+    "LesConfessions_EN-FR/LesConfessions_sent_align_en-fr.xml": {
+      "gitBlob": "e0c427c6a3536ce190cc8cd769ae490e17303ab4",
+      "sha256": "b30d9c23cf7705e374ae2b0dd52955ab342ae75e3cea944cec365c4fe0a539cc",
+      "bytes": 9975
+    },
+    "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_en.xml": {
+      "gitBlob": "c0123bf2e312fbe6697a56020908a88572c2649c",
+      "sha256": "23ce686e6862ccb59e9d6a1921f945c8414fd0fb159d8ad441a52848a7ca9256",
+      "bytes": 262714
+    },
+    "TheLastOfTheMohicans_EN-FR/cut_TheLastOfTheMohicans_fr.xml": {
+      "gitBlob": "9ef01f8a73d65ad53debb9bfd2d98b3cf9fb9f99",
+      "sha256": "a19628a5a7c00c9f7c6335ac63df05ea454c69259c6c10847cdec7cddb376e45",
+      "bytes": 279220
+    },
+    "TheLastOfTheMohicans_EN-FR/TheLastOfTheMohicans_sent_align_en-fr.xml": {
+      "gitBlob": "ad18af783916fdff080a998dc7e97af708b5b168",
+      "sha256": "71014e40c1428bc1feb127b519b85a1dd19afa4830633135510ac074485e8399",
+      "bytes": 8752
+    },
+    "JaneEyre_EN-FR/cut_JaneEyre_en.xml": {
+      "gitBlob": "5414b9a2f9e2d36c5cafcf818195ae0fef4a87ba",
+      "sha256": "91e15a69a2bc382ae7b6c24703049c2c0fd93aa74a15c8affb3121925721d277",
+      "bytes": 182094
+    },
+    "JaneEyre_EN-FR/cut_JaneEyre_fr.xml": {
+      "gitBlob": "0d00334ccc0c47607e824e47c91138ee71b848bd",
+      "sha256": "b7d85139b5cda2b101905381ffeb208b0aeaf6ff75e3fc255215b35729d8acb0",
+      "bytes": 185412
+    },
+    "JaneEyre_EN-FR/JaneEyre_sent_align_en-fr.xml": {
+      "gitBlob": "5af437a9e13258e46c3872335d6aaf8fc8775aa9",
+      "sha256": "95e2d89010cf42dde0e1b24c79e4177396161268d47b842f159afa43bca19c2c",
+      "bytes": 7974
+    },
+    "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_en.xml": {
+      "gitBlob": "1a52326730fac8779269194ce8b86ff04ba9b555",
+      "sha256": "d2611615daf6f35bb542296ab9260f8d27017597a59f278c23df783bb615440c",
+      "bytes": 761776
+    },
+    "DuCoteDeChezSwann_EN-FR/cut_DuCoteDeChezSwann_fr.xml": {
+      "gitBlob": "3a2f23d925c038ac347212ff13fe8269d481e417",
+      "sha256": "5c9579093e0f2b0d148e828899437973f67526ff0daa9e9731522a8d89282ec2",
+      "bytes": 709878
+    },
+    "DuCoteDeChezSwann_EN-FR/DuCoteDeChezSwann_sent_align_en-fr.xml": {
+      "gitBlob": "8bdbc9adc5005d85e3325a3e3bba4356273b83a6",
+      "sha256": "194e1cfb953ce6c8f106fa4bdb920365f73e3802dc3c8a7047e7383d662d7dad",
+      "bytes": 20285
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_en.xml": {
+      "gitBlob": "48edc1504f7ded8ccd2c38051c2558f61524b519",
+      "sha256": "451db4e613c68e93afff9c876822a771c0265efbf1005b9ae7e1f200a27c5c61",
+      "bytes": 489419
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/cut_VoyageAuCentreDeLaTerre_fr.xml": {
+      "gitBlob": "e2170952a490068b5e27dfb4b54832965c164677",
+      "sha256": "f5d75e834354fa2381562353c152fccc46f2304592f966b4f4fcaddf8d92bb0b",
+      "bytes": 468837
+    },
+    "VoyageAuCentreDeLaTerre_EN-FR/VoyageAuCentreDeLaTerre_sent_align_en-fr.xml": {
+      "gitBlob": "8660f0074e565ddffd76de6834282ebb30b62eed",
+      "sha256": "b5b3bbdf0967696122f7be86e22f46cc037ac160dba8492b419ffbd6116c164f",
+      "bytes": 31445
+    }
+  },
+  "results": {
+    "LaFauteDeLAbbeMouret": {
+      "focused_decoy": "JaneEyre",
+      "groups": {
+        "covered": 82,
+        "unknown": 11
+      },
+      "closed_splits": 15,
+      "gate": {
+        "nearest": {
+          "focused_decoy:parent_absent": 192,
+          "present:compatible": 156,
+          "present:cross_work": 23,
+          "present:unknown": 7,
+          "present:wrong_boundary": 6
+        },
+        "reciprocal": {
+          "focused_decoy:parent_absent": 52,
+          "present:compatible": 151,
+          "present:cross_work": 7
+        },
+        "gated": {
+          "present:compatible": 156,
+          "present:wrong_boundary": 2
+        },
+        "lost_compatible": 0,
+        "new_wrong": 0
+      },
+      "parent_only": {
+        "present:compatible": 156,
+        "present:unknown": 7,
+        "present:wrong_boundary": 6
+      },
+      "parent_lost": 0,
+      "fallback": {
+        "present:compatible": 156,
+        "present:wrong_boundary": 2
+      },
+      "fallback_lost": 0
+    },
+    "LesConfessions": {
+      "focused_decoy": "DuCoteDeChezSwann",
+      "groups": {
+        "covered": 58,
+        "absent": 2,
+        "unknown": 26
+      },
+      "closed_splits": 31,
+      "gate": {
+        "nearest": {
+          "focused_decoy:parent_absent": 192,
+          "present:compatible": 142,
+          "present:cross_work": 17,
+          "present:natural_absent": 5,
+          "present:unknown": 16,
+          "present:wrong_boundary": 12
+        },
+        "reciprocal": {
+          "focused_decoy:parent_absent": 33,
+          "present:compatible": 116,
+          "present:cross_work": 6,
+          "present:unknown": 1,
+          "present:wrong_boundary": 2
+        },
+        "gated": {
+          "present:compatible": 141,
+          "present:wrong_boundary": 3
+        },
+        "lost_compatible": 1,
+        "new_wrong": 0
+      },
+      "parent_only": {
+        "present:compatible": 142,
+        "present:natural_absent": 5,
+        "present:unknown": 16,
+        "present:wrong_boundary": 12
+      },
+      "parent_lost": 0,
+      "fallback": {
+        "present:compatible": 142,
+        "present:unknown": 1,
+        "present:wrong_boundary": 3
+      },
+      "fallback_lost": 0
+    },
+    "TheLastOfTheMohicans": {
+      "focused_decoy": "VoyageAuCentreDeLaTerre",
+      "groups": {
+        "covered": 85,
+        "absent": 1,
+        "unknown": 4
+      },
+      "closed_splits": 13,
+      "gate": {
+        "nearest": {
+          "focused_decoy:parent_absent": 192,
+          "present:compatible": 178,
+          "present:cross_work": 5,
+          "present:natural_absent": 1,
+          "present:unknown": 5,
+          "present:wrong_boundary": 3
+        },
+        "reciprocal": {
+          "focused_decoy:parent_absent": 34,
+          "present:compatible": 166,
+          "present:cross_work": 5
+        },
+        "gated": {
+          "present:compatible": 178,
+          "present:natural_absent": 1,
+          "present:unknown": 4,
+          "present:wrong_boundary": 2
+        },
+        "lost_compatible": 0,
+        "new_wrong": 0
+      },
+      "parent_only": {
+        "present:compatible": 178,
+        "present:natural_absent": 1,
+        "present:unknown": 5,
+        "present:wrong_boundary": 3
+      },
+      "parent_lost": 0,
+      "fallback": {
+        "present:compatible": 178,
+        "present:natural_absent": 1,
+        "present:unknown": 4,
+        "present:wrong_boundary": 2
+      },
+      "fallback_lost": 0
+    }
+  }
+}
