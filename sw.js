@@ -1,10 +1,14 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-bb143895';
+const CACHE_VERSION = '0.3.0+3-d752009b';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
-const CACHE_NAME = PREFIX + CACHE_VERSION;
-const INTEGRITY = {"./index.html": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA=", "./version.json": "sha256-IEWxrq48g8AeTd/25vOb03fdgHoo986RIvYWI02qB5w=", "./flutter_bootstrap.js": "sha256-1RxTpRduWxomuJqvQQojBdihH/P+QNjImlS8sUUQZNM=", "./main.dart.mjs": "sha256-LS9PdIMKlilFV+XaD4dEsX8LY/es4/P/3dKvT1pHMQA=", "./assets/ui-de.json": "sha256-XTM38xGs/ejh7TX8iIA0bfRnwwIvWAyr9tOCWbxOzlw=", "./assets/ui-fr.json": "sha256-lsa6zr+bj65W8f9WEKQjgh7rF+HNjtD8pbE6JKZpH1M=", "./": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA="};
+// A manual reload alternates between two names so a failed refresh can
+// never overwrite the live shell, even when both builds have the same hash.
+const RELOAD = self.location?.search;
+const HARD_RELOAD = RELOAD === '?reload=1' || RELOAD === '?reload=0';
+const CACHE_NAME = PREFIX + CACHE_VERSION + (RELOAD === '?reload=1' ? '|fresh' : '');
+const INTEGRITY = {"./index.html": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA=", "./version.json": "sha256-v5nbuBx8CmyPQMIQfdgNTSY8P93KT4cbmoXhRTFV9iE=", "./flutter_bootstrap.js": "sha256-/8D4rnNJE3JPN3cnLY5oCHhVecorm+L6fvdvi5IT0Mw=", "./main.dart.mjs": "sha256-R2jdtytSlVu4opdzzLV3vTj9PpR+Wc5s5Fs9DWpVin4=", "./assets/ui-de.json": "sha256-QBtoVuI15ySNqsqDlFVBnOl4a0fMO23WZ9PGipLQB78=", "./assets/ui-fr.json": "sha256-dZBpU2G/jI0ec+Pki7q9wZmYyQLYIeQJjyqvmZlX+50=", "./": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -111,9 +115,8 @@ self.addEventListener('install', event => {
           // fail installation even when the stale response has status 200.
           // Larger assets can still reuse their HTTP cache body after a 304.
           const integrity = INTEGRITY[path];
-          await cache.add(new Request(path, integrity
-            ? {cache: 'reload', integrity}
-            : {cache: 'no-cache'}));
+          const cacheMode = integrity || HARD_RELOAD ? 'reload' : 'no-cache';
+          await cache.add(new Request(path, {cache: cacheMode, integrity}));
         } catch (error) {
           failure = error;
         }

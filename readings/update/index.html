@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrispFolio · Update</title>
+<style>
+  :root { color-scheme: light dark }
+  body { margin: 15vh auto; padding: 1.5rem; max-width: 32rem; font: 1.125rem/1.55 system-ui }
+  h1 { font-size: 1.4rem }
+</style>
+<h1>CrispFolio</h1>
+<p role="status">Checking for updates…</p>
+<a href="">Retry</a>
+<a id="return" hidden href="../../">Return to reader</a>
+<script type="module">
+  import {recover} from './recover.mjs';
+  const labels = {
+    en: {
+      installing: 'Installing the latest reader…',
+      waiting: 'Save your work and close all other CrispFolio tabs and app windows. Leave this page open. The updated reader will open here automatically.',
+      error: 'Could not verify the new reader. Check your connection and try again. Your saved texts are still on this device.',
+      retry: 'Retry', back: 'Return to reader',
+    },
+    de: {
+      installing: 'Die neueste Version wird installiert…',
+      waiting: 'Speichern Sie Ihre Arbeit und schließen Sie alle anderen CrispFolio-Tabs und App-Fenster. Lassen Sie diese Seite geöffnet. Die neue Version öffnet sich hier automatisch.',
+      error: 'Die neue Version konnte nicht geprüft werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Ihre gespeicherten Texte bleiben auf diesem Gerät.',
+      retry: 'Erneut versuchen', back: 'Zurück zum Lesefenster',
+    },
+    fr: {
+      installing: 'Installation de la dernière version…',
+      waiting: 'Enregistrez votre travail et fermez les autres onglets et fenêtres de CrispFolio. Gardez cette page ouverte. La nouvelle version s’ouvrira ici automatiquement.',
+      error: 'Impossible de vérifier la nouvelle version. Vérifiez votre connexion et réessayez. Vos textes enregistrés restent sur cet appareil.',
+      retry: 'Réessayer', back: 'Revenir à la lecture',
+    },
+  };
+  const language = navigator.language.split('-')[0];
+  const text = labels[language] || labels.en;
+  document.documentElement.lang = labels[language] ? language : 'en';
+  const retry = document.querySelector('a');
+  retry.textContent = text.retry;
+  retry.href = location.href;
+  retry.onclick = event => { event.preventDefault(); location.reload(); };
+  const back = document.querySelector('#return');
+  back.textContent = text.back;
+  back.hash = location.hash;
+  const status = document.querySelector('p');
+  const report = state => {
+    if (status.dataset.state === state) return;
+    status.dataset.state = state;
+    status.textContent = text[state];
+  };
+  report('installing');
+  recover(window, report).catch(error => {
+    console.error(error);
+    report('error');
+    back.hidden = false;
+  });
+</script>
+</html>
