@@ -171,14 +171,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 388,789 (63.5%), including
-346,457 (56.6%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 389,590 (63.6%), including
+346,900 (56.7%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 66 biblical name hints in English,
+Word and sentence study have 76 biblical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -265,6 +265,27 @@ The lexical first lemma improved by one in PROIEL (*leui imbre*) and
 one in Perseus (*aura illa levi*, now 7,746 of 9,120). These two examples
 informed the rule. The contextual benchmarks below predate this change.
 
+### Lebanon and frankincense
+
+The Vulgate capitalizes *Libanus* in both senses. Word study offers
+separate Georges articles for [Lebanon](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_029084)
+and [frankincense](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_029085).
+The second article cites Sirach 24:21 and 39:18. The reader puts the
+incense first in *quasi Libanus non incisus* and *quasi Libanus odorem
+suavitatis*. A passage boundary or punctuation breaks the phrase.
+
+On the 75 occurrences of these forms in the archive, the pinned Latin v3
+model returned 56 NOUN, 16 ADJ, two VERB and one PROPN. Both incense
+examples received ADJ. Syntax can refine the case in *de Libano* while
+preserving the sense order. Replaying all 75 predictions kept the
+incense first in the two Sirach phrases and Lebanon first elsewhere.
+These figures describe the rule on this edition. Other passages may
+admit more than one interpretation.
+
+*Baal* occurs as a personal name in 1 Chronicles 5:5 and a place in
+1 Chronicles 4:33. The general name hint keeps those possibilities open.
+Only the deity reading links to the corresponding Georges article.
+
 ## Sentence glosses
 
 Open **Study this sentence** and select **Glosses**. A supplied edition
@@ -299,14 +320,18 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 377,339 | 61.6% |
+| Built-in, first reading | 378,140 | 61.8% |
 | Additional WORDS glosses | 218,611 | 35.7% |
-| Combined | 595,950 | 97.3% |
+| Combined | 596,751 | 97.5% |
 
-The built-in total includes 14,636 occurrences with a hint from the
+The built-in total includes 15,322 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
 lookup added 2,125 glossed occurrences overall. The expanded name list
 added another 2,246. The people, region and *levi* changes added 408.
+The next group of names and the two group nouns *pharisaeus* and
+*sadducaeus* added another 801 glosses. The latter borrows the regular
+inflections of the former, covering all 14 occurrences across four
+distinct forms in this edition.
 The coverage tool ranks the original capitalization and counts distinct
 forms case-insensitively. It groups analyzed words that lack a gloss by the first lemma and word
 class. The separate list of missing forms counts words with no analysis.
@@ -452,8 +477,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
-yielded candidates for 604,412 of 612,221 tokens (98.7%) and 42,094 of
-46,396 distinct forms. Of all tokens, 304,026 had multiple candidates.
+yielded candidates for 604,426 of 612,221 tokens (98.7%) and 42,098 of
+46,396 distinct forms. Of all tokens, 304,081 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.

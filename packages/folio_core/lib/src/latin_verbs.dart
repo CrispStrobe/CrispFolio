@@ -292,6 +292,7 @@ Map<String, Set<LatinReading>> _nominalIndex() {
     ('vicesim', 'vicesimus', 'vigesim', 'vicesimus'),
     ('principi', 'principium', 'daemoni', 'daemonium'),
     ('verb', 'verbum', 'byss', 'byssum'),
+    ('pharisae', 'pharisaeus', 'sadducae', 'sadducaeus'),
     ('hum', 'humus', 'byss', 'byssus'),
   ]) {
     final key = fold(base, 'la');
@@ -323,6 +324,18 @@ Map<String, Set<LatinReading>> _nominalIndex() {
         }
       }
     }
+  }
+  // Georges distinguishes the singular mass noun libanus (incense)
+  // from the mountain name. The Vulgate capitalizes both in Sirach.
+  for (final (ending, c) in const [
+    ('us', 'Nom'),
+    ('ī', 'Gen'),
+    ('ō', 'Dat'),
+    ('um', 'Acc'),
+    ('ō', 'Abl'),
+    ('e', 'Voc'),
+  ]) {
+    add('liban$ending', 'libanus', 'noun', 'Case=$c|Number=Sing|Gender=Com');
   }
   // A loanword for the wood, alongside the place name Setim.
   add('setim', 'setim', 'noun', '');
@@ -394,7 +407,8 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
   void match(String text, Map<LatinReading, int> target) {
     if (text.isEmpty) return;
     for (final reading in _additionalNominals[text] ?? const <LatinReading>{}) {
-      target[reading] = 65;
+      // Preserve the usual geographical reading without phrase evidence.
+      target[reading] = reading.lemma == 'libanus' ? 66 : 65;
     }
     for (final reading in _irregularVerbs[text] ?? const <LatinReading>{}) {
       target[reading] = 65;
