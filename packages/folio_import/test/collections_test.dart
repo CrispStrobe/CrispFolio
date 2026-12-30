@@ -144,12 +144,12 @@ void main() {
   );
 
   test(
-    'Early Modern Philosophy TCP enforces Tier A CC0 pins and Wikisource expansions are indexed',
+    'Early Modern Philosophy TCP and Creeds & Conciliar Sources enforce Tier A pins and Wikisource expansions are indexed',
     () async {
       final collection = named('early-modern-tcp');
       final works = await worksOf(collection);
-      expect(works, hasLength(72));
-      expect(works.where((w) => w.language == 'la'), hasLength(2));
+      expect(works, hasLength(187));
+      expect(works.where((w) => w.language == 'la'), hasLength(3));
       for (final work in works) {
         final entry = collection.entry(work);
         final info = entry.info();
@@ -163,9 +163,30 @@ void main() {
         await expectLater(entry.build(files.call), throwsFormatException);
         expect(files.asked.single, endsWith('/resolve/$revision/$path'));
       }
+      final creeds = named('creeds-and-councils');
+      final creedWorks = await worksOf(creeds);
+      expect(creedWorks, hasLength(4));
+      expect(creedWorks.where((w) => w.language == 'la'), hasLength(1));
+      for (final work in creedWorks) {
+        final entry = creeds.entry(work);
+        final info = entry.info();
+        final [path, revision, digest] = work.place.split('|');
+        expect(info.licence.id, anyOf('CC0-1.0', 'LicenseRef-Public-Domain'), reason: work.id);
+        expect(info.licence.availableInCorpus(forStore: true), isTrue, reason: work.id);
+        expect(info.notes, contains(work.description));
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final files = Files({path: 'corrupt'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      }
       expect(await worksOf(named('persian-wikisource')), hasLength(13));
       expect(await worksOf(named('latin-wikisource')), hasLength(106));
-      expect(await worksOf(named('arabic-wikisource')), hasLength(238));
+      expect(await worksOf(named('hebrew-wikisource')), hasLength(58));
+      final greekWorks = await worksOf(named('greek-wikisource'));
+      expect(greekWorks, hasLength(62));
+      expect(greekWorks.where((w) => w.language == 'grc'), hasLength(7));
+      expect(await worksOf(named('arabic-wikisource')), hasLength(253));
     },
   );
 

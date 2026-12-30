@@ -18,7 +18,7 @@ HQ = {"hq_arabic", "hq_hebrew", "arabic_vocalized", "tafsir", "quran_studies", "
 WITNESS_PREFIXES = (
     "reichenau-ground-truth.", "vetera-commentaries-", "vetera-library-",
     "neoplatonic.", "vn-independent-replacements.", "vn-spanish-wikisource.",
-    "reformed-library-", "early-modern-tcp.", "ref-transcriptions.", "zwingli-oll.",
+    "reformed-library-", "early-modern-tcp.", "creeds-and-councils.", "ref-transcriptions.", "zwingli-oll.",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
     "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "author-expansion.", "otzar-",

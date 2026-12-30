@@ -233,6 +233,7 @@ class Collection {
             'reformed-library-a',
             'reformed-library-b',
             'early-modern-tcp',
+            'creeds-and-councils',
             'neoplatonic',
             'mtp-classics-a',
             'mtp-sanskrit-a',
@@ -2816,12 +2817,32 @@ final List<Collection> collections = [
     id: 'early-modern-tcp',
     title: 'Early Modern Philosophy & Natural Philosophy',
     about:
-        '72 CC0 EEBO/ECCO-TCP classics: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newton’s Principia and more (Tier A).',
+        '187 CC0 EEBO/ECCO/Evans-TCP classics: Bacon, Hobbes, Locke, Berkeley, Hume, Adam Smith, Hooke, Harvey, Boyle, Newton’s Principia, Cudworth, More, Conway, Astell, Cavendish, Wollstonecraft, Milton, Jeremy Taylor, Burke, Paine, The Federalist and more (Tier A).',
     licence: 'CC0-1.0',
     credit:
-        'Early English Books Online and Eighteenth Century Collections Online Text Creation Partnership (CC0 1.0)',
+        'Early English Books Online, Eighteenth Century Collections Online, and Evans Text Creation Partnership (CC0 1.0)',
     source: 'https://github.com/textcreationpartnership',
     notes: const [
+      'TCP editions preserve original historical spelling with long s and end-of-line hyphens normalized.',
+    ],
+    build: (info, work, fetch) async {
+      final source = await _verifiedWitness(work, fetch);
+      info.revision = work.place.split('|')[1];
+      return importTei(source, info, cited: true, headingsAbove: true);
+    },
+  ),
+  Collection(
+    id: 'creeds-and-councils',
+    title: 'Creeds, Catechisms & Conciliar Sources',
+    about:
+        'Denzinger–Bannwart Enchiridion Symbolorum (1911, public domain), the Roman Catechism of Trent (1687), Paolo Sarpi’s History of the Council of Trent (1629), and the British Divines at the Synod of Dort (1629) (Tier A).',
+    licence: 'LicenseRef-Public-Domain',
+    licenceSummary: 'Public domain or CC0 1.0 by edition',
+    credit:
+        'Internet Archive (1911 Denzinger–Bannwart public-domain scan) and Early English Books Online Text Creation Partnership (CC0 1.0)',
+    source: 'https://archive.org/details/enchiridionsymbo00denz',
+    notes: const [
+      'Denzinger–Bannwart (11th ed., Herder, 1911) is unproofread Internet Archive DjVu OCR; post-1963 Schönmetzer (DS) additions are excluded.',
       'TCP editions preserve original historical spelling with long s and end-of-line hyphens normalized.',
     ],
     build: (info, work, fetch) async {

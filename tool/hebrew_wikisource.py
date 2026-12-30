@@ -167,6 +167,13 @@ WORKS = {
     "kedushat-levi": ("קדושת לוי", "Levi Yitzchak of Berditchev", "Kedushat Levi", "mysticism", "", kedushat()),
     "tanya-likkutei-amarim": ("תניא מנוקד", "Shneur Zalman of Liadi", "Tanya, Parts 1 and 3", "mysticism", "pointed",
                               "Title Page=חלק א|Introduction=חלק א/הקדמה|Part 1=חלק א/*|Part 3=חלק ג/*"),
+    "torah-or": ('תורה אור (חב"ד)', "Shneur Zalman of Liadi", "Torah Or", "mysticism", "", "*"),
+    "noam-elimelech": ("נועם אלימלך", "Elimelech of Lizhensk", "Noam Elimelech", "mysticism", "", "*"),
+    "likkutei-etzot": ("לקוטי עצות", "Nathan of Breslov", "Likkutei Etzot", "mysticism", "", "*"),
+    "shut-radvaz": ('שו"ת רדב"ז', "David ibn Zimra (Radvaz)", "Responsa Radvaz (She'elot u-Teshuvot)", "law", "", "*"),
+    "yefeh-toar-bereshit": ("יפה תואר על בראשית רבה", "Samuel Jaffe Ashkenazi", "Yefeh Toar on Bereshit Rabbah", "midrash", "", "*"),
+    "zohar-chadash-pointed": ("זהר חדש (מנוקד)", "", "Zohar Chadash (vocalized)", "mysticism", "pointed",
+                              "Genesis=בראשית|Exodus to Deuteronomy=שמות-דברים|Song of Songs=שיר השירים|Ruth=רות|Lamentations=איכה|Tikkunim=תיקונים"),
 }
 # Pages of the book that are left out: contents, indexes, downloads, and texts that are there twice.
 LEFT = {
@@ -179,6 +186,8 @@ LEFT = {
                        + "|".join(f"דברים {p}" for p in "טז יח|טז יט|טז כ|טז כא|טז כב|יז א|יז יד|יז טו".split("|")),
     "tosafot-yeshanim": "שבת/פרק א", "moed-lekhol-chai": "באי מועד - מפתחות הסימנים|להורדה",
     "shitah-mekubetzet-ketubot": "פרק א|פרק ג|פרק ד|פרק ה",
+    "noam-elimelech": "הקדמת ויקיטקסט",
+    "shut-radvaz": "חלק ד|חלק ז/ה",
 }
 
 # Books without a path for their pages: `דרשות הר"ן א`, not `דרשות הר"ן/א`.
@@ -262,6 +271,60 @@ def order(slug: str, spec: str, pages: dict) -> list[tuple[str, int | None, str]
         return menorat(pages)
     if slug == "chafetz-chaim-sifra":
         return sifra(pages)
+    if slug == "torah-or":
+        out = []
+        for en, he in WEEKS.items():
+            if he in pages:
+                out.append((en, None, he))
+            if he == "ויחי" and "הוספות ויחי" in pages:
+                out.append(("Vayechi Additions", None, "הוספות ויחי"))
+        for en, he in [("Parashat Zakhor", "פרשת זכור"), ("Esther", "מגלת אסתר"), ("Esther Additions", "הוספות מגלת אסתר")]:
+            if he in pages:
+                out.append((en, None, he))
+        return out
+    if slug == "noam-elimelech":
+        out = [(en, None, he) for en, he in [
+            ("Approbations", "הסכמות"), ("Author's Son's Apology", "התנצלות בן המחבר"),
+            ("Conduct of Man", "הנהגות האדם"), ("Tzetel Katan", "הצעטיל הקטן"),
+        ] if he in pages]
+        other = {"Achrei Mot": "אחרי מות"}
+        for en, he in WEEKS.items():
+            p = f"פרשת {other.get(en, he)}"
+            if p in pages:
+                out.append((en, None, p))
+        for en, he in [("Likkutei Shoshanah", "ליקוטי שושנה"), ("Holy Epistle", "אגרת הקודש"), ("Letters", "אגרות")]:
+            if he in pages:
+                out.append((en, None, he))
+        return out
+    if slug == "likkutei-etzot":
+        front = [("First Edition Introduction", None, "הקדמה מדפוס ראשון"),
+                 ("Second Edition Introduction", None, "הקדמה מדפוס שני")]
+        topics = sorted(p for p in pages if p and not p.startswith("הקדמה"))
+        return front + [(p, None, p) for p in topics]
+    if slug == "shut-radvaz":
+        items = []
+        for p in pages:
+            if not p or p in ("חלק ד", "חלק ז/ה"):
+                continue
+            n = 1000 + number(p.removeprefix("אלף ")) if p.startswith("אלף ") else number(p)
+            assert n is not None, (slug, p)
+            items.append(("", n, p))
+        return sorted(items, key=lambda x: x[1])
+    if slug == "yefeh-toar-bereshit":
+        items = []
+        for p in pages:
+            if not p:
+                continue
+            if "/" in p:
+                a, b = p.split("/", 1)
+                na, nb = number(a), number(b)
+                assert na is not None and nb is not None, (slug, p)
+                items.append((na, nb, f"Parashah {na}", nb, p))
+            else:
+                na = number(p)
+                assert na is not None, (slug, p)
+                items.append((na, 0, f"Parashah {na}", None, p))
+        return [(name, num, p) for _, _, name, num, p in sorted(items)]
     if not spec:
         return [("", None, "")]
     out = []

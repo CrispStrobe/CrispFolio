@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(52));
+    expect(works, hasLength(58));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
@@ -183,7 +183,7 @@ void main() {
   test('an Arabic book keeps its text without the marks of the typists', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
-    expect(works, hasLength(238));
+    expect(works, hasLength(253));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'ar');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
@@ -332,7 +332,7 @@ void main() {
   test('a Greek translation has the numbers of Homer, and a play its speakers', () async {
     final greek = collections.singleWhere((c) => c.id == 'greek-wikisource');
     final works = await worksOf(greek);
-    expect(works, hasLength(47));
+    expect(works, hasLength(62));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'el');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);

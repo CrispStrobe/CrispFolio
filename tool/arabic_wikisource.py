@@ -249,6 +249,21 @@ WORKS = {
     "shawkani-irshad-fuhul": ("إرشاد الفحول - *", "Muḥammad al-Šawkānī", "Iršād al-fuḥūl ilā taḥqīq al-ḥaqq min ʿilm al-uṣūl", "law"),
     "ibn-al-jazari-nashr": ("النشر في القراءات العشر", "Šams al-Dīn Ibn al-Ǧazarī", "al-Našr fī l-qirāʾāt al-ʿašr", "language"),
     "yaqubi-tarikh": ("تاريخ اليعقوبي", "Aḥmad ibn Abī Yaʿqūb al-Yaʿqūbī", "Tārīḫ al-Yaʿqūbī", "history"),
+    "ghazali-wasit": ("الوسيط في المذهب", "Abū Ḥāmid al-Ġazālī", "al-Wasīṭ fī l-maḏhab", "law"),
+    "ibn-abd-al-barr-tamhid": ("التمهيد لما في الموطأ من المعاني والأسانيد", "Ibn ʿAbd al-Barr", "al-Tamhīd li-mā fī l-Muwaṭṭaʾ min al-maʿānī wa-l-asānīd (Vols. 1–8)", "hadith"),
+    "humaydi-jam": ("الجمع بين الصحيحين للحميدي", "Muḥammad ibn Futūḥ al-Ḥumaydī", "al-Ǧamʿ bayna l-Ṣaḥīḥayn", "hadith"),
+    "sanani-musannaf": ("مصنف الصنعاني", "ʿAbd al-Razzāq al-Ṣanʿānī", "al-Muṣannaf", "hadith"),
+    "ibn-taymiyya-sharh-umda": ("شرح العمدة في الفقه", "Taqī al-Dīn Ibn Taymiyya", "Šarḥ al-ʿUmda fī l-fiqh", "law"),
+    "khattabi-maalim": ("معالم السنن", "Abū Sulaymān al-Ḫaṭṭābī", "Maʿālim al-Sunan", "hadith"),
+    "ibn-al-qayyim-badai": ("بدائع الفوائد", "Ibn Qayyim al-Ǧawziyya", "Badāʾiʿ al-fawāʾid", "thought"),
+    "ibn-al-qayyim-sawaiq": ("الصواعق المرسلة", "Ibn Qayyim al-Ǧawziyya", "al-Ṣawāʿiq al-mursala ʿalā l-Ǧahmiyya wa-l-Muʿaṭṭila", "thought"),
+    "haythami-majma": ("مجمع الزوائد", "Nūr al-Dīn al-Hayṯamī", "Maǧmaʿ al-zawāʾid wa-manbaʿ al-fawāʾid", "hadith"),
+    "ibn-taymiyya-rasail-masail": ("مجموعة الرسائل والمسائل", "Taqī al-Dīn Ibn Taymiyya", "Maǧmūʿat al-rasāʾil wa-l-masāʾil", "thought"),
+    "ibn-taymiyya-iqamat-dalil": ("إقامة الدليل على إبطال التحليل", "Taqī al-Dīn Ibn Taymiyya", "Iqāmat al-dalīl ʿalā ibṭāl al-taḥlīl", "law"),
+    "ibn-kathir-qisas": ("قصص الأنبياء لابن كثير", "Ibn Kaṯīr", "Qiṣaṣ al-anbiyāʾ", "history"),
+    "ishaq-ibn-rahawayh-musnad": ("مسند إسحاق بن راهويه", "Isḥāq ibn Rāhawayh", "al-Musnad", "hadith"),
+    "ibn-al-qayyim-hashiya": ("حاشية ابن القيم", "Ibn Qayyim al-Ǧawziyya", "Ḥāšiyat Ibn al-Qayyim ʿalā Sunan Abī Dāwūd", "hadith"),
+    "zabidi-tajrid": ("التجريد الصريح لأحاديث الجامع الصحيح", "Zayn al-Dīn al-Zabīdī", "al-Taǧrīd al-ṣarīḥ li-aḥādīṯ al-Ǧāmiʿ al-ṣaḥīḥ", "hadith"),
 }
 # Ibn Kathīr's history has a page for each section, and each volume once more on a single page. The years are those of the Hijra.
 BIDAYA = "البداية والنهاية"
@@ -256,7 +271,8 @@ YEARS = ["creation to Moses", "prophets and Arabs before Islam", "to the year 2"
          "126–248", "249–405", "406–588", "589–697", "698–767"]
 ORDINALS = {"sarakhsi-mabsut", "izz-al-din-qawaid", "jassas-fusul", "shatibi-muwafaqat", "shatibi-itisam", "ibn-taymiyya-minhaj",
             "ibn-taymiyya-nubuwwat", "idrisi-nuzha", "dhahabi-tadhkira", "sibawayh-kitab", "ghazali-mustasfa", "ibn-al-nafis-tashrih",
-            "kashi-miftah", "ibn-hazm-fasl", "ibn-taymiyya-safadiyya", "shawkani-irshad-fuhul"}
+            "kashi-miftah", "ibn-hazm-fasl", "ibn-taymiyya-safadiyya", "shawkani-irshad-fuhul",
+            "ghazali-wasit", "khattabi-maalim", "ibn-taymiyya-iqamat-dalil"}
 # The first two chapters of the Muqaddima have a page for each section, the others one for each chapter.
 MUQADDIMA = ("القسم الأول من المقدمة", "القسم الثاني من المقدمة", "الكتاب الأول", "الباب الأول من", "القسم الأول من تفصيل", "المقدمة ",
              "الفصل ", " - الجزء ")
@@ -267,6 +283,7 @@ LEFT = {
     "ibn-fadlan-rihla": ".",  # The page of the book has the whole text, the others a part of it.
     "ibn-taymiyya-jawab": r"(?!الجزء \S+$)",  # Keep the 6-volume الجزء edition; exclude duplicate المجلد copy and indices.
     "ibn-al-qayyim-ilam": "فهرس",
+    "haythami-majma": "فهرس",
 }
 
 # Vowel points throughout: more than eight for ten letters.
@@ -347,8 +364,8 @@ def main(folder: str) -> None:
                     half = re.search(r"\d*$", name)[0]
                     n = number(name.removesuffix(half).replace(" و ال", " وال"))
                     first = "مقدمة" in name and n is None
-                    last = "خاتمة" in name or "شيوخ" in name
-                    key.append((0 if first else 2 if last else 1, n or 0, int(half or 0)))
+                    last = "خاتمة" in name or "شيوخ" in name or "ملحق" in name
+                    key.append((0 if first else 2 if last else 1, n or 0, int(half or 0), 1 if "تتمة" in name else 0))
                 return key
             pages.sort(key=place)
         digest = hashlib.sha256()

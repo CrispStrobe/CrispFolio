@@ -1693,7 +1693,7 @@ def wikisource(language, code, kinds):
     for w in json.loads(read(f'{HERE}/tool/{language.lower()}_wikisource.json'))['works']:
         parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
                          + (verses(*lines) if any(lines) else '') for name, at, number, pages, *lines in w['parts'])
-        r = row(f"{language.lower()}-wikisource.{w['id']}", code, w['bytes'], w['author'], w['title'],
+        r = row(f"{language.lower()}-wikisource.{w['id']}", w.get('lang', code), w['bytes'], w['author'], w['title'],
                 f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else '')
                 + (f"; tr. {w['translator']}" if w.get('translator') else ''), f"{w['sha256']};{parts}")
         yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
@@ -1725,7 +1725,7 @@ def latin_wikisource():
 
 def greek_wikisource():
     return wikisource('Greek', 'el', {'translation': 'Translations', 'history': 'History, essays and travel', 'story': 'Novels and stories',
-                                      'drama': 'Drama and poetry'})
+                                      'drama': 'Drama and poetry', 'patristic': 'Patristic and Byzantine Greek'})
 
 
 def hadith():
@@ -1871,7 +1871,8 @@ COLLECTIONS = {
     'vetera-library-b': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-b'),
     'reformed-library-a': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-a'),
     'reformed-library-b': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-b'),
-    'early-modern-tcp': lambda: runpy.run_path(HERE + '/tool/early_modern_tcp_index.py')['rows'](),
+    'early-modern-tcp': lambda: runpy.run_path(HERE + '/tool/early_modern_tcp_index.py')['rows']('early-modern-tcp'),
+    'creeds-and-councils': lambda: runpy.run_path(HERE + '/tool/early_modern_tcp_index.py')['rows']('creeds-and-councils'),
     'neoplatonic': lambda: runpy.run_path(HERE + '/tool/neoplatonic_index.py')['rows'](),
     **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
        if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),

@@ -88,21 +88,46 @@ WORKS = {
     "polemis-king": ("Ο Βασιλιάς Ανήλιαγος", "Ioannis Polemis", "Ο βασιλιάς Ανήλιαγος", "drama"),
     "souris-fasoulis": ("Ο Φασουλής φιλόσοφος", "Georgios Souris", "Ο Φασουλής φιλόσοφος", "drama"),
     "palamas-flute": ("Η φλογέρα του Βασιλιά", "Kostis Palamas", "Η φλογέρα του βασιλιά", "drama"),
+    # Modern Greek translations & classics (el)
+    "thucydides-venizelos": ("Ιστορία του Πελοποννησιακού Πολέμου (μετάφραση Βενιζέλου)", "Thucydides", "History of the Peloponnesian War", "translation", "Eleftherios Venizelos"),
+    "homer-iliad-pallis": ("Ιλιάδα (Μετάφραση Πάλλη)", "Homer", "Iliad (demotic)", "translation", "Alexandros Pallis"),
+    "kornaros-erotokritos": ("Ερωτόκριτος", "Vitsentzos Kornaros", "Ερωτόκριτος", "drama"),
+    "morea-chronicle": ("Χρονικόν του Μορέως", "Anonymous", "Χρονικόν του Μορέως", "history"),
+    "machairas-chronicle": ("Κρόνακα", "Leontios Machairas", "Χρονικόν της Κύπρου (Κρόνακα)", "history"),
+    "delta-marsh": ("Στα μυστικά του βάλτου", "Penelope Delta", "Στα μυστικά του βάλτου", "story"),
+    "delta-mangas": ("Μάγκας", "Penelope Delta", "Μάγκας", "story"),
+    "delta-trelantonis": ("Τρελαντώνης", "Penelope Delta", "Τρελαντώνης", "story"),
+    # Patristic & Byzantine Greek in clean polytonic Unicode (grc)
+    "skylitzes-synopsis": ("Σύνοψις Ιστοριών", "John Skylitzes", "Σύνοψις Ἱστοριῶν (Synopsis of Histories)", "patristic"),
+    "psellos-chronographia": ("Χρονογραφία", "Michael Psellos", "Χρονογραφία (Chronographia)", "patristic"),
+    "symeon-catecheses": ("Κατηχήσεις και ευχαριστίαι", "Symeon the New Theologian", "Κατηχήσεις καὶ Εὐχαριστίαι (Catecheses and Thanksgivings)", "patristic"),
+    "isaac-syrian-ascetica": ("Ασκητικά", "Isaac of Nineveh (St. Isaac the Syrian)", "Ἀσκητικά (Ascetical Homilies and Epistles)", "patristic"),
+    "maximus-thalassium": ("Ερωταποκρίσεις προς Θαλάσσιον περί διαφόρων απόρων της Θείας Γραφής", "Maximus the Confessor", "Πρὸς Θαλάσσιον (Quaestiones ad Thalassium)", "patristic"),
+    "cosmas-topography": ("Χριστιανική Τοπογραφία", "Cosmas Indicopleustes", "Χριστιανικὴ Τοπογραφία (Christian Topography)", "patristic"),
+    "theodoret-psalms": ("Του μακαρίου Θεοδωρήτου επισκόπου Κύρου ερμηνεία εις τους ψαλμούς", "Theodoret of Cyrus", "Ἑρμηνεία εἰς τοὺς Ψαλμούς (Commentary on the Psalms, Part 1: Pss 1–70)", "patristic"),
+}
+
+# Works in Patristic or Byzantine Greek (tagged as `grc` so Ancient Greek morphology activates).
+GRC = {
+    "skylitzes-synopsis", "psellos-chronographia", "symeon-catecheses",
+    "isaac-syrian-ascetica", "maximus-thalassium", "cosmas-topography", "theodoret-psalms",
 }
 
 # What is missing at Wikisource, or in the dump.
 EDITION = {
     "homer-odyssey-eftaliotis": "books 1–21, all that is translated",
+    "homer-iliad-pallis": "books 1–12 and 14–24 (book 13 absent in dump)",
     "psycharis-journey": "without the prologue and the first eight chapters",
     "psycharis-gyges": "without two pages",
     "anninos-attic-days": "19 of 25 pieces",
+    "theodoret-psalms": "Psalms 1–70 (Part 1), clean polytonic Unicode",
 }
 
 # Another division of the same book.
 LEFT = {
     "makrygiannis-memoirs": re.compile(r"/\d+$"),
 }
-NAMES = ["Σημείωμα του συγγραφέα", "Πρόλογος", "Εισαγωγή", "Μελέτη εις τον Αμλέτον", "Προλεγόμενα", "Κατά το Μαθθαίο", "Κατά το Μάρκο",
+NAMES = ["Σημείωμα του συγγραφέα", "Πρόλογος", "Υπόθεσις", "Πίναξ", "Εισαγωγή", "Μελέτη εις τον Αμλέτον", "Προλεγόμενα", "Κατά το Μαθθαίο", "Κατά το Μάρκο",
          "Κατά το Λουκά", "Κατά τον Ιωάνη", "Πράξις Πρώτη", "Πράξις Δευτέρα", "Πράξις Τρίτη", "Πράξις Τετάρτη", "Πράξις Πέμπτη",
          "Πράξις πρώτη", "Πράξις δευτέρα", "Πράξις τρίτη", "Πράξις τέταρτη", "Πράξις πέμπτη"]
 LAST = ["Επίλογος", "Σημειώσεις", "Ο μύθος του Αμλέτου", "Αποσπάσματα κριτικών"]
@@ -110,21 +135,28 @@ LAST = ["Επίλογος", "Σημειώσεις", "Ο μύθος του Αμλ
 
 def numeral(letters: str) -> int:
     """`ΙΣΤ΄` is 16. Some have Latin letters."""
-    letters = plain(letters).upper().translate(str.maketrans("ABEZHIK", "ΑΒΕΖΗΙΚ")).replace("ΣΤ", "ϛ")
+    raw = "".join(c for c in unicodedata.normalize("NFD", letters) if not unicodedata.combining(c))
+    if raw.lower() == "ς":
+        return 6
+    letters = raw.upper().translate(str.maketrans("ABEZHIK", "ΑΒΕΖΗΙΚ")).replace("ΣΤ", "ϛ")
     values = dict(zip("ΑΒΓΔΕϛΖΗΘΙΚΛΜΝΞΟΠ", [*range(1, 10), *range(10, 90, 10)]))
     return sum(values[c] for c in letters if c in values)
 
 
 def order(name: str, homer: bool) -> tuple:
     if homer:
-        return (1, ALPHABET.index(name))
+        return (1, ALPHABET.index(plain(name)))
     if name in NAMES:
         return (0, NAMES.index(name))
     if name in LAST:
         return (2, LAST.index(name))
+    if m := re.fullmatch(r"\d+", name):
+        return (1, int(m[0]))
     if m := re.fullmatch(r"([ΑΒΓΔ])(\d+)", name):  # The parts and chapters of Makrygiannis.
         return (1, numeral(m[1]), int(m[2]))
-    if m := re.fullmatch(r"(?:Κεφάλαιο |Μέρος |Πράξις |ΣΚΗΝΗ )?([^\W\d_]{1,5})[΄'’]?(?:[ :.].*)?", name):
+    if m := re.fullmatch(r"(Επιστολή|Λόγος) ([^\W\d_]{1,5})[΄'’]?", name):
+        return (1, 0 if m[1] == "Επιστολή" else 1, numeral(m[2]))
+    if m := re.fullmatch(r"(?:Κεφάλαιο |Μέρος |Πράξις |ΣΚΗΝΗ |Βιβλίο )?([^\W\d_]{1,5})[΄'’]?(?:[ :.].*)?", name):
         return (1, numeral(m[1]))
     raise ValueError(name)
 
@@ -197,20 +229,26 @@ FRONT = {
 }
 
 
-def main(folder: str, perseus: str) -> None:
+def main(folder: str, perseus: str = "") -> None:
+    existing_path = os.path.join(HERE, "greek_wikisource.json")
+    prior = {w["id"]: w for w in json.loads(open(existing_path, encoding="utf-8").read())["works"]} if os.path.exists(existing_path) else {}
     file = pq.ParquetFile(fetch(folder, "p0.parquet", DUMP.replace(".he/", ".el/").replace("0000%d-of-00003", "00000-of-00001")))
     rows = file.read(columns=["title", "text"]).to_pylist()
     at = {p["title"]: i for i, p in enumerate(rows)}
     works = []
     for slug, (book, author, title, kind, *translator) in WORKS.items():
-        is_homer = author == "Homer"
+        is_aligned_homer = slug in ("homer-iliad-polylas", "homer-odyssey-eftaliotis")
+        use_alpha = is_aligned_homer or slug == "homer-iliad-pallis"
+        if is_aligned_homer and not perseus and slug in prior:
+            works.append(prior[slug])
+            continue
         if "|" in book:
             pages = [(name, at[name]) for name in book.split("|")]
             page = "Συγγραφέας:" + {"Georgios Vizyinos": "Γεώργιος Βιζυηνός"}.get(author, "Αλέξανδρος Παπαδιαμάντης")
         else:
             parts = [name for name in at if name.startswith(book + "/") and not (slug in LEFT and LEFT[slug].search(name))]
             # The page of a book in parts has only a table of contents.
-            pages = [(name, at[name]) for name in sorted(parts, key=lambda n: order(n[len(book) + 1:], is_homer))] or [(book, at[book])]
+            pages = [(name, at[name]) for name in sorted(parts, key=lambda n: order(n[len(book) + 1:], use_alpha))] or [(book, at[book])]
             if slug in FRONT:
                 pages.insert(0, (book, at[book]))
             page = book
@@ -218,7 +256,7 @@ def main(folder: str, perseus: str) -> None:
         for name, row in pages:
             digest.update(f"{name}\n{rows[row]['text']}\n".encode())
         runs: list[list] = []
-        original = homer(perseus, "tlg001" if title == "Iliad" else "tlg002") if is_homer else []
+        original = homer(perseus, "tlg001" if title == "Iliad" else "tlg002") if is_aligned_homer else []
         i = 0
         for name, row in pages:
             part = name[len(book) + 1:] if "|" not in book else ""
@@ -240,13 +278,15 @@ def main(folder: str, perseus: str) -> None:
                     runs[-1][3] += 1
                 else:
                     runs.append([known, row, i, 1])
-        works.append({"id": slug, "author": author, "title": title, "kind": kind, "edition": EDITION.get(slug, ""), **({"translator": translator[0]} if translator else {}),
+        works.append({"id": slug, "author": author, "title": title, "kind": kind,
+                      **({"lang": "grc"} if slug in GRC else {}),
+                      "edition": EDITION.get(slug, ""), **({"translator": translator[0]} if translator else {}),
                       "page": page, "sha256": digest.hexdigest(),
                       "bytes": sum(len(rows[row]["text"].encode()) for _, row in pages), "parts": runs})
         print(slug, len(pages), "pages", works[-1]["bytes"] // 1000, "kB", " ; ".join(name[len(book) + 1:] for name, _ in pages)[:300])
         if original:
             print("  ", [(r[2], *r[4:]) for r in runs if any(r[4:])])
-    with open(os.path.join(HERE, "greek_wikisource.json"), "w", encoding="utf-8") as f:
+    with open(existing_path, "w", encoding="utf-8") as f:
         f.write('{"works": [\n' + ",\n".join(json.dumps(w, ensure_ascii=False) for w in works) + "\n]}\n")
 
 

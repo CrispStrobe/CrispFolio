@@ -14,6 +14,7 @@ import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'church_fathers.g.dart' deferred as church_fathers;
 import 'coptic.g.dart' deferred as coptic;
+import 'creeds_and_councils.g.dart' deferred as creeds_and_councils;
 import 'csel.g.dart' deferred as csel;
 import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
@@ -186,6 +187,9 @@ Future<String> rowsOf(String collection) async {
     case 'early-modern-tcp':
       await early_modern_tcp.loadLibrary();
       return early_modern_tcp.rows;
+    case 'creeds-and-councils':
+      await creeds_and_councils.loadLibrary();
+      return creeds_and_councils.rows;
     case 'neoplatonic':
       await neoplatonic.loadLibrary();
       return neoplatonic.rows;
