@@ -453,9 +453,13 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
 
   match(surface, readings);
   for (final name in latinNames(surface)) {
-    // Lowercase levi is often adjectival (levi motu). Keep the
-    // indeclinable name available even in a lowercased edition.
-    readings[name] = name.lemma == 'Levi' && word.startsWith('l') ? 66 : 65;
+    // Lowercase levi is often adjectival. Lowercase adama can be the
+    // imperative of adamo. Preserve both readings in either spelling.
+    readings[name] = switch (name.lemma) {
+      'Levi' when word.startsWith('l') => 66,
+      'Adama' when surface == 'adama' && word.startsWith('a') => 90,
+      _ => 65,
+    };
   }
   if (readings.isEmpty && surface.endsWith('cum')) {
     final pronoun = surface.substring(0, surface.length - 3);

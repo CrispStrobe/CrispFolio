@@ -4,6 +4,21 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('a supplied Iacob lemma does not identify a declined name as the patriarch', () {
+    for (final word in ['Iacobi', 'Iacobum']) {
+      final readings = latinReadings(word);
+      final gloss = latinSentenceGloss(word, 'en', readings, lemma: 'Iacob', pos: 'name');
+      expect(gloss?.lemma, 'Iacob');
+      expect(gloss?.text, 'James or Jacob');
+      final hint = latinWordHints(word, 'fr', readings, lemma: 'Iacob', pos: 'name').single;
+      expect((hint.lemma, hint.gloss), ('Iacob', 'Jacques ou Jacob'));
+    }
+    expect(
+      latinSentenceGloss('Iacob', 'en', latinReadings('Iacob'), lemma: 'Iacob', pos: 'name')?.text,
+      'Jacob, also called Israel',
+    );
+  });
+
   test('Isaiah citations retain the supplied Isaia lemma with either treebank class', () {
     final readings = latinReadings('isaiae');
     for (final pos in ['noun', 'name']) {

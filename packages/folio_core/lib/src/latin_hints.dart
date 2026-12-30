@@ -341,12 +341,99 @@ const _names = <String, (String, String, String, String?)>{
     'Zabulon, personne ou tribu',
     null,
   ),
+  'Joakim': ('Jehoiakim or Joachim', 'Jojakim oder Joachim', 'Joïaqim ou Joachim', null),
+  'Aman': ('Haman, a personal name', 'Haman, Personenname', 'Aman, nom de personne', null),
+  'Aser': (
+    'Asher, a person or tribe',
+    'Ascher, Person oder Stamm',
+    'Asher, personne ou tribu',
+    null,
+  ),
+  'Eleazar': (
+    'Eleazar, a personal name',
+    'Eleasar, Personenname',
+    'Éléazar, nom de personne',
+    null,
+  ),
+  'Eleazarus': (
+    'Eleazar, a personal name',
+    'Eleasar, Personenname',
+    'Éléazar, nom de personne',
+    null,
+  ),
+  'Sichem': (
+    'Shechem, a person or city',
+    'Sichem, Person oder Stadt',
+    'Sichem, personne ou ville',
+    null,
+  ),
+  'Adam': ('Adam, a personal name', 'Adam, Personenname', 'Adam, nom de personne', '000748'),
+  'Adama': ('Admah, a city', 'Adma, Stadt', 'Adma, ville', null),
+  'Balaam': ('Balaam, a personal name', 'Bileam, Personenname', 'Balaam, nom de personne', null),
+  'Herodes': (
+    'Herod, a personal name',
+    'Herodes, Personenname',
+    'Hérode, nom de personne',
+    '023078',
+  ),
+  'Herodias': (
+    'Herodias, a personal name',
+    'Herodias, Personenname',
+    'Hérodiade, nom de personne',
+    null,
+  ),
+  'Nathan': ('Nathan, a personal name', 'Natan, Personenname', 'Nathan, nom de personne', null),
+  'Nicanor': (
+    'Nicanor, a personal name',
+    'Nikanor, Personenname',
+    'Nicanor, nom de personne',
+    null,
+  ),
+  'Core': ('Korah, a personal name', 'Korach, Personenname', 'Coré, nom de personne', null),
+  'Idumæa': ('Idumea, a region', 'Idumäa, Gebiet', 'Idumée, région', null),
+  'Jacobus': ('James or Jacob', 'Jakobus oder Jakob', 'Jacques ou Jacob', null),
+  'Sodoma': ('Sodom, a city', 'Sodom, Stadt', 'Sodome, ville', '047045'),
+  'Gomorrha': ('Gomorrah, a city', 'Gomorra, Stadt', 'Gomorrhe, ville', '022210'),
+  'Caleb': ('Caleb, a personal name', 'Kaleb, Personenname', 'Caleb, nom de personne', null),
+  'Gedeon': ('Gideon, a personal name', 'Gideon, Personenname', 'Gédéon, nom de personne', null),
+  'Amalec': (
+    'Amalek, a person or people',
+    'Amalek, Person oder Volk',
+    'Amalec, personne ou peuple',
+    null,
+  ),
+  'Assur': ('Asshur or Assyria', 'Assur oder Assyrien', 'Assour ou Assyrie', null),
+  'Banaias': ('Benaiah, a personal name', 'Benaja, Personenname', 'Benaya, nom de personne', null),
+  'Caath': ('Kohath, a personal name', 'Kehat, Personenname', 'Qehath, nom de personne', null),
+  'Issachar': (
+    'Issachar, a person or tribe',
+    'Issachar, Person oder Stamm',
+    'Issachar, personne ou tribu',
+    null,
+  ),
+  'Timotheus': ('Timothy or Timotheus', 'Timotheus', 'Timothée', '051114'),
+  'Urias': ('Uriah, a personal name', 'Urija, Personenname', 'Urie, nom de personne', null),
+  'Achaz': ('Ahaz, a personal name', 'Ahas, Personenname', 'Achaz, nom de personne', null),
+  'Amasias': ('Amaziah, a personal name', 'Amazja, Personenname', 'Amasias, nom de personne', null),
+  'Galgala': ('Gilgal, a place', 'Gilgal, Ort', 'Guilgal, lieu', null),
+  'Hesebon': ('Heshbon, a city', 'Heschbon, Stadt', 'Heshbôn, ville', null),
+  'Seir': (
+    'Seir, a person or region',
+    'Seïr, Person oder Gebiet',
+    'Séïr, personne ou région',
+    null,
+  ),
+  'Isai': ('Jesse, a personal name', 'Isai, Personenname', 'Jessé, nom de personne', null),
+  'Jesse': ('Jesse, a personal name', 'Isai, Personenname', 'Jessé, nom de personne', null),
+  'Ozias': ('Uzziah, a personal name', 'Usija, Personenname', 'Ozias, nom de personne', null),
 };
 final _nameIndex = {for (final entry in _names.entries) fold(entry.key, 'la'): entry};
 
 LatinHint? _nameHint(String lemma, String language) {
   final key = switch (fold(lemma, 'la')) {
     'isaia' => 'isaias',
+    'asher' => 'aser',
+    'gomorra' => 'gomorrha',
     'naphthali' => 'nephthali',
     'bethleem' => 'bethlehem',
     'ismahel' => 'ismael',
@@ -377,7 +464,15 @@ List<LatinHint> latinNameHints(
   String? morphology,
 }) {
   if ((pos ?? readings.firstOrNull?.pos) != 'name') return const [];
-  if (lemma != null) return [?_nameHint(lemma, language)];
+  if (lemma != null) {
+    // PROIEL cites both the patriarch and James under Iacob. A declined
+    // form such as Iacobum does not establish the patriarch's identity.
+    if (fold(lemma, 'la') == 'iacob' && readings.any((r) => r.lemma == 'Jacobus')) {
+      final hint = _nameHint('Jacobus', language)!;
+      return [(lemma: lemma, gloss: hint.gloss, article: hint.article)];
+    }
+    return [?_nameHint(lemma, language)];
+  }
   var names = readings.where((r) => r.pos == 'name');
   // A supplied genitive singular distinguishes Philip from Philippi.
   // Leave indeclinables and conflicting or incomplete evidence unresolved.
@@ -809,6 +904,13 @@ const latinAmbiguousVerbs = {'dico', 'lego', 'appello', 'volo'};
 // The folded WORDS lemma alone cannot distinguish these entries.
 // Keep the full set when a surface form belongs to both paradigms.
 const _senses = {
+  'adamoVerb': (
+    'adamo',
+    'grow fond of, fall in love with',
+    'lieb gewinnen, sich verlieben in',
+    'prendre en affection, s’éprendre de',
+    '000757',
+  ),
   'isaiahCitation': ('Isaia', 'Isaiah', 'Jesaja', 'Isaïe', '027754'),
   'incense': ('libanus', 'frankincense', 'Weihrauch', 'encens', '029085'),
   'baalDeity': ('Baal', 'Baal, a deity', 'Baal, Gottheit', 'Baal, divinité', '005769'),
@@ -863,6 +965,9 @@ LatinHint _setim(String pos, String language) {
 // Some editions cite the plural Iudaei as the noun lemma.
 List<LatinHint> latinClassHints(String word, String lemma, String? pos, String language) {
   final key = fold(lemma, 'la');
+  if (key == 'adamo' && (pos == 'verb' || pos == null)) {
+    return _localizedSenses(['adamoVerb'], language);
+  }
   if (key == 'mare' && fold(word, 'la') == 'maria' && (pos == 'noun' || pos == null)) {
     return _localizedSenses(['mariaSeas'], language);
   }
@@ -936,6 +1041,7 @@ List<LatinHint> latinWordHints(
     final specific = latinClassHints(word, lemma, pos, language);
     if (specific.isNotEmpty) return specific;
   } else if (surface == 'maria' ||
+      surface.startsWith('adam') ||
       surface == 'baal' ||
       surface.startsWith('liban') ||
       surface.startsWith('leu') ||
