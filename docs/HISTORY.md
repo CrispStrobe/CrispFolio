@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Audited 66 additional Middle English catalogue leads and tested 45 readings from 44 sources in the reader, covering 86,962 passages and 2,050,471 tokens. The [audit](../tool/scholarly_etext_cme-history_audit.json) lists 22 holds.
+
 - Added 40 Middle English editions from the [CME publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52765230032), after excluding eight overlaps with earlier witnesses.
 - Added eight Latin editions and [17 further CroALa witnesses](https://github.com/CrispStrobe/CrispFolio/actions/runs/52778731573), including four attributed historical translations from Greek. Reopened all 25 from verified snapshots with `tool/verify_additional_etext_packs.dart --scholarly PIN_FILE SNAPSHOT_DIR` and checked 20,601 passage references and 244,118 tokens.
 - Added [57 commentary variants](OTZAR_COMMENTARY_FOLLOWUP.md) after [publication and read-back](https://github.com/CrispStrobe/CrispFolio/actions/runs/52778544391). These include 22 complete plain and pointed pairs, two partial pairs and nine edition-specific transcriptions.
