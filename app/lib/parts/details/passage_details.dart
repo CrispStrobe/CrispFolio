@@ -1146,9 +1146,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
             try {
               final pack = await _shelf.open(info.id);
               if (context.mounted) {
-                await Navigator.of(
-                  context,
-                ).push(MaterialPageRoute<void>(builder: (_) => SearchPage(pack: pack)));
+                await Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => SearchPage(pack: pack)));
               }
             } catch (error) {
               if (mounted) _shelf.notices.say(explain(error), kind: NoticeKind.warning);
@@ -1208,9 +1207,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
             padding: const EdgeInsets.only(bottom: 4),
             child: Text(
               shownRef(otherRef, info.references),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.tertiary),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: Theme.of(context).colorScheme.tertiary),
             ),
           ),
         SelectableText(
