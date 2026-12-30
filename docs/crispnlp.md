@@ -230,6 +230,16 @@ The reader and CLI (`word --readings=classical`) use local cues to rank existing
 
 For supported prepositions with a third-person suffix, a specific CAMeL reading can explain both parts. In مِنْهَا, مِنْ is a preposition and هَا is a feminine singular pronoun in genitive position. This describes grammatical agreement, without identifying its referent. CrispNLP can assign one class to the entire token. The reader keeps that prediction separate.
 
+The same word and sentence views show first- and third-person pronouns
+on أَنَّ, إِنَّ and لَكِنَّ in accusative position. In وَأَنَّنَا the
+reader separates وَ, أَنَّ and نَا. In أَنِّي the kasra stays on the
+host and the suffix is ي. This requires a matching vocalized form, lemma
+and part of speech. The reader leaves ambiguous second-person gender
+unsplit. The classical order can prefer أَنَّهُ following a reporting
+verb in يزعم أنه الناجي while retaining the imperative أَنْهِ in
+other contexts. The 43 particle examples in the development replay
+check the selected form and the pronoun analysis.
+
 ### Arabic particles and verb mood
 
 Classical ranking checks adjacent CAMeL candidates together. In لم يحصل and أن يحصل the same verb can be read as يَحْصُلْ (jussive) and يَحْصُلَ (subjunctive), respectively. Before a noun, as in أن العلم, this rule leaves أَنَّ alone. By default, mood selection preserves the lemma, root, voice, gender and number. A short list of constructions can favor another stem or voice within the same root. For example, اطّلع على الخبر suggests learning of the news, while طلع على الجبل can describe climbing a mountain. The rule for understanding a reported statement can look back across one Arabic comma immediately before لم. No rule crosses a passage boundary or a full stop. These preferences can still be wrong. The word summary omits gender when the same vocalized verb supports both masculine and feminine readings. Individual analyses remain visible. The stored feature subset does not reliably distinguish perfect from indicative, so only explicit jussive and subjunctive labels are shown.
