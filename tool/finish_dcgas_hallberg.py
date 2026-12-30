@@ -186,6 +186,7 @@ def materialize(work):
     all_cv = list(catalogue_rows())
     cv = {r['reader']:r for r in all_cv}
     require(len(cv) == len(all_cv), 'duplicate Arabic evidence')
+    require(sum(r['reader'] in cv for r in read_lines((work/'dc-coverage.jsonl').read_bytes())) == 92, 'DCGAS Arabic evidence count')
     for r in drows+hrows:
         if r[1] == 'ar' and (r[6].endswith('|'+DC_REV) or r[0] in MIX_IDS):
             path,digest,_ = r[6].split('|')
@@ -202,10 +203,12 @@ def materialize(work):
                 member['revision']=DC_REV
                 n+=1
     require(n == 78 and len(f['families']) == 33, 'work-family coverage mismatch')
+    f['note']='Verified work-level source-family candidates only; never inferred passage links. Newly published members pin the exact HF revision.'
     fam.write_text(json.dumps(f,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n',encoding='utf-8')
     c='packages/folio_import/lib/src/collections.dart'
     replace_once(c,'22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist','330 scholarly TEI editions (110 Arabic, 220 Greek): Greek philosophy, medicine and Arabic translations')
     replace_once(c,"      'Optional Tier B downloads; not offered in store builds.',\n      'Original TEI, including editions with deliberately removed pointing.',","      '329 optional Tier B editions excluded from store builds; one Tier A edition. See individual licences.',\n      'Original TEI, including editions with deliberately removed pointing; one reviewed repair retains its original.',")
+    replace_once(c,"notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],","notes: const ['Vowel marks vary by edition. Some books include modern introductions.', 'Four separately licensed modern translations retain both grants; three are optional Tier B.'],")
     p='packages/folio_import/test/collections_test.dart'
     replace_once(p,"('hq-arabic', 140 + 1449),","('hq-arabic', 140 + 1449 + 4),")
     replace_once(p,"('dcgas', 22),","('dcgas', 330),")
@@ -240,6 +243,7 @@ def materialize(work):
         ('docs/dcgas-full-expansion.md','Publication remains pending until verified.','Verified immutable HF revision '+DC_REV+'. Independently rehashed all 308 reader objects plus the separate original repaired TEI, exact audit, five batch receipts and 92 coverage rows. Reader catalogue contains 330 editions (220 Greek, 110 Arabic; 329 Tier B and 1 Tier A); 22 previous pins retained. Work-family candidate status is publication-only, not passage alignment.'),
         ('docs/hallberg-mixed-translation-review.md','Four eligible additional records are staged; no reader pin until exact immutable HF receipt, source byte/hash and variant-catalogue equality checks.','Four additional editions are verified and pinned at immutable HF revision '+mix_rev+'. Exact audit SHA-256 '+MIX_AUDIT+'; four source byte/hash and variant-catalogue readbacks passed. Both grants retained and three Tier B editions excluded from store builds.')):
         replace_once(name,old,append)
+    replace_once('docs/hallberg-mixed-translation-review.md','Publish as part of the next consolidated corpus job rather than consume another hosted run while the Hallberg/SCTA and DCGAS writers are queued.','The preceding Hallberg/SCTA and DCGAS jobs completed before this consolidated publication; no duplicate uploads were required.')
     print('Reader counts and all split catalogue rows verified; 22 older DCGAS and 1589 previous HQ Arabic rows preserved.',flush=True)
 
 if __name__ == '__main__':
