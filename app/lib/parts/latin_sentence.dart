@@ -265,20 +265,41 @@ class _LatinSentenceState extends State<_LatinSentence> {
         for (final (i, t) in tokens.indexed) (t['start'], t['end']): i,
     };
     final words = _pack.layer('text')!, after = _pack.layer('after')!;
-    var byte = utf8.encode(span.lead).length;
+    final modelIndex = <int, int>{};
+    final packIndex = <int, int>{};
+    if (tokens != null) {
+      var byte = utf8.encode(span.lead).length;
+      for (var token = span.from; token < span.to; token++) {
+        final word = words.value(token);
+        final end = byte + utf8.encode(word).length;
+        final i = byRange[(byte, end)];
+        if (i != null && tokens[i]['text'] == word) {
+          modelIndex[token] = i;
+          packIndex[i] = token;
+        }
+        byte = end + utf8.encode(after.value(token)).length;
+      }
+    }
     final rows = <Widget>[];
     final previewReadings = <int, List<LatinReading>>{};
     for (var token = span.from; token < span.to; token++) {
-      final word = words.value(token);
-      final end = byte + utf8.encode(word).length;
-      final i = byRange[(byte, end)];
+      final i = modelIndex[token];
       final readings = _candidates(token);
-      final ordered = i != null && tokens != null && tokens[i]['text'] == word
+      final ordered = i != null && tokens != null
           ? rankLatinReadings(readings, tokens, i)
           : readings;
+      int? head;
+      if (tokens != null) {
+        head = -1;
+        if (i != null && tokens[i]['dep'] == 'amod') {
+          final h = tokens[i]['head'];
+          if (h is int && packIndex.containsKey(h) && tokens[h]['pos'] == 'NOUN') {
+            head = packIndex[h]!;
+          }
+        }
+      }
       if (_predicted) previewReadings[token] = ordered;
-      rows.add(_word(context, token, ordered, !identical(ordered, readings), dictionary));
-      byte = end + utf8.encode(after.value(token)).length;
+      rows.add(_word(context, token, ordered, !identical(ordered, readings), dictionary, head));
     }
     if (_predicted) {
       rows.insert(
@@ -298,6 +319,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     List<LatinReading> readings,
     bool ranked,
     Pack? dictionary,
+    int? head,
   ) {
     final theme = Theme.of(context);
     final selected = token == widget.source.selectedToken;
@@ -334,6 +356,20 @@ class _LatinSentenceState extends State<_LatinSentence> {
       ?latinSenseForReading(word, reading, appLanguage),
     ].join(' · ');
     final lines = ordered.map(describe).toSet();
+    final agreement = ordered.isNotEmpty && (guessed || supplied.isEmpty)
+        ? latinGenderHint(_pack, token, ordered.first, head: head)
+        : null;
+    final showAgreement =
+        agreement != null &&
+        !_chosen.containsKey(agreement.noun) &&
+        (isGuessed(_pack.info) ||
+            isAnalysisTakenOver(_pack.info) ||
+            (_pack.layer('guess')?.value(agreement.noun) ?? '').isNotEmpty ||
+            [
+              'lemma',
+              'pos',
+              'morph',
+            ].every((name) => (_pack.layer(name)?.value(agreement.noun) ?? '').isEmpty));
     final onWord = widget.source.onWord;
     final all = _expanded.contains(token);
     final visible = choice == null ? 2 : 1;
@@ -403,10 +439,25 @@ class _LatinSentenceState extends State<_LatinSentence> {
                 ),
               if (lines.isNotEmpty) ...[
                 if (choice != null) Text(tr('Your reading'), style: theme.textTheme.labelSmall),
-                Text(
-                  (all ? lines : lines.take(visible)).join('\n'),
-                  style: theme.textTheme.bodyMedium,
-                ),
+                if (showAgreement) ...[
+                  Text(lines.first, style: theme.textTheme.bodyMedium),
+                  Text(
+                    tr('Possible agreement with {0} ({1})', [
+                      _pack.layer('text')!.value(agreement.noun),
+                      trGrammar(explainFeatures(agreement.gender)),
+                    ]),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  if (lines.length > 1 && (all || visible > 1))
+                    Text(
+                      (all ? lines : lines.take(visible)).skip(1).join('\n'),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                ] else
+                  Text(
+                    (all ? lines : lines.take(visible)).join('\n'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
                 if (lines.length > visible)
                   TextButton(
                     onPressed: () => setState(() {

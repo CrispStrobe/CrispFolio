@@ -34,6 +34,12 @@ class _Syntax extends FakeModels {
                       ('movet', 8, 13, 'VERB', 'root'),
                       ('terra.»', 14, 22, 'NOUN', 'obl'),
                     ]
+                  : text == 'omnis terra.'
+                  ? [
+                      ('omnis', 0, 5, 'ADJ', 'amod'),
+                      ('terra', 6, 11, 'NOUN', 'root'),
+                      ('.', 11, 12, 'PUNCT', 'punct'),
+                    ]
                   : text == 'inter maria.'
                   ? [
                       ('inter', 0, 5, 'ADP', 'case'),
@@ -121,6 +127,18 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('gender agreement stays separate from the common adjective', (tester) async {
+    await _open(tester, _Offline(), 'omnis terra.', 0);
+    expect(find.textContaining('nominative, singular, common'), findsOneWidget);
+    expect(find.text('Possible agreement with terra (feminine)'), findsOneWidget);
+  });
+
+  testWidgets('a predicted adjective requires an aligned noun for agreement', (tester) async {
+    await _open(tester, _Syntax(), 'omnis terra.', 0);
+    await tapVisible(tester, find.textContaining('and predict syntax'));
+    expect(find.text('Possible agreement with terra (feminine)'), findsOneWidget);
+  });
+
   testWidgets('the offline sentence gloss distinguishes Maria from the seas she sails', (
     tester,
   ) async {

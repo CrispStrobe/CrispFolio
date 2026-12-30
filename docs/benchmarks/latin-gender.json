@@ -1,0 +1,136 @@
+{
+  "development": [
+    {
+      "file": "la_ittb-ud-test.conllu",
+      "sha256": "a8ec8ea0c25dfcf5695875e435a92da8624203e96758ce673a27c0acda9e83e8",
+      "counts": {
+        "absent": 849,
+        "hints": 248,
+        "scored": 248,
+        "genderMatch": 234,
+        "withHead": 248,
+        "common": 350,
+        "wholeMatch": 206,
+        "headMatch": 217,
+        "conflict": 11
+      }
+    },
+    {
+      "file": "la_llct-ud-test.conllu",
+      "sha256": "0ba10c463f150f4d636f5471b3496d0b72a6e3aa4a39a8659458944dc7368aee",
+      "counts": {
+        "hints": 147,
+        "absent": 525,
+        "scored": 147,
+        "genderMatch": 136,
+        "wholeMatch": 113,
+        "withHead": 147,
+        "headMatch": 132,
+        "common": 520,
+        "conflict": 54
+      }
+    },
+    {
+      "file": "la_perseus-ud-test.conllu",
+      "sha256": "f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2",
+      "counts": {
+        "absent": 251,
+        "common": 262,
+        "conflict": 29,
+        "hints": 87,
+        "scored": 87,
+        "genderMatch": 76,
+        "wholeMatch": 65,
+        "withHead": 87,
+        "headMatch": 63
+      }
+    },
+    {
+      "file": "la_proiel-ud-test.conllu",
+      "sha256": "9d028d664480263b5de5c123f4a6f35600ca1b42baa3ecab25e8ba187ef9ee1d",
+      "counts": {
+        "absent": 463,
+        "common": 575,
+        "conflict": 204,
+        "hints": 135,
+        "scored": 73,
+        "genderMatch": 65,
+        "withHead": 73,
+        "headMatch": 43,
+        "wholeMatch": 50
+      }
+    },
+    {
+      "file": "la_udante-ud-test.conllu",
+      "sha256": "d1ca0adc1a20e5213fc59e3ee95edcf4d34a357df305bdfc803cf77e9970cb97",
+      "counts": {
+        "common": 214,
+        "absent": 250,
+        "hints": 87,
+        "scored": 87,
+        "genderMatch": 80,
+        "wholeMatch": 67,
+        "withHead": 87,
+        "headMatch": 72,
+        "conflict": 14
+      }
+    },
+    {
+      "file": "circse.conllu",
+      "sha256": "b430b7b78be2700b404a4a2c7de34a56e623816622b17c2bfb73484867725f0d",
+      "counts": {
+        "absent": 651,
+        "common": 496,
+        "hints": 248,
+        "scored": 240,
+        "genderMatch": 209,
+        "wholeMatch": 158,
+        "withHead": 240,
+        "headMatch": 174,
+        "conflict": 218
+      }
+    }
+  ],
+  "reserved": {
+    "file": "annales.conllu",
+    "sha256": "57b3b90b6c484bbab0ec1f001e93f7f90646db4fde77d3b92821177f2f0241c2",
+    "counts": {
+      "hints": 46,
+      "absent": 77,
+      "scored": 46,
+      "genderMatch": 43,
+      "wholeMatch": 32,
+      "common": 127,
+      "conflict": 12
+    }
+  },
+  "syntaxReplay": [
+    {
+      "file": "ittb.conllu",
+      "sha256": "a8ec8ea0c25dfcf5695875e435a92da8624203e96758ce673a27c0acda9e83e8",
+      "predictions": "474e81f455e173fbab7e0c6ae1b9e4753e000a0d77d414c6940c39cbcbff09d7",
+      "counts": {
+        "hints": 72,
+        "scored": 72,
+        "genderMatch": 69,
+        "withHead": 72,
+        "wholeMatch": 62,
+        "headMatch": 68,
+        "unaligned": 78
+      }
+    },
+    {
+      "file": "perseus.conllu",
+      "sha256": "f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2",
+      "predictions": "414bbe67bdd4811f14829e30653d2fa29187ec5f09fe6ece0798e1f0a870bfa8",
+      "counts": {
+        "hints": 22,
+        "scored": 22,
+        "genderMatch": 21,
+        "wholeMatch": 21,
+        "withHead": 22,
+        "headMatch": 18
+      }
+    }
+  ]
+}

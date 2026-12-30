@@ -1494,6 +1494,7 @@ const german = {
   // A word
   'Hide the sentence': 'Satz ausblenden',
   'Role unspecified': 'Funktion unbestimmt',
+  'Possible agreement with {0} ({1})': 'Mögliche Übereinstimmung mit {0} ({1})',
   'Suggestions ranked by CrispNLP syntax': 'Nach CrispNLP-Syntax geordnete Vorschläge',
   'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.': 'Satzzeichen und Stellenkürzel bestimmen die Satzgrenzen. Makra markieren Vokallängen, in denen alle Lesarten übereinstimmen. Glossen stammen aus der gewählten Lesart und lokalen Wörterbüchern.',
   'CrispNLP returns a word class (UPOS), dependency label and head index per token. Arrows point to the head. Token numbers start at 1 here and 0 in JSON. Offsets count UTF-8 bytes.': 'CrispNLP liefert für jedes Token Wortart (UPOS), Dependenzrelation und Kopfindex. Pfeile zeigen zum Kopf. Die Zählung beginnt hier bei 1, im JSON bei 0. Die Textpositionen zählen UTF-8-Bytes.',

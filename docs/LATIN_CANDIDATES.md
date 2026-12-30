@@ -53,6 +53,9 @@ were previously hidden by a second missing field. A common-gender label
 and an editor's contextual gender can differ. These counts alone cannot
 distinguish a missing inflection from an editorial convention.
 
+The [gender audit](LATIN_GENDER.md) separates common forms from the remaining
+conflicts and evaluates tentative agreement hints in sentence study.
+
 ## Separate evaluation
 
 We reserved the tragic fragments in CIRCSE’s [*Quintus Ennius opera omnia*](https://github.com/CIRCSE/QuintusEnniusOperaOmnia/tree/1ad7f23be861a5b29807fe6fbf8e8fcd202368cd)
