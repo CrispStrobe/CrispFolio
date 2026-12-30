@@ -1,0 +1,281 @@
+[
+  {
+    "id": "hq-arabic.60808479",
+    "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+    "sha256": "5175a4e70600af8bfb70b641c6a293a79882063e1d1ea5c3df7a60db654dd666",
+    "passages": 1692,
+    "tokens": 94364,
+    "warnings": 0,
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "id": "hq-arabic.69241384",
+    "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+    "sha256": "3a85e859cef1986a4e5fb2152cdc59b53b4caed08fa9e581d96f2ec551846ad2",
+    "passages": 1889,
+    "tokens": 122349,
+    "warnings": 0,
+    "licence": "CC-BY-NC-SA-4.0"
+  },
+  {
+    "id": "hq-arabic.79150957",
+    "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+    "sha256": "198bf0a7c8aa0a30c0b0a31fe916335a276c7058bef73e08dd5b7073c00140f7",
+    "passages": 1864,
+    "tokens": 93762,
+    "warnings": 0,
+    "licence": "CC-BY-NC-4.0"
+  },
+  {
+    "id": "hq-arabic.97027908",
+    "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+    "sha256": "25685c8d632c42f5e9d0a430de1b6b9ec40cdbb19c47a0b702fdf53cd58098e5",
+    "passages": 3462,
+    "tokens": 174871,
+    "warnings": 0,
+    "licence": "CC-BY-SA-4.0"
+  },
+  {
+    "id": "scholarly-etexts.cme-acm9160",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "802c35c49e488109a3c32f5d5ae733316ce6cb54267eedc02285c406381dafe6",
+    "passages": 81,
+    "tokens": 47776,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-aha2749",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "a900e49f93584ecfb08fec336cdd71f132f11358f11cd2136343046ef7c9e5f8",
+    "passages": 215,
+    "tokens": 47432,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-ahb1325",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "64f8732a60271d6700e699b34ffd294873fac201d60ddb7cb9ea8aec3ced006d",
+    "passages": 845,
+    "tokens": 174074,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-bau0088",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "005fe42c904e0dbed3969eb1951d1a52da3731fd34ae07b0fb7024be5cfef276",
+    "passages": 4563,
+    "tokens": 24509,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-bau1376",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "56c18e5974f2a3fcfb4119e259008b13cbc930f3c78c1dff69126e61295d0626",
+    "passages": 9612,
+    "tokens": 68988,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00008",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "de21aff553dec62392e88e44e6f99a2ddb4ddc95905ef8f70b07d6064e5da70f",
+    "passages": 650,
+    "tokens": 75223,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00035-hymns-hall",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "72a81101dfc8e22f274ec7fd231a897794322a9d59f2293e675918fd398474bb",
+    "passages": 18,
+    "tokens": 93,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00035-ancrene-wisse-hall",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "be38d1218f0bbcff9a1fbb0e15f44223ed7f999be54595f7aadc17ba3ed86cec",
+    "passages": 44,
+    "tokens": 8013,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00035-poema-morale-hall",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "48d7fe11618a2a25559aaf31a991238a645212476c16a3330a47154f7aae0edf",
+    "passages": 803,
+    "tokens": 8007,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00070",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "8024afac27bc94be963390f189addff3dbe2f2d6c733ea7b28ddbbc842143827",
+    "passages": 340,
+    "tokens": 3386,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00075",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "96b60ba3f8cb4c22f1c65a472c416be38565fe776559d55699d8eba781e6d1fb",
+    "passages": 959,
+    "tokens": 7217,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-cme00080",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "cb923db758746f9a3c69dd46436c92aeafeb7ebc94d7a3a2c43f43303383e371",
+    "passages": 390,
+    "tokens": 2385,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-confessio",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "019d945b91ac50afee589e3178cf87225221303149766b29ae98b6570b1a10da",
+    "passages": 32684,
+    "tokens": 202099,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-pplcreed",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "cdca115d1b47c578cf4c1edd6aad4672df1538178ff79e9c40f41fec0620f500",
+    "passages": 803,
+    "tokens": 7129,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.cme-towneley",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "65833a2f4e99756aa5e7c0a611fe11b4f7e4e0475671c1b22c26c5a86e263712",
+    "passages": 14681,
+    "tokens": 85191,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-der-leken-spieghel",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "dd19a61662de7635e51614cb3536c57f294994abd345d98b110bfff94d65a4bc",
+    "passages": 21997,
+    "tokens": 115621,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-jans-teesteye",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "7eaeef8b63376f9cbc93f761e73b59ec32c0a982190f1fb6a2ce8d29fd026843",
+    "passages": 4382,
+    "tokens": 24295,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-boec-vander-wraken",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "2d9153feff9416f859705c95a58c811411dcdcdbad57665a4e6bbf86e3a8ad54",
+    "passages": 5930,
+    "tokens": 31925,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-van-jacob-ende-van-martine",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "0e94ca9b5401e90ee1ce547c6c2377ae0bdf60ac9edc804a712ffad778e063b8",
+    "passages": 1824,
+    "tokens": 9174,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-verkeerden-martine",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "263fe38abcc7005dc6f700c3b892ac29d7bc8f339281d2b8c5835f941b1e939a",
+    "passages": 106,
+    "tokens": 549,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-disputacie-vrouwen-cruce",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "4ee3b0049b5e4d3cdfbc84cb5a1b5434a8bf3a22a52d7144e107ae962f635008",
+    "passages": 601,
+    "tokens": 3124,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-van-den-v-vrouden",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "429a15f454146dfb7cc15d8373536967b8b47027a0447f5160ba069fb1102943",
+    "passages": 75,
+    "tokens": 382,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-van-ons-heren-wonden",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "ee4bef11b5d96e16179ceb34f219f65efd838f599c4a857111adbf3ce1cfaefb",
+    "passages": 123,
+    "tokens": 649,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-clausule-van-der-bible",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "b501c516cf3fc14e0253dae6e3c5616139343ddd0737ee64d2f3ea55fbc7fa62",
+    "passages": 548,
+    "tokens": 2890,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-van-den-lande-van-oversee",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "a6b4a1ca0bb06490ae22864877907a9b2f9800365381d4164044c855eb4b33ff",
+    "passages": 249,
+    "tokens": 1356,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.dbnl-der-kerken-clage",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "1baad7aff3b9361830b210f7beb746bafeab3abfd80fd67260b22367981480d7",
+    "passages": 237,
+    "tokens": 1323,
+    "warnings": 0,
+    "licence": "LicenseRef-Public-Domain"
+  },
+  {
+    "id": "scholarly-etexts.rbt-bernard-gradibus-v1-2",
+    "revision": "8e45b8afaef6474a904a29775c839bf718222163",
+    "sha256": "568854b5e7e678580cab3cd9687ae83f5a141708022b711854248617878345a6",
+    "passages": 164,
+    "tokens": 11952,
+    "warnings": 0,
+    "licence": "CC-BY-4.0"
+  }
+]

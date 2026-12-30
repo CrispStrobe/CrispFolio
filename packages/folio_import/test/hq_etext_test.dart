@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('both collections resolve by title, original author and verified revision', () async {
-    for (final (id, count) in [('hq-arabic', 140 + 1449), ('hq-hebrew', 13)]) {
+    for (final (id, count) in [('hq-arabic', 140 + 1449 + 4), ('hq-hebrew', 13)]) {
       final collection = collections.singleWhere((c) => c.id == id);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -21,6 +21,16 @@ void main() {
               w.place.endsWith('|63167d63524d9b3913e9d940604723d6752b368c'),
         );
         expect(additions, hasLength(1449));
+        final mixed = works.where(
+          (w) => w.place.endsWith('|c6459f543b665bd194b032e5097f57e5444a57a6'),
+        );
+        expect(mixed.map((w) => w.id).toSet(), {
+          'hq-arabic.60808479',
+          'hq-arabic.69241384',
+          'hq-arabic.79150957',
+          'hq-arabic.97027908',
+        });
+        expect(mixed.where((w) => collection.entry(w).info().licence.storeSafe), hasLength(1));
         for (final work in additions) {
           expect(work.language, 'ar');
           expect(
@@ -41,7 +51,10 @@ void main() {
       }
       for (final work in works) {
         final entry = entryOf(collection.entry(work).ticket);
-        expect(entry.info().licence.storeSafe, isTrue);
+        expect(
+          entry.info().licence.storeSafe,
+          !const {'CC-BY-SA-4.0', 'CC-BY-NC-SA-4.0', 'CC-BY-NC-4.0'}.contains(work.licence),
+        );
         await expectLater(
           entry.build((uri, {range}) async {
             expect(uri.host, 'huggingface.co');

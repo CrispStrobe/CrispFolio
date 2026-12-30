@@ -548,6 +548,10 @@ const arabicWordCounts = <String, (int, int)>{
   'dcgas.dcgas-2025-psplat-liberquartorum-transl-ar1': (567, 30233),
   'dcgas.dcgas-2025-psplut-placita-transl-ar1': (310, 17860),
   'dcgas.dcgas-2025-psplut-placita-transl-ar2': (3, 17052),
+  'hq-arabic.60808479': (3635, 91859),
+  'hq-arabic.69241384': (6522, 119621),
+  'hq-arabic.79150957': (3434, 84149),
+  'hq-arabic.97027908': (7232, 143262),
 };
 
 const arabicEvidence = <String, (int?, int?, int?, int?, String?, bool)>{
@@ -1492,4 +1496,8 @@ const arabicEvidence = <String, (int?, int?, int?, int?, String?, bool)>{
   'dcgas.dcgas-2025-psplat-liberquartorum-transl-ar1': (129640, 567, 566, 0, 'B', false),
   'dcgas.dcgas-2025-psplut-placita-transl-ar1': (77920, 310, 310, 0, 'B', false),
   'dcgas.dcgas-2025-psplut-placita-transl-ar2': (75202, 3, 3, 0, 'B', false),
+  'hq-arabic.60808479': (433528, 3777, 195, 6, 'A', false),
+  'hq-arabic.69241384': (552179, 8203, 1423, 324, 'B', false),
+  'hq-arabic.79150957': (384368, 3599, 281, 11, 'B', false),
+  'hq-arabic.97027908': (666173, 7921, 863, 30, 'B', false),
 };

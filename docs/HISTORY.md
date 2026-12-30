@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- **MED-SCHOLARLY-04 (wave 3)** — 27 individually cleared original-language selections (15 Middle English CME, 11 Middle Dutch DBNL, one Latin RBT; 26 public domain, one CC BY 4.0). Independently re-read all 2,646,524 compressed bytes from immutable HF revision `8e45b8afaef6474a904a29775c839bf718222163`, checked the exact publication receipt, staged selections, catalogue and nested manifest, and generated pins; preserve 97 prior rows. Continue other independent-edition searches and mixed-track work. [Edition review](../tool/scholarly_etext_wave3_audit.json).
+- **HALL-MIXED** Four additional explicitly licensed modern translations (one Tier A CC BY 4.0, three Tier B including NC/SA). Independently checked both original and translation grants, exact archive/receipt hashes, immutable HF read-back at `c6459f543b665bd194b032e5097f57e5444a57a6`, catalogue/manifest, and prepared reader and source-mark pins. Six unclear or ND/reserved original-rights cases remain held. All 148 missing translation-grant cases remain held after exact colophon review (147 design-only CC BY, one design reserved). See [review](hallberg-mixed-translation-review.md).
+
 - Pages published [`d752009b`](https://github.com/CrispStrobe/CrispFolio/commit/d752009b8b74596c602e4bcfdd31218a8d8f1675)
   with the build time 2026-12-30 13:38:33 UTC. Chromium opened both edition
   menus in Genesis 1:1, displayed the parse of *creavit* in both views and
