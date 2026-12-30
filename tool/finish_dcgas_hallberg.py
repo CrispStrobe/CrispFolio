@@ -114,9 +114,11 @@ def verify_publish_mixed(work):
         for p in (base,cache,out): p.mkdir(exist_ok=True)
         for t in ('authors','variants'):
             local(base,t+'.jsonl',raw('catalog/'+t+'.jsonl', MIX_BASE))
-        result = subprocess.run([sys.executable,'tool/hallberg_mixed.py',str(cache),str(base),str(out),str(review),'--publish'],check=True,text=True,capture_output=True)
+        result = subprocess.run([sys.executable,'tool/hallberg_mixed.py',str(cache),str(base),str(out),str(review),'--publish'],check=False,text=True,capture_output=True)
         print(result.stdout, flush=True)
-        require(not result.stderr or isinstance(result.stderr,str), 'invalid publication output')
+        if result.returncode:
+            print(result.stderr, file=sys.stderr, flush=True)
+            result.check_returncode()
         m = re.findall(r'Verified HF revision:\s*([0-9a-f]{40})',result.stdout)
         require(len(m) == 1, 'no immutable mixed publication revision')
         rev = m[0]
@@ -211,7 +213,7 @@ def materialize(work):
     replace_once(p,"expect(works.where((w) => w.language == 'grc'), hasLength(4));","expect(works.where((w) => w.language == 'grc'), hasLength(220));\n        expect(works.where((w) => w.language == 'ar'), hasLength(110));\n        expect(works.where((w) => w.licence == 'CC-BY-4.0'), hasLength(1));\n        expect(works.where((w) => w.licence == 'CC-BY-SA-4.0'), hasLength(329));\n        expect(works.where((w) => w.place.endsWith('|"+DC_REV+"')), hasLength(308));")
     replace_once(p,"            additions.contains(work.id)\n                ? '28097b188caa1bbda270974d8320280b7fda93f0'\n                : '7780b56659e0eac7a17d02d2bcab84089e188b96',","            revision == '"+DC_REV+"'\n                ? '"+DC_REV+"'\n                : additions.contains(work.id)\n                ? '28097b188caa1bbda270974d8320280b7fda93f0'\n                : '7780b56659e0eac7a17d02d2bcab84089e188b96',")
     replace_once(p,"expect(work.language, work.id.endsWith('-gr1') ? 'grc' : 'ar');","expect(work.language, RegExp(r'-gr\d+$').hasMatch(work.id) ? 'grc' : 'ar');")
-    replace_once(p,"          expect(path, endsWith('/\${work.language}-tei.xml'));\n          expect(entry.info().licence.corpusTier, CorpusTier.b);\n          expect(entry.info().licence.storeSafe, isFalse);","          expect(path, endsWith('/\${work.language}-tei.xml'));\n          final permissive = work.licence == 'CC-BY-4.0';\n          expect(entry.info().licence.corpusTier, permissive ? CorpusTier.a : CorpusTier.b);\n          expect(entry.info().licence.storeSafe, permissive);")
+    replace_once(p,"          expect(path, endsWith('/${work.language}-tei.xml'));\n          expect(entry.info().licence.corpusTier, CorpusTier.b);\n          expect(entry.info().licence.storeSafe, isFalse);","          expect(path, endsWith('/${work.language}-tei.xml'));\n          final permissive = work.licence == 'CC-BY-4.0';\n          expect(entry.info().licence.corpusTier, permissive ? CorpusTier.a : CorpusTier.b);\n          expect(entry.info().licence.storeSafe, permissive);")
     p='packages/folio_import/test/hq_etext_test.dart'
     replace_once(p,"('hq-arabic', 140 + 1449)","('hq-arabic', 140 + 1449 + 4)")
     replace_once(p,"        expect(additions, hasLength(1449));","        expect(additions, hasLength(1449));\n        final mixed = works.where((w) => w.place.endsWith('|"+mix_rev+"'));\n        expect(mixed.map((w) => w.id).toSet(), "+str(sorted(MIX_IDS)).replace('[','{').replace(']','}')+");")
@@ -220,7 +222,6 @@ def materialize(work):
     replace_once(p,"self.assertEqual(len(reader), 22)","self.assertEqual(len(reader), 330)")
     replace_once(p,"self.assertEqual(len({r[0] for r in reader}), 22)","self.assertEqual(len({r[0] for r in reader}), 330)\n        self.assertEqual(sum(r[1]=='ar' for r in reader),110)\n        self.assertEqual(sum(r[1]=='grc' for r in reader),220)\n        self.assertEqual(sum(r[7]=='CC-BY-4.0' for r in reader),1)")
     replace_once(p,"self.assertEqual(reader[len(items):], supplement)","self.assertEqual(reader[len(items):22], supplement)")
-    start="        generated = ROOT/'packages/folio_import/lib/src/works/dcgas.g.dart'\n        expected = \"\\n\".join(\"\\t\".join(r).rstrip(\"\\t\") for r in reader)\n        self.assertIn(\"const rows = r'''\n\""
     # Replace the exact known three-line block without matching unrelated tests.
     pp=ROOT/p
     ss=pp.read_text()
