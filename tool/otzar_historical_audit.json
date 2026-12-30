@@ -1,0 +1,793 @@
+{
+  "schema": 1,
+  "selected": 44,
+  "reviewed": 44,
+  "decisions": [
+    {
+      "title": "Ahavat Yehonatan",
+      "version": "Warsaw, 1871",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Ahavat%20Yehonatan/Hebrew/Warsaw%2C%201871.json",
+      "author_topics": [
+        "jonathan-eybeschutz"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1871",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001167212/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e1b438abe45d628150e408d37ef242f09c810b122b94d1a4c048687241ab14dd"
+    },
+    {
+      "title": "Beit HaLevi on Torah",
+      "version": "Beit Halevi al HaTorah, Warsaw, 1884",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Beit%20HaLevi%20on%20Torah/Hebrew/Beit%20Halevi%20al%20HaTorah%2C%20Warsaw%2C%201884.json",
+      "author_topics": [
+        "joseph-dov-halevi-soloveitchik"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Beit Halevi al HaTorah, Warsaw, 1884",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002023030",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "2a8cf525a6665d7565d900c53f0a93781998936a3dcfe69857b287c303cdf16f"
+    },
+    {
+      "title": "Chakham Tzvi",
+      "version": "Sefaria Responsa Anthology",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Chakham%20Tzvi/English/Sefaria%20Responsa%20Anthology.json",
+      "author_topics": [
+        "zvi-ashkenazi"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Chanukat HaTorah",
+      "version": "Piotrków, 1900",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chanukat%20HaTorah/Hebrew/Piotrk%C3%B3w%2C%201900.json",
+      "author_topics": [
+        "heschel-of-cracow"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Piotrków, 1900",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH001091549/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "50f1c087c17f272a4d0da4377284c9bbeb4d6312d37137d408f074bec8c2c03b"
+    },
+    {
+      "title": "Chatam Sofer on Torah",
+      "version": "Chatam Sofer on Torah, Bratislava, 1879-1893",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chatam%20Sofer%20on%20Torah/Hebrew/Chatam%20Sofer%20on%20Torah%2C%20Bratislava%2C%201879-1893.json",
+      "author_topics": [
+        "moses-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chatam Sofer on Torah, Bratislava, 1879-1893",
+          "license": "Public Domain",
+          "versionSource": "http://beta.nli.org.il/he/books/NNL_ALEPH990020365340205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ba84f18207051fafb13bb9148f6adf6ff754886b74bf9c8fd6cc080fcd29ec16"
+    },
+    {
+      "title": "Chelkat Mechokek on Job",
+      "version": "Chelkat Mechokek, Warsaw 1876",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Alshich/Writings/Chelkat%20Mechokek%20on%20Job/Hebrew/Chelkat%20Mechokek%2C%20Warsaw%201876.json",
+      "author_topics": [
+        "moses-alshikh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chelkat Mechokek, Warsaw 1876",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001273118&context=L&lang=iw_IL",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f50beb6fcb4104ceff4bd2d60f29ca4094ff879f2561862a1e04849d8bf5c212"
+    },
+    {
+      "title": "Chiddushei HaRim on Bava Batra",
+      "version": "Warsaw, 1880",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Bava%20Batra/Hebrew/Warsaw%2C%201880.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "OCR deferred: high-quality text priority"
+    },
+    {
+      "title": "Chiddushei HaRim on Bava Kamma",
+      "version": "Warsaw, 1880",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Bava%20Kamma/Hebrew/Warsaw%2C%201880.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "OCR deferred: high-quality text priority"
+    },
+    {
+      "title": "Chiddushei HaRim on Bava Metzia",
+      "version": "Warsaw, 1880",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Bava%20Metzia/Hebrew/Warsaw%2C%201880.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "OCR deferred: high-quality text priority"
+    },
+    {
+      "title": "Chiddushei HaRim on Ketubot",
+      "version": "Warsaw, 1875",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Ketubot/Hebrew/Warsaw%2C%201875.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1875",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862820205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "OCR deferred: high-quality text priority"
+    },
+    {
+      "title": "Chiddushei HaRim on Kiddushin",
+      "version": "Warsaw, 1875",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Kiddushin/Hebrew/Warsaw%2C%201875.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1875",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862820205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "OCR deferred: high-quality text priority"
+    },
+    {
+      "title": "Chidushei Halachot on Yevamot; Alternate Version",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chidushei%20Halachot/Seder%20Nashim/Chidushei%20Halachot%20on%20Yevamot%3B%20Alternate%20Version/Hebrew/Vilna%20Edition.json",
+      "author_topics": [
+        "maharsha"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0afa25a1073c2d023ff778ed6c3ad7498a245dd02fcfb47ac9023b33a39804c3"
+    },
+    {
+      "title": "HaElef Lekha Shlomo",
+      "version": "Sefaria Responsa Anthology",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/HaElef%20Lekha%20Shlomo/English/Sefaria%20Responsa%20Anthology.json",
+      "author_topics": [
+        "shlomo-kluger"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b8af43a3e4fb6a600ee2e1496ac3e6b3a59620dcd05c00e467cb882264ae90a0"
+    },
+    {
+      "title": "HaElef Lekha Shlomo",
+      "version": "HaElef Lekha Shlomo, Biłgoraj, 1933",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/HaElef%20Lekha%20Shlomo/Hebrew/HaElef%20Lekha%20Shlomo%2C%20Bi%C5%82goraj%2C%201933.json",
+      "author_topics": [
+        "shlomo-kluger"
+      ],
+      "versions": [
+        {
+          "versionTitle": "HaElef Lekha Shlomo, Biłgoraj, 1933",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002057698/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0b14ac675042a5dc2a5fbe48975ef830dab587b60a2a58af2f74674c78982008"
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Foreign Worship and Customs of the Nations",
+      "version": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Hasagot%20HaRa%27avad/Sefer%20Madda/Hasagot%20HaRa%27avad%20on%20Mishneh%20Torah%2C%20Foreign%20Worship%20and%20Customs%20of%20the%20Nations/English/Mishnah%20Torah%2C%20Yod%20ha-hazakah%2C%20trans.%20by%20Simon%20Glazer%2C%201927.json",
+      "author_topics": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001922235",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "25499fd2215b842a752f5ac7e44656ab591061e45b61d627c89a519c989e54b9"
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Foundations of the Torah",
+      "version": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Hasagot%20HaRa%27avad/Sefer%20Madda/Hasagot%20HaRa%27avad%20on%20Mishneh%20Torah%2C%20Foundations%20of%20the%20Torah/English/Mishnah%20Torah%2C%20Yod%20ha-hazakah%2C%20trans.%20by%20Simon%20Glazer%2C%201927.json",
+      "author_topics": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001922235",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Human Dispositions",
+      "version": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Hasagot%20HaRa%27avad/Sefer%20Madda/Hasagot%20HaRa%27avad%20on%20Mishneh%20Torah%2C%20Human%20Dispositions/English/Mishnah%20Torah%2C%20Yod%20ha-hazakah%2C%20trans.%20by%20Simon%20Glazer%2C%201927.json",
+      "author_topics": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001922235",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Repentance",
+      "version": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Hasagot%20HaRa%27avad/Sefer%20Madda/Hasagot%20HaRa%27avad%20on%20Mishneh%20Torah%2C%20Repentance/English/Mishnah%20Torah%2C%20Yod%20ha-hazakah%2C%20trans.%20by%20Simon%20Glazer%2C%201927.json",
+      "author_topics": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001922235",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "07231dd1093d37439e122c34cc85e03fcb90aec2fa2da974b1697deec5cf8f8d"
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Torah Study",
+      "version": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Mishneh%20Torah/Commentary/Hasagot%20HaRa%27avad/Sefer%20Madda/Hasagot%20HaRa%27avad%20on%20Mishneh%20Torah%2C%20Torah%20Study/English/Mishnah%20Torah%2C%20Yod%20ha-hazakah%2C%20trans.%20by%20Simon%20Glazer%2C%201927.json",
+      "author_topics": [
+        "raavad"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Mishnah Torah, Yod ha-hazakah, trans. by Simon Glazer, 1927",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001922235",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "92fa5ccc891a799c94a7edc07e6e4463054e564509a68947ca9d81a6a5b53de1"
+    },
+    {
+      "title": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "version": "Kaf Hachayim, Orach Chayim vol. I-IV, Jerusalem 1910-1933",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh/Commentary/Kaf%20HaChayim/Kaf%20HaChayim%20on%20Shulchan%20Arukh%2C%20Orach%20Chayim/Hebrew/Kaf%20Hachayim%2C%20Orach%20Chayim%20vol.%20I-IV%2C%20Jerusalem%201910-1933.json",
+      "author_topics": [
+        "yaakov-chaim-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Kaf Hachayim, Orach Chayim vol. I-IV, Jerusalem 1910-1933",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001365916",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "b83345c6978c6fa35fb95df98fe35be0c79c5f1d9ff1b2f01ed7283a22fb8e08"
+    },
+    {
+      "title": "Kaf HaChayim on Shulchan Arukh, Orach Chayim",
+      "version": "Kaf Hachayim, Orach Chayim vol. V-VIII, Jerusalem 1910-1933",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh/Commentary/Kaf%20HaChayim/Kaf%20HaChayim%20on%20Shulchan%20Arukh%2C%20Orach%20Chayim/Hebrew/Kaf%20Hachayim%2C%20Orach%20Chayim%20vol.%20V-VIII%2C%20Jerusalem%201910-1933.json",
+      "author_topics": [
+        "yaakov-chaim-sofer"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Kaf Hachayim, Orach Chayim vol. V-VIII, Jerusalem 1910-1933",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001365916",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c4f04d9f0d6cd75a97c413d3630bb126e5fde192eb4258501fc152f63735905d"
+    },
+    {
+      "title": "Levush HaOrah",
+      "version": "Wrocław, 1860",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Levush%20HaOrah/Hebrew/Wroc%C5%82aw%2C%201860.json",
+      "author_topics": [
+        "mordechai-jaffe"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Wrocław, 1860",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990019368280205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6ff996958ba7577e36e286105cd3d52923c2df9aa33850df8fd892e20fb75946"
+    },
+    {
+      "title": "Mahari Weil",
+      "version": "Sefaria Responsa Anthology",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Mahari%20Weil/English/Sefaria%20Responsa%20Anthology.json",
+      "author_topics": [
+        "yaakov-weil"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1c8ff0cb1d8b0e72283bf107b6ecf3f0b07697f4331af0b22226a3a325189e47"
+    },
+    {
+      "title": "Meiri on Eruvin",
+      "version": "Chidushei HaMeiri on Eruvin, Warsaw 1914",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Meiri/Seder%20Moed/Meiri%20on%20Eruvin/Hebrew/Chidushei%20HaMeiri%20on%20Eruvin%2C%20Warsaw%201914.json",
+      "author_topics": [
+        "menachem-meiri"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Chidushei HaMeiri on Eruvin, Warsaw 1914",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001776964/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "3d8f98a4cd6d81ac133d653380dcd4231c3db248166b36cd6be6348c5b608994"
+    },
+    {
+      "title": "Melammed Lehoil Part I",
+      "version": "Frankfurt am Main, 1926-1932",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Melammed%20Lehoil/Melammed%20Lehoil%20Part%20I/Hebrew/Frankfurt%20am%20Main%2C%201926-1932.json",
+      "author_topics": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Frankfurt am Main, 1926-1932",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001878196/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "949eeaf578b38ba8674567541dd768b097337a1e29bf32a875fe1aedb1f3a4b9"
+    },
+    {
+      "title": "Melammed Lehoil Part II",
+      "version": "Sefaria Responsa Anthology",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Melammed%20Lehoil%20Part%20II/English/Sefaria%20Responsa%20Anthology.json",
+      "author_topics": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e3e58a7bace1dd4952518048ec6f188b2e67efe6b9412c36947251e6866c3567"
+    },
+    {
+      "title": "Melammed Lehoil Part II",
+      "version": "Frankfurt am Main, 1926-1932",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Melammed%20Lehoil%20Part%20II/Hebrew/Frankfurt%20am%20Main%2C%201926-1932.json",
+      "author_topics": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Frankfurt am Main, 1926-1932",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001878196/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "dc14dd4020940f455486bc9d00260a26fb36767fe07fbc0ec7a9bdb51596048d"
+    },
+    {
+      "title": "Melammed Lehoil Part III",
+      "version": "Frankfurt am Main, 1926-1932",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Acharonim/Melammed%20Lehoil%20Part%20III/Hebrew/Frankfurt%20am%20Main%2C%201926-1932.json",
+      "author_topics": [
+        "david-zvi-hoffmann"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Frankfurt am Main, 1926-1932",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001878196/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8618d11202a4e60bb24aba3972022b78c0c8f546212d8e244f9491a3378036be"
+    },
+    {
+      "title": "Meshekh Chokhmah",
+      "version": "Riga, 1927",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Meshech%20Hochma/Meshekh%20Chokhmah/Hebrew/Riga%2C%201927.json",
+      "author_topics": [
+        "meir-simha-hakohen-dvinsk"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Riga, 1927",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001971607",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6843decf080152eed6222b9ce902375000b7665d98acb41b292baad2e1501ee8"
+    },
+    {
+      "title": "Mordechai on Bava Batra",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Mordechai/Mordechai%20on%20Bava%20Batra/Hebrew/Vilna%20Edition.json",
+      "author_topics": [
+        "mordechai1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9fd7addbbe9d6880477bfd7602399a402832965148a549fc7e71d0097b717763"
+    },
+    {
+      "title": "Otzar Midrashim",
+      "version": "Otzar Midrashim, New York, 1915",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Aggadah/Otzar%20Midrashim/Hebrew/Otzar%20Midrashim%2C%20New%20York%2C%201915.json",
+      "author_topics": [
+        "judah-david-eisenstein"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Otzar Midrashim, New York, 1915",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+          "actualLanguage": "he"
+        },
+        {
+          "versionTitle": "Otzar Midrashim, New York, 1915",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e8da3dccf85211b17cf9e1f40d9ba688c5e6aa838886a9f503223c70661ff757"
+    },
+    {
+      "title": "Rav Peninim on Proverbs",
+      "version": "Rav Peninim, Warsaw 1876",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Alshich/Writings/Rav%20Peninim%20on%20Proverbs/Hebrew/Rav%20Peninim%2C%20Warsaw%201876.json",
+      "author_topics": [
+        "moses-alshikh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Rav Peninim, Warsaw 1876",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001268232&context=L&lang=iw_IL",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "9f0df92eeb7e3de77215d1c577891a9dfa047505ac865c334fc225c79b321586"
+    },
+    {
+      "title": "Targum Jonathan on Deuteronomy",
+      "version": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Deuteronomy/English/The%20Targum%20of%20Jonathan%20ben%20Uzziel%2C%20trans.%20J.%20W.%20Etheridge%2C%20London%2C%201862.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+          "license": "Public Domain",
+          "versionSource": "http://targum.info/targumic-texts/pentateuchal-targumim/",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "0821b178f711fff86a06ec0d3a1d999cf27e48872b69c9d461d17900239b44e0"
+    },
+    {
+      "title": "Targum Jonathan on Exodus",
+      "version": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Exodus/English/The%20Targum%20of%20Jonathan%20ben%20Uzziel%2C%20trans.%20J.%20W.%20Etheridge%2C%20London%2C%201862.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+          "license": "Public Domain",
+          "versionSource": "http://targum.info/targumic-texts/pentateuchal-targumim/",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "4747ca7bb5efbaf168d36557fed2498657cd3cba31c9dd5ede0d0b3a52c1b7b0"
+    },
+    {
+      "title": "Targum Jonathan on Genesis",
+      "version": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Genesis/English/The%20Targum%20of%20Jonathan%20ben%20Uzziel%2C%20trans.%20J.%20W.%20Etheridge%2C%20London%2C%201862.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+          "license": "Public Domain",
+          "versionSource": "http://targum.info/targumic-texts/pentateuchal-targumim/",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "ac04fca9443932a6bf23690964a60463310e5542e42c92c604df84849d1bc125"
+    },
+    {
+      "title": "Targum Jonathan on Leviticus",
+      "version": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Leviticus/English/The%20Targum%20of%20Jonathan%20ben%20Uzziel%2C%20trans.%20J.%20W.%20Etheridge%2C%20London%2C%201862.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+          "license": "Public Domain",
+          "versionSource": "http://targum.info/targumic-texts/pentateuchal-targumim/",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "498f7c3bff97d5afdc88395fb3585befc9deb4aca00013e891157481cb327c16"
+    },
+    {
+      "title": "Targum Jonathan on Numbers",
+      "version": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Targum/Targum%20Jonathan/Torah/Targum%20Jonathan%20on%20Numbers/English/The%20Targum%20of%20Jonathan%20ben%20Uzziel%2C%20trans.%20J.%20W.%20Etheridge%2C%20London%2C%201862.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862",
+          "license": "Public Domain",
+          "versionSource": "http://targum.info/targumic-texts/pentateuchal-targumim/",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "staged",
+      "sha256": "1bcd45e30dca599a8e6dff9322fb85fb052ed020f61bb7a8ece33050fd3e70ed"
+    },
+    {
+      "title": "Teshuvot haRashba part I",
+      "version": "Sefaria Responsa Anthology",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Rashba/Teshuvot%20haRashba%20part%20I/English/Sefaria%20Responsa%20Anthology.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Sefaria Responsa Anthology",
+          "license": "CC-BY",
+          "versionSource": "https://www.sefaria.org",
+          "actualLanguage": "en"
+        }
+      ],
+      "status": "held",
+      "reason": "very small witness; manual review required"
+    },
+    {
+      "title": "Teshuvot haRashba part I",
+      "version": "Teshuvot haRashba I, Wien 1812",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Responsa/Rishonim/Rashba/Teshuvot%20haRashba%20part%20I/Hebrew/Teshuvot%20haRashba%20I%2C%20Wien%201812.json",
+      "author_topics": [
+        "rashba1"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Teshuvot haRashba I, Wien 1812",
+          "license": "Public Domain",
+          "versionSource": "http://www.sefaria.org",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "a3dfc398e8a6ec7b8c7de279f308e6b8b730537a7e7edee9e18bf7b28ee94353"
+    },
+    {
+      "title": "Tosafot HaRosh on Horayot",
+      "version": "Talmud Bavli, Vilna 1883 ed.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20HaRosh/Seder%20Nezikin/Tosafot%20HaRosh%20on%20Horayot/Hebrew/Talmud%20Bavli%2C%20Vilna%201883%20ed..json",
+      "author_topics": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Talmud Bavli, Vilna 1883 ed.",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "6a96136eb08c9540201c43ec904a8d8fc90dd4031214d56e873167582560555f"
+    },
+    {
+      "title": "Tosafot HaRosh on Niddah",
+      "version": "Talmud Bavli, Vilna 1883 ed.",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20HaRosh/Seder%20Tahorot/Tosafot%20HaRosh%20on%20Niddah/Hebrew/Talmud%20Bavli%2C%20Vilna%201883%20ed..json",
+      "author_topics": [
+        "rosh"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Talmud Bavli, Vilna 1883 ed.",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "06694c1247c53c44da0714ccceecc182fd05914c43a4212414ce8924324b9a8e"
+    },
+    {
+      "title": "Tosafot Yeshanim on Keritot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Yeshanim/Seder%20Kodashim/Tosafot%20Yeshanim%20on%20Keritot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [
+        "tosafot"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8682852f68a6da32f787662d5787d933937aaaa126fafd7e44b4af2e5baea597"
+    },
+    {
+      "title": "Tosafot Yeshanim on Yevamot",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Yeshanim/Seder%20Nashim/Tosafot%20Yeshanim%20on%20Yevamot/Hebrew/Vilna%20Edition.json",
+      "author_topics": [],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "held",
+      "reason": "unexpected author topics"
+    },
+    {
+      "title": "Tosafot Yeshanim on Yoma",
+      "version": "Vilna Edition",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Rishonim%20on%20Talmud/Tosafot%20Yeshanim/Seder%20Moed/Tosafot%20Yeshanim%20on%20Yoma/Hebrew/Vilna%20Edition.json",
+      "author_topics": [
+        "tosafot"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Vilna Edition",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "c141ae0b1383ffc534e39370779520f280e53eda5d549644d9c7f741b49d86a6"
+    }
+  ]
+}

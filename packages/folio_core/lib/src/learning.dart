@@ -10,6 +10,7 @@ import 'pack.dart';
 import 'passage_token_anchor.dart';
 import 'unicode.dart';
 
+part 'learning_authorities.dart';
 part 'learning_practice.dart';
 part 'learning_progress.dart';
 part 'learning_relations.dart';
@@ -564,6 +565,21 @@ abstract class LearningVocabulary {
     return LearningCoverage(total, analysed, mastered, declared, learning, unknownTypes);
   }
 
+  // Word keys and deck membership are fixed. Count before applying profile
+  // filters so saving one of two homonyms cannot make it unambiguous.
+  late final List<LearningWord> _unambiguous = () {
+    final seen = <(String, String)>{}, repeated = <(String, String)>{};
+    for (final word in words) {
+      final key = (word.key.language, word.key.lemma);
+      if (!seen.add(key)) repeated.add(key);
+    }
+    if (repeated.isEmpty) return words;
+    return [
+      for (final word in words)
+        if (!repeated.contains((word.key.language, word.key.lemma))) word,
+    ];
+  }();
+
   /// Next cards: all due playable cards first, then a bounded number of new
   /// ones, ordered by payoff. An unavailable gloss is not a guessed answer.
   List<LearningWord> session(
@@ -576,20 +592,16 @@ abstract class LearningVocabulary {
   }) {
     if (limit < 0 || newLimit < 0) throw ArgumentError('Negative session limit');
     final due = <(LearningWord, LearningReview)>[], fresh = <LearningWord>[];
-    final glossCounts = <String, int>{}, lemmaCounts = <(String, String), int>{};
-    for (final w in words) {
-      final k = (w.key.language, w.key.lemma);
-      lemmaCounts[k] = (lemmaCounts[k] ?? 0) + 1;
-    }
+    final glossCounts = <String, int>{};
     if (skill == LearningSkill.production) {
       for (final w in words) {
         final g = compose(w.gloss.trim()).toLowerCase();
         if (g.isNotEmpty) glossCounts.update(g, (n) => n + 1, ifAbsent: () => 1);
       }
     }
-    for (final word in words) {
+    for (final word in _unambiguous) {
       if (savedOnly && !profile.saved(word.key)) continue;
-      if (word.gloss.isEmpty || lemmaCounts[(word.key.language, word.key.lemma)] != 1) continue;
+      if (word.gloss.isEmpty) continue;
       if (skill == LearningSkill.production &&
           glossCounts[compose(word.gloss.trim()).toLowerCase()] != 1) {
         continue;

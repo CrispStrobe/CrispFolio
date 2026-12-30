@@ -20,7 +20,10 @@ HF_BASE = 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
 REV = re.compile(r'[a-f0-9]{40}\Z')
 SHA = re.compile(r'[a-f0-9]{64}\Z')
 
-RELEASE_FILES = ('early_modern_tcp_release.json',)
+RELEASE_FILES = (
+    'early_modern_tcp_release.json',
+    'early_modern_tcp_wave2_release.json',
+)
 
 
 def releases(root: Path = ROOT) -> list[tuple[Path, bytes, str]]:
@@ -96,7 +99,9 @@ def clean_cells(cells: list) -> list[str]:
     return [re.sub(r'[\s\x00-\x1f\x7f-\x9f\u202a-\u202e]+', ' ', str(c)).strip() for c in cells]
 
 
-def rows(root: Path = ROOT) -> list[list[str]]:
+def rows(collection: str = 'early-modern-tcp', root: Path = ROOT) -> list[list[str]]:
+    if collection not in ('early-modern-tcp', 'creeds-and-councils'):
+        raise ValueError('unknown collection: ' + collection)
     pinned = pins(root)
     if not pinned:
         return []
@@ -108,14 +113,19 @@ def rows(root: Path = ROOT) -> list[list[str]]:
             continue
         reg = json.loads(raw)
         for row in reg['works']:
+            row_col = row.get('collection', 'early-modern-tcp')
+            if row_col != collection:
+                continue
             if tier(row['licence']) != 'A':
-                raise ValueError('Early Modern TCP must be strictly Tier A: ' + row['slug'])
+                raise ValueError(f'{collection} must be strictly Tier A: ' + row['slug'])
+            if collection == 'early-modern-tcp' and row['licence'] != 'CC0-1.0':
+                raise ValueError('early-modern-tcp must be strictly CC0-1.0: ' + row['slug'])
             rec = catalog_record(row)
             v = rec['variants']
             s = rec['sources']
-            wid = f"early-modern-tcp.{row['slug']}"
+            wid = f"{collection}.{row['slug']}"
             if wid in seen:
-                raise ValueError('duplicate Early Modern TCP work id: ' + wid)
+                raise ValueError(f'duplicate {collection} work id: ' + wid)
             seen.add(wid)
             out.append(clean_cells([
                 wid,

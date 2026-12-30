@@ -35,6 +35,43 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('scholarly e-text shelf is activated only by verified pins', () async {
+    if (!generated_index.hasScholarlyEtexts) {
+      expect(collections.where((c) => c.id == 'scholarly-etexts'), isEmpty);
+      return;
+    }
+    final collection = named('scholarly-etexts');
+    final works = await worksOf(collection);
+    expect(works, hasLength(54));
+    expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm'});
+    expect(works.where((w) => w.language == 'la'), hasLength(21));
+    expect(works.where((w) => w.language == 'dum'), hasLength(13));
+    expect(works.where((w) => w.language == 'enm'), hasLength(20));
+    for (final work in works) {
+      final [path, revision, digest] = work.place.split('|');
+      final entry = collection.entry(work);
+      expect(entry.info().licence.availableInCorpus(forStore: true), isTrue);
+      expect(entry.info().notes, contains(work.description));
+      expect(path, endsWith('/${work.language}-tei.xml.gz'));
+      expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+      expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+      final files = Files({path: 'corrupt'});
+      await expectLater(entry.build(files.call), throwsFormatException);
+      expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+    }
+    final w = works.first;
+    final [path, revision, _] = w.place.split('|');
+    final sample = Uint8List.fromList(
+      gzip.encode(utf8.encode('<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>')),
+    );
+    final cells = w.row.split('\t');
+    cells[6] = '$path|$revision|${sha256.convert(sample)}';
+    final files = Files({path: sample});
+    final imported = await collection.entry(Work(cells.join('\t'))).build(files.call);
+    expect(imported.pack.tokenCount, greaterThan(0));
+    expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+  });
+
   test('a Greek commentary cannot be relabelled as a human translation', () async {
     final collection = named('vetera-commentaries-b');
     final fields = (await worksOf(collection)).first.row.split('\t');
@@ -232,7 +269,7 @@ void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
       ('hq-arabic', 140),
-      ('dcgas', 15),
+      ('dcgas', 22),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
@@ -240,7 +277,15 @@ void main() {
     ]) {
       final collection = named(name);
       final works = await worksOf(collection);
-      expect(works, hasLength(count));
+      expect(works, hasLength(count), reason: name);
+      if (name == 'dcgas') {
+        expect(works.map((w) => w.id).toSet(), hasLength(22));
+        expect(works.where((w) => w.language == 'grc'), hasLength(4));
+        expect(
+          works.where((w) => w.place.endsWith('|28097b188caa1bbda270974d8320280b7fda93f0')),
+          hasLength(7),
+        );
+      }
       for (final work in works) {
         final fields = work.place.split('|');
         final path = fields[0], digest = fields[1];
@@ -253,8 +298,24 @@ void main() {
         expect(entry.info().licence.id, work.licence);
         if (name == 'dcgas') {
           expect(fields, hasLength(3));
-          expect(revision, '7780b56659e0eac7a17d02d2bcab84089e188b96');
-          expect(path, endsWith('/ar-tei.xml'));
+          const additions = {
+            'dcgas.dcgas-2025-arist-deinterpret-transl-ar1',
+            'dcgas.dcgas-2025-arist-poetica-transl-ar1',
+            'dcgas.dcgas-2025-gal-decris-orig-gr1',
+            'dcgas.dcgas-2025-gal-deelem-orig-gr1',
+            'dcgas.dcgas-2025-gal-deelem-transl-ar1',
+            'dcgas.dcgas-2025-gal-desimplmedtempetfac-orig-gr1',
+            'dcgas.dcgas-2025-gal-detemp-orig-gr1',
+          };
+          expect(
+            revision,
+            additions.contains(work.id)
+                ? '28097b188caa1bbda270974d8320280b7fda93f0'
+                : '7780b56659e0eac7a17d02d2bcab84089e188b96',
+            reason: work.id,
+          );
+          expect(work.language, work.id.endsWith('-gr1') ? 'grc' : 'ar');
+          expect(path, endsWith('/${work.language}-tei.xml'));
           expect(entry.info().licence.corpusTier, CorpusTier.b);
           expect(entry.info().licence.storeSafe, isFalse);
         }
@@ -2221,8 +2282,8 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, store ? 0 : 103);
-      expect(works, hasLength(store ? 13 : 152));
+      expect(textorCount, store ? 0 : 144);
+      expect(works, hasLength(store ? 13 : 193));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2243,56 +2304,100 @@ void main() {
             expect(
               revision,
               const {
-                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
-                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
-                    'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
-                    'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
-                    'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
-                    'medieval-tei-research.textor-adamo-di-brema-gesta-hammaburgensis',
-                    'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
-                    'medieval-tei-research.textor-anselmus-de-orto-iuris-civilis-instrumentum',
-                    'medieval-tei-research.textor-authenticarum-collectio-antiqua',
-                    'medieval-tei-research.textor-autperto-vita-paldonis-tatonis-tasonis',
-                    'medieval-tei-research.textor-catalogi-regum-langobardorum-et-italicorum',
-                    'medieval-tei-research.textor-chronicon-patriarcharum-gradensium',
-                    'medieval-tei-research.textor-enrico-di-livonia-chronicon-livoniae',
-                    'medieval-tei-research.textor-ex-miraculis-sancti-antonini-surrentini',
-                    'medieval-tei-research.textor-ex-vitis-sanctorum-sabini-et-pardi',
-                    'medieval-tei-research.textor-facio-de-viris-illustribus',
-                    'medieval-tei-research.textor-fundatio-monasterii-sancti-salvatoris-montis-amiati',
-                    'medieval-tei-research.textor-gesta-abbatum-fontanellensium',
-                    'medieval-tei-research.textor-gesta-episcoporum-neapolitanorum',
-                    'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
-                    'medieval-tei-research.textor-giovanni-porta-de-coronatione-karoli-iv',
-                    'medieval-tei-research.textor-giovanni-viktring-liber-certarum-historiarum',
-                    'medieval-tei-research.textor-historiae-langobardorum-fabulosae',
-                    'medieval-tei-research.textor-hugo-de-porta-ravennate-summula-de-pugna',
-                    'medieval-tei-research.textor-hugolinus-summa-super-usibus-feudorum',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-i-1',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-i-2',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-ii-1',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-ii-2',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-iii',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-iv-1',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-iv-2',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-v-1',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-v-2',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-vi-1',
-                    'medieval-tei-research.textor-huillard-historia-diplomatica-vi-2',
-                    'medieval-tei-research.textor-irnerio-formularium-tabellionum',
-                    'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
-                    'medieval-tei-research.textor-liber-de-apparitione-sancti-michaelis',
-                    'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
-                    'medieval-tei-research.textor-pauli-historiae-langobardorum-continuationes',
-                    'medieval-tei-research.textor-pillio-da-medicina-libellus-de-preparatoriis-litium',
-                    'medieval-tei-research.textor-roffredus-beneventanus-summula-de-pugna',
-                    'medieval-tei-research.textor-summa-de-actionibus',
-                    'medieval-tei-research.textor-summa-notariae-aretina',
-                    'medieval-tei-research.textor-summa-notariae-bellunese',
-                    'medieval-tei-research.textor-translationes-beneventi-factae',
-                    'medieval-tei-research.textor-vaccella-argumenta-et-contraria-ad-lombardam',
-                    'medieval-tei-research.textor-vita-barbati-episcopi-beneventani',
+                    'medieval-tei-research.textor-anonymus-de-philosophia-et-de-partibus-eius',
+                    'medieval-tei-research.textor-anthimus-ad-theodoricum-regem-francorum-epi',
+                    'medieval-tei-research.textor-bartholomaeus-de-neocastro-historia-sicula',
+                    'medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin',
+                    'medieval-tei-research.textor-boethius-anicius-manli-analytica-priora-aristotelis-latin-2',
+                    'medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers',
+                    'medieval-tei-research.textor-boethius-anicius-manli-categoriae-aristotelis-latine-uers-2',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-differentiis-topicis',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-sophisticis-elenchis-liber-aris',
+                    'medieval-tei-research.textor-boethius-anicius-manli-de-syllogismo-categorico',
+                    'medieval-tei-research.textor-boethius-anicius-manli-in-categorias-aristotelis-commenta',
+                    'medieval-tei-research.textor-boethius-anicius-manli-introductio-ad-syllogismos-cathego',
+                    'medieval-tei-research.textor-boethius-anicius-manli-peri-hermeneias-liber-aristotelis',
+                    'medieval-tei-research.textor-boethius-de-hypotheticis-syllogismis',
+                    'medieval-tei-research.textor-boethius-porphyrii-isagoge-e-graeco-uersa',
+                    'medieval-tei-research.textor-calcidius-timaeus-a-calcidio-translatus-comm',
+                    'medieval-tei-research.textor-cassiodorus-anecdoton-holderi-quod-dicitur-sci',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario-iv',
+                    'medieval-tei-research.textor-domenico-di-gravina-chronicon-sorbelli',
+                    'medieval-tei-research.textor-enrico-da-isernia-formelbuch-voigt',
+                    'medieval-tei-research.textor-enrico-da-isernia-libri-formarum-petrov',
+                    'medieval-tei-research.textor-gesta-romanorum-oesterley',
+                    'medieval-tei-research.textor-guarino-veronese-epistolario',
+                    'medieval-tei-research.textor-hippocrates-latinus-aphorismi',
+                    'medieval-tei-research.textor-iohannes-antonius-campanus-de-vita-et-gestis-braccii',
+                    'medieval-tei-research.textor-johannes-bassianus-libellus-de-ordine-iudiciorum',
+                    'medieval-tei-research.textor-lorenzo-bonincontri-annales',
+                    'medieval-tei-research.textor-marius-victorinus-de-definitionibus',
+                    'medieval-tei-research.textor-matthaeus-de-griffonibus-memoriale-historicum',
+                    'medieval-tei-research.textor-niccolo-da-calvi-vita-innocentii-iv',
+                    'medieval-tei-research.textor-panormita-lettere-inedite-sabbadini',
+                    'medieval-tei-research.textor-pietro-da-eboli-liber-ad-honorem-augusti-siragusa',
+                    'medieval-tei-research.textor-ps-augustinus-paraphrasis-themistiana',
+                    'medieval-tei-research.textor-quaestiones-dominorum-bononiensium',
+                    'medieval-tei-research.textor-questiones-in-schola-bulgari',
+                    'medieval-tei-research.textor-reuchlin-epistolae',
+                    'medieval-tei-research.textor-robertus-ursus-de-obsidione-tiphernatum',
+                    'medieval-tei-research.textor-versus-de-verona',
+                    'medieval-tei-research.textor-vita-gregorii-ix-fabre-duchesne',
+                    'medieval-tei-research.textor-walter-map-de-nugis-curialium',
                   }.contains(work.id)
+                  ? '5afcad242b111270e3e2e35490fd12c4bbb246cd'
+                  : const {
+                      'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-acta-sicula',
+                      'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-kaiser-koenige',
+                      'medieval-tei-research.textor-acta-imperii-inedita-1-winkelmann-reichssachen',
+                      'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
+                      'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
+                      'medieval-tei-research.textor-adamo-di-brema-gesta-hammaburgensis',
+                      'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
+                      'medieval-tei-research.textor-anselmus-de-orto-iuris-civilis-instrumentum',
+                      'medieval-tei-research.textor-authenticarum-collectio-antiqua',
+                      'medieval-tei-research.textor-autperto-vita-paldonis-tatonis-tasonis',
+                      'medieval-tei-research.textor-catalogi-regum-langobardorum-et-italicorum',
+                      'medieval-tei-research.textor-chronicon-patriarcharum-gradensium',
+                      'medieval-tei-research.textor-enrico-di-livonia-chronicon-livoniae',
+                      'medieval-tei-research.textor-ex-miraculis-sancti-antonini-surrentini',
+                      'medieval-tei-research.textor-ex-vitis-sanctorum-sabini-et-pardi',
+                      'medieval-tei-research.textor-facio-de-viris-illustribus',
+                      'medieval-tei-research.textor-fundatio-monasterii-sancti-salvatoris-montis-amiati',
+                      'medieval-tei-research.textor-gesta-abbatum-fontanellensium',
+                      'medieval-tei-research.textor-gesta-episcoporum-neapolitanorum',
+                      'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
+                      'medieval-tei-research.textor-giovanni-porta-de-coronatione-karoli-iv',
+                      'medieval-tei-research.textor-giovanni-viktring-liber-certarum-historiarum',
+                      'medieval-tei-research.textor-historiae-langobardorum-fabulosae',
+                      'medieval-tei-research.textor-hugo-de-porta-ravennate-summula-de-pugna',
+                      'medieval-tei-research.textor-hugolinus-summa-super-usibus-feudorum',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-i-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-i-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-ii-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-ii-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-iii',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-iv-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-iv-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-v-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-v-2',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-vi-1',
+                      'medieval-tei-research.textor-huillard-historia-diplomatica-vi-2',
+                      'medieval-tei-research.textor-irnerio-formularium-tabellionum',
+                      'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
+                      'medieval-tei-research.textor-liber-de-apparitione-sancti-michaelis',
+                      'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
+                      'medieval-tei-research.textor-pauli-historiae-langobardorum-continuationes',
+                      'medieval-tei-research.textor-pillio-da-medicina-libellus-de-preparatoriis-litium',
+                      'medieval-tei-research.textor-roffredus-beneventanus-summula-de-pugna',
+                      'medieval-tei-research.textor-summa-de-actionibus',
+                      'medieval-tei-research.textor-summa-notariae-aretina',
+                      'medieval-tei-research.textor-summa-notariae-bellunese',
+                      'medieval-tei-research.textor-translationes-beneventi-factae',
+                      'medieval-tei-research.textor-vaccella-argumenta-et-contraria-ad-lombardam',
+                      'medieval-tei-research.textor-vita-barbati-episcopi-beneventani',
+                    }.contains(work.id)
                   ? 'ccb2b3bcd1be9980beeaa55f290e594f3383810c'
                   : const {
                       'medieval-tei-research.textor-einardo-vita-karoli-magni',
@@ -2362,9 +2467,17 @@ void main() {
                     'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-ludwig',
                     'medieval-tei-research.textor-acta-imperii-inedita-2-winkelmann-philipp-friedrich',
                     'medieval-tei-research.textor-alberto-da-gandino-quaestiones-statutorum',
+                    'medieval-tei-research.textor-coluccio-salutati-epistolario-iv',
+                    'medieval-tei-research.textor-domenico-di-gravina-chronicon-sorbelli',
+                    'medieval-tei-research.textor-enrico-da-isernia-formelbuch-voigt',
+                    'medieval-tei-research.textor-enrico-da-isernia-libri-formarum-petrov',
                     'medieval-tei-research.textor-giovanni-da-viterbo-liber-de-regimine-civitatum',
                     'medieval-tei-research.textor-jacopo-bertaldo-splendor-venetorum-consuetudinum',
+                    'medieval-tei-research.textor-lorenzo-bonincontri-annales',
                     'medieval-tei-research.textor-orfino-da-lodi-de-regimine-et-sapientia-potestatis',
+                    'medieval-tei-research.textor-panormita-lettere-inedite-sabbadini',
+                    'medieval-tei-research.textor-pietro-da-eboli-liber-ad-honorem-augusti-siragusa',
+                    'medieval-tei-research.textor-vita-gregorii-ix-fabre-duchesne',
                   }.contains(work.id)
                   ? 'CC-BY-SA-4.0'
                   : 'CC-BY-NC-SA-4.0',

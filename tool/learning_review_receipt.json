@@ -1,0 +1,92 @@
+{
+  "rouse": {
+    "baseline_pairs": 2386,
+    "locations": {
+      "exact": 2076,
+      "marks": 190,
+      "manual": 36,
+      "context": 4,
+      "bounded": 6,
+      "one_letter": 39,
+      "case_or_marks": 3,
+      "hyphenated": 32
+    },
+    "previously_unresolved": {
+      "marks": 190,
+      "manual": 35,
+      "context": 4,
+      "bounded": 6,
+      "exact": 135,
+      "one_letter": 39,
+      "case_or_marks": 3,
+      "hyphenated": 30
+    },
+    "additional_pairs_excluded": 266,
+    "order_conflicts": 0,
+    "decisions_sha256": "47a3180612238a7bdc9242d48eb80b1adb45a8da098cbc4e2ec12bc8f51ce6b4"
+  },
+  "edwards": {
+    "baseline_pairs": 606,
+    "locations": {
+      "exact": 581,
+      "marks": 19,
+      "one_letter": 3,
+      "context": 2,
+      "bounded": 1
+    },
+    "previously_unresolved": {
+      "marks": 19,
+      "one_letter": 3,
+      "context": 2,
+      "bounded": 1
+    },
+    "additional_pairs_excluded": 0,
+    "order_conflicts": 0,
+    "decisions_sha256": "c2f4aef96a6f652735c9d1d23179b9e36daede099f8239722c581f960ca9bfb1"
+  },
+  "morice": {
+    "baseline_pairs": 2548,
+    "locations": {
+      "exact": 2131,
+      "marks": 333,
+      "context": 5,
+      "one_letter": 44,
+      "case_or_marks": 25,
+      "manual": 8,
+      "bounded": 2
+    },
+    "previously_unresolved": {
+      "marks": 333,
+      "context": 5,
+      "one_letter": 44,
+      "case_or_marks": 25,
+      "manual": 8,
+      "bounded": 2
+    },
+    "additional_pairs_excluded": 0,
+    "order_conflicts": 0,
+    "decisions_sha256": "56d2062cfe8af4834508c389256b0f376e96e3239e7a6eea59f7b5a4039833ab"
+  },
+  "farnell": {
+    "baseline_pairs": 951,
+    "locations": {
+      "exact": 821,
+      "context": 3,
+      "manual": 7,
+      "marks": 96,
+      "one_letter": 22,
+      "bounded": 2
+    },
+    "previously_unresolved": {
+      "context": 3,
+      "manual": 7,
+      "exact": 124,
+      "marks": 96,
+      "one_letter": 22,
+      "bounded": 2
+    },
+    "additional_pairs_excluded": 178,
+    "order_conflicts": 0,
+    "decisions_sha256": "851c9e53c614fe79c1974c2ce1a0b68d4815040179b36ba0b932310bfff88446"
+  }
+}

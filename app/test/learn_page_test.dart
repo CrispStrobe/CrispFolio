@@ -313,6 +313,11 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('ἀρχή · beginning'), findsOneWidget);
+      await tester.tap(find.text('ἀρχή · beginning'));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(RegExp('Device pronunciation · ἀρχή')), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.textContaining('1 declared known'),
         -200,

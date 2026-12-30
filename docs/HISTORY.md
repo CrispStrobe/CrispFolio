@@ -4,7 +4,7 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
-- **BIB-07, ALC-15, ARI-06 boundary-bridge integration, and main CI fixes.**
+- **BIB-07, ALC-15, and main CI fixes.**
   Added [`BibleCanon`](../packages/folio_core/lib/src/bible_canon.dart), `BibleSection`,
   `PsalmNumberingTradition`, `canonBookOrder`, `classifyBibleBooks`, and `classifyBiblePack`
   covering Tanakh, Protestant, Catholic, Eastern Orthodox/Septuagint, and Syriac Peshitta canons
@@ -14,8 +14,16 @@ Completed plan items and lanes, newest first.
   [`alcorpus_release_monitor.py`](../tool/alcorpus_release_monitor.py) and
   [`test_alcorpus_release_monitor.py`](../tool/test_alcorpus_release_monitor.py) (additions,
   deletions, SHA-256/URL/metadata rename tracking, field diffs, and Tier A/B/excluded licence drift
-  without auto-publishing). Integrated `ari06-partial-boundary-bridge-20261230` (`89e6d27e`) and
-  repaired 9 `dart analyze --fatal-infos` lints and 6 formatting diffs on `main`.
+  without auto-publishing). Also repaired `dart analyze --fatal-infos` lints and formatting diffs on `main`.
+- Added bidirectional Bible navigation for [30 Radak and Rashi editions](OTZAR_BIBLE_LINKS.md)
+  and activated [34 historical Otzar witnesses](OTZAR_HISTORICAL.md). Checked
+  all 34 catalogue identifiers, paths and digests against the registry and
+  independently verified 49,517,887 bytes at the published revision.
+- Arabic sentence study now displays ranked vocalizations alongside the original
+  words and explains supported preposition and pronoun combinations.
+- The [partial boundary evaluation](ALIGNMENT_BENCHMARKS.md) improved matches
+  for *Plants* II.6–7 on the development set. The held-out panel gained no new
+  boundary links, so the reader retains its existing alignment defaults.
 
 - Added a direct path from edition menus to independent panes, links with
   two references, and session controls to save, reopen and update each pair.

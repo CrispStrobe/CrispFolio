@@ -1313,6 +1313,44 @@ def zwingli_oll():
                   description=v['notes'],source_url=v['reader_source'])
 
 
+def scholarly_etexts():
+    """Only enable reader rows from an independently verified immutable receipt."""
+    base=HERE+'/tool/scholarly_etext_'
+    audit=json.loads(read(base+'audit.json'))
+    pin=json.loads(read(base+'published.json'))
+    with open(base+'receipt.json','rb') as f:
+        raw=f.read()
+    receipt=json.loads(raw)
+    expected={'scholarly-etexts.'+e['id']:e for e in audit['editions']
+              if e['decision']=='publish-tier-a'}
+    recorded={v['reader_id']:v for v in receipt['published']}
+    if (receipt['registry']!=audit
+            or pin['receipt']!='audit/medieval_'+hashlib.sha256(raw).hexdigest()+'.json'
+            or not re.fullmatch(r'[0-9a-f]{40}',pin['revision'])
+            or len(recorded)!=len(receipt['published'])
+            or len(expected)!=len(pin['files'])
+            or set(recorded)!=set(expected)
+            or {v['id'] for v in pin['files']}!=set(expected)):
+        raise ValueError('Unverified scholarly e-text batch')
+    for v in pin['files']:
+        e=expected[v['id']]
+        r=recorded[v['id']]
+        if (v['tier']!='A' or v['licence'] not in
+                ('CC0-1.0','CC-BY-3.0','CC-BY-4.0','LicenseRef-Public-Domain')
+                or any(v[k]!=r[k] for k in ('path','sha256','bytes','credit','notes','tier',
+                                           'language','licence','source_sha256','body_units'))
+                or any(v[k]!=e[k] for k in ('path','credit','notes','language','licence',
+                                            'source_sha256','body_units','author','edition'))
+                or v['title']!=e['title'] or v['url']!=e['edition_url']
+                or r['uncompressed_sha256']!=e['uncompressed_sha256']
+                or not v['path'].endswith('/'+v['language']+'-tei.xml.gz')
+                or v['bytes']<=0 or not re.fullmatch(r'[0-9a-f]{64}',v['sha256'])):
+            raise ValueError('Unverified scholarly e-text '+v['id'])
+        yield row(v['id'],v['language'],v['bytes'],v['author'],v['title'],v['edition'],
+                  '|'.join((v['path'],pin['revision'],v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['url'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1881,6 +1919,7 @@ COLLECTIONS = {
 
     **({'author-expansion': author_expansion} if os.path.exists(HERE+'/tool/author_expansion_published.json') else {}),
     **({'ref-transcriptions': ref_transcriptions} if os.path.exists(HERE+'/tool/ref_transcriptions_published.json') else {}),
+    **({'scholarly-etexts': scholarly_etexts} if os.path.exists(HERE+'/tool/scholarly_etext_published.json') else {}),
     **({'zwingli-oll': zwingli_oll} if os.path.exists(HERE+'/tool/zwingli_oll_published.json') else {}),
     'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
@@ -1992,6 +2031,7 @@ def write_library():
         f.write(f"\nconst hasVnSpanishWikisource = {str(bool(parts.get('vn-spanish-wikisource'))).lower()};\n")
 
         f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
+        f.write(f"\nconst hasScholarlyEtexts = {str(bool(parts.get('scholarly-etexts'))).lower()};\n")
         f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'

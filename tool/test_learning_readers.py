@@ -76,3 +76,57 @@ class ReaderTests(unittest.TestCase):
             stats = compare(target, [f"{i}\t{s}" for i, s in enumerate(lines)], review=True)
             self.assertEqual(stats["order_conflicts"], conflicts)
             self.assertEqual(stats["exact_in_order"], len(lines) - conflicts)
+
+    def test_mu_repair_preserves_baseline_and_reports_lost_support(self):
+        text = "α β γ δ ε ζ"
+        links = []
+        stats = compare([f"1.µ {text} µε", "1.2 η θ ι κ λ µα"],
+                        [f"1.1\t{text} με", "1.2\tη θ ι κ λ μα"], links, reconcile=True)
+        self.assertEqual(stats["additional_pairs_excluded"], 1)
+        self.assertEqual(stats["previously_unresolved"], {"exact": 1})
+        self.assertEqual(links[0]["gltp_ref"], "1.µ")
+        lost = compare([f"1 {text}", "2 α β γ δ ε µζ"], [f"1\t{text}"], reconcile=True)
+        self.assertEqual(lost["baseline_pairs"], 0)
+        changed = compare(["1 α β γ δ ε ζµ"], [f"1\t{text}"], reconcile=True)
+        self.assertEqual(changed["locations"], {"manual": 1})
+
+    def test_typed_variants_do_not_promote_short_substitutions(self):
+        anchor = "α β γ δ ε ζ"
+        for a, b, result in [("ἐς", "ἐν", "manual"), ("α", "ά", "marks"),
+                             ("λόγος", "λόγου", "one_letter"), ("Λόγος", "λόγος", "case_or_marks")]:
+            links = []
+            stats = compare([f"1 {anchor} {a}"], [f"1\t{anchor} {b}"], links, reconcile=True)
+            self.assertEqual(stats["locations"], {result: 1})
+            self.assertNotIn("target_span", links[0])
+            self.assertEqual("proposed_span" in links[0], result != "manual")
+
+    def test_split_word_requires_explicit_same_section_hyphen(self):
+        a, b = "α β γ δ ε ζ", "η θ ι κ λ μ"
+        for sep, section, result in [("-", 1, "hyphenated"), ("", 1, "manual"), ("-", 2, "manual")]:
+            rows = [f"1.1\t{a} λό{sep}", f"{section}.2\tγος {b}"]
+            stats = compare([f"1 {a} λόγος {b}"], rows, reconcile=True)
+            self.assertEqual(stats["locations"], {result: 2})
+
+    def test_bounded_insertion_needs_both_flanks(self):
+        a, b = "α β γ δ ε ζ", "η θ ι κ λ μ"
+        target = [f"1 ν ξ ο π {a} σ {b} τ υ φ χ"]
+        for last, result in [("τ υ φ χ", "context"), ("τ υ φ ψ", "manual")]:
+            rows = ["1.1\tν ξ ο π", f"1.2\t{a} {b}", f"1.3\t{last}"]
+            self.assertEqual(compare(target, rows, reconcile=True)["locations"], {result: 1})
+
+    def test_pinned_decisions(self):
+        import hashlib
+        import json
+        import os
+        from pathlib import Path
+        from check_learning_rouse import audit, EDITIONS
+        if not os.environ.get("LEARNING_WITNESSES"):
+            self.skipTest("Optional local GLTP and Exocortex witnesses")
+        receipt = json.loads(Path(__file__).with_name("learning_review_receipt.json").read_text())
+        for name in EDITIONS:
+            root = Path(os.environ["LEARNING_WITNESSES"]) / name
+            result = audit(name, root, root / "readings.tsv", True, reconcile=True)
+            rows = result.pop("candidates_for_review")
+            payload = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()
+            result["decisions_sha256"] = hashlib.sha256(payload).hexdigest()
+            self.assertEqual(receipt[name], {k: result[k] for k in receipt[name]})

@@ -44,7 +44,9 @@ const _chomatVerses = {
 };
 
 String? _verseShape(PackInfo info) {
-  final shape = _verseEditions[info.id];
+  final otzar = _otzarBibleLinks[info.id];
+  if (otzar != null && info.source != otzar.$2) return null;
+  final shape = _verseEditions[info.id] ?? otzar?.$1;
   if (shape == null || info.references != 'plain' || info.numbering != null) return null;
   final edition = _judaicaEditions[info.id];
   if (edition == null || info.edition != edition.$2 || info.language != edition.$3) return null;
@@ -84,5 +86,7 @@ String? judaicaVerse(PackInfo info, String ref) {
   }
   final book = shape == 'Torah' ? _torahBooks[parts.removeAt(0)] : shape;
   if (book == null || parts.length != 3 || !parts.every(_addressNumber.hasMatch)) return null;
-  return '$book.${parts[0]}.${parts[1]}';
+  final address = '$book.${parts[0]}.${parts[1]}';
+  if (_otzarBibleLinks[info.id]?.$3.split(' ').contains(address) ?? false) return null;
+  return address;
 }

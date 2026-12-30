@@ -30,7 +30,77 @@ Pack _read(File file) {
   return Pack.open(result.pack.build());
 }
 
+/// Test review, serialization and recovery with a disposable profile only.
+/// This measures the VM and local filesystem, not Flutter frames or OS eviction.
+Map<String, Object> _sustain(LearningDeck deck, int rounds) {
+  final folder = Directory.systemTemp.createTempSync('folio-learning-');
+  try {
+    final path = '${folder.path}/learning-profile.json';
+    final file = File(path);
+    final temp = File('$path.part');
+    final select = <int>[], save = <int>[], reopen = <int>[];
+    var profile = LearningProfile();
+    final clock = Stopwatch();
+    var answers = 0;
+    for (var day = 0; day < rounds; day++) {
+      final now = DateTime.utc(2026, 1, 1).add(Duration(days: day));
+      clock
+        ..reset()
+        ..start();
+      final cards = deck.session(profile, now, newLimit: 10);
+      select.add(clock.elapsedMicroseconds);
+      if (cards.isEmpty) throw StateError('Empty review');
+      for (final word in cards) {
+        final card = LearningExercise.vocabulary(deck, word, LearningSkill.recognition);
+        final outcome = answers++ % 11 == 0 ? LearningOutcome.incorrect : LearningOutcome.correct;
+        clock.reset();
+        final next = profile.clone()..answer(card, outcome, now);
+        final payload = jsonEncode(next.toJson());
+        temp.writeAsStringSync(payload, flush: true);
+        temp.renameSync(path);
+        save.add(clock.elapsedMicroseconds);
+        profile = next;
+      }
+      clock.reset();
+      final restored = LearningProfile.fromJson(
+        jsonDecode(file.readAsStringSync()) as Map<String, Object?>,
+      );
+      reopen.add(clock.elapsedMicroseconds);
+      if (jsonEncode(profile.toJson()) != jsonEncode(restored.toJson())) {
+        throw StateError('Schedule changed on reopen');
+      }
+      profile = restored;
+    }
+    Map<String, int> latency(List<int> data) {
+      data.sort();
+      return {
+        'samples': data.length,
+        'p50_us': data[(data.length * .50).ceil() - 1],
+        'p95_us': data[(data.length * .95).ceil() - 1],
+        'max_us': data.last,
+      };
+    }
+
+    return {
+      'simulated_days': rounds,
+      'selection': latency(select),
+      'answer_and_save': latency(save),
+      'reopen': latency(reopen),
+      'final_bytes': file.lengthSync(),
+    };
+  } finally {
+    folder.deleteSync(recursive: true);
+  }
+}
+
 void main(List<String> arguments) {
+  if (arguments.length == 2 && arguments.last == '--sustain') {
+    final deck = LearningDeck(_read(File(arguments.first)));
+    print(
+      jsonEncode({'sha256': digest, ..._sustain(deck, 60), 'peak_rss_bytes': ProcessInfo.maxRss}),
+    );
+    return;
+  }
   final pack = _read(File(arguments.single));
   final watch = Stopwatch()..start();
   final deck = LearningDeck(pack);
