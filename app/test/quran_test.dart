@@ -64,7 +64,15 @@ void main() {
     expect(shelf.installedModels, isEmpty);
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('nlp-ar-v3'), findsNothing);
+    final details = find.byTooltip('Syntax');
+    await tester.ensureVisible(details);
+    await tester.tap(details);
+    await tester.pumpAndSettle();
     expect(find.textContaining('nlp-ar-v3'), findsOneWidget);
+    expect(find.textContaining('UTF-8'), findsOneWidget);
+    await tester.tap(find.text('Close').last);
+    await tester.pumpAndSettle();
     expect(find.textContaining('Root · كلم'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
