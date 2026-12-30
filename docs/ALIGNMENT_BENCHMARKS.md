@@ -2771,6 +2771,114 @@ Receipts: [source audit](benchmarks/clause-boundary-source-audit.json),
 [development](benchmarks/clause-boundary-development.json),
 [qualification](benchmarks/clause-boundary-qualification.json).
 
+### Group-balanced pair-centred overlapping-window rescue (Dec 30)
+
+The five previous work-identity qualification works are now explicitly
+development (Ibn Rušd the Younger, Avicenna's *Logic* and *Actions and
+Passions*, al-Ġazālī, Ibn Tūmart). The fresh work-identity roster reserves
+Avicenna's *On the Soul*, *Metaphysics* and *On the Heaven* plus Averroes's
+*Epitome of the Parva Naturalia*; the same-author and related-topic
+negatives deliberately make this more challenging.
+
+Split each independently verified full TEI witness into six equal
+word-count strata. Take a centered contiguous 128-word block in each,
+three 64-word windows with stride 32. Each witness yields 18 encodes
+and 768 unique word positions. This is denser **local** context, not greater
+whole-edition coverage than the previous 24 × 32-word sample; the sampled
+fraction of a long work can be below 1%. Source revisions, exact byte
+digests, credits, word counts and licence checks are in the audits.
+All nine edition pairs are ALCorpus v0.4.0, CC BY-SA 4.0 (Tier B research
+only); no source texts, vectors or parity fixtures are committed.
+
+Subtract each excerpt's own group-balanced embedding mean (mean of
+each parent group's mean), then L2-normalize the residuals; degenerate
+residuals contribute zero. This removes part of the shared background
+signal and retains variation within each side. Compare reciprocal
+strict-CSLS coarse, fine and corroborated support, counting unique
+parents on both sides, not overlapping windows as independent votes.
+This is not a new encoder or a calibrated overlap probability. The Dart
+research helper bounds both comparison work and residual allocation.
+
+Freeze the prior multiscale raw gate and screen 2,160 predetermined
+residual gates on four structural replays (56 scenarios) and two work
+identity rosters (3 × 3 historical and 5 × 5 dense). Retain every prior
+correct structural edge and every accepted genuine work; add no wrong
+structural edges or newly accepted wrong work, pass all overlapping
+scenarios and veto all disjoint scenarios. Of these, 412 policies pass
+relative safety. The selected policy preserves the prior decision or
+rescues with coarse centered cosine ≥ .10, strict two-sided CSLS margin
+> .05, support from at least two groups and ≥ 50% coverage **on each
+side**, and at least one original raw anchor.
+
+| Development identity panels (same window inputs) | Prior | Centered rescue |
+|---|---:|---:|
+| Historical genuine accepts | 3/3 | 3/3 |
+| Historical wrong accepts | 0/6 | 0/6 |
+| Dense genuine accepts | 2/5 | 4/5 |
+| Dense wrong accepts | 2/20 | 2/20 |
+| Total genuine accepts | 5/8 | 7/8 |
+| Total wrong accepts | 2/26 | 2/26 |
+
+Dense rescue recovers Avicenna's Logic and Ibn Tūmart. Al-Ġazālī remains
+missed; the prior gate wrongly accepts Ibn Rušd the Younger → Avicenna's
+*Actions and Passions* and Ibn Tūmart → Ibn Rušd the Younger. All 56
+structural cases keep their earlier decisions. Relative safety on the
+same input is not a guarantee of absolute safety: the earlier sparse
+five-work panel obtained 3/5 genuine and 1/20 wrong with the previous
+policy. The new dense+centered comparison trades one additional wrong
+accept for one additional genuine accept on those works. The development
+gate is therefore **not qualified**.
+
+The four untouched work identities produce 144 new untruncated vectors
+(180 development + 144 qualification). Run only the frozen selected
+policy; do not choose thresholds from the fresh results.
+
+| Fresh identity panel (12 wrong-work controls) | Prior | Centered rescue |
+|---|---:|---:|
+| Genuine accepts | 3/4 | 3/4 |
+| Wrong accepts | 3/12 | 4/12 |
+
+The new false accept is Arabic *On the Soul* → Latin *Metaphysics*;
+the genuine *On the Soul* pair is still missed. Earlier false accepts
+are *Metaphysics* → *Epitome*, *On the Heaven* → *Epitome*, and
+*Epitome* → *On the Heaven*. No earlier genuine acceptance is lost.
+In the selection-independent but previously examined 14 Avicenna
+*Generation and Corruption* structural scenarios, all pass/veto decisions
+are unchanged (two overlapping scenarios still missed, zero disjoint
+passes, no added false or lost correct structural links). This is a
+**failed independent qualification**: the changed sampling and the
+centered rescue cannot be promoted. Edition identity is only a proxy
+for work comparability, not passage alignment or novel human gold.
+
+Dart/Python exact decision parity holds on 90 development and 30 fresh
+matrices, including 916 residual vectors and 240 synthetic transpose
+trials. The source manifests and frozen development receipt reproduce
+byte-for-byte. The next step is substantially better bounded coverage
+for long works, stronger same-author and same-topic negative controls,
+and independent genuine overlap/nonoverlap/partial annotations. Treat
+the now-observed four identities as examined for any later tuning;
+reserve distinct unseen identities and translators to confirm it.
+
+Reproduction with existing pinned local TEI and historical diagnostic
+caches (no hosted inference):
+
+```sh
+python tool/prepare_dense_identity.py /tmp/local-tei development /tmp/dense-dev
+python tool/prepare_dense_identity.py /tmp/local-tei qualification /tmp/dense-qual
+for stage in dev qual; do
+  /tmp/tatoeba-encode "/tmp/dense-$stage/encoding.json" /path/to/e5-small.gguf "/tmp/dense-$stage/vectors.jsonl"
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_centered_comparability.py development /tmp/dense-dev --historical-cache /tmp/ari06 --prior-excerpt /tmp/previous-excerpt > /tmp/centered-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_centered_comparability.py qualification /tmp/dense-qual --historical-cache /tmp/ari06 --development-receipt /tmp/centered-dev.json
+```
+
+Receipts: [development](benchmarks/centered-comparability-development.json),
+[frozen qualification](benchmarks/centered-comparability-qualification.json);
+[development source audit](benchmarks/centered-comparability-development-source-audit.json),
+[qualification source audit](benchmarks/centered-comparability-qualification-source-audit.json).
+Add the Dart diagnostic regression to the existing tool test step only;
+no new workflow job, dependency, HF upload or reader-default change.
+
 ### ARI-06 — Full-window directional coverage and complete split-block corroboration (Dec 30)
 
 Follow-up to the failed three-window guard. Use **all** nonoverlapping

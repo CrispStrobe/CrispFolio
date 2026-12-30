@@ -6,6 +6,20 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Matthew opens the tribe and personal name hint from Manassen offline', (
+    tester,
+  ) async {
+    const source = 'Ezechias autem genuit Manassen.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'MAT 1:10', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/MAT.1.10');
+    await tapWord(tester, 'Manassen');
+    expect(find.text('Manasses · Manasseh, a person or tribe'), findsOneWidget);
+    expect(shelf.has('whitaker-la'), isFalse);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Genesis 2 opens the pronoun behind quocumque without a download', (tester) async {
     const source = 'in quocumque enim die comederis ex eo, morte morieris.';
     final shelf = await shelfWith([

@@ -282,6 +282,7 @@ def verify(revision, receipt, audit, rows):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--batch',help='Optional independently reviewed batch name (e.g. wave2)')
     parser.add_argument('--cached',type=Path)
     parser.add_argument('--stage',type=Path)
     parser.add_argument('--staged',type=Path)
@@ -290,7 +291,11 @@ def main():
     parser.add_argument('--receipt')
     parser.add_argument('--integrate',action='store_true')
     args=parser.parse_args()
-    audit=json.loads(AUDIT.read_text())
+    if args.batch and not re.fullmatch(r'[a-z0-9][a-z0-9-]*',args.batch):
+        raise ValueError('invalid batch name')
+    audit_path=AUDIT.with_name(f'scholarly_etext_{args.batch}_audit.json') if args.batch else AUDIT
+    pins_path=audit_path.with_name(audit_path.name.replace('_audit.json','_published.json'))
+    audit=json.loads(audit_path.read_text())
     if args.stage:
         if not args.cached: raise ValueError('--stage requires the original reviewed source cache')
         stage(audit,args.cached,args.stage)
@@ -302,7 +307,7 @@ def main():
     if args.publish:
         from huggingface_hub.utils import HfHubHTTPError
         for attempt in range(3):
-            try: revision=publish(rows,AUDIT);break
+            try: revision=publish(rows,audit_path);break
             except HfHubHTTPError as e:
                 if attempt==2 or e.response.status_code not in (409,412):raise
     if revision:
@@ -314,8 +319,8 @@ def main():
             raw=get(f'https://huggingface.co/datasets/{REPO}/resolve/{revision}/{receipt_path}')
             if receipt_path!='audit/'+snapshot(raw):
                 raise ValueError('receipt changed after verification')
-            PINS.with_name('scholarly_etext_receipt.json').write_bytes(raw)
-            PINS.write_text(json.dumps(pins,indent=2,ensure_ascii=False)+'\n')
+            pins_path.with_name(pins_path.name.replace('_published.json','_receipt.json')).write_bytes(raw)
+            pins_path.write_text(json.dumps(pins,indent=2,ensure_ascii=False)+'\n')
         print('Verified HF revision:',revision,flush=True)
 
 
