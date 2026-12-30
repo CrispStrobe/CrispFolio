@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- **BIB-10 & MED-33 · Septuagint MT ↔ LXX correspondences, combined lemma/quotation/paraphrase search, and Hallberg licence-check validators.**
+  Added [`septuagint_correspondence.dart`](../packages/folio_core/lib/src/septuagint_correspondence.dart)
+  (`septuagintDivergences`, `septuagintDivergencesForRef`, and `extractSeptuagintCorrespondences`
+  supporting Strong's/lemma/surface bidirectional MT ↔ LXX lookup across LXX numbering shifts with
+  strict `editorialAligned` / `automaticAligned` / `verseCooccurrence` provenance), tested in
+  [`septuagint_correspondence_test.dart`](../packages/folio_core/test/septuagint_correspondence_test.dart).
+  Added [`edition_search.dart`](../packages/folio_core/lib/src/edition_search.dart)
+  (`searchLemmaConcordance`, `extractParaphraseCandidates` with IDF-weighted content-lemma overlap
+  and language stop-lemma filtering, and `searchLemmaQuotationsAndParaphrases`), tested in
+  [`edition_search_test.dart`](../packages/folio_core/test/edition_search_test.dart).
+  Extended [`tool/licence_check.dart`](../tool/licence_check.dart) with strict metadata validators
+  for `tool/hallberg_reader_coverage.jsonl` and `tool/hallberg_scta_reader.json`, and formatted
+  `hq_etext.dart` / `hq_etext_test.dart`.
+
 - The [Pages build at `04adf578`](https://github.com/CrispStrobe/CrispFolio/actions/runs/52707595669)
   passed 716 Dart and 376 Flutter tests with ten skips. Checked 259 assets
   and 86 models on the live site. Chromium verified first-click Lane, study

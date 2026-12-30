@@ -378,6 +378,105 @@ bool _hallbergCoverageLedger(File file) {
   return rows > 0;
 }
 
+/// Verified Hallberg & SCTA reader pin index. Bound each bibliographic record
+/// independently so no text payloads can enter the index.
+bool _hallbergSctaReaderIndex(File file) {
+  final decoded = jsonDecode(file.readAsStringSync()) as Object?;
+  if (decoded is! Map<String, Object?> || decoded.length != 4) return false;
+  final revision = decoded['revision'];
+  final receipt = decoded['receipt_sha256'];
+  final records = decoded['records'];
+  final hex40 = RegExp(r'^[a-f0-9]{40}$');
+  final hex64 = RegExp(r'^[a-f0-9]{64}$');
+  if (decoded['schema'] != 1 ||
+      revision is! String ||
+      !hex40.hasMatch(revision) ||
+      receipt is! String ||
+      !hex64.hasMatch(receipt) ||
+      records is! List<Object?> ||
+      records.isEmpty) {
+    return false;
+  }
+  const topKeys = {'authors', 'sources', 'variants', 'works'};
+  const authorKeys = {'name'};
+  const workKeys = {'title'};
+  const sourceKeys = {'category', 'translation_status'};
+  const variantKeys = {
+    'bytes',
+    'components',
+    'credit',
+    'id',
+    'language',
+    'licence',
+    'notes',
+    'path',
+    'sha256',
+    'source',
+    'source_url',
+    'tier',
+    'total_components',
+    'work',
+  };
+  const intVariantKeys = {'bytes', 'components', 'total_components'};
+  final seen = <String>{};
+  for (final record in records) {
+    if (record is! Map<String, Object?> ||
+        !record.keys.every(topKeys.contains) ||
+        record.length != 4 ||
+        utf8.encode(jsonEncode(record)).length > 2048) {
+      return false;
+    }
+    final authors = record['authors'];
+    final works = record['works'];
+    final sources = record['sources'];
+    final variants = record['variants'];
+    if (authors is! Map<String, Object?> ||
+        !authors.keys.every(authorKeys.contains) ||
+        authors['name'] is! String ||
+        (authors['name']! as String).length > 256 ||
+        works is! Map<String, Object?> ||
+        !works.keys.every(workKeys.contains) ||
+        works['title'] is! String ||
+        (works['title']! as String).length > 512 ||
+        sources is! Map<String, Object?> ||
+        !sources.keys.every(sourceKeys.contains) ||
+        sources.values.any((v) => v != null && (v is! String || v.length > 128)) ||
+        variants is! Map<String, Object?> ||
+        !variants.keys.every(variantKeys.contains)) {
+      return false;
+    }
+    final id = variants['id'];
+    final path = variants['path'];
+    final sha256 = variants['sha256'];
+    final tier = variants['tier'];
+    final licence = variants['licence'];
+    final credit = variants['credit'];
+    if (id is! String ||
+        id.isEmpty ||
+        !seen.add(id) ||
+        path is! String ||
+        !path.startsWith('authors/') ||
+        sha256 is! String ||
+        !hex64.hasMatch(sha256) ||
+        !const {'A', 'B'}.contains(tier) ||
+        licence is! String ||
+        licence.isEmpty ||
+        credit is! String ||
+        credit.isEmpty) {
+      return false;
+    }
+    for (final entry in variants.entries) {
+      final v = entry.value;
+      if (intVariantKeys.contains(entry.key)) {
+        if (v != null && (v is! int || v < 0)) return false;
+      } else if (v != null && (v is! String || v.length > 1024)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 /// The inventory contains per-language bibliographic records. Limit each
 /// independently, including nested source credits and coverage statistics.
 bool validVeteraInventory(Object? value) {
@@ -626,9 +725,13 @@ void main(List<String> arguments) {
       if (sha256.convert(file.readAsBytesSync()).toString() !=
           '8da2d25d57e321b8962c9f3cb63fc9a5ba4c3db0d3fd3edbbd264cde2fe8a70a') {
         problems.add('$path: review changed Hallberg and SCTA catalogue metadata');
+      } else if (!_hallbergSctaReaderIndex(file)) {
+        problems.add('$path: invalid Hallberg/SCTA reader metadata');
       }
-    } else if (path == 'tool/hallberg_reader_coverage.jsonl' ||
-        path == 'tool/hallberg_reader_coverage_staged.jsonl') {
+    } else if (const {
+      'tool/hallberg_reader_coverage.jsonl',
+      'tool/hallberg_reader_coverage_staged.jsonl',
+    }.contains(path)) {
       if (!_hallbergCoverageLedger(file)) {
         problems.add('$path: invalid Hallberg coverage metadata');
       }
