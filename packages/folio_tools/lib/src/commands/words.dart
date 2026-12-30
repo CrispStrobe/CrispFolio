@@ -402,12 +402,21 @@ List<Json> decodeArabicCandidates(String raw) {
 }
 
 /// Use the same default as the word pane, including a reader's explicit choice.
-/// Other interpretations of the unpointed word need not share this split.
-ArabicPrepPronoun? arabicReadingSplit(Pack pack, int token, List<Json> forms) {
-  final source = pack.layer('text')!.value(token);
-  final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
-  final reading = _firstArabicReading(source, forms, chosen);
-  return reading == null ? null : arabicPrepPronoun(reading);
+({String? form, ArabicPrepPronoun? split}) arabicReadingPreview(
+  Pack pack,
+  int token,
+  List<Json> forms,
+) {
+  final ranked = arabicCandidates(pack, token, forms, modern: false);
+  final reading = _firstArabicReading(
+    pack.layer('text')!.value(token),
+    ranked.candidates,
+    ranked.chosen,
+  );
+  return (
+    form: reading?['diac'] as String?,
+    split: reading == null ? null : arabicPrepPronoun(reading),
+  );
 }
 
 Json? _firstArabicReading(String source, List<Json> forms, String? chosen) {
@@ -434,8 +443,9 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final said = _said[source];
   if (expected == null &&
       said == null &&
-      (token == 0 || !_locatives.containsKey(words.value(token - 1))))
+      (token == 0 || !_locatives.containsKey(words.value(token - 1)))) {
     return -1;
+  }
   final top = _firstArabicReading(source, forms, null);
   if (top == null) return -1;
   final passage = pack.passageOf(token);
@@ -467,8 +477,9 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     // Relative مَنْ is frequent before verbs mislabeled as genitive nouns.
     if (source == 'من' &&
         !words.value(token + 1).startsWith('ال') &&
-        !(joined(token - 1) && words.value(token - 1) == 'بد'))
+        !(joined(token - 1) && words.value(token - 1) == 'بد')) {
       return -1;
+    }
     final next = neighbor(token + 1);
     if (next == null || next['pos'] != 'noun') return -1;
     // فيّ 'in me' and في 'in' can have identical consonants. For the
@@ -478,8 +489,9 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (next['cas'] != 'g' &&
         !(joined(token + 1) &&
             words.value(token + 2).startsWith('ال') &&
-            neighbor(token + 2)?['cas'] == 'g'))
+            neighbor(token + 2)?['cas'] == 'g')) {
       return -1;
+    }
     return forms.indexWhere((c) => c['pos'] == 'prep' && c['diac'] == expected);
   }
 

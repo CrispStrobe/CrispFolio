@@ -132,7 +132,7 @@ class _WordDetailsState extends State<_WordDetails> {
     _splits = [
       for (final (i, part) in _parts.indexed)
         if (part['camelCandidates'] case final String raw when _arabic)
-          arabicReadingSplit(_pack, from + i, _decoded[raw]!)
+          arabicReadingPreview(_pack, from + i, _decoded[raw]!).split
         else
           null,
     ];

@@ -80,6 +80,23 @@ void main() {
         ]),
       },
     );
+    builder.token(
+      'عن',
+      layers: {
+        'camelCandidates': jsonEncode([
+          {'diac': 'عَنَّ', 'pos': 'verb', 'modernOrder': 0, 'nativeRank': 0},
+          {'diac': 'عَنْ', 'pos': 'prep', 'modernOrder': 1, 'nativeRank': 1},
+        ]),
+      },
+    );
+    builder.token(
+      'الباطل',
+      layers: {
+        'camelCandidates': jsonEncode([
+          {'diac': 'البَاطِلِ', 'pos': 'noun', 'cas': 'g'},
+        ]),
+      },
+    );
     final shelf = await shelfWith([], models: _ArabicBrowserModels());
     await tester.pumpWidget(
       ShelfScope(
@@ -95,6 +112,8 @@ void main() {
     await tester.tap(find.text('Study this sentence'));
     await tester.pumpAndSettle();
     expect(find.text('مِنْ + هَا'), findsOneWidget);
+    expect(find.text('عَنْ'), findsOneWidget);
+    expect(find.text('عَنَّ'), findsNothing);
     expect(find.textContaining('feminine · singular · genitive'), findsOneWidget);
     expect(shelf.installedModels, isEmpty);
   });

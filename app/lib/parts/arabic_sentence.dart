@@ -90,7 +90,9 @@ class _ArabicWordsState extends State<_ArabicWords> {
       final forms = raw == null || raw.isEmpty ? null : decodeArabicCandidates(raw);
       final source = book.layer('text')!.value(span.from);
       final evidence = forms == null ? null : arabicCandidateEvidence(source, forms);
-      final split = forms == null ? null : arabicReadingSplit(book, span.from, forms);
+      final preview = forms == null ? null : arabicReadingPreview(book, span.from, forms);
+      final split = preview?.split;
+      final shown = shownWholeWord(book, span.from);
       final details = <String>[
         if (evidence?.lemma case final lemma?) "${tr('Possible lemma (CAMeL Morph)')} · $lemma",
         if (evidence?.root case final root?) "${tr('Possible root')} · ${root.split('').join(' ')}",
@@ -110,9 +112,12 @@ class _ArabicWordsState extends State<_ArabicWords> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${i + 1}', style: theme.textTheme.labelSmall),
-                      if (split != null) ...[
+                      if (preview?.form case final form? when form != shown || split != null) ...[
                         Text(tr('CAMeL Morph readings'), style: theme.textTheme.labelSmall),
-                        ArabicPrepDetails(split),
+                        if (split != null)
+                          ArabicPrepDetails(split)
+                        else
+                          Text(form, textDirection: TextDirection.rtl, style: arabic),
                       ],
                       if (index != null && tokens != null)
                         Text(
@@ -127,11 +132,7 @@ class _ArabicWordsState extends State<_ArabicWords> {
                 ),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: Text(
-                    shownWholeWord(book, span.from),
-                    textDirection: TextDirection.rtl,
-                    style: arabic,
-                  ),
+                  child: Text(shown, textDirection: TextDirection.rtl, style: arabic),
                 ),
               ],
             ),
