@@ -1661,8 +1661,7 @@ Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
   return (int.parse(from), int.parse(length));
 }
 
-/// The collections, whose terms have been reviewed for each of their texts.
-final /// The current Pages build supplies these rows separately from the native index.
+/// The current Pages build supplies these rows separately from the native index.
 final datasetEtextCollection = Collection(
   id: 'dataset-etext',
   title: 'Additional dataset e-texts',
@@ -1699,7 +1698,8 @@ final datasetEtextCollection = Collection(
   },
 );
 
-List<Collection> collections = [
+/// The collections, whose terms have been reviewed for each of their texts.
+final List<Collection> collections = [
   Collection(
     id: 'plato',
     title: 'Plato: complete works',
